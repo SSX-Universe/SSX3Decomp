@@ -136,7 +136,7 @@ void cSimpleTube::render()
 INCLUDE_ASM("render/tube", __10cPathArrow);
 #ifdef SKIP_ASM
 // A set of eight records the path arrows share, filled in the first time an object is made (unnamed).
-struct tUnknownSharedRecord {
+struct tPathArrowRecord {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04;
     /* 0x08 */ float Unknown08;
@@ -147,7 +147,7 @@ struct tUnknownSharedRecord {
     /* 0x1C */ int Unknown1C;
     char Unknown20[0x10];
 };
-extern tUnknownSharedRecord gTubeRecords[8];
+extern tPathArrowRecord gTubeRecords[8];
 extern int D_004A4208; // gp + 0x1118
 extern int D_004A420C;
 extern int D_004A4210;

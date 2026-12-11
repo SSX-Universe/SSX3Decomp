@@ -41,7 +41,7 @@ extern int gFEPath;
 extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
 // The data of event 0x102 (no source name).
-struct tUnknownNetErrorReply {
+struct tNetErrorReply {
     /* 0x0 */ char Unknown00[0x8];
     /* 0x8 */ unsigned int Unknown08; // a four-character code
 };
@@ -317,7 +317,7 @@ int cFEStateNet::onNetEvent(int event, void* data)
         gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
         break;
     case 0x102:
-        if (static_cast<tUnknownNetErrorReply*>(data)->Unknown08 == 'time') {
+        if (static_cast<tNetErrorReply*>(data)->Unknown08 == 'time') {
             showNetInterrupted();
         } else {
             cScreenPopup* popup = createPopup();
@@ -1204,10 +1204,10 @@ void showConnectionQuality(cUIScreen* screen, int no, int ping)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", getErrorMessage__11cFEStateNetPC21tUnknownNetErrorReply);
+INCLUDE_ASM("fe/festatenetaccount", getErrorMessage__11cFEStateNetPC14tNetErrorReply);
 #ifdef SKIP_ASM
 // The message for an error event's four-character code.
-const unsigned short* cFEStateNet::getErrorMessage(const tUnknownNetErrorReply* reply)
+const unsigned short* cFEStateNet::getErrorMessage(const tNetErrorReply* reply)
 {
     unsigned int hash;
     switch (reply->Unknown08) {
@@ -1773,17 +1773,17 @@ void cFEStateNet::showMaxBuddiesPopup()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", __24cUnknownFEStateNet46B6F8P9cUIEngineP8cUIState);
+INCLUDE_ASM("fe/festatenetaccount", __13cFEBlankPopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
-cUnknownFEStateNet46B6F8::cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState)
+cFEBlankPopup::cFEBlankPopup(cUIEngine* engine, cUIState* parentState)
     : cFEStateNet(engine, parentState)
 {
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__24cUnknownFEStateNet46B6F8);
+INCLUDE_ASM("fe/festatenetaccount", onCreateScreen__13cFEBlankPopup);
 #ifdef SKIP_ASM
-void cUnknownFEStateNet46B6F8::onCreateScreen()
+void cFEBlankPopup::onCreateScreen()
 {
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("Blank"), 0);

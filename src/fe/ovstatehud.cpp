@@ -91,52 +91,52 @@ INCLUDE_ASM("fe/ovstatehud", __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEn
 // Emitted by #pragma implementation: cOVState_FINAL_STANDINGS::cOVState_FINAL_STANDINGS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473ED8);
+INCLUDE_ASM("fe/ovstatehud", _$_30cOVState_PEAKCHALLENGE_RESULTS);
 #ifdef SKIP_ASM
-cUnknownOVState473ED8::~cUnknownOVState473ED8()
+cOVState_PEAKCHALLENGE_RESULTS::~cOVState_PEAKCHALLENGE_RESULTS()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473ED8P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("fe/ovstatehud", __30cOVState_PEAKCHALLENGE_RESULTSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation: cUnknownOVState473ED8::cUnknownOVState473ED8(cUIEngine*, tOVStateEnum) (inline in the header).
+// Emitted by #pragma implementation: cOVState_PEAKCHALLENGE_RESULTS::cOVState_PEAKCHALLENGE_RESULTS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473E00);
+INCLUDE_ASM("fe/ovstatehud", _$_22cOVState_RACE_FINISHOV);
 #ifdef SKIP_ASM
-cUnknownOVState473E00::~cUnknownOVState473E00()
+cOVState_RACE_FINISHOV::~cOVState_RACE_FINISHOV()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473E00P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("fe/ovstatehud", __22cOVState_RACE_FINISHOVP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation: cUnknownOVState473E00::cUnknownOVState473E00(cUIEngine*, tOVStateEnum) (inline in the header).
+// Emitted by #pragma implementation: cOVState_RACE_FINISHOV::cOVState_RACE_FINISHOV(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473D28);
+INCLUDE_ASM("fe/ovstatehud", _$_29cOVState_BASSSP_QUAL_FINISHOV);
 #ifdef SKIP_ASM
-cUnknownOVState473D28::~cUnknownOVState473D28()
+cOVState_BASSSP_QUAL_FINISHOV::~cOVState_BASSSP_QUAL_FINISHOV()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473D28P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("fe/ovstatehud", __29cOVState_BASSSP_QUAL_FINISHOVP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation: cUnknownOVState473D28::cUnknownOVState473D28(cUIEngine*, tOVStateEnum) (inline in the header).
+// Emitted by #pragma implementation: cOVState_BASSSP_QUAL_FINISHOV::cOVState_BASSSP_QUAL_FINISHOV(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", _$_21cUnknownOVState473C50);
+INCLUDE_ASM("fe/ovstatehud", _$_30cOVState_MULTIPLAYER_STANDINGS);
 #ifdef SKIP_ASM
-cUnknownOVState473C50::~cUnknownOVState473C50()
+cOVState_MULTIPLAYER_STANDINGS::~cOVState_MULTIPLAYER_STANDINGS()
 {
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatehud", __21cUnknownOVState473C50P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("fe/ovstatehud", __30cOVState_MULTIPLAYER_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation: cUnknownOVState473C50::cUnknownOVState473C50(cUIEngine*, tOVStateEnum) (inline in the header).
+// Emitted by #pragma implementation: cOVState_MULTIPLAYER_STANDINGS::cOVState_MULTIPLAYER_STANDINGS(cUIEngine*, tOVStateEnum) (inline in the header).
 #endif
 
 INCLUDE_ASM("fe/ovstatehud", __19cOVStateHiScoreList);

@@ -190,9 +190,9 @@ void cOVState_HEAT_PREEVENT::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__21cUnknownOVState472778);
+INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__27cOVState_FREESTYLE_PREEVENT);
 #ifdef SKIP_ASM
-void cUnknownOVState472778::onCreateScreen()
+void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
 {
     unsigned short location[0x38];
     unsigned short line[0x68];
@@ -386,9 +386,9 @@ void cUnknownOVState472778::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onGainFocus__21cUnknownOVState472778P8cUIState);
+INCLUDE_ASM("fe/ovstatepreevent", onGainFocus__27cOVState_FREESTYLE_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState472778::onGainFocus(cUIState* previous)
+void cOVState_FREESTYLE_PREEVENT::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
     cBENewRaceInterface* race =
@@ -411,9 +411,9 @@ void cUnknownOVState472778::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__21cUnknownOVState4726A0);
+INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__32cOVState_MULTIFREESTYLE_PREEVENT);
 #ifdef SKIP_ASM
-void cUnknownOVState4726A0::onCreateScreen()
+void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
 {
     unsigned short location[0x38];
     unsigned short line[0x68];
@@ -535,9 +535,9 @@ void cUnknownOVState4726A0::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onGainTransition__21cUnknownOVState4726A0b);
+INCLUDE_ASM("fe/ovstatepreevent", onGainTransition__32cOVState_MULTIFREESTYLE_PREEVENTb);
 #ifdef SKIP_ASM
-bool cUnknownOVState4726A0::onGainTransition(bool gained)
+bool cOVState_MULTIFREESTYLE_PREEVENT::onGainTransition(bool gained)
 {
     if (gained) {
         cBENewRaceInterface* race =
@@ -567,9 +567,9 @@ bool cUnknownOVState4726A0::onGainTransition(bool gained)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onGainFocus__21cUnknownOVState4726A0P8cUIState);
+INCLUDE_ASM("fe/ovstatepreevent", onGainFocus__32cOVState_MULTIFREESTYLE_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
+void cOVState_MULTIFREESTYLE_PREEVENT::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
     if (cGameComm::mGameComm) {
@@ -579,9 +579,9 @@ void cUnknownOVState4726A0::onGainFocus(cUIState* previous)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onLoseFocus__21cUnknownOVState4726A0P8cUIState);
+INCLUDE_ASM("fe/ovstatepreevent", onLoseFocus__32cOVState_MULTIFREESTYLE_PREEVENTP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState4726A0::onLoseFocus(cUIState* next)
+void cOVState_MULTIFREESTYLE_PREEVENT::onLoseFocus(cUIState* next)
 {
     if (cGameComm::mGameComm) {
         cGameComm::mGameComm->mOverlayTimeout = -1;
@@ -590,9 +590,9 @@ void cUnknownOVState4726A0::onLoseFocus(cUIState* next)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onUpdate__21cUnknownOVState4726A0);
+INCLUDE_ASM("fe/ovstatepreevent", onUpdate__32cOVState_MULTIFREESTYLE_PREEVENT);
 #ifdef SKIP_ASM
-void cUnknownOVState4726A0::onUpdate()
+void cOVState_MULTIFREESTYLE_PREEVENT::onUpdate()
 {
     cOVState::onUpdate();
     if (cGameComm::mGameComm && cGameComm::mGameComm->isOverlayTimeout()) {
@@ -716,9 +716,9 @@ unsigned short* getPeakEventName(int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__21cUnknownOVState4725C8);
+INCLUDE_ASM("fe/ovstatepreevent", onCreateScreen__23cOVState_RIVAL_PREEVENT);
 #ifdef SKIP_ASM
-void cUnknownOVState4725C8::onCreateScreen()
+void cOVState_RIVAL_PREEVENT::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("68rival_pre"), 0);
     if (mpScreen) {
@@ -764,11 +764,11 @@ INCLUDE_RODATA("fe/ovstatepreevent", D_00470080);
 
 INCLUDE_RODATA("fe/ovstatepreevent", D_00470098);
 
-INCLUDE_ASM("fe/ovstatepreevent", onGainTransition__21cUnknownOVState4725C8b);
+INCLUDE_ASM("fe/ovstatepreevent", onGainTransition__23cOVState_RIVAL_PREEVENTb);
 #ifdef SKIP_ASM
 // Fills the rival challenge texts on the first transition: the player's name, the title and challenge line, and
 // the objectives and target for the event (4 and 5 the rival races, 6-8 the timed peaks, 9-11 the scored peaks).
-bool cUnknownOVState4725C8::onGainTransition(bool gained)
+bool cOVState_RIVAL_PREEVENT::onGainTransition(bool gained)
 {
     unsigned short out[304];
     unsigned short format[0x18];
@@ -906,9 +906,9 @@ bool cUnknownOVState4725C8::onGainTransition(bool gained)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onWidgetMenu__21cUnknownOVState4725C8P7cUIMenuUiUi);
+INCLUDE_ASM("fe/ovstatepreevent", onWidgetMenu__23cOVState_RIVAL_PREEVENTP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cUnknownOVState4725C8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_RIVAL_PREEVENT::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     if (event == cUIMenu::kONNEXT) {
         return cUIThing::kDODEFAULT;
@@ -917,10 +917,10 @@ int cUnknownOVState4725C8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatepreevent", onWidgetEvent__21cUnknownOVState4725C8P8cUIThingUi);
+INCLUDE_ASM("fe/ovstatepreevent", onWidgetEvent__23cOVState_RIVAL_PREEVENTP8cUIThingUi);
 #ifdef SKIP_ASM
 // Event 5 closes the screen and the overlay.
-void cUnknownOVState4725C8::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_RIVAL_PREEVENT::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
     if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::mStatus = kOVSTATUS_PURGENORMAL;

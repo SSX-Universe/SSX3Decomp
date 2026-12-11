@@ -18,7 +18,7 @@ struct tBENetworkSyncData {
     /* 0x068 */ cBEPlayerDB players[6];
     /* 0x110 */ char cCharacterID; // the sending player's character
     /* 0x111 */ tBEStatDB statDB;  // and that character's career data
-    /* 0x118 */ tUnknownBAGTData bagt;
+    /* 0x118 */ tBEBAGTData bagt;
     /* 0x316 */ tBEProfileSlot slots[525];
     /* 0xB4C */ tBETrackScore mScoreStats[26];
     /* 0xC1C */ tBERuleOptionDB rules;

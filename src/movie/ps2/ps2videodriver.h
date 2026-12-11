@@ -7,13 +7,13 @@
 
 // One texture tile of the movie frame (the constructor allocates the pointer table under the tag
 // "VD::VD_TEXTURE_POINTER"; the record itself is unnamed). Size 0xC.
-struct tUnknownVDTexture {
+struct tVDTexture {
     /* 0x0 */ int m_iTexID; // from cGraphicsMan::AddTexture; -1 once removed
     /* 0x4 */ int Unknown4;   // 16, the texture's width
     /* 0x8 */ int Unknown8;   // the tile's width (an Unknown24 entry), the texture's height
 
     static void* operator new(unsigned int size); // from the video heap (inline in ps2videodriver.cpp)
-    tUnknownVDTexture(const char* pixels, int height);
+    tVDTexture(const char* pixels, int height);
 };
 
 // The PS2 video driver (the July 17 prototype's class name; its operator new and delete are listed there
@@ -53,7 +53,7 @@ public:
     /* 0x08 */ cGraphicsMan* m_pGrMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
     /* 0x10 */ SHAPE* Unknown10; // the current frame's image
-    /* 0x14 */ tUnknownVDTexture** m_ppTex;
+    /* 0x14 */ tVDTexture** m_ppTex;
     /* 0x18 */ int mNumTextures;
     /* 0x1C */ int Unknown1C; // rows of tiles
     /* 0x20 */ int Unknown20; // tiles per row

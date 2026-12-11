@@ -3,7 +3,7 @@
 #include "libmpeg.h"
 
 // The frame's shape header: flags at 0xC, data offset at 0x10.
-struct tUnknownShapeHeader {
+struct tFrameShapeHeader {
     char Unknown00[0xC];
     unsigned int flags; // 0x1000: the pixel data lies dataoffset bytes from the header
     int dataoffset;
@@ -32,7 +32,7 @@ INCLUDE_ASM("_UnknownLib/func_003B0FB8", DecodeFrame__23PS2_SONY_CODEC_INTERNAL)
 RCMP::FRAME* PS2_SONY_CODEC_INTERNAL::DecodeFrame()
 {
     RCMP::FRAME* frame = AllocFrame(this);
-    tUnknownShapeHeader* shp = reinterpret_cast<tUnknownShapeHeader*>(frame->m_Shp);
+    tFrameShapeHeader* shp = reinterpret_cast<tFrameShapeHeader*>(frame->m_Shp);
     char* data;
     if (shp->flags & 0x1000) {
         data = reinterpret_cast<char*>(shp) + shp->dataoffset;

@@ -12,11 +12,11 @@ class cUIText;
 class cBEProfileLib;
 class cTextureElement;
 class cUIIcon;
-class cUnknownBoltDB;
+class cBEBoltDB;
 struct tBEProfileSlot;
 
 // A piece of equipment in the list (no source name; only what decompiled code uses is declared).
-struct tUnknownEquipItem {
+struct tEquipItem {
     /* 0x00 */ char Unknown00[0x4];
     /* 0x04 */ short mId;
     /* 0x06 */ char Unknown06[0x4];
@@ -54,8 +54,8 @@ public:
     void initInventoryPreview();
     void startLargePreviewLoad(bool delay); // requests the selected item's preview
     // Whether a folder holds a listed item (for the two lists).
-    int hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
-    int isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
+    int hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
+    int isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, int folder); // descriptive name
     bool equipSelectedItem(); // equips the selected item
     void initStorePreview();
     void switchEquipMode(); // switches between buying and equipping
@@ -80,7 +80,7 @@ public:
     void updatePolyEquipPreviewBar(int unknown);
     void updatePrice(); // looks the selected item's price up
     void update3DPositions(); // PSP name
-    void openBuyPopup(tUnknownEquipItem* item); // opens the buy popup
+    void openBuyPopup(tEquipItem* item); // opens the buy popup
     void updateHeading(int unknown);
     bool isInStore(); // mMode == 1, the store (buy) mode
     // PSP names; the PSP's return bool, the PS2 copies pass the int members straight through.
@@ -114,7 +114,7 @@ public:
     /* 0x0CC */ int mStoreNum; // -1, or the value an item's byte 2 must have
     /* 0x0D0 */ int mFolderStack[20]; // the folders opened, from the root (gRootBoltFolder)
     /* 0x120 */ int mCurrentStackPos; // PSP name
-    /* 0x124 */ tUnknownEquipItem* mItems[525];
+    /* 0x124 */ tEquipItem* mItems[525];
     /* 0x958 */ int mNumItems;
     /* 0x95C */ int Unknown95C;
     /* 0x960 */ char Unknown960[0x100];

@@ -256,7 +256,7 @@ tLastEventRiderStats* cBEScoreInterface::getPlayerLastCompletedEventStats(int ri
 
 INCLUDE_ASM("be/beintscore", getPlayerBestStats__17cBEScoreInterfaceii);
 #ifdef SKIP_ASM
-tUnknownCareerBests* cBEScoreInterface::getPlayerBestStats(int profile, int character)
+tRiderBest* cBEScoreInterface::getPlayerBestStats(int profile, int character)
 {
     // Retail adds the row and column offsets together before the base; indexing profileLib adds the row first.
     int offset = profile * sizeof(cBELibrary::profileLib[0]) + character * sizeof(cBEProfileLib);
@@ -357,13 +357,13 @@ void cBEScoreInterface::processRiderBest(int iRider, const tRiderStats* riderSta
             if (location == kLOCATION_DEBUG) {
                 location = 0;
             }
-            tUnknownCareerBests* bests = &career->mCareerBests;
+            tRiderBest* bests = &career->mCareerBests;
             int first = 0;
             if (!riderStat || gameEvent == 12) {
                 first = 8;
             }
             for (int i = first; i < 10; i++) {
-                tUnknownCareerBest* best = &bests->Best[i];
+                tBECareerBest* best = &bests->Best[i];
                 switch (i) {
                 case 0: {
                     int value = riderStat->NumFrags;

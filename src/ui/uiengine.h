@@ -17,7 +17,7 @@ struct tUIFontTableHeader {
 };
 
 // One font table entry; no source name. The file name follows, mNameSize bytes of it.
-struct tUnknownUIFontTableEntry {
+struct tUIFontTableEntry {
     /* 0x0 */ unsigned int mHashName;
     /* 0x4 */ int mNameSize;
 };
@@ -122,7 +122,7 @@ struct tUITextureTableHeader {
 };
 
 // One texture table entry; no source name.
-struct tUnknownUITextureEntry {
+struct tUITextureTableEntry {
     /* 0x00 */ unsigned int mHashID;
     /* 0x04 */ char Unknown04;
     /* 0x05 */ unsigned char mShape; // which image of the .ssh file
@@ -148,7 +148,7 @@ struct tUIScreenBlock {
 };
 
 // One screen table entry: the screen's hash name and its header's offset from the table.
-struct tUnknownUIScreenEntry {
+struct tUIScreenTableEntry {
     /* 0x0 */ unsigned int mHashName;
     /* 0x4 */ unsigned int mOffset;
 };

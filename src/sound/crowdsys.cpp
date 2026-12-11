@@ -59,9 +59,9 @@ void tUnknownCrowdFileList::Purge()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", __21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", __14tCrowdInstance);
 #ifdef SKIP_ASM
-tUnknownCrowdInstance::tUnknownCrowdInstance()
+tCrowdInstance::tCrowdInstance()
     : Unknown000(-1), mPosition(0.0f, 0.0f, 0.0f, 0.0f), mNumActive(0), mBank(-1)
 {
     mHandle = -1;
@@ -86,16 +86,16 @@ tUnknownCrowdInstance::tUnknownCrowdInstance()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", _$_21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", _$_14tCrowdInstance);
 #ifdef SKIP_ASM
-tUnknownCrowdInstance::~tUnknownCrowdInstance()
+tCrowdInstance::~tCrowdInstance()
 {
     StopSwell();
     StopAll(0.0f);
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", Update__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", Update__14tCrowdInstance);
 #ifdef SKIP_ASM
 // A vector component by index (no source name); the plain members compile differently here.
 static inline float& func_unknownComponent(const t4Vector& v, int i)
@@ -106,7 +106,7 @@ static inline float& func_unknownComponent(const t4Vector& v, int i)
 // Updates a crowd each frame (cCrowdInstance_Update in DevvyDont's decomp; name kept func_): finds the loudness
 // weighted centre of the active slots (per sound as well when there are several), moves or restarts the looping
 // ambience there, runs the anticipation cheer while a trick is charging, and remembers the centre and volume.
-void tUnknownCrowdInstance::Update()
+void tCrowdInstance::Update()
 {
     if (mNumActive == 0) {
         return;
@@ -262,21 +262,21 @@ void tUnknownCrowdInstance::Update()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", SetSlotVolume__21tUnknownCrowdInstanceii);
+INCLUDE_ASM("sound/crowdsys", SetSlotVolume__14tCrowdInstanceii);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::SetSlotVolume(int slot, int value)
+void tCrowdInstance::SetSlotVolume(int slot, int value)
 {
     if (slot >= 0 && mSlots[slot].mPosition)
         mSlots[slot].Unknown4 = value;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", AddSound__21tUnknownCrowdInstanceR12cSndPlayOptsi);
+INCLUDE_ASM("sound/crowdsys", AddSound__14tCrowdInstanceR12cSndPlayOptsi);
 #ifdef SKIP_ASM
 // Takes a free slot for a sound positioned by the caller's current play options. The slot shares the instance's
 // entry for that sound if one is playing; otherwise the sound is started on a free entry with the crowd
 // system's own play options. Returns the slot, or -1.
-int tUnknownCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
+int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 {
     int index = -1;
     if (mNumActive >= 15 || !opts.OPTS_GetPos()) {
@@ -334,9 +334,9 @@ int tUnknownCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", StopSlot__21tUnknownCrowdInstanceif);
+INCLUDE_ASM("sound/crowdsys", StopSlot__14tCrowdInstanceif);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::StopSlot(int slot, float fadeTime)
+void tCrowdInstance::StopSlot(int slot, float fadeTime)
 {
     if (slot >= 0 && mSlots[slot].mPosition) {
         tUnknownCrowdEntry* sound = mSlots[slot].mSound;
@@ -368,9 +368,9 @@ void tUnknownCrowdInstance::StopSlot(int slot, float fadeTime)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", StopAll__21tUnknownCrowdInstancef);
+INCLUDE_ASM("sound/crowdsys", StopAll__14tCrowdInstancef);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::StopAll(float fadeTime)
+void tCrowdInstance::StopAll(float fadeTime)
 {
     for (int i = 0; i < 15; i++) {
         if (mSlots[i].mPosition)
@@ -379,14 +379,14 @@ void tUnknownCrowdInstance::StopAll(float fadeTime)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", PlayTrick__21tUnknownCrowdInstancei);
+INCLUDE_ASM("sound/crowdsys", PlayTrick__14tCrowdInstancei);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::PlayTrick(int intensity)
+void tCrowdInstance::PlayTrick(int intensity)
 {
     StopSwell();
     if (mNumActive != 0) {
         mIntensity = intensity;
-        tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
+        tCrowdLevelData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
         char* name = data->mTrick.GetRandom();
         if (name) {
@@ -403,14 +403,14 @@ void tUnknownCrowdInstance::PlayTrick(int intensity)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", PlayFall__21tUnknownCrowdInstancei);
+INCLUDE_ASM("sound/crowdsys", PlayFall__14tCrowdInstancei);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::PlayFall(int intensity)
+void tCrowdInstance::PlayFall(int intensity)
 {
     StopSwell();
     if (mNumActive != 0) {
         mIntensity = intensity;
-        tUnknownCrowdData* data = &gpCrowdSys->CrowdData[intensity];
+        tCrowdLevelData* data = &gpCrowdSys->CrowdData[intensity];
         Unknown188 = data->mAttack + data->mDecay;
         char* name = data->mFall.GetRandom();
         if (name) {
@@ -427,18 +427,18 @@ void tUnknownCrowdInstance::PlayFall(int intensity)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", StartAnticipate__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StartAnticipate__14tCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::StartAnticipate()
+void tCrowdInstance::StartAnticipate()
 {
     if (mState == 0)
         mState = 1;
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", StopAnticipate__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StopAnticipate__14tCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::StopAnticipate()
+void tCrowdInstance::StopAnticipate()
 {
     if (mState == 2)
         StopSwell();
@@ -446,9 +446,9 @@ void tUnknownCrowdInstance::StopAnticipate()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", StopSwell__21tUnknownCrowdInstance);
+INCLUDE_ASM("sound/crowdsys", StopSwell__14tCrowdInstance);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::StopSwell()
+void tCrowdInstance::StopSwell()
 {
     if (Unknown188 > 0.25f)
         Unknown188 = 0.25f;
@@ -460,9 +460,9 @@ void tUnknownCrowdInstance::StopSwell()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", UpdateSwell__21tUnknownCrowdInstanceP20cBankMonitorInstancef);
+INCLUDE_ASM("sound/crowdsys", UpdateSwell__14tCrowdInstanceP20cBankMonitorInstancef);
 #ifdef SKIP_ASM
-void tUnknownCrowdInstance::UpdateSwell(cBankMonitorInstance* monitor, float delta)
+void tCrowdInstance::UpdateSwell(cBankMonitorInstance* monitor, float delta)
 {
     if (monitor->mHandle < 0) {
         monitor->Reset();
@@ -471,7 +471,7 @@ void tUnknownCrowdInstance::UpdateSwell(cBankMonitorInstance* monitor, float del
     if (Unknown188 <= 0.0f)
         return;
     Unknown188 -= delta;
-    tUnknownCrowdData* data = &gpCrowdSys->CrowdData[mIntensity];
+    tCrowdLevelData* data = &gpCrowdSys->CrowdData[mIntensity];
     int bend = 64;
     if (Unknown188 > data->mDecay)
         bend = static_cast<int>(data->mMaxBend * (data->mAttack - (Unknown188 - data->mDecay)) / data->mAttack) + 64;
@@ -516,7 +516,7 @@ INCLUDE_ASM("sound/crowdsys", CROWD_Init__9cCrowdSysPCcT1ii);
 void cCrowdSys::CROWD_Init(const char* configName, const char* level, int numInstances, int bank)
 {
     mNumInstances = numInstances;
-    mpCrowdInstances = new ("CrowdInstances", 0, 0) tUnknownCrowdInstance[numInstances];
+    mpCrowdInstances = new ("CrowdInstances", 0, 0) tCrowdInstance[numInstances];
     clearData();
     for (int i = 0; i < numInstances; i++)
         mpCrowdInstances[i].mBank = bank;

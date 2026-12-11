@@ -31,7 +31,7 @@ INCLUDE_ASM("mem/memstd", func_00252660);
 // What follows the data of a block whose type has bit 0x800 (unaligned).
 // The two functions below read the header's size as the word 0xC before the data (int index -3): going
 // through the MEMBLOCK pointer makes GCC keep the header address in a register, which retail doesn't.
-struct tUnknownBlockTrailer {
+struct MEMINFO {
     int Unknown0;
     const char* Text;
 } __attribute__((packed));
@@ -41,7 +41,7 @@ const char* func_00252660(void* data)
     MEMBLOCK* block = static_cast<MEMBLOCK*>(data);
     const char* text = 0;
     if (block[-1].type & 0x800) {
-        text = reinterpret_cast<tUnknownBlockTrailer*>(reinterpret_cast<char*>(block) + reinterpret_cast<int*>(block)[-3])->Text;
+        text = reinterpret_cast<MEMINFO*>(reinterpret_cast<char*>(block) + reinterpret_cast<int*>(block)[-3])->Text;
     }
     return text;
 }
@@ -55,7 +55,7 @@ int func_00252688(void* data, const char* text)
     int stored = 0;
     if (block[-1].type & 0x800) {
         stored = 1;
-        reinterpret_cast<tUnknownBlockTrailer*>(reinterpret_cast<char*>(block) + reinterpret_cast<int*>(block)[-3])->Text = text;
+        reinterpret_cast<MEMINFO*>(reinterpret_cast<char*>(block) + reinterpret_cast<int*>(block)[-3])->Text = text;
     }
     return stored;
 }

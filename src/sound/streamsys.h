@@ -25,8 +25,8 @@ public:
     // Unnamed (no PSP counterpart found).
     void SetBigFile(const char* path);
     void Update();
-    int GetStatus(tUnknownStreamStatus* status);
-    int GetRequestStatus(SNDREQUESTSTATUS* request, tUnknownStreamStatus* status);
+    int GetStatus(SNDSTREAMSTATUS* status);
+    int GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS* status);
     float GetTime();
     float GetTimeRemaining();
     bool IsBufferFilled(int count);

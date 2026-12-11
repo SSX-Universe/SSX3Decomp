@@ -10,14 +10,14 @@ INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_22cOVState_HEAT_PREEVENT);
 
 INCLUDE_ASM("inline/ovstatepreevent_221DF0", __22cOVState_HEAT_PREEVENTP9cUIEngine12tOVStateEnum);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_21cUnknownOVState472778);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_27cOVState_FREESTYLE_PREEVENT);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", __21cUnknownOVState472778P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", __27cOVState_FREESTYLE_PREEVENTP9cUIEngine12tOVStateEnum);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_21cUnknownOVState4726A0);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_32cOVState_MULTIFREESTYLE_PREEVENT);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", __21cUnknownOVState4726A0P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", __32cOVState_MULTIFREESTYLE_PREEVENTP9cUIEngine12tOVStateEnum);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_21cUnknownOVState4725C8);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", _$_23cOVState_RIVAL_PREEVENT);
 
-INCLUDE_ASM("inline/ovstatepreevent_221DF0", __21cUnknownOVState4725C8P9cUIEngine12tOVStateEnum);
+INCLUDE_ASM("inline/ovstatepreevent_221DF0", __23cOVState_RIVAL_PREEVENTP9cUIEngine12tOVStateEnum);

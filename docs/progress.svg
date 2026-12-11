@@ -35,13 +35,13 @@
   <text x="24" y="306" class="label">Function names</text>
   <text x="616" y="306" class="pct" text-anchor="end">97.48%</text>
   <rect x="24" y="316" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="316" width="486.5" height="18" rx="4" class="done"/>
-  <rect x="510.5" y="316" width="90.6" height="18" class="created"/>
-  <text x="24" y="352" class="detail">13,706 of 14,061 functions named · 11,555 original (green) · 2,151 created (blue)</text>
+  <rect x="24" y="316" width="490.4" height="18" rx="4" class="done"/>
+  <rect x="514.4" y="316" width="86.7" height="18" class="created"/>
+  <text x="24" y="352" class="detail">13,706 of 14,061 functions named · 11,647 original (green) · 2,059 created (blue)</text>
   <text x="24" y="380" class="label">Variable names</text>
   <text x="616" y="380" class="pct" text-anchor="end">99.43%</text>
   <rect x="24" y="390" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="390" width="409.1" height="18" rx="4" class="done"/>
-  <rect x="433.1" y="390" width="179.5" height="18" class="created"/>
-  <text x="24" y="426" class="detail">2,620 of 2,635 variables named · 1,821 original (green) · 799 created (blue)</text>
+  <rect x="24" y="390" width="410.2" height="18" rx="4" class="done"/>
+  <rect x="434.2" y="390" width="178.4" height="18" class="created"/>
+  <text x="24" y="426" class="detail">2,620 of 2,635 variables named · 1,826 original (green) · 794 created (blue)</text>
 </svg>

@@ -21,7 +21,7 @@ extern char D_00537190[]; // 0x40 bytes
 extern int gSharedLoginDeviceFailed; // cleared when a request starts
 // What the constructor passes to SLoginInit; no source name.
 struct tUnknownLoginConfig {
-    /* 0x0 */ const struct tUnknownLoginCallbacks* Unknown0;
+    /* 0x0 */ const struct tSLoginCallbacks* Unknown0;
     /* 0x4 */ int Unknown4;
 };
 extern tUnknownLoginConfig gSharedLoginConfig;
@@ -83,7 +83,7 @@ void SFIOGetFileCallback(char* dest);
 void SFIOReadCallback(void* unused, char* data, int size);
 void SFIOWriteCallback(void* unused, char* data, int size);
 void SFIOSeekCallback(void* unused, int slot, int mode);
-struct tUnknownLoginCallbacks {
+struct tSLoginCallbacks {
     /* 0x00 */ void (*Unknown00)(const char* dir, const void* source);
     /* 0x04 */ int (*Unknown04)(const void* source);
     /* 0x08 */ int (*Unknown08)(const void* source);
@@ -103,7 +103,7 @@ struct tUnknownLoginCallbacks {
     /* 0x40 */ void (*Unknown40)(char* dest);
     /* 0x44 */ int Unknown44;
 };
-extern tUnknownLoginCallbacks gSharedLoginCallbacks;
+extern tSLoginCallbacks gSharedLoginCallbacks;
 extern unsigned char kSaveIconData[]; // the save icon (a PS2 .icn file) SLoginCreateStart writes to the card
 
 #endif /* ONLINE_SHAREDLOGINMAN_H */

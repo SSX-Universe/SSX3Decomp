@@ -21,19 +21,19 @@ public:
 };
 
 // Screen "41freestyle_pre".
-class cUnknownOVState472778 : public cOVTemplate_Simple {
+class cOVState_FREESTYLE_PREEVENT : public cOVTemplate_Simple {
 public:
-    virtual ~cUnknownOVState472778();
-    cUnknownOVState472778(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
+    virtual ~cOVState_FREESTYLE_PREEVENT();
+    cOVState_FREESTYLE_PREEVENT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
 };
 
 // Screen "50multifs_pre".
-class cUnknownOVState4726A0 : public cOVTemplate_Simple {
+class cOVState_MULTIFREESTYLE_PREEVENT : public cOVTemplate_Simple {
 public:
-    virtual ~cUnknownOVState4726A0();
-    cUnknownOVState4726A0(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
+    virtual ~cOVState_MULTIFREESTYLE_PREEVENT();
+    cOVState_MULTIFREESTYLE_PREEVENT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
     virtual void onCreateScreen();
     virtual void onGainFocus(cUIState* previous);
     virtual bool onGainTransition(bool gained);
@@ -42,10 +42,10 @@ public:
 };
 
 // Screen "68rival_pre".
-class cUnknownOVState4725C8 : public cOVTemplate_Simple {
+class cOVState_RIVAL_PREEVENT : public cOVTemplate_Simple {
 public:
-    cUnknownOVState4725C8(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
-    virtual ~cUnknownOVState4725C8();
+    cOVState_RIVAL_PREEVENT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
+    virtual ~cOVState_RIVAL_PREEVENT();
     virtual void onCreateScreen();
     virtual bool onGainTransition(bool gained);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
@@ -59,14 +59,14 @@ inline cOVState_HEAT_PREEVENT::~cOVState_HEAT_PREEVENT()
 {
 }
 
-inline cUnknownOVState472778::~cUnknownOVState472778()
+inline cOVState_FREESTYLE_PREEVENT::~cOVState_FREESTYLE_PREEVENT()
 {
 }
 
-inline cUnknownOVState4726A0::~cUnknownOVState4726A0()
+inline cOVState_MULTIFREESTYLE_PREEVENT::~cOVState_MULTIFREESTYLE_PREEVENT()
 {
 }
 
-inline cUnknownOVState4725C8::~cUnknownOVState4725C8() {}
+inline cOVState_RIVAL_PREEVENT::~cOVState_RIVAL_PREEVENT() {}
 
 #endif /* FE_OVSTATEPREEVENT_H */

@@ -10,7 +10,7 @@ void SNDSYSI_variabletimerservice()
 {
     if (sndgs.Unknown1C0 != D_0044C468) {
         D_0044C468 = sndgs.Unknown1C0;
-        for (tUnknownSndTimerClient* client = sndgs.Unknown1B4; client; client = client->pnext) {
+        for (SNDTIMERCLIENT* client = sndgs.Unknown1B4; client; client = client->pnext) {
             client->func(client->data);
         }
     }

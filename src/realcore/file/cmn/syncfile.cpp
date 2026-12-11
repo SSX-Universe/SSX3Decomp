@@ -6,7 +6,7 @@ int syncblockio(int handle, int offset, void* data, int size, int priority,
 
 // A transfer syncblockio runs in blocks; the completion callback updates it. Size 0x24. The int fields are
 // volatile only as a matching device: the retail code reloads them and keeps their stores in order.
-struct tUnknownSyncBlockIO {
+struct SYNC_TRANSFER_OP {
     /* 0x00 */ volatile int priority;
     /* 0x04 */ volatile int handle;
     /* 0x08 */ volatile int offset;    // where the next block goes
@@ -26,7 +26,7 @@ INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 // most 0x8000 bytes, or ends the transfer (on a failure or a short block).
 void synccallback(int op, int status, void* userdata)
 {
-    tUnknownSyncBlockIO* io = (tUnknownSyncBlockIO*)userdata;
+    SYNC_TRANSFER_OP* io = (SYNC_TRANSFER_OP*)userdata;
     int size = FILESYS_completeop(op);
     io->op = 0;
     if (status == 1) {
@@ -63,7 +63,7 @@ INCLUDE_ASM("realcore/file/cmn/syncfile", syncblockio__FiiPviiPFiiPviiPv_i);
 int syncblockio(int handle, int offset, void* data, int size, int priority,
                 int (*op)(int, int, void*, int, int, void*))
 {
-    tUnknownSyncBlockIO io;
+    SYNC_TRANSFER_OP io;
     int result;
     io.priority = priority;
     io.handle = handle;

@@ -6,13 +6,13 @@
 #include "realmem.h"
 
 // An effect texture: its name in the shape files and how it's loaded (no source name). Size 0xC.
-struct tUnknownEffectShape {
+struct tFXShape {
     /* 0x0 */ char Name[8];
     /* 0x8 */ eGMTexLockType LockType;
 };
 
 // The effect shapes the loader looks up by name (July 17 fxloader.cpp assert: strlen(gFXShape[i].Name) == 4).
-extern tUnknownEffectShape gFXShape[];
+extern tFXShape gFXShape[];
 
 INCLUDE_ASM("visualfx/fxloader", __9cFXLoaderb);
 #ifdef SKIP_ASM

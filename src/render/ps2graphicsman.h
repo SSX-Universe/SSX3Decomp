@@ -66,7 +66,7 @@ struct tUnknownScissor {
 };
 
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
-struct tUnknownProjTexInfo {
+struct tShdwRend {
     /* 0x00 */ t4Vector Position;
     /* 0x10 */ t4Matrix Matrix1;
     /* 0x50 */ t4Matrix Matrix2;
@@ -290,7 +290,7 @@ public:
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
             // Retail indexes the uncached packet array by shifting (DevvyDont's form); &packets[n++] gives other registers.
-            tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+            tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
                 (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
@@ -307,7 +307,7 @@ public:
     // there is none or the name is already taken).
     const t4Matrix& GetGuardBandMatrix();
     int GetNumProjTextures() const;
-    const tUnknownProjTexInfo& GetProjTexInfo(unsigned int index) const;
+    const tShdwRend& GetProjTexInfo(unsigned int index) const;
     void SetVifCodeState(VifCodeState state);
     void SetVUCodeInitType(VUCodeInitType type);
     void SetFixAlpha(int alpha, unsigned int context);
@@ -433,7 +433,7 @@ public:
     /* 0x13E4 */ t4Matrix* CurrentView; // PSP name; GetView in the July 17 prototype returns it
     /* 0x13E8 */ t4Matrix* Unknown13E8; // where GenerateBlendedMatrices writes when given no output
     /* 0x13EC */ int NumProjTextures; // GetNumProjTextures in the July 17 prototype
-    /* 0x13F0 */ tUnknownProjTexInfo ProjTextures[8];
+    /* 0x13F0 */ tShdwRend ProjTextures[8];
     /* 0x18F0 */ cPS2DeferManager* mpDeferMan; // GetDeferMan in the July 17 prototype (next to the texture manager)
     /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
     /* 0x18F8 */ int TextureUsed[2000];
@@ -537,7 +537,7 @@ public:
     /* 0x6C50 */ int Unknown6C50;    // Init clears it
     /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
     // Per-view copies of the effect statics (CopyFogSettings, SaveScreenTint, CopyGlowSettings).
-    /* 0x6C64 */ struct tUnknownDepthFogState {
+    /* 0x6C64 */ struct tDepthFogState {
         float NearPlane;
         float FarPlane;
         int Exponent;

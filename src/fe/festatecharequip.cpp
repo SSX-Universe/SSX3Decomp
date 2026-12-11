@@ -124,8 +124,8 @@ INCLUDE_ASM("fe/festatecharequip", compareItems__17cFEStateCharEquipPCvT1);
 #ifdef SKIP_ASM
 int cFEStateCharEquip::compareItems(const void* first, const void* second)
 {
-    return (*static_cast<tUnknownEquipItem* const*>(first))->mSortKey -
-           (*static_cast<tUnknownEquipItem* const*>(second))->mSortKey;
+    return (*static_cast<tEquipItem* const*>(first))->mSortKey -
+           (*static_cast<tEquipItem* const*>(second))->mSortKey;
 }
 #endif
 
@@ -509,7 +509,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         int index = mpMenu->mScrollItemOffset + widget->getMiscData();
         if (index >= mNumItems)
             return;
-        tUnknownEquipItem* item = mItems[index];
+        tEquipItem* item = mItems[index];
         int folder = item->mId;
         if (item->mFlags & 0x20) {
             mCurrentStackPos++;
@@ -622,7 +622,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
         if (selected < 0)
             return 0x110;
         if (selected < mNumItems) {
-            tUnknownEquipItem* entry = mItems[selected];
+            tEquipItem* entry = mItems[selected];
             if (entry->mFlags & 0x20)
                 return cUIThing::kDODEFAULT;
             bool equipping = mMode == 1;
@@ -815,7 +815,7 @@ void cFEStateCharEquip::updatePreviewLoad()
                 Unknown95C = -1;
             }
         } else if (mPreviewSlot >= 0) {
-            tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+            cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
             if (files->isLoaded(mCategory, mPreviewSlot)) {
                 void* file = files->getData(mCategory, mPreviewSlot);
                 if (file)
@@ -861,7 +861,7 @@ void cFEStateCharEquip::updateHelpText()
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPBoughtMaxItems"));
             }
         } else {
-            tUnknownEquipItem* item = mItems[index];
+            tEquipItem* item = mItems[index];
             if (item->mFlags & 0x20) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEHELPChooseCatContinue"));
             } else {
@@ -924,7 +924,7 @@ void cFEStateCharEquip::updateEquipInfo()
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         int width = 0;
         if (index < mNumItems) {
-            tUnknownEquipItem* item = mItems[index];
+            tEquipItem* item = mItems[index];
             if (item->mFlags & 4) {
                 if (!(item->mFlags & 0x20)) {
                     mpPointsGroup->setVisible(true);
@@ -946,7 +946,7 @@ INCLUDE_ASM("fe/festatecharequip", updateBuyInfo__17cFEStateCharEquip);
 void cFEStateCharEquip::updateBuyInfo()
 {
     if (mpMenu) {
-        tUnknownEquipItem* item = 0;
+        tEquipItem* item = 0;
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (index >= 0 && index < mNumItems)
             item = mItems[index];
@@ -1028,9 +1028,9 @@ void cFEStateCharEquip::scrollMenu(int delta)
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
+INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP9cBEBoltDBP13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
+int cFEStateCharEquip::hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
@@ -1047,9 +1047,9 @@ int cFEStateCharEquip::hasOwnedItems(cUnknownBoltDB* db, cBEProfileLib* profile,
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP14cUnknownBoltDBP13cBEProfileLibi);
+INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP9cBEBoltDBP13cBEProfileLibi);
 #ifdef SKIP_ASM
-int cFEStateCharEquip::isFolderSoldOut(cUnknownBoltDB* db, cBEProfileLib* profile, int folder)
+int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
     tUnknownCharBolt* list[525];
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
@@ -1072,7 +1072,7 @@ int cFEStateCharEquip::buildItemList(int folder)
 {
     tUnknownCharBolt* list[525];
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* profile = bolts->getCareer(mUserNum, mCategory);
     int count = db->listGroupBolts(mCategory, folder, list, -1, 0);
     mNumItems = 0;
@@ -1090,11 +1090,11 @@ int cFEStateCharEquip::buildItemList(int folder)
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
             if ((bolt->Unknown34 & 0x20) && !isFolderSoldOut(db, profile, bolt->BoltID)) {
-                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
             } else if (!(bolt->Unknown34 & 0x20) && !(entry->Unknown2 & 2)
                        && (mStoreNum == -1 || mStoreNum == bolt->Unknown02[0])) {
-                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
             }
         }
@@ -1110,7 +1110,7 @@ int cFEStateCharEquip::buildItemList(int folder)
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
             if (!(bolt->Unknown34 & 0x20) ? (entry->Unknown2 & 2) : hasOwnedItems(db, profile, bolt->BoltID)) {
-                mItems[mNumItems] = reinterpret_cast<tUnknownEquipItem*>(bolt);
+                mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
             }
         }
@@ -1227,7 +1227,7 @@ struct tEmptySlot : tBEProfileSlot {
 void cFEStateCharEquip::drawEquipRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
-    tUnknownEquipItem* item = mItems[offset + row];
+    tEquipItem* item = mItems[offset + row];
     cUIText* text = mpRowText[row];
     cUIIcon* icon = mpRowIcon[row];
     mRowWidth[row] = 0xFFFE7961;
@@ -1277,7 +1277,7 @@ void cFEStateCharEquip::drawBuyRow(int row)
 {
     int offset = mpMenu ? mpMenu->mScrollItemOffset : 0;
     cUIText* text = mpRowText[row];
-    tUnknownEquipItem* item = mItems[offset + row];
+    tEquipItem* item = mItems[offset + row];
     cUIIcon* icon = mpRowIcon[row];
     const cTextureElement* element;
     if (item->mFlags & 0x20) {
@@ -1371,7 +1371,7 @@ INCLUDE_ASM("fe/festatecharequip", updatePrice__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updatePrice()
 {
-    tUnknownEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
+    tEquipItem* item = mItems[mpMenu->mScrollItemCurrent];
     mPrice = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                  ->buyBolt(mUserNum, mCategory, item->mId, 1);
 }
@@ -1383,7 +1383,7 @@ bool cFEStateCharEquip::equipSelectedItem()
 {
     if (mNumItems <= 0)
         return 0;
-    tUnknownEquipItem* item = mItems[static_cast<unsigned char>(mpMenu->getSelectedIndex())];
+    tEquipItem* item = mItems[static_cast<unsigned char>(mpMenu->getSelectedIndex())];
     if (!(item->mFlags & 4))
         return 0;
     cBEBoltInterface* bolts =
@@ -1476,15 +1476,15 @@ void cFEStateCharEquip::update3DPositions()
         rotation.rotate(xAxis, deg2rad(mBoardRotation + 90.0f));
         rider->setBoardPose(pose);
     }
-    tUnknownFECamera* camera = SSXApp->m_pAptFE->getCamera();
+    cFECamera* camera = SSXApp->m_pAptFE->getCamera();
     camera->lookAt(t4Vector(-110.0f, 394.0f, 0.0f, 1.0f), t4Vector(-35.0f, 0.0f, 0.0f, 1.0f));
     camera->View = deg2rad(25.0f);
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", openBuyPopup__17cFEStateCharEquipP17tUnknownEquipItem);
+INCLUDE_ASM("fe/festatecharequip", openBuyPopup__17cFEStateCharEquipP10tEquipItem);
 #ifdef SKIP_ASM
-void cFEStateCharEquip::openBuyPopup(tUnknownEquipItem* item)
+void cFEStateCharEquip::openBuyPopup(tEquipItem* item)
 {
     cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(mpEngine, this, mUserNum);
     const char* name = item->mName;

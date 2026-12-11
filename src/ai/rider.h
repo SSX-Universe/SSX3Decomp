@@ -378,7 +378,7 @@ public:
 
     // PS2 only (no PSP counterpart): one body part's "relative 2nd" look animation (head, torso or legs).
     // loadRider sets both references from the bone poses. Size 0x30.
-    struct tUnknownRelAnimRef {
+    struct tRelAnimRef {
         /* 0x00 */ int IsActive;
         /* 0x10 */ t4Vector RefQ;      // used when riding forwards
         /* 0x20 */ t4Vector FakieRefQ; // used when IsRidingFakie
@@ -735,9 +735,9 @@ public:
     /* 0x8D8 */ char Unknown8D8[0x8];
     /* 0x8E0 */ tLegInfo RightLeg; // PSP 0x1490
     /* 0x910 */ tLegInfo LeftLeg;  // PSP 0x14C0
-    /* 0x940 */ tUnknownRelAnimRef HeadRelAnim;  // kSEQR_HeadRel2nd, about HeadSkelIndex
-    /* 0x970 */ tUnknownRelAnimRef TorsoRelAnim; // kSEQR_TorsoRel2nd, about MidSpineSkelIndex
-    /* 0x9A0 */ tUnknownRelAnimRef LegsRelAnim;  // kSEQR_LegsRel2nd, about HipSkelIndex
+    /* 0x940 */ tRelAnimRef HeadRelAnim;  // kSEQR_HeadRel2nd, about HeadSkelIndex
+    /* 0x970 */ tRelAnimRef TorsoRelAnim; // kSEQR_TorsoRel2nd, about MidSpineSkelIndex
+    /* 0x9A0 */ tRelAnimRef LegsRelAnim;  // kSEQR_LegsRel2nd, about HipSkelIndex
     /* 0x9D0 */ t4Vector ResolveOffset; // PSP 0x14F0
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580

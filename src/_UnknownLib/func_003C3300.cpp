@@ -7,7 +7,7 @@ INCLUDE_ASM("_UnknownLib/func_003C3300", SNDI_mutexalloc__Fv);
 // Creates the sound library's mutex, unowned.
 void SNDI_mutexalloc()
 {
-    volatile tUnknownSndPlatformState* state = &SndDrvPs2;
+    volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
 
     snddrvmutexparam.maxCount = 20;
     state->Unknown1B14 = -1;

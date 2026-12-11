@@ -4,10 +4,10 @@
 INCLUDE_ASM("snd/cmn/sstgetrp", SNDSTRMI_getrequestptr__Fi);
 #ifdef SKIP_ASM
 // The request with this handle; the stream is the handle's low byte. Null when there is none.
-tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle)
+SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
 {
-    tUnknownSndStream* stream;
-    tUnknownSndRequest* request;
+    SNDSTREAMCHANNEL* stream;
+    SNDSTREAMREQUEST* request;
 
     if (handle < 0) {
         return 0;

@@ -142,8 +142,8 @@ INCLUDE_ASM("inline/menu_2D39F8", _$_15cVectorMenuItem);
 
 INCLUDE_ASM("inline/menu_2D39F8", setCaption__15cVectorMenuItemPCc);
 
-INCLUDE_ASM("inline/menu_2D39F8", _$_21cUnknownGraphMenuItem);
+INCLUDE_ASM("inline/menu_2D39F8", _$_14cGraphMenuItem);
 
-INCLUDE_ASM("inline/menu_2D39F8", setCaption__21cUnknownGraphMenuItemPCc);
+INCLUDE_ASM("inline/menu_2D39F8", setCaption__14cGraphMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_10cErrorMenu);

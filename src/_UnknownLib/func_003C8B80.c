@@ -17,7 +17,7 @@ typedef struct {
     char Unknown08[0x10];
     unsigned short Unknown18; // the priority
     char Unknown1A[0x36];
-} tUnknownClipNode;
+} CLIPSTATE;
 
 extern tUnknownMixVoice* D_00515D1C; // the mixer's voices
 
@@ -37,10 +37,10 @@ void MIX_setclip(int voice, int level)
     tUnknownMixVoice* voiceState = D_00515D1C + voice;
     if (level > 0) {
         if (voiceState->clip == 0) {
-            tUnknownClipNode* n = (tUnknownClipNode*)SNDMEMI_allocz__Fi(0x50);
+            CLIPSTATE* n = (CLIPSTATE*)SNDMEMI_allocz__Fi(0x50);
             voiceState->clip = n;
             n->Unknown04 = 0;
-            ((tUnknownClipNode*)voiceState->clip)->Unknown18 = 0x78;
+            ((CLIPSTATE*)voiceState->clip)->Unknown18 = 0x78;
             SFILTER_clipinit(voiceState->clip);
             SFILTER_add(voiceState->filters, voiceState->clip);
         }

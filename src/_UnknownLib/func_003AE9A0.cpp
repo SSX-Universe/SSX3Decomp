@@ -11,7 +11,7 @@ INCLUDE_ASM("_UnknownLib/func_003AE9A0", SyncedAudioTime__Q24RCMP11PspAvPlayer);
 unsigned int RCMP::PspAvPlayer::SyncedAudioTime()
 {
     SNDREQUESTSTATUS request;
-    tUnknownStreamStatus stream;
+    SNDSTREAMSTATUS stream;
     RCMP::AV_MS_TIMER* timer = Unknown5C;
     timer->Update();
     unsigned int elapsed = (unsigned int)(timer->Unknown8 * 1000) / TIMER_getfrequency();

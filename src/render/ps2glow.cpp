@@ -30,7 +30,7 @@ INCLUDE_ASM("render/ps2glow", BuildDepthFogTable__15cPS2GraphicsManPci);
 // exponent is 1 or 2). Skipped when the inputs match the last build for this view.
 void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
 {
-    tUnknownDepthFogState* state = &Unknown6C64[index];
+    tDepthFogState* state = &Unknown6C64[index];
     t4Vector nearPoint = Unknown5930[index] * t4Vector(0.0f, 0.0f, state->NearPlane, 1.0f);
     t4Vector farPoint = Unknown5930[index] * t4Vector(0.0f, 0.0f, state->FarPlane, 1.0f);
     nearPoint *= 1.0f / nearPoint.w;
@@ -126,7 +126,7 @@ INCLUDE_ASM("render/ps2glow", CopyFogSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::CopyFogSettings(int index)
 {
-    tUnknownDepthFogState* state = &Unknown6C64[index];
+    tDepthFogState* state = &Unknown6C64[index];
     state->NearPlane = cDepthFog::NearPlane();
     state->FarPlane = cDepthFog::FarPlane();
     state->Exponent = cDepthFog::Exponent();
@@ -148,7 +148,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     if (cDepthFog::m_OverrideWP != 0) {
         CopyFogSettings(index);
     }
-    tUnknownDepthFogState* state = &Unknown6C64[index];
+    tDepthFogState* state = &Unknown6C64[index];
     if (state->Density == 0.0f && state->Exponent != 0) {
         return;
     }
@@ -157,7 +157,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     tUnknownScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
     int block = mpTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
-    tUnknownTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
+    tTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
     WriteImageUpload16x16(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
@@ -332,7 +332,7 @@ INCLUDE_ASM("render/ps2glow", WriteFogBlend__15cPS2GraphicsManiPPc);
 // writeFogBlend.
 void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
 {
-    tUnknownDepthFogState* fog = &Unknown6C64[index];
+    tDepthFogState* fog = &Unknown6C64[index];
     int x = Unknown59B0[index].X;
     int y = Unknown59B0[index].Y;
     int width = Unknown59B0[index].W;

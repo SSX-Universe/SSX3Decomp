@@ -52,13 +52,13 @@ void SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float x, float y)
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", __25SSX_VD_PS2_SINGLE_BUFFERDPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 #ifdef SKIP_ASM
-inline void* tUnknownVDTexture::operator new(unsigned int size)
+inline void* tVDTexture::operator new(unsigned int size)
 {
     return RCMP::rcmp_sys.Alloc("", size, 0, 0, RCMP::rcmp_sys.Unknown8);
 }
 
 // A 16 pixel wide tile of the frame as a dynamic texture.
-inline tUnknownVDTexture::tUnknownVDTexture(const char* pixels, int height)
+inline tVDTexture::tVDTexture(const char* pixels, int height)
 {
     Unknown8 = height;
     Unknown4 = 16;
@@ -94,13 +94,13 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
     mNumTextures = Unknown1C * Unknown20;
     float imageHeight = height;
     float imageWidth = width;
-    m_ppTex = static_cast<tUnknownVDTexture**>(RCMP::rcmp_sys.Alloc(
-        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tUnknownVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
+    m_ppTex = static_cast<tVDTexture**>(RCMP::rcmp_sys.Alloc(
+        "VD::VD_TEXTURE_POINTER", mNumTextures * sizeof(tVDTexture), 0, 0, RCMP::rcmp_sys.Unknown8));
     int index = 0;
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
-            m_ppTex[index++] = new tUnknownVDTexture(data + ((x << 6) + height * (row << 6)), Unknown24[col]);
+            m_ppTex[index++] = new tVDTexture(data + ((x << 6) + height * (row << 6)), Unknown24[col]);
             x += Unknown24[col];
         }
     }
@@ -120,7 +120,7 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", _$_25SSX_VD_PS2_SINGLE_BUFFERD);
 SSX_VD_PS2_SINGLE_BUFFERD::~SSX_VD_PS2_SINGLE_BUFFERD()
 {
     for (int i = 0; i < mNumTextures; i++) {
-        tUnknownVDTexture* texture = m_ppTex[i];
+        tVDTexture* texture = m_ppTex[i];
         if (texture) {
             GrMan->RemoveTexture(texture->m_iTexID);
             texture->m_iTexID = -1;
@@ -214,7 +214,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;
         for (int col = 0; col < Unknown20; col++) {
-            tUnknownVDTexture* texture = m_ppTex[index++];
+            tVDTexture* texture = m_ppTex[index++];
             GrMan->SetNewTextureData(texture->m_iTexID, data + ((x << 6) + stride * (row << 6)),
                                           texture->Unknown4, texture->Unknown8, 0, 0, 0, 0, false);
             x += Unknown24[col];

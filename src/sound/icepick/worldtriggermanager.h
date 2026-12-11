@@ -33,7 +33,7 @@ struct tTriggerType {
 };
 
 // A banked trigger's settings (no source name; 0x18 bytes in the file).
-struct tUnknownBankedTriggerType : public tTriggerType {
+struct tBankedTriggerType : public tTriggerType {
     /* 0x10 */ int Patch;
     /* 0x14 */ int Instance;
 };

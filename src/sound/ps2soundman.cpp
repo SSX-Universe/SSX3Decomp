@@ -143,10 +143,10 @@ INCLUDE_ASM("sound/ps2soundman", AllocSoundMem__16cPS2SoundManageri);
 // block's id, -1 when there isn't room and -2 while loads are limited.
 int cPS2SoundManager::AllocSoundMem(int size)
 {
-    tUnknownSoundBlock* block;
+    tSoundBlock* block;
 
     if (mFreedHead >= 0) {
-        tUnknownSoundBlock* prev = 0;
+        tSoundBlock* prev = 0;
         block = &mBlocks[mFreedHead];
         for (;;) {
             if (block->mSize == size) {
@@ -158,7 +158,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
                 return block->mId;
             }
             if (size < block->mSize) {
-                tUnknownSoundBlock* split = AllocBlock();
+                tSoundBlock* split = AllocBlock();
                 int end = block->mTop;
                 split->mState = 2;
                 split->mNext = -1;
@@ -201,7 +201,7 @@ INCLUDE_ASM("sound/ps2soundman", DeallocSoundMem__16cPS2SoundManageri);
 #ifdef SKIP_ASM
 void cPS2SoundManager::DeallocSoundMem(int soundMemHandle)
 {
-    tUnknownSoundBlock* block = &mBlocks[soundMemHandle];
+    tSoundBlock* block = &mBlocks[soundMemHandle];
     block->mState = 1;
 
     if (block->mAddress == mTop) {
@@ -209,7 +209,7 @@ void cPS2SoundManager::DeallocSoundMem(int soundMemHandle)
         int head = mFreedHead;
         if (head >= 0) {
             do {
-                tUnknownSoundBlock* next = &mBlocks[head];
+                tSoundBlock* next = &mBlocks[head];
                 if (next->mAddress != mTop) {
                     break;
                 }
@@ -222,8 +222,8 @@ void cPS2SoundManager::DeallocSoundMem(int soundMemHandle)
         block->mNext = mFreedHead;
         mFreedHead = block->mId;
     } else {
-        tUnknownSoundBlock* prev = 0;
-        tUnknownSoundBlock* other = &mBlocks[mFreedHead];
+        tSoundBlock* prev = 0;
+        tSoundBlock* other = &mBlocks[mFreedHead];
         for (;;) {
             if (block->mAddress < other->mAddress) {
                 if (prev) {
@@ -252,7 +252,7 @@ INCLUDE_ASM("sound/ps2soundman", SetSoundMemLoadLimits__16cPS2SoundManageri);
 void cPS2SoundManager::SetSoundMemLoadLimits(int soundMemHandle)
 {
     mLoadLimited = 1;
-    tUnknownSoundBlock* block = &mBlocks[soundMemHandle];
+    tSoundBlock* block = &mBlocks[soundMemHandle];
     SNDmemlimits(block->mAddress, block->mTop);
 }
 #endif
@@ -268,21 +268,21 @@ void cPS2SoundManager::RestoreSoundMemLoadLimits()
 
 INCLUDE_ASM("sound/ps2soundman", AllocBlock__16cPS2SoundManager);
 #ifdef SKIP_ASM
-tUnknownSoundBlock* cPS2SoundManager::AllocBlock()
+tSoundBlock* cPS2SoundManager::AllocBlock()
 {
     if (mUnusedHead < 0) {
         return 0;
     }
-    tUnknownSoundBlock* block = &mBlocks[mUnusedHead];
+    tSoundBlock* block = &mBlocks[mUnusedHead];
     mUnusedHead = block->mNext;
     block->mNext = -1;
     return block;
 }
 #endif
 
-INCLUDE_ASM("sound/ps2soundman", FreeBlock__16cPS2SoundManagerP18tUnknownSoundBlock);
+INCLUDE_ASM("sound/ps2soundman", FreeBlock__16cPS2SoundManagerP11tSoundBlock);
 #ifdef SKIP_ASM
-void cPS2SoundManager::FreeBlock(tUnknownSoundBlock* block)
+void cPS2SoundManager::FreeBlock(tSoundBlock* block)
 {
     mTop = block->mTop;
     block->mAddress = -1;

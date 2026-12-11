@@ -648,10 +648,10 @@ void cGame::renderModels(const FrustumIntersector& frustum)
 
 // The terrain patch pass of one view (PS2 only, no known name): empties the Bezier manager's patch lists, takes each
 // visible patch with a level of detail for its four edges, and draws them all when it goes out of scope.
-class cUnknownPatchPass {
+class cTerrainPatchPass {
 public:
-    cUnknownPatchPass();
-    ~cUnknownPatchPass();
+    cTerrainPatchPass();
+    ~cTerrainPatchPass();
     void addPatch(tPatchRecord* patch, bool crossing);
 
     /* 0x00 */ cBezierMan* Unknown00;  // the Bezier manager
@@ -665,11 +665,11 @@ public:
 // The edge level of detail for each whole level (unnamed).
 extern const unsigned char kPatchLODLevels[4];
 
-INCLUDE_ASM("main/gamerender", __17cUnknownPatchPass);
+INCLUDE_ASM("main/gamerender", __17cTerrainPatchPass);
 #ifdef SKIP_ASM
 // The camera position from the view matrix, and the linear map from two corners' squared distances to a level: 3 at
 // the near distance, 1 at the far one.
-cUnknownPatchPass::cUnknownPatchPass() : Unknown00(cBezierMan::TheBezierMan)
+cTerrainPatchPass::cTerrainPatchPass() : Unknown00(cBezierMan::TheBezierMan)
 {
     Unknown10 = -cGraphicsMan::TheGraphicsMan->GetView().getOffset();
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
@@ -695,18 +695,18 @@ cUnknownPatchPass::cUnknownPatchPass() : Unknown00(cBezierMan::TheBezierMan)
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", _$_17cUnknownPatchPass);
+INCLUDE_ASM("main/gamerender", _$_17cTerrainPatchPass);
 #ifdef SKIP_ASM
-cUnknownPatchPass::~cUnknownPatchPass()
+cTerrainPatchPass::~cTerrainPatchPass()
 {
     Unknown00->DrawPatches();
 }
 #endif
 
-INCLUDE_ASM("main/gamerender", addPatch__17cUnknownPatchPassP12tPatchRecordb);
+INCLUDE_ASM("main/gamerender", addPatch__17cTerrainPatchPassP12tPatchRecordb);
 #ifdef SKIP_ASM
 // Adds a patch with a level of detail for each edge, from the distances of the edge's two corners.
-void cUnknownPatchPass::addPatch(tPatchRecord* patch, bool crossing)
+void cTerrainPatchPass::addPatch(tPatchRecord* patch, bool crossing)
 {
     const t3Vector* corners = reinterpret_cast<const t3Vector*>(patch->Unknown170);
     float x;
@@ -752,7 +752,7 @@ INCLUDE_ASM("main/gamerender", renderPatches__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM
 void cGame::renderPatches(const FrustumIntersector& frustum)
 {
-    cUnknownPatchPass pass;
+    cTerrainPatchPass pass;
     int count;
     tPatchRecord* const* patches = frustum.getpatchesinside(count);
     for (int i = 0; i < count; i++) {

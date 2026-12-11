@@ -8,10 +8,10 @@
 #include "eekernel.h"
 
 
-INCLUDE_ASM("render/bxps2ds", setScissor__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setScissor__9cGSPacketiiii);
 #ifdef SKIP_ASM
 // Sets SCISSOR_1 and SCISSOR_2 to the w by h rectangle at (x, y).
-void tUnknownGSPacket::setScissor(int x, int w, int y, int h)
+void cGSPacket::setScissor(int x, int w, int y, int h)
 {
     int x1 = x + (w - 1);
     int y1 = y + (h - 1);
@@ -26,9 +26,9 @@ void tUnknownGSPacket::setScissor(int x, int w, int y, int h)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", texFlush__16tUnknownGSPacket);
+INCLUDE_ASM("render/bxps2ds", texFlush__9cGSPacket);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::texFlush()
+void cGSPacket::texFlush()
 {
     Unknown4[0] = 0;
     Unknown4[1] = 0x3F;
@@ -37,9 +37,9 @@ void tUnknownGSPacket::texFlush()
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", setAlpha__16tUnknownGSPacketiii);
+INCLUDE_ASM("render/bxps2ds", setAlpha__9cGSPacketiii);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::setAlpha(int mode, int fix, int context)
+void cGSPacket::setAlpha(int mode, int fix, int context)
 {
     switch (context) {
     case 0:
@@ -109,9 +109,9 @@ void tUnknownGSPacket::setAlpha(int mode, int fix, int context)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", setClamp__16tUnknownGSPacketii);
+INCLUDE_ASM("render/bxps2ds", setClamp__9cGSPacketii);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::setClamp(int mode, int context)
+void cGSPacket::setClamp(int mode, int context)
 {
     int reg;
     switch (context) {
@@ -145,9 +145,9 @@ void tUnknownGSPacket::setClamp(int mode, int context)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", setZBuffer__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setZBuffer__9cGSPacketiiii);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::setZBuffer(int zbp, int psm, int zmsk, int context)
+void cGSPacket::setZBuffer(int zbp, int psm, int zmsk, int context)
 {
     int reg;
     switch (context) {
@@ -169,10 +169,10 @@ void tUnknownGSPacket::setZBuffer(int zbp, int psm, int zmsk, int context)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", setTest__16tUnknownGSPacketiiii);
+INCLUDE_ASM("render/bxps2ds", setTest__9cGSPacketiiii);
 #ifdef SKIP_ASM
 // Appends a TEST register write (alpha test and depth test) to the packet: context 1 selects TEST_2, else TEST_1.
-void tUnknownGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
+void cGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
 {
     int reg;
     switch (context) {
@@ -224,9 +224,9 @@ void tUnknownGSPacket::setTest(int depthTest, int alphaTest, int aref, int conte
 // Where closeList builds the tags of a list sent as a DMA subroutine (no source name).
 extern unsigned long gGSPacketCall[];
 
-INCLUDE_ASM("render/bxps2ds", closeList__16tUnknownGSPacketRPUli);
+INCLUDE_ASM("render/bxps2ds", closeList__9cGSPacketRPUli);
 #ifdef SKIP_ASM
-void tUnknownGSPacket::closeList(unsigned long*& chain, int type)
+void cGSPacket::closeList(unsigned long*& chain, int type)
 {
     if (Unknown0 == 0) {
         return;
@@ -384,9 +384,9 @@ union tUnknownTexKeyPair {
 };
 
 // Takes the next entry of the pool and clears it (no source name).
-static inline tUnknownDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
+static inline tDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
 {
-    tUnknownDeferEntry* created = &self->Unknown57498[self->Unknown57494++];
+    tDeferEntry* created = &self->Unknown57498[self->Unknown57494++];
     created->DrawStateList = list;
     created->TexKey = key;
     created->Unknown08 = unknown;
@@ -398,7 +398,7 @@ static inline tUnknownDeferEntry* newEntry(cPS2DeferManager* self, const cDrawSt
 
 // Adds one queued packet: finds or makes its draw state list and entry, sorts a new entry in, and chains the
 // packet's DMA data to it.
-static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* packet)
+static inline void addPacket(cPS2DeferManager* self, const tDeferPacket* packet)
 {
     const sDrawState* state = &packet->DrawState;
     const cDrawStateList* list = self->Find(
@@ -407,14 +407,14 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
     pair.set(state->m_textureState.m_texid[0], state->m_textureState.m_texid[1]);
     cTexKey key;
     key.Value = pair.Value;
-    tUnknownDeferEntry* entry;
+    tDeferEntry* entry;
     if (packet->Flag != 0) {
         entry = 0;
     } else {
         entry = self->Find(list, key, deferTexHash(list, key), packet->Unknown1C);
     }
     if (entry == 0) {
-        tUnknownDeferEntry* created = newEntry(self, list, key, packet->Unknown1C);
+        tDeferEntry* created = newEntry(self, list, key, packet->Unknown1C);
         entry = created;
         if (packet->Flag != 0 && self->Unknown67CA0 != 0) {
             entry->Unknown14 = 1;
@@ -430,7 +430,7 @@ static inline void addPacket(cPS2DeferManager* self, const tUnknownDeferPacket* 
     reinterpret_cast<tUnknownDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(packet->Start),
                                                                 reinterpret_cast<unsigned int>(packet->End));
     if (packet->Flag != 0) {
-        tUnknownDeferEntry* previous = self->Unknown67CA0;
+        tDeferEntry* previous = self->Unknown67CA0;
         if (previous != 0) {
             previous->SortNext = entry;
             previous->Unknown14 = 1;
@@ -445,13 +445,13 @@ void cPS2DeferManager::SortPackets()
     SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
     tUnknownScratchpadRing* ring = SPRMan;
     int bytes = ring->DefaultSize << 4;
-    int chunk = bytes / sizeof(tUnknownDeferPacket);
+    int chunk = bytes / sizeof(tDeferPacket);
     int chunks = mNumSubmitDMA / chunk;
-    int chunkBytes = chunk * sizeof(tUnknownDeferPacket);
-    tUnknownDeferPacket* buffer = reinterpret_cast<tUnknownDeferPacket*>(
+    int chunkBytes = chunk * sizeof(tDeferPacket);
+    tDeferPacket* buffer = reinterpret_cast<tDeferPacket*>(
         ring->Load(reinterpret_cast<char*>(Packets), chunkBytes, 4));
     for (int i = 0; i < chunks; i++) {
-        tUnknownDeferPacket* next = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* next = reinterpret_cast<tDeferPacket*>(
             ring->Load(reinterpret_cast<char*>(&Packets[(i + 1) * chunk]), chunkBytes, 4));
         for (int j = 0; j < chunk; j++) {
             addPacket(this, &buffer[j]);
@@ -497,7 +497,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     if (NumSortSlots != 0) {
         int index = 0;
         for (int i = 0; i < NumSortSlots; i++) {
-            for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+            for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
                 short id = reinterpret_cast<short*>(&entry->TexKey)[0];
                 if (id >= 0) {
                     gTexUsage[id].Frame = index;
@@ -537,7 +537,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
             int start = seg != 0 ? ends[seg - 1] : 0;
             int end = ends[seg];
             for (int i = start; i < end; i++) {
-                for (tUnknownDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
+                for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
                     const cDrawStateList* drawStateList = entry->DrawStateList;
                     if (drawStateList != current) {
                         SetupDrawState(drawStateList, entry->Unknown08, &p);
@@ -655,7 +655,7 @@ static inline sDrawState* currentState(cPS2DeferManager* self)
 // registers that differ from the last state (scissor, depth mask, tests, clamp, alpha) are written as a packet.
 void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
 {
-    tUnknownGSPacket packet;
+    cGSPacket packet;
     (*chain)[0] = 0x10000001;
     (*chain)[1] = 0;
     (*chain)[2] = 0;

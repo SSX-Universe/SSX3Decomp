@@ -247,7 +247,7 @@ class cWorld;
 
 // One quadword of a DMA chain: the tag (quadword count in bits 0-15, ID in bits 28-30, the address in the
 // second word), then two VIF codes. No source name.
-union tUnknownDmaTag {
+union tDmaTagVif {
     unsigned long Dword[2];
     int Word[4];
 };
@@ -410,8 +410,8 @@ public:
     bool resolveMeshChains(tMeshRecord* mesh, tModelRecord* model);
     bool resolveContextChain(tMeshContextRecord* context, tModelRecord* model, int index);
     bool resolveInstanceChains(tInstanceRecord* instance);
-    tUnknownDmaTag* resolveChain(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
-    tUnknownDmaTag* resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model, tUnknownDmaTag* chain);
+    tDmaTagVif* resolveChain(tInstanceRecord* instance, tModelRecord* model, tDmaTagVif* chain);
+    tDmaTagVif* resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model, tDmaTagVif* chain);
 
     /* 0xC */ nash::Nash* UnknownC; // set by init
     /* 0x10 */ int Unknown10; // set by init: the world's resource count of stream data type 9

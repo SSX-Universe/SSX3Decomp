@@ -166,7 +166,7 @@ INCLUDE_ASM("be/beintreward", pickUnownedBolt__C18cBERewardInterfaceiii);
 int cBERewardInterface::pickUnownedBolt(int profile, int character, int category) const
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int total = db->getNumCharBolts(character);
     tUnknownCharBolt* bolts = db->getCharBolts(character);
     int count = 0;
@@ -223,7 +223,7 @@ INCLUDE_ASM("be/beintreward", getNumUnownedBolts__C18cBERewardInterfaceii);
 int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int total = db->getNumCharBolts(character);
     tUnknownCharBolt* bolts = db->getCharBolts(character);
     int count = 0;

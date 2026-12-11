@@ -13,7 +13,7 @@
 #include "ai/rider.h"
 #include "be/berules.h"
 
-INCLUDE_ASM("_Unknown/func_0020EDA0", renderProgress__20tUnknownHUDRiderPartP6cRider);
+INCLUDE_ASM("_Unknown/func_0020EDA0", renderProgress__13cHUDRiderPartP6cRider);
 #ifdef SKIP_ASM
 // The course data block loadRadarCourse sets up (unnamed; devvy: sRadarHeader).
 struct tUnknownRadarHeader {
@@ -24,7 +24,7 @@ struct tUnknownRadarHeader {
 };
 // A course marker (unnamed): its kind (icon 5 + kind; 1 is hidden when checkpoints are off in a timed event) and
 // its distance along the course.
-struct tUnknownRadarMarker {
+struct tRadarMarker {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ float Unknown04;
 };
@@ -39,7 +39,7 @@ struct tUnknownRadarRider {
 };
 
 extern tUnknownRadarHeader* gpRadarCourse;
-extern tUnknownRadarMarker* gpRadarMarkers;
+extern tRadarMarker* gpRadarMarkers;
 extern int gHUDTrackerShown; // the tracker is shown
 extern int gRadarRidersReset; // the rider table has been reset and not filled in yet
 extern cFont* gpHUDPartFont;
@@ -60,7 +60,7 @@ static inline float limitStep(float value, float previous, float limit)
 }
 
 // The window shows 10000 units of course centred on the viewer.
-void tUnknownHUDRiderPart::renderProgress(cRider* rider)
+void cHUDRiderPart::renderProgress(cRider* rider)
 {
     if (gRadarRidersReset != 0) {
         return;
@@ -71,7 +71,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
     if (rider == 0) {
         return;
     }
-    tUnknownRadarMarker* markers = gpRadarMarkers;
+    tRadarMarker* markers = gpRadarMarkers;
     tUnknownRadarHeader* header = gpRadarCourse;
     if (header == 0) {
         return;

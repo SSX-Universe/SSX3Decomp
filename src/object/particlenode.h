@@ -158,12 +158,12 @@ struct tMultiParticleData : public tParticleData {
 
 // The arguments of AddDynamicParticleFunc, the PS2-only script function that adds a particle effect to a moving
 // instance's mesh (no PSP counterpart, so no source name; see docs/unnamed_symbols.md). Size 0xF0.
-struct tUnknownDynamicParticleData : public tParticleData {
-    tUnknownDynamicParticleData()
+struct tDynamicParticleData : public tParticleData {
+    tDynamicParticleData()
     {
         InstId.m_ID = 0xFFFFFFFF;
     }
-    tUnknownDynamicParticleData(const WScriptNullType& null)
+    tDynamicParticleData(const WScriptNullType& null)
     {
         NumParticles = 1;
         NumBlur = 0;

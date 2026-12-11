@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstfxlev", SNDSTRM_fxlevel);
 // Keeps a per-stream level and passes it, with its index, to the stream's voice (SNDfxlevel).
 int SNDSTRM_fxlevel(int handle, int index, int value)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

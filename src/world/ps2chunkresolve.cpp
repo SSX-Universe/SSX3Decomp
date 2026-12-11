@@ -82,7 +82,7 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
     if (context->m_iFlags & 0x60000) {
         extra = true;
     }
-    tUnknownDmaTag* chain = reinterpret_cast<tUnknownDmaTag*>(context->m_iPacketData + model->m_iPacketData);
+    tDmaTagVif* chain = reinterpret_cast<tDmaTagVif*>(context->m_iPacketData + model->m_iPacketData);
     long tag;
     do {
         tag = chain->Dword[0];
@@ -99,7 +99,7 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
             *address = model->m_iPacketData + *address;
             chain++;
             int count = static_cast<int>(tag) & 0xFFFF;
-            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            tDmaTagVif* last = *reinterpret_cast<tDmaTagVif**>(address);
             count--;
             last += count;
             if (first) {
@@ -132,7 +132,7 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
                     *address = model->m_iPacketData + *address;
                     chain++;
                     count = static_cast<int>(tag) & 0xFFFF;
-                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    last = *reinterpret_cast<tDmaTagVif**>(address);
                     count--;
                     last += count;
                     last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
@@ -185,7 +185,7 @@ bool cPS2ChunkResolve::resolveInstanceChains(tInstanceRecord* instance)
 {
     instance->m_iPacketData += reinterpret_cast<int>(instance);
     tModelRecord* model = instance->m_pModel;
-    tUnknownDmaTag* chain = reinterpret_cast<tUnknownDmaTag*>(instance->m_iPacketData);
+    tDmaTagVif* chain = reinterpret_cast<tDmaTagVif*>(instance->m_iPacketData);
     int numMeshes = model->m_iNumMeshes;
     tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (int i = 0; i < numMeshes; i++, node++) {
@@ -200,7 +200,7 @@ bool cPS2ChunkResolve::resolveInstanceChains(tInstanceRecord* instance)
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", resolveChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", resolveChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif);
 #ifdef SKIP_ASM
 // VU1 microprogram entry points (VU memory addresses).
 extern char D_2320[];
@@ -208,8 +208,8 @@ extern char D_2358[];
 
 // Resolves one chain: each pair of ref tags gets real addresses, and the second block's last quadword gets
 // the MSCAL that starts its microprogram. Returns the end of the chain.
-tUnknownDmaTag* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelRecord* model,
-                                                tUnknownDmaTag* chain)
+tDmaTagVif* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelRecord* model,
+                                                tDmaTagVif* chain)
 {
     bool done = false;
     bool first = true;
@@ -225,7 +225,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModel
             *address = model->m_iPacketData + *address;
             chain++;
             int count = static_cast<int>(tag) & 0xFFFF;
-            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            tDmaTagVif* last = *reinterpret_cast<tDmaTagVif**>(address);
             count--;
             last += count;
             if (first) {
@@ -246,11 +246,11 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModel
 }
 #endif
 
-INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP14tUnknownDmaTag);
+INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif);
 #ifdef SKIP_ASM
 // The instance's version of the chain: the second block of each pair is in the packet data of the instance.
-tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model,
-                                                tUnknownDmaTag* chain)
+tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model,
+                                                tDmaTagVif* chain)
 {
     bool done = false;
     bool first = true;
@@ -271,7 +271,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance
             *address = instance->m_iPacketData + *address;
             chain++;
             int count = static_cast<int>(tag) & 0xFFFF;
-            tUnknownDmaTag* last = *reinterpret_cast<tUnknownDmaTag**>(address);
+            tDmaTagVif* last = *reinterpret_cast<tDmaTagVif**>(address);
             int index = count - 1;
             last += index;
             if (first) {
@@ -284,7 +284,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance
                     tag = chain->Dword[0];
                     unsigned int block = model->m_iPacketData + chain->Word[1];
                     count = static_cast<int>(tag) & 0xFFFF;
-                    last = reinterpret_cast<tUnknownDmaTag*>(block);
+                    last = reinterpret_cast<tDmaTagVif*>(block);
                     index = count - 1;
                     last += index;
                     if (first) {
@@ -311,7 +311,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance
                     *address = instance->m_iPacketData + *address;
                     chain++;
                     count = static_cast<int>(tag) & 0xFFFF;
-                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    last = *reinterpret_cast<tDmaTagVif**>(address);
                     index = count - 1;
                     last += index;
                     last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
@@ -321,7 +321,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance
                     *address = model->m_iPacketData + *address;
                     chain++;
                     count = static_cast<int>(tag) & 0xFFFF;
-                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    last = *reinterpret_cast<tDmaTagVif**>(address);
                     index = count - 1;
                     last += index;
                     if (first) {
@@ -335,7 +335,7 @@ tUnknownDmaTag* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance
                     *address = model->m_iPacketData + *address;
                     chain++;
                     count = static_cast<int>(tag) & 0xFFFF;
-                    last = *reinterpret_cast<tUnknownDmaTag**>(address);
+                    last = *reinterpret_cast<tDmaTagVif**>(address);
                     index = count - 1;
                     last += index;
                     last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;

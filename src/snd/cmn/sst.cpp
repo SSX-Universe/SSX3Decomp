@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_startstream);
 #ifdef SKIP_ASM
-void SNDSTRMI_startstream(tUnknownSndStream* stream)
+void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream)
 {
     unsigned int i;
 
@@ -64,7 +64,7 @@ int SNDSTRMI_destroyall()
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_getstreamptr__Fi);
 #ifdef SKIP_ASM
-tUnknownSndStream* SNDSTRMI_getstreamptr(int handle)
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle)
 {
     if (handle >= sndgs.sso.set.maxstreams || handle < 0) {
         return 0;
@@ -77,8 +77,8 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_removerequest);
 #ifdef SKIP_ASM
 void SNDSTRMI_removerequest(int request)
 {
-    tUnknownSndStream* stream = sndss[request & 0xFF];
-    tUnknownSndRequest* pRequest = SNDSTRMI_getrequestptr(request);
+    SNDSTREAMCHANNEL* stream = sndss[request & 0xFF];
+    SNDSTREAMREQUEST* pRequest = SNDSTRMI_getrequestptr(request);
 
     SNDLINKI_remove(&stream->Unknown11C, pRequest);
     SNDLINKI_push(stream->Unknown128, pRequest);
@@ -104,14 +104,14 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_framescallback);
 #ifdef SKIP_ASM
 void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata)
 {
-    tUnknownSndStream* stream = static_cast<tUnknownSndStream*>(clientdata);
+    SNDSTREAMCHANNEL* stream = static_cast<SNDSTREAMCHANNEL*>(clientdata);
     unsigned int extra = 0;
     int count = 0;
 
     // A goto loop: a for or do loop is rotated, and retail keeps the give-up test at the top.
 next:
     count++;
-    tUnknownSndRequest* request = stream->Unknown11C;
+    SNDSTREAMREQUEST* request = stream->Unknown11C;
     if (count > 200) {
         SNDSTRMI_removerequest(request->handle);
         return;
@@ -138,14 +138,14 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parseheader);
 // 96.37%: the head load and one store are scheduled differently; see docs/problematic_functions.md.
 int SNDSTRMI_parseheader(int handle, void* chunk)
 {
-    tUnknownSndStream* stream = sndss[handle];
-    tUnknownSndRequest* request;
+    SNDSTREAMCHANNEL* stream = sndss[handle];
+    SNDSTREAMREQUEST* request;
     SNDSAMPLEDESC desc;
     SNDUSERDATACBINFO info;
     int i = 0;
     int j;
 
-    tUnknownSndRequest* current = stream->Unknown134;
+    SNDSTREAMREQUEST* current = stream->Unknown134;
     if (current) {
         stream->Unknown134 = current->next;
     } else {
@@ -190,9 +190,9 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-void SNDSTRMI_parsedata(tUnknownSndStream* stream, void* chunk)
+void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
 {
-    tUnknownSndRequest* request = stream->Unknown134;
+    SNDSTREAMREQUEST* request = stream->Unknown134;
     SNDPACKET packet;
     int* words = static_cast<int*>(chunk);
 
@@ -245,7 +245,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsechunk);
 #ifdef SKIP_ASM
 int SNDSTRMI_parsechunk(int handle, void* chunk)
 {
-    tUnknownSndStream* stream = sndss[handle];
+    SNDSTREAMCHANNEL* stream = sndss[handle];
     int type = *static_cast<int*>(chunk);
 
     if (type == 0x6C444353) { // "SCDl", a data chunk
@@ -263,9 +263,9 @@ int SNDSTRMI_parsechunk(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_isheld);
 #ifdef SKIP_ASM
-int SNDSTRMI_isheld(tUnknownSndStream* stream)
+int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
 {
-    tUnknownSndRequest* request = stream->Unknown134;
+    SNDSTREAMREQUEST* request = stream->Unknown134;
 
     if (!request) {
         return 0;
@@ -309,7 +309,7 @@ void SNDSTRMI_service()
 {
     SNDSYS_entercritical();
     for (int i = 0; i < sndgs.sso.set.maxstreams; i++) {
-        tUnknownSndStream* stream = sndss[i];
+        SNDSTREAMCHANNEL* stream = sndss[i];
 
         if (!stream || !stream->Unknown124) {
             continue;
@@ -369,11 +369,11 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 // 91.45%: see docs/problematic_functions.md.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6)
 {
-    tUnknownSndStream* stream;
+    SNDSTREAMCHANNEL* stream;
     int i;
     int handle;
     int packetSize;
-    tUnknownSndRequest* node;
+    SNDSTREAMREQUEST* node;
     char* packetMemory;
     char* mem;
 
@@ -388,13 +388,13 @@ found:
 
     // The buffer holds the stream, its request nodes, the packet player's memory and the realcore stream's.
     handle = i;
-    stream = reinterpret_cast<tUnknownSndStream*>(mem);
-    memset(stream, 0, sizeof(tUnknownSndStream));
-    mem += sizeof(tUnknownSndStream);
-    node = reinterpret_cast<tUnknownSndRequest*>(mem);
-    mem += requests * sizeof(tUnknownSndRequest);
-    size -= sizeof(tUnknownSndStream);
-    size -= requests * sizeof(tUnknownSndRequest);
+    stream = reinterpret_cast<SNDSTREAMCHANNEL*>(mem);
+    memset(stream, 0, sizeof(SNDSTREAMCHANNEL));
+    mem += sizeof(SNDSTREAMCHANNEL);
+    node = reinterpret_cast<SNDSTREAMREQUEST*>(mem);
+    mem += requests * sizeof(SNDSTREAMREQUEST);
+    size -= sizeof(SNDSTREAMCHANNEL);
+    size -= requests * sizeof(SNDSTREAMREQUEST);
     packetSize = SNDPKTPLAY_overhead(priority);
     packetMemory = mem;
     mem += packetSize;
@@ -444,7 +444,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_queue);
 #ifdef SKIP_ASM
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (!stream) {
         return -8;
@@ -461,8 +461,8 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
         return -1;
     }
     SNDSYS_entercritical();
-    tUnknownSndRequest* request = static_cast<tUnknownSndRequest*>(SNDLINKI_pop(stream->Unknown128));
-    memset(request, 0, sizeof(tUnknownSndRequest));
+    SNDSTREAMREQUEST* request = static_cast<SNDSTREAMREQUEST*>(SNDLINKI_pop(stream->Unknown128));
+    memset(request, 0, sizeof(SNDSTREAMREQUEST));
     SNDLINKI_pushtail(&stream->Unknown11C, request);
     request->Unknown08 = offset;
     stream->Unknown0C += 0x100;
@@ -490,7 +490,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRM_destroy);
 // 94.75%, see docs/problematic_functions.md: retail loads the stream handle one slot later.
 int SNDSTRM_destroy(int handle)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (stream == 0) {
         return -8;
@@ -524,7 +524,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRM_purge);
 int SNDSTRM_purge(int handle)
 {
     SNDSYS_entercritical();
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
 
     if (!stream) {
         SNDSYS_leavecritical();

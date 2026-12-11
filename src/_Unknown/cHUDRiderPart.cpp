@@ -9,9 +9,9 @@
 extern cFont* gpHUDPartFont; // the shared font the part loads
 extern float D_004C8CA0[]; // the arrow icon record's height (the icon table at gRadarIcons, entry 4)
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", __20tUnknownHUDRiderPart);
+INCLUDE_ASM("_Unknown/cHUDRiderPart", __13cHUDRiderPart);
 #ifdef SKIP_ASM
-tUnknownHUDRiderPart::tUnknownHUDRiderPart()
+cHUDRiderPart::cHUDRiderPart()
 {
     tRect screen(0.0f, 0.0f, 640.0f, 480.0f);
     setRect(screen, screen);
@@ -19,10 +19,10 @@ tUnknownHUDRiderPart::tUnknownHUDRiderPart()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", _$_20tUnknownHUDRiderPart);
+INCLUDE_ASM("_Unknown/cHUDRiderPart", _$_13cHUDRiderPart);
 #ifdef SKIP_ASM
 // The last instance to go clears the shared "loaded" flag.
-tUnknownHUDRiderPart::~tUnknownHUDRiderPart()
+cHUDRiderPart::~cHUDRiderPart()
 {
     if (--gHUDRiderPartCount == 0) {
         gHUDRiderPartLoaded = 0;
@@ -30,7 +30,7 @@ tUnknownHUDRiderPart::~tUnknownHUDRiderPart()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", layout__20tUnknownHUDRiderPartRC5tRectT1);
+INCLUDE_ASM("_Unknown/cHUDRiderPart", layout__13cHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
 // One of the 11 icons the parts share: the texture name hash, two words and the texture element it is looked up as.
 struct tUnknownHUDIcon {
@@ -42,7 +42,7 @@ struct tUnknownHUDIcon {
 extern tUnknownHUDIcon gRadarIcons[11];
 
 // The first part to be laid out loads the shared icons and the "fefont" font; every call then lays the part out.
-void tUnknownHUDRiderPart::layout(const tRect& rect, const tRect& area)
+void cHUDRiderPart::layout(const tRect& rect, const tRect& area)
 {
     if (gHUDRiderPartLoaded == 0) {
         cUIEngine* engine = SSXApp->getGame()->getUI();
@@ -56,11 +56,11 @@ void tUnknownHUDRiderPart::layout(const tRect& rect, const tRect& area)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", setRect__20tUnknownHUDRiderPartRC5tRectT1);
+INCLUDE_ASM("_Unknown/cHUDRiderPart", setRect__13cHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
 // Lays the part out in a rectangle: the percentage text at the bottom centre, the bar between the arrow rows, and the
 // rectangle itself at 0x20.
-void tUnknownHUDRiderPart::setRect(const tRect& rect, const tRect& area)
+void cHUDRiderPart::setRect(const tRect& rect, const tRect& area)
 {
     float textHeight;
     if (gHUDRiderPartLoaded != 0) {

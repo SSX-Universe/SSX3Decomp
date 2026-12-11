@@ -94,15 +94,15 @@ void usprintf(unsigned short* dest, const char* format, ...);
 struct tUnknownPlayerReply {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ int Unknown14;
-    /* 0x18 */ tUnknownPlayerStats Stats;
+    /* 0x18 */ tLobbyPlayerStats Stats;
 };
 
 // The challenge popup's per-event tables (no source names).
-extern tUnknownEventOptions kChallengeEventOptions1;
-extern tUnknownEventOptions kChallengeEventOptions2;
-extern tUnknownEventOptions kChallengeEventOptions3;
-extern tUnknownEventOptions kChallengeEventOptions4;
-extern tUnknownEventOptions kChallengeEventOptions5;
+extern tChallengeEventOptions kChallengeEventOptions1;
+extern tChallengeEventOptions kChallengeEventOptions2;
+extern tChallengeEventOptions kChallengeEventOptions3;
+extern tChallengeEventOptions kChallengeEventOptions4;
+extern tChallengeEventOptions kChallengeEventOptions5;
 extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
@@ -1006,7 +1006,7 @@ int cFEStateNetConfig::onNetEvent(int event, void* data)
                 delete[] Unknown704;
                 Unknown704 = 0;
             }
-            const unsigned short* error = getErrorMessage(static_cast<tUnknownNetErrorReply*>(data));
+            const unsigned short* error = getErrorMessage(static_cast<tNetErrorReply*>(data));
             if (error) {
                 Unknown704 = new ("disconnected_from_serverErrorString", 0x100, 0) unsigned short[USTR_length(error) + 1];
                 USTR_copy(Unknown704, error);
@@ -1445,7 +1445,7 @@ INCLUDE_ASM("fe/festatenetconfig", __21cFEStateNetAccountMemP9cUIEngineP8cUIStat
 #ifdef SKIP_ASM
 cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine* engine, cUIState* parentState, int unknown,
                                              const char* name, const char* password)
-    : cUnknownFEStateNet46B6F8(engine, parentState)
+    : cFEBlankPopup(engine, parentState)
 {
     Unknown6E0[0] = 0;
     Unknown6F1[0] = 0;
@@ -1502,7 +1502,7 @@ INCLUDE_ASM("fe/festatenetconfig", onCreateScreen__21cFEStateNetAccountMem);
 #ifdef SKIP_ASM
 void cFEStateNetAccountMem::onCreateScreen()
 {
-    cUnknownFEStateNet46B6F8::onCreateScreen();
+    cFEBlankPopup::onCreateScreen();
 }
 #endif
 

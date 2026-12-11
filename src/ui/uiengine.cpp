@@ -80,8 +80,8 @@ INCLUDE_ASM("ui/uiengine", addScreenByHashName__9cUIEngineP8cUIStateUiP9cUIScree
 cUIScreen* cUIEngine::addScreenByHashName(cUIState* state, unsigned int hashName, cUIScreen* screen)
 {
     tUIScreenBlock* block = getScreenBlock();
-    tUnknownUIScreenEntry* entry = 0;
-    tUnknownUIScreenEntry* next = reinterpret_cast<tUnknownUIScreenEntry*>(block + 1);
+    tUIScreenTableEntry* entry = 0;
+    tUIScreenTableEntry* next = reinterpret_cast<tUIScreenTableEntry*>(block + 1);
     for (unsigned int i = 0; i < block->mNumScreens; i++, next++) {
         if (next->mHashName == hashName) {
             entry = next;
@@ -172,7 +172,7 @@ void cUITextureBank::setData(const char* pFileName, char* pData)
     }
     MEM_free(file);
     mpTextureTableHeader = reinterpret_cast<tUITextureTableHeader*>(pData);
-    tUnknownUITextureEntry* entry = reinterpret_cast<tUnknownUITextureEntry*>(mpTextureTableHeader + 1);
+    tUITextureTableEntry* entry = reinterpret_cast<tUITextureTableEntry*>(mpTextureTableHeader + 1);
     mNumElements = mpTextureTableHeader->mNumEntries;
     mpElements = new ("UITextureELs", 0, 0) cTextureElement[mNumElements];
     memset(mpElements, 0xFF, mNumElements * 4);
@@ -266,10 +266,10 @@ INCLUDE_ASM("ui/uiengine", setData__16cUIFontInterfaceP18tUIFontTableHeader);
 void cUIFontInterface::setData(tUIFontTableHeader* header)
 {
     mpFontTableHeader = header;
-    tUnknownUIFontTableEntry* entry = reinterpret_cast<tUnknownUIFontTableEntry*>(header + 1);
+    tUIFontTableEntry* entry = reinterpret_cast<tUIFontTableEntry*>(header + 1);
     for (unsigned int i = 0; i < mpFontTableHeader->mNumEntries; i++) {
         addFontEntry(i, reinterpret_cast<char*>(entry + 1), entry->mHashName);
-        entry = reinterpret_cast<tUnknownUIFontTableEntry*>(reinterpret_cast<char*>(entry + 1) + entry->mNameSize);
+        entry = reinterpret_cast<tUIFontTableEntry*>(reinterpret_cast<char*>(entry + 1) + entry->mNameSize);
     }
 }
 #endif

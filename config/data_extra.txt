@@ -1489,12 +1489,12 @@
 0x004A4EAC field cBXLoadIndicator::Render::sShadowOffset // +0x4
 0x004A4EAF field cBXLoadIndicator::Render::sShadowOffset // +0x7
 0x004A4EB0 static cBXLoadIndicator::Render::sInit // descriptive
-0x004A4EB4 static tUnknownHUDRiderPart::func_0020EDA0::textColour (guard) // descriptive
-0x004A4EB8 static tUnknownHUDRiderPart::func_0020EDA0::shadowColour (guard) // descriptive
-0x004A4EC0 static tUnknownHUDRiderPart::func_0020EDA0::shadowOffset // descriptive
-0x004A4EC4 field tUnknownHUDRiderPart::func_0020EDA0::shadowOffset // +0x4
-0x004A4EC7 field tUnknownHUDRiderPart::func_0020EDA0::shadowOffset // +0x7
-0x004A4EC8 static tUnknownHUDRiderPart::func_0020EDA0::shadowOffset (guard) // descriptive
+0x004A4EB4 static cHUDRiderPart::func_0020EDA0::textColour (guard) // descriptive
+0x004A4EB8 static cHUDRiderPart::func_0020EDA0::shadowColour (guard) // descriptive
+0x004A4EC0 static cHUDRiderPart::func_0020EDA0::shadowOffset // descriptive
+0x004A4EC4 field cHUDRiderPart::func_0020EDA0::shadowOffset // +0x4
+0x004A4EC7 field cHUDRiderPart::func_0020EDA0::shadowOffset // +0x7
+0x004A4EC8 static cHUDRiderPart::func_0020EDA0::shadowOffset (guard) // descriptive
 0x004A4ED0 static kAnimIDInvalid // PSP name
 0x004A4ED8 static kNullNameField // PSP name
 0x004A4EDC field kNullNameField // +0x4
@@ -2424,8 +2424,8 @@
 0x004C6678 static FE_HUD_Trick_kTrickColourLevel5 // PSP name
 0x004C6688 static FE_HUD_Trick_kTrickMultAnimColour // PSP name
 0x004C6698 static FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour // PSP name
-0x004C6868 static tUnknownHUDRiderPart::func_0020EDA0::textColour // descriptive
-0x004C6878 static tUnknownHUDRiderPart::func_0020EDA0::shadowColour // descriptive
+0x004C6868 static cHUDRiderPart::func_0020EDA0::textColour // descriptive
+0x004C6878 static cHUDRiderPart::func_0020EDA0::shadowColour // descriptive
 0x004C6888 static Render_Halo_SUN_kSunColour // PSP name
 0x004C6898 static Render_Halo_SUN_LENS0_kLens0Colour // PSP name
 0x004C68A8 static Render_Halo_SUN_LENS1_kLens1Colour // PSP name

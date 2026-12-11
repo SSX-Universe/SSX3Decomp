@@ -901,7 +901,7 @@ INCLUDE_ASM("fe/festaterewards", loadIcons__25cFEStateRewardGalleryBase);
 #ifdef SKIP_ASM
 void cFEStateRewardGalleryBase::loadIcons()
 {
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     if (getIconsFileName()) {
         mIconsFileIndex = files->requestFile(mCharID, getIconsFileName(), 9, 1, 0);
         mLoadingState = (mLoadingState & ~8) | 4;
@@ -916,7 +916,7 @@ INCLUDE_ASM("fe/festaterewards", updateIconsLoad__25cFEStateRewardGalleryBase);
 void cFEStateRewardGalleryBase::updateIconsLoad()
 {
     if (((mLoadingState >> 3) & 1) == 0) {
-        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         if (files->isLoaded(mCharID, mIconsFileIndex)) {
             allocIcons(static_cast<tShapeFile*>(files->getData(mCharID, mIconsFileIndex)));
             files->releaseFile(mCharID, mIconsFileIndex);
@@ -1926,7 +1926,7 @@ INCLUDE_ASM("fe/festaterewards", updateTextureLoad__21cFEStatePreviewReward);
 #ifdef SKIP_ASM
 void cFEStatePreviewReward::updateTextureLoad()
 {
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     if (files->isLoaded(mCharID, mTextureFileIndex)) {
         tShapeFile* file = static_cast<tShapeFile*>(files->getData(mCharID, mTextureFileIndex));
         SHAPE* shape = static_cast<SHAPE*>(INLINESHAPE_pointer(file, 0));
@@ -2409,7 +2409,7 @@ INCLUDE_ASM("fe/festaterewards", updateTextureLoad__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
 void cFEStateMountainRoom::updateTextureLoad()
 {
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     if (mpPassIcon && files->isLoaded(mCharID, mTextureFileIndex)) {
         tShapeFile* file = static_cast<tShapeFile*>(files->getData(mCharID, mTextureFileIndex));
         mFrontTextureID = cGraphicsMan::TheGraphicsMan->AddTexture(
@@ -2947,7 +2947,7 @@ INCLUDE_ASM("fe/festaterewards", loadTextures__18cFEStateTrophyRoom);
 void cFEStateTrophyRoom::loadTextures()
 {
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     const tTrophyInfo* trophy = reward->getTrophy(mPeakNum, mTrophyType);
     mTextureFileIndex[0] = files->requestFile(mCharID, trophy->mpTextureFileName, 10, 1, 0);
     mNumLoadingFiles = 1;
@@ -2965,7 +2965,7 @@ INCLUDE_ASM("fe/festaterewards", updateTexturesLoad__18cFEStateTrophyRoom);
 #ifdef SKIP_ASM
 void cFEStateTrophyRoom::updateTexturesLoad()
 {
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     for (int i = 0; i < 5; i++) {
         if (mTextureFileIndex[i] >= 0 && files->isLoaded(mCharID, mTextureFileIndex[i])) {
             tShapeFile* file = static_cast<tShapeFile*>(files->getData(mCharID, mTextureFileIndex[i]));
@@ -2985,7 +2985,7 @@ INCLUDE_ASM("fe/festaterewards", purgeTextures__18cFEStateTrophyRoom);
 #ifdef SKIP_ASM
 void cFEStateTrophyRoom::purgeTextures()
 {
-    tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+    cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
     for (int i = 0; i < 5; i++) {
         if (mTextureIDs[i] >= 0) {
             cGraphicsMan::TheGraphicsMan->RemoveTexture(mTextureIDs[i]);

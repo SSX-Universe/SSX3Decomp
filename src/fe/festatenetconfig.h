@@ -21,13 +21,13 @@ struct tUnknownNetPlayer;
 struct tUnknownChatMessage;
 
 // Which of the challenge popup's rule list boxes an event allows (no source name). Size 0x10.
-struct tUnknownEventOptions {
+struct tChallengeEventOptions {
     /* 0x0 */ int Unknown00;
     /* 0x4 */ int Unknown04;
     /* 0x8 */ int Unknown08;
     /* 0xC */ int Unknown0C;
 };
-extern tUnknownEventOptions kChallengeEventOptions_Default; // the first per-event table
+extern tChallengeEventOptions kChallengeEventOptions_Default; // the first per-event table
 
 // The online screens' class names come from the memory tags their allocations pass (cFEStateAuthDNAS from
 // the July 17 prototype). Only what decompiled code uses is declared.
@@ -62,7 +62,7 @@ public:
 
     /* 0x6D0 */ bool Unknown6D0; // set while the challenge is sent (a 4-byte PS2 bool)
     /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ const tUnknownEventOptions* Unknown6D8; // a per-event table at 0x00441268
+    /* 0x6D8 */ const tChallengeEventOptions* Unknown6D8; // a per-event table at 0x00441268
     /* 0x6DC */ cUIListBox* Unknown6DC; // ranked or not
     /* 0x6E0 */ cUIListBox* Unknown6E0; // the number of AI riders
     /* 0x6E4 */ cUIListBox* Unknown6E4; // rule bit 8
@@ -292,8 +292,8 @@ public:
 };
 
 // The account screen ("cFEStateNetAccountMem": the allocation tag at every new of it; July 17 has its vtable). Retail
-// vtable 0x004687D0; derives from cUnknownFEStateNet46B6F8 (its constructor 0x001B6ED0 calls that class's).
-class cFEStateNetAccountMem : public cUnknownFEStateNet46B6F8 {
+// vtable 0x004687D0; derives from cFEBlankPopup (its constructor 0x001B6ED0 calls that class's).
+class cFEStateNetAccountMem : public cFEBlankPopup {
 public:
     cFEStateNetAccountMem(cUIEngine* engine, cUIState* parentState, int unknown, const char* name,
                              const char* password);

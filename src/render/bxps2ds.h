@@ -3,7 +3,7 @@
 
 // A list of GS register writes being built (render/bxps2ds.cpp): each entry is a 64-bit value followed by its
 // register number. The class and member names aren't known.
-struct tUnknownGSPacket {
+struct cGSPacket {
     void setScissor(int x, int w, int y, int h); // unnamed; SCISSOR_1 and SCISSOR_2
     void texFlush();                           // unnamed; TEXFLUSH
     // Unnamed: ALPHA_1/2 from a blend mode; fix is the FIX value of the modes that use it.

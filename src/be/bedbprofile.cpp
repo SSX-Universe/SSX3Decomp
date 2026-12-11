@@ -23,9 +23,9 @@ extern const char D_0045A7A8[];
 
 void cBEProfileLib::equipDefaultBolts()
 {
-    cUnknownBoltDB* db = &gBoltDB;
+    cBEBoltDB* db = &gBoltDB;
     int numDefaults = db->getNumTableDRecords(UnknownBC0);
-    tUnknownBoltRecord0C* defaults = db->getTableDRecords(UnknownBC0);
+    tBEBoltRecordC* defaults = db->getTableDRecords(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         setBoltEquipped(defaults->Unknown06, 1);
     }
@@ -252,7 +252,7 @@ INCLUDE_ASM("be/bedbprofile", setBoltEquipped__13cBEProfileLibib);
 #ifdef SKIP_ASM
 int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     tUnknownCharBolt* bolt = db->getBolt(UnknownBC0, boltID);
     tBEProfileSlot* slot = findSlot(boltID);
     int exclusive = bolt->Unknown34 & 1;
@@ -309,9 +309,9 @@ INCLUDE_ASM("be/bedbprofile", checkBoltRules__13cBEProfileLibii);
 #ifdef SKIP_ASM
 int cBEProfileLib::checkBoltRules(int boltID, int equip)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int count = 0;
-    tUnknownBoltRecord08* rule = db->findGroupRecords(UnknownBC0, boltID, equip, &count);
+    tBEBoltRecordB* rule = db->findGroupRecords(UnknownBC0, boltID, equip, &count);
     tBEProfileSlot* slot = findSlot(boltID);
     for (int i = 0; i < count; i++, rule++) {
         if (rule->Unknown0A == -1) {
@@ -346,7 +346,7 @@ INCLUDE_ASM("be/bedbprofile", func_001520E8__13cBEProfileLibPi);
 #ifdef SKIP_ASM
 int cBEProfileLib::func_001520E8(int* found)
 {
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int numBolts = db->getNumCharBolts(UnknownBC0);
     tUnknownCharBolt* bolt = db->getCharBolts(UnknownBC0);
     *found = 0;
@@ -369,8 +369,8 @@ INCLUDE_ASM("be/bedbprofile", func_001521F0__13cBEProfileLib);
 int cBEProfileLib::func_001521F0()
 {
     int result = 1;
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
-    tUnknownBoltRecord0C* defaults = db->getTableDRecords(UnknownBC0);
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
+    tBEBoltRecordC* defaults = db->getTableDRecords(UnknownBC0);
     int numDefaults = db->getNumTableDRecords(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
         tUnknownCharBolt* list[525];

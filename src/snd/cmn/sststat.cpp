@@ -4,18 +4,18 @@
 
 INCLUDE_ASM("snd/cmn/sststat", SNDSTRM_status);
 #ifdef SKIP_ASM
-int SNDSTRM_status(int handle, tUnknownStreamStatus* status)
+int SNDSTRM_status(int handle, SNDSTREAMSTATUS* status)
 {
     status->Unknown8 = 0;
     status->CurrentRequest = 0;
     status->Unknown0 = 0;
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }
     status->Unknown0 = stream->Unknown124;
     if (status->Unknown0 != 0) {
-        tUnknownSndRequest* request = stream->Unknown11C;
+        SNDSTREAMREQUEST* request = stream->Unknown11C;
         status->CurrentRequest = request->handle;
         if (stream->Unknown014.samplerate == 0) {
             return 0;

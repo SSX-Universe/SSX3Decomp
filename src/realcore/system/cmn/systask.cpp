@@ -4,7 +4,7 @@
 
 // One synchronous task slot. Only the function is known (SYNCTASK_add stores it first; the PSP type of the
 // function is SYNCTASKFUNC). No PSP struct for the slot; July 17 checked, no name.
-struct tUnknownSyncTask {
+struct SYNCTASK {
     /* 0x0 */ void* func;
     /* 0x4 */ int Unknown4;
     /* 0x8 */ int Unknown8;
@@ -12,7 +12,7 @@ struct tUnknownSyncTask {
 };
 
 // The synchronous task table, 16 slots (0x100 bytes).
-extern tUnknownSyncTask systemtasksubs[];
+extern SYNCTASK systemtasksubs[];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
 extern int D_00450E00;
 // The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.

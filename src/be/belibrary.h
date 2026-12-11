@@ -380,7 +380,7 @@ struct tBEProfileCollectBits {
 };
 
 // One career's trick table choices; its fields aren't known. Size 0x1FE.
-struct tUnknownBAGTData {
+struct tBEBAGTData {
     struct tSlot {
         /* 0x0 */ unsigned char UberVar[2]; // [1] is the second uber's
         /* 0x2 */ unsigned short Unknown2;  // a bit per variant
@@ -423,14 +423,14 @@ struct tBEPeakMedals {
 };
 
 // A career best and where it was set (no source name). Size 0x8.
-struct tUnknownCareerBest {
+struct tBECareerBest {
     /* 0x0 */ int Value;
     /* 0x4 */ int Location; // eBELocationID
 };
 
 // A character's career bests (no source name). Size 0x54.
-struct tUnknownCareerBests {
-    /* 0x00 */ tUnknownCareerBest Best[10];
+struct tRiderBest {
+    /* 0x00 */ tBECareerBest Best[10];
     /* 0x50 */ int LongestCombo;
 };
 
@@ -513,8 +513,8 @@ public:
     /* 0xBC0 */ char UnknownBC0;
     /* 0xBC1 */ tBERelationDB mAggression[10]; // toward each character (PSP: cBEAggressionInterface, [4][4])
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
-    /* 0xBE6 */ tUnknownBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
-    /* 0xDE4 */ tUnknownCareerBests mCareerBests; // written by cBEScoreInterface::processRiderBest
+    /* 0xBE6 */ tBEBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
+    /* 0xDE4 */ tRiderBest mCareerBests; // written by cBEScoreInterface::processRiderBest
     /* 0xE38 */ tUnknownMessageList Messages; // the character's message list
     /* 0xF08 */ int UnknownF08[8]; // a bit per flag, set from fe/messagecenter
     // No source names. The pointer locals give retail's code.
@@ -613,7 +613,7 @@ struct tUnknownRivalPair {
 };
 extern tUnknownRivalPair D_004406F8[10];
 // The platinum thresholds, four bytes per location (see getPlatinumGoal; PSP's tBEPlatinumDB is six bytes).
-struct tUnknownPlatinumGoal {
+struct tBEPlatinumDB {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ short Value;
 };
@@ -671,7 +671,7 @@ struct tBEOptionDB {
 class cBERewardDB;
 class cBEUserAwards;
 
-struct tUnknownHeatTimeLimit {
+struct tBESimDB {
     /* 0x00 */ short Location;
     /* 0x02 */ short Heat;
     /* 0x04 */ short Score[5]; // score / 100 for heat 1, heat 2 and the solo final (getSimThreshold)
@@ -708,7 +708,7 @@ public:
     static tBESectionDB sectionDB[50];
     static tBEMissionInfoDB missionInfo[88]; // 52 in the PSP build
     static tBEPictureDB pictureDB[22];
-    static tUnknownHeatTimeLimit simDB[30]; // PSP name (heat scores and time limits)
+    static tBESimDB simDB[30]; // PSP name (heat scores and time limits)
     static tBEPathDB gamePathDB[3];
     static tBEGrabPointsDB grabPointsDB[85];
     // The collectibles on each location, one column per collectible kind (just one so far). The name is unknown.
@@ -718,7 +718,7 @@ public:
     static char gameModeDB[7][0x3C];         // the name of each game mode
     static tBEEventDB gameEventDB[14];        // the game events
     static char cheatCharacterDB[20][8];      // the short names of the cheat characters
-    static tUnknownPlatinumGoal platinumDB[20];
+    static tBEPlatinumDB platinumDB[20];
     static short highlightLevel[8][3];        // the value each challenge type needs for its three levels
     static tBEOptionDB optionDB;              // the options cBEOptionInterface::submit saves
     static cBERewardDB rewardDB;

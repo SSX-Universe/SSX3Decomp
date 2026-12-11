@@ -39,7 +39,7 @@ extern int gFEPath;
 extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
 // The data of event 0x102 (no source name).
-struct tUnknownNetErrorReply {
+struct tNetErrorReply {
     /* 0x0 */ char Unknown00[0x8];
     /* 0x8 */ unsigned int Unknown08; // a four-character code
 };

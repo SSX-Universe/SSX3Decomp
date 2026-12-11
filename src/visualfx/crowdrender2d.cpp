@@ -11,7 +11,7 @@
 // until the class is known.
 
 // The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by loadCrowdTextures.
-tUnknownCrowdTexSet gCrowdTexSets[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
+tCrowdAnim gCrowdTexSets[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
 // One step of a crowd animation's state change (no source name).
 struct tUnknownCrowdAnimStep {
     int Set;      // the texture set to change to
@@ -21,26 +21,26 @@ struct tUnknownCrowdAnimStep {
 tUnknownCrowdAnimStep gCrowdAnimSteps[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
 int gCrowdStateFirstStep[4] = {0}; // each state's first step
 
-INCLUDE_ASM("visualfx/crowdrender2d", __21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", __14cCrowdRender2D);
 #ifdef SKIP_ASM
-tUnknownCrowdRender2D::tUnknownCrowdRender2D()
+cCrowdRender2D::cCrowdRender2D()
 {
     loadCrowdTextures(this);
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", _$_21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", _$_14cCrowdRender2D);
 #ifdef SKIP_ASM
-tUnknownCrowdRender2D::~tUnknownCrowdRender2D()
+cCrowdRender2D::~cCrowdRender2D()
 {
     purgeCrowdTextures(this);
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", loadCrowdTextures__FP21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", loadCrowdTextures__FP14cCrowdRender2D);
 #ifdef SKIP_ASM
 // Loads the shape file and adds a texture for every shape of every set.
-void loadCrowdTextures(tUnknownCrowdRender2D* crowd)
+void loadCrowdTextures(cCrowdRender2D* crowd)
 {
     crowd->Unknown00 = FILE_load(D_004875C0, 0x5000000);
     for (int i = 0; i < 1; i++) {
@@ -57,9 +57,9 @@ void loadCrowdTextures(tUnknownCrowdRender2D* crowd)
 }
 #endif
 
-INCLUDE_ASM("visualfx/crowdrender2d", purgeCrowdTextures__FP21tUnknownCrowdRender2D);
+INCLUDE_ASM("visualfx/crowdrender2d", purgeCrowdTextures__FP14cCrowdRender2D);
 #ifdef SKIP_ASM
-void purgeCrowdTextures(tUnknownCrowdRender2D* crowd)
+void purgeCrowdTextures(cCrowdRender2D* crowd)
 {
     for (int i = 0; i < 1; i++) {
         for (int j = 0; j < gCrowdTexSets[i].Unknown04; j++) {
@@ -83,10 +83,10 @@ void* newCrowdAnim(void* data)
 
 INCLUDE_ASM("visualfx/crowdrender2d", initCrowdAnim__FPvT0);
 #ifdef SKIP_ASM
-// Constructs the 0x20-byte crowd animation object in memory (see tUnknownCrowdAnim2D).
+// Constructs the 0x20-byte crowd animation object in memory (see cCrowdAnim2D).
 void* initCrowdAnim(void* memory, void* data)
 {
-    tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(memory);
+    cCrowdAnim2D* anim = static_cast<cCrowdAnim2D*>(memory);
     anim->Data = data;
     anim->Unknown08 = 4;
     anim->Unknown04 = 0;
@@ -159,7 +159,7 @@ INCLUDE_ASM("visualfx/crowdrender2d", updateCrowdAnim__FPv);
 // the step allows it.
 void updateCrowdAnim(void* object)
 {
-    tUnknownCrowdAnim2D* anim = static_cast<tUnknownCrowdAnim2D*>(object);
+    cCrowdAnim2D* anim = static_cast<cCrowdAnim2D*>(object);
     int tick = cAppMan::TheAppMan->Tick;
     if (tick - anim->Unknown18 < anim->Unknown14) {
         return;

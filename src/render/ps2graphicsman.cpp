@@ -1228,7 +1228,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
@@ -1346,7 +1346,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
@@ -1585,7 +1585,7 @@ void cPS2GraphicsMan::EndMenuVertices()
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
@@ -1764,7 +1764,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 if (deferMan->mNumSubmitDMA < 0xA28) {
                     drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                     int unknown1C = deferMan->Unknown69CC0;
-                    tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+                    tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
                         (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
                     entry->DrawState = *drawState;
                     entry->Start = start;
@@ -1794,7 +1794,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                         int numKeys = track->NumKeys;
-                        tUnknownMdfKey* key = track->Keys;
+                        tMdfKey* key = track->Keys;
                         int even = (numKeys & 1) == 0;
                         for (int k = 0; k < numKeys; k += 2, key++) {
                             unsigned short* first = reinterpret_cast<unsigned short*>(key->Unknown4);
@@ -1855,8 +1855,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
-                        tUnknownMdfKey* key = track->Keys;
-                        tUnknownMdfKey* keysEnd = key + track->NumKeys;
+                        tMdfKey* key = track->Keys;
+                        tMdfKey* keysEnd = key + track->NumKeys;
                         packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
                         packet[1] = 0;
                         packet += 2;
@@ -1881,7 +1881,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 if (deferMan->mNumSubmitDMA < 0xA28) {
                     drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                     int unknown1C = deferMan->Unknown69CC0;
-                    tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+                    tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
                         (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
                     entry->DrawState = *drawState;
                     entry->Start = start;
@@ -2517,7 +2517,7 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         packet->DrawState = *drawState;
         packet->Start = start;
@@ -2634,7 +2634,7 @@ bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
@@ -2753,7 +2753,7 @@ void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* entry = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         do {
         } while (0);
@@ -3027,7 +3027,7 @@ void cPS2GraphicsMan::WriteModelHeader(const t4Matrix& matrix, const t4Vector* r
 INCLUDE_ASM("render/ps2graphicsman", RenderModel__15cPS2GraphicsManPC15tInstanceRecordPC20tMaterialBlockRecordRC8t4MatrixfPC8t4MatrixT5i);
 #ifdef SKIP_ASM
 // The work area RenderModel builds in the scratchpad at gpScratchpadWork (no source names).
-struct tUnknownRenderModelScratch {
+struct tRenderModelScratch {
     /* 0x000 */ t4Matrix Matrix;     // the current mesh's matrix, scaled by Scale (the packet's first matrix)
     /* 0x040 */ t4Vector Scale;      // the model's vertex scale times the instance's scale, w 1
     /* 0x050 */ char Unknown050[0x30];
@@ -3101,7 +3101,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         flags |= 1;
         irradiance = reinterpret_cast<const t4Vector*>(getInstanceLights(const_cast<tInstanceRecord*>(instance)));
     }
-    tUnknownRenderModelScratch* scratch = static_cast<tUnknownRenderModelScratch*>(gpScratchpadWork);
+    tRenderModelScratch* scratch = static_cast<tRenderModelScratch*>(gpScratchpadWork);
     t4Vector* scaleV = &scratch->Scale;
     int lit = flags & 1;
     t4Matrix* boneMats = scratch->Bones;
@@ -3374,7 +3374,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
                     int unknown = deferMan->Unknown69CC0;
                     unsigned char hash = RenderModel_texHash(list, key);
-                    tUnknownDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
+                    tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
                     if (entry == 0) {
                         entry = &deferMan->Unknown57498[deferMan->Unknown57494++];
                         entry->DrawStateList = list;
@@ -4771,7 +4771,7 @@ cLineBuilder::~cLineBuilder()
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
-            tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+            tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
                 (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             packet->DrawState = *drawState;
             packet->Start = start;
@@ -4846,10 +4846,10 @@ cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int f
         int rowCount = m_iNumStrip;
         Unknown1AC[1] = cursor;
         cursor += size;
-        Unknown1B4[0] = reinterpret_cast<tUnknownGridStrip*>(cursor);
+        Unknown1B4[0] = reinterpret_cast<tGridStrip*>(cursor);
         mbOK = true;
         cursor += rowCount * 16;
-        Unknown1B4[1] = reinterpret_cast<tUnknownGridStrip*>(cursor);
+        Unknown1B4[1] = reinterpret_cast<tGridStrip*>(cursor);
         Unknown1AC[0] = mem;
         BuildPacket(rowCount, m_iStripLen, Unknown1B4[0], mem);
         BuildPacket(m_iNumStrip, m_iStripLen, Unknown1B4[1], Unknown1AC[1]);
@@ -4882,7 +4882,7 @@ void cPS2GridMesh::Update(t3Vector* verts)
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Unknown1B4[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4912,7 +4912,7 @@ void cPS2GridMesh::Update(t2Vector* uvs)
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Unknown1B4[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4941,7 +4941,7 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
 {
     int buffer = Unknown1A0 == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
-        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Unknown1B4[buffer][strip];
         int width = m_iWidth;
         int row = strip * width;
         int nextRow = row + width;
@@ -4987,7 +4987,7 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
     int buffer = Unknown1A0 == 0;
     int strip;
     for (strip = 0; strip < m_iNumStrip; strip++) {
-        tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+        tGridStrip* dest = &Unknown1B4[buffer][strip];
         int row = strip * m_iWidth;
         int nextRow = row + m_iWidth;
         int k = 0;
@@ -5007,7 +5007,7 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
     if (first) {
         buffer = 0;
         for (strip = 0; strip < m_iNumStrip; strip++) {
-            tUnknownGridStrip* dest = &Unknown1B4[buffer][strip];
+            tGridStrip* dest = &Unknown1B4[buffer][strip];
             int row = strip * m_iWidth;
             int nextRow = row + m_iWidth;
             int k = 0;
@@ -5122,7 +5122,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* deferPacket = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* deferPacket = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         deferPacket->DrawState = *state;
         deferPacket->Start = current;
@@ -5187,13 +5187,13 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP17tUnknownGridStripPc);
+INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripPc);
 #ifdef SKIP_ASM
 extern char D_2320[], D_2358[]; // the VU1 grid mesh programs (first chunk, later chunks)
 
 // Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
 // colours for each chunk, then the program call) and points the strips at their data in it.
-void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem)
+void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem)
 {
     unsigned int first = reinterpret_cast<unsigned int>(D_2320) >> 3;
     unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
@@ -5348,7 +5348,7 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
         materials[i].Tracks =
             reinterpret_cast<tUnknownMdfTrack*>(data + reinterpret_cast<int>(materials[i].Tracks));
         for (int j = 0; j < materials[i].NumTracks; j++) {
-            materials[i].Tracks[j].Keys = reinterpret_cast<tUnknownMdfKey*>(
+            materials[i].Tracks[j].Keys = reinterpret_cast<tMdfKey*>(
                 data + reinterpret_cast<int>(materials[i].Tracks[j].Keys));
             for (int k = 0; k < materials[i].Tracks[j].NumKeys; k++) {
                 materials[i].Tracks[j].Keys[k].Unknown0 =
@@ -5521,7 +5521,7 @@ INCLUDE_ASM("render/ps2graphicsman", RenderMultipleBoardTrails__15cPS2GraphicsMa
 #ifdef SKIP_ASM
 // The packet builder RenderMultipleBoardTrails keeps in scratchpad (gpScratchpadWork): the open DMA tag, VIF code and
 // GIF tag of the packet at cur. No PSP counterpart; the helpers below are DevvyDont's inlines.
-struct tUnknownPacketBuilder {
+struct tPacketBuilder {
     /* 0x00 */ unsigned long* cur;
     /* 0x04 */ unsigned long* dma;
     /* 0x08 */ unsigned long* vif;
@@ -5536,7 +5536,7 @@ struct tUnknownPacketBuilder {
 };
 
 // Opens a DMA cnt packet at addr (uncached).
-static inline void PacketBuilder_dmaBegin(tUnknownPacketBuilder* pkt, unsigned int addr)
+static inline void PacketBuilder_dmaBegin(tPacketBuilder* pkt, unsigned int addr)
 {
     unsigned long* p = reinterpret_cast<unsigned long*>(addr | 0x30000000);
     pkt->state = 0;
@@ -5549,7 +5549,7 @@ static inline void PacketBuilder_dmaBegin(tUnknownPacketBuilder* pkt, unsigned i
 }
 
 // A VIF FLUSH.
-static inline void PacketBuilder_flush(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_flush(tPacketBuilder* pkt)
 {
     pkt->cur[0] = 0;
     pkt->cur[1] = static_cast<unsigned long>(0x11000000) << 32;
@@ -5557,7 +5557,7 @@ static inline void PacketBuilder_flush(tUnknownPacketBuilder* pkt)
 }
 
 // Opens a DIRECT block with an A+D GIF tag.
-static inline void PacketBuilder_gifBegin(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_gifBegin(tPacketBuilder* pkt)
 {
     pkt->state = 6;
     unsigned long* p = pkt->cur;
@@ -5567,14 +5567,14 @@ static inline void PacketBuilder_gifBegin(tUnknownPacketBuilder* pkt)
 }
 
 // One A+D register write.
-static inline void PacketBuilder_addReg(tUnknownPacketBuilder* pkt, unsigned long data, unsigned long reg)
+static inline void PacketBuilder_addReg(tPacketBuilder* pkt, unsigned long data, unsigned long reg)
 {
     pkt->cur[0] = data;
     pkt->cur[1] = reg;
     pkt->cur += 2;
 }
 
-static inline void PacketBuilder_gifEnd(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_gifEnd(tPacketBuilder* pkt)
 {
     pkt->state &= ~4;
     pkt->gif[0] = static_cast<unsigned long>(
@@ -5583,7 +5583,7 @@ static inline void PacketBuilder_gifEnd(tUnknownPacketBuilder* pkt)
     pkt->gif[1] = 0xE;
 }
 
-static inline void PacketBuilder_directEnd(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_directEnd(tPacketBuilder* pkt)
 {
     int size = reinterpret_cast<int>(pkt->cur) - reinterpret_cast<int>(pkt->vif);
     pkt->vif[0] = 0;
@@ -5592,7 +5592,7 @@ static inline void PacketBuilder_directEnd(tUnknownPacketBuilder* pkt)
 }
 
 // Opens a VIF UNPACK to VU address 4.
-static inline void PacketBuilder_unpackBegin(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_unpackBegin(tPacketBuilder* pkt)
 {
     pkt->state = 1;
     unsigned long* p = pkt->cur;
@@ -5602,13 +5602,13 @@ static inline void PacketBuilder_unpackBegin(tUnknownPacketBuilder* pkt)
     pkt->flg = 0;
 }
 
-static inline void PacketBuilder_addQuad(tUnknownPacketBuilder* pkt, const t4Vector& q)
+static inline void PacketBuilder_addQuad(tPacketBuilder* pkt, const t4Vector& q)
 {
     *reinterpret_cast<t4Vector*>(pkt->cur) = q;
     pkt->cur += 2;
 }
 
-static inline void PacketBuilder_unpackEnd(tUnknownPacketBuilder* pkt)
+static inline void PacketBuilder_unpackEnd(tPacketBuilder* pkt)
 {
     pkt->state = 0;
     int size = reinterpret_cast<int>(pkt->cur) - reinterpret_cast<int>(pkt->vif);
@@ -5619,7 +5619,7 @@ static inline void PacketBuilder_unpackEnd(tUnknownPacketBuilder* pkt)
 }
 
 // Closes the DMA tag and moves the manager's packet pointer past it.
-static inline void PacketBuilder_dmaEnd(tUnknownPacketBuilder* pkt, cPS2GraphicsMan* gm)
+static inline void PacketBuilder_dmaEnd(tPacketBuilder* pkt, cPS2GraphicsMan* gm)
 {
     pkt->dma[0] = ((pkt->cur - pkt->dma) / 2 - 1) | 0x10000000;
     pkt->dma[1] = 0;
@@ -5649,7 +5649,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     SetTexture(getEffectTexMap(cBoardTrail::Texture()), 0);
 
     int width = GetScreenWidth();
-    tUnknownPacketBuilder* pkt = static_cast<tUnknownPacketBuilder*>(gpScratchpadWork);
+    tPacketBuilder* pkt = static_cast<tPacketBuilder*>(gpScratchpadWork);
     unsigned int frame = Unknown5A84;
     unsigned int zbuf = Unknown5A80;
     unsigned long* start = VifPtr;
@@ -5768,11 +5768,11 @@ INCLUDE_ASM("render/ps2graphicsman", SendTrailRibbon__15cPS2GraphicsManPP9tBxVer
 extern int gTrailUseAltProgram;  // set: the next trail uses the micro program at 0x3A00 (else 0x3A08); cleared on use
 extern char D_3A00[];   // VU1 micro addresses 0x3A00 and 0x3A08 (absolute, no relocation)
 extern char D_3A08[];
-struct tUnknownTrailPair {
+struct tBoardTrailPair {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4;
 };
-extern tUnknownTrailPair kNoTrailPair[]; // [0] is (-1, -1): no closing pair
+extern tBoardTrailPair kNoTrailPair[]; // [0] is (-1, -1): no closing pair
 
 // A VIF UNPACK V4-32 code: VU address, qword count, FLG bit. No PSP counterpart (DevvyDont's inline).
 static inline unsigned int DrawTrail_unpack(int addr, int num, int flg, unsigned int cmd)
@@ -5805,7 +5805,7 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             int room = 54 - startIndex;
             int head = batch < room ? batch : room;
             int wrap = batch - head;
-            tUnknownTrailPair last = kNoTrailPair[0];
+            tBoardTrailPair last = kNoTrailPair[0];
             if (wrap < 0) {
                 wrap = 0;
             }
@@ -6246,16 +6246,16 @@ void cPS2GraphicsMan::loadexecpurge()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", __15tUnknownTenVec3ffffffffffffffffffffffffffffff);
+INCLUDE_ASM("render/ps2graphicsman", __11tTenVectorsffffffffffffffffffffffffffffff);
 #ifdef SKIP_ASM
 // Constructor of a struct of ten 3-float vectors (w = 0), 0xA0 bytes. No caller, no source name; descriptive
 // placeholder (docs/unnamed_symbols.md).
-struct tUnknownTenVec3 {
+struct tTenVectors {
     float v[10][4];
-    tUnknownTenVec3(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z);
+    tTenVectors(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z);
 };
 
-tUnknownTenVec3::tUnknownTenVec3(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z)
+tTenVectors::tTenVectors(float v0x, float v0y, float v0z, float v1x, float v1y, float v1z, float v2x, float v2y, float v2z, float v3x, float v3y, float v3z, float v4x, float v4y, float v4z, float v5x, float v5y, float v5z, float v6x, float v6y, float v6z, float v7x, float v7y, float v7z, float v8x, float v8y, float v8z, float v9x, float v9y, float v9z)
 {
     v[0][0] = v0x;
     v[1][0] = v1x;

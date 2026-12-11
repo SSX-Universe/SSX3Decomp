@@ -71,11 +71,11 @@ sTextureState sTextureState::s_defaultTextureState;
 sDrawState sDrawState::s_defaultDrawState;
 
 // A record of the unnamed class _Unknown/func_00372AA0 builds (no source name); the constructor does nothing.
-struct tUnknownSharedRecord {
-    tUnknownSharedRecord() {}
+struct tPathArrowRecord {
+    tPathArrowRecord() {}
     char Unknown00[0x30];
 };
-tUnknownSharedRecord gTubeRecords[8];
+tPathArrowRecord gTubeRecords[8];
 
 // A 32-bit colour: an 8-bit field, then 24 bits, all set (no source name).
 struct tUnknownColour32 {

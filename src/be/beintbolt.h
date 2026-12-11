@@ -18,7 +18,7 @@ public:
     const char* getIconFile(int charID); // the character's icon file
     void loadBoltDB(); // descriptive name
     void equipFlaggedBolts(); // cGame::load calls it on the interface
-    static cUnknownBoltDB* getBoltDB(); // descriptive name
+    static cBEBoltDB* getBoltDB(); // descriptive name
     static void func_0014BDC8(int charID, int boltID, int value);
     static void func_0014BE00(int charID, int boltID, int value);
     static void func_0014BE38(int charID, int boltID, int value);

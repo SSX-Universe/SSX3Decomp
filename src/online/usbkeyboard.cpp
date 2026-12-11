@@ -86,7 +86,7 @@ void cUsbKeyboard::poll()
     int count = UsbKbdGetState();
     for (int j = 0; j < count; j++) {
         if (mKeyboards[j].Bits.Connected) {
-            tUnknownKbRead* read = UsbKbdFetch(j);
+            tKbRead* read = UsbKbdFetch(j);
             if (read) {
                 for (int k = 0; k < read->Length; k++) {
                     unsigned char* key = UsbKbdGetKeyText(read, 0, k);
@@ -136,7 +136,7 @@ struct tUnknownKeySlot {
 };
 
 // The USB keyboard reader, the slots from +0 and the enable flag at +0x460 (only what this function uses).
-struct tUnknownKeyReader {
+struct cUSBKeyReader {
     tUnknownKeySlot Slots[8];
     int Enabled;
 };
@@ -148,7 +148,7 @@ INCLUDE_ASM("online/usbkeyboard", readKey__FPviPiT2);
 // disabled or the slot is not below the keyboard count. Returns whether a pair was taken.
 bool readKey(void* keyboard, int port, int* vkey, int* asciiKey)
 {
-    tUnknownKeyReader* reader = static_cast<tUnknownKeyReader*>(keyboard);
+    cUSBKeyReader* reader = static_cast<cUSBKeyReader*>(keyboard);
 
     *vkey = -1;
     *asciiKey = -1;

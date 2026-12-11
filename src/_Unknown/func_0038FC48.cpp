@@ -9,7 +9,7 @@ unsigned int kSwizzleColumnOrderB[32] = {0x0, 0x1, 0x4, 0x5, 0x10, 0x11, 0x14, 0
 INCLUDE_ASM("_Unknown/func_0038FC48", Swizzle8Tile__10cPS2TexManiiPUcT3);
 #ifdef SKIP_ASM
 // A row of a swizzle block, copied whole (no source name).
-struct tUnknownTexRow16 {
+struct tSwizzleRow16 {
     unsigned char b[16];
 };
 
@@ -45,8 +45,8 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
             int id = kSwizzleBlockOrderB[i * blocksX + j];
-            tUnknownTexRow16* srcRow = reinterpret_cast<tUnknownTexRow16*>(src + (i * 16) * srcPitch + j * 16);
-            tUnknownTexRow16* blockRow = reinterpret_cast<tUnknownTexRow16*>(block);
+            tSwizzleRow16* srcRow = reinterpret_cast<tSwizzleRow16*>(src + (i * 16) * srcPitch + j * 16);
+            tSwizzleRow16* blockRow = reinterpret_cast<tSwizzleRow16*>(block);
             for (k = 0; k < 16; k++) {
                 *blockRow = *srcRow;
                 blockRow++;

@@ -108,7 +108,7 @@ int cPS2GraphicsMan::GetNumProjTextures() const
 
 INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetProjTexInfo__C15cPS2GraphicsManUi);
 #ifdef SKIP_ASM
-const tUnknownProjTexInfo& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
+const tShdwRend& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
 {
     return ProjTextures[index];
 }
@@ -303,7 +303,7 @@ void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned long* en
         int unknown = deferMan->Unknown69CC0;
         // The packet is written through the uncached alias of the packet array (address | 0x30000000), so the index
         // is added to the aliased address.
-        tUnknownDeferPacket* packet = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         packet->DrawState = *drawState;
         packet->Start = start;

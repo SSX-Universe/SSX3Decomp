@@ -3,12 +3,12 @@
 INCLUDE_ASM("_UnknownLib/func_003CB328", SFILTER_clip);
 #ifdef SKIP_ASM
 // A filter node: its process function is at +0x0 (no source names; only what this function uses is declared).
-struct tUnknownClipNode;
-typedef int (*tUnknownClipFn)(struct tUnknownClipNode* node, int frames, short* dst, short* src, int requester);
-typedef struct tUnknownClipNode {
+struct CLIPSTATE;
+typedef int (*tUnknownClipFn)(struct CLIPSTATE* node, int frames, short* dst, short* src, int requester);
+typedef struct CLIPSTATE {
     tUnknownClipFn Process;             // 0x00
     char Unknown04[4];
-    struct tUnknownClipNode* Input;     // 0x08: the node feeding it
+    struct CLIPSTATE* Input;     // 0x08: the node feeding it
     char Unknown0C[0xE];
     unsigned char Requester;            // 0x1A
     char Unknown1B[5];
@@ -17,12 +17,12 @@ typedef struct tUnknownClipNode {
     short Max;                          // 0x30
     char Unknown32[0xE];
     short Gain;                         // 0x40: the scale, in 1/128ths
-} tUnknownClipNode;
+} CLIPSTATE;
 
 // Clips samples and scales them (a filter node's process function; SFILTER_clip in DevvyDont's decomp, name kept
 // func_): pulls the input from the node feeding it, if any, passing on a result of 0 or less; each 16-bit sample is
 // clamped to the node's range and multiplied by the gain >> 7, four at a time.
-int SFILTER_clip(tUnknownClipNode* clipper, int n, short* src, short* dst)
+int SFILTER_clip(CLIPSTATE* clipper, int n, short* src, short* dst)
 {
     int i;
     short* sp;

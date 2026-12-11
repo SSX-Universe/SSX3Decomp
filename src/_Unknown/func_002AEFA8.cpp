@@ -53,11 +53,11 @@ void PATHI_serviceplayers(int reset)
         int remaining = 0;
         slot->Busy = 1;
         if (slot->Handle >= 0) {
-            tUnknownStreamStatus info;
+            SNDSTREAMSTATUS info;
             SNDREQUESTSTATUS st;
             SNDSAMPLEFORMAT format;
             char buffer[0x70];
-            tUnknownPatchInfo patch;
+            SNDPATCHINFO patch;
             if (slot->Unknown64Bank != 0) {
                 if (slot->Patch >= 0 && slot->Requests->Handle >= 0) {
                     status = SNDBANK_patchinfo(slot->Handle, slot->Patch, &format, buffer, &patch);

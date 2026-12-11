@@ -295,7 +295,7 @@ int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     int character = cBELibrary::getCharacterID(AIIndex);
     int cheat = cBELibrary::getCheatCharacterID(AIIndex);
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
 
     if (cheat) {
         character = cheat;
@@ -2527,7 +2527,7 @@ void cRider::OnStartObjectUse(int playerId)
     if (header->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+        cBEBoltDB* db = cBEBoltInterface::getBoltDB();
         cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
         int total = db->getNumCharBolts(character);
@@ -2578,7 +2578,7 @@ void cRider::OnEndObjectUse(int playerId)
     if (GetSSXActorHeader(GetPlayer())->hideIllegalBoltOn) {
         cBEBoltInterface* equipment =
             static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
-        cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+        cBEBoltDB* db = cBEBoltInterface::getBoltDB();
         cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
         int total = db->getNumCharBolts(character);

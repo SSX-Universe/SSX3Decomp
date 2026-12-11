@@ -361,7 +361,7 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown472778) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_FREESTYLE_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_HEAT_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
@@ -370,13 +370,13 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
     }
     if (state == kOVSTATE_Unknown473E00) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RACE_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_Unknown473D28) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BASSSP_QUAL_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_Unknown474B80) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BASSSP_FINAL_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_TOPTIMES) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
@@ -394,13 +394,13 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
     }
     if (state == kOVSTATE_Unknown4725C8) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RIVAL_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown4726A0) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MULTIFREESTYLE_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown473ED8) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PEAKCHALLENGE_RESULTS(ui, state);
     }
     if (state == kOVSTATE_RESTART) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
@@ -439,7 +439,7 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
     }
     if (state == kOVSTATE_Unknown473C50) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MULTIPLAYER_STANDINGS(ui, state);
     }
     if (state == kOVSTATE_PROFILE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
@@ -454,7 +454,7 @@ void cOVStateManager::triggerOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
     }
     if (state == kOVSTATE_Unknown473248) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_ONLINE_CHAT(ui, state);
     }
     overlay->setMode(cUIState::kPENDINGNEXT);
     ui->getStateStack()->pushSpecial(overlay, false, false);
@@ -494,7 +494,7 @@ void cOVStateManager::pushOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown472778) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState472778(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_FREESTYLE_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_HEAT_STANDINGS) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_HEAT_STANDINGS(ui, state);
@@ -503,13 +503,13 @@ void cOVStateManager::pushOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_FINAL_STANDINGS(ui, state);
     }
     if (state == kOVSTATE_Unknown473E00) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473E00(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RACE_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_Unknown473D28) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473D28(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BASSSP_QUAL_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_Unknown474B80) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState474B80(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_BASSSP_FINAL_FINISHOV(ui, state);
     }
     if (state == kOVSTATE_TOPTIMES) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_TOPTIMES(ui, state);
@@ -527,13 +527,13 @@ void cOVStateManager::pushOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_SAVEOPTIONS(ui, state);
     }
     if (state == kOVSTATE_Unknown4725C8) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4725C8(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_RIVAL_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown4726A0) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState4726A0(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MULTIFREESTYLE_PREEVENT(ui, state);
     }
     if (state == kOVSTATE_Unknown473ED8) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473ED8(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_PEAKCHALLENGE_RESULTS(ui, state);
     }
     if (state == kOVSTATE_RESTART) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_RESTART(ui, state);
@@ -572,7 +572,7 @@ void cOVStateManager::pushOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_MESSAGECENTER(ui, state);
     }
     if (state == kOVSTATE_Unknown473C50) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473C50(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_MULTIPLAYER_STANDINGS(ui, state);
     }
     if (state == kOVSTATE_PROFILE) {
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PROFILE(ui, state, static_cast<tOVStateEnum>(0x2A));
@@ -587,7 +587,7 @@ void cOVStateManager::pushOverlay(tOVStateEnum state)
         overlay = new ("cOVStateOverlay", 0, 0) cOVState_PAUSE_ONLINE_ERROR(ui, state);
     }
     if (state == kOVSTATE_Unknown473248) {
-        overlay = new ("cOVStateOverlay", 0, 0) cUnknownOVState473248(ui, state);
+        overlay = new ("cOVStateOverlay", 0, 0) cOVState_ONLINE_CHAT(ui, state);
     }
     overlay->mpParentState = current;
     ui->getStateStack()->pushPopup(overlay);

@@ -1371,7 +1371,7 @@ void cFEStateCareerStats::setupRidersBest()
     char text[112];
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cBEScoreInterface* score = static_cast<cBEScoreInterface*>(cBE::getBE()->getInterface(kInt_Score));
-    tUnknownCareerBests best = *score->getPlayerBestStats(0, cBELibrary::getCharacterID(0));
+    tRiderBest best = *score->getPlayerBestStats(0, cBELibrary::getCharacterID(0));
     int value;
     int location;
 

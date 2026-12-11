@@ -51,11 +51,11 @@ int pathxSND_getposition(int index, int* elapsed, int* remaining)
     }
     slot->Dirty = 1;
     SNDSYS_entercritical();
-    tUnknownStreamStatus info;
+    SNDSTREAMSTATUS info;
     SNDREQUESTSTATUS st;
     SNDSAMPLEFORMAT format;
     char buffer[0x70];
-    tUnknownPatchInfo patch;
+    SNDPATCHINFO patch;
     if (slot->Unknown64Bank != 0) {
         if (slot->Patch >= 0 && slot->Requests->Handle >= 0) {
             status = SNDBANK_patchinfo(slot->Handle, slot->Patch, &format, buffer, &patch);

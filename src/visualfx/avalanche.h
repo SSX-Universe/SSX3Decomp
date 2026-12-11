@@ -40,7 +40,7 @@ int compareAvalancheCollisions(const void* a, const void* b);
 int compareAvalancheGroundCollisions(const void* a, const void* b);
 
 // What a node's history gives for one moment. No PSP name.
-struct tUnknownAvalancheFrameData {
+struct tAvalancheFrameData {
     /* 0x00 */ t4Vector position;
     /* 0x10 */ t4Vector colour;
     /* 0x20 */ t4Matrix rotation;
@@ -84,7 +84,7 @@ struct tActiveAvalancheNode {
     void end(bool force);
 
     void calculateScale(float currTime);
-    tUnknownAvalancheFrameData getFrameData(float currTime);
+    tAvalancheFrameData getFrameData(float currTime);
     // Moves the node to currTime; false when it's no longer playing.
     bool update(float currTime);
     // Draws the node history as lines (PSP name).

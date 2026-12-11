@@ -179,14 +179,14 @@ static inline unsigned char DrawPatches_texHash(const cDrawStateList* list, cTex
 }
 
 // Finds the defer entry for the draw state list and textures, or adds it.
-static inline tUnknownDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cDrawStateList* list,
+static inline tDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cDrawStateList* list,
                                                    cTexKey key, unsigned char hash, int unknown)
 {
-    tUnknownDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
+    tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
     if (entry != 0) {
         return entry;
     }
-    tUnknownDeferEntry* newEntry = &deferMan->Unknown57498[deferMan->Unknown57494++];
+    tDeferEntry* newEntry = &deferMan->Unknown57498[deferMan->Unknown57494++];
     newEntry->DrawStateList = list;
     newEntry->TexKey = key;
     newEntry->Unknown08 = unknown;
@@ -323,7 +323,7 @@ void cPS2BezierMan::DrawPatches()
         graphics->SetTexture(Unknown5368[0].Textures[1], 1);
         graphics->SetTextureClamp(0);
         graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
-        tUnknownDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
+        tDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
         unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
         for (int n = 0; n < Unknown5364; n++) {
@@ -512,7 +512,7 @@ static inline void queueDeferPacket(cPS2GraphicsMan* graphics, unsigned long* st
         int port = deferMan->mActivePortIndex & 0x1F;
         state->Unknown8 = (state->Unknown8 & ~0x1F) | port;
         int unknown = deferMan->Unknown69CC0;
-        tUnknownDeferPacket* deferPacket = reinterpret_cast<tUnknownDeferPacket*>(
+        tDeferPacket* deferPacket = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         deferPacket->DrawState = *state;
         deferPacket->Start = start;
@@ -754,7 +754,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tUnkn
     int extra = entry->Flag;
     for (unsigned int i = 0; i < (unsigned int)graphics->NumProjTextures; i++) {
         if ((mask >> i) & 1) {
-            tUnknownProjTexInfo* info = &graphics->ProjTextures[i];
+            tShdwRend* info = &graphics->ProjTextures[i];
             unsigned long* start = packet;
             graphics->SetTexture(info->TextureId, 1);
             unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);

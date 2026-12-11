@@ -276,12 +276,12 @@ tBEHighScore kHighScoresDefault[26][5] = {
       { 180000, 8, "BEN" }, { 160000, 9, "BOTROS" } },
 };
 
-tUnknownAttributeCost kAttributeCostTable[10] = {
+tBEAttribcostDB kAttributeCostTable[10] = {
     { 0, 250 }, { 1, 500 }, { 2, 750 }, { 3, 1000 }, { 4, 1250 },
     { 5, 1500 }, { 6, 1750 }, { 7, 2000 }, { 8, 2500 }, { 9, 5000 }
 };
 
-tUnknownMedalCash kEventMedalCashTable[17] = {
+tBETrackRewardDB kEventMedalCashTable[17] = {
     { 0, { 250, 100, 50, 25 } }, { 1, { 250, 150, 100, 50 } },
     { 2, { 500, 250, 150, 50 } }, { 3, { 500, 400, 200, 100 } },
     { 4, { 1000, 800, 400, 200 } }, { 5, { 250, 100, 50, 25 } },
@@ -323,7 +323,7 @@ tBEPictureDB cBELibrary::pictureDB[22] = {
     { 16, "ses_EBC3", 5, -474009.0f, 342568.0f, -331204.0f, 199763.0f }
 };
 
-tUnknownHeatTimeLimit cBELibrary::simDB[30] = {
+tBESimDB cBELibrary::simDB[30] = {
     { 5, 1, { 2500, 1200, 500, 350, 200 }, 90 }, { 5, 2, { 2500, 1200, 500, 350, 200 }, 90 },
     { 5, 3, { 3000, 1300, 550, 400, 250 }, 90 }, { 6, 1, { 3500, 2000, 900, 700, 500 }, 75 },
     { 6, 2, { 4000, 2000, 900, 700, 500 }, 75 }, { 6, 3, { 4500, 2200, 950, 750, 550 }, 75 },
@@ -353,7 +353,7 @@ tBEPeakDB cBELibrary::peakDB[18] = {
     { 11, 2, 14000, 2100, { 2500, 5000, 7500, 9800, 11500 }, 500 }, { 11, 3, 17500, 2100, { 2750, 6250, 8500, 12000, 15000 }, 1000 }
 };
 
-tUnknownPlatinumGoal cBELibrary::platinumDB[20] = {
+tBEPlatinumDB cBELibrary::platinumDB[20] = {
     { 0, 150 }, { 1, 150 }, { 2, 160 }, { 3, 165 }, { 4, 160 },
     { 5, 10000 }, { 6, 10000 }, { 7, 12000 }, { 8, 2000 }, { 9, 2000 },
     { 10, 2000 }, { 11, 7000 }, { 12, 8000 }, { 13, 9000 }, { 14, 165 },

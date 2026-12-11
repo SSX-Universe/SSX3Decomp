@@ -7,9 +7,9 @@
 #include "world/worldcache.h"
 #endif
 
-INCLUDE_ASM("render/beziercache", __19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", __12tBezierCache);
 #ifdef SKIP_ASM
-tUnknownBezierCache::tUnknownBezierCache()
+tBezierCache::tBezierCache()
 {
     Unknown00C[0] = 0;
     Unknown00C[1] = 0;
@@ -17,11 +17,11 @@ tUnknownBezierCache::tUnknownBezierCache()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", Init__19tUnknownBezierCacheiiiiii);
+INCLUDE_ASM("render/beziercache", Init__12tBezierCacheiiiiii);
 #ifdef SKIP_ASM
 // Allocates the tables for numN entries and blocksN normal blocks per level (4x4, 6x6 and 8x8 grids), frees every
 // entry and block, and fills the curve parameter rows.
-void tUnknownBezierCache::Init(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
+void tBezierCache::Init(int num0, int num1, int num2, int blocks0, int blocks1, int blocks2)
 {
     float u;
     mCacheSize[0] = num0;
@@ -56,15 +56,15 @@ void tUnknownBezierCache::Init(int num0, int num1, int num2, int blocks0, int bl
         Unknown030[2][mFreeListSP[2]++] = i;
     }
 
-    Unknown048[0] = (new ("4x4PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 4>[num0])->V[0];
-    Unknown048[1] = (new ("6x6PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 6>[num1])->V[0];
-    Unknown048[2] = (new ("8x8PosCache", 0, 0) tUnknownBezierGrid<t3Vector, 8>[num2])->V[0];
-    Unknown054[0] = (new ("4x4UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 4>[num0])->V[0];
-    Unknown054[1] = (new ("6x6UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 6>[num1])->V[0];
-    Unknown054[2] = (new ("8x8UVCache", 0, 0) tUnknownBezierGrid<t2Vector, 8>[num2])->V[0];
-    Unknown060[0] = (new ("4x4LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 4>[num0])->V[0];
-    Unknown060[1] = (new ("6x6LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 6>[num1])->V[0];
-    Unknown060[2] = (new ("8x8LMUVCache", 0, 0) tUnknownBezierGrid<t2Vector, 8>[num2])->V[0];
+    Unknown048[0] = (new ("4x4PosCache", 0, 0) tBezierGrid<t3Vector, 4>[num0])->V[0];
+    Unknown048[1] = (new ("6x6PosCache", 0, 0) tBezierGrid<t3Vector, 6>[num1])->V[0];
+    Unknown048[2] = (new ("8x8PosCache", 0, 0) tBezierGrid<t3Vector, 8>[num2])->V[0];
+    Unknown054[0] = (new ("4x4UVCache", 0, 0) tBezierGrid<t2Vector, 4>[num0])->V[0];
+    Unknown054[1] = (new ("6x6UVCache", 0, 0) tBezierGrid<t2Vector, 6>[num1])->V[0];
+    Unknown054[2] = (new ("8x8UVCache", 0, 0) tBezierGrid<t2Vector, 8>[num2])->V[0];
+    Unknown060[0] = (new ("4x4LMUVCache", 0, 0) tBezierGrid<t2Vector, 4>[num0])->V[0];
+    Unknown060[1] = (new ("6x6LMUVCache", 0, 0) tBezierGrid<t2Vector, 6>[num1])->V[0];
+    Unknown060[2] = (new ("8x8LMUVCache", 0, 0) tBezierGrid<t2Vector, 8>[num2])->V[0];
 
     for (int i = 0; i < 4; i++) {
         u = i * (1.0f / 3.0f);
@@ -95,13 +95,13 @@ void tUnknownBezierCache::Init(int num0, int num1, int num2, int blocks0, int bl
     }
 
     if (blocks0 > 0) {
-        Unknown1B4[0] = (new ("4x4NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 4>[blocks0])->V[0];
+        Unknown1B4[0] = (new ("4x4NrmCache", 0, 0) tBezierGrid<t3Vector, 4>[blocks0])->V[0];
     }
     if (blocks1 > 0) {
-        Unknown1B4[1] = (new ("6x6NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 6>[blocks1])->V[0];
+        Unknown1B4[1] = (new ("6x6NrmCache", 0, 0) tBezierGrid<t3Vector, 6>[blocks1])->V[0];
     }
     if (blocks2 > 0) {
-        Unknown1B4[2] = (new ("8x8NrmCache", 0, 0) tUnknownBezierGrid<t3Vector, 8>[blocks2])->V[0];
+        Unknown1B4[2] = (new ("8x8NrmCache", 0, 0) tBezierGrid<t3Vector, 8>[blocks2])->V[0];
     }
     if (blocks0 > 0) {
         Unknown1C0[0] = new ("4x4FreeNrmList", 0, 0) int[blocks0];
@@ -146,10 +146,10 @@ void tUnknownBezierCache::Init(int num0, int num1, int num2, int blocks0, int bl
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", Purge__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Purge__12tBezierCache);
 #ifdef SKIP_ASM
 // Frees the buffers.
-void tUnknownBezierCache::Purge()
+void tBezierCache::Purge()
 {
     if (Unknown00C[0]) {
         delete[] Unknown00C[0];
@@ -238,10 +238,10 @@ void tUnknownBezierCache::Purge()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", Reset__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Reset__12tBezierCache);
 #ifdef SKIP_ASM
 // Empties every level's tables and refills the free lists.
-void tUnknownBezierCache::Reset()
+void tBezierCache::Reset()
 {
     int num0 = mCacheSize[0];
     int num1 = mCacheSize[1];
@@ -286,10 +286,10 @@ void tUnknownBezierCache::Reset()
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", evalPatchPoint__19tUnknownBezierCacheRC8t3VectorPA3_A3_CfT1R8t3Vector);
+INCLUDE_ASM("render/beziercache", evalPatchPoint__12tBezierCacheRC8t3VectorPA3_A3_CfT1R8t3Vector);
 #ifdef SKIP_ASM
 // A bicubic patch point from (u^3, u^2, u) and (v^3, v^2, v); the constant terms are 1.
-void tUnknownBezierCache::evalPatchPoint(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
+void tBezierCache::evalPatchPoint(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
 {
     out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0]) * v.x
         + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0]) * v.y
@@ -306,10 +306,10 @@ void tUnknownBezierCache::evalPatchPoint(const t3Vector& u, const float (*m)[4][
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", evalPatchPoint__19tUnknownBezierCacheRC8t4VectorPA3_A3_CfT1R8t3Vector);
+INCLUDE_ASM("render/beziercache", evalPatchPoint__12tBezierCacheRC8t4VectorPA3_A3_CfT1R8t3Vector);
 #ifdef SKIP_ASM
 // A bicubic patch point from two four-term parameter vectors.
-void tUnknownBezierCache::evalPatchPoint(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
+void tBezierCache::evalPatchPoint(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
 {
     out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0] * u.w) * v.x
         + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0] * u.w) * v.y
@@ -326,11 +326,11 @@ void tUnknownBezierCache::evalPatchPoint(const t4Vector& u, const float (*m)[4][
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", BuildPositions__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
+INCLUDE_ASM("render/beziercache", BuildPositions__12tBezierCachePC12tPatchRecordP8t3Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of positions: VU0 evaluates the patch's coefficient rows (m_fBm0 to m_fBm3) with the
 // level's basis rows in both directions (devvy: evalPatchPositions; the normals are BuildNormals).
-void tUnknownBezierCache::BuildPositions(const tPatchRecord* patch, t3Vector* out, int level)
+void tBezierCache::BuildPositions(const tPatchRecord* patch, t3Vector* out, int level)
 {
     int num = Unknown19C[level];
     t4Vector* rows = Unknown190[level];
@@ -389,10 +389,10 @@ void tUnknownBezierCache::BuildPositions(const tPatchRecord* patch, t3Vector* ou
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", BuildUVs__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
+INCLUDE_ASM("render/beziercache", BuildUVs__12tBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of texture coordinates, interpolated between the patch's four corners.
-void tUnknownBezierCache::BuildUVs(const tPatchRecord* patch, t2Vector* out, int level)
+void tBezierCache::BuildUVs(const tPatchRecord* patch, t2Vector* out, int level)
 {
     int num = Unknown19C[level];
     t2Vector left = patch->m_fUV0[0];
@@ -415,10 +415,10 @@ void tUnknownBezierCache::BuildUVs(const tPatchRecord* patch, t2Vector* out, int
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", BuildLightmapUVs__19tUnknownBezierCachePC12tPatchRecordP8t2Vectori);
+INCLUDE_ASM("render/beziercache", BuildLightmapUVs__12tBezierCachePC12tPatchRecordP8t2Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of light map coordinates over the patch's rectangle.
-void tUnknownBezierCache::BuildLightmapUVs(const tPatchRecord* patch, t2Vector* out, int level)
+void tBezierCache::BuildLightmapUVs(const tPatchRecord* patch, t2Vector* out, int level)
 {
     int num = Unknown19C[level];
     t2Vector start = patch->m_fMapScale[0];
@@ -437,12 +437,12 @@ void tUnknownBezierCache::BuildLightmapUVs(const tPatchRecord* patch, t2Vector* 
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", BuildNormals__19tUnknownBezierCachePC12tPatchRecordP8t3Vectori);
+INCLUDE_ASM("render/beziercache", BuildNormals__12tBezierCachePC12tPatchRecordP8t3Vectori);
 #ifdef SKIP_ASM
 // Writes the level's grid of unit normals: VU0 evaluates the patch's coefficient rows (m_fBm0 to m_fBm3) with the derivative
 // rows in one direction and the plain rows in the other, then again the other way round; each normal is the cross
 // product of the two tangents, scaled to unit length (left as it is when its length is 0).
-void tUnknownBezierCache::BuildNormals(const tPatchRecord* patch, t3Vector* out, int level)
+void tBezierCache::BuildNormals(const tPatchRecord* patch, t3Vector* out, int level)
 {
     int num = Unknown19C[level];
     t4Vector* rows = Unknown190[level];
@@ -580,9 +580,9 @@ INCLUDE_RODATA("render/beziercache", D_00492858);
 
 INCLUDE_RODATA("render/beziercache", D_00492868);
 
-INCLUDE_ASM("render/beziercache", CachePatch__19tUnknownBezierCachePC12tPatchRecordiib);
+INCLUDE_ASM("render/beziercache", CachePatch__12tBezierCachePC12tPatchRecordiib);
 #ifdef SKIP_ASM
-int tUnknownBezierCache::CachePatch(const tPatchRecord* patch, int level, int view, bool flag)
+int tBezierCache::CachePatch(const tPatchRecord* patch, int level, int view, bool flag)
 {
     int index;
     if (mFreeListSP[level] > 0) {
@@ -670,9 +670,9 @@ int tUnknownBezierCache::CachePatch(const tPatchRecord* patch, int level, int vi
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", markUsed__19tUnknownBezierCacheiPC18tUnknownPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC18tUnknownPatchEntryii);
 #ifdef SKIP_ASM
-void tUnknownBezierCache::markUsed(int count, const tUnknownPatchEntry* entries, int level, int view)
+void tBezierCache::markUsed(int count, const tUnknownPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {
@@ -685,9 +685,9 @@ void tUnknownBezierCache::markUsed(int count, const tUnknownPatchEntry* entries,
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", markUsed__19tUnknownBezierCacheiPC23tUnknownMixedPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC23tUnknownMixedPatchEntryii);
 #ifdef SKIP_ASM
-void tUnknownBezierCache::markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
+void tBezierCache::markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {
@@ -700,11 +700,11 @@ void tUnknownBezierCache::markUsed(int count, const tUnknownMixedPatchEntry* ent
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", Age__19tUnknownBezierCache);
+INCLUDE_ASM("render/beziercache", Age__12tBezierCache);
 #ifdef SKIP_ASM
 // Ages the cache entries: an entry flagged 4 or 8 loses that flag, an entry with other flags set is released (its
 // patch forgets it and its indices go back to the free lists).
-void tUnknownBezierCache::Age()
+void tBezierCache::Age()
 {
     int level;
     for (level = 0; level < 3; level++) {

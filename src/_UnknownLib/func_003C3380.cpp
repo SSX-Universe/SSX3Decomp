@@ -7,7 +7,7 @@ INCLUDE_ASM("_UnknownLib/func_003C3380", SNDI_mutexlock__Fv);
 void SNDI_mutexlock()
 {
     int thread = GetThreadId();
-    volatile tUnknownSndPlatformState* state = &SndDrvPs2;
+    volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
 
     if (state->Unknown1B14 == thread) {
         state->Unknown1B18++;

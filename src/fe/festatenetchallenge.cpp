@@ -101,15 +101,15 @@ void usprintf(unsigned short* dest, const char* format, ...);
 struct tUnknownPlayerReply {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ int Unknown14;
-    /* 0x18 */ tUnknownPlayerStats Stats;
+    /* 0x18 */ tLobbyPlayerStats Stats;
 };
 
 // The challenge popup's per-event tables (no source names).
-extern tUnknownEventOptions kChallengeEventOptions1;
-extern tUnknownEventOptions kChallengeEventOptions2;
-extern tUnknownEventOptions kChallengeEventOptions3;
-extern tUnknownEventOptions kChallengeEventOptions4;
-extern tUnknownEventOptions kChallengeEventOptions5;
+extern tChallengeEventOptions kChallengeEventOptions1;
+extern tChallengeEventOptions kChallengeEventOptions2;
+extern tChallengeEventOptions kChallengeEventOptions3;
+extern tChallengeEventOptions kChallengeEventOptions4;
+extern tChallengeEventOptions kChallengeEventOptions5;
 extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
@@ -876,7 +876,7 @@ void fillPlayerInfo(cUIScreen* screen, void* data)
 {
     cBXString player(LobbyMan::mLobbyMan->Unknown98);
     tUnknownPlayerReply* reply = static_cast<tUnknownPlayerReply*>(data);
-    tUnknownPlayerStats& stats = reply->Stats;
+    tLobbyPlayerStats& stats = reply->Stats;
     LobbyMan::mLobbyMan->UnknownCC = reply->Stats;
     LobbyMan::mLobbyMan->pingPlayer(player, reply->Unknown14);
     cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerName")));

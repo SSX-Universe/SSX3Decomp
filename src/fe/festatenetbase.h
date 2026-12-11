@@ -82,7 +82,7 @@ public:
     void func_001A94D8(); // empty in retail (in the festatenetaccount unit)
     // Unnamed (see docs/unnamed_symbols.md).
     void showNetInterrupted(); // descriptive name
-    const unsigned short* getErrorMessage(const struct tUnknownNetErrorReply* reply); // an error's message
+    const unsigned short* getErrorMessage(const struct tNetErrorReply* reply); // an error's message
     void fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, void* data); // fills the popup for an event
     void setSelectedPlayer(const char* text);
     const char* getSelectedPlayer();
@@ -139,13 +139,13 @@ void setFEPath(int path);
 
 // An online screen between cFEStateNet and cFEStateNetAccountMem (retail vtable 0x0046B6F8, constructor
 // 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
-class cUnknownFEStateNet46B6F8 : public cFEStateNet {
+class cFEBlankPopup : public cFEStateNet {
 protected:
-    cUnknownFEStateNet46B6F8() : cFEStateNet(0, 0) {} // for the derived classes whose constructors aren't declared yet
+    cFEBlankPopup() : cFEStateNet(0, 0) {} // for the derived classes whose constructors aren't declared yet
 
 public:
-    cUnknownFEStateNet46B6F8(cUIEngine* engine, cUIState* parentState);
-    virtual ~cUnknownFEStateNet46B6F8() {} // inline in retail (copy at 0x001DE918)
+    cFEBlankPopup(cUIEngine* engine, cUIState* parentState);
+    virtual ~cFEBlankPopup() {} // inline in retail (copy at 0x001DE918)
     virtual void onCreateScreen();
     virtual bool func_001DE870();
     virtual void updateSkip();
@@ -202,12 +202,12 @@ inline int cFEStateNet::canProcessEvents()
     return result;
 }
 
-inline bool cUnknownFEStateNet46B6F8::func_001DE870()
+inline bool cFEBlankPopup::func_001DE870()
 {
     return false;
 }
 
-inline void cUnknownFEStateNet46B6F8::updateSkip()
+inline void cFEBlankPopup::updateSkip()
 {
 }
 

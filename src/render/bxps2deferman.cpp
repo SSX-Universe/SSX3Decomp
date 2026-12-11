@@ -12,7 +12,7 @@ void cPS2DeferManager::WriteDrawState(unsigned long** chain)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     sDrawState state;
-    tUnknownGSPacket packet;
+    cGSPacket packet;
     state = sDrawState::s_defaultDrawState;
     (*chain)[0] = 0x10000001;
     (*chain)[1] = 0;
@@ -57,11 +57,11 @@ static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 }
 
 // Finds the cached view state with the same projection, clip matrix and screen scale and offset as the one given
-// (the graphics manager's, read as a tUnknownDeferViewState) and makes it current, or adds a copy (unnamed). There
+// (the graphics manager's, read as a tDeferViewState) and makes it current, or adds a copy (unnamed). There
 // is no capacity check.
 void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
 {
-    const tUnknownDeferViewState* in = reinterpret_cast<const tUnknownDeferViewState*>(matrices);
+    const tDeferViewState* in = reinterpret_cast<const tDeferViewState*>(matrices);
     Unknown69CC0 = -1;
     for (int i = 0; i < Unknown69CC8; i++) {
         if (isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) && isSameMatrix(ViewStates[i].WorldClip, in->WorldClip) &&
@@ -158,7 +158,7 @@ static inline void DeferPutQuads(unsigned long*& packet, const void* source, int
 void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int call, unsigned long** chain)
 {
     unsigned long* packet = *chain;
-    tUnknownDeferViewState* view = &ViewStates[Unknown69CC0];
+    tDeferViewState* view = &ViewStates[Unknown69CC0];
     const tQuadWord* quads = reinterpret_cast<const tQuadWord*>(view);
     switch (type) {
     case 0:

@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C1638", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
-// The parts of the sound platform state at SndDrvPs2 this uses (see tUnknownSndPlatformState in snd.h).
+// The parts of the sound platform state at SndDrvPs2 this uses (see SNDPLATFORMSTATE in snd.h).
 typedef struct {
     char Unknown000[0xCB0];
     char* voiceTable;            // 0x0CB0

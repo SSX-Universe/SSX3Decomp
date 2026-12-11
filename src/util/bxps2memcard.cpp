@@ -297,7 +297,7 @@ INCLUDE_ASM("util/bxps2memcard", SetState__11cPS2MemCardi);
 void AsciiToShiftJIS(void*, unsigned short* dest, const char* src); // ASCII to Shift-JIS
 
 // The icon.sys file image (0x3C4 bytes).
-struct tUnknownIconSys {
+struct sceMcIconSys {
     char Magic[4];
     unsigned short Unknown004;
     unsigned short LineFeed;
@@ -313,7 +313,7 @@ struct tUnknownIconSys {
     char DeleteIcon[64];
     char Unknown1C4[512];
 };
-extern tUnknownIconSys gMemCardIconSys;
+extern sceMcIconSys gMemCardIconSys;
 
 // Which of the three icon files a state works on.
 static inline int func_unknownIconIndex(int state, int copyState, int deleteState)
@@ -615,7 +615,7 @@ void cPS2MemCard::SetState(int state)
         char* name = Files[Unknown0028].Name;
         sprintf(path, "/%s/%s", name, name);
         MEM_fill(entry, 0, 0x40);
-        int result = func_0040A688(Device, 0, path, 0, 1, (tUnknownMemCardDirEntry*)entry);
+        int result = func_0040A688(Device, 0, path, 0, 1, (sceMcTblGetDir*)entry);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);
@@ -630,7 +630,7 @@ void cPS2MemCard::SetState(int state)
         char* entry = Unknown0480;
         sprintf(path, "/%s/%s", Files[Unknown0028].Name, kMemCardIconFiles[icon]);
         MEM_fill(entry, 0, 0x40);
-        int result = func_0040A688(Device, 0, path, 0, 1, (tUnknownMemCardDirEntry*)entry);
+        int result = func_0040A688(Device, 0, path, 0, 1, (sceMcTblGetDir*)entry);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(16);

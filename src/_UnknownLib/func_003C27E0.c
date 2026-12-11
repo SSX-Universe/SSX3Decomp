@@ -31,7 +31,7 @@ typedef struct {
 extern tSndGlobals sndgs;
 typedef struct {
     char Unknown000[0xCB0];
-    char* table; /* the voice table (see snd.h tUnknownSndVoiceTable) */
+    char* table; /* the voice table (see snd.h SNDVOICETABLE) */
 } tSndPlatform;
 
 extern tSndPlatform SndDrvPs2;

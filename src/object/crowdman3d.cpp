@@ -12,7 +12,7 @@
 #include "bx/memman.h"
 #include "realmem.h"
 
-inline void tUnknownCrowd3DSection::add(tResourceID id)
+inline void tCrowd3DBlock::add(tResourceID id)
 {
     for (int i = 0; i < 32; i++) {
         if (Instances[i].Id == tResourceID::Invalid()) {
@@ -29,7 +29,7 @@ inline void tUnknownCrowd3DSection::add(tResourceID id)
     }
 }
 
-inline void tUnknownCrowd3DSection::remove(tResourceID id)
+inline void tCrowd3DBlock::remove(tResourceID id)
 {
     for (int i = 0; i < 32; i++) {
         if (Instances[i].Id == id) {
@@ -175,9 +175,9 @@ void cCrowdMan3d::readFromReplayFrame(cReplayFramePtr* data)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", init__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", init__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::init()
+void tCrowd3DBlock::init()
 {
     NumInstances = 0;
     Time = 0.0f;
@@ -195,17 +195,17 @@ void tUnknownCrowd3DSection::init()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", purge__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", purge__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::purge()
+void tCrowd3DBlock::purge()
 {
     freeAnim();
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", setInstance__22tUnknownCrowd3DSectionG11tResourceID);
+INCLUDE_ASM("object/crowdman3d", setInstance__13tCrowd3DBlockG11tResourceID);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::setInstance(tResourceID id)
+void tCrowd3DBlock::setInstance(tResourceID id)
 {
     InstanceId = id;
     Time = 0.0f;
@@ -214,9 +214,9 @@ void tUnknownCrowd3DSection::setInstance(tResourceID id)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", setupAnim__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", setupAnim__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::setupAnim()
+void tCrowd3DBlock::setupAnim()
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstanceId);
     Model = instance->m_pModel;
@@ -282,9 +282,9 @@ void tUnknownCrowd3DSection::setupAnim()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", setTextureFrame__22tUnknownCrowd3DSectioni);
+INCLUDE_ASM("object/crowdman3d", setTextureFrame__13tCrowd3DBlocki);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::setTextureFrame(int frame)
+void tCrowd3DBlock::setTextureFrame(int frame)
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstanceId);
     for (int i = 0; i < NumMaterials; i++) {
@@ -297,9 +297,9 @@ void tUnknownCrowd3DSection::setTextureFrame(int frame)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", freeAnim__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", freeAnim__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::freeAnim()
+void tCrowd3DBlock::freeAnim()
 {
     delete[] AnimFrames;
     delete[] AnimMats;
@@ -308,9 +308,9 @@ void tUnknownCrowd3DSection::freeAnim()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", removeSection__22tUnknownCrowd3DSectionUi);
+INCLUDE_ASM("object/crowdman3d", removeSection__13tCrowd3DBlockUi);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::removeSection(unsigned int section)
+void tCrowd3DBlock::removeSection(unsigned int section)
 {
     for (int i = 0; i < 32; i++) {
         tResourceID id = Instances[i].Id;
@@ -321,9 +321,9 @@ void tUnknownCrowd3DSection::removeSection(unsigned int section)
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", update__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", update__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::update()
+void tCrowd3DBlock::update()
 {
     Time += TimeStep;
     if (Time > AnimTime) {
@@ -336,11 +336,11 @@ void tUnknownCrowd3DSection::update()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", buildMeshMatrices__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", buildMeshMatrices__13tCrowd3DBlock);
 #ifdef SKIP_ASM
 // Builds every mesh's matrix, as cAnimNode::makeAnimMats does but with no root: an animated mesh takes its next
 // animation frame's matrix, and every translation is scaled by the scale of the block's own instance (InstanceId).
-void tUnknownCrowd3DSection::buildMeshMatrices()
+void tCrowd3DBlock::buildMeshMatrices()
 {
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(Model->m_MeshHeirarchy);
     float s = cObjectInterface::getWorld()->getInstanceResource(InstanceId)->m_fScale;
@@ -382,9 +382,9 @@ void tUnknownCrowd3DSection::buildMeshMatrices()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", render__22tUnknownCrowd3DSection);
+INCLUDE_ASM("object/crowdman3d", render__13tCrowd3DBlock);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::render()
+void tCrowd3DBlock::render()
 {
     cGraphicsMan* graphics = GrMan;
     for (int i = 0; i < 32; i++) {
@@ -406,18 +406,18 @@ void tUnknownCrowd3DSection::render()
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", writeToReplayFrame__22tUnknownCrowd3DSectionP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", writeToReplayFrame__13tCrowd3DBlockP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::writeToReplayFrame(cReplayFramePtr* data)
+void tCrowd3DBlock::writeToReplayFrame(cReplayFramePtr* data)
 {
     data->write(reinterpret_cast<const char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
                 sizeof(tUnknownCrowd3DSectionState));
 }
 #endif
 
-INCLUDE_ASM("object/crowdman3d", readFromReplayFrame__22tUnknownCrowd3DSectionP15cReplayFramePtr);
+INCLUDE_ASM("object/crowdman3d", readFromReplayFrame__13tCrowd3DBlockP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void tUnknownCrowd3DSection::readFromReplayFrame(cReplayFramePtr* data)
+void tCrowd3DBlock::readFromReplayFrame(cReplayFramePtr* data)
 {
     data->read(reinterpret_cast<char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
                sizeof(tUnknownCrowd3DSectionState));

@@ -10,8 +10,8 @@ class cReplayFramePtr;
 
 // One of the two 0x2C-byte records the anger effect allocates, one per viewing player: how angry the rider
 // that player follows is with this rider. No source name; the member names describe what update does with them.
-struct tUnknownAngerStreamer {
-    tUnknownAngerStreamer() {}
+struct tAngerRecord {
+    tAngerRecord() {}
     /* 0x00 */ float Level; // 0 to 1, how visible the indicator is
     /* 0x04 */ tARGB Colour; // by aggression; update sets the alpha to Level * 0.8
     /* 0x14 */ float GlowA;
@@ -50,7 +50,7 @@ public:
     void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void update();
     void render();
-    /* 0x04 */ tUnknownAngerStreamer* Unknown04;
+    /* 0x04 */ tAngerRecord* Unknown04;
     /* 0x08 */ char Unknown08[0x8];
 };
 

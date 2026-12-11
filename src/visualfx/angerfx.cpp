@@ -20,7 +20,7 @@ INCLUDE_ASM("visualfx/angerfx", __8cAngerFXi);
 #ifdef SKIP_ASM
 cAngerFX::cAngerFX()
 {
-    Unknown04 = new ("cAngerFX", 0, 0) tUnknownAngerStreamer[2];
+    Unknown04 = new ("cAngerFX", 0, 0) tAngerRecord[2];
     reset();
 }
 #endif
@@ -39,7 +39,7 @@ INCLUDE_ASM("visualfx/angerfx", reset__8cAngerFX);
 #ifdef SKIP_ASM
 void cAngerFX::reset()
 {
-    MEM_fill(Unknown04, 0, sizeof(tUnknownAngerStreamer) * 2);
+    MEM_fill(Unknown04, 0, sizeof(tAngerRecord) * 2);
 }
 #endif
 
@@ -57,7 +57,7 @@ void cAngerFX::update()
         if (!viewed) {
             continue;
         }
-        tUnknownAngerStreamer* streamer = &Unknown04[i];
+        tAngerRecord* streamer = &Unknown04[i];
         if (mPlayingNIS) {
             streamer->Level = 0.0f;
             return;
@@ -141,7 +141,7 @@ void cAngerFX::render()
         return;
     }
     float fade = 1.0f;
-    tUnknownAngerStreamer* streamer = &Unknown04[SSXApp->Game->ViewMan->getCurrentViewNum()];
+    tAngerRecord* streamer = &Unknown04[SSXApp->Game->ViewMan->getCurrentViewNum()];
     if (streamer->Level == 0.0f) {
         return;
     }

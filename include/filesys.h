@@ -262,14 +262,14 @@ int CDVD_readstep(int fd, void* data, int offset, int size);
 extern int availablefilesystems;
 extern int currentfilesystem;
 // The host read FILEDEV_readreq queues for the sync task FILEDEV_readexec (the struct's name is unknown).
-typedef struct tUnknownFileDevReadReq {
+typedef struct FILEDEV_READREQ {
     /* 0x00 */ int Unknown00; // 1 while a read is pending
     /* 0x04 */ int fd;
     /* 0x08 */ void* data;
     /* 0x0C */ int offset;
     /* 0x10 */ int size;
-} tUnknownFileDevReadReq;
-extern volatile tUnknownFileDevReadReq gReadRequest;
+} FILEDEV_READREQ;
+extern volatile FILEDEV_READREQ gReadRequest;
 // A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
 // Declared without a size so it is reached by address, not $gp.
 extern int D_00450C40[];
@@ -340,7 +340,7 @@ struct HANDLE_def {
 
 // The file system's state, gFileDevice (PSP name). The PSP build keeps the same layout at 0x00257B48.
 // Used by filesys.cpp, reserveop and reservehandle.
-struct tUnknown00519AB0 {
+struct FILE_FILEDEVICE {
     /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
     /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
     /* 0x08 */ int Unknown08;   // set to 0xFF at init
@@ -353,7 +353,7 @@ struct tUnknown00519AB0 {
     /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
     /* 0x34 */ FILEBIG_def* Unknown34;    // the added big files (D_00519AE4)
 };
-extern tUnknown00519AB0 gFileDevice;
+extern FILE_FILEDEVICE gFileDevice;
 
 // Whether op is a live operation's handle: its slot's handle has the same count and type (PSP name).
 static inline int OPVALID(int op)

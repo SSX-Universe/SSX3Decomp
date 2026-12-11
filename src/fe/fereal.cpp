@@ -665,7 +665,7 @@ void cRealFE::load()
     mpUIEngine->setInput(new ("FEUIInput", 0, 0) cFEInput());
     cFECustom* custom = new ("FEUICustom", 0, 0) cFECustom(mpUIEngine);
     mpUIEngine->mpCustomInterface = custom;
-    tUnknownFEUISound* sound = new ("FEUISound", 0, 0) tUnknownFEUISound();
+    cFEUISound* sound = new ("FEUISound", 0, 0) cFEUISound();
     cSSXApp* app = SSXApp;
     mpUIEngine->mpSound = sound;
     cUILocaleInterface* locale = app->FELocale;
@@ -962,9 +962,9 @@ void cRealFE::loadStartState()
 }
 #endif
 
-INCLUDE_ASM("fe/fereal", __17tUnknownFEUISound);
+INCLUDE_ASM("fe/fereal", __10cFEUISound);
 #ifdef SKIP_ASM
-tUnknownFEUISound::tUnknownFEUISound()
+cFEUISound::cFEUISound()
 {
     Unknown04 = 0;
 }
@@ -997,9 +997,9 @@ INCLUDE_RODATA("fe/fereal", D_00461358);
 
 INCLUDE_RODATA("fe/fereal", D_00461370);
 
-INCLUDE_ASM("fe/fereal", playSound__17tUnknownFEUISoundi);
+INCLUDE_ASM("fe/fereal", playSound__10cFEUISoundi);
 #ifdef SKIP_ASM
-void tUnknownFEUISound::playSound(int sound)
+void cFEUISound::playSound(int sound)
 {
     switch (sound) {
     case 1:

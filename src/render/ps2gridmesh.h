@@ -10,7 +10,7 @@
 class cPS2GraphicsMan;
 
 // One strip of a grid mesh's packed vertex data (unnamed). Size 0x10.
-struct tUnknownGridStrip {
+struct tGridStrip {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ short* Verts;   // 16-bit fixed point (PackVertex)
     /* 0x8 */ short* Uvs;     // 4.12 fixed point (PackUv)
@@ -34,7 +34,7 @@ public:
     void PackColour(short* colours, int index, const tARGB& colour); // packs a colour to 16-bit (RGBA 5551)
     void PackUv(short* uvs, int index, const t2Vector& uv);    // packs a UV to 4.12 fixed point
     int GetPacketSize(int numStrip, int stripLen); // sets up the strips' DMA tags; returns one buffer's size
-    void BuildPacket(int numStrip, int stripLen, tUnknownGridStrip* strips, char* mem); // points the strips into mem
+    void BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem); // points the strips into mem
 
     /* 0x008 */ char Unknown008[0x4];
     // The strips are split into chunks that fit one DMA buffer (GetPacketSize fills these): a running size and
@@ -54,7 +54,7 @@ public:
     /* 0x1A4 */ int m_bUpdate;   // PSP name: set once a buffer has new data
     /* 0x1A8 */ int Unknown1A8; // the quadwords of one buffer
     /* 0x1AC */ char* Unknown1AC[2]; // the two packed vertex buffers in m_pMem
-    /* 0x1B4 */ tUnknownGridStrip* Unknown1B4[2]; // the two strip buffers
+    /* 0x1B4 */ tGridStrip* Unknown1B4[2]; // the two strip buffers
     /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1
     /* 0x1C0 */ int m_iStripLen; // PSP name: width * 2
     /* 0x1C4 */ cPS2GraphicsMan* m_pGfxMan; // PSP name

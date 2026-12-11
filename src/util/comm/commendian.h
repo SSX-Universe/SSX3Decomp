@@ -17,13 +17,13 @@ extern const char D_00486778[];
 extern const char D_00486788[];
 
 // A counted byte array read from a comm stream (no source name).
-struct tUnknownCommDataArray
+struct tCommDataBlock
 {
-    tUnknownCommDataArray() : Count(0), Data(0) {}
+    tCommDataBlock() : Count(0), Data(0) {}
     /* 0x0 */ unsigned int Count;
     /* 0x4 */ char* Data;
 };
 
-int get_data(char** cursor, tUnknownCommDataArray*& data);
+int get_data(char** cursor, tCommDataBlock*& data);
 
 #endif /* UTIL_COMM_COMMENDIAN_H */

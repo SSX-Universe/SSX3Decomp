@@ -286,9 +286,9 @@ void cCamera::snapResultAlgorithm()
 }
 #endif
 
-INCLUDE_ASM("camera/camera", lookAt__16tUnknownFECameraRC8t4VectorT1);
+INCLUDE_ASM("camera/camera", lookAt__9cFECameraRC8t4VectorT1);
 #ifdef SKIP_ASM
-void tUnknownFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
+void cFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
 {
     cDEFAULT_3ChaseAlgorithm algorithm;
     algorithm.CamTargetPos = target;

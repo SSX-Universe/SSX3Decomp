@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstautov", SNDSTRM_autovol);
 // Fades a stream's volume to a new level over fadeTime (passed on in tenths).
 int SNDSTRM_autovol(int handle, int fadeTime, int volume)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

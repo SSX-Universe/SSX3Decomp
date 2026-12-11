@@ -1,12 +1,12 @@
 #include "common.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("_Unknown/func_0031A308", save__16tUnknownVu0State);
+INCLUDE_ASM("_Unknown/func_0031A308", save__9tVu0State);
 #ifdef SKIP_ASM
 // Saves the VU0 state to this 0x210-byte buffer: VF1-VF31 at +0x0..+0x1E0, the accumulator at +0x1F0 (read out through
 // VF1 with vmaddx once VF1 is saved), the MAC flags at +0x200, the status flags at +0x204, Q (after vwaitq) at +0x208
 // and the clip flags at +0x20C. restore restores it.
-void tUnknownVu0State::save()
+void tVu0State::save()
 {
     asm volatile(".set push\n"
         ".set noreorder\n"

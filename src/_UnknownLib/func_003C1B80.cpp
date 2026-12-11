@@ -22,7 +22,7 @@ INCLUDE_ASM("_UnknownLib/func_003C1B80", SNDPLATFORM_init__Fv);
 int SNDPLATFORM_init()
 {
     char path[0x80];
-    struct tUnknownSndMixParams mix;
+    struct MIXCONFIG mix;
     int rate;
     int stateSize;
     int workSize;

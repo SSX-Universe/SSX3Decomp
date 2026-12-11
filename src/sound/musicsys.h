@@ -57,10 +57,10 @@ public:
 };
 
 // The object cMusicSys keeps at 0x408 (no known name).
-struct tUnknownMusicStream {
-    tUnknownMusicStream(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+struct cMusicStream {
+    cMusicStream(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
                         signed char volume, float* volControl, int bank, int load);
-    ~tUnknownMusicStream();
+    ~cMusicStream();
     int IsLoopBankBusy(cBankManager* banks); // whether the stream's bank is still in use
     void Pause(); // sets the stream's pitch to 0 and calls PATH_pause(..., 1)
     void Resume(); // sets the pitch back to 0x1000 and calls PATH_pause(..., 0)
@@ -75,7 +75,7 @@ struct tUnknownMusicStream {
     int GetRandomBank(); // a random number below Song->Unknown40
     int GetRandomPhraseOffset(); // descriptive name
     int GetPosition();
-    int GetStatus(tUnknownStreamStatus* overhead); // descriptive name
+    int GetStatus(SNDSTREAMSTATUS* overhead); // descriptive name
     void GetRequestStatus(SNDREQUESTSTATUS* status); // descriptive name
     float GetCurrentTime(); // the request's current time, or 0
     float GetTimeToEnd(); // the request's time to end, or GetBarLength()
@@ -114,7 +114,7 @@ struct tUnknownMusicStream {
 };
 
 // Allocates a stream and constructs it (sound/musicsys).
-tUnknownMusicStream* NewSongInstance(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor, // descriptive name
+cMusicStream* NewSongInstance(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor, // descriptive name
                                    signed char volume, float* volControl, int bank, int load);
 
 // The music system: cSSXAudio's base at 0x118 (see docs/notes/musicsys.md). Only the members used by decompiled
@@ -131,7 +131,7 @@ public:
     void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into Unknown400
     int MUSIC_GetStreamHandle(); // -1 without a stream
     // Inline in the original (July 17 .gnu.linkonce.t copies); retail emits them out of line.
-    tUnknownMusicStream* MUSIC_Current();
+    cMusicStream* MUSIC_Current();
     int MUSIC_GetNumSongs();
     int MUSIC_GetNumActiveSongs();
     int MUSIC_GetNumFESongs();
@@ -164,7 +164,7 @@ public:
     void MUSIC_LoadLoopBank();
     void MUSIC_StartBeatMonitor();
     void MUSIC_StopBeatMonitor();
-    void MUSIC_QueueBeat(tUnknownMusicStream* stream);
+    void MUSIC_QueueBeat(cMusicStream* stream);
     int MUSIC_BeatMonitorCallback(cController& controller, cMonitorInstance* instance); // monitor callback
     int MUSIC_LoopBankFreeCallback(cController& controller, cMonitorInstance* instance); // monitor callback
     void MUSIC_LoadFile(const char* name, int sync); // loads a file into the buffer
@@ -212,7 +212,7 @@ public:
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;
     /* 0x400 */ unsigned long Unknown400; // a copy of PlayedSongMask (cSSXAudio::SetActivePlayList)
-    /* 0x408 */ tUnknownMusicStream* Unknown408;
+    /* 0x408 */ cMusicStream* Unknown408;
     /* 0x40C */ float Unknown40C; // volume fade: step per call,
     /* 0x410 */ float Unknown410; // current volume
     /* 0x414 */ int Unknown414;   // and target
@@ -242,7 +242,7 @@ inline void cMusicSys::ClearSongPlaying()
     Unknown418 = 0;
 }
 
-inline tUnknownMusicStream* cMusicSys::MUSIC_Current()
+inline cMusicStream* cMusicSys::MUSIC_Current()
 {
     return Unknown408;
 }

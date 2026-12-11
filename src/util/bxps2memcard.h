@@ -39,7 +39,7 @@ struct tUnknownMemCardFile {
 };
 
 // A libmc directory entry (sceMcTblGetDir). Size 0x40.
-struct tUnknownMemCardDirEntry {
+struct sceMcTblGetDir {
     /* 0x00 */ char Unknown00[0x20];
     /* 0x20 */ char Name[0x20];
 };
@@ -199,7 +199,7 @@ public:
     /* 0x0480 */ char Unknown0480[0x10]; // a libmc directory entry, filled by sceMcGetDir
     /* 0x0490 */ int FileSize;           // its FileSizeByte
     /* 0x0494 */ char Unknown0494[0x2C];
-    /* 0x04C0 */ tUnknownMemCardDirEntry DirEntries[0x40];
+    /* 0x04C0 */ sceMcTblGetDir DirEntries[0x40];
     /* 0x14C0 */ char ProductCode[0x20];
     /* 0x14E0 */ int Unknown14E0;
     /* 0x14E4 */ int Unknown14E4;

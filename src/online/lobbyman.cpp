@@ -88,7 +88,7 @@ const char* getCountryCode()
 
 INCLUDE_ASM("online/lobbyman", getConnMan__Fv);
 #ifdef SKIP_ASM
-tUnknownConnMan* getConnMan()
+cConnMan* getConnMan()
 {
     return &SSXApp->m_pAptFE->ConnMan;
 }
@@ -1605,7 +1605,7 @@ void LobbyMan::onQuickMatchResponse(LobbyApiMsgT* msg)
     if (error == 0) {
         char persona[256];
         char room[256];
-        online::tUnknownFindPlayerData stats;
+        online::tFindPlayerData stats;
         char stat[256];
         int values[16];
         TagFieldGetString(TagFieldFind(msg->Data, "PERS"), persona, 256, "");
@@ -1652,7 +1652,7 @@ void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
         char text3[256];
         char stat[32];
         int values[16];
-        online::tUnknownFindPlayerData stats;
+        online::tFindPlayerData stats;
         TagFieldGetString(TagFieldFind(msg->Data, "M"), text1, 256, "");
         TagFieldGetString(TagFieldFind(msg->Data, "N"), text2, 256, "");
         TagFieldGetString(TagFieldFind(msg->Data, "A"), text3, 256, "");
@@ -3447,19 +3447,19 @@ cPrivateMessage* BuddyMan::getMessage(int index)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", __15tUnknownConnMan);
+INCLUDE_ASM("online/lobbyman", __8cConnMan);
 #ifdef SKIP_ASM
-tUnknownConnMan::tUnknownConnMan() : Unknown0(0) {}
+cConnMan::cConnMan() : Unknown0(0) {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", _$_15tUnknownConnMan);
+INCLUDE_ASM("online/lobbyman", _$_8cConnMan);
 #ifdef SKIP_ASM
-tUnknownConnMan::~tUnknownConnMan() {}
+cConnMan::~cConnMan() {}
 #endif
 
-INCLUDE_ASM("online/lobbyman", connect__15tUnknownConnMani);
+INCLUDE_ASM("online/lobbyman", connect__8cConnMani);
 #ifdef SKIP_ASM
-void tUnknownConnMan::connect(int netConn)
+void cConnMan::connect(int netConn)
 {
     cCommSystem::mCommSystem->netConnConnect(netConn);
     float timeout;
@@ -3473,9 +3473,9 @@ void tUnknownConnMan::connect(int netConn)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", disconnect__15tUnknownConnMani);
+INCLUDE_ASM("online/lobbyman", disconnect__8cConnMani);
 #ifdef SKIP_ASM
-void tUnknownConnMan::disconnect(int error)
+void cConnMan::disconnect(int error)
 {
     BuddyMan::func_unknownInstance()->disconnect();
     LobbyMan::mLobbyMan->disconnect();
@@ -3491,7 +3491,7 @@ void tUnknownConnMan::disconnect(int error)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", update__15tUnknownConnMan);
+INCLUDE_ASM("online/lobbyman", update__8cConnMan);
 #ifdef SKIP_ASM
 // Updates the connection manager once per front-end frame (cConnMan_update in the DevvyDont decomp; name kept
 // func_). Connecting: a connected network posts a NetEvent of type 261 and moves to 2, a failed one disconnects with
@@ -3502,7 +3502,7 @@ static inline bool isNetState(int state)
     return cCommSystem::mCommSystem->mNetConnState == state;
 }
 
-void tUnknownConnMan::update()
+void cConnMan::update()
 {
     switch (Unknown0) {
     case 0:

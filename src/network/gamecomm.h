@@ -35,7 +35,7 @@ struct tGameCommQueue {
 };
 
 // What each machine sends in syncGame (no source name). Size 0x14.
-struct tUnknownSyncSettings {
+struct tSyncSettings {
     /* 0x00 */ int Broadband; // cCommSystem's mBroadBand
     /* 0x04 */ char Version[16];
 };
@@ -208,7 +208,7 @@ public:
     /* 0x0C0 */ unsigned int mPingAddress;
     /* 0x0C4 */ int mPingIDs[4];
     /* 0x0D4 */ unsigned int mAIRandSeed[6]; // the AI random seed that syncGame saves and restores
-    /* 0x0EC */ tUnknownSyncSettings mSync[2]; // [0] is the host's, [1] the client's (descriptive names)
+    /* 0x0EC */ tSyncSettings mSync[2]; // [0] is the host's, [1] the client's (descriptive names)
     /* 0x114 */ float mNetLatency[2];
     /* 0x11C */ float mLatency;
     /* 0x120 */ int mNumSamples;

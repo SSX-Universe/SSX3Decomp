@@ -47,10 +47,10 @@ public:
 
 // Overlay states with no confirmed class name (neither the PSP build nor the July 17 prototype ties one to these
 // vtables), named by retail vtable. 0x473ED8 shows 70peakchal_results and 0x473C50 shows 109MultiplayerStandings.
-class cUnknownOVState473ED8 : public cOVState {
+class cOVState_PEAKCHALLENGE_RESULTS : public cOVState {
 public:
-    cUnknownOVState473ED8(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cUnknownOVState473ED8();
+    cOVState_PEAKCHALLENGE_RESULTS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVState_PEAKCHALLENGE_RESULTS();
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual bool onInputBegin(cUIInput* input);
@@ -59,10 +59,10 @@ public:
     virtual void onGainFocus(cUIState* previous);
 };
 
-class cUnknownOVState473C50 : public cOVState {
+class cOVState_MULTIPLAYER_STANDINGS : public cOVState {
 public:
-    cUnknownOVState473C50(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cUnknownOVState473C50();
+    cOVState_MULTIPLAYER_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVState_MULTIPLAYER_STANDINGS();
     virtual void onCreateScreen();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
 };
@@ -72,14 +72,14 @@ public:
 extern const char D_0046E340[];
 
 // Two states that show the finishov screen.
-class cUnknownOVState473E00 : public cOVState {
+class cOVState_RACE_FINISHOV : public cOVState {
 public:
-    cUnknownOVState473E00(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+    cOVState_RACE_FINISHOV(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
     {
         Unknown0A0 = 1;
         setHashName(GetHashValue32(D_0046E340));
     }
-    virtual ~cUnknownOVState473E00();
+    virtual ~cOVState_RACE_FINISHOV();
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
@@ -90,14 +90,14 @@ public:
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 
-class cUnknownOVState473D28 : public cOVState {
+class cOVState_BASSSP_QUAL_FINISHOV : public cOVState {
 public:
-    cUnknownOVState473D28(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
+    cOVState_BASSSP_QUAL_FINISHOV(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id)
     {
         Unknown0A0 = 1;
         setHashName(GetHashValue32(D_0046E340));
     }
-    virtual ~cUnknownOVState473D28();
+    virtual ~cOVState_BASSSP_QUAL_FINISHOV();
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);

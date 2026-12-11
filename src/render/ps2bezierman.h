@@ -13,8 +13,8 @@ struct tUnknownVifCacheEntry {
 
 // An element with an empty constructor: retail keeps the set-up of a two-element constructor loop in
 // cPS2BezierMan's constructor. Which member holds the pair isn't known.
-struct tUnknownBezierElement {
-    tUnknownBezierElement() {}
+struct tBezierElement {
+    tBezierElement() {}
 
     float Unknown0; // Init sets the first to 8.0f
 };
@@ -97,7 +97,7 @@ public:
                        unsigned long*& packet);
 
     /* 0x0008 */ char Unknown008[0x8];
-    /* 0x0010 */ tUnknownBezierCache mCache;
+    /* 0x0010 */ tBezierCache mCache;
     /* 0x0330 */ char Unknown330[0xC];
     /* 0x033C */ float mNearLODcm;
     /* 0x0340 */ float mFarLODcm;
@@ -106,7 +106,7 @@ public:
     /* 0x034C */ bool mLightMapsEnabled;
     /* 0x0350 */ bool mShadowsEnabled;
     /* 0x0354 */ int mLmapStart;
-    /* 0x0358 */ tUnknownBezierElement Unknown358[2];
+    /* 0x0358 */ tBezierElement Unknown358[2];
     /* 0x0360 */ t4Matrix Unknown360; // loaded into VU1 for the normal pass (DrawSpecularPass)
     /* 0x03A0 */ char Unknown3A0[0x40];
     // VU1 parameters that DrawSparkles copies into the sparkle packet.

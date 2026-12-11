@@ -388,7 +388,7 @@ segments:
       - [0x10b1a8, cpp, fe/ovstates]
       - [0x10f938, cpp, fe/ovstatetrophy]
       - [0x10f9a0, cpp, _Unknown/func_0020E9A0]  # needs to be sorted
-      - [0x10faa0, cpp, _Unknown/tUnknownHUDRiderPart]
+      - [0x10faa0, cpp, _Unknown/cHUDRiderPart]
       - [0x10fd20, cpp, _Unknown/func_0020ED20]  # needs to be sorted
       - [0x10fda0, cpp, _Unknown/func_0020EDA0]  # needs to be sorted
       - [0x110b40, cpp, _Unknown/func_0020FB40]  # needs to be sorted
@@ -398,7 +398,7 @@ segments:
       - [0x111618, cpp, _Unknown/func_00210618]  # needs to be sorted
       - [0x111820, cpp, _Unknown/func_00210820]  # needs to be sorted
       - [0x1118f8, cpp, _Unknown/func_002108F8]  # needs to be sorted
-      - [0x111940, cpp, _Unknown/cUnknownOVState473248]
+      - [0x111940, cpp, _Unknown/cOVState_ONLINE_CHAT]
       - [0x112088, cpp, fe/ovstateprofile]
       - [0x113138, cpp, _Unknown/cOVState_AUTOSAVE]
       - [0x113680, cpp, _Unknown/func_00212680]  # needs to be sorted
@@ -481,7 +481,7 @@ segments:
       - [0x148e60, cpp, main/visualeffectsmenu]
       - [0x1511e8, cpp, main/aivisualeffectsmenu]
       - [0x1526d0, cpp, mem/memblock]
-      - [0x1526f0, cpp, _Unknown/func_002516F0]  # needs to be sorted
+      - [0x1526f0, cpp, _UnknownLib/func_002516F0]  # needs to be sorted
       - [0x152718, cpp, mem/memclass]
       - [0x152ac0, cpp, _Unknown/func_00251AC0]  # needs to be sorted
       - [0x152b50, cpp, _Unknown/func_00251B50]  # needs to be sorted
@@ -500,7 +500,7 @@ segments:
       - [0x1533d0, cpp, _Unknown/func_002523D0]  # needs to be sorted
       - [0x1535f8, cpp, _Unknown/func_002525F8]  # needs to be sorted
       - [0x153648, cpp, mem/memstd]
-      - [0x1536b8, cpp, _Unknown/func_002526B8]  # needs to be sorted
+      - [0x1536b8, cpp, _UnknownLib/func_002526B8]  # needs to be sorted
       - [0x153718, cpp, mem/resize]
       - [0x153980, cpp, mem/memalloc]
       - [0x153fc8, cpp, _Unknown/func_00252FC8]  # needs to be sorted
@@ -1350,7 +1350,7 @@ segments:
       - [0x2b20d0, cpp, _UnknownLib/func_003B10D0]  # needs to be sorted
       - [0x2b2140, cpp, _UnknownLib/func_003B1140]  # needs to be sorted
       - [0x2b21a0, cpp, _UnknownLib/func_003B11A0]  # needs to be sorted
-      - [0x2b21e8, cpp, _Unknown/func_003B11E8]  # needs to be sorted
+      - [0x2b21e8, cpp, _UnknownLib/func_003B11E8]  # needs to be sorted
       - [0x2b21f0, c, _UnknownLib/func_003B11F0]  # needs to be sorted
       - [0x2b2228, c, _UnknownLib/func_003B1228]  # needs to be sorted
       - [0x2b2258, c, _UnknownLib/func_003B1258]  # needs to be sorted
@@ -1534,7 +1534,7 @@ segments:
       - [0x2c29a8, c, _UnknownLib/func_003C19A8]  # needs to be sorted
       - [0x2c2b80, cpp, _UnknownLib/func_003C1B80]  # needs to be sorted
       - [0x2c3268, c, _UnknownLib/func_003C2268]  # needs to be sorted
-      - [0x2c3438, cpp, _Unknown/func_003C2438]  # needs to be sorted
+      - [0x2c3438, cpp, _UnknownLib/func_003C2438]  # needs to be sorted
       - [0x2c3440, cpp, _UnknownLib/func_003C2440]  # needs to be sorted
       - [0x2c35e0, cpp, _UnknownLib/func_003C25E0]  # needs to be sorted
       - [0x2c37e0, c, _UnknownLib/func_003C27E0]  # needs to be sorted
@@ -1638,7 +1638,7 @@ segments:
       - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted
       - [0x2c8600, c, _UnknownLib/func_003C7600]  # needs to be sorted
       - [0x2c8828, c, _UnknownLib/func_003C7828]  # needs to be sorted
-      - [0x2c8aa8, c, _Unknown/func_003C7AA8]  # needs to be sorted
+      - [0x2c8aa8, c, _UnknownLib/func_003C7AA8]  # needs to be sorted
       - [0x2c8ab0, c, _UnknownLib/func_003C7AB0]  # needs to be sorted
       - [0x2c8cc0, c, _UnknownLib/func_003C7CC0]  # needs to be sorted
       - [0x2c8ce0, c, _UnknownLib/func_003C7CE0]  # needs to be sorted
@@ -1820,10 +1820,10 @@ segments:
       - [0x2d2608, c, _UnknownLib/func_003D1608]  # needs to be sorted
       - [0x2d2658, c, _UnknownLib/func_003D1658]  # needs to be sorted
       - [0x2d2690, c, _UnknownLib/func_003D1690]  # needs to be sorted
-      - [0x2d26c8, cpp, _Unknown/func_003D16C8]  # needs to be sorted
+      - [0x2d26c8, cpp, _UnknownLib/func_003D16C8]  # needs to be sorted
       - [0x2d26d0, c, _UnknownLib/func_003D16D0]  # needs to be sorted
       - [0x2d26e0, c, _UnknownLib/func_003D16E0]  # needs to be sorted
-      - [0x2d26e8, cpp, _Unknown/func_003D16E8]  # needs to be sorted
+      - [0x2d26e8, cpp, _UnknownLib/func_003D16E8]  # needs to be sorted
       - [0x2d26f0, c, _UnknownLib/func_003D16F0]  # needs to be sorted
       - [0x2d2940, c, _UnknownLib/func_003D1940]  # needs to be sorted
       - [0x2d2a88, c, _UnknownLib/func_003D1A88]  # needs to be sorted
@@ -1844,7 +1844,7 @@ segments:
       - [0x2d3fa0, c, _UnknownLib/func_003D2FA0]  # needs to be sorted
       - [0x2d3fc0, c, _UnknownLib/func_003D2FC0]  # needs to be sorted
       - [0x2d3fe0, c, _UnknownLib/func_003D2FE0]  # needs to be sorted
-      - [0x2d4010, cpp, _Unknown/func_003D3010]  # needs to be sorted
+      - [0x2d4010, cpp, _UnknownLib/func_003D3010]  # needs to be sorted
       - [0x2d4018, c, _UnknownLib/func_003D3018]  # needs to be sorted
       - [0x2d4030, c, _UnknownLib/func_003D3030]  # needs to be sorted
       - [0x2d4058, c, _UnknownLib/func_003D3058]  # needs to be sorted
@@ -2119,9 +2119,9 @@ segments:
       - [0x32e470, asm, libgcc/_moddi3]
       - [0x32ead8, asm, libgcc/_umoddi3]
       - [0x32f020, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame]  # needs to be sorted
-      - [0x32f0b0, cpp, _Unknown/func_0042E0B0]  # needs to be sorted
+      - [0x32f0b0, cpp, _UnknownLib/func_0042E0B0]  # needs to be sorted
       - [0x32f0b8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vn]  # needs to be sorted
-      - [0x32f0c0, cpp, _Unknown/func_0042E0C0]  # needs to be sorted
+      - [0x32f0c0, cpp, _UnknownLib/func_0042E0C0]  # needs to be sorted
       - [0x32f0c8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___nw]  # needs to be sorted
       - [0x32f0d0, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vd]  # needs to be sorted
       - [0x32f0f8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___dl]  # needs to be sorted
@@ -2134,9 +2134,9 @@ segments:
       - [0x32f2b0, cpp, _UnknownLib/func_0042E2B0]  # needs to be sorted
       - [0x32f2f0, cpp, _UnknownLib/GetCodecIData]  # needs to be sorted
       - [0x32f2f8, cpp, _UnknownLib/HasCodec]  # needs to be sorted
-      - [0x32f308, cpp, _Unknown/func_0042E308]  # needs to be sorted
+      - [0x32f308, cpp, _UnknownLib/func_0042E308]  # needs to be sorted
       - [0x32f310, cpp, _UnknownLib/func_0042E310]  # needs to be sorted
-      - [0x32f318, cpp, _Unknown/func_0042E318]  # needs to be sorted
+      - [0x32f318, cpp, _UnknownLib/func_0042E318]  # needs to be sorted
       - [0x32f320, cpp, _UnknownLib/func_0042E320]  # needs to be sorted
       - [0x32f328, cpp, _UnknownLib/func_0042E328]  # needs to be sorted
       - [0x32f350, cpp, _UnknownLib/func_0042E350]  # needs to be sorted

@@ -28,10 +28,10 @@ struct tUnknownCrowd3DSectionState {
 // One of the five blocks the 3D crowd manager keeps: up to 32 instances that share an animated model, and
 // the animation state they are drawn with (no source name). Size 0x1F4. Its methods are unnamed (see
 // docs/unnamed_symbols.md).
-class tUnknownCrowd3DSection : public tUnknownCrowd3DSectionState {
+class tCrowd3DBlock : public tUnknownCrowd3DSectionState {
 public:
-    tUnknownCrowd3DSection() { init(); } // descriptive name
-    ~tUnknownCrowd3DSection() { purge(); } // descriptive name
+    tCrowd3DBlock() { init(); } // descriptive name
+    ~tCrowd3DBlock() { purge(); } // descriptive name
 
     void init();                       // empties the block
     void purge();                       // frees the animation data
@@ -78,7 +78,7 @@ public:
     void writeToReplayFrame(cReplayFramePtr* data); // saves to a replay frame
     void readFromReplayFrame(cReplayFramePtr* data); // restores from a replay frame
 
-    /* 0x000 */ tUnknownCrowd3DSection Sections[5];
+    /* 0x000 */ tCrowd3DBlock Sections[5];
 };
 
 extern cCrowdMan3d* TheCrowdMan3d;

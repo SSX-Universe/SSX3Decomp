@@ -6,8 +6,8 @@ INCLUDE_ASM("snd/cmn/sstrstat", SNDSTRM_requeststatus);
 // A stream request's state (0 not started, 1 queued, 2 playing, 3 finished) and its times in milliseconds.
 int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
 {
-    tUnknownSndStream* stream;
-    tUnknownSndRequest* request;
+    SNDSTREAMCHANNEL* stream;
+    SNDSTREAMREQUEST* request;
     unsigned int rate;
 
     status->state = 0;

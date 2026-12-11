@@ -31,10 +31,10 @@ INCLUDE_ASM("inline/festatenetbase_1DE7B0", setPlayerOptionsShown__11cFEStateNet
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", canProcessEvents__11cFEStateNet);
 
 // The default constructor (never called).
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", __24cUnknownFEStateNet46B6F8);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", __13cFEBlankPopup);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE870__24cUnknownFEStateNet46B6F8);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE870__13cFEBlankPopup);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", updateSkip__24cUnknownFEStateNet46B6F8);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", updateSkip__13cFEBlankPopup);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", _$_24cUnknownFEStateNet46B6F8);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", _$_13cFEBlankPopup);

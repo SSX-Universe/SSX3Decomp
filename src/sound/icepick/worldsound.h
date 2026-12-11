@@ -58,7 +58,7 @@ struct tAudioVolumeAmbient : public tAudioVolume {
 };
 
 // The data tInstanceAudio points to: a header, NumUnknown00 words, then NumVolumes volume records. No PSP name.
-struct tUnknownAudioVolumeData {
+struct tInstanceAudioData {
     /* 0x0 */ int NumUnknown00;
     /* 0x4 */ int NumVolumes;
     /* 0x8 */ char Unknown08[1]; // the words, then the volume records
@@ -75,7 +75,7 @@ struct tInstanceAudio : public nash::Node {
     };
     // An offset from the start of the audio file until resolved.
     union {
-        /* 0x10 */ tUnknownAudioVolumeData* Unknown10;
+        /* 0x10 */ tInstanceAudioData* Unknown10;
         /* 0x10 */ int Unknown10Offset;
     };
     /* 0x14 */ char Unknown14[0x4];

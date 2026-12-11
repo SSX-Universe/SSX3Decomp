@@ -360,7 +360,7 @@ INCLUDE_ASM("be/bedbreward", purge__11cBERewardDB);
 void cBERewardDB::purge()
 {
     if (mRewardFileIndex >= 0) {
-        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         files->releaseFile(0, mRewardFileIndex);
         files->freeSlot(0, mRewardFileIndex);
     }
@@ -396,7 +396,7 @@ INCLUDE_ASM("be/bedbreward", update__11cBERewardDB);
 void cBERewardDB::update()
 {
     if (mRewardFileIndex >= 0) {
-        tUnknownBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
+        cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
         if (files->isLoaded(0, mRewardFileIndex)) {
             initRewards((char*)files->takeData(0, mRewardFileIndex));
             files->releaseFile(0, mRewardFileIndex);

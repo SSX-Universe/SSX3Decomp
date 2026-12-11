@@ -7,7 +7,7 @@ INCLUDE_ASM("snd/cmn/sstsetgl", SNDSTRM_setgreedylevel);
 // Passes a value to the file stream under a sound stream (STREAM_setgreedylevel).
 int SNDSTRM_setgreedylevel(int handle, int value)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

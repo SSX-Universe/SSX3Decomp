@@ -214,7 +214,7 @@ void tagFieldGetEscaped(const char* field, char* buffer, int length, const char*
 void startLobbyRace(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
 
 // A player's lobby record (no source name). Size 0x14.
-struct tUnknownPlayerStats {
+struct tLobbyPlayerStats {
     /* 0x00 */ int Rank;
     /* 0x04 */ int Wins;
     /* 0x08 */ int NumGames;
@@ -236,7 +236,7 @@ public:
     /* 0x1C */ bool Unknown1C; // rule bit 8
     /* 0x20 */ int NumberAI;
     /* 0x24 */ bool Unknown24; // rule bit 7
-    /* 0x28 */ tUnknownPlayerStats Stats; // the challenger's record
+    /* 0x28 */ tLobbyPlayerStats Stats; // the challenger's record
     virtual ~cChallenger(); // vtable pointer at 0x3C
 };
 
@@ -291,7 +291,7 @@ void postFEEvent(online::Event* event);
 
 // The challenge race's four strings in LobbyMan (no source name; DevvyDont's sMatchStrings). One sub-object: the
 // LobbyMan destructor destroys the four from one base address. Size 0x10.
-struct tUnknownMatchStrings {
+struct tMatchStrings {
     /* 0x0 */ cBXString Unknown00; // its NAME (the debug lobby shows it)
     /* 0x4 */ cBXString Unknown04; // the challenger's text (cFEStateChallengeReceivedPopup)
     /* 0x8 */ cBXString Unknown08; // its HOST player
@@ -471,7 +471,7 @@ public:
     /* 0x80 */ cBXString Unknown80; // the current room's name
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
     // The challenge race, from the lobby's play message (onplaymsg):
-    /* 0x88 */ tUnknownMatchStrings Unknown88;
+    /* 0x88 */ tMatchStrings Unknown88;
     /* 0x98 */ cBXString Unknown98; // the other player (the one being challenged); also the buddy presence text
     /* 0x9C */ cBXString Unknown9C; // its AUTH text
     /* 0xA0 */ int UnknownA0; // its WHEN time
@@ -480,8 +480,8 @@ public:
     /* 0xAC */ unsigned int UnknownAC;
     /* 0xB0 */ int UnknownB0; // the challenge race's seed (the debug lobby shows it)
     /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
-    /* 0xB8 */ tUnknownPlayerStats UnknownB8; // this player's record
-    /* 0xCC */ tUnknownPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
+    /* 0xB8 */ tLobbyPlayerStats UnknownB8; // this player's record
+    /* 0xCC */ tLobbyPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
     /* 0xE0 */ float mRequestTimeout; // seconds (sendRequest)
     /* 0xE4 */ float UnknownE4; // counts down by the frame time (update)
     /* 0xE8 */ cBXString UnknownE8;
@@ -500,8 +500,8 @@ public:
 
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a
 // disconnect, and the function that takes it.
-struct tUnknownConnMan;
-tUnknownConnMan* getConnMan(); // the front end's connection manager
+struct cConnMan;
+cConnMan* getConnMan(); // the front end's connection manager
 
 // Sets a text field, with a leading "'" made a "`" first (unnamed).
 void tagFieldSetEscaped(char* record, int reclen, const char* name, const char* value);

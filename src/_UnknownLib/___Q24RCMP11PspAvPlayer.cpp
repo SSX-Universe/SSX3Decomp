@@ -4,13 +4,13 @@
 
 extern "C" void DestroyAudio(void* audio, int flags); // the movie audio stream's destructor
 // The memory callbacks FILESYS_getopts fills in (the caller sets size first); Unknown8 frees a block.
-struct tUnknownMemCallbacks {
+struct tRCMPMemCallbacks {
     int size;
     void* Unknown4;
     void (*Free)(void* ptr);
     char Unknown0C[0x14];
 };
-extern "C" void FILESYS_getopts(tUnknownMemCallbacks* callbacks);
+extern "C" void FILESYS_getopts(tRCMPMemCallbacks* callbacks);
 
 INCLUDE_ASM("_UnknownLib/___Q24RCMP11PspAvPlayer", _$_Q24RCMP11PspAvPlayer);
 #ifdef SKIP_ASM
@@ -36,7 +36,7 @@ RCMP::PspAvPlayer::~PspAvPlayer()
     }
     void* buffer20 = Unknown20;
     if (buffer20) {
-        tUnknownMemCallbacks callbacks;
+        tRCMPMemCallbacks callbacks;
         callbacks.size = 0x20;
         FILESYS_getopts(&callbacks);
         callbacks.Free(buffer20);
@@ -44,7 +44,7 @@ RCMP::PspAvPlayer::~PspAvPlayer()
     }
     void* buffer28 = Unknown28;
     if (buffer28) {
-        tUnknownMemCallbacks callbacks;
+        tRCMPMemCallbacks callbacks;
         callbacks.size = 0x20;
         FILESYS_getopts(&callbacks);
         callbacks.Free(buffer28);

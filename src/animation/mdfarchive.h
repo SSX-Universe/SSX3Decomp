@@ -10,14 +10,14 @@ struct tMdfBlendedMatrix;
 
 // One key of a tUnknownMdfMaterial track: an offset into the model data, made a pointer by ResolveCharModel,
 // and a second offset relative to it. Size 0x8.
-struct tUnknownMdfKey {
+struct tMdfKey {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4;
 };
 
 // Size 0x8.
 struct tUnknownMdfTrack {
-    /* 0x0 */ tUnknownMdfKey* Keys;
+    /* 0x0 */ tMdfKey* Keys;
     /* 0x4 */ int NumKeys;
 };
 

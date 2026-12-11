@@ -217,19 +217,19 @@ public:
 
 // An overlay with no virtual functions of its own besides its destructor (unnamed; retail vtable 0x00474B80).
 // cOVStateManager::triggerOverlay builds it for state 0xE.
-class cUnknownOVState474B80 : public cOVState {
+class cOVState_BASSSP_FINAL_FINISHOV : public cOVState {
 public:
-    cUnknownOVState474B80(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cUnknownOVState474B80() {}
+    cOVState_BASSSP_FINAL_FINISHOV(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVState_BASSSP_FINAL_FINISHOV() {}
 };
 
 // An overlay built by cOVStateManager::triggerOverlay for state 0x28 (unnamed; retail vtable 0x00473248, size
 // 0xE4). Only what decompiled code uses is declared.
-class cUnknownOVState473248 : public cOVState {
+class cOVState_ONLINE_CHAT : public cOVState {
 public:
-    cUnknownOVState473248() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cUnknownOVState473248(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
-    virtual ~cUnknownOVState473248();
+    cOVState_ONLINE_CHAT() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
+    cOVState_ONLINE_CHAT(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    virtual ~cOVState_ONLINE_CHAT();
     void onCreateScreen();
     bool onGainTransition(bool firstTime);
     void onUpdate();
@@ -306,7 +306,7 @@ inline cOVState_TOPTIMES::~cOVState_TOPTIMES()
 
 // Out-of-line copies in inline/ovstates_221408 (#pragma implementation).
 
-inline cUnknownOVState473248::~cUnknownOVState473248()
+inline cOVState_ONLINE_CHAT::~cOVState_ONLINE_CHAT()
 {
 }
 

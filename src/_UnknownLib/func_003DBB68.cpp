@@ -3,7 +3,7 @@
 
 // A locale (.loc) file's header (little-endian fields); only what LOC_getstring reads is named. The fields are read
 // byte by byte through their addresses.
-struct tUnknownLocaleHeader {
+struct LOCALE_HEADER {
     /* 0x00 */ char Unknown00[4];
     /* 0x04 */ unsigned int ChunkSize;
     /* 0x08 */ unsigned int Flags; // bit 0: has an index
@@ -11,7 +11,7 @@ struct tUnknownLocaleHeader {
     /* 0x0E */ unsigned short LanguageId;
 };
 // One language's chunk; only the string count is named, the string offsets follow it.
-struct tUnknownLocaleLanguage {
+struct LOCALE_LANGUAGE {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ unsigned int StringCount;
 };
@@ -36,15 +36,15 @@ INCLUDE_ASM("_UnknownLib/func_003DBB68", LOC_getstring__FPCcUi);
 // offset table after the header; its string offsets follow it.
 unsigned short* LOC_getstring(const char* data, unsigned int id)
 {
-    const tUnknownLocaleHeader* header = reinterpret_cast<const tUnknownLocaleHeader*>(data);
-    const tUnknownLocaleLanguage* language;
+    const LOCALE_HEADER* header = reinterpret_cast<const LOCALE_HEADER*>(data);
+    const LOCALE_LANGUAGE* language;
     const unsigned char* string;
     int index = id;
     if (readWord(&header->Flags) & 1) {
         index = getstringidbyindex(index & 0xFFFF, reinterpret_cast<unsigned char*>(const_cast<char*>(data)) +
                                                    readWord(&header->ChunkSize));
     }
-    language = reinterpret_cast<const tUnknownLocaleLanguage*>(
+    language = reinterpret_cast<const LOCALE_LANGUAGE*>(
         data + readWord(reinterpret_cast<const unsigned int*>(header + 1) + readHalf(&header->LanguageId)));
     string = reinterpret_cast<const unsigned char*>(language);
     if (index >= 0 && static_cast<unsigned int>(index) < readWord(&language->StringCount)) {

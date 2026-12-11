@@ -146,7 +146,7 @@ int cSSXAudio::MusicBeatCallback(cMonitorInstance* cue)
     int* beatIndex = &cue->mData2;
     int phraseStart = cue->mData1;
     int beatLength = cue->mData3;
-    tUnknownMusicStream* stream = static_cast<tUnknownMusicStream*>(cue->mPtr);
+    cMusicStream* stream = static_cast<cMusicStream*>(cue->mPtr);
     cSongConfiguration* song = stream->Song;
     int bank = stream->Unknown34;
     int asyncLevel = song->mAsyncLevel;
@@ -762,7 +762,7 @@ INCLUDE_ASM("sound/ssxMusic", MusicRequestCallback__9cSSXAudioP16cMonitorInstanc
 // music stream or it has stopped (-1), or when the monitor second data word is 1.
 int cSSXAudio::MusicRequestCallback(cMonitorInstance* instance)
 {
-    tUnknownMusicStream* stream = GetMusicSys()->Unknown408;
+    cMusicStream* stream = GetMusicSys()->Unknown408;
     if (!stream || stream->GetPosition() == -1) {
         Unknown6274 = 1;
         Unknown6278 = instance->mData1;

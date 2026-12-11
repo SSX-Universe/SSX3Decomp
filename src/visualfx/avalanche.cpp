@@ -157,7 +157,7 @@ INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
 // Where the node is at currTime: steps the last key frame along the packed history to the frame before
 // currTime (from the start when time went back), then lerps toward the next frame. After a replay restore,
 // the emitter is updated at each step on the way.
-tUnknownAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
+tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
 {
     calculateScale(currTime);
     tAvalancheNode* node = m_node;
@@ -229,7 +229,7 @@ tUnknownAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
             m_updateEmitters = 0;
         }
     }
-    tUnknownAvalancheFrameData data;
+    tAvalancheFrameData data;
     tAvalanchePackedFrameData* history = &m_node->m_history[keyFrame];
     data.position =
         t4Vector(history->m_x * t * 2.0f, history->m_y * t * 2.0f, history->m_z * t * 2.0f, 0.0f) +
@@ -584,7 +584,7 @@ bool tActiveAvalancheNode::update(float currTime)
         return false;
     }
     currTime *= m_node->m_speed;
-    tUnknownAvalancheFrameData data = getFrameData(currTime);
+    tAvalancheFrameData data = getFrameData(currTime);
 
     if (currTime * 30.0f < m_node->m_life) {
         // Retail takes the two addresses the emitter needs as it copies.

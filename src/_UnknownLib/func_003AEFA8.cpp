@@ -8,7 +8,7 @@ INCLUDE_ASM("_UnknownLib/func_003AEFA8", IsAudioFinished__Q24RCMP14PspAudioPlaye
 bool RCMP::PspAudioPlayer::IsAudioFinished()
 {
     SNDREQUESTSTATUS request;
-    tUnknownStreamStatus status;
+    SNDSTREAMSTATUS status;
 
     SNDSYS_entercritical();
     if (SNDSTRM_status(Stream, &status) >= 0 && SNDSTRM_requeststatus(status.CurrentRequest, &request) >= 0) {

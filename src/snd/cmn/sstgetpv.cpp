@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstgetpv", SNDSTRM_getprogvol);
 // A stream's volume: its voice's current one, or the last one set when the voice is not playing.
 int SNDSTRM_getprogvol(int handle)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

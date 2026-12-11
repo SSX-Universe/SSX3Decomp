@@ -2,13 +2,13 @@
 #include "_UnknownLib/avsubtitle.h"
 
 // The justification keyword table and its values, copied into locals by value like an initialised local array.
-struct tUnknownJustifyNames {
+struct tJustifyNames {
     const char* names[5];
 };
 struct tUnknownJustifyValues {
     RCMP::AV_SUBTITLE::JUSTIFY_ENUM values[5];
 };
-extern const tUnknownJustifyNames D_00495290;
+extern const tJustifyNames D_00495290;
 extern const tUnknownJustifyValues D_004952A8;
 
 
@@ -31,7 +31,7 @@ RCMP::AV_SUBTITLE::JUSTIFY_ENUM FindJust(char* text, unsigned int length)
             break;
         }
     }
-    tUnknownJustifyNames names = D_00495290;
+    tJustifyNames names = D_00495290;
     tUnknownJustifyValues values = D_004952A8;
     justify = (RCMP::AV_SUBTITLE::JUSTIFY_ENUM)-1;
     for (j = 0; j < 5; j++) {

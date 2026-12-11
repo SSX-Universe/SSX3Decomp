@@ -10,7 +10,7 @@ enum eGMTexelFormat {};
 enum eGMClutFormat {};
 
 // The GS TEX1 register (the SDK's sceGsTex1).
-struct tUnknownGsTex1 {
+struct sceGsTex1 {
     unsigned long LCM : 1;
     unsigned long Pad0 : 1;
     unsigned long MXL : 3;
@@ -25,7 +25,7 @@ struct tUnknownGsTex1 {
 };
 
 // The GS TEX0 register (the SDK's sceGsTex0).
-struct tUnknownGsTex0 {
+struct sceGsTex0 {
     unsigned long TBP0 : 14;
     unsigned long TBW : 6;
     unsigned long PSM : 6;
@@ -54,8 +54,8 @@ struct tPS2TexInfo {
     /* 0x24 */ int Unknown24; // the last mip level
     /* 0x28 */ int Unknown28[2]; // -1 while the matching block isn't held
     /* 0x30 */ int mBlock[2];
-    /* 0x38 */ tUnknownGsTex0 mTex0;
-    /* 0x40 */ tUnknownGsTex1 mTex1;
+    /* 0x38 */ sceGsTex0 mTex0;
+    /* 0x40 */ sceGsTex1 mTex1;
     /* 0x48 */ unsigned long mMipTbp[2]; // MIPTBP1 and MIPTBP2 with only the TBW fields set
 };
 
@@ -66,7 +66,7 @@ union tPS2TexSlot {
 };
 
 // One block of texture memory (no source name). Size 0x1C.
-struct tUnknownTexBlock {
+struct tTexBlock {
     /* 0x00 */ int mFlags; // bit 0: in use
     /* 0x04 */ int mSize;
     /* 0x08 */ int mId;
@@ -90,7 +90,7 @@ extern tUnknownTexUsage gTexUsage[2000];
 // block table is used through mBlocks, which can point at its uncached address.
 struct tUnknownTexMemMan {
     tUnknownTexMemMan() { mBlocks = mBlockData; } // inlined in cPS2GraphicsMan::Init's new
-    tUnknownTexBlock* GetBlock(int block) { return &mBlocks[block]; }
+    tTexBlock* GetBlock(int block) { return &mBlocks[block]; }
     void init(int base, int size, tPS2TexSlot* slots); // sets the memory range up
     void copyToScratchpad();                                       // switches to the uncached block table
     void copyFromScratchpad();                                       // switches back
@@ -112,13 +112,13 @@ struct tUnknownTexMemMan {
     int findBlock(int id);     // the used block holding id, or -1
     void freeTexture(int id);    // frees a texture's blocks
 
-    /* 0x0000 */ tUnknownTexBlock mBlockData[292];
-    /* 0x1FF0 */ tUnknownTexBlock* mBlocks;
+    /* 0x0000 */ tTexBlock mBlockData[292];
+    /* 0x1FF0 */ tTexBlock* mBlocks;
     /* 0x1FF4 */ int mSize;
-    /* 0x1FF8 */ tUnknownTexBlock mBucketHeads[17];
-    /* 0x21D4 */ tUnknownTexBlock mFreeHeads[17];
-    /* 0x23B0 */ tUnknownTexBlock mListHead;
-    /* 0x23CC */ tUnknownTexBlock mUnusedHead;
+    /* 0x1FF8 */ tTexBlock mBucketHeads[17];
+    /* 0x21D4 */ tTexBlock mFreeHeads[17];
+    /* 0x23B0 */ tTexBlock mListHead;
+    /* 0x23CC */ tTexBlock mUnusedHead;
     /* 0x23E8 */ tPS2TexSlot* mSlots;
     /* 0x23EC */ char Unknown23EC[0x4];
 };

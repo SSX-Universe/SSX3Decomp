@@ -1291,7 +1291,7 @@ void cSSXAudio::CollisionSound(const cRider* rider, tInstanceRecord* inst, int m
         return;
     }
     int vol = (int)TABLE_Scale(0, ~being->getVelocity());
-    tUnknownAudioVolumeData* data = inst->m_pInstanceAudio->Unknown10;
+    tInstanceAudioData* data = inst->m_pInstanceAudio->Unknown10;
     if (vol >= 128) {
         vol = 127;
     }

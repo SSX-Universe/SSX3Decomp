@@ -12,7 +12,7 @@ struct FILEREQUEST {
 };
 
 // The parameters of a load of several files (no symbol table has the struct's name). Size 0x14.
-struct tUnknownFileListRequest {
+struct FILELISTREQUEST {
     /* 0x00 */ int count;
     /* 0x04 */ const char** names;
     /* 0x08 */ void** results;
@@ -246,7 +246,7 @@ INCLUDE_ASM("realcore/file/cmn/hlsfile", scatterloadatom);
 // Loads each file of a list request; returns 0 when any of them fails.
 int scatterloadatom(int priority, void* data)
 {
-    tUnknownFileListRequest* req = static_cast<tUnknownFileListRequest*>(data);
+    FILELISTREQUEST* req = static_cast<FILELISTREQUEST*>(data);
     int ok = 1;
 
     for (int i = 0; i < req->count; i++) {
@@ -267,7 +267,7 @@ int FILE_scatterload(int count, const char** names, void** results, int memFlags
     if (count <= 0) {
         return 0;
     }
-    tUnknownFileListRequest req;
+    FILELISTREQUEST req;
     req.count = count;
     req.names = names;
     req.results = results;
@@ -285,7 +285,7 @@ int FILE_scatterloadz(int count, const char** names, void** results, int memFlag
     if (count <= 0) {
         return 0;
     }
-    tUnknownFileListRequest req;
+    FILELISTREQUEST req;
     req.count = count;
     req.names = names;
     req.results = results;

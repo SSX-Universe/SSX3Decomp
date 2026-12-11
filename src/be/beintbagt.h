@@ -9,7 +9,7 @@
 #include "ai/rideranim.h"
 
 // One variant of a grab's uber tricks.
-struct tUnknownUberVar {
+struct tBEUber {
     /* 0x0 */ unsigned short Anim;      // a tAIAnimID
     /* 0x2 */ unsigned short CycleAnim; // a tAIAnimID
     /* 0x4 */ unsigned short Name;      // an eTrickNameGrab
@@ -18,7 +18,7 @@ struct tUnknownUberVar {
 
 // One entry per grab slot (seven in the PSP build, which has a second table for the other stance). Only the
 // animations are known.
-struct tUnknownGrabAnimEntry {
+struct tBEGrabDB {
     /* 0x00 */ unsigned short Anim; // a tAIAnimID
     /* 0x02 */ unsigned short Unknown02;
     /* 0x04 */ unsigned short Unknown04;
@@ -27,10 +27,10 @@ struct tUnknownGrabAnimEntry {
     /* 0x0A */ unsigned short Unknown0A;
     /* 0x0C */ unsigned short numUbers;
     /* 0x0E */ unsigned short Unknown0E;
-    /* 0x10 */ tUnknownUberVar* UberVars;
+    /* 0x10 */ tBEUber* UberVars;
 };
 // The grab table (name from a July 17 assert, "kGrabDB[i].numUbers < 8 * sizeof(ubers[i].canBuyMask)").
-extern tUnknownGrabAnimEntry kGrabDB[];
+extern tBEGrabDB kGrabDB[];
 
 // Back-end interface to the BAGT trick tables. Only the members decompiled so far are declared.
 class cBEBAGTInterface : public cBEInterface {
@@ -52,7 +52,7 @@ public:
     int isUberVariantNew(int rider, int grab, int variant) const; // the variant's Unknown2 bit
     int isUberVariantAvailable(int rider, int grab, int variant) const; // the variant's Unknown4 bit
     // The grab's uber variant table; *count gets its length.
-    tUnknownUberVar* getUberVariants(int rider, int grab, int* count) const;
+    tBEUber* getUberVariants(int rider, int grab, int* count) const;
     int getGrabPoints(eTrickNameGrab grab) const;
     int getGrabPointsPerSec(eTrickNameGrab grab) const;
 
@@ -66,7 +66,7 @@ public:
 };
 
 // Sets up a character's default uber variant choices (unnamed).
-void initDefaultUberVariants(int character, tUnknownBAGTData* data);
+void initDefaultUberVariants(int character, tBEBAGTData* data);
 
 
 // Out-of-line copies in inline/beintbagt_15C6E8 (#pragma implementation).

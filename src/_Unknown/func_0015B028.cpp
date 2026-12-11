@@ -18,7 +18,7 @@ static tAnimID kAnimIDInvalid(-1, -1);
 #ifdef SKIP_ASM
 // The back end's statics, in retail's order (PSP: __sti__all_in_one_be_cpp builds the same objects).
 cBXString cBENewRaceInterface::commandLineTrack("");
-cUnknownBoltDB gBoltDB;
+cBEBoltDB gBoltDB;
 cBEProfileLib cBELibrary::profileLib[3][10];
 cBERewardDB cBELibrary::rewardDB;
 cBEUserAwards cBELibrary::userAwards;

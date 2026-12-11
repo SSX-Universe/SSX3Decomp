@@ -7,7 +7,7 @@
 
 class cReplayFramePtr;
 class cSSXAudio;
-struct tUnknownCrowdAnim2D;
+struct cCrowdAnim2D;
 
 // The ID of one crowd instance, invalid when the slot is free (no source name).
 struct tUnknownCrowd2DSlot {
@@ -55,7 +55,7 @@ public:
     void readFromReplayFrame(cReplayFramePtr* data);             // restores from a replay frame
 
     /* 0x0000 */ void* mRender; // the 2D crowd renderer (visualfx/crowdrender2d)
-    /* 0x0004 */ tUnknownCrowdAnim2D* mAnim;
+    /* 0x0004 */ cCrowdAnim2D* mAnim;
     /* 0x0008 */ tUnknownCrowd2DSlot mSlots[128];
     /* 0x0210 */ tUnknownCrowd2DArea mAreas[128];
     /* 0x2210 */ int mLevel;

@@ -621,9 +621,9 @@ public:
 
 // A graph of draggable points, edited with the stick. Nothing in the game creates one, and its real
 // name isn't known. Size 0x44.
-class cUnknownGraphMenuItem : public cMenuItem {
+class cGraphMenuItem : public cMenuItem {
 public:
-    cUnknownGraphMenuItem(int numPoints, int lockedX, int lockedY, int order, t2Vector* points,
+    cGraphMenuItem(int numPoints, int lockedX, int lockedY, int order, t2Vector* points,
                           const t2Vector& min, const t2Vector& max);
     tMIR input();
     tRect preRender();

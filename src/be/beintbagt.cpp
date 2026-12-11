@@ -19,7 +19,7 @@ cBEBAGTInterface* cBEBAGTInterface::getThis()
 INCLUDE_ASM("be/beintbagt", submit__16cBEBAGTInterface);
 #ifdef SKIP_ASM
 // The working copy of every career's trick table choices; the real name isn't known.
-extern tUnknownBAGTData gBAGTChoices[3][10];
+extern tBEBAGTData gBAGTChoices[3][10];
 
 // Writes the working copy back into the profiles.
 void cBEBAGTInterface::submit()
@@ -97,9 +97,9 @@ int cBEBAGTInterface::chooseUberVar(int rider, int grab, bool secondUber) const
 
 INCLUDE_ASM("be/beintbagt", getUberVariants__C16cBEBAGTInterfaceiiPi);
 #ifdef SKIP_ASM
-tUnknownUberVar* cBEBAGTInterface::getUberVariants(int rider, int grab, int* count) const
+tBEUber* cBEBAGTInterface::getUberVariants(int rider, int grab, int* count) const
 {
-    tUnknownUberVar* vars = kGrabDB[grab].UberVars;
+    tBEUber* vars = kGrabDB[grab].UberVars;
     unsigned short num;
     num = kGrabDB[grab].numUbers;
     *count = num;
@@ -287,15 +287,15 @@ int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
 }
 #endif
 
-INCLUDE_ASM("be/beintbagt", initDefaultUberVariants__FiP16tUnknownBAGTData);
+INCLUDE_ASM("be/beintbagt", initDefaultUberVariants__FiP11tBEBAGTData);
 #ifdef SKIP_ASM
 // 89.93%: the switch matches; the slot loop differs (docs/problematic_functions.md).
 // Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
 // of each slot available except the first two and the chosen second uber's.
-void initDefaultUberVariants(int character, tUnknownBAGTData* data)
+void initDefaultUberVariants(int character, tBEBAGTData* data)
 {
     int i;
-    MEM_fill(data, 0, sizeof(tUnknownBAGTData::tSlot) * 15);
+    MEM_fill(data, 0, sizeof(tBEBAGTData::tSlot) * 15);
     switch (character) {
     case 0:
         data->Slots[0].UberVar[0] = 1;
@@ -438,7 +438,7 @@ void initDefaultUberVariants(int character, tUnknownBAGTData* data)
         data->Slots[9].UberVar[1] = 2;
         break;
     }
-    tUnknownBAGTData::tSlot* slots = data->Slots;
+    tBEBAGTData::tSlot* slots = data->Slots;
     for (i = 0; i < 15; i++) {
         int j;
         slots[i].Unknown2 = 0;

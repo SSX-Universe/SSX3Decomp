@@ -18,8 +18,8 @@ struct tUnknownBezierCacheEntry {
 // One square grid of n x n vectors, as the cache allocates them per entry or block (no source name). The empty
 // constructor matters: retail runs the nested constructor loops for each grid.
 template <class T, int n>
-struct tUnknownBezierGrid {
-    tUnknownBezierGrid() {}
+struct tBezierGrid {
+    tBezierGrid() {}
 
     T V[n][n];
 };
@@ -27,8 +27,8 @@ struct tUnknownBezierGrid {
 // The cache that cPS2BezierMan holds at 0x10 (render/beziercache; no source name). Size 0x320, 16-byte aligned
 // (Init stores its parameter tables with sq). Its arrays have one element per detail level; the levels'
 // grids are 4, 6 and 8 vertices square. Init allocates everything and fills the tables.
-struct tUnknownBezierCache {
-    tUnknownBezierCache();
+struct tBezierCache {
+    tBezierCache();
     // Unnamed (see docs/unnamed_symbols.md).
     void Init(int a, int b, int c, int d, int e, int f); // descriptive name
     void Purge(); // descriptive name

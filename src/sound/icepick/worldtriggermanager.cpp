@@ -502,8 +502,8 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance
         patch = 3;
         instance = 0;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Banked) {
-        patch = static_cast<tUnknownBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
-        instance = static_cast<tUnknownBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
+        patch = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        instance = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Random) {
         patch = static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
         int random = cAudioInterface::bxAudio()->GetStreamSys()->SndRand() & 0x7FFF;

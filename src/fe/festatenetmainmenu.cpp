@@ -1974,10 +1974,10 @@ void cFEStateStats::fillCourseList()
         list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("CourseList")));
         if (list) {
             bool found = false;
-            tUnknownStatsCourse first;
+            tStatsCourse first;
             list->deleteAllEntries();
             for (int i = 0; i < 0x1D; i++) {
-                tUnknownStatsCourse course = D_0046D9B8[i];
+                tStatsCourse course = D_0046D9B8[i];
                 if (reinterpret_cast<void*>(course.Event) == event && course.Mode == Unknown6E0) {
                     list->addEntryByAsciiString(race->getLocationName(course.Location), reinterpret_cast<void*>(course.Id));
                     if (!found) {

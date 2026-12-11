@@ -254,7 +254,7 @@ int CheatToggle(const char* code)
     if (GetHashValue32(buffer) == 0xBCF3974) { // "graphicdelight"
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
-                cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+                cBEBoltDB* db = cBEBoltInterface::getBoltDB();
                 tUnknownCharBolt* item = db->getCharBolts(character);
                 int count = db->getNumCharBolts(character);
                 cBEProfileLib* career = bolt->getCareer(profile, character);

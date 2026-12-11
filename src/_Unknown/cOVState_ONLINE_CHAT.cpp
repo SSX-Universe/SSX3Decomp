@@ -34,9 +34,9 @@ static inline const tARGB& unknownSetColour(tARGB& colour, float a, float r, flo
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", onCreateScreen__21cUnknownOVState473248);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", onCreateScreen__20cOVState_ONLINE_CHAT);
 #ifdef SKIP_ASM
-void cUnknownOVState473248::onCreateScreen()
+void cOVState_ONLINE_CHAT::onCreateScreen()
 {
     cUIEngine* engine = mpEngine;
     mpScreen = engine->addScreenByHashName(this, GetHashValue32("282ReadPrivateMessage"), 0);
@@ -76,10 +76,10 @@ void cUnknownOVState473248::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", onGainTransition__21cUnknownOVState473248b);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", onGainTransition__20cOVState_ONLINE_CHATb);
 #ifdef SKIP_ASM
 // On the first transition, shows a waiting chat line or opens the keyboard.
-bool cUnknownOVState473248::onGainTransition(bool firstTime)
+bool cOVState_ONLINE_CHAT::onGainTransition(bool firstTime)
 {
     if (firstTime) {
         if (cGameComm::mGameComm->getQueuedChat(mszChatText, 0x41)) {
@@ -92,10 +92,10 @@ bool cUnknownOVState473248::onGainTransition(bool firstTime)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", addChatLine__21cUnknownOVState473248PCcb);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", addChatLine__20cOVState_ONLINE_CHATPCcb);
 #ifdef SKIP_ASM
 // Adds a chat line, prefixed with this player's name (local) or the other player's.
-void cUnknownOVState473248::addChatLine(const char* text, bool local)
+void cOVState_ONLINE_CHAT::addChatLine(const char* text, bool local)
 {
     cUITextScroll* chat = static_cast<cUITextScroll*>(
         mpScreen->getObjectByHashName(GetHashValue32("textScrollChat")));
@@ -120,10 +120,10 @@ void cUnknownOVState473248::addChatLine(const char* text, bool local)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", onUpdate__21cUnknownOVState473248);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", onUpdate__20cOVState_ONLINE_CHAT);
 #ifdef SKIP_ASM
 // Closes when the link drops; otherwise shows chat lines as they arrive.
-void cUnknownOVState473248::onUpdate()
+void cOVState_ONLINE_CHAT::onUpdate()
 {
     cOVState::onUpdate();
     cGameComm* comm = cGameComm::mGameComm;
@@ -141,10 +141,10 @@ void cUnknownOVState473248::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", onPopupEvent__21cUnknownOVState473248P8cUIStateUi);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", onPopupEvent__20cOVState_ONLINE_CHATP8cUIStateUi);
 #ifdef SKIP_ASM
 // Forgets the keyboard when it closes (event 0x16).
-void cUnknownOVState473248::onPopupEvent(cUIState* state, unsigned int event)
+void cOVState_ONLINE_CHAT::onPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0x16 && state == mpKeyboard) {
         mpKeyboard = 0;
@@ -152,10 +152,10 @@ void cUnknownOVState473248::onPopupEvent(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", onWidgetEvent__21cUnknownOVState473248P8cUIThingUi);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", onWidgetEvent__20cOVState_ONLINE_CHATP8cUIThingUi);
 #ifdef SKIP_ASM
 // Event 6 closes the overlay, 5 opens the keyboard, 0xD sends the typed line.
-void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_ONLINE_CHAT::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (!mpScreen) {
         return;
@@ -193,10 +193,10 @@ void cUnknownOVState473248::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", openKeyboard__21cUnknownOVState473248iPCcT2bii);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", openKeyboard__20cOVState_ONLINE_CHATiPCcT2bii);
 #ifdef SKIP_ASM
 // Opens the keyboard with a title and starting text.
-void cUnknownOVState473248::openKeyboard(int unknown, const char* title, const char* input, bool password,
+void cOVState_ONLINE_CHAT::openKeyboard(int unknown, const char* title, const char* input, bool password,
                                           int miscData, int maxChars)
 {
     pushKeyboard(unknown, password, miscData, maxChars);
@@ -205,10 +205,10 @@ void cUnknownOVState473248::openKeyboard(int unknown, const char* title, const c
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cUnknownOVState473248", pushKeyboard__21cUnknownOVState473248ibii);
+INCLUDE_ASM("_Unknown/cOVState_ONLINE_CHAT", pushKeyboard__20cOVState_ONLINE_CHATibii);
 #ifdef SKIP_ASM
 // Pushes the on-screen keyboard.
-void cUnknownOVState473248::pushKeyboard(int unknown, bool password, int miscData, int maxChars)
+void cOVState_ONLINE_CHAT::pushKeyboard(int unknown, bool password, int miscData, int maxChars)
 {
     mpKeyboard = new ("cKeyboardPopup", 0x100, 0) cKeyboardPopup(mpEngine, this, password, 0xF);
     mpScreen->getEngine()->getStateStack()->pushPopup(mpKeyboard);

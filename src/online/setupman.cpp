@@ -108,7 +108,7 @@ void cSetupMan::update()
         }
         mState = 13;
     } else if (msg.Type == 0x10) {
-        tUnknownPlayerStats stats;
+        tLobbyPlayerStats stats;
         stats.Rank = msg.Unknown04;
         LobbyMan::mLobbyMan->UnknownCC = stats;
         cBENewPlayerInterface* player =

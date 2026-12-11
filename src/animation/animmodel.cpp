@@ -121,7 +121,7 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* header, int variant)
     ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Data = data;
     ModelRefs[NumModelParts].Bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
     ModelRefs[NumModelParts].Unknown40 = data + header->mOffsetVerts;
-    ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tUnknownHotSpot*>(data + header->mOffsetHotSpots);
+    ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tMdfHotSpot*>(data + header->mOffsetHotSpots);
     ModelRefs[NumModelParts].NumBones = header->mNumBones;
     ModelRefs[NumModelParts].NumHotSpots = header->Unknown4E;
     ModelRefs[NumModelParts].NumMorphTargs = header->Unknown50;
@@ -666,7 +666,7 @@ static inline void QuaternionBlend(tQuaternion& rotation, const tQuaternion& tar
 
 // The bones and morph targets that the frames so far blend the same way (no source name; a local of
 // cAnimModel::blend). Size 0x110.
-struct tUnknownBlendLevel {
+struct tChanMask {
     /* 0x000 */ unsigned long Mask; // 64-bit
     /* 0x008 */ float Weights[64]; // each frame's share
     /* 0x108 */ float Total; // the weight given at higher priorities
@@ -691,7 +691,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
     int rotationSet[64];
     int offsetSet[64];
     int morphSet[8];
-    tUnknownBlendLevel levels[64];
+    tChanMask levels[64];
 
     MEM_fill(rotationSet, 0, sizeof(rotationSet));
     int numLevels = 1;
@@ -744,7 +744,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
 
         int count = numLevels;
         for (int l = 0; l < count; l++) {
-            tUnknownBlendLevel& level = levels[l];
+            tChanMask& level = levels[l];
             unsigned long in = level.Mask & mask;
             unsigned long out = level.Mask & ~mask;
             if (in == 0) {
@@ -753,7 +753,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                 continue;
             }
             if (out != 0) {
-                tUnknownBlendLevel& split = levels[numLevels];
+                tChanMask& split = levels[numLevels];
                 split.Mask = out;
                 split.Weights[f] = 0.0f;
                 split.Total = level.Total;

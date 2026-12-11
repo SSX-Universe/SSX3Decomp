@@ -19,9 +19,9 @@ class cRider;
 // A member of the HUD's per-rider data that has a constructor and destructor (retail 0x20EAA0 and 0x20EB08).
 // Size 0x3C, vtable pointer at 0x38. The constructor lays it out for the 640x480 screen; the instance count
 // and the shared "loaded" flag are file statics.
-struct tUnknownHUDRiderPart {
-    tUnknownHUDRiderPart();
-    virtual ~tUnknownHUDRiderPart();
+struct cHUDRiderPart {
+    cHUDRiderPart();
+    virtual ~cHUDRiderPart();
     // Unnamed (see docs/unnamed_symbols.md): sets the positions at 0x00-0x1C and the rect at 0x20 from the
     // two rects.
     void setRect(const tRect& rect, const tRect& area);
@@ -51,7 +51,7 @@ struct tUnknownHUDRiderPart {
     // 0x38: vtable pointer
 };
 extern int gHUDRiderPartLoaded; // set while the parts' icons and font are loaded; cleared with the last instance
-extern int gHUDRiderPartCount; // number of live tUnknownHUDRiderPart instances
+extern int gHUDRiderPartCount; // number of live cHUDRiderPart instances
 
 // The HUD elements: the index into a layout table of tHUDDef (D_004768B0 one player, D_004773F0 split screen,
 // 80 entries each). PSP names (gHUD1P has 92), placed by aligning the two tables in order: the matched entries
@@ -146,7 +146,7 @@ public:
         // PSP names, in the PSP order, apart from the part at 0x08 (no PSP equivalent).
         /* 0x00 */ int rider;    // the rider's AI index (onCreateScreen stores the local player's getAIIndex())
         /* 0x04 */ int playerID; // the player's index in cAI::Players
-        /* 0x08 */ tUnknownHUDRiderPart Unknown08;
+        /* 0x08 */ cHUDRiderPart Unknown08;
         /* 0x44 */ int currRank;
         /* 0x48 */ float rankAnimFrame; // renderRank animates the place while it is >= 0
         /* 0x4C */ float rankGlowFrame; // renderRank draws the glow while it is >= 0

@@ -5,10 +5,10 @@
 #endif
 #include "fe/fereal.h"
 
-INCLUDE_ASM("inline/fereal_1E0740", _$_17tUnknownFEUISound);
+INCLUDE_ASM("inline/fereal_1E0740", _$_10cFEUISound);
 
 // Slot 3 of the vtable at D_00469348; does nothing.
-INCLUDE_ASM("inline/fereal_1E0740", soundInitialize__17tUnknownFEUISound);
+INCLUDE_ASM("inline/fereal_1E0740", soundInitialize__10cFEUISound);
 
 // Slot 4 of the vtable at D_00469348; does nothing.
-INCLUDE_ASM("inline/fereal_1E0740", soundShutdown__17tUnknownFEUISound);
+INCLUDE_ASM("inline/fereal_1E0740", soundShutdown__10cFEUISound);

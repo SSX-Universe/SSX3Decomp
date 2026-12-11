@@ -20,7 +20,7 @@ extern unsigned int* gameanimcmphack;
 extern const char D_0048A4C0[];
 
 // Two 64-bit flag sets (class unknown). Size 0x10.
-struct tUnknownAnimFlags {
+struct tAnimChanFlags {
     // Unnamed (see docs/unnamed_symbols.md): move one bit of Unknown0 into Unknown8; test a bit of Unknown0.
     void moveFlag(int bit); // descriptive name
     bool isSet(int bit) const; // descriptive name

@@ -35,7 +35,7 @@ struct tUnknownCharBolt {
 };
 
 // A record of the second table. Size 0xC.
-struct tUnknownBoltRecord08 {
+struct tBEBoltRecordB {
     /* 0x0 */ signed char CharID;
     /* 0x1 */ signed char Unknown01;
     /* 0x2 */ short Unknown02; // the records of a character are sorted by it
@@ -48,17 +48,17 @@ struct tUnknownBoltRecord08 {
 };
 
 // A record of the third and fourth tables. Size 0x8.
-struct tUnknownBoltRecord0C {
+struct tBEBoltRecordC {
     /* 0x0 */ signed char CharID;
     /* 0x1 */ char Unknown01[3];
     /* 0x4 */ short Unknown04;
     /* 0x6 */ short Unknown06; // a bolt ID
 };
 
-class cUnknownBoltDB {
+class cBEBoltDB {
 public:
-    cUnknownBoltDB();
-    ~cUnknownBoltDB();
+    cBEBoltDB();
+    ~cBEBoltDB();
     void buildLookupTables(); // builds the lookup tables by bolt ID
     // Counts each character's bolts and notes where they start.
     void countCharBolts(); // descriptive name
@@ -76,7 +76,7 @@ public:
     int getBoltIndex(tUnknownCharBolt* bolt); // descriptive name
     tUnknownCharBolt* getChildBolts(int charID, int parentBoltID); // descriptive name
     int listGroupBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
-    tUnknownBoltRecord08* findGroupRecords(int charID, int group, int set, int* count);
+    tBEBoltRecordB* findGroupRecords(int charID, int group, int set, int* count);
     int getBoltIndex(int charID, int boltID); // the bolt's index, or -1
     // The bolt at an index, or 0 (no source names).
     tUnknownCharBolt* getBoltAt(int index)
@@ -94,19 +94,19 @@ public:
     int getFirstBoltIndex(int charID);
     int getNumTableBRecords(int charID);
     int getNumGroupRecords(int charID, int group);
-    tUnknownBoltRecord08* getGroupRecords(int charID, int group);
-    tUnknownBoltRecord08* getGroupRecords(int charID, int group, int* count);
+    tBEBoltRecordB* getGroupRecords(int charID, int group);
+    tBEBoltRecordB* getGroupRecords(int charID, int group, int* count);
     int getNumTableCRecords(int charID);
-    tUnknownBoltRecord0C* getTableCRecords(int charID);
+    tBEBoltRecordC* getTableCRecords(int charID);
     int getNumTableDRecords(int charID);                   // records in Unknown010
-    tUnknownBoltRecord0C* getTableDRecords(int charID); // the character's records in Unknown010, or 0
+    tBEBoltRecordC* getTableDRecords(int charID); // the character's records in Unknown010, or 0
     int listChildBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
 
     /* 0x000 */ char* Unknown000; // delete[]d with the tables
     /* 0x004 */ tUnknownCharBolt* mpCharBolts;
-    /* 0x008 */ tUnknownBoltRecord08* Unknown008;
-    /* 0x00C */ tUnknownBoltRecord0C* Unknown00C;
-    /* 0x010 */ tUnknownBoltRecord0C* Unknown010;
+    /* 0x008 */ tBEBoltRecordB* Unknown008;
+    /* 0x00C */ tBEBoltRecordC* Unknown00C;
+    /* 0x010 */ tBEBoltRecordC* Unknown010;
     /* 0x014 */ char* Unknown014; // the string table
     /* 0x018 */ char* Unknown018;
     /* 0x01C */ int mTotalNumCharBolts;
@@ -136,6 +136,6 @@ extern const char D_0045A610[];
 extern const char D_0045A628[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
-extern cUnknownBoltDB gBoltDB;
+extern cBEBoltDB gBoltDB;
 
 #endif /* BE_BEDBBOLT_H */

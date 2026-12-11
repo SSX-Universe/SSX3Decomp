@@ -26,7 +26,7 @@ INCLUDE_ASM("inline/ovstates_21C640", __18cOVTemplate_DialogP9cUIEngine12tOVStat
 
 INCLUDE_ASM("inline/ovstates_21C640", onUpdate__18cOVTemplate_Dialog);
 
-INCLUDE_ASM("inline/ovstates_21C640", _$_21cUnknownOVState474B80);
+INCLUDE_ASM("inline/ovstates_21C640", _$_30cOVState_BASSSP_FINAL_FINISHOV);
 
 INCLUDE_ASM("inline/ovstates_21C640", _$_15cOVState_REPLAY);
 

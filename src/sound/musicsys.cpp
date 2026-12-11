@@ -85,19 +85,19 @@ cSongConfiguration::~cSongConfiguration()
 
 INCLUDE_ASM("sound/musicsys", NewSongInstance__FPCcT0P18cSongConfigurationP8cMonitorScPfii);
 #ifdef SKIP_ASM
-tUnknownMusicStream* NewSongInstance(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
+cMusicStream* NewSongInstance(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
                                    signed char volume, float* volControl, int bank, int load)
 {
-    return new ("SongInstance", 0, 0) tUnknownMusicStream(path, name, song, monitor, volume, volControl, bank, load);
+    return new ("SongInstance", 0, 0) cMusicStream(path, name, song, monitor, volume, volControl, bank, load);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", __19tUnknownMusicStreamPCcT1P18cSongConfigurationP8cMonitorScPfii);
+INCLUDE_ASM("sound/musicsys", __12cMusicStreamPCcT1P18cSongConfigurationP8cMonitorScPfii);
 #ifdef SKIP_ASM
 // monitor is the music system bank manager (cMusicSys::MUSIC_Start passes GetBankManager()): its current play
 // options are scaled by the song volume and copied for the streams. Unknown60 is "data/audio/music.big" (or
 // music2.big) followed by path.
-tUnknownMusicStream::tUnknownMusicStream(const char* path, const char* name, cSongConfiguration* song,
+cMusicStream::cMusicStream(const char* path, const char* name, cSongConfiguration* song,
                                          cMonitor* monitor, signed char volume, float* volControl, int bank, int load)
     : Unknown1C(-1), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown30(-1), Unknown34(bank), Unknown38(0),
       Unknown3C(volControl), Unknown40(volume), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(1), Unknown58(-1),
@@ -123,9 +123,9 @@ tUnknownMusicStream::tUnknownMusicStream(const char* path, const char* name, cSo
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", _$_19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", _$_12cMusicStream);
 #ifdef SKIP_ASM
-tUnknownMusicStream::~tUnknownMusicStream()
+cMusicStream::~cMusicStream()
 {
     gMusicSys->GetStreamSys()->ASYNCSYS_Cancel(Unknown34);
     PATH_destroy(0x11000001);
@@ -137,9 +137,9 @@ tUnknownMusicStream::~tUnknownMusicStream()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", Pause__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", Pause__12cMusicStream);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::Pause()
+void cMusicStream::Pause()
 {
     SNDSYS_entercritical();
     int handle = GetHandle();
@@ -151,9 +151,9 @@ void tUnknownMusicStream::Pause()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", Resume__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", Resume__12cMusicStream);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::Resume()
+void cMusicStream::Resume()
 {
     SNDSYS_entercritical();
     int handle = GetHandle();
@@ -165,9 +165,9 @@ void tUnknownMusicStream::Resume()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", SendEvent__19tUnknownMusicStreamii);
+INCLUDE_ASM("sound/musicsys", SendEvent__12cMusicStreamii);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::SendEvent(int value, int force)
+void cMusicStream::SendEvent(int value, int force)
 {
     if (Unknown5C == 0 || force) {
         if (Unknown2C) {
@@ -179,25 +179,25 @@ void tUnknownMusicStream::SendEvent(int value, int force)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", SetControl__19tUnknownMusicStreami);
+INCLUDE_ASM("sound/musicsys", SetControl__12cMusicStreami);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::SetControl(int value)
+void cMusicStream::SetControl(int value)
 {
     PATH_control(0x11000001);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", SetLatency__19tUnknownMusicStreami);
+INCLUDE_ASM("sound/musicsys", SetLatency__12cMusicStreami);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::SetLatency(int value)
+void cMusicStream::SetLatency(int value)
 {
     PATH_latency(0x11000001);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", SetLowpass__19tUnknownMusicStreami);
+INCLUDE_ASM("sound/musicsys", SetLowpass__12cMusicStreami);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::SetLowpass(int value)
+void cMusicStream::SetLowpass(int value)
 {
     if (value > 0xFFFF) {
         value = 0xFFFF;
@@ -217,11 +217,11 @@ void tUnknownMusicStream::SetLowpass(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", Start__19tUnknownMusicStreami);
+INCLUDE_ASM("sound/musicsys", Start__12cMusicStreami);
 #ifdef SKIP_ASM
 // The per-frame update: the first call (once the bank is ready) starts loading the song's MUSDATA and LOOPDATA
 // streams; later ones set the stream volume from the song, the path and the channel.
-void tUnknownMusicStream::Start(int value)
+void cMusicStream::Start(int value)
 {
     if (Unknown2C == 0) {
         if (gMusicSys->MUSIC_IsFileLoaded(value)) {
@@ -263,9 +263,9 @@ void tUnknownMusicStream::Start(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", SetLoopVolume__19tUnknownMusicStreamSc);
+INCLUDE_ASM("sound/musicsys", SetLoopVolume__12cMusicStreamSc);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::SetLoopVolume(signed char value)
+void cMusicStream::SetLoopVolume(signed char value)
 {
     if (Unknown54) {
         PATH_volume(0x11000002, value);
@@ -273,9 +273,9 @@ void tUnknownMusicStream::SetLoopVolume(signed char value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", FadeOut__19tUnknownMusicStreamf);
+INCLUDE_ASM("sound/musicsys", FadeOut__12cMusicStreamf);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::FadeOut(float seconds)
+void cMusicStream::FadeOut(float seconds)
 {
     SNDSYS_entercritical();
     int handle = GetHandle();
@@ -287,9 +287,9 @@ void tUnknownMusicStream::FadeOut(float seconds)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetHandle__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetHandle__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetHandle()
+int cMusicStream::GetHandle()
 {
     int index = PATH_getplayer(0x11000001);
     if (index < 0) {
@@ -299,36 +299,36 @@ int tUnknownMusicStream::GetHandle()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetRandomBank__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetRandomBank__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetRandomBank()
+int cMusicStream::GetRandomBank()
 {
     return SoundSys->SndRand() % Song->mNumBankData;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetRandomPhraseOffset__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetRandomPhraseOffset__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetRandomPhraseOffset()
+int cMusicStream::GetRandomPhraseOffset()
 {
     unsigned int index = SoundSys->SndRand() % (Song->mPhrasesPerBank - 1);
     return index * Song->mPhraseAlign;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetPosition__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetPosition__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetPosition()
+int cMusicStream::GetPosition()
 {
-    tUnknownStreamInfo info;
+    SNDSTREAMINFO info;
     PATH_status(0x11000001, &info);
     return info.Unknown24;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetStatus__19tUnknownMusicStreamP20tUnknownStreamStatus);
+INCLUDE_ASM("sound/musicsys", GetStatus__12cMusicStreamP15SNDSTREAMSTATUS);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetStatus(tUnknownStreamStatus* overhead)
+int cMusicStream::GetStatus(SNDSTREAMSTATUS* overhead)
 {
     if (GetHandle() >= 0) {
         return SNDSTRM_status(GetHandle(), overhead);
@@ -337,19 +337,19 @@ int tUnknownMusicStream::GetStatus(tUnknownStreamStatus* overhead)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetRequestStatus__19tUnknownMusicStreamP16SNDREQUESTSTATUS);
+INCLUDE_ASM("sound/musicsys", GetRequestStatus__12cMusicStreamP16SNDREQUESTSTATUS);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::GetRequestStatus(SNDREQUESTSTATUS* status)
+void cMusicStream::GetRequestStatus(SNDREQUESTSTATUS* status)
 {
-    tUnknownStreamStatus overhead;
+    SNDSTREAMSTATUS overhead;
     GetStatus(&overhead);
     SNDSTRM_requeststatus(overhead.CurrentRequest, status);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetCurrentTime__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetCurrentTime__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetCurrentTime()
+float cMusicStream::GetCurrentTime()
 {
     SNDREQUESTSTATUS status;
     GetRequestStatus(&status);
@@ -360,9 +360,9 @@ float tUnknownMusicStream::GetCurrentTime()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetTimeToEnd__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetTimeToEnd__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetTimeToEnd()
+float cMusicStream::GetTimeToEnd()
 {
     SNDREQUESTSTATUS status;
     GetRequestStatus(&status);
@@ -373,50 +373,50 @@ float tUnknownMusicStream::GetTimeToEnd()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetBeatLength__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetBeatLength__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetBeatLength()
+float cMusicStream::GetBeatLength()
 {
     return 60.0f / Song->mBPM * 1000.0f;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetBarLength__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetBarLength__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetBarLength()
+float cMusicStream::GetBarLength()
 {
     return GetBeatLength() * Song->mBeatsPerMeasure * Song->mMeasuresPerBar;
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetTimeRemaining__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetTimeRemaining__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetTimeRemaining()
+float cMusicStream::GetTimeRemaining()
 {
     return GetTimeToEnd();
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetTimeToNextBeat__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetTimeToNextBeat__12cMusicStream);
 #ifdef SKIP_ASM
-float tUnknownMusicStream::GetTimeToNextBeat()
+float cMusicStream::GetTimeToNextBeat()
 {
     float beat = GetBeatLength();
     return beat - fmodf(GetCurrentTime(), GetBeatLength());
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetCurrentBeat__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetCurrentBeat__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetCurrentBeat()
+int cMusicStream::GetCurrentBeat()
 {
     return static_cast<int>(GetCurrentTime() / GetBeatLength());
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", IsLoopBankBusy__19tUnknownMusicStreamP12cBankManager);
+INCLUDE_ASM("sound/musicsys", IsLoopBankBusy__12cMusicStreamP12cBankManager);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::IsLoopBankBusy(cBankManager* banks)
+int cMusicStream::IsLoopBankBusy(cBankManager* banks)
 {
     if (!Unknown4C) {
         if (!banks->BANK_InUse(Unknown34)) {
@@ -427,7 +427,7 @@ int tUnknownMusicStream::IsLoopBankBusy(cBankManager* banks)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", ApplyDelay__19tUnknownMusicStreamP9cMusicSys);
+INCLUDE_ASM("sound/musicsys", ApplyDelay__12cMusicStreamP9cMusicSys);
 #ifdef SKIP_ASM
 static inline void setDelayCount(cBankManager* opts, int count)
 {
@@ -444,7 +444,7 @@ static inline void setDelayTime(cBankManager* opts, int time)
     opts->mDelay[opts->mInst].mTime = time;
 }
 
-void tUnknownMusicStream::ApplyDelay(cMusicSys* sys)
+void cMusicStream::ApplyDelay(cMusicSys* sys)
 {
     setDelayCount(sys->GetBankManager(), Song->mDelayCount);
     setDelayFeedback(sys->GetBankManager(), Song->mDelayFeedback);
@@ -1017,7 +1017,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_LoadLoopBank__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_LoadLoopBank()
 {
-    tUnknownMusicStream* stream = Unknown408;
+    cMusicStream* stream = Unknown408;
     if (stream) {
         int bank = stream->Unknown34;
         if (stream->Song->mNumBankData) {
@@ -1062,9 +1062,9 @@ int cMusicSys::MUSIC_BeatCallback(cController& controller, cMonitorInstance* ins
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", MUSIC_QueueBeat__9cMusicSysP19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", MUSIC_QueueBeat__9cMusicSysP12cMusicStream);
 #ifdef SKIP_ASM
-void cMusicSys::MUSIC_QueueBeat(tUnknownMusicStream* stream)
+void cMusicSys::MUSIC_QueueBeat(cMusicStream* stream)
 {
     if (Unknown408) {
         float beatLength = stream->GetBeatLength();
@@ -1145,7 +1145,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_BeatMonitorCallback__9cMusicSysR11cControlle
 #ifdef SKIP_ASM
 int cMusicSys::MUSIC_BeatMonitorCallback(cController& controller, cMonitorInstance* instance)
 {
-    tUnknownMusicStream* stream = Unknown408;
+    cMusicStream* stream = Unknown408;
     switch (GetStreamSys()->mBank[stream->Unknown34].mBankStatus) {
         case 1:
             MUSIC_QueueBeat(stream);
@@ -1172,9 +1172,9 @@ int cMusicSys::MUSIC_LoopBankFreeCallback(cController& controller, cMonitorInsta
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetDuckToLoops__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetDuckToLoops__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetDuckToLoops()
+int cMusicStream::GetDuckToLoops()
 {
     return Song->mDuckToLoops;
 }
@@ -1191,9 +1191,9 @@ int cMusicSys::MUSIC_GetDuckToLoops()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", GetSEDValue__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", GetSEDValue__12cMusicStream);
 #ifdef SKIP_ASM
-int tUnknownMusicStream::GetSEDValue()
+int cMusicStream::GetSEDValue()
 {
     return Song->mSEDValue;
 }

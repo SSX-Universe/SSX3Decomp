@@ -33,7 +33,7 @@ struct SNDREQUESTSTATUS {
 };
 
 // A stream's status, filled by SNDSTRM_status (no known name). Size 0x10.
-struct tUnknownStreamStatus {
+struct SNDSTREAMSTATUS {
     /* 0x0 */ int Unknown0; // zero while there is no current request
     /* 0x4 */ int CurrentRequest;
     /* 0x8 */ int Unknown8;
@@ -41,13 +41,13 @@ struct tUnknownStreamStatus {
 };
 
 // What SNDBANK_patchinfo fills in after the format (unnamed); only the sample count is used. Size 0x20.
-struct tUnknownPatchInfo {
+struct SNDPATCHINFO {
     int Samples;
     int Unknown04[7];
 };
 
 // What PATH_status fills in for the stream with the given ID (no known name).
-struct tUnknownStreamInfo {
+struct SNDSTREAMINFO {
     /* 0x00 */ char Unknown00[0x24];
     /* 0x24 */ int Unknown24;
     /* 0x28 */ char Unknown28[0x8];
@@ -91,14 +91,14 @@ struct SNDPACKET {
 };
 
 // An entry of a stream's table at 0x104 (name unknown); SNDSTRMI_startstream passes each one in use to SNDCTRL_filteradd.
-struct tUnknownSndStreamEntry {
+struct SNDSTREAMENTRY {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Unknown10; // nonzero when in use
     /* 0x14 */ char Unknown14[0x4];
 };
 
 // A stream (no known name; the PSP build's layout differs). Only the fields decompiled code uses.
-struct tUnknownSndStream {
+struct SNDSTREAMCHANNEL {
     // Both handles are volatile: a read of one can't go into a delay slot and nothing after it can be moved
     // above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8` bad-handle test.
     /* 0x00 */ volatile int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
@@ -124,18 +124,18 @@ struct tUnknownSndStream {
     /* 0xFC */ char Unknown0FC[0x4];
     /* 0x100 */ unsigned short Unknown100; // the value SNDSTRM_lowpass last set
     /* 0x102 */ char Unknown102[0x2];
-    /* 0x104 */ struct tUnknownSndStreamEntry Unknown104[1];
-    /* 0x11C */ struct tUnknownSndRequest* Unknown11C; // the stream's request list (PSP: +0x120)
+    /* 0x104 */ struct SNDSTREAMENTRY Unknown104[1];
+    /* 0x11C */ struct SNDSTREAMREQUEST* Unknown11C; // the stream's request list (PSP: +0x120)
     /* 0x120 */ char Unknown120[0x4];                  // that list's tail
     /* 0x124 */ int Unknown124;                        // that list's count
     /* 0x128 */ char Unknown128[0x8];                  // the free request list (head, tail)
     /* 0x130 */ int Unknown130;                        // the free request list's count
-    /* 0x134 */ struct tUnknownSndRequest* volatile Unknown134; // SNDSTRMI_removerequest clears it with its request
+    /* 0x134 */ struct SNDSTREAMREQUEST* volatile Unknown134; // SNDSTRMI_removerequest clears it with its request
 };
 
 // A queued stream request (no known name); a stream's requests form a list. Only the fields decompiled code uses.
-struct tUnknownSndRequest {
-    /* 0x0 */ tUnknownSndRequest* next;
+struct SNDSTREAMREQUEST {
+    /* 0x0 */ SNDSTREAMREQUEST* next;
     /* 0x4 */ char Unknown04[0x4];
     /* 0x8 */ int Unknown08; // the realcore stream request
     /* 0xC */ volatile int handle;
@@ -259,7 +259,7 @@ int SNDstop(int handle); // stops a bank sound; returns its voice, or negative i
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
 int SNDBANK_play(int bank, int patch, SNDPLAYOPTS* opts);
 // Reads a bank patch's sample format and details (no known name for the last two).
-int SNDBANK_patchinfo(int bank, int patch, SNDSAMPLEFORMAT* format, void* buffer, tUnknownPatchInfo* info);
+int SNDBANK_patchinfo(int bank, int patch, SNDSAMPLEFORMAT* format, void* buffer, SNDPATCHINFO* info);
 int SNDMIDI_play(SNDPLAYOPTS* opts, int bank, int patch, int unknown);
 int SNDmastervol(int volume); // sets the master volume (0 to 127); returns 0
 
@@ -293,14 +293,14 @@ void SNDSTRMI_releasecallback(void* frames);      // the packet player's release
 void SNDSTRMI_service();                          // the streams' server client
 // The packet player's frames function; clientdata is the stream.
 void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata);
-int SNDSTRMI_isheld(tUnknownSndStream* stream);   // whether the stream waits for more data
+int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream);   // whether the stream waits for more data
 int SNDSTRMI_calcdatarate(SNDSAMPLEFORMAT* format); // the data rate of a format
-void SNDSTRMI_startstream(tUnknownSndStream* stream); // starts the stream's packet player
+void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream); // starts the stream's packet player
 // Handles a stream chunk: 1, or 0 for a header chunk.
 int SNDSTRMI_parsechunk(int handle, void* chunk);
-void SNDSTRMI_parsedata(tUnknownSndStream* stream, void* chunk);
+void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk);
 int SNDSTRMI_parseheader(int handle, void* chunk); // 0
-void SNDCTRL_filteradd(int voice, tUnknownSndStreamEntry* entry);
+void SNDCTRL_filteradd(int voice, SNDSTREAMENTRY* entry);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
 int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
@@ -313,7 +313,7 @@ void SNDLINKI_remove(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_queuemem(int handle, int priority, const char* mem, int offset); // queues from memory
-int SNDSTRM_status(int handle, tUnknownStreamStatus* status);
+int SNDSTRM_status(int handle, SNDSTREAMSTATUS* status);
 int SNDSTRM_modifyhold(int request, int arg);
 // Stream setters (names unknown): each returns 0, or -8 for a bad handle.
 int SNDSTRM_vol(int handle, int volume);               // volume
@@ -346,7 +346,7 @@ void MIX_stop(int voice);
 unsigned int PATH_addmapfile(int slot); // sets a slot up
 int PATH_createstream(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
 void PATH_pause(int id, int on);
-void PATH_status(int id, tUnknownStreamInfo* info);
+void PATH_status(int id, SNDSTREAMINFO* info);
 void PATH_latency(int id);
 void PATH_event(int a, short value);
 int PATH_destroy(int id);
@@ -383,21 +383,21 @@ void SNDDRV_initfx(int bus);
 void SNDDRV_setfxpair(int a, int b);
 void SNDI_defaultspeakers(); // sets up the default speaker layouts
 // The settings MIX_create creates the software mixer with (names unknown). Size 0xC.
-struct tUnknownSndMixParams {
+struct MIXCONFIG {
     /* 0x0 */ int Unknown0;           // the output rate
     /* 0x4 */ unsigned char Unknown4; // the number of voices (sso.set.voicesmaincpu)
     /* 0x5 */ unsigned char Unknown5; // the number of buses (the output channels, LFE included)
     /* 0x6 */ unsigned char Unknown6;
     /* 0x8 */ void (*Unknown8)(void* voice); // SNDDRV_freegroupvoice
 };
-void MIX_create(struct tUnknownSndMixParams* params);
+void MIX_create(struct MIXCONFIG* params);
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
 void SNDDRV_freegroupvoice(void* voice);
 void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
 void SNDDRV_thread(void* arg);                // the sound thread
 int SNDDRV_enableinterrupts(int cause);                 // the VBlank handler
 // The snddrv init command SNDPLATFORM_init sends (names unknown). Size 0x14.
-struct tUnknownSndInitCommand {
+struct SNDDRVINITCMD {
     /* 0x00 */ int Unknown00; // 0x80303
     /* 0x04 */ void* Unknown04; // &D_0050B740
     /* 0x08 */ int Unknown08;
@@ -408,7 +408,7 @@ struct tUnknownSndInitCommand {
     /* 0x12 */ unsigned char Unknown12; // sso.set.voicesiopcpu
     /* 0x13 */ unsigned char Unknown13; // sso.set.routespufxtoiopcpu with 4 or more channels
 };
-extern struct tUnknownSndInitCommand D_0050ACC8;
+extern struct SNDDRVINITCMD D_0050ACC8;
 struct tUnknownSnd0050B740 {
     /* 0x0000 */ char Unknown0000[0x1098];
     /* 0x1098 */ int Unknown1098;
@@ -460,9 +460,9 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem);
 // fields decompiled code uses). The instance is sndgs (PSP name).
 // A node of the list SNDSYSI_variabletimerservice walks (the PSP's is a CListDNode with the same two
 // links; the struct's name is unknown).
-struct tUnknownSndTimerClient {
-    /* 0x0 */ struct tUnknownSndTimerClient* pnext;
-    /* 0x4 */ struct tUnknownSndTimerClient* pprev;
+struct SNDTIMERCLIENT {
+    /* 0x0 */ struct SNDTIMERCLIENT* pnext;
+    /* 0x4 */ struct SNDTIMERCLIENT* pprev;
     /* 0x8 */ void (*func)(void* data);
     /* 0xC */ void* data;
 };
@@ -484,7 +484,7 @@ struct SNDMEMSTATE {
 // One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by SNDDRV_initfx and its Unknown04 is the
 // output rate argument of MIX_startsoftwarefx; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
 // SNDDRV_reverbmode. Unknown02 is the level SNDI_fxbuslevel stores.
-struct tUnknownFxBus {
+struct SNDFXBUS {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ signed char Unknown02;
     /* 0x03 */ char Unknown03;
@@ -510,7 +510,7 @@ struct SNDGLOBALSTATE {
     /* 0x180 */ volatile unsigned int audiotick; // PSP name; counts SNDSYSI_100hzserver runs
     /* 0x184 */ SNDSERVERCLIENT serverclient100hz[6];
     /* 0x19C */ SNDSERVERCLIENT serverclient[6];
-    /* 0x1B4 */ struct tUnknownSndTimerClient* Unknown1B4; // list SNDSYSI_variabletimerservice calls
+    /* 0x1B4 */ struct SNDTIMERCLIENT* Unknown1B4; // list SNDSYSI_variabletimerservice calls
     /* 0x1B8 */ char Unknown1B8[0x8];
     /* 0x1C0 */ int Unknown1C0; // the list is called once each time this changes
     /* 0x1C4 */ float Unknown1C4; // milliseconds per timer tick (SNDPLATFORM_init)
@@ -523,9 +523,9 @@ struct SNDGLOBALSTATE {
     /* 0x1EC */ int (*streamrestore)(); // PSP name; SNDSTRM_destroy clears it with the last stream
     /* 0x1F0 */ struct CHANPUB* chan; // PSP name; indexed by key (iSNDpatchkey)
     /* 0x1F4 */ struct BANKLIST* banklist; // indexed by bank handle
-    /* 0x1F8 */ struct tUnknownFxBus fxbus0[1]; // effect bus records (0x14 each, three in a row); SNDFX_setBusLevel indexes
-    /* 0x20C */ struct tUnknownFxBus fxbus1[1]; // each of the three starting at its own member, by bus number
-    /* 0x220 */ struct tUnknownFxBus fxbus2[1];
+    /* 0x1F8 */ struct SNDFXBUS fxbus0[1]; // effect bus records (0x14 each, three in a row); SNDFX_setBusLevel indexes
+    /* 0x20C */ struct SNDFXBUS fxbus1[1]; // each of the three starting at its own member, by bus number
+    /* 0x220 */ struct SNDFXBUS fxbus2[1];
     /* 0x234 */ struct SNDMEMSTATE* mm; // PSP name; the sound heap
     /* 0x238 */ char Unknown238[0xA8];
     /* 0x2E0 */ unsigned short srcchancfg3d[6][6]; // PSP name; speaker azimuths by channel count (SNDSYSI_init)
@@ -540,7 +540,7 @@ extern short sndvoicereserved[];
 extern int lasthandle;
 
 // What SndDrvPs2's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
-struct tUnknownSndVoiceTable {
+struct SNDVOICETABLE {
     /* 0x000 */ char Unknown000[0x8];
     /* 0x008 */ unsigned long Unknown008; // SNDPLATFORM_init sets the low 48 bits
     /* 0x010 */ unsigned char Unknown010; // the reverb mode (SNDDRV_reverbmode)
@@ -562,11 +562,11 @@ struct tUnknownSndVoiceTable {
     } Unknown1A0[1]; // indexed by voice - sndgs.Unknown030; the count is unknown
 };
 // Sound platform state at 0x0050AD00 (name unknown); only the members decompiled code uses are declared.
-struct tUnknownSndPlatformState {
+struct SNDPLATFORMSTATE {
     /* 0x000 */ char Unknown000[0xC80];
     /* 0xC80 */ struct sceSifClientData UnknownC80; // the snddrv RPC client (id 0x534E44, "SND")
     /* 0xCA8 */ char UnknownCA8[0x8];
-    /* 0xCB0 */ tUnknownSndVoiceTable* Unknown0CB0;
+    /* 0xCB0 */ SNDVOICETABLE* Unknown0CB0;
     /* 0xCB4 */ char Unknown0CB4[0x1D8];
     /* 0xE8C */ struct {
         void* Unknown0; // 0x1000 bytes of IOP heap
@@ -606,7 +606,7 @@ struct tUnknownSndPlatformState {
     /* 0x1B1C */ char Unknown1B1C[0x1C];
     /* 0x1B38 */ void* Unknown1B38; // Unknown1AAE + 0x10 bytes of sound heap
 };
-extern tUnknownSndPlatformState SndDrvPs2;
+extern SNDPLATFORMSTATE SndDrvPs2;
 extern struct SemaParam snddrvmutexparam; // the parameters the mutex semaphore is created with (unnamed)
 
 // One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
@@ -760,12 +760,12 @@ extern void (*gMutexUnlockFn)();
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
 int SNDSYSI_init(void* heap, int size, int flags);
 // The stream table, indexed by handle (PSP name; declared without a size so it's reached by address).
-extern tUnknownSndStream* sndss[];
+extern SNDSTREAMCHANNEL* sndss[];
 void iSNDserveraddclient(void (*client)()); // adds a client SNDSYS_service runs
 void iSNDserverremoveclient(void (*client)());
-tUnknownSndStream* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
-tUnknownSndRequest* SNDSTRMI_getrequestptr(int handle);
+SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle);
 
 // Named from the PSP map and other EA games' symbol tables (docs/notes/ea_symbol_sources.md).
 // One timbre of a patch as SNDI_parsetimbre unpacks it (PSP type and field names; 0xCC there, 0xD0 on the
@@ -835,12 +835,12 @@ int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATC
 int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
 extern "C" void SNDI_calcfxlevel(int bus, int voice);
 // One fx bus of one render mode (name unknown).
-struct tUnknownSndFxBus {
+struct SNDRENDERFXBUS {
     /* 0x00 */ char Unknown00[0x2];
     /* 0x02 */ signed char Unknown02; // a level SNDI_calcfxlevel scales by
     /* 0x03 */ char Unknown03[0x11];
 };
-extern "C" tUnknownSndFxBus* SNDI_fxlevelentry(int bus, int rendermode);
+extern "C" SNDRENDERFXBUS* SNDI_fxlevelentry(int bus, int rendermode);
 int randrange(int range);
 int SNDPLATFORM_getcurframe(int voice);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);

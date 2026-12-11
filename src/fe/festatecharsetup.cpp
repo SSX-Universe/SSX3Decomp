@@ -1058,7 +1058,7 @@ void cFEStateUberTrick::sizeButtonIcons()
 
     cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
     int count;
-    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
+    tBEUber* vars = bagt->getUberVariants(mUserNum, grab, &count);
     int chosen = bagt->chooseUberVar(mUserNum, grab, true);
     int shown = 0;
     for (int i = 0; i < count; i++) {
@@ -1180,7 +1180,7 @@ void cFEStateUberTrick::updateTrickMenu()
     char grab = mpMainMenu->getSelected()->getMiscData();
     char trick = mpTrickMenu->getSelected()->getMiscData();
     int count;
-    tUnknownUberVar* vars =
+    tBEUber* vars =
         static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT))->getUberVariants(mUserNum, grab, &count);
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     cUIText* cost = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("cost_num")));
@@ -1507,7 +1507,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
                     int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
                     int count;
-                    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
+                    tBEUber* vars = bagt->getUberVariants(mUserNum, grab, &count);
                     const char* name = getGrabTrickName(vars[trick].Name);
                     if (cash >= vars[trick].Cost) {
                         cUIStateBuyPopup* popup =
@@ -1567,7 +1567,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
             char trick = trickItem->getMiscData();
             char grab = grabItem->getMiscData();
             int count = 0;
-            tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
+            tBEUber* vars = bagt->getUberVariants(mUserNum, grab, &count);
             if (mbModelVisible) {
                 SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->mpRiderAnim->play(
                     static_cast<tAIAnimID>(vars[trick].Anim), false, -1.0f);
@@ -1613,7 +1613,7 @@ void cFEStateUberTrick::onWidgetEvent(cUIThing* widget, unsigned int event)
                     cBEEconInterface* economy = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
                     int cash = economy->getMoney(mUserNum, static_cast<eBECharacters>(charID));
                     int count;
-                    tUnknownUberVar* vars = bagt->getUberVariants(mUserNum, grab, &count);
+                    tBEUber* vars = bagt->getUberVariants(mUserNum, grab, &count);
                     if (cash >= vars[trick].Cost) {
                         help->setUnicodeStringByID(GetHashValue32("kT_FEHELPTrickAvailBuy"));
                     } else {

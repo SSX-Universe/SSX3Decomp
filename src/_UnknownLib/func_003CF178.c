@@ -3,17 +3,17 @@
 INCLUDE_ASM("_UnknownLib/func_003CF178", SFILTER_mixer);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names): a mixer node and its two input nodes.
-struct tUnknownMixNode;
-typedef int (*tUnknownMixFn)(struct tUnknownMixNode* node, int frames, void* src, float* dst, int requester);
-typedef struct tUnknownMixNode {
+struct MIXERSTATE;
+typedef int (*tUnknownMixFn)(struct MIXERSTATE* node, int frames, void* src, float* dst, int requester);
+typedef struct MIXERSTATE {
     tUnknownMixFn Process;            // 0x00
     char Unknown04[4];
-    struct tUnknownMixNode* Input1;   // 0x08
-    struct tUnknownMixNode* Input2;   // 0x0C
+    struct MIXERSTATE* Input1;   // 0x08
+    struct MIXERSTATE* Input2;   // 0x0C
     char Unknown10[0xC];
     float* Scratch;                   // 0x1C
     int ScratchFrames;                // 0x20
-} tUnknownMixNode;
+} MIXERSTATE;
 
 void SNDMEMI_free__FPv(void* memory);
 void* SNDMEMI_allocz__Fi(int size);
@@ -22,7 +22,7 @@ void* SNDMEMI_allocz__Fi(int size);
 // buffer to n floats, pulls n frames from the first input into dst and from the second into the scratch buffer (a
 // result of 0 or less from either is returned as is), then a hand-written VU0 loop adds the scratch buffer into dst,
 // 16 floats per pass.
-int SFILTER_mixer(tUnknownMixNode* self, int n, void* src, float* dst)
+int SFILTER_mixer(MIXERSTATE* self, int n, void* src, float* dst)
 {
     int inputResult;
     if (self->ScratchFrames < n) {

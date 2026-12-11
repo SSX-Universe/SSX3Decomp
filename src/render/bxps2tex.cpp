@@ -110,7 +110,7 @@ INCLUDE_ASM("render/bxps2tex", copyToScratchpad__17tUnknownTexMemMan);
 void tUnknownTexMemMan::copyToScratchpad()
 {
     SyncDCache(this, reinterpret_cast<char*>(this) + sizeof(mBlockData) - 1);
-    mBlocks = static_cast<tUnknownTexBlock*>(loadScratchpad(this, sizeof(mBlockData), 2));
+    mBlocks = static_cast<tTexBlock*>(loadScratchpad(this, sizeof(mBlockData), 2));
 }
 #endif
 
@@ -138,9 +138,9 @@ INCLUDE_ASM("render/bxps2tex", unlinkBlock__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
 void tUnknownTexMemMan::unlinkBlock(int block)
 {
-    tUnknownTexBlock* entry = &mBlocks[block];
+    tTexBlock* entry = &mBlocks[block];
     int prev = entry->mPrev;
-    tUnknownTexBlock* before;
+    tTexBlock* before;
     if (prev < 0) {
         if ((prev & 0x70000000) == 0x10000000)
             before = &mBucketHeads[prev & 0xFFFFFFF];
@@ -163,8 +163,8 @@ INCLUDE_ASM("render/bxps2tex", addFreeBlock__17tUnknownTexMemMani);
 // top bits (0x9 used, 0xA free).
 void tUnknownTexMemMan::addFreeBlock(int block)
 {
-    tUnknownTexBlock* entry = &mBlocks[block];
-    tUnknownTexBlock* heads;
+    tTexBlock* entry = &mBlocks[block];
+    tTexBlock* heads;
     int tag;
     if (entry->mFlags & 1) {
         heads = mBucketHeads;
@@ -174,7 +174,7 @@ void tUnknownTexMemMan::addFreeBlock(int block)
         tag = 0xA0000000;
     }
     int bucket = INLINE_intlog2(entry->mSize) - 6;
-    tUnknownTexBlock* head = &heads[bucket];
+    tTexBlock* head = &heads[bucket];
     int first = head->mNextFree;
     if (first == -1) {
         head->mNextFree = block;
@@ -183,7 +183,7 @@ void tUnknownTexMemMan::addFreeBlock(int block)
         return;
     }
     for (int i = first; i >= 0; i = mBlocks[i].mNextFree) {
-        tUnknownTexBlock* cur = &mBlocks[i];
+        tTexBlock* cur = &mBlocks[i];
         int next = cur->mNextFree;
         if (next == -1) {
             cur->mNextFree = block;
@@ -195,7 +195,7 @@ void tUnknownTexMemMan::addFreeBlock(int block)
             int prev = cur->mPrevFree;
             entry->mNextFree = i;
             entry->mPrevFree = prev;
-            tUnknownTexBlock* before;
+            tTexBlock* before;
             if (prev < 0) {
                 if ((prev & 0x70000000) == 0x10000000)
                     before = &mBucketHeads[prev & 0xFFFFFFF];
@@ -216,9 +216,9 @@ INCLUDE_ASM("render/bxps2tex", unlinkFree__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
 void tUnknownTexMemMan::unlinkFree(int block)
 {
-    tUnknownTexBlock* entry = &mBlocks[block];
+    tTexBlock* entry = &mBlocks[block];
     int prev = entry->mPrevFree;
-    tUnknownTexBlock* before;
+    tTexBlock* before;
     if (prev < 0) {
         if ((prev & 0x70000000) == 0x10000000)
             before = &mBucketHeads[prev & 0xFFFFFFF];
@@ -237,13 +237,13 @@ INCLUDE_ASM("render/bxps2tex", splitBlock__17tUnknownTexMemManii);
 #ifdef SKIP_ASM
 void tUnknownTexMemMan::splitBlock(int block, int size)
 {
-    tUnknownTexBlock* entry = &mBlocks[block];
+    tTexBlock* entry = &mBlocks[block];
     unlinkFree(block);
     if (size == entry->mSize || mUnusedHead.mNext == -1) {
         entry->mFlags |= 1;
     } else {
         int rest = newBlock();
-        tUnknownTexBlock* split = &mBlocks[rest];
+        tTexBlock* split = &mBlocks[rest];
         split->mFlags = entry->mFlags + size;
         split->mSize = entry->mSize - size;
         split->mId = -1;
@@ -264,7 +264,7 @@ INCLUDE_ASM("render/bxps2tex", freeBlock__17tUnknownTexMemMani);
 #ifdef SKIP_ASM
 void tUnknownTexMemMan::freeBlock(int block)
 {
-    tUnknownTexBlock* entry = &mBlocks[block];
+    tTexBlock* entry = &mBlocks[block];
     int id = entry->mId;
     if (id != 0x7FFFFFFF) {
         tPS2TexInfo* info = mSlots[id].Info;
@@ -304,7 +304,7 @@ void tUnknownTexMemMan::freeUnlocked()
 {
     int i = mListHead.mNext;
     while (i >= 0) {
-        tUnknownTexBlock* entry = &mBlocks[i];
+        tTexBlock* entry = &mBlocks[i];
         int next;
         for (next = entry->mNext; next >= 0; next = mBlocks[next].mNext) {
             if (mBlocks[next].mFlags & 1)
@@ -325,7 +325,7 @@ void tUnknownTexMemMan::freeAll()
 {
     int i = mListHead.mNext;
     while (i >= 0) {
-        tUnknownTexBlock* entry = &mBlocks[i];
+        tTexBlock* entry = &mBlocks[i];
         int next;
         for (next = entry->mNext; next >= 0; next = mBlocks[next].mNext) {
             if (mBlocks[next].mFlags & 1)
@@ -413,7 +413,7 @@ bool tUnknownTexMemMan::evictCheapestBlock(int size, int id, int id2, int frame)
     int best = -1;
     int bestCost = 0x7FFFFFFF;
     for (int i = mBucketHeads[bucket].mNextFree; i >= 0; i = mBlocks[i].mNextFree) {
-        tUnknownTexBlock* entry = &mBlocks[i];
+        tTexBlock* entry = &mBlocks[i];
         int blockSize = entry->mSize;
         if (blockSize < size || ((entry->mFlags >> 1) & 1) || entry->mId == id || entry->mId == id2)
             continue;
@@ -440,7 +440,7 @@ void tUnknownTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
     int bestCost = 0x7FFFFFFF;
     // The run is [start, end); blocks that are locked or hold id or id2 can't be part of one.
     int start = mListHead.mNext;
-    tUnknownTexBlock* first = &mBlocks[start];
+    tTexBlock* first = &mBlocks[start];
     int flags;
     if (start >= 0 && ((flags = first->mFlags) & 1)) {
         do {
@@ -451,7 +451,7 @@ void tUnknownTexMemMan::evictCheapestRun(int size, int id, int id2, int frame)
         } while (start >= 0 && ((flags = first->mFlags) & 1));
     }
     int end = start;
-    tUnknownTexBlock* last = first;
+    tTexBlock* last = first;
     int total = 0;
     int cost = 0;
     while (end >= 0 && bestCost > 0) {
@@ -721,7 +721,7 @@ INCLUDE_ASM("render/bxps2tex", AllocFrameBlock__10cPS2TexMani);
 int cPS2TexMan::AllocFrameBlock(int size)
 {
     int block = mTexMem.allocBlock(size, -1, -1, -1, true);
-    tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
+    tTexBlock* entry = &mTexMem.mBlocks[block];
     entry->mFlags |= 0x22;
     entry->mId = 0x7FFFFFFF;
     return entry->mFlags >> 13;
@@ -908,13 +908,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
 
     if (lock == GM_TEXTYPE_LOCKED) {
         int block = mTexMem.allocBlock(info->Unknown14, id, -1, -1, true);
-        tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
+        tTexBlock* entry = &mTexMem.mBlocks[block];
         entry->mFlags |= 2;
         info->Unknown28[0] = entry->mFlags >> 8;
         info->mBlock[0] = block;
     } else if (lock == GM_TEXTYPE_WINDOW) {
         int block = mTexMem.allocBlock(info->Unknown14 + 0x2000, id, -1, -1, true);
-        tUnknownTexBlock* entry = &mTexMem.mBlocks[block];
+        tTexBlock* entry = &mTexMem.mBlocks[block];
         entry->mFlags |= 0x22;
         int tbp = entry->mFlags >> 8;
         info->mBlock[0] = block;
@@ -1260,7 +1260,7 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         if (info->Unknown28[0] < 0) {
             Unknown1F4C[k] = -1;
             int block = mem->allocBlock(info->Unknown14, slot, other, level, true);
-            tUnknownTexBlock* node = &mem->mBlocks[block];
+            tTexBlock* node = &mem->mBlocks[block];
             int flags = node->mFlags;
             info->mBlock[0] = block;
             info->Unknown28[0] = (flags >> 8) << shift;

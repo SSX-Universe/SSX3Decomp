@@ -75,7 +75,7 @@ struct tARGB;
 struct tTextureRef; // ai/rideranim.h
 
 // A point attached to one of a part's bones (no source name). Size 0x10.
-struct tUnknownHotSpot {
+struct tMdfHotSpot {
     /* 0x0 */ t3Vector mPos;
     /* 0xC */ int mBone; // within the part
 };
@@ -110,7 +110,7 @@ struct tModelPartRef {
     /* 0x10 */ unsigned long PartMask; // 64-bit
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ tMdfBone* Bones;
-    /* 0x3C */ tUnknownHotSpot* HotSpots;
+    /* 0x3C */ tMdfHotSpot* HotSpots;
     /* 0x40 */ char* Unknown40; // the model data at the header's mOffsetVerts
     /* 0x44 */ int NumBones;
     /* 0x48 */ int NumHotSpots;

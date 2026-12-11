@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sst3dpos", SNDSTRM_setazimuth);
 // Places a stream in 3D: keeps the azimuth and elevation and passes them on to its voice.
 int SNDSTRM_setazimuth(int handle, int azimuth, int elevation)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

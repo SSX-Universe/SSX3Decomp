@@ -25,7 +25,7 @@ struct tUnknownCrowdFileList {
 
 // The data for one intensity level (no source name), filled from CROWD.INF. Size 0x54, the stride in
 // cCrowdSys::CROWD_GetData. The member names are the CROWD.INF keys.
-struct tUnknownCrowdData {
+struct tCrowdLevelData {
     /* 0x00 */ tUnknownCrowdFileList mTrick;
     /* 0x18 */ tUnknownCrowdFileList mFall;
     /* 0x30 */ tUnknownCrowdFileList mAnticipate;
@@ -59,9 +59,9 @@ struct tUnknownCrowdSlot {
 
 // One crowd ("CrowdInstances" is the retail allocation tag of the array). Size 0x190; only what decompiled
 // code uses is declared.
-struct tUnknownCrowdInstance {
-    tUnknownCrowdInstance();
-    ~tUnknownCrowdInstance();
+struct tCrowdInstance {
+    tCrowdInstance();
+    ~tCrowdInstance();
     // The crowd loop's pitch-bend swell, called while it plays.
     void UpdateSwell(cBankMonitorInstance* monitor, float delta); // descriptive name
     void Update(); // descriptive name
@@ -108,7 +108,7 @@ public:
     // The crowd loops' monitor callback (pointer to member D_004A3700): forwards to the instance in the
     // monitor's mPtr. Unnamed.
     void UpdateSwellCallback(cBankMonitorInstance* monitor, float delta);
-    tUnknownCrowdData* CROWD_GetData(eCrowdIntensity intensity);
+    tCrowdLevelData* CROWD_GetData(eCrowdIntensity intensity);
     void CROWD_Update(); // updates every instance
     // Creates the instances and reads the "GLOBAL" and level sections of the config file.
     void CROWD_Init(const char* configName, const char* level, int numInstances, int bank); // descriptive name
@@ -146,15 +146,15 @@ public:
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.
     /* 0x14 */ int mNumInstances;
-    /* 0x18 */ tUnknownCrowdInstance* mpCrowdInstances;
-    /* 0x1C */ tUnknownCrowdData CrowdData[3];
+    /* 0x18 */ tCrowdInstance* mpCrowdInstances;
+    /* 0x1C */ tCrowdLevelData CrowdData[3];
 };
 
 // The crowd system (small data).
 extern cCrowdSys* gpCrowdSys;
 
 // Inline bodies (their out-of-line copies are in inline/crowdsys_2BAD18).
-inline tUnknownCrowdData* cCrowdSys::CROWD_GetData(eCrowdIntensity intensity)
+inline tCrowdLevelData* cCrowdSys::CROWD_GetData(eCrowdIntensity intensity)
 {
     return &CrowdData[intensity];
 }

@@ -33,7 +33,7 @@ struct tUnknownIopLoader {
 extern tUnknownIopLoader* gpIopLoader;
 
 // Save area for the VU0 registers (placeholder name). Size 0x210.
-struct tUnknownVu0State {
+struct tVu0State {
     // Saves the VU0 registers.
     void save(); // descriptive name
     // Restores them.
@@ -100,7 +100,7 @@ public:
     /* 0x14044 */ int LoadSema;
     /* 0x14048 */ cAppModule* volatile LoadModule; // shared with the load thread
     /* 0x1404C */ char Unknown1404C[0x34];
-    /* 0x14080 */ tUnknownVu0State Vu0State;
+    /* 0x14080 */ tVu0State Vu0State;
     /* 0x14290 */ int IntcHandlerId;
     /* 0x14294 */ char Unknown14294[0x2C];
 };

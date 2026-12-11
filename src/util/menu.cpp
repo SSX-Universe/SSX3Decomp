@@ -2722,9 +2722,9 @@ tMIR cVectorMenuItem::input()
 }
 #endif
 
-INCLUDE_ASM("util/menu", __21cUnknownGraphMenuItemiiiiP8t2VectorRC8t2VectorT6);
+INCLUDE_ASM("util/menu", __14cGraphMenuItemiiiiP8t2VectorRC8t2VectorT6);
 #ifdef SKIP_ASM
-cUnknownGraphMenuItem::cUnknownGraphMenuItem(int numPoints, int lockedX, int lockedY, int order,
+cGraphMenuItem::cGraphMenuItem(int numPoints, int lockedX, int lockedY, int order,
                                              t2Vector* points, const t2Vector& min, const t2Vector& max)
     : cMenuItem(-1)
 {
@@ -2741,19 +2741,19 @@ cUnknownGraphMenuItem::cUnknownGraphMenuItem(int numPoints, int lockedX, int loc
 }
 #endif
 
-INCLUDE_ASM("util/menu", gainFocus__21cUnknownGraphMenuItem12tMIGainFocus);
+INCLUDE_ASM("util/menu", gainFocus__14cGraphMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
-void cUnknownGraphMenuItem::gainFocus(tMIGainFocus from)
+void cGraphMenuItem::gainFocus(tMIGainFocus from)
 {
     cMenuItem::gainFocus(from);
     Editing = 0;
 }
 #endif
 
-INCLUDE_ASM("util/menu", input__21cUnknownGraphMenuItem);
+INCLUDE_ASM("util/menu", input__14cGraphMenuItem);
 #ifdef SKIP_ASM
 // Select toggles editing. While editing, the shoulder keys pick a point and the stick moves it.
-tMIR cUnknownGraphMenuItem::input()
+tMIR cGraphMenuItem::input()
 {
     tMIR result = MIR_Null;
 
@@ -2855,10 +2855,10 @@ tMIR cUnknownGraphMenuItem::input()
 }
 #endif
 
-INCLUDE_ASM("util/menu", preRender__21cUnknownGraphMenuItem);
+INCLUDE_ASM("util/menu", preRender__14cGraphMenuItem);
 #ifdef SKIP_ASM
 // The box is taller while the graph is being edited.
-tRect cUnknownGraphMenuItem::preRender()
+tRect cGraphMenuItem::preRender()
 {
     bool editing = this == getMenu().getFocusItem() && Editing;
     int graphHeight = editing ? 80 : 20;
@@ -2890,7 +2890,7 @@ tRect cUnknownGraphMenuItem::preRender()
 }
 #endif
 
-INCLUDE_ASM("util/menu", render__21cUnknownGraphMenuItemRC5tRect);
+INCLUDE_ASM("util/menu", render__14cGraphMenuItemRC5tRect);
 #ifdef SKIP_ASM
 // Graph colours: the plot box, the curve and the edit marker (PSP names).
 extern const tARGB kGraphBackColor;
@@ -2911,7 +2911,7 @@ static inline void setGraphColour(tUnknownMenuVertex* vertices, int n, const tAR
 // The box and caption, the edited point's "x,y" one line lower while editing, and a 100-wide plot at the right:
 // a filled box, the y = 0 line when the range spans it, the curve through the points and, while editing, a
 // 5x5 marker on the current point. Each layer is drawn one draw layer higher; the layer is restored at the end.
-void cUnknownGraphMenuItem::render(const tRect& rect)
+void cGraphMenuItem::render(const tRect& rect)
 {
     bool focused = this == Menu->getFocusItem();
     Menu->drawBox(rect, focused);

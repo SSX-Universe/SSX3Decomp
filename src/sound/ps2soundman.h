@@ -5,7 +5,7 @@
 #include "sound/soundsys.h"
 
 // One block of the sound heap (no source name). Size 0x18.
-struct tUnknownSoundBlock {
+struct tSoundBlock {
     /* 0x00 */ int mId;      // its index in mBlocks
     /* 0x04 */ int mAddress; // the block's lowest address
     /* 0x08 */ int mTop;     // one past its highest
@@ -28,12 +28,12 @@ public:
     virtual void RestoreSoundMemLoadLimits();
     virtual ~cPS2SoundManager(); // slot 8: cSoundManager declares no destructor
 
-    tUnknownSoundBlock* AllocBlock();                 // takes a block from the unused list
-    void FreeBlock(tUnknownSoundBlock* block);       // gives back the lowest block
+    tSoundBlock* AllocBlock();                 // takes a block from the unused list
+    void FreeBlock(tSoundBlock* block);       // gives back the lowest block
 
     /* 0x004 */ char* mSoundHeap; // named from the allocation tag
     /* 0x008 */ int mMode;        // 1 stereo or mono, 2 surround (as set up in the library)
-    /* 0x00C */ tUnknownSoundBlock mBlocks[32];
+    /* 0x00C */ tSoundBlock mBlocks[32];
     /* 0x30C */ int mTop;        // the lowest address handed out
     /* 0x310 */ int mUnusedHead; // unused blocks, or -1
     /* 0x314 */ char Unknown314[0x4];

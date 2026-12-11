@@ -52,10 +52,10 @@ struct tUnknownBoltFileSlot {
 
 // The front end's bolt file cache: ten groups of 256 slots (no source name). Only what decompiled code uses
 // is declared.
-class tUnknownBoltFileManager {
+class cFEBoltFileManager {
 public:
-    tUnknownBoltFileManager();
-    ~tUnknownBoltFileManager();
+    cFEBoltFileManager();
+    ~cFEBoltFileManager();
     void init(); // empties the slots and the index
     void purge(); // descriptive name
     void unpackSlot(int group, tUnknownBoltFileSlot* slot);
@@ -94,6 +94,6 @@ int compareTextureFiles(const void* a, const void* b);
 
 // The index (small data), and the manager (set while it exists).
 extern cBoltFileIndexManager* gpBoltFileIndexManager;
-extern tUnknownBoltFileManager* gpBoltFileManager;
+extern cFEBoltFileManager* gpBoltFileManager;
 
 #endif /* FE_FEBOLTFILEMANAGER_H */

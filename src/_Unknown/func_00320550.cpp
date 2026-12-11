@@ -15,11 +15,11 @@ INCLUDE_ASM("_Unknown/func_00320550", func_00320550__Fii);
 int* initBlockManRecord(int* record);
 
 // The block manager's record (gBlockMan in DevvyDont), set up by initBlockManRecord (no source name).
-struct tUnknownBlockManRecord {
-    tUnknownBlockManRecord() { initBlockManRecord(Unknown00); }
+struct tBlockMan {
+    tBlockMan() { initBlockManRecord(Unknown00); }
     int Unknown00[6];
 };
-tUnknownBlockManRecord gBlockManRecord;
+tBlockMan gBlockManRecord;
 
 cRandom BXrandom;
 cRandom AIrandom;

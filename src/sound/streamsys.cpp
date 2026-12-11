@@ -136,9 +136,9 @@ void cStreamInstance::Update()
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP20tUnknownStreamStatus);
+INCLUDE_ASM("sound/streamsys", GetStatus__15cStreamInstanceP15SNDSTREAMSTATUS);
 #ifdef SKIP_ASM
-int cStreamInstance::GetStatus(tUnknownStreamStatus* status)
+int cStreamInstance::GetStatus(SNDSTREAMSTATUS* status)
 {
     SNDSYS_entercritical();
     int result = SNDSTRM_status(mHandle, status);
@@ -147,12 +147,12 @@ int cStreamInstance::GetStatus(tUnknownStreamStatus* status)
 }
 #endif
 
-INCLUDE_ASM("sound/streamsys", GetRequestStatus__15cStreamInstanceP16SNDREQUESTSTATUSP20tUnknownStreamStatus);
+INCLUDE_ASM("sound/streamsys", GetRequestStatus__15cStreamInstanceP16SNDREQUESTSTATUSP15SNDSTREAMSTATUS);
 #ifdef SKIP_ASM
 // The state of the request that is playing now.
-int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, tUnknownStreamStatus* status)
+int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS* status)
 {
-    tUnknownStreamStatus localStatus;
+    SNDSTREAMSTATUS localStatus;
     if (!status) {
         status = &localStatus;
     }
@@ -194,7 +194,7 @@ INCLUDE_ASM("sound/streamsys", IsBufferFilled__15cStreamInstancei);
 #ifdef SKIP_ASM
 bool cStreamInstance::IsBufferFilled(int count)
 {
-    tUnknownStreamStatus status;
+    SNDSTREAMSTATUS status;
     GetStatus(&status);
     return status.Unknown8 >= count;
 }
@@ -224,7 +224,7 @@ INCLUDE_ASM("sound/streamsys", ReleaseHold__15cStreamInstance);
 #ifdef SKIP_ASM
 void cStreamInstance::ReleaseHold()
 {
-    tUnknownStreamStatus status;
+    SNDSTREAMSTATUS status;
     GetStatus(&status);
     SNDSTRM_modifyhold(status.CurrentRequest, 0);
 }
@@ -234,7 +234,7 @@ INCLUDE_ASM("sound/streamsys", GetCurrActiveSampleHandle__15cStreamInstance);
 #ifdef SKIP_ASM
 int cStreamInstance::GetCurrActiveSampleHandle()
 {
-    tUnknownStreamStatus status;
+    SNDSTREAMSTATUS status;
     GetStatus(&status);
     if (status.Unknown0) {
         return status.CurrentRequest;
@@ -329,7 +329,7 @@ INCLUDE_ASM("sound/streamsys", Requests__15cStreamInstance);
 #ifdef SKIP_ASM
 int cStreamInstance::Requests()
 {
-    tUnknownStreamStatus status;
+    SNDSTREAMSTATUS status;
     GetStatus(&status);
     return status.Unknown0;
 }

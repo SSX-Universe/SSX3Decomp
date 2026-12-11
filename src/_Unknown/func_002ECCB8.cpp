@@ -36,7 +36,7 @@ void cBoltOnFXInterface::assignCharBolts()
         career = bolts->getCareer(state->getUserNum(), mFERider->mCharID);
         charID = mFERider->mCharID;
     }
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int count;
     tUnknownBoltOnSlot* slots = mSlots;
     count = db->getNumCharBolts(charID);

@@ -10,7 +10,7 @@
 #include "ai/rider.h"
 #include "be/berules.h"
 
-INCLUDE_ASM("_Unknown/func_0020FB40", renderTracker__20tUnknownHUDRiderPartP6cRideri);
+INCLUDE_ASM("_Unknown/func_0020FB40", renderTracker__13cHUDRiderPartP6cRideri);
 #ifdef SKIP_ASM
 // The radar data shared with renderProgress (same unnamed layouts as there; devvy: sRadarHeader and friends).
 struct tUnknownRadarHeader {
@@ -19,7 +19,7 @@ struct tUnknownRadarHeader {
     /* 0x0C */ char Unknown0C[0x4];
     /* 0x10 */ float Unknown10;  // the course length
 };
-struct tUnknownRadarMarker {
+struct tRadarMarker {
     /* 0x0 */ int Unknown00;     // kind: icon 5 + kind
     /* 0x4 */ float Unknown04;   // distance along the course
 };
@@ -39,7 +39,7 @@ struct tUnknownRadarIcon {
 };
 
 extern tUnknownRadarHeader* gpRadarCourse;
-extern tUnknownRadarMarker* gpRadarMarkers;
+extern tRadarMarker* gpRadarMarkers;
 extern int gHUDTrackerShown;
 extern int gRadarRidersReset;
 extern tUnknownRadarRider gRadarRiderInfo[6];
@@ -59,7 +59,7 @@ static inline float limitStep(float value, float previous, float limit)
 // The split-screen tracker: a thin line down one side of the panel's rect (the left edge when right is set,
 // icons to its right; else the right edge, icons to its left) covering 10000 units of course centred on the
 // viewer, with the riders and the course markers beside it. Icons fade out over the 60 pixels nearest the ends.
-void tUnknownHUDRiderPart::renderTracker(cRider* rider, int right)
+void cHUDRiderPart::renderTracker(cRider* rider, int right)
 {
     if (gRadarRidersReset != 0) {
         return;
@@ -70,7 +70,7 @@ void tUnknownHUDRiderPart::renderTracker(cRider* rider, int right)
     if (rider == 0) {
         return;
     }
-    tUnknownRadarMarker* markers = gpRadarMarkers;
+    tRadarMarker* markers = gpRadarMarkers;
     tUnknownRadarHeader* header = gpRadarCourse;
     if (header == 0) {
         return;

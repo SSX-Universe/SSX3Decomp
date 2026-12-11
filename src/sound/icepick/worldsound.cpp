@@ -60,7 +60,7 @@ bool cWorldSound::ResolveAudioFile(char* file, tResourceID id)
     int numInstances = header->NumInstances;
     tInstanceAudio* audio = instances;
     for (int i = 0; i < numInstances; i++, audio++) {
-        audio->Unknown10 = reinterpret_cast<tUnknownAudioVolumeData*>(file + audio->Unknown10Offset);
+        audio->Unknown10 = reinterpret_cast<tInstanceAudioData*>(file + audio->Unknown10Offset);
         tResourceID instanceId;
         instanceId.m_ID = audio->InstanceId;
         if (instanceId.m_ID != 0xFFFFFFFF) {
@@ -113,7 +113,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
     min = t3Vector(10000.0f, 10000.0f, 10000.0f);
     max = t3Vector(-10000.0f, -10000.0f, -10000.0f);
 
-    tUnknownAudioVolumeData* data = audio->Unknown10;
+    tInstanceAudioData* data = audio->Unknown10;
     int numUnknown00 = data->NumUnknown00;
     char* words = data->Unknown08;
     char* cursor = words + numUnknown00 * 4;

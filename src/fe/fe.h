@@ -33,8 +33,8 @@ public:
 };
 
 // The front end's 3D camera, at cFE + 0x10 (no source name; the PSP has cFECamera there; vtable
-// _vt$16tUnknownFECamera). Only what decompiled code uses is declared.
-struct tUnknownFECamera : public cSimpleCamera {
+// _vt$9cFECamera). Only what decompiled code uses is declared.
+struct cFECamera : public cSimpleCamera {
     // Unnamed (see docs/unnamed_symbols.md): points the camera from eye to target.
     void lookAt(const t4Vector& eye, const t4Vector& target);
 };
@@ -45,20 +45,20 @@ public:
     cFE();
     virtual ~cFE();
     // PSP names (DWARF method list), except the bolt file accessors, which only the PS2 has.
-    const tUnknownFECamera* getCamera() const { return &mCamera; }
-    tUnknownFECamera* getCamera() { return &mCamera; }
+    const cFECamera* getCamera() const { return &mCamera; }
+    cFECamera* getCamera() { return &mCamera; }
     const cFERider* getHuman(int index) const { return mRiders.getHuman(index); }
     cFERider* getHuman(int index) { return mRiders.getHuman(index); }
     const cFERiderManager* getRiderManager() const { return &mRiders; }
     cFERiderManager* getRiderManager() { return &mRiders; }
-    const tUnknownBoltFileManager* getBoltFileManager() const { return &mBoltFiles; }
-    tUnknownBoltFileManager* getBoltFileManager() { return &mBoltFiles; }            
+    const cFEBoltFileManager* getBoltFileManager() const { return &mBoltFiles; }
+    cFEBoltFileManager* getBoltFileManager() { return &mBoltFiles; }            
     cUIEngine* getUI() { return mpUIEngine; }
 
     /* 0x0000C */ cUIEngine* mpUIEngine; // mpUI in the PSP build
-    /* 0x00010 */ tUnknownFECamera mCamera;
+    /* 0x00010 */ cFECamera mCamera;
     /* 0x000B0 */ cFERiderManager mRiders;
-    /* 0x01A70 */ tUnknownBoltFileManager mBoltFiles;
+    /* 0x01A70 */ cFEBoltFileManager mBoltFiles;
     /* 0xB5AA0 */ cFXLoader* mFXLoader;
 };
 

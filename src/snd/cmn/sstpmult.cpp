@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstpmult", SNDSTRM_pitchmult);
 // Sets a stream's pitch multiplier, at most 0x4000.
 int SNDSTRM_pitchmult(int handle, int pitch)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

@@ -1002,7 +1002,7 @@ INCLUDE_ASM("wscript/wscriptfunc", AddDynamicParticleFunc__FiPQ24luno9cLunoCArg)
 // Adds a particle effect to a mesh of a moving instance (PS2 only; no source name, see docs/unnamed_symbols.md).
 luno::cLunoVar AddDynamicParticleFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tUnknownDynamicParticleData sDefaults = tUnknownDynamicParticleData(WScriptNullType());
+    static tDynamicParticleData sDefaults = tDynamicParticleData(WScriptNullType());
     static const luno::eLunoVarType sTypes[] = {
         luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
         luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat,
@@ -1016,7 +1016,7 @@ luno::cLunoVar AddDynamicParticleFunc(int numArgs, luno::cLunoCArg* args)
         luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarInt,
         luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarInt,
         luno::kLunoVarInt, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarFloat, luno::kLunoVarNil};
-    tUnknownDynamicParticleData* params = new ("AddDynamicParticleData", 0x20000000, 0) tUnknownDynamicParticleData;
+    tDynamicParticleData* params = new ("AddDynamicParticleData", 0x20000000, 0) tDynamicParticleData;
     GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
 
     if (params->LifeR > params->Life) {

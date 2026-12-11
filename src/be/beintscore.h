@@ -11,7 +11,7 @@ class cReplayFramePtr;
 // The name used when there is no high score table (see docs/unnamed_symbols.md).
 extern char* kpEmptyScoreName;
 class cBECharProfileDB;
-struct tUnknownCareerBests;
+struct tRiderBest;
 
 // The career message checks run after an event (unnamed; see docs/unnamed_symbols.md).
 void postRankMessage(int gameEvent, int location, int rank);
@@ -61,7 +61,7 @@ public:
     tLastEventRiderStats* getPlayerLastCompletedEventStats(int rider);
     // The career bests of a character in a profile (the PSP getPlayerBestStats, by its call from setupRidersBest;
     // kept unnamed, see docs/unnamed_symbols.md). Ignores this.
-    tUnknownCareerBests* getPlayerBestStats(int profile, int character);
+    tRiderBest* getPlayerBestStats(int profile, int character);
     int isBetterMedal(int first, int second); // -1 is "none" for either
     // The best medal the player has on a track (0-2 medals, 3 none).
     int getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent);

@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdio.h>
 
-tUnknownLoginCallbacks gSharedLoginCallbacks = {
+tSLoginCallbacks gSharedLoginCallbacks = {
     SFIOFindCallback, SFIOFreeSpaceCallback, SFIOFreeEntryCallback, SFIOMountCallback, SFIOUnMountCallback, SFIOOpenCallback,
     SFIOCloseCallback, SFIOCreateCallback, SFIODeleteCallback, SFIODestroyCallback,
     SFIOReadCallback, SFIOWriteCallback, SFIOSeekCallback,

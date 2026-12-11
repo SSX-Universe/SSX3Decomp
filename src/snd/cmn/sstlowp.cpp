@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstlowp", SNDSTRM_lowpass);
 // Keeps a per-stream 16-bit value and passes it to the stream's voice (SNDCTRL_lowpass).
 int SNDSTRM_lowpass(int handle, int value)
 {
-    tUnknownSndStream* stream = SNDSTRMI_getstreamptr(handle);
+    SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);
     if (stream == 0) {
         return -8;
     }

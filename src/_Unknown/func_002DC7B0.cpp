@@ -87,7 +87,7 @@ void cPS2FogParticleMan::platformrender()
         if (deferMan->mNumSubmitDMA < 0xA28) {
             drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
             int unknown = deferMan->Unknown69CC0;
-            tUnknownDeferPacket* queued = reinterpret_cast<tUnknownDeferPacket*>(
+            tDeferPacket* queued = reinterpret_cast<tDeferPacket*>(
                 (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
             queued->DrawState = *drawState;
             queued->Start = buffer;

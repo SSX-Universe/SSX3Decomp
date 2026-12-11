@@ -1,14 +1,14 @@
 #include "common.h"
 
 // A locale (.loc) file's header (little-endian fields); only what LOC_getinfo reads is named.
-struct tUnknownLocaleHeader {
+struct LOCALE_HEADER {
     /* 0x00 */ char Unknown00[8];
     /* 0x08 */ unsigned char Flags[4]; // bit 0: has an index
     /* 0x0C */ unsigned char LanguageCount[2];
     /* 0x0E */ unsigned short LanguageId; // read as a halfword where it indexes the language table
 };
 // One language's chunk; only its string count is named.
-struct tUnknownLocaleLanguage {
+struct LOCALE_LANGUAGE {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ unsigned char StringCount[4];
 };
@@ -33,8 +33,8 @@ INCLUDE_ASM("_UnknownLib/func_003DB9D8", LOC_getinfo__FPCci);
 // other state. cLocaleFile reads state 2. 93.5%: retail keeps the string count field pointer in its own register.
 int LOC_getinfo(const char* table, int state)
 {
-    const tUnknownLocaleHeader* header = (const tUnknownLocaleHeader*)table;
-    const tUnknownLocaleLanguage* language;
+    const LOCALE_HEADER* header = (const LOCALE_HEADER*)table;
+    const LOCALE_LANGUAGE* language;
 
     switch (state) {
     case 0:
@@ -42,7 +42,7 @@ int LOC_getinfo(const char* table, int state)
     case 1:
         return get16(&header->LanguageCount);
     case 2:
-        language = (const tUnknownLocaleLanguage*)(table + get32((const unsigned int*)(header + 1) + header->LanguageId));
+        language = (const LOCALE_LANGUAGE*)(table + get32((const unsigned int*)(header + 1) + header->LanguageId));
         return get32(&language->StringCount);
     case 3:
         return get32(&header->Flags) & 1;

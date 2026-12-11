@@ -3,12 +3,12 @@
 INCLUDE_ASM("_UnknownLib/func_003CF7D0", SFILTER_echo);
 #ifdef SKIP_ASM
 // The echo node and its input node; only what this function uses is declared.
-struct tUnknownEchoNode;
-typedef int (*tUnknownEchoFn)(struct tUnknownEchoNode* node, int frames, float* dst, float* src, int requester);
-typedef struct tUnknownEchoNode {
+struct ECHOSTATE;
+typedef int (*tUnknownEchoFn)(struct ECHOSTATE* node, int frames, float* dst, float* src, int requester);
+typedef struct ECHOSTATE {
     tUnknownEchoFn Process;           // 0x00
     char Unknown04[4];
-    struct tUnknownEchoNode* Input;   // 0x08: the node feeding it
+    struct ECHOSTATE* Input;   // 0x08: the node feeding it
     char Unknown0C[0xE];
     unsigned char Requester;          // 0x1A
     char Unknown1B;
@@ -18,13 +18,13 @@ typedef struct tUnknownEchoNode {
     int Length;                       // 0x28: its length in samples
     char Unknown2C[4];
     float Levels[4];                  // 0x30: feedback, and its negative
-} tUnknownEchoNode;
+} ECHOSTATE;
 
 // Filter-graph callback of the echo node (SFILTER_echo in the DevvyDont decomp; name kept func_): pulls frames from its
 // input, then in chunks that stop at the end of the circular delay line a VU0 loop computes per sample
 // d' = d * k.x + in, out = d' * k.y + d, writing d' back into the line and out to dst. It processes the full n even
 // when the input produced fewer frames; chunks must be multiples of 16.
-int SFILTER_echo(tUnknownEchoNode* self, int n, float* srcBuf, float* dstBuf)
+int SFILTER_echo(ECHOSTATE* self, int n, float* srcBuf, float* dstBuf)
 {
     float* src;
     float* dst;

@@ -879,10 +879,10 @@ void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event
 
 extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
-INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473E00);
+INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__22cOVState_RACE_FINISHOV);
 #ifdef SKIP_ASM
 // The results screen after a heat: the time, the place (1-6), the medal and the new record flag.
-void cUnknownOVState473E00::onCreateScreen()
+void cOVState_RACE_FINISHOV::onCreateScreen()
 {
     cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
     mpScreen = screen;
@@ -970,10 +970,10 @@ void cUnknownOVState473E00::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473E00);
+INCLUDE_ASM("fe/ovstateeventresults", onUpdate__22cOVState_RACE_FINISHOV);
 #ifdef SKIP_ASM
 // Waits 3 seconds (1 if the human rider did not finish) before moving on.
-void cUnknownOVState473E00::onUpdate()
+void cOVState_RACE_FINISHOV::onUpdate()
 {
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -991,9 +991,9 @@ void cUnknownOVState473E00::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473E00P8cUIThingUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__22cOVState_RACE_FINISHOVP8cUIThingUi);
 #ifdef SKIP_ASM
-void cUnknownOVState473E00::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_RACE_FINISHOV::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
     if (thing && event == cUIState::kONNEXT && Unknown0A0) {
         cGame* game = SSXApp->getGame();
@@ -1003,9 +1003,9 @@ void cUnknownOVState473E00::onWidgetEvent(cUIThing* thing, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473E00P7cUIMenuUiUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__22cOVState_RACE_FINISHOVP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cUnknownOVState473E00::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_RACE_FINISHOV::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     if (event == cUIMenu::kONNEXT && Unknown0A0) {
         return defaultWidgetMenuResult();
@@ -1014,9 +1014,9 @@ int cUnknownOVState473E00::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", handleEvent__21cUnknownOVState473E00iPv);
+INCLUDE_ASM("fe/ovstateeventresults", handleEvent__22cOVState_RACE_FINISHOViPv);
 #ifdef SKIP_ASM
-int cUnknownOVState473E00::handleEvent(int event, void* data)
+int cOVState_RACE_FINISHOV::handleEvent(int event, void* data)
 {
     int result;
 
@@ -1039,11 +1039,11 @@ int cUnknownOVState473E00::handleEvent(int event, void* data)
 
 extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
-INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473D28);
+INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__29cOVState_BASSSP_QUAL_FINISHOV);
 #ifdef SKIP_ASM
 // The results screen after a heat in the multi-heat modes: the run label, place (1-6), the medal, the total
 // points and the new record flag.
-void cUnknownOVState473D28::onCreateScreen()
+void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("finishov"), 0);
     if (mpScreen) {
@@ -1150,10 +1150,10 @@ void cUnknownOVState473D28::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473D28);
+INCLUDE_ASM("fe/ovstateeventresults", onUpdate__29cOVState_BASSSP_QUAL_FINISHOV);
 #ifdef SKIP_ASM
 // Waits 3 seconds (1 if the human rider did not finish) before moving on.
-void cUnknownOVState473D28::onUpdate()
+void cOVState_BASSSP_QUAL_FINISHOV::onUpdate()
 {
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -1171,9 +1171,9 @@ void cUnknownOVState473D28::onUpdate()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473D28P8cUIThingUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__29cOVState_BASSSP_QUAL_FINISHOVP8cUIThingUi);
 #ifdef SKIP_ASM
-void cUnknownOVState473D28::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_BASSSP_QUAL_FINISHOV::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
     if (thing && event == cUIState::kONNEXT && Unknown0A0) {
         cGame* game = SSXApp->getGame();
@@ -1183,9 +1183,9 @@ void cUnknownOVState473D28::onWidgetEvent(cUIThing* thing, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473D28P7cUIMenuUiUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__29cOVState_BASSSP_QUAL_FINISHOVP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cUnknownOVState473D28::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_BASSSP_QUAL_FINISHOV::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     if (event == cUIMenu::kONNEXT && Unknown0A0) {
         return defaultWidgetMenuResult();
@@ -1194,9 +1194,9 @@ int cUnknownOVState473D28::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", handleEvent__21cUnknownOVState473D28iPv);
+INCLUDE_ASM("fe/ovstateeventresults", handleEvent__29cOVState_BASSSP_QUAL_FINISHOViPv);
 #ifdef SKIP_ASM
-int cUnknownOVState473D28::handleEvent(int event, void* data)
+int cOVState_BASSSP_QUAL_FINISHOV::handleEvent(int event, void* data)
 {
     int result;
 
@@ -1218,10 +1218,10 @@ int cUnknownOVState473D28::handleEvent(int event, void* data)
 #endif
 
 
-INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473ED8);
+INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__30cOVState_PEAKCHALLENGE_RESULTS);
 #ifdef SKIP_ASM
 // The peak challenge results: the target and the rider's time or score, the verdict text and the option buttons.
-void cUnknownOVState473ED8::onCreateScreen()
+void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("70peakchal_results"), 0);
     if (mpScreen) {
@@ -1310,25 +1310,25 @@ void cUnknownOVState473ED8::onCreateScreen()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onUpdate__21cUnknownOVState473ED8);
+INCLUDE_ASM("fe/ovstateeventresults", onUpdate__30cOVState_PEAKCHALLENGE_RESULTS);
 #ifdef SKIP_ASM
-void cUnknownOVState473ED8::onUpdate()
+void cOVState_PEAKCHALLENGE_RESULTS::onUpdate()
 {
     cOVState::onUpdate();
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__21cUnknownOVState473ED8P8cUIInput);
+INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__30cOVState_PEAKCHALLENGE_RESULTSP8cUIInput);
 #ifdef SKIP_ASM
-bool cUnknownOVState473ED8::onInputBegin(cUIInput* input)
+bool cOVState_PEAKCHALLENGE_RESULTS::onInputBegin(cUIInput* input)
 {
     return false;
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__21cUnknownOVState473ED8P7cUIMenuUiUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__30cOVState_PEAKCHALLENGE_RESULTSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cUnknownOVState473ED8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_PEAKCHALLENGE_RESULTS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
 {
     if (event == cUIMenu::kONNEXT) {
         return cUIThing::kDODEFAULT;
@@ -1337,10 +1337,10 @@ int cUnknownOVState473ED8::onWidgetMenu(cUIMenu* menu, unsigned int event, unsig
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473ED8P8cUIThingUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__30cOVState_PEAKCHALLENGE_RESULTSP8cUIThingUi);
 #ifdef SKIP_ASM
 // Choosing an item hands its misc data to the overlay manager and moves on.
-void cUnknownOVState473ED8::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_PEAKCHALLENGE_RESULTS::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
     if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
@@ -1349,9 +1349,9 @@ void cUnknownOVState473ED8::onWidgetEvent(cUIThing* thing, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__21cUnknownOVState473ED8P8cUIState);
+INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__30cOVState_PEAKCHALLENGE_RESULTSP8cUIState);
 #ifdef SKIP_ASM
-void cUnknownOVState473ED8::onGainFocus(cUIState* previous)
+void cOVState_PEAKCHALLENGE_RESULTS::onGainFocus(cUIState* previous)
 {
     cUIState::onGainFocus(previous);
     cAudioInterface::bxAudio()->MenuSound(keMenuSoundType_IGOverlayPopup);
@@ -1359,9 +1359,9 @@ void cUnknownOVState473ED8::onGainFocus(cUIState* previous)
 #endif
 
 void func_001E8FC0(cOVState* state);
-INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__21cUnknownOVState473C50);
+INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__30cOVState_MULTIPLAYER_STANDINGS);
 #ifdef SKIP_ASM
-void cUnknownOVState473C50::onCreateScreen()
+void cOVState_MULTIPLAYER_STANDINGS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("109MultiplayerStandings"), 0);
     if (mpScreen) {
@@ -1385,10 +1385,10 @@ INCLUDE_ASM("fe/ovstateeventresults", func_001E8FC0__FP8cOVState);
 void func_001E8FC0(cOVState* state) {}
 #endif
 
-INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__21cUnknownOVState473C50P8cUIThingUi);
+INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__30cOVState_MULTIPLAYER_STANDINGSP8cUIThingUi);
 #ifdef SKIP_ASM
 // Choosing an item hands its misc data to the overlay manager and moves on.
-void cUnknownOVState473C50::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_MULTIPLAYER_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
 {
     if (thing && event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);

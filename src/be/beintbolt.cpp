@@ -10,8 +10,8 @@
 
 #ifdef SKIP_ASM
 // A saved copy of a profile's slots; they start out empty (no source name).
-struct tUnknownSlotBackup : public tBEProfileSlot {
-    tUnknownSlotBackup()
+struct tBEProfileSlotBackup : public tBEProfileSlot {
+    tBEProfileSlotBackup()
     {
         Unknown0 = -1;
         Unknown2 = 0;
@@ -172,7 +172,7 @@ INCLUDE_ASM("be/beintbolt", setEquipped__16cBEBoltInterfaceiiib);
 bool cBEBoltInterface::setEquipped(int profile, int character, int boltID, bool equip)
 {
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
-    tUnknownSlotBackup saved[525];
+    tBEProfileSlotBackup saved[525];
     MEM_copy(saved, career.Unknown290, sizeof(career.Unknown290));
     if (career.setBoltEquipped(boltID, equip)) {
         tBEProfileSlot* slot = career.findSlot(boltID);
@@ -319,7 +319,7 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
         static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     career.setBoltOwned(boltID, true);
-    cUnknownBoltDB* db;
+    cBEBoltDB* db;
     tUnknownCharBolt* bolt = cBEBoltInterface::getBoltDB()->getCharBolts(character);
     int num = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
@@ -392,7 +392,7 @@ INCLUDE_ASM("be/beintbolt", getEquippedModelNames__16cBEBoltInterfaceiiPc);
 int cBEBoltInterface::getEquippedModelNames(int profile, int character, char* paths)
 {
     int count = 0;
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* career = getCareer(profile, character);
     tUnknownCharBolt* bolt = db->getCharBolts(character);
     int num = db->getNumCharBolts(character);
@@ -433,7 +433,7 @@ bool cBEBoltInterface::getBoltModelName(int profile, int character, tUnknownChar
         path[0] = 0;
         return false;
     }
-    cUnknownBoltDB* db = &gBoltDB;
+    cBEBoltDB* db = &gBoltDB;
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(
                                 cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)))
                                 ->getCareer(profile, character);
@@ -481,7 +481,7 @@ INCLUDE_ASM("be/beintbolt", getEquippedTextureNames__16cBEBoltInterfaceiiPc);
 int cBEBoltInterface::getEquippedTextureNames(int profile, int character, char* paths)
 {
     int count = 0;
-    cUnknownBoltDB* db = cBEBoltInterface::getBoltDB();
+    cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* career = getCareer(profile, character);
     int num = db->getNumCharBolts(character);
     tUnknownCharBolt* bolt = db->getCharBolts(character);
@@ -522,7 +522,7 @@ void cBEBoltInterface::equipFlaggedBolts()
 
 INCLUDE_ASM("be/beintbolt", getBoltDB__16cBEBoltInterface);
 #ifdef SKIP_ASM
-cUnknownBoltDB* cBEBoltInterface::getBoltDB()
+cBEBoltDB* cBEBoltInterface::getBoltDB()
 {
     return &gBoltDB;
 }
