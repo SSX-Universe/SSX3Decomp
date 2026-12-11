@@ -181,7 +181,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x82DE683) { // text not found (peak 2 pass only)
+    if (GetHashValue32(buffer) == 0x82DE683) { // text not found; the peak 2 pass ("UP2" in the July 17 build's unlock list)
         for (int i = 0; i < 10; i++) {
             econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
         }

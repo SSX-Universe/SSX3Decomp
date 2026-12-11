@@ -438,8 +438,26 @@ def name_progress(final):
         for m in gp_off.finditer(text):
             refs.add((GP + int(m.group(1) or m.group(2), 16)) & 0xFFFFFFFF)
 
+    # config/data_extra.txt: header and function-local statics (named there, as their names repeat), and
+    # addresses that aren't variables (literals, fields of a named object, SDK/libc-only data).
+    not_vars = set()
+    extra_path = ROOT / "config" / "data_extra.txt"
+    if extra_path.exists():
+        for line in extra_path.read_text(errors="replace").splitlines():
+            m = re.match(r"0x([0-9A-Fa-f]+)\s+(\w+)(?:\s+(\S+))?(.*)", line)
+            if not m:
+                continue
+            a = int(m.group(1), 16)
+            if m.group(2) == "static" and m.group(3):
+                if a not in names or placeholder.match(names[a]):
+                    names[a] = m.group(3)
+                    if re.search(r"\bdescriptive\b", m.group(4)):
+                        descriptive.add(m.group(3))
+            else:
+                not_vars.add(a)
+
     objects = set()
-    for a in refs | set(names):
+    for a in (refs | set(names)) - not_vars:
         if in_data(a):
             owner = next((lo for lo, hi in sized if lo <= a < hi), a)
             objects.add(owner)
