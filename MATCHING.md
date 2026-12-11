@@ -13534,13 +13534,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBESaveInterface::getSaveGameSize` | Matching | 100.00% | 8 |
 | `cBESaveInterface::getSaveProfileSize` | Matching | 100.00% | 8 |
 | `cBESaveInterface::loadSaveGame(char *)` | Matching | 99.99% | 560 |
+| `cBESaveInterface::getThis` | Matching | 99.80% | 80 |
 | `cBESaveInterface::releaseBuffer` | Matching | 99.80% | 40 |
 | `cBESaveInterface::purgeInterface` | Matching | 99.71% | 56 |
 | `cBESaveInterface::loadSaveProfile(char *, int)` | Matching | 99.36% | 624 |
-| `cBESaveInterface::getThis` | Matching | 99.30% | 80 |
-| `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.25% | 600 |
-| `cBESaveInterface::generateSaveGame` | Matching | 99.09% | 496 |
-| `cBESaveInterface::getReplayBuffer` | Matching | 93.67% | 72 |
+| `cBESaveInterface::generateSaveProfile(int)` | Matching | 99.31% | 600 |
+| `cBESaveInterface::generateSaveGame` | Matching | 99.17% | 496 |
+| `cBESaveInterface::getReplayBuffer` | Matching | 94.22% | 72 |
 | `cBESaveInterface::getGameReplayBuffer` | Matching | 91.58% | 48 |
 | `cBESaveInterface::releaseReplayBuffer` | Matching | 91.42% | 48 |
 
@@ -13568,8 +13568,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::getCurrentHighScoreCharName(int)` | Matching | 96.63% | 120 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
 | `cBEScoreInterface::getCurrentHighScoreUserName(int)` | Matching | 96.12% | 104 |
+| `cBEScoreInterface::getThis` | Matching | 95.71% | 96 |
 | `cBEScoreInterface::convertRankToMedal(int)` | Matching | 95.45% | 88 |
-| `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
 | `cBEScoreInterface::getCurrentHighlightLevel(int)` | Matching | 94.44% | 72 |
 | `cBEScoreInterface::cBEScoreInterface(void)` | Matching | 92.86% | 56 |
 | `cBEScoreInterface::isBetterMedal(int, int)` | Matching | 91.67% | 48 |
@@ -14105,10 +14105,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cCameraController::cCameraController(cCamera *)` | Matching | 100.00% | 112 |
+| `cManualCameraController::cManualCameraController(cCamera *)` | Matching | 100.00% | 144 |
 | `cManualCameraController::setCurrentAlgorithmType(eCamAlgoType)` | Matching | 100.00% | 80 |
-| `cCameraController::cCameraController(cCamera *)` | Matching | 99.64% | 112 |
-| `cManualCameraController::cManualCameraController(cCamera *)` | Matching | 99.44% | 144 |
-| `cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType, cCTAction *, float)` | Matching | 98.98% | 1568 |
+| `cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType, cCTAction *, float)` | Matching | 99.13% | 1568 |
 | `cManualCameraController::~cManualCameraController(void)` | Matching | 97.06% | 136 |
 | `cCameraController::snap(int)` | Matching | 96.88% | 128 |
 | `cCameraController::snapCurrent` | Matching | 96.43% | 112 |
@@ -16392,16 +16392,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsController::vibratePad(char, float, float)` | Matching | 99.90% | 312 |
 | `cFEStateOptionsHUD::updateWidget` | Matching | 99.83% | 480 |
 | `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.82% | 488 |
+| `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.81% | 2736 |
 | `cFEStateOptionsSaveLoad::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.80% | 424 |
 | `cFEStateOptionsGame::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.78% | 992 |
+| `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.77% | 720 |
 | `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.76% | 184 |
 | `cFEStateOptions::onInputBegin(cUIInput *)` | Matching | 99.75% | 16 |
 | `cFEStateOptionsDeviceSelect::displayStatus` | Matching | 99.74% | 1416 |
-| `cFEStateOptionsSound::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.73% | 2736 |
-| `cFEStateOptionsController::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.72% | 720 |
+| `cFEStateOptionsSound::updateWidget` | Matching | 99.70% | 2936 |
 | `cFEStateOptionsGame::onCreateScreen` | Matching | 99.70% | 1736 |
 | `cFEStateOptions::onCreateScreen` | Matching | 99.64% | 112 |
-| `cFEStateOptionsSound::updateWidget` | Matching | 99.62% | 2936 |
 | `cFEStateOptions::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.60% | 728 |
 | `cFEStateOptions::saveOptionPrompt` | Matching | 99.58% | 144 |
 | `cFEStateOptionsDeviceSelect::hideDeleteButton(bool)` | Matching | 99.52% | 168 |
@@ -16411,9 +16411,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsDeviceSelect::onCreateScreen` | Matching | 99.40% | 1384 |
 | `cFEStateOptionsSound::setSoundMode(unsigned int)` | Matching | 99.19% | 496 |
 | `cFEStateOptionsSaveLoad::onPreRender2D` | Matching | 99.13% | 120 |
-| `cFEStateOptionsController::onCreateScreen` | Matching | 98.92% | 536 |
+| `cFEStateOptionsController::onCreateScreen` | Matching | 98.99% | 536 |
 | `cFEStateOptionsHUD::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.81% | 472 |
-| `cFEStateOptionsController::updateWidget` | Matching | 98.45% | 400 |
+| `cFEStateOptionsController::updateWidget` | Matching | 98.55% | 400 |
 | `cFEStateOptions::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.33% | 336 |
 | `cFEStateOptionsController::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.27% | 256 |
 | `cFEStateOptionsDeviceSelect::hideActionButtons(bool)` | Matching | 98.17% | 328 |
@@ -23529,8 +23529,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagManager::~cFlagManager(void)` | Matching | 100.00% | 144 |
 | `cFlagManager::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
 | `cFlagManager::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cFlagSet::CreateMesh(tInstanceRecord *)` | Matching | 99.99% | 1424 |
 | `cFlagSet::update` | Matching | 99.98% | 408 |
-| `cFlagSet::CreateMesh(tInstanceRecord *)` | Matching | 99.97% | 1424 |
 | `cFlagSet::updateGrid(t3Vector *)` | Matching | 99.73% | 1600 |
 | `cFlagSet::render` | Partial | 99.23% | 752 |
 | `cFlagManager::update` | Matching | 98.94% | 400 |
@@ -24949,7 +24949,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2DeferManager::WriteVu1ProgramSetup(int, int, unsigned int, unsigned long **)` | Matching | 99.86% | 4464 |
+| `cPS2DeferManager::WriteVu1ProgramSetup(int, int, unsigned int, unsigned long **)` | Matching | 99.87% | 4464 |
 | `cPS2DeferManager::SelectViewState(t4Matrix const *)` | Matching | 99.73% | 1488 |
 | `cPS2DeferManager::WriteDrawState(unsigned long **)` | Matching | 99.33% | 600 |
 | `cPS2DeferManager::SetScissor(tScissorRect const &)` | Matching | 98.48% | 264 |
@@ -27559,7 +27559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSndPlayOpts::OPTS_Radius(float, float)` | Matching | 100.00% | 80 |
-| `cSndPlayOpts::cSndPlayOpts(int, eSOUNDDEF_MODE)` | Matching | 99.60% | 1136 |
+| `cSndPlayOpts::cSndPlayOpts(int, eSOUNDDEF_MODE)` | Matching | 99.95% | 1136 |
 | `cSndPlayOpts::~cSndPlayOpts(void)` | Matching | 98.99% | 456 |
 
 ### `sound/soundsys`
@@ -28297,6 +28297,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cUIThread::deleteThread` | Matching | 100.00% | 64 |
+| `cUIScreen::setData(tUIScreenHeader *)` | Matching | 100.00% | 160 |
 | `cUIScreen::getPrimaryThread` | Matching | 100.00% | 96 |
 | `cUIScreen::jumpToFrame(unsigned short)` | Matching | 100.00% | 80 |
 | `cUIScreen::parseKeyframePause(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 24 |
@@ -28307,12 +28308,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIScreen::parseScreenFocusLose(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 72 |
 | `cUIScreen::parseScreenStart(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 8 |
 | `cUIScreen::parseScreenEnd(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 100.00% | 56 |
+| `cUIScreen::createAllObjects` | Matching | 100.00% | 312 |
 | `cUIScreen::createObjectByHashName(unsigned int)` | Matching | 100.00% | 112 |
-| `cUIScreen::createAllObjects` | Matching | 99.87% | 312 |
-| `cUIScreen::createObjectByStruct(tUIBaseObject *)` | Matching | 99.82% | 1760 |
-| `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.77% | 264 |
-| `cUIScreen::setData(tUIScreenHeader *)` | Matching | 99.75% | 160 |
-| `cUIScreen::playFrameByThread(cUIThread *)` | Matching | 99.26% | 592 |
+| `cUIScreen::createObjectByStruct(tUIBaseObject *)` | Matching | 100.00% | 1760 |
+| `cUIScreen::playFrame(unsigned short, cUIThread::tType)` | Matching | 99.92% | 264 |
+| `cUIScreen::playFrameByThread(cUIThread *)` | Matching | 99.32% | 592 |
 | `cUIScreen::~cUIScreen(void)` | Matching | 98.55% | 304 |
 | `cUIScreen::update` | Matching | 98.28% | 232 |
 | `cUIScreen::parseObjectAnim(tUIFrameHeader *, tUIKCPBase *, cUIThread *)` | Matching | 97.06% | 136 |
