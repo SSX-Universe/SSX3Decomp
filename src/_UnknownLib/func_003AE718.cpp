@@ -1,5 +1,5 @@
 #include "common.h"
-#include "_UnknownLib/avsubtitle.h"
+#include "av/cmn/avsubtitle.h"
 
 INCLUDE_ASM("_UnknownLib/func_003AE718", GetSubtitle__Q24RCMP11Ps2AvPlayer);
 #ifdef SKIP_ASM

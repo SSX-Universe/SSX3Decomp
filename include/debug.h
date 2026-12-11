@@ -39,6 +39,10 @@ extern PRINTCHANNELINFO PRINTchannellist[];
 // The C++ helpers in _UnknownLib that switch a channel or device on or off (PSP names).
 void PRINT_movedevice(PRINTDEVICE device, int state);
 void PRINT_movechannel(PRINTCHANNEL channel, int state);
+// C++ linkage too (no PSP map names to say otherwise).
+int PRINT_getchannelstate(PRINTCHANNEL channel);
+void PRINT_setchannelname(PRINTCHANNEL channel, const char* name);
+void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string);
 // printf to print channel 2.
 void PRINT_string(const char* format, ...);
 

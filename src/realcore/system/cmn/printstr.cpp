@@ -166,3 +166,40 @@ void PRINT_setchannelstate(PRINTCHANNEL channel, int state)
     PRINT_movechannel(channel, state);
 }
 #endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getchannelstate__F12PRINTCHANNEL);
+#ifdef SKIP_ASM
+// Whether a channel is on.
+int PRINT_getchannelstate(PRINTCHANNEL channel)
+{
+    if (PRINTinitialized == 0) {
+        PRINT_init();
+    }
+    return PRINTchannellist[channel].enabled;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelname__F12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+void PRINT_setchannelname(PRINTCHANNEL channel, const char* name)
+{
+    if (PRINTinitialized == 0) {
+        PRINT_init();
+    }
+    PRINTchannellist[channel].name = name;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_todevice__F11PRINTDEVICE12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+// Passes a string to a print device's function.
+void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string)
+{
+    if (!PRINTinitialized) {
+        PRINT_init();
+    }
+    if (PRINTdevicelist[device].func) {
+        (device + PRINTdevicelist)->func(channel, string);
+    }
+}
+#endif

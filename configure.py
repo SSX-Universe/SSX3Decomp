@@ -197,9 +197,10 @@ UNIT_CFLAGS = {
                # Snd::CEAXABLKDecf::Decode, Snd::CMTBLKDecf::initmut and Decode: retail recomputes this+0x94 (&xap) for
                # each decodexac call, indexes the state through its base and keeps &mOffset/&mRawframes in
                # registers, as without -fforce-addr.
-               "src/_UnknownLib/func_003CCF90.cpp": " -fno-force-addr",
-               "src/_UnknownLib/func_003CD6F0.cpp": " -fno-force-addr",
-               "src/_UnknownLib/func_003CDE68.cpp": " -fno-force-addr",
+               "src/snd/extern/coda/cmn/eaxadecf.cpp": " -fno-force-addr",
+               "src/snd/extern/coda/cmn/mtdecf.cpp": " -fno-force-addr",
+               # AV_SUBTITLE_ARRAY (RCMP movie library): -G0 like the library's _UnknownLib units (G0_UNKNOWNLIB_RANGE).
+               "src/av/cmn/avsubtitle.cpp": " -G0",
                }
 
 # _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds

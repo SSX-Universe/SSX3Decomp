@@ -253,9 +253,10 @@ void FILESYS_getcurrentpath(char* dest);
 void CDVD_restore(void);
 // The synchronous task systemInit removes before adding its own (unnamed, 0x3E4000).
 int CDVD_checkread(void);
-// Fills a FILESYSOPTS with the default options (the caller sets size first), and installs one (unnamed).
-void FILESYS_getopts(FILESYSOPTS* opts);
-int FILESYS_setopts(const FILESYSOPTS* opts);
+// Fills a FILESYSOPTS with the current options (the caller sets size first), and installs one. Both return 1
+// (bool on the PSP).
+int FILESYS_getopts(FILESYSOPTS* pfso);
+int FILESYS_setopts(const FILESYSOPTS* pfso);
 // The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
 int FILEDEV_readexec(void); // returns 0
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).

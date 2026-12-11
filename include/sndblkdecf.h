@@ -97,13 +97,33 @@ public:
 extern void* (*codanewhook[])(unsigned int size);
 extern void (*codadeletehook[])(void* p);
 
-extern "C" {
+namespace Snd {
+// The EA-XA block decoder (PSP names; C++ in the PSP map).
+// Converts a raw 16-bit block (marked 0xEE) of the packet's data into samples.
+void process_raw_block(MXAPACKETF* pxap);
 // Decodes the packet's 15-byte EA-XA blocks (hand-written EE assembly).
-void decodexac(Snd::MXAPACKETF* packet);
+void decodexac(MXAPACKETF* xap);
+
+// The MicroTalk decoder (PSP names; C++ in the PSP map).
 // Reads count bits from the MicroTalk bit reader.
-unsigned int getbits(Snd::UTALKSTATE_CODA* state, int count);
+unsigned int getbits(UTALKSTATE_CODA* state, int count);
+// Drops count bits.
+void discardbits(UTALKSTATE_CODA* state, int count);
+// Reads the excitation of one subframe.
+void readsamples(UTALKSTATE_CODA* state, int voiced, float* sample, int step);
+// Interpolates every other sample.
+void interpolate(float* sample);
+// Converts the reflection coefficients into the synthesis filter's.
+void reftolpc(float* ref, float* lpc);
+// Runs the synthesis filter over count blocks of the frame from index.
+void filter(UTALKSTATE_CODA* state, int index, int count);
 // Decodes the next MicroTalk frame.
-void decodemut(Snd::UTALKSTATE_CODA* state);
+void decodemut(UTALKSTATE_CODA* state);
+} // namespace Snd
+
+extern "C" {
+// The MicroTalk synthesis filter loop (a C unit of its own on the PS2; the PSP inlines it into Snd::filter).
+void lpcsynthesis(int blockCount, const float* coefs, float* history, float* samples);
 }
 
 #endif /* SNDBLKDECF_H */
