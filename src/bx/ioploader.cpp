@@ -170,3 +170,18 @@ void tIopLoader::startPowerOffThread()
     }
 }
 #endif
+
+INCLUDE_RODATA("bx/ioploader", D_0048D850);
+
+INCLUDE_RODATA("bx/ioploader", jtbl_0048D860);
+
+INCLUDE_RODATA("bx/ioploader", jtbl_0048D900);
+
+INCLUDE_RODATA("bx/ioploader", D_0048D9C8);
+
+INCLUDE_RODATA("bx/ioploader", D_0048D9D8);
+
+INCLUDE_RODATA("bx/ioploader", D_0048D9E8);
+
+INCLUDE_RODATA("bx/ioploader", D_0048D9F8);
+

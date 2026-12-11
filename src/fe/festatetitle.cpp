@@ -226,3 +226,9 @@ INCLUDE_RODATA("fe/festatetitle", D_0045FFD8);
 
 INCLUDE_RODATA("fe/festatetitle", D_0045FFE8);
 
+INCLUDE_RODATA("fe/festatetitle", D_0045FFF8);
+
+INCLUDE_RODATA("fe/festatetitle", D_00460008);
+
+INCLUDE_RODATA("fe/festatetitle", D_00460020);
+

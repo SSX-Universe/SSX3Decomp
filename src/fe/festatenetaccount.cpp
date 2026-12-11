@@ -232,6 +232,8 @@ void cFEStateNet::queueEvent(online::Event* event)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatenetaccount", D_00461A70);
+
 INCLUDE_ASM("fe/festatenetaccount", handleEvent__11cFEStateNetiPv);
 #ifdef SKIP_ASM
 // The online events (0xC8-0x116) are held back until the screen is processing events.

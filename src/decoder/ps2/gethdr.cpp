@@ -284,6 +284,12 @@ int slice_header(void)
 }
 #endif
 
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495450);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495454);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495468);
+
 INCLUDE_ASM("decoder/ps2/gethdr", extension_and_user_data__Fv);
 #ifdef SKIP_ASM
 // Parses the extension and user-data blocks that follow a header: aligns to the next start code, then while it is an
@@ -648,3 +654,28 @@ void Update_Temporal_Reference_Tacking_Data(void)
     D_0044C37C = D_0044C37C < True_Framenum ? True_Framenum : D_0044C37C;
 }
 #endif
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_004954B8);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_004954D0);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_004954F0);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495510);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495538);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495568);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495598);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_004955D0);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495608);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495630);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495658);
+
+INCLUDE_RODATA("decoder/ps2/gethdr", D_00495688);
+

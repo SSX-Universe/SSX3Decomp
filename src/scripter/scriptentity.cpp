@@ -72,3 +72,11 @@ void cScriptEntity::ResumeEntityScript()
 
 INCLUDE_RODATA("scripter/scriptentity", _vt$13cScriptEntity);
 
+INCLUDE_RODATA("scripter/scriptentity", _vt$15cBXScriptEngine$10cInSeqComm);
+
+INCLUDE_RODATA("scripter/scriptentity", D_0048247C);
+
+INCLUDE_RODATA("scripter/scriptentity", _vt$15cBXScriptEngine);
+
+INCLUDE_RODATA("scripter/scriptentity", _vt$21cScriptDatabaseObject);
+

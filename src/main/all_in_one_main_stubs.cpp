@@ -10,3 +10,28 @@ INCLUDE_ASM("main/all_in_one_main_stubs", func_00247E40);
 // can be compared (config/static_inits.txt names the symbols).
 #include "main/all_in_one_main.cpp"
 #endif
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$16cPreFELoadScreen);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$18cPreGameLoadScreen);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", D_0047D8F0);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", D_0047D938);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$11cFadeScreen);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$7cSSXApp);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$28cFEStateProgressiveVerifyPS2);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", D_0047DB28);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", jtbl_0047DB50);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", jtbl_0047DB70);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", jtbl_0047DB90);
+
+INCLUDE_RODATA("main/all_in_one_main_stubs", D_0047DBB0);
+

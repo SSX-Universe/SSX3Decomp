@@ -67,6 +67,10 @@ void cBXScriptEngine::PurgeBXEngine()
 }
 #endif
 
+INCLUDE_RODATA("scripter/bxscriptengine", D_00481F48);
+
+INCLUDE_RODATA("scripter/bxscriptengine", D_00481F58);
+
 INCLUDE_ASM("scripter/bxscriptengine", Update__15cBXScriptEngine);
 #ifdef SKIP_ASM
 // Advances the sequencer and the requests still waiting for their script data.
@@ -628,4 +632,12 @@ tScriptRequestInfo* cBXScriptEngine::GetRequest(int requestHandle)
     return request;
 }
 #endif
+
+INCLUDE_RODATA("scripter/bxscriptengine", D_00481FB0);
+
+INCLUDE_RODATA("scripter/bxscriptengine", D_00481FC8);
+
+INCLUDE_RODATA("scripter/bxscriptengine", _vt$15cScriptObjRider);
+
+INCLUDE_RODATA("scripter/bxscriptengine", _vt$15cScriptObjRider$13cScriptObject);
 

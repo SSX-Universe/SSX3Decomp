@@ -140,3 +140,9 @@ unsigned char getTopUnlockedPeakNum()
 
 INCLUDE_RODATA("fe/festatempcircuit", D_004613C8);
 
+INCLUDE_RODATA("fe/festatempcircuit", D_004613D8);
+
+INCLUDE_RODATA("fe/festatempcircuit", D_004613E8);
+
+INCLUDE_RODATA("fe/festatempcircuit", D_004613F8);
+

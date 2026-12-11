@@ -28,3 +28,6 @@ int SHAPE_isclut(int type)
     return result;
 }
 #endif
+
+INCLUDE_RODATA("shape/cmn/shpisclut", D_00495828);
+

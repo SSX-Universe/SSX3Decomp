@@ -758,3 +758,7 @@ INCLUDE_ASM("animation/gameanimmap", func_00315A00);
 
 INCLUDE_RODATA("animation/gameanimmap", _12cGameAnimMap$GameAnimNames);
 
+INCLUDE_RODATA("animation/gameanimmap", _vt$14cRiderAnimBase);
+
+INCLUDE_RODATA("animation/gameanimmap", kSequencerPriority);
+

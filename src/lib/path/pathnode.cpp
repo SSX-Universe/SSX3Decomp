@@ -809,3 +809,8 @@ int PATHI_pickclosestbranch(int count, int key, PATHFINDBRANCH* branches)
     return (unsigned short)found->mNode;
 }
 #endif
+
+INCLUDE_RODATA("lib/path/pathnode", D_00495B98);
+
+INCLUDE_RODATA("lib/path/pathnode", jtbl_00495BA0);
+

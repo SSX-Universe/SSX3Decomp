@@ -1343,3 +1343,147 @@ void cAI::onlineAICheck()
 }
 #endif
 
+INCLUDE_RODATA("ai/ai", _vt$10cRiderAnim);
+
+INCLUDE_RODATA("ai/ai", _vt$3cAI);
+
+INCLUDE_RODATA("ai/ai", D_004584D8);
+
+INCLUDE_RODATA("ai/ai", D_00458500);
+
+INCLUDE_RODATA("ai/ai", D_00458528);
+
+INCLUDE_RODATA("ai/ai", D_00458550);
+
+INCLUDE_RODATA("ai/ai", D_00458578);
+
+INCLUDE_RODATA("ai/ai", D_004585A0);
+
+INCLUDE_RODATA("ai/ai", D_004585C8);
+
+INCLUDE_RODATA("ai/ai", _vt$9cComputer);
+
+INCLUDE_RODATA("ai/ai", D_00458618);
+
+INCLUDE_RODATA("ai/ai", D_00458660);
+
+INCLUDE_RODATA("ai/ai", _vt$13cRiderHandler);
+
+INCLUDE_RODATA("ai/ai", _vt$13cRiderHandler$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$13cRiderHandler$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$17cHandplantControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$17cHandplantControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$12cVoidControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$12cVoidControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$13cResetControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$13cResetControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$18cFinishLineControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$18cFinishLineControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$15cWipeoutControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$15cWipeoutControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$17cUberGrindControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$17cUberGrindControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$17cRailslideControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$17cRailslideControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$12cGateControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$12cGateControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$12cSpinControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$12cSpinControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$18cNaturalAirControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$18cNaturalAirControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$12cBumpControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$12cBumpControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$15cPrewindControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$15cPrewindControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$18cBoardPressControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$18cBoardPressControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$14cCruiseControl$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$14cCruiseControl$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$16cHandplantMotion$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$16cHandplantMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$13cStaticMotion$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$13cStaticMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$14cWipeoutMotion$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$14cWipeoutMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", D_004598A8);
+
+INCLUDE_RODATA("ai/ai", _vt$16cRailslideMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$10cAirMotion$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$10cAirMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$13cGroundMotion$13cScriptObject);
+
+INCLUDE_RODATA("ai/ai", _vt$13cGroundMotion$6cRider);
+
+INCLUDE_RODATA("ai/ai", D_00459B90);
+
+INCLUDE_RODATA("ai/ai", D_00459BD0);
+
+INCLUDE_RODATA("ai/ai", _vt$6cRider);
+
+INCLUDE_RODATA("ai/ai", _vt$6cBeing);
+
+INCLUDE_RODATA("ai/ai", D_00459D50);
+
+INCLUDE_RODATA("ai/ai", D_00459D60);
+
+INCLUDE_RODATA("ai/ai", D_00459D70);
+
+INCLUDE_RODATA("ai/ai", D_00459D88);
+
+INCLUDE_RODATA("ai/ai", D_00459D98);
+
+INCLUDE_RODATA("ai/ai", D_00459DA8);
+
+INCLUDE_RODATA("ai/ai", D_00459DB8);
+
+INCLUDE_RODATA("ai/ai", ControlStateNames);
+
+INCLUDE_RODATA("ai/ai", kBigAirBonusDB);
+
+INCLUDE_RODATA("ai/ai", kLongGrabBonusDB);
+
+INCLUDE_RODATA("ai/ai", kLongPressBonusDB);
+
+INCLUDE_RODATA("ai/ai", kLongPlantBonusDB);
+
+INCLUDE_RODATA("ai/ai", kLongRailBonusDB);
+

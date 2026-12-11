@@ -119,6 +119,44 @@ void cMonitor::MONITOR_BeginMonitoring()
 }
 #endif
 
+INCLUDE_RODATA("sound/monitor", _vt$10cSpeechSys);
+
+INCLUDE_RODATA("sound/monitor", D_004838A0);
+
+INCLUDE_RODATA("sound/monitor", D_004838C0);
+
+INCLUDE_RODATA("sound/monitor", _vt$9cMusicSys);
+
+INCLUDE_RODATA("sound/monitor", _vt$9cMusicSys$9cSoundSys);
+
+INCLUDE_RODATA("sound/monitor", _vt$9cMusicSys$12cBankManager);
+
+INCLUDE_RODATA("sound/monitor", _vt$18cSongConfiguration);
+
+INCLUDE_RODATA("sound/monitor", D_00483998);
+
+INCLUDE_RODATA("sound/monitor", D_004839B8);
+
+INCLUDE_RODATA("sound/monitor", _vt$8cMidiSys$9cSoundSys);
+
+INCLUDE_RODATA("sound/monitor", _vt$8cMidiSys$12cBankManager);
+
+INCLUDE_RODATA("sound/monitor", D_00483A48);
+
+INCLUDE_RODATA("sound/monitor", _vt$8cBankSys$9cSoundSys);
+
+INCLUDE_RODATA("sound/monitor", _vt$8cBankSys$12cBankManager);
+
+INCLUDE_RODATA("sound/monitor", D_00483AB8);
+
+INCLUDE_RODATA("sound/monitor", D_00483AD8);
+
+INCLUDE_RODATA("sound/monitor", _vt$9cAsyncSys);
+
+INCLUDE_RODATA("sound/monitor", _vt$12cBankMonitor);
+
+INCLUDE_RODATA("sound/monitor", D_00483B88);
+
 INCLUDE_RODATA("sound/monitor", _vt$8cMonitor);
 
 INCLUDE_RODATA("sound/monitor", D_00483BC0);
@@ -200,3 +238,6 @@ void cMonitor::MONITOR_DestroyAll(int (cController::*callback)(cController&, cMo
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/monitor", D_00483BE0);
+

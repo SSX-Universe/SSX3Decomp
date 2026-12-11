@@ -185,5 +185,7 @@ void cAIFwdDiffCache::InitializeCache(tAIFwdDiff* diff)
 }
 #endif
 
+INCLUDE_RODATA("intersect/aifwddiff", D_0048E4F8);
+
 INCLUDE_RODATA("intersect/aifwddiff", D_0048E508);
 

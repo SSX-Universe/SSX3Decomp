@@ -35,6 +35,72 @@ char* D_004A20B8 = D_004A20B0;
 int gLastMessageUpdateTick = 0;
 int gMessageCenterOpen = 0;
 int gMessageCenterSeriesMode = 0;
+// The career message categories: Type, FirstItem, Count, Kind, Folder (initMessageCategories fills in Count and
+// FirstItem). This unit's .data.
+tMessageCategory kCareerMessageCategories[61] = {
+    { 1, 0, 0, 0, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 2, 0, 0, 1, 0 },
+    { 4, 0, 0, 2, 1 },
+    { 4, 0, 0, 2, 1 },
+    { 4, 0, 0, 2, 1 },
+    { 4, 0, 0, 2, 1 },
+    { 4, 0, 0, 2, 1 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 1, 0, 0, 5, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 3, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 4, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 2, 0, 0, 6, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 3, 0, 0, 7, 0 },
+    { 1, 0, 0, 8, 0 },
+    { 1, 0, 0, 8, 0 },
+    { 1, 0, 0, 8, 0 },
+    { 1, 0, 0, 8, 0 },
+    { 2, 0, 0, 8, 0 },
+    { 2, 0, 0, 8, 0 },
+    { 2, 0, 0, 8, 0 },
+    { 2, 0, 0, 8, 0 },
+    { 2, 0, 0, 8, 0 },
+};
+
 int gMessageCategoriesInit = 0;
 unsigned int gNetworkErrorMessage = 0xFFFFFFFF;
 
@@ -390,6 +456,8 @@ void postPeakForeshadowMessage(int peak)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/messagecenter", D_0046DDF8);
 
 INCLUDE_ASM("fe/messagecenter", flagPeakEventMessage__Fiii);
 #ifdef SKIP_ASM

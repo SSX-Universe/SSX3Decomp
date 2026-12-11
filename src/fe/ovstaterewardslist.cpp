@@ -117,6 +117,68 @@ void cOVState_REWARDS::onWidgetEvent(cUIThing* widget, unsigned int event)
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470198);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004701B0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004701C0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004701D0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004701E0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004701F0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470208);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470218);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470230);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470248);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470260);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470278);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470290);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004702A8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004702C0);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004702D8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004702E8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004702F8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470308);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470318);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470328);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470338);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470348);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470358);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470368);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470378);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470388);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470398);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004703A8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004703B8);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_004703C8);
+
 INCLUDE_ASM("fe/ovstaterewardslist", onWidgetMenu__16cOVState_REWARDSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 int cOVState_REWARDS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
@@ -308,6 +370,20 @@ void cOVState_REWARDS::updateMenu(int selection)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470400);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470418);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470428);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470440);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470450);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470468);
+
+INCLUDE_RODATA("fe/ovstaterewardslist", D_00470480);
 
 INCLUDE_ASM("fe/ovstaterewardslist", onGainTransition__16cOVState_REWARDSb);
 #ifdef SKIP_ASM

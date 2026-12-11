@@ -122,6 +122,24 @@ Snd::Result Snd::System::CapOutputMode(OutputMode mode, int* psupported)
 }
 #endif
 
+INCLUDE_RODATA("snd/cmn/ssys", D_004958C8);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958D0);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958D8);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958E0);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958E8);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958F0);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_004958F8);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_00495910);
+
+INCLUDE_RODATA("snd/cmn/ssys", D_00495920);
+
 INCLUDE_ASM("snd/cmn/ssys", GetOutputModeName__Q23Snd6SystemQ23Snd10OutputModePPCc);
 #ifdef SKIP_ASM
 extern char D_004958C8[];

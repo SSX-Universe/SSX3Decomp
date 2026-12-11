@@ -127,3 +127,6 @@ bool RCMP::Ps2AudioPlayer::IsAudioFinished()
     return false;
 }
 #endif
+
+INCLUDE_RODATA("av/ps2/ps2audioplayer", D_00495250);
+

@@ -521,3 +521,20 @@ void cSplineCamAlgorithm::snap(int viewIndex)
     }
 }
 #endif
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$13cSimpleCamera);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$23cManualCameraController);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$22cChaseCameraController);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$17cCameraController);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$19cSplineCamAlgorithm);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$23cRelativeChaseAlgorithm);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$21cMatrixChaseAlgorithm);
+
+INCLUDE_RODATA("camera/cameraalgorithms", _vt$21cManualChaseAlgorithm);
+

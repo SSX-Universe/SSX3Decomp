@@ -338,3 +338,6 @@ int PATH_latency(int tracks, int latency)
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("lib/path/pathcontrol", D_00495B10);
+

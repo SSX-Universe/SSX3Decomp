@@ -474,3 +474,8 @@ unsigned int RCMP::Ps2AvPlayer::SyncedAudioTime()
     return result;
 }
 #endif
+
+INCLUDE_RODATA("av/ps2/ps2avplayer", D_00495218);
+
+INCLUDE_RODATA("av/ps2/ps2avplayer", D_00495230);
+

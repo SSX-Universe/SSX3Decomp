@@ -129,6 +129,12 @@ bool cBEEconInterface::getPeakPass(int profile, eBECharacters character, eBEPeak
 }
 #endif
 
+INCLUDE_RODATA("be/beintecon", D_0045A6D8);
+
+INCLUDE_RODATA("be/beintecon", jtbl_0045A6F0);
+
+INCLUDE_RODATA("be/beintecon", D_0045A718);
+
 INCLUDE_ASM("be/beintecon", buyAttribute__16cBEEconInterfacei13eBECharactersi);
 #ifdef SKIP_ASM
 // Buys the next level of an attribute with the character's money. The cap is 55.
@@ -341,3 +347,6 @@ int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters charact
     return kAttributeCostTable[(*level + 1) / 5].Cost;
 }
 #endif
+
+INCLUDE_RODATA("be/beintecon", D_0045A790);
+

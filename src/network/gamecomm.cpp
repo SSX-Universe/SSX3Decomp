@@ -158,6 +158,20 @@ cGameComm::~cGameComm()
 }
 #endif
 
+INCLUDE_RODATA("network/gamecomm", D_00480448);
+
+INCLUDE_RODATA("network/gamecomm", jtbl_00480460);
+
+INCLUDE_RODATA("network/gamecomm", D_00480478);
+
+INCLUDE_RODATA("network/gamecomm", D_00480488);
+
+INCLUDE_RODATA("network/gamecomm", D_00480498);
+
+INCLUDE_RODATA("network/gamecomm", D_004804A8);
+
+INCLUDE_RODATA("network/gamecomm", D_004804B8);
+
 INCLUDE_ASM("network/gamecomm", setState__9cGameComm9tGameComm);
 #ifdef SKIP_ASM
 void cGameComm::setState(tGameComm state)
@@ -1303,4 +1317,14 @@ void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
     }
 }
 #endif
+
+INCLUDE_RODATA("network/gamecomm", D_004805A8);
+
+INCLUDE_RODATA("network/gamecomm", D_004805B8);
+
+INCLUDE_RODATA("network/gamecomm", D_004805C8);
+
+INCLUDE_RODATA("network/gamecomm", D_004805D8);
+
+INCLUDE_RODATA("network/gamecomm", D_004805F8);
 

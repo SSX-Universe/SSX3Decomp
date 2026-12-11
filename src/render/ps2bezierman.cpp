@@ -917,6 +917,8 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
 }
 #endif
 
+INCLUDE_RODATA("render/ps2bezierman", D_00492EA0);
+
 INCLUDE_RODATA("render/ps2bezierman", D_00492EB0);
 
 INCLUDE_RODATA("render/ps2bezierman", D_00492EC0);

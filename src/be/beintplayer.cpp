@@ -331,6 +331,14 @@ void cBENewPlayerInterface::setRivalEventLocked(int rider, eBECharacters charact
 }
 #endif
 
+INCLUDE_RODATA("be/beintplayer", jtbl_0045A100);
+
+INCLUDE_RODATA("be/beintplayer", jtbl_0045A150);
+
+INCLUDE_RODATA("be/beintplayer", jtbl_0045A1A0);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A1D8);
+
 INCLUDE_ASM("be/beintplayer", isEventLocked__21cBENewPlayerInterfacei13eBECharacters12eBEGameEvent);
 #ifdef SKIP_ASM
 // Events 6-11 are the peak challenges: one less than the PSP's eBEGameEvent values.
@@ -901,3 +909,16 @@ short getFirstPlayerDifficulty(int unused, int mode)
     return cBELibrary::profileLib[0][character].FreestyleDifference;
 }
 #endif
+
+INCLUDE_RODATA("be/beintplayer", D_0045A228);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A238);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A248);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A258);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A268);
+
+INCLUDE_RODATA("be/beintplayer", D_0045A280);
+

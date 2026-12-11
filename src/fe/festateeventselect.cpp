@@ -178,3 +178,5 @@ void cFEStateEventSelect::onUpdate()
 
 INCLUDE_RODATA("fe/festateeventselect", D_0045DC50);
 
+INCLUDE_RODATA("fe/festateeventselect", D_0045DC60);
+

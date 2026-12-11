@@ -28,6 +28,16 @@ char D_004A2438[] = "time0%d";
 char D_004A2440[] = "0%d";
 #endif
 
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F510);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F520);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F530);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F540);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F550);
+
 INCLUDE_ASM("fe/ovstatenewrecord", onCreateScreen__17cOVState_TOPTIMES);
 #ifdef SKIP_ASM
 // The track name with the event (or "Jam"), the column headings for times or points, and the five best
@@ -236,3 +246,72 @@ void cOVState_TOPTIMES::handleNext(cUIThing* thing)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F578);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F588);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F598);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F5A8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F5B8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F5D0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F5E0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F5F0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F608);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F618);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F630);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F648);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F660);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F670);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F688);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F6A0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F6B8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F6D0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F6E8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F700);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F718);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F730);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F748);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F760);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F770);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F788);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7A0);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7B8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7C8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7D8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7E8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F7F8);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F808);
+
+INCLUDE_RODATA("fe/ovstatenewrecord", D_0046F818);
+

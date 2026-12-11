@@ -68,6 +68,50 @@ cPlayer::~cPlayer()
 }
 #endif
 
+INCLUDE_RODATA("ai/player", D_00457ED8);
+
+INCLUDE_RODATA("ai/player", D_00457F00);
+
+INCLUDE_RODATA("ai/player", D_00457F10);
+
+INCLUDE_RODATA("ai/player", D_00457F20);
+
+INCLUDE_RODATA("ai/player", D_00457F30);
+
+INCLUDE_RODATA("ai/player", D_00457F40);
+
+INCLUDE_RODATA("ai/player", D_00457F58);
+
+INCLUDE_RODATA("ai/player", D_00457F70);
+
+INCLUDE_RODATA("ai/player", jtbl_00457F80);
+
+INCLUDE_RODATA("ai/player", jtbl_00457FA0);
+
+INCLUDE_RODATA("ai/player", jtbl_00458030);
+
+INCLUDE_RODATA("ai/player", jtbl_004580A0);
+
+INCLUDE_RODATA("ai/player", jtbl_004580E0);
+
+INCLUDE_RODATA("ai/player", jtbl_00458110);
+
+INCLUDE_RODATA("ai/player", jtbl_00458180);
+
+INCLUDE_RODATA("ai/player", jtbl_004581A0);
+
+INCLUDE_RODATA("ai/player", D_00458210);
+
+INCLUDE_RODATA("ai/player", D_00458220);
+
+INCLUDE_RODATA("ai/player", D_00458230);
+
+INCLUDE_RODATA("ai/player", D_00458240);
+
+INCLUDE_RODATA("ai/player", D_00458288);
+
+INCLUDE_RODATA("ai/player", _vt$7cPlayer);
+
 INCLUDE_RODATA("ai/player", _vt$7cPlayer$13cScriptObject);
 
 INCLUDE_RODATA("ai/player", _vt$7cPlayer$6cRider);

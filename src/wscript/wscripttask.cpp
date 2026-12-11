@@ -253,3 +253,9 @@ void cWScriptTask::readFromReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
+INCLUDE_RODATA("wscript/wscripttask", _vt$12cWScriptTask);
+
+INCLUDE_RODATA("wscript/wscripttask", _vt$15cWScriptProcess);
+
+INCLUDE_RODATA("wscript/wscripttask", _vt$11cWScriptMan);
+

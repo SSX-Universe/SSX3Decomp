@@ -1850,3 +1850,87 @@ INCLUDE_RODATA("camera/race/racealgorithms", _vt$21cLookAtChaseAlgorithm);
 
 INCLUDE_RODATA("camera/race/racealgorithms", D_0045BC38);
 
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$22cEditorCameraAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$22cManualCameraAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$21cBasicCameraAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$16cCameraAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BE88);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BEA0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BEB0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BED0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BEF0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BF10);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BF30);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BF40);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BF58);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045BF68);
+
+INCLUDE_RODATA("camera/race/racealgorithms", jtbl_0045BF80);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C0B0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C0C8);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C0E0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C0F8);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C110);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C128);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C140);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C158);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C170);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C188);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C1A0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C1B8);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C1D0);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$16cCTBoundObjPoint);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$15cCTBoundObjLine);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$14cCTBoundObjBox);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$18cCTBoundObjEllipse);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C2E8);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$12cCTVolumeBox);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$16cCTVolumeEllipse);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$9cCTVolume);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$9cCTObject);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$23cScriptCameraController);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$17cBoundedAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", D_0045C4C8);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$23cMidRightChaseAlgorithm);
+
+INCLUDE_RODATA("camera/race/racealgorithms", _vt$22cMidLeftChaseAlgorithm);
+

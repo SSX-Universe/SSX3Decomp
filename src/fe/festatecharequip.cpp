@@ -33,6 +33,8 @@ extern char gDollarString[];
 // The "%d" format string, in retail small data (shared, so not a literal here).
 extern const char D_004A12C0[];
 
+INCLUDE_RODATA("fe/festatecharequip", D_00460790);
+
 INCLUDE_RODATA("fe/festatecharequip", D_004607A8);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004607B8);

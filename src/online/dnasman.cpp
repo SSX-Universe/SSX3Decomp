@@ -162,6 +162,14 @@ void tDNASAuth::purge()
 }
 #endif
 
+INCLUDE_RODATA("online/dnasman", D_00480378);
+
+INCLUDE_RODATA("online/dnasman", D_004803D0);
+
+INCLUDE_RODATA("online/dnasman", D_004803E8);
+
+INCLUDE_RODATA("online/dnasman", D_004803F8);
+
 INCLUDE_ASM("online/dnasman", update__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::update()

@@ -900,6 +900,38 @@ luno::cLunoVar AddParticleFunc(int numArgs, luno::cLunoCArg* args)
 }
 #endif
 
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489618);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489628);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489638);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489648);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489658);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489668);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489678);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489688);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489698);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896A8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896B8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896C8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896D8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896E8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004896F8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489708);
+
 INCLUDE_RODATA("wscript/wscriptfunc", D_00489718);
 
 INCLUDE_RODATA("wscript/wscriptfunc", D_00489730);
@@ -2995,3 +3027,30 @@ luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args)
     return luno::cLunoVar(static_cast<int>(shown));
 }
 #endif
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489850);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_00489860);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489888);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_004898A0);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004898C8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_004898D8);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_004898F0);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489908);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489918);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_00489930);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_00489980);
+
+INCLUDE_RODATA("wscript/wscriptfunc", jtbl_004899D0);
+
+INCLUDE_RODATA("wscript/wscriptfunc", D_00489A10);
+

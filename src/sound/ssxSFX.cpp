@@ -27,6 +27,14 @@
 #include "sound/ssxaudio.h"
 #include "filesys.h"
 
+// The numbered audio curves TABLE_Scale(int, float) picks from (PSP: AudioTable[4]). This unit's .data.
+AudioTable gAudioTables[4] = {
+    { { 200.0f, 400.0f, 550.0f, 800.0f, 800.0f }, { 33.0f, 70.0f, 100.0f, 127.0f, 127.0f } },
+    { { 100.0f, 1000.0f, 2000.0f, 4000.0f, 4000.0f }, { 20.0f, 70.0f, 100.0f, 127.0f, 127.0f } },
+    { { 500.0f, 1000.0f, 1500.0f, 2000.0f, 2000.0f }, { 0.0f, 10.0f, 20.0f, 40.0f, 40.0f } },
+    { { 500.0f, 1000.0f, 1500.0f, 2000.0f, 2500.0f }, { 60.0f, 75.0f, 90.0f, 100.0f, 127.0f } },
+};
+
 INCLUDE_ASM("sound/ssxSFX", TABLE_Scale__FP10AudioTablef);
 #ifdef SKIP_ASM
 // Linear interpolation along the curve; below the first point its value, from the last point on the last value.
@@ -2963,3 +2971,12 @@ int cSSXAudio::GetSpeechInstanceBank(int unknown)
     return -1;
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482DF8);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E10);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E28);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E40);
+

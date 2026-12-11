@@ -509,3 +509,29 @@ void tModifierBlock::readFromReplayFrame(cBxReplayFrame* data)
 }
 #endif
 
+INCLUDE_RODATA("object/modifierblock", D_0048E8D0);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E8E0);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E8F0);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E908);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E918);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E928);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E940);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E958);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E968);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E978);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E990);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E9A8);
+
+INCLUDE_RODATA("object/modifierblock", D_0048E9B8);
+

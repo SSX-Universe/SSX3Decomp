@@ -647,3 +647,6 @@ void* PATH_version(void)
     return pathlibauthor;
 }
 #endif
+
+INCLUDE_RODATA("lib/path/pathinit", D_00495B90);
+

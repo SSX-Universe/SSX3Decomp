@@ -481,3 +481,12 @@ unsigned int interleaveBits(unsigned short x, unsigned short y)
     return spreadBits(x) | (spreadBits(y) << 1);
 }
 #endif
+
+INCLUDE_RODATA("render/graphicsman", D_00492638);
+
+INCLUDE_RODATA("render/graphicsman", D_00492650);
+
+INCLUDE_RODATA("render/graphicsman", D_00492670);
+
+INCLUDE_RODATA("render/graphicsman", D_00492690);
+

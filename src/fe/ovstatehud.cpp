@@ -973,6 +973,14 @@ void cOVStateHUD1P::onUpdate()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstatehud", D_0046EA50);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EAB8);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EAC8);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EAD8);
+
 INCLUDE_ASM("fe/ovstatehud", handleEvent__13cOVStateHUD1PiPv);
 #ifdef SKIP_ASM
 // The HUD's events (numbers have no names): hiding the HUD, the current song title, the event state, the on-screen
@@ -1061,6 +1069,40 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
 #endif
 
 // NON_MATCHING: 83.67%, a rough port; see docs/problematic_functions.md.
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB40);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB50);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB60);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB70);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB80);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EB90);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBA0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBB0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBC0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBD0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBE0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EBF0);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EC00);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EC18);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EC28);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EC40);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046EC58);
+
 INCLUDE_ASM("fe/ovstatehud", onRender2D__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 // The text the HUD draws (unnamed .rodata and .sdata strings).
@@ -3134,3 +3176,10 @@ void cBXLoadIndicator::Hide(eLoadIndicator indicator)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046ED40);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046ED68);
+
+INCLUDE_RODATA("fe/ovstatehud", D_0046ED78);
+

@@ -10,6 +10,8 @@
 #include "replay/frameptr.h"
 #include "animation/animdatabase.h"
 
+INCLUDE_RODATA("ai/rideranim", D_00456900);
+
 INCLUDE_ASM("ai/rideranim", updateRule__10cRiderAnimP14cAnimSequencerP13cAnimSequencef);
 #ifdef SKIP_ASM
 // Advances a sequence by its update rule. Unless the rule expired it, the local human's rider plays the

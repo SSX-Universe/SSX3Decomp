@@ -2146,6 +2146,30 @@ tScriptSoundBankInfo* cSSXScriptEngine::GetSoundBankInfo(int userID)
 }
 #endif
 
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481A80);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481A98);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481AA8);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481AB8);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", kCharacterMappingTable);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481BD8);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481BE8);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481BF8);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481C08);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481C38);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481C68);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481C78);
+
 INCLUDE_ASM("scripter/ssxscriptengine", GetSubjectRider__16cSSXScriptEngineiP17cScriptPlayerMain);
 #ifdef SKIP_ASM
 // The rider who plays a script role (the roles of BuildCharacterBitRoleArray), or 0. The computer and actor
@@ -3016,6 +3040,18 @@ void cSSXScriptEngine::ReleaseScriptSetupInfo(tSSXScriptSetupInfo* info)
     mpSetupInfoUnused = linked;
 }
 #endif
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E48);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E68);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E80);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481E90);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481EA0);
+
+INCLUDE_RODATA("scripter/ssxscriptengine", D_00481EB0);
 
 INCLUDE_ASM("scripter/ssxscriptengine", BuildCharacterBitRoleArray__16cSSXScriptEnginePiiii);
 #ifdef SKIP_ASM

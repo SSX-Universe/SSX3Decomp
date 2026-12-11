@@ -631,3 +631,6 @@ unsigned int* InitInvalidHandle(unsigned int* p)
     return p;
 }
 #endif
+
+INCLUDE_RODATA("world/worldview", D_00494F50);
+

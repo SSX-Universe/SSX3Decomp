@@ -103,3 +103,11 @@ void cFEStateBonusMaterial::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_RODATA("fe/festatebonusmaterial", D_00460168);
 
+INCLUDE_RODATA("fe/festatebonusmaterial", D_00460178);
+
+INCLUDE_RODATA("fe/festatebonusmaterial", D_00460198);
+
+INCLUDE_RODATA("fe/festatebonusmaterial", D_004601B8);
+
+INCLUDE_RODATA("fe/festatebonusmaterial", D_004601D8);
+

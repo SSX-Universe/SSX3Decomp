@@ -21,3 +21,6 @@ int RCMP::PS2_SONY_CODEC_is_chunk_for_codec(unsigned int tag)
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec_chunk_types", D_00495448);
+

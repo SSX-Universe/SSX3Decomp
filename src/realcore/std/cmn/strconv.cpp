@@ -60,3 +60,5 @@ void USTR_strcpyW(char* dest, const unsigned short* src)
 
 INCLUDE_RODATA("realcore/std/cmn/strconv", D_00495D18);
 
+INCLUDE_RODATA("realcore/std/cmn/strconv", D_00495D20);
+
