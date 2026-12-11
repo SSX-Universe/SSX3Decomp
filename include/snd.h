@@ -46,13 +46,6 @@ struct SNDPATCHINFO {
     int Unknown04[7];
 };
 
-// What PATH_status fills in for the stream with the given ID (no known name).
-struct SNDSTREAMINFO {
-    /* 0x00 */ char Unknown00[0x24];
-    /* 0x24 */ int Unknown24;
-    /* 0x28 */ char Unknown28[0x8];
-};
-
 // Sample format, attributes, description and packet (PSP types and field names).
 struct SNDSAMPLEFORMAT {
     /* 0x0 */ unsigned short samplerate;
@@ -334,23 +327,10 @@ int SNDbankinuse(int handle); // 1 while a bank sound is playing
 int SNDSTRM_lowpass(int handle, int value);
 int SNDSTRM_timemult(int handle, int value);
 
-// Unnamed (0x003D0000-0x003D7FFF)
-void PATH_control(int id);
 // What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
 // SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
 extern signed char sndlibauthor[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
 void MIX_stop(int voice);
-unsigned int PATH_addmapfile(int slot); // sets a slot up
-int PATH_createstream(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
-void PATH_pause(int id, int on);
-void PATH_status(int id, SNDSTREAMINFO* info);
-void PATH_latency(int id);
-void PATH_event(int a, short value);
-int PATH_destroy(int id);
-void PATH_loadsubbank(int id, int a, int handle);
-int PATH_getplayer(int id);
-int PATH_streammemsize(int count, int unknown); // a buffer size: PATHI_memsize() + 0x110 + count * 16, 16-aligned, plus 16
-void PATH_volume(int id, int value);
 // EA speech library (SPCH). Names from other EA games' symbols: see docs/notes/speech_hdr.md.
 void SPCH_FreeBank(int bankHandle);
 int SPCH_Choose(int inChannel);

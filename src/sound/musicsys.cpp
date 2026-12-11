@@ -1,5 +1,6 @@
 #include "common.h"
 #include "snd.h"
+#include "path.h"
 #include "asyncfile.h"
 #include "sound/musicsys.h"
 #include "sound/ssxaudio.h"
@@ -183,7 +184,7 @@ INCLUDE_ASM("sound/musicsys", SetControl__12cMusicStreami);
 #ifdef SKIP_ASM
 void cMusicStream::SetControl(int value)
 {
-    PATH_control(0x11000001);
+    PATH_control(0x11000001, value);
 }
 #endif
 
@@ -191,7 +192,7 @@ INCLUDE_ASM("sound/musicsys", SetLatency__12cMusicStreami);
 #ifdef SKIP_ASM
 void cMusicStream::SetLatency(int value)
 {
-    PATH_latency(0x11000001);
+    PATH_latency(0x11000001, value);
 }
 #endif
 
@@ -227,7 +228,7 @@ void cMusicStream::Start(int value)
         if (gMusicSys->MUSIC_IsFileLoaded(value)) {
             Unknown2C = 1;
             char path[0x100];
-            PATH_addmapfile(gMusicSys->MUSIC_GetFileIndex());
+            PATH_addmapfile((char*)gMusicSys->MUSIC_GetFileIndex());
             sprintf(path, "%s%s", Unknown60, Song->mMusData);
             Unknown1C =
                 PATH_createstream(0x11000001, path, 500, &Unknown04, 2, 0x96, Unknown24, 0x37000);
@@ -320,7 +321,7 @@ INCLUDE_ASM("sound/musicsys", GetPosition__12cMusicStream);
 #ifdef SKIP_ASM
 int cMusicStream::GetPosition()
 {
-    SNDSTREAMINFO info;
+    PATHSTATUS info;
     PATH_status(0x11000001, &info);
     return info.Unknown24;
 }

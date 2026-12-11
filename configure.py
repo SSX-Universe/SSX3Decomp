@@ -176,13 +176,16 @@ STATIC_INIT_UNITS = static_init_units()
 # shape/cmn is EA's C shape library, built without $gp-relative small data: retail addresses its globals and
 # strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
 # EA's realcore, snd, shape and netgame libraries address their globals absolutely (lui/addiu), never through
-# $gp. DirtySock and the 0x003D6000-0x003DBFFF library do use $gp, so _UnknownLib and dirtysock/ keep the default,
+# $gp. So does EA's PathFinder (lib/path, 0x003CFC30-0x003D6497). DirtySock and the 0x003D6498-0x003DBFFF library
+# do use $gp, so _UnknownLib and dirtysock/ keep the default,
 # except DirtyDnas and DirtyElf, which address their globals and strings absolutely too.
 # realcore/file/cmn/locatbig is C++ (the PSP map mangles BIG_debuginfo and its statics) but was built without
 # -fforce-addr: retail keeps the inlined getm reader's pointer in a register (addiu a0,s0,12; lbu 0xc(s0);
 # lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
 UNIT_CFLAGS = {
                "src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
+               # EA PathFinder was C before it was C++ here: retail reads its globals the way plain-C units do, without -fforce-addr.
+               "src/lib/path/": " -G0 -fno-force-addr",
                # the RCMP movie library's decoder (rcmpbase, the PS2 Sony codec and its MPEG-2 header reader): -G0 like
                # the rest of the 0x3AE000-0x3D5FFF library range (G0_UNKNOWNLIB_RANGE below)
                "src/decoder/": " -G0",
