@@ -133,3 +133,65 @@ int MEMCLASS_getfree(void)
     return i;
 }
 #endif
+
+INCLUDE_ASM("mem/memclass", MEM_largestunused);
+#ifdef SKIP_ASM
+// Walks the class's free list for the largest block; the list head (signature 0x4253) has the largest size of
+// all, so it ends the walk. Returns that block's size including its header, or 0.
+int MEM_largestunused(int classID)
+{
+    int id = mb_default;
+    FREEBLOCK* block;
+    FREEBLOCK* found;
+    int largest = 0;
+
+    if (classID) {
+        id = classID;
+    }
+    block = memclass[id & 0x3F]->freehead.nextfree;
+    found = 0;
+    for (;;) {
+        if (block->size - 0x10 > largest) {
+            if (block->signature == 0x4253) {
+                break;
+            }
+            found = block;
+            largest = found->size - 0x10;
+        }
+        block = block->nextfree;
+    }
+    {
+        int size = 0;
+
+        if (found) {
+            size = found->size;
+        }
+        // An empty do/while(0), as a macro compiled out of this build would leave; without it the code lacks
+        // retail's nop before the return.
+        do {
+        } while (0);
+        return size;
+    }
+}
+#endif
+
+INCLUDE_ASM("mem/memclass", MEM_totalunused);
+#ifdef SKIP_ASM
+// The total free memory of a class (0 means the default class).
+int MEM_totalunused(int classID)
+{
+    if (classID == 0) {
+        classID = mb_default;
+    }
+    FREEBLOCK* block = memclass[classID & 0x3F]->freehead.nextfree;
+    int total;
+    for (total = 0; block->signature != 0x4253; block = block->nextfree) {
+        // An empty do/while(0), as a macro compiled out of this build would leave (see MEM_largestunused): it
+        // gives the aligned exit label and retail's nop before the return.
+        do {
+        } while (0);
+        total += block->size - 16;
+    }
+    return total;
+}
+#endif

@@ -93,3 +93,8 @@ void cBlockMan::free(void* block)
     }
 }
 #endif
+
+INCLUDE_ASM("bx/blockman", func_00316CC8__Fv);
+#ifdef SKIP_ASM
+void func_00316CC8() {}
+#endif

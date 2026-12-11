@@ -257,3 +257,37 @@ void cQuadTree::exportNode(tQuadTreeNode* out, int& count, int* remap, const tQu
 }
 #endif
 
+INCLUDE_ASM("worldpainter/quadtree", countQuadTreeNodes__FP9tQuadTreeP9tQuadNode);
+#ifdef SKIP_ASM
+// A node of the unnamed quadtree: four child links, each a node index shifted up by one with bit 0 set when the
+// node has children. Size 0x8.
+struct tQuadNode {
+    unsigned short Children[4];
+};
+struct tQuadTree {
+    char Unknown00[0x20];
+    /* 0x20 */ tQuadNode* Nodes;
+};
+
+// Counts the node and the nodes below it (unnamed).
+int countQuadTreeNodes(tQuadTree* tree, tQuadNode* node)
+{
+    int count = 1;
+    if (node && (node->Children[0] & 1)) {
+        for (int i = 0; i < 4; i++) {
+            count += countQuadTreeNodes(tree, &tree->Nodes[node->Children[i] >> 1]);
+        }
+    }
+    return count;
+}
+#endif
+
+INCLUDE_ASM("worldpainter/quadtree", func_002C2200__Fv);
+#ifdef SKIP_ASM
+void func_002C2200() {}
+#endif
+
+INCLUDE_ASM("worldpainter/quadtree", func_002C2208__Fv);
+#ifdef SKIP_ASM
+void func_002C2208() {}
+#endif

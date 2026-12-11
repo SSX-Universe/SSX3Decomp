@@ -114,3 +114,7 @@ void cMemMan::validate()
 
 INCLUDE_RODATA("bx/memman", D_0048DA08);
 
+INCLUDE_ASM("bx/memman", func_00319D08__Fv);
+#ifdef SKIP_ASM
+void func_00319D08() {}
+#endif

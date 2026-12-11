@@ -10,6 +10,7 @@
 #include "be/beintoption.h"
 #include <stdio.h>
 #include <string.h>
+#include "be/belibrary.h"
 
 INCLUDE_ASM("be/beintplayer", __21cBENewPlayerInterface);
 #ifdef SKIP_ASM
@@ -885,5 +886,18 @@ void cBENewPlayerInterface::lowerDifficulty(int race)
         cBELibrary::profileLib[profile][character].FreestyleDifficulty = difficulty;
         cBELibrary::profileLib[profile][character].FreestyleDifference = difference;
     }
+}
+#endif
+
+INCLUDE_ASM("be/beintplayer", getFirstPlayerDifficulty__Fii);
+#ifdef SKIP_ASM
+// The difficulty level of the first player: the freestyle one for 0 and the race one otherwise (unnamed).
+short getFirstPlayerDifficulty(int unused, int mode)
+{
+    int character = cBELibrary::getCharacterID(0);
+    if (mode) {
+        return cBELibrary::profileLib[0][character].RaceDifference;
+    }
+    return cBELibrary::profileLib[0][character].FreestyleDifference;
 }
 #endif

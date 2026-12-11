@@ -392,7 +392,7 @@ Snd::Result Snd::System::GetResampleQuality(Device device, float* pQuality)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssys", func_003C5AA0);
+INCLUDE_ASM("snd/cmn/ssys", func_003C5AA0__Fv);
 #ifdef SKIP_ASM
 int func_003C5AA0(void)
 {
@@ -400,7 +400,7 @@ int func_003C5AA0(void)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssys", func_003C5AA8);
+INCLUDE_ASM("snd/cmn/ssys", func_003C5AA8__Fv);
 #ifdef SKIP_ASM
 int func_003C5AA8(void)
 {
@@ -408,7 +408,7 @@ int func_003C5AA8(void)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssys", func_003C5AB0);
+INCLUDE_ASM("snd/cmn/ssys", func_003C5AB0__Fv);
 #ifdef SKIP_ASM
 int func_003C5AB0(void)
 {
@@ -416,7 +416,7 @@ int func_003C5AB0(void)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssys", func_003C5AB8);
+INCLUDE_ASM("snd/cmn/ssys", func_003C5AB8__Fv);
 #ifdef SKIP_ASM
 int func_003C5AB8(void)
 {
@@ -489,7 +489,7 @@ Snd::Result Snd::System::SetRouteHardwareFxToIop(bool enable)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/ssys", func_003C5BF0);
+INCLUDE_ASM("snd/cmn/ssys", func_003C5BF0__Fv);
 #ifdef SKIP_ASM
 int func_003C5BF0(void)
 {

@@ -2,6 +2,7 @@
 #include "eamath.h"
 #include "path/basepath.h"
 #include "path/pathsys.h"
+#include "_Unknown/keyedrecord.h"
 
 int kEventTypeToUID[PE_Num] = {
     -1, 0, 1, 10, 11, 12, 13,
@@ -228,5 +229,33 @@ t4Vector cPath::getPathHeading(float distance) return heading;
         }
         distance -= node->Len;
     }
+}
+#endif
+
+INCLUDE_ASM("path/basepath", func_0026A920__FP16tKeyedRecordListii);
+#ifdef SKIP_ASM
+// Finds the entry whose first two words equal key0 and key1 (see func_0026A970), or 0.
+tKeyedRecord* func_0026A920(tKeyedRecordList* list, int key0, int key1)
+{
+    tKeyedRecord* e = list->Records;
+    for (int i = 0; i < list->Count; i++, e++) {
+        if (e->Key0 == key0 && e->Key1 == key1)
+            return e;
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("path/basepath", func_0026A970__FP16tKeyedRecordListi);
+#ifdef SKIP_ASM
+// Finds the entry whose first word equals key (a list of 16-byte entries: count, then the array), or 0.
+tKeyedRecord* func_0026A970(tKeyedRecordList* list, int key)
+{
+    tKeyedRecord* e = list->Records;
+    for (int i = 0; i < list->Count; i++, e++) {
+        if (e->Key0 == key)
+            return e;
+    }
+    return 0;
 }
 #endif

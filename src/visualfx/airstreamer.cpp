@@ -7,6 +7,7 @@
 #include "ui/uivector.h"
 #include "render/powerupfxtoggles.h"
 #include "render/graphicsman.h"
+#include "visualfx/visualeffectsman.h"
 
 INCLUDE_ASM("visualfx/airstreamer", __14cAirStreamerFXi);
 #ifdef SKIP_ASM
@@ -172,3 +173,12 @@ void cAirStreamerFX::render()
 }
 #endif
 
+INCLUDE_ASM("visualfx/airstreamer", visualEffectsMan__Fv);
+#ifdef SKIP_ASM
+// Returns gVisualEffectsMan. It sits right before visualfx/visualeffectsman; no caller in retail, and neither
+// the PSP map nor the July 17 linkonce names give an accessor for it.
+cVisualEffectsMan* visualEffectsMan()
+{
+    return gVisualEffectsMan;
+}
+#endif

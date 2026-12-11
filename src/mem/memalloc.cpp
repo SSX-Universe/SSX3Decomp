@@ -284,3 +284,135 @@ void* func_002530D0(int size)
     return _MEM_allocaligna(0, size, 0, 0, 0, false);
 }
 #endif
+
+INCLUDE_ASM("mem/memalloc", FREE_find__FP8MEMCLASSii);
+#ifdef SKIP_ASM
+FREEBLOCK* FREE_find(MEMCLASS* mem, int size, int fromTop)
+{
+    FREEBLOCK* block = &mem->freehead;
+
+    if (fromTop == 0) {
+        do {
+            block = block->nextfree;
+        } while (block->size < size);
+    } else {
+        do {
+            block = block->prevfree;
+        } while (block->size < size);
+    }
+    return block->signature != 0x4253 ? block : 0;
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", FREE_findlargest__FP8MEMCLASSii);
+#ifdef SKIP_ASM
+// The largest free block whose data size is at least size (searching up or down the free list), or 0. The list
+// head (signature 0x4253) has the largest size of all, so it ends the walk.
+FREEBLOCK* FREE_findlargest(MEMCLASS* mem, int size, int fromTop)
+{
+    int largest = size - 1;
+    FREEBLOCK* found = 0;
+    FREEBLOCK* block;
+
+    if (largest < 0) {
+        largest = 0;
+    }
+    if (fromTop == 0) {
+        block = mem->freehead.nextfree;
+        for (;;) {
+            if (block->size - 0x10 > largest) {
+                if (block->signature == 0x4253) {
+                    break;
+                }
+                found = block;
+                largest = found->size - 0x10;
+            }
+            block = block->nextfree;
+        }
+    } else {
+        block = mem->freehead.prevfree;
+        for (;;) {
+            if (block->size - 0x10 > largest) {
+                if (block->signature == 0x4253) {
+                    break;
+                }
+                found = block;
+                largest = found->size - 0x10;
+            }
+            block = block->prevfree;
+        }
+    }
+    return found;
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", FREE_gettotalfree__FP8MEMCLASSi);
+#ifdef SKIP_ASM
+// The total free memory of a class, walking its free list from the bottom or, with fromTop, from the top.
+int FREE_gettotalfree(MEMCLASS* mem, int fromTop)
+{
+    int total = 0;
+    FREEBLOCK* block;
+    if (!fromTop) {
+        block = mem->freehead.nextfree;
+        while (block->signature != 0x4253) {
+            total += block->size - 16;
+            block = block->nextfree;
+        }
+    } else {
+        block = mem->freehead.prevfree;
+        while (block->signature != 0x4253) {
+            total += block->size - 16;
+            block = block->prevfree;
+        }
+    }
+    return total;
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", FREE_add__FP8MEMCLASSP8MEMBLOCK);
+#ifdef SKIP_ASM
+// Links a block into its class's free list, which is kept in address order, searching from the nearer end.
+void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+{
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
+    FREEBLOCK* next = &mem->freehead;
+    FREEBLOCK* prev = next;
+    int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
+    char* first = reinterpret_cast<char*>(mem->freehead.nextfree);
+    char* last = reinterpret_cast<char*>(mem->freehead.prevfree);
+    if (first + (last - first) / 2 < reinterpret_cast<char*>(block)) {
+        do {
+            prev = prev->prevfree;
+        } while (free < prev);
+        next = prev->nextfree;
+    } else {
+        do {
+            next = next->nextfree;
+        } while (next < free);
+        prev = next->prevfree;
+    }
+    free->size = size;
+    free->nextfree = next;
+    free->prevfree = prev;
+    prev->nextfree = free;
+    next->prevfree = free;
+    free->signature = 0x4246;
+    free->type |= 0x4000;
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", FREE_remove__FP8MEMBLOCK);
+#ifdef SKIP_ASM
+// Unlinks a block from its class's free list and marks it used.
+void FREE_remove(MEMBLOCK* block)
+{
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
+    FREEBLOCK* prev = free->prevfree;
+    FREEBLOCK* next = free->nextfree;
+    prev->nextfree = next;
+    next->prevfree = prev;
+    free->signature = 0x424F;
+    free->type &= ~0x4000;
+}
+#endif

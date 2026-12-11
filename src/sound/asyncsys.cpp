@@ -290,3 +290,12 @@ void cAsyncSys::ASYNCSYS_Update()
 }
 #endif
 
+INCLUDE_ASM("sound/asyncsys", func_0028B0F0__FP9cAsyncSysi);
+#ifdef SKIP_ASM
+// Allocates main memory for the current load through the user callback, with its user handle and memory flags
+// (unnamed).
+void* func_0028B0F0(cAsyncSys* sys, int size)
+{
+    return sys->ASYNCSYS_OnAsyncMainMemAlloc(sys->mUserHandle.Peek(), size, sys->mMainMemFlags.Peek());
+}
+#endif

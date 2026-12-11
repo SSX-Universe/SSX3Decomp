@@ -622,3 +622,12 @@ void cWorldView::recursiveTreeFocus(tBxBSPNode* node, eStreamFocusID id, const b
 }
 #endif
 
+INCLUDE_ASM("world/worldview", InitInvalidHandle__FPUi);
+#ifdef SKIP_ASM
+// Sets the third word to -1 and returns the pointer.
+unsigned int* InitInvalidHandle(unsigned int* p)
+{
+    p[2] = 0xFFFFFFFF;
+    return p;
+}
+#endif

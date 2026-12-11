@@ -12,3 +12,24 @@ cLightMan* cLightMan::construct()
 
 INCLUDE_RODATA("render/lightman", D_00492EE0);
 
+INCLUDE_ASM("render/lightman", func_0038DC20__Fv);
+#ifdef SKIP_ASM
+void func_0038DC20() {}
+#endif
+
+INCLUDE_ASM("render/lightman", resetHandles__FPUi);
+#ifdef SKIP_ASM
+// Sets four words to -1 (an unnamed 16-byte record's reset).
+void resetHandles(unsigned int* words)
+{
+    words[0] = 0xFFFFFFFF;
+    words[1] = 0xFFFFFFFF;
+    words[2] = 0xFFFFFFFF;
+    words[3] = 0xFFFFFFFF;
+}
+#endif
+
+INCLUDE_ASM("render/lightman", func_0038DC48__Fv);
+#ifdef SKIP_ASM
+void func_0038DC48() {}
+#endif

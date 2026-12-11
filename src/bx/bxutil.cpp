@@ -1,5 +1,7 @@
 #include "common.h"
 #include "bx/bxutil.h"
+#include "vector.h"
+#include "eamath.h"
 
 extern cRandom BXrandom;
 extern cRandom AIrandom;
@@ -130,5 +132,91 @@ unsigned int cRandom::random()
         ++ax;
     }
     return ax;
+}
+#endif
+
+INCLUDE_ASM("bx/bxutil", UpdateFloatRange__FP12tSampleStatsf);
+#ifdef SKIP_ASM
+// Running statistics of the samples added (unnamed): their sum and sum of squares, the smallest and largest, and
+// how many there are.
+struct tSampleStats {
+    /* 0x00 */ float Sum;
+    /* 0x04 */ float SumOfSquares;
+    /* 0x08 */ float Min;
+    /* 0x0C */ float Max;
+    /* 0x10 */ int Count;
+};
+
+void UpdateFloatRange(tSampleStats* stats, float sample)
+{
+    if (stats->Count == 0) {
+        stats->Max = sample;
+        stats->Min = sample;
+    } else {
+        if (sample < stats->Min) {
+            stats->Min = sample;
+        }
+        if (stats->Max < sample) {
+            stats->Max = sample;
+        }
+    }
+    stats->Sum += sample;
+    stats->SumOfSquares += sample * sample;
+    stats->Count++;
+}
+#endif
+
+INCLUDE_ASM("bx/bxutil", setPlaneFacing__FP8t4VectorN30);
+#ifdef SKIP_ASM
+// The plane through a point with a normal: w = -dot(normal, point). Inlined in the original.
+static inline void SetPlane(t4Vector* out, const t4Vector& normal, const t4Vector& point)
+{
+    *out = normal;
+    out->w = (normal * -1.0f) * point;
+}
+
+// Sets a half-space: the plane through point with the normal, flipped so that frontPoint ends up on its positive
+// side (devvy: tSemiSpace_set).
+void setPlaneFacing(t4Vector* out, t4Vector* normal, t4Vector* point, t4Vector* frontPoint)
+{
+    SetPlane(out, *normal, *point);
+    if (*out * *frontPoint < 0.0f) {
+        SetPlane(out, *normal * -1.0f, *point);
+    }
+}
+#endif
+
+INCLUDE_ASM("bx/bxutil", isSimilar__FRC8t4VectorT0);
+#ifdef SKIP_ASM
+// The plane's normal as a vector with w 0.
+static inline t4Vector DropW(const t4Vector& plane)
+{
+    t4Vector v = plane;
+    v.w = 0.0f;
+    return v;
+}
+
+// Whether two planes (normal xyz, offset w) are nearly the same: the offsets agree (a zero one within 0.1, else a
+// ratio of 0.999 to 1.001) and the normals' dot product is at least 0.999. Devvy: tSemiSpace_isSimilar.
+bool isSimilar(const t4Vector& planeA, const t4Vector& planeB)
+{
+    float distA = planeA.w;
+    if (distA == 0.0f) {
+        if (EA::Math::fAbs(planeB.w) > 0.1f) {
+            return false;
+        }
+    } else {
+        float ratio = planeB.w / distA;
+        if (ratio > 1.001f) {
+            return false;
+        }
+        if (ratio < 0.999f) {
+            return false;
+        }
+    }
+    if (DropW(planeA) * DropW(planeB) < 0.999f) {
+        return false;
+    }
+    return true;
 }
 #endif

@@ -421,3 +421,20 @@ INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$22cScriptManualAlgorithm);
 
 INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$16cScriptAlgorithm);
 
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo5To80__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to 5.0f..80.0f (unnamed).
+void clampTo5To80(float* value)
+{
+    *value = bracket(5.0f, *value, 80.0f);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo3000__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to -3000.0f..3000.0f (unnamed).
+void clampTo3000(float* value)
+{
+    *value = bracket(-3000.0f, *value, 3000.0f);
+}
+#endif

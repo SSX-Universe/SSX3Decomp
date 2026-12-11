@@ -161,3 +161,16 @@ INCLUDE_RODATA("bx/memblockman", D_0048DA68);
 
 INCLUDE_RODATA("bx/memblockman", D_0048DA78);
 
+INCLUDE_ASM("bx/memblockman", func_0031A258__Fv);
+#ifdef SKIP_ASM
+// Returns 0 (a stubbed function).
+int func_0031A258(void)
+{
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("bx/memblockman", func_0031A260__Fv);
+#ifdef SKIP_ASM
+void func_0031A260() {}
+#endif

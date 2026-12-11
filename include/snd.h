@@ -757,13 +757,6 @@ int SNDI_pantoazimuth(int pan);
 // The lock and unlock hooks SNDSYS_entercritical/leavecritical call (PSP: Snd::gMutexLockFn, gMutexUnlockFn).
 extern void (*gMutexLockFn)();
 extern void (*gMutexUnlockFn)();
-// Four C stubs among the Snd::System methods and one after them; each returns -5 (not supported). Unnamed: the
-// PSP build has no matching functions.
-extern "C" int func_003C5AA0(void);
-extern "C" int func_003C5AA8(void);
-extern "C" int func_003C5AB0(void);
-extern "C" int func_003C5AB8(void);
-extern "C" int func_003C5BF0(void);
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.

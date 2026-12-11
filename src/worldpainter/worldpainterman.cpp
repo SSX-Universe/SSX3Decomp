@@ -17,6 +17,8 @@
 #include "ui/uivector.h"
 #include "render/visualeffectstest.h"
 #include "render/graphicsman.h"
+#include "worldpainter/worldpainterquery.h"
+#include "cfm_sav.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -287,4 +289,24 @@ void cWorldPainterMan::render(cQuadTree* tree, const tQuadTreeNode* node, tBxVer
         graphics->RenderLineStrip(5, reinterpret_cast<const tBxVertex*>(verts), 0);
     }
 }
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BBBF8__FPCce);
+#ifdef SKIP_ASM
+// A variadic stub (retail has its debug printing compiled out) that returns its format string.
+const char* func_002BBBF8(const char* format, ...)
+{
+    return format;
+}
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BBC38);
+#ifdef SKIP_ASM
+// A static initialiser that GCC builds from worldpainterquery.h's and cfm_sav.h's statics, in that order. Its
+// symbol gets this name through config/static_inits.txt; its $I stub func_002BC4E0 is another _Unknown file.
+#endif
+
+INCLUDE_ASM("worldpainter/worldpainterman", func_002BC4E0);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser above (named through config/static_inits.txt).
 #endif

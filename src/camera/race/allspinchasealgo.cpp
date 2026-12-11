@@ -7,6 +7,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "animation/animmodel.h"
+#include "cfm_sav.h"
 
 INCLUDE_ASM("camera/race/allspinchasealgo", __20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -298,3 +299,27 @@ INCLUDE_RODATA("camera/race/allspinchasealgo", _vt$24cSUPERPIPEChaseAlgorithm);
 
 INCLUDE_RODATA("camera/race/allspinchasealgo", _vt$20cSPOKEChaseAlgorithm);
 
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00178F18__FPCce);
+#ifdef SKIP_ASM
+// A variadic stub (retail has its debug printing compiled out) that returns its format string.
+const char* func_00178F18(const char* format, ...)
+{
+    return format;
+}
+#endif
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00178F58);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's colours. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00179730__Fv);
+#ifdef SKIP_ASM
+void func_00179730() {}
+#endif
+
+INCLUDE_ASM("camera/race/allspinchasealgo", func_00179738);
+#ifdef SKIP_ASM
+// GCC's _GLOBAL_$I$ stub for the static initialiser above (named through config/static_inits.txt).
+#endif

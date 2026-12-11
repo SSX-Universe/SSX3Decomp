@@ -23,3 +23,24 @@ void* MEM_find(const char* name)
     return 0;
 }
 #endif
+
+INCLUDE_ASM("mem/memfind", func_00251CF0);
+#ifdef SKIP_ASM
+int func_00251CF0(void)
+{
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("mem/memfind", func_00251CF8);
+#ifdef SKIP_ASM
+int func_00251CF8(void)
+{
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("mem/memfind", func_00251D00__Fv);
+#ifdef SKIP_ASM
+void func_00251D00() {}
+#endif
