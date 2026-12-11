@@ -1219,6 +1219,10 @@ segments:
       - [0x3522b0, .data, dirtysock/buddyapi]
       - [0x3522e8, .data, dirtysock/netconnps2]
       - [0x352300, data]
+      - [0x352468, .data, sharedfileio/sharedfileio]
+      - [0x352518, .data, checksum/checksumcrc32]
+      - [0x35252c, .data, dirtysock/dirtydnas]
+      - [0x352538, data]
 
       # --- .rodata
       - [0x357900, .rodata, ai/rideranim]

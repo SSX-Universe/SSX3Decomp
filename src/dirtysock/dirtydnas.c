@@ -4,9 +4,9 @@
 #include "eekernel.h"
 
 // The DNAS overlay's entry points, looked up by DirtyDnasInit.
-extern void (*_DirtyDnasRelInit)(void* param, int flags);
-extern int (*_DirtyDnasRelUpdt)(int idle);
-extern int (*_DirtyDnasRelExit)(void* result);
+void (*_DirtyDnasRelInit)(void* param, int flags) = 0;
+int (*_DirtyDnasRelUpdt)(int idle) = 0;
+int (*_DirtyDnasRelExit)(void* result) = 0;
 
 extern char _dnasimports[]; // what the overlay's "_reloctable" slots are filled with; ends where _dnasimportsend starts
 void _dnasimportsend__Fv(void);
