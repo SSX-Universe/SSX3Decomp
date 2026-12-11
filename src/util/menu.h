@@ -530,15 +530,16 @@ public:
     /* 0x64 */ int MenuYOffset;
 };
 
-// A menu showing one line of text, a gap and a "back" item (the real name isn't known). Size 0x17C.
-class cUnknownMessageMenu : public cMenu {
+// The error message box (PSP name and layout, size 0x17C; the PSP has the instance gErrorMenu): the message, a gap
+// and an "ok" item. Its destructor is implicit (July 17 has it in .gnu.linkonce.t._$_10cErrorMenu).
+class cErrorMenu : public cMenu {
 public:
-    cUnknownMessageMenu();
-    cUnknownMessageMenu(const char* title, const char* back);
+    cErrorMenu();
+    cErrorMenu(const char* error, const char* ok);
 
-    /* 0x130 */ cNullMenuItem Title;
+    /* 0x130 */ cNullMenuItem Error;
     /* 0x14C */ cSpaceMenuItem Space;
-    /* 0x164 */ cPopMenuItem Back;
+    /* 0x164 */ cPopMenuItem Ok;
 };
 
 class cExpandMenuItem;
@@ -606,17 +607,6 @@ public:
     /* 0x620 */ cFloatMenuItem Z;
     /* 0x654 */ cVectorTitleMenuItem Title;
     /* 0x670 */ bool Normalize;
-};
-
-// The error message box (PSP name and layout, size 0x17C; the PSP has the instance gErrorMenu). Its destructor
-// is implicit (July 17 has it in .gnu.linkonce.t._$_10cErrorMenu).
-class cErrorMenu : public cMenu {
-public:
-    cErrorMenu();
-
-    /* 0x130 */ cNullMenuItem Error;
-    /* 0x14C */ cSpaceMenuItem Space;
-    /* 0x164 */ cPopMenuItem Ok;
 };
 
 // A graph of draggable points, edited with the stick. Nothing in the game creates one, and its real

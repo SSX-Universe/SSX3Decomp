@@ -3,17 +3,12 @@
 
 INCLUDE_ASM("snd/cmn/sbremove", SNDbankremove);
 #ifdef SKIP_ASM
-// A parsed patch (PSP: SNDIPATCHHEADER, 0xCC there; 0xD0 on the PS2 stack). Contents not needed here.
-struct tUnknownPatchHeader {
-    char Unknown[0xD0];
-};
-
 // Unloads a bank (or every bank, for -1): stops its sounds, tells the user-data clients about each of its timbres
 // and frees its memory. Returns 0, or -8 for a bank that isn't loaded.
 int SNDbankremove(int bank)
 {
     BANKVER5* header;
-    tUnknownPatchHeader patch;
+    SNDIPATCHHEADER patch;
     void* cursor;
     int i;
     int more;
@@ -40,8 +35,8 @@ int SNDbankremove(int bank)
         if (cursor != 0) {
             cursor = (char*)cursor + 4;
             do {
-                more = SNDI_parsetimbre(&cursor, (SNDIPATCHHEADER*)&patch);
-                SNDBANKI_userdatacallback((SNDIPATCHHEADER*)&patch, 2);
+                more = SNDI_parsetimbre(&cursor, &patch);
+                SNDBANKI_userdatacallback(&patch, 2);
             } while (more);
         }
     }

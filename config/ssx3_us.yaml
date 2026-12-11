@@ -1272,7 +1272,7 @@ segments:
       - [0x2aee90, cpp, _UnknownLib/func_003ADE90]  # needs to be sorted
       - [0x2aeec8, cpp, _UnknownLib/func_003ADEC8]  # needs to be sorted
       - [0x2af2f8, cpp, _UnknownLib/func_003AE2F8]  # needs to be sorted
-      - [0x2af300, cpp, _UnknownLib/___Q24RCMP11PspAvPlayer]  # needs to be sorted
+      - [0x2af300, cpp, _UnknownLib/___Q24RCMP11Ps2AvPlayer]  # needs to be sorted
       - [0x2af450, cpp, _UnknownLib/GetFirstFrame]  # needs to be sorted
       - [0x2af6c8, cpp, _UnknownLib/GetFrame]  # needs to be sorted
       - [0x2af718, cpp, _UnknownLib/func_003AE718]  # needs to be sorted

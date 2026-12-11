@@ -1,10 +1,10 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-INCLUDE_ASM("_UnknownLib/func_003ADE08", __Q24RCMP11PspAvPlayerPCciT1iii);
+INCLUDE_ASM("_UnknownLib/func_003ADE08", __Q24RCMP11Ps2AvPlayerPCciT1iii);
 #ifdef SKIP_ASM
 // The constructor for a movie with its own audio file.
-RCMP::PspAvPlayer::PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
+RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                                int preload, int noSound)
 {
     Unknown60 = 0;

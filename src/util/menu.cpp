@@ -3020,23 +3020,23 @@ void cGraphMenuItem::render(const tRect& rect)
 }
 #endif
 
-INCLUDE_ASM("util/menu", __19cUnknownMessageMenu);
+INCLUDE_ASM("util/menu", __10cErrorMenu);
 #ifdef SKIP_ASM
-cUnknownMessageMenu::cUnknownMessageMenu() : Title(0), Space(10), Back(0)
+cErrorMenu::cErrorMenu() : Error(0), Space(10), Ok(0)
 {
-    addItem(&Title, -1);
+    addItem(&Error, -1);
     addItem(&Space, -1);
-    addItem(&Back, -1);
+    addItem(&Ok, -1);
 }
 #endif
 
-INCLUDE_ASM("util/menu", __19cUnknownMessageMenuPCcT1);
+INCLUDE_ASM("util/menu", __10cErrorMenuPCcT1);
 #ifdef SKIP_ASM
-cUnknownMessageMenu::cUnknownMessageMenu(const char* title, const char* back) : Title(title), Space(30), Back(back)
+cErrorMenu::cErrorMenu(const char* error, const char* ok) : Error(error), Space(30), Ok(ok)
 {
-    addItem(&Title, -1);
+    addItem(&Error, -1);
     addItem(&Space, -1);
-    addItem(&Back, -1);
+    addItem(&Ok, -1);
 }
 #endif
 
@@ -3068,7 +3068,7 @@ INCLUDE_RODATA("util/menu", D_00486788);
 
 INCLUDE_RODATA("util/menu", D_00486798);
 
-INCLUDE_RODATA("util/menu", _vt$19cUnknownMessageMenu);
+INCLUDE_RODATA("util/menu", _vt$10cErrorMenu);
 
 INCLUDE_RODATA("util/menu", D_00486808);
 

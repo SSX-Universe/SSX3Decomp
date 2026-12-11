@@ -1,13 +1,9 @@
 #include "common.h"
+#include "mpeg2dec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B1EE0", sequence_scalable_extension);
 #ifdef SKIP_ASM
-typedef struct {
-    char Unknown000[0x424];
-    int scalableMode; // the extension's mode plus one
-} tUnknownBitReader;
-
-extern tUnknownBitReader* ld;
+extern layer_data* ld;
 extern int layer_id; // the layer id
 extern int lower_layer_prediction_horizontal_size; // the lower layer's horizontal size
 extern int lower_layer_prediction_vertical_size; // the lower layer's vertical size
@@ -24,9 +20,9 @@ void Error__FPc(char* text); // Error(char*), C++: reports a fatal error
 // Parses an MPEG-2 sequence scalable extension (sequence_scalable_extension in DevvyDont's decomp; name kept func_).
 void sequence_scalable_extension(void)
 {
-    ld->scalableMode = Get_Bits(2) + 1;
+    ld->scalable_mode = Get_Bits(2) + 1;
     layer_id = Get_Bits(4);
-    if (ld->scalableMode == 2) {
+    if (ld->scalable_mode == 2) {
         lower_layer_prediction_horizontal_size = Get_Bits(0xE);
         marker_bit(D_004954F0);
         lower_layer_prediction_vertical_size = Get_Bits(0xE);
@@ -35,7 +31,7 @@ void sequence_scalable_extension(void)
         vertical_subsampling_factor_m = Get_Bits(5);
         vertical_subsampling_factor_n = Get_Bits(5);
     }
-    if (ld->scalableMode == 4) {
+    if (ld->scalable_mode == 4) {
         Error__FPc(D_00495510);
     }
 }

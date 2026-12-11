@@ -1,12 +1,8 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("_UnknownLib/func_003C7AB0", SNDMIXI_volramp);
 #ifdef SKIP_ASM
-// A voice's filter chain object: the first word is the pull function.
-typedef struct tUnknownSource {
-    int (*Pull)(struct tUnknownSource* self, int frames, float* out0, void* out1, int flag);
-} tUnknownSource;
-
 // A mixer voice's state.
 typedef struct {
     char Unknown00[4];
@@ -15,7 +11,7 @@ typedef struct {
     float SendCurrent[1]; // the effect send
     float SendWanted[1];
     float Last;           // the last sample
-    tUnknownSource* Source;
+    SFILTERNODE* Source;
 } tUnknownVoice;
 
 typedef struct {
@@ -50,7 +46,7 @@ int SNDMIXI_volramp(tUnknownVoice* voice)
 {
     int i;
 
-    if (voice->Source->Pull(voice->Source, 0x10, sndmix.TempBuffer0, sndmix.TempBuffer1, 0) <= 0) {
+    if (voice->Source->filterfn(voice->Source, 0x10, sndmix.TempBuffer0, (float*)sndmix.TempBuffer1, 0) <= 0) {
         for (i = 0; i < 1; i++) {
             voice->SendCurrent[i] = voice->SendWanted[i];
         }

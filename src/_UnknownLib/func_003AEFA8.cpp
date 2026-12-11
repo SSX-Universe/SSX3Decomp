@@ -2,10 +2,10 @@
 #include "movie/movieplayer.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AEFA8", IsAudioFinished__Q24RCMP14PspAudioPlayer);
+INCLUDE_ASM("_UnknownLib/func_003AEFA8", IsAudioFinished__Q24RCMP14Ps2AudioPlayer);
 #ifdef SKIP_ASM
 // Whether the stream's current request has no time left to play (0 if the status can't be read).
-bool RCMP::PspAudioPlayer::IsAudioFinished()
+bool RCMP::Ps2AudioPlayer::IsAudioFinished()
 {
     SNDREQUESTSTATUS request;
     SNDSTREAMSTATUS status;

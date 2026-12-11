@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/radarriderinfo.h"
 #include "fe/ovstatehud.h"
 #include "util/menu.h"
 #include "render/font.h"
@@ -32,14 +33,7 @@ cHUDRiderPart::~cHUDRiderPart()
 
 INCLUDE_ASM("_Unknown/cHUDRiderPart", layout__13cHUDRiderPartRC5tRectT1);
 #ifdef SKIP_ASM
-// One of the 11 icons the parts share: the texture name hash, two words and the texture element it is looked up as.
-struct tUnknownHUDIcon {
-    /* 0x0 */ unsigned int Unknown0;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ int Unknown8;
-    /* 0xC */ cTextureElement* element;
-};
-extern tUnknownHUDIcon gRadarIcons[11];
+extern tHUDIcon gRadarIcons[11];
 
 // The first part to be laid out loads the shared icons and the "fefont" font; every call then lays the part out.
 void cHUDRiderPart::layout(const tRect& rect, const tRect& area)
@@ -47,7 +41,7 @@ void cHUDRiderPart::layout(const tRect& rect, const tRect& area)
     if (gHUDRiderPartLoaded == 0) {
         cUIEngine* engine = SSXApp->getGame()->getUI();
         for (int i = 0; i < 11; i++) {
-            gRadarIcons[i].element = engine->mTextureBank.getElementByHashname(gRadarIcons[i].Unknown0);
+            gRadarIcons[i].Element = engine->mTextureBank.getElementByHashname(gRadarIcons[i].Hash);
         }
         gpHUDPartFont = engine->getFontInterface()->getFontByHashName(GetHashValue32("fefont"));
         gHUDRiderPartLoaded = 1;

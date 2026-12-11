@@ -1,34 +1,16 @@
 #include "common.h"
-#include "movie/movieplayer.h"
+#include "movie/ps2sonycodec.h"
 #include "realmem.h"
 #include "shape.h"
 
-// PS2 PspSonyFrame (the PSP's PspSonyFrame is the same class): an RCMP::FRAME with a list node at 0x8 and a reference
-// count. Only what the constructor sets is declared; the PS2 build keeps no codec pointer here.
-namespace RCMP {
-class PspSonyCodec;
-class PspSonyFrame {
-public:
-    PspSonyFrame(unsigned int width, unsigned int height); // the PSP's also takes the codec
-
-    /* 0x00 */ int m_FrameType;
-    /* 0x04 */ SHAPE* m_Shp;
-    /* 0x08 */ int Unknown08; // the list node's links (TDLNode)
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int mReferenceCount;
-};
-}
-
 void* SHAPE_create(int width, int height, int bpc, int clutBpc, int levels, int flags, int extraSize1, int extraSize2);
 
-INCLUDE_ASM("_UnknownLib/func_003B07F8", __Q24RCMP12PspSonyFrameUiUi);
+INCLUDE_ASM("_UnknownLib/func_003B07F8", __Q24RCMP12Ps2SonyFrameUiUi);
 #ifdef SKIP_ASM
 // Makes the frame's image: a 32 bit shape of the given size, tagged and cleared.
-RCMP::PspSonyFrame::PspSonyFrame(unsigned int width, unsigned int height)
+RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int width, unsigned int height)
 {
     m_FrameType = 2;
-    Unknown08 = 3;
-    Unknown0C = 3;
     mReferenceCount = 0;
     m_Shp = static_cast<SHAPE*>(SHAPE_create(width, height, 0x20, 0, 0, RCMP::rcmp_sys.Unknown8, 0, 0xF0));
     char* tag = static_cast<char*>(SHAPE_findblock69(m_Shp));

@@ -1,15 +1,9 @@
 #include "common.h"
+#include "mpeg2dec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B1AB0", sequence_extension);
 #ifdef SKIP_ASM
-// The bit reader layer state, as far as the sequence extension touches it (see sequence_header).
-struct tUnknownLayerData {
-    /* 0x000 */ char Unknown000[0x420];
-    /* 0x420 */ int Mpeg2Flag;
-    /* 0x424 */ int ScalableMode;
-};
-
-extern struct tUnknownLayerData* ld;
+extern layer_data* ld;
 extern int layer_id;
 extern int profile_and_level_indication; // profile and level
 extern int progressive_sequence; // progressive sequence
@@ -40,9 +34,9 @@ void sequence_extension(void)
     int verticalExtension;
     int bitRateExtension;
     int vbvExtension;
-    struct tUnknownLayerData* layer = ld;
-    layer->Mpeg2Flag = 1;
-    layer->ScalableMode = 0;
+    layer_data* layer = ld;
+    layer->MPEG2_Flag = 1;
+    layer->scalable_mode = 0;
     layer_id = 0;
     profile_and_level_indication = Get_Bits(8);
     progressive_sequence = Get_Bits(1);

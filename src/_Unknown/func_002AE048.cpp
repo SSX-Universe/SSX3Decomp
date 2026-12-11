@@ -1,4 +1,5 @@
 #include "common.h"
+#include "_Unknown/pathxsnd.h"
 #include "snd.h"
 #include "synctask.h"
 #include "realmem.h"
@@ -6,16 +7,7 @@
 
 INCLUDE_ASM("_Unknown/func_002AE048", pathxSND_create);
 #ifdef SKIP_ASM
-// One loaded music bank record (unnamed, see pathxSND_unloadbank). Size 0x28.
-struct tUnknownMusicBank {
-    /* 0x00 */ int Id;
-    /* 0x04 */ int Handle;
-    /* 0x08 */ int Owner;
-    char Unknown0C[0xC];
-    /* 0x18 */ int Unknown18;
-    char Unknown1C[0xC];
-};
-extern tUnknownMusicBank gMusicBanks[];
+extern tPathBank gMusicBanks[];
 extern void* gMusicStreamSlots[]; // the music stream slots
 
 // The music system hooks (unnamed gp data).

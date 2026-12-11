@@ -1,7 +1,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "tUnknown2D4030.h"
+#pragma implementation "opaquevirtual.h"
 #endif
-#include "_Unknown/tUnknown2D4030.h"
+#include "_Unknown/opaquevirtual.h"
 
-INCLUDE_ASM("_Unknown/func_002D4030", _$_14tUnknown2D4030);
+INCLUDE_ASM("_Unknown/func_002D4030", _$_14cOpaqueVirtual);

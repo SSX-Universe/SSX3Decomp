@@ -3,11 +3,11 @@
 
 // The decoder's frame rate scale is GetFrameRate (declared in movie/movieplayer.h).
 
-INCLUDE_ASM("_UnknownLib/IsTimeForDecode", IsTimeForDecode__Q24RCMP11PspAvPlayer);
+INCLUDE_ASM("_UnknownLib/IsTimeForDecode", IsTimeForDecode__Q24RCMP11Ps2AvPlayer);
 #ifdef SKIP_ASM
 // Works out the frame the movie should be showing now (mGoalFrame) and says whether that is a whole frame past the one
 // shown.
-bool RCMP::PspAvPlayer::IsTimeForDecode()
+bool RCMP::Ps2AvPlayer::IsTimeForDecode()
 {
     unsigned int count = SyncedAudioTime();
     float scale = GetFrameRate(mDecoder);

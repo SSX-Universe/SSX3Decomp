@@ -1,25 +1,14 @@
 #include "common.h"
-
-struct tUnknown003967D8 {
-    char Unknown000[0x178];
-    int Unknown178;
-    int Unknown17C;
-    char Unknown180[0x84];
-    char* Unknown204;
-};
-
-struct tUnknownPackedWord {
-    int value;
-} __attribute__((packed));
+#include "_Unknown/historyring.h"
 
 INCLUDE_ASM("_Unknown/func_003967D8", ReadRingWord);
 #ifdef SKIP_ASM
 // Copies the (unaligned) word at (head + 1 + offset) modulo the capacity of the ring buffer GetRingRecord indexes.
-extern "C" tUnknownPackedWord* ReadRingWord(tUnknownPackedWord* dest, tUnknown003967D8* self, int offset)
+extern "C" tPackedWord* ReadRingWord(tPackedWord* dest, tHistoryRing* self, int offset)
 {
-    int head = self->Unknown17C + 1;
-    int index = (offset + head) % self->Unknown178;
-    *dest = *reinterpret_cast<tUnknownPackedWord*>(self->Unknown204 + index * 4);
+    int head = self->Head + 1;
+    int index = (offset + head) % self->Size;
+    *dest = *reinterpret_cast<tPackedWord*>(reinterpret_cast<char*>(self->Words) + index * 4);
     return dest;
 }
 #endif

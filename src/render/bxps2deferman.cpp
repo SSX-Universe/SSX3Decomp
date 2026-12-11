@@ -87,16 +87,16 @@ void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2deferman", SetScissor__16cPS2DeferManagerRC15tUnknownScissor);
+INCLUDE_ASM("render/bxps2deferman", SetScissor__16cPS2DeferManagerRC12tScissorRect);
 #ifdef SKIP_ASM
 // Finds the scissor in the table and makes it current, or appends it (there is no capacity check).
-void cPS2DeferManager::SetScissor(const tUnknownScissor& scissor)
+void cPS2DeferManager::SetScissor(const tScissorRect& scissor)
 {
     int i;
     mActivePortIndex = -1;
     for (i = 0; i < Unknown6AED0; i++) {
-        if (Unknown6AED4[i].X == scissor.X && Unknown6AED4[i].Y == scissor.Y && Unknown6AED4[i].Width == scissor.W &&
-            Unknown6AED4[i].Height == scissor.H) {
+        if (Unknown6AED4[i].X == scissor.X && Unknown6AED4[i].Y == scissor.Y && Unknown6AED4[i].W == scissor.W &&
+            Unknown6AED4[i].H == scissor.H) {
             mActivePortIndex = i;
             break;
         }
@@ -104,8 +104,8 @@ void cPS2DeferManager::SetScissor(const tUnknownScissor& scissor)
     if (mActivePortIndex < 0) {
         Unknown6AED4[Unknown6AED0].X = scissor.X;
         Unknown6AED4[Unknown6AED0].Y = scissor.Y;
-        Unknown6AED4[Unknown6AED0].Width = scissor.W;
-        Unknown6AED4[Unknown6AED0].Height = scissor.H;
+        Unknown6AED4[Unknown6AED0].W = scissor.W;
+        Unknown6AED4[Unknown6AED0].H = scissor.H;
         mActivePortIndex = Unknown6AED0;
         Unknown6AED0++;
     }

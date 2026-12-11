@@ -1,4 +1,5 @@
 #include "common.h"
+#include "fe/radarriderinfo.h"
 #include "fe/ovstatehud.h"
 #include "render/graphicsman.h"
 #include "util/menu.h"
@@ -12,38 +13,12 @@
 
 INCLUDE_ASM("_Unknown/func_0020FB40", renderTracker__13cHUDRiderPartP6cRideri);
 #ifdef SKIP_ASM
-// The radar data shared with renderProgress (same unnamed layouts as there; devvy: sRadarHeader and friends).
-struct tUnknownRadarHeader {
-    /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ int Unknown08;    // the number of course markers
-    /* 0x0C */ char Unknown0C[0x4];
-    /* 0x10 */ float Unknown10;  // the course length
-};
-struct tRadarMarker {
-    /* 0x0 */ int Unknown00;     // kind: icon 5 + kind
-    /* 0x4 */ float Unknown04;   // distance along the course
-};
-struct tUnknownRadarRider {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ char Unknown04[0x4];
-    /* 0x08 */ float Unknown08; // the distance along the course
-    /* 0x0C */ float Unknown0C; // the sideways position
-    /* 0x10 */ float Unknown10; // the smoothed sideways offset from the viewer
-    /* 0x14 */ int Unknown14;   // set once Unknown10 is valid
-};
-struct tUnknownRadarIcon {
-    /* 0x0 */ unsigned int Unknown00; // hash name
-    /* 0x4 */ float Unknown04;        // width
-    /* 0x8 */ float Unknown08;        // height
-    /* 0xC */ cTextureElement* Unknown0C;
-};
-
-extern tUnknownRadarHeader* gpRadarCourse;
+extern tRadarCourse* gpRadarCourse;
 extern tRadarMarker* gpRadarMarkers;
 extern int gHUDTrackerShown;
 extern int gRadarRidersReset;
-extern tUnknownRadarRider gRadarRiderInfo[6];
-extern tUnknownRadarIcon gRadarIcons[11];
+extern tRadarRiderInfo gRadarRiderInfo[6];
+extern tHUDIcon gRadarIcons[11];
 
 static inline float limitStep(float value, float previous, float limit)
 {
@@ -71,31 +46,31 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         return;
     }
     tRadarMarker* markers = gpRadarMarkers;
-    tUnknownRadarHeader* header = gpRadarCourse;
+    tRadarCourse* header = gpRadarCourse;
     if (header == 0) {
         return;
     }
     int me = rider->getAIIndex();
     cAI* ai = SSXApp->Game->AI;
-    float myDistance = gRadarRiderInfo[me].Unknown08;
-    float myPos = gRadarRiderInfo[me].Unknown0C;
+    float myDistance = gRadarRiderInfo[me].Distance;
+    float myPos = gRadarRiderInfo[me].LateralPos;
     int numRiders = ai->NumberOfRidersAllocated;
     for (int i = 0; i < 6; i++) {
         if (Unknown34 != me) {
-            gRadarRiderInfo[i].Unknown14 = 0;
+            gRadarRiderInfo[i].RelLateralValid = 0;
         }
         if (i < numRiders) {
-            float offset = gRadarRiderInfo[i].Unknown0C - myPos;
+            float offset = gRadarRiderInfo[i].LateralPos - myPos;
             if (offset < -2000.0f) {
                 offset = -2000.0f;
             } else if (offset > 2000.0f) {
                 offset = 2000.0f;
             }
-            if (gRadarRiderInfo[i].Unknown14 != 0) {
-                offset = limitStep(offset, gRadarRiderInfo[i].Unknown10, 46.296299f);
+            if (gRadarRiderInfo[i].RelLateralValid != 0) {
+                offset = limitStep(offset, gRadarRiderInfo[i].RelLateral, 46.296299f);
             }
-            gRadarRiderInfo[i].Unknown10 = offset;
-            gRadarRiderInfo[i].Unknown14 = 1;
+            gRadarRiderInfo[i].RelLateral = offset;
+            gRadarRiderInfo[i].RelLateralValid = 1;
         }
     }
     tUnknownMenuVertex verts[4];
@@ -120,7 +95,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
 
     // The line.
-    cTextureElement* lineTexture = gRadarIcons[0].Unknown0C;
+    cTextureElement* lineTexture = gRadarIcons[0].Element;
     float top = Unknown20.Y;
     float bottom = top + Unknown20.H;
     float windowStart = myDistance - 5000.0f;
@@ -162,7 +137,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     float topFade = top + 60.0f;
     float bottomFade = bottom - 60.0f;
     for (int i = 0; i < numRiders; i++) {
-        float distance = gRadarRiderInfo[i].Unknown08;
+        float distance = gRadarRiderInfo[i].Distance;
         if (distance < windowStart) {
             continue;
         }
@@ -181,10 +156,10 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
                 icon = 9;
             }
         }
-        tUnknownRadarIcon* entry = &gRadarIcons[icon];
-        cTextureElement* texture = entry->Unknown0C;
-        float y0 = y - entry->Unknown08 * 0.5f;
-        float y1 = y + entry->Unknown08 * 0.5f;
+        tHUDIcon* entry = &gRadarIcons[icon];
+        cTextureElement* texture = entry->Element;
+        float y0 = y - entry->Height * 0.5f;
+        float y1 = y + entry->Height * 0.5f;
         if (y0 <= top) {
             continue;
         }
@@ -224,7 +199,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[0].Position = corner;
-            corner.x = x + entry->Unknown04;
+            corner.x = x + entry->Width;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
@@ -234,13 +209,13 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[2].Position = corner;
-            corner.x = x + entry->Unknown04;
+            corner.x = x + entry->Width;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[3].Position = corner;
         } else {
-            corner.x = x - entry->Unknown04;
+            corner.x = x - entry->Width;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
@@ -250,7 +225,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[1].Position = corner;
-            corner.x = x - entry->Unknown04;
+            corner.x = x - entry->Width;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
@@ -270,26 +245,26 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     for (int i = 0; i < 4; i++) {
         verts[i].A = 0x80;
     }
-    if (header->Unknown08 != 0) {
+    if (header->NumMarkers != 0) {
         int showKind1 = 1;
         if (cBERules::getNoCheckPoints() && SSXApp->GameModeMan->isTimed()) {
             showKind1 = 0;
         }
-        for (int i = 0; i < header->Unknown08; i++) {
-            float distance = markers[i].Unknown04;
+        for (int i = 0; i < header->NumMarkers; i++) {
+            float distance = markers[i].Distance;
             if (distance < windowStart) {
                 continue;
             }
             if (distance > windowEnd) {
                 continue;
             }
-            if (markers[i].Unknown00 == 1 && !showKind1) {
+            if (markers[i].Kind == 1 && !showKind1) {
                 continue;
             }
-            tUnknownRadarIcon* entry = &gRadarIcons[markers[i].Unknown00 + 5];
-            cTextureElement* texture = entry->Unknown0C;
-            float halfWidth = entry->Unknown04 * 0.5f;
-            float halfHeight = entry->Unknown08 * 0.5f;
+            tHUDIcon* entry = &gRadarIcons[markers[i].Kind + 5];
+            cTextureElement* texture = entry->Element;
+            float halfWidth = entry->Width * 0.5f;
+            float halfHeight = entry->Height * 0.5f;
             float y = bottom - (distance - windowStart) * Unknown30;
             float y0 = y - halfHeight;
             float y1 = y + halfHeight;

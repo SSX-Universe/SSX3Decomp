@@ -409,11 +409,13 @@ struct SNDDRVINITCMD {
     /* 0x13 */ unsigned char Unknown13; // sso.set.routespufxtoiopcpu with 4 or more channels
 };
 extern struct SNDDRVINITCMD D_0050ACC8;
-struct tUnknownSnd0050B740 {
+// The driver data block SNDSYS_init hands the IOP driver with the init command (D_0050ACC8.Unknown04; the real
+// name isn't known). Only the word at 0x1098 is known.
+struct SNDDRVIOPDATA {
     /* 0x0000 */ char Unknown0000[0x1098];
     /* 0x1098 */ int Unknown1098;
 };
-extern struct tUnknownSnd0050B740 D_0050B740;
+extern struct SNDDRVIOPDATA D_0050B740;
 // The DTS encoder hooks: the state and work sizes for a mode (2 for 5 channels, else 1) and quality, and the
 // state's set-up.
 extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);

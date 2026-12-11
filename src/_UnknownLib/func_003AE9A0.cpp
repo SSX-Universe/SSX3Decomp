@@ -3,12 +3,12 @@
 #include "snd.h"
 #include "realtimer.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AE9A0", SyncedAudioTime__Q24RCMP11PspAvPlayer);
+INCLUDE_ASM("_UnknownLib/func_003AE9A0", SyncedAudioTime__Q24RCMP11Ps2AvPlayer);
 #ifdef SKIP_ASM
 // The playback time of the movie in ms, kept in step with the audio: it
 // is the timer's elapsed time less the start time. When the audio stream is ahead of the last position seen, the
 // difference feeds a filtered drift; once that passes 264 the start time moves by an eighth of it.
-unsigned int RCMP::PspAvPlayer::SyncedAudioTime()
+unsigned int RCMP::Ps2AvPlayer::SyncedAudioTime()
 {
     SNDREQUESTSTATUS request;
     SNDSTREAMSTATUS stream;
@@ -18,7 +18,7 @@ unsigned int RCMP::PspAvPlayer::SyncedAudioTime()
     int result = elapsed - Unknown4C;
     if (Unknown54 != 0) {
         SNDSYS_entercritical();
-        SNDSTRM_status(static_cast<PspAudioPlayer*>(Unknown00)->Stream, &stream);
+        SNDSTRM_status(static_cast<Ps2AudioPlayer*>(Unknown00)->Stream, &stream);
         SNDSTRM_requeststatus(stream.CurrentRequest, &request);
         SNDSYS_leavecritical();
         int audioTime = request.currenttime - SNDPROFILE_outputlatency();

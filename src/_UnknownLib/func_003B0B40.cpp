@@ -1,19 +1,7 @@
 #include "common.h"
-#include "movie/movieplayer.h"
+#include "movie/ps2sonycodec.h"
 #include "realmem.h"
 #include "libmpeg.h"
-
-
-// The PS2 Sony movie codec, as far as the chunk feed uses it (PS2_SONY_CODEC_INTERNAL in DevvyDont's decomp).
-struct tUnknownSonyCodecFeed {
-    /* 0x00 */ char Unknown00[0x14];
-    /* 0x14 */ int mChunksFed;
-    /* 0x18 */ char Unknown18[0x10];
-    /* 0x28 */ RCMP::DECODER* mDecoder;
-    /* 0x2C */ char Unknown2C[0x4C];
-    /* 0x78 */ char* mChunkBuffer;         // cached view
-    /* 0x7C */ char* mChunkBufferUncached; // the same buffer, uncached
-};
 
 INCLUDE_ASM("_UnknownLib/func_003B0B40", FeedMpegData__FPvN20);
 #ifdef SKIP_ASM
@@ -22,7 +10,7 @@ INCLUDE_ASM("_UnknownLib/func_003B0B40", FeedMpegData__FPvN20);
 // writes four MPEG sequence end codes when there is none, hands the chunk back and passes the buffer on.
 void FeedMpegData(void* codec, void* mpeg, void*)
 {
-    tUnknownSonyCodecFeed* self = static_cast<tUnknownSonyCodecFeed*>(codec);
+    PS2_SONY_CODEC_INTERNAL* self = static_cast<PS2_SONY_CODEC_INTERNAL*>(codec);
     void* data = 0;
     RCMP::CHUNK* chunk = self->mDecoder->GetChunk();
     if (chunk != 0) {

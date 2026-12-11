@@ -1,54 +1,37 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("_UnknownLib/func_003CB540", SFILTER_rsf);
 #ifdef SKIP_ASM
-// Where a resampler gets its input: read() produces samples into dst (scratch is spare room) and returns how many.
-typedef struct tUnknownSource {
-    int (*read)(struct tUnknownSource* self, int count, float* scratch, float* dst, int channel);
-} tUnknownSource;
-
-typedef struct {
-    char Unknown00[8];
-    tUnknownSource* source;     // 0x08
-    char Unknown0C[0xE];
-    unsigned char Unknown1A;    // the channel
-    char Unknown1B;
-    int step;                   // 0x1C: 16.16 input samples per output sample
-    int phase;                  // 0x20
-    short primed;               // 0x24
-    short lead;                 // 0x26
-    float history[4];           // 0x28
-} tUnknownResampler;
-
 // 77.16%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
 // Produces count samples into out, resampling the source linearly (four vectors a pass with VU0) when the step
 // is not 1.0. work is scratch for the input. Returns count, or what the source returned when it had nothing.
-int SFILTER_rsf(tUnknownResampler* self, int count, float* work, float* out)
+int SFILTER_rsf(RSFSTATE* self, int count, float* work, float* out)
 {
     float* last;
     int n;
     int need;
     int i;
 
-    if (self->step == 0x10000) {
+    if (self->incr16_16 == 0x10000) {
         n = count;
         need = count;
-        if (!self->primed) {
-            need = count + 4 - self->lead;
+        if (!self->firstdone) {
+            need = count + 4 - self->centersample;
         } else {
-            for (i = 0; i < 4 - self->lead; i++) {
-                *out++ = self->history[self->lead + i];
+            for (i = 0; i < 4 - self->centersample; i++) {
+                *out++ = self->history[self->centersample + i];
             }
         }
-        if (self->source) {
-            n = self->source->read(self->source, need, work, out, self->Unknown1A);
+        if (self->sfn.pfnnext) {
+            n = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, need, work, out, self->sfn.requester);
         }
         if (n <= 0) {
             goto silent;
         }
-        if (!self->primed) {
-            self->primed = 1;
-            last = out + (count - self->lead);
+        if (!self->firstdone) {
+            self->firstdone = 1;
+            last = out + (count - self->centersample);
         } else {
             last = out + count - 4;
         }
@@ -59,10 +42,10 @@ int SFILTER_rsf(tUnknownResampler* self, int count, float* work, float* out)
         return count;
     }
 
-    need = (unsigned int)(self->step * count + self->phase) >> 16;
-    if (!self->primed) {
-        need = need + 4 - self->lead;
-        for (i = 0; i < self->lead; i++) {
+    need = (unsigned int)(self->incr16_16 * count + self->acc16_16) >> 16;
+    if (!self->firstdone) {
+        need = need + 4 - self->centersample;
+        for (i = 0; i < self->centersample; i++) {
             *(int*)work = 0;
             work++;
         }
@@ -73,16 +56,16 @@ int SFILTER_rsf(tUnknownResampler* self, int count, float* work, float* out)
         work[3] = self->history[3];
         work += 4;
     }
-    if (need > 0 && self->source) {
-        n = self->source->read(self->source, need, out, work, self->Unknown1A);
+    if (need > 0 && self->sfn.pfnnext) {
+        n = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, need, out, work, self->sfn.requester);
         if (n <= 0) {
             goto silent;
         }
     }
-    if (self->primed) {
-        work -= 4 - self->lead;
+    if (self->firstdone) {
+        work -= 4 - self->centersample;
     } else {
-        self->primed = 1;
+        self->firstdone = 1;
     }
     __asm__ __volatile__(
         ".set noreorder\n\t"
@@ -247,17 +230,17 @@ int SFILTER_rsf(tUnknownResampler* self, int count, float* work, float* out)
         : "r"(self), "r"(count), "r"(work), "r"(out)
         : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18",
           "$19", "$20", "$21", "$22", "$23", "$24", "memory");
-    last = work + (((unsigned int)self->phase >> 16) - self->lead);
+    last = work + (((unsigned int)self->acc16_16 >> 16) - self->centersample);
     self->history[0] = last[0];
     self->history[1] = last[1];
     self->history[2] = last[2];
     self->history[3] = last[3];
-    self->phase &= 0xFFFF;
+    self->acc16_16 &= 0xFFFF;
     return count;
 
 silent:
-    if (!self->primed) {
-        self->primed = 1;
+    if (!self->firstdone) {
+        self->firstdone = 1;
     }
     *(int*)&self->history[3] = 0;
     *(int*)&self->history[0] = 0;

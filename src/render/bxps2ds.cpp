@@ -369,20 +369,6 @@ static inline int deferTexHash(const cDrawStateList* list, cTexKey key)
     return deferHash(reinterpret_cast<int>(list) ^ texHash);
 }
 
-// The two texture ids packed as the key (no source name).
-union tUnknownTexKeyPair {
-    unsigned int Value;
-    struct {
-        short U;
-        short V;
-    } Ids;
-    void set(short u, short v)
-    {
-        Ids.U = u;
-        Ids.V = v;
-    }
-};
-
 // Takes the next entry of the pool and clears it (no source name).
 static inline tDeferEntry* newEntry(cPS2DeferManager* self, const cDrawStateList* list, cTexKey key, int unknown)
 {
@@ -403,7 +389,7 @@ static inline void addPacket(cPS2DeferManager* self, const tDeferPacket* packet)
     const sDrawState* state = &packet->DrawState;
     const cDrawStateList* list = self->Find(
         state, deferHash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
-    tUnknownTexKeyPair pair;
+    tTexKeyPair pair;
     pair.set(state->m_textureState.m_texid[0], state->m_textureState.m_texid[1]);
     cTexKey key;
     key.Value = pair.Value;
@@ -685,8 +671,8 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
     if (port != mActivePortIndex) {
         mActivePortIndex = port;
         if (port >= 0) {
-            packet.setScissor(Unknown6AED4[port].X, Unknown6AED4[port].Width, Unknown6AED4[port].Y,
-                                 Unknown6AED4[port].Height);
+            packet.setScissor(Unknown6AED4[port].X, Unknown6AED4[port].W, Unknown6AED4[port].Y,
+                                 Unknown6AED4[port].H);
         }
     }
     if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {

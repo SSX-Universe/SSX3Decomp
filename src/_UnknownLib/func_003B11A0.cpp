@@ -1,14 +1,5 @@
 #include "common.h"
-#include "movie/movieplayer.h"
-
-extern char D_004953E8[]; // the empty allocation name
-
-// Only what this allocation needs of the codec (its constructor is in _UnknownLib/func_003B0948).
-class PS2_SONY_CODEC_INTERNAL {
-public:
-    PS2_SONY_CODEC_INTERNAL();
-    void* operator new(unsigned int size, void* place) { return place; }
-};
+#include "movie/ps2sonycodec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B11A0", PS2_SONY_CODEC_create__4RCMPv);
 #ifdef SKIP_ASM

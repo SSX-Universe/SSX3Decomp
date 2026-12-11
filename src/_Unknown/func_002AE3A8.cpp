@@ -1,14 +1,10 @@
 #include "common.h"
+#include "_Unknown/pathxsnd.h"
 #include "sound/musicsys.h"
 
 INCLUDE_ASM("_Unknown/func_002AE3A8", pathxSND_freeoldestbank);
 #ifdef SKIP_ASM
-// One loaded music bank record (unnamed, see pathxSND_unloadbank). Size 0x28.
-struct tUnknownMusicBank {
-    char Unknown00[0x24];
-    /* 0x24 */ int Unknown24; // compared as an age: the smallest non-negative one goes first
-};
-extern tUnknownMusicBank gMusicBanks[];
+extern tPathBank gMusicBanks[];
 int findMusicBank(int owner, int id);
 
 // Removes the owner's bank with the smallest Unknown24 among ids 0-23 (unnamed). 0 when it has none. C: part of
@@ -22,9 +18,9 @@ extern "C" int pathxSND_freeoldestbank(int owner)
         if (index < 0) {
             break;
         }
-        tUnknownMusicBank* bank = &gMusicBanks[index];
-        if (bank->Unknown24 >= 0 && bank->Unknown24 < oldest) {
-            oldest = bank->Unknown24;
+        tPathBank* bank = &gMusicBanks[index];
+        if (bank->LastPlayTime >= 0 && bank->LastPlayTime < oldest) {
+            oldest = bank->LastPlayTime;
             found = id;
         }
     }

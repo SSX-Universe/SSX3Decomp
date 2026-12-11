@@ -39,8 +39,9 @@ struct tUnknownMdfTextureName {
     /* 0x18 */ char Unknown18[8];
 };
 
-// A list of indices into the model's blended matrices, remapped to the shared ids. Size 0x8.
-struct tUnknownMdfMatrixRefs {
+// A list of indices into the model's blended matrices, remapped to the shared ids (July 17 name, from the
+// SetBlendMatrices signature; field names aren't known). Size 0x8.
+struct tMpfMatrixBlock {
     /* 0x0 */ int Count;
     /* 0x4 */ int* Ids;
 };
@@ -58,14 +59,14 @@ struct tMdfModelHeader {
     /* 0x20 */ int Unknown20;   // the tUnknownMdfMaterial records
     /* 0x24 */ char Unknown24[8];
     /* 0x2C */ int mOffsetVerts;
-    /* 0x30 */ int Unknown30;   // the tUnknownMdfMatrixRefs records
+    /* 0x30 */ int Unknown30;   // the tMpfMatrixBlock records
     /* 0x34 */ int Unknown34;   // the tMdfBlendedMatrix records
     // Set by cPS2GraphicsMan::ResolveCharModel from the offsets above.
     /* 0x38 */ tMdfBlendedMatrix* Unknown38;
-    /* 0x3C */ tUnknownMdfMatrixRefs* Unknown3C;
+    /* 0x3C */ tMpfMatrixBlock* Unknown3C;
     /* 0x40 */ float* Unknown40; // ResolveCharModel's morphWeights (PSP parameter name)
     /* 0x44 */ short Unknown44; // number of blended matrices
-    /* 0x46 */ short Unknown46; // number of tUnknownMdfMatrixRefs
+    /* 0x46 */ short Unknown46; // number of tMpfMatrixBlock
     /* 0x48 */ short Unknown48; // number of tUnknownMdfMaterial
     /* 0x4A */ short mNumBones;
     /* 0x4C */ short Unknown4C;

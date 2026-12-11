@@ -56,15 +56,6 @@ struct tDisplayMode {
     /* 0xA0 */ bool UnknownA0; // ApplyDisplayMode's dtv flag
 };
 
-// Four halfwords set from the viewport window (no source name): SetScissorFromWindow fits the window to the screen,
-// and cPS2DeferManager::SetScissor finds or adds them in its table.
-struct tUnknownScissor {
-    /* 0x0 */ unsigned short X;
-    /* 0x2 */ unsigned short Y;
-    /* 0x4 */ unsigned short W;
-    /* 0x6 */ unsigned short H;
-};
-
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
 struct tShdwRend {
     /* 0x00 */ t4Vector Position;
@@ -146,7 +137,7 @@ public:
         /* 0x1C0 */ t4Matrix Unknown1C0; // cPS2GraphicsMan::Unknown58A0
         /* 0x200 */ t4Vector Unknown200; // cPS2GraphicsMan::Unknown58E0
         /* 0x210 */ t4Vector Unknown210; // cPS2GraphicsMan::Unknown58F0
-        /* 0x220 */ tUnknownScissor Scissor;
+        /* 0x220 */ tScissorRect Scissor;
         /* 0x228 */ int ScissorIndex; // the defer manager's mActivePortIndex
 
         sViewportStack& operator=(const sViewportStack& other); // the implicit one, out of line
@@ -164,9 +155,9 @@ public:
     void FlipDisplayBuffers(bool flag, bool unknownFlag);
     // Unnamed (devvy: InitCharMatrices): starts a character model batch by sending the irradiance (0x6BB0) to VU1.
     int GetCurrentField(); // the field being displayed (the GS status register's FIELD bit)
-    // Unnamed (devvy: SetBlendMatrices): appends a VIF packet that uploads the listed matrices of an array to the
-    // packet at *cursor (and advances it).
-    void SetBlendMatrices(struct tUnknownMatrixList* list, t4Matrix* matrices, unsigned long** cursor);
+    // Appends a VIF packet that uploads the listed matrices of an array to the packet at cursor (and advances it).
+    // Name and block type from July 17 (its copy also takes a tMdfBlendedMatrix*, which retail doesn't).
+    void SetBlendMatrices(struct tMpfMatrixBlock* block, t4Matrix* matrices, unsigned long** cursor);
     // Names from the PSP build, placed by the retail vtable (0x00493260); see the .cpp.
     const char* GetDisplayModeName(int mode);
     void SetTVDisplayFormat(const tTVDisplayFormat& format);
@@ -448,14 +439,14 @@ public:
     /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (ProjectToScreen, ProjectToClip)
     /* 0x58E0 */ t4Vector Unknown58E0; // screen scale
     /* 0x58F0 */ t4Vector Unknown58F0; // screen offset
-    /* 0x5900 */ tUnknownScissor Scissor;
+    /* 0x5900 */ tScissorRect Scissor;
     /* 0x5908 */ float Unknown5908;
     /* 0x590C */ float Unknown590C;
     /* 0x5910 */ float Unknown5910;
     /* 0x5914 */ char Unknown5914[0xC];
     /* 0x5920 */ t4Vector Unknown5920;
     /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by RenderFullScreenEffects
-    /* 0x59B0 */ tUnknownScissor Unknown59B0[2]; // Scissor saved by RenderFullScreenEffects
+    /* 0x59B0 */ tScissorRect Unknown59B0[2]; // Scissor saved by RenderFullScreenEffects
     /* 0x59C0 */ int NumPathEventsCur0; // the number of saved entries
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;

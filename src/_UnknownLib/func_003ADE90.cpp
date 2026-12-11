@@ -1,10 +1,10 @@
 #include "common.h"
 #include "movie/movieplayer.h"
 
-INCLUDE_ASM("_UnknownLib/func_003ADE90", __Q24RCMP11PspAvPlayerPCciiT1iii);
+INCLUDE_ASM("_UnknownLib/func_003ADE90", __Q24RCMP11Ps2AvPlayerPCciiT1iii);
 #ifdef SKIP_ASM
 // The same without the preload argument (it is 2).
-RCMP::PspAvPlayer::PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile,
+RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile,
                                int unknown2, int audioBufferSize, int noSound)
 {
     Unknown60 = 0;

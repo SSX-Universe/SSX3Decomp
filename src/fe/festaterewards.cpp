@@ -222,12 +222,7 @@ const char* kTrophyRoomTextBlockNames[6] = {D_004674F8, D_00467508, D_00467518, 
 
 INCLUDE_ASM("fe/festaterewards", getNumMedals__Fii);
 #ifdef SKIP_ASM
-// The table's size and element meaning are unknown; only the sign of each pair's first byte is read here.
-struct tUnknownTrophyTrack {
-    signed char mGameEvent;
-    signed char mLocation;
-};
-extern tUnknownTrophyTrack gMedalsInfo[3][4][5];
+extern tEventLocationInfo gMedalsInfo[3][4][5];
 // The tint given to the selected reward icon (PSP name).
 extern tARGB gSelectedColour;
 // The tint given to the icons of a gallery row (PSP name).
@@ -265,7 +260,7 @@ void setChallengeName(cUIText* text, int peak, int trophy, int medal)
     } else {
         cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         int gameEvent = gMedalsInfo[peak][trophy][medal].mGameEvent;
-        int location = gMedalsInfo[peak][trophy][medal].mLocation;
+        int location = gMedalsInfo[peak][trophy][medal].mLocationID;
         if (gameEvent == 4) {
             unsigned short string[200];
             unsigned short format[32];
@@ -347,7 +342,7 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
             }
         }
     } else if (trophy == 0) {
-        int location = gMedalsInfo[peak][trophy][medal].mLocation;
+        int location = gMedalsInfo[peak][trophy][medal].mLocationID;
         unsigned int time = reward->getTrackHighScore(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
         unsigned short string[104];
         char value[208];
@@ -360,7 +355,7 @@ void setChallengeStats(cUIText* text, int userNum, int character, int peak, int 
             text->setUnicodeString(string);
         }
     } else if (trophy == 1) {
-        int location = gMedalsInfo[peak][trophy][medal].mLocation;
+        int location = gMedalsInfo[peak][trophy][medal].mLocationID;
         int score = reward->getTrackHighScore(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
         unsigned short* format = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_OVRCMNYourBestScore"));
         if (format) {
@@ -386,7 +381,7 @@ int getChallengeMedal(int userNum, int character, int peak, int trophy, int meda
     if (trophy == 3) {
         return reward->getEarningsMedal(userNum, character, peak);
     }
-    int location = gMedalsInfo[peak][trophy][medal].mLocation;
+    int location = gMedalsInfo[peak][trophy][medal].mLocationID;
     return reward->getTrackMedal(userNum, character, gMedalsInfo[peak][trophy][medal].mGameEvent, location);
 }
 #endif

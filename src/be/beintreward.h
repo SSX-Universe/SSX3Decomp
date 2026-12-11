@@ -8,10 +8,11 @@
 #include "be/bedbreward.h"
 #include "be/be.h"
 
-// One event that counts towards a peak trophy (see docs/unnamed_symbols.md). No source name.
-struct tUnknownTrophyEvent {
-    /* 0x0 */ signed char Track; // negative ends the list
-    /* 0x1 */ signed char Kind;
+// One event that counts towards a peak trophy: a game event at a location (PSP name and members; the element of
+// gMedalsInfo).
+struct tEventLocationInfo {
+    /* 0x0 */ signed char mGameEvent; // negative ends the list
+    /* 0x1 */ signed char mLocationID;
 };
 
 // The awards a rider has won (PSP name). Only what decompiled code uses is declared.

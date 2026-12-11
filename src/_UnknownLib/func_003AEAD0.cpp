@@ -23,7 +23,7 @@ INCLUDE_ASM("_UnknownLib/func_003AEAD0", GetChunk__FPvPQ24RCMP7DECODERPPQ24RCMP5
 void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
 {
     int kind = 0;
-    int videoStream = static_cast<RCMP::PspAvPlayer*>(source)->Unknown30;
+    int videoStream = static_cast<RCMP::Ps2AvPlayer*>(source)->Unknown30;
     *out = 0;
     for (;;) {
         unsigned char* block = STREAM_get(videoStream);

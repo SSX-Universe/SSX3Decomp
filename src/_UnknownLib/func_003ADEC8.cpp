@@ -14,18 +14,18 @@ static inline bool MemoryCallbacksSet(tRealMemFuncs* sys)
     return sys->Alloc && sys->Free;
 }
 
-INCLUDE_ASM("_UnknownLib/func_003ADEC8", Init__Q24RCMP11PspAvPlayerPCciiT1iiii);
+INCLUDE_ASM("_UnknownLib/func_003ADEC8", Init__Q24RCMP11Ps2AvPlayerPCciiT1iiii);
 #ifdef SKIP_ASM
 // Clears the player, allocates its stream buffers and queues its sources. With an audio file the video and the audio
 // each get a stream; without one there is a single interleaved stream.
-void RCMP::PspAvPlayer::Init(const char* videoFile, int videoDataSize, int videoBufferSize,
+void RCMP::Ps2AvPlayer::Init(const char* videoFile, int videoDataSize, int videoBufferSize,
                                       const char* audioFile, int audioDataSize, int audioBufferSize, int preload,
                                       int noSound)
 {
     if (SNDSYS_inited() == 0) {
         noSound = 1;
     }
-    MEM_fill(this, 0, sizeof(PspAvPlayer));
+    MEM_fill(this, 0, sizeof(Ps2AvPlayer));
     Unknown18 = preload;
     Unknown1C = noSound;
     Unknown20 = 0;

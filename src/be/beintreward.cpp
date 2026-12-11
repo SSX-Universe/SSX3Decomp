@@ -21,8 +21,8 @@ extern int gCollectiblesMedalLevel[][4];
 extern int gBigChallengesMedalLevel[][4];
 extern int gEarningsMedalLevel[];
 
-// [peak][trophy] the events that count towards a trophy (Track holds the game event, Kind the location).
-extern const tUnknownTrophyEvent gMedalsInfo[3][4][5];
+// [peak][trophy] the events that count towards a trophy (mGameEvent and mLocationID).
+extern const tEventLocationInfo gMedalsInfo[3][4][5];
 #endif
 
 // The next collectibles and big challenges counts that earn a reward (0: none left).
@@ -564,8 +564,8 @@ bool cBERewardInterface::isPeakConquered(int profile, int character, int peak) c
 {
     for (int trophy = 0; trophy < 4; trophy++) {
         for (int i = 0; i < 5; i++) {
-            int track = gMedalsInfo[peak][trophy][i].Track;
-            int kind = gMedalsInfo[peak][trophy][i].Kind;
+            int track = gMedalsInfo[peak][trophy][i].mGameEvent;
+            int kind = gMedalsInfo[peak][trophy][i].mLocationID;
             if (track < 0) {
                 break;
             }
@@ -644,8 +644,8 @@ bool cBERewardInterface::isTrophyOwned(int profile, int character, int peak, int
     case 0:
     case 1:
         for (int i = 0; i < 5; i++) {
-            int track = gMedalsInfo[peak][trophy][i].Track;
-            int kind = gMedalsInfo[peak][trophy][i].Kind;
+            int track = gMedalsInfo[peak][trophy][i].mGameEvent;
+            int kind = gMedalsInfo[peak][trophy][i].mLocationID;
             if (track < 0) {
                 break;
             }
@@ -1341,8 +1341,8 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         bool unlockPlayed = true;
         bool unlockCompleted = true;
         for (int i = 0; i < 5; i++) {
-            int track = gMedalsInfo[peak][trophy][i].Kind;
-            int event = gMedalsInfo[peak][trophy][i].Track;
+            int track = gMedalsInfo[peak][trophy][i].mLocationID;
+            int event = gMedalsInfo[peak][trophy][i].mGameEvent;
             if (event == -1) {
                 if (!cBELibrary::raceDB.cGamePath) {
                     postPeakForeshadowMessage(peak);
@@ -1691,8 +1691,8 @@ eBETrophyID cBERewardInterface::getTrackTrophyID(eBEGameEvent gameEvent, eBELoca
     for (int peak = 0; peak < 3; peak++) {
         for (int trophy = 0; trophy < 4; trophy++) {
             for (int i = 0; i < 5; i++) {
-                if (gMedalsInfo[peak][trophy][i].Track == gameEvent
-                    && (gMedalsInfo[peak][trophy][i].Kind == location || gameEvent == 6 || gameEvent == 7
+                if (gMedalsInfo[peak][trophy][i].mGameEvent == gameEvent
+                    && (gMedalsInfo[peak][trophy][i].mLocationID == location || gameEvent == 6 || gameEvent == 7
                         || gameEvent == 8 || gameEvent == 9 || gameEvent == 10 || gameEvent == 11)) {
                     return static_cast<eBETrophyID>(trophy);
                 }
