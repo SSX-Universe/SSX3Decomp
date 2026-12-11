@@ -397,7 +397,7 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
 #ifdef SKIP_ASM
-// 99.20%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
+// 99.49%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
 // in s0 (see docs/problematic_functions.md).
 // Finds the triggers a local human rider is inside. Each one it has left plays its exit action, or, while
 // triggers are still around it, the entry action of the one now on top; each new one plays its entry action.
@@ -417,22 +417,22 @@ void cCameraTriggerMan::checkCollisions(cRider& rider)
 
     cActiveTriggerNode* node = ActiveTriggerList[view].begin();
     while (node) {
-        if (node->IsActiveFlag) {
-            node = node->getNext();
-            continue;
-        }
-        tCameraTrigger* trigger = node->getTrigger();
-        bool haveNext;
-        unsigned int next;
-        if (CameraTriggerStack[view].recordExitGetNext(trigger->TriggerID, &haveNext, &next)) {
-            doTriggerAction(trigger->ExitAction, rider);
-        } else if (haveNext) {
-            tCameraTrigger* top = ActiveTriggerList[view].find(next);
-            if (top) {
-                doTriggerAction(top->EnterAction, rider);
+        if (!node->IsActiveFlag) {
+            tCameraTrigger* trigger = node->getTrigger();
+            bool haveNext;
+            unsigned int next;
+            if (CameraTriggerStack[view].recordExitGetNext(trigger->TriggerID, &haveNext, &next)) {
+                doTriggerAction(trigger->ExitAction, rider);
+            } else if (haveNext) {
+                tCameraTrigger* top = ActiveTriggerList[view].find(next);
+                if (top) {
+                    doTriggerAction(top->EnterAction, rider);
+                }
             }
+            node = ActiveTriggerList[view].remove(node);
+        } else {
+            node = node->getNext();
         }
-        node = ActiveTriggerList[view].remove(node);
     }
     for (node = ActiveTriggerList[view].begin(); node; node = node->getNext()) {
         if (node->IsNewFlag) {
