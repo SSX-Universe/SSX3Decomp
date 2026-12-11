@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,828 | 98.36% |
-| Partial | 229 | 1.63% |
+| Matching | 13,830 | 98.37% |
+| Partial | 227 | 1.61% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,748,828 of 3,135,756 bytes (87.66%).
+Code matched: 2,748,932 of 3,135,756 bytes (87.66%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -702,7 +702,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/ps2/inittmr` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 3 | 0 | 0 | 3 |
-| `shape/cmn/shpsubs` | 1 | 2 | 0 | 3 |
+| `shape/cmn/shpsubs` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysreal` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysserv` | 3 | 0 | 0 | 3 |
 | `snd/cmn/stagpat` | 3 | 0 | 0 | 3 |
@@ -16919,13 +16919,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpsubs`
 
-1 matching, 2 partial, 0 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SHAPE_pointer` | Matching | 100.00% | 40 |
+| `SHAPE_name` | Matching | 100.00% | 64 |
 | `SHAPE_findblock69` | Matching | 100.00% | 104 |
-| `SHAPE_pointer` | Partial | 80.00% | 40 |
-| `SHAPE_name` | Partial | 40.00% | 64 |
 
 ### `shape/cmn/shptype`
 
