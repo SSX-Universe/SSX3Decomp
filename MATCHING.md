@@ -391,6 +391,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/tube_396838` | 10 | 0 | 0 | 10 |
 | `input/inputmap` | 10 | 0 | 0 | 10 |
 | `input/padcache` | 10 | 0 | 0 | 10 |
+| `intersect/intersect_init` | 10 | 0 | 0 | 10 |
 | `intersect/worldrider` | 10 | 0 | 0 | 10 |
 | `intersect/worldsphtree` | 10 | 0 | 0 | 10 |
 | `object/animcombo` | 9 | 1 | 0 | 10 |
@@ -415,9 +416,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateriderbio` | 9 | 0 | 0 | 9 |
 | `fe/ovstaterewardslist` | 9 | 0 | 0 | 9 |
 | `inline/magnetmodifier_3619E0` | 9 | 0 | 0 | 9 |
+| `inline/splashfx_2F7F90` | 9 | 0 | 0 | 9 |
 | `inline/ssxscriptengine_283C20` | 9 | 0 | 0 | 9 |
 | `inline/uipair_3A5420` | 9 | 0 | 0 | 9 |
 | `intersect/aifwddiff` | 9 | 0 | 0 | 9 |
+| `intersect/intersect_tail` | 9 | 0 | 0 | 9 |
 | `intersect/overlaplist` | 7 | 2 | 0 | 9 |
 | `intersect/worldline` | 9 | 0 | 0 | 9 |
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
@@ -577,6 +580,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/punchfx` | 5 | 0 | 0 | 5 |
 | `visualfx/sunfx` | 4 | 1 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
+| `wscript/wscriptman_init` | 5 | 0 | 0 | 5 |
 | `ai/all_in_one_ai` | 4 | 0 | 0 | 4 |
 | `ai/control/cruisecontrol` | 4 | 0 | 0 | 4 |
 | `ai/control/finishlinecontrol` | 4 | 0 | 0 | 4 |
@@ -607,6 +611,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptentity_284850` | 4 | 0 | 0 | 4 |
 | `inline/setupman_268658` | 4 | 0 | 0 | 4 |
 | `inline/transitions_2F8030` | 4 | 0 | 0 | 4 |
+| `inline/trickboostfx_2F7EC8` | 4 | 0 | 0 | 4 |
 | `input/input` | 4 | 0 | 0 | 4 |
 | `mem/memfind` | 4 | 0 | 0 | 4 |
 | `network/commchannel` | 4 | 0 | 0 | 4 |
@@ -627,6 +632,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uiicon` | 4 | 0 | 0 | 4 |
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 4 | 0 | 0 | 4 |
+| `visualfx/cheatfx_init` | 4 | 0 | 0 | 4 |
 | `visualfx/ps2lensfx` | 3 | 1 | 0 | 4 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `bx/vu0state` | 3 | 0 | 0 | 3 |
@@ -653,6 +659,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatetransition_1DE5F0` | 3 | 0 | 0 | 3 |
 | `inline/ovstates_221408` | 3 | 0 | 0 | 3 |
 | `inline/ps2defermanager_395000` | 3 | 0 | 0 | 3 |
+| `inline/punchfx_2F7BA0` | 3 | 0 | 0 | 3 |
 | `inline/radarriderinfo_21CB70` | 3 | 0 | 0 | 3 |
 | `inline/scriptentity_284888` | 3 | 0 | 0 | 3 |
 | `inline/scriptobj_2847C8` | 3 | 0 | 0 | 3 |
@@ -741,20 +748,21 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/ovstatelodge_220EB8` | 2 | 0 | 0 | 2 |
 | `inline/ovstateprofile_221D88` | 2 | 0 | 0 | 2 |
 | `inline/ovstates_221138` | 2 | 0 | 0 | 2 |
+| `inline/padcache_327800` | 2 | 0 | 0 | 2 |
 | `inline/playerindicatorfx_2F7B50` | 2 | 0 | 0 | 2 |
 | `inline/ps2gridmesh_396108` | 2 | 0 | 0 | 2 |
 | `inline/ps2main_320AD8` | 2 | 0 | 0 | 2 |
-| `inline/punchfx_2F7BA0` | 2 | 0 | 0 | 2 |
 | `inline/railslidemotion_141040` | 2 | 0 | 0 | 2 |
 | `inline/rideranim_144610` | 2 | 0 | 0 | 2 |
 | `inline/scriptobjcammgr_2848A0` | 2 | 0 | 0 | 2 |
 | `inline/scriptobjrider_284878` | 2 | 0 | 0 | 2 |
+| `inline/snowfall_2F8168` | 2 | 0 | 0 | 2 |
 | `inline/speedboostfx_2F7EA0` | 2 | 0 | 0 | 2 |
-| `inline/trickboostfx_2F7EC8` | 2 | 0 | 0 | 2 |
 | `inline/uilistbox_3A65A0` | 2 | 0 | 0 | 2 |
 | `inline/uiscreen_3A6008` | 2 | 0 | 0 | 2 |
 | `inline/uivector_3A6540` | 2 | 0 | 0 | 2 |
 | `inline/wipeoutcontrol_142228` | 2 | 0 | 0 | 2 |
+| `inline/worldinttypes_340A10` | 2 | 0 | 0 | 2 |
 | `inline/wscriptmission_30D480` | 2 | 0 | 0 | 2 |
 | `luno/lunofunc` | 2 | 0 | 0 | 2 |
 | `mem/memfree` | 2 | 0 | 0 | 2 |
@@ -798,9 +806,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cMemCard_CreateInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cMemCard_DeleteInstance` | 1 | 0 | 0 | 1 |
 | `_Unknown/cOVStateHUD1P_renderTime` | 1 | 0 | 0 | 1 |
-| `_Unknown/descend` | 1 | 0 | 0 | 1 |
-| `_Unknown/descend_00340FA0` | 1 | 0 | 0 | 1 |
-| `_Unknown/descend_003410C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E12F0` | 0 | 1 | 0 | 1 |
 | `_Unknown/func_001E1450` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_001E1458` | 1 | 0 | 0 | 1 |
@@ -893,56 +898,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_002C2268` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2338` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_002C2430` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F6B88` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7A50` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7A60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7BC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7EF0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7EF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7F00` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7F90` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FC0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FC8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FD0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FD8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FE0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FE8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FF0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F7FF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8138` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8170` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8188` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F81F0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8220` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8250` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F8280` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F82B0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_002F82E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0030C898` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0030C8D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0030D238` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0030D248` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0030D250` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00327800` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00327808` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00328360` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003388E0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00338920` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00339598` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033A3D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033B748` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033CCF8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033DBE8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033DFD8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0033ED60` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003400D8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00340A08` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00340A18` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00340B18` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00340C20` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00340DC0` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_003411B8` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00341368` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00358468` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003584B8` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0035FDD0` | 1 | 0 | 0 | 1 |
@@ -1015,7 +970,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
 | `_Unknown/strcat` | 1 | 0 | 0 | 1 |
-| `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetFirstFrame` | 1 | 0 | 0 | 1 |
@@ -1270,16 +1224,19 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/animcombo_361D88` | 1 | 0 | 0 | 1 |
 | `inline/berules_15C228` | 1 | 0 | 0 | 1 |
 | `inline/boardpresscontrol_141728` | 1 | 0 | 0 | 1 |
+| `inline/boardtrailfx_2F8188` | 1 | 0 | 0 | 1 |
 | `inline/boltonfxinterface_2F81E0` | 1 | 0 | 0 | 1 |
 | `inline/bumpcontrol_1419E8` | 1 | 0 | 0 | 1 |
 | `inline/bxlist_1DB718` | 1 | 0 | 0 | 1 |
 | `inline/counternode_361530` | 1 | 0 | 0 | 1 |
 | `inline/crowdsys_2BAD18` | 1 | 0 | 0 | 1 |
 | `inline/cruisecontrol_1415C8` | 1 | 0 | 0 | 1 |
+| `inline/depthfog_2F8220` | 1 | 0 | 0 | 1 |
 | `inline/fadescreen_243A40` | 1 | 0 | 0 | 1 |
 | `inline/festatecharselect_1DD840` | 1 | 0 | 0 | 1 |
 | `inline/festatecredits_1DE4B0` | 1 | 0 | 0 | 1 |
 | `inline/finishlinecontrol_1424D0` | 1 | 0 | 0 | 1 |
+| `inline/flags_2F82E0` | 1 | 0 | 0 | 1 |
 | `inline/flexrailnode_3615D8` | 1 | 0 | 0 | 1 |
 | `inline/floatrailnode_3615A8` | 1 | 0 | 0 | 1 |
 | `inline/focusbox_144368` | 0 | 1 | 0 | 1 |
@@ -1290,10 +1247,14 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gatecontrol_141E08` | 1 | 0 | 0 | 1 |
 | `inline/groundmotion_140D80` | 1 | 0 | 0 | 1 |
 | `inline/handplantcontrol_1428F0` | 1 | 0 | 0 | 1 |
+| `inline/heightfog_2F8250` | 1 | 0 | 0 | 1 |
+| `inline/lightglow_2F81F0` | 1 | 0 | 0 | 1 |
+| `inline/nash_328360` | 1 | 0 | 0 | 1 |
 | `inline/naturalaircontrol_141B48` | 1 | 0 | 0 | 1 |
 | `inline/ovstatetrophy_2223C0` | 1 | 0 | 0 | 1 |
 | `inline/particlenode_361D50` | 1 | 0 | 0 | 1 |
 | `inline/playbackman_1448A8` | 1 | 0 | 0 | 1 |
+| `inline/powerupfxtoggles_2F7F00` | 1 | 0 | 0 | 1 |
 | `inline/prewindcontrol_141888` | 1 | 0 | 0 | 1 |
 | `inline/railmannode_361D78` | 1 | 0 | 0 | 1 |
 | `inline/railmodifier_360D40` | 1 | 0 | 0 | 1 |
@@ -1302,7 +1263,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/replay_3A5F58` | 1 | 0 | 0 | 1 |
 | `inline/resetcontrol_142630` | 1 | 0 | 0 | 1 |
 | `inline/riderhandler_142A50` | 1 | 0 | 0 | 1 |
-| `inline/snowfall_2F8168` | 1 | 0 | 0 | 1 |
+| `inline/shadow_2F8280` | 1 | 0 | 0 | 1 |
+| `inline/snowfalltoggles_2F8138` | 1 | 0 | 0 | 1 |
+| `inline/snowsurface_2F82B0` | 1 | 0 | 0 | 1 |
 | `inline/soundsys_2B9138` | 1 | 0 | 0 | 1 |
 | `inline/spincontrol_141CA8` | 1 | 0 | 0 | 1 |
 | `inline/springrailnode_3615C0` | 1 | 0 | 0 | 1 |
@@ -1317,7 +1280,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uivector_3A6618` | 1 | 0 | 0 | 1 |
 | `inline/visualeffectsman_2F8310` | 1 | 0 | 0 | 1 |
 | `inline/voidcontrol_142790` | 1 | 0 | 0 | 1 |
-| `inline/worldinttypes_340A10` | 1 | 0 | 0 | 1 |
 | `input/inputpad` | 1 | 0 | 0 | 1 |
 | `intersect/runpacki` | 1 | 0 | 0 | 1 |
 | `intersect/treedef` | 1 | 0 | 0 | 1 |
@@ -1560,30 +1522,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::PageFlip(bool)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::GetProjTexInfo(unsigned int) const` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::EnableFilter` | Matching | 75.00% | 16 |
-
-### `_Unknown/descend`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<OverlapInstancesCallback>(OverlapInstancesCallback const &) const` | Matching | 0.00% | 216 |
-
-### `_Unknown/descend_00340FA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<TerrainCallback>(TerrainCallback const &) const` | Matching | 0.00% | 288 |
-
-### `_Unknown/descend_003410C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<StaticObjectCallback>(StaticObjectCallback const &) const` | Matching | 0.00% | 248 |
 
 ### `_Unknown/func_001E12F0`
 
@@ -2330,406 +2268,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `shiftJISToAscii(int)` | Matching | 99.95% | 160 |
 
-### `_Unknown/func_002F6B88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F6B88(int, int)` | Matching | 98.42% | 3784 |
-
-### `_Unknown/func_002F7A50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `getIdentityMatrix()` | Matching | 75.00% | 16 |
-
-### `_Unknown/func_002F7A60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7A60()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7BC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7BC8` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7EF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7EF0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7EF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7EF8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7F00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPowerUpFXToggles::~cPowerUpFXToggles(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F7F90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSplashToggles::~cSplashToggles(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F7FC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FC0` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FC8()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FD0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FD0()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FD8` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FE0` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FE8` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FF0` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F7FF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F7FF8` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_002F8138`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSnowfallToggles::~cSnowfallToggles(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F8170`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_002F8170` | Matching | 100.00% | 24 |
-
-### `_Unknown/func_002F8188`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cBoardTrail::~cBoardTrail(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F81F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cLightGlow::~cLightGlow(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F8220`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cDepthFog::~cDepthFog(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F8250`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cHeightFog::~cHeightFog(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F8280`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cShadow::~cShadow(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F82B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cSnowSurface::~cSnowSurface(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_002F82E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cFlags::~cFlags(void)` | Matching | 0.00% | 48 |
-
-### `_Unknown/func_0030C898`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0030C898(const char*, ...)` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_0030C8D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0030C8D8(int, int)` | Matching | 97.82% | 2400 |
-
-### `_Unknown/func_0030D238`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0030D238` | Matching | 75.00% | 16 |
-
-### `_Unknown/func_0030D248`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0030D248` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_0030D250`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0030D250` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00327800`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPadDevice::numActuators` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00327808`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cPadDevice::setActuator(int, float)` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00328360`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::CellKey::iscrossingbox(tBoundBox const &) const` | Matching | 98.83% | 344 |
-
-### `_Unknown/func_003388E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003388E0(const char*, ...)` | Matching | 93.75% | 64 |
-
-### `_Unknown/func_00338920`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<OverlapInstancesCallback, OverlapInstancesCallback, tBoundBox>::helpX(OverlapInstancesCallback const &, OverlapInstancesCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3192 |
-
-### `_Unknown/func_00339598`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<OverlapTypedCallback, OverlapTypedCallback, tBoundBox>::helpX(OverlapTypedCallback const &, OverlapTypedCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3648 |
-
-### `_Unknown/func_0033A3D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<OverlapPatchesAndInstancesCallback, OverlapPatchesAndInstancesCallback, tBoundBox>::helpX(OverlapPatchesAndInstancesCallback const &, OverlapPatchesAndInstancesCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 4976 |
-
-### `_Unknown/func_0033B748`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<OverlapEverythingCallback, OverlapEverythingCallback, tBoundBox>::helpX(OverlapEverythingCallback const &, OverlapEverythingCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 5552 |
-
-### `_Unknown/func_0033CCF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<TerrainCallback, TerrainCallback, tBoundBox>::helpX(TerrainCallback const &, TerrainCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3824 |
-
-### `_Unknown/func_0033DBE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<TerrainCallback, TerrainCallback, VerticalLineProximityTest>::help(TerrainCallback const &, TerrainCallback const &, VerticalLineProximityTest const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 1008 |
-
-### `_Unknown/func_0033DFD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<StaticObjectCallback, StaticObjectCallback, tBoundBox>::helpX(StaticObjectCallback const &, StaticObjectCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3464 |
-
-### `_Unknown/func_0033ED60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `nash::privy::QueryHelper<SplineCallback, SplineCallback, tBoundBox>::helpX(SplineCallback const &, SplineCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 4984 |
-
-### `_Unknown/func_003400D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003400D8(int, int)` | Matching | 97.57% | 2200 |
-
-### `_Unknown/func_00340A08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float &, float &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00340A18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `cWorldSphere::GetIdealParam(void) const` | Matching | 100.00% | 40 |
-
-### `_Unknown/func_00340B18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<OverlapTypedCallback>(OverlapTypedCallback const &) const` | Matching | 0.00% | 264 |
-
-### `_Unknown/func_00340C20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<OverlapPatchesAndInstancesCallback>(OverlapPatchesAndInstancesCallback const &) const` | Matching | 0.00% | 416 |
-
-### `_Unknown/func_00340DC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<OverlapEverythingCallback>(OverlapEverythingCallback const &) const` | Matching | 0.00% | 480 |
-
-### `_Unknown/func_003411B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `void nash::Cell::descend<SplineCallback>(SplineCallback const &) const` | Matching | 0.00% | 432 |
-
-### `_Unknown/func_00341368`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00341368()` | Matching | 100.00% | 32 |
-
 ### `_Unknown/func_00358468`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3305,14 +2843,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
-
-### `_Unknown/tParticleEmitter_ctor`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `tParticleEmitter::tParticleEmitter(void)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/FILE_loadpackat`
 
@@ -11594,6 +11124,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardTrailFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cBoardTrailFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
+### `inline/boardtrailfx_2F8188`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cBoardTrail::~cBoardTrail(void)` | Matching | 0.00% | 48 |
+
 ### `inline/boardwakefx_2F7A70`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -11893,6 +11431,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `ChatMenu<cDebugLobbyScreen::OnMessage>::~ChatMenu(void)` | Matching | 0.00% | 168 |
 | `ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobbyScreen::OnDeclineChallenge>::~ChallengeResponseMenu(void)` | Matching | 0.00% | 128 |
 | `AbortMenu<cDebugLobbyScreen::OnAbortChallenge>::~AbortMenu(void)` | Matching | 0.00% | 72 |
+
+### `inline/depthfog_2F8220`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cDepthFog::~cDepthFog(void)` | Matching | 0.00% | 48 |
 
 ### `inline/detailsystem_396960`
 
@@ -12791,6 +12337,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagSet::Empty` | Matching | 0.00% | 16 |
 | `cFlagManager::GetWindFactor` | Matching | 0.00% | 8 |
 
+### `inline/flags_2F82E0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cFlags::~cFlags(void)` | Matching | 0.00% | 48 |
+
 ### `inline/flexbridgenode_361558`
 
 4 matching, 0 partial, 0 not started (4 total)
@@ -13216,6 +12770,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cHandplantMotion::cHandplantMotion(int)` | Matching | 99.88% | 328 |
 | `cHandplantMotion::~cHandplantMotion(void)` | Matching | 0.00% | 352 |
 
+### `inline/heightfog_2F8250`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cHeightFog::~cHeightFog(void)` | Matching | 0.00% | 48 |
+
 ### `inline/instancenode_3608E8`
 
 45 matching, 0 partial, 0 not started (45 total)
@@ -13296,6 +12858,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cLensFxMan::SetNumViews(int)` | Matching | 0.00% | 8 |
 | `cLensFxMan::Lock(bool)` | Matching | 0.00% | 8 |
+
+### `inline/lightglow_2F81F0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cLightGlow::~cLightGlow(void)` | Matching | 0.00% | 48 |
 
 ### `inline/lightman_394C40`
 
@@ -13661,6 +13231,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::MUSIC_StoreDefaultActiveMap` | Matching | 0.00% | 16 |
 | `cMusicSys::MUSIC_GetDefaultActiveMap` | Matching | 0.00% | 8 |
 
+### `inline/nash_328360`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `nash::CellKey::iscrossingbox(tBoundBox const &) const` | Matching | 98.83% | 344 |
+
 ### `inline/naturalaircontrol_141B48`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -13874,6 +13452,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cOVStateTrophy::~cOVStateTrophy(void)` | Matching | 0.00% | 40 |
 
+### `inline/padcache_327800`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPadDevice::numActuators` | Matching | 100.00% | 8 |
+| `cPadDevice::setActuator(int, float)` | Matching | 100.00% | 8 |
+
 ### `inline/parentmodifier_3618C8`
 
 14 matching, 0 partial, 0 not started (14 total)
@@ -13983,6 +13570,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlayerIndicatorFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cPlayerIndicatorFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
+### `inline/powerupfxtoggles_2F7F00`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cPowerUpFXToggles::~cPowerUpFXToggles(void)` | Matching | 0.00% | 48 |
+
 ### `inline/prewindcontrol_141888`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -14078,10 +13673,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/punchfx_2F7BA0`
 
-2 matching, 0 partial, 0 not started (2 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002F7BC8(char*)` | Matching | 100.00% | 8 |
 | `cPunchFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cPunchFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
@@ -14564,6 +14160,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tSetupReadyEvent::clone(void) const` | Matching | 95.42% | 96 |
 | `tSetupUnreadyEvent::clone(void) const` | Matching | 95.42% | 96 |
 
+### `inline/shadow_2F8280`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cShadow::~cShadow(void)` | Matching | 0.00% | 48 |
+
 ### `inline/sndplayopts_2B9140`
 
 49 matching, 0 partial, 0 not started (49 total)
@@ -14622,11 +14226,28 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/snowfall_2F8168`
 
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F8170(unsigned long*, int)` | Matching | 100.00% | 24 |
+| `cSnowFall::writeToReplayFrame(cBxReplayFrame *)` | Matching | 0.00% | 8 |
+
+### `inline/snowfalltoggles_2F8138`
+
 1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cSnowFall::writeToReplayFrame(cBxReplayFrame *)` | Matching | 0.00% | 8 |
+| `cSnowfallToggles::~cSnowfallToggles(void)` | Matching | 0.00% | 48 |
+
+### `inline/snowsurface_2F82B0`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cSnowSurface::~cSnowSurface(void)` | Matching | 0.00% | 48 |
 
 ### `inline/soundsys_2B9138`
 
@@ -14662,6 +14283,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSpinControl::~cSpinControl(void)` | Matching | 0.00% | 352 |
+
+### `inline/splashfx_2F7F90`
+
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F7FC0(char*)` | Matching | 100.00% | 8 |
+| `func_002F7FC8()` | Matching | 100.00% | 8 |
+| `func_002F7FD0()` | Matching | 100.00% | 8 |
+| `func_002F7FD8(char*)` | Matching | 100.00% | 8 |
+| `func_002F7FE0(char*)` | Matching | 100.00% | 8 |
+| `func_002F7FE8(char*)` | Matching | 100.00% | 8 |
+| `func_002F7FF0(char*)` | Matching | 100.00% | 8 |
+| `func_002F7FF8(char*)` | Matching | 100.00% | 8 |
+| `cSplashToggles::~cSplashToggles(void)` | Matching | 0.00% | 48 |
 
 ### `inline/splinemodifier_361B18`
 
@@ -14859,10 +14496,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/trickboostfx_2F7EC8`
 
-2 matching, 0 partial, 0 not started (2 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002F7EF0()` | Matching | 100.00% | 8 |
+| `func_002F7EF8()` | Matching | 100.00% | 8 |
 | `cTrickBoostFX::writeToReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 8 |
 | `cTrickBoostFX::readFromReplayFrame(cReplayFramePtr *)` | Matching | 0.00% | 32 |
 
@@ -15443,10 +15082,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/worldinttypes_340A10`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cWorldIntersectType::IntersectSubPatch(tPatchRecord const *, float &, float &, t4Vector &, t4Vector &, float &) const` | Matching | 100.00% | 8 |
 | `cWorldLine::GetIdealParam(void) const` | Matching | 0.00% | 8 |
 
 ### `inline/wscriptcache_3ADC50`
@@ -15844,6 +15484,39 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXNash::getGroundHeight(t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.54% | 872 |
 | `cBXNash::initTheAIFwdDiffCache` | Matching | 99.50% | 80 |
 | `TerrainCallback::intersectpatch(tPatchRecord *) const` | Matching | 99.29% | 560 |
+
+### `intersect/intersect_init`
+
+10 matching, 0 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_003400D8(int, int)` | Matching | 97.57% | 2200 |
+| `func_003388E0(const char*, ...)` | Matching | 93.75% | 64 |
+| `nash::privy::QueryHelper<OverlapInstancesCallback, OverlapInstancesCallback, tBoundBox>::helpX(OverlapInstancesCallback const &, OverlapInstancesCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3192 |
+| `nash::privy::QueryHelper<OverlapTypedCallback, OverlapTypedCallback, tBoundBox>::helpX(OverlapTypedCallback const &, OverlapTypedCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3648 |
+| `nash::privy::QueryHelper<OverlapPatchesAndInstancesCallback, OverlapPatchesAndInstancesCallback, tBoundBox>::helpX(OverlapPatchesAndInstancesCallback const &, OverlapPatchesAndInstancesCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 4976 |
+| `nash::privy::QueryHelper<OverlapEverythingCallback, OverlapEverythingCallback, tBoundBox>::helpX(OverlapEverythingCallback const &, OverlapEverythingCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 5552 |
+| `nash::privy::QueryHelper<TerrainCallback, TerrainCallback, tBoundBox>::helpX(TerrainCallback const &, TerrainCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3824 |
+| `nash::privy::QueryHelper<TerrainCallback, TerrainCallback, VerticalLineProximityTest>::help(TerrainCallback const &, TerrainCallback const &, VerticalLineProximityTest const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 1008 |
+| `nash::privy::QueryHelper<StaticObjectCallback, StaticObjectCallback, tBoundBox>::helpX(StaticObjectCallback const &, StaticObjectCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 3464 |
+| `nash::privy::QueryHelper<SplineCallback, SplineCallback, tBoundBox>::helpX(SplineCallback const &, SplineCallback const &, tBoundBox const &, nash::Cell const *, nash::CellKey const &)` | Matching | 0.00% | 4984 |
+
+### `intersect/intersect_tail`
+
+9 matching, 0 partial, 0 not started (9 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `cWorldSphere::GetIdealParam(void) const` | Matching | 100.00% | 40 |
+| `func_00341368()` | Matching | 100.00% | 32 |
+| `void nash::Cell::descend<OverlapInstancesCallback>(OverlapInstancesCallback const &) const` | Matching | 0.00% | 216 |
+| `void nash::Cell::descend<OverlapTypedCallback>(OverlapTypedCallback const &) const` | Matching | 0.00% | 264 |
+| `void nash::Cell::descend<OverlapPatchesAndInstancesCallback>(OverlapPatchesAndInstancesCallback const &) const` | Matching | 0.00% | 416 |
+| `void nash::Cell::descend<OverlapEverythingCallback>(OverlapEverythingCallback const &) const` | Matching | 0.00% | 480 |
+| `void nash::Cell::descend<TerrainCallback>(TerrainCallback const &) const` | Matching | 0.00% | 288 |
+| `void nash::Cell::descend<StaticObjectCallback>(StaticObjectCallback const &) const` | Matching | 0.00% | 248 |
+| `void nash::Cell::descend<SplineCallback>(SplineCallback const &) const` | Matching | 0.00% | 432 |
 
 ### `intersect/nash`
 
@@ -23958,6 +23631,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCheatFX::resetStates` | Matching | 90.00% | 40 |
 | `cCheatFX::getInput` | Matching | 75.00% | 16 |
 
+### `visualfx/cheatfx_init`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_002F7A60()` | Matching | 100.00% | 8 |
+| `tParticleEmitter::tParticleEmitter(void)` | Matching | 100.00% | 8 |
+| `func_002F6B88(int, int)` | Matching | 98.42% | 3784 |
+| `getIdentityMatrix()` | Matching | 75.00% | 16 |
+
 ### `visualfx/cheatfx_tail`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -25110,6 +24794,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWScriptMan::updateMissionCount(int, int)` | Matching | 83.33% | 24 |
 | `cWScriptMan::updateMissionTicks(int, int)` | Matching | 83.33% | 24 |
 | `cProcessList::cProcessList(void)` | Matching | 75.00% | 16 |
+
+### `wscript/wscriptman_init`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0030D248(int)` | Matching | 100.00% | 8 |
+| `func_0030D250(int)` | Matching | 100.00% | 8 |
+| `func_0030C8D8(int, int)` | Matching | 97.82% | 2400 |
+| `func_0030C898(const char*, ...)` | Matching | 93.75% | 64 |
+| `func_0030D238(int*, int, int)` | Matching | 75.00% | 16 |
 
 ### `wscript/wscriptman_tail`
 
