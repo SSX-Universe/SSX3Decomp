@@ -4,6 +4,7 @@
 #include "eekernel.h"
 #include "_Unknown/cAppModule.h"
 #include "bx/ps2main.h"
+#include "network/gamecomm.h"
 
 INCLUDE_ASM("bx/ps2main", raiseMainThreadPriority__Fv);
 #ifdef SKIP_ASM
@@ -260,5 +261,13 @@ INCLUDE_ASM("bx/ps2main", isLoadDone__16cPS2ExecutionMan);
 bool cPS2ExecutionMan::isLoadDone()
 {
     return LoadModule == 0;
+}
+#endif
+
+INCLUDE_ASM("bx/ps2main", clearDiscTrayOpened__Fv);
+#ifdef SKIP_ASM
+void clearDiscTrayOpened()
+{
+    gDiscTrayOpened = 0;
 }
 #endif

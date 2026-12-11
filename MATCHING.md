@@ -188,6 +188,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 21 | 1 | 0 | 22 |
+| `realcore/file/cmn/hlsfile` | 22 | 0 | 0 | 22 |
 | `render/font` | 22 | 0 | 0 | 22 |
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
@@ -207,7 +208,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/beintnewrace_15BB20` | 19 | 0 | 0 | 19 |
 | `inline/bxps2memcard_2D37D8` | 19 | 0 | 0 | 19 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
-| `realcore/file/cmn/hlsfile` | 19 | 0 | 0 | 19 |
 | `render/ps2bezierman` | 16 | 3 | 0 | 19 |
 | `scripter/scriptdbobject` | 19 | 0 | 0 | 19 |
 | `snd/cmn/sst` | 15 | 4 | 0 | 19 |
@@ -220,6 +220,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
+| `bx/ps2main` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
 | `dirtysock/lobbyhasher` | 18 | 0 | 0 | 18 |
@@ -235,7 +236,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `be/beintecon` | 17 | 0 | 0 | 17 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
-| `bx/ps2main` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
 | `main/crowdman2d` | 16 | 1 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
@@ -1094,7 +1094,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_0031A308` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A3C0` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031A490` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_0031AD18` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031AD20` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_0031B008` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_003200E0` | 1 | 0 | 0 | 1 |
@@ -1799,9 +1798,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003DE910` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DE928` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DE9B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E1F48` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E2030` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E2130` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E2168` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E3020` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E3098` | 1 | 0 | 0 | 1 |
@@ -5249,14 +5245,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `callWithFpuSaved(int, void *, void *)` | Matching | 100.00% | 552 |
-
-### `_Unknown/func_0031AD18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `clearDiscTrayOpened()` | Matching | 99.50% | 8 |
 
 ### `_Unknown/func_0031AD20`
 
@@ -10917,30 +10905,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `FILESYS_setopts` | Matching | 100.00% | 144 |
 
-### `_UnknownLib/func_003E1F48`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILE_save` | Matching | 100.00% | 232 |
-
-### `_UnknownLib/func_003E2030`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILE_savez` | Matching | 98.44% | 256 |
-
-### `_UnknownLib/func_003E2130`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FILE_unpacksizez` | Matching | 100.00% | 56 |
-
 ### `_UnknownLib/func_003E2168`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -13821,7 +13785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/ps2main`
 
-17 matching, 0 partial, 0 not started (17 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13833,6 +13797,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2ExecutionMan::getTimerHz` | Matching | 100.00% | 8 |
 | `cPS2ExecutionMan::load(cAppModule *)` | Matching | 100.00% | 40 |
 | `raiseMainThreadPriority()` | Matching | 99.88% | 32 |
+| `clearDiscTrayOpened()` | Matching | 99.50% | 8 |
 | `cPS2ExecutionMan::init(int)` | Matching | 99.24% | 584 |
 | `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
 | `cPS2ExecutionMan::loadThread(void *)` | Matching | 96.67% | 120 |
@@ -24409,7 +24374,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/hlsfile`
 
-19 matching, 0 partial, 0 not started (19 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -24423,6 +24388,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILE_scatterloadz` | Matching | 100.00% | 104 |
 | `loadbigheaderatom` | Matching | 100.00% | 352 |
 | `FILE_loadbigheader` | Matching | 100.00% | 64 |
+| `FILE_save` | Matching | 100.00% | 232 |
+| `FILE_unpacksizez` | Matching | 100.00% | 56 |
+| `FILE_savez` | Matching | 98.44% | 256 |
 | `loadfilesizeatom(int, void*)` | Matching | 98.00% | 200 |
 | `scatterloadatom` | Matching | 97.37% | 152 |
 | `filesizeatom` | Matching | 96.43% | 112 |

@@ -190,6 +190,12 @@ int FILESYS_sizesync(int handle, int priority);
 // Closes a big file's handle (the game passes 100 as the second argument). Returns 0 on success.
 int FILESYS_delbigsync(int handle, int arg);
 
+// Writes size bytes of data to the host file path (the host device is put in front when missing); FILE_savez
+// gives up at the first failed write. Non-zero on success.
+int FILE_save(const char* path, const char* data, int size);
+int FILE_savez(const char* path, const char* data, int size);
+// The unpacked size of a (possibly compressed) file.
+int FILE_unpacksizez(const char* name);
 // Loads a (possibly compressed) file into address; returns the number of bytes loaded.
 int FILE_loadatz(const char* name, void* address, int maxsize);
 // Loads a file into address (PSP name; FileParser and musicsys use it).

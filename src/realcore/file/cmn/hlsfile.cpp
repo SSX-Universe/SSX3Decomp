@@ -1,6 +1,9 @@
 #include "common.h"
 #include "filesys.h"
 #include "realmem.h"
+#include "refpack.h"
+#include "sifdev.h"
+#include "string.h"
 
 // The parameters of a synchronous load (PSP layout). Size 0x14.
 struct FILEREQUEST {
@@ -361,5 +364,85 @@ void* FILE_loadbigheaderz(const char* name, int memFlags)
     req.parm = memFlags;
     req.abortflag = 0;
     return (void*)FILESYS_atomic(loadbigheaderatom, 0, sync_priority, &req);
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_save);
+#ifdef SKIP_ASM
+int FILE_save(const char* path, const char* data, int size)
+{
+    char name[0x100];
+    int file;
+    name[0] = 0;
+    if (strncmp(path, hostdevice[0], strlen(hostdevice[0]))) {
+        strcpy(name, hostdevice[0]);
+    }
+    strcat(name, path);
+    file = sceOpen(name, 0x602);
+    if (file >= 0) {
+        do {
+            if (size > 0x1000) {
+                sceWrite(file, data, 0x1000);
+                size -= 0x1000;
+                data += 0x1000;
+            } else {
+                sceWrite(file, data, size);
+                size = 0;
+            }
+        } while (size > 0);
+        sceClose(file);
+    }
+    return file >= 0;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_savez);
+#ifdef SKIP_ASM
+int FILE_savez(const char* path, const char* data, int size)
+{
+    char name[0x100];
+    int file;
+    name[0] = 0;
+    if (strncmp(path, hostdevice[0], strlen(hostdevice[0]))) {
+        strcpy(name, hostdevice[0]);
+    }
+    strcat(name, path);
+    file = sceOpen(name, 0x602);
+    if (file >= 0) {
+        do {
+            if (size > 0x1000) {
+                if (sceWrite(file, data, 0x1000) < 0) {
+                    return 0;
+                }
+                size -= 0x1000;
+                data += 0x1000;
+            } else {
+                if (sceWrite(file, data, size) < 0) {
+                    return 0;
+                }
+                size = 0;
+            }
+        } while (size > 0);
+        if (sceClose(file) < 0) {
+            return 0;
+        }
+    }
+    return file >= 0;
+}
+#endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksizez);
+#ifdef SKIP_ASM
+// A packed file's unpacked size, read from its header; 0 if it doesn't load.
+int FILE_unpacksizez(const char* name)
+{
+    char header[0x80];
+    int size;
+    if (FILE_loadatz(name, header, sizeof(header))) {
+        size = unpacksizez(header);
+    } else {
+        size = 0;
+    }
+    return size;
 }
 #endif
