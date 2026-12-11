@@ -52,12 +52,6 @@ int THREAD_create(THREAD* thread, void (*entry)(void* arg), void* stack, int sta
 }
 #endif
 
-INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DC8);
-
-INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DD0);
-
-INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DD8);
-
 INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DE0);
 
 INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DF0);

@@ -7,7 +7,6 @@
 #include "thread.h"
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
-extern int cdnamesize;
 
 // Take a free operation and a free open-file slot (PSP names and signatures; realcore/file/ps2/filesys and
 // realcore/file/ps2/filesys).
@@ -32,7 +31,6 @@ int FILESYS_init(int handles, int names, int ops)
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_initadr);
 #ifdef SKIP_ASM
 // Nonzero when the file name table is used (unnamed global).
-extern int UseDisc;
 
 // Sets up the file system in buffer (FILESYS_overhead bytes) for the given numbers of open files, file names and
 // operations (0 picks 16, 1000 and 32). Returns 1, or 0 if it was already set up.
@@ -56,7 +54,7 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
         gFileDevice.Unknown28 = (FILEOPERATION_def*)buffer;
         MEM_fill(gFileDevice.Unknown28, 0, FILESYS_overhead(handles, names, ops));
         gFileDevice.Unknown2C = (char*)(gFileDevice.Unknown28 + gFileDevice.Unknown00);
-        if (UseDisc != 0) {
+        if (cdoptions.MediaMode != 0) {
             nameTable = CDVD_init(names, gFileDevice.Unknown2C + gFileDevice.Unknown04 * 0x110);
         } else {
             nameTable = 0;
@@ -81,8 +79,8 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    // 0x110 is the PS2 HANDLE_def's size; each name takes cdnamesize + 12 bytes.
-    return ops * sizeof(FILEOPERATION_def) + handles * 0x110 + names * (cdnamesize + 12) + 0x40;
+    // 0x110 is the PS2 HANDLE_def's size; each name takes cdoptions.NameLength + 12 bytes.
+    return ops * sizeof(FILEOPERATION_def) + handles * 0x110 + names * (cdoptions.NameLength + 12) + 0x40;
 }
 #endif
 
@@ -619,7 +617,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setcurrentpath);
 // that device can't be used. A '/' is added at the end when there is none.
 void FILESYS_setcurrentpath(const char* path)
 {
-    int length = strlen(hostdevice[0]);
+    int length = strlen(hostdevice);
 
     if (strncmp(path, hostroot[0], 3) == 0) {
         if ((availablefilesystems & 3) == 2) {
@@ -627,7 +625,7 @@ void FILESYS_setcurrentpath(const char* path)
         }
         currentfilesystem = 1;
         path += 3;
-    } else if (strncmp(path, hostdevice[0], length) == 0) {
+    } else if (strncmp(path, hostdevice, length) == 0) {
         if (!(availablefilesystems & 2)) {
             return;
         }

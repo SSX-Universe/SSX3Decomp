@@ -291,13 +291,13 @@ typedef struct FILEDEV_READREQ {
 extern volatile FILEDEV_READREQ gReadRequest;
 // A host file descriptor FILEDEV_close resets to -1 when it closes that file (unnamed).
 // Declared without a size so it is reached by address, not $gp.
-extern int D_00450C40[];
+extern int D_00450C40;
 // Where that file's read position is, so a read that continues it needs no seek (FILEDEV_readexec; unnamed).
-extern int hostreadpos[];
+extern int hostreadpos;
 // The disc and host path prefixes FILESYS_setcurrentpath recognises, the current directory it keeps, its "/" and the
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
 extern const char* hostroot[];
-extern const char* hostdevice[];
+extern const char* hostdevice;
 extern char currentdirectory[];
 extern char D_00495D78[];
 extern char* pFileDeviceMem[];

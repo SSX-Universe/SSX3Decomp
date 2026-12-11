@@ -7,7 +7,15 @@
 // EA realcore's file device layer: the PS2 disc (through CDVD_*) and the host (through sce* file I/O). File name from
 // the PSP build (file/psp/filedev.cpp), which has the same functions in the same order.
 
-extern char* CDdevicename[]; // "cd:"
+// This unit's .data: the disc device prefix, the host file FILEDEV_readexec last read and where, the file systems,
+// and the host prefixes FILESYS_setcurrentpath recognises.
+char* CDdevicename = "cd:";
+int D_00450C40 = -1;
+int currentfilesystem = 0;
+int availablefilesystems = 0;
+int hostreadpos = 0;
+const char* hostdevice = "host0:";
+int D_00450C54 = 0; // unreferenced
 
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_init__Fii);
 #ifdef SKIP_ASM
@@ -41,11 +49,11 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
     out[0] = 0;
     k = currentfilesystem;
     if (strchr(path, 58) != 0) {
-        int n = strlen(hostdevice[0]);
-        if (strncmp(path, CDdevicename[0], 3) == 0) {
+        int n = strlen(hostdevice);
+        if (strncmp(path, CDdevicename, 3) == 0) {
             k = 1;
             path += 3;
-        } else if (strncmp(path, hostdevice[0], n) == 0) {
+        } else if (strncmp(path, hostdevice, n) == 0) {
             path += n;
             k = 2;
         } else {
@@ -56,7 +64,7 @@ void FILEDEV_resolvename(const char* path, char* out, int* kind)
         }
     }
     if (k == 2) {
-        strcat(out, hostdevice[0]);
+        strcat(out, hostdevice);
     }
     if (path[0] != 92 && path[0] != 47 && path[0] != 0x7E) {
         strcat(out, currentdirectory);
@@ -131,8 +139,8 @@ int FILEDEV_close(int handle)
 
     if (device == 2) {
         sceClose(fd);
-        if (D_00450C40[0] == fd) {
-            D_00450C40[0] = -1;
+        if (D_00450C40 == fd) {
+            D_00450C40 = -1;
         }
     }
     return 0;
@@ -168,13 +176,13 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_readexec__Fv);
 int FILEDEV_readexec(void)
 {
     if (gReadRequest.Unknown00 != 0) {
-        if (D_00450C40[0] != gReadRequest.fd || hostreadpos[0] != gReadRequest.offset) {
+        if (D_00450C40 != gReadRequest.fd || hostreadpos != gReadRequest.offset) {
             sceLseek(gReadRequest.fd, gReadRequest.offset, 0);
         }
         {
             int ok = sceRead(gReadRequest.fd, gReadRequest.data, gReadRequest.size) == gReadRequest.size;
-            D_00450C40[0] = gReadRequest.fd;
-            hostreadpos[0] = gReadRequest.offset + gReadRequest.size;
+            D_00450C40 = gReadRequest.fd;
+            hostreadpos = gReadRequest.offset + gReadRequest.size;
             gReadRequest.Unknown00 = 0;
             iFILESYS_CommandCompleteCallback(ok);
         }

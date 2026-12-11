@@ -25,7 +25,7 @@ int FILESYS_getopts(FILESYSOPTS* pfso)
     gFileSysOpts.Unknown18 = (int)cdoptions.Root;
     gFileSysOpts.Unknown10 = cdoptions.NameLength;
     gFileSysOpts.Unknown14 = cdoptions.Unknown0C != 0;
-    gFileSysOpts.Unknown1C = (int)hostdevice[0];
+    gFileSysOpts.Unknown1C = (int)hostdevice;
     MEM_copy(pfso, &gFileSysOpts, size);
     return 1;
 }
@@ -44,7 +44,7 @@ int FILESYS_setopts(const FILESYSOPTS* pfso)
     cdoptions.NameLength = gFileSysOpts.Unknown10;
     cdoptions.MediaMode = gFileSysOpts.Unknown0C;
     cdoptions.Unknown0C = gFileSysOpts.Unknown14;
-    hostdevice[0] = (const char*)gFileSysOpts.Unknown1C;
+    hostdevice = (const char*)gFileSysOpts.Unknown1C;
     return 1;
 }
 #endif

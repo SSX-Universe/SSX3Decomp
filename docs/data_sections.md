@@ -262,8 +262,11 @@ Left in asm from that block, and why:
 - **snd/cmn/stagpat's freekey** (and the byte/short/word after it): the PSP has freekey as a static of
   SNDBANKI_findfreekey, so it moves with that function.
 - **realcore leftovers**: hlafile moved (manager, 2026-12-12 evening: D_00450C18 was gFileSysOpts + 8, the struct's
-  tail cut off by the piece boundary; hlafile's .data is just `request`), and filedev/cdvd's words (CDdevicename to cdhashseed:
-  which file each belongs to isn't settled), inittmr's and timer's words (REALabortflag and REALabortmessage sit
+  tail cut off by the piece boundary; hlafile's .data is just `request`). filedev/cdvd moved too: filedev owns CDdevicename to the
+  word after hostdevice (single words, since an 8-byte array gets 8-byte alignment from the EE's 64-bit word;
+  hostdevice is one pointer, nothing reads a second), cdvd owns `cdoptions` (16 bytes: cdnamesize and UseDisc were its
+  NameLength and MediaMode) to cdhashseed. Their strings ("cd:", "host0:", "") are their own .rodata, and
+  pad_owned_data now pads C-owned .rodata to 8 too, so threads' strings start where retail has them. Still open: inittmr's and timer's words (REALabortflag and REALabortmessage sit
   inside inittmr's piece; the 8 bytes after timerlastelapsed have no type).
 - **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
   `&_CharMap0[code]`) falls in the padding between them; usbkbd's own tables (`_CharMap1` at 8, `_CharMap2` at a

@@ -78,9 +78,10 @@ typedef struct {
 } tCdState;
 
 extern tCdState gDiscState;
-extern tCdFile* cdfilelist __attribute__((section(".data")));         // the raw file list
-extern unsigned int cdnumfiles __attribute__((section(".data")));     // the number of files in it
-extern int cdhashseed __attribute__((section(".data")));              // the first hash seed
+tCdOptions cdoptions = { "", 0x100, 0, 0 };
+tCdFile* cdfilelist = 0;       // the raw file list
+unsigned int cdnumfiles = 0;   // the number of files in it
+int cdhashseed = 0x1505;       // the first hash seed
 extern char cdsectorbuffer[];  // the sector buffer
 extern char cdcurrentpath[];   // the path the directory walk is at
 extern int D_0051ED80[];       // set by fi_cmp when two hashes are equal

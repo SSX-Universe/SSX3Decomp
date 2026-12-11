@@ -647,7 +647,7 @@ def fix_vu_acc_registers():
 
 
 def pad_owned_data():
-    # The retail objects' .data and .sdata sections are padded to 8 bytes (every unit's piece starts on an
+    # The retail objects' .data, .sdata and .rodata sections are padded to 8 bytes (every unit's piece starts on an
     # 8-byte boundary). The linker script packs input sections at 4, so a unit that defines its own data in
     # C/C++ gets the padding back here.
     path = ROOT / LD_PATH
@@ -662,14 +662,14 @@ def pad_owned_data():
         if m:
             entries.append((int(m.group(1), 16), line))
     for i, (start, line) in enumerate(entries):
-        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data), ([^\]]+)\]", line)
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data|\.rodata), ([^\]]+)\]", line)
         if m and (i + 1 >= len(entries) or entries[i + 1][0] % 8 == 0):
             owned.add((m.group(2).strip(), m.group(1)))
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
     for line in lines:
         out.append(line)
-        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.s?data)\);", line)
+        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.s?data|\.rodata)\);", line)
         if m and (m.group(2), m.group(3)) in owned:
             out.append(m.group(1) + ". = ALIGN(., 8);")
     if out != lines:

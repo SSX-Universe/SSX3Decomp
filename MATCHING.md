@@ -14967,11 +14967,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `queueadd(REQUESTQUEUE*, REQUESTSTRUCTtag*)` | Matching | 100.00% | 104 |
 | `newrequestid(REQUESTSTRUCTtag*)` | Matching | 100.00% | 48 |
+| `releaserequest(REQUESTSTRUCTtag*)` | Matching | 100.00% | 104 |
 | `finishrequest(REQUESTSTRUCTtag*)` | Matching | 100.00% | 144 |
 | `loadfileopencallback(int, int, void*)` | Matching | 100.00% | 256 |
 | `ASYNCFILE_getstatus` | Matching | 100.00% | 88 |
 | `ASYNCFILE_release` | Matching | 100.00% | 280 |
-| `releaserequest(REQUESTSTRUCTtag*)` | Matching | 99.62% | 104 |
 | `ASYNCFILE_restore` | Matching | 98.61% | 288 |
 | `loadfilereadcallback(int, int, void*)` | Matching | 98.33% | 240 |
 | `ASYNCFILE_init` | Matching | 98.28% | 232 |
@@ -15132,19 +15132,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CDVD_readsector` | Matching | 100.00% | 224 |
 | `fi_cmp` | Matching | 100.00% | 64 |
 | `CDVD_restore` | Matching | 100.00% | 88 |
-| `CDVD_init` | Matching | 99.96% | 1136 |
+| `CDVD_init` | Matching | 99.95% | 1136 |
 | `CDVD_recoverread` | Matching | 99.88% | 648 |
 | `CDVD_findfile` | Partial | 99.62% | 320 |
-| `CDVD_findentry` | Matching | 99.00% | 80 |
+| `CDVD_findentry` | Matching | 99.50% | 80 |
 | `CDVD_readerthread` | Matching | 98.92% | 408 |
 | `CDVD_buildfiletable` | Matching | 98.68% | 304 |
 | `CDVD_issueread` | Matching | 97.86% | 224 |
-| `CDVD_getentry` | Matching | 96.67% | 144 |
+| `CDVD_getentry` | Matching | 96.94% | 144 |
 | `CDVD_hashname` | Matching | 95.83% | 96 |
 | `CDVD_checkread` | Matching | 93.75% | 64 |
 | `CDVD_alarmsignal` | Matching | 90.00% | 40 |
 | `CDVD_readcallback` | Matching | 89.00% | 40 |
-| `CDVD_readstep` | Partial | 88.80% | 656 |
+| `CDVD_readstep` | Partial | 88.86% | 656 |
 | `CDVD_scandir` | Partial | 86.29% | 528 |
 
 ### `realcore/file/ps2/filedev`
@@ -15190,16 +15190,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_opstatus` | Matching | 99.38% | 128 |
 | `FILESYS_delbig` | Matching | 99.11% | 448 |
 | `FILESYS_priorityop` | Matching | 98.88% | 392 |
+| `iFILE_addbigreadcallback` | Matching | 98.65% | 296 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
-| `iFILE_addbigreadcallback` | Matching | 98.51% | 296 |
 | `iFILESYS_ExecCommand` | Partial | 98.31% | 1144 |
 | `FILESYS_read` | Matching | 98.15% | 216 |
 | `FILESYS_init` | Matching | 97.73% | 176 |
 | `reservehandle()` | Matching | 97.71% | 192 |
 | `iFILESYS_CommandCompleteCallback` | Matching | 97.62% | 168 |
 | `iFILE_addbigopencallback` | Matching | 97.50% | 176 |
-| `FILESYS_restore` | Matching | 97.05% | 176 |
+| `FILESYS_restore` | Matching | 97.27% | 176 |
 | `FILESYS_null` | Matching | 96.43% | 112 |
 | `iFILE_delbigclosecallback` | Matching | 91.67% | 48 |
 | `FILESYS_operror` | Matching | 90.83% | 48 |
@@ -18214,8 +18214,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `MIXI_mixscaled(int, float *, float *, float)` | Matching | 100.00% | 136 |
 | `remap(int, int, int)` | Matching | 100.00% | 56 |
-| `SNDMIXI_modlapifxadd` | Matching | 100.00% | 624 |
 | `MIX_restorereverb` | Matching | 100.00% | 48 |
+| `SNDMIXI_modlapifxadd` | Matching | 99.94% | 624 |
 | `SNDMIXI_initfx(int, void*)` | Matching | 99.68% | 1472 |
 | `MIX_initreverb` | Matching | 99.25% | 536 |
 | `SNDMIXI_sendfxtoiop` | Matching | 97.50% | 160 |
