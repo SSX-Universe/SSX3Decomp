@@ -113,7 +113,7 @@ int SNDSYS_restore()
     if (!SNDSYS_inited()) {
         return -14;
     }
-    func_003B82B8(0, 0, 0, -1, -1);
+    SNDI_fxrestore(0, 0, 0, -1, -1);
     if (sndgs.aemsrestore) {
         sndgs.aemsrestore();
     }

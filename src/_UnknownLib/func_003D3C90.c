@@ -10,7 +10,7 @@ typedef struct {
     int* Unknown48;
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 
 // Maps a value through the entry's list of (from, to) pairs.
 int PATHI_routenode(int index, int value)
@@ -20,7 +20,7 @@ int PATHI_routenode(int index, int value)
     if (index < 0) {
         return value;
     }
-    state = D_0044F420[0];
+    state = pfstate[0];
     list = *(unsigned char*)(state->Unknown34 + state->Unknown38[index] + 1);
     if (!list) {
         return value;

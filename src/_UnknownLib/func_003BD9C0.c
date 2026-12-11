@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BD9C0", func_003BD9C0);
+INCLUDE_ASM("_UnknownLib/func_003BD9C0", DTSENC_packscales40);
 #ifdef SKIP_ASM
 // The encoder's per-channel block.
 typedef struct {
@@ -18,19 +18,19 @@ typedef struct {
     tUnknownChannel* Unknown84[6];
 } tUnknown0050AC68;
 
-extern tUnknown0050AC68* D_0050AC68[];
+extern tUnknown0050AC68* snddtsbitpos[];
 
 // Packs every channel's scale factor indices into the frame, two channels (42 bytes of swapped 16-bit words) at a time
 // (DTSENC_packScaleFactors40 in the DevvyDont decomp; name kept func_).
-void func_003BD9C0(void)
+void DTSENC_packscales40(void)
 {
     unsigned char* out;
     unsigned char* s;
     int i;
 
-    out = D_0050AC68[0]->Unknown08 + 141;
-    for (i = 0; i < D_0050AC68[0]->Unknown01; i += 2) {
-        s = D_0050AC68[0]->Unknown84[i]->Unknown04;
+    out = snddtsbitpos[0]->Unknown08 + 141;
+    for (i = 0; i < snddtsbitpos[0]->Unknown01; i += 2) {
+        s = snddtsbitpos[0]->Unknown84[i]->Unknown04;
         out[-1] = (s[0] * 2) | (s[1] >> 6);
         out[2] = (s[1] * 4) | (s[2] >> 5);
         out[1] = (s[2] * 8) | (s[3] >> 4);
@@ -52,7 +52,7 @@ void func_003BD9C0(void)
         out[17] = (s[20] << 5) | (s[21] >> 2);
         out[20] = (s[21] << 6) | (s[22] >> 1);
         out[19] = s[23] | (s[22] << 7);
-        s = D_0050AC68[0]->Unknown84[i + 1]->Unknown04;
+        s = snddtsbitpos[0]->Unknown84[i + 1]->Unknown04;
         out[22] = (s[0] * 2) | (s[1] >> 6);
         out[21] = (s[1] * 4) | (s[2] >> 5);
         out[24] = (s[2] * 8) | (s[3] >> 4);

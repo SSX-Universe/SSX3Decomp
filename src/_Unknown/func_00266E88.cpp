@@ -9,7 +9,7 @@ void voipStopSession(void* voip)
 {
     int* words = static_cast<int*>(voip);
     if (words[0] != 0 && words[1] != 0) {
-        func_003F6B50();
+        IopRpcVoipStopSession();
         words[1] = 0;
     }
 }

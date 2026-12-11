@@ -703,9 +703,9 @@ int STREAM_taphandle(int handle, int tapnum)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E0C58);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_tapnum);
 #ifdef SKIP_ASM
-int func_003E0C58(int handle)
+int STREAM_tapnum(int handle)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -1065,10 +1065,10 @@ int STREAM_buffersize(int handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E15B8);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_bufferusage);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Returns how much of the buffer is in use.
-int func_003E15B8(int handle)
+int STREAM_bufferusage(int handle)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -1079,11 +1079,11 @@ int func_003E15B8(int handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E15E8);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_taprequestid);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Returns the id of the request that the tap's next chunk belongs to (0 when the tap
 // has nothing to get).
-int func_003E15E8(int handle)
+int STREAM_taprequestid(int handle)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;
@@ -1114,10 +1114,10 @@ int func_003E15E8(int handle)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/stream", func_003E16B0);
+INCLUDE_ASM("realcore/file/cmn/stream", STREAM_requeststate);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Returns the state of a request (0 when the id is not queued).
-int func_003E16B0(int handle, int request)
+int STREAM_requeststate(int handle, int request)
 {
     STREAMHEADERtag* stream;
     TAPSTRUCTtag* tap;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CEBE8", func_003CEBE8);
+INCLUDE_ASM("_UnknownLib/func_003CEBE8", SNDI_fir8);
 #ifdef SKIP_ASM
 // The FIR filter state.
 typedef struct {
@@ -14,7 +14,7 @@ typedef struct {
 
 // A symmetric 9-tap FIR filter over n float samples on VU0, 16 samples per pass (SNDI_fir8 in the DevvyDont decomp;
 // name kept func_). n must be a positive multiple of 16.
-void func_003CEBE8(tUnknownFir* filter, int n, float* src, float* dst)
+void SNDI_fir8(tUnknownFir* filter, int n, float* src, float* dst)
 {
     if (filter->Unknown_FC != 0) {
         float *matrix = filter->Unknown00;

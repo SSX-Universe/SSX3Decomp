@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C08F8", func_003C08F8);
+INCLUDE_ASM("_UnknownLib/func_003C08F8", SNDDRV_vu0restore);
 #ifdef SKIP_ASM
-void func_003C07A8(int flags); // recreates the VU0 MAC flags
+void SNDDRV_vu0setmacflags(int flags); // recreates the VU0 MAC flags
 
 // Restores the VU0 register file that the matching save wrote at buf (SNDDRV_restoreVu0 in DevvyDont's decomp; name
-// kept func_): the accumulator from 0x1F0, vf1..vf6, the MAC flags from 0x200 (func_003C07A8 keeps vf1/vf2), then
+// kept func_): the accumulator from 0x1F0, vf1..vf6, the MAC flags from 0x200 (SNDDRV_vu0setmacflags keeps vf1/vf2), then
 // vf7..vf31 and the control register vi16 from 0x204. The same as the full restore without its vi22/vi18 part.
-void func_003C08F8(void* buf)
+void SNDDRV_vu0restore(void* buf)
 {
     __asm__ __volatile__(".set push
 "
@@ -36,7 +36,7 @@ void func_003C08F8(void* buf)
                          :
                          : "r"(buf)
                          : "$8", "$9", "memory");
-    func_003C07A8(*(int*)((char*)buf + 0x200));
+    SNDDRV_vu0setmacflags(*(int*)((char*)buf + 0x200));
     __asm__ __volatile__(".set push
 "
                          ".set noreorder

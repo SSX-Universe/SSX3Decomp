@@ -169,8 +169,8 @@ public:
     }
     void Init(); // descriptive name
     void FlushTextureMemory(); // descriptive name
-    void func_00367230();
-    void func_00367310();
+    void ClearTexSlots();
+    void ClearBindSlots();
     void InitTextureMemory(int base, int size); // descriptive name
     void Purge(); // descriptive name
     int AllocFrameBlock(int size); // descriptive name

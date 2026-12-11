@@ -21,14 +21,14 @@ typedef struct {
     tUnknownPathVoice* Unknown58[24]; // the voices
 } tUnknown0044F420;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
 extern unsigned char D_0044F42D[];
-extern int D_0044F430[];
-extern tUnknown0044F420* D_0044F420[];
+extern int pflock[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_switchproject(int value);
-void func_002AF7A0(int sound, int paused);
+void pathxSND_pause(int sound, int paused);
 
 static inline unsigned int has(unsigned int a, unsigned int b)
 {
@@ -44,7 +44,7 @@ void PATH_pause(unsigned int mask, unsigned char val)
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
-    if (D_0044F430[0] != 0)
+    if (pflock[0] != 0)
         return;
     if (PATHI_switchproject(-1) == 0)
         return;
@@ -52,9 +52,9 @@ void PATH_pause(unsigned int mask, unsigned char val)
         D_0044F42D[0] = val;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        playerMask = D_00517610[i].Unknown30;
+        playerMask = pfstates[i].Unknown30;
         if (has(playerMask & 0xF0000000, mask) == 0)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
@@ -62,14 +62,14 @@ void PATH_pause(unsigned int mask, unsigned char val)
         if (PATHI_switchproject(i & 0xFF) == 0)
             continue;
         for (j = 0; j < 24; j++) {
-            tUnknownPathVoice* pathVoice = D_0044F420[0]->Unknown58[j];
+            tUnknownPathVoice* pathVoice = pfstate[0]->Unknown58[j];
             if (pathVoice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
-                func_002AF7A0(pathVoice->Unknown54, val);
+                pathxSND_pause(pathVoice->Unknown54, val);
                 pathVoice->Unknown03 = val;
             }
         }
     }
-    D_0044F430[0] = 0;
-    D_0044F420[0] = 0;
+    pflock[0] = 0;
+    pfstate[0] = 0;
 }
 #endif

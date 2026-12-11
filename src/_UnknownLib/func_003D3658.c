@@ -41,7 +41,7 @@ typedef struct {
     tUnknownPathLength* Unknown50;
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected slot
+extern tUnknownPathPlayer* pfstate; // the selected slot
 
 int PATHI_beatinfo(tUnknownPathVoice* voice, tUnknownPathTiming* timing);
 
@@ -49,7 +49,7 @@ int PATHI_beatinfo(tUnknownPathVoice* voice, tUnknownPathTiming* timing);
 // Gives the branch value of a node for a voice, by the mode of the node it points at.
 int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathVoice* voice, tUnknownPathTiming* timing)
 {
-    tUnknownPathNode* target = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[node->Unknown8 >> 20] * 4);
+    tUnknownPathNode* target = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[node->Unknown8 >> 20] * 4);
     tUnknownPathLength length;
     unsigned int info;
     int segment;
@@ -60,7 +60,7 @@ int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathVoice* voice, tUnknow
         return (target->Unknown8 & 0x300) == 0;
     }
     segment = PATHI_beatinfo(voice, timing);
-    length = D_0044F420->Unknown50[node->Unknown0 - 1];
+    length = pfstate->Unknown50[node->Unknown0 - 1];
     info = node->Unknown4;
     if ((target->Unknown8 & 0x300) == 0x200) {
         int done = (unsigned int)timing->Unknown18 / (unsigned int)timing->Unknown04;

@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF3E0", func_003BF3E0);
+INCLUDE_ASM("_UnknownLib/func_003BF3E0", DTSENC_copyblock);
 #ifdef SKIP_ASM
 /* Copies count words (count >> 5 passes of 128 bytes, at least one; both 16-byte aligned) through VU0 vf1-vf8
    (DevvyDont: DTSENC_copyBlock). The DTS encoder filterbank copies a channel history with it. The whole loop is
    one asm block: retail counts in v0, which no C variable here is given. */
-void func_003BF3E0(void* source, void* dest, int count)
+void DTSENC_copyblock(void* source, void* dest, int count)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"

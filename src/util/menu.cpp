@@ -810,7 +810,7 @@ void cMenuSys::activate(int active)
 // Inline in the PSP build: there is a pad with buttons to read.
 // The USB keyboard's object and reader (online/usbkeyboard, not decompiled).
 extern void* gpUsbKeyboard;
-bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
+bool readKey(void* keyboard, int port, int* vkey, int* asciiKey);
 #endif
 
 INCLUDE_ASM("util/menu", input__8cMenuSys);
@@ -829,7 +829,7 @@ void cMenuSys::input()
     *vkey = -1;
     *asciiKey = -1;
     if (key == -1) {
-        if (gpUsbKeyboard && func_00266BA8(gpUsbKeyboard, 0, vkey, asciiKey)) {
+        if (gpUsbKeyboard && readKey(gpUsbKeyboard, 0, vkey, asciiKey)) {
             if (AsciiKey < 0x20) {
                 AsciiKey = -1;
             }

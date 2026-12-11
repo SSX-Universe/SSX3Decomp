@@ -3,10 +3,10 @@
 
 INCLUDE_ASM("_Unknown/func_002AF3B8", func_002AF3B8);
 #ifdef SKIP_ASM
-// The first word of the D_004D3E98 entry when its byte at +0x64 is set, else -1 (func_002AF3F0 is the opposite test).
+// The first word of the gMusicStreamSlots entry when its byte at +0x64 is set, else -1 (func_002AF3F0 is the opposite test).
 extern "C" int func_002AF3B8(int index)
 {
-    int* entry = D_004D3E98[index];
+    int* entry = gMusicStreamSlots[index];
     if (entry != 0 && reinterpret_cast<char*>(entry)[0x64] != 0)
         return *entry;
     return -1;

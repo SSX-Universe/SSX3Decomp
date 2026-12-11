@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA900", func_003CA900);
+INCLUDE_ASM("_UnknownLib/func_003CA900", SFILTER_hpfFIR8);
 #ifdef SKIP_ASM
 typedef struct tUnknownSource {
     int (*Unknown0)(struct tUnknownSource* source, int count, void* arg1, void* arg2, int arg3);
@@ -15,10 +15,10 @@ typedef struct {
     char Unknown20[4];
 } tUnknown003CA900;
 
-void func_003CEBE8(void* object, int count, void* arg1, void* arg2);
+void SNDI_fir8(void* object, int count, void* arg1, void* arg2);
 
 // Reads through the source when there is one, then passes the data on.
-int func_003CA900(tUnknown003CA900* object, int count, void* arg1, void* arg2)
+int SFILTER_hpfFIR8(tUnknown003CA900* object, int count, void* arg1, void* arg2)
 {
     int result;
     if (object->Unknown08) {
@@ -29,7 +29,7 @@ int func_003CA900(tUnknown003CA900* object, int count, void* arg1, void* arg2)
     } else {
         result = count;
     }
-    func_003CEBE8(object->Unknown20, result, arg1, arg2);
+    SNDI_fir8(object->Unknown20, result, arg1, arg2);
     return result;
 }
 #endif

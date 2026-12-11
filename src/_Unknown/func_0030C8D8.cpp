@@ -11,6 +11,6 @@ static tAnimID kAnimIDInvalid(-1, -1);
 #include "worldpainter/worldpainterquery.h"
 
 // Two colours of the unit's own (unnamed).
-tARGB D_004FC400(1.0f, 0.2f, 0.2f, 0.7f);
-tARGB D_004FC410(0.5f, 0.9f, 0.9f, 0.9f);
+tARGB kWScriptDebugColour0(1.0f, 0.2f, 0.2f, 0.7f);
+tARGB kWScriptDebugColour1(0.5f, 0.9f, 0.9f, 0.9f);
 #endif

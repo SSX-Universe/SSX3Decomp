@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-extern char* D_0044DD3C[]; // the IOP module path (reached by address, not $gp)
+extern char* snddrvmodulepath[]; // the IOP module path (reached by address, not $gp)
 
 INCLUDE_ASM("_UnknownLib/func_003C0C90", SNDPLATFORM_outputcaps__Fv);
 #ifdef SKIP_ASM
@@ -41,7 +41,7 @@ int SNDPLATFORM_outputcaps()
     sndgs.sso.set.routemaincpufxtoiopcpu = 0;
     sndgs.sso.set.resamplequality = 25;
     sndgs.sso.set.loadiopmodules = 1;
-    sndgs.sso.set.iopmodulepath = D_0044DD3C[0];
+    sndgs.sso.set.iopmodulepath = snddrvmodulepath[0];
     sndgs.sso.set.iopcpuresamplequality = 25;
     sndgs.sso.set.virtualspkrcfg3d[0][0] = 0;
     sndgs.sso.set.virtualspkrcfg3d[1][0] = 0x4000;

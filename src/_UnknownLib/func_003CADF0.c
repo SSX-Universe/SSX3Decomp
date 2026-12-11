@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CADF0", func_003CADF0);
+INCLUDE_ASM("_UnknownLib/func_003CADF0", transferframes);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x38];
@@ -12,7 +12,7 @@ typedef struct {
 
 void func_003C51E8(int* dest, int* source, int size);
 
-int func_003CADF0(tUnknown003CADF0* stream, int* remaining, int** output)
+int transferframes(tUnknown003CADF0* stream, int* remaining, int** output)
 {
     int count = stream->Unknown38;
     if (count >= *remaining) {

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF300", func_003CF300);
+INCLUDE_ASM("_UnknownLib/func_003CF300", SFILTER_twopolerun);
 #ifdef SKIP_ASM
-// The filter set up by func_003CF4D0.
+// The filter set up by SFILTER_twopoleset.
 typedef struct {
     char Unknown00[0x1C];
     int Unknown1C;
@@ -17,7 +17,7 @@ typedef struct {
 } tUnknown003CF300;
 
 // Runs count samples through the two-pole filter when its settings are in range, else copies them (name unknown).
-void func_003CF300(tUnknown003CF300* self, int count, const float* in, float* out)
+void SFILTER_twopolerun(tUnknown003CF300* self, int count, const float* in, float* out)
 {
     if (self->Unknown24 < (float)self->Unknown1C * 2.0f / 3.14159274f && self->Unknown20 > 0.0f
         && self->Unknown20 < (float)(self->Unknown1C >> 1)) {

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B8290", func_003B8290);
+INCLUDE_ASM("_UnknownLib/func_003B8290", SNDI_fxbusflags);
 #ifdef SKIP_ASM
-int func_003B8290(unsigned long flags)
+int SNDI_fxbusflags(unsigned long flags)
 {
     int result = (flags & 0x40) ? 8 : 0;
     if (flags & 0x10) {

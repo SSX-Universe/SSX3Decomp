@@ -265,12 +265,12 @@ typedef struct {
 } UnkWeights;
 
 typedef struct {
-    unsigned char weight : 5; /* scaled by D_004506E0[range] */
+    unsigned char weight : 5; /* scaled by gWeightScale[range] */
     unsigned char range : 3;
 } UnkWeight;
 
 static __inline__ int UnkWeight_get(UnkWeight* e) {
-    return e->weight * D_004506E0[e->range];
+    return e->weight * gWeightScale[e->range];
 }
 
 #define WEIGHT(e) UnkWeight_get(e)
@@ -404,7 +404,7 @@ end:
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceGetChoices);
 #ifdef SKIP_ASM
 
-int func_003DB3B8(unsigned char value, unsigned char ignore, EventSpec* key);
+int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key);
 int iSPCH_FindBank(unsigned short id);
 int iSPCH_FindSubBank(unsigned short id, unsigned short subId);
 int iSPCH_TestSubBankBounds(int index, unsigned int value);
@@ -477,7 +477,7 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int
     int i;
 
     tries = 200;
-    if (n > 12 || !Unk_modeAllows(r->b4 & 3, mode) || !func_003DB3B8(settings, missed, (EventSpec*)r)) {
+    if (n > 12 || !Unk_modeAllows(r->b4 & 3, mode) || !iSPCH_TestRuleBits(settings, missed, (EventSpec*)r)) {
     fail:
         result = 0;
         goto end;
@@ -696,7 +696,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_MakeSampleRequests);
 
 
 
-/* What the D_0044FF90[0] callback gets. */
+/* What the gCallbacks[0] callback gets. */
 typedef struct {
     int id;      /* 0x00 */
     int pos;     /* 0x04 */
@@ -720,7 +720,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
     int n;
     int i;
 
-    if (D_0044FF90[0] == 0) {
+    if (gCallbacks[0] == 0) {
         return 0;
     }
     iSPCH_GetDatID(key, &keyVal);
@@ -753,7 +753,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
                 info.keyVal = keyVal;
                 info.value = value;
                 info.subId = slot->subId;
-                ((void (*)(UnkPlayInfo*))D_0044FF90[0])(&info);
+                ((void (*)(UnkPlayInfo*))gCallbacks[0])(&info);
                 iSPCHBank_AddToQueue(slot, sub);
             }
         }
@@ -839,7 +839,7 @@ static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSente
     int n;
     int i;
 
-    if (D_0044FF90[2] == 0) {
+    if (gCallbacks[2] == 0) {
         return;
     }
     iSPCH_GetDatID(key, &keyVal);
@@ -862,7 +862,7 @@ static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSente
             v = (unsigned short)STATE.entries[i + first].c;
             if (iSPCH_GetSampleSizeData(gVoxBanks[STATE.entries[i + first].a], v, &span)) {
                 bits = 1 << span.ids[j];
-                ((void (*)(EventSpec*, int, int, int))D_0044FF90[2])(key, r, (int)bits, keyVal);
+                ((void (*)(EventSpec*, int, int, int))gCallbacks[2])(key, r, (int)bits, keyVal);
             }
         }
     }
@@ -871,8 +871,8 @@ static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSente
 static __inline__ int Unk_oneChosen(int a) {
     int result = 0;
 
-    if (D_00450700[0] == a) {
-        result = D_00450700[1] > 0;
+    if (gChosenKey[0] == a) {
+        result = gChosenKey[1] > 0;
     }
     return result;
 }
@@ -1150,7 +1150,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
 #ifdef SKIP_ASM
 
 int iSPCH_DecodeWeight(unsigned char a) {
-    return (a & 0x1F) * D_004506E0[a >> 5];
+    return (a & 0x1F) * gWeightScale[a >> 5];
 }
 #endif
 
@@ -1160,8 +1160,8 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_OneChosen);
 int iSPCH_OneChosen(int a) {
     int result = 0;
 
-    if (D_00450700[0] == a) {
-        result = D_00450700[1] > 0;
+    if (gChosenKey[0] == a) {
+        result = gChosenKey[1] > 0;
     }
     return result;
 }
@@ -1170,24 +1170,24 @@ int iSPCH_OneChosen(int a) {
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
 
-/* D_0045006C is gVoxEvents.voices[0].data: one 0x60-byte voice per index. */
+/* gEventChoice is gVoxEvents.voices[0].data: one 0x60-byte voice per index. */
 typedef struct {
     int words[24];
 } UnkVoiceData;
 
-extern UnkVoiceData D_0045006C[];
+extern UnkVoiceData gEventChoice[];
 
 int iSPCH_ChooseSentence(int* data);
 
 int iSPCH_ChooseSingleSentence(unsigned int index) {
-    UnkVoiceData* v = &D_0045006C[index];
+    UnkVoiceData* v = &gEventChoice[index];
     int result = iSPCH_ChooseSentence(v->words);
 
-    if (result == 0 && D_0044FF90[4] != 0) {
+    if (result == 0 && gCallbacks[4] != 0) {
         int i = 0;
         int status;
         do {
-            status = ((int (*)(int, UnkVoiceData*))D_0044FF90[4])(i, v);
+            status = ((int (*)(int, UnkVoiceData*))gCallbacks[4])(i, v);
             if (status >= 0) {
                 result = iSPCH_ChooseSentence(v->words);
             }
@@ -1634,7 +1634,7 @@ void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
     int n;
     int i;
 
-    if (D_0044FF90[2] == 0) {
+    if (gCallbacks[2] == 0) {
         return;
     }
     iSPCH_GetDatID(a, &key);
@@ -1658,7 +1658,7 @@ void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
             if (iSPCH_GetSampleSizeData(gVoxBanks[STATE.entries[i + first].a], v, &span)) {
                 /* The callback takes an int; the shift goes through a long first (dsll32/dsra32). */
                 bits = 1 << span.ids[j];
-                ((void (*)(int, int, int, int))D_0044FF90[2])(a, r, (int)bits, key);
+                ((void (*)(int, int, int, int))gCallbacks[2])(a, r, (int)bits, key);
             }
         }
     }

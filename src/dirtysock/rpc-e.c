@@ -43,7 +43,7 @@ typedef struct RpcWaitT {
 typedef void (*RpcCallbackT)(int iTag, int iArg, int iResult2, int iResult3, char* pData, int iLength, int iResult0,
                              int iResult1, int* pResult);
 
-// The rpc layer's state (D_0051F0C0).
+// The rpc layer's state (_Rpc_State).
 typedef struct RpcStateT {
     char bLoaded;               // 0x0000: set by the IOP once the module is loaded
     char pad0001[0x7FF];
@@ -131,9 +131,9 @@ typedef struct RpcListT {
     const void* pData;
 } RpcListT;
 
-extern RpcStateT D_0051F0C0;
-extern RpcPacketT D_00451300;            // the command that tells the module a call is queued
-extern volatile int D_004A5B08;          // gp+0x2A18: set while a synchronous call sleeps
+extern RpcStateT _Rpc_State;
+extern RpcPacketT _Rpc_QueuedPacket;            // the command that tells the module a call is queued
+extern volatile int _Rpc_bCallSleep;          // gp+0x2A18: set while a synchronous call sleeps
 unsigned int strlen(const char* pString);
 void* memcpy(void* pDest, const void* pSrc, unsigned int uSize);
 extern char D_00523F00[0x2000]; // the rpc thread's stack
@@ -145,11 +145,11 @@ void* memset(void* pDest, int iValue, unsigned int uSize);
 int _RpcVertical(int iCause, void* pArg, void* pAddr);
 void _RpcThread(void* pParam);
 int RpcLoaded(void);
-extern RpcPacketT D_00451340;
+extern RpcPacketT _Rpc_LoadPacket;
 unsigned int sceSifSendCmd(unsigned int uCommand, void* pPacket, int iSize, void* pSrc, void* pDest, int iLength);
-extern int D_004A4BB0; // gp+0x1AC0: set once RpcStartEE has run
-extern volatile int D_004A5B04; // gp+0x2A14: set while the rpc thread sleeps
-extern volatile int D_004A5B00;          // gp+0x2A10: set while RpcDone waits for the queue's semaphore
+extern int _Rpc_bStarted; // gp+0x1AC0: set once RpcStartEE has run
+extern volatile int _Rpc_bThreadSleep; // gp+0x2A14: set while the rpc thread sleeps
+extern volatile int _Rpc_bDoneWait;          // gp+0x2A10: set while RpcDone waits for the queue's semaphore
 
 int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6,
              int* pResult, int iArg1Copy);
@@ -204,9 +204,9 @@ void _RpcThread(void* pParam)
 {
     for (;;) {
         RpcDone();
-        D_004A5B04 = 1;
+        _Rpc_bThreadSleep = 1;
         SleepThread();
-        D_004A5B04 = 0;
+        _Rpc_bThreadSleep = 0;
     }
 }
 #endif
@@ -219,7 +219,7 @@ INCLUDE_ASM("dirtysock/rpc-e", _RpcCall);
 int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6,
              int* pResult, int iArg1Copy)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     RpcListT* pList;
     RpcDmaT aDma[2];
     int iDataHead;
@@ -243,9 +243,9 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
         }
     }
 
-    D_004A5B00 = 2;
+    _Rpc_bDoneWait = 2;
     WaitSema(pState->iSemaId);
-    D_004A5B00 = 0;
+    _Rpc_bDoneWait = 0;
     while ((pState->iHead + 1) % pState->iSize == pState->iTail) {
         SignalSema(pState->iSemaId);
         RpcDone();
@@ -322,7 +322,7 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
         }
     }
     if (iFlags & 1) {
-        sceSifSendCmd(1, &D_00451300, D_00451300.uSize, 0, 0, 0);
+        sceSifSendCmd(1, &_Rpc_QueuedPacket, _Rpc_QueuedPacket.uSize, 0, 0, 0);
     }
 
     iTag = pState->iNext;
@@ -337,9 +337,9 @@ int _RpcCall(RpcCallT* pCall, int iFlags, int iArg0, int iArg1, int iArg2, int i
         pState->iAlarmId = SetAlarm(8, _RpcAlarm, pState);
     }
     if (iArg6 == 1) {
-        D_004A5B08 = 2;
+        _Rpc_bCallSleep = 2;
         SleepThread();
-        D_004A5B08 = 0;
+        _Rpc_bCallSleep = 0;
     }
     return iTag;
 }
@@ -350,7 +350,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcDone);
 // Handles every call at the tail of the queue the IOP has replied to; returns how many.
 int RpcDone(void)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     int iCount = 0;
 
     while ((pState->iTail != pState->iHead) &&
@@ -363,12 +363,12 @@ int RpcDone(void)
         int iThreadId;
         int iTag, iMode, iArg, iResult0, iResult1, iResult2, iResult3;
 
-        D_004A5B00 = 1;
+        _Rpc_bDoneWait = 1;
         WaitSema(pState->iSemaId);
         // Retail adds the scaled index to the table, so these are integer sums rather than &table[tail].
         pReply = (RpcReplyT*)(pState->iTail * sizeof(RpcReplyT) + (int)pState->pDone);
         pSent = (RpcQueueT*)(pState->iTail * sizeof(RpcQueueT) + (int)pState->pSent);
-        D_004A5B00 = 0;
+        _Rpc_bDoneWait = 0;
         iTag = pReply->iTag;
         if (iTag != pSent->iTag) {
             SignalSema(pState->iSemaId);
@@ -428,7 +428,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcBind);
 // when the IOP has no such command.
 int RpcBind(RpcCallT* pCall, int iModule, int iCommand)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     RpcEntryT* pEntry;
 
     if ((iModule == pCall->iModule) && (iCommand == pCall->iCommand)) {
@@ -460,7 +460,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcSync);
 // Fetches the IOP's command table and waits for every queued call to finish.
 int RpcSync(void)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     RpcCallT Call;
 
     Call.iSerial = 1;
@@ -478,7 +478,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcElapsed);
 // The dead read of uCount into uNow followed by uLast reproduces retail's two loads (DevvyDont's form).
 int RpcElapsed(void)
 {
-    volatile RpcStateT* pState = &D_0051F0C0;
+    volatile RpcStateT* pState = &_Rpc_State;
     volatile unsigned int uCount;
     volatile unsigned int uLast;
     volatile unsigned long uElapsed;
@@ -550,16 +550,16 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcLoaded);
 // Asks the IOP module to set bLoaded and waits up to 50,000,000 cycles for it; returns 0 on a time-out.
 int RpcLoaded(void)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     unsigned int uTimeout = 50000000;
     int iResult;
     unsigned int uStart;
     unsigned int uNow;
 
     pState->bLoaded = 0;
-    D_00451340.uOption = (unsigned int)&pState->bLoaded + 1;
+    _Rpc_LoadPacket.uOption = (unsigned int)&pState->bLoaded + 1;
     FlushCache(0);
-    sceSifSendCmd(1, &D_00451340, D_00451340.uSize, 0, 0, 0);
+    sceSifSendCmd(1, &_Rpc_LoadPacket, _Rpc_LoadPacket.uSize, 0, 0, 0);
     iResult = 1;
     __asm__ volatile("mfc0 %0, $9" : "=r"(uStart));
     while (pState->bLoaded == 0) {
@@ -582,7 +582,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcStartEE);
 // 94.9%: register choice and store order, see docs/problematic_functions.md.
 int RpcStartEE(void)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
     RpcSetupT Setup;
     RpcDmaT Dma;
     struct SemaParam Sema;
@@ -664,9 +664,9 @@ int RpcStartEE(void)
     }
 
     sceSifInitCmd();
-    D_00451340.uOption = pState->uIOPBase;
+    _Rpc_LoadPacket.uOption = pState->uIOPBase;
     FlushCache(0);
-    sceSifSendCmd(1, &D_00451340, D_00451340.uSize, 0, 0, 0);
+    sceSifSendCmd(1, &_Rpc_LoadPacket, _Rpc_LoadPacket.uSize, 0, 0, 0);
     pState->iNext = 1;
     pState->iSize = pState->pSentEnd - pState->pSent;
     pState->iDataSize = pState->pEEDataEnd - pState->pEEData;
@@ -692,7 +692,7 @@ int RpcStartEE(void)
     pState->iIntcHandlerId = AddIntcHandler2(2, _RpcVertical, -1, pState);
     EnableIntc(2);
     StartThread(pState->iThreadId, pState);
-    D_004A4BB0 = 1;
+    _Rpc_bStarted = 1;
     return 0;
 }
 #endif
@@ -701,7 +701,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcStopEE);
 #ifdef SKIP_ASM
 int RpcStopEE(void)
 {
-    RpcStateT* pState = &D_0051F0C0;
+    RpcStateT* pState = &_Rpc_State;
 
     if (pState->iAlarmId >= 0) {
         ReleaseAlarm(pState->iAlarmId);
@@ -713,7 +713,7 @@ int RpcStopEE(void)
     TerminateThread(pState->iThreadId);
     DeleteThread(pState->iThreadId);
     DeleteSema(pState->iSemaId);
-    D_004A4BB0 = 0;
+    _Rpc_bStarted = 0;
     return 0;
 }
 #endif
@@ -722,7 +722,7 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcAliveEE);
 #ifdef SKIP_ASM
 int RpcAliveEE(void)
 {
-    return D_004A4BB0;
+    return _Rpc_bStarted;
 }
 #endif
 

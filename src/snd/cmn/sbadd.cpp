@@ -40,7 +40,7 @@ int SNDbankadd(int* pHandle, void* pData)
     bank->phdr = hdr;
     bank->Unknown04 = 0;
     if (hdr->iopcpusize != 0) {
-        bank->Unknown04 = func_003C4B70(0x100, hdr->iopcpusize + 0x40);
+        bank->Unknown04 = SNDPLATFORM_memalloc(0x100, hdr->iopcpusize + 0x40);
         if (bank->Unknown04 == 0) {
             goto fail;
         }
@@ -49,20 +49,20 @@ int SNDbankadd(int* pHandle, void* pData)
             if (size > 0x1000) {
                 size = 0x1000;
             }
-            xfer = func_003C42D8(0x100, (char*)hdr + hdr->hdrsize + i, bank->Unknown04 + i, size);
-            while (func_003C42F8(xfer) == 0) {
+            xfer = SNDPLATFORM_download(0x100, (char*)hdr + hdr->hdrsize + i, bank->Unknown04 + i, size);
+            while (SNDPLATFORM_downloadcomplete(xfer) == 0) {
             }
         }
         state = 0;
         for (i = 0; i < hdr->numpatches; i++) {
             if (hdr->patch[i] != 0) {
-                func_003B6788(0x100, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown04, &state);
+                SNDBANKI_resolvepatch(0x100, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown04, &state);
             }
         }
     }
     bank->Unknown08 = 0;
     if (hdr->spusize != 0) {
-        bank->Unknown08 = func_003C4B70(8, hdr->spusize + 0x30);
+        bank->Unknown08 = SNDPLATFORM_memalloc(8, hdr->spusize + 0x30);
         if (bank->Unknown08 == 0) {
         fail:
             bank->phdr = 0;
@@ -74,15 +74,15 @@ int SNDbankadd(int* pHandle, void* pData)
             if (size > 0x1000) {
                 size = 0x1000;
             }
-            xfer = func_003C42D8(8, (char*)hdr + hdr->hdrsize + hdr->iopcpusize + i, bank->Unknown08 + i,
+            xfer = SNDPLATFORM_download(8, (char*)hdr + hdr->hdrsize + hdr->iopcpusize + i, bank->Unknown08 + i,
                                  size);
-            while (func_003C42F8(xfer) == 0) {
+            while (SNDPLATFORM_downloadcomplete(xfer) == 0) {
             }
         }
         state = 0;
         for (i = 0; i < hdr->numpatches; i++) {
             if (hdr->patch[i] != 0) {
-                func_003B6788(8, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown08, &state);
+                SNDBANKI_resolvepatch(8, (char*)&hdr->patch[i] + hdr->patch[i], bank->Unknown08, &state);
             }
         }
     }

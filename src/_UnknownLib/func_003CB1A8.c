@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CB1A8", func_003CB1A8);
+INCLUDE_ASM("_UnknownLib/func_003CB1A8", SFILTER_timestretch);
 #ifdef SKIP_ASM
 // A filter node: its process function is at +0x0 (no source names; only what this function uses is declared).
 typedef struct tUnknownFilterNode {
@@ -17,18 +17,18 @@ typedef struct {
     int PacketHandle; // negative when the voice isn't packet-fed
 } tUnknownTimeStretch;
 
-int func_003CAEA0(tUnknownTimeStretch* self, int wanted);
-int func_003CAFD0(tUnknownTimeStretch* self, int n, int src, int* buf);
+int stretchframesneeded(tUnknownTimeStretch* self, int wanted);
+int stretch(tUnknownTimeStretch* self, int n, int src, int* buf);
 int SNDPKTPLAY_framesoutstanding(int chan);
 void* memset(void* dst, int value, unsigned int size);
 
 // Time-stretches a voice's audio (SFILTER_timestretch in DevvyDont's decomp; name kept func_): works out the input it
-// needs (func_003CAEA0), waits (returns 0) until the packet player holds that many frames for a packet-fed voice, pulls the
-// input from the feeding node (passing on a result of 0 or less), stretches it (func_003CAFD0) and zero-fills any shortfall.
+// needs (stretchframesneeded), waits (returns 0) until the packet player holds that many frames for a packet-fed voice, pulls the
+// input from the feeding node (passing on a result of 0 or less), stretches it (stretch) and zero-fills any shortfall.
 // Returns n.
-int func_003CB1A8(tUnknownTimeStretch* self, int n, int srcBuffer, int* buf)
+int SFILTER_timestretch(tUnknownTimeStretch* self, int n, int srcBuffer, int* buf)
 {
-    int avail = func_003CAEA0(self, n);
+    int avail = stretchframesneeded(self, n);
     int framesDone;
 
     if (self->PacketHandle >= 0) {
@@ -42,7 +42,7 @@ int func_003CB1A8(tUnknownTimeStretch* self, int n, int srcBuffer, int* buf)
             return framesDone;
         }
     }
-    framesDone = func_003CAFD0(self, n, srcBuffer, buf);
+    framesDone = stretch(self, n, srcBuffer, buf);
     if (framesDone < n) {
         int* tail = buf + framesDone;
         memset(tail, 0, (n - framesDone) * 4);

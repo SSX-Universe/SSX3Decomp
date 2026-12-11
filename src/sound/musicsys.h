@@ -15,13 +15,13 @@ class cMonitor;
 class cMonitorInstance;
 class cMusicSys;
 
-// Returns the entry of D_004D3E98 for a PATH_getplayer result (_Unknown/getMusicStreamSlot).
+// Returns the entry of gMusicStreamSlots for a PATH_getplayer result (_Unknown/getMusicStreamSlot).
 int* getMusicStreamSlot(int index);
-extern int* D_004D3E98[];
+extern int* gMusicStreamSlots[];
 
-// Removes an owner's music bank (unnamed; _Unknown/func_002AE328). It is a C function: a .c unit calls it too.
+// Removes an owner's music bank (unnamed; _Unknown/pathxSND_unloadbank). It is a C function: a .c unit calls it too.
 extern "C" {
-int func_002AE328(int owner, int id);
+int pathxSND_unloadbank(int owner, int id);
 }
 
 // One song's configuration (name from the July 17 prototype's _vt$18cSongConfiguration; mSongConfigurations
@@ -211,7 +211,7 @@ public:
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;
-    /* 0x400 */ unsigned long Unknown400; // a copy of PlayedSongMask (cSSXAudio::func_00289520)
+    /* 0x400 */ unsigned long Unknown400; // a copy of PlayedSongMask (cSSXAudio::SetActivePlayList)
     /* 0x408 */ tUnknownMusicStream* Unknown408;
     /* 0x40C */ float Unknown40C; // volume fade: step per call,
     /* 0x410 */ float Unknown410; // current volume

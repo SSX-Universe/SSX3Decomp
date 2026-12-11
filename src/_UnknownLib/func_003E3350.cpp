@@ -11,7 +11,7 @@ int FILEDEV_readreq(int fd, void* data, int offset, int size)
     int device = fd >> 24;
 
     if (device == 1) {
-        return func_003E4648(handle, data, offset, size);
+        return CDVD_readstep(handle, data, offset, size);
     } else {
         gReadRequest.Unknown00 = 1;
         gReadRequest.fd = handle;

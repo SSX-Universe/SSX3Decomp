@@ -27,7 +27,7 @@ typedef struct {
     tUnknownPathEvent* Events[16];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern tUnknownPathPlayer* pfstate; // the selected path player
 extern unsigned int D_0044F438;        // the path tick
 int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // runs an item, 0 when it isn't ready yet
 
@@ -37,7 +37,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // ru
 // PATHI_serviceaction, and the first that isn't ready stops the walk.
 int PATHI_serviceevent(int slot)
 {
-    tUnknownPathEvent* event = D_0044F420->Events[slot];
+    tUnknownPathEvent* event = pfstate->Events[slot];
     unsigned int i = event->Index;
     int count = 0;
     tUnknownPathItem* item;

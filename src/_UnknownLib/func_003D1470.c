@@ -21,10 +21,10 @@ typedef struct {
     tUnknownPathVoice* Unknown58[24]; // the voices
 } tUnknown0044F420;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
-extern int D_0044F430[];
-extern tUnknown0044F420* D_0044F420[];
+extern int pflock[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_switchproject(int value);
 
@@ -32,7 +32,7 @@ static inline unsigned int has(unsigned int a, unsigned int b)
 {
     return a & b;
 }
-void func_002AF838(int sound);
+void pathxSND_stop(int sound);
 
 // Stops every voice of the path players a mask selects (PATH_stopVoices in DevvyDont's decomp; name kept func_):
 // stops each voice's sound and marks the voice's node -1. Does nothing unless the path system is up and idle. Players
@@ -42,15 +42,15 @@ void PATH_stop(unsigned int mask)
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
-    if (D_0044F430[0] != 0)
+    if (pflock[0] != 0)
         return;
     if (PATHI_switchproject(-1) == 0)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        playerMask = D_00517610[i].Unknown30;
+        playerMask = pfstates[i].Unknown30;
         if (has(playerMask & 0xF0000000, mask) == 0)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
@@ -58,14 +58,14 @@ void PATH_stop(unsigned int mask)
         if (PATHI_switchproject(i) == 0)
             continue;
         for (j = 0; j < 24; j++) {
-            tUnknownPathVoice* pathVoice = D_0044F420[0]->Unknown58[j];
+            tUnknownPathVoice* pathVoice = pfstate[0]->Unknown58[j];
             if (pathVoice != 0) {
-                func_002AF838(pathVoice->Unknown54);
+                pathxSND_stop(pathVoice->Unknown54);
                 pathVoice->Unknown36 = -1;
             }
         }
     }
-    D_0044F420[0] = 0;
-    D_0044F430[0] = 0;
+    pfstate[0] = 0;
+    pflock[0] = 0;
 }
 #endif

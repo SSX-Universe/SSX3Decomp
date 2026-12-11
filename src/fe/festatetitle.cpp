@@ -120,7 +120,7 @@ void cFEStateTitle::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    cAudioInterface::bxAudio()->func_0028F140(0);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(0);
 }
 #endif
 

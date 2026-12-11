@@ -1,11 +1,11 @@
 #include "common.h"
 
-int func_003C4898(); // signature not known yet
+int SNDDRV_waittransfer(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003C42F8", func_003C42F8);
+INCLUDE_ASM("_UnknownLib/func_003C42F8", SNDPLATFORM_downloadcomplete);
 #ifdef SKIP_ASM
-int func_003C42F8(void)
+int SNDPLATFORM_downloadcomplete(void)
 {
-    return func_003C4898();
+    return SNDDRV_waittransfer();
 }
 #endif

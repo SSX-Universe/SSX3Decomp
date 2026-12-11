@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B49B0", func_003B49B0);
+INCLUDE_ASM("_UnknownLib/func_003B49B0", unpacksize);
 #ifdef SKIP_ASM
 int unpacksizez(const void* src);
 
-int func_003B49B0(const void* src)
+int unpacksize(const void* src)
 {
     return unpacksizez(src);
 }

@@ -10,7 +10,7 @@ struct tUnknownJustifyValues {
 extern const tUnknownJustifyNames D_00495290;
 extern const tUnknownJustifyValues D_004952A8;
 
-int func_003AF378(const char* a, const char* b); // case-insensitive compare
+int MyStrCmpi(const char* a, const char* b); // case-insensitive compare
 
 INCLUDE_ASM("_UnknownLib/func_003AF428", ParseJustify__FPcUi);
 #ifdef SKIP_ASM
@@ -36,7 +36,7 @@ unsigned int ParseJustify(char* text, unsigned int length)
     tUnknownJustifyValues values = D_004952A8;
     justify = 0xFFFFFFFF;
     for (j = 0; j < 5; j++) {
-        if (func_003AF378(names.names[j], text) == 0) {
+        if (MyStrCmpi(names.names[j], text) == 0) {
             justify = values.values[j];
             break;
         }

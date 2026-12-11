@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C6288", func_003C6288);
+INCLUDE_ASM("_UnknownLib/func_003C6288", SNDLINKI_push);
 #ifdef SKIP_ASM
 typedef struct tUnknownListNode {
     struct tUnknownListNode* next;
@@ -14,7 +14,7 @@ typedef struct {
 } tUnknownList;
 
 // Puts a node at the front of a list.
-void func_003C6288(tUnknownList* list, tUnknownListNode* node)
+void SNDLINKI_push(tUnknownList* list, tUnknownListNode* node)
 {
     node->next = list->head;
     node->prev = 0;

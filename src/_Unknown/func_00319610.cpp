@@ -8,13 +8,13 @@ extern "C" void sceSifInitIopHeap(void);
 extern "C" int sceCdInit(int mode);
 extern "C" int sceCdMmode(int media);
 extern "C" int sceFsReset(void);
-extern "C" void func_00319820(tUnknownIopLoader* loader);
+extern "C" void ResetIopAndLoadModules(tUnknownIopLoader* loader);
 
 void tUnknownIopLoader::init()
 {
     func_00426408(0);
     sceSifInitIopHeap();
-    func_00319820(this);
+    ResetIopAndLoadModules(this);
     sceCdInit(0);
     sceCdMmode(2);
     sceFsReset();

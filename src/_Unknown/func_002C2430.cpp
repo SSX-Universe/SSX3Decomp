@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern unsigned char D_00445998[]; // the full-width punctuation, from trail byte 0x40 (so index = trail - 0x40)
+extern unsigned char kSJISPunctuationToAscii[]; // the full-width punctuation, from trail byte 0x40 (so index = trail - 0x40)
 extern unsigned char kSjisTrailRanges[6]; // {first trail byte, ASCII of it} per range: digits, upper case, lower case
 
 INCLUDE_ASM("_Unknown/func_002C2430", shiftJISToAscii__Fi);
@@ -19,7 +19,7 @@ unsigned char shiftJISToAscii(int character)
     unsigned char* ascii = &kSjisTrailRanges[1];
     code &= 0xFF;
     if (code == 0x81) {
-        return D_00445998[trail - 0x40];
+        return kSJISPunctuationToAscii[trail - 0x40];
     }
     if (code == 0x82) {
         if (trail - 0x4F < 10) {

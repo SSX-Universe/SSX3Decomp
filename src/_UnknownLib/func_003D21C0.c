@@ -19,12 +19,12 @@ typedef struct {
     short* Unknown40; // entry offsets in words, by index
 } tUnknownTable;
 
-extern tUnknownTable* D_0044F420;
+extern tUnknownTable* pfstate;
 
 // Sets or clears bit 29 of the object's entry in the table (name unknown).
 void PATHI_seteventfilter(tUnknownObject* object, int on)
 {
-    tUnknownTable* table = D_0044F420;
+    tUnknownTable* table = pfstate;
     tUnknownEntry* entry = (tUnknownEntry*)(table->Unknown34 + table->Unknown40[object->Unknown0C] * 4);
     if (entry) {
         entry->Unknown0C = (entry->Unknown0C & ~0x20000000) | ((on & 1) << 29);

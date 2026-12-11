@@ -145,7 +145,7 @@ public:
 extern int gRootBoltFolder;
 extern int gMaxRowWidth;
 // A folder id: opening it moves the camera (camera state 3), leaving it moves it back (4).
-extern int D_004A11E0;
+extern int gEquipCameraFolder;
 // The outfit bar's colours: over the limit, and within it.
 extern tARGB kInvalidColour;
 extern tARGB kOriginalColour;

@@ -53,10 +53,10 @@ int PATHI_createplayer(char* name, SNDPLAYOPTS* desc, int count, int maxChunks, 
     if (slot < 0) {
         return -13;
     }
-    D_004D3E98[slot] = reinterpret_cast<int*>(mem);
+    gMusicStreamSlots[slot] = reinterpret_cast<int*>(mem);
     mem += 0x70;
-    resetPathPlayer(reinterpret_cast<tUnknownPathPlayer*>(D_004D3E98[slot]));
-    tUnknownPathPlayer* player = reinterpret_cast<tUnknownPathPlayer*>(D_004D3E98[slot]);
+    resetPathPlayer(reinterpret_cast<tUnknownPathPlayer*>(gMusicStreamSlots[slot]));
+    tUnknownPathPlayer* player = reinterpret_cast<tUnknownPathPlayer*>(gMusicStreamSlots[slot]);
     player->Requests = mem;
     mem = count * 12 + mem;
     int offset = mem - reinterpret_cast<char*>(player);

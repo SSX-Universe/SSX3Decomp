@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E44B0", func_003E44B0);
+INCLUDE_ASM("_UnknownLib/func_003E44B0", CDVD_restore);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -9,22 +9,22 @@ typedef struct {
     int Unknown0C; // a semaphore id
 } tUnknown00519C40;
 
-extern tUnknown00519C40 D_00519C40;
+extern tUnknown00519C40 gDiscState;
 void SYNCTASK_del(void* func);
 void sceCdCallback(void* func);
 int TerminateThread(int id);
 int DeleteThread(int id);
 int DeleteSema(int id);
 int sceCdInit(int mode);
-int func_003E4000();
+int CDVD_checkread();
 
-void func_003E44B0(void)
+void CDVD_restore(void)
 {
-    SYNCTASK_del(func_003E4000);
+    SYNCTASK_del(CDVD_checkread);
     sceCdCallback(0);
-    TerminateThread(D_00519C40.Unknown08);
-    DeleteThread(D_00519C40.Unknown08);
-    DeleteSema(D_00519C40.Unknown0C);
+    TerminateThread(gDiscState.Unknown08);
+    DeleteThread(gDiscState.Unknown08);
+    DeleteSema(gDiscState.Unknown0C);
     sceCdInit(5);
 }
 #endif

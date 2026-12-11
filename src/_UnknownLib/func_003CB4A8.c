@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CB4A8", func_003CB4A8);
+INCLUDE_ASM("_UnknownLib/func_003CB4A8", SFILTER_clipsetlevel);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x20];
@@ -9,7 +9,7 @@ typedef struct {
     short Unknown40[8];
 } tUnknown003CB4A8;
 
-void func_003CB4A8(tUnknown003CB4A8* state, int value)
+void SFILTER_clipsetlevel(tUnknown003CB4A8* state, int value)
 {
     int scaled = value * 32000 >> 15;
     int rest = 0x7FFF - scaled;

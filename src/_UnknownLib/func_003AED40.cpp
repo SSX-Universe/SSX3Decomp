@@ -3,9 +3,9 @@
 #include "snd.h"
 
 extern char D_00495250[]; // the "AV_audiobuff" allocation name
-void func_003E62B0();     // debug break
+void DEBUG_break();     // debug break
 
-// The audio stream object (size 0x14; name unknown, see func_003AEE30 for its destructor).
+// The audio stream object (size 0x14; name unknown, see DestroyAudio for its destructor).
 struct tUnknownMovieAudioObject {
     /* 0x00 */ float Volume;
     /* 0x04 */ void* Buffer;
@@ -34,7 +34,7 @@ tUnknownMovieAudioObject* CreateAudio(tUnknownMovieAudioObject* self, int tap, i
         self->Volume = 1.0f;
         return self;
     }
-    func_003E62B0();
+    DEBUG_break();
     return self;
 }
 #endif

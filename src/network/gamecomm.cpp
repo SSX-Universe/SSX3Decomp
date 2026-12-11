@@ -1171,10 +1171,10 @@ void cGameComm::sendUnplugCmd()
 }
 #endif
 
-INCLUDE_ASM("network/gamecomm", func_00258C00__9cGameComm);
+INCLUDE_ASM("network/gamecomm", sendControllerUnpluggedCmd__9cGameComm);
 #ifdef SKIP_ASM
 // Sends command 2 to the other machine while the session is connected and has no error.
-void cGameComm::func_00258C00()
+void cGameComm::sendControllerUnpluggedCmd()
 {
     if (!mError && mConnected) {
         tGameCmdPacket packet;

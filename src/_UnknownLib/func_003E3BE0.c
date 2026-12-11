@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E3BE0", func_003E3BE0);
+INCLUDE_ASM("_UnknownLib/func_003E3BE0", CDVD_readerthread);
 #ifdef SKIP_ASM
 // The read in progress.
 typedef struct {
@@ -27,38 +27,38 @@ typedef struct {
     tUnknownCdRead read;
 } tUnknownCdState;
 
-extern tUnknownCdState D_00519C40;
+extern tUnknownCdState gDiscState;
 int WaitSema(int semaId);
 int sceCdGetError(void);
 void MEM_copy(int destination, int source, int size);
-void func_003E3B00(void);                 // issues the current step's read
+void CDVD_issueread(void);                 // issues the current step's read
 void iFILESYS_CommandCompleteCallback(int result);
 
 // The CD reader thread: waits on the semaphore for each finished CD command and moves the current disc read on
 // (CDVD_readerThread in DevvyDont's decomp; name kept func_). Never returns.
-void func_003E3BE0(void)
+void CDVD_readerthread(void)
 {
-    tUnknownCdRead* read = &D_00519C40.read;
+    tUnknownCdRead* read = &gDiscState.read;
 
     while (1) {
         int flags;
-        WaitSema(D_00519C40.semaphore);
-        if (sceCdGetError() != 0 || (D_00519C40.flags & 8)) {
-            flags = D_00519C40.flags & ~8;
-            D_00519C40.flags = flags;
+        WaitSema(gDiscState.semaphore);
+        if (sceCdGetError() != 0 || (gDiscState.flags & 8)) {
+            flags = gDiscState.flags & ~8;
+            gDiscState.flags = flags;
             if (flags & 2) {
-                if (--D_00519C40.retries > 0) {
-                    func_003E3B00();
+                if (--gDiscState.retries > 0) {
+                    CDVD_issueread();
                 } else {
-                    D_00519C40.flags = flags | 4;
+                    gDiscState.flags = flags | 4;
                 }
             }
             continue;
         }
-        if (D_00519C40.flags & 1) {
-            D_00519C40.flags &= ~1;
-            D_00519C40.cached = read->lba;
-            MEM_copy(read->buffer, (int)D_00519C40.read.sector + read->offset, read->stepBytes);
+        if (gDiscState.flags & 1) {
+            gDiscState.flags &= ~1;
+            gDiscState.cached = read->lba;
+            MEM_copy(read->buffer, (int)gDiscState.read.sector + read->offset, read->stepBytes);
         }
         if (read->restBytes > 0) {
             read->buffer += read->stepBytes;
@@ -66,22 +66,22 @@ void func_003E3BE0(void)
             read->lba += read->sectors;
             if (read->restBytes < 0x800) {
                 read->stepBytes = read->restBytes;
-                D_00519C40.flags |= 1;
+                gDiscState.flags |= 1;
                 read->sectors = 1;
             } else if ((read->buffer & 0x3F) != 0) {
                 read->stepBytes = 0x800;
-                D_00519C40.flags |= 1;
+                gDiscState.flags |= 1;
                 read->sectors = 1;
             } else {
                 int bytes = read->restBytes & -0x800;
-                D_00519C40.flags &= ~1;
+                gDiscState.flags &= ~1;
                 read->sectors = bytes >> 11;
                 read->stepBytes = bytes;
             }
             read->restBytes -= read->stepBytes;
-            func_003E3B00();
+            CDVD_issueread();
         } else {
-            D_00519C40.flags &= ~2;
+            gDiscState.flags &= ~2;
             iFILESYS_CommandCompleteCallback(1);
         }
     }

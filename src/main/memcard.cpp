@@ -2880,10 +2880,10 @@ void cMCOverlayManager::getFileName(tMCFileType type, unsigned short* name, int 
 }
 #endif
 
-INCLUDE_ASM("main/memcard", func_00241DC0__17cMCOverlayManager);
+INCLUDE_ASM("main/memcard", getExpansionSlot__17cMCOverlayManager);
 #ifdef SKIP_ASM
 // Unnamed: returns the character '0' (PSP getExpansionSlot returns a char; placed by file order only).
-char cMCOverlayManager::func_00241DC0()
+char cMCOverlayManager::getExpansionSlot()
 {
     return 0x30;
 }

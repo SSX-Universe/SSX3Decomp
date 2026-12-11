@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA0B8", func_003CA0B8);
+INCLUDE_ASM("_UnknownLib/func_003CA0B8", SFILTER_unpackxalf);
 #ifdef SKIP_ASM
 // The EA-XA decoder's two history samples.
 typedef struct {
@@ -35,7 +35,7 @@ void func_003CD190(void* decoder, const tUnknownHistory* history);
 // Decodes frames of a looped EA-XA ADPCM sample (SFILTER_unpackxalf in the DevvyDont decomp; name kept func_): codec
 // versions below 3 refeed 28-frame blocks around the sustain loop, restoring the decoder history; later versions refeed
 // the loop data.
-int func_003CA0B8(tUnknownXaLoop* node, int n, void* source, float* buf)
+int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
 {
     int used = 0;
     int got;

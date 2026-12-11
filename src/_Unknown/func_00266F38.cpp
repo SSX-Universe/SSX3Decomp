@@ -6,6 +6,6 @@ INCLUDE_ASM("_Unknown/func_00266F38", voipGetStatus__FPv);
 #ifdef SKIP_ASM
 int voipGetStatus(void* voip)
 {
-    return func_003F6C40();
+    return IopRpcGetStatus();
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B1228", func_003B1228);
+INCLUDE_ASM("_UnknownLib/func_003B1228", Initialize_Buffer);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0;
@@ -9,14 +9,14 @@ typedef struct {
 } tUnknown0050A088;
 
 extern tUnknown0050A088* D_0050A088[];
-void func_003B1290(int bits);
+void Flush_Buffer(int bits);
 
-void func_003B1228(int value)
+void Initialize_Buffer(int value)
 {
     tUnknown0050A088* state = D_0050A088[0];
     state->Unknown0 = value;
     state->Unknown8 = 0;
     state->Unknown4 = 0;
-    func_003B1290(0);
+    Flush_Buffer(0);
 }
 #endif

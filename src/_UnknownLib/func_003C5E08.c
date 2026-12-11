@@ -1,14 +1,14 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5E08", func_003C5E08);
+INCLUDE_ASM("_UnknownLib/func_003C5E08", SNDSYS_shutdown);
 #ifdef SKIP_ASM
 int SNDSYS_restore();
-extern int D_0044E1C0[];
+extern int sndheap[];
 
-int func_003C5E08()
+int SNDSYS_shutdown()
 {
     SNDSYS_restore();
-    D_0044E1C0[0] = 0;
+    sndheap[0] = 0;
     return 0;
 }
 #endif

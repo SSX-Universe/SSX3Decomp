@@ -8,25 +8,25 @@ typedef struct {
     unsigned short Unknown1A9C; // an upper limit
 } tUnknown0050AD00;
 
-extern tUnknown0050AD00 D_0050AD00;
+extern tUnknown0050AD00 SndDrvPs2;
 
 // Sets the SPU memory limits (64-byte units, so a size rounds up to 64): the lower one starts at 0x141 units
 // (-1 picks that), the upper one is at most 0x8000 (-1 picks that). Returns 0, or -8 if one is out of range.
 int SNDPLATFORM_memlimits(int low, int high)
 {
     if (low == -1) {
-        D_0050AD00.Unknown1A9A = 0x141;
+        SndDrvPs2.Unknown1A9A = 0x141;
     } else {
         low = (low + 0x3F) >> 6;
         if (low < 0x141) return -8;
-        D_0050AD00.Unknown1A9A = low;
+        SndDrvPs2.Unknown1A9A = low;
     }
     if (high == -1) {
-        D_0050AD00.Unknown1A9C = 0x8000;
+        SndDrvPs2.Unknown1A9C = 0x8000;
     } else {
         high = (high + 0x3F) >> 6;
         if (high > 0x8000) return -8;
-        D_0050AD00.Unknown1A9C = high;
+        SndDrvPs2.Unknown1A9C = high;
     }
     return 0;
 }

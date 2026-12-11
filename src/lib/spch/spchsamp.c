@@ -61,7 +61,7 @@ int iSPCH_GetSampleSizeData(VOXBANKHDR* s, int index, UnkSpan* out) {
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchsamp", func_003DB978);
+INCLUDE_ASM("lib/spch/spchsamp", iSPCH_InitSampleRequest);
 #ifdef SKIP_ASM
 typedef struct Func003DB978Obj {
     /* 0x0 */ int unk0;
@@ -73,7 +73,7 @@ typedef struct Func003DB978Obj {
     /* 0xF */ unsigned char unkF;
 } Func003DB978Obj;
 
-void func_003DB978(Func003DB978Obj* obj) {
+void iSPCH_InitSampleRequest(Func003DB978Obj* obj) {
     obj->unk4 = -1;
     obj->unk0 = 0;
     obj->unk8 = 0;

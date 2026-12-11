@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E5F48", func_003E5F48);
+INCLUDE_ASM("_UnknownLib/func_003E5F48", PRINT_getchannelstate);
 #ifdef SKIP_ASM
 // One print channel (PSP type; debug.h has it, but that header is C++ only).
 typedef struct {
@@ -14,7 +14,7 @@ extern PRINTCHANNELINFO PRINTchannellist[];
 extern int PRINTinitialized[];
 void PRINT_init();
 
-int func_003E5F48(int channel)
+int PRINT_getchannelstate(int channel)
 {
     if (PRINTinitialized[0] == 0) {
         PRINT_init();

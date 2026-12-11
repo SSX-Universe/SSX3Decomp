@@ -557,7 +557,7 @@ INCLUDE_ASM("camera/race/racealgorithms", updateAirCam__21cLookAtChaseAlgorithmR
 #ifdef SKIP_ASM
 // Set while the air camera's curves run, with the two curves they read (unnamed debug globals; see
 // getLastPositionCSI/getLastTargetCSI above).
-extern int D_004A1288;
+extern int splineReady;
 
 // Adds the jump camera's vertical swoop: at take-off builds height curves for the look-at point and the eye (13 keys
 // over 4 s for a full air, the same keys stretched over the predicted air time once it is known), plays them while
@@ -693,11 +693,11 @@ void cLookAtChaseAlgorithm::updateAirCam(const cChaseSetup& setup, float fullSca
         float target = AirSplineScalar * AirTargetSpline.evaluate(AirTimeScalar * AirCamTimeInAir);
         LastAirPositionDelta = position;
         LastAirTargetDelta = target;
-        D_004A1288 = 1;
+        splineReady = 1;
         positionCSI = &AirPositionSpline;
         targetCSI = &AirTargetSpline;
     } else {
-        D_004A1288 = 0;
+        splineReady = 0;
         positionCSI = 0;
         targetCSI = 0;
     }
@@ -852,7 +852,7 @@ cCubicSplineInterpolant* getLastHalfpipeAngleCSI()
 INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgorithmRC11cChaseSetupf);
 #ifdef SKIP_ASM
 // Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see func_001635F8 above).
-extern int D_004A128C;
+extern int halfpipeSplineReady;
 
 // The part of v along onto (t4vect::projectedOnto in the PSP build, inlined here).
 static inline t4Vector projectedOnto(const t4Vector& v, const t4Vector& onto)
@@ -866,7 +866,7 @@ static inline t4Vector projectedOnto(const t4Vector& v, const t4Vector& onto)
 // along that curve. Afterwards the eye is kept at least 60% of its starting distance from the target.
 void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float blendOutTime)
 {
-    D_004A128C = 0;
+    halfpipeSplineReady = 0;
     t4Vector startLook = CamTargetPos - Position;
     t4Vector startPosition = Position;
     if (DoingHalfPipeCam) {
@@ -926,7 +926,7 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
             HalfPipeTimeInAir += 1.0f / 60.0f;
             if (HalfPipeTimeInAir < HalfPipeTimeToLand) {
                 float timeFraction = HalfPipeTimeInAir / HalfPipeTimeToLand;
-                D_004A128C = 1;
+                halfpipeSplineReady = 1;
                 halfpipeAngleCSI = &HalfPipeAngleSpline;
                 float fraction = HalfPipeAngleSpline.evaluate(timeFraction);
                 tquat rotation;

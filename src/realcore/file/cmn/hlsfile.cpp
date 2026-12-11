@@ -34,10 +34,10 @@ int FILE_exists(const char* name)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1728);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", filesizeatom);
 #ifdef SKIP_ASM
 // FILE_size's atom: the size of the request's file, 0 when it doesn't open.
-int func_003E1728(int priority, void* data)
+int filesizeatom(int priority, void* data)
 {
     FILEREQUEST* req = (FILEREQUEST*)data;
     int handle;
@@ -61,19 +61,19 @@ int FILE_size(const char* name)
     FILEREQUEST req;
     req.name = name;
     req.abortflag = 1;
-    return FILESYS_atomic(func_003E1728, 0, sync_priority, &req);
+    return FILESYS_atomic(filesizeatom, 0, sync_priority, &req);
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E17D8);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_sizez);
 #ifdef SKIP_ASM
 // FILE_size without the abort on failure (the "z" form of the other loads; no symbol table has its name).
-int func_003E17D8(const char* name)
+int FILE_sizez(const char* name)
 {
     FILEREQUEST req;
     req.name = name;
     req.abortflag = 0;
-    return FILESYS_atomic(func_003E1728, 0, sync_priority, &req);
+    return FILESYS_atomic(filesizeatom, 0, sync_priority, &req);
 }
 #endif
 
@@ -241,10 +241,10 @@ int FILE_loadatz(const char* name, void* address, int maxsize)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C00);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", scatterloadatom);
 #ifdef SKIP_ASM
 // Loads each file of a list request; returns 0 when any of them fails.
-int func_003E1C00(int priority, void* data)
+int scatterloadatom(int priority, void* data)
 {
     tUnknownFileListRequest* req = static_cast<tUnknownFileListRequest*>(data);
     int ok = 1;
@@ -259,10 +259,10 @@ int func_003E1C00(int priority, void* data)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1C98);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_scatterload);
 #ifdef SKIP_ASM
 // Loads a list of files into results on the file system's thread; true when all of them load.
-int func_003E1C98(int count, const char** names, void** results, int memFlags)
+int FILE_scatterload(int count, const char** names, void** results, int memFlags)
 {
     if (count <= 0) {
         return 0;
@@ -273,14 +273,14 @@ int func_003E1C98(int count, const char** names, void** results, int memFlags)
     req.results = results;
     req.memFlags = memFlags;
     req.abortflag = 1;
-    return FILESYS_atomic(func_003E1C00, 0, sync_priority, &req) == 1;
+    return FILESYS_atomic(scatterloadatom, 0, sync_priority, &req) == 1;
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D00);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_scatterloadz);
 #ifdef SKIP_ASM
-// func_003E1C98 without the abort on failure.
-int func_003E1D00(int count, const char** names, void** results, int memFlags)
+// FILE_scatterload without the abort on failure.
+int FILE_scatterloadz(int count, const char** names, void** results, int memFlags)
 {
     if (count <= 0) {
         return 0;
@@ -291,15 +291,15 @@ int func_003E1D00(int count, const char** names, void** results, int memFlags)
     req.results = results;
     req.memFlags = memFlags;
     req.abortflag = 0;
-    return FILESYS_atomic(func_003E1C00, 0, sync_priority, &req) == 1;
+    return FILESYS_atomic(scatterloadatom, 0, sync_priority, &req) == 1;
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1D68);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", loadbigheaderatom);
 #ifdef SKIP_ASM
 // FILE_loadbigheader's atom: loads a big file's header into a buffer from the allocation hook, reading 0xA90 bytes
 // first and the rest when the header is larger.
-int func_003E1D68(int priority, void* data)
+int loadbigheaderatom(int priority, void* data)
 {
     FILEREQUEST* req = static_cast<FILEREQUEST*>(data);
     int handle;
@@ -347,19 +347,19 @@ void* FILE_loadbigheader(const char* name, int memFlags)
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 1;
-    return (void*)FILESYS_atomic(func_003E1D68, 0, sync_priority, &req);
+    return (void*)FILESYS_atomic(loadbigheaderatom, 0, sync_priority, &req);
 }
 #endif
 
-INCLUDE_ASM("realcore/file/cmn/hlsfile", func_003E1F08);
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_loadbigheaderz);
 #ifdef SKIP_ASM
 // FILE_loadbigheader without the abort on failure (no symbol table has its name).
-void* func_003E1F08(const char* name, int memFlags)
+void* FILE_loadbigheaderz(const char* name, int memFlags)
 {
     FILEREQUEST req;
     req.name = name;
     req.parm = memFlags;
     req.abortflag = 0;
-    return (void*)FILESYS_atomic(func_003E1D68, 0, sync_priority, &req);
+    return (void*)FILESYS_atomic(loadbigheaderatom, 0, sync_priority, &req);
 }
 #endif

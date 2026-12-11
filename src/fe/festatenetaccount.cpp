@@ -309,7 +309,7 @@ int cFEStateNet::onNetEvent(int event, void* data)
         showConnectionLost();
         break;
     case 0xDC:
-        if (!LobbyMan::mLobbyMan->func_0025DA90()) {
+        if (!LobbyMan::mLobbyMan->getCurrentRoomName()) {
             gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
         }
         break;
@@ -530,7 +530,7 @@ void cFEStateNet::onReturnPopupEvent(cUIState* state, unsigned int event)
     if (event == 0xF || event == 0x14) {
         onDefaultPopupEvent(state, event);
         cUIState* next;
-        if (LobbyMan::mLobbyMan->func_0025DA90() && gNetChallengePending == 0) {
+        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending == 0) {
             next = new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine);
         } else {
             next = new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
@@ -1578,7 +1578,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
     if (!popup) {
         return;
     }
-    bool flag = BuddyMan::func_unknownInstance()->func_00263490(name);
+    bool flag = BuddyMan::func_unknownInstance()->isUsingSameResource(name);
     int state = BuddyMan::func_unknownInstance()->func_002633C8(name);
     {
         LobbyMan* lobby = LobbyMan::mLobbyMan;

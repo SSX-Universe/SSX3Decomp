@@ -375,7 +375,7 @@ void cFEInput::update()
     if (gpUsbKeyboard) {
         miAsciiKey = 0;
         miVKey = 0;
-        if (func_00266BA8(gpUsbKeyboard, 0, &miVKey, &miAsciiKey)) {
+        if (readKey(gpUsbKeyboard, 0, &miVKey, &miAsciiKey)) {
             mbKeyReady = true;
         }
     }

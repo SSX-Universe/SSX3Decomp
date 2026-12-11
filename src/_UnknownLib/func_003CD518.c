@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CD518", func_003CD518);
+INCLUDE_ASM("_UnknownLib/func_003CD518", interpolate);
 #ifdef SKIP_ASM
 // A symmetric six-tap smoothing filter run in place over every other float of a buffer (54 outputs).
-void func_003CD518(float* p)
+void interpolate(float* p)
 {
     int i;
     for (i = 0x6A; i >= 0; i -= 2) {

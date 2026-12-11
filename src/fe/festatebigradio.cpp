@@ -80,7 +80,7 @@ extern char D_004A1888[];
 extern char D_004A1890[];
 extern char D_004A1898[];
 const char* gSongWidgetNames[8] = {D_004A17F0, D_004A17F8, D_004A1800, D_004A1808, D_004A1810, D_004A1818, D_004A1820, D_004A1828};
-const char* D_004411C0[16] = {D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868, D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868};
+const char* kRequestLineBoxNames[16] = {D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868, D_004A1830, D_004A1838, D_004A1840, D_004A1848, D_004A1850, D_004A1858, D_004A1860, D_004A1868};
 const char* gFreeSongMarkerNames[6] = {D_004A1870, D_004A1878, D_004A1880, D_004A1888, D_004A1890, D_004A1898};
 
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
@@ -127,7 +127,7 @@ void cFEStateAudioOptions::onCreateScreen()
         }
     } else {
         screenName = "140audio";
-        cAudioInterface::bxAudio()->func_0028F140(4);
+        cAudioInterface::bxAudio()->SetFrontEndMusicState(4);
     }
     cUIScreen* screen = getEngine()->addScreenByHashName(this, GetHashValue32(screenName), 0);
     mpScreen = screen;
@@ -642,7 +642,7 @@ void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
                 widget->setVisible(false);
                 break;
             }
-            if (hash == GetHashValue32(D_004411C0[i])) {
+            if (hash == GetHashValue32(kRequestLineBoxNames[i])) {
                 mpCheckMarks[i] = static_cast<cUIIcon*>(widget);
                 widget->setVisible(false);
                 break;

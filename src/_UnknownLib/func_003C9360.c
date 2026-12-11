@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9360", func_003C9360);
+INCLUDE_ASM("_UnknownLib/func_003C9360", SFILTER_unpackmtf);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x1C];
@@ -14,7 +14,7 @@ int func_003CDE68(void* source, int** output, int count);
 void* memset(void* dest, int value, unsigned int size);
 
 // Reads count words, zeroing any the source can't supply.
-int func_003C9360(tUnknown003C9360* object, int count, int unknown, int* output)
+int SFILTER_unpackmtf(tUnknown003C9360* object, int count, int unknown, int* output)
 {
     int read;
     if (object->Unknown20 >= object->Unknown1C) {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B1878", func_003B1878);
+INCLUDE_ASM("_UnknownLib/func_003B1878", slice_header);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x420];
@@ -14,33 +14,33 @@ typedef struct {
 } tUnknown0050A088;
 
 extern tUnknown0050A088* D_0050A088[];
-extern int D_005094F8[];
-extern unsigned char D_0044C2D8[];
+extern int vertical_size[];
+extern unsigned char Non_Linear_quantizer_scale[];
 
-int func_003B1300(int bits);
-void func_003B2318(void);
+int Get_Bits(int bits);
+void extra_bit_information(void);
 
-int func_003B1878(void)
+int slice_header(void)
 {
     int result;
     int value;
-    if (D_0050A088[0]->Unknown420 && D_005094F8[0] > 0xAF0) {
-        result = func_003B1300(3);
+    if (D_0050A088[0]->Unknown420 && vertical_size[0] > 0xAF0) {
+        result = Get_Bits(3);
     } else {
         result = 0;
     }
     if (D_0050A088[0]->Unknown424 == 1) {
-        D_0050A088[0]->Unknown434 = func_003B1300(7);
+        D_0050A088[0]->Unknown434 = Get_Bits(7);
     }
-    value = func_003B1300(5);
+    value = Get_Bits(5);
     D_0050A088[0]->Unknown438 = D_0050A088[0]->Unknown420
-                                    ? (D_0050A088[0]->Unknown428 ? D_0044C2D8[value] : value << 1)
+                                    ? (D_0050A088[0]->Unknown428 ? Non_Linear_quantizer_scale[value] : value << 1)
                                     : value;
-    if (func_003B1300(1)) {
-        D_0050A088[0]->Unknown43C = func_003B1300(1);
-        func_003B1300(1);
-        func_003B1300(6);
-        func_003B2318();
+    if (Get_Bits(1)) {
+        D_0050A088[0]->Unknown43C = Get_Bits(1);
+        Get_Bits(1);
+        Get_Bits(6);
+        extra_bit_information();
     } else {
         D_0050A088[0]->Unknown43C = 0;
     }

@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CAA28", func_003CAA28);
+INCLUDE_ASM("_UnknownLib/func_003CAA28", crossfade);
 #ifdef SKIP_ASM
 // Cross-fades a window of samples with itself shifted by shift frames, the splice of the time-stretcher (crossfade in
 // DevvyDont's decomp; name kept func_): for a positive shift the weight runs from 1 down to 0 over the window, blending
 // a[i] with a[i - shift] and, for the last shift frames, the next window b with a; a negative shift ramps the other way.
-void func_003CAA28(float* a, float* b, float* out, int n, int shift)
+void crossfade(float* a, float* b, float* out, int n, int shift)
 {
     float weight, step;
     int i;

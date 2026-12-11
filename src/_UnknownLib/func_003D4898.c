@@ -25,20 +25,20 @@ typedef struct {
     tUnknown003D4898Entry* Unknown50;
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_sampleoffset(int index)
 {
     int result = 0;
-    if (index < 0 || index >= D_0044F420[0]->Unknown34->Unknown12) {
+    if (index < 0 || index >= pfstate[0]->Unknown34->Unknown12) {
         return 0;
     }
     {
-        tUnknown003D4898Item* item = (tUnknown003D4898Item*)D_0044F420[0]->Unknown34 + D_0044F420[0]->Unknown38[index];
+        tUnknown003D4898Item* item = (tUnknown003D4898Item*)pfstate[0]->Unknown34 + pfstate[0]->Unknown38[index];
     int n = item->Unknown0;
     if (n > 0) {
         n--;
-        result = D_0044F420[0]->Unknown50[n].Unknown0;
+        result = pfstate[0]->Unknown50[n].Unknown0;
     }
     }
     return result;

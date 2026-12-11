@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E35B0", func_003E35B0);
+INCLUDE_ASM("_UnknownLib/func_003E35B0", CDVD_sleep);
 #ifdef SKIP_ASM
 #include "eekernel.h"
 
-void func_003E3588(int id, unsigned short time, void* common);
+void CDVD_alarmsignal(int id, unsigned short time, void* common);
 
 // Sleeps on a semaphore that an alarm signals.
-void func_003E35B0(int time)
+void CDVD_sleep(int time)
 {
     struct SemaParam param;
     int sema;
@@ -16,7 +16,7 @@ void func_003E35B0(int time)
     param.initCount = 0;
     param.option = 0;
     sema = CreateSema(&param);
-    SetAlarm(ticks, func_003E3588, (void*)sema);
+    SetAlarm(ticks, CDVD_alarmsignal, (void*)sema);
     WaitSema(sema);
     DeleteSema(sema);
 }

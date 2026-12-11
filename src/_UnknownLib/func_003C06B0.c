@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C06B0", func_003C06B0);
+INCLUDE_ASM("_UnknownLib/func_003C06B0", DTSENC_decimatelfe);
 #ifdef SKIP_ASM
 // Low-pass filters and decimates the LFE input into 8 samples for a DTS frame (DTSENC_decimateLfe in DevvyDont's decomp;
 // name kept func_): for each of 8 outputs it runs 64 input samples through a three-stage filter with the coefficients in
 // coef, keeping the filter state in state[0..5] across calls. Retail is hand-written FPU code (mula.s/madda.s/madd.s and
 // trapping addi) that uses $f20..$f25 and $f31 without saving them, so the whole routine is one __asm__ volatile block
 // and those registers are deliberately left out of the clobber list.
-void func_003C06B0(short* in, float* out, float* state, const float* coef)
+void DTSENC_decimatelfe(short* in, float* out, float* state, const float* coef)
 {
     __asm__ volatile(".set noreorder
 "

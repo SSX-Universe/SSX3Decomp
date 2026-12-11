@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003EFC68", func_003EFC68);
+INCLUDE_ASM("_UnknownLib/func_003EFC68", LobbyUtilParseHex);
 #ifdef SKIP_ASM
 // Parses a hexadecimal number (0-9, a-f, A-F) and stores it in *out; returns the position after the digits
 // (LobbyUtil_parseHex).
-char* func_003EFC68(char* cursor, int* out)
+char* LobbyUtilParseHex(char* cursor, int* out)
 {
     int value = 0;
     int digit;

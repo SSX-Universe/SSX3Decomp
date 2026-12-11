@@ -324,7 +324,7 @@ void* SHAPE_unpack(void* image)
             shape->width = width;
             shape->height = height;
             for (i = 0, mipWidth = width, mipHeight = height; i < static_cast<int>(shape->Unknown0C >> 28) + 1; i++) {
-                undxtpack(func_003B4010(old, 0, 0, i), func_003B4010(shape, 0, 0, i), mipWidth, mipHeight, format);
+                undxtpack(SHAPE_getpixeladr(old, 0, 0, i), SHAPE_getpixeladr(shape, 0, 0, i), mipWidth, mipHeight, format);
                 if (mipWidth >= 2) {
                     mipWidth >>= 1;
                 }

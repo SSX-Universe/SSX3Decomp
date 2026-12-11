@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003DBEF0", func_003DBEF0);
+INCLUDE_ASM("_UnknownLib/func_003DBEF0", USTR_format2);
 #ifdef SKIP_ASM
 void USTR_copy(unsigned short* dest, const unsigned short* source);
 int USTR_length(const unsigned short* text);
 
 // Copies the format string, replacing %1 and %2 with the two strings.
-void func_003DBEF0(unsigned short* output, const unsigned short* format, const unsigned short* first,
+void USTR_format2(unsigned short* output, const unsigned short* format, const unsigned short* first,
                    const unsigned short* second)
 {
     while (*format) {

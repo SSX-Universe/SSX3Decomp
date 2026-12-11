@@ -98,11 +98,11 @@ struct tUnknownPlayerReply {
 };
 
 // The challenge popup's per-event tables (no source names).
-extern tUnknownEventOptions D_00441278;
-extern tUnknownEventOptions D_00441288;
-extern tUnknownEventOptions D_00441298;
-extern tUnknownEventOptions D_004412A8;
-extern tUnknownEventOptions D_004412B8;
+extern tUnknownEventOptions kChallengeEventOptions1;
+extern tUnknownEventOptions kChallengeEventOptions2;
+extern tUnknownEventOptions kChallengeEventOptions3;
+extern tUnknownEventOptions kChallengeEventOptions4;
+extern tUnknownEventOptions kChallengeEventOptions5;
 extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).

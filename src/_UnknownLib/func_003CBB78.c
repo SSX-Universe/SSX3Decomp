@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CBB78", func_003CBB78);
+INCLUDE_ASM("_UnknownLib/func_003CBB78", MIXI_mixscaled);
 #ifdef SKIP_ASM
 // Adds a block of float samples, scaled, into another: dst[k] += src[k] * scale, 16 floats per pass on VU0 (MIXI_mixScaled
 // in DevvyDont's decomp; name kept func_; the mixer installs it as its mix function). Retail is a hand-written loop (trapping
 // add/addi), so the whole routine is one __asm__ volatile block; the block moves its operands into fixed $4/$6/$7 itself.
-void func_003CBB78(int n, float* src, float* dst, float scale)
+void MIXI_mixscaled(int n, float* src, float* dst, float scale)
 {
     __asm__ volatile(".set noreorder
 "

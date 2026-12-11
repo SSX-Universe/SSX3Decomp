@@ -313,7 +313,7 @@ struct tUnknownIconSys {
     char DeleteIcon[64];
     char Unknown1C4[512];
 };
-extern tUnknownIconSys D_005376F8;
+extern tUnknownIconSys gMemCardIconSys;
 
 // Which of the three icon files a state works on.
 static inline int func_unknownIconIndex(int state, int copyState, int deleteState)
@@ -371,23 +371,23 @@ void cPS2MemCard::SetState(int state)
     }
     case 38: {
         char* title = TitleString;
-        MEM_fill(&D_005376F8, 0, 0x3C4);
-        memcpy(&D_005376F8, "PS2D", 5);
-        AsciiToShiftJIS(this, D_005376F8.Title, title);
+        MEM_fill(&gMemCardIconSys, 0, 0x3C4);
+        memcpy(&gMemCardIconSys, "PS2D", 5);
+        AsciiToShiftJIS(this, gMemCardIconSys.Title, title);
         if (Unknown0008 > 0) {
-            D_005376F8.LineFeed = Unknown0008;
+            gMemCardIconSys.LineFeed = Unknown0008;
         } else {
-            D_005376F8.LineFeed = strlen(title) * 2;
+            gMemCardIconSys.LineFeed = strlen(title) * 2;
         }
-        D_005376F8.Transparency = 0x60;
-        MEM_copy(D_005376F8.Background, kMemCardIconBgColour, 0x40);
-        MEM_copy(D_005376F8.LightDirection, kMemCardIconLightDir, 0x30);
-        MEM_copy(D_005376F8.LightColor, kMemCardIconLightColour, 0x30);
-        MEM_copy(D_005376F8.Ambient, kMemCardIconAmbient, 0x10);
-        strcpy(D_005376F8.ListIcon, kMemCardIconFiles[0]);
-        strcpy(D_005376F8.CopyIcon, kMemCardIconFiles[1]);
-        strcpy(D_005376F8.DeleteIcon, kMemCardIconFiles[2]);
-        int result = func_0040A1A8(Unknown0018, &D_005376F8, 0x3C4);
+        gMemCardIconSys.Transparency = 0x60;
+        MEM_copy(gMemCardIconSys.Background, kMemCardIconBgColour, 0x40);
+        MEM_copy(gMemCardIconSys.LightDirection, kMemCardIconLightDir, 0x30);
+        MEM_copy(gMemCardIconSys.LightColor, kMemCardIconLightColour, 0x30);
+        MEM_copy(gMemCardIconSys.Ambient, kMemCardIconAmbient, 0x10);
+        strcpy(gMemCardIconSys.ListIcon, kMemCardIconFiles[0]);
+        strcpy(gMemCardIconSys.CopyIcon, kMemCardIconFiles[1]);
+        strcpy(gMemCardIconSys.DeleteIcon, kMemCardIconFiles[2]);
+        int result = func_0040A1A8(Unknown0018, &gMemCardIconSys, 0x3C4);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetState(1);
@@ -590,7 +590,7 @@ void cPS2MemCard::SetState(int state)
         break;
     }
     case 10: {
-        int result = func_0040A090(Unknown0018, &D_005376F8, 0x3C4);
+        int result = func_0040A090(Unknown0018, &gMemCardIconSys, 0x3C4);
         gLastMcSyncResult = result;
         if (result < 0) {
             SetBadFile(Unknown0028);

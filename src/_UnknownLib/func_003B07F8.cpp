@@ -31,7 +31,7 @@ RCMP::PspSonyFrame::PspSonyFrame(unsigned int width, unsigned int height)
     Unknown0C = 3;
     mReferenceCount = 0;
     m_Shp = static_cast<SHAPE*>(SHAPE_create(width, height, 0x20, 0, 0, RCMP::rcmp_sys.Unknown8, 0, 0xF0));
-    char* tag = static_cast<char*>(func_003B3D40(m_Shp));
+    char* tag = static_cast<char*>(SHAPE_findblock69(m_Shp));
     tag[4] = 0x32;
     tag[5] = 0x34;
     tag[6] = 0x30;

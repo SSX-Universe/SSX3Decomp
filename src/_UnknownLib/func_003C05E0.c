@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C05E0", func_003C05E0);
+INCLUDE_ASM("_UnknownLib/func_003C05E0", DTSENC_quantize8bit);
 #ifdef SKIP_ASM
 /* The DTS encoder's 8-bit quantizer (DevvyDont: DTSENC_quantize8Bit): scales 16 samples by scale on VU0,
    truncates them to integers and packs them to 16 bytes with MMI (ppach, ppacb). */
-void func_003C05E0(const float* samples, unsigned char* codes, float scale)
+void DTSENC_quantize8bit(const float* samples, unsigned char* codes, float scale)
 {
     __asm__ volatile("mfc1 $6, %2\n"
                      "qmtc2.ni $6, $vf5\n"

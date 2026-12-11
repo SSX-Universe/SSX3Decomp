@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C85D0", func_003C85D0);
+INCLUDE_ASM("_UnknownLib/func_003C85D0", MIX_audioslice);
 #ifdef SKIP_ASM
 // A filter chain node: its process function comes first.
 typedef struct tUnknownNode {
@@ -43,17 +43,17 @@ typedef struct {
 } tUnknownMixer;
 
 extern tUnknownMixer sndmix;
-extern float D_00515D80[]; // the effect send buffer
+extern float sndfxsend[]; // the effect send buffer
 
 void* memset(void* dest, int value, int size);
-void func_003C7600(float* level, float* buffer); // fades a left over level to 0
-int func_003C7AB0(tUnknownMixVoice* voice);      // ramps changed gains over the first frames
-void func_003C8430(int voice);                   // stops a voice
+void MIXI_interpolateto0(float* level, float* buffer); // fades a left over level to 0
+int SNDMIXI_volramp(tUnknownMixVoice* voice);      // ramps changed gains over the first frames
+void MIXI_stop(int voice);                   // stops a voice
 
 // Mixes one slice of the software mixer into the output buffers (MIX_audioslice in the DevvyDont decomp; name kept
 // func_): clears the mix buffers, mixes every playing voice into the outputs and the effect send, runs the hook and
 // each output's filters.
-void func_003C85D0(float** outs, int frames)
+void MIX_audioslice(float** outs, int frames)
 {
     tUnknownMixVoice* voice;
     int i;
@@ -64,20 +64,20 @@ void func_003C85D0(float** outs, int frames)
 
     for (i = 0; i < 1; i++) {
         if (sndmix.Unknown0F[i] != 0 && sndmix.Unknown100[i] != 0.0f) {
-            func_003C7600(&sndmix.Unknown100[i], D_00515D80);
+            MIXI_interpolateto0(&sndmix.Unknown100[i], sndfxsend);
         }
     }
     for (i = 0; i < sndmix.Unknown05; i++) {
         memset(sndmix.UnknownD0[i], 0, frames * 4);
         if (sndmix.UnknownE8[i] != 0.0f) {
-            func_003C7600(&sndmix.UnknownE8[i], sndmix.UnknownD0[i]);
+            MIXI_interpolateto0(&sndmix.UnknownE8[i], sndmix.UnknownD0[i]);
         }
     }
     for (j = 0; j < sndmix.Unknown04; j++) {
         voice = &sndmix.Unknown1DC[j];
         if (voice->Unknown00 == 2) {
             if (voice->Unknown01 != 0) {
-                k = func_003C7AB0(voice);
+                k = SNDMIXI_volramp(voice);
                 voice->Unknown01 = 0;
                 framesLeft = frames - k;
             } else {
@@ -88,7 +88,7 @@ void func_003C85D0(float** outs, int frames)
                 framesMixed = voice->Unknown40->Process(voice->Unknown40, framesLeft, sndmix.UnknownB0,
                                                         sndmix.UnknownB4, 0);
                 if (framesMixed < 0) {
-                    func_003C8430(j);
+                    MIXI_stop(j);
                 } else if (framesMixed != 0) {
                     voice->Unknown3C = sndmix.UnknownB4[framesMixed - 1];
                     for (i = 0; i < sndmix.Unknown05; i++) {
@@ -99,9 +99,9 @@ void func_003C85D0(float** outs, int frames)
                     }
                     for (i = 0; i < 1; i++) {
                         if (sndmix.Unknown0F[i] != 0 && voice->Unknown38[i] != 0.0f) {
-                            sndmix.Unknown1E0(framesMixed, sndmix.UnknownB4, D_00515D80 + k,
+                            sndmix.Unknown1E0(framesMixed, sndmix.UnknownB4, sndfxsend + k,
                                                   voice->Unknown38[i]);
-                            *(int*)((char*)D_00515D80 + 0x1800) = 0;
+                            *(int*)((char*)sndfxsend + 0x1800) = 0;
                         }
                     }
                 }

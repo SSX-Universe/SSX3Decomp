@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CFA98", func_003CFA98);
+INCLUDE_ASM("_UnknownLib/func_003CFA98", SNDI_sqrtseries);
 #ifdef SKIP_ASM
 // A series in x: 1 + x / 2 plus six terms, each the one before times x and a factor
 // (-1/4, -1/2, -5/8, -0.7, -3/4, -0.7857) (name unknown).
-float func_003CFA98(float x)
+float SNDI_sqrtseries(float x)
 {
     float term0 = x * 0.5f;
     float term1 = term0 * -0.25f * x;

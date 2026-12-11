@@ -12,7 +12,7 @@ int FILEDEV_getsize(int handle)
     int size;
 
     if (device == 1) {
-        size = func_003E48D8(fd, 0, 0, 0);
+        size = CDVD_getentry(fd, 0, 0, 0);
     } else {
         size = sceLseek(fd, 0, 2);
     }

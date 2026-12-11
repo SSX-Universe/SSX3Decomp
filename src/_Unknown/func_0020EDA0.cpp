@@ -43,8 +43,8 @@ extern tUnknownRadarMarker* gpRadarMarkers;
 extern int gHUDTrackerShown; // the tracker is shown
 extern int gRadarRidersReset; // the rider table has been reset and not filled in yet
 extern cFont* gpHUDPartFont;
-extern tUnknownRadarRider D_004C8BC8[6];
-extern tUnknownRadarIcon D_004C8C58[11]; // the bar, the viewer, AI riders, humans, the arrow, then the markers
+extern tUnknownRadarRider gRadarRiderInfo[6];
+extern tUnknownRadarIcon gRadarIcons[11]; // the bar, the viewer, AI riders, humans, the arrow, then the markers
 extern char D_004A2690[]; // "%d%%"
 
 // Moves value at most limit away from previous.
@@ -78,25 +78,25 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
     }
     int me = rider->getAIIndex();
     cAI* ai = SSXApp->Game->AI;
-    float myDistance = D_004C8BC8[me].Unknown08;
-    float myPos = D_004C8BC8[me].Unknown0C;
+    float myDistance = gRadarRiderInfo[me].Unknown08;
+    float myPos = gRadarRiderInfo[me].Unknown0C;
     int numRiders = ai->NumberOfRidersAllocated;
     for (int i = 0; i < 6; i++) {
         if (Unknown34 != me) {
-            D_004C8BC8[i].Unknown14 = 0;
+            gRadarRiderInfo[i].Unknown14 = 0;
         }
         if (i < numRiders) {
-            float offset = D_004C8BC8[i].Unknown0C - myPos;
+            float offset = gRadarRiderInfo[i].Unknown0C - myPos;
             if (offset < -2000.0f) {
                 offset = -2000.0f;
             } else if (offset > 2000.0f) {
                 offset = 2000.0f;
             }
-            if (D_004C8BC8[i].Unknown14 != 0) {
-                offset = limitStep(offset, D_004C8BC8[i].Unknown10, 46.296299f);
+            if (gRadarRiderInfo[i].Unknown14 != 0) {
+                offset = limitStep(offset, gRadarRiderInfo[i].Unknown10, 46.296299f);
             }
-            D_004C8BC8[i].Unknown10 = offset;
-            D_004C8BC8[i].Unknown14 = 1;
+            gRadarRiderInfo[i].Unknown10 = offset;
+            gRadarRiderInfo[i].Unknown14 = 1;
         }
     }
     tUnknownMenuVertex verts[4];
@@ -118,7 +118,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
 
     float windowStart = myDistance - 5000.0f;
     float windowEnd = windowStart + 10000.0f;
-    float done = D_004C8BC8[me].Unknown08 / header->Unknown10;
+    float done = gRadarRiderInfo[me].Unknown08 / header->Unknown10;
     static tARGB textColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
     static tARGB shadowColour = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     static t2Vector shadowOffset = t2Vector(2.0f, 2.0f);
@@ -143,17 +143,17 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
 
     // Arrows for the riders outside the window: at the top for those ahead, at the bottom (flipped) for those
     // behind.
-    tUnknownRadarIcon* arrow = &D_004C8C58[4];
+    tUnknownRadarIcon* arrow = &gRadarIcons[4];
     cTextureElement* arrowTexture = arrow->Unknown0C;
     for (int i = 0; i < numRiders; i++) {
-        float distance = D_004C8BC8[i].Unknown08;
+        float distance = gRadarRiderInfo[i].Unknown08;
         if (windowStart <= distance && distance <= windowEnd) {
             continue;
         }
         float v0 = arrowTexture->mBottom;
         float v1 = arrowTexture->mTop;
         float y = Unknown0C;
-        float x = Unknown10 + -D_004C8BC8[i].Unknown10 * 0.0050000004f;
+        float x = Unknown10 + -gRadarRiderInfo[i].Unknown10 * 0.0050000004f;
         float halfWidth = arrow->Unknown04 * 0.5f;
         if (distance > windowEnd) {
             y = Unknown08;
@@ -194,7 +194,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
     }
 
     // The bar, cut short where the window runs past the start or the finish.
-    cTextureElement* barTexture = D_004C8C58[0].Unknown0C;
+    cTextureElement* barTexture = gRadarIcons[0].Unknown0C;
     float nearY = Unknown18;
     float farY = Unknown14;
     if (header->Unknown10 < windowEnd) {
@@ -276,7 +276,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
     float shownStart = windowStart - margin;
     float shownEnd = windowEnd + margin;
     for (int i = 0; i < numRiders; i++) {
-        float distance = D_004C8BC8[i].Unknown08;
+        float distance = gRadarRiderInfo[i].Unknown08;
         if (distance < shownStart) {
             continue;
         }
@@ -288,7 +288,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
         int layer = 12;
         int icon = 1;
         if (me != i) {
-            x -= D_004C8BC8[i].Unknown10 * 0.0050000004f;
+            x -= gRadarRiderInfo[i].Unknown10 * 0.0050000004f;
             if (ai->Riders[i]->isHuman()) {
                 layer = 13;
                 icon = 3;
@@ -297,7 +297,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
                 icon = 2;
             }
         }
-        tUnknownRadarIcon* entry = &D_004C8C58[icon];
+        tUnknownRadarIcon* entry = &gRadarIcons[icon];
         cTextureElement* texture = entry->Unknown0C;
         float halfHeight = entry->Unknown08 * 0.5f;
         float y0 = y - halfHeight;
@@ -368,7 +368,7 @@ void tUnknownHUDRiderPart::renderProgress(cRider* rider)
             if (markers[i].Unknown00 == 1 && !showKind1) {
                 continue;
             }
-            tUnknownRadarIcon* entry = &D_004C8C58[markers[i].Unknown00 + 5];
+            tUnknownRadarIcon* entry = &gRadarIcons[markers[i].Unknown00 + 5];
             cTextureElement* texture = entry->Unknown0C;
             float y = Unknown18 - (distance - windowStart) * Unknown1C;
             float halfWidth = entry->Unknown04 * 0.5f;

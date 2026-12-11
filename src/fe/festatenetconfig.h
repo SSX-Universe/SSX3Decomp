@@ -27,7 +27,7 @@ struct tUnknownEventOptions {
     /* 0x8 */ int Unknown08;
     /* 0xC */ int Unknown0C;
 };
-extern tUnknownEventOptions D_00441268; // the first per-event table
+extern tUnknownEventOptions kChallengeEventOptions_Default; // the first per-event table
 
 // The online screens' class names come from the memory tags their allocations pass (cFEStateAuthDNAS from
 // the July 17 prototype). Only what decompiled code uses is declared.
@@ -368,7 +368,7 @@ inline void cFEStateChatRoom::onMenuGainFocus(cUIGroup* group)
 // Out-of-line copies in inline/festatenetconfig_1E0950 (#pragma implementation).
 
 inline cFEStateChallengePopup::cFEStateChallengePopup()
-    : cFEStateNet(0, 0), Unknown6D0(false), Unknown6D8(&D_00441268)
+    : cFEStateNet(0, 0), Unknown6D0(false), Unknown6D8(&kChallengeEventOptions_Default)
 {
 }
 

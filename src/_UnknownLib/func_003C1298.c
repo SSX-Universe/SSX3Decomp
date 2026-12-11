@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C1298", func_003C1298);
+INCLUDE_ASM("_UnknownLib/func_003C1298", SNDDRV_freeendedvoices);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0; // the key
@@ -52,44 +52,44 @@ typedef struct {
 } tUnknown0050A8E8;
 
 extern tUnknown0050A8E8 sndgs;
-extern tUnknown0050AD00 D_0050AD00;
+extern tUnknown0050AD00 SndDrvPs2;
 
 void SNDVOICEI_free__Fi(int voice);
 
 // Frees the driver voices whose sound has ended on the IOP (SNDDRV_getEndedVoices in the DevvyDont decomp; name kept
 // func_).
-void func_003C1298(void)
+void SNDDRV_freeendedvoices(void)
 {
     int i;
     int j;
     int groupVoice;
 
     for (i = 0; i < sndgs.Unknown30; i++) {
-        if (D_0050AD00.UnknownCB0->Unknown020[i].Unknown0 != 0 && sndgs.Unknown1F0[i].Unknown28 == -1) {
-            if (D_0050AD00.Unknown83C[i].Unknown0 != D_0050AD00.UnknownCB0->Unknown020[i].Unknown0) {
-                D_0050AD00.Unknown83C[i].Unknown4 = D_0050AD00.UnknownCB0->Unknown020[i].Unknown0 & 0x7FFFFF;
+        if (SndDrvPs2.UnknownCB0->Unknown020[i].Unknown0 != 0 && sndgs.Unknown1F0[i].Unknown28 == -1) {
+            if (SndDrvPs2.Unknown83C[i].Unknown0 != SndDrvPs2.UnknownCB0->Unknown020[i].Unknown0) {
+                SndDrvPs2.Unknown83C[i].Unknown4 = SndDrvPs2.UnknownCB0->Unknown020[i].Unknown0 & 0x7FFFFF;
             }
-            if (D_0050AD00.Unknown83C[i].Unknown4 == 0) {
+            if (SndDrvPs2.Unknown83C[i].Unknown4 == 0) {
                 for (j = 0; j < sndgs.Unknown1F0[i].Unknown23; j++) {
                     groupVoice = sndgs.Unknown1F0[i].Unknown04[j];
-                    D_0050AD00.UnknownCB0->Unknown020[groupVoice].Unknown0 = 0;
+                    SndDrvPs2.UnknownCB0->Unknown020[groupVoice].Unknown0 = 0;
                     SNDVOICEI_free__Fi(groupVoice);
                     if (sndgs.Unknown49 == 2) {
-                        D_0050AD00.UnknownCB0->Unknown020[groupVoice + 0x18].Unknown0 = 0;
+                        SndDrvPs2.UnknownCB0->Unknown020[groupVoice + 0x18].Unknown0 = 0;
                     }
                 }
             }
         }
     }
     for (i = 0; i < sndgs.Unknown2F; i++) {
-        if (D_0050AD00.UnknownCB0->Unknown1A0[i].Unknown0 != 0 && sndgs.Unknown1F0[i + sndgs.Unknown30].Unknown28 == -1) {
-            if (D_0050AD00.Unknown9BC[i].Unknown0 != D_0050AD00.UnknownCB0->Unknown1A0[i].Unknown0) {
-                D_0050AD00.Unknown9BC[i].Unknown4 = 0;
+        if (SndDrvPs2.UnknownCB0->Unknown1A0[i].Unknown0 != 0 && sndgs.Unknown1F0[i + sndgs.Unknown30].Unknown28 == -1) {
+            if (SndDrvPs2.Unknown9BC[i].Unknown0 != SndDrvPs2.UnknownCB0->Unknown1A0[i].Unknown0) {
+                SndDrvPs2.Unknown9BC[i].Unknown4 = 0;
             }
-            if (D_0050AD00.Unknown9BC[i].Unknown4 == -1) {
+            if (SndDrvPs2.Unknown9BC[i].Unknown4 == -1) {
                 for (j = 0; j < sndgs.Unknown1F0[i + sndgs.Unknown30].Unknown23; j++) {
                     groupVoice = sndgs.Unknown1F0[i + sndgs.Unknown30].Unknown04[j];
-                    D_0050AD00.UnknownCB0->Unknown1A0[groupVoice - sndgs.Unknown30].Unknown0 = 0;
+                    SndDrvPs2.UnknownCB0->Unknown1A0[groupVoice - sndgs.Unknown30].Unknown0 = 0;
                     SNDVOICEI_free__Fi(groupVoice);
                 }
             }

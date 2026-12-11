@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9F58", func_003C9F58);
+INCLUDE_ASM("_UnknownLib/func_003C9F58", SFILTER_unpackxaf);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x1C];
@@ -13,7 +13,7 @@ typedef struct {
 int func_003CCF90(int source, int** output, int count);
 void* memset(void* dest, int value, unsigned int size);
 
-int func_003C9F58(tUnknown003C9F58* stream, int count, int unused, int* output)
+int SFILTER_unpackxaf(tUnknown003C9F58* stream, int count, int unused, int* output)
 {
     int read;
     if (stream->Unknown28 >= stream->Unknown24) {

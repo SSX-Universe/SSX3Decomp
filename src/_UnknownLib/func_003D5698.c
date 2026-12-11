@@ -18,9 +18,9 @@ typedef struct {
 } tUnknownPathSlot;
 
 extern unsigned char D_0044F42C; // the path system is up
-extern unsigned int D_0044F430;  // the selected id
-extern tUnknownPathPlayer* D_0044F420;
-extern tUnknownPathSlot D_00517610[];
+extern unsigned int pflock;  // the selected id
+extern tUnknownPathPlayer* pfstate;
+extern tUnknownPathSlot pfstates[];
 int PATHI_switchproject(int index); // selects a player
 void PATHI_fade(void* voice, int volume, int milliseconds, int unused);
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
@@ -38,17 +38,17 @@ void PATH_fade(unsigned int mask, int volume, int milliseconds)
     if (D_0044F42C == 0) {
         return;
     }
-    if (D_0044F430 != 0) {
+    if (pflock != 0) {
         return;
     }
     if (PATHI_switchproject(-1) == 0) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Data == 0) {
+        if (pfstates[i].Data == 0) {
             continue;
         }
-        id = D_00517610[i].Id;
+        id = pfstates[i].Id;
         if (hasBits(id & 0xF0000000, mask) == 0) {
             continue;
         }
@@ -59,13 +59,13 @@ void PATH_fade(unsigned int mask, int volume, int milliseconds)
             continue;
         }
         for (j = 0; j < 24; j++) {
-            void* voice = D_0044F420->Voices[j];
+            void* voice = pfstate->Voices[j];
             if (voice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
-                PATHI_fade(voice, volume, milliseconds, D_0044F420->Unknown18);
+                PATHI_fade(voice, volume, milliseconds, pfstate->Unknown18);
             }
         }
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
 }
 #endif

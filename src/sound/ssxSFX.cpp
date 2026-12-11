@@ -2397,7 +2397,7 @@ void cSSXAudio::CountdownGateDrop()
         if (race->getGamePath() == 1 || race->getGamePath() == 2) {
             StartGateDropSpeech();
         } else if (SSXApp->GameModeMan->bIsLastHeat) {
-            func_002A3400();
+            PlayPAMedalRunIntro();
             GetSpeechSys()->SPEECH_Choose(0);
             if (IsRaceEvent() || IsSlopestyleEvent()) {
                 Unknown5774 = 1;

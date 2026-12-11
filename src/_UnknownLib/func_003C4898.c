@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C4898", func_003C4898);
+INCLUDE_ASM("_UnknownLib/func_003C4898", SNDDRV_waittransfer);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown0;
@@ -20,18 +20,18 @@ typedef struct {
     unsigned int Unknown180;
 } tUnknown0050A8E8;
 
-extern tUnknown0050AD00 D_0050AD00;
+extern tUnknown0050AD00 SndDrvPs2;
 extern tUnknown0050A8E8 sndgs;
-void func_003C4450(int arg);
+void SNDDRV_startnexttransfer(int arg);
 
-int func_003C4898(int id)
+int SNDDRV_waittransfer(int id)
 {
-    if (D_0050AD00.Unknown0CC0 > 0) {
+    if (SndDrvPs2.Unknown0CC0 > 0) {
         int i;
         for (i = 0; i < 28; i++) {
-            if (D_0050AD00.Unknown0CC8[i].Unknown0 == id) {
-                if (D_0050AD00.Unknown0CC4 + 500 < sndgs.Unknown180) {
-                    func_003C4450(0);
+            if (SndDrvPs2.Unknown0CC8[i].Unknown0 == id) {
+                if (SndDrvPs2.Unknown0CC4 + 500 < sndgs.Unknown180) {
+                    SNDDRV_startnexttransfer(0);
                 }
                 return 0;
             }

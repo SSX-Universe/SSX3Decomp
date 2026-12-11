@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF498", func_003CF498);
+INCLUDE_ASM("_UnknownLib/func_003CF498", SFILTER_twopoleinit);
 #ifdef SKIP_ASM
 typedef struct {
     int (*Unknown00)();
@@ -17,12 +17,12 @@ typedef struct {
     int Unknown3C;
 } tUnknown003CF498;
 
-int func_003CF408();
+int SFILTER_twopole();
 
-int func_003CF498(tUnknown003CF498* object)
+int SFILTER_twopoleinit(tUnknown003CF498* object)
 {
     object->Unknown08 = 0;
-    object->Unknown00 = func_003CF408;
+    object->Unknown00 = SFILTER_twopole;
     object->Unknown0C = 0;
     object->Unknown10 = 0;
     object->Unknown14 = 0;

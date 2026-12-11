@@ -8,7 +8,7 @@ struct tUnknownSlotRequest {
     /* 0x8 */ int Position;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AEB40).
+// One music stream slot (unnamed, see gMusicStreamSlots and func_002AEB40).
 struct tUnknownMusicSlot {
     /* 0x00 */ int Handle;
     /* 0x04 */ int Patch;
@@ -29,7 +29,7 @@ struct tUnknownMusicSlot {
     /* 0x6C */ tUnknownSlotRequest* Requests;
 };
 
-extern tUnknownMusicSlot* D_004D3E98[];
+extern tUnknownMusicSlot* gMusicStreamSlots[];
 
 INCLUDE_ASM("_Unknown/func_002AEFA8", PATHI_serviceplayers__Fi);
 #ifdef SKIP_ASM
@@ -39,7 +39,7 @@ void PATHI_serviceplayers(int reset)
 {
     SNDSYS_entercritical();
     for (int i = 0; i < 24; i++) {
-        tUnknownMusicSlot* slot = D_004D3E98[i];
+        tUnknownMusicSlot* slot = gMusicStreamSlots[i];
         if (slot == 0) {
             continue;
         }

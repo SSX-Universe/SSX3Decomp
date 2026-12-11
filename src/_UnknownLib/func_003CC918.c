@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CC918", func_003CC918);
+INCLUDE_ASM("_UnknownLib/func_003CC918", CODASetNew);
 #ifdef SKIP_ASM
-extern int D_00517604[];
+extern int codanewhook[];
 
-void func_003CC918(int value) {
-    D_00517604[0] = value;
+void CODASetNew(int value) {
+    codanewhook[0] = value;
 }
 #endif

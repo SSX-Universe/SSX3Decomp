@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF7D0", func_003CF7D0);
+INCLUDE_ASM("_UnknownLib/func_003CF7D0", SFILTER_echo);
 #ifdef SKIP_ASM
 // The echo node and its input node; only what this function uses is declared.
 struct tUnknownEchoNode;
@@ -24,7 +24,7 @@ typedef struct tUnknownEchoNode {
 // input, then in chunks that stop at the end of the circular delay line a VU0 loop computes per sample
 // d' = d * k.x + in, out = d' * k.y + d, writing d' back into the line and out to dst. It processes the full n even
 // when the input produced fewer frames; chunks must be multiples of 16.
-int func_003CF7D0(tUnknownEchoNode* self, int n, float* srcBuf, float* dstBuf)
+int SFILTER_echo(tUnknownEchoNode* self, int n, float* srcBuf, float* dstBuf)
 {
     float* src;
     float* dst;

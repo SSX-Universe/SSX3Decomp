@@ -25,10 +25,10 @@ typedef struct {
     char Unknown38[0x8F0];
 } tUnknown00517610;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
-extern int D_0044F430[];
-extern void* D_0044F420[];
+extern int pflock[];
+extern void* pfstate[];
 
 int PATHI_switchproject(int value);
 void* func_memset(void* dest, int value, int size) __asm__("memset"); // not the builtin, as retail calls it
@@ -49,7 +49,7 @@ int PATH_branchto(unsigned int mask, int val)
     tUnknownPathItem item;
     tUnknownPathEvent eventHeader;
     unsigned int i;
-    if (D_0044F42C[0] == 0 || D_0044F430[0] != 0 || PATHI_switchproject(-1) == 0) {
+    if (D_0044F42C[0] == 0 || pflock[0] != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     func_memset(&eventHeader, 0, 16);
@@ -62,9 +62,9 @@ int PATH_branchto(unsigned int mask, int val)
     PATHI_addaction(&eventHeader, &item);
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        playerMask = D_00517610[i].Unknown30;
+        playerMask = pfstates[i].Unknown30;
         if (has(playerMask & 0xF0000000, mask) == 0)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
@@ -73,8 +73,8 @@ int PATH_branchto(unsigned int mask, int val)
             continue;
         PATHI_addevent(mask, PATHI_copyevent(&eventHeader));
     }
-    D_0044F430[0] = 0;
-    D_0044F420[0] = 0;
+    pflock[0] = 0;
+    pfstate[0] = 0;
     return 0;
 }
 #endif

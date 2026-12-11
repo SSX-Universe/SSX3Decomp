@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6138", func_003F6138);
+INCLUDE_ASM("_UnknownLib/func_003F6138", UsbKbdSyncRead);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -26,11 +26,11 @@ typedef struct {
     int UnknownB0;
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
 int func_0040C810(int mode, int* result);
 
-int func_003F6138()
+int UsbKbdSyncRead()
 {
     int result;
     int status = func_0040C810(0, &result);
@@ -38,13 +38,13 @@ int func_003F6138()
         return status;
     }
     {
-        tUnknown00525F80Entry* entry = &D_00525F80.UnknownA8[D_00525F80.UnknownA4];
-        if (entry->Unknown08 > 0 || entry->Unknown04 != D_00525F80.UnknownB0
-            || entry->Unknown00 != D_00525F80.UnknownAC) {
+        tUnknown00525F80Entry* entry = &usbkbdstate.UnknownA8[usbkbdstate.UnknownA4];
+        if (entry->Unknown08 > 0 || entry->Unknown04 != usbkbdstate.UnknownB0
+            || entry->Unknown00 != usbkbdstate.UnknownAC) {
             entry->Unknown88 = 1;
         }
-        D_00525F80.UnknownA0 = 0;
-        D_00525F80.Unknown9C = 0;
+        usbkbdstate.UnknownA0 = 0;
+        usbkbdstate.Unknown9C = 0;
     }
     return status;
 }

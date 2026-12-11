@@ -21,9 +21,9 @@ unsigned char kSaveIconData[] = {
 cSharedLoginMan* SharedLoginMan = 0;
 int gLoginMemCardRequest = 0;
 cPS2MemCard* gpLoginMemCard = 0;
-int D_004A33DC = 0;
-int D_004A33E0 = 0;
-int D_004A33E4 = 0;
+int gSharedLoginDevice = 0;
+int gSharedLoginDeviceFailed = 0;
+int gSharedLoginRetries = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A33E8[] = "%s/%s";
@@ -72,9 +72,9 @@ void cSharedLoginMan::init()
     gLoginMemCardRequest = 0;
     Unknown4 = 0;
     gSharedLoginConfig.Unknown0 = &gSharedLoginCallbacks;
-    D_004A33E0 = 0;
-    D_004A33DC = 0;
-    D_004A33E4 = 0;
+    gSharedLoginDeviceFailed = 0;
+    gSharedLoginDevice = 0;
+    gSharedLoginRetries = 0;
     gSharedLoginConfig.Unknown4 = 0;
     SLoginInit(&gSharedLoginConfig);
     MEM_fill(D_00537190, 0, 0x40);
@@ -97,7 +97,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginCheckDevice__FP15cSharedLoginMan
 void sharedLoginCheckDevice(cSharedLoginMan* login)
 {
     if (!gpLoginMemCard->IsBusy()) {
-        gpLoginMemCard->CheckDevice(D_004A33DC);
+        gpLoginMemCard->CheckDevice(gSharedLoginDevice);
     }
 }
 #endif
@@ -234,7 +234,7 @@ INCLUDE_ASM("online/sharedloginman", startLoad__15cSharedLoginMan);
 void cSharedLoginMan::startLoad()
 {
     Unknown4 = 0;
-    D_004A33E0 = 0;
+    gSharedLoginDeviceFailed = 0;
     MEM_fill(gLoginWorkBuffer, 0, 0x24);
     int result = SLoginLoadStart(gLoginWorkBuffer); // unused; keeping it in a local gives retail's registers
     State = 3;
@@ -286,7 +286,7 @@ INCLUDE_ASM("online/sharedloginman", startSave__15cSharedLoginMan);
 int cSharedLoginMan::startSave()
 {
     Unknown4 = 0;
-    D_004A33E0 = 0;
+    gSharedLoginDeviceFailed = 0;
     int result = SLoginSaveStart(gLoginWorkBuffer);
     State = 7;
     return result;
@@ -298,7 +298,7 @@ INCLUDE_ASM("online/sharedloginman", startCreate__15cSharedLoginMan);
 int cSharedLoginMan::startCreate()
 {
     Unknown4 = 0;
-    D_004A33E0 = 0;
+    gSharedLoginDeviceFailed = 0;
     int result = SLoginCreateStart(kSaveIconData, gLoginWorkBuffer);
     State = 0xB;
     return result;
@@ -310,7 +310,7 @@ INCLUDE_ASM("online/sharedloginman", startDelete__15cSharedLoginMan);
 int cSharedLoginMan::startDelete()
 {
     Unknown4 = 0;
-    D_004A33E0 = 0;
+    gSharedLoginDeviceFailed = 0;
     int result = SLoginDeleteStart();
     State = 0xF;
     return result;
@@ -322,7 +322,7 @@ INCLUDE_ASM("online/sharedloginman", resetLogin__15cSharedLoginMan);
 void cSharedLoginMan::resetLogin()
 {
     Unknown4 = 0;
-    D_004A33E0 = 0;
+    gSharedLoginDeviceFailed = 0;
     State = 0x13;
 }
 #endif
@@ -385,9 +385,9 @@ void SFIOMountCallback(const void* source)
 {
     unsigned char converted[0x10];
     SFIOGetDeviceInformation(source, reinterpret_cast<char*>(converted));
-    D_004A33E4 = 9;
+    gSharedLoginRetries = 9;
     int device = converted[0];
-    D_004A33DC = device;
+    gSharedLoginDevice = device;
     gpLoginMemCard->SelectDevice(device);
     gLoginMemCardRequest = 1;
 }
@@ -542,13 +542,13 @@ int SFIOProcessCallback(int* status, int* value)
     }
     switch (gLoginMemCardRequest) {
     case 1:
-        if (D_004A33E4 > 0) {
+        if (gSharedLoginRetries > 0) {
             *status = 1;
-            D_004A33E4--;
-            gpLoginMemCard->SelectDevice(D_004A33DC);
+            gSharedLoginRetries--;
+            gpLoginMemCard->SelectDevice(gSharedLoginDevice);
             return 0;
         }
-        D_004A33E0 = 1;
+        gSharedLoginDeviceFailed = 1;
         break;
     case 2:
         if (gpLoginMemCard->Unknown0054 <= 0) {

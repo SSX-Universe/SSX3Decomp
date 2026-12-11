@@ -8,7 +8,7 @@ void voipStop(void* object)
 {
     int* active = static_cast<int*>(object);
     if (*active) {
-        func_003F6AF0();
+        IopRpcVoipStop();
         *active = 0;
     }
 }

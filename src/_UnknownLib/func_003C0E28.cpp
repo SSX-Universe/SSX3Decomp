@@ -2,7 +2,7 @@
 #include "snd.h"
 
 extern char* D_0050B9B0; // an object of the platform layer; its byte 0x13 holds the IOP CPU resample quality
-extern "C" void func_003C8148(int value); // sets the resample quality
+extern "C" void MIX_setresamplequality(int value); // sets the resample quality
 
 INCLUDE_ASM("_UnknownLib/func_003C0E28", SNDPLATFORM_outputset__Fv);
 #ifdef SKIP_ASM
@@ -72,7 +72,7 @@ int SNDPLATFORM_outputset()
     if (set.maxstreams > 0x20) {
         set.maxstreams = 0x20;
     }
-    func_003C8148(set.resamplequality);
+    MIX_setresamplequality(set.resamplequality);
     if (state->sso.set.fastramaddr && (reinterpret_cast<unsigned int>(set.fastramaddr) & 0xF)) {
         set.fastramaddr = reinterpret_cast<void*>(((reinterpret_cast<unsigned int>(set.fastramaddr) + 0xF) >> 4) << 4);
         set.fastramsize -= 0x10;

@@ -71,7 +71,7 @@ void tUnknownIopLoader::exitMsifRpc()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_00319820);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", ResetIopAndLoadModules);
 #ifdef SKIP_ASM
 extern "C" void func_00426408(int arg);
 extern "C" int sceCdInit(int mode);
@@ -81,7 +81,7 @@ extern "C" int sceSifSyncIop(void);
 extern "C" void sceSifInitIopHeap(void);
 
 // Reboots the IOP with the DNAS 2.71 image (unnamed) and waits for it to come back.
-extern "C" void func_00319820(tUnknownIopLoader* loader)
+extern "C" void ResetIopAndLoadModules(tUnknownIopLoader* loader)
 {
     char path[256];
     func_00426408(0);
@@ -97,14 +97,14 @@ extern "C" void func_00319820(tUnknownIopLoader* loader)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", func_003198A0);
+INCLUDE_ASM("_Unknown/tUnknownIopLoader", PowerOffThread);
 #ifdef SKIP_ASM
 extern "C" int sceDevctl(const char* devname, int cmd, const void* arg, unsigned int arglen, void* bufp, unsigned int buflen);
 extern "C" int sceCdPowerOff(int* result);
 
 // The thread that powers the console off (unnamed): waits on the semaphore, tells the DEV9 device to shut down
 // (command 0x4402) and asks the drive to power off until it accepts. Never returns.
-extern "C" void func_003198A0(int semaId)
+extern "C" void PowerOffThread(int semaId)
 {
     for (;;) {
         WaitSema(semaId);
@@ -119,7 +119,7 @@ extern "C" void func_003198A0(int semaId)
 
 INCLUDE_ASM("_Unknown/tUnknownIopLoader", powerOffCallback__Fi);
 #ifdef SKIP_ASM
-// The drive power-off callback (unnamed): wakes the power-off thread (func_003198A0) through its semaphore.
+// The drive power-off callback (unnamed): wakes the power-off thread (PowerOffThread) through its semaphore.
 void powerOffCallback(int semaId)
 {
     iSignalSema(semaId);
@@ -134,7 +134,7 @@ extern char gPowerOffThreadStack[];                  // the 0x2000-byte stack of
 extern int gPowerOffSema;                     // its semaphore (gp data)
 extern int gPowerOffThreadId;                     // its thread id (gp data)
 
-// Only when the DEV9 module is loaded: creates the semaphore and the thread (func_003198A0, which waits on it) that
+// Only when the DEV9 module is loaded: creates the semaphore and the thread (PowerOffThread, which waits on it) that
 // power the console off, and registers powerOffCallback as the drive power-off callback.
 void tUnknownIopLoader::startPowerOffThread()
 {
@@ -147,7 +147,7 @@ void tUnknownIopLoader::startPowerOffThread()
         gPowerOffSema = CreateSema(&sema);
         thread.stackSize = 0x2000;
         thread.gpReg = &_gp;
-        thread.entry = reinterpret_cast<void (*)(void*)>(func_003198A0);
+        thread.entry = reinterpret_cast<void (*)(void*)>(PowerOffThread);
         thread.stack = gPowerOffThreadStack;
         thread.initPriority = 1;
         gPowerOffThreadId = CreateThread(&thread);

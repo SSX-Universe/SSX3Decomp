@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E4040", func_003E4040);
+INCLUDE_ASM("_UnknownLib/func_003E4040", CDVD_init);
 #ifdef SKIP_ASM
 // An ISO 9660 directory record.
 typedef struct {
@@ -98,17 +98,17 @@ typedef struct {
 } tUnknownSemaParam;
 
 extern tUnknown00450C10 gFileSysOpts;
-extern tUnknown00450C58 D_00450C58;
-extern tUnknownFileEntry* D_00450C68 __attribute__((section(".data")));
-extern unsigned int D_00450C6C __attribute__((section(".data")));     // the number of files listed
-extern int D_00450C70 __attribute__((section(".data")));              // the hash seed
-extern tUnknown00519C40 D_00519C40;
+extern tUnknown00450C58 cdoptions;
+extern tUnknownFileEntry* cdfilelist __attribute__((section(".data")));
+extern unsigned int cdnumfiles __attribute__((section(".data")));     // the number of files listed
+extern int cdhashseed __attribute__((section(".data")));              // the hash seed
+extern tUnknown00519C40 gDiscState;
 extern char D_00495DE0[];           // "Named Dir"
 extern char D_00495DF0[];           // "/"
-extern char D_00519C80[];           // the sector buffer
+extern char cdsectorbuffer[];           // the sector buffer
 extern char D_0051A480[];           // the callback thread's stack
 extern char D_0051AC80[];           // the reader thread's stack
-extern char D_0051EC80[];           // the current path
+extern char cdcurrentpath[];           // the current path
 extern int D_004A30F0[];             // the global pointer
 
 void MEM_fill(void* dest, int value, int size);
@@ -123,22 +123,22 @@ char* strcpy(char* dest, const char* source);
 char* strcat(char* dest, const char* source);
 int strlen(const char* string);
 int strncmp(const char* a, const char* b, int count);
-tUnknownDirRecord* func_003E3618(void);                                   // reads the current sector
-void func_003E3758(unsigned int sector, unsigned int count);              // lists a directory
-int func_003E39A8(tUnknownFileEntry* list, void* table, int count, int seed); // builds the file table
+tUnknownDirRecord* CDVD_readsector(void);                                   // reads the current sector
+void CDVD_scandir(unsigned int sector, unsigned int count);              // lists a directory
+int CDVD_buildfiletable(tUnknownFileEntry* list, void* table, int count, int seed); // builds the file table
 int CreateSema(void* param);
 int CreateThread(void* param);
 int StartThread(int thread, void* arg);
 void sceCdInitEeCB(int priority, void* stack, int size);
 int sceCdCallback(void* function);
-void func_003E3BE0(void);           // the reader thread
-void func_003E3AD8(void);           // the read callback
-void func_003E4000(void);           // checks for a failed read
+void CDVD_readerthread(void);           // the reader thread
+void CDVD_readcallback(void);           // the read callback
+void CDVD_checkread(void);           // checks for a failed read
 void SYNCTASK_add(void (*task)(void), int a, int b);
 
 // Starts the CD file system and builds its file table of up to n files; returns the number of files, or 0
 // (CDVD_initFileSystem in the DevvyDont decomp; name kept func_).
-unsigned int func_003E4040(unsigned int n, void* files)
+unsigned int CDVD_init(unsigned int n, void* files)
 {
     tUnknownThreadParam tp;
     tUnknownSemaParam sp;
@@ -153,12 +153,12 @@ unsigned int func_003E4040(unsigned int n, void* files)
     tUnknownDirRecord* rec;
 
     ok = 0;
-    MEM_fill(&D_00519C40, 0, 0x40);
-    MEM_fill(files, 0, (D_00450C58.Unknown4 + 0xC) * n);
+    MEM_fill(&gDiscState, 0, 0x40);
+    MEM_fill(files, 0, (cdoptions.Unknown4 + 0xC) * n);
     if (sceCdInit(0) == 0) {
         return 0;
     }
-    sceCdMmode(D_00450C58.Unknown8);
+    sceCdMmode(cdoptions.Unknown8);
     sceCdDiskReady(0);
     if (sceCdGetDiskType() == 18 || sceCdGetDiskType() == 20) {
         ok = 1;
@@ -168,16 +168,16 @@ unsigned int func_003E4040(unsigned int n, void* files)
     }
     sceCdDiskReady(0);
     sceCdGetToc(toc);
-    D_00519C40.Unknown1C[1] = 1;
-    D_00519C40.Unknown2C = 0x10;
-    D_00519C40.Unknown1C[0] = 0;
-    D_00519C40.Unknown1C[2] = 0;
+    gDiscState.Unknown1C[1] = 1;
+    gDiscState.Unknown2C = 0x10;
+    gDiscState.Unknown1C[0] = 0;
+    gDiscState.Unknown1C[2] = 0;
     FlushCache(0);
-    D_00450C68 = gFileSysOpts.Unknown04(D_00495DE0, n * 264, 0);
-    MEM_clear(D_00450C68, n * 264);
+    cdfilelist = gFileSysOpts.Unknown04(D_00495DE0, n * 264, 0);
+    MEM_clear(cdfilelist, n * 264);
     if (gFileSysOpts.Unknown20 != 0) {
         builtinFile = gFileSysOpts.Unknown20;
-        dirEntry = D_00450C68;
+        dirEntry = cdfilelist;
         while (*builtinFile->Unknown0 != 0) {
             strcpy(path, builtinFile->UnknownC + 7);
             for (pathChar = path; *pathChar != 0; pathChar++) {
@@ -191,55 +191,55 @@ unsigned int func_003E4040(unsigned int n, void* files)
             strcpy(dirEntry->Unknown000, path);
             dirEntry->Unknown100 = builtinFile->Unknown4;
             dirEntry->Unknown104 = builtinFile->Unknown8;
-            D_00450C6C++;
+            cdnumfiles++;
             dirEntry++;
             builtinFile++;
         }
     } else {
-        pvd = (tUnknownVolume*)func_003E3618();
-        D_0051EC80[1] = 0;
-        D_0051EC80[0] = '/';
-        if (*D_00450C58.Unknown0 != 0) {
-            D_00519C40.Unknown2C = pvd->Unknown9C.Unknown02;
-            for (rec = func_003E3618(); (char*)rec <= D_00519C80 + 0x800; rec = (tUnknownDirRecord*)((char*)rec + rec->Unknown00)) {
-                if (strncmp(rec->Unknown21, D_00450C58.Unknown0, rec->Unknown20) == 0) {
-                    strcat(D_0051EC80, D_00450C58.Unknown0);
-                    strcat(D_0051EC80, D_00495DF0);
-                    func_003E3758(rec->Unknown02, (rec->Unknown0A + 0x7FF) >> 11);
+        pvd = (tUnknownVolume*)CDVD_readsector();
+        cdcurrentpath[1] = 0;
+        cdcurrentpath[0] = '/';
+        if (*cdoptions.Unknown0 != 0) {
+            gDiscState.Unknown2C = pvd->Unknown9C.Unknown02;
+            for (rec = CDVD_readsector(); (char*)rec <= cdsectorbuffer + 0x800; rec = (tUnknownDirRecord*)((char*)rec + rec->Unknown00)) {
+                if (strncmp(rec->Unknown21, cdoptions.Unknown0, rec->Unknown20) == 0) {
+                    strcat(cdcurrentpath, cdoptions.Unknown0);
+                    strcat(cdcurrentpath, D_00495DF0);
+                    CDVD_scandir(rec->Unknown02, (rec->Unknown0A + 0x7FF) >> 11);
                     break;
                 }
             }
         } else {
-            func_003E3758(pvd->Unknown9C.Unknown02, (pvd->Unknown9C.Unknown0A + 0x7FF) >> 11);
+            CDVD_scandir(pvd->Unknown9C.Unknown02, (pvd->Unknown9C.Unknown0A + 0x7FF) >> 11);
         }
     }
-    if (n < D_00450C6C) {
-        gFileSysOpts.Unknown08(D_00450C68);
-        D_00450C68 = 0;
-        D_00450C6C = 0;
+    if (n < cdnumfiles) {
+        gFileSysOpts.Unknown08(cdfilelist);
+        cdfilelist = 0;
+        cdnumfiles = 0;
         return 0;
     }
-    D_00519C40.Unknown38 = files;
-    D_00519C40.Unknown04 = D_00450C6C;
-    D_00519C40.Unknown18 = func_003E39A8(D_00450C68, files, D_00450C6C, D_00450C70);
-    gFileSysOpts.Unknown08(D_00450C68);
-    D_00450C6C = 0;
+    gDiscState.Unknown38 = files;
+    gDiscState.Unknown04 = cdnumfiles;
+    gDiscState.Unknown18 = CDVD_buildfiletable(cdfilelist, files, cdnumfiles, cdhashseed);
+    gFileSysOpts.Unknown08(cdfilelist);
+    cdnumfiles = 0;
     sp.Unknown08 = 0;
     sp.Unknown04 = 0x20;
-    D_00450C68 = 0;
-    D_00519C40.Unknown0C = CreateSema(&sp);
-    tp.Unknown04 = func_003E3BE0;
+    cdfilelist = 0;
+    gDiscState.Unknown0C = CreateSema(&sp);
+    tp.Unknown04 = CDVD_readerthread;
     tp.Unknown08 = D_0051AC80;
     tp.Unknown10 = D_004A30F0;
     tp.Unknown0C = 0x4000;
     tp.Unknown14 = 0xC;
     tp.Unknown20 = 0;
-    D_00519C40.Unknown08 = CreateThread(&tp);
-    StartThread(D_00519C40.Unknown08, 0);
+    gDiscState.Unknown08 = CreateThread(&tp);
+    StartThread(gDiscState.Unknown08, 0);
     sceCdInitEeCB(11, D_0051A480, 0x800);
-    sceCdCallback(func_003E3AD8);
-    D_00519C40.Unknown3C = D_00519C80;
-    SYNCTASK_add(func_003E4000, 0, 0);
-    return D_00519C40.Unknown04;
+    sceCdCallback(CDVD_readcallback);
+    gDiscState.Unknown3C = cdsectorbuffer;
+    SYNCTASK_add(CDVD_checkread, 0, 0);
+    return gDiscState.Unknown04;
 }
 #endif

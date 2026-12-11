@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CE118", func_003CE118);
+INCLUDE_ASM("_UnknownLib/func_003CE118", SNDDRV_getsamplechan);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (see include/snd.h for the PSP names).
 typedef struct {
@@ -23,7 +23,7 @@ extern tUnknownSndGlobals sndgs;
 
 // Which sample channel (1 to 5) of its master a voice is; 0 when it has no master (the master's own slot 0 also gives
 // 0). Devvy: SNDDRV_getsamplechan.
-int func_003CE118(int voice)
+int SNDDRV_getsamplechan(int voice)
 {
     tUnknownSndGlobals* state = &sndgs;
     int index = voice + state->Unknown30 + state->Unknown2F;

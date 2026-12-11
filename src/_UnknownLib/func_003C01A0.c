@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C01A0", func_003C01A0);
+INCLUDE_ASM("_UnknownLib/func_003C01A0", DTSENC_transform10);
 #ifdef SKIP_ASM
 // Last stage of the DTS filterbank (DTSENC_transformStage10 in the DevvyDont decomp; name kept func_): scaled
 // sums and differences of 8 vec4 pairs on VU0, stored with a stride.
-void func_003C01A0(void* in, void* scale, void* out, int stride)
+void DTSENC_transform10(void* in, void* scale, void* out, int stride)
 {
     __asm__ volatile(
         "lqc2       $vf16, 0x0(%2)\n"

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003DBAA8", func_003DBAA8);
+INCLUDE_ASM("_UnknownLib/func_003DBAA8", LOCALE_setstate);
 #ifdef SKIP_ASM
-void func_003DBAA8(unsigned char* data, int skip, unsigned int value)
+void LOCALE_setstate(unsigned char* data, int skip, unsigned int value)
 {
     if (!skip) {
         *(unsigned short*)(data + 0xE) = value;

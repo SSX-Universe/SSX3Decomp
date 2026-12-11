@@ -90,7 +90,7 @@ struct SNDPACKET {
     /* 0x0C */ void* psamples[6];
 };
 
-// An entry of a stream's table at 0x104 (name unknown); SNDSTRMI_startstream passes each one in use to func_003B8CC8.
+// An entry of a stream's table at 0x104 (name unknown); SNDSTRMI_startstream passes each one in use to SNDCTRL_filteradd.
 struct tUnknownSndStreamEntry {
     /* 0x00 */ char Unknown00[0x10];
     /* 0x10 */ int Unknown10; // nonzero when in use
@@ -114,7 +114,7 @@ struct tUnknownSndStream {
     /* 0x84 */ SNDSAMPLEATTR Unknown084;   // the queued requests' attributes
     /* 0xEC */ signed char Unknown0EC;   // the volume SNDSTRM_vol / SNDSTRM_autovol last set
     /* 0xED */ char Unknown0ED[0x3];
-    /* 0xF0 */ unsigned char Unknown0F0; // the value func_003B8010 last set
+    /* 0xF0 */ unsigned char Unknown0F0; // the value SNDSTRM_drylevel last set
     /* 0xF1 */ unsigned char Unknown0F1; // the level SNDSTRM_fxlevel last set
     /* 0xF2 */ char Unknown0F2[0x2];
     /* 0xF4 */ unsigned short Unknown0F4; // the azimuth and elevation SNDSTRM_setazimuth last set
@@ -157,43 +157,43 @@ extern "C" {
 
 // Bank helpers (names unknown on the PS2; the PSP build's names and signatures differ, see SNDbankremove).
 int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
-void func_003C4D78(int type, void* mem);       // frees sound memory
+void SNDPLATFORM_memfree(int type, void* mem);       // frees sound memory
 // Refreshes one music slot of the sound server and gives its elapsed and remaining time; -1 for an empty slot, -2
-// for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/func_002AEC58, called by the path
+// for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/pathxSND_getposition, called by the path
 // library PATHI_beatinfo).
-int func_002AEC58(int index, int* elapsed, int* remaining);
-// Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; _Unknown/func_002AE7A8,
+int pathxSND_getposition(int index, int* elapsed, int* remaining);
+// Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; _Unknown/pathxSND_play,
 // called by the path library PATHI_queuenode).
-int func_002AE7A8(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
+int pathxSND_play(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
                   int patchOffset, int purge);
-// Sets a sound server slot's volume (devvy: pathxSND_setVolume; _Unknown/func_002AF6C0).
-int func_002AF6C0(int index, int volume);
+// Sets a sound server slot's volume (devvy: pathxSND_setVolume; _Unknown/pathxSND_setvolume).
+int pathxSND_setvolume(int index, int volume);
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
 struct tUnknownSndU64 {
     unsigned int lo;
     unsigned int hi;
 };
-tUnknownSndU64 func_003C6380(unsigned int a, unsigned int b);
-unsigned int func_003C64A8(tUnknownSndU64 value, unsigned int divisor);
+tUnknownSndU64 iSNDmulu64(unsigned int a, unsigned int b);
+unsigned int iSNDdivu64(tUnknownSndU64 value, unsigned int divisor);
 
 // Called by cMidiSys's constructor and destructor; they return 0.
 int SNDmidiinit();
 int SNDmidirestore();
 int SNDmidistopall(); // SNDseqstop on every sequence slot; returns 0
-int func_003C7138(int handle); // starts a bank sound's release envelope (MIDI note off); returns its voice
+int SNDrelease(int handle); // starts a bank sound's release envelope (MIDI note off); returns its voice
 
 // Memory (the heap the library loads sound banks into; names unknown)
-void func_003BC930();
-int func_003C6240(); // SNDMEMI_restore returns it
+void SNDSYS_linkdtsencoder();
+int SNDMEMI_percentused(); // SNDMEMI_restore returns it
 int SNDSYS_vectortoreal(); // hooks the library up to realcore: abort message, system task and exit handler
 int SNDSYS_inited(void);     // nonzero once SNDSYSI_init has run
 void SNDSYS_service();      // runs the server clients
 int SNDSYS_restore();       // -14 when not inited, else what SNDMEMI_restore returns
 void SNDstopall();
-int func_003B82B8(int mask, int unknown, int value, int a, int b); // SNDSYS_restore calls it with (0, 0, 0, -1, -1)
+int SNDI_fxrestore(int mask, int unknown, int value, int a, int b); // SNDSYS_restore calls it with (0, 0, 0, -1, -1)
 int SNDmemlimits(int low, int high);  // limits where loads may go; (-1, top) is everything below top; 0, or -8
-int func_003B5B68(int* base);          // returns the memory's size and stores its base address
+int SNDmemlargest(int* base);          // returns the memory's size and stores its base address
 
 // System
 void SNDSYS_entercritical();
@@ -218,13 +218,13 @@ extern void (*gSPCH_AddEvent)(int header, int numArgs, ...);
 // Banks and voices
 int SNDbankadd(int* pHandle, void* pData);
 // SNDbankadd's helpers (unnamed; the PSP's SNDbankadd differs). SNDBANKI_alloc returns the first free banklist
-// entry, or -9 (the PSP's SNDBANKI_alloc does the same). func_003C4B70 allocates size bytes of IOP memory
-// (type 0x100) or SPU memory (type 8). func_003C42D8 starts a transfer of size bytes from src to dst and returns
-// its id; func_003C42F8 returns nonzero once it is done. func_003B6788 sets up one of the bank's patches.
-char* func_003C4B70(int type, int size);
-int func_003C42D8(int type, void* src, void* dst, int size);
-int func_003C42F8(int id);
-int func_003B6788(int type, void* patch, char* mem, int* state);
+// entry, or -9 (the PSP's SNDBANKI_alloc does the same). SNDPLATFORM_memalloc allocates size bytes of IOP memory
+// (type 0x100) or SPU memory (type 8). SNDPLATFORM_download starts a transfer of size bytes from src to dst and returns
+// its id; SNDPLATFORM_downloadcomplete returns nonzero once it is done. SNDBANKI_resolvepatch sets up one of the bank's patches.
+char* SNDPLATFORM_memalloc(int type, int size);
+int SNDPLATFORM_download(int type, void* src, void* dst, int size);
+int SNDPLATFORM_downloadcomplete(int id);
+int SNDBANKI_resolvepatch(int type, void* patch, char* mem, int* state);
 // For a bank SNDbankadd returns 7 for: the size of the part to keep (PSP name; the PSP adds a second field of
 // the bank record to it), and copying that part to dest.
 int SNDbankheadersize(int bankHandle);
@@ -240,7 +240,7 @@ int SNDPKTPLAY_stop(int chan); // stops a packet-player channel and frees its bu
 // Unnamed packet-player queries (the PS2's SND 8 has more of them than the PSP's): a channel's total plus
 // outstanding frames, and its outstanding frames.
 int SNDPKTPLAY_framesoutstanding(int chan);
-int func_003C6CC0(int chan);
+int SNDPKTPLAYI_outstandingframes(int chan);
 int SNDPKTPLAY_purge(int chan, int a, int b); // SNDPKTPLAY_stop calls it with (chan, 0, 0x7FFFFFFF)
 int SNDPKTPLAY_submit(int chan, struct SNDPACKET* packet); // returns the packet handle, or -13 when full
 int SNDPKTPLAY_submitspace(int chan);
@@ -300,16 +300,16 @@ void SNDSTRMI_startstream(tUnknownSndStream* stream); // starts the stream's pac
 int SNDSTRMI_parsechunk(int handle, void* chunk);
 void SNDSTRMI_parsedata(tUnknownSndStream* stream, void* chunk);
 int SNDSTRMI_parseheader(int handle, void* chunk); // 0
-void func_003B8CC8(int voice, tUnknownSndStreamEntry* entry);
+void SNDCTRL_filteradd(int voice, tUnknownSndStreamEntry* entry);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
 int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
 // Doubly linked list helpers (names unknown): push node onto the front, and unlink it.
-void func_003C6288(void* list, void* node);
-void func_003C6278(void* list); // empties a list
-void func_003C62B8(void* list, void* node);
-void* func_003C62E8(void* list); // takes the list's first node, or 0
-void func_003C6320(void* list, void* node);
+void SNDLINKI_push(void* list, void* node);
+void SNDLINKI_init(void* list); // empties a list
+void SNDLINKI_pushtail(void* list, void* node);
+void* SNDLINKI_pop(void* list); // takes the list's first node, or 0
+void SNDLINKI_remove(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
 int SNDSTRM_queuemem(int handle, int priority, const char* mem, int offset); // queues from memory
@@ -319,18 +319,18 @@ int SNDSTRM_modifyhold(int request, int arg);
 int SNDSTRM_vol(int handle, int volume);               // volume
 int SNDSTRM_autovol(int handle, int fadeTime, int volume); // volume fade
 int SNDSTRM_getprogvol(int handle);                           // the stream's volume
-int func_003B8010(int handle, int value);
+int SNDSTRM_drylevel(int handle, int value);
 int SNDSTRM_fxlevel(int handle, int index, int value);
 int SNDSTRM_setgreedylevel(int handle, int value);
 // The voice calls behind them (names unknown); each returns the voice, negative when the handle is not playing.
 int SNDCTRL_getprogvol(int handle); // the voice's volume
-int func_003B8700(int handle, int value);
+int SNDCTRL_drylevel(int handle, int value);
 int SNDCTRL_timemult(int handle, int value);
 int SNDfxlevel(int handle, int index, int value);
 // Sets the level of the effect buses the flags select (all if none) and reapplies every channel's send; returns 0.
-int func_003B83A0(int flags, int level);
+int SNDI_fxbuslevel(int flags, int level);
 // Sets a bus's pan pair (unnamed).
-void func_003B84E0(int index, int a, int b, float* values);
+void SNDI_fxpairlevel(int index, int a, int b, float* values);
 int SNDtimeremaining(int handle);
 int SNDCTRL_lowpass(int handle, int value);
 int SNDbankinuse(int handle); // 1 while a bank sound is playing
@@ -342,7 +342,7 @@ void PATH_control(int id);
 // What SNDSYSI_init calls (the PSP SNDSYSI_init calls SNDMEMI_init, SNDI_randomseed, SNDI_mutexalloc,
 // SNDMEMI_allocd, SNDPLATFORM_init, SNDPLATFORM_restore, SNDI_mutexfree and SNDI_spkrconfig in the same places).
 extern signed char sndlibauthor[]; // SNDSYSI_init sets its first byte to 0x53 (not gp-addressed)
-void func_003C8468(int voice);
+void MIX_stop(int voice);
 unsigned int PATH_addmapfile(int slot); // sets a slot up
 int PATH_createstream(int id, const char* path, int latency, void* stream, int requests, int unknown, char* buffer, int size);
 void PATH_pause(int id, int on);
@@ -377,25 +377,25 @@ void MIX_setlowpass(int voice, float ratio); // SNDPLATFORM_lowpass's per-voice 
 void MIX_settimemult(int voice, int timemult); // SNDPLATFORM_timemult's per-voice call
 
 // The PS2 platform's unnamed helpers (what SNDPLATFORM_init calls and installs).
-void func_003C15D8(char* dest, const char* text); // appends text to dest
-void func_003C1638(int rate);                      // lays out the IOP command buffer for an output rate
-void func_003C35F8(int bus);
-void func_003C36C8(int a, int b);
-void func_003C7480(); // sets up the default speaker layouts
-// The settings func_003C7D00 creates the software mixer with (names unknown). Size 0xC.
+void SNDDRV_strcat(char* dest, const char* text); // appends text to dest
+void SNDDRV_initpacketbuffer(int rate);                      // lays out the IOP command buffer for an output rate
+void SNDDRV_initfx(int bus);
+void SNDDRV_setfxpair(int a, int b);
+void SNDI_defaultspeakers(); // sets up the default speaker layouts
+// The settings MIX_create creates the software mixer with (names unknown). Size 0xC.
 struct tUnknownSndMixParams {
     /* 0x0 */ int Unknown0;           // the output rate
     /* 0x4 */ unsigned char Unknown4; // the number of voices (sso.set.voicesmaincpu)
     /* 0x5 */ unsigned char Unknown5; // the number of buses (the output channels, LFE included)
     /* 0x6 */ unsigned char Unknown6;
-    /* 0x8 */ void (*Unknown8)(void* voice); // func_003C0BE8
+    /* 0x8 */ void (*Unknown8)(void* voice); // SNDDRV_freegroupvoice
 };
-void func_003C7D00(struct tUnknownSndMixParams* params);
-void func_003C0B10(int function, void* data, int size); // an RPC call to snddrv
-void func_003C0BE8(void* voice);
-void func_003C1578(void* packet, void* data); // the SIF command handler
-void func_003C19A8(void* arg);                // the sound thread
-int func_003C1980(int cause);                 // the VBlank handler
+void MIX_create(struct tUnknownSndMixParams* params);
+void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
+void SNDDRV_freegroupvoice(void* voice);
+void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
+void SNDDRV_thread(void* arg);                // the sound thread
+int SNDDRV_enableinterrupts(int cause);                 // the VBlank handler
 // The snddrv init command SNDPLATFORM_init sends (names unknown). Size 0x14.
 struct tUnknownSndInitCommand {
     /* 0x00 */ int Unknown00; // 0x80303
@@ -416,16 +416,16 @@ struct tUnknownSnd0050B740 {
 extern struct tUnknownSnd0050B740 D_0050B740;
 // The DTS encoder hooks: the state and work sizes for a mode (2 for 5 channels, else 1) and quality, and the
 // state's set-up.
-extern int (*D_0050C840)(int mode, int quality, int* stateSize, int* workSize);
-extern int (*D_0050C844)(int mode, int quality, char* state);
-extern int D_0044DD40;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
-extern int D_00512B20;          // the sound thread
+extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);
+extern int (*snddtsinit)(int mode, int quality, char* state);
+extern int snddrvbound;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
+extern int snddrvthread;          // the sound thread
 extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
 extern struct SemaParam D_0050ACB0;  // the sound thread semaphore's parameters
 extern struct ThreadParam D_0050AC80; // the sound thread's parameters
 extern char D_0050CB20[];       // the sound thread's stack (0x6000 bytes)
 extern char D_0050C880[];       // the SIF command handler table
-extern char D_0050C900[];       // the data passed to func_003C1578
+extern char D_0050C900[];       // the data passed to SNDDRV_sifcmdhandler
 
 // Sound files
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.
@@ -481,9 +481,9 @@ struct SNDMEMSTATE {
     /* 0x14 */ int nummallocs;        // minus the number of records
 };
 
-// One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by func_003C35F8 and its Unknown04 is the
-// output rate argument of func_003CC630; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
-// func_003C3500. Unknown02 is the level func_003B83A0 stores.
+// One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by SNDDRV_initfx and its Unknown04 is the
+// output rate argument of MIX_startsoftwarefx; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
+// SNDDRV_reverbmode. Unknown02 is the level SNDI_fxbuslevel stores.
 struct tUnknownFxBus {
     /* 0x00 */ short Unknown00;
     /* 0x02 */ signed char Unknown02;
@@ -539,15 +539,15 @@ extern short sndvoicereserved[];
 // The count in the high bytes of the last handle given out (the PSP's lasthandle, a static of SNDVOICEI_alloc).
 extern int lasthandle;
 
-// What D_0050AD00's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
+// What SndDrvPs2's pointer at 0xCB0 points to (layout from SNDPLATFORM_stop; names unknown).
 struct tUnknownSndVoiceTable {
     /* 0x000 */ char Unknown000[0x8];
     /* 0x008 */ unsigned long Unknown008; // SNDPLATFORM_init sets the low 48 bits
-    /* 0x010 */ unsigned char Unknown010; // the reverb mode (func_003C3500)
+    /* 0x010 */ unsigned char Unknown010; // the reverb mode (SNDDRV_reverbmode)
     /* 0x011 */ unsigned char Unknown011; // copied from sndgs.Unknown224
     /* 0x012 */ unsigned char Unknown012; // copied from sndgs.Unknown228
     /* 0x013 */ unsigned char Unknown013; // sndgs.sso.set.iopcpuresamplequality (SNDPLATFORM_init)
-    /* 0x014 */ short Unknown014; // func_003C36C8 sets it from D_0050AB08
+    /* 0x014 */ short Unknown014; // SNDDRV_setfxpair sets it from D_0050AB08
     /* 0x016 */ short Unknown016;
     /* 0x018 */ char Unknown018[8];
     /* 0x020 */ struct {
@@ -597,7 +597,7 @@ struct tUnknownSndPlatformState {
     /* 0x1AEC */ unsigned int Unknown1AEC;
     /* 0x1AF0 */ unsigned int Unknown1AF0;
     /* 0x1AF4 */ char Unknown1AF4[0x4];
-    /* 0x1AF8 */ char* Unknown1AF8; // the DTS encoder's state (D_0050C844 sets it up)
+    /* 0x1AF8 */ char* Unknown1AF8; // the DTS encoder's state (snddtsinit sets it up)
     /* 0x1AFC */ char* Unknown1AFC; // its work area (fast RAM when it fits)
     /* 0x1B00 */ char Unknown1B00[0x10];
     /* 0x1B10 */ int Unknown1B10; // the sound library's mutex semaphore (SNDI_mutexfree deletes it)
@@ -606,8 +606,8 @@ struct tUnknownSndPlatformState {
     /* 0x1B1C */ char Unknown1B1C[0x1C];
     /* 0x1B38 */ void* Unknown1B38; // Unknown1AAE + 0x10 bytes of sound heap
 };
-extern tUnknownSndPlatformState D_0050AD00;
-extern struct SemaParam D_0050ACE0; // the parameters the mutex semaphore is created with (unnamed)
+extern tUnknownSndPlatformState SndDrvPs2;
+extern struct SemaParam snddrvmutexparam; // the parameters the mutex semaphore is created with (unnamed)
 
 // One channel (PSP type name; the PS2 entry is 0x8C bytes). Only the members used by decompiled code are
 // declared.
@@ -676,8 +676,8 @@ struct CHANPUB {
 // One loaded bank (PSP type and field name; the PS2 entry is 0x10 bytes).
 struct BANKLIST {
     /* 0x0 */ void* phdr; // the bank header (a BANKVER5)
-    /* 0x4 */ char* Unknown04; // the bank's IOP copy (SNDbankadd allocates it with func_003C4B70(0x100, ...))
-    /* 0x8 */ char* Unknown08; // the bank's SPU copy (SNDbankadd allocates it with func_003C4B70(8, ...))
+    /* 0x4 */ char* Unknown04; // the bank's IOP copy (SNDbankadd allocates it with SNDPLATFORM_memalloc(0x100, ...))
+    /* 0x8 */ char* Unknown08; // the bank's SPU copy (SNDbankadd allocates it with SNDPLATFORM_memalloc(8, ...))
     /* 0xC */ signed char locked; // PSP name; set while SNDbankadd uploads the bank
     /* 0xD */ char padD[3];
 };
@@ -840,7 +840,7 @@ struct tUnknownSndFxBus {
     /* 0x02 */ signed char Unknown02; // a level SNDI_calcfxlevel scales by
     /* 0x03 */ char Unknown03[0x11];
 };
-extern "C" tUnknownSndFxBus* func_003B8218(int bus, int rendermode);
+extern "C" tUnknownSndFxBus* SNDI_fxlevelentry(int bus, int rendermode);
 int randrange(int range);
 int SNDPLATFORM_getcurframe(int voice);
 int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);

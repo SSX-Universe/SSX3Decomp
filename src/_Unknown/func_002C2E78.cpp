@@ -6,7 +6,7 @@
 INCLUDE_ASM("_Unknown/func_002C2E78", istrFillFuncs__FP17tUnknownIstrFuncs);
 #ifdef SKIP_ASM
 void* istrAlloc(const char* name, int size, int temporary);
-extern "C" void* func_002C2DB0(void* block, const char* name, int size, int temporary);
+extern "C" void* istrRealloc(void* block, const char* name, int size, int temporary);
 bool istrFree(void* block);
 void* istrMemcpy(void* dest, const void* source, int count);
 int istrWideLength(const unsigned short* string);
@@ -33,7 +33,7 @@ struct tUnknownIstrFuncs {
 void istrFillFuncs(tUnknownIstrFuncs* funcs)
 {
     funcs->Alloc = istrAlloc;
-    funcs->Realloc = func_002C2DB0;
+    funcs->Realloc = istrRealloc;
     funcs->Free = istrFree;
     funcs->Memcpy = istrMemcpy;
     funcs->Memset = memset;

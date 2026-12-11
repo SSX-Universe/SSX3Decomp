@@ -7,10 +7,10 @@ struct tUnknownAIRecord {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ char Unknown04[0x14];
 };
-extern tUnknownAIRecord D_004C8BC8[];
+extern tUnknownAIRecord gRadarRiderInfo[];
 
 void func_002105B0(int aiIndex)
 {
-    D_004C8BC8[aiIndex].Unknown00 = 1;
+    gRadarRiderInfo[aiIndex].Unknown00 = 1;
 }
 #endif

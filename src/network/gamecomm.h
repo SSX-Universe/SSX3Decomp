@@ -138,7 +138,7 @@ public:
     // Per-tick watchdog for a stalled or lost session.
     void checkActive();
     void sendUnplugCmd();
-    void func_00258C00(); // see docs/unnamed_symbols.md
+    void sendControllerUnpluggedCmd(); // see docs/unnamed_symbols.md
     void sendChat(const char* text);
     void updateSyncPacket(int tick, unsigned int checkSum); // see docs/unnamed_symbols.md
     void updateMessageDisplay(); // see docs/unnamed_symbols.md

@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003B0FA8", GetFrameRate__23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
-extern float D_00509508;
+extern float frame_rate;
 
 class PS2_SONY_CODEC_INTERNAL {
 public:
@@ -10,6 +10,6 @@ public:
 };
 
 float PS2_SONY_CODEC_INTERNAL::GetFrameRate() {
-    return D_00509508;
+    return frame_rate;
 }
 #endif

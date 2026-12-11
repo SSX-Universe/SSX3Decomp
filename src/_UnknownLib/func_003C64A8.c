@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C64A8", func_003C64A8);
+INCLUDE_ASM("_UnknownLib/func_003C64A8", iSNDdivu64);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned int lo;
@@ -8,7 +8,7 @@ typedef struct {
 } tUnknownWord64;
 
 // Divides a 64-bit value by a 32-bit one, one bit at a time (SNDI_divide64); the quotient is 32 bits.
-unsigned int func_003C64A8(tUnknownWord64 x, unsigned int divisor)
+unsigned int iSNDdivu64(tUnknownWord64 x, unsigned int divisor)
 {
     unsigned int lo, hi, quotient;
     int i;

@@ -1,16 +1,16 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B2318", func_003B2318);
+INCLUDE_ASM("_UnknownLib/func_003B2318", extra_bit_information);
 #ifdef SKIP_ASM
-int func_003B1270();
-void func_003B1290(int bits);
+int Get_Bits1();
+void Flush_Buffer(int bits);
 
-// Skips bytes while func_003B1270 is nonzero; returns how many.
-int func_003B2318()
+// Skips bytes while Get_Bits1 is nonzero; returns how many.
+int extra_bit_information()
 {
     int count = 0;
-    while (func_003B1270()) {
-        func_003B1290(8);
+    while (Get_Bits1()) {
+        Flush_Buffer(8);
         count++;
     }
     return count;

@@ -12,11 +12,11 @@ struct tUnknown00396720 {
     char* Unknown204;
 };
 
-INCLUDE_ASM("_Unknown/func_00396720", func_00396720);
+INCLUDE_ASM("_Unknown/func_00396720", GetRingRecord);
 #ifdef SKIP_ASM
 // Gives the addresses of the record at (head + 1 + offset) modulo the capacity: the 0x10-byte record's first two
 // fields and the matching word.
-extern "C" void func_00396720(tUnknown00396720* self, int offset, char** record, char** record2, char** word)
+extern "C" void GetRingRecord(tUnknown00396720* self, int offset, char** record, char** record2, char** word)
 {
     int head = self->Unknown17C + 1;
     int index = (offset + head) % self->Unknown178;

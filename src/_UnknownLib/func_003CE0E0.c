@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CE0E0", func_003CE0E0);
+INCLUDE_ASM("_UnknownLib/func_003CE0E0", SNDDRV_getmastervoice);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
 extern tUnknown0050A8E8 sndgs;
 
 // Looks an entry up by its index within the group and returns the index it redirects to (itself when it has none).
-int func_003CE0E0(int index)
+int SNDDRV_getmastervoice(int index)
 {
     tUnknownEntry* entry;
     index += sndgs.Unknown30;

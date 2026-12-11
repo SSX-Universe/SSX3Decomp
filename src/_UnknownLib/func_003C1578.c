@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C1578", func_003C1578);
+INCLUDE_ASM("_UnknownLib/func_003C1578", SNDDRV_sifcmdhandler);
 #ifdef SKIP_ASM
 #include "eekernel.h"
 
@@ -17,18 +17,18 @@ typedef struct {
     int Unknown1B04;
 } tUnknown0050AD00;
 
-extern tUnknown0050AD00 D_0050AD00;
-void func_003C4918(int id);
+extern tUnknown0050AD00 SndDrvPs2;
+void SNDDRV_transferdone(int id);
 
-void func_003C1578(tUnknown003C1578* message)
+void SNDDRV_sifcmdhandler(tUnknown003C1578* message)
 {
     switch (message->Unknown10) {
     case 2:
-        func_003C4918(message->Unknown0C);
+        SNDDRV_transferdone(message->Unknown0C);
         break;
     case 0:
-        D_0050AD00.Unknown1B04 = message->Unknown0C;
-        iSignalSema(D_0050AD00.Unknown1AA4);
+        SndDrvPs2.Unknown1B04 = message->Unknown0C;
+        iSignalSema(SndDrvPs2.Unknown1AA4);
         break;
     case 3:
         break;

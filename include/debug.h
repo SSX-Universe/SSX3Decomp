@@ -44,13 +44,13 @@ void PRINT_string(const char* format, ...);
 
 extern "C" {
 void PRINT_init();
-void func_003E5C60();
+void PRINT_restore();
 void PRINT_vstring(PRINTCHANNEL channel, const char* format, va_list args);
 // printf to one of the print channels.
 void PRINT_string(int channel, const char* format, ...);
 void PRINT_setdevicestate(PRINTDEVICE device, int state);
-int func_003E5E38(PRINTDEVICE device);
-void func_003E5E88(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text));
+int PRINT_getdevicestate(PRINTDEVICE device);
+void PRINT_setdevicename(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text));
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state);
 // printf to print channel 2.
 void DEBUG_trace(const char* format, ...);

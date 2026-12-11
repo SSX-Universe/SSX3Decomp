@@ -702,7 +702,7 @@ void cDynamicSprayFX::setupEmitters()
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", findBones__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-// Looks up the 30 bones emitter 9 cycles through (func_002E2260) and marks them found (0x80).
+// Looks up the 30 bones emitter 9 cycles through (updateHipEmitter) and marks them found (0x80).
 void cDynamicSprayFX::findBones()
 {
     Unknown7C[0] = AnimModel->getBoneSkelIndex(0, "shinleft");
@@ -840,7 +840,7 @@ void cDynamicSprayFX::update()
         updateCloudySpray();
     }
     if (Emitters[9].m_enabled) {
-        func_002E2260();
+        updateHipEmitter();
     }
     if (Emitters[8].m_enabled) {
         updateSnowBuildup();
@@ -1228,9 +1228,9 @@ void cDynamicSprayFX::updateSnowBuildup()
 }
 #endif
 
-INCLUDE_ASM("visualfx/dynamicsprayfx", func_002E2260__15cDynamicSprayFX);
+INCLUDE_ASM("visualfx/dynamicsprayfx", updateHipEmitter__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-void cDynamicSprayFX::func_002E2260()
+void cDynamicSprayFX::updateHipEmitter()
 {
     cDynamicColourEmitter* emitter = &Emitters[9];
     if (Unknown04 > 0.0f && UnknownB8 > kph2cps(3.0f)) {

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C1638", func_003C1638);
+INCLUDE_ASM("_UnknownLib/func_003C1638", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
-// The parts of the sound platform state at D_0050AD00 this uses (see tUnknownSndPlatformState in snd.h).
+// The parts of the sound platform state at SndDrvPs2 this uses (see tUnknownSndPlatformState in snd.h).
 typedef struct {
     char Unknown000[0xCB0];
     char* voiceTable;            // 0x0CB0
@@ -34,15 +34,15 @@ typedef struct {
     unsigned char outputspdifmode;
 } tUnknownSndSettings;
 
-extern tUnknownSndCommandState D_0050AD00;
+extern tUnknownSndCommandState SndDrvPs2;
 extern tUnknownSndSettings sndgs;
-extern char D_00512B80[]; // the command buffer
+extern char snddrvcmdbuffer[]; // the command buffer
 
-void func_003CBC00(char* buffer); // sets where the effect send is written
+void MIX_setfxdest(char* buffer); // sets where the effect send is written
 
 // 98.76%: same behaviour, see docs/problematic_functions.md. EA sound library (C).
 // Lays out the buffer of tagged blocks the sound thread sends the IOP each frame.
-void func_003C1638(void)
+void SNDDRV_initpacketbuffer(void)
 {
     int samples;
     int length;
@@ -51,61 +51,61 @@ void func_003C1638(void)
     int channels;
     int i;
 
-    D_0050AD00.buffer = (char*)((int)D_00512B80 | 0x20000000);
-    memset(D_0050AD00.buffer, 0, 0x2C00);
+    SndDrvPs2.buffer = (char*)((int)snddrvcmdbuffer | 0x20000000);
+    memset(SndDrvPs2.buffer, 0, 0x2C00);
     length = samples = (sndgs.outputrate << 9) / 48000;
-    D_0050AD00.used = 0;
-    *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 0;
-    D_0050AD00.used += 4;
-    D_0050AD00.header = (int*)(D_0050AD00.buffer + D_0050AD00.used);
-    D_0050AD00.used += 0xC;
-    *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 3;
-    D_0050AD00.used += 4;
-    size = (int*)(D_0050AD00.buffer + D_0050AD00.used);
-    D_0050AD00.used += 4;
-    D_0050AD00.voiceTable = D_0050AD00.buffer + D_0050AD00.used;
+    SndDrvPs2.used = 0;
+    *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 0;
+    SndDrvPs2.used += 4;
+    SndDrvPs2.header = (int*)(SndDrvPs2.buffer + SndDrvPs2.used);
+    SndDrvPs2.used += 0xC;
+    *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 3;
+    SndDrvPs2.used += 4;
+    size = (int*)(SndDrvPs2.buffer + SndDrvPs2.used);
+    SndDrvPs2.used += 4;
+    SndDrvPs2.voiceTable = SndDrvPs2.buffer + SndDrvPs2.used;
     *size = 0x2A0;
-    D_0050AD00.used += 0x2A0;
-    while (D_0050AD00.used & 0xF) {
-        D_0050AD00.used++;
+    SndDrvPs2.used += 0x2A0;
+    while (SndDrvPs2.used & 0xF) {
+        SndDrvPs2.used++;
         (*size)++;
     }
     if (sndgs.routemaincpufxtoiopcpu) {
-        *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 2;
-        D_0050AD00.used += 0x10;
-        func_003CBC00(D_0050AD00.buffer + D_0050AD00.used);
-        D_0050AD00.used += samples * 4;
+        *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 2;
+        SndDrvPs2.used += 0x10;
+        MIX_setfxdest(SndDrvPs2.buffer + SndDrvPs2.used);
+        SndDrvPs2.used += samples * 4;
     }
-    *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 1;
-    D_0050AD00.used += 4;
-    pcmSize = (unsigned short*)(D_0050AD00.buffer + D_0050AD00.used);
-    D_0050AD00.used += 0xC;
+    *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 1;
+    SndDrvPs2.used += 4;
+    pcmSize = (unsigned short*)(SndDrvPs2.buffer + SndDrvPs2.used);
+    SndDrvPs2.used += 0xC;
     channels = sndgs.outputchannels + sndgs.outputlfe;
     for (i = 0; i < channels; i++) {
-        D_0050AD00.output[i] = D_0050AD00.buffer + (D_0050AD00.used + i * length * 2);
+        SndDrvPs2.output[i] = SndDrvPs2.buffer + (SndDrvPs2.used + i * length * 2);
     }
     *pcmSize = length * ((sndgs.outputchannels + sndgs.outputlfe) << 1);
     if (sndgs.outputchannels == 1) {
-        D_0050AD00.output[1] = D_0050AD00.buffer + (D_0050AD00.used + samples * 2);
+        SndDrvPs2.output[1] = SndDrvPs2.buffer + (SndDrvPs2.used + samples * 2);
         *pcmSize += samples * 2;
     }
-    D_0050AD00.used += *pcmSize;
+    SndDrvPs2.used += *pcmSize;
     if (sndgs.outputspdifmode & 2) {
-        *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 4;
-        D_0050AD00.used += 4;
-        D_0050AD00.used += 0xC;
-        D_0050AD00.Unknown1AF4 = D_0050AD00.buffer + D_0050AD00.used;
-        D_0050AD00.used += 0x800;
+        *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 4;
+        SndDrvPs2.used += 4;
+        SndDrvPs2.used += 0xC;
+        SndDrvPs2.Unknown1AF4 = SndDrvPs2.buffer + SndDrvPs2.used;
+        SndDrvPs2.used += 0x800;
     }
-    *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 5;
-    D_0050AD00.used += 4;
-    D_0050AD00.Unknown0CB8 = D_0050AD00.buffer + D_0050AD00.used;
-    D_0050AD00.used += 0xC;
-    *(int*)(D_0050AD00.buffer + D_0050AD00.used) = 6;
-    D_0050AD00.used += 0x10;
-    D_0050AD00.header[1] = D_0050AD00.used;
-    D_0050AD00.Unknown1B00 = D_00512B80;
-    D_0050AD00.Unknown1B0C = 0;
-    D_0050AD00.Unknown1B08 = D_0050AD00.used;
+    *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 5;
+    SndDrvPs2.used += 4;
+    SndDrvPs2.Unknown0CB8 = SndDrvPs2.buffer + SndDrvPs2.used;
+    SndDrvPs2.used += 0xC;
+    *(int*)(SndDrvPs2.buffer + SndDrvPs2.used) = 6;
+    SndDrvPs2.used += 0x10;
+    SndDrvPs2.header[1] = SndDrvPs2.used;
+    SndDrvPs2.Unknown1B00 = snddrvcmdbuffer;
+    SndDrvPs2.Unknown1B0C = 0;
+    SndDrvPs2.Unknown1B08 = SndDrvPs2.used;
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8560", func_003C8560);
+INCLUDE_ASM("_UnknownLib/func_003C8560", SNDMIX_setdrygain);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00;
@@ -17,7 +17,7 @@ typedef struct {
 
 extern tUnknown00515B40 sndmix;
 
-void func_003C8560(int entry, int index, float value)
+void SNDMIX_setdrygain(int entry, int index, float value)
 {
     sndmix.Unknown1DC[entry].Unknown1C[index] = value;
     sndmix.Unknown1DC[entry].Unknown01 = 1;

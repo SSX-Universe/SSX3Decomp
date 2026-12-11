@@ -3,10 +3,10 @@
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_GetExtVecs);
 #ifdef SKIP_ASM
-extern int D_0044FFA8[];
+extern int gSPCH_ExtVecs[];
 
 void* SPCH_GetExtVecs(void) {
-    return D_0044FFA8;
+    return gSPCH_ExtVecs;
 }
 #endif
 
@@ -35,9 +35,9 @@ INCLUDE_ASM("lib/spch/spchinit", SPCH_Deinit);
 void SPCH_Deinit(void) {
     if (gSPCH_Initialized == SN114LIB_INIT_MAGIC) {
         gSPCH_Initialized = 0;
-        D_0044FF90[0] = 0;
-        D_0044FF90[1] = 0;
-        D_0044FF90[2] = 0;
+        gCallbacks[0] = 0;
+        gCallbacks[1] = 0;
+        gCallbacks[2] = 0;
         iSPCH_DisposeBanks();
         iSPCH_InitEventDat();
     }
@@ -53,13 +53,13 @@ int SPCH_Init(int a, int b, int c) {
     int i;
     long j;
 
-    D_0044FF90[0] = a;
+    gCallbacks[0] = a;
     gDataRate = c;
-    D_0044FF90[1] = 0;
-    D_0044FF90[2] = 0;
-    D_0044FFA8[0] = 0;
-    D_0044FFA8[1] = 0;
-    D_0044FFA8[2] = 0;
+    gCallbacks[1] = 0;
+    gCallbacks[2] = 0;
+    gSPCH_ExtVecs[0] = 0;
+    gSPCH_ExtVecs[1] = 0;
+    gSPCH_ExtVecs[2] = 0;
     gSPCH_AddEvent = SPCH_AddEventV;
     gGameNum = b;
     iSPCH_InitRandom(b);
@@ -85,8 +85,8 @@ INCLUDE_ASM("lib/spch/spchinit", SPCH_InitRuleCallbacks);
 
 void SPCH_InitRuleCallbacks(int a, int b) {
     if (gSPCH_Initialized == SN114LIB_INIT_MAGIC) {
-        D_0044FF90[1] = a;
-        D_0044FF90[2] = b;
+        gCallbacks[1] = a;
+        gCallbacks[2] = b;
     }
 }
 #endif

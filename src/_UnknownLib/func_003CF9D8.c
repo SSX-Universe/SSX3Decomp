@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF9D8", func_003CF9D8);
+INCLUDE_ASM("_UnknownLib/func_003CF9D8", SFILTER_echoset);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -19,12 +19,12 @@ typedef struct {
     float Unknown34;
 } tUnknown003CF9D8;
 
-void func_003CF958(tUnknown003CF9D8* self);
-int func_003CFB38(int a, int b);
+void SFILTER_echorestore(tUnknown003CF9D8* self);
+int SNDI_echolength(int a, int b);
 void* SNDMEMI_allocz__Fi(int size);
 void* memset(void* dest, int value, int size);
 
-void func_003CF9D8(tUnknown003CF9D8* self, tUnknown003CF9D8Params* params)
+void SFILTER_echoset(tUnknown003CF9D8* self, tUnknown003CF9D8Params* params)
 {
     int first = params->Unknown00 >> 1;
     int second = params->Unknown04 >> 8;
@@ -32,10 +32,10 @@ void func_003CF9D8(tUnknown003CF9D8* self, tUnknown003CF9D8Params* params)
     int words;
     int bytes;
     unsigned int aligned;
-    func_003CF958(self);
+    SFILTER_echorestore(self);
     self->Unknown30 = (float)first * 0.00787401572f;
     self->Unknown34 = -self->Unknown30;
-    words = func_003CFB38(second, third);
+    words = SNDI_echolength(second, third);
     bytes = words << 2;
     self->Unknown28 = words;
     self->Unknown20 = (int)SNDMEMI_allocz__Fi(bytes + 0x10);

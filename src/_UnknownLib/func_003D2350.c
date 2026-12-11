@@ -41,10 +41,10 @@ typedef struct {
     char Unknown11C[0x928 - 0x11C];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer D_00517610[];
-extern int D_0044F430;                   // the selected id
+extern tUnknownPathPlayer pfstates[];
+extern int pflock;                   // the selected id
 extern unsigned char D_0044F42C;         // set once the library is initialised
-extern tUnknownPathPlayer* D_0044F420;   // the selected slot
+extern tUnknownPathPlayer* pfstate;   // the selected slot
 
 int PATHI_init(void);
 int PATHI_switchvoice(int id);
@@ -63,17 +63,17 @@ int PATH_addmapfile(tUnknownPathHeader* file)
     if (!D_0044F42C) {
         PATHI_init();
     }
-    if (D_0044F430) {
+    if (pflock) {
         return -0x12;
     }
     same = 0;
     project = file->project;
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].file == 0) {
+        if (pfstates[i].file == 0) {
             if (slot == 4) {
                 slot = i;
             }
-        } else if (D_00517610[i].file->project == project) {
+        } else if (pfstates[i].file->project == project) {
             same++;
         }
     }
@@ -83,11 +83,11 @@ int PATH_addmapfile(tUnknownPathHeader* file)
         char* node;
         short* offsets;
 
-        memset(&D_00517610[slot], 0, sizeof(tUnknownPathPlayer));
-        D_00517610[slot].file = file;
-        D_00517610[slot].id = (0x10000000 << same) | (0x1000000 << project);
-        PATHI_switchvoice(D_00517610[slot].id);
-        player = D_0044F420;
+        memset(&pfstates[slot], 0, sizeof(tUnknownPathPlayer));
+        pfstates[slot].file = file;
+        pfstates[slot].id = (0x10000000 << same) | (0x1000000 << project);
+        PATHI_switchvoice(pfstates[slot].id);
+        player = pfstate;
         data = player->file;
         offsets = (short*)(data + 1);
         player->nodeOffsets = offsets;
@@ -103,14 +103,14 @@ int PATH_addmapfile(tUnknownPathHeader* file)
         for (i = 0; i < 16; i++) {
             player->UnknownDC[i] = 0;
         }
-        D_0044F420->Unknown0C = 50;
-        D_0044F420->Unknown10 = 10;
-        D_0044F420->Unknown14 = 1000;
-        D_0044F420->Unknown18 = 1;
+        pfstate->Unknown0C = 50;
+        pfstate->Unknown10 = 10;
+        pfstate->Unknown14 = 1000;
+        pfstate->Unknown18 = 1;
         result = project;
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return result;
 }
 #endif

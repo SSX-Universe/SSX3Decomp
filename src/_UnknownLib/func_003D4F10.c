@@ -35,15 +35,15 @@ typedef struct {
     tUnknownPathVoice* Voices[24];
 } tUnknownPathPlayer;
 
-extern unsigned char D_0044F434; // the pass kind
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern unsigned char servicetype; // the pass kind
+extern tUnknownPathPlayer* pfstate; // the selected path player
 extern unsigned int D_0044F438; // the path tick
 
 int PATHI_serviceeventqueue(void);                       // services the pending events
 void PATHI_setfadevolume(tUnknownPathVoice* voice);  // steps the volume ramp
 void PATHI_setsfxfadevolume(tUnknownPathVoice* voice);  // steps the send ramp
 void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice);  // steps the dry ramp
-void func_002AE9F8(int sound, int value);      // releases the hold
+void pathxSND_releasehold(int sound, int value);      // releases the hold
 int PATHI_getplayerstatus__Fi(int sound);              // is the monitor streaming
 int PATHI_queuedrequests(tUnknownPathVoice* voice);   // the amount queued
 int PATHI_getplayervolume__Fi(int sound);              // the monitor's volume
@@ -54,7 +54,7 @@ void PATHI_seeknextnode(int index);                 // advances a voice
 // skips the events.
 void PATHI_serviceproject(void)
 {
-    int isB = D_0044F434 == 'B';
+    int isB = servicetype == 'B';
     unsigned int step;
     unsigned int i;
     tUnknownPathVoice* voice;
@@ -64,15 +64,15 @@ void PATHI_serviceproject(void)
     int skip;
 
     if (isB) {
-        step = D_0044F420->StepB;
+        step = pfstate->StepB;
     } else {
-        step = D_0044F420->StepA;
+        step = pfstate->StepA;
     }
     if (!isB) {
         PATHI_serviceeventqueue();
     }
     for (i = 0; i < 24; i++) {
-        voice = D_0044F420->Voices[i];
+        voice = pfstate->Voices[i];
         if (voice == 0 || voice->Skip != 0) {
             continue;
         }
@@ -97,7 +97,7 @@ void PATHI_serviceproject(void)
         }
         if (voice->HoldTime != 0) {
             if (D_0044F438 + (step >> 1) >= voice->HoldTime) {
-                func_002AE9F8(voice->Sound, 0);
+                pathxSND_releasehold(voice->Sound, 0);
                 voice->HoldTime = 0;
             }
         } else if (PATHI_getplayerstatus__Fi(voice->Sound) != 0) {

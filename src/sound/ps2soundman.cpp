@@ -44,7 +44,7 @@ void cPS2SoundManager::Init(eSOUNDDEF_MODE mode)
     }
     mLoadLimited = 0;
     int base = 0;
-    int size = func_003B5B68(&base);
+    int size = SNDmemlargest(&base);
     mTop = base + size;
 }
 #endif
@@ -75,7 +75,7 @@ eSOUNDMANAGER_SETMODE cPS2SoundManager::SetMode(eSOUNDDEF_MODE mode)
         options.set.rendermode[1] = 0x120;
         options.set.rendermode[2] = 0x24;
         options.set.outputspdifmode = 2;
-        func_003BC930();
+        SNDSYS_linkdtsencoder();
         mMode = 2;
         break;
     case keSOUNDDEF_MODE_DOLBYSURROUND:
@@ -178,7 +178,7 @@ int cPS2SoundManager::AllocSoundMem(int size)
     }
 
     int address = 0;
-    if (func_003B5B68(&address) < size) {
+    if (SNDmemlargest(&address) < size) {
         return -1;
     }
     if (mLoadLimited) {

@@ -865,7 +865,7 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
     if (instance->mData1 == 0) {
         cSpeechSys* speech = GetSpeechSys();
         SPEECH_Purge(speech, 0);
-        func_002A26F0(1, 0);
+        PlayDJRadioBigIntro(1, 0);
         speech->SPEECH_Choose(0);
         if (!IsPeakChallengeEvent()) {
             Unknown576C = 1;
@@ -881,9 +881,9 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
     } else if (instance->mData1 == 1 || instance->mData1 == 2) {
         SPEECH_Purge(GetSpeechSys(), 0);
         if (instance->mData1 == 2) {
-            func_002A26F0(0, 1);
+            PlayDJRadioBigIntro(0, 1);
         } else {
-            func_002A26F0(1, 1);
+            PlayDJRadioBigIntro(1, 1);
         }
         GetSpeechSys()->SPEECH_Choose(0);
         if (!IsPeakChallengeEvent()) {
@@ -894,9 +894,9 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
             if (instance->mData1 == 3 || instance->mData1 == 4) {
                 SPEECH_Purge(GetSpeechSys(), 0);
                 if (instance->mData1 == 4) {
-                    func_002A26F0(0, 0);
+                    PlayDJRadioBigIntro(0, 0);
                 } else {
-                    func_002A26F0(1, 0);
+                    PlayDJRadioBigIntro(1, 0);
                 }
                 GetSpeechSys()->SPEECH_Choose(0);
             }
@@ -923,7 +923,7 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
     } else if (instance->mData1 == 7) {
         cSpeechSys* speech = GetSpeechSys();
         SPEECH_Purge(speech, 0);
-        func_002A26F0(1, 0);
+        PlayDJRadioBigIntro(1, 0);
         speech->SPEECH_Choose(0);
         Unknown5784 = 1;
         Unknown5774 = 1;
@@ -994,7 +994,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
                 }
             }
         } else if (IsInHub() && !Unknown6258) {
-            func_002A26F0(0, 1);
+            PlayDJRadioBigIntro(0, 1);
             GetSpeechSys()->SPEECH_Choose(0);
             Unknown574C = 1;
         }
@@ -1031,7 +1031,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
                     GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(MusicRequestCallback), 0, 2, 1, 0, 0);
                 }
                 if (IsNewLocation() && !IsSpeechCooldownActive()) {
-                    func_002A26F0(0, 1);
+                    PlayDJRadioBigIntro(0, 1);
                     GetSpeechSys()->SPEECH_Choose(0);
                     Unknown5754 = 1;
                     Unknown6258 = 1;
@@ -1137,10 +1137,10 @@ INCLUDE_RODATA("sound/ssxMusic", D_00482A48);
 
 INCLUDE_RODATA("sound/ssxMusic", D_00482A58);
 
-INCLUDE_ASM("sound/ssxMusic", func_0028F140__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxMusic", SetFrontEndMusicState__9cSSXAudioi);
 #ifdef SKIP_ASM
 // Changes the music state and sends the music event for it.
-void cSSXAudio::func_0028F140(int state)
+void cSSXAudio::SetFrontEndMusicState(int state)
 {
     if (state != Unknown6290) {
         Unknown6290 = state;

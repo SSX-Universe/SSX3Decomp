@@ -47,10 +47,10 @@ void systemInit()
     func_00418910(heap);
     heapStart = (((int)heap + 0x3F) & -0x40) + 0x800;
     cMemMan::initialize((void*)heapStart, (int)EndOfHeap() - heapStart);
-    func_003E6690(1);
+    TIMER_setvideomode(1);
     TIMER_init(0x3C);
     opts.size = 0x24;
-    func_003DE928(&opts);
+    FILESYS_getopts(&opts);
     opts.free = MEM_free;
     opts.free = MEM_free;
     opts.Unknown0C = 2;
@@ -58,11 +58,11 @@ void systemInit()
     opts.malloc = (char* (*)(const char*, int, int))MEM_alloc;
     opts.free = MEM_free;
     opts.Unknown0C = 2;
-    func_003DE9B8(&opts);
+    FILESYS_setopts(&opts);
     FILESYS_init(0x30, 0x1F4, 0x20);
     ASYNCFILE_init(0x10, 0);
-    SYNCTASK_del((void*)func_003E4000);
+    SYNCTASK_del((void*)CDVD_checkread);
     SYNCTASK_add((void*)discTraySyncTask, 0, 0);
-    func_003DDE78("cd:");
+    FILESYS_setcurrentpath("cd:");
 }
 #endif

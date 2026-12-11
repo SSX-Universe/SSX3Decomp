@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA5E8", func_003CA5E8);
+INCLUDE_ASM("_UnknownLib/func_003CA5E8", SFILTER_unpackxapfrestore);
 #ifdef SKIP_ASM
 typedef struct Func003CA5E8Obj {
     /* 0x00 */ char unk00[0x1C];
@@ -9,7 +9,7 @@ typedef struct Func003CA5E8Obj {
 
 extern void func_003CCF18(void* handle);
 
-void func_003CA5E8(Func003CA5E8Obj* obj) {
+void SFILTER_unpackxapfrestore(Func003CA5E8Obj* obj) {
     if (obj->unk1C != 0) {
         func_003CCF18(obj->unk1C);
     }

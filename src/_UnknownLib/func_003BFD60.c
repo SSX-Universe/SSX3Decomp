@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFD60", func_003BFD60);
+INCLUDE_ASM("_UnknownLib/func_003BFD60", DTSENC_transform7);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage7 in the DevvyDont decomp; name kept func_): sums and
 // differences of row halves scaled by two twiddle vectors, four blocks of eight rows, in small VU0 inline-asm steps.
@@ -94,7 +94,7 @@ static inline void vu0AddSubRows1to4Loop(void) {
         "vsub.xyzw  $vf12, $vf1, $vf3\n");
 }
 
-void func_003BFD60(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
+void DTSENC_transform7(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
     int i;
     vu0LoadTwiddles15and16_FD60(dst);
     vu0LoadRows1to8(src);

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C4A38", func_003C4A38);
+INCLUDE_ASM("_UnknownLib/func_003C4A38", SNDDRV_dmafromspr);
 #ifdef SKIP_ASM
-void func_003C4A38(int a, int b, int count, int flags)
+void SNDDRV_dmafromspr(int a, int b, int count, int flags)
 {
     if (*(volatile int*)0x1000D000 & 0x100) {
         while (*(volatile int*)0x1000D000 & 0x100) {

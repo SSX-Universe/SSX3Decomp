@@ -30,7 +30,7 @@ typedef struct {
     int Unknown58[1]; // the voice players (indexed past the end)
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 
 void* func_memset(void* dest, int value, int size) __asm__("memset"); // not the builtin, as retail calls it
 void PATHI_beatinfo(int voicePlayer, tUnknownPathSegment* segment);
@@ -46,7 +46,7 @@ void* PATHI_nodeevent(int idx)
     tUnknownPathItem item;
     tUnknownPathItem eventHeader;
     tUnknownPathSegment buf;
-    tUnknown0044F420* pathPlayer = D_0044F420[0];
+    tUnknown0044F420* pathPlayer = pfstate[0];
     char* nodeRec = pathPlayer->Unknown34 + pathPlayer->Unknown38[idx] * 4;
     void* eventCopy = 0;
     int k, voiceMask;
@@ -56,8 +56,8 @@ void* PATHI_nodeevent(int idx)
             voiceMask = (int)((1L << k) | 0x11000000);
             func_memset(&eventHeader, 0, 0x10);
             func_memset(&item, 0, 0x10);
-            if (D_0044F420[0]->Unknown00 >= 0) {
-                PATHI_beatinfo(D_0044F420[0]->Unknown58[D_0044F420[0]->Unknown00], &buf);
+            if (pfstate[0]->Unknown00 >= 0) {
+                PATHI_beatinfo(pfstate[0]->Unknown58[pfstate[0]->Unknown00], &buf);
                 item.Unknown09 = 2;
                 item.Unknown00 = voiceMask;
                 *(int*)&item.Unknown0C = buf.Unknown18 - 10;

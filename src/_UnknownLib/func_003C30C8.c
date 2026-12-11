@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C30C8", func_003C30C8);
+INCLUDE_ASM("_UnknownLib/func_003C30C8", SNDDRV_setcliplevel);
 #ifdef SKIP_ASM
 // The sound system state and one of its channels (SNDGLOBALSTATE and CHANPUB in snd.h, which is C++ only).
 typedef struct {
@@ -21,19 +21,19 @@ typedef struct {
 } tUnknownSndGlobal;
 
 extern tUnknownSndGlobal sndgs;
-void func_003C8B80(int mixerVoice, int amount); // MIX_setClipFilter
+void MIX_setclip(int mixerVoice, int amount); // MIX_setClipFilter
 
 // Sets the clip level of a channel's software-mixer voices (SNDDRV_setClipLevel in DevvyDont's decomp; name kept
 // func_): only for channels with render bit 4, each voice (as a mixer index) goes to the clip filter, which adds the
 // voice's clipping node for a positive amount and removes it for 0 or less.
-void func_003C30C8(int channelIndex, int amount)
+void SNDDRV_setcliplevel(int channelIndex, int amount)
 {
     tUnknownChan* channel;
     int i;
     channel = &sndgs.Chan[channelIndex];
     if (channel->RenderMode & 4) {
         for (i = 0; i < channel->NumChan; i++)
-            func_003C8B80(channel->Voices[i] - (sndgs.VoicesSpu + sndgs.VoicesIopCpu), amount);
+            MIX_setclip(channel->Voices[i] - (sndgs.VoicesSpu + sndgs.VoicesIopCpu), amount);
     }
 }
 #endif

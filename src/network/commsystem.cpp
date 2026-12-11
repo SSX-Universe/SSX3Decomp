@@ -252,7 +252,7 @@ INCLUDE_ASM("network/commsystem", queryNetConn__11cCommSystemPCc);
 #ifdef SKIP_ASM
 bool cCommSystem::queryNetConn(const char* name)
 {
-    mNumNetConn = NetConnQuery(name, D_00536790, 10);
+    mNumNetConn = NetConnQuery(name, gNetConfigList, 10);
     return true;
 }
 #endif

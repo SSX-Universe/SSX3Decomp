@@ -9,15 +9,15 @@
 // The main thread (the PSP build's static s_PspMainThread, named for the PS2).
 extern THREAD s_Ps2MainThread;
 // The mutex THREAD_init creates; its use is not known yet.
-extern MUTEX D_0051ED88;
+extern MUTEX threadmutex;
 // reserved[0] of a thread that was set up ('PS2T').
 #define THREAD_MAGIC 0x50533254
-// Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by func_003E6690 for the video mode.
-extern int D_00450DA0;
+// Alarm ticks (horizontal syncs) per second: 15750, 15625 or 28800, set by TIMER_setvideomode for the video mode.
+extern int timerlinerate;
 // "THREAD_yieldticks - ERROR SETTING WAKEUP ALARM." and a newline (unsplit .rodata).
 extern const char D_00495E20[];
-// The wakeup alarm handler (_UnknownLib/func_003E5290.c): wakes the thread passed as its argument.
-extern "C" int func_003E5290(int alarm, unsigned short time, int thread);
+// The wakeup alarm handler (_UnknownLib/alarmwakeup.c): wakes the thread passed as its argument.
+extern "C" int alarmwakeup(int alarm, unsigned short time, int thread);
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);
 #ifdef SKIP_ASM
@@ -29,24 +29,24 @@ void THREAD_init(void)
     s_Ps2MainThread.reserved[0] = THREAD_MAGIC;
     s_Ps2MainThread.reserved[1] = id;
     ChangeThreadPriority(id, 100);
-    MUTEX_create(&D_0051ED88);
+    MUTEX_create(&threadmutex);
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5068);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_restore);
 #ifdef SKIP_ASM
 // Undoes THREAD_init.
-void func_003E5068(void)
+void THREAD_restore(void)
 {
-    MUTEX_destroy(&D_0051ED88);
+    MUTEX_destroy(&threadmutex);
     MEM_clear(&s_Ps2MainThread, sizeof(s_Ps2MainThread));
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5098);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_create);
 #ifdef SKIP_ASM
 // THREAD_createparam with a null argument for the thread.
-int func_003E5098(THREAD* thread, void (*entry)(void* arg), void* stack, int stackSize, int priority)
+int THREAD_create(THREAD* thread, void (*entry)(void* arg), void* stack, int stackSize, int priority)
 {
     return THREAD_createparam(thread, entry, 0, stack, stackSize, priority);
 }
@@ -132,9 +132,9 @@ int THREAD_destroy(THREAD* thread)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5268);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_release);
 #ifdef SKIP_ASM
-int func_003E5268(THREAD* thread)
+int THREAD_release(THREAD* thread)
 {
     return THREAD_destroy(thread);
 }
@@ -145,10 +145,10 @@ INCLUDE_ASM("realcore/system/ps2/threads", func_003E5288__Fv);
 void func_003E5288() {}
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5290);
+INCLUDE_ASM("realcore/system/ps2/threads", alarmwakeup);
 #ifdef SKIP_ASM
 // An alarm handler: wakes the thread passed as its argument.
-int func_003E5290(int alarm, unsigned short time, int thread) {
+int alarmwakeup(int alarm, unsigned short time, int thread) {
     return iWakeupThread(thread);
 }
 #endif
@@ -161,8 +161,8 @@ void THREAD_yieldticks(int ticks)
 
     if (ticks > 0) {
         // Sleep until an alarm, set ticks timer ticks ahead, wakes this thread.
-        if (SetAlarm(ticks * D_00450DA0 / TIMER_getfrequency(),
-                     (void (*)(int, unsigned short, void*))func_003E5290, (void*)GetThreadId()) < 0) {
+        if (SetAlarm(ticks * timerlinerate / TIMER_getfrequency(),
+                     (void (*)(int, unsigned short, void*))alarmwakeup, (void*)GetThreadId()) < 0) {
             REAL_abortmessage(D_00495E20);
         }
         SleepThread();
@@ -218,10 +218,10 @@ int THREAD_iscurrent(THREAD* thread)
 
 INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E20);
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5498);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_getpriority);
 #ifdef SKIP_ASM
 // A thread's current priority; null means the main thread, (THREAD*)-1 the calling thread.
-int func_003E5498(THREAD* thread)
+int THREAD_getpriority(THREAD* thread)
 {
     struct ThreadParam status;
     int id;
@@ -304,9 +304,9 @@ int THREAD_waitexit(THREAD* thread, int ticks)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/ps2/threads", func_003E5678);
+INCLUDE_ASM("realcore/system/ps2/threads", THREAD_exit);
 #ifdef SKIP_ASM
-void func_003E5678(void) {
+void THREAD_exit(void) {
     ExitDeleteThread();
 }
 #endif

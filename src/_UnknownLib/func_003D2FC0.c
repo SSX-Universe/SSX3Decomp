@@ -1,11 +1,11 @@
 #include "common.h"
 
-int func_003D16D0(); // signature not known yet
+int PATHI_getdebugchannels(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003D2FC0", func_003D2FC0);
+INCLUDE_ASM("_UnknownLib/func_003D2FC0", PATH_getdebugchannels);
 #ifdef SKIP_ASM
-int func_003D2FC0(void)
+int PATH_getdebugchannels(void)
 {
-    return func_003D16D0();
+    return PATHI_getdebugchannels();
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6040", func_003F6040);
+INCLUDE_ASM("_UnknownLib/func_003F6040", UsbKbdNextSlot);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -26,17 +26,17 @@ typedef struct {
     int UnknownB0;
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
 // The next entry from start (wrapping) that is present and not marked, or -1.
-int func_003F6040(int start)
+int UsbKbdNextSlot(int start)
 {
     int i;
-    for (i = 0; i < D_00525F80.Unknown90; i++, start++) {
-        if (start >= D_00525F80.Unknown90) {
+    for (i = 0; i < usbkbdstate.Unknown90; i++, start++) {
+        if (start >= usbkbdstate.Unknown90) {
             start = 0;
         }
-        if (D_00525F80.Unknown10[start] && !D_00525F80.UnknownA8[start].Unknown88) {
+        if (usbkbdstate.Unknown10[start] && !usbkbdstate.UnknownA8[start].Unknown88) {
             return start;
         }
     }

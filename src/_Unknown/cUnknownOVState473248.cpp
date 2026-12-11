@@ -23,7 +23,7 @@
 // shows the chat window and lets the player answer through the on-screen keyboard.
 
 // The chat window's selected-line colour (unnamed .bss global).
-extern tARGB D_004C8D08;
+extern tARGB kChatSelectedColour;
 
 #ifdef SKIP_ASM
 // Sets a colour and passes it on (as in festatenetmessenger.cpp).
@@ -69,7 +69,7 @@ void cUnknownOVState473248::onCreateScreen()
         chat->setWrap(true);
         tARGB colour;
         chat->setColour(unknownSetColour(colour, 1.0f, 0.0f, 0.0f, 0.0f));
-        chat->mSelectedColour = D_004C8D08;
+        chat->mSelectedColour = kChatSelectedColour;
         chat->mpScrollBar = slider;
     }
     cOVState::onCreateScreen();

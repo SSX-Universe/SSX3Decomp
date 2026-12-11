@@ -24,7 +24,7 @@ struct tUnknownRadarSlot {
 };
 
 extern tUnknownRadarPathNode* gpRadarSegments;
-extern tUnknownRadarSlot D_004C8BC8[];
+extern tUnknownRadarSlot gRadarRiderInfo[];
 
 // Single reads of the node, inlined in the original.
 static inline float SubX(tUnknownRadarPathNode* node, t4Vector& p)
@@ -54,11 +54,11 @@ float getRadarRiderLateralPos(int index)
     tUnknownRadarPathNode* nodes = gpRadarSegments;
     cRider* rider = SSXApp->Game->AI->Riders[index];
     t4Vector pos = rider->getPosition();
-    float dy = SubY(&nodes[D_004C8BC8[index].PathNode], pos);
-    float dx = SubX(&nodes[D_004C8BC8[index].PathNode], pos);
-    float lateral = dy * AxisYOf(&nodes[D_004C8BC8[index].PathNode]) + dx * AxisXOf(&nodes[D_004C8BC8[index].PathNode]);
-    if (D_004C8BC8[index].Reset) {
-        D_004C8BC8[index].RelLateralValid = 0;
+    float dy = SubY(&nodes[gRadarRiderInfo[index].PathNode], pos);
+    float dx = SubX(&nodes[gRadarRiderInfo[index].PathNode], pos);
+    float lateral = dy * AxisYOf(&nodes[gRadarRiderInfo[index].PathNode]) + dx * AxisXOf(&nodes[gRadarRiderInfo[index].PathNode]);
+    if (gRadarRiderInfo[index].Reset) {
+        gRadarRiderInfo[index].RelLateralValid = 0;
     }
     return lateral;
 }

@@ -1,16 +1,16 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_Unknown/func_002AE7A8", func_002AE7A8);
+INCLUDE_ASM("_Unknown/func_002AE7A8", pathxSND_play);
 #ifdef SKIP_ASM
-// A request of a sound server slot (unnamed; see func_002AEC58). Size 0xC.
+// A request of a sound server slot (unnamed; see pathxSND_getposition). Size 0xC.
 struct tUnknownSlotRequest {
     /* 0x0 */ int Length;
     /* 0x4 */ int Handle;
     /* 0x8 */ int Position;
 };
 
-// One sound server slot (unnamed, devvy: tPathPlayer; see func_002AEC58). Size 0x70.
+// One sound server slot (unnamed, devvy: tPathPlayer; see pathxSND_getposition). Size 0x70.
 struct tUnknownSoundSlot {
     /* 0x00 */ int Handle; // the stream, or the bank last played from
     /* 0x04 */ int Patch;
@@ -34,8 +34,8 @@ struct tUnknownSoundBank {
     /* 0x24 */ int LastPlayTime; // ms (PATH_milliseconds) when it was last played from
 };
 
-extern tUnknownSoundSlot* D_004D3E98[];
-extern tUnknownSoundBank D_004D3EF8[];
+extern tUnknownSoundSlot* gMusicStreamSlots[];
+extern tUnknownSoundBank gMusicBanks[];
 int findMusicBank(int owner, int id);
 unsigned int PATH_milliseconds();
 
@@ -43,15 +43,15 @@ unsigned int PATH_milliseconds();
 // bank key >> 16, a stream slot queues the file section at key * 128 (from the preloaded data when it lies inside
 // it), purging the stream first when asked. Request 0 gets the new handle and length. Returns the handle, or -1
 // when the bank is not loaded.
-int func_002AE7A8(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
+int pathxSND_play(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
                   int patchOffset, int purge)
 {
     int bankHandle = -1;
     signed char dirty = 1;
-    tUnknownSoundSlot* slot = D_004D3E98[index];
+    tUnknownSoundSlot* slot = gMusicStreamSlots[index];
     if (volume >= 0) {
         slot->Options.vol = volume;
-        func_002AF6C0(index, volume);
+        pathxSND_setvolume(index, volume);
     }
     int handle;
     if (slot->IsBankPlayer) {
@@ -60,7 +60,7 @@ int func_002AE7A8(int index, int priority, const char* fileName, unsigned int ke
         }
         int bank = findMusicBank(index, key >> 16);
         if (bank >= 0) {
-            bankHandle = D_004D3EF8[bank].Handle;
+            bankHandle = gMusicBanks[bank].Handle;
         }
         if (bankHandle < 0) {
             return -1;
@@ -69,7 +69,7 @@ int func_002AE7A8(int index, int priority, const char* fileName, unsigned int ke
         SNDSYS_entercritical();
         handle = SNDBANK_play(bankHandle, slot->Patch, &slot->Options);
         SNDSYS_leavecritical();
-        D_004D3EF8[bank].LastPlayTime = PATH_milliseconds();
+        gMusicBanks[bank].LastPlayTime = PATH_milliseconds();
         slot->Handle = bankHandle;
         slot->Requests[0].Handle = handle;
         slot->Requests[0].Length = length;

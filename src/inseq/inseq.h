@@ -26,7 +26,7 @@ public:
 };
 
 // The bytes in front of a heap allocation, which hold its heap (unnamed; see docs/unnamed_symbols.md).
-extern int D_004A3488;
+extern int kScriptMemHeaderSize;
 // Single objects allocated from a sequencer heap (the PSP has the pair as cScriptMemOp statics taking a pointer).
 void* operator new(unsigned int size, cScriptHeap& heap);
 

@@ -29,8 +29,8 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
                 status->state = 1;
                 rate = stream->Unknown018.samplerate;
             }
-            status->currenttime = func_003C64A8(func_003C6380(request->Unknown14, 1000), rate);
-            status->timetoend = func_003C64A8(func_003C6380(request->Unknown18 - request->Unknown14, 1000), rate);
+            status->currenttime = iSNDdivu64(iSNDmulu64(request->Unknown14, 1000), rate);
+            status->timetoend = iSNDdivu64(iSNDmulu64(request->Unknown18 - request->Unknown14, 1000), rate);
             status->timebuffered = request->Unknown1C * 1000 / rate;
         }
     } else {

@@ -9,7 +9,7 @@
 INCLUDE_ASM("inline/loadscreens_243AB8", __15cInitLoadScreen);
 
 // Unnamed inlines (no PSP copies; see docs/unnamed_symbols.md).
-INCLUDE_ASM("inline/loadscreens_243AB8", func_00243AD8__15cInitLoadScreen);
+INCLUDE_ASM("inline/loadscreens_243AB8", setProgressive__15cInitLoadScreen);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_11cLoadScreen);
 
@@ -23,10 +23,10 @@ INCLUDE_ASM("inline/loadscreens_243AB8", __15cGameLoadScreen);
 
 INCLUDE_RODATA("inline/loadscreens_243AB8", _vt$11cLoadScreen);
 
-INCLUDE_ASM("inline/loadscreens_243AB8", func_00243BF0__15cGameLoadScreeni);
+INCLUDE_ASM("inline/loadscreens_243AB8", getTexID__15cGameLoadScreeni);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_13cFELoadScreen);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", __13cFELoadScreen);
 
-INCLUDE_ASM("inline/loadscreens_243AB8", func_00243C70__13cFELoadScreeni);
+INCLUDE_ASM("inline/loadscreens_243AB8", getTexID__13cFELoadScreeni);

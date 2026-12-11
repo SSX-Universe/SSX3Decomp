@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8468", func_003C8468);
+INCLUDE_ASM("_UnknownLib/func_003C8468", MIX_stop);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); see func_003C7D00 and func_003C8018 for the mixer.
+// Only what this function uses is declared (no source names); see MIX_create and MIX_destroy for the mixer.
 typedef struct tUnknownNode {
     char Unknown00[4];
     void (*Unknown04)(struct tUnknownNode* node);
@@ -35,7 +35,7 @@ void SNDMEMI_free__FPv(void* memory);
 
 // Mixes a voice's levels into the mixer's, then frees the voice's list of nodes (calling each one's function first)
 // and marks the voice unused.
-void func_003C8468(int index)
+void MIX_stop(int index)
 {
     tUnknownVoice* voice = &sndmix.Unknown1DC[index];
     tUnknownNode* node;

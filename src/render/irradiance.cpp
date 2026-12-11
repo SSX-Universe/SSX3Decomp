@@ -121,9 +121,9 @@ void cIrradiance::AddScaled(const cIrradiance& other, const t4Vector& colour, fl
 }
 #endif
 
-INCLUDE_ASM("render/irradiance", func_00389620__11cIrradianceRC11cIrradiancef);
+INCLUDE_ASM("render/irradiance", AddScaledSun__11cIrradianceRC11cIrradiancef);
 #ifdef SKIP_ASM
-void cIrradiance::func_00389620(const cIrradiance& other, float scale)
+void cIrradiance::AddScaledSun(const cIrradiance& other, float scale)
 {
     const float* src = &other.Row(0).w;
     float* dst = &Row(0).w;
@@ -306,7 +306,7 @@ void cIrradiance::AddSunTerm(const t4Vector* pos, float scale)
     t4Matrix basis = frame * axisSwap;
     t3Matrix rotation = basis.as3Matrix();
     lobe.Rotate(rotation, 3, 3);
-    func_00389620(lobe, scale * 0.75000656f);
+    AddScaledSun(lobe, scale * 0.75000656f);
 }
 #endif
 

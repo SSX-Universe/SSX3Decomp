@@ -3,9 +3,9 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C5C30", func_003C5C30);
 #ifdef SKIP_ASM
-extern unsigned int D_0044E1C4; // the output mode: 0 mono, 1 stereo, 4 and 5 DTS 4.0 and 5.1, 8 Dolby Pro Logic II
-extern int D_0044E1C0;          // the sound heap
-extern int D_005157B0;          // its size
+extern unsigned int sndoutputmode; // the output mode: 0 mono, 1 stereo, 4 and 5 DTS 4.0 and 5.1, 8 Dolby Pro Logic II
+extern int sndheap;          // the sound heap
+extern int sndheapsize;          // its size
 
 int SNDSYSI_init(int heap, int heapSize, int headerVersion) __asm__("SNDSYSI_init__FPvii");
 
@@ -21,21 +21,21 @@ int func_003C5C30(int headerVersion)
 
     SNDSYS_getopts(&info);
     info.set.numrendermodes = 0;
-    if (D_0044E1C4 == 8) {
+    if (sndoutputmode == 8) {
         info.set.rendermode[0] = 68;
         info.set.numrendermodes = 1;
     }
     info.set.rendermode[info.set.numrendermodes] = 36;
     info.set.numrendermodes += 1;
     if (info.set.voicesiopcpu != 0) {
-        if (D_0044E1C4 == 8) {
+        if (sndoutputmode == 8) {
             info.set.rendermode[info.set.numrendermodes] = 320;
             info.set.numrendermodes += 1;
         }
         info.set.rendermode[info.set.numrendermodes] = 288;
         info.set.numrendermodes += 1;
     }
-    if (D_0044E1C4 == 8) {
+    if (sndoutputmode == 8) {
         info.set.rendermode[info.set.numrendermodes] = 72;
         info.set.numrendermodes += 1;
     }
@@ -43,7 +43,7 @@ int func_003C5C30(int headerVersion)
     info.set.outputspdifmode = 1;
     info.set.outputlfe = 0;
     info.set.numrendermodes += 1;
-    switch (D_0044E1C4) {
+    switch (sndoutputmode) {
     case 0:
         info.set.outputchannels = 1;
         break;
@@ -66,7 +66,7 @@ int func_003C5C30(int headerVersion)
         info.set.outputrateiopcpu = ia;
     }
     SNDSYS_setopts(&info);
-    SNDSYSI_init(D_0044E1C0, D_005157B0, headerVersion);
+    SNDSYSI_init(sndheap, sndheapsize, headerVersion);
     return 0;
 }
 #endif

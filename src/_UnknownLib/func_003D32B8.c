@@ -52,9 +52,9 @@ typedef struct {
     tUnknownPathLength* Unknown50;
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected slot
+extern tUnknownPathPlayer* pfstate; // the selected slot
 
-int func_002AEC58(int sound, unsigned int* end, unsigned int* start); // the sound's stream positions
+int pathxSND_getposition(int sound, unsigned int* end, unsigned int* start); // the sound's stream positions
 
 // Works out which segment of its node a path voice is in and optionally fills the timing (PATHI_getVoiceSegment in the
 // DevvyDont decomp; name kept func_).
@@ -74,14 +74,14 @@ int PATHI_beatinfo(tUnknownPathVoice* pathVoice, tUnknownPathTiming* timing)
     float toNextSeg;
     int n;
 
-    nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[pathVoice->Unknown36] * 4);
-    lenEntry = D_0044F420->Unknown50[nodeRec->Unknown0 - 1];
+    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[pathVoice->Unknown36] * 4);
+    lenEntry = pfstate->Unknown50[nodeRec->Unknown0 - 1];
     len = lenEntry.Unknown4;
     if (nodeRec->Unknown4 & 0x0F000000) {
         len /= (unsigned int)(((nodeRec->Unknown4 >> 24) & 0xF) * ((nodeRec->Unknown4 >> 20) & 0xF));
     }
     rate = (float)lenEntry.Unknown4 / (float)((nodeRec->Unknown4 >> 20) & 0xF);
-    func_002AEC58(pathVoice->Unknown54, &end, &start);
+    pathxSND_getposition(pathVoice->Unknown54, &end, &start);
     if (pathVoice->Unknown20_4 > 0 && (nodeRec->UnknownC & 2)) {
         startPos = (float)start + (float)pathVoice->Unknown40 * (float)(unsigned int)(((nodeRec->Unknown4 >> 24) & 0xF) * ((nodeRec->Unknown4 >> 20) & 0xF) + (1 - pathVoice->Unknown20_4));
         endPos = (float)lenEntry.Unknown4 - startPos;

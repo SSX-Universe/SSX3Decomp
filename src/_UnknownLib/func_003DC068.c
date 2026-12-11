@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003DC068", func_003DC068);
+INCLUDE_ASM("_UnknownLib/func_003DC068", output_float);
 #ifdef SKIP_ASM
 char* func_00418D48(double value, int digits, int* point, int* sign);
 unsigned int strlen(const char* text);
 
 // Writes the number backwards from end as wide characters.
-unsigned short* func_003DC068(unsigned short* end, double value, int decimals)
+unsigned short* output_float(unsigned short* end, double value, int decimals)
 {
     int point;
     int sign;

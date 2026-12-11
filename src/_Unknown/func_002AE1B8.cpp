@@ -3,11 +3,11 @@
 
 INCLUDE_ASM("_Unknown/func_002AE1B8", findFreeMusicStreamSlot__Fv);
 #ifdef SKIP_ASM
-// The index of the first empty slot of D_004D3E98 (24 slots), or -1 when all are used.
+// The index of the first empty slot of gMusicStreamSlots (24 slots), or -1 when all are used.
 int findFreeMusicStreamSlot(void)
 {
     for (int i = 0; i < 24; i++) {
-        if (D_004D3E98[i] == 0)
+        if (gMusicStreamSlots[i] == 0)
             return i;
     }
     return -1;

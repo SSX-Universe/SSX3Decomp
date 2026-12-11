@@ -9,7 +9,7 @@ struct tUnknownStreamSound {
     /* 0x8 */ int Value;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     char Unknown00[0x65];
     /* 0x65 */ char Stopped;
@@ -17,13 +17,13 @@ struct tUnknownStreamSlot {
     char Unknown67[5];
     /* 0x6C */ tUnknownStreamSound* Sounds;
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 void PATHI_serviceplayers(int arg);
 
 // The value of the sound with the handle in the music slot with the index (unnamed); -8 when it has none.
 extern "C" int func_002AEB40(int index, int handle)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     if (slot && slot->Stopped) {
         PATHI_serviceplayers(0);
     }

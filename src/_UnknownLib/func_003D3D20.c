@@ -35,7 +35,7 @@ typedef struct {
     int Unknown91C;                  // the pending events
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected slot
+extern tUnknownPathPlayer* pfstate; // the selected slot
 
 int PATHI_nextnode(int node, int selector);          // picks a branch
 int PATHI_enternode(int id, int start, int selector); // follows the control nodes
@@ -58,12 +58,12 @@ void PATHI_seeknextnode(int idx)
     int queueResult;
 
     sel = -1;
-    old = D_0044F420->Unknown91C;
-    pathVoice = D_0044F420->Unknown58[idx];
+    old = pfstate->Unknown91C;
+    pathVoice = pfstate->Unknown58[idx];
     save = *pathVoice;
     ch = -1;
     k = pathVoice->Unknown36;
-    nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[k] * 4);
+    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
     n = pathVoice->Unknown20_4;
     if (pathVoice->Unknown2F) {
         ch = 1;
@@ -77,8 +77,8 @@ void PATHI_seeknextnode(int idx)
     if (sel >= 0) {
         sel = PATHI_enternode(pathVoice->Unknown36, sel, pathVoice->Unknown01);
     }
-    nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[sel] * 4);
-    w = D_0044F420->Unknown58[nodeRec->Unknown2 & 0x1F];
+    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[sel] * 4);
+    w = pfstate->Unknown58[nodeRec->Unknown2 & 0x1F];
     if (w != 0 && w != pathVoice) {
         pathVoice->Unknown36 = -1;
         pathVoice->Unknown20_4 = ch;
@@ -91,7 +91,7 @@ void PATHI_seeknextnode(int idx)
     if (queueResult >= 0 || queueResult == -9999) {
         return;
     }
-    D_0044F420->Unknown91C = old;
+    pfstate->Unknown91C = old;
     *pathVoice = save;
 }
 #endif

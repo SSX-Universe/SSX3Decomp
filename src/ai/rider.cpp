@@ -886,7 +886,7 @@ bool cRider::isLoaded()
 
 INCLUDE_ASM("ai/rider", putAt__6cRiderRC8t4VectorT1f9tAIAnimID);
 #ifdef SKIP_ASM
-// Flags rider aiIndex's 0x18-byte record at D_004C8BC8. Unnamed; see docs/unnamed_symbols.md.
+// Flags rider aiIndex's 0x18-byte record at gRadarRiderInfo. Unnamed; see docs/unnamed_symbols.md.
 void func_002105B0(int aiIndex);
 
 static const float kPutAtLineBot = -7000.0f;
@@ -1907,11 +1907,11 @@ void cRider::updateLOD()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", func_00122048__Fv);
+INCLUDE_ASM("ai/rider", setDefaultIrradiance__Fv);
 #ifdef SKIP_ASM
 // Gives the graphics manager the irradiance of no position. Nothing calls it; the PSP class lists a
 // SetRiderFXLights after SetRiderLights, which may be this.
-void func_00122048()
+void setDefaultIrradiance()
 {
     cIrradiance irradiance;
     irradiance.SetDefaultLights(0);

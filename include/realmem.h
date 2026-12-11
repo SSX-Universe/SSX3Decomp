@@ -54,7 +54,7 @@ extern "C" {
 void func_002516F0(void);
 int func_00251CF0(void);
 int func_00251CF8(void);
-void* func_00252FC8(const char* name, int size, int flags);
+void* _MEM_alloc(const char* name, int size, int flags);
 void* func_00252FF0(const char* name, int size, int flags);
 void* func_00253018(const char* name, int size, int flags);
 void* func_00253040(int size);
@@ -93,7 +93,7 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
 // MEM_printclassf with the default line format, printed through DEBUG_trace.
 void MEM_printclass(int classID);
 // A block's name from the data after its header (always null on the PS2).
-const char* func_00252658(void* data);
+const char* MEM_name(void* data);
 // A block's type word, from the header before its data.
 int func_00252650(void* data);
 // Stores the text of a block whose type has bit 0x800; returns whether it did.
@@ -101,7 +101,7 @@ int func_00252688(void* data, const char* text);
 // The text a block's header carries when its type has bit 0x800, else null.
 const char* func_00252660(void* data);
 // Checks a block's header; returns the index of its status in MEM_printclassf's table ("BAD", "ok", ...).
-int func_002522B0(MEMBLOCK* block);
+int checksentinel(MEMBLOCK* block);
 // Allocates a block for an RPC buffer.
 void* RpcAlloc(int size);
 // Frees a block from RpcAlloc (the PSP build calls MEM_free).

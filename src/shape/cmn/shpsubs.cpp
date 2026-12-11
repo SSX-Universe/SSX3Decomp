@@ -6,14 +6,14 @@ struct tShapeName {
     int Value;
 } __attribute__((packed));
 
-INCLUDE_ASM("shape/cmn/shpsubs", func_003B3CD8);
+INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_pointer);
 #ifdef SKIP_ASM
 // 80.00%: the whole body is inline assembly, so GCC still adds its own return after it (8 extra bytes);
 // see docs/problematic_functions.md.
 // Returns the shape (image) that directory entry index of a shape file points to (the file plus its offset), or 0
 // when index is not below the entry count (an unsigned compare). Hand-written in the original: the bounds check uses
 // $9/$11/$1 and the work sits in the branch delay slots, so the body is inline assembly.
-void* func_003B3CD8(void* file, unsigned int index)
+void* SHAPE_pointer(void* file, unsigned int index)
 {
     __asm__ volatile(".set push
 "
@@ -64,12 +64,12 @@ char* SHAPE_name(const void* file, int index, char* name)
     return name;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpsubs", func_003B3D40);
+INCLUDE_ASM("shape/cmn/shpsubs", SHAPE_findblock69);
 #ifdef SKIP_ASM
 // Finds the 0x69 block of the shape and returns its data (after the 16-byte header) when the 0x10 flag in its halfword
 // at +6 is set, else 0 (unnamed). Walks the chain by the block offsets in the top 24 bits of each first word. The
 // goto form is the one that matches.
-void* func_003B3D40(const SHAPE* shape)
+void* SHAPE_findblock69(const SHAPE* shape)
 {
     int* temp_4;
     int* var_5;

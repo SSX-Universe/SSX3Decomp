@@ -9,13 +9,13 @@ INCLUDE_ASM("_UnknownLib/func_003E33B0", FILEDEV_readexec);
 int FILEDEV_readexec(void)
 {
     if (gReadRequest.Unknown00 != 0) {
-        if (D_00450C40[0] != gReadRequest.fd || D_00450C4C[0] != gReadRequest.offset) {
+        if (D_00450C40[0] != gReadRequest.fd || hostreadpos[0] != gReadRequest.offset) {
             sceLseek(gReadRequest.fd, gReadRequest.offset, 0);
         }
         {
             int ok = sceRead(gReadRequest.fd, gReadRequest.data, gReadRequest.size) == gReadRequest.size;
             D_00450C40[0] = gReadRequest.fd;
-            D_00450C4C[0] = gReadRequest.offset + gReadRequest.size;
+            hostreadpos[0] = gReadRequest.offset + gReadRequest.size;
             gReadRequest.Unknown00 = 0;
             iFILESYS_CommandCompleteCallback(ok);
         }

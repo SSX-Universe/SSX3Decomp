@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C83A0", func_003C83A0);
+INCLUDE_ASM("_UnknownLib/func_003C83A0", MIX_play);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned char Unknown00;
@@ -23,7 +23,7 @@ typedef struct {
 extern tUnknown00515B40 sndmix;
 
 // Jumps a voice to its target levels.
-void func_003C83A0(int index)
+void MIX_play(int index)
 {
     tUnknown00515B40Voice* voice = &sndmix.Unknown1DC[index];
     int i;

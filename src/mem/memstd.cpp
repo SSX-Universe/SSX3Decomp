@@ -18,9 +18,9 @@ int func_00252650(void* data)
 }
 #endif
 
-INCLUDE_ASM("mem/memstd", func_00252658);
+INCLUDE_ASM("mem/memstd", MEM_name);
 #ifdef SKIP_ASM
-const char* func_00252658(void* data)
+const char* MEM_name(void* data)
 {
     return 0;
 }

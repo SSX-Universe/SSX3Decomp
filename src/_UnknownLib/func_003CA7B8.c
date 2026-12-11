@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA7B8", func_003CA7B8);
+INCLUDE_ASM("_UnknownLib/func_003CA7B8", SFILTER_lpfRC);
 #ifdef SKIP_ASM
 typedef struct tUnknown003CA7B8Source {
     int (*Unknown00)(struct tUnknown003CA7B8Source* source, int count, float* output, float* input, int channel);
@@ -21,7 +21,7 @@ typedef struct {
     tUnknown003CA7B8Filter Unknown1C;
 } tUnknown003CA7B8;
 
-int func_003CA7B8(tUnknown003CA7B8* node, int count, float* input, float* output)
+int SFILTER_lpfRC(tUnknown003CA7B8* node, int count, float* input, float* output)
 {
     int i;
     tUnknown003CA7B8Filter* filter;

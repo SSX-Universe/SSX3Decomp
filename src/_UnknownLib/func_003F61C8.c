@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F61C8", func_003F61C8);
+INCLUDE_ASM("_UnknownLib/func_003F61C8", UsbKbdNullCallback);
 #ifdef SKIP_ASM
-int func_003F61C8(void)
+int UsbKbdNullCallback(void)
 {
     return 0;
 }

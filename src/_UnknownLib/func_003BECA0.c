@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BECA0", func_003BECA0);
+INCLUDE_ASM("_UnknownLib/func_003BECA0", DTSENC_getbuffersize);
 #ifdef SKIP_ASM
-int func_003BECA0(int type, int rate, int* size0, int* size1)
+int DTSENC_getbuffersize(int type, int rate, int* size0, int* size1)
 {
     int samples;
     int count;

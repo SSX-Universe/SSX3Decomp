@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_0031A268", func_0031A268);
+INCLUDE_ASM("_Unknown/func_0031A268", RestoreVu0MacFlags);
 #ifdef SKIP_ASM
 // Recreates a saved VU0 MAC flag value by running a multiply that raises the same flags (vu0_restoreMacFlags in
-// DevvyDont's decomp; name kept func_; the same code as func_003C07A8). Per component (flags shifted left once per
+// DevvyDont's decomp; name kept func_; the same code as SNDDRV_vu0setmacflags). Per component (flags shifted left once per
 // component): no overflow/underflow bits (0x8800) gives 0 if the zero bit (8) is set else 1, otherwise 1e-30 or 1e30;
 // the second vector is the same value negated when the sign bit (0x80) is set. VF1/VF2 are kept in $8/$9.
-void func_0031A268(int flags)
+void RestoreVu0MacFlags(int flags)
 {
     float lhs[4] __attribute__((aligned(16)));
     float rhs[4] __attribute__((aligned(16)));

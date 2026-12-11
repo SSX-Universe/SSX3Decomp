@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BED30", func_003BED30);
+INCLUDE_ASM("_UnknownLib/func_003BED30", DTSENC_init);
 #ifdef SKIP_ASM
 // The encoder's per-channel block.
 typedef struct {
@@ -21,81 +21,81 @@ typedef struct {
     tUnknownChannel* Unknown84[5];
 } tUnknown0050AC68;
 
-extern tUnknown0050AC68* D_0050AC68;
-extern float D_0044CA40[];
-extern float D_0044C700[];
+extern tUnknown0050AC68* snddtsbitpos;
+extern float snddtsbandlevels[];
+extern float snddtsbandcos[];
 
 // Sets up the encoder state in a buffer for a mode and quality; returns -1 for a bad mode and -2 for a bad quality
 // (DTSENC_init in the DevvyDont decomp; name kept func_).
-int func_003BED30(int mode, int rate, char* buf)
+int DTSENC_init(int mode, int rate, char* buf)
 {
     int i;
     int j;
 
     buf = (char *)((((int)buf - 1) | 0xF) + 1);
-    D_0050AC68 = (tUnknown0050AC68*)buf;
+    snddtsbitpos = (tUnknown0050AC68*)buf;
     buf += 0x98;
     if (rate < 0) {
         return -2;
     }
     if (rate < 34) {
-        D_0050AC68->Unknown04 = 0xE0;
+        snddtsbitpos->Unknown04 = 0xE0;
     } else if (rate < 67) {
-        D_0050AC68->Unknown04 = 352;
+        snddtsbitpos->Unknown04 = 352;
     } else if (rate < 101) {
-        D_0050AC68->Unknown04 = 0x1E0;
+        snddtsbitpos->Unknown04 = 0x1E0;
     } else {
         return -2;
     }
     if (mode == 1) {
-        D_0050AC68->Unknown01 = 4;
+        snddtsbitpos->Unknown01 = 4;
     } else if (mode == 2) {
-        D_0050AC68->Unknown01 = 5;
+        snddtsbitpos->Unknown01 = 5;
     } else {
         return -1;
     }
-    D_0050AC68->Unknown08 = 0;
-    D_0050AC68->Unknown00 = mode;
-    for (i = 0; i < D_0050AC68->Unknown01; i++) {
+    snddtsbitpos->Unknown08 = 0;
+    snddtsbitpos->Unknown00 = mode;
+    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
         tUnknownChannel* blk;
         buf = (char *)((((int)buf - 1) | 0xF) + 1);
         blk = (tUnknownChannel*)buf;
-        D_0050AC68->Unknown84[i] = blk;
+        snddtsbitpos->Unknown84[i] = blk;
         buf = (char *)((((int)buf + 0x1C - 1) | 0xF) + 1);
         blk->Unknown00 = (int)buf;
-        buf += D_0050AC68->Unknown04 * 4;
-        for (j = 0; j < D_0050AC68->Unknown04; j++) {
-            ((int *)D_0050AC68->Unknown84[i]->Unknown00)[j] = 0;
+        buf += snddtsbitpos->Unknown04 * 4;
+        for (j = 0; j < snddtsbitpos->Unknown04; j++) {
+            ((int *)snddtsbitpos->Unknown84[i]->Unknown00)[j] = 0;
         }
     }
     for (i = 0; i < 6; i++) {
-        D_0050AC68->Unknown6C[i] = 0;
+        snddtsbitpos->Unknown6C[i] = 0;
     }
     i = 0;
     switch (mode) {
     case 1:
         for (; i < 14; i++) {
-            D_0050AC68->Unknown0C[i] = 0.00195694715f;
-            D_0044CA40[i] = D_0044C700[i] / 0.010999918f;
+            snddtsbitpos->Unknown0C[i] = 0.00195694715f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 24; i++) {
-            D_0050AC68->Unknown0C[i] = 0.00787401572f;
-            D_0044CA40[i] = D_0044C700[i] / 0.0350000858f;
+            snddtsbitpos->Unknown0C[i] = 0.00787401572f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         break;
     case 2:
     default:
         for (; i < 5; i++) {
-            D_0050AC68->Unknown0C[i] = 0.00195694715f;
-            D_0044CA40[i] = D_0044C700[i] / 0.010999918f;
+            snddtsbitpos->Unknown0C[i] = 0.00195694715f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.010999918f;
         }
         for (; i < 14; i++) {
-            D_0050AC68->Unknown0C[i] = 0.00787401572f;
-            D_0044CA40[i] = D_0044C700[i] / 0.0350000858f;
+            snddtsbitpos->Unknown0C[i] = 0.00787401572f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.0350000858f;
         }
         for (; i < 24; i++) {
-            D_0050AC68->Unknown0C[i] = 0.0666666701f;
-            D_0044CA40[i] = D_0044C700[i] / 0.190000057f;
+            snddtsbitpos->Unknown0C[i] = 0.0666666701f;
+            snddtsbandlevels[i] = snddtsbandcos[i] / 0.190000057f;
         }
         break;
     }

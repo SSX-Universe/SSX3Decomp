@@ -7,18 +7,18 @@
 
 extern char D_00495218[]; // "AV_VideoStreamBuffer"
 extern char D_00495230[]; // "AV_AudioStreamBuffer"
-void func_003E62B0();     // debug break
+void DEBUG_break();     // debug break
 
 static inline bool MemoryCallbacksSet(tRealMemFuncs* sys)
 {
     return sys->Alloc && sys->Free;
 }
 
-INCLUDE_ASM("_UnknownLib/func_003ADEC8", func_003ADEC8__Q24RCMP11PspAvPlayerPCciiT1iiii);
+INCLUDE_ASM("_UnknownLib/func_003ADEC8", Init__Q24RCMP11PspAvPlayerPCciiT1iiii);
 #ifdef SKIP_ASM
 // Clears the player, allocates its stream buffers and queues its sources. With an audio file the video and the audio
 // each get a stream; without one there is a single interleaved stream.
-void RCMP::PspAvPlayer::func_003ADEC8(const char* videoFile, int videoDataSize, int videoBufferSize,
+void RCMP::PspAvPlayer::Init(const char* videoFile, int videoDataSize, int videoBufferSize,
                                       const char* audioFile, int audioDataSize, int audioBufferSize, int preload,
                                       int noSound)
 {
@@ -41,7 +41,7 @@ void RCMP::PspAvPlayer::func_003ADEC8(const char* videoFile, int videoDataSize, 
     Unknown0C = videoFile;
     Unknown10 = audioFile;
     if (!MemoryCallbacksSet(&rcmp_sys)) {
-        func_003E62B0();
+        DEBUG_break();
         return;
     }
     if (audioFile != 0) {

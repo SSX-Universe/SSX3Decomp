@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFC50", func_003BFC50);
+INCLUDE_ASM("_UnknownLib/func_003BFC50", DTSENC_transform6);
 #ifdef SKIP_ASM
 typedef struct {
     float lanes[4];
@@ -115,7 +115,7 @@ static inline void vu0StoreV8At70(tUnknownV4* p)
 // One stage of the DTS filterbank's transform (DTSENC_transformStage6 in the DevvyDont decomp; name kept func_):
 // twiddle-scaled butterflies done in place over four blocks of eight rows. The twiddle vector comes from the second
 // argument.
-void func_003BFC50(tUnknownV4* src, tUnknownV4* dst)
+void DTSENC_transform6(tUnknownV4* src, tUnknownV4* dst)
 {
     int i;
     vu0LoadTwiddle(dst);

@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CAB28", func_003CAB28);
+INCLUDE_ASM("_UnknownLib/func_003CAB28", determineaction);
 #ifdef SKIP_ASM
 // Picks between two candidate steps for a position n and a ratio t (name unknown). *data points at a byte stream
 // whose first byte is a step size; *err is the running error. Returns the step chosen (0, +step or -step) and
 // advances the stream.
-int func_003CAB28(int n, unsigned char** data, float* err, float t)
+int determineaction(int n, unsigned char** data, float* err, float t)
 {
     int step = **data + n / 2;
     float x;

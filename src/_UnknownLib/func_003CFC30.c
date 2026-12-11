@@ -78,9 +78,9 @@ typedef struct {
     int Unknown91C;
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420;
+extern tUnknownPathPlayer* pfstate;
 extern unsigned int D_0044F438; // the path tick
-extern int D_0044F43C;          // the log flags
+extern int debugchannels;          // the log flags
 extern char D_004959D0[];       // the bad node message
 
 tUnknownPathTrack* PATHI_gettrackptr(int id);
@@ -92,12 +92,12 @@ void PATHI_skiptoendwhile(tUnknownPathItem* first, tUnknownPathItem* last);
 void PATHI_conditiondone(tUnknownPathItem* first, int count, tUnknownPathItem* last);
 void PATHI_printf(const char* format, ...);
 void func_002AEC28(int sound);
-void func_002AF838(int sound);
-void func_002AF7A0(int sound, int pause);
-void func_002AF4E0(int sound, int fx, int level);
-void func_002AF580(int sound, int value);
-int func_002AF480(int sound);
-int func_002AF4B0(int sound);
+void pathxSND_stop(int sound);
+void pathxSND_pause(int sound, int pause);
+void pathxSND_setfxlevel(int sound, int fx, int level);
+void pathxSND_setdrylevel(int sound, int value);
+int pathxSND_getdrylevel(int sound);
+int pathxSND_getfxlevel(int sound);
 void PATHI_customvolumefade(tUnknownPathTrack* track, int target, int time);
 void PATHI_customsfxfade(tUnknownPathTrack* track, int target, int time);
 void PATHI_customdrylevelfade(tUnknownPathTrack* track, int target, int time);
@@ -112,7 +112,7 @@ void PATHI_seteventfilter(void* event, int on);
 int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
 {
     unsigned int data = item->data;
-    int saved = D_0044F420->Unknown91C;
+    int saved = pfstate->Unknown91C;
     int result = 0;
     int i;
     tUnknownPathTrack save;
@@ -124,7 +124,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
         if (!(item->Unknown00 & (1 << i))) {
             continue;
         }
-        track = PATHI_gettrackptr((item->Unknown00 & 0xFF000000 & D_0044F420->Unknown30) | (1 << i));
+        track = PATHI_gettrackptr((item->Unknown00 & 0xFF000000 & pfstate->Unknown30) | (1 << i));
         if (!track) {
             continue;
         }
@@ -154,7 +154,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 break;
             case 3: {
                 tUnknownPathNode* node =
-                    (tUnknownPathNode*)(D_0044F420->data + D_0044F420->offsets[track->node] * 4);
+                    (tUnknownPathNode*)(pfstate->data + pfstate->offsets[track->node] * 4);
                 if (!(item->data & 0xF)) {
                     item->data = (item->data & 0xFF000FFF) | ((node->Unknown8 >> 20) << 12);
                     item->data = ((int)item->data & ~0xF) | 1;
@@ -180,37 +180,37 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             part = (int)(data << 8) >> 24;
 
             if ((unsigned int)(target + 0x1F) < 0x10) {
-                target = D_0044F420->vars[-target & 0xF];
+                target = pfstate->vars[-target & 0xF];
             }
             if (part < -0xF && target >= -0x1F) {
-                part = D_0044F420->vars[-part & 0xF];
+                part = pfstate->vars[-part & 0xF];
             }
-            if (target < 0 || *(unsigned short*)(D_0044F420->data + 0x12) < target) {
-                if (D_0044F43C & 0x20) {
+            if (target < 0 || *(unsigned short*)(pfstate->data + 0x12) < target) {
+                if (debugchannels & 0x20) {
                     PATHI_printf(D_004959D0, target);
                 }
                 target = -1;
             } else if (target == -0x21) {
                 target = track->node;
             } else if (part == -0x20) {
-                part = D_0044F420->Unknown08;
+                part = pfstate->Unknown08;
             }
             if (part >= 0) {
                 unsigned int n;
-                for (n = 0; n < *(unsigned short*)(D_0044F420->data + 0x12); n++) {
-                    char* node = D_0044F420->data + D_0044F420->offsets[n] * 4;
+                for (n = 0; n < *(unsigned short*)(pfstate->data + 0x12); n++) {
+                    char* node = pfstate->data + pfstate->offsets[n] * 4;
                     if (((*(unsigned int*)node >> 21) & 0x3F) == part && *(short*)node == 0 && --target == 0) {
                         target = n;
                         break;
                     }
                 }
-                if (n >= *(unsigned short*)(D_0044F420->data + 0x12)) {
+                if (n >= *(unsigned short*)(pfstate->data + 0x12)) {
                     target = -1;
                 }
             }
             current = track->node;
             if (data & 0x1000000) {
-                func_002AF838(track->sound);
+                pathxSND_stop(track->sound);
             } else if (track->Unknown4C && !track->Unknown2F) {
                 PATHI_trackstatus(track);
                 if (track->state != 2 && track->state != 5) {
@@ -224,45 +224,45 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             if (result >= 0) {
                 item->Flags |= 0x4000000;
             } else if (result != -9999) {
-                D_0044F420->Unknown91C = saved;
+                pfstate->Unknown91C = saved;
                 *track = save;
             }
             break;
         }
         case 5:
-            func_002AF7A0(track->sound, data & 1);
+            pathxSND_pause(track->sound, data & 1);
             track->Unknown03 = data & 1;
             item->Flags |= 0x4000000;
             break;
         case 6:
-            D_0044F420->Unknown14 = data >> 16;
-            D_0044F420->Unknown18 = (int)(data << 17) >> 25;
+            pfstate->Unknown14 = data >> 16;
+            pfstate->Unknown18 = (int)(data << 17) >> 25;
             PATHI_customvolumefade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 11:
-            D_0044F420->Unknown1C = data >> 16;
-            D_0044F420->Unknown20 = (int)(data << 17) >> 25;
+            pfstate->Unknown1C = data >> 16;
+            pfstate->Unknown20 = (int)(data << 17) >> 25;
             PATHI_customsfxfade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 16:
-            D_0044F420->Unknown24 = data >> 16;
-            D_0044F420->Unknown28 = (int)(data << 17) >> 25;
+            pfstate->Unknown24 = data >> 16;
+            pfstate->Unknown28 = (int)(data << 17) >> 25;
             PATHI_customdrylevelfade(track, (signed char)data, (int)(data << 17) >> 25);
             item->Flags |= 0x4000000;
             break;
         case 7:
-            func_002AF4E0(track->sound, (signed char)data, (signed char)(data >> 8));
+            pathxSND_setfxlevel(track->sound, (signed char)data, (signed char)(data >> 8));
             item->Flags |= 0x4000000;
             break;
         case 8:
-            func_002AF580(track->sound, (signed char)data);
+            pathxSND_setdrylevel(track->sound, (signed char)data);
             item->Flags |= 0x4000000;
             break;
         case 12: {
-            void* next = PATHI_copyevent(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4);
-            PATHI_addevent(D_0044F420->Unknown30, next);
+            void* next = PATHI_copyevent(pfstate->data + pfstate->eventOffsets[(signed char)data] * 4);
+            PATHI_addevent(pfstate->Unknown30, next);
             item->Flags |= 0x4000000;
             break;
         }
@@ -272,7 +272,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             if ((signed char)data == -1) {
                 PATHI_clearalleventfilters();
             } else {
-                PATHI_seteventfilter(D_0044F420->data + D_0044F420->eventOffsets[(signed char)data] * 4,
+                PATHI_seteventfilter(pfstate->data + pfstate->eventOffsets[(signed char)data] * 4,
                               (signed char)(data >> 8));
             }
             item->Flags |= 0x4000000;
@@ -289,9 +289,9 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                     data |= (unsigned short)track->node;
                 } else if ((short)data == -0x20) {
                     data &= 0xFFFF0000;
-                    data |= (unsigned short)D_0044F420->Unknown08;
+                    data |= (unsigned short)pfstate->Unknown08;
                 }
-                D_0044F420->vars[(int)(data << 8) >> 24] = data;
+                pfstate->vars[(int)(data << 8) >> 24] = data;
             }
             item->Flags |= 0x4000000;
             break;
@@ -319,7 +319,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             }
             case 2: {
                 tUnknownPathNode* node =
-                    (tUnknownPathNode*)(D_0044F420->data + D_0044F420->offsets[(short)data] * 4);
+                    (tUnknownPathNode*)(pfstate->data + pfstate->offsets[(short)data] * 4);
                 switch ((item->Flags >> 23) & 7) {
                 case 0:
                     item->Flags |= 0x4000000;
@@ -487,7 +487,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 break;
             }
             case 5: {
-                int x = func_002AF480(track->sound);
+                int x = pathxSND_getdrylevel(track->sound);
                 switch ((item->Flags >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {
@@ -526,7 +526,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 break;
             }
             case 4: {
-                int x = func_002AF4B0(track->sound);
+                int x = pathxSND_getfxlevel(track->sound);
                 switch ((item->Flags >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {

@@ -75,19 +75,19 @@ typedef struct {
     tUnknownPathTrack* tracks[24]; // 0x58
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420;
+extern tUnknownPathPlayer* pfstate;
 extern unsigned int D_0044F438; // the time now
 extern unsigned int D_0044F79C; // when the last follow-on was queued
 
 int func_002AEAA8(int sound, int index);
 int PATHI_getplayervolume__Fi(int sound);
-int func_002AE7A8(int sound, int hold, char* path, int offset, int length, int volume, int part, int flags);
+int pathxSND_play(int sound, int hold, char* path, int offset, int length, int volume, int part, int flags);
 int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathTrack* track, tUnknownPathTiming* timing);
 int PATHI_beatinfo(tUnknownPathTrack* track, tUnknownPathTiming* timing);
 
 static inline tUnknownPathNode* PathNode(int index)
 {
-    return (tUnknownPathNode*)(D_0044F420->data + D_0044F420->offsets[index] * 4);
+    return (tUnknownPathNode*)(pfstate->data + pfstate->offsets[index] * 4);
 }
 
 static inline void LeadTiming(tUnknownPathTrack* track, tUnknownPathTiming* timing)
@@ -102,12 +102,12 @@ static inline int PathOffset(int index)
 {
     int offset = 0;
     tUnknownPathNode* node;
-    if (index < 0 || index >= *(unsigned short*)(D_0044F420->data + 0x12)) {
+    if (index < 0 || index >= *(unsigned short*)(pfstate->data + 0x12)) {
         return 0;
     }
     node = PathNode(index);
     if (node->Unknown0 > 0) {
-        offset = D_0044F420->lengths[node->Unknown0 - 1].Unknown0;
+        offset = pfstate->lengths[node->Unknown0 - 1].Unknown0;
     }
     return offset;
 }
@@ -131,8 +131,8 @@ int PATHI_queuenode(tUnknownPathTrack* self)
     int part;
     int total;
 
-    if (D_0044F420->Unknown00 >= 0) {
-        lead = D_0044F420->tracks[D_0044F420->Unknown00];
+    if (pfstate->Unknown00 >= 0) {
+        lead = pfstate->tracks[pfstate->Unknown00];
     }
 
     if (self->node >= 0) {
@@ -170,7 +170,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
             total = PATHI_getplayervolume__Fi(self->sound);
         }
         self->next = PathNode(node->Unknown8 >> 20);
-        self->length = self->Unknown44 = D_0044F420->lengths[node->Unknown0 - 1].Unknown4;
+        self->length = self->Unknown44 = pfstate->lengths[node->Unknown0 - 1].Unknown4;
         offset = PathOffset(self->node);
 
         if (self->Unknown2F) {
@@ -224,13 +224,13 @@ int PATHI_queuenode(tUnknownPathTrack* self)
 
                 if (D_0044F438 - D_0044F79C >= self->length >> 1) {
                     queued = 1;
-                    self->request = func_002AE7A8(self->sound, hold, self->path, offset, self->length,
+                    self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
                                                   (signed char)total, self->part, 0);
                     D_0044F79C = D_0044F438;
                 }
             } else {
                 self->Unknown48 = 0;
-                self->request = func_002AE7A8(self->sound, hold, self->path, offset, self->length,
+                self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
                                               (signed char)total, self->part, 0);
             }
             self->Unknown4C = 0;
@@ -243,7 +243,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
                 }
             }
         } else {
-            self->request = func_002AE7A8(self->sound, hold, self->path, offset, self->length,
+            self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
                                           (signed char)total, self->part, 0);
         }
 
@@ -252,7 +252,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
             record->Unknown0C = self->request;
             node = PathNode(self->node);
             record->Unknown00 = self->node;
-            record->Unknown04 = D_0044F420->lengths[node->Unknown0 - 1].Unknown4;
+            record->Unknown04 = pfstate->lengths[node->Unknown0 - 1].Unknown4;
             record->Unknown08 = part;
             self->chunk++;
             if (self->chunk >= self->chunks) {

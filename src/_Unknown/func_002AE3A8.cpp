@@ -1,19 +1,19 @@
 #include "common.h"
 #include "sound/musicsys.h"
 
-INCLUDE_ASM("_Unknown/func_002AE3A8", func_002AE3A8);
+INCLUDE_ASM("_Unknown/func_002AE3A8", pathxSND_freeoldestbank);
 #ifdef SKIP_ASM
-// One loaded music bank record (unnamed, see func_002AE328). Size 0x28.
+// One loaded music bank record (unnamed, see pathxSND_unloadbank). Size 0x28.
 struct tUnknownMusicBank {
     char Unknown00[0x24];
     /* 0x24 */ int Unknown24; // compared as an age: the smallest non-negative one goes first
 };
-extern tUnknownMusicBank D_004D3EF8[];
+extern tUnknownMusicBank gMusicBanks[];
 int findMusicBank(int owner, int id);
 
 // Removes the owner's bank with the smallest Unknown24 among ids 0-23 (unnamed). 0 when it has none. C: part of
 // the sound server's C code.
-extern "C" int func_002AE3A8(int owner)
+extern "C" int pathxSND_freeoldestbank(int owner)
 {
     int oldest = 0x7FFFFFF;
     int found = -1;
@@ -22,7 +22,7 @@ extern "C" int func_002AE3A8(int owner)
         if (index < 0) {
             break;
         }
-        tUnknownMusicBank* bank = &D_004D3EF8[index];
+        tUnknownMusicBank* bank = &gMusicBanks[index];
         if (bank->Unknown24 >= 0 && bank->Unknown24 < oldest) {
             oldest = bank->Unknown24;
             found = id;
@@ -31,6 +31,6 @@ extern "C" int func_002AE3A8(int owner)
     if (found == -1) {
         return 0;
     }
-    return func_002AE328(owner, found);
+    return pathxSND_unloadbank(owner, found);
 }
 #endif

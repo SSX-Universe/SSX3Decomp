@@ -650,9 +650,9 @@ void cPS2TexMan::DeleteNonBindTexID(int id)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367230__10cPS2TexMan);
+INCLUDE_ASM("render/bxps2tex", ClearTexSlots__10cPS2TexMan);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00367230()
+void cPS2TexMan::ClearTexSlots()
 {
     // An empty loop over the 500 non-bind slots; retail keeps it (the body was compiled out).
     for (int i = 499; i >= 0; i--) {
@@ -679,11 +679,11 @@ void cPS2TexMan::DeleteBindTexID(int id)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2tex", func_00367310__10cPS2TexMan);
+INCLUDE_ASM("render/bxps2tex", ClearBindSlots__10cPS2TexMan);
 #ifdef SKIP_ASM
-void cPS2TexMan::func_00367310()
+void cPS2TexMan::ClearBindSlots()
 {
-    // As func_00367230, over the 1500 bind slots.
+    // As ClearTexSlots, over the 1500 bind slots.
     for (int i = 1499; i >= 0; i--) {
     }
 }
@@ -701,8 +701,8 @@ INCLUDE_ASM("render/bxps2tex", Purge__10cPS2TexMan);
 #ifdef SKIP_ASM
 void cPS2TexMan::Purge()
 {
-    func_00367230();
-    func_00367310();
+    ClearTexSlots();
+    ClearBindSlots();
     mTexMem.freeUnlocked();
     mTexMem2.freeUnlocked();
     for (int i = 1; i >= 0; i--)

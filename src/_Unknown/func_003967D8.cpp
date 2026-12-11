@@ -12,10 +12,10 @@ struct tUnknownPackedWord {
     int value;
 } __attribute__((packed));
 
-INCLUDE_ASM("_Unknown/func_003967D8", func_003967D8);
+INCLUDE_ASM("_Unknown/func_003967D8", ReadRingWord);
 #ifdef SKIP_ASM
-// Copies the (unaligned) word at (head + 1 + offset) modulo the capacity of the ring buffer func_00396720 indexes.
-extern "C" tUnknownPackedWord* func_003967D8(tUnknownPackedWord* dest, tUnknown003967D8* self, int offset)
+// Copies the (unaligned) word at (head + 1 + offset) modulo the capacity of the ring buffer GetRingRecord indexes.
+extern "C" tUnknownPackedWord* ReadRingWord(tUnknownPackedWord* dest, tUnknown003967D8* self, int offset)
 {
     int head = self->Unknown17C + 1;
     int index = (offset + head) % self->Unknown178;

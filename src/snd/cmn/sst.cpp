@@ -13,7 +13,7 @@ void SNDSTRMI_startstream(tUnknownSndStream* stream)
         SNDPKTPLAY_start(stream->Unknown08, &stream->Unknown014, &stream->Unknown01C, &stream->Unknown0EC);
     for (i = 0; i < 1; i++) {
         if (stream->Unknown104[i].Unknown10 != 0) {
-            func_003B8CC8(stream->Unknown04, &stream->Unknown104[i]);
+            SNDCTRL_filteradd(stream->Unknown04, &stream->Unknown104[i]);
         }
     }
     stream->Unknown10 = 1;
@@ -80,8 +80,8 @@ void SNDSTRMI_removerequest(int request)
     tUnknownSndStream* stream = sndss[request & 0xFF];
     tUnknownSndRequest* pRequest = SNDSTRMI_getrequestptr(request);
 
-    func_003C6320(&stream->Unknown11C, pRequest);
-    func_003C6288(stream->Unknown128, pRequest);
+    SNDLINKI_remove(&stream->Unknown11C, pRequest);
+    SNDLINKI_push(stream->Unknown128, pRequest);
     if (stream->Unknown134 == pRequest) {
         stream->Unknown134 = 0;
     }
@@ -399,10 +399,10 @@ found:
     packetMemory = mem;
     mem += packetSize;
     size -= packetSize;
-    func_003C6278(&stream->Unknown11C);
-    func_003C6278(stream->Unknown128);
+    SNDLINKI_init(&stream->Unknown11C);
+    SNDLINKI_init(stream->Unknown128);
     for (i = 0; i < requests; i++) {
-        func_003C6288(stream->Unknown128, &node[i]);
+        SNDLINKI_push(stream->Unknown128, &node[i]);
     }
     stream->Unknown08 = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
                                           reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_framescallback)), stream, packetMemory,
@@ -461,9 +461,9 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
         return -1;
     }
     SNDSYS_entercritical();
-    tUnknownSndRequest* request = static_cast<tUnknownSndRequest*>(func_003C62E8(stream->Unknown128));
+    tUnknownSndRequest* request = static_cast<tUnknownSndRequest*>(SNDLINKI_pop(stream->Unknown128));
     memset(request, 0, sizeof(tUnknownSndRequest));
-    func_003C62B8(&stream->Unknown11C, request);
+    SNDLINKI_pushtail(&stream->Unknown11C, request);
     request->Unknown08 = offset;
     stream->Unknown0C += 0x100;
     if (stream->Unknown0C < 0) {
@@ -543,11 +543,11 @@ int SNDSTRM_purge(int handle)
         }
     }
     do {
-        void* request = func_003C62E8(&stream->Unknown11C);
+        void* request = SNDLINKI_pop(&stream->Unknown11C);
         if (!request) {
             break;
         }
-        func_003C6288(stream->Unknown128, request);
+        SNDLINKI_push(stream->Unknown128, request);
     } while (1);
     stream->Unknown10 = 0;
     stream->Unknown134 = 0;

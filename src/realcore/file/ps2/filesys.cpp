@@ -7,7 +7,7 @@
 #include "thread.h"
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
-extern int D_00450C5C;
+extern int cdnamesize;
 
 // Take a free operation and a free open-file slot (PSP names and signatures; _UnknownLib/reserveop and
 // _UnknownLib/reservehandle).
@@ -57,7 +57,7 @@ int FILESYS_initadr(int handles, int names, int ops, void* buffer)
         MEM_fill(gFileDevice.Unknown28, 0, FILESYS_overhead(handles, names, ops));
         gFileDevice.Unknown2C = (char*)(gFileDevice.Unknown28 + gFileDevice.Unknown00);
         if (UseDisc != 0) {
-            nameTable = func_003E4040(names, gFileDevice.Unknown2C + gFileDevice.Unknown04 * 0x110);
+            nameTable = CDVD_init(names, gFileDevice.Unknown2C + gFileDevice.Unknown04 * 0x110);
         } else {
             nameTable = 0;
         }
@@ -81,8 +81,8 @@ int FILESYS_overhead(int handles, int names, int ops)
     if (ops == 0) {
         ops = 32;
     }
-    // 0x110 is the PS2 HANDLE_def's size; each name takes D_00450C5C + 12 bytes.
-    return ops * sizeof(FILEOPERATION_def) + handles * 0x110 + names * (D_00450C5C + 12) + 0x40;
+    // 0x110 is the PS2 HANDLE_def's size; each name takes cdnamesize + 12 bytes.
+    return ops * sizeof(FILEOPERATION_def) + handles * 0x110 + names * (cdnamesize + 12) + 0x40;
 }
 #endif
 
@@ -94,7 +94,7 @@ void FILESYS_restore()
 {
     FILEBIG_def* big;
 
-    func_003E44B0();
+    CDVD_restore();
     for (big = gFileDevice.Unknown34; big != 0; big = big->next) {
         gFileSysOpts.free(big->header);
         FILESYS_closesync(big->handle->info.fh, 0);
@@ -120,19 +120,19 @@ int FILESYS_opstatus(int op)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF10);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_operror);
 #ifdef SKIP_ASM
 // An operation's error code.
-int func_003DCF10(int op)
+int FILESYS_operror(int op)
 {
     return gFileDevice.Unknown28[((OP_def*)&op)->sep.index].error;
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DCF40);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_opuserdata);
 #ifdef SKIP_ASM
 // An operation's userdata.
-void* func_003DCF40(int op)
+void* FILESYS_opuserdata(int op)
 {
     return gFileDevice.Unknown28[((OP_def*)&op)->sep.index].userdata;
 }
@@ -439,10 +439,10 @@ int FILESYS_size(int handle, int priority, void* userdata)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DD878);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_null);
 #ifdef SKIP_ASM
 // Queues an operation that does nothing (FOPTYPE_null); handle is not used.
-int func_003DD878(int handle, int priority, void* userdata)
+int FILESYS_null(int handle, int priority, void* userdata)
 {
     FILEOPERATION_def* fop = reserveop();
     fop->userdata = userdata;
@@ -603,31 +603,31 @@ int FILESYS_atomic(FILESYS_ATOM atom, int flags, int priority, void* data)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE50);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setminpriority);
 #ifdef SKIP_ASM
 // Sets the priority limit (Unknown08) and starts any operation that can now run.
-void func_003DDE50(int priority)
+void FILESYS_setminpriority(int priority)
 {
     gFileDevice.Unknown08 = priority;
     iFILESYS_ExecCommand(0);
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDE78);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setcurrentpath);
 #ifdef SKIP_ASM
 // Sets the current directory. A leading disc or host prefix also selects that device, and nothing changes when
 // that device can't be used. A '/' is added at the end when there is none.
-void func_003DDE78(const char* path)
+void FILESYS_setcurrentpath(const char* path)
 {
-    int length = strlen(D_00450C50[0]);
+    int length = strlen(hostdevice[0]);
 
-    if (strncmp(path, D_00450C08[0], 3) == 0) {
+    if (strncmp(path, hostroot[0], 3) == 0) {
         if ((availablefilesystems & 3) == 2) {
             return;
         }
         currentfilesystem = 1;
         path += 3;
-    } else if (strncmp(path, D_00450C50[0], length) == 0) {
+    } else if (strncmp(path, hostdevice[0], length) == 0) {
         if (!(availablefilesystems & 2)) {
             return;
         }
@@ -644,10 +644,10 @@ void func_003DDE78(const char* path)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DDF80);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_getcurrentpath);
 #ifdef SKIP_ASM
 // Copies the current directory (at most 0x100 characters).
-void func_003DDF80(char* dest)
+void FILESYS_getcurrentpath(char* dest)
 {
     strncpy(dest, currentdirectory, 0x100);
 }
@@ -738,7 +738,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
                     FILEDEV_close(command->handle->info.fh);
                 } else {
                     command->handle->length = FILEDEV_getsize(command->handle->info.fh);
-                    command->handle->Unknown0C = func_003E3538(command->handle->info.fh);
+                    command->handle->Unknown0C = FILEDEV_getstartsector(command->handle->info.fh);
                 }
             }
         }
@@ -834,9 +834,9 @@ void iFILESYS_CommandCompleteCallback(int success)
 }
 #endif
 
-INCLUDE_ASM("realcore/file/ps2/filesys", func_003DE4C8__Fv);
+INCLUDE_ASM("realcore/file/ps2/filesys", FILE_printinfo__Fv);
 #ifdef SKIP_ASM
-void func_003DE4C8() {}
+void FILE_printinfo() {}
 #endif
 
 INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_bypassqueuefileinfo);

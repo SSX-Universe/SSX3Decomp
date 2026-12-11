@@ -18,15 +18,15 @@ struct tUnknownPathVoice {
 };
 
 extern unsigned char D_0044F42C; // the path system is up
-extern int D_0044F430;           // the selected path id
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
-extern tUnknownPathPlayer D_00517610[];
+extern int pflock;           // the selected path id
+extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tUnknownPathPlayer pfstates[];
 
 int PATHI_switchproject(int index);       // selects a player
 int PATH_numtracks(unsigned int mask); // counts the voices the mask names
 void PATHI_sortprojects(void);           // sorts the players
-void func_002AE100(void);           // shuts the path sound system down
-void func_002AE690(int sound);      // closes a voice's sound
+void pathxSND_destroy(void);           // shuts the path sound system down
+void pathxSND_close(int sound);      // closes a voice's sound
 
 static inline int isOff(unsigned int mask, int bit)
 {
@@ -47,28 +47,28 @@ struct tUnknownPathVoice* PATH_destroy(unsigned int mask)
     if (D_0044F42C == 0) {
         return 0;
     }
-    if (D_0044F430 != 0) {
+    if (pflock != 0) {
         return 0;
     }
     if (PATHI_switchproject(-1) == 0) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Data != 0) {
-            id = D_00517610[i].Id;
+        if (pfstates[i].Data != 0) {
+            id = pfstates[i].Id;
             classBits = id & 0xF0000000;
             if ((classBits & mask) != 0) {
                 groupBits = id & 0x0F000000;
                 if ((groupBits & mask) != 0 && PATHI_switchproject(i & 0xFF) != 0) {
                     for (j = 0; j < 24; j++) {
                         int sound;
-                        voice = D_0044F420->Voices[j];
+                        voice = pfstate->Voices[j];
                         if (voice == 0 || isOff(mask, j)) {
                             continue;
                         }
                         sound = voice->Sound;
-                        D_0044F420->Voices[j] = 0;
-                        func_002AE690(sound);
+                        pfstate->Voices[j] = 0;
+                        pathxSND_close(sound);
                         goto done;
                     }
                 }
@@ -77,17 +77,17 @@ struct tUnknownPathVoice* PATH_destroy(unsigned int mask)
     }
 done:
     if (PATH_numtracks(0x1000000 << i) == 0) {
-        D_0044F420->Data = 0;
-        D_0044F420->UnknownB8 = 0;
+        pfstate->Data = 0;
+        pfstate->UnknownB8 = 0;
         PATHI_sortprojects();
     }
     left = PATH_numtracks(0x0F000000);
     if (D_0044F42C != 0 && left == 0 && voice != 0) {
-        func_002AE100();
+        pathxSND_destroy();
         D_0044F42C = 0;
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return voice;
 }
 #endif

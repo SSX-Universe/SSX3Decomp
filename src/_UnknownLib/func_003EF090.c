@@ -1,7 +1,7 @@
 #include "common.h"
 #include "libscf.h"
 
-INCLUDE_ASM("_UnknownLib/func_003EF090", func_003EF090);
+INCLUDE_ASM("_UnknownLib/func_003EF090", LobbyZone);
 #ifdef SKIP_ASM
 extern int D_004A4A94; // the cached offset, -1 until first asked for
 
@@ -31,7 +31,7 @@ static inline int ClockSeconds(const sceCdCLOCK* clock)
 }
 
 // The console time zone: local time minus GMT in seconds, worked out once (EA DirtySock lobby utilities).
-int func_003EF090(void)
+int LobbyZone(void)
 {
     if (D_004A4A94 == -1) {
         sceCdCLOCK clock;

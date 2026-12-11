@@ -3,7 +3,7 @@
 INCLUDE_ASM("_UnknownLib/func_003C27E0", SNDPLATFORM_setfxlevel);
 #ifdef SKIP_ASM
 /* The parts of the sound library structures this uses (snd.h is C++ only): CHANPUB (0x8C bytes), sndgs and the sound
-   platform state at D_0050AD00 (see snd.h for the full layouts). */
+   platform state at SndDrvPs2 (see snd.h for the full layouts). */
 typedef struct {
     int handle;
     short voices[6];
@@ -34,12 +34,12 @@ typedef struct {
     char* table; /* the voice table (see snd.h tUnknownSndVoiceTable) */
 } tSndPlatform;
 
-extern tSndPlatform D_0050AD00;
+extern tSndPlatform SndDrvPs2;
 typedef struct {
     char Unknown000[0x1AC];
     char v[1][16]; /* the send levels of each mixer voice */
 } tVoiceLevels;
-void func_003C8598(int voice, int bus, float level); /* the mixer voices fx level (unnamed) */
+void MIX_setfxsendlevel(int voice, int bus, float level); /* the mixer voices fx level (unnamed) */
 
 /* Applies the level SNDI_calcfxlevel worked out for an fx bus to each of the channels voices. SPU voices (rendermode
    8) only have the send switched on or off in the voice mask (the second cores copy too when outputspdifmode is 2);
@@ -53,27 +53,27 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
     if (chan->rendermode & 8) {
         for (i = 0; i < chan->numchan; i++) {
             if (chan->fxsend[0] != 0) {
-                *(unsigned long*)D_0050AD00.table |= 1UL << chan->voices[i];
+                *(unsigned long*)SndDrvPs2.table |= 1UL << chan->voices[i];
             } else {
-                *(unsigned long*)D_0050AD00.table &= ~(1UL << chan->voices[i]);
+                *(unsigned long*)SndDrvPs2.table &= ~(1UL << chan->voices[i]);
             }
             if (sndgs.outputspdifmode == 2) {
                 if (chan->fxsend[0] != 0) {
-                    *(unsigned long*)D_0050AD00.table |= 1UL << (chan->voices[i] + 24);
+                    *(unsigned long*)SndDrvPs2.table |= 1UL << (chan->voices[i] + 24);
                 } else {
-                    *(unsigned long*)D_0050AD00.table &= ~(1UL << (chan->voices[i] + 24));
+                    *(unsigned long*)SndDrvPs2.table &= ~(1UL << (chan->voices[i] + 24));
                 }
             }
         }
     } else if (chan->rendermode & 0x100) {
         int level = (int)(chan->finalvol * chan->fxsend[bus] * (127.0f / 32767.0f));
         for (i = 0; i < chan->numchan; i++) {
-            ((tVoiceLevels*)D_0050AD00.table)->v[chan->voices[i] - sndgs.voicesspu][bus] = level;
+            ((tVoiceLevels*)SndDrvPs2.table)->v[chan->voices[i] - sndgs.voicesspu][bus] = level;
         }
     } else {
         float level = chan->finalvol * chan->fxsend[bus] / 32767.0f;
         for (i = 0; i < chan->numchan; i++) {
-            func_003C8598(chan->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), bus, level);
+            MIX_setfxsendlevel(chan->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), bus, level);
         }
     }
     return 0;

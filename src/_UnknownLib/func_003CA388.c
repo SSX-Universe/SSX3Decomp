@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA388", func_003CA388);
+INCLUDE_ASM("_UnknownLib/func_003CA388", SFILTER_unpackxalfinit);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -32,24 +32,24 @@ typedef struct {
     int Unknown48;
 } tUnknown003CA388;
 
-void func_003CA0B8();
-void func_003CA360();
-void func_003CA358();
+void SFILTER_unpackxalf();
+void SFILTER_unpackxalfrestore();
+void SFILTER_unpackgetframexalf();
 int func_003CCEF0(int size);
 int func_003CCF40(int memory);
 void func_003CCF60(int handle, int source, int size, int count);
 
-void func_003CA388(tUnknown003CA388* self, tUnknown003CA388Params* params)
+void SFILTER_unpackxalfinit(tUnknown003CA388* self, tUnknown003CA388Params* params)
 {
-    self->Unknown00 = func_003CA0B8;
-    self->Unknown04 = func_003CA360;
+    self->Unknown00 = SFILTER_unpackxalf;
+    self->Unknown04 = SFILTER_unpackxalfrestore;
     self->Unknown2C = params->Unknown04;
     self->Unknown20 = 0;
     self->Unknown30 = params->Unknown24;
     self->Unknown24 = params->Unknown10;
     self->Unknown28 = params->Unknown14;
     self->Unknown1C = func_003CCF40(func_003CCEF0(0xA8));
-    params->Unknown28 = func_003CA358;
+    params->Unknown28 = SFILTER_unpackgetframexalf;
     if (self->Unknown30 < 3) {
         self->Unknown34 = params->Unknown00;
         self->Unknown38 = params->Unknown0C;

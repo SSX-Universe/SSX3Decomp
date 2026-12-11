@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5068", func_003C5068);
+INCLUDE_ASM("_UnknownLib/func_003C5068", SNDPLATFORM_filteradd);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[4];
@@ -21,15 +21,15 @@ typedef struct {
 
 extern tUnknown0050A8E8 sndgs;
 
-void func_003C8E28(int voice, int channel, int value);
+void MIX_filteradd(int voice, int channel, int value);
 
-int func_003C5068(int index, int value)
+int SNDPLATFORM_filteradd(int index, int value)
 {
     tUnknown0050A8E8Entry* entry = &sndgs.Unknown1F0[index];
     if (entry->Unknown24 & 4) {
         int i;
         for (i = 0; i < entry->Unknown23; i++) {
-            func_003C8E28(entry->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), i, value);
+            MIX_filteradd(entry->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), i, value);
         }
         return 0;
     }

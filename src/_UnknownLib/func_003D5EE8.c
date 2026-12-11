@@ -26,9 +26,9 @@ typedef struct {
     tUnknownRampSetting Ramp[3];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern tUnknownPathPlayer* pfstate; // the selected path player
 extern unsigned int D_0044F438;        // the path tick
-int func_002AF580(int sound, int level); // sets a monitor's dry level
+int pathxSND_setdrylevel(int sound, int level); // sets a monitor's dry level
 
 // Steps a path voice's dry-level ramp (PATHI_stepDryRamp in DevvyDont's decomp; name kept func_): the volume
 // ramp's curve on From -> To from tick Start with the player's third ramp setting, applied as the dry level.
@@ -49,8 +49,8 @@ void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice)
     unsigned sel;
 
     diff = (float)voice->To - (float)voice->From;
-    rampSetting.dur = D_0044F420->Ramp[2].Duration;
-    rampSetting.mode = D_0044F420->Ramp[2].Mode;
+    rampSetting.dur = pfstate->Ramp[2].Duration;
+    rampSetting.mode = pfstate->Ramp[2].Mode;
     pos = 1;
     if (diff < 0.0f) {
         pos = 0;
@@ -58,7 +58,7 @@ void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice)
     rampSetting.neg = pos;
     elapsed = (float)(unsigned)(D_0044F438 - voice->Start) / (float)rampSetting.dur;
     if (elapsed >= 1.0f) {
-        func_002AF580(voice->Sound, voice->To);
+        pathxSND_setdrylevel(voice->Sound, voice->To);
         none = -1;
         voice->From = none;
         voice->Unknown1D = voice->To = none;
@@ -89,7 +89,7 @@ void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice)
     }
     if (curve >= 0.0f && curve <= 1.0f) {
         curve = lowLevel + diff * curve;
-        func_002AF580(voice->Sound, (int)curve);
+        pathxSND_setdrylevel(voice->Sound, (int)curve);
     }
 }
 #endif

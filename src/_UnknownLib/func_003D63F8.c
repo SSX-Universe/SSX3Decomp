@@ -13,14 +13,14 @@ typedef struct {
 } tUnknown003D63F8;
 
 extern int D_0044F438[];
-int func_002AF4B0(int id);
+int pathxSND_getfxlevel(int id);
 
 void PATHI_customsfxfade(tUnknown003D63F8* object, int value1, int value2)
 {
     int result;
     object->Unknown10 = D_0044F438[0];
     object->Unknown15 = value2;
-    result = func_002AF4B0(object->Unknown54);
+    result = pathxSND_getfxlevel(object->Unknown54);
     object->Unknown16 = value1;
     object->Unknown14 = result;
 }

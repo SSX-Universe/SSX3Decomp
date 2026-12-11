@@ -105,11 +105,11 @@ struct tUnknownPlayerReply {
 };
 
 // The challenge popup's per-event tables (no source names).
-extern tUnknownEventOptions D_00441278;
-extern tUnknownEventOptions D_00441288;
-extern tUnknownEventOptions D_00441298;
-extern tUnknownEventOptions D_004412A8;
-extern tUnknownEventOptions D_004412B8;
+extern tUnknownEventOptions kChallengeEventOptions1;
+extern tUnknownEventOptions kChallengeEventOptions2;
+extern tUnknownEventOptions kChallengeEventOptions3;
+extern tUnknownEventOptions kChallengeEventOptions4;
+extern tUnknownEventOptions kChallengeEventOptions5;
 extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
@@ -167,7 +167,7 @@ char D_004A1B70[] = "slider2";
 INCLUDE_ASM("fe/festatenetchallenge", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState)
-    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&D_00441268), Unknown6DC(0)
+    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&kChallengeEventOptions_Default), Unknown6DC(0)
 {
     mHashName = 0x3F;
     gNetChallengePending = 0;
@@ -234,23 +234,23 @@ void cFEStateChallengePopup::onGainFocus(cUIState* state)
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     switch (newRace->getGameEvent()) {
     case 3:
-        Unknown6D8 = &D_00441288;
+        Unknown6D8 = &kChallengeEventOptions2;
         break;
     case 1:
-        Unknown6D8 = &D_00441278;
+        Unknown6D8 = &kChallengeEventOptions1;
         break;
     case 2:
-        Unknown6D8 = &D_00441298;
+        Unknown6D8 = &kChallengeEventOptions3;
         break;
     case 5:
-        Unknown6D8 = &D_004412A8;
+        Unknown6D8 = &kChallengeEventOptions4;
         break;
     case 4:
-        Unknown6D8 = &D_004412B8;
+        Unknown6D8 = &kChallengeEventOptions5;
         break;
     case 0:
     default:
-        Unknown6D8 = &D_00441268;
+        Unknown6D8 = &kChallengeEventOptions_Default;
         break;
     }
     setRankedSettings(cBENetworkInterface::networkOpt.bIsRankedGame);
@@ -1666,7 +1666,7 @@ int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
         gotoState(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
         break;
     case 0x10C:
-        if (LobbyMan::mLobbyMan->func_0025DA90() && gNetChallengePending == 0) {
+        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending == 0) {
             gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         } else {
             gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));
@@ -1949,7 +1949,7 @@ void cFEStateChatRoom::updateSkip()
         LobbyMan::mLobbyMan->disconnect();
     }
     BuddyMan* buddy = BuddyMan::mBuddyMan;
-    buddy->setPresence(1, 3, LobbyMan::mLobbyMan->func_0025DA90(), 0, 0);
+    buddy->setPresence(1, 3, LobbyMan::mLobbyMan->getCurrentRoomName(), 0, 0);
 }
 #endif
 
@@ -1992,8 +1992,8 @@ void cFEStateChatRoom::fillPlayerList(int arg)
                 player = LobbyMan::mLobbyMan->getUserName(index, &flag);
                 if (flag) {
                     unsigned short title[0x80];
-                    formatPlayerLevel(LobbyMan::mLobbyMan->func_0025DA90(), title);
-                    if (!LobbyMan::mLobbyMan->func_0025DA90()) {
+                    formatPlayerLevel(LobbyMan::mLobbyMan->getCurrentRoomName(), title);
+                    if (!LobbyMan::mLobbyMan->getCurrentRoomName()) {
                         gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
                     }
                     static_cast<cUIText*>(Unknown6E8)->setUnicodeString(title);
@@ -2617,7 +2617,7 @@ int cFEStateChatRoom::onNetEvent(int event, void* data)
         break;
     }
     case 0xDC:
-        if (!LobbyMan::mLobbyMan->func_0025DA90()) {
+        if (!LobbyMan::mLobbyMan->getCurrentRoomName()) {
             gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
         } else {
             fillPlayerList(1);

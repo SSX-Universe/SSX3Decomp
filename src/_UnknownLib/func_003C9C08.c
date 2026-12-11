@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9C08", func_003C9C08);
+INCLUDE_ASM("_UnknownLib/func_003C9C08", SFILTER_unpackpf);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (the C++ callees by their compiler names).
 typedef struct {
@@ -16,13 +16,13 @@ typedef struct {
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 void* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* last);
-void func_003C9E50(int count, short* source, int* output);
+void MIXI_convert16tofloat(int count, short* source, int* output);
 void* memset(void* dest, int value, unsigned int size);
 
 // Filter process function: converts 16-bit PCM from a packet player to floats (devvy SFILTER_unpackpf; name kept
 // func_). First reports the frames played since the last call, then fills the output a packet at a time. Without a
 // packet the rest is zero-filled once anything played. Returns the frames produced since the report.
-int func_003C9C08(tUnknownUnpackState* node, int frames, int unused, int* output)
+int SFILTER_unpackpf(tUnknownUnpackState* node, int frames, int unused, int* output)
 {
     int blockLength;
     int last;
@@ -48,7 +48,7 @@ int func_003C9C08(tUnknownUnpackState* node, int frames, int unused, int* output
             run = frames;
         }
         if (node->Unknown30 != 0) {
-            func_003C9E50(run, node->Unknown1C + node->Unknown24, output);
+            MIXI_convert16tofloat(run, node->Unknown1C + node->Unknown24, output);
         }
         output += run;
         frames -= run;

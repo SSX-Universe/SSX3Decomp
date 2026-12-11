@@ -55,5 +55,5 @@ tARGB gtNonSelectedKey(0.3f, 0.0f, 0.0f, 0.0f);
 tARGB gSelectedColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB gUnselectedColour(0.6f, 1.0f, 1.0f, 1.0f);
 tARGB D_004C6828(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_004C6838(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB gUnusedWhiteColour(1.0f, 1.0f, 1.0f, 1.0f);
 #endif

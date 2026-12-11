@@ -14,10 +14,10 @@ typedef struct {
     void* UnknownDC[0x10];
 } tUnknown0044F420;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
-extern int D_0044F430[];
-extern tUnknown0044F420* D_0044F420[];
+extern int pflock[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_switchproject(int value);
 
@@ -26,15 +26,15 @@ int PATH_numevents(unsigned int handle)
     int count = 0;
     int i;
     int j;
-    if (!D_0044F42C[0] || D_0044F430[0] || !PATHI_switchproject(-1)) {
+    if (!D_0044F42C[0] || pflock[0] || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     handle &= 0x0F000000;
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Unknown34 && (D_00517610[i].Unknown30 & handle)) {
+        if (pfstates[i].Unknown34 && (pfstates[i].Unknown30 & handle)) {
             if (PATHI_switchproject((unsigned char)i)) {
                 for (j = 0; j < 0x10; j++) {
-                    if (D_0044F420[0]->UnknownDC[j]) {
+                    if (pfstate[0]->UnknownDC[j]) {
                         count++;
                     }
                 }
@@ -42,8 +42,8 @@ int PATH_numevents(unsigned int handle)
             }
         }
     }
-    D_0044F430[0] = 0;
-    D_0044F420[0] = 0;
+    pflock[0] = 0;
+    pfstate[0] = 0;
     return count;
 }
 #endif

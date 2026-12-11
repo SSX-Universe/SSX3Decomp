@@ -1,47 +1,47 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_Unknown/func_002AE690", func_002AE690);
+INCLUDE_ASM("_Unknown/func_002AE690", pathxSND_close);
 #ifdef SKIP_ASM
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     /* 0x00 */ int Handle; // the SNDSTRM stream
     char Unknown04[0x60];
     /* 0x64 */ char IsSound; // set when the slot plays a bank sound rather than a stream
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 
-// One loaded music bank record (unnamed, see func_002AE328). Size 0x28.
+// One loaded music bank record (unnamed, see pathxSND_unloadbank). Size 0x28.
 struct tUnknownMusicBank {
     char Unknown00[0x14];
     /* 0x14 */ void* Unknown14; // a block freed through gpSndFreeHook
     char Unknown18[0x10];
 };
-extern tUnknownMusicBank D_004D3EF8[];
+extern tUnknownMusicBank gMusicBanks[];
 extern void (*gpSndFreeHook)(void* block); // the music system's free hook (SND_free)
 
 int findMusicBank(int owner, int id);
-extern "C" void func_002AE1F0(tUnknownMusicBank* record);
-extern "C" void func_002AE188(tUnknownStreamSlot* slot);
+extern "C" void pathxSND_clearbank(tUnknownMusicBank* record);
+extern "C" void pathxSND_clearentry(tUnknownStreamSlot* slot);
 
 // Releases the music slot with the index: frees and clears every bank record it owns when it plays bank sounds,
 // else destroys its stream, then takes it out of the slot table (unnamed). C: part of the sound server's C code.
-extern "C" void func_002AE690(int index)
+extern "C" void pathxSND_close(int index)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     if (slot->IsSound) {
         int record = findMusicBank(index, -1);
         while (record >= 0) {
-            tUnknownMusicBank* bank = &D_004D3EF8[record];
+            tUnknownMusicBank* bank = &gMusicBanks[record];
             if (gpSndFreeHook && bank->Unknown14) {
                 gpSndFreeHook(bank->Unknown14);
             }
-            func_002AE1F0(bank);
+            pathxSND_clearbank(bank);
             record = findMusicBank(index, -1);
         }
     } else {
         SNDSTRM_destroy(slot->Handle);
     }
-    func_002AE188(slot);
+    pathxSND_clearentry(slot);
 }
 #endif

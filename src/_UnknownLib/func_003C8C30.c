@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8C30", func_003C8C30);
+INCLUDE_ASM("_UnknownLib/func_003C8C30", MIX_sethighpass);
 #ifdef SKIP_ASM
 // One mixer voice's state, 0x60 bytes; only what this function uses is declared.
 typedef struct {
@@ -24,15 +24,15 @@ extern unsigned short D_0050A912;    // the output rate
 
 void* SNDMEMI_allocz__Fi(int size);
 void SNDMEMI_free__FPv(void* memory);
-void func_003C8F48(void* chain, void* node);
-void func_003C8FB0(void* chain, void* node);
-void func_003CA990(void* node);          // prepares a new high-pass node
-void func_003CA9D8(void* node, int* cfg); // sets cutoff and rate
+void SFILTER_add(void* chain, void* node);
+void SFILTER_remove(void* chain, void* node);
+void SFILTER_createHPFFIR8(void* node);          // prepares a new high-pass node
+void SFILTER_modifyHPFFIR8(void* node, int* cfg); // sets cutoff and rate
 
 // Sets a mixer voice's high-pass cutoff, adding or removing its high-pass filter (MIX_sethighpass in DevvyDont's
 // decomp; name kept func_): a positive cutoff creates the node on first use (priority 0x50) and passes {cutoff << 8,
 // output rate << 8} on; zero or less unlinks and frees it.
-void func_003C8C30(int voice, int cutoff)
+void MIX_sethighpass(int voice, int cutoff)
 {
     int sp[2];
     tUnknownMixVoice* voiceState;
@@ -46,17 +46,17 @@ void func_003C8C30(int voice, int cutoff)
             node->Unknown04 = 0;
             ((tUnknownHighpassNode*)voiceState->highpass)->Unknown18 = 0x50;
             ((tUnknownHighpassNode*)voiceState->highpass)->Unknown1A = 0;
-            func_003CA990(voiceState->highpass);
-            func_003C8F48(voiceState->filters, voiceState->highpass);
+            SFILTER_createHPFFIR8(voiceState->highpass);
+            SFILTER_add(voiceState->filters, voiceState->highpass);
         }
         sp[0] = cutoff << 8;
         sp[1] = D_0050A912 << 8;
-        func_003CA9D8(voiceState->highpass, sp);
+        SFILTER_modifyHPFFIR8(voiceState->highpass, sp);
         return;
     }
     buf = (char*)voiceState->highpass;
     if (buf != 0) {
-        func_003C8FB0(voiceState->filters, buf);
+        SFILTER_remove(voiceState->filters, buf);
         SNDMEMI_free__FPv(voiceState->highpass);
         voiceState->highpass = 0;
     }

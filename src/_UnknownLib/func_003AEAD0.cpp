@@ -16,7 +16,7 @@ static inline unsigned int ReadLittleEndian32(unsigned char* p)
 INCLUDE_ASM("_UnknownLib/func_003AEAD0", GetChunk__FPvPQ24RCMP7DECODERPPQ24RCMP5CHUNK);
 #ifdef SKIP_ASM
 // Fetches the next video chunk from the movie player's video stream (+0x30) for the decoder: blocks are taken with
-// STREAM_get (running the sync tasks between tries) until one has a big-endian tag func_003B11F0 accepts; others go
+// STREAM_get (running the sync tasks between tries) until one has a big-endian tag IsVideoChunkTag accepts; others go
 // back with STREAM_release, and it gives up when the stream has ended. A match is wrapped in a new CHUNK (block, data
 // after the 8-byte header, little-endian size at +4). If the decoder has no codec yet it creates the Sony codec and
 // chooses it, freeing it again unless it reports the stream usable. (The kind-2 branch, data without the header, is
@@ -31,7 +31,7 @@ void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
         SYNCTASK_run(0);
         if (block != 0) {
             unsigned int tag = (block[0] << 24) | (block[1] << 16) | (block[2] << 8) | block[3];
-            if (func_003B11F0(tag)) {
+            if (IsVideoChunkTag(tag)) {
                 kind = 3;
             }
             if (kind != 0) {

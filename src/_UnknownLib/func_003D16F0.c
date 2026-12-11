@@ -30,10 +30,10 @@ typedef struct {
     char Unknown920[0x928 - 0x920];
 } tUnknownPlayer;
 
-extern tUnknownPlayer D_00517610[];
+extern tUnknownPlayer pfstates[];
 extern unsigned char D_0044F42C;        // the path system is up
-extern int D_0044F430;                  // the selected id
-extern tUnknownPlayer* D_0044F420;      // the selected slot
+extern int pflock;                  // the selected id
+extern tUnknownPlayer* pfstate;      // the selected slot
 
 int PATHI_switchproject(int index);                       // selects a slot
 tUnknownEvent* PATHI_copyevent(tUnknownEvent* event); // copies an event into the selected slot's buffer
@@ -49,7 +49,7 @@ int PATH_event(unsigned int mask, short prog)
     int result = 0;
     unsigned int bit;
     unsigned int i;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
+    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     bit = 0x1000000 << ((prog & 0xF00) >> 8);
@@ -60,9 +60,9 @@ int PATH_event(unsigned int mask, short prog)
         tUnknownEvent* event;
         unsigned int top;
         int k, err;
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        playerMask = D_00517610[i].Unknown30;
+        playerMask = pfstates[i].Unknown30;
         if (UnkHas(playerMask, bit) == 0)
             continue;
         if (UnkHas(playerMask & 0x0F000000, mask) == 0)
@@ -71,40 +71,40 @@ int PATH_event(unsigned int mask, short prog)
             continue;
         if (PATHI_switchproject(i & 0xFF) == 0)
             continue;
-        header = D_0044F420->Unknown34;
+        header = pfstate->Unknown34;
         if (prog >= header->Unknown0F) {
             result = -13;
             break;
         }
-        event = (tUnknownEvent*)((char*)header + D_0044F420->Unknown40[prog] * 4);
+        event = (tUnknownEvent*)((char*)header + pfstate->Unknown40[prog] * 4);
         if (event->UnknownC & 0x20000000)
             continue;
         err = -8;
         event = PATHI_copyevent(event);
-        top = D_00517610[i].Unknown30;
+        top = pfstates[i].Unknown30;
         top &= 0xFF000000;
         for (k = 0; k < 4; k++) {
             int n;
-            if (D_00517610[k].Unknown34 == 0)
+            if (pfstates[k].Unknown34 == 0)
                 continue;
-            if ((D_00517610[k].Unknown30 & top) != top)
+            if ((pfstates[k].Unknown30 & top) != top)
                 continue;
-            n = D_00517610[k].Unknown91C;
+            n = pfstates[k].Unknown91C;
             if (n >= 16) {
                 result = -13;
                 goto next;
             }
             err = 0;
             event->Unknown0 = event->Unknown8 = PATH_milliseconds__Fv();
-            D_00517610[k].UnknownDC[n] = event;
+            pfstates[k].UnknownDC[n] = event;
             n++;
-            D_00517610[k].Unknown91C = n;
+            pfstates[k].Unknown91C = n;
         }
         result = err;
     next:;
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return result;
 }
 #endif

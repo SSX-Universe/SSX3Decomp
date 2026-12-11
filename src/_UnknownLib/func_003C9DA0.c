@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9DA0", func_003C9DA0);
+INCLUDE_ASM("_UnknownLib/func_003C9DA0", MIXI_convert16tofloatunaligned);
 #ifdef SKIP_ASM
 // Converts 16-bit samples to floats without alignment requirements (MIXI_convert16ToFloatUnaligned in DevvyDont's
 // decomp; name kept func_): the first n % 4 samples one at a time, then four per pass in a hand-written loop.
-void func_003C9DA0(int n, short* src, float* dst)
+void MIXI_convert16tofloatunaligned(int n, short* src, float* dst)
 {
     float* out = dst;
     int remainder = n & 3;

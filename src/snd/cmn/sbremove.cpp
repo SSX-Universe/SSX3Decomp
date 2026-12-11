@@ -46,10 +46,10 @@ int SNDbankremove(int bank)
         }
     }
     if (sndgs.banklist[bank].Unknown04 != 0) {
-        func_003C4D78(0x100, sndgs.banklist[bank].Unknown04);
+        SNDPLATFORM_memfree(0x100, sndgs.banklist[bank].Unknown04);
     }
     if (sndgs.banklist[bank].Unknown08 != 0) {
-        func_003C4D78(0x8, sndgs.banklist[bank].Unknown08);
+        SNDPLATFORM_memfree(0x8, sndgs.banklist[bank].Unknown08);
     }
     sndgs.banklist[bank].phdr = 0;
     sndgs.banklist[bank].locked = 0;

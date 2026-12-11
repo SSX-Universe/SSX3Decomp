@@ -31,7 +31,7 @@ void iSPCH_RuleSet(int a, UnkTripleHead* rec, int which, int* args) {
     VoxSentence* pat;
     UnkTripleBytes* base;
 
-    if (D_0044FF90[2] == 0) {
+    if (gCallbacks[2] == 0) {
         return;
     }
     iSPCH_GetDatID(a, &key);
@@ -68,7 +68,7 @@ void iSPCH_RuleSet(int a, UnkTripleHead* rec, int which, int* args) {
                     }
                 }
                 if (found) {
-                    ((void (*)(int, int, int, int))D_0044FF90[2])(a, x, args[id], key);
+                    ((void (*)(int, int, int, int))gCallbacks[2])(a, x, args[id], key);
                 }
                 break;
             }
@@ -131,7 +131,7 @@ int iSPCH_GetRuleSettings(int a, UnkRecordHead* rec, int* args, unsigned char* m
             }
             bit = 1 << (7 - i);
             {
-                int (*cb)(int, int, int, int) = (int (*)(int, int, int, int))D_0044FF90[1];
+                int (*cb)(int, int, int, int) = (int (*)(int, int, int, int))gCallbacks[1];
                 int id = t.a;
                 if (cb != 0) {
                     r = cb(a, id, arg, key);
@@ -154,10 +154,10 @@ int iSPCH_GetRuleSettings(int a, UnkRecordHead* rec, int* args, unsigned char* m
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchrule", func_003DB3B8);
+INCLUDE_ASM("lib/spch/spchrule", iSPCH_TestRuleBits);
 #ifdef SKIP_ASM
 
-int func_003DB3B8(unsigned char value, unsigned char ignore, EventSpec* key) {
+int iSPCH_TestRuleBits(unsigned char value, unsigned char ignore, EventSpec* key) {
     int care = key->b2 & ~ignore;
     return ((key->b3 ^ value) & care) == 0;
 }

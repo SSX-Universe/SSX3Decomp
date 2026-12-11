@@ -7,7 +7,7 @@
 #include "ui/uiengine.h"
 
 extern cFont* gpHUDPartFont; // the shared font the part loads
-extern float D_004C8CA0[]; // the arrow icon record's height (the icon table at D_004C8C58, entry 4)
+extern float D_004C8CA0[]; // the arrow icon record's height (the icon table at gRadarIcons, entry 4)
 
 INCLUDE_ASM("_Unknown/tUnknownHUDRiderPart", __20tUnknownHUDRiderPart);
 #ifdef SKIP_ASM
@@ -39,7 +39,7 @@ struct tUnknownHUDIcon {
     /* 0x8 */ int Unknown8;
     /* 0xC */ cTextureElement* element;
 };
-extern tUnknownHUDIcon D_004C8C58[11];
+extern tUnknownHUDIcon gRadarIcons[11];
 
 // The first part to be laid out loads the shared icons and the "fefont" font; every call then lays the part out.
 void tUnknownHUDRiderPart::layout(const tRect& rect, const tRect& area)
@@ -47,7 +47,7 @@ void tUnknownHUDRiderPart::layout(const tRect& rect, const tRect& area)
     if (gHUDRiderPartLoaded == 0) {
         cUIEngine* engine = SSXApp->getGame()->getUI();
         for (int i = 0; i < 11; i++) {
-            D_004C8C58[i].element = engine->mTextureBank.getElementByHashname(D_004C8C58[i].Unknown0);
+            gRadarIcons[i].element = engine->mTextureBank.getElementByHashname(gRadarIcons[i].Unknown0);
         }
         gpHUDPartFont = engine->getFontInterface()->getFontByHashName(GetHashValue32("fefont"));
         gHUDRiderPartLoaded = 1;

@@ -239,7 +239,7 @@ public:
     void BeginChatter(cRider* rider);
     void BeginGlide(cRider* rider, int surface);
     void BeginCarve(cRider* rider, int surface);
-    void func_002A39E0(); // see docs/unnamed_symbols.md
+    void PlayPAVenueIntro(); // see docs/unnamed_symbols.md
     void RestartEvent();
     void PartialRestart();
     void ResetAudioVariables();
@@ -313,7 +313,7 @@ public:
     void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void ArcadeUberSpeech(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void PlayCheckpointSpeech(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
-    void func_0028F140(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
+    void SetFrontEndMusicState(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
     // The music (0x118) and speech (0x5560) bases, as pointers for calls that take them (no source names).
     cMusicSys* GetMusicSys() { return this; }
     cSpeechSys* GetSpeechSys() { return this; }
@@ -476,12 +476,12 @@ public:
     /* 0x5774 */ int Unknown5774;
     /* 0x5778 */ int Unknown5778;
     /* 0x577C */ int Unknown577C;
-    /* 0x5780 */ int Unknown5780; // set once func_002A2B88 has run
+    /* 0x5780 */ int Unknown5780; // set once PlayDJTextMessage has run
     /* 0x5784 */ int Unknown5784;
     /* 0x5788 */ int Unknown5788;
     /* 0x578C */ int Unknown578C;
     /* 0x5790 */ int Unknown5790;
-    /* 0x5794 */ int Unknown5794; // cleared by func_002A26F0
+    /* 0x5794 */ int Unknown5794; // cleared by PlayDJRadioBigIntro
     /* 0x5798 */ int Unknown5798; // the announcement to play next, or -1
     /* 0x579C */ int Unknown579C[23]; // per location: isFirstTimeOnTrack, filled by InGameInit
     /* 0x57F8 */ int Unknown57F8;
@@ -556,7 +556,7 @@ public:
                                    // the volume control of the loop beats (MusicBeatCallback)
     /* 0x60A4 */ char Unknown60A4[20][20]; // the names LoadSongNames reads from its file
     /* 0x6234 */ int Unknown6234;          // how many were read
-    /* 0x6238 */ int Unknown6238;          // the index of the one func_00289520 was given, or 20
+    /* 0x6238 */ int Unknown6238;          // the index of the one SetActivePlayList was given, or 20
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
     /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (UpdateMusic)
@@ -577,7 +577,7 @@ public:
     /* 0x6284 */ int Unknown6284; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
     /* 0x628C */ int Unknown628C; // counts up to the length of UpdateMusicFadeIn's volume ramp
-    /* 0x6290 */ int Unknown6290; // the music state (func_0028F140)
+    /* 0x6290 */ int Unknown6290; // the music state (SetFrontEndMusicState)
     /* 0x6294 */ int Unknown6294;
     /* 0x6298 */ int Unknown6298;
     /* 0x629C */ int Unknown629C;
@@ -639,7 +639,7 @@ public:
     void UpdateMix();
     void StartChallengeMusic();
     void LoadSongNames(); // reads the list of names at 0x60A4
-    void func_00289520(const char* name);
+    void SetActivePlayList(const char* name);
     int DelayMonitorTriggers();
     int HandleDelayMonitorTriggers(); // the monitor callback DelayMonitorTriggers posts
     void StopTone(float fadeTime); // _Unknown/StopTone
@@ -673,9 +673,9 @@ public:
     int IsNewLocation();
     int IsSpeechCooldownActive();
     int SpeechCooldownCallback();
-    void func_002A1400(cRider* rider);
-    void func_002A1138(cRider* rider, cRider* other); // null riders default to AI riders 1 and 0
-    void func_002A1280(cRider* rider, cRider* other);
+    void PlayRiderFinishLine(cRider* rider);
+    void PlayRiderBCChallenge(cRider* rider, cRider* other); // null riders default to AI riders 1 and 0
+    void PlayRiderHey(cRider* rider, cRider* other);
     int GetGruntBank(cRider* rider);
     int RiderSpeechCallback(class cMonitorInstance* instance); // monitor callback
     void PlayBoardPressWipeoutSpeech(cRider* rider);
@@ -685,8 +685,8 @@ public:
     void StartDJIntro();
     void StopTrackStartSpeech(); // unnamed: stops speech slot 0 when the music is in state 0x191
     int GetRiderPlaceBit(cRider* rider); // a bit for the rider's race placing
-    void func_002A3708(cRider* rider);
-    void func_002A3860();
+    void PlayPAFinishLine(cRider* rider);
+    void PlayPAMedals();
     int GetRiderRelationship(cRider* rider, cRider* other);
     int OnInSeqKeyEvent(int event);
     void UpdateQueuedSpeech(); // runs one queued speech event
@@ -717,10 +717,10 @@ public:
     cRider* GetFocusRider(int unknown); // PSP name
     int GetCrowdTrickLevel(int view, int* pitch, int* volume); // unnamed: how far a trick is charged, for the air sounds
     int PurgeSpeechIfPlaying(int value); // ends the current speech stream if its monitor holds value
-    void func_002A16B0(int identity);
-    void func_002A1778(int identity);
+    void PlayRiderPostSelection(int identity);
+    void PlayRiderCustomize(int identity);
     void PlayPreEventSpeech();
-    void func_002A3400();
+    void PlayPAMedalRunIntro();
     void PlayBoostSpeech(cRider* rider, int value);
     void OnFinishResultsSpeech();
     void SetResultsSpeech(int value, int frags, int ubers, bool unknown);
@@ -728,27 +728,27 @@ public:
     void PositionChangeSpeech(cRider* rider, cRider* other); // a close pass (unnamed)
     int GetRiderSubjectBit(cRider* rider); // the rider's identity bit
     int GetRiderGender(cRider* rider);
-    void func_002A2018();
-    void func_002A20D0();
-    void func_002A2188();
-    void func_002A2260();
-    void func_002A2318();
-    void func_002A23D0(int location);
-    void func_002A24B0(int value);
-    void func_002A2568(int value);
-    void func_002A2638();
-    void func_002A26F0(int arg1, int arg2);
-    void func_002A27D8();
-    void func_002A2860(int index);
-    void func_002A2938();
-    void func_002A2A10();
-    void func_002A2AD0();
-    void func_002A2B88();
-    void func_002A2C30();
-    void func_002A2CF0(int value);
-    void func_002A2DA0(int value);
-    void func_002A32B0();
-    void func_002A3358();
+    void PlayDJHubWeather();
+    void PlayDJHubMtnHistory();
+    void PlayDJHubCharStories();
+    void PlayDJHubGoingOns();
+    void PlayDJHubLocalStories();
+    void PlayDJHubTerrainInfo(int location);
+    void PlayDJResultsEventIntro(int value);
+    void PlayDJEventIntro(int value);
+    void PlayDJFirstSpoke();
+    void PlayDJRadioBigIntro(int arg1, int arg2);
+    void PlayDJRadioBigOutro();
+    void PlayDJArtistIntro(int index);
+    void PlayDJHubCharProgress();
+    void PlayDJPeakBoss();
+    void PlayDJBCIntro();
+    void PlayDJTextMessage();
+    void PlayDJFreeRideIntro();
+    void PlayDJAggression(int value);
+    void PlayDJHighTrickScore(int value);
+    void PlayPARiderIntro();
+    void PlayPARiderRaceIntro();
     void ArcadeIconSpeech(cRider* rider, int value);
 };
 

@@ -59,11 +59,11 @@ typedef struct {
     unsigned long Unknown0C_22 : 10;
 } tUnknownQueue;
 
-extern tUnknownPathPlayer* D_0044F420;       // the selected slot
-extern void (*D_0044F424)(int id, int node); // the node change callback
-extern int D_0044F430;                       // the selected id
+extern tUnknownPathPlayer* pfstate;       // the selected slot
+extern void (*songprogress)(int id, int node); // the node change callback
+extern int pflock;                       // the selected id
 extern unsigned int D_0044F438;              // the tick
-extern tUnknownPathPlayer D_00517610[];
+extern tUnknownPathPlayer pfstates[];
 
 int PATHI_routenode(int index, int value);  // remaps a node
 int PATHI_nextnode(int node, int selector); // picks a branch
@@ -88,8 +88,8 @@ int PATHI_enternode(int id, int start, int vel)
 
     save = vel;
     k = PATHI_routenode(id, start);
-    nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[k] * 4);
-    pathVoice = D_0044F420->Unknown58[nodeRec->Unknown2 & 0x1F];
+    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
+    pathVoice = pfstate->Unknown58[nodeRec->Unknown2 & 0x1F];
     while (nodeRec->Unknown0 <= 0) {
         type = nodeRec->Unknown0;
         if (type == 0) {
@@ -97,7 +97,7 @@ int PATHI_enternode(int id, int start, int vel)
             if (nodeRec->Unknown8 & 0x7C00) {
                 memset(&eventHeader, 0, 0x10);
                 memset(&ev, 0, 0x10);
-                t = D_0044F420->Unknown54[((nodeRec->Unknown8 >> 10) & 0x1F) - 1];
+                t = pfstate->Unknown54[((nodeRec->Unknown8 >> 10) & 0x1F) - 1];
                 if (t & 0x80) {
                     ev.Unknown0C = 100;
                 } else {
@@ -113,13 +113,13 @@ int PATHI_enternode(int id, int start, int vel)
                 ev.Unknown00 = 0x1F000001;
                 eventHeader.Unknown0C_12 = 0;
                 PATHI_addaction(&eventHeader, &ev);
-                PATHI_addevent(D_00517610[0].Unknown30, PATHI_copyevent(&eventHeader));
+                PATHI_addevent(pfstates[0].Unknown30, PATHI_copyevent(&eventHeader));
             }
             if ((nodeRec->Unknown4 & 0xE0000) == 0x20000) {
                 vel = (D_0044F438 / 23) & 0x7F;
             }
-            if (D_0044F424 != 0) {
-                D_0044F424(D_0044F430, k);
+            if (songprogress != 0) {
+                songprogress(pflock, k);
             }
         } else if (type == -1) {
             w = *(unsigned int *)nodeRec;
@@ -132,12 +132,12 @@ int PATHI_enternode(int id, int start, int vel)
         } else if (type == -2) {
             vel = (D_0044F438 / 23) & 0x7F;
         } else if (type == -3) {
-            PATHI_addevent(D_0044F420->Unknown30, (D_0044F420->Unknown34 + D_0044F420->Unknown40[(nodeRec->UnknownC >> 2) & 0xFFF] * 4));
+            PATHI_addevent(pfstate->Unknown30, (pfstate->Unknown34 + pfstate->Unknown40[(nodeRec->UnknownC >> 2) & 0xFFF] * 4));
         }
         t = PATHI_nextnode(k, vel);
         vel = save;
         k = PATHI_routenode(id, t);
-        nodeRec = (tUnknownPathNode*)(D_0044F420->Unknown34 + D_0044F420->Unknown38[k] * 4);
+        nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
     }
     return (short)PATHI_routenode(id, k);
 }

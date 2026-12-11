@@ -26,9 +26,9 @@ typedef struct {
     tUnknownRampSetting Ramp[2];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern tUnknownPathPlayer* pfstate; // the selected path player
 extern unsigned int D_0044F438;        // the path tick
-int func_002AF4E0(int sound, int bus, int level); // sets a monitor's effect level
+int pathxSND_setfxlevel(int sound, int bus, int level); // sets a monitor's effect level
 
 // Steps a path voice's effect-send ramp (PATHI_stepSendRamp in DevvyDont's decomp; name kept func_): the volume
 // ramp's curve on From -> To from tick Start with the player's second ramp setting, applied as the effect level of
@@ -50,8 +50,8 @@ void PATHI_setsfxfadevolume(tUnknownPathVoice* voice)
     unsigned sel;
 
     diff = (float)voice->To - (float)voice->From;
-    rampSetting.dur = D_0044F420->Ramp[1].Duration;
-    rampSetting.mode = D_0044F420->Ramp[1].Mode;
+    rampSetting.dur = pfstate->Ramp[1].Duration;
+    rampSetting.mode = pfstate->Ramp[1].Mode;
     pos = 1;
     if (diff < 0.0f) {
         pos = 0;
@@ -59,7 +59,7 @@ void PATHI_setsfxfadevolume(tUnknownPathVoice* voice)
     rampSetting.neg = pos;
     elapsed = (float)(unsigned)(D_0044F438 - voice->Start) / (float)rampSetting.dur;
     if (elapsed >= 1.0f) {
-        func_002AF4E0(voice->Sound, 0, voice->To);
+        pathxSND_setfxlevel(voice->Sound, 0, voice->To);
         none = -1;
         voice->From = none;
         voice->Unknown15 = voice->To = none;
@@ -90,7 +90,7 @@ void PATHI_setsfxfadevolume(tUnknownPathVoice* voice)
     }
     if (curve >= 0.0f && curve <= 1.0f) {
         curve = lowLevel + diff * curve;
-        func_002AF4E0(voice->Sound, 0, (int)curve);
+        pathxSND_setfxlevel(voice->Sound, 0, (int)curve);
     }
 }
 #endif

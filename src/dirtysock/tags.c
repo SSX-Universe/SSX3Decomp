@@ -93,9 +93,9 @@ unsigned long _TimeToSecs(const struct tm* time)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/tags", func_003EB190);
+INCLUDE_ASM("dirtysock/tags", _TagFieldReturnZero);
 #ifdef SKIP_ASM
-int func_003EB190()
+int _TagFieldReturnZero()
 {
     return 0;
 }
@@ -126,7 +126,7 @@ char* _TagFieldNametag(char* message, char* buffer, char* key)
 
 INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
 #ifdef SKIP_ASM
-extern char D_004A4A70; // the field divider
+extern char _TagField_cDivider; // the field divider
 extern const unsigned char D_004964C0[256]; // the class of each name character: 0 none, 1 '=' and ':', else itself
 
 // DirtySDK's _TagFieldInsert: puts the "name=value" term field into the record, over a term of the same name or at
@@ -154,8 +154,8 @@ int _TagFieldInsert(char* record, int reclen, const char* field)
         while (*cursor != 0) {
             cursor++;
         }
-        if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != D_004A4A70 && cursor < rec + reclen - 1) {
-            *cursor++ = D_004A4A70;
+        if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != _TagField_cDivider && cursor < rec + reclen - 1) {
+            *cursor++ = _TagField_cDivider;
             *cursor = 0;
         }
         end = cursor;
@@ -164,8 +164,8 @@ int _TagFieldInsert(char* record, int reclen, const char* field)
         cursor = rec;
         for (;;) {
             if (*cursor == 0) {
-                if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != D_004A4A70 && cursor < rec + reclen - 1) {
-                    *cursor++ = D_004A4A70;
+                if (cursor != rec && cursor[-1] >= 0x20 && cursor[-1] != _TagField_cDivider && cursor < rec + reclen - 1) {
+                    *cursor++ = _TagField_cDivider;
                     *cursor = 0;
                 }
                 end = cursor;
@@ -232,10 +232,10 @@ found:
         memmove(start, start - delta, cursor - (start - delta));
     }
     memcpy(start, field, n);
-    if (start[n] == 0 && D_004A4A70 != '\n') {
+    if (start[n] == 0 && _TagField_cDivider != '\n') {
         start[n - 1] = 0;
     } else {
-        start[n - 1] = D_004A4A70;
+        start[n - 1] = _TagField_cDivider;
     }
     return n - 1;
 }
@@ -244,12 +244,12 @@ found:
 INCLUDE_ASM("dirtysock/tags", TagFieldDivider);
 #ifdef SKIP_ASM
 // DirtySock's TagFieldDivider: sets the character that separates tag fields and returns the previous one.
-extern char D_004A4A70;
+extern char _TagField_cDivider;
 
 char TagFieldDivider(char divider)
 {
-    char old = D_004A4A70;
-    D_004A4A70 = divider;
+    char old = _TagField_cDivider;
+    _TagField_cDivider = divider;
     return old;
 }
 #endif
@@ -567,9 +567,9 @@ int TagFieldSetRecord(char* pRecord, int reclen)
 
     for (len = 0; record[len] != 0; len++) {
     }
-    if ((len > 0) && (record[len - 1] >= 0x20) && (record[len - 1] != D_004A4A70) &&
+    if ((len > 0) && (record[len - 1] >= 0x20) && (record[len - 1] != _TagField_cDivider) &&
         (len < reclen - 1)) {
-        record[len++] = D_004A4A70;
+        record[len++] = _TagField_cDivider;
         record[len] = 0;
     }
     if (len + 4 < reclen) {
@@ -908,7 +908,7 @@ int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetEpoch);
 #ifdef SKIP_ASM
-int func_003EF088(void);
+int LobbyTime(void);
 extern const char D_00496A40[]; // "%d.%d.%d %d:%02d:%02d"
 
 // Sets a field to a date and time ("y.m.d h:mm:ss"); a time of 0 means now.
@@ -920,7 +920,7 @@ int TagFieldSetEpoch(char* record, int reclen, const char* name, unsigned int ep
     unsigned long secs = epoch;
 
     if (secs == 0) {
-        secs = (unsigned int)func_003EF088();
+        secs = (unsigned int)LobbyTime();
     }
     parts = _SecsToTime(&time, secs);
     if (parts == 0) {
@@ -1039,7 +1039,7 @@ int TagFieldPrintf(char* buffer, int buflen, const char* format, ...)
     c = *format++;
     while (c != 0 && buflen >= 2) {
         if (c <= ' ') {
-            *buffer++ = D_004A4A70;
+            *buffer++ = _TagField_cDivider;
             buflen--;
             while (*format != 0 && *format <= ' ') {
                 format++;
@@ -1609,7 +1609,7 @@ int TagFieldGetEpoch(const char* data, int defval)
     if (result == 0) {
         result = defval;
         if (result == 0) {
-            result = func_003EF088();
+            result = LobbyTime();
         }
     }
     return result;

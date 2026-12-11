@@ -1,11 +1,11 @@
 #include "common.h"
 #include "eekernel.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E3AD8", func_003E3AD8);
+INCLUDE_ASM("_UnknownLib/func_003E3AD8", CDVD_readcallback);
 #ifdef SKIP_ASM
-extern int D_00519C4C[];
+extern int cdreadstate[];
 
-int func_003E3AD8(void) {
-    return iSignalSema(D_00519C4C[0]);
+int CDVD_readcallback(void) {
+    return iSignalSema(cdreadstate[0]);
 }
 #endif

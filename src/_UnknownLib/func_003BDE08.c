@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BDE08", func_003BDE08);
+INCLUDE_ASM("_UnknownLib/func_003BDE08", DTSENC_quantize51);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names; layouts from the code).
 typedef struct {
@@ -24,20 +24,20 @@ typedef struct {
     float* UnknownA20;         // the peak of each band
 } tUnknown0050AC6C;
 
-extern tUnknown0050AC68* D_0050AC68[];
-extern tUnknown0050AC6C* D_0050AC6C[];
-extern int D_0044C760[];         // the scale factor table
-extern signed char D_0044DD38[]; // the scale factor index for peaks under 4
+extern tUnknown0050AC68* snddtsbitpos[];
+extern tUnknown0050AC6C* snddtsstate[];
+extern int snddtsscalefactors[];         // the scale factor table
+extern signed char snddtslfescale[]; // the scale factor index for peaks under 4
 
-void func_003C03E0(tUnknown0050AC6C* work, float* peaks);
-void func_003C0564(void* samples, unsigned short* out, float scale); // 10-bit codes
-void func_003C05E0(void* samples, unsigned short* out, float scale); // 8-bit codes
-void func_003C0640(void* samples, unsigned short* out, float scale); // 5-bit codes
+void DTSENC_bandpeaks(tUnknown0050AC6C* work, float* peaks);
+void DTSENC_quantize10bit(void* samples, unsigned short* out, float scale); // 10-bit codes
+void DTSENC_quantize8bit(void* samples, unsigned short* out, float scale); // 8-bit codes
+void DTSENC_quantize5bit(void* samples, unsigned short* out, float scale); // 5-bit codes
 
 // Quantizes one channel's 24 bands and packs them into the output frame at ch * 172 + 284: a scale factor per band
 // from its peak and weight, then 10-bit codes for bands 0-4, 8-bit codes for bands 5-13 and 5-bit codes for bands
 // 14-23 (two bands per pass). The second 8 samples of each band go 0x35C bytes further on.
-void func_003BDE08(int ch)
+void DTSENC_quantize51(int ch)
 {
     tUnknownChannelBlock* block;
     unsigned char* scale;
@@ -49,28 +49,28 @@ void func_003BDE08(int ch)
     int n;
     int index;
 
-    block = D_0050AC68[0]->Unknown84[ch];
-    func_003C03E0(D_0050AC6C[0], D_0050AC6C[0]->UnknownA20);
+    block = snddtsbitpos[0]->Unknown84[ch];
+    DTSENC_bandpeaks(snddtsstate[0], snddtsstate[0]->UnknownA20);
     scale = block->Unknown4;
     for (i = 0; i < 24; i++) {
-        x = D_0050AC6C[0]->UnknownA20[i] * D_0050AC68[0]->Unknown0C[i];
+        x = snddtsstate[0]->UnknownA20[i] * snddtsbitpos[0]->Unknown0C[i];
         if (x < 4.0f) {
-            index = D_0044DD38[(int)x];
+            index = snddtslfescale[(int)x];
         } else {
             // log2 from the float's bits, then a check against the table entry
             n = (int)((float)*(int*)&x * 6.5246462099821656e-07f) - 696;
             index = n + 1;
-            if (x < (float)D_0044C760[n]) {
+            if (x < (float)snddtsscalefactors[n]) {
                 index = n;
             }
         }
         block->Unknown4[i] = index;
     }
-    out = D_0050AC68[0]->Unknown08 + (ch * 172 + 284);
-    quantized = D_0050AC6C[0]->UnknownA00;
+    out = snddtsbitpos[0]->Unknown08 + (ch * 172 + 284);
+    quantized = snddtsstate[0]->UnknownA00;
     bytes = (unsigned char*)quantized;
     for (i = 0; i < 5; i++) {
-        func_003C0564((char*)D_0050AC6C[0] + i * 0x40, quantized, 1.0f / (float)D_0044C760[scale[i]]);
+        DTSENC_quantize10bit((char*)snddtsstate[0] + i * 0x40, quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (quantized[0] >> 7);
         out[0] = (quantized[0] << 1) | (quantized[1] >> 9);
         out[3] = quantized[1] >> 1;
@@ -96,7 +96,7 @@ void func_003BDE08(int ch)
         out += 10;
     }
     for (; i < 14; i++) {
-        func_003C05E0((char*)D_0050AC6C[0] + i * 0x40, quantized, 1.0f / (float)D_0044C760[scale[i]]);
+        DTSENC_quantize8bit((char*)snddtsstate[0] + i * 0x40, quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 5);
         out[0] = (bytes[0] << 3) | (bytes[1] >> 5);
         out[3] = (bytes[1] << 3) | (bytes[2] >> 5);
@@ -118,7 +118,7 @@ void func_003BDE08(int ch)
         out += 8;
     }
     for (; i < 24; i += 2) {
-        func_003C0640((char*)D_0050AC6C[0] + i * 0x40, quantized, 1.0f / (float)D_0044C760[scale[i]]);
+        DTSENC_quantize5bit((char*)snddtsstate[0] + i * 0x40, quantized, 1.0f / (float)snddtsscalefactors[scale[i]]);
         out[1] = (out[1] & 0xF8) | (bytes[0] >> 2);
         out[0] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[3] = (bytes[2] << 4) | (bytes[3] >> 1);
@@ -131,7 +131,7 @@ void func_003BDE08(int ch)
         out[0x35E] = (bytes[11] << 7) | (bytes[12] << 2) | (bytes[13] >> 3);
         out[0x361] = bytes[14] | (bytes[13] << 5);
         out[0x360] = (out[0x360] & 7) | (bytes[15] << 3);
-        func_003C0640((char*)D_0050AC6C[0] + (i + 1) * 0x40, quantized, 1.0f / (float)D_0044C760[scale[i + 1]]);
+        DTSENC_quantize5bit((char*)snddtsstate[0] + (i + 1) * 0x40, quantized, 1.0f / (float)snddtsscalefactors[scale[i + 1]]);
         out[4] = (out[4] & 0xF8) | (bytes[0] >> 2);
         out[7] = (bytes[0] << 6) | (bytes[1] << 1) | (bytes[2] >> 4);
         out[6] = (bytes[2] << 4) | (bytes[3] >> 1);

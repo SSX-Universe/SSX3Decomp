@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9D28", func_003C9D28);
+INCLUDE_ASM("_UnknownLib/func_003C9D28", SFILTER_unpackpfinit);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x18];
@@ -21,16 +21,16 @@ typedef struct {
     unsigned char Unknown31;
 } tUnknown003C9D28;
 
-void func_003C9C08();
-int func_003CE0E0(int id);
+void SFILTER_unpackpf();
+int SNDDRV_getmastervoice(int id);
 int SNDPKTPLAYI_voicetopackethandle(int id);
-int func_003CE118(int id);
+int SNDDRV_getsamplechan(int id);
 
-void func_003C9D28(tUnknown003C9D28* object, const tUnknown003C9D28Source* source)
+void SFILTER_unpackpfinit(tUnknown003C9D28* object, const tUnknown003C9D28Source* source)
 {
-    object->Unknown00 = func_003C9C08;
-    object->Unknown28 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(source->Unknown1C));
-    object->Unknown31 = func_003CE118(source->Unknown1C);
+    object->Unknown00 = SFILTER_unpackpf;
+    object->Unknown28 = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(source->Unknown1C));
+    object->Unknown31 = SNDDRV_getsamplechan(source->Unknown1C);
     object->Unknown20 = -1;
     object->Unknown1C = 0;
     object->Unknown24 = 0;

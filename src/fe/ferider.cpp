@@ -883,10 +883,10 @@ INCLUDE_ASM("fe/ferider", speak__8cFERider);
 #ifdef SKIP_ASM
 void cFERider::speak() {
     if (mCustomized) {
-        cAudioInterface::bxAudio()->func_002A1778(mCharID);
+        cAudioInterface::bxAudio()->PlayRiderCustomize(mCharID);
         mCustomized = false;
     } else if (mSelected) {
-        cAudioInterface::bxAudio()->func_002A16B0(mCharID);
+        cAudioInterface::bxAudio()->PlayRiderPostSelection(mCharID);
         mSelected = false;
     }
 }

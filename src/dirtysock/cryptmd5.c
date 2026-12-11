@@ -9,7 +9,7 @@ typedef struct CryptMD5T {
 } CryptMD5T;
 
 void _MD5Transform(CryptMD5T* pContext);
-extern const char* D_004A4B98; // gp+0x1AA8: "0123456789abcdef"
+extern const char* _Crypt_strHex; // gp+0x1AA8: "0123456789abcdef"
 
 INCLUDE_ASM("dirtysock/cryptmd5", _MD5Transform);
 #ifdef SKIP_ASM
@@ -202,8 +202,8 @@ void CryptMD5Final(CryptMD5T* pContext, void* pBuffer, int iLength)
         if (iLength == 16) {
             *pOut++ = uWord;
         } else if (iLength > 32) {
-            *pOut++ = D_004A4B98[(uWord >> 4) & 15];
-            *pOut++ = D_004A4B98[uWord & 15];
+            *pOut++ = _Crypt_strHex[(uWord >> 4) & 15];
+            *pOut++ = _Crypt_strHex[uWord & 15];
         }
         uWord >>= 8;
     }

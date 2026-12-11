@@ -17,16 +17,16 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
     // The three float styles all go through the same writer.
     if (flags & 0x40) {
         if (flags & 0x80) {
-            s = func_003DC068(s, value, precision);
+            s = output_float(s, value, precision);
         } else if (flags & 0x100) {
-            s = func_003DC068(s, value, precision);
+            s = output_float(s, value, precision);
         } else {
-            s = func_003DC068(s, value, precision);
+            s = output_float(s, value, precision);
         }
     } else if (flags & 0x20) {
-        s = func_003DBFD8(s, (unsigned int)value, base, digits);
+        s = output_unsigned(s, (unsigned int)value, base, digits);
     } else {
-        s = func_003DC038(s, (int)value, base, digits);
+        s = output_signed(s, (int)value, base, digits);
     }
 
     if ((flags & 0x18) == 8) {

@@ -10,12 +10,12 @@ typedef struct {
     char Unknown38[0x928 - 0x38];
 } tUnknownBank; // 0x928 bytes
 
-extern tUnknownBank D_00517610[4];
-extern tUnknownBank* D_0044F420; // the current bank
-extern unsigned int D_0044F430;  // its id, or -1
+extern tUnknownBank pfstates[4];
+extern tUnknownBank* pfstate; // the current bank
+extern unsigned int pflock;  // its id, or -1
 extern unsigned char D_0044F42C; // the path system is up
 extern unsigned char D_0044F42D; // paused
-extern unsigned char D_0044F434; // the pass kind
+extern unsigned char servicetype; // the pass kind
 extern int D_0044F438;           // the tick time
 
 int PATH_milliseconds__Fv(void);
@@ -27,12 +27,12 @@ void PATHI_serviceproject(void);
 static inline unsigned int selectBank(int i)
 {
     if ((unsigned int)i < 4) {
-        D_0044F420 = &D_00517610[i];
-        return D_0044F430 = D_00517610[i].Unknown30;
+        pfstate = &pfstates[i];
+        return pflock = pfstates[i].Unknown30;
     } else if (i != -1) {
-        D_0044F430 = 0;
+        pflock = 0;
     }
-    return D_0044F430;
+    return pflock;
 }
 
 // Runs one service tick of the path system over every bank in use (PATHI_serviceTick in DevvyDont's decomp; name kept
@@ -46,24 +46,24 @@ void PATHI_service(unsigned char k)
         return;
     if (D_0044F42C == 0)
         return;
-    if (D_0044F430 != 0)
+    if (pflock != 0)
         return;
-    D_0044F434 = k;
-    D_0044F430 = 0xFFFFFFFF;
+    servicetype = k;
+    pflock = 0xFFFFFFFF;
     D_0044F438 = PATH_milliseconds__Fv();
     PATHI_serviceplayers__Fi(0);
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        if (D_0044F430 == 0)
-            D_0044F430 = 0xFFFFFFFF;
+        if (pflock == 0)
+            pflock = 0xFFFFFFFF;
         if (selectBank(i) != 0) {
             PATHI_getmastertrack();
             PATHI_serviceproject();
         }
     }
     PATHI_serviceplayers__Fi(1);
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
 }
 #endif

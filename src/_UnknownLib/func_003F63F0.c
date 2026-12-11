@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F63F0", func_003F63F0);
+INCLUDE_ASM("_UnknownLib/func_003F63F0", UsbKbdUpdate);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x9C];
@@ -12,41 +12,41 @@ typedef struct {
     int (*UnknownC0)(int value);
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
-int func_003F5F88(void);
-int func_003F6138(void);
-void func_003F5F08(void);
-void func_003F60B8(void);
+int UsbKbdCheckConnections(void);
+int UsbKbdSyncRead(void);
+void UsbKbdUpdateInfo(void);
+void UsbKbdRequestRead(void);
 
-void func_003F63F0(void)
+void UsbKbdUpdate(void)
 {
-    switch (D_00525F80.Unknown9C) {
+    switch (usbkbdstate.Unknown9C) {
     case 0:
         break;
     case 1:
-        func_003F5F88();
+        UsbKbdCheckConnections();
         break;
     case 2:
-        func_003F6138();
+        UsbKbdSyncRead();
         break;
     case 3:
-        if (D_00525F80.UnknownC0(1)) {
-            D_00525F80.Unknown9C = 0;
+        if (usbkbdstate.UnknownC0(1)) {
+            usbkbdstate.Unknown9C = 0;
         }
         break;
     }
-    if (D_00525F80.Unknown9C == 0) {
-        if (D_00525F80.UnknownC0(0)) {
-            D_00525F80.Unknown9C = 3;
+    if (usbkbdstate.Unknown9C == 0) {
+        if (usbkbdstate.UnknownC0(0)) {
+            usbkbdstate.Unknown9C = 3;
         }
-        if (D_00525F80.Unknown9C == 0) {
-            D_00525F80.UnknownB4++;
-            if (D_00525F80.UnknownB4 > D_00525F80.UnknownB8) {
-                D_00525F80.UnknownB4 = 0;
-                func_003F5F08();
+        if (usbkbdstate.Unknown9C == 0) {
+            usbkbdstate.UnknownB4++;
+            if (usbkbdstate.UnknownB4 > usbkbdstate.UnknownB8) {
+                usbkbdstate.UnknownB4 = 0;
+                UsbKbdUpdateInfo();
             } else {
-                func_003F60B8();
+                UsbKbdRequestRead();
             }
         }
     }

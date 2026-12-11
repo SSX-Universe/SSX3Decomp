@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003D16D0", func_003D16D0);
+INCLUDE_ASM("_UnknownLib/func_003D16D0", PATHI_getdebugchannels);
 #ifdef SKIP_ASM
-extern int D_0044F43C[];
+extern int debugchannels[];
 
-int func_003D16D0(void) {
-    return D_0044F43C[0];
+int PATHI_getdebugchannels(void) {
+    return debugchannels[0];
 }
 #endif

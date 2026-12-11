@@ -2,15 +2,15 @@
 #include "movie/movieplayer.h"
 #include "stream.h"
 
-extern "C" void func_003AEE30(void* audio, int flags); // the movie audio stream's destructor
-// The memory callbacks func_003DE928 fills in (the caller sets size first); Unknown8 frees a block.
+extern "C" void DestroyAudio(void* audio, int flags); // the movie audio stream's destructor
+// The memory callbacks FILESYS_getopts fills in (the caller sets size first); Unknown8 frees a block.
 struct tUnknownMemCallbacks {
     int size;
     void* Unknown4;
     void (*Free)(void* ptr);
     char Unknown0C[0x14];
 };
-extern "C" void func_003DE928(tUnknownMemCallbacks* callbacks);
+extern "C" void FILESYS_getopts(tUnknownMemCallbacks* callbacks);
 
 INCLUDE_ASM("_UnknownLib/___Q24RCMP11PspAvPlayer", _$_Q24RCMP11PspAvPlayer);
 #ifdef SKIP_ASM
@@ -21,7 +21,7 @@ RCMP::PspAvPlayer::~PspAvPlayer()
         mDecoder = 0;
     }
     if (Unknown00) {
-        func_003AEE30(Unknown00, 3);
+        DestroyAudio(Unknown00, 3);
         Unknown00 = 0;
     }
     if (Unknown5C) {
@@ -38,7 +38,7 @@ RCMP::PspAvPlayer::~PspAvPlayer()
     if (buffer20) {
         tUnknownMemCallbacks callbacks;
         callbacks.size = 0x20;
-        func_003DE928(&callbacks);
+        FILESYS_getopts(&callbacks);
         callbacks.Free(buffer20);
         Unknown20 = 0;
     }
@@ -46,7 +46,7 @@ RCMP::PspAvPlayer::~PspAvPlayer()
     if (buffer28) {
         tUnknownMemCallbacks callbacks;
         callbacks.size = 0x20;
-        func_003DE928(&callbacks);
+        FILESYS_getopts(&callbacks);
         callbacks.Free(buffer28);
         Unknown28 = 0;
     }

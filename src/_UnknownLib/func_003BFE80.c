@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFE80", func_003BFE80);
+INCLUDE_ASM("_UnknownLib/func_003BFE80", DTSENC_transform8);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage8 in the DevvyDont decomp; name kept func_), in small VU0 inline-asm steps.
 typedef struct { int w[4]; } __attribute__((aligned(16))) tUnknownV4Int;
@@ -105,7 +105,7 @@ static inline void vu0SubRowHalves(void) {
         "vsub.xyzw  $vf12, $vf1, $vf5\n");
 }
 
-void func_003BFE80(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
+void DTSENC_transform8(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
     int i;
     vu0LoadTwiddles15and16(dst);
     vu0LoadRows1to8(src);

@@ -173,9 +173,9 @@ void cBENetworkInterface::setRaceName(const char* str)
 }
 #endif
 
-INCLUDE_ASM("be/beintnetwork", func_0014EBD8__19cBENetworkInterfacePCc);
+INCLUDE_ASM("be/beintnetwork", setMyName__19cBENetworkInterfacePCc);
 #ifdef SKIP_ASM
-void cBENetworkInterface::func_0014EBD8(const char* str)
+void cBENetworkInterface::setMyName(const char* str)
 {
     strcpy(networkOpt.Unknown488, str);
 }

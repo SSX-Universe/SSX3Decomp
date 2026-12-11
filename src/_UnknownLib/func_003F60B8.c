@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F60B8", func_003F60B8);
+INCLUDE_ASM("_UnknownLib/func_003F60B8", UsbKbdRequestRead);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -26,23 +26,23 @@ typedef struct {
     int UnknownB0;
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
-int func_003F6040(int start);
+int UsbKbdNextSlot(int start);
 int func_0040C390(int index, tUnknown00525F80Entry* entry);
 
-void func_003F60B8()
+void UsbKbdRequestRead()
 {
-    int index = func_003F6040(D_00525F80.UnknownA4 + 1);
+    int index = UsbKbdNextSlot(usbkbdstate.UnknownA4 + 1);
     if (index != -1) {
         tUnknown00525F80Entry* entry;
-        D_00525F80.UnknownA4 = index;
-        entry = &D_00525F80.UnknownA8[index];
-        D_00525F80.UnknownAC = entry->Unknown00;
-        D_00525F80.UnknownB0 = entry->Unknown04;
+        usbkbdstate.UnknownA4 = index;
+        entry = &usbkbdstate.UnknownA8[index];
+        usbkbdstate.UnknownAC = entry->Unknown00;
+        usbkbdstate.UnknownB0 = entry->Unknown04;
         if (func_0040C390(index, entry) == 0) {
-            D_00525F80.Unknown9C = 2;
-            D_00525F80.UnknownA0 = 1;
+            usbkbdstate.Unknown9C = 2;
+            usbkbdstate.UnknownA0 = 1;
         }
     }
 }

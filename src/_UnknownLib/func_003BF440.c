@@ -1,13 +1,13 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF440", func_003BF440);
+INCLUDE_ASM("_UnknownLib/func_003BF440", DTSENC_s16tofloat);
 #ifdef SKIP_ASM
 /* Converts count 16-bit PCM samples to floats scaled by 256, 16 per pass (count >> 4 passes, at least one; both
    16-byte aligned; DevvyDont: DTSENC_convertPcmToFloat). Each pass widens the samples to 32-bit lanes as
    sample << 8 with MMI (pextlh, psraw), moves them to vf1-vf4, converts them to float and stores four quadwords.
    The DTS encoder filterbank reads a channel input with it. The whole loop is one asm block: retail counts in
    v0, which no C variable here is given. */
-void func_003BF440(void* source, void* dest, int count)
+void DTSENC_s16tofloat(void* source, void* dest, int count)
 {
     __asm__ volatile(".set push\n"
                      ".set noreorder\n"

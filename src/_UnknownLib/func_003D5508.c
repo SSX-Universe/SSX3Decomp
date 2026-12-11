@@ -16,10 +16,10 @@ typedef struct {
 } tUnknownPathSlot;
 
 extern unsigned char D_0044F42C; // the path system is up
-extern signed char D_0044F42E;   // the global level
-extern unsigned int D_0044F430;  // the selected id
-extern tUnknownPathPlayer* D_0044F420;
-extern tUnknownPathSlot D_00517610[];
+extern signed char volscale;   // the global level
+extern unsigned int pflock;  // the selected id
+extern tUnknownPathPlayer* pfstate;
+extern tUnknownPathSlot pfstates[];
 int PATHI_switchproject(int index); // selects a player
 void PATHI_volume(void* voice, int level);
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
@@ -37,7 +37,7 @@ void PATH_volume(unsigned int mask, signed char level)
     if (D_0044F42C == 0) {
         return;
     }
-    if (D_0044F430 != 0) {
+    if (pflock != 0) {
         return;
     }
     if (PATHI_switchproject(-1) == 0) {
@@ -50,13 +50,13 @@ void PATH_volume(unsigned int mask, signed char level)
         level = 0;
     }
     if (mask == 0xFFFFFFFF) {
-        D_0044F42E = level;
+        volscale = level;
     }
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Data == 0) {
+        if (pfstates[i].Data == 0) {
             continue;
         }
-        id = D_00517610[i].Id;
+        id = pfstates[i].Id;
         if (hasBits(id & 0xF0000000, mask) == 0) {
             continue;
         }
@@ -67,13 +67,13 @@ void PATH_volume(unsigned int mask, signed char level)
             continue;
         }
         for (j = 0; j < 24; j++) {
-            void* voice = D_0044F420->Voices[j];
+            void* voice = pfstate->Voices[j];
             if (voice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
                 PATHI_volume(voice, level);
             }
         }
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
 }
 #endif

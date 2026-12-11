@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CB328", func_003CB328);
+INCLUDE_ASM("_UnknownLib/func_003CB328", SFILTER_clip);
 #ifdef SKIP_ASM
 // A filter node: its process function is at +0x0 (no source names; only what this function uses is declared).
 struct tUnknownClipNode;
@@ -22,7 +22,7 @@ typedef struct tUnknownClipNode {
 // Clips samples and scales them (a filter node's process function; SFILTER_clip in DevvyDont's decomp, name kept
 // func_): pulls the input from the node feeding it, if any, passing on a result of 0 or less; each 16-bit sample is
 // clamped to the node's range and multiplied by the gain >> 7, four at a time.
-int func_003CB328(tUnknownClipNode* clipper, int n, short* src, short* dst)
+int SFILTER_clip(tUnknownClipNode* clipper, int n, short* src, short* dst)
 {
     int i;
     short* sp;

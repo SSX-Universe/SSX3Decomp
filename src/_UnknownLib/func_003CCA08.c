@@ -1,16 +1,16 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CCA08", func_003CCA08);
+INCLUDE_ASM("_UnknownLib/func_003CCA08", decodexac);
 #ifdef SKIP_ASM
-extern float D_0044E8A0[]; // the decoder's filter coefficient pairs, indexed by each block's filter nibble
+extern float sndxafilter[]; // the decoder's filter coefficient pairs, indexed by each block's filter nibble
 
 // Decodes queued 4-bit ADPCM blocks into floats (devvy: decodexac). Each 15-byte block (a header byte with 0xEE
-// marking one that first calls func_003CC938) gives 28 samples: each nibble shifted by the header's shift, plus the
+// marking one that first calls process_raw_block) gives 28 samples: each nibble shifted by the header's shift, plus the
 // two previous outputs through the coefficient pair the header's filter picks. The state at count (samples left,
 // the two previous outputs, the input and output pointers) is read at the start and written back. It is
 // hand-written EE code in retail (addi/add/sub, madda.s chains, a jump back to the inner entry func_003CCA38), so
 // the whole body is one inline asm block here; only the argument set-up and the return are the compiler's.
-void func_003CCA08(int* count)
+void decodexac(int* count)
 {
     __asm__ volatile(".set push\n\t"
                      ".set noreorder\n\t"
@@ -43,7 +43,7 @@ void func_003CCA08(int* count)
                      "sw $10, 0x8($29)\n\t"
                      "sw $11, 0x4($29)\n\t"
                      "sw $12, 0x0($29)\n\t"
-                     "jal func_003CC938\n\t"
+                     "jal process_raw_block\n\t"
                      "nop\n\t"
                      "lw $12, 0x0($29)\n\t"
                      "lw $11, 0x4($29)\n\t"
@@ -328,7 +328,7 @@ void func_003CCA08(int* count)
                      "addi $29, $29, 0x10\n\t"
                      ".set pop\n"
                      :
-                     : "r"(count), "r"(D_0044E8A0)
+                     : "r"(count), "r"(sndxafilter)
                      : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14",
                        "$f0", "$f1", "$f2", "$f3", "$f4", "$f5", "$f10", "$f11", "memory");
 }

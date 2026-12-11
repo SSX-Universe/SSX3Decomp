@@ -308,7 +308,7 @@ public:
     void joinRoom(const char* room); // closes every menu, then joins the room without a password
     void sendChat(const char* message); // closes every menu, opens the one at 0x1044, then sends the text
     void createAccount(const char* first, const char* second); // closes every menu, then passes both texts on
-    void func_0017E3B8(); // closes every menu and opens the one at 0x1534
+    void openChatMenu(); // closes every menu and opens the one at 0x1534
     void closeLobbyMenus(); // closes every menu
 
     // What RoomMenu runs when a user or the chat item is chosen (names from the mangled template arguments).
@@ -383,7 +383,7 @@ public:
     /* 0x074C */ PersonaMenu<OnSelectPersona, OnCreatePersona, OnDeletePersona> mPersonaMenu;
     /* 0x0D2C */ LobbyMenu<OnSelectRoom> mLobbyMenu;
     /* 0x1044 */ RoomMenu<OnSelectUser, OnChat> mRoomMenu; // the menu the handlers open while they wait
-    /* 0x1534 */ ChatMenu<OnMessage> mChatMenu; // the menu func_0017E3B8 opens
+    /* 0x1534 */ ChatMenu<OnMessage> mChatMenu; // the menu openChatMenu opens
     /* 0x18C0 */ ChallengeResponseMenu<OnAcceptChallenge, OnDeclineChallenge> mChallengeMenu;
     /* 0x1AAC */ AbortMenu<OnAbortChallenge> mAbortMenu;
     /* 0x1C04 */ cBXString Unknown1C04; // the two texts login keeps
@@ -512,7 +512,7 @@ tMIR RoomMenu<TSelect, TChat>::onCommand(cMenuItem* item, int command)
 {
     int id = item->getID();
     if (id == -2) {
-        ChatCallback.Screen->func_0017E3B8();
+        ChatCallback.Screen->openChatMenu();
     } else if (id != -1) {
         SelectCallback.Screen->closeLobbyMenus();
     }

@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-INCLUDE_ASM("_UnknownLib/func_003C8E28", func_003C8E28);
+INCLUDE_ASM("_UnknownLib/func_003C8E28", MIX_filteradd);
 #ifdef SKIP_ASM
 // A filter descriptor (name unknown; the PSP's SNDFILTERDEF).
 typedef struct {
@@ -24,12 +24,12 @@ typedef struct {
 } tUnknownFilterNode;
 
 extern char* D_00515D1C; // the mixer's voices, 0x60 bytes each
-void func_003C8F48(void* head, tUnknownFilterNode* node);
+void SFILTER_add(void* head, tUnknownFilterNode* node);
 void* SNDMEMI_allocz__Fi(int size); // SNDMEMI_allocz, a C++ function of the sound library
 
 // Builds a custom filter for a mixer voice from a descriptor and links it into the voice's chain (MIX_filteradd in
 // DevvyDont's decomp; name kept func_).
-void func_003C8E28(int voice, int channel, tUnknownFilterDef* desc)
+void MIX_filteradd(int voice, int channel, tUnknownFilterDef* desc)
 {
     char* voiceState = D_00515D1C + voice * 0x60;
     tUnknownFilterNode* node = SNDMEMI_allocz__Fi(desc->Unknown04);
@@ -38,6 +38,6 @@ void func_003C8E28(int voice, int channel, tUnknownFilterDef* desc)
     node->Unknown00 = desc->Unknown10;
     node->Unknown04 = desc->Unknown14;
     node->Unknown1A = 0;
-    func_003C8F48(voiceState + 0x40, node);
+    SFILTER_add(voiceState + 0x40, node);
 }
 #endif

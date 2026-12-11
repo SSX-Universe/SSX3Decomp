@@ -837,7 +837,7 @@ int cFEStateNetMessenger::showBuddyInfo(int index)
     nameText->setVisible(true);
     location->setVisible(true);
     if (BuddyMan::func_unknownInstance()->func_00263338(buddy)) {
-        showPresence(name, BuddyMan::func_unknownInstance()->func_002633F8(buddy));
+        showPresence(name, BuddyMan::func_unknownInstance()->isUsingSameResource(buddy));
     } else {
         static_cast<cUIText*>(location)->setUnicodeStringByID(GetHashValue32("kT_279PresenceOffline"));
     }

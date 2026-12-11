@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_Unknown/func_002AF7A0", func_002AF7A0);
+INCLUDE_ASM("_Unknown/func_002AF7A0", pathxSND_pause);
 #ifdef SKIP_ASM
 // A sound of a music stream slot (unnamed). Size 0xC.
 struct tUnknownStreamSound {
@@ -10,7 +10,7 @@ struct tUnknownStreamSound {
     /* 0x8 */ int Value;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     /* 0x00 */ int StreamHandle;
     char Unknown04[0x14];
@@ -23,12 +23,12 @@ struct tUnknownStreamSlot {
     char Unknown66[6];
     /* 0x6C */ tUnknownStreamSound* Sound;
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 
 // Pauses (pitch 0, keeping the pitch) or resumes the music slot with the index, then marks it stopped (unnamed).
-extern "C" int func_002AF7A0(int index, int pause)
+extern "C" int pathxSND_pause(int index, int pause)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     unsigned short pitch;
     if (pause) {
         slot->SavedPitch = slot->Pitch;

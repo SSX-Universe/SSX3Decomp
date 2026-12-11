@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BBDA0", func_003BBDA0);
+INCLUDE_ASM("_UnknownLib/func_003BBDA0", SNDI_parsepatchtags);
 #ifdef SKIP_ASM
 /* The sound library structures this uses (snd.h is C++ only; see it for the layouts). */
 typedef struct {
@@ -38,12 +38,12 @@ typedef struct {
 extern unsigned short D_0050ABC8[][6]; /* the channel angles for each channel count */
 
 void* memset(void* dest, int value, int size);
-int func_003C7218(tAttr* attributes); /* attribute defaults */
+int SNDI_initsampleattr(tAttr* attributes); /* attribute defaults */
 int SNDI_gettag__FP10SNDTAGINFO(tTag* tag);
 
 /* Reads a generic ("GSTR") patch's sample format, attributes and description (SNDI_patchtohdrgen in the DevvyDont
    decomp; name kept func_). The common tag values and platform tag pointers are collected but not used. */
-void func_003BBDA0(int unused, unsigned char* src, tFormat* hdr, tAttr* out, tDesc* extra)
+void SNDI_parsepatchtags(int unused, unsigned char* src, tFormat* hdr, tAttr* out, tDesc* extra)
 {
     int commonVals[43];
     void* commonPtrs[43];
@@ -57,7 +57,7 @@ void func_003BBDA0(int unused, unsigned char* src, tFormat* hdr, tAttr* out, tDe
     memset(hdr, 0, 4);
     memset(out, 0, 104);
     memset(extra, 0, 0x1C);
-    func_003C7218(out);
+    SNDI_initsampleattr(out);
     rec.ptag = src + 8;
     for (i = 42; i >= 0; i--) {
         commonPtrs[i] = 0;

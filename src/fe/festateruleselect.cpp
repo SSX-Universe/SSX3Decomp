@@ -1321,7 +1321,7 @@ int cFEStateBraggingRights::onNetEvent(int event, void* data)
         showChallengeEndedPopup(event);
         break;
     case 0x10C:
-        if (LobbyMan::mLobbyMan->func_0025DA90()) {
+        if (LobbyMan::mLobbyMan->getCurrentRoomName()) {
             gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(getEngine()));
         } else {
             gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(getEngine()));

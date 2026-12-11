@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E1F48", func_003E1F48);
+INCLUDE_ASM("_UnknownLib/func_003E1F48", FILE_save);
 #ifdef SKIP_ASM
-extern char* D_00450C50[];
+extern char* hostdevice[];
 
 unsigned int strlen(const char* text);
 int strncmp(const char* first, const char* second, unsigned int size);
@@ -12,13 +12,13 @@ int sceOpen(const char* path, int flags, ...);
 int sceWrite(int file, const void* data, int size);
 int sceClose(int file);
 
-int func_003E1F48(const char* path, const char* data, int size)
+int FILE_save(const char* path, const char* data, int size)
 {
     char name[0x100];
     int file;
     name[0] = 0;
-    if (strncmp(path, D_00450C50[0], strlen(D_00450C50[0]))) {
-        strcpy(name, D_00450C50[0]);
+    if (strncmp(path, hostdevice[0], strlen(hostdevice[0]))) {
+        strcpy(name, hostdevice[0]);
     }
     strcat(name, path);
     file = sceOpen(name, 0x602);

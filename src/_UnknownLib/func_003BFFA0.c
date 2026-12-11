@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFFA0", func_003BFFA0);
+INCLUDE_ASM("_UnknownLib/func_003BFFA0", DTSENC_transform9);
 #ifdef SKIP_ASM
 // Transform stage of the DTS filterbank (DTSENC_transformStage9 in the DevvyDont decomp; name kept func_): butterfly add and subtract of matrix rows, scaled per lane, on VU0.
-void func_003BFFA0(void* in, void* scale, void* out)
+void DTSENC_transform9(void* in, void* scale, void* out)
 {
     __asm__ volatile(
         ".set push\n"

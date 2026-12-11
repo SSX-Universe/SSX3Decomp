@@ -32,7 +32,7 @@ INCLUDE_ASM("online/usbkeyboard", __12cUsbKeyboard);
 cUsbKeyboard::cUsbKeyboard()
 {
     mbInitialised = 0;
-    if (func_003F61D0(0, 0, D_005371D0, initKeyboard, 0) >= 0) {
+    if (UsbKbdInit(0, 0, D_005371D0, initKeyboard, 0) >= 0) {
         mbInitialised = 1;
     }
     MEM_fill(this, 0, 0x460);
@@ -44,7 +44,7 @@ INCLUDE_ASM("online/usbkeyboard", _$_12cUsbKeyboard);
 cUsbKeyboard::~cUsbKeyboard()
 {
     if (mbInitialised) {
-        func_003F62F8();
+        UsbKbdShutdown();
         mbInitialised = 0;
     }
 }
@@ -54,7 +54,7 @@ INCLUDE_ASM("online/usbkeyboard", initKeyboard__Fii);
 #ifdef SKIP_ASM
 void initKeyboard(int keyboard, int unknown)
 {
-    func_003F6358(keyboard, unknown);
+    UsbKbdConfigure(keyboard, unknown);
     func_0040C7C0(keyboard, 0);
     func_0040D430(keyboard, 0);
 }
@@ -75,21 +75,21 @@ void cUsbKeyboard::poll()
     if (!mbInitialised) {
         return;
     }
-    func_003F63F0();
+    UsbKbdUpdate();
     for (int i = 0; i < 8; i++) {
         tUnknownKeyboard* keyboard = &mKeyboards[i];
-        keyboard->Bits.Connected = func_003F6520(i) == 1;
+        keyboard->Bits.Connected = UsbKbdIsConnected(i) == 1;
         if (!keyboard->Bits.Connected) {
             keyboard->Flags = 0;
         }
     }
-    int count = func_003F6348();
+    int count = UsbKbdGetState();
     for (int j = 0; j < count; j++) {
         if (mKeyboards[j].Bits.Connected) {
-            tUnknownKbRead* read = func_003F64E0(j);
+            tUnknownKbRead* read = UsbKbdFetch(j);
             if (read) {
                 for (int k = 0; k < read->Length; k++) {
-                    unsigned char* key = func_003F68F0(read, 0, k);
+                    unsigned char* key = UsbKbdGetKeyText(read, 0, k);
                     if (key[0] || key[1]) {
                         int written = mKeyboards[j].Unknown00;
                         int index = ringIndex(written);
@@ -102,7 +102,7 @@ void cUsbKeyboard::poll()
                         mKeyboards[j].Unknown00++;
                     }
                 }
-                if (func_003F6838(read, 0, 0, 0x10)) {
+                if (UsbKbdIsKeyDown(read, 0, 0, 0x10)) {
                     mKeyboards[j].Bits.Shift = 1;
                 } else {
                     mKeyboards[j].Bits.Shift = 0;
@@ -141,18 +141,18 @@ struct tUnknownKeyReader {
     int Enabled;
 };
 
-INCLUDE_ASM("online/usbkeyboard", func_00266BA8__FPviPiT2);
+INCLUDE_ASM("online/usbkeyboard", readKey__FPviPiT2);
 #ifdef SKIP_ASM
 // Pops the next (key, character) pair from a keyboard's 64-entry ring (cUsbKeyboard::readKey in DevvyDont's decomp; name
 // kept func_): both outputs start at -1 and a zero byte leaves its output at -1; nothing happens when the reader is
 // disabled or the slot is not below the keyboard count. Returns whether a pair was taken.
-bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey)
+bool readKey(void* keyboard, int port, int* vkey, int* asciiKey)
 {
     tUnknownKeyReader* reader = static_cast<tUnknownKeyReader*>(keyboard);
 
     *vkey = -1;
     *asciiKey = -1;
-    if (reader->Enabled != 0 && port < func_003F6348()) {
+    if (reader->Enabled != 0 && port < UsbKbdGetState()) {
         if (reader->Slots[port].Read < reader->Slots[port].Count) {
             int i = reader->Slots[port].Read;
             i %= 64;

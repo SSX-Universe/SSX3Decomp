@@ -415,8 +415,8 @@ tARGB D_004C8B98 = cfm_sav::Unknown1;
 tARGB D_004C8BA8(1.0f, 1.0f, 0.0f, 0.0f);
 tARGB D_004C8BB8 = cfm_sav::Unknown2;
 
-tRadarRiderInfo D_004C8BC8[6];
-tUnknownRadarIcon D_004C8C58[11] = {
+tRadarRiderInfo gRadarRiderInfo[6];
+tUnknownRadarIcon gRadarIcons[11] = {
     {GetHashValue32("radarline"), 8.0f, 8.0f, 0},
     {GetHashValue32("radar1P ply"), 43.0f, 23.0f, 0},
     {GetHashValue32("radar1P encpu"), 30.0f, 18.0f, 0},
@@ -429,5 +429,5 @@ tUnknownRadarIcon D_004C8C58[11] = {
     {GetHashValue32("radar2P encpu"), 14.0f, 19.0f, 0},
     {GetHashValue32("radar2P enply"), 14.0f, 19.0f, 0},
 };
-tARGB D_004C8D08(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB kChatSelectedColour(1.0f, 1.0f, 1.0f, 1.0f);
 #endif

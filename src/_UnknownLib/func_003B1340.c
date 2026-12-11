@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B1340", func_003B1340);
+INCLUDE_ASM("_UnknownLib/func_003B1340", Flush_Buffer32);
 #ifdef SKIP_ASM
 typedef struct {
     const unsigned char* Unknown0; // the next byte
@@ -18,7 +18,7 @@ static inline void fillByte(tUnknownBitReader** r, int bits)
 }
 
 // Refills the bit reader's buffer a byte at a time (name unknown).
-void func_003B1340(void)
+void Flush_Buffer32(void)
 {
     tUnknownBitReader* reader = D_0050A088;
     int bits;

@@ -2,9 +2,9 @@
 
 int SNDMEMI_allocz__Fi(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003C7CC0", func_003C7CC0);
+INCLUDE_ASM("_UnknownLib/func_003C7CC0", SNDI_New);
 #ifdef SKIP_ASM
-int func_003C7CC0(void)
+int SNDI_New(void)
 {
     return SNDMEMI_allocz__Fi();
 }

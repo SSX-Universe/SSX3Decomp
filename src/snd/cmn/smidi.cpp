@@ -132,7 +132,7 @@ void SNDI_midiparsenoteoff(int seqindex, int channel, int key)
         SNDMIDIPARTIAL* partial = &sndms.smp[i];
         if (partial->seqindex == seqindex && partial->channel == channel && partial->key == key &&
             partial->velocity >= 0) {
-            func_003C7138(partial->shandle);
+            SNDrelease(partial->shandle);
             partial->velocity = -1;
             break;
         }

@@ -12,7 +12,7 @@ typedef struct {
     int* Unknown924;
 } tUnknown00517610;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 
 int PATHI_gettrackptr(unsigned int handle)
 {
@@ -22,11 +22,11 @@ int PATHI_gettrackptr(unsigned int handle)
     unsigned int i;
     unsigned int j;
     for (i = 0; i < 4; i++) {
-        unsigned int flags = D_00517610[i].Unknown30;
-        if (D_00517610[i].Unknown34 && (flags & type) && (flags & group)) {
+        unsigned int flags = pfstates[i].Unknown30;
+        if (pfstates[i].Unknown34 && (flags & type) && (flags & group)) {
             for (j = 0; j < 0x18; j++) {
                 if ((bits >> j) & 1) {
-                    return D_00517610[i].Unknown58[j];
+                    return pfstates[i].Unknown58[j];
                 }
             }
         }

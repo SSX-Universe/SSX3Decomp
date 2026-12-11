@@ -58,7 +58,7 @@ extern "C" {
 
 // Returns the shape unpacked: a new buffer if it was packed, otherwise the shape itself.
 void* SHAPE_unpack(void* shape);
-// Shape allocator hook (PSP global SHAPE_memalloc): name, size, flags. Set by func_003B4458.
+// Shape allocator hook (PSP global SHAPE_memalloc): name, size, flags. Set by SHAPE_setmemcallbacks.
 extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
 // The other two allocator hooks, set with it (unnamed; see docs/unnamed_symbols.md): an aligned allocator
 // (MEM_allocalign by default: name, size, align, offset, flags) and the free function. Declared as incomplete
@@ -66,7 +66,7 @@ extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
 extern void* (*SHAPE_memallocalign[])(const char* name, int size, int align, int offset, int flags);
 extern void (*SHAPE_memfree[])(void* block);
 // Sets the three allocator hooks (shape/cmn/shpmemalloc, unnamed).
-void func_003B4458(void* (*alloc)(const char* name, int size, int flags),
+void SHAPE_setmemcallbacks(void* (*alloc)(const char* name, int size, int flags),
                    void* (*allocAlign)(const char* name, int size, int align, int offset, int flags),
                    void (*free)(void* block));
 // Frees a shape made by the shape library (clears its type byte first).
@@ -83,16 +83,16 @@ SHAPE* SHAPE_clone(const SHAPE* shape);
 // The shape's long name: the text of its first name block (type 0x70), or 0 when it has none (shape/cmn/shplongname).
 char* SHAPE_longname(const SHAPE* shape);
 // Pointer to pixel (x, y) of a mip level (shpgetoffset.cpp, also declared by another pending change).
-void* func_003B4010(const SHAPE* shape, int x, int y, int level);
+void* SHAPE_getpixeladr(const SHAPE* shape, int x, int y, int level);
 // Finds a shape in a loaded shape file by its name; 0 when it isn't there (PSP name, shape/cmn/locatshp).
 SHAPE* SHAPE_locatez(void* file, const char* name);
 // Copies the 4-character name of image index into name (PSP name, shape/cmn/shpsubs).
 char* SHAPE_name(const void* file, int index, char* name);
 // Bounds-checked pointer to image index of a shape file (its Offset entry); 0 past ImageCount (shape/cmn/shpsubs, unnamed).
-void* func_003B3CD8(void* file, unsigned int index);
+void* SHAPE_pointer(void* file, unsigned int index);
 // Walks a shape chain (SHAPE next offsets) to the first shape of type 0x69 and returns its data (just past the header),
 // or 0 when the chain ends or the flag 0x10 of that shape is clear (shape/cmn/shpsubs, unnamed).
-void* func_003B3D40(const SHAPE* shape);
+void* SHAPE_findblock69(const SHAPE* shape);
 // Finds a shape in a shape file by its name.
 SHAPE* SHAPE_locate(void* file, const char* name);
 // Maps a pixel format (bits per pixel: 4, 8, 0xF, 0x10, 0x20 and a few others) to a type number, and a shape to
@@ -100,15 +100,15 @@ SHAPE* SHAPE_locate(void* file, const char* name);
 int SHAPE_type(int format);
 int SHAPE_depth(const SHAPE* shape);
 // Pixel-offset code (PSP getoffset.cpp, names not assigned): 0x3B4448 is the 32-bit pixel offset, ((y * width) + x) * 32.
-int func_003B4448(int x, int y, int width);
-int func_003B42B0(int x, int y, int width);
-int func_003B4338(int x, int y, int width);
-int func_003B43C0(int x, int y, int width);
+int SHAPEI_pixeloffset32(int x, int y, int width);
+int SHAPEI_pixeloffset4(int x, int y, int width);
+int SHAPEI_pixeloffset8(int x, int y, int width);
+int SHAPEI_pixeloffset16(int x, int y, int width);
 // Dispatches on the pixel format (4, 8, 0xF, 0x10 or 0x20 bits).
-int func_003B4218(int x, int y, int width, int unused, int format);
+int SHAPEI_pixeloffset(int x, int y, int width, int unused, int format);
 // Bit offset of pixel (x, y) in mip level `level` of a shape (shpgetoffset.cpp; PSP names not assigned), and the same as
 // a pointer into the shape's pixels (offset >> 3).
-int func_003B3E40(const SHAPE* shape, int x, int y, int level);
+int SHAPE_getpixeloffset(const SHAPE* shape, int x, int y, int level);
 
 #ifdef __cplusplus
 }

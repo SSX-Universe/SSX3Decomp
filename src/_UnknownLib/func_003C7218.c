@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7218", func_003C7218);
+INCLUDE_ASM("_UnknownLib/func_003C7218", SNDI_initsampleattr);
 #ifdef SKIP_ASM
 typedef struct {
     short Unknown00;
@@ -19,7 +19,7 @@ typedef struct {
     int Unknown58[4];
 } tUnknown003C7218;
 
-int func_003C7218(tUnknown003C7218* object)
+int SNDI_initsampleattr(tUnknown003C7218* object)
 {
     int i;
     object->Unknown03 = 0x7F;

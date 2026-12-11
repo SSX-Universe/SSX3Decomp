@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CEFB0", func_003CEFB0);
+INCLUDE_ASM("_UnknownLib/func_003CEFB0", SFILTER_createBPFFIR8);
 #ifdef SKIP_ASM
 typedef struct {
     int (*Unknown00)();
@@ -15,19 +15,19 @@ typedef struct {
     int Unknown20;
 } tUnknown003CEFB0;
 
-int func_003CEF20();
-void func_003CEB90(void* data);
+int SFILTER_bpfFIR8();
+void SNDI_fir8init(void* data);
 
-int func_003CEFB0(tUnknown003CEFB0* object)
+int SFILTER_createBPFFIR8(tUnknown003CEFB0* object)
 {
-    object->Unknown00 = func_003CEF20;
+    object->Unknown00 = SFILTER_bpfFIR8;
     object->Unknown08 = 0;
     object->Unknown0C = 0;
     object->Unknown10 = 0;
     object->Unknown14 = 0;
     object->Unknown1B = 0;
     object->Unknown04 = 0;
-    func_003CEB90(&object->Unknown20);
+    SNDI_fir8init(&object->Unknown20);
     return 0;
 }
 #endif

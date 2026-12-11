@@ -1,11 +1,11 @@
 #include "common.h"
 
-int func_003B1300(); // signature not known yet
+int Get_Bits(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003B1270", func_003B1270);
+INCLUDE_ASM("_UnknownLib/func_003B1270", Get_Bits1);
 #ifdef SKIP_ASM
-int func_003B1270(void)
+int Get_Bits1(void)
 {
-    return func_003B1300(1);
+    return Get_Bits(1);
 }
 #endif

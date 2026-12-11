@@ -37,11 +37,11 @@ int STREAM_gettable(int handle);
 int STREAM_state(int handle);
 int STREAM_buffersize(int handle);
 // Unnamed (in no symbol table): the handle's tap number, and how much of the stream's buffer is in use.
-int func_003E0C58(int handle);
-int func_003E15B8(int handle);
+int STREAM_tapnum(int handle);
+int STREAM_bufferusage(int handle);
 // Unnamed: the id of the request the tap's next chunk belongs to, and the state of a request.
-int func_003E15E8(int handle);
-int func_003E16B0(int handle, int request);
+int STREAM_taprequestid(int handle);
+int STREAM_requeststate(int handle, int request);
 
 #ifdef __cplusplus
 }

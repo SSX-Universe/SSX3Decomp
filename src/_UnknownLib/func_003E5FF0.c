@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E5FF0", func_003E5FF0);
+INCLUDE_ASM("_UnknownLib/func_003E5FF0", PRINT_todevice);
 #ifdef SKIP_ASM
 typedef struct {
     const char* name;
@@ -13,7 +13,7 @@ extern int PRINTinitialized[];
 void PRINT_init(void);
 
 // Passes text to a print device's function.
-void func_003E5FF0(int device, int channel, const char* text)
+void PRINT_todevice(int device, int channel, const char* text)
 {
     if (!PRINTinitialized[0]) {
         PRINT_init();

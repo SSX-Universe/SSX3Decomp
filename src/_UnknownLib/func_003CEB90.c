@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CEB90", func_003CEB90);
+INCLUDE_ASM("_UnknownLib/func_003CEB90", SNDI_fir8init);
 #ifdef SKIP_ASM
 typedef struct {
     char Pad00[0x4];
@@ -32,7 +32,7 @@ typedef struct {
     int UnknownDC;
 } tUnknown003CEB90;
 
-void func_003CEB90(tUnknown003CEB90* object)
+void SNDI_fir8init(tUnknown003CEB90* object)
 {
     object->UnknownC0 = 0;
     object->UnknownC4 = 0;

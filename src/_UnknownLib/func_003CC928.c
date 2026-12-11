@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CC928", func_003CC928);
+INCLUDE_ASM("_UnknownLib/func_003CC928", CODASetDelete);
 #ifdef SKIP_ASM
-extern int D_00517608[];
+extern int codadeletehook[];
 
-void func_003CC928(int value) {
-    D_00517608[0] = value;
+void CODASetDelete(int value) {
+    codadeletehook[0] = value;
 }
 #endif

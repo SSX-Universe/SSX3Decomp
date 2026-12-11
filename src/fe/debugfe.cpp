@@ -553,7 +553,7 @@ cDebugMenuScreen::cDebugMenuScreen()
     CurrentChar = 2;
     newPlayer->setPlayerCharID(0, CurrentChar);
     CurrentMap = newPlayer->getControllerMapping(0);
-    cAudioInterface::bxAudio()->func_00289520(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+    cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
     newPlayer->submit();
     newRace->submit();
 }
@@ -881,7 +881,7 @@ void cDebugMenuScreen::update()
             } else {
                 break;
             }
-            cAudioInterface::bxAudio()->func_00289520(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+            cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
             break;
         case 12: {
             if (key == 6) {
@@ -1678,9 +1678,9 @@ void cDebugLobbyScreen::closeLobbyMenus()
 }
 #endif
 
-INCLUDE_ASM("fe/debugfe", func_0017E3B8__17cDebugLobbyScreen);
+INCLUDE_ASM("fe/debugfe", openChatMenu__17cDebugLobbyScreen);
 #ifdef SKIP_ASM
-void cDebugLobbyScreen::func_0017E3B8()
+void cDebugLobbyScreen::openChatMenu()
 {
     cMenuSys* menus = &MenuSys;
     while (menus->MenuDepth) {

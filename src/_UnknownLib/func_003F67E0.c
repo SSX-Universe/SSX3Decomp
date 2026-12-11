@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F67E0", func_003F67E0);
+INCLUDE_ASM("_UnknownLib/func_003F67E0", UsbKbdLockState);
 #ifdef SKIP_ASM
-int func_003F67E0(int flags, unsigned int code, int* value)
+int UsbKbdLockState(int flags, unsigned int code, int* value)
 {
     int found = 1;
     int bit = 0;

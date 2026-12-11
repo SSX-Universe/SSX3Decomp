@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C03E0", func_003C03E0);
+INCLUDE_ASM("_UnknownLib/func_003C03E0", DTSENC_bandpeaks);
 #ifdef SKIP_ASM
 // Finds the peak magnitude of each of the 24 subbands 16 samples (DTSENC_findBandPeaks in DevvyDont decomp; name kept func_): hand-written MMI over 6 blocks of 4 rows x 16 floats, storing the largest sign-masked integer of each row. One block.
-void func_003C03E0(void* src, float* dst)
+void DTSENC_bandpeaks(void* src, float* dst)
 {
     __asm__ __volatile__(
         ".set noreorder\n\t"

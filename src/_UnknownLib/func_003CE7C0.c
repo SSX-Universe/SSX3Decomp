@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CE7C0", func_003CE7C0);
+INCLUDE_ASM("_UnknownLib/func_003CE7C0", calcFIRCoeffs);
 #ifdef SKIP_ASM
-// The FIR filter state (func_003CEBE8 runs it).
+// The FIR filter state (SNDI_fir8 runs it).
 typedef struct {
     float Unknown00[48];    // the banded coefficient matrix
     float Unknown_C0[8];    // the last 8 input samples
@@ -18,7 +18,7 @@ float SNDI_cos__Ff(float x);
 // Computes the 5 coefficients of a symmetric windowed-sinc FIR filter (calcFIRCoeffs in the DevvyDont decomp; name
 // kept func_): type 2 is low-pass, 3 high-pass (cutoff clamped to 0.8, as for 4), 4 band-pass; Hamming window, divided
 // by the kernel's absolute gain.
-void func_003CE7C0(tUnknownFir* filter, int type)
+void calcFIRCoeffs(tUnknownFir* filter, int type)
 {
     int order = 4;
     int i;

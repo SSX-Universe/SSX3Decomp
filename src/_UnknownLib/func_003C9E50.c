@@ -1,23 +1,23 @@
 #include "common.h"
 
-void func_003C9DA0(int n, short* src, float* dst);
+void MIXI_convert16tofloatunaligned(int n, short* src, float* dst);
 
-INCLUDE_ASM("_UnknownLib/func_003C9E50", func_003C9E50);
+INCLUDE_ASM("_UnknownLib/func_003C9E50", MIXI_convert16tofloat);
 #ifdef SKIP_ASM
 // Converts 16-bit samples to floats (MIXI_convert16ToFloat in DevvyDont's decomp; name kept func_): sixteen per pass
 // through the VU0 when the source is 8-byte and the destination 16-byte aligned, with the rest (or everything, when
-// unaligned) done by func_003C9DA0.
-void func_003C9E50(int n, short* src, float* dst)
+// unaligned) done by MIXI_convert16tofloatunaligned.
+void MIXI_convert16tofloat(int n, short* src, float* dst)
 {
     int rem;
     if (((int)src & 7) != 0 || ((int)dst & 0xF) != 0) {
-        func_003C9DA0(n, src, dst);
+        MIXI_convert16tofloatunaligned(n, src, dst);
         return;
     }
     rem = n & 0xF;
     if (rem != 0) {
         n &= 0x7FF0;
-        func_003C9DA0(rem, src + n, dst + n);
+        MIXI_convert16tofloatunaligned(rem, src + n, dst + n);
         if (n <= 0)
             return;
     }

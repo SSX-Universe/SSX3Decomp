@@ -3,7 +3,7 @@
 INCLUDE_ASM("_UnknownLib/func_003C3EE0", SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii);
 #ifdef SKIP_ASM
 /* The parts of the sound library structures this uses (snd.h is C++ only): SNDIPATCHHEADER, CHANPUB (0x8C bytes),
-   sndgs and the sound platform state at D_0050AD00 (see snd.h for the full layouts). */
+   sndgs and the sound platform state at SndDrvPs2 (see snd.h for the full layouts). */
 typedef struct {
     char Unknown00[2];
     signed char platformver;
@@ -64,19 +64,19 @@ typedef struct {
     char Unknown1AB0[8];
     int Unknown1AB8;               /* the key sequence number */
 } tSndPlatform;
-extern tSndPlatform D_0050AD00;
+extern tSndPlatform SndDrvPs2;
 
 void SNDPLATFORM_setpitch__Fi(int key);
 void SNDPLATFORM_set3dpos__Fi(int key);
-void func_003C2EC8(int key);
+void SNDPLATFORM_setdrylevel(int key);
 int SNDPLATFORM_setfxlevel(int key, int bus);
-void func_003C8158(int voice, int samplerep, int unknown, int data, int loop, int stretch, int numchan, int frames,
+void MIX_playinit(int voice, int samplerep, int unknown, int data, int loop, int stretch, int numchan, int frames,
                    int sustainstart, int sustainend, int a, int b, int platformver, int channel);
 int SNDPLATFORM_timemult__Fii(int key, int timemult);
-void func_003C30C8(int key, int amount);
+void SNDDRV_setcliplevel(int key, int amount);
 void SNDPLATFORM_lowpass__Fii(int key, int cutoff);
-void func_003C3250(int key, int cutoff);
-void func_003C83A0(int voice);
+void SNDPLATFORM_highpass(int key, int cutoff);
+void MIX_play(int voice);
 
 /* Starts a timbre's voices on a channel through its render path (SPU, IOP CPU or the mixer). */
 int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader, int base, int key, int timeMult, int clip, int lowpass, int highpass)
@@ -88,16 +88,16 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
     if (ch->rendermode & 8) {
         SNDPLATFORM_setpitch__Fi(key);
         SNDPLATFORM_set3dpos__Fi(key);
-        func_003C2EC8(key);
+        SNDPLATFORM_setdrylevel(key);
         SNDPLATFORM_setfxlevel(key, 0);
         for (i = 0; i < ch->numchan; i++) {
-            D_0050AD00.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
-            D_0050AD00.Unknown1AB8 += 0x800000;
-            D_0050AD00.table->a[ch->voices[i]].w = D_0050AD00.UnknownEB0[ch->voices[i]].w | D_0050AD00.Unknown1AB8;
-            D_0050AD00.Unknown840[ch->voices[i]].w = D_0050AD00.UnknownEB0[ch->voices[i]].w;
+            SndDrvPs2.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
+            SndDrvPs2.Unknown1AB8 += 0x800000;
+            SndDrvPs2.table->a[ch->voices[i]].w = SndDrvPs2.UnknownEB0[ch->voices[i]].w | SndDrvPs2.Unknown1AB8;
+            SndDrvPs2.Unknown840[ch->voices[i]].w = SndDrvPs2.UnknownEB0[ch->voices[i]].w;
             if (sndgs.outputspdifmode == 2) {
-                D_0050AD00.table->a[ch->voices[i] + 0x18].w = D_0050AD00.UnknownEB0[ch->voices[i]].w | D_0050AD00.Unknown1AB8;
-                D_0050AD00.Unknown840[ch->voices[i] + 0x18].w = D_0050AD00.UnknownEB0[ch->voices[i]].w;
+                SndDrvPs2.table->a[ch->voices[i] + 0x18].w = SndDrvPs2.UnknownEB0[ch->voices[i]].w | SndDrvPs2.Unknown1AB8;
+                SndDrvPs2.Unknown840[ch->voices[i] + 0x18].w = SndDrvPs2.UnknownEB0[ch->voices[i]].w;
             }
         }
     } else if (ch->rendermode & 0x100) {
@@ -105,14 +105,14 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
         SNDPLATFORM_set3dpos__Fi(key);
         SNDPLATFORM_setfxlevel(key, 0);
         for (i = 0; i < ch->numchan; i++) {
-            D_0050AD00.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
-            D_0050AD00.Unknown1AB8 += 0x800000;
-            D_0050AD00.table->b[ch->voices[i] - sndgs.voicesspu].w = D_0050AD00.UnknownEB0[ch->voices[i]].w | D_0050AD00.Unknown1AB8;
-            D_0050AD00.Unknown9C0[ch->voices[i] - sndgs.voicesspu].w = 0;
+            SndDrvPs2.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
+            SndDrvPs2.Unknown1AB8 += 0x800000;
+            SndDrvPs2.table->b[ch->voices[i] - sndgs.voicesspu].w = SndDrvPs2.UnknownEB0[ch->voices[i]].w | SndDrvPs2.Unknown1AB8;
+            SndDrvPs2.Unknown9C0[ch->voices[i] - sndgs.voicesspu].w = 0;
         }
     } else {
         for (i = 0; i < ch->numchan; i++) {
-            func_003C8158(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), patchHeader->samplerep, 1,
+            MIX_playinit(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), patchHeader->samplerep, 1,
                        base + patchHeader->sampleoffset[i], base + patchHeader->sampleoffset[0] + patchHeader->loopoffset[i], patchHeader->ptimestretchdata[i], ch->numchan, ch->frames,
                        patchHeader->sustainstart, patchHeader->sustainend, 0, 0, patchHeader->platformver, i);
         }
@@ -120,11 +120,11 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
         SNDPLATFORM_set3dpos__Fi(ch->voices[0]);
         SNDPLATFORM_setfxlevel(ch->voices[0], 0);
         SNDPLATFORM_timemult__Fii(ch->voices[0], timeMult);
-        func_003C30C8(ch->voices[0], clip);
+        SNDDRV_setcliplevel(ch->voices[0], clip);
         SNDPLATFORM_lowpass__Fii(ch->voices[0], lowpass);
-        func_003C3250(ch->voices[0], highpass);
+        SNDPLATFORM_highpass(ch->voices[0], highpass);
         for (i = 0; i < ch->numchan; i++) {
-            func_003C83A0(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu));
+            MIX_play(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu));
         }
     }
     return 0;

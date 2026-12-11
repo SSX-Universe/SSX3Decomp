@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CC938", func_003CC938);
+INCLUDE_ASM("_UnknownLib/func_003CC938", process_raw_block);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[4];
@@ -19,7 +19,7 @@ static inline short func_003CC938_read(const unsigned char* data)
     return value;
 }
 
-void func_003CC938(tUnknown003CC938* stream)
+void process_raw_block(tUnknown003CC938* stream)
 {
     unsigned int i;
     if (*stream->Unknown0C != 0xEE) {

@@ -50,15 +50,15 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern unsigned char D_0044F42C;        // the path system is up
-extern int D_0044F430;                  // the selected id
-extern int D_0044F43C;                  // debug flags
-extern tUnknownPathPlayer* D_0044F420;  // the selected slot
+extern int pflock;                  // the selected id
+extern int debugchannels;                  // debug flags
+extern tUnknownPathPlayer* pfstate;  // the selected slot
 extern char D_00495B10[];               // "( %.8s ) PATH_status - currentrequest %d not found"
 
 int PATHI_switchproject(int index);
 tUnknownPathVoice* PATHI_gettrackptr(unsigned int id);
 int PATHI_switchvoice(unsigned int id);
-int func_002AF2F0(int sound, int* offset, int* length, int unknown);
+int pathxSND_status(int sound, int* offset, int* length, int unknown);
 void PATHI_printf(const char* format, ...);
 
 // Fills a status block for the path voice an id names: the node, part and position (PATH_status in the DevvyDont
@@ -77,7 +77,7 @@ int PATH_status(unsigned int id, tUnknownPathStatus* info)
     int len;
 
     ret = -8;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
+    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     info->Unknown00 = -1;
@@ -96,14 +96,14 @@ int PATH_status(unsigned int id, tUnknownPathStatus* info)
         goto done;
     }
     if (PATHI_switchvoice(id & 0xFF000000) != 0) {
-        ret = func_002AF2F0(pathVoice->Unknown54, &off, &len, 0);
+        ret = pathxSND_status(pathVoice->Unknown54, &off, &len, 0);
         if (ret >= 0) {
             info->Unknown18 = len;
             info->Unknown0C = off + len;
             info->Unknown24 = pathVoice->Unknown36;
             for (i = 0; i < pathVoice->Unknown20_14; i++) {
                 if (pathVoice->UnknownFC[i].Unknown0C == ret) {
-                    pathPlayer = D_0044F420;
+                    pathPlayer = pfstate;
                     info->Unknown00 = pathVoice->UnknownFC[i].Unknown00;
                     total = info->Unknown0C;
                     info->Unknown08 = pathVoice->UnknownFC[i].Unknown08;
@@ -130,14 +130,14 @@ int PATH_status(unsigned int id, tUnknownPathStatus* info)
                     goto done;
                 }
             }
-            if (D_0044F43C & 0x100) {
+            if (debugchannels & 0x100) {
                 PATHI_printf(D_00495B10, pathVoice->UnknownDC, ret);
             }
         }
     }
 done:
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return ret;
 }
 #endif

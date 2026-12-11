@@ -41,12 +41,12 @@ int SNDPLATFORM_setpitch__Fi(int key);
 void SNDPLATFORM_set3dpos__Fi(int key);
 void SNDPLATFORM_setfxlevel(int key, int level);
 int SNDPLATFORM_timemult__Fii(int key, int timemult);
-void func_003C30C8(int key, int value);
+void SNDDRV_setcliplevel(int key, int value);
 void SNDPLATFORM_lowpass__Fii(int key, int cutoff);
-void func_003C3250(int key, int value);
-void func_003C8158(int voice, int codec, int a2, int a3, unsigned int a4, void* data, int a6, int a7, int a8, int a9, int a10,
+void SNDPLATFORM_highpass(int key, int value);
+void MIX_playinit(int voice, int codec, int a2, int a3, unsigned int a4, void* data, int a6, int a7, int a8, int a9, int a10,
                    int a11, int a12, int index);
-void func_003C83A0(int voice);
+void MIX_play(int voice);
 
 // Starts the voices of a packet channel (the channel must be a SPU or IOP one: rendermode bits 4 and not 8); returns 0.
 int SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR(int chan, int voice, int timemult, int pad2,
@@ -60,7 +60,7 @@ int SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR(int chan, 
     if ((channel->Unknown24 & 8) == 0) {
         if (channel->Unknown24 & 4) {
             for (i = 0; i < channel->Unknown23; i++) {
-                func_003C8158(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), format->Unknown03, 0, 0, 0xFFFFFFFF,
+                MIX_playinit(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), format->Unknown03, 0, 0, 0xFFFFFFFF,
                               attributes->Unknown18[i], channel->Unknown23, channel->Unknown14, -1, -1, 0, 0,
                               attributes->Unknown07, i);
             }
@@ -68,11 +68,11 @@ int SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR(int chan, 
             SNDPLATFORM_set3dpos__Fi(channel->Unknown04[0]);
             SNDPLATFORM_setfxlevel(channel->Unknown04[0], 0);
             SNDPLATFORM_timemult__Fii(channel->Unknown04[0], timemult);
-            func_003C30C8(channel->Unknown04[0], pad2);
+            SNDDRV_setcliplevel(channel->Unknown04[0], pad2);
             SNDPLATFORM_lowpass__Fii(channel->Unknown04[0], lowpasscutoff);
-            func_003C3250(channel->Unknown04[0], highpasscutoff);
+            SNDPLATFORM_highpass(channel->Unknown04[0], highpasscutoff);
             for (i = 0; i < channel->Unknown23; i++) {
-                func_003C83A0(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F));
+                MIX_play(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F));
             }
         }
     }

@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6C40", func_003F6C40);
+INCLUDE_ASM("_UnknownLib/func_003F6C40", IopRpcGetStatus);
 #ifdef SKIP_ASM
-extern int* D_004A5B18; // the uncached address of the RPC's receive buffer (see func_003F6A40)
+extern int* _IopRpc_pRecv; // the uncached address of the RPC's receive buffer (see IopRpcInit)
 
 // Returns the first word of the RPC's buffer.
-int func_003F6C40(void)
+int IopRpcGetStatus(void)
 {
-    return *D_004A5B18;
+    return *_IopRpc_pRecv;
 }
 #endif

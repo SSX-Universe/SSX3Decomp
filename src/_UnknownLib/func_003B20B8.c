@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B20B8", func_003B20B8);
+INCLUDE_ASM("_UnknownLib/func_003B20B8", picture_coding_extension);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown000[0x428];
@@ -9,50 +9,50 @@ typedef struct {
 } tUnknown0050A088;
 
 extern tUnknown0050A088* D_0050A088[];
-extern int D_00509570[];
-extern int D_00509580[];
-extern int D_00509584[];
-extern int D_00509588[];
-extern int D_0050958C[];
-extern int D_00509590[];
-extern int D_00509594[];
-extern int D_00509598[];
-extern int D_0050959C[];
-extern int D_005095A0[];
-extern int D_005095A4[];
-extern int D_005095A8[];
-extern int D_005095AC[];
-extern int D_005095B0[];
-extern int D_005095B4[];
-extern int D_005095B8[];
+extern int f_code[];
+extern int intra_dc_precision[];
+extern int picture_structure[];
+extern int top_field_first[];
+extern int frame_pred_frame_dct[];
+extern int concealment_motion_vectors[];
+extern int intra_vlc_format[];
+extern int repeat_first_field[];
+extern int chroma_420_type[];
+extern int progressive_frame[];
+extern int composite_display_flag[];
+extern int v_axis[];
+extern int field_sequence[];
+extern int sub_carrier[];
+extern int burst_amplitude[];
+extern int sub_carrier_phase[];
 
-int func_003B1300(int bits); // reads the next bits of the stream
+int Get_Bits(int bits); // reads the next bits of the stream
 
 // Reads the header fields of the stream (no source names).
-void func_003B20B8(void)
+void picture_coding_extension(void)
 {
-    D_00509570[0] = func_003B1300(4);
-    D_00509570[1] = func_003B1300(4);
-    D_00509570[2] = func_003B1300(4);
-    D_00509570[3] = func_003B1300(4);
-    D_00509580[0] = func_003B1300(2);
-    D_00509584[0] = func_003B1300(2);
-    D_00509588[0] = func_003B1300(1);
-    D_0050958C[0] = func_003B1300(1);
-    D_00509590[0] = func_003B1300(1);
-    D_0050A088[0]->Unknown428 = func_003B1300(1);
-    D_00509594[0] = func_003B1300(1);
-    D_0050A088[0]->Unknown42C = func_003B1300(1);
-    D_00509598[0] = func_003B1300(1);
-    D_0050959C[0] = func_003B1300(1);
-    D_005095A0[0] = func_003B1300(1);
-    D_005095A4[0] = func_003B1300(1);
-    if (D_005095A4[0]) {
-        D_005095A8[0] = func_003B1300(1);
-        D_005095AC[0] = func_003B1300(3);
-        D_005095B0[0] = func_003B1300(1);
-        D_005095B4[0] = func_003B1300(7);
-        D_005095B8[0] = func_003B1300(8);
+    f_code[0] = Get_Bits(4);
+    f_code[1] = Get_Bits(4);
+    f_code[2] = Get_Bits(4);
+    f_code[3] = Get_Bits(4);
+    intra_dc_precision[0] = Get_Bits(2);
+    picture_structure[0] = Get_Bits(2);
+    top_field_first[0] = Get_Bits(1);
+    frame_pred_frame_dct[0] = Get_Bits(1);
+    concealment_motion_vectors[0] = Get_Bits(1);
+    D_0050A088[0]->Unknown428 = Get_Bits(1);
+    intra_vlc_format[0] = Get_Bits(1);
+    D_0050A088[0]->Unknown42C = Get_Bits(1);
+    repeat_first_field[0] = Get_Bits(1);
+    chroma_420_type[0] = Get_Bits(1);
+    progressive_frame[0] = Get_Bits(1);
+    composite_display_flag[0] = Get_Bits(1);
+    if (composite_display_flag[0]) {
+        v_axis[0] = Get_Bits(1);
+        field_sequence[0] = Get_Bits(3);
+        sub_carrier[0] = Get_Bits(1);
+        burst_amplitude[0] = Get_Bits(7);
+        sub_carrier_phase[0] = Get_Bits(8);
     }
 }
 #endif

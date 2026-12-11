@@ -11,9 +11,9 @@ extern "C" {
 
 int USTR_length(const unsigned short* str);
 // Index of the first ch in str, or 0xFFFF (unnamed; not in the PSP build's ustrcore).
-int func_003DBCD8(const unsigned short* str, unsigned short ch);
+int USTR_findchar(const unsigned short* str, unsigned short ch);
 // Index of the first occurrence of sub in str, or 0xFFFF (unnamed).
-int func_003DBD18(const unsigned short* str, const unsigned short* sub);
+int USTR_find(const unsigned short* str, const unsigned short* sub);
 // Widens a byte string.
 void USTR_copycstr(unsigned short* dest, const char* src);
 // PSP names; compare is ncompare with no length limit (0x7FFFFFFF).
@@ -30,10 +30,10 @@ void USTR_vsprintf(unsigned short* dest, const unsigned short* format, va_list a
 void USTR_sprintf(unsigned short* dest, const unsigned short* format, ...);
 // USTR_vsprintf's number writers (unnamed): each writes backwards from end and returns the first
 // character. Unsigned, signed (magnitude only) and floating point.
-unsigned short* func_003DBFD8(unsigned short* end, unsigned int value, unsigned int base,
+unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
                               const unsigned short* digits);
-unsigned short* func_003DC038(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
-unsigned short* func_003DC068(unsigned short* end, double value, int precision);
+unsigned short* output_signed(unsigned short* end, int value, unsigned int base, const unsigned short* digits);
+unsigned short* output_float(unsigned short* end, double value, int precision);
 
 #ifdef __cplusplus
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CD260", func_003CD260);
+INCLUDE_ASM("_UnknownLib/func_003CD260", discardbits);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned char* Unknown0; // the next byte to read
@@ -9,7 +9,7 @@ typedef struct {
 } tUnknownBitReader;
 
 // Drops count bits, refilling a byte when fewer than 8 are left.
-void func_003CD260(tUnknownBitReader* reader, int count)
+void discardbits(tUnknownBitReader* reader, int count)
 {
     reader->Unknown4 >>= count;
     reader->Unknown8 -= count;

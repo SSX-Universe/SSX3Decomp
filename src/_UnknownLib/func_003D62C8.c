@@ -13,13 +13,13 @@ typedef struct {
     int Unknown54;
 } tUnknown003D62C8;
 
-void func_002AF6C0(int id, int value);
+void pathxSND_setvolume(int id, int value);
 
 void PATHI_volume(tUnknown003D62C8* object, signed char percent)
 {
     object->Unknown04 = percent;
     if (object->Unknown0E < 0) {
-        func_002AF6C0(object->Unknown54, object->Unknown34 * percent / 100);
+        pathxSND_setvolume(object->Unknown54, object->Unknown34 * percent / 100);
     }
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF408", func_003CF408);
+INCLUDE_ASM("_UnknownLib/func_003CF408", SFILTER_twopole);
 #ifdef SKIP_ASM
 typedef struct tUnknownSource {
     int (*Unknown0)(struct tUnknownSource* source, int count, void* arg1, void* arg2, int arg3);
@@ -15,10 +15,10 @@ typedef struct {
     char Unknown20[4];
 } tUnknown003CF408;
 
-void func_003CF300(void* object, int count, void* arg1, void* arg2);
+void SFILTER_twopolerun(void* object, int count, void* arg1, void* arg2);
 
 // Reads through the source when there is one, then passes the data on.
-int func_003CF408(tUnknown003CF408* object, int count, void* arg1, void* arg2)
+int SFILTER_twopole(tUnknown003CF408* object, int count, void* arg1, void* arg2)
 {
     int result;
     if (object->Unknown08) {
@@ -29,7 +29,7 @@ int func_003CF408(tUnknown003CF408* object, int count, void* arg1, void* arg2)
     } else {
         result = count;
     }
-    func_003CF300(object, result, arg1, arg2);
+    SFILTER_twopolerun(object, result, arg1, arg2);
     return result;
 }
 #endif

@@ -16,7 +16,7 @@ typedef struct {
     int Unknown91C; // the number of entry slots in use
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 extern unsigned int D_0044F438[];
 
 // Takes a second argument (status) that it never reads: PATH_clearallevents passes 2 in a1, this function its status.
@@ -32,11 +32,11 @@ int PATHI_serviceeventqueue(void)
         tUnknownEntry* entry;
         int status;
         unsigned int size;
-        if (i >= D_0044F420[0]->Unknown91C) {
-            D_0044F420[0]->Unknown0DC[i] = 0;
+        if (i >= pfstate[0]->Unknown91C) {
+            pfstate[0]->Unknown0DC[i] = 0;
             continue;
         }
-        entry = D_0044F420[0]->Unknown0DC[i];
+        entry = pfstate[0]->Unknown0DC[i];
         if (!entry) {
             break;
         }

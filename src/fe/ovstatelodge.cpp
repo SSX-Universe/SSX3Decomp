@@ -109,7 +109,7 @@ void cFEStateLodge::onCreateScreen()
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCheatCharID = players->getPlayerCheatCharID(mUserNum);
     gLodgeState[0] = 0;
-    cAudioInterface::bxAudio()->func_0028F140(1);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
 
     bToNextState = false;
     mPathToSaveProfile = 0x12;
@@ -524,7 +524,7 @@ void cFEStateBuyAttrib::onCreateScreen()
     updateCostPerLevel();
     updateExperienceDisplay();
     updateBank();
-    cAudioInterface::bxAudio()->func_0028F140(3);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(3);
 }
 #endif
 
@@ -859,7 +859,7 @@ void cFEStateCareerStats::onCreateScreen()
     mStatsState = 0;
     initTotalEventMedal();
     setupLayout();
-    cAudioInterface::bxAudio()->func_0028F140(8);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(8);
 }
 #endif
 

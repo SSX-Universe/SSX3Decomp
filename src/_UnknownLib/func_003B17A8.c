@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B17A8", func_003B17A8);
+INCLUDE_ASM("_UnknownLib/func_003B17A8", picture_header);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x430];
@@ -8,35 +8,35 @@ typedef struct {
 } tUnknown0050A088;
 
 extern tUnknown0050A088* D_0050A088[];
-extern int D_00509554[];
-extern unsigned int D_00509558[];
-extern int D_0050955C[];
-extern int D_00509560[];
-extern int D_00509564[];
-extern int D_00509568[];
-extern int D_0050956C[];
+extern int temporal_reference[];
+extern unsigned int picture_coding_type[];
+extern int vbv_delay[];
+extern int full_pel_forward_vector[];
+extern int forward_f_code[];
+extern int full_pel_backward_vector[];
+extern int backward_f_code[];
 
-int func_003B1300(int bits);
-void func_003B2318(void);
-void func_003B1988(void);
-void func_003B2440(void);
+int Get_Bits(int bits);
+void extra_bit_information(void);
+void extension_and_user_data(void);
+void Update_Temporal_Reference_Tacking_Data(void);
 
-void func_003B17A8(void)
+void picture_header(void)
 {
     D_0050A088[0]->Unknown430 = 0;
-    D_00509554[0] = func_003B1300(0xA);
-    D_00509558[0] = func_003B1300(3);
-    D_0050955C[0] = func_003B1300(0x10);
-    if (D_00509558[0] - 2 < 2) {
-        D_00509560[0] = func_003B1300(1);
-        D_00509564[0] = func_003B1300(3);
+    temporal_reference[0] = Get_Bits(0xA);
+    picture_coding_type[0] = Get_Bits(3);
+    vbv_delay[0] = Get_Bits(0x10);
+    if (picture_coding_type[0] - 2 < 2) {
+        full_pel_forward_vector[0] = Get_Bits(1);
+        forward_f_code[0] = Get_Bits(3);
     }
-    if (D_00509558[0] == 3) {
-        D_00509568[0] = func_003B1300(1);
-        D_0050956C[0] = func_003B1300(3);
+    if (picture_coding_type[0] == 3) {
+        full_pel_backward_vector[0] = Get_Bits(1);
+        backward_f_code[0] = Get_Bits(3);
     }
-    func_003B2318();
-    func_003B1988();
-    func_003B2440();
+    extra_bit_information();
+    extension_and_user_data();
+    Update_Temporal_Reference_Tacking_Data();
 }
 #endif

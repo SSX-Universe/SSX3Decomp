@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_00396770", func_00396770);
+INCLUDE_ASM("_Unknown/func_00396770", ReadRingEntry);
 #ifdef SKIP_ASM
 #include "vector.h"
 // A ring of entries the unnamed owner keeps (size at 0x178, head at 0x17C, two vector tables and a table of
@@ -20,7 +20,7 @@ struct tUnknownRingWord {
 };
 
 // Reads the entry that is offset places after the head into the three outputs (unnamed).
-extern "C" void func_00396770(tUnknownRing* ring, int offset, t4Vector* outA, t4Vector* outB, tUnknownRingWord* outWord)
+extern "C" void ReadRingEntry(tUnknownRing* ring, int offset, t4Vector* outA, t4Vector* outB, tUnknownRingWord* outWord)
 {
     int next = ring->Head + 1;
     int index = (offset + next) % ring->Size;

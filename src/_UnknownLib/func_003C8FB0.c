@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8FB0", func_003C8FB0);
+INCLUDE_ASM("_UnknownLib/func_003C8FB0", SFILTER_remove);
 #ifdef SKIP_ASM
 typedef struct tUnknown003C8FB0 {
     char Unknown00[8];
@@ -10,7 +10,7 @@ typedef struct tUnknown003C8FB0 {
 } tUnknown003C8FB0;
 
 // Unlinks a node from the list.
-void func_003C8FB0(tUnknown003C8FB0** head, tUnknown003C8FB0* node)
+void SFILTER_remove(tUnknown003C8FB0** head, tUnknown003C8FB0* node)
 {
     tUnknown003C8FB0* previous = *head;
     if (node == previous) {

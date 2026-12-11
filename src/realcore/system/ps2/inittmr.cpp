@@ -13,7 +13,7 @@
 INCLUDE_ASM("realcore/system/ps2/inittmr", TIMER_init);
 #ifdef SKIP_ASM
 // Starts timer 1 interrupting hz times a second (0 means 100) and returns the rate it got. Once, while the video
-// mode's line rate (D_00450DA0) isn't known, it also measures it with timer 0.
+// mode's line rate (timerlinerate) isn't known, it also measures it with timer 0.
 int TIMER_init(int hz)
 {
     int clock;
@@ -44,7 +44,7 @@ int TIMER_init(int hz)
     T1_MODE = clock | 0x180;
     hTimerId = AddIntcHandler(10, tmrint, 0);
     EnableIntc(10);
-    if (D_00450DA0 == 0) {
+    if (timerlinerate == 0) {
         // Count horizontal blanks for one second.
         int count = T0_COUNT;
         int mode = T0_MODE;
@@ -62,11 +62,11 @@ int TIMER_init(int hz)
             lines += 0x10000;
         }
         if (lines >= 15701 && lines < 15800) {
-            func_003E6690(1);
+            TIMER_setvideomode(1);
         } else if (lines >= 15576 && lines < 15675) {
-            func_003E6690(2);
+            TIMER_setvideomode(2);
         } else if (lines >= 28801 && lines < 32000) {
-            func_003E6690(3);
+            TIMER_setvideomode(3);
         }
     }
     REAL_addexit(TIMER_restore);

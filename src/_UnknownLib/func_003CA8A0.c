@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA8A0", func_003CA8A0);
+INCLUDE_ASM("_UnknownLib/func_003CA8A0", SFILTER_modifyLPFRC);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x20];
@@ -8,7 +8,7 @@ typedef struct {
     float Unknown24;
 } tUnknown003CA8A0;
 
-void func_003CA8A0(tUnknown003CA8A0* object, const int* values)
+void SFILTER_modifyLPFRC(tUnknown003CA8A0* object, const int* values)
 {
     float ratio = (float)values[0] * 2.0f / (float)values[1];
     float rest = 1.0f - ratio;

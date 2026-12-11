@@ -2,9 +2,9 @@
 
 int SNDMEMI_free__FPv(); // signature not known yet
 
-INCLUDE_ASM("_UnknownLib/func_003C7CE0", func_003C7CE0);
+INCLUDE_ASM("_UnknownLib/func_003C7CE0", SNDI_Delete);
 #ifdef SKIP_ASM
-int func_003C7CE0(void)
+int SNDI_Delete(void)
 {
     return SNDMEMI_free__FPv();
 }

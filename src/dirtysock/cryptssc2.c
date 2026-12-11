@@ -10,8 +10,8 @@ typedef struct CryptSSC2T {
 
 extern const unsigned int D_00496C08[256]; // the CRC-32 table the key walk steps through
 
-extern int D_004A4B9C;              // gp+0x1AAC: set once the shared state has been keyed
-extern CryptSSC2T D_0051EEF8;       // the shared state StringEncrypt fills unused characters from
+extern int _CryptSSC2_bKeyed;              // gp+0x1AAC: set once the shared state has been keyed
+extern CryptSSC2T _CryptSSC2_State;       // the shared state StringEncrypt fills unused characters from
 extern const char D_00497008[];     // the shared state's first key
 extern const char D_00497018[];     // its second key
 
@@ -28,9 +28,9 @@ void CryptSSC2Init(CryptSSC2T* pState, const char* pKey, int iKeyLen, int iIter)
     unsigned int uWalk;
     unsigned char uSwap;
 
-    if (D_004A4B9C == 0) {
-        D_004A4B9C = 1;
-        CryptSSC2Init(&D_0051EEF8, D_00497008, -1, 10);
+    if (_CryptSSC2_bKeyed == 0) {
+        _CryptSSC2_bKeyed = 1;
+        CryptSSC2Init(&_CryptSSC2_State, D_00497008, -1, 10);
     }
     if (iIter < 0) {
         iIter = -iIter;
@@ -95,11 +95,11 @@ int CryptSSC2StringEncrypt(char* pDst, int iDstLen, const char* pSrc, const char
 
     aChar[1] = 0;
     CryptSSC2Init(&State, pKey, iKeyLen, iIter);
-    CryptSSC2Init(&D_0051EEF8, pKey, iKeyLen, -iIter);
-    CryptSSC2Init(&D_0051EEF8, D_00497018, -1, -1);
+    CryptSSC2Init(&_CryptSSC2_State, pKey, iKeyLen, -iIter);
+    CryptSSC2Init(&_CryptSSC2_State, D_00497018, -1, -1);
     for (; iDstLen > 1; iDstLen--) {
         if (pSrc == 0) {
-            CryptSSC2Apply(&D_0051EEF8, &aChar[0], 1);
+            CryptSSC2Apply(&_CryptSSC2_State, &aChar[0], 1);
             aChar[0] = (aChar[0] & 0x3F) + 0x20;
         } else {
             aChar[0] = *pSrc++;

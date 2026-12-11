@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9960", func_003C9960);
+INCLUDE_ASM("_UnknownLib/func_003C9960", SFILTER_unpackmtpfinit);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xC];
@@ -26,24 +26,24 @@ typedef struct {
     char Unknown38;
 } tUnknown003C9960;
 
-void func_003C96F0();
-void func_003C9938();
-int func_003CE0E0(int source);
+void SFILTER_unpackmtpf();
+void SFILTER_unpackmtpfrestore();
+int SNDDRV_getmastervoice(int source);
 int SNDPKTPLAYI_voicetopackethandle(int value);
-int func_003CE118(int source);
+int SNDDRV_getsamplechan(int source);
 int func_003CD1A8(int size);
 int func_003CDDB8(int memory);
 
-void func_003C9960(tUnknown003C9960* self, tUnknown003C9960Params* params)
+void SFILTER_unpackmtpfinit(tUnknown003C9960* self, tUnknown003C9960Params* params)
 {
-    self->Unknown00 = func_003C96F0;
-    self->Unknown24 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(params->Unknown1C));
-    self->Unknown38 = func_003CE118(params->Unknown1C);
+    self->Unknown00 = SFILTER_unpackmtpf;
+    self->Unknown24 = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(params->Unknown1C));
+    self->Unknown38 = SNDDRV_getsamplechan(params->Unknown1C);
     self->Unknown1C = 0;
     self->Unknown2C = 0;
     self->Unknown30 = params->Unknown24;
     self->Unknown20 = params->Unknown0C;
-    self->Unknown04 = func_003C9938;
+    self->Unknown04 = SFILTER_unpackmtpfrestore;
     self->Unknown34 = func_003CDDB8(func_003CD1A8(0xD68));
     self->Unknown28 = 0;
 }

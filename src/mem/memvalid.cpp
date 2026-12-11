@@ -22,9 +22,9 @@ int func_00252248(MEMBLOCK* block)
 }
 #endif
 
-INCLUDE_ASM("mem/memvalid", func_002522B0);
+INCLUDE_ASM("mem/memvalid", checksentinel);
 #ifdef SKIP_ASM
-int func_002522B0(MEMBLOCK* block)
+int checksentinel(MEMBLOCK* block)
 {
     int valid = 0;
 

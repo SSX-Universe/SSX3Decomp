@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF5D0", func_003CF5D0);
+INCLUDE_ASM("_UnknownLib/func_003CF5D0", SFILTER_splitter);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct tUnknownNode tUnknownNode;
@@ -24,7 +24,7 @@ void func_003C51E8(void* dest, void* source, int size);
 
 // Filter callback of the splitter node: feeds one input to two consumers, pulling it once and replaying a copy.
 // Returns the number of frames, or the input's result when that is 0 or less.
-int func_003CF5D0(tUnknownSplitter* self, int frames, char* work, char* output)
+int SFILTER_splitter(tUnknownSplitter* self, int frames, char* work, char* output)
 {
     int bytes;
     int result;

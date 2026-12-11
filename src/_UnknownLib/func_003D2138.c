@@ -21,11 +21,11 @@ typedef struct {
     tUnknown003D2138Group* UnknownDC[16];
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_eventqueuedaction(const tUnknown003D2138Group* match, int key)
 {
-    tUnknown0044F420* state = D_0044F420[0];
+    tUnknown0044F420* state = pfstate[0];
     int i;
     for (i = 0; i < 16; i++) {
         tUnknown003D2138Group* group = state->UnknownDC[i];

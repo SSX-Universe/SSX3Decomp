@@ -30,12 +30,12 @@ int THREAD_testexit(THREAD* thread);
 // Waits up to ticks timer ticks (0 = for ever) for the thread to end; returns whether it has.
 int THREAD_waitexit(THREAD* thread, int ticks);
 // Unnamed (in no symbol table): calls THREAD_destroy; ends the calling thread (ExitDeleteThread).
-int func_003E5268(THREAD* thread);
+int THREAD_release(THREAD* thread);
 // Unnamed: undoes THREAD_init; THREAD_createparam with a null argument; a thread's current priority.
-void func_003E5068(void);
-int func_003E5098(THREAD* thread, void (*entry)(void* arg), void* stack, int stackSize, int priority);
-int func_003E5498(THREAD* thread);
-void func_003E5678(void);
+void THREAD_restore(void);
+int THREAD_create(THREAD* thread, void (*entry)(void* arg), void* stack, int stackSize, int priority);
+int THREAD_getpriority(THREAD* thread);
+void THREAD_exit(void);
 
 #ifdef __cplusplus
 }

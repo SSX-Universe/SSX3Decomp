@@ -74,11 +74,11 @@ typedef struct LobbyUserT {
     /* 0xB8 */ char extra[0x80]; // X
 } LobbyUserT;
 
-// An entry of list 2 ('+rnk') or of the snapshot lists 4-7 ('+snp'), which func_003E9160 renumbers (no
+// An entry of list 2 ('+rnk') or of the snapshot lists 4-7 ('+snp'), which LobbyApiRerank renumbers (no
 // source name). Size 0xA8.
 typedef struct LobbyUnknownEntryT {
-    /* 0x00 */ int unk0;      // a rank from 1 to 0x1FFF (func_003E9160 sets 500 for others, 0 to drop it)
-    /* 0x04 */ int unk4;      // its place, which func_003E9160 fills
+    /* 0x00 */ int unk0;      // a rank from 1 to 0x1FFF (LobbyApiRerank sets 500 for others, 0 to drop it)
+    /* 0x04 */ int unk4;      // its place, which LobbyApiRerank fills
     /* 0x08 */ char name[0x20]; // the hash key
     /* 0x28 */ char stats[0x80]; // S
 } LobbyUnknownEntryT;
@@ -134,7 +134,7 @@ struct LobbyApiRefT {
     /* 0x508 */ int unk508;
     /* 0x50C */ int unk50C;
     /* 0x510 */ int slot;
-    // The callbacks for unrequested messages, by kind (func_003E8248): 0 every message, 1 chat, 3 the
+    // The callbacks for unrequested messages, by kind (LobbyApiSetCallback): 0 every message, 1 chat, 3 the
     // connection, 4 a game session.
     /* 0x514 */ LobbyCallbackT callbacks[5];
     /* 0x53C */ LobbyRequestT* queue;
@@ -159,7 +159,7 @@ void* HashNumFind(void* hasher, int key);
 void* HashStrDel(void* hasher, const char* name);
 void HasherDestroy(void* hasher);
 void* HashStrFind(void* hasher, const char* name);
-int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
+int ProtoAriesTick(ProtoAriesRefT* ref); // the connection's millisecond tick
 int HashNumAdd(void* hasher, int key, void* value);
 void* HashNumDel(void* hasher, int key);
 int TagFieldGetBinary(const char* data, void* buffer, int buflen);
@@ -174,7 +174,7 @@ void CryptSSC2StringEncrypt(char* out, int outlen, const char* in, const char* k
 
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
-void func_003E94F0();          // the callback for the server ping
+void _LobbyApiServerPingReply();          // the callback for the server ping
 void _LobbyApiPrintfCode(LobbyApiRefT* ref, const char* format, ...);
 void _LobbyApiResetServerIcmpPingState(); // resets the server ping
 int _LobbyApiDequeueRequestCallback(LobbyApiRefT* ref, void* request, int tag);
@@ -322,7 +322,7 @@ void _LobbyApiUpdateDispLists(LobbyApiRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E7C40);
+INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiUpdatePing);
 #ifdef SKIP_ASM
 // The ping fields of an entry of the room list and of the user list (no source names).
 typedef struct LobbyPingRoomT {
@@ -338,7 +338,7 @@ typedef struct LobbyPingUserT {
 
 // Unnamed: handles the ping replies (the caller's callback, then the ping text of the matching rooms and users)
 // and the pings that timed out.
-void func_003E7C40(LobbyApiRefT* ref)
+void _LobbyApiUpdatePing(LobbyApiRefT* ref)
 {
     ProtoPingResponseT response;
     char data[256];
@@ -388,7 +388,7 @@ void func_003E7C40(LobbyApiRefT* ref)
         }
     }
 
-    now = func_003F5D88(ref->aries);
+    now = ProtoAriesTick(ref->aries);
     while (_LobbyApiDequeuePingRequest(ref, &request, name, -1, now) != 0) {
         if (request.callback != 0) {
             msg.type = 0;
@@ -415,10 +415,10 @@ void _LobbyApiResetServerIcmpPingState(LobbyApiRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E7F70);
+INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiDisconnectCode);
 #ifdef SKIP_ASM
 // Ends the connection: records why and tells the connect callback 'disc'.
-void func_003E7F70(LobbyApiRefT* ref, int error, int flags)
+void _LobbyApiDisconnectCode(LobbyApiRefT* ref, int error, int flags)
 {
     ref->status = 'term';
     ref->flags |= flags;
@@ -508,7 +508,7 @@ void LobbyApiDestroy(LobbyApiRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8248);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiSetCallback);
 #ifdef SKIP_ASM
 typedef struct Func003E8248Pair {
     /* 0x0 */ int unk0;
@@ -520,7 +520,7 @@ typedef struct Func003E8248Obj {
     /* 0x514 */ Func003E8248Pair unk514[1];
 } Func003E8248Obj;
 
-void func_003E8248(Func003E8248Obj* obj, int index, int value0, int value4) {
+void LobbyApiSetCallback(Func003E8248Obj* obj, int index, int value0, int value4) {
     obj->unk514[index].unk0 = value0;
     obj->unk514[index].unk4 = value4;
 }
@@ -548,18 +548,18 @@ int LobbyApiConnect(LobbyApiRefT* ref, unsigned int address, int port, void* cal
         ProtoAriesSend(ref->aries, '@dir', 0, config, -1);
     }
     ref->status = 'rdir';
-    ref->expires = func_003F5D88(ref->aries) + 120000;
-    ref->startTime = func_003F5D88(ref->aries);
+    ref->expires = ProtoAriesTick(ref->aries) + 120000;
+    ref->startTime = ProtoAriesTick(ref->aries);
     ref->down[0] = 0;
     return 0;
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8368);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiShowList);
 #ifdef SKIP_ASM
 // Unnamed: starts or stops the updates of the rooms (0), users (1) or ranks (2) list, making or emptying the list
 // to go with it; returns the list.
-DispListT* func_003E8368(LobbyApiRefT* ref, unsigned int kind, int select)
+DispListT* LobbyApiShowList(LobbyApiRefT* ref, unsigned int kind, int select)
 {
     char text[256];
     void* entry;
@@ -756,14 +756,14 @@ const char* LobbyApiInfoPtr(LobbyApiRefT* ref, int tag)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8AF8);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiResetPlay);
 #ifdef SKIP_ASM
 typedef struct Func003E8AF8Obj {
     /* 0x000 */ char unk000[0x2CC];
     /* 0x2CC */ int unk2CC;
 } Func003E8AF8Obj;
 
-void func_003E8AF8(Func003E8AF8Obj* obj, int tag) {
+void LobbyApiResetPlay(Func003E8AF8Obj* obj, int tag) {
     if (tag == 'play') {
         obj->unk2CC = 0;
     }
@@ -859,7 +859,7 @@ int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int 
         return -4;
     }
     request->address = address;
-    request->expires = func_003F5D88(ref->aries) + timeout;
+    request->expires = ProtoAriesTick(ref->aries) + timeout;
     strncpy(request->name, name, sizeof(request->name) - 1);
 
     record[0] = 0;
@@ -871,10 +871,10 @@ int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int 
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8F08);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiInfoInt);
 #ifdef SKIP_ASM
 // The lobby's number for a four-letter tag.
-int func_003E8F08(LobbyApiRefT* ref, int tag)
+int LobbyApiInfoInt(LobbyApiRefT* ref, int tag)
 {
     if (tag == 'stat') {
         return ref->status;
@@ -904,14 +904,14 @@ int func_003E8F08(LobbyApiRefT* ref, int tag)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E8FB8);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiNextEvent);
 #ifdef SKIP_ASM
 typedef struct Func003E8FB8Obj {
     /* 0x0 */ char unk0[8];
     /* 0x8 */ unsigned int unk8;
 } Func003E8FB8Obj;
 
-unsigned int func_003E8FB8(Func003E8FB8Obj* obj) {
+unsigned int LobbyApiNextEvent(Func003E8FB8Obj* obj) {
     unsigned int bits = obj->unk8;
     unsigned int rest = bits & (bits - 1);
     obj->unk8 = rest;
@@ -964,12 +964,12 @@ void LobbyApiDebug(LobbyApiRefT* ref, LobbyApiMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E9160);
+INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiRerank);
 #ifdef SKIP_ASM
 // Unnamed: renumbers list 2 by rank (unk0, counted in a table) into unk4, drops the entries below the best max and
 // returns how many are left. By order this is Burnout 3's LobbyApiRerank, but that one is 0x19C bytes and comes
 // with a qsort comparator (_LobbyApiRerankSort) that this copy does not have.
-int func_003E9160(LobbyApiRefT* ref, int max)
+int LobbyApiRerank(LobbyApiRefT* ref, int max)
 {
     DispListT* list = ref->lists[2].list;
     void* hasher = ref->lists[2].hasher;
@@ -1071,10 +1071,10 @@ int LobbyApiRoomDefault(LobbyApiRefT* ref, int maxPercent, int mask, int flags, 
 }
 #endif
 
-INCLUDE_ASM("dirtysock/lobbyapi", func_003E94F0);
+INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiServerPingReply);
 #ifdef SKIP_ASM
 // The server ping's reply.
-void func_003E94F0(LobbyApiRefT* ref, LobbyApiMsgT* msg)
+void _LobbyApiServerPingReply(LobbyApiRefT* ref, LobbyApiMsgT* msg)
 {
     if (msg->kind == 'ping') {
         int ping = TagFieldGetNumber(TagFieldFind(msg->data, "PING"), 0);
@@ -1100,7 +1100,7 @@ INCLUDE_ASM("dirtysock/lobbyapi", LobbyApiRoomEntry);
 #ifdef SKIP_ASM
 void LobbyApiRoomEntry(LobbyApiRefT* ref)
 {
-    LobbyApiPing(ref, "@server", ref->serverAddress, 3000, func_003E94F0, 0);
+    LobbyApiPing(ref, "@server", ref->serverAddress, 3000, _LobbyApiServerPingReply, 0);
 }
 #endif
 
@@ -1129,7 +1129,7 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
     if (ref->aries == 0) {
         return;
     }
-    now = func_003F5D88(ref->aries);
+    now = ProtoAriesTick(ref->aries);
     if (ref->status != 'offl') {
         int elapsed = now - ref->startTime;
 
@@ -1137,14 +1137,14 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
             ref->expires += elapsed;
         }
         if ((int)(ref->expires - now) < 0) {
-            func_003E7F70(ref, 'time', 0x800);
+            _LobbyApiDisconnectCode(ref, 'time', 0x800);
         }
     }
     ref->startTime = now;
     if (ref->status == 'term' || ref->status == 'offl') {
         return;
     }
-    func_003E7C40(ref);
+    _LobbyApiUpdatePing(ref);
     while ((length = ProtoAriesPeek(ref->aries, &kind, &error, &data)) >= 0) {
         ref->expires = now + 60000;
         if (kind == '~png') {
@@ -1222,10 +1222,10 @@ void LobbyApiUpdate(LobbyApiRefT* ref)
                 }
             }
             if (kind == -1 && error == (int)0xFEFEFEFE && ref->status != 'conn') {
-                func_003E7F70(ref, 0xFEFEFEFE, 0x800);
+                _LobbyApiDisconnectCode(ref, 0xFEFEFEFE, 0x800);
             }
             if (error == 'auth') {
-                func_003E7F70(ref, 'auth', 2);
+                _LobbyApiDisconnectCode(ref, 'auth', 2);
             }
             if (kind == 'auth' && error == 0) {
                 ref->status = 'auth';

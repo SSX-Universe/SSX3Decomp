@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7828", func_003C7828);
+INCLUDE_ASM("_UnknownLib/func_003C7828", MIXI_interpolatemix);
 #ifdef SKIP_ASM
 // Mixes 16 samples into a buffer while ramping the gain (MIXI_interpolatemix in the DevvyDont decomp; name kept
 // func_): sample i is added with the gain from + (to - from) * (i + 1) / 17.
-void func_003C7828(float* input, float* accum, float from, float to)
+void MIXI_interpolatemix(float* input, float* accum, float from, float to)
 {
     float step = (to - from) * 0.05882353f;
     accum[0] = accum[0] + input[0] * (from + step);

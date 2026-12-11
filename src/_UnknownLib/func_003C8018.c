@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8018", func_003C8018);
+INCLUDE_ASM("_UnknownLib/func_003C8018", MIX_destroy);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); see func_003C7D00 for the same object.
+// Only what this function uses is declared (no source names); see MIX_create for the same object.
 typedef struct {
     char Unknown000[5];
     unsigned char Unknown005; // the number of buses
@@ -23,7 +23,7 @@ void func_003C7AA8__Fv(float value);
 
 // Frees the buffers of the mixer (a handle with all of 0x70000000 set is not owned, so it is only cleared)
 // and starts it over.
-void func_003C8018(void)
+void MIX_destroy(void)
 {
     int i;
     unsigned int buffer;

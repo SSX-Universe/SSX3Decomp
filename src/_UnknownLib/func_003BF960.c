@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF960", func_003BF960);
+INCLUDE_ASM("_UnknownLib/func_003BF960", DTSENC_transform3);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage3 in the DevvyDont decomp; name kept func_), in small
 // VU0 inline-asm steps.
@@ -143,7 +143,7 @@ static inline void vu0StoreSums7(tUnknownV4 *d) {
         : : "r"(d) : "memory");
 }
 
-void func_003BF960(tUnknownV4 *src, tUnknownV4 *dst) {
+void DTSENC_transform3(tUnknownV4 *src, tUnknownV4 *dst) {
     vu0LoadRows16(src);
     vu0StoreFirstRow(dst);
     vu0AddNext1to15();

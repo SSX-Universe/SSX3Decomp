@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9420", func_003C9420);
+INCLUDE_ASM("_UnknownLib/func_003C9420", SFILTER_unpackmtfinit);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -27,9 +27,9 @@ typedef struct {
     int Unknown08;
 } tUnknown003CE078;
 
-int func_003C9360();
-void func_003C93F8();
-void func_003C9358();
+int SFILTER_unpackmtf();
+void SFILTER_unpackmtfrestore();
+void SFILTER_unpackgetframemtf();
 int func_003CD1A8(int size);
 int func_003CDDB8(int memory);
 tUnknown003CE078 func_003CE078(int handle);
@@ -37,16 +37,16 @@ void func_003CE0B8(int handle, tUnknown003CE078* request, int flags);
 void func_003CE0D8(int handle, int mode);
 void func_003CDDE8(int handle, int source, int size, int count);
 
-void func_003C9420(tUnknown003C9420* self, tUnknown003C9420Params* params)
+void SFILTER_unpackmtfinit(tUnknown003C9420* self, tUnknown003C9420Params* params)
 {
     tUnknown003CE078 request;
     tUnknown003CE078 status;
-    self->Unknown00 = func_003C9360;
+    self->Unknown00 = SFILTER_unpackmtf;
     self->Unknown1C = params->Unknown0C;
     self->Unknown20 = 0;
     self->Unknown24 = params->Unknown24;
-    params->Unknown28 = func_003C9358;
-    self->Unknown04 = func_003C93F8;
+    params->Unknown28 = SFILTER_unpackgetframemtf;
+    self->Unknown04 = SFILTER_unpackmtfrestore;
     self->Unknown28 = func_003CDDB8(func_003CD1A8(0xD68));
     status = func_003CE078(self->Unknown28);
     request = status;

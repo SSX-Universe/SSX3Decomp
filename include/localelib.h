@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 // Looks a string id up in a locale file's index; returns the string number, -1 when it isn't there.
-int func_003DBAE8(int key, unsigned char* index);
+int getstringidbyindex(int key, unsigned char* index);
 
 #ifdef __cplusplus
 }

@@ -1,26 +1,26 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B13D8", func_003B13D8);
+INCLUDE_ASM("_UnknownLib/func_003B13D8", Get_Hdr);
 #ifdef SKIP_ASM
-void func_003B1498(void);
-int func_003B13A8(void);
-void func_003B14F0(void);
-void func_003B16E0(void);
-void func_003B17A8(void);
+void next_start_code(void);
+int Get_Bits32(void);
+void sequence_header(void);
+void group_of_pictures_header(void);
+void picture_header(void);
 
-int func_003B13D8(void)
+int Get_Hdr(void)
 {
     for (;;) {
-        func_003B1498();
-        switch (func_003B13A8()) {
+        next_start_code();
+        switch (Get_Bits32()) {
         case 0x1B3:
-            func_003B14F0();
+            sequence_header();
             break;
         case 0x1B8:
-            func_003B16E0();
+            group_of_pictures_header();
             break;
         case 0x100:
-            func_003B17A8();
+            picture_header();
             return 1;
         case 0x1B7:
             return 0;

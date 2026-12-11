@@ -55,10 +55,10 @@ typedef struct {
 extern tUnknownSndGlobals sndgs;
 extern tUnknownSndGains D_0050BB98[];
 extern tUnknownSndSource D_0050AB20[][6];
-extern tUnknownSndPlatform D_0050AD00;
+extern tUnknownSndPlatform SndDrvPs2;
 
-void func_003C3728(unsigned int angle, float* out);
-void func_003C3780(int angle, float* x, float* y, int dx, int dy);
+void SNDDRV_azimuthgains(unsigned int angle, float* out);
+void SNDDRV_mirrorgains(int angle, float* x, float* y, int dx, int dy);
 void SNDI_aztospkrvol__FiPf(int azimuth, float* gain);
 void SNDPLATFORM_setvol__Fi(int key);
 
@@ -79,8 +79,8 @@ void SNDPLATFORM_set3dpos__Fi(int key)
             D_0050BB98[voice].gain[0] = 0.7071068f;
         }
         if (ch->numchan == 6) {
-            D_0050AD00.voice[ch->voices[5]].UnknownC = 0;
-            D_0050AD00.voice[ch->voices[5]].Unknown10 = 0;
+            SndDrvPs2.voice[ch->voices[5]].UnknownC = 0;
+            SndDrvPs2.voice[ch->voices[5]].Unknown10 = 0;
         }
         SNDPLATFORM_setvol__Fi(key);
         return;
@@ -91,8 +91,8 @@ void SNDPLATFORM_set3dpos__Fi(int key)
             gains->gain[sndgs.outputchannels] = 0.0f;
         }
         if (ch->rendermode & 0x40) {
-            func_003C3728(ch->azimuth, gains->gain);
-            func_003C3780(ch->azimuth, &gains->gain[1], &gains->gain[0], gains->direction.dx, gains->direction.dy);
+            SNDDRV_azimuthgains(ch->azimuth, gains->gain);
+            SNDDRV_mirrorgains(ch->azimuth, &gains->gain[1], &gains->gain[0], gains->direction.dx, gains->direction.dy);
             gains->direction.dx = (int)(gains->gain[1] * 32767.0f);
             gains->direction.dy = (int)(gains->gain[0] * 32767.0f);
         } else {
@@ -127,7 +127,7 @@ void SNDPLATFORM_set3dpos__Fi(int key)
                 }
                 D_0050BB98[ch->voices[i]].gain[j] = 1.0f;
             } else if (ch->rendermode & 0x40) {
-                func_003C3728((unsigned short)(ch->azimuthOffsets[i] + D_0050AB20[layout][i].azimuth),
+                SNDDRV_azimuthgains((unsigned short)(ch->azimuthOffsets[i] + D_0050AB20[layout][i].azimuth),
                               D_0050BB98[ch->voices[i]].gain);
             } else {
                 SNDI_aztospkrvol__FiPf(ch->azimuthOffsets[i] + (short)D_0050AB20[layout][i].azimuth,

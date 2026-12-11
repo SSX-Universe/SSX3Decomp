@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9BC8", func_003C9BC8);
+INCLUDE_ASM("_UnknownLib/func_003C9BC8", SFILTER_unpacklfinit);
 #ifdef SKIP_ASM
 typedef struct {
     int (*Unknown00)();
@@ -24,17 +24,17 @@ typedef struct {
     void (*Unknown28)();
 } tUnknown003C9BC8Source;
 
-int func_003C9B10();
-void func_003C9B08();
+int SFILTER_unpacklf();
+void SFILTER_unpacklfgetframe();
 
-void func_003C9BC8(tUnknown003C9BC8Object* object, tUnknown003C9BC8Source* source)
+void SFILTER_unpacklfinit(tUnknown003C9BC8Object* object, tUnknown003C9BC8Source* source)
 {
-    object->Unknown00 = func_003C9B10;
+    object->Unknown00 = SFILTER_unpacklf;
     object->Unknown1C = source->Unknown00;
     object->Unknown20 = 0;
     object->Unknown24 = source->Unknown10;
     object->Unknown28 = source->Unknown14;
     object->Unknown2C = source->Unknown18;
-    source->Unknown28 = func_003C9B08;
+    source->Unknown28 = SFILTER_unpacklfgetframe;
 }
 #endif

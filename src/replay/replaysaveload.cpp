@@ -502,12 +502,12 @@ int cReplayFramePtr::func_00272240()
 }
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272248__7tNumObji);
+INCLUDE_ASM("replay/replaysaveload", setCount__7tNumObji);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
 #endif
 
-INCLUDE_ASM("replay/replaysaveload", func_00272250__7tNumObji);
+INCLUDE_ASM("replay/replaysaveload", setFlags__7tNumObji);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline in replay/frameptr.h (#pragma implementation).
 #endif

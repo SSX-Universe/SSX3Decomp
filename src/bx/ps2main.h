@@ -18,7 +18,7 @@ struct tUnknownIopLoader {
     void getModuleFolder(char* path); // descriptive name
     // Builds a module's full path (unnamed).
     void getModulePath(char* path, const char* name); // descriptive name
-    // Resets the IOP side (heap, CD and file system) and loads the modules func_00319820 knows (unnamed).
+    // Resets the IOP side (heap, CD and file system) and loads the modules ResetIopAndLoadModules knows (unnamed).
     void init(); // descriptive name
     // Stops and unloads the module with this id (unnamed; doesn't use this).
     void unloadModule(int moduleId); // descriptive name
@@ -46,7 +46,7 @@ struct tUnknownVu0State {
 extern "C" {
 #endif
 // Recreates the VU0 MAC flags from flags, keeping vf1 and vf2 (a C unit; unnamed).
-void func_0031A268(int flags);
+void RestoreVu0MacFlags(int flags);
 #ifdef __cplusplus
 }
 #endif

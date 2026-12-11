@@ -506,7 +506,7 @@ int SPCH_Choose(int index) {
             }
             ok = 1;
             tag = *(UnkBytes4*)gVoxEvents.voices[voice].data;
-            callback = (int (*)(UnkBytes4*))D_0044FF90[3];
+            callback = (int (*)(UnkBytes4*))gCallbacks[3];
             if (callback != 0) {
                 ok = callback(&tag);
             }
@@ -548,10 +548,10 @@ int SPCH_MakeEventSpec(int a, int b, int c) {
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_003D8028);
+INCLUDE_ASM("lib/spch/spchevnt", SPCH_GetEventCount);
 #ifdef SKIP_ASM
 
-int func_003D8028(int index) {
+int SPCH_GetEventCount(int index) {
     return gVoxEvents.counts[index];
 }
 #endif
@@ -776,9 +776,9 @@ int iSPCH_EventInFollowGroup(unsigned short id, UnkIdList* list) {
 }
 #endif
 
-INCLUDE_ASM("lib/spch/spchevnt", func_003D8598);
+INCLUDE_ASM("lib/spch/spchevnt", iSPCH_Callback_EventRule);
 #ifdef SKIP_ASM
-int func_003D8598(int a) {
+int iSPCH_Callback_EventRule(int a) {
     int (*cb)(int) = (int (*)(int))D_0044FF9C[0];
     int result = 1;
 

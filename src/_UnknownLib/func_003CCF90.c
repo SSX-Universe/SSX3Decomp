@@ -15,7 +15,7 @@ typedef struct {
     float* Out;
 } tUnknownEaxaDecoder;
 
-void func_003CCA08(int* count); // decodes blocks (decodexac)
+void decodexac(int* count); // decodes blocks (decodexac)
 
 // Decodes up to n frames of an EA-XA decoder's data into a float buffer (CEAXABLKDecf_Decode in DevvyDont's decomp;
 // name kept func_): first hands out the leftover frames, then decodes whole 28-frame blocks straight into the output
@@ -58,14 +58,14 @@ int func_003CCF90(tUnknownEaxaDecoder* decoder, float** pout, int n)
     decoder->Count = i;
     if (i > 0) {
         done += i;
-        func_003CCA08(&decoder->Count);
+        decodexac(&decoder->Count);
         decoder->Remaining -= i;
     }
     if (rem > 0) {
         dst = decoder->Out;
         decoder->Count = rem;
         decoder->Out = decoder->Buffer;
-        func_003CCA08(&decoder->Count);
+        decodexac(&decoder->Count);
         decoder->Remaining -= rem;
         decoder->Read = decoder->Out + decoder->Count;
         decoder->Pending = -decoder->Count;

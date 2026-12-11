@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF800", func_003BF800);
+INCLUDE_ASM("_UnknownLib/func_003BF800", DTSENC_transform1);
 #ifdef SKIP_ASM
 // First transform stage of the DTS filterbank on VU0 (DTSENC_transformStage1 in DevvyDont's decomp; name kept func_):
 // four passes of a butterfly over mirrored rows (rows 0..3 / 32..35 against the back rows 28..31 / 60..63 of the
 // 64-row block), the sums and differences stored back in place. One hand-written block with its own back pointer ($5)
 // and counter ($2), as the retail loop keeps them in a1 and v0.
-void func_003BF800(void* src)
+void DTSENC_transform1(void* src)
 {
     __asm__ volatile(".set noreorder
 "

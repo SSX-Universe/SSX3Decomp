@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F5F08", func_003F5F08);
+INCLUDE_ASM("_UnknownLib/func_003F5F08", UsbKbdUpdateInfo);
 #ifdef SKIP_ASM
 typedef struct {
     int Unknown00;
@@ -26,19 +26,19 @@ typedef struct {
     int UnknownB0;
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
 int func_0040C2E8(void* name);
 
-void func_003F5F08()
+void UsbKbdUpdateInfo()
 {
     int i;
-    for (i = 0; i < D_00525F80.Unknown90; i++) {
-        D_00525F80.Unknown94[i] = D_00525F80.Unknown10[i];
+    for (i = 0; i < usbkbdstate.Unknown90; i++) {
+        usbkbdstate.Unknown94[i] = usbkbdstate.Unknown10[i];
     }
-    if (func_0040C2E8(D_00525F80.Unknown08) == 0) {
-        D_00525F80.Unknown9C = 1;
-        D_00525F80.UnknownA0 = 1;
+    if (func_0040C2E8(usbkbdstate.Unknown08) == 0) {
+        usbkbdstate.Unknown9C = 1;
+        usbkbdstate.UnknownA0 = 1;
     }
 }
 #endif

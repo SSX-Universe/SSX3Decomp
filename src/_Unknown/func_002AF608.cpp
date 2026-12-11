@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_Unknown/func_002AF608", func_002AF608);
+INCLUDE_ASM("_Unknown/func_002AF608", pathxSND_fade);
 #ifdef SKIP_ASM
 // A sound of a music stream slot (unnamed). Size 0xC.
 struct tUnknownStreamSound {
@@ -10,7 +10,7 @@ struct tUnknownStreamSound {
     /* 0x8 */ int Value;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     /* 0x00 */ int StreamHandle;
     char Unknown04[0x4];
@@ -20,13 +20,13 @@ struct tUnknownStreamSlot {
     char Unknown65[7];
     /* 0x6C */ tUnknownStreamSound* Sound;
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 
 // Fades the music slot with the index to a volume over time (a tenth of it for a bank sound), unless skip is set
 // (unnamed). Returns the result, or 0 when skipped.
-extern "C" int func_002AF608(int index, int volume, int time, char skip)
+extern "C" int pathxSND_fade(int index, int volume, int time, char skip)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     int result = 0;
     if (!skip) {
         SNDSYS_entercritical();

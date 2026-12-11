@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C0564", func_003C0564);
+INCLUDE_ASM("_UnknownLib/func_003C0564", DTSENC_quantize10bit);
 #ifdef SKIP_ASM
 // Quantizes 16 floats to 10-bit codes: scales them, truncates and packs them as halfwords masked with 0x3FF (VU0 +
-// MMI; DTSENC_quantize10Bit in DevvyDont's decomp, name kept func_). The same as func_003C04F0 with another mask.
-void func_003C0564(void* in, void* out, float scale)
+// MMI; DTSENC_quantize10Bit in DevvyDont's decomp, name kept func_). The same as DTSENC_quantize12bit with another mask.
+void DTSENC_quantize10bit(void* in, void* out, float scale)
 {
     __asm__ volatile("mfc1      $6, %2\n"
                      "qmtc2.ni  $6, $vf5\n"

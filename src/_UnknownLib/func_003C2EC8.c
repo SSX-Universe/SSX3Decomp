@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C2EC8", func_003C2EC8);
+INCLUDE_ASM("_UnknownLib/func_003C2EC8", SNDPLATFORM_setdrylevel);
 #ifdef SKIP_ASM
 // The IOP voice block the dry mask lives in; only what this function uses is declared.
 typedef struct {
@@ -34,27 +34,27 @@ typedef struct {
     tUnknownVoiceMask* Unknown0CB0;
 } tUnknown0050AD00;
 
-extern tUnknown0050AD00 D_0050AD00;
+extern tUnknown0050AD00 SndDrvPs2;
 void SNDPLATFORM_setvol__Fi(int chan);
 
 // Applies a channel's dry level to its voices (SNDDRV_applyDryLevel in DevvyDont's decomp; name kept func_): for a
 // rendermode with bit 8 it sets or clears each voice's bit in the mask (and the DTS twin 0x18 higher) by whether the
 // dry level is non-zero; the other modes fold the dry level into the volume, so they recompute it.
-void func_003C2EC8(int idx)
+void SNDPLATFORM_setdrylevel(int idx)
 {
     tUnknownChan* channel = &sndgs.Chan[idx];
     int i;
     if (channel->RenderMode & 8) {
         for (i = 0; i < channel->NumChan; i++) {
             if (channel->DryLevel)
-                D_0050AD00.Unknown0CB0->Unknown08 |= (long)1 << channel->Unknown04[i];
+                SndDrvPs2.Unknown0CB0->Unknown08 |= (long)1 << channel->Unknown04[i];
             else
-                D_0050AD00.Unknown0CB0->Unknown08 &= ~((long)1 << channel->Unknown04[i]);
+                SndDrvPs2.Unknown0CB0->Unknown08 &= ~((long)1 << channel->Unknown04[i]);
             if (sndgs.OutputSpdifMode == 2) {
                 if (channel->DryLevel)
-                    D_0050AD00.Unknown0CB0->Unknown08 |= (long)1 << (channel->Unknown04[i] + 0x18);
+                    SndDrvPs2.Unknown0CB0->Unknown08 |= (long)1 << (channel->Unknown04[i] + 0x18);
                 else
-                    D_0050AD00.Unknown0CB0->Unknown08 &= ~((long)1 << (channel->Unknown04[i] + 0x18));
+                    SndDrvPs2.Unknown0CB0->Unknown08 &= ~((long)1 << (channel->Unknown04[i] + 0x18));
             }
         }
     } else if (channel->RenderMode & 0x100) {

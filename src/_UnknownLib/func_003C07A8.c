@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C07A8", func_003C07A8);
+INCLUDE_ASM("_UnknownLib/func_003C07A8", SNDDRV_vu0setmacflags);
 #ifdef SKIP_ASM
 // Recreates saved VU0 MAC flags by performing one vector multiply that sets them (SNDDRV_setVu0MacFlags in
 // DevvyDont's decomp; name kept func_). For each of four lanes (flags shifted left each time) it picks a pair of
 // operands: 0 for the zero bit, 1 otherwise, or 1e-30 / 1e30 when the underflow / overflow bits (0x8800) are set,
 // the second operand negated for the sign bit (0x80); vf1 and vf2 are preserved around the vmul.
-void func_003C07A8(int flags)
+void SNDDRV_vu0setmacflags(int flags)
 {
     float lhs[4] __attribute__((aligned(16)));
     float rhs[4] __attribute__((aligned(16)));

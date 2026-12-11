@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C3EA8", func_003C3EA8);
+INCLUDE_ASM("_UnknownLib/func_003C3EA8", SNDPLATFORM_asyncresolvetimbre);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x64];
@@ -8,7 +8,7 @@ typedef struct {
     int Unknown68;
 } tUnknown003C3EA8;
 
-int func_003C3EA8(tUnknown003C3EA8* object, int offset, int* start)
+int SNDPLATFORM_asyncresolvetimbre(tUnknown003C3EA8* object, int offset, int* start)
 {
     if (*start == 0) {
         *start = object->Unknown68;

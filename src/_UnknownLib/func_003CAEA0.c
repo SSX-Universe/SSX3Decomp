@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CAEA0", func_003CAEA0);
+INCLUDE_ASM("_UnknownLib/func_003CAEA0", stretchframesneeded);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
     char Unknown00[0x1C];
-    unsigned char* Unknown1C; // the byte stream func_003CAB28 reads
+    unsigned char* Unknown1C; // the byte stream determineaction reads
     float Unknown20;
     float Unknown24;          // the ratio
     float Unknown28;          // the running error
@@ -20,11 +20,11 @@ typedef struct {
     float Error;
 } tUnknownCursor;
 
-int func_003CAB28(int n, unsigned char** data, float* err, float ratio);
+int determineaction(int n, unsigned char** data, float* err, float ratio);
 
 // Works out, without producing anything, how many samples the next `wanted` output samples would take
 // (stretchframesneeded in DevvyDont's decomp; name kept func_). 86.3%: see docs/problematic_functions.md.
-int func_003CAEA0(tUnknown003CAEA0* self, int wanted)
+int stretchframesneeded(tUnknown003CAEA0* self, int wanted)
 {
     tUnknownCursor cursor;
     int total;
@@ -44,7 +44,7 @@ int func_003CAEA0(tUnknown003CAEA0* self, int wanted)
             do {
                 step = 0;
                 if (available >= self->Unknown2C * 2) {
-                    step = func_003CAB28(self->Unknown2C, &cursor.Data, &cursor.Error, self->Unknown24);
+                    step = determineaction(self->Unknown2C, &cursor.Data, &cursor.Error, self->Unknown24);
                 }
                 if (step >= 0) {
                     block = self->Unknown2C;

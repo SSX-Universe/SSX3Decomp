@@ -18,7 +18,7 @@ public:
     void AddDirectional(const t4Vector& dir, const t3Vector& colour); // AddDirectional at full strength
     void AddAmbient(const t3Vector& colour); // adds to the first row
     void AddScaled(const cIrradiance& other, const t4Vector& colour, float scale); // descriptive name
-    void func_00389620(const cIrradiance& other, float scale); // adds other's fourth components
+    void AddScaledSun(const cIrradiance& other, float scale); // adds other's fourth components
     void Tint(const t4Vector& colour); // descriptive name
     void Scale(const t4Vector& colour, float scale);
     void AddLight(const t4Vector& position, const tLightRecord* light); // adds one light (not decompiled yet)

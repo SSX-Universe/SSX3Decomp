@@ -11,7 +11,7 @@ char D_004A2E70[] = "\n";
 
 INCLUDE_ASM("mem/memprintf", MEM_printclassf);
 #ifdef SKIP_ASM
-// Block status names by func_002522B0's result ("BAD", "ok", ...; unnamed table).
+// Block status names by checksentinel's result ("BAD", "ok", ...; unnamed table).
 extern const char* D_004801E8[];
 
 void MEM_printclassf(int classID, const char* format, void (*print)(const char* format, ...))
@@ -29,7 +29,7 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
     }
     for (block = mem->bottomblock; block != 0; block = block->next) {
         void* data = block + 1;
-        const char* name = func_00252658(data);
+        const char* name = MEM_name(data);
         const char* owner;
         if (name == 0) {
             name = "";
@@ -45,14 +45,14 @@ void MEM_printclassf(int classID, const char* format, void (*print)(const char* 
             }
             total += size;
             print(format, "FREE", "   SPACE ", data, size, (char*)block->next - (char*)block, block->type, crc,
-                  D_004801E8[func_002522B0(block)], "");
+                  D_004801E8[checksentinel(block)], "");
         } else {
             crc = 0;
             if (block->size != 0 && !(block->type & 0x8000)) {
                 crc = MEM_crc16(data, block->size, 0xFBEA);
             }
             print(format, "unknown", name, data, block->size, (char*)block->next - (char*)block, block->type, crc,
-                  D_004801E8[func_002522B0(block)], owner);
+                  D_004801E8[checksentinel(block)], owner);
         }
         print("\n");
     }

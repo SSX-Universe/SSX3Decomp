@@ -23,9 +23,9 @@ typedef struct {
 } tUnknownPathSlot;
 
 extern unsigned char D_0044F42C; // the path system is up
-extern unsigned int D_0044F430;  // the selected id
-extern tUnknownPathPlayer* D_0044F420;
-extern tUnknownPathSlot D_00517610[];
+extern unsigned int pflock;  // the selected id
+extern tUnknownPathPlayer* pfstate;
+extern tUnknownPathSlot pfstates[];
 int PATHI_switchproject(int index); // selects a player
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
 {
@@ -40,15 +40,15 @@ int PATH_control(unsigned int mask, unsigned int value)
     int i;
     int j;
     unsigned int id;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
+    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     if (value < 0x80) {
         for (i = 0; i < 4; i++) {
-            if (D_00517610[i].Data == 0) {
+            if (pfstates[i].Data == 0) {
                 continue;
             }
-            id = D_00517610[i].Id;
+            id = pfstates[i].Id;
             if (hasBits(id & 0xF0000000, mask) == 0) {
                 continue;
             }
@@ -59,7 +59,7 @@ int PATH_control(unsigned int mask, unsigned int value)
                 continue;
             }
             for (j = 0; j < 24; j++) {
-                tUnknownPathVoice* voice = D_0044F420->Voices[j];
+                tUnknownPathVoice* voice = pfstate->Voices[j];
                 if (voice != 0) {
                     unsigned char old = voice->Volume;
                     voice->Volume = value;
@@ -68,8 +68,8 @@ int PATH_control(unsigned int mask, unsigned int value)
             }
         }
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return 0;
 }
 #endif

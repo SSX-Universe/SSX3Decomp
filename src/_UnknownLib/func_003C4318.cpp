@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C4318", SNDPLATFORM_getcurframe__Fi);
 #ifdef SKIP_ASM
-extern "C" int func_003C8A40(int index);
+extern "C" int MIX_getframe(int index);
 
 // Three tables of per-voice values around D_0050BB98 (names unknown). The first has 0x20-byte records, the other
 // two 8-byte records that the code reaches by indexing from the first table's start (voice number minus 0xCB, and
@@ -31,6 +31,6 @@ int SNDPLATFORM_getcurframe(int key)
     if (mode & 0x100) {
         return ((tUnknownVoicePair*)D_0050BB98)[key - sndgs.sso.set.voicesspu - 0x9B].Value;
     }
-    return func_003C8A40(key - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
+    return MIX_getframe(key - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
 }
 #endif

@@ -44,7 +44,7 @@ void createUsbKeyboard();
 void destroyUsbKeyboard();
 // Reads a key from a keyboard (unnamed; see docs/unnamed_symbols.md): true when one was ready, with its
 // Windows virtual key and ASCII code.
-bool func_00266BA8(void* keyboard, int port, int* vkey, int* asciiKey);
+bool readKey(void* keyboard, int port, int* vkey, int* asciiKey);
 // The library's per-keyboard callback (unnamed; see docs/unnamed_symbols.md).
 void initKeyboard(int keyboard, int unknown);
 

@@ -32,7 +32,7 @@ DispListT* LobbyApiListAlloc(LobbyApiRefT* ref, int kind, LobbyApiCallbackT call
 // Makes the lobby API from its settings (tag fields PROD, VERS, LANG, SLUS); the argument names are ours.
 LobbyApiRefT* LobbyApiCreate(const char* config, void* unknown, void (*callback)());
 // Unnamed (0x3E8248): sets the callback for one kind of unrequested lobby message (LobbyMan uses 0, 1, 3, 4).
-void func_003E8248(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
+void LobbyApiSetCallback(LobbyApiRefT* ref, int kind, LobbyApiCallbackT callback, void* userData);
 // Closes the connection to the lobby server.
 void LobbyApiDisconnect(LobbyApiRefT* ref);
 void LobbyApiDestroy(LobbyApiRefT* ref);
@@ -44,9 +44,9 @@ const char* LobbyApiInfoPtr(LobbyApiRefT* ref, int tag);
 // Runs the lobby: timeouts, pings and every message from the server.
 void LobbyApiUpdate(LobbyApiRefT* ref);
 // Unnamed: takes the lowest pending status bit (0x400: the server is down), clearing it.
-unsigned int func_003E8FB8(LobbyApiRefT* ref);
+unsigned int LobbyApiNextEvent(LobbyApiRefT* ref);
 // Unnamed: the lobby's number for a four-letter tag ('slot').
-int func_003E8F08(LobbyApiRefT* ref, int tag);
+int LobbyApiInfoInt(LobbyApiRefT* ref, int tag);
 // Frees a list made by LobbyApiListAlloc.
 void LobbyApiListFree(LobbyApiRefT* ref, int kind, DispListT* list);
 // Prints a lobby message (the debug output is compiled out).
@@ -63,7 +63,7 @@ HostentT* ProtoNameAsync(const char* name, int timeout);
 
 // Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
 // login reply's CPAT field (0x3EFD30; the real name isn't known).
-int func_003EFD30(const char* text, int len, char* out, int max);
+int LobbyUtilHashMemory(const char* text, int len, char* out, int max);
 
 }
 

@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFAC0", func_003BFAC0);
+INCLUDE_ASM("_UnknownLib/func_003BFAC0", DTSENC_transform4);
 #ifdef SKIP_ASM
 // Transform stage of the DTS filterbank on VU0 (DTSENC_transformStage4 in DevvyDont's decomp; name kept func_): the
 // first block of eight vec4 rows adds each row to its successor, the next three blocks add the even rows pairwise
-// (vf2+vf4, vf4+vf6, vf6+vf8), the odd rows passing through. One hand-written block (same style as func_003BFB90).
-void func_003BFAC0(void* src, void* dst)
+// (vf2+vf4, vf4+vf6, vf6+vf8), the odd rows passing through. One hand-written block (same style as DTSENC_transform5).
+void DTSENC_transform4(void* src, void* dst)
 {
     int i;
     __asm__ volatile(".set noreorder

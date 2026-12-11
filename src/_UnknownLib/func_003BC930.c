@@ -1,18 +1,18 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BC930", func_003BC930);
+INCLUDE_ASM("_UnknownLib/func_003BC930", SNDSYS_linkdtsencoder);
 #ifdef SKIP_ASM
-void func_003BECA0();
-void func_003BED30();
-void func_003BF0F0();
-extern void (*D_0050C840[])();
-extern void (*D_0050C844[])();
-extern void (*D_0050C848[])();
+void DTSENC_getbuffersize();
+void DTSENC_init();
+void DTSENC_encodeframe();
+extern void (*snddtsgetsizes[])();
+extern void (*snddtsinit[])();
+extern void (*snddtsencode[])();
 
-void func_003BC930()
+void SNDSYS_linkdtsencoder()
 {
-    D_0050C840[0] = func_003BECA0;
-    D_0050C844[0] = func_003BED30;
-    D_0050C848[0] = func_003BF0F0;
+    snddtsgetsizes[0] = DTSENC_getbuffersize;
+    snddtsinit[0] = DTSENC_init;
+    snddtsencode[0] = DTSENC_encodeframe;
 }
 #endif

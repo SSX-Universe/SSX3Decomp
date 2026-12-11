@@ -20,10 +20,10 @@ typedef struct {
     tUnknownPathVoice* Unknown58[0x18];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern tUnknownPathPlayer* pfstate; // the selected path player
 int PATHI_getplayervolume__Fi(int voice); // a voice's volume
-void func_002AF838(int voice);    // stops a voice
-void func_002AF6C0(int voice, int volume);
+void pathxSND_stop(int voice);    // stops a voice
+void pathxSND_setvolume(int voice, int volume);
 
 // Settles the volume fades of the selected path player's voices in a mask, stopping voices that faded to silence
 // (devvy PATHI_settleFades; name kept func_).
@@ -34,7 +34,7 @@ void PATHI_finishfades(unsigned int mask)
     int nodeVolume;
     int target;
     for (i = 0; i < 0x18; i++) {
-        voice = D_0044F420->Unknown58[i];
+        voice = pfstate->Unknown58[i];
         if (voice != 0 && !(((mask >> i) ^ 1) & 1) && voice->Unknown36 >= 0) {
             nodeVolume = voice->Unknown34 * voice->Unknown04 / 100;
             target = voice->Unknown0E;
@@ -42,10 +42,10 @@ void PATHI_finishfades(unsigned int mask)
                 continue;
             }
             if (target >= 0 && voice->Unknown0E == 0) {
-                func_002AF838(voice->Unknown54);
+                pathxSND_stop(voice->Unknown54);
                 voice->Unknown36 = -1;
             } else if (nodeVolume >= 0) {
-                func_002AF6C0(voice->Unknown54, nodeVolume);
+                pathxSND_setvolume(voice->Unknown54, nodeVolume);
             }
             voice->Unknown0E = -1;
         }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9040", func_003C9040);
+INCLUDE_ASM("_UnknownLib/func_003C9040", SFILTER_releasegraph);
 #ifdef SKIP_ASM
 typedef struct tUnknown003C9040 {
     char Unknown00[4];
@@ -12,13 +12,13 @@ typedef struct tUnknown003C9040 {
 } tUnknown003C9040;
 
 // Calls each node's function after those of its two children.
-void func_003C9040(tUnknown003C9040* node)
+void SFILTER_releasegraph(tUnknown003C9040* node)
 {
     if (node->Unknown08 && !node->Unknown08->Unknown1B) {
-        func_003C9040(node->Unknown08);
+        SFILTER_releasegraph(node->Unknown08);
     }
     if (node->Unknown0C && !node->Unknown0C->Unknown1B) {
-        func_003C9040(node->Unknown0C);
+        SFILTER_releasegraph(node->Unknown0C);
     }
     if (node->Unknown04) {
         node->Unknown04(node);

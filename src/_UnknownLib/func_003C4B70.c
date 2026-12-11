@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C4B70", func_003C4B70);
+INCLUDE_ASM("_UnknownLib/func_003C4B70", SNDPLATFORM_memalloc);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned short Start;
@@ -17,16 +17,16 @@ typedef struct {
     tUnknownSegment* Segments;
 } tUnknownDriver;
 
-extern tUnknownDriver D_0050AD00;
+extern tUnknownDriver SndDrvPs2;
 extern unsigned short D_0050A910; // the most segments allowed
-void func_003C4AF8(int* start, int* length); // clips a free gap to what the SPU can use
+void SNDDRV_clipsegment(int* start, int* length); // clips a free gap to what the SPU can use
 int sceSifAllocIopHeap(int size);
 
 // Allocates sound memory (SNDPLATFORM_memalloc in DevvyDont's decomp; name kept func_): play location 0x100 takes
 // size + 0x40 bytes of IOP heap; otherwise it finds the first gap of the sorted segment table, clipped by
-// func_003C4AF8, that holds the size in 64-byte units, inserts the segment there and returns its byte address,
+// SNDDRV_clipsegment, that holds the size in 64-byte units, inserts the segment there and returns its byte address,
 // or 0 when nothing fits.
-int func_003C4B70(int type, int size)
+int SNDPLATFORM_memalloc(int type, int size)
 {
     int start;
     int length;
@@ -40,52 +40,52 @@ int func_003C4B70(int type, int size)
     if (type == 0x100) {
         return sceSifAllocIopHeap(size + 0x40);
     }
-    if (D_0050AD00.Count >= D_0050A910) {
+    if (SndDrvPs2.Count >= D_0050A910) {
         return 0;
     }
     size += 0x3F;
     size >>= 6;
-    if (D_0050AD00.Count == 0) {
-        start = D_0050AD00.Low;
-        length = D_0050AD00.High - D_0050AD00.Low;
-        func_003C4AF8(&start, &length);
+    if (SndDrvPs2.Count == 0) {
+        start = SndDrvPs2.Low;
+        length = SndDrvPs2.High - SndDrvPs2.Low;
+        SNDDRV_clipsegment(&start, &length);
         if (length < size) {
             return 0;
         }
     } else {
-        for (i = 0; i < D_0050AD00.Count; i++) {
-            segment = &D_0050AD00.Segments[i];
+        for (i = 0; i < SndDrvPs2.Count; i++) {
+            segment = &SndDrvPs2.Segments[i];
             if (i == 0) {
-                gapStart = D_0050AD00.Low;
+                gapStart = SndDrvPs2.Low;
             } else {
-                prev = &D_0050AD00.Segments[i - 1];
+                prev = &SndDrvPs2.Segments[i - 1];
                 gapStart = prev->Start;
                 gapStart += prev->Size;
             }
             start = gapStart;
             length = segment->Start - gapStart;
-            func_003C4AF8(&start, &length);
+            SNDDRV_clipsegment(&start, &length);
             if (length >= size) {
-                for (j = D_0050AD00.Count; i < j; j--) {
-                    D_0050AD00.Segments[j] = D_0050AD00.Segments[j - 1];
+                for (j = SndDrvPs2.Count; i < j; j--) {
+                    SndDrvPs2.Segments[j] = SndDrvPs2.Segments[j - 1];
                 }
                 goto insert;
             }
         }
-        prev = &D_0050AD00.Segments[i - 1];
+        prev = &SndDrvPs2.Segments[i - 1];
         start = prev->Start + prev->Size;
-        length = D_0050AD00.High - start;
-        func_003C4AF8(&start, &length);
+        length = SndDrvPs2.High - start;
+        SNDDRV_clipsegment(&start, &length);
         if (length >= size) {
             goto insert;
         }
         return 0;
     }
 insert:
-    segment = &D_0050AD00.Segments[i];
+    segment = &SndDrvPs2.Segments[i];
     segment->Start = start;
     segment->Size = size;
-    D_0050AD00.Count++;
+    SndDrvPs2.Count++;
     return start << 6;
 }
 #endif

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C0BE8", func_003C0BE8);
+INCLUDE_ASM("_UnknownLib/func_003C0BE8", SNDDRV_freegroupvoice);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -13,7 +13,7 @@ extern tUnknown0050A8E8 sndgs;
 void SNDVOICEI_free__Fi(int voice);
 
 // Frees a voice given by its index within the group.
-void func_003C0BE8(int index)
+void SNDDRV_freegroupvoice(int index)
 {
     index += sndgs.Unknown30;
     index += sndgs.Unknown2F;

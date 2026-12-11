@@ -228,7 +228,7 @@ public:
     bool isCardStatusErrorUnacknowledged() { return !mCurrDeviceStateAck && mCurrDeviceStateLast != 0; }
     bool isCardStatusError() { return mCurrDeviceStateLast != 0; }
     int getCardStatus() { return mCurrDeviceStateLast; }
-    int func_002447D8() { return ((static_cast<unsigned int>(mCurrDeviceStateLast) >> 5) & 0xF) - 1; }
+    int getLastDeviceIndex() { return ((static_cast<unsigned int>(mCurrDeviceStateLast) >> 5) & 0xF) - 1; }
     bool updateDeviceStateMonitor();
     int getDeviceState(); // sDeviceState in the PSP build
     void TriggerPollNoCardError();
@@ -291,7 +291,7 @@ public:
     void GetDeviceTotalString(int device, unsigned short* string);
     void CheckForCard(bool proceed);
     int GetFreeSpace(int device);
-    char func_00241DC0();
+    char getExpansionSlot();
     bool hasCardStatusCriticalError();
     void ManagerLoseState();
     void UpdateLoadClosing();

@@ -72,7 +72,7 @@ int func_002523D0(void* ptr)
             block->next = next;
             next->prev = block;
         }
-        int used = prev->size + MEM_tailsize(func_00252658(prev + 1), prev->type);
+        int used = prev->size + MEM_tailsize(MEM_name(prev + 1), prev->type);
         if (used <= 7) {
             used = 8;
         }

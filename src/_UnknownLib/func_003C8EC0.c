@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8EC0", func_003C8EC0);
+INCLUDE_ASM("_UnknownLib/func_003C8EC0", MIX_filterremove);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct tUnknownFilter tUnknownFilter;
@@ -19,12 +19,12 @@ typedef struct {
 } tUnknownVoice; // 0x60
 
 extern tUnknownVoice* D_00515D1C; // the mixer's voices
-void func_003C8FB0(tUnknownFilter** head, tUnknownFilter* filter);
+void SFILTER_remove(tUnknownFilter** head, tUnknownFilter* filter);
 void SNDMEMI_free__FPv(void* ptr);
 
 // Removes the filter of the given order from a voice's chain: runs its callback, unlinks it and frees it. The chain
 // must not be empty.
-void func_003C8EC0(int voice, int order)
+void MIX_filterremove(int voice, int order)
 {
     tUnknownVoice* item;
     tUnknownFilter* filter;
@@ -36,7 +36,7 @@ void func_003C8EC0(int voice, int order)
             if (filter->Unknown04 != 0) {
                 filter->Unknown04(filter);
             }
-            func_003C8FB0(&item->Unknown40, filter);
+            SFILTER_remove(&item->Unknown40, filter);
             SNDMEMI_free__FPv(filter);
             return;
         }

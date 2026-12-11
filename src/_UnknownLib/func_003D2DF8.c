@@ -27,15 +27,15 @@ typedef struct {
 } tUnknownPathVoice;
 
 extern unsigned char D_0044F42C; // the path system is up
-extern int D_0044F430;           // the selected path id
-extern int D_0044F420;           // the selected path player
+extern int pflock;           // the selected path id
+extern int pfstate;           // the selected path player
 
 int PATHI_switchproject(int id);                          // selects the player
 tUnknownPathVoice* PATHI_gettrackptr(int id);           // finds a path's voice
 tUnknownPathRequests* PATHI_gettrackdata(int id);        // gets a path's request table
 int PATH_unloadsubbank(int id, int index);               // releases a request
-int func_002AE3A8(int id);                          // frees the oldest bank
-int func_002AE298(int sound, char* request, int index, int handle);
+int pathxSND_freeoldestbank(int id);                          // frees the oldest bank
+int pathxSND_loadbank(int sound, char* request, int index, int handle);
 
 // Requests part idx on a path voice, first evicting a buffered part when the voice's limits would be exceeded
 // (PATH_requestPart in DevvyDont's decomp; name kept func_). Returns -18 unless the path system is up and idle, 0 when
@@ -48,7 +48,7 @@ int PATH_loadsubbank(int pathId, int idx, int userHandle)
     tUnknownPathRequest* entry;
 
     if (D_0044F42C != 0) {
-        if (D_0044F430 != 0) {
+        if (pflock != 0) {
             return -18;
         }
         if (PATHI_switchproject(-1) != 0) {
@@ -80,14 +80,14 @@ ok:
                     }
                     PATH_unloadsubbank(pathId, sel);
                 } else if (table->Policy == 0) {
-                    func_002AE3A8(pathId);
+                    pathxSND_freeoldestbank(pathId);
                 }
             }
         }
-        ret = func_002AE298(voice->Sound, voice->Request, idx, userHandle);
+        ret = pathxSND_loadbank(voice->Sound, voice->Request, idx, userHandle);
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return ret;
 }
 #endif

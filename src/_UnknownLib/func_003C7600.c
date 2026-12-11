@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7600", func_003C7600);
+INCLUDE_ASM("_UnknownLib/func_003C7600", MIXI_interpolateto0);
 #ifdef SKIP_ASM
 // Fades a leftover level out over the first 16 samples of a buffer (sample i gets level * (16 - i) / 17), then clears
 // it (devvy: MIXI_interpolateto0). The level is what voices stopped since the last slice left on that output.
-void func_003C7600(float* amount, float* buckets)
+void MIXI_interpolateto0(float* amount, float* buckets)
 {
     buckets[0] = (float)(buckets[0] + (*amount * 0.9411765f));
     buckets[1] = (float)(buckets[1] + (*amount * 0.88235295f));

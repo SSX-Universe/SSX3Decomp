@@ -173,7 +173,7 @@ typedef struct {
 
 extern UnkVoiceState gVoxEvents;
 
-/* The state block at D_00450700. */
+/* The state block at gChosenKey. */
 typedef struct {
     short a;    /* 0x0 */
     short b;    /* 0x2 */
@@ -199,8 +199,8 @@ typedef struct {
     UnkStateRecord records[8]; /* 0x18C */
 } UnkState;
 
-/* D_00450700 stays an int array: accessing it through this cast reloads the base on each use, as retail does. */
-#define STATE (*(UnkState*)D_00450700)
+/* gChosenKey stays an int array: accessing it through this cast reloads the base on each use, as retail does. */
+#define STATE (*(UnkState*)gChosenKey)
 
 extern int gSPCH_Initialized;                 /* gp+0x1730: SN114LIB_INIT_MAGIC once initialised */
 extern VOXBANKHDR** gVoxBanks;  /* gp+0x1734: slot table */
@@ -212,9 +212,9 @@ extern int gPreLoadTicks;                 /* gp+0x174C: set by SPCH_SetPreLoadTi
 extern int gSPCHPlayStatus;                 /* gp+0x175C: re-entry guard */
 
 extern unsigned int (*D_0044FFB0[])(void); /* [0]: clock callback read by SPCHEXT_gettick */
-extern int D_004506E0[];               /* 8 per-range scales for iSPCH_DecodeWeight */
-extern int D_00450700[];               /* {key, value} checked by iSPCH_OneChosen */
-extern int D_0044FF90[];
+extern int gWeightScale[];               /* 8 per-range scales for iSPCH_DecodeWeight */
+extern int gChosenKey[];               /* {key, value} checked by iSPCH_OneChosen */
+extern int gCallbacks[];
 extern int D_0044FF9C[];
 extern int D_0044FFA0[];
 extern UnkEntry_00450660 gVoxInGame[];

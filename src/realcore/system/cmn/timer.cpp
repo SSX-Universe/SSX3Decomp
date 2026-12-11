@@ -14,58 +14,58 @@ int TIMER_gettick(void) {
 
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_elapsedticks);
 #ifdef SKIP_ASM
-extern int D_00450DEC; // the tick of the last TIMER_elapsedticks call
-extern int D_00450DE8; // the tick the timeout below ends at
+extern int timerlastelapsed; // the tick of the last TIMER_elapsedticks call
+extern int timertimeout; // the tick the timeout below ends at
 
 // Ticks since the last call.
 int TIMER_elapsedticks(void)
 {
-    int last = D_00450DEC;
+    int last = timerlastelapsed;
     int now = TIMER_gettick();
-    D_00450DEC = now;
+    timerlastelapsed = now;
     return now - last;
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_003E4EE8);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_reset);
 #ifdef SKIP_ASM
 // Clears the last-call tick, the tick count and the timeout.
-void func_003E4EE8(void)
+void TIMER_reset(void)
 {
-    int* deadline = &D_00450DE8;
-    D_00450DEC = 0;
+    int* deadline = &timertimeout;
+    timerlastelapsed = 0;
     ticks[0] = 0;
     *deadline = 0;
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_003E4F08);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_settimeout);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Starts a timeout of `ticks` ticks.
-void func_003E4F08(int ticks)
+void TIMER_settimeout(int ticks)
 {
-    D_00450DE8 = TIMER_gettick() + ticks;
+    timertimeout = TIMER_gettick() + ticks;
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_003E4F40);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_waittimeout);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Waits for the timeout to end, running the sync tasks and yielding meanwhile.
-void func_003E4F40(void)
+void TIMER_waittimeout(void)
 {
-    while (!func_003E4F80()) {
+    while (!TIMER_testtimeout()) {
         SYNCTASK_run(0);
         THREAD_yield(0);
     }
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/timer", func_003E4F80);
+INCLUDE_ASM("realcore/system/cmn/timer", TIMER_testtimeout);
 #ifdef SKIP_ASM
 // Not in the 2005 libraries. Whether the timeout has ended.
-int func_003E4F80(void)
+int TIMER_testtimeout(void)
 {
-    int sinceDeadline = TIMER_gettick() - D_00450DE8;
+    int sinceDeadline = TIMER_gettick() - timertimeout;
     if (sinceDeadline > -1)
         return 1;
     return 0;

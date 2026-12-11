@@ -3392,9 +3392,9 @@ void cFEStateLogin::onAccountMemPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", func_001BF5A8__13cFEStateLoginP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetcreate", onNetworkSettingsPopupEvent__13cFEStateLoginP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateLogin::func_001BF5A8(cUIState* popup, unsigned int event)
+void cFEStateLogin::onNetworkSettingsPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (event) {
     case 0xF:
@@ -3437,7 +3437,7 @@ void cFEStateLogin::onPopupEvent(cUIState* popup, unsigned int event)
         onAccountMemPopupEvent(popup, event);
         break;
     case 0x848:
-        func_001BF5A8(popup, event);
+        onNetworkSettingsPopupEvent(popup, event);
         break;
     default:
         cFEStateNet::onPopupEvent(popup, event);
@@ -3554,7 +3554,7 @@ void cFEStateOnlineMainMenu::onCreateScreen()
     if (cGameComm::mGameComm) {
         cGameComm::destroy();
     }
-    cAudioInterface::bxAudio()->func_0028F140(1);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
 }
 #endif
 

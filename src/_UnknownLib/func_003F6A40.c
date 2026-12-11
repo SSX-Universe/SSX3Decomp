@@ -1,21 +1,21 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6A40", func_003F6A40);
+INCLUDE_ASM("_UnknownLib/func_003F6A40", IopRpcInit);
 #ifdef SKIP_ASM
-void func_003F6960(int command, int arg1, int arg2, void* buffer, int size);
+void IopRpcCall(int command, int arg1, int arg2, void* buffer, int size);
 int func_00426B48(void* client, int number, int mode);
 
-extern char D_00526100[];
-extern char D_00526140[];
-extern char D_005261C0[];
-extern char D_004A5B14;
-extern unsigned int D_004A5B18;
+extern char _IopRpc_Client2[];
+extern char _IopRpc_RecvData[];
+extern char _IopRpc_RecvBuf[];
+extern char _IopRpc_bUp;
+extern unsigned int _IopRpc_pRecv;
 
-void func_003F6A40()
+void IopRpcInit()
 {
-    D_004A5B14 = 1;
-    func_00426B48(D_00526100, 0x237, 0);
-    D_004A5B18 = ((unsigned int)D_005261C0 & 0x0FFFFFFF) | 0x20000000; // the uncached address
-    func_003F6960(0, D_004A5B18, 0, D_00526140, 0x80);
+    _IopRpc_bUp = 1;
+    func_00426B48(_IopRpc_Client2, 0x237, 0);
+    _IopRpc_pRecv = ((unsigned int)_IopRpc_RecvBuf & 0x0FFFFFFF) | 0x20000000; // the uncached address
+    IopRpcCall(0, _IopRpc_pRecv, 0, _IopRpc_RecvData, 0x80);
 }
 #endif

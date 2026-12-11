@@ -27,10 +27,10 @@ void NetGameUtilReset(NetGameUtilRefT* ref);
 // The comm ref of the finished connection, or 0 while it is still being made ('gmut' 'comp').
 void* NetGameUtilComplete(NetGameUtilRefT* ref);
 // Unnamed (0x3E7120): advertises name under a game kind. DirtySDK's NetGameUtilAdvert has this shape.
-void func_003E7120(NetGameUtilRefT* ref, const char* kind, const char* name);
+void NetGameUtilAdvert(NetGameUtilRefT* ref, const char* kind, const char* name);
 // Unnamed (0x3E7218): the address of the machine advertising name under kind, or 0. DirtySDK's NetGameUtilLocate
 // has this shape.
-unsigned int func_003E7218(NetGameUtilRefT* ref, const char* kind, const char* name);
+unsigned int NetGameUtilLocate(NetGameUtilRefT* ref, const char* kind, const char* name);
 // DirtySock's game link (netgamelink); declared here until it has its own header.
 NetGameLinkRefT* NetGameLinkCreate(void* comm, int owner, int bufLen); // 'gmlk' 'crea'
 void NetGameLinkDestroy(NetGameLinkRefT* ref);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CC848", func_003CC848);
+INCLUDE_ASM("_UnknownLib/func_003CC848", MIX_stopsoftwarefx);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xF];
@@ -9,12 +9,12 @@ typedef struct {
 } tUnknown00515B40;
 
 extern tUnknown00515B40 sndmix;
-void func_003CBEC8();
+void SNDMIXI_freefx();
 
-void func_003CC848()
+void MIX_stopsoftwarefx()
 {
     sndmix.Unknown10 = 0;
-    func_003CBEC8();
+    SNDMIXI_freefx();
     sndmix.Unknown0F = 0;
 }
 #endif

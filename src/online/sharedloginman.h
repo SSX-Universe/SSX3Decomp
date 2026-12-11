@@ -13,12 +13,12 @@ class cPS2MemCard;
 extern cSharedLoginMan* SharedLoginMan; // the object createSharedLoginMan allocates
 extern int gLoginMemCardRequest; // the state the callbacks below leave for the manager
 extern cPS2MemCard* gpLoginMemCard; // the memory card the functions below drive
-extern int D_004A33DC; // its device
-extern int D_004A33E4;
+extern int gSharedLoginDevice; // its device
+extern int gSharedLoginRetries;
 extern char D_004A33E8[]; // a sprintf format that joins two strings
 extern char D_00480F30[]; // allocation tag
 extern char D_00537190[]; // 0x40 bytes
-extern int D_004A33E0; // cleared when a request starts
+extern int gSharedLoginDeviceFailed; // cleared when a request starts
 // What the constructor passes to SLoginInit; no source name.
 struct tUnknownLoginConfig {
     /* 0x0 */ const struct tUnknownLoginCallbacks* Unknown0;

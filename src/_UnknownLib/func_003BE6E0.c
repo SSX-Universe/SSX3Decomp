@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BE6E0", func_003BE6E0);
+INCLUDE_ASM("_UnknownLib/func_003BE6E0", DTSENC_packscales51);
 #ifdef SKIP_ASM
 // The encoder's per-channel block.
 typedef struct {
@@ -18,13 +18,13 @@ typedef struct {
     tUnknownChannel* Unknown84[5];
 } tUnknown0050AC68;
 
-extern tUnknown0050AC68* D_0050AC68;
+extern tUnknown0050AC68* snddtsbitpos;
 
-void func_003BD078(int input, signed char* index, signed char* values); // encodes the low-frequency channel
+void DTSENC_encodelfe(int input, signed char* index, signed char* values); // encodes the low-frequency channel
 
 // Packs every channel's scale factor indices and then the low-frequency channel into the frame
 // (DTSENC_packScaleFactors51 in the DevvyDont decomp; name kept func_).
-void func_003BE6E0(int* inputs)
+void DTSENC_packscales51(int* inputs)
 {
     signed char values[8];
     signed char index;
@@ -33,9 +33,9 @@ void func_003BE6E0(int* inputs)
     tUnknownChannel* blk;
     int i;
 
-    outCursor = D_0050AC68->Unknown08 + 0xAA;
-    for (i = 0; i < D_0050AC68->Unknown01; i++) {
-        blk = D_0050AC68->Unknown84[i];
+    outCursor = snddtsbitpos->Unknown08 + 0xAA;
+    for (i = 0; i < snddtsbitpos->Unknown01; i++) {
+        blk = snddtsbitpos->Unknown84[i];
         sf = blk->Unknown04;
         if (i & 1) {
             outCursor[-1] = (outCursor[-1] & 0xF8) | (sf[0] >> 4);
@@ -86,8 +86,8 @@ void func_003BE6E0(int* inputs)
         }
         outCursor += 21;
     }
-    outCursor = D_0050AC68->Unknown08 + 0x113;
-    func_003BD078(inputs[5], &index, values);
+    outCursor = snddtsbitpos->Unknown08 + 0x113;
+    DTSENC_encodelfe(inputs[5], &index, values);
     outCursor[-1] = (outCursor[-1] & 0xF8) | (values[0] >> 5);
     outCursor[2] = (values[0] << 5) | (values[1] >> 5);
     outCursor[1] = (values[1] << 5) | (values[2] >> 5);

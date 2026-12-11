@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF8D0", func_003BF8D0);
+INCLUDE_ASM("_UnknownLib/func_003BF8D0", DTSENC_transform2);
 #ifdef SKIP_ASM
 // Four passes of eight vec4 rows on VU0 (DTSENC_transformStage2 in DevvyDont's decomp; name kept func_): each row is
 // added to its successor, the last row carried into the next pass; the sums go out as dst[0..3] and dst[0x10..0x13]
 // (in vec4s). One hand-written block, as the retail loop interleaves the counter and pointer updates.
-void func_003BF8D0(void* src, void* dst)
+void DTSENC_transform2(void* src, void* dst)
 {
     int i = 4;
     __asm__ volatile(".set noreorder\n"

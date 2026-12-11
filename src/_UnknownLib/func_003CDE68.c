@@ -21,7 +21,7 @@ typedef struct {
 } tUnknownMtDecoder;
 
 void* memcpy(void* dst, const void* src, int n);
-void func_003CD878(tUnknownMtDecoder* decoder); // decodes the next frame
+void decodemut(tUnknownMtDecoder* decoder); // decodes the next frame
 
 // Decodes up to max samples of a fed MicroTalk stream into a float buffer (CMTBLKDecf_Decode in the DevvyDont
 // decomp; name kept func_): copies out of the decoded frame and decodes the next one whenever it runs out. With codec
@@ -49,7 +49,7 @@ int func_003CDE68(tUnknownMtDecoder* decoder, char** dstBuf, int max)
         decoder->Unknown_D4C += bytes;
         decoder->Unknown_D44 -= chunk;
         if (rem > 0) {
-            func_003CD878(decoder);
+            decodemut(decoder);
             decoder->Unknown_D44 = 432;
             chunk = 432;
             if (decoder->Unknown_D64 == 1) {

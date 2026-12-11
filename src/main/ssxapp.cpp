@@ -741,9 +741,9 @@ void initOnline()
         gpIopLoader->loadModule("DRTYSCKF.IRX", 1, 0, 0);
         gpIopLoader->loadModule("LGAUD.IRX", 0, 0x12, "rpc=0\0maxstream=0");
         if (gpIopLoader->loadModule("VOIPF.IRX", 0, 0, 0) >= 0) {
-            func_003F6A40();
+            IopRpcInit();
         } else {
-            func_003F6AB0();
+            IopRpcShutdown();
         }
     }
     createUsbKeyboard();

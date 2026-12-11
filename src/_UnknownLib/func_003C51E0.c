@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C51E0", func_003C51E0);
+INCLUDE_ASM("_UnknownLib/func_003C51E0", SNDPLATFORM_outputlatency);
 #ifdef SKIP_ASM
-int func_003C51E0(void)
+int SNDPLATFORM_outputlatency(void)
 {
     return 0;
 }

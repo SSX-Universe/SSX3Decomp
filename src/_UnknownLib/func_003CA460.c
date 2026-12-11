@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA460", func_003CA460);
+INCLUDE_ASM("_UnknownLib/func_003CA460", SFILTER_unpackxapf);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names); see func_003C96F0 for the same kind of stream.
+// Only what this function uses is declared (no source names); see SFILTER_unpackmtpf for the same kind of stream.
 typedef struct {
     char Unknown00[0x1C];
     int Unknown1C;         // the output sink
@@ -24,7 +24,7 @@ void* memset(void* dest, int value, int size);
 
 // Writes up to `count` frames to the sink, fetching the next packet when the current one runs out, and returns how
 // many were written.
-int func_003CA460(tUnknownStream* stream, int count, int unused, int* output)
+int SFILTER_unpackxapf(tUnknownStream* stream, int count, int unused, int* output)
 {
     int first = 0;
     int done = 0;

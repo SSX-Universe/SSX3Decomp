@@ -25,7 +25,7 @@ struct tUnknownHUDRiderPart {
     // Unnamed (see docs/unnamed_symbols.md): sets the positions at 0x00-0x1C and the rect at 0x20 from the
     // two rects.
     void setRect(const tRect& rect, const tRect& area);
-    // Unnamed: on first use looks up the parts' icons (the D_004C8C58 table) and the "fefont" font, sets the
+    // Unnamed: on first use looks up the parts' icons (the gRadarIcons table) and the "fefont" font, sets the
     // shared "loaded" flag, then lays the part out with setRect. onCreateScreen calls it with the screen
     // and the HUD element's rect.
     void layout(const tRect& rect, const tRect& area);

@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C3780", func_003C3780);
+INCLUDE_ASM("_UnknownLib/func_003C3780", SNDDRV_mirrorgains);
 #ifdef SKIP_ASM
 // Mirrors a pair of speaker gains into the quadrant of a direction (SNDDRV_mirrorGains in DevvyDont's decomp; name kept
 // func_): classifies the direction (dx, dy) into one of four regions by its signs and which component is larger, and the
 // gains into another by the azimuth (front or rear half) and which gain is larger; negates x for a negative dx and y for
 // a negative dy, then one more axis when the two regions disagree.
-void func_003C3780(int ang, float* x, float* y, int dx, int dy)
+void SNDDRV_mirrorgains(int ang, float* x, float* y, int dx, int dy)
 {
     int deltaRegion, flipAxis, pointRegion;
     if (dx < 0 && dy < 0) {

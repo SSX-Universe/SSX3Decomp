@@ -31,7 +31,7 @@ public:
 void addGarbageNode(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
 void purgeGarbageNodes(tUnknownGarbageNode* node);
 
-// One strip for func_00386D10/func_00386DD0 (no source name). Size 0x14.
+// One strip for DrawTrailStrips/DrawTrailStripsEach (no source name). Size 0x14.
 struct tBxVertex;
 // A board trail (PSP layout): a ring of vertex pairs. Size 0x14.
 struct BoardTrailInfoT {
@@ -375,9 +375,9 @@ public:
     bool UploadImage(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5); // flushes, then UploadImageRows
     void UploadImageRows(int unknown5, int unknown6, int unknown3, int unknown4, int unknown7, int unknown8, int unknown1,
                        int unknown2);
-    void func_00386D10(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
+    void DrawTrailStrips(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3,
                        float unknown4, float unknown5);
-    void func_00386DD0(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
+    void DrawTrailStripsEach(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2, bool unknown3);
     void SendTrailRibbon(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
                        bool unknown3, float alphaMultiplier, float alphaDelta); // draws one trail
     // Sets the display up from one mode's values (DevvyDont: applyDisplayMode): the display and frame buffer
@@ -390,7 +390,7 @@ public:
     void SetTextureFunction(int textureId, int value); // passes both on to the texture manager's SetTextureFunction
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
     void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
-    void func_0036ABA0(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
+    void CopyFogSettings(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
     void BuildDepthFogTable(char* table, int index); // builds view index's 1KB depth fog table
     // Copies z to the frame buffer for the fog pass (DevvyDont: writeZToFrameCopy); advances *packet.
     void WriteZToFrameCopy(int index, int zPage, int framePage, int height, char** packet);
@@ -402,9 +402,9 @@ public:
     void QueueTextureAdd(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width, int height,
                        int grey, int alpha, char** upload);
     void SaveScreenTint(int index); // Unknown6CA4[index]: six float defaults
-    void func_0036C740(int index); // Unknown6CD4[index]: seven float defaults
+    void CopyGlowSettings(int index); // Unknown6CD4[index]: seven float defaults
     // Writes a VU packet: the matrix, flags, then matrix2 and data if given (unknown isn't read).
-    void func_0037E120(const t4Matrix& matrix, const t4Vector* rows, int unknown, const t4Matrix* matrix2,
+    void WriteModelHeader(const t4Matrix& matrix, const t4Vector* rows, int unknown, const t4Matrix* matrix2,
                        const t4Vector* data, int flags, unsigned long*& packet);
     bool IsZFormatCompatible(int frameFormat, int zFormat); // whether a z buffer format suits a frame buffer format
     void SetRGBScale(const tRGB& colour);
@@ -536,7 +536,7 @@ public:
     /* 0x6BB0 */ char mIrradiance[0xA0]; // the cIrradiance GetIrradiance returns (cIrradiance is 0xA0)
     /* 0x6C50 */ int Unknown6C50;    // Init clears it
     /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
-    // Per-view copies of the effect statics (func_0036ABA0, SaveScreenTint, func_0036C740).
+    // Per-view copies of the effect statics (CopyFogSettings, SaveScreenTint, CopyGlowSettings).
     /* 0x6C64 */ struct tUnknownDepthFogState {
         float NearPlane;
         float FarPlane;
@@ -604,9 +604,9 @@ int DMAInterruptHandler(int channel, void* arg, void* addr);
 bool getSpotLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist,
                    float* facing);
 bool getPointLightDir(const t3Vector& pos, t4Vector& dir, const tLightRecord* light, float* dist, float* invDist);
-// Packet pieces for cPS2GraphicsMan::func_0037E120 (no source names).
-void func_0037E040(const t4Matrix& matrix, unsigned long*& packet);
-void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector* rows,
+// Packet pieces for cPS2GraphicsMan::WriteModelHeader (no source names).
+void WriteMatrixUnpack(const t4Matrix& matrix, unsigned long*& packet);
+void WriteLightUnpack(const t4Vector* data, const t4Vector& unused, const t4Vector* rows,
                    unsigned long*& packet);
 
 #endif /* RENDER_PS2GRAPHICSMAN_H */

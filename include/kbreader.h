@@ -17,12 +17,12 @@ struct tUnknownKbRead {
 };
 
 // The number of keyboards the reader knows.
-int func_003F6348(void);
-void func_003F63F0(void); // polls the reader
-int func_003F6520(int keyboard); // 1 when a keyboard is connected there
-struct tUnknownKbRead* func_003F64E0(int keyboard); // the keyboard's ready read block, or 0
-unsigned char* func_003F68F0(struct tUnknownKbRead* read, int map, int index); // a key's two translated bytes
-int func_003F6838(struct tUnknownKbRead* read, int unknown1, int unknown2, int key); // nonzero while key is down
+int UsbKbdGetState(void);
+void UsbKbdUpdate(void); // polls the reader
+int UsbKbdIsConnected(int keyboard); // 1 when a keyboard is connected there
+struct tUnknownKbRead* UsbKbdFetch(int keyboard); // the keyboard's ready read block, or 0
+unsigned char* UsbKbdGetKeyText(struct tUnknownKbRead* read, int map, int index); // a key's two translated bytes
+int UsbKbdIsKeyDown(struct tUnknownKbRead* read, int unknown1, int unknown2, int key); // nonzero while key is down
 
 #ifdef __cplusplus
 }

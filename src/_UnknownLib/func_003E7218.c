@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E7218", func_003E7218);
+INCLUDE_ASM("_UnknownLib/func_003E7218", NetGameUtilLocate);
 #ifdef SKIP_ASM
 int RpcBind(void* call, int module, int command);
 int RpcCall(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
@@ -9,7 +9,7 @@ int RpcCall(void* call, int arg0, int arg1, int arg2, int arg3, int arg4, int ar
 extern const char D_004A4868[]; // the default text
 
 // Sends the 'gmut' module's 'loca' command with a text and returns its result.
-int func_003E7218(int value, int unknown, const char* text)
+int NetGameUtilLocate(int value, int unknown, const char* text)
 {
     int call[4];
     int result;

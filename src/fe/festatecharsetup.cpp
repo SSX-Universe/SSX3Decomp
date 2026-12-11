@@ -474,7 +474,7 @@ void cFEStateCharSetup::onCreateScreen()
     players->discard();
     SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
     SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
-    cAudioInterface::bxAudio()->func_0028F140(1);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
 
     cUIThing* widget = mpScreen->getObjectByHashName(GetHashValue32("title"));
     if (widget) {
@@ -684,7 +684,7 @@ void cFEStateRiderDetail::onCreateScreen()
     players->discard();
     SSXApp->m_pAptFE->mRiders.setHumanVisible(mUserNum, 0);
     SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, charID, 0);
-    cAudioInterface::bxAudio()->func_0028F140(1);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
     Unknown050 = true;
     if (static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
             ->getNumOwnedCheatChars(mUserNum, charID) == 0) {
@@ -1306,7 +1306,7 @@ void cFEStateUberTrick::onCreateScreen()
     mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
     mpCheckboxElem = getEngine()->getElement(GetHashValue32("checkbox"));
     mpDollarElem = getEngine()->getElement(GetHashValue32("yell_dollar sign"));
-    cAudioInterface::bxAudio()->func_0028F140(5);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(5);
     costVisible(false);
     previewVisible(false);
 }

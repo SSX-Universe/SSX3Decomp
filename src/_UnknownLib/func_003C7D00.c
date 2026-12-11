@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7D00", func_003C7D00);
+INCLUDE_ASM("_UnknownLib/func_003C7D00", MIX_create);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -42,30 +42,30 @@ extern tUnknown00515B40 sndmix;
 extern tUnknown0050A8E8 sndgs;
 extern unsigned int D_00515D24[]; // what is left of the given memory
 
-void func_003C7CC0(void);
-void func_003C7CE0(void);
-void func_003CC918(void (*callback)(void));
-void func_003CC928(void (*callback)(void));
+void SNDI_New(void);
+void SNDI_Delete(void);
+void CODASetNew(void (*callback)(void));
+void CODASetDelete(void (*callback)(void));
 void SNDSYS_entercritical(void);
 void SNDSYS_leavecritical(void);
 void* SNDMEMI_allocz__Fi(int size);
 void* memset(void* dest, int value, int size);
-void func_003C9268(void);
-void func_003C92B0(void);
-void func_003C92F8(void);
-void func_003C8128(void);
-void func_003CA7A0(tUnknownBus* bus);
-void func_003C8F48(int* list, tUnknownBus* bus);
+void MIXI_initunpack16(void);
+void MIXI_initunpackxa(void);
+void MIXI_initunpackmt(void);
+void MIX_reset(void);
+void SFILTER_ft16init(tUnknownBus* bus);
+void SFILTER_add(int* list, tUnknownBus* bus);
 
 // Sets up the mixing buffers and
 // buses from the configuration, taking memory from the caller's block while it lasts.
-void func_003C7D00(const tUnknownConfig* config)
+void MIX_create(const tUnknownConfig* config)
 {
     int i;
     char* memory;
 
-    func_003CC918(func_003C7CC0);
-    func_003CC928(func_003C7CE0);
+    CODASetNew(SNDI_New);
+    CODASetDelete(SNDI_Delete);
     for (i = 0; i < 1; i++) {
         sndmix.Unknown00F[i] = 0;
     }
@@ -104,16 +104,16 @@ void func_003C7D00(const tUnknownConfig* config)
         memset(sndmix.Unknown1DC, 0, sndmix.Config.Unknown4 * 0x60);
     }
     SNDSYS_leavecritical();
-    func_003C9268();
-    func_003C92B0();
-    func_003C92F8();
-    func_003C8128();
+    MIXI_initunpack16();
+    MIXI_initunpackxa();
+    MIXI_initunpackmt();
+    MIX_reset();
     for (i = 0; i < sndmix.Config.Unknown5; i++) {
         sndmix.Unknown104[i] = 0;
-        func_003CA7A0(&sndmix.Unknown134[i]);
+        SFILTER_ft16init(&sndmix.Unknown134[i]);
         sndmix.Unknown134[i].Unknown18 = 0;
         sndmix.Unknown134[i].Unknown1A = 0;
-        func_003C8F48(&sndmix.Unknown104[i], &sndmix.Unknown134[i]);
+        SFILTER_add(&sndmix.Unknown104[i], &sndmix.Unknown134[i]);
         memset(sndmix.UnknownD0[i], 0, 0x800);
     }
 }

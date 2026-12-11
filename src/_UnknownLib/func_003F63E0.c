@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F63E0", func_003F63E0);
+INCLUDE_ASM("_UnknownLib/func_003F63E0", UsbKbdSetUserData);
 #ifdef SKIP_ASM
-extern int D_00526038[];
+extern int _IopRpc_Args[];
 
-void func_003F63E0(int value) {
-    D_00526038[0] = value;
+void UsbKbdSetUserData(int value) {
+    _IopRpc_Args[0] = value;
 }
 #endif

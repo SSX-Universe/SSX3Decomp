@@ -1,9 +1,9 @@
 #include "common.h"
 #include "snd.h"
 
-INCLUDE_ASM("_Unknown/func_002AF4E0", func_002AF4E0);
+INCLUDE_ASM("_Unknown/func_002AF4E0", pathxSND_setfxlevel);
 #ifdef SKIP_ASM
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     /* 0x00 */ int Handle;
     char Unknown04[0xC];
@@ -11,13 +11,13 @@ struct tUnknownStreamSlot {
     char Unknown14[0x50];
     /* 0x64 */ char IsSound;
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 
 // Sets an effect level on the music slot with the index, through SNDfxlevel for a bank sound or SNDSTRM_fxlevel
 // for a stream, and keeps the level in the slot (unnamed). Returns the result, or -8 for an empty slot.
-extern "C" int func_002AF4E0(int index, int fx, int level)
+extern "C" int pathxSND_setfxlevel(int index, int fx, int level)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     int result = -8;
     if (slot) {
         SNDSYS_entercritical();

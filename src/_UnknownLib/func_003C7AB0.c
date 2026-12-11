@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7AB0", func_003C7AB0);
+INCLUDE_ASM("_UnknownLib/func_003C7AB0", SNDMIXI_volramp);
 #ifdef SKIP_ASM
 // A voice's filter chain object: the first word is the pull function.
 typedef struct tUnknownSource {
@@ -38,15 +38,15 @@ typedef struct {
 } tUnknownMixer;
 
 extern tUnknownMixer sndmix;
-extern char D_00515D80[]; // the effect send buffer
+extern char sndfxsend[]; // the effect send buffer
 
-void func_003C7828(tUnknownTempBuffer* source, void* dest, float from, float to); // mixes with a gain ramp
+void MIXI_interpolatemix(tUnknownTempBuffer* source, void* dest, float from, float to); // mixes with a gain ramp
 
 // Plays the first 16 frames of a mixer voice while ramping its gains to their new values (SNDMIXI_volramp in
 // DevvyDont's decomp; name kept func_): pulls 16 frames through the voice's source; if none come the gains snap to
 // their targets and 0 is returned. Otherwise it keeps the last sample and, for the effect send and each output, ramps
 // from the current gain to the wanted one, or mixes at the wanted gain when it is unchanged and non-zero.
-int func_003C7AB0(tUnknownVoice* voice)
+int SNDMIXI_volramp(tUnknownVoice* voice)
 {
     int i;
 
@@ -63,16 +63,16 @@ int func_003C7AB0(tUnknownVoice* voice)
     for (i = 0; i < 1; i++) {
         if (sndmix.Sends[i] != 0) {
             if (voice->SendCurrent[i] != voice->SendWanted[i]) {
-                func_003C7828(sndmix.TempBuffer1, D_00515D80, voice->SendCurrent[i], voice->SendWanted[i]);
+                MIXI_interpolatemix(sndmix.TempBuffer1, sndfxsend, voice->SendCurrent[i], voice->SendWanted[i]);
                 voice->SendCurrent[i] = voice->SendWanted[i];
             } else if (voice->SendWanted[i] != 0.0f) {
-                sndmix.Mix(0x10, sndmix.TempBuffer1, D_00515D80, voice->SendWanted[i]);
+                sndmix.Mix(0x10, sndmix.TempBuffer1, sndfxsend, voice->SendWanted[i]);
             }
         }
     }
     for (i = 0; i < sndmix.Outputs; i++) {
         if (voice->Current[i] != voice->Wanted[i]) {
-            func_003C7828(sndmix.TempBuffer1, sndmix.MixBuffers[i], voice->Current[i], voice->Wanted[i]);
+            MIXI_interpolatemix(sndmix.TempBuffer1, sndmix.MixBuffers[i], voice->Current[i], voice->Wanted[i]);
             voice->Current[i] = voice->Wanted[i];
         } else if (voice->Wanted[i] != 0.0f) {
             sndmix.Mix(0x10, sndmix.TempBuffer1, sndmix.MixBuffers[i], voice->Wanted[i]);

@@ -11,30 +11,30 @@ typedef struct {
     int* Unknown924;
 } tUnknown00517610;
 
-extern tUnknown00517610 D_00517610[];
-extern int D_0044F430[];
+extern tUnknown00517610 pfstates[];
+extern int pflock[];
 extern unsigned char D_0044F42C[];
 extern unsigned char D_0044F42D[];
-extern int D_0044F43C[];
-extern int D_0044F420[];
+extern int debugchannels[];
+extern int pfstate[];
 
 int PATHI_init(void)
 {
     int i;
     int j;
-    if (D_0044F430[0]) {
+    if (pflock[0]) {
         return -0x12;
     }
     for (i = 0; i < 4; i++) {
-        D_00517610[i].Unknown34 = 0;
-        D_00517610[i].Unknown924 = 0;
+        pfstates[i].Unknown34 = 0;
+        pfstates[i].Unknown924 = 0;
         for (j = 0; j < 0x18; j++) {
-            D_00517610[i].Unknown58[j] = 0;
+            pfstates[i].Unknown58[j] = 0;
         }
     }
     D_0044F42C[0] = 1;
-    D_0044F43C[0] = 0x100;
-    D_0044F420[0] = 0;
+    debugchannels[0] = 0x100;
+    pfstate[0] = 0;
     D_0044F42D[0] = 0;
     return 0;
 }

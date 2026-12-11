@@ -19,14 +19,14 @@ typedef struct {
     short* Unknown40; // entry offsets in words, by index
 } tUnknownTable;
 
-extern tUnknownTable* D_0044F420;
+extern tUnknownTable* pfstate;
 
 // Clears bit 29 of every entry in the table (name unknown).
 void PATHI_clearalleventfilters(void)
 {
     int i;
-    for (i = 0; i < ((tUnknownHeader*)D_0044F420->Unknown34)->Unknown0F; i++) {
-        tUnknownEntry* entry = (tUnknownEntry*)(D_0044F420->Unknown34 + D_0044F420->Unknown40[i] * 4);
+    for (i = 0; i < ((tUnknownHeader*)pfstate->Unknown34)->Unknown0F; i++) {
+        tUnknownEntry* entry = (tUnknownEntry*)(pfstate->Unknown34 + pfstate->Unknown40[i] * 4);
         if (entry) {
             entry->Unknown0C &= ~0x20000000;
         }

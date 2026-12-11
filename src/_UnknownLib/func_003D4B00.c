@@ -23,7 +23,7 @@ typedef struct {
     /* 0x58 */ tUnknownPathVoice* Voices[24];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420;
+extern tUnknownPathPlayer* pfstate;
 
 static inline int IsValidVoice(tUnknownPathVoice* voice)
 {
@@ -35,16 +35,16 @@ static inline int IsValidVoice(tUnknownPathVoice* voice)
 void PATHI_getmastertrack(void)
 {
     int i;
-    D_0044F420->LeadingVoice = -1;
-    D_0044F420->LeadingPosition = 0;
-    D_0044F420->LeadingBits = 0;
+    pfstate->LeadingVoice = -1;
+    pfstate->LeadingPosition = 0;
+    pfstate->LeadingBits = 0;
     for (i = 0; i < 24; i++) {
-        tUnknownPathVoice* voice = D_0044F420->Voices[i];
+        tUnknownPathVoice* voice = pfstate->Voices[i];
         if (voice != 0 && voice->Paused == 0 && IsValidVoice(voice) &&
-            D_0044F420->LeadingPosition < voice->Position) {
-            D_0044F420->LeadingPosition = voice->Position;
-            D_0044F420->LeadingVoice = i;
-            D_0044F420->LeadingBits = (*voice->Record >> 21) & 0x3F;
+            pfstate->LeadingPosition < voice->Position) {
+            pfstate->LeadingPosition = voice->Position;
+            pfstate->LeadingVoice = i;
+            pfstate->LeadingBits = (*voice->Record >> 21) & 0x3F;
         }
     }
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF060", func_003CF060);
+INCLUDE_ASM("_UnknownLib/func_003CF060", SFILTER_amplf);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names): a filter node and its input node.
 struct tUnknownFilterNode;
@@ -19,7 +19,7 @@ typedef struct tUnknownFilterNode {
 // its input node and scales them by the node's gain. A result of 0 or less from the input is returned as is;
 // otherwise a hand-written VU0 loop writes dst[k] = src[k] * gain, 16 floats per pass (it scales all n frames, which
 // must be a multiple of 16).
-int func_003CF060(tUnknownFilterNode* self, int n, float* src, float* dst)
+int SFILTER_amplf(tUnknownFilterNode* self, int n, float* src, float* dst)
 {
     if (self->Input) {
         int inputResult = self->Input->Process(self->Input, n, dst, src, self->Requester);

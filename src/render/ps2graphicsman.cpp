@@ -2202,7 +2202,7 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int d
     }
     *reinterpret_cast<volatile unsigned long*>(0x12001000);
     sceGsResetGraph(resetMode, Unknown5A44, dtv ? 0x50 : Unknown5A48, Unknown5A46);
-    func_003E6690(dtv ? 3 : 1);
+    TIMER_setvideomode(dtv ? 3 : 1);
     FlipDisplayBuffers(false, true);
     return true;
 }
@@ -2959,10 +2959,10 @@ unsigned int cPS2GraphicsMan::CheckProjectiveTexturesHits(const t4Vector& min, c
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E040__FRC8t4MatrixRPUl);
+INCLUDE_ASM("render/ps2graphicsman", WriteMatrixUnpack__FRC8t4MatrixRPUl);
 #ifdef SKIP_ASM
 // DMA cnt (5 quadwords), then a VIF unpack of the matrix to VU memory 5.
-void func_0037E040(const t4Matrix& matrix, unsigned long*& packet)
+void WriteMatrixUnpack(const t4Matrix& matrix, unsigned long*& packet)
 {
     unsigned long* p = packet;
     *reinterpret_cast<u_long128*>(p) = 0x10000005;
@@ -2973,10 +2973,10 @@ void func_0037E040(const t4Matrix& matrix, unsigned long*& packet)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E098__FPC8t4VectorRC8t4VectorT0RPUl);
+INCLUDE_ASM("render/ps2graphicsman", WriteLightUnpack__FPC8t4VectorRC8t4VectorT0RPUl);
 #ifdef SKIP_ASM
 // DMA cnt (15 quadwords): three rows unpacked to VU memory 9, then ten quadwords to 15. unused isn't read.
-void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector* rows, unsigned long*& packet)
+void WriteLightUnpack(const t4Vector* data, const t4Vector& unused, const t4Vector* rows, unsigned long*& packet)
 {
     unsigned long* p = packet;
     p[0] = 0x1000000F;
@@ -2999,11 +2999,11 @@ void func_0037E098(const t4Vector* data, const t4Vector& unused, const t4Vector*
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_0037E120__15cPS2GraphicsManRC8t4MatrixPC8t4VectoriPC8t4MatrixT2iRPUl);
+INCLUDE_ASM("render/ps2graphicsman", WriteModelHeader__15cPS2GraphicsManRC8t4MatrixPC8t4VectoriPC8t4MatrixT2iRPUl);
 #ifdef SKIP_ASM
 // DMA cnt (6 quadwords): the matrix unpacked to VU memory 0, then flags in the next quadword; matrix2 and
 // (when flags bit 0 is set) data follow. unknown isn't read.
-void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows, int unknown,
+void cPS2GraphicsMan::WriteModelHeader(const t4Matrix& matrix, const t4Vector* rows, int unknown,
                                     const t4Matrix* matrix2, const t4Vector* data, int flags, unsigned long*& packet)
 {
     unsigned long* p = packet;
@@ -3015,10 +3015,10 @@ void cPS2GraphicsMan::func_0037E120(const t4Matrix& matrix, const t4Vector* rows
     p[13] = static_cast<unsigned long>(flags) << 32;
     p += 14;
     if (matrix2 != 0) {
-        func_0037E040(*matrix2, p);
+        WriteMatrixUnpack(*matrix2, p);
     }
     if (flags & 1) {
-        func_0037E098(data, t4Vector(*reinterpret_cast<const t4Vector*>(matrix.Unknown00[3])), rows, p);
+        WriteLightUnpack(data, t4Vector(*reinterpret_cast<const t4Vector*>(matrix.Unknown00[3])), rows, p);
     }
     packet = p;
 }
@@ -3358,7 +3358,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             unsigned long* start = VifPtr;
             unsigned long* packet =
                 reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-            func_0037E120(scratch->Matrix, reinterpret_cast<const t4Vector*>((rows)),
+            WriteModelHeader(scratch->Matrix, reinterpret_cast<const t4Vector*>((rows)),
                           reinterpret_cast<int>((scaleV)), matrix2, irradiance, packetFlags, packet);
             packet[0] = static_cast<unsigned long>(context->m_iPacketData + packetData) << 32 | 0x50000000;
             packet[1] = 0;
@@ -5110,7 +5110,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     t4Matrix scaled = instanceMatrix->scale(scale);
     unsigned long* packet =
         reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(cursor), -1, 0));
-    m_pGfxMan->func_0037E120(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
+    m_pGfxMan->WriteModelHeader(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
     packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | 0x50000000;
     packet[1] = 0;
@@ -5302,9 +5302,9 @@ INCLUDE_ASM("render/ps2graphicsman", UpdateFullScreenEffects__15cPS2GraphicsMani
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::UpdateFullScreenEffects(int index)
 {
-    func_0036ABA0(index);
+    CopyFogSettings(index);
     SaveScreenTint(index);
-    func_0036C740(index);
+    CopyGlowSettings(index);
 }
 #endif
 
@@ -5487,10 +5487,10 @@ void cPS2GraphicsMan::update()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386D10__15cPS2GraphicsManPC15BoardTrailInfoTiiibff);
+INCLUDE_ASM("render/ps2graphicsman", DrawTrailStrips__15cPS2GraphicsManPC15BoardTrailInfoTiiibff);
 #ifdef SKIP_ASM
 // Draws each strip of 2 or more vertices with the same two values.
-void cPS2GraphicsMan::func_00386D10(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2,
+void cPS2GraphicsMan::DrawTrailStrips(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2,
                                     bool unknown3, float unknown4, float unknown5)
 {
     for (; numStrips > 0; numStrips--, strips++) {
@@ -5502,10 +5502,10 @@ void cPS2GraphicsMan::func_00386D10(const BoardTrailInfoT* strips, int numStrips
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", func_00386DD0__15cPS2GraphicsManPC15BoardTrailInfoTiiib);
+INCLUDE_ASM("render/ps2graphicsman", DrawTrailStripsEach__15cPS2GraphicsManPC15BoardTrailInfoTiiib);
 #ifdef SKIP_ASM
 // Draws each strip of 2 or more vertices with its own two values.
-void cPS2GraphicsMan::func_00386DD0(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2,
+void cPS2GraphicsMan::DrawTrailStripsEach(const BoardTrailInfoT* strips, int numStrips, int unknown1, int unknown2,
                                     bool unknown3)
 {
     for (; numStrips > 0; numStrips--, strips++) {
@@ -5676,7 +5676,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     PacketBuilder_addQuad(pkt, Unknown5850);
     PacketBuilder_unpackEnd(pkt);
     PacketBuilder_dmaEnd(pkt, this);
-    func_00386D10(trails, count, 0, 1, false, 0.0f, 0.0f);
+    DrawTrailStrips(trails, count, 0, 1, false, 0.0f, 0.0f);
 
     PacketBuilder_dmaBegin(pkt, reinterpret_cast<unsigned int>(VifPtr));
     PacketBuilder_flush(pkt);
@@ -5686,7 +5686,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     PacketBuilder_gifEnd(pkt);
     PacketBuilder_directEnd(pkt);
     PacketBuilder_dmaEnd(pkt, this);
-    func_00386D10(trails, count, 0, 1, false, 0.0f, 0.0f);
+    DrawTrailStrips(trails, count, 0, 1, false, 0.0f, 0.0f);
 
     PacketBuilder_dmaBegin(pkt, reinterpret_cast<unsigned int>(VifPtr));
     PacketBuilder_flush(pkt);
@@ -5713,7 +5713,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     }
     PacketBuilder_unpackEnd(pkt);
     PacketBuilder_dmaEnd(pkt, this);
-    func_00386D10(trails, count, 0, 1, false, 0.0f, 0.0f);
+    DrawTrailStrips(trails, count, 0, 1, false, 0.0f, 0.0f);
 
     PacketBuilder_dmaBegin(pkt, reinterpret_cast<unsigned int>(VifPtr));
     PacketBuilder_flush(pkt);
@@ -5730,11 +5730,11 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     PacketBuilder_addQuad(pkt, Unknown5850);
     PacketBuilder_unpackEnd(pkt);
     PacketBuilder_dmaEnd(pkt, this);
-    func_00386DD0(trails, count, 2, 0, true);
-    func_00386DD0(trails, count, 0, 3, true);
-    func_00386DD0(trails, count, 3, 4, true);
-    func_00386DD0(trails, count, 4, 1, true);
-    func_00386DD0(trails, count, 1, 5, true);
+    DrawTrailStripsEach(trails, count, 2, 0, true);
+    DrawTrailStripsEach(trails, count, 0, 3, true);
+    DrawTrailStripsEach(trails, count, 3, 4, true);
+    DrawTrailStripsEach(trails, count, 4, 1, true);
+    DrawTrailStripsEach(trails, count, 1, 5, true);
 
     if (cBoardTrail::DrawFixupLayer()) {
         PacketBuilder_dmaBegin(pkt, reinterpret_cast<unsigned int>(VifPtr));
@@ -5745,7 +5745,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
         PacketBuilder_gifEnd(pkt);
         PacketBuilder_directEnd(pkt);
         PacketBuilder_dmaEnd(pkt, this);
-        func_00386DD0(trails, count, 0, 1, true);
+        DrawTrailStripsEach(trails, count, 0, 1, true);
 
         PacketBuilder_dmaBegin(pkt, reinterpret_cast<unsigned int>(VifPtr));
         PacketBuilder_flush(pkt);

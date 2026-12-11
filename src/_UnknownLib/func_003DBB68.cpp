@@ -41,7 +41,7 @@ unsigned short* LOC_getstring(const char* data, unsigned int id)
     const unsigned char* string;
     int index = id;
     if (readWord(&header->Flags) & 1) {
-        index = func_003DBAE8(index & 0xFFFF, reinterpret_cast<unsigned char*>(const_cast<char*>(data)) +
+        index = getstringidbyindex(index & 0xFFFF, reinterpret_cast<unsigned char*>(const_cast<char*>(data)) +
                                                    readWord(&header->ChunkSize));
     }
     language = reinterpret_cast<const tUnknownLocaleLanguage*>(

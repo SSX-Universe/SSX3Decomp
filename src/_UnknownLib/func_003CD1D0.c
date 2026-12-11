@@ -2,9 +2,9 @@
 
 INCLUDE_ASM("_UnknownLib/func_003CD1D0", func_003CD1D0);
 #ifdef SKIP_ASM
-extern int (*D_00517608[])(void* handle);
+extern int (*codadeletehook[])(void* handle);
 
 int func_003CD1D0(void* handle) {
-    return D_00517608[0](handle);
+    return codadeletehook[0](handle);
 }
 #endif

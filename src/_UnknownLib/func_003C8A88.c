@@ -29,9 +29,9 @@ typedef struct {
 extern tUnknown00515B40 sndmix;
 extern unsigned char D_0050AA62; // in sndgs
 void* SNDMEMI_allocz__Fi(int size);
-void func_003CBB28(tUnknownVoiceBus* bus, int unknown1, int unknown2);
-void func_003C8F48(char* list, tUnknownVoiceBus* bus);
-void func_003CB538(tUnknownVoiceBus* bus, int pitch);
+void SFILTER_rsfinit(tUnknownVoiceBus* bus, int unknown1, int unknown2);
+void SFILTER_add(char* list, tUnknownVoiceBus* bus);
+void SFILTER_rsfsetpitch(tUnknownVoiceBus* bus, int pitch);
 
 // Sets a mixer voice's pitch (capped at 0x20000), creating its bus on first use.
 void MIX_setpitch(int voice, int pitch)
@@ -48,9 +48,9 @@ void MIX_setpitch(int voice, int pitch)
         item->Unknown50->Unknown04 = 0;
         item->Unknown50->Unknown18 = 0xA0;
         item->Unknown50->Unknown1A = 0;
-        func_003CBB28(item->Unknown50, D_0050AA62, flag);
-        func_003C8F48(item->Unknown40, item->Unknown50);
+        SFILTER_rsfinit(item->Unknown50, D_0050AA62, flag);
+        SFILTER_add(item->Unknown40, item->Unknown50);
     }
-    func_003CB538(item->Unknown50, pitch);
+    SFILTER_rsfsetpitch(item->Unknown50, pitch);
 }
 #endif

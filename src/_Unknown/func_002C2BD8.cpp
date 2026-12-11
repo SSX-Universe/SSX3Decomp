@@ -7,7 +7,7 @@
 INCLUDE_ASM("_Unknown/func_002C2BD8", GameLinkSetFuncs__FP21tUnknownGameLinkFuncs);
 #ifdef SKIP_ASM
 int gameLinkGetTick();
-extern "C" void* func_002C2940(void* block, const char* name, int size, int temporary);
+extern "C" void* gameLinkRealloc(void* block, const char* name, int size, int temporary);
 void* gameLinkCreateThread(void (*entry)(void* arg), void* arg, int stackSize);
 void gameLinkDestroyThread(void** handle);
 void gameLinkYield(int unknown);
@@ -52,7 +52,7 @@ struct tUnknownGameLinkFuncs {
 void GameLinkSetFuncs(tUnknownGameLinkFuncs* funcs)
 {
     funcs->Alloc = gameLinkAlloc;
-    funcs->Realloc = func_002C2940;
+    funcs->Realloc = gameLinkRealloc;
     funcs->Free = gameLinkFree;
     funcs->Memset = memset;
     funcs->Memmove = memmove;

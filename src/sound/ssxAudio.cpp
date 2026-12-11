@@ -190,7 +190,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     mPreset = 0;
     SetPreset(0);
     LoadSongNames();
-    func_00289520(Unknown60A4[0]);
+    SetActivePlayList(Unknown60A4[0]);
     LoadMixes();
     InitAttachedSounds();
     SNDSYS_adduserdataclient(HandleUserChunk);
@@ -744,7 +744,7 @@ void cSSXAudio::StartEvent()
     Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (race->getGamePath() == kGAMEPATH_SINGLEEVENT || race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
-        func_002A39E0();
+        PlayPAVenueIntro();
     }
 }
 #endif
@@ -780,17 +780,17 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
         race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (!rider->DidNotFinish) {
             if (IsRaceEvent()) {
-                func_002A3708(rider);
+                PlayPAFinishLine(rider);
             } else if (race->getGamePath() == 2) {
                 if (cAudioInterface::getAI()->isRaceFinished()) {
-                    func_002A3708(rider);
+                    PlayPAFinishLine(rider);
                 } else {
                     FinishPASpeech(rider, false, -1);
                 }
             } else if (heat < 3) {
                 FinishPASpeech(rider, false, -1);
             } else {
-                func_002A3708(rider);
+                PlayPAFinishLine(rider);
             }
         }
         if (race->getGamePath() == 0) {
@@ -873,7 +873,7 @@ void cSSXAudio::StartChallengeMusic()
                 if (race->getGamePath() != kGAMEPATH_MULTIPLAYER) {
                     Unknown5788 = 1;
                 } else {
-                    func_002A26F0(0, 0);
+                    PlayDJRadioBigIntro(0, 0);
                     GetSpeechSys()->SPEECH_Choose(0);
                 }
             }
@@ -1786,9 +1786,9 @@ void cSSXAudio::LoadSongNames()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxAudio", func_00289520__9cSSXAudioPCc);
+INCLUDE_ASM("sound/ssxAudio", SetActivePlayList__9cSSXAudioPCc);
 #ifdef SKIP_ASM
-void cSSXAudio::func_00289520(const char* name)
+void cSSXAudio::SetActivePlayList(const char* name)
 {
     GetMusicSys()->MUSIC_ClearActiveSongs();
     FileParser file(kpPlaylistConfigFilename, 0x100);

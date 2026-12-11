@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF178", func_003CF178);
+INCLUDE_ASM("_UnknownLib/func_003CF178", SFILTER_mixer);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names): a mixer node and its two input nodes.
 struct tUnknownMixNode;
@@ -22,7 +22,7 @@ void* SNDMEMI_allocz__Fi(int size);
 // buffer to n floats, pulls n frames from the first input into dst and from the second into the scratch buffer (a
 // result of 0 or less from either is returned as is), then a hand-written VU0 loop adds the scratch buffer into dst,
 // 16 floats per pass.
-int func_003CF178(tUnknownMixNode* self, int n, void* src, float* dst)
+int SFILTER_mixer(tUnknownMixNode* self, int n, void* src, float* dst)
 {
     int inputResult;
     if (self->ScratchFrames < n) {

@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C0640", func_003C0640);
+INCLUDE_ASM("_UnknownLib/func_003C0640", DTSENC_quantize5bit);
 #ifdef SKIP_ASM
-/* The DTS encoder's 5-bit quantizer (DevvyDont: DTSENC_quantize5Bit): as func_003C05E0, with each packed byte
+/* The DTS encoder's 5-bit quantizer (DevvyDont: DTSENC_quantize5Bit): as DTSENC_quantize8bit, with each packed byte
    masked to 0x1F. */
-void func_003C0640(const float* samples, unsigned char* codes, float scale)
+void DTSENC_quantize5bit(const float* samples, unsigned char* codes, float scale)
 {
     __asm__ volatile("mfc1 $6, %2\n"
                      "qmtc2.ni $6, $vf5\n"

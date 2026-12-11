@@ -1,22 +1,22 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F65F8", func_003F65F8);
+INCLUDE_ASM("_UnknownLib/func_003F65F8", UsbKbdKeyToAscii);
 #ifdef SKIP_ASM
-short* func_003F65A0(unsigned int code);
+short* UsbKbdShiftEntry(unsigned int code);
 
-extern short D_00451350[];
-extern short D_00451420[];
+extern short _CharMap1[];
+extern short _CharMap3[];
 
-void func_003F65F8(char* output, const int* flags, int shift, int key)
+void UsbKbdKeyToAscii(char* output, const int* flags, int shift, int key)
 {
     short* entry;
     unsigned int index;
     if ((*flags & 1) && (index = key - 0x59) < 11) {
-        entry = &D_00451420[index];
+        entry = &_CharMap3[index];
     } else if (!shift) {
-        entry = &D_00451350[key];
+        entry = &_CharMap1[key];
     } else {
-        entry = func_003F65A0(key);
+        entry = UsbKbdShiftEntry(key);
     }
     *output = ((const char*)entry)[1];
 }

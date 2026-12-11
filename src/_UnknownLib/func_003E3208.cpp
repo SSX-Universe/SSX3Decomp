@@ -4,9 +4,9 @@
 
 extern "C" {
 // Splits a path into the device it names (1 for the disc, 2 for the host) and the file name without the prefix.
-int func_003E3098(const char* path, char* name, int* device);
+int FILEDEV_resolvename(const char* path, char* name, int* device);
 // Opens a disc file for the given mode (see FILEDEV_open); sets *handle to the file number.
-int func_003E4508(const char* name, unsigned int mode, int* handle);
+int CDVD_findfile(const char* name, unsigned int mode, int* handle);
 }
 
 INCLUDE_ASM("_UnknownLib/func_003E3208", FILEDEV_open__FPCcUiPi);
@@ -19,9 +19,9 @@ int FILEDEV_open(const char* path, unsigned int mode, int* handle)
     int device;
     int flags;
 
-    func_003E3098(path, name, &device);
+    FILEDEV_resolvename(path, name, &device);
     if (device == 1) {
-        if (func_003E4508(name, mode, handle) == 0) {
+        if (CDVD_findfile(name, mode, handle) == 0) {
             return 0;
         }
         *handle |= 0x1000000;

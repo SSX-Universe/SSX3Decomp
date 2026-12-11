@@ -262,11 +262,11 @@ int CheatToggle(const char* code)
                     // The three identical branches are what retail's compare chain needs.
                     int parent;
                     if (item->Unknown02[0] == 1) {
-                        parent = D_004A11E0;
+                        parent = gEquipCameraFolder;
                     } else if (item->Unknown02[0] == 2) {
-                        parent = D_004A11E0;
+                        parent = gEquipCameraFolder;
                     } else if (item->Unknown02[0] == 3) {
-                        parent = D_004A11E0;
+                        parent = gEquipCameraFolder;
                     } else {
                         continue;
                     }

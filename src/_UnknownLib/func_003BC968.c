@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BC968", func_003BC968);
+INCLUDE_ASM("_UnknownLib/func_003BC968", DTSENC_dmatospr);
 #ifdef SKIP_ASM
-void func_003BC968(int a, int b, int count, int flags)
+void DTSENC_dmatospr(int a, int b, int count, int flags)
 {
     if (*(volatile int*)0x1000D400 & 0x100) {
         while (*(volatile int*)0x1000D400 & 0x100) {

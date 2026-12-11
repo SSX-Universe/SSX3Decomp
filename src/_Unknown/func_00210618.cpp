@@ -28,7 +28,7 @@ struct tUnknownRadarRider {
 
 extern tUnknownRadarCourse* gpRadarCourse;
 extern tUnknownRadarSegment* gpRadarSegments;
-extern tUnknownRadarRider D_004C8BC8[];
+extern tUnknownRadarRider gRadarRiderInfo[];
 float getRadarRiderLateralPos(int index);
 
 INCLUDE_ASM("_Unknown/func_00210618", updateRadarRider__Fi);
@@ -48,8 +48,8 @@ void updateRadarRider(int index)
         return;
     }
     float travelled = course->CourseLength - race->Riders[index]->getDistanceLeft();
-    if (D_004C8BC8[index].Reset == 0) {
-        float previous = D_004C8BC8[index].Distance;
+    if (gRadarRiderInfo[index].Reset == 0) {
+        float previous = gRadarRiderInfo[index].Distance;
         float change = travelled - previous;
         float limit = 138.88890075683594f;
         if (change > limit) {
@@ -59,26 +59,26 @@ void updateRadarRider(int index)
         }
     }
     if (travelled <= 0.0f) {
-        D_004C8BC8[index].PathNode = 0;
-        D_004C8BC8[index].Distance = 0.0f;
-        D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
+        gRadarRiderInfo[index].PathNode = 0;
+        gRadarRiderInfo[index].Distance = 0.0f;
+        gRadarRiderInfo[index].LateralPos = getRadarRiderLateralPos(index);
     } else {
         int last = course->NumPathNodes - 1;
         if (segments[last].Distance <= travelled) {
-            D_004C8BC8[index].PathNode = last;
-            D_004C8BC8[index].Distance = course->CourseLength;
-            D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
+            gRadarRiderInfo[index].PathNode = last;
+            gRadarRiderInfo[index].Distance = course->CourseLength;
+            gRadarRiderInfo[index].LateralPos = getRadarRiderLateralPos(index);
         } else {
-            int node = D_004C8BC8[index].PathNode;
+            int node = gRadarRiderInfo[index].PathNode;
             while (segments[node].Distance <= travelled) {
                 node++;
             }
             while (travelled < segments[node].Distance) {
                 node--;
             }
-            D_004C8BC8[index].PathNode = node;
-            D_004C8BC8[index].Distance = travelled;
-            D_004C8BC8[index].LateralPos = getRadarRiderLateralPos(index);
+            gRadarRiderInfo[index].PathNode = node;
+            gRadarRiderInfo[index].Distance = travelled;
+            gRadarRiderInfo[index].LateralPos = getRadarRiderLateralPos(index);
         }
     }
 }

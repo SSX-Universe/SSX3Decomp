@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C3250", func_003C3250);
+INCLUDE_ASM("_UnknownLib/func_003C3250", SNDPLATFORM_highpass);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[4];
@@ -21,18 +21,18 @@ typedef struct {
 
 extern tUnknown0050A8E8 sndgs;
 
-void func_003C8C30(int voice, int cutoff); // sets a software-mixer voice's high-pass filter
+void MIX_sethighpass(int voice, int cutoff); // sets a software-mixer voice's high-pass filter
 
 // Sets the high-pass cutoff of a channel's software-mixer voices (SNDPLATFORM_highpass in DevvyDont's decomp; name
 // kept func_). Only render kind 4 channels are affected.
-void func_003C3250(int channelIndex, int cutoff)
+void SNDPLATFORM_highpass(int channelIndex, int cutoff)
 {
     tUnknown0050A8E8Entry* channel;
     int i;
     channel = &sndgs.Unknown1F0[channelIndex];
     if (channel->Unknown24 & 4) {
         for (i = 0; i < channel->Unknown23; i++) {
-            func_003C8C30(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), cutoff);
+            MIX_sethighpass(channel->Unknown04[i] - (sndgs.Unknown30 + sndgs.Unknown2F), cutoff);
         }
     }
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8158", func_003C8158);
+INCLUDE_ASM("_UnknownLib/func_003C8158", MIX_playinit);
 #ifdef SKIP_ASM
 // What a decoder's init function receives.
 typedef struct {
@@ -52,13 +52,13 @@ extern tUnknownMixer sndmix;
 extern unsigned char D_0050AA62;
 
 void* SNDMEMI_allocz__Fi(int size);
-void func_003C8F48(tUnknownFilter** head, tUnknownFilter* node); // links a node into the chain
-void func_003CB280(tUnknownFilter* node, int data, int voice);   // sets up the time stretcher
+void SFILTER_add(tUnknownFilter** head, tUnknownFilter* node); // links a node into the chain
+void SFILTER_timestretchinit(tUnknownFilter* node, int data, int voice);   // sets up the time stretcher
 
 // Sets up a mixer voice for playback (MIX_playinit in DevvyDont's decomp; name kept func_): clears the voice's
 // state, picks the decoder from the sample format (8, 10, 4, 22, 16, 23) and the play type, allocates and
 // initialises it and links it into the filter chain; time-stretch data adds a stretcher node.
-void func_003C8158(int id, int format, int type, int sampleData, int loopStart, int stretch, int channels,
+void MIX_playinit(int id, int format, int type, int sampleData, int loopStart, int stretch, int channels,
                    int totalFrames, int sustainStart, int sustainEnd, int unused10, int unused11, int platformVersion,
                    int priority)
 {
@@ -116,7 +116,7 @@ void func_003C8158(int id, int format, int type, int sampleData, int loopStart, 
         voice->Unknown48->Unknown1A = priority;
         sndmix.Unknown18[n][k](voice->Unknown48, &init);
         voice->Unknown44 = init.Unknown28;
-        func_003C8F48(&voice->Unknown40, voice->Unknown48);
+        SFILTER_add(&voice->Unknown40, voice->Unknown48);
     }
     if (stretch != 0) {
         if (type != 0) {
@@ -126,8 +126,8 @@ void func_003C8158(int id, int format, int type, int sampleData, int loopStart, 
         voice->Unknown4C->Unknown04 = 0;
         voice->Unknown4C->Unknown18 = 200;
         voice->Unknown4C->Unknown1A = priority;
-        func_003CB280(voice->Unknown4C, stretch, id);
-        func_003C8F48(&voice->Unknown40, voice->Unknown4C);
+        SFILTER_timestretchinit(voice->Unknown4C, stretch, id);
+        SFILTER_add(&voice->Unknown40, voice->Unknown4C);
     }
     voice->Unknown00 = 1;
 }

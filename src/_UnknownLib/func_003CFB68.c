@@ -1,9 +1,9 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CFB68", func_003CFB68);
+INCLUDE_ASM("_UnknownLib/func_003CFB68", SNDI_isqrt);
 #ifdef SKIP_ASM
 // The integer square root of value, rounded down.
-int func_003CFB68(int value)
+int SNDI_isqrt(int value)
 {
     int root = 0;
     int square;

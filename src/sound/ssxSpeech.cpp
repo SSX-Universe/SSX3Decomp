@@ -704,9 +704,9 @@ int cSSXAudio::IsSpeechPlaying(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1138__9cSSXAudioP6cRiderT1);
+INCLUDE_ASM("sound/ssxSpeech", PlayRiderBCChallenge__9cSSXAudioP6cRiderT1);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A1138(cRider* rider, cRider* other)
+void cSSXAudio::PlayRiderBCChallenge(cRider* rider, cRider* other)
 {
     if (IsCharacterSpeechOn() && !ReplayMode()) {
         cBE::getBE()->getInterface(kInt_Newrace);
@@ -728,9 +728,9 @@ void cSSXAudio::func_002A1138(cRider* rider, cRider* other)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1280__9cSSXAudioP6cRiderT1);
+INCLUDE_ASM("sound/ssxSpeech", PlayRiderHey__9cSSXAudioP6cRiderT1);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A1280(cRider* rider, cRider* other)
+void cSSXAudio::PlayRiderHey(cRider* rider, cRider* other)
 {
     if (IsCharacterSpeechOn() && !ReplayMode()) {
         if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
@@ -756,14 +756,14 @@ int cSSXAudio::RiderSpeechCallback(cMonitorInstance* instance)
     } else {
         rider = cAudioInterface::getAI()->getRider(0);
     }
-    func_002A1400(rider);
+    PlayRiderFinishLine(rider);
     return 1;
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1400__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSpeech", PlayRiderFinishLine__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A1400(cRider* rider)
+void cSSXAudio::PlayRiderFinishLine(cRider* rider)
 {
     if (IsCharacterSpeechOn() && !ReplayMode()) {
         if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
@@ -816,9 +816,9 @@ void cSSXAudio::PlayBoardPressWipeoutSpeech(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A16B0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayRiderPostSelection__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A16B0(int identity)
+void cSSXAudio::PlayRiderPostSelection(int identity)
 {
     if (IsCharacterSpeechOn()) {
         cSpeechSys* speech = GetSpeechSys();
@@ -835,9 +835,9 @@ void cSSXAudio::func_002A16B0(int identity)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A1778__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayRiderCustomize__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A1778(int identity)
+void cSSXAudio::PlayRiderCustomize(int identity)
 {
     if (IsCharacterSpeechOn()) {
         cSpeechSys* speech = GetSpeechSys();
@@ -888,34 +888,34 @@ int cSSXAudio::OnInSeqKeyEvent(int event)
         }
         return 1;
     } else if (event == 1) {
-        func_002A32B0();
+        PlayPARiderIntro();
         return 1;
     } else if (event == 2) {
-        func_002A3358();
+        PlayPARiderRaceIntro();
         return 1;
     } else if (event == 3) {
-        func_002A3400();
+        PlayPAMedalRunIntro();
         return 1;
     } else if (event == 7) {
-        func_002A3860();
+        PlayPAMedals();
         return 1;
     } else if (event == 8) {
-        func_002A2018();
+        PlayDJHubWeather();
         return 1;
     } else if (event == 10) {
-        func_002A2188();
+        PlayDJHubCharStories();
         return 1;
     } else if (event == 12) {
-        func_002A2568(-1);
+        PlayDJEventIntro(-1);
         return 1;
     } else if (event == 14) {
-        func_002A2638();
+        PlayDJFirstSpoke();
         return 1;
     } else if (event == 15) {
-        func_002A39E0();
+        PlayPAVenueIntro();
         return 1;
     } else if (event == 5) {
-        func_002A3708(cAudioInterface::getAI()->getRider(0));
+        PlayPAFinishLine(cAudioInterface::getAI()->getRider(0));
         return 1;
     }
     return 0;
@@ -928,7 +928,7 @@ int cSSXAudio::OnInSeqKeyEvent(int event, cRider* rider)
 {
     switch (event) {
     case 2:
-        func_002A1400(rider);
+        PlayRiderFinishLine(rider);
         return 1;
     }
     return 0;
@@ -940,10 +940,10 @@ INCLUDE_ASM("sound/ssxSpeech", OnInSeqKeyEvent__9cSSXAudioiii);
 int cSSXAudio::OnInSeqKeyEvent(int event, int arg1, int arg2)
 {
     if (event == 0) {
-        func_002A1138(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
+        PlayRiderBCChallenge(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
         return 1;
     } else if (event == 1) {
-        func_002A1280(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
+        PlayRiderHey(reinterpret_cast<cRider*>(arg1), reinterpret_cast<cRider*>(arg2));
         return 1;
     }
     return 0;
@@ -1226,9 +1226,9 @@ int cSSXAudio::GetRiderGender(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2018__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubWeather__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2018()
+void cSSXAudio::PlayDJHubWeather()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C8, 0, 10, 0.0f, 0, false)) {
@@ -1241,9 +1241,9 @@ void cSSXAudio::func_002A2018()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A20D0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubMtnHistory__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A20D0()
+void cSSXAudio::PlayDJHubMtnHistory()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C9, 0, 10, 0.0f, 0, false)) {
@@ -1256,9 +1256,9 @@ void cSSXAudio::func_002A20D0()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2188__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubCharStories__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2188()
+void cSSXAudio::PlayDJHubCharStories()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CA, 0, 10, 0.0f, 0, false)) {
@@ -1272,9 +1272,9 @@ void cSSXAudio::func_002A2188()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2260__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubGoingOns__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2260()
+void cSSXAudio::PlayDJHubGoingOns()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E7, 0, 10, 0.0f, 0, false)) {
@@ -1287,9 +1287,9 @@ void cSSXAudio::func_002A2260()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2318__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubLocalStories__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2318()
+void cSSXAudio::PlayDJHubLocalStories()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E8, 0, 10, 0.0f, 0, false)) {
@@ -1302,9 +1302,9 @@ void cSSXAudio::func_002A2318()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A23D0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubTerrainInfo__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A23D0(int location)
+void cSSXAudio::PlayDJHubTerrainInfo(int location)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E9, 0, 10, 0.0f, 0, false)) {
@@ -1317,9 +1317,9 @@ void cSSXAudio::func_002A23D0(int location)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A24B0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJResultsEventIntro__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A24B0(int value)
+void cSSXAudio::PlayDJResultsEventIntro(int value)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
@@ -1331,9 +1331,9 @@ void cSSXAudio::func_002A24B0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2568__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJEventIntro__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2568(int value)
+void cSSXAudio::PlayDJEventIntro(int value)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CC, 0, 10, 0.0f, 0, false)) {
@@ -1346,9 +1346,9 @@ void cSSXAudio::func_002A2568(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2638__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJFirstSpoke__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2638()
+void cSSXAudio::PlayDJFirstSpoke()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20BA, 0, 10, 0.0f, 0, false)) {
@@ -1361,9 +1361,9 @@ void cSSXAudio::func_002A2638()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A26F0__9cSSXAudioii);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJRadioBigIntro__9cSSXAudioii);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A26F0(int arg1, int arg2)
+void cSSXAudio::PlayDJRadioBigIntro(int arg1, int arg2)
 {
     if (IsDJSpeechOn()) {
         SPEECH_Purge(GetSpeechSys(), 0);
@@ -1380,9 +1380,9 @@ void cSSXAudio::func_002A26F0(int arg1, int arg2)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A27D8__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJRadioBigOutro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A27D8()
+void cSSXAudio::PlayDJRadioBigOutro()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20E6, 0, 10, 0.0f, 0, false)) {
@@ -1393,9 +1393,9 @@ void cSSXAudio::func_002A27D8()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2860__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJArtistIntro__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2860(int index)
+void cSSXAudio::PlayDJArtistIntro(int index)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20CF, 0, 10, 0.0f, 0, false)) {
@@ -1416,9 +1416,9 @@ void cSSXAudio::func_002A2860(int index)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2938__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHubCharProgress__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2938()
+void cSSXAudio::PlayDJHubCharProgress()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2102, 0, 10, 0.0f, 0, false)) {
@@ -1432,9 +1432,9 @@ void cSSXAudio::func_002A2938()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2A10__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJPeakBoss__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2A10()
+void cSSXAudio::PlayDJPeakBoss()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x210B, 0, 10, 0.0f, 0, false)) {
@@ -1447,9 +1447,9 @@ void cSSXAudio::func_002A2A10()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2AD0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJBCIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2AD0()
+void cSSXAudio::PlayDJBCIntro()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212B, 0, 10, 0.0f, 0, false)) {
@@ -1462,9 +1462,9 @@ void cSSXAudio::func_002A2AD0()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2B88__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJTextMessage__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2B88()
+void cSSXAudio::PlayDJTextMessage()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212C, 0, 10, 0.0f, 0, false)) {
@@ -1477,9 +1477,9 @@ void cSSXAudio::func_002A2B88()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2C30__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJFreeRideIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2C30()
+void cSSXAudio::PlayDJFreeRideIntro()
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212D, 0, 10, 0.0f, 0, false)) {
@@ -1492,9 +1492,9 @@ void cSSXAudio::func_002A2C30()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2CF0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJAggression__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2CF0(int value)
+void cSSXAudio::PlayDJAggression(int value)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212E, 0, 10, 0.0f, 0, false)) {
@@ -1506,9 +1506,9 @@ void cSSXAudio::func_002A2CF0(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A2DA0__9cSSXAudioi);
+INCLUDE_ASM("sound/ssxSpeech", PlayDJHighTrickScore__9cSSXAudioi);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A2DA0(int value)
+void cSSXAudio::PlayDJHighTrickScore(int value)
 {
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212F, 0, 10, 0.0f, 0, false)) {
@@ -1578,28 +1578,28 @@ void cSSXAudio::PlayDJBanter(int shortList)
     Unknown573C |= 1 << choice;
     switch (choice) {
     case 0:
-        func_002A2188();
+        PlayDJHubCharStories();
         break;
     case 1:
-        func_002A23D0(-1);
+        PlayDJHubTerrainInfo(-1);
         break;
     case 2:
-        func_002A2018();
+        PlayDJHubWeather();
         break;
     case 3:
-        func_002A2A10();
+        PlayDJPeakBoss();
         break;
     case 4:
-        func_002A2B88();
+        PlayDJTextMessage();
         break;
     case 5:
-        func_002A2260();
+        PlayDJHubGoingOns();
         break;
     case 6:
-        func_002A2318();
+        PlayDJHubLocalStories();
         break;
     case 7:
-        func_002A20D0();
+        PlayDJHubMtnHistory();
         break;
     }
     GetSpeechSys()->SPEECH_Choose(0);
@@ -1610,7 +1610,7 @@ INCLUDE_ASM("sound/ssxSpeech", StartGateDropSpeech__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::StartGateDropSpeech()
 {
-    func_002A26F0(0, 0);
+    PlayDJRadioBigIntro(0, 0);
     GetSpeechSys()->SPEECH_Choose(0);
     Unknown5774 = 1;
     Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
@@ -1637,9 +1637,9 @@ void cSSXAudio::PlayPreEventSpeech()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A32B0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayPARiderIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A32B0()
+void cSSXAudio::PlayPARiderIntro()
 {
     if (IsPASpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C1, 0, 11, 0.0f, 0, false)) {
@@ -1651,9 +1651,9 @@ void cSSXAudio::func_002A32B0()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3358__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayPARiderRaceIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A3358()
+void cSSXAudio::PlayPARiderRaceIntro()
 {
     if (IsPASpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C2, 0, 11, 0.0f, 0, false)) {
@@ -1665,9 +1665,9 @@ void cSSXAudio::func_002A3358()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3400__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayPAMedalRunIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A3400()
+void cSSXAudio::PlayPAMedalRunIntro()
 {
     if (IsPASpeechOn() && !ReplayMode()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20C3, 0, 11, 0.0f, 0, false)) {
@@ -1748,9 +1748,9 @@ bool cSSXAudio::FinishPASpeech(cRider* rider, bool flag, int viewPort)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3708__9cSSXAudioP6cRider);
+INCLUDE_ASM("sound/ssxSpeech", PlayPAFinishLine__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A3708(cRider* rider)
+void cSSXAudio::PlayPAFinishLine(cRider* rider)
 {
     if (IsPASpeechOn() && !ReplayMode() && !rider->getCheatIdentity()) {
         if (IsRivalEvent()) {
@@ -1767,9 +1767,9 @@ void cSSXAudio::func_002A3708(cRider* rider)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A3860__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayPAMedals__9cSSXAudio);
 #ifdef SKIP_ASM
-// A finishing place (0 to 2) as a speech event bit; func_002A3860 only matches with it as an inline.
+// A finishing place (0 to 2) as a speech event bit; PlayPAMedals only matches with it as an inline.
 static inline int resultBit(int result)
 {
     if (result == 0) {
@@ -1781,7 +1781,7 @@ static inline int resultBit(int result)
     return result == 2 ? 4 : 0;
 }
 
-void cSSXAudio::func_002A3860()
+void cSSXAudio::PlayPAMedals()
 {
     if (IsPASpeechOn() && !ReplayMode()) {
         int index = 0;
@@ -1806,9 +1806,9 @@ void cSSXAudio::func_002A3860()
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSpeech", func_002A39E0__9cSSXAudio);
+INCLUDE_ASM("sound/ssxSpeech", PlayPAVenueIntro__9cSSXAudio);
 #ifdef SKIP_ASM
-void cSSXAudio::func_002A39E0()
+void cSSXAudio::PlayPAVenueIntro()
 {
     if (IsPASpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x20BB, 0, 0xB, 0.0f, 0, false)) {
@@ -2147,25 +2147,25 @@ INCLUDE_ASM("sound/ssxSpeech", UpdateQueuedSpeech__9cSSXAudio);
 void cSSXAudio::UpdateQueuedSpeech()
 {
     if (Unknown5768) {
-        func_002A26F0(0, 0);
+        PlayDJRadioBigIntro(0, 0);
         Unknown5768 = 0;
     } else if (Unknown5784) {
-        func_002A2AD0();
+        PlayDJBCIntro();
         Unknown5784 = 0;
     } else if (Unknown576C) {
-        func_002A2638();
+        PlayDJFirstSpoke();
         Unknown576C = 0;
     } else if (Unknown577C) {
-        func_002A2B88();
+        PlayDJTextMessage();
         Unknown577C = 0;
     } else if (Unknown5770) {
-        func_002A2C30();
+        PlayDJFreeRideIntro();
         Unknown5770 = 0;
     } else if (Unknown5788) {
-        func_002A1138(0, 0);
+        PlayRiderBCChallenge(0, 0);
         Unknown5788 = 0;
     } else if (Unknown5774) {
-        func_002A2860(Unknown5778);
+        PlayDJArtistIntro(Unknown5778);
         Unknown5774 = 0;
     } else if (Unknown574C) {
         PlayDJBanter(0);
@@ -2177,16 +2177,16 @@ void cSSXAudio::UpdateQueuedSpeech()
         PlayDJBanter(1);
         Unknown5754 = 0;
     } else if (Unknown5758) {
-        func_002A2568(Unknown575C);
+        PlayDJEventIntro(Unknown575C);
         Unknown5758 = 0;
     } else if (Unknown5740) {
-        func_002A27D8();
+        PlayDJRadioBigOutro();
         Unknown5740 = 0;
     }
     if (Unknown5744) {
         cRider* rider = cAudioInterface::getAI()->getRider(Unknown5748);
         if (rider) {
-            func_002A1400(rider);
+            PlayRiderFinishLine(rider);
         }
         Unknown5744 = 0;
     }
@@ -2318,9 +2318,9 @@ int cSSXAudio::PlayResultsSpeech()
                 if (IsHubLocation(Unknown5814)) {
                     PlayDJBanter(0);
                 } else if (IsBackcountryLocation(Unknown5814)) {
-                    func_002A23D0(Unknown5814);
+                    PlayDJHubTerrainInfo(Unknown5814);
                 } else {
-                    func_002A24B0(Unknown5814);
+                    PlayDJResultsEventIntro(Unknown5814);
                 }
                 return 1;
             }
@@ -2343,13 +2343,13 @@ int cSSXAudio::PlayResultsSpeech()
             }
             switch (choice) {
             case 0:
-                func_002A2938();
+                PlayDJHubCharProgress();
                 break;
             case 1:
-                func_002A2CF0(Unknown5810);
+                PlayDJAggression(Unknown5810);
                 break;
             case 2:
-                func_002A2DA0(Unknown5810);
+                PlayDJHighTrickScore(Unknown5810);
                 break;
             }
             Unknown580C = choice;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C6380", func_003C6380);
+INCLUDE_ASM("_UnknownLib/func_003C6380", iSNDmulu64);
 #ifdef SKIP_ASM
 typedef struct {
     unsigned int lo;
@@ -11,7 +11,7 @@ unsigned long __muldi3(unsigned long a, unsigned long b);
 
 // Multiplies two unsigned 32-bit values into a 64-bit result (low word, high word) from the four 16 x 16-bit partial
 // products (devvy SNDI_multiply64; name kept func_).
-tUnknownU64 func_003C6380(unsigned int a, unsigned int b)
+tUnknownU64 iSNDmulu64(unsigned int a, unsigned int b)
 {
     unsigned long al = a & 0xFFFF;
     unsigned long bl = b & 0xFFFF;

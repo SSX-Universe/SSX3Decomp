@@ -64,7 +64,7 @@ void cFEStateMainMenu::onCreateScreen()
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     cBENetworkInterface::networkOpt.bIsNetworkGame = false;
     network->submit();
-    cAudioInterface::bxAudio()->func_0028F140(1);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(1);
     cUIInput* input = mpEngine->mpInput;
     mNumOfCtrl = 0;
     for (int i = 0; i < 2; i++) {

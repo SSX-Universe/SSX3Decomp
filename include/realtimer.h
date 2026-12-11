@@ -18,9 +18,9 @@ extern void (*tmrsub[])(void);
 // Nonzero while in a timer client or other interrupt handler; the thread and mutex code then uses the i... calls
 // (PSP name).
 extern int bInTimerSubroutine;
-extern int D_00450DA0;
-// Sets D_00450DA0 for a video mode (1, 2 or 3).
-void func_003E6690(int mode);
+extern int timerlinerate;
+// Sets timerlinerate for a video mode (1, 2 or 3).
+void TIMER_setvideomode(int mode);
 void TIMER_waitticks(int ticks);
 // The timer's tick rate (PSP name; TIMER_init sets it).
 extern int TIMERhz;
@@ -31,10 +31,10 @@ int TIMER_gettick();
 // Ticks since the last call (FIFA 2005's name).
 int TIMER_elapsedticks(void);
 // Unnamed (in no symbol table): a timeout. Start it, wait for it, test it.
-void func_003E4EE8(void); // clears the tick bookkeeping
-void func_003E4F08(int ticks);
-void func_003E4F40(void);
-int func_003E4F80(void);
+void TIMER_reset(void); // clears the tick bookkeeping
+void TIMER_settimeout(int ticks);
+void TIMER_waittimeout(void);
+int TIMER_testtimeout(void);
 }
 
 #endif /* REALTIMER_H */

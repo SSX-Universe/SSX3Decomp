@@ -35,7 +35,7 @@ public:
 #include "bx/hashname.h"
 #include "ui/uiinput.h"
 #include "ui/uisound.h"
-extern const char* D_004A1540[2]; // "brightps2", ...
+extern const char* kCalibrationImageNames[2]; // "brightps2", ...
 extern cUISoundInterface gUISoundNull; // the silent default sound interface
 
 inline cFEPopupVideoCalibration::~cFEPopupVideoCalibration()
@@ -58,7 +58,7 @@ inline void cFEPopupVideoCalibration::onCreateScreen() {
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[0]));
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(kCalibrationImageNames[0]));
     if (thing) {
         thing->setVisible(true);
     }
@@ -74,11 +74,11 @@ inline bool cFEPopupVideoCalibration::onInputBegin(cUIInput* input)
 {
     if (input->isNext()) {
         if (Unknown048 == 0) {
-            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[0]));
+            cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(kCalibrationImageNames[0]));
             if (thing) {
                 thing->setVisible(false);
             }
-            thing = mpScreen->getObjectByHashName(GetHashValue32(D_004A1540[1]));
+            thing = mpScreen->getObjectByHashName(GetHashValue32(kCalibrationImageNames[1]));
             if (thing) {
                 thing->setVisible(true);
             }

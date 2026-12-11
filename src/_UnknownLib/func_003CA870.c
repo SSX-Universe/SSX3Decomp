@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA870", func_003CA870);
+INCLUDE_ASM("_UnknownLib/func_003CA870", SFILTER_createLPFRC);
 #ifdef SKIP_ASM
 typedef struct Func003CA870Obj {
     /* 0x00 */ void (*unk00)();
@@ -14,11 +14,11 @@ typedef struct Func003CA870Obj {
     /* 0x1C */ int unk1C;
 } Func003CA870Obj;
 
-extern void func_003CA7B8();
+extern void SFILTER_lpfRC();
 
-int func_003CA870(Func003CA870Obj* obj) {
+int SFILTER_createLPFRC(Func003CA870Obj* obj) {
     obj->unk08 = 0;
-    obj->unk00 = func_003CA7B8;
+    obj->unk00 = SFILTER_lpfRC;
     obj->unk0C = 0;
     obj->unk10 = 0;
     obj->unk14 = 0;

@@ -12,7 +12,7 @@ void* MEM_find(const char* name)
             MEMBLOCK* block = mem->bottomblock;
             do {
                 void* data = block + 1;
-                const char* blockname = func_00252658(data);
+                const char* blockname = MEM_name(data);
                 if (blockname && strcasecmp(blockname, name) == 0) {
                     return data;
                 }

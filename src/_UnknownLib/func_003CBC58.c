@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CBC58", func_003CBC58);
+INCLUDE_ASM("_UnknownLib/func_003CBC58", SNDMIXI_runfx);
 #ifdef SKIP_ASM
 // A filter chain node: its process function comes first.
 typedef struct tUnknownNode {
@@ -22,23 +22,23 @@ typedef struct {
 } tUnknownMixer;
 
 extern tUnknownMixer sndmix;
-extern char D_00515D80[];                 // the effect send buffer; the idle count is at 0x1800
-extern char* D_00515D40;                  // the effect description
-extern tUnknownNode** D_00515D44;         // its nodes
-extern tUnknownNode** D_00515D48;         // the output nodes, from 1
-extern int D_00515D58;                    // the channel layout
-extern int D_00517600;                    // the node fed by the send
-extern signed char D_0044E164[][6][6][6]; // which other outputs an output covers
+extern char sndfxsend[];                 // the effect send buffer; the idle count is at 0x1800
+extern char* sndfxdesc;                  // the effect description
+extern tUnknownNode** sndfxnodes;         // its nodes
+extern tUnknownNode** sndfxoutputs;         // the output nodes, from 1
+extern int sndfxlayout;                    // the channel layout
+extern int sndfxnumrecords;                    // the node fed by the send
+extern signed char sndoutputcover[][6][6][6]; // which other outputs an output covers
 
 void* memset(void* dest, int value, int size);
 void func_003C51E8(void* dest, const void* source, int size); // copies
 int SNDI_getb__FPvi(void* data, int bytes);
-void func_003CF798(tUnknownNode* node, void* source);         // sets a node's source
+void SFILTER_sourceinit(tUnknownNode* node, void* source);         // sets a node's source
 
 // Runs the software effect after a mix slice (SNDMIXI_runFx in the DevvyDont decomp; name kept func_): with a send
 // destination the send buffer is copied there; otherwise, until 3000 slices pass without input, the send feeds the
 // effect graph and each output node is mixed into its output and the others it covers. The send buffer is cleared.
-void func_003CBC58(int frames)
+void SNDMIXI_runfx(int frames)
 {
     int done[6];
     void* scratch;
@@ -51,28 +51,28 @@ void func_003CBC58(int frames)
 
     memset(done, 0, 0x18);
     if (sndmix.Unknown14 != 0) {
-        func_003C51E8(sndmix.Unknown14, D_00515D80, frames * 4);
-        memset(D_00515D80, 0, frames * 4);
+        func_003C51E8(sndmix.Unknown14, sndfxsend, frames * 4);
+        memset(sndfxsend, 0, frames * 4);
         return;
     }
-    buffer = D_00515D80;
+    buffer = sndfxsend;
     scratch = sndmix.UnknownB0;
     wet = sndmix.UnknownB4;
     if (++*(int*)(buffer + 0x1800) >= 3000) {
         return;
     }
-    if (SNDI_getb__FPvi(D_00515D40 + (D_00515D58 * 4 + 4), 4) != 0) {
-        func_003CF798(D_00515D44[D_00517600], buffer);
+    if (SNDI_getb__FPvi(sndfxdesc + (sndfxlayout * 4 + 4), 4) != 0) {
+        SFILTER_sourceinit(sndfxnodes[sndfxnumrecords], buffer);
         for (i = 0; i < sndmix.Unknown05; i++) {
             if (done[i] != 0)
                 continue;
-            node = D_00515D48[i + 1];
+            node = sndfxoutputs[i + 1];
             if (node == 0)
                 continue;
             node->Process(node, frames, scratch, wet, i + 1);
             sndmix.Unknown1E0(frames, wet, sndmix.UnknownD0[i], 1.0f);
             done[i] = 1;
-            table = (signed char*)D_0044E164[D_00515D58];
+            table = (signed char*)sndoutputcover[sndfxlayout];
             route = table + sndmix.Unknown05 * 36 + i * 6;
             for (j = 0; j < sndmix.Unknown05; j++, route++) {
                 if (*route >= 0) {
@@ -82,6 +82,6 @@ void func_003CBC58(int frames)
             }
         }
     }
-    memset(D_00515D80, 0, frames * 4);
+    memset(sndfxsend, 0, frames * 4);
 }
 #endif

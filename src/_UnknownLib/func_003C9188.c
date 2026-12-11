@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9188", func_003C9188);
+INCLUDE_ASM("_UnknownLib/func_003C9188", SFILTER_disconnect);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[8];
@@ -10,7 +10,7 @@ typedef struct {
     void* Unknown14;
 } tUnknown003C9188;
 
-int func_003C9188(tUnknown003C9188* source, tUnknown003C9188* target, int output, int input)
+int SFILTER_disconnect(tUnknown003C9188* source, tUnknown003C9188* target, int output, int input)
 {
     if (output == 1 && input == 1 && source->Unknown10 == target && target->Unknown08 == source) {
         source->Unknown10 = 0;

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C6320", func_003C6320);
+INCLUDE_ASM("_UnknownLib/func_003C6320", SNDLINKI_remove);
 #ifdef SKIP_ASM
 typedef struct tUnknownListNode {
     struct tUnknownListNode* next;
@@ -14,7 +14,7 @@ typedef struct {
 } tUnknownList;
 
 // Takes a node off a list.
-void func_003C6320(tUnknownList* list, tUnknownListNode* node)
+void SNDLINKI_remove(tUnknownList* list, tUnknownListNode* node)
 {
     if (node == list->head) {
         list->head = node->next;

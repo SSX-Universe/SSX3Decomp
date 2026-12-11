@@ -35,7 +35,7 @@ public:
 
     // Unnamed (see docs/unnamed_symbols.md).
     void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
-    void func_001BF5A8(cUIState* popup, unsigned int event);
+    void onNetworkSettingsPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ char* Unknown6D0;
 };

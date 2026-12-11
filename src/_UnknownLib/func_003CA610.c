@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CA610", func_003CA610);
+INCLUDE_ASM("_UnknownLib/func_003CA610", SFILTER_unpackxapfinit);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0xC];
@@ -25,20 +25,20 @@ typedef struct {
     unsigned char Unknown38;
 } tUnknown003CA610;
 
-void func_003CA460();
-void func_003CA5E8();
-int func_003CE0E0(int id);
+void SFILTER_unpackxapf();
+void SFILTER_unpackxapfrestore();
+int SNDDRV_getmastervoice(int id);
 int SNDPKTPLAYI_voicetopackethandle(int id);
-int func_003CE118(int id);
+int SNDDRV_getsamplechan(int id);
 int func_003CCEF0(int size);
 void* func_003CCF40(int handle);
 
-void func_003CA610(tUnknown003CA610* object, const tUnknown003CA610Source* source)
+void SFILTER_unpackxapfinit(tUnknown003CA610* object, const tUnknown003CA610Source* source)
 {
-    object->Unknown00 = func_003CA460;
-    object->Unknown04 = func_003CA5E8;
-    object->Unknown30 = SNDPKTPLAYI_voicetopackethandle(func_003CE0E0(source->Unknown1C));
-    object->Unknown38 = func_003CE118(source->Unknown1C);
+    object->Unknown00 = SFILTER_unpackxapf;
+    object->Unknown04 = SFILTER_unpackxapfrestore;
+    object->Unknown30 = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(source->Unknown1C));
+    object->Unknown38 = SNDDRV_getsamplechan(source->Unknown1C);
     object->Unknown2C = source->Unknown24;
     object->Unknown20 = 0;
     object->Unknown24 = source->Unknown0C;

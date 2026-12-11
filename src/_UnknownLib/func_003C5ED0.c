@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5ED0", func_003C5ED0);
+INCLUDE_ASM("_UnknownLib/func_003C5ED0", SNDSYS_setfastram);
 #ifdef SKIP_ASM
 #include "sndsysopts.h"
 
-int func_003C5ED0(void* value1, int value2)
+int SNDSYS_setfastram(void* value1, int value2)
 {
     struct SNDSYSOPTS options;
     SNDSYS_getopts(&options);

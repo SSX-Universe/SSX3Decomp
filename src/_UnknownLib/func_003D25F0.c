@@ -64,9 +64,9 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern unsigned char D_0044F42C;         // set once the library is initialised
-extern char D_0044F42E;
-extern int D_0044F430;                   // the selected id
-extern tUnknownPathPlayer* D_0044F420;   // the selected player
+extern char volscale;
+extern int pflock;                   // the selected id
+extern tUnknownPathPlayer* pfstate;   // the selected player
 extern char D_00495B90[];                // the stream name format (a number and a file name)
 
 int PATHI_switchvoice(int id);
@@ -74,7 +74,7 @@ int PATHI_switchproject(int index);
 int PATH_numtracks(int mask);
 void PATHI_servicetask(void);
 void PATHI_servicetimer(void);
-void func_002AE048(void (*first)(void), void (*second)(void));
+void pathxSND_create(void (*first)(void), void (*second)(void));
 int PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i(char* name, void* opts, int chunks, int maxChunks, char* mem, int size);
 int sprintf(char* out, const char* format, ...);
 
@@ -89,7 +89,7 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
     int i;
     unsigned char* c = (unsigned char*)mem; // the start of mem, then the walk through the path and the name
 
-    if (!D_0044F42C || D_0044F430 || !PATHI_switchproject(-1)) {
+    if (!D_0044F42C || pflock || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     // The lowest set bit of the track mask.
@@ -100,7 +100,7 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
     PATHI_switchvoice(id & (int)player);
 
     result = -0xD;
-    if (D_0044F420->tracks[track] == 0) {
+    if (pfstate->tracks[track] == 0) {
         tUnknownPathTrack* self = (tUnknownPathTrack*)mem;
         int ch;
         int used;
@@ -120,8 +120,8 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
 
         self->Unknown00 = track;
         self->Unknown02 = 0;
-        self->Unknown01 = D_0044F420->Unknown2C;
-        self->Unknown04 = D_0044F42E;
+        self->Unknown01 = pfstate->Unknown2C;
+        self->Unknown04 = volscale;
         self->Unknown24 = (unsigned short)priority;
         level.Unknown0 = -1;
         level.Unknown1 = 0;
@@ -175,22 +175,22 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
             *c = ' ';
         }
 
-        D_0044F420->tracks[track] = self;
+        pfstate->tracks[track] = self;
         if (PATH_numtracks(0x0F000000) == 1) {
-            func_002AE048(PATHI_servicetask, PATHI_servicetimer);
+            pathxSND_create(PATHI_servicetask, PATHI_servicetimer);
         }
         self->name[0xB] = 0;
         self->sound = PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i(self->name, opts, chunks, maxChunks, mem, size);
         if (self->sound < 0) {
-            D_0044F420->tracks[track] = 0;
+            pfstate->tracks[track] = 0;
             result = self->sound;
         } else {
             self->Unknown58 = -1;
             result = 0;
         }
     }
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return result;
 }
 #endif

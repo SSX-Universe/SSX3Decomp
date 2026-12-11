@@ -2,13 +2,13 @@
 #include "util/comm/commendian.h"
 #include "serialwrite.h"
 
-INCLUDE_ASM("_Unknown/func_002D2478", func_002D2478);
+INCLUDE_ASM("_Unknown/func_002D2478", put_data);
 #ifdef SKIP_ASM
 // Writes a word / a byte to the stream (unnamed). Return the bytes written.
 int put_char(char** stream, char value);
 
 // Writes a counted byte array to a comm stream (the writer of get_data; unnamed). Returns the bytes written.
-extern "C" int func_002D2478(char** stream, tUnknownCommDataArray*& data)
+extern "C" int put_data(char** stream, tUnknownCommDataArray*& data)
 {
     int size = writeUInt((unsigned char**)stream, data->Count);
     for (unsigned int i = 0; i < data->Count; i++) {

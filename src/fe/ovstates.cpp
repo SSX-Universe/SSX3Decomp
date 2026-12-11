@@ -604,7 +604,7 @@ void cOVStateManager::openPauseMenu()
     if (network->getIsNetworkGame()) {
         if (cGameComm::mGameComm) {
             if (SSXApp->Game && SSXApp->Game->ControllerUnplugged) {
-                cGameComm::mGameComm->func_00258C00();
+                cGameComm::mGameComm->sendControllerUnpluggedCmd();
             }
             cGameComm::mGameComm->sendPauseCmd(true);
             cGameComm::mGameComm->mPauseTimeout = 0xE10;

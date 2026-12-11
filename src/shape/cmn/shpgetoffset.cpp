@@ -1,9 +1,9 @@
 #include "common.h"
 #include "shape.h"
 
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B3E40);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPE_getpixeloffset);
 #ifdef SKIP_ASM
-int func_003B3E40(const SHAPE* shape, int x, int y, int level)
+int SHAPE_getpixeloffset(const SHAPE* shape, int x, int y, int level)
 {
     int px = x;
     int py = y;
@@ -48,16 +48,16 @@ int func_003B3E40(const SHAPE* shape, int x, int y, int level)
         }
         offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp;
     } else if (shape->Unknown0C & 0x2000) {
-        offset = func_003B4218(px, py, width, height, bpp);
+        offset = SHAPEI_pixeloffset(px, py, width, height, bpp);
     } else {
         offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp;
     }
     return offset + levelOffset;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4010);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPE_getpixeladr);
 #ifdef SKIP_ASM
-void* func_003B4010(const SHAPE* shape, int x, int y, int level)
+void* SHAPE_getpixeladr(const SHAPE* shape, int x, int y, int level)
 {
     const char* data = static_cast<const char*>(INLINESHAPE_data(shape));
     int px = x;
@@ -104,41 +104,41 @@ void* func_003B4010(const SHAPE* shape, int x, int y, int level)
             offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp + levelOffset;
         }
     } else if (shape->Unknown0C & 0x2000) {
-        offset = func_003B4218(px, py, width, height, bpp) + levelOffset;
+        offset = SHAPEI_pixeloffset(px, py, width, height, bpp) + levelOffset;
     } else {
         offset = py * ((width * bpp + 0xF) & ~0xF) + px * bpp + levelOffset;
     }
     return const_cast<char*>(data) + (offset >> 3);
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4218);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset);
 #ifdef SKIP_ASM
-int func_003B4218(int x, int y, int width, int unused, int format)
+int SHAPEI_pixeloffset(int x, int y, int width, int unused, int format)
 {
     int offset = 0;
     switch (format) {
     case 4:
-        offset = func_003B42B0(x, y, width);
+        offset = SHAPEI_pixeloffset4(x, y, width);
         break;
     case 8:
-        offset = func_003B4338(x, y, width);
+        offset = SHAPEI_pixeloffset8(x, y, width);
         break;
     case 0xF:
-        offset = func_003B43C0(x, y, width);
+        offset = SHAPEI_pixeloffset16(x, y, width);
         break;
     case 0x10:
-        offset = func_003B43C0(x, y, width);
+        offset = SHAPEI_pixeloffset16(x, y, width);
         break;
     case 0x20:
-        offset = func_003B4448(x, y, width);
+        offset = SHAPEI_pixeloffset32(x, y, width);
         break;
     }
     return offset;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B42B0);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset4);
 #ifdef SKIP_ASM
-int func_003B42B0(int x, int y, int width)
+int SHAPEI_pixeloffset4(int x, int y, int width)
 {
     int lo = ((y & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
     int lx = (x & 0x18) + ((y & 2) << 1);
@@ -148,11 +148,11 @@ int func_003B42B0(int x, int y, int width)
     return width + lx;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4338);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset8);
 #ifdef SKIP_ASM
 // 88.38%: same operations, the allocator keeps y in a4 instead of a3 and the swizzle column term in a4 instead of a1;
 // see docs/problematic_functions.md.
-int func_003B4338(int x, int y, int width)
+int SHAPEI_pixeloffset8(int x, int y, int width)
 {
     int lo = ((x & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
     int lx = ((x & 8) << 1) + ((y & 2) << 2);
@@ -163,10 +163,10 @@ int func_003B4338(int x, int y, int width)
     return width + lx;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B43C0);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset16);
 #ifdef SKIP_ASM
 // 73.18%: same operations; retail keeps x in a3 (copied from a0) and loads the pieces in another order; see docs/problematic_functions.md.
-int func_003B43C0(int x, int y, int width)
+int SHAPEI_pixeloffset16(int x, int y, int width)
 {
     int pageY = y >> 6;
     int pageX = x >> 6;
@@ -185,9 +185,9 @@ int func_003B43C0(int x, int y, int width)
     return (((b * width) / 2 + a) << 5) | lx;
 }
 #endif
-INCLUDE_ASM("shape/cmn/shpgetoffset", func_003B4448);
+INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset32);
 #ifdef SKIP_ASM
-int func_003B4448(int x, int y, int width)
+int SHAPEI_pixeloffset32(int x, int y, int width)
 {
     return (y * width + x) * 32;
 }

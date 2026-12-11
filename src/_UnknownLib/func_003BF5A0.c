@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF5A0", func_003BF5A0);
+INCLUDE_ASM("_UnknownLib/func_003BF5A0", DTSENC_window6);
 #ifdef SKIP_ASM
 // Windows one block for the DTS analysis filterbank with the 6-tap prototype filter (DTSENC_windowBlock6Tap in
 // DevvyDont's decomp; name kept func_): sixteen passes, each forming four outputs out_j = sum over t < 6 of
 // weights[t] * input[j + 2t] on VU0 (vmula/vmadda), moved out with qmfc2, transposed with MMI and stored with sq.
 // One hand-written block: the counter and pointer steps are scheduled between the stores.
-void func_003BF5A0(void* input, void* weights, void* out)
+void DTSENC_window6(void* input, void* weights, void* out)
 {
     int i = 16;
     __asm__ volatile(

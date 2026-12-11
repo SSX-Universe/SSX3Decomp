@@ -9,7 +9,7 @@ typedef struct tFileInfo {
 } tFileInfo;
 
 // The file system's options (PSP name and first fields; 0x1C in the PSP build). size holds the struct's own size
-// (0x24 here). Every file load allocates and frees through malloc and free (set by func_003DE910). The PSP has
+// (0x24 here). Every file load allocates and frees through malloc and free (set by FILESYS_setmemcallbacks). The PSP has
 // powercallback, REAL_filedevice, DemoCdRoot and UseDisc after free; the PS2 words there are all zero and
 // unidentified. Size 0x24.
 typedef struct FILESYSOPTS {
@@ -149,15 +149,15 @@ int BXFILE_size(const char* name);
 // FILE_size and FILE_loadbigheader that don't abort on failure.
 int FILE_exists(const char* name);
 int FILE_size(const char* name);
-int func_003E17D8(const char* name);
+int FILE_sizez(const char* name);
 void* FILE_loadbigheader(const char* name, int memFlags);
-void* func_003E1F08(const char* name, int memFlags);
+void* FILE_loadbigheaderz(const char* name, int memFlags);
 // Their atoms (static in the original): the size of a file, and a big file's header loaded into new memory.
-int func_003E1728(int priority, void* data);
-int func_003E1C00(int priority, void* data); // the atom of the two list loads below
-int func_003E1C98(int count, const char** names, void** results, int memFlags);
-int func_003E1D00(int count, const char** names, void** results, int memFlags);
-int func_003E1D68(int priority, void* data);
+int filesizeatom(int priority, void* data);
+int scatterloadatom(int priority, void* data); // the atom of the two list loads below
+int FILE_scatterload(int count, const char** names, void** results, int memFlags);
+int FILE_scatterloadz(int count, const char** names, void** results, int memFlags);
+int loadbigheaderatom(int priority, void* data);
 
 // Loads a packed file into the caller's buffer of the given size.
 // Returns the number of bytes copied (0 if the file couldn't be read).
@@ -206,24 +206,24 @@ char* BIG_locateentry(const void* data, const char* name, int index, int* offset
 int BIG_locateoffset(const void* data, const char* name);
 // The address of the named member in a BIG archive, or null.
 void* BIG_locate(const void* data, const char* name);
-int func_003E2D30(const void* data, const char* name);   // BIG_locateoffset through BIG_locateentryz
-void* func_003E2E20(const void* data, const char* name); // BIG_locate through func_003E2D30
+int BIG_locateoffsetz(const void* data, const char* name);   // BIG_locateoffset through BIG_locateentryz
+void* BIG_locatez(const void* data, const char* name); // BIG_locate through BIG_locateoffsetz
 // The number of members in a BIG archive header (0 when data is not one).
 int BIG_count(const void* data);
 // The BIG header type of data (1 for the 16-bit-count format, 2 or 3 for 32-bit counts), or 0.
 int BIG_typeofheader(const void* data);
-int func_003E2740(const void* data);                                   // the version from BIG_debuginfo
-void* func_003E2D60(const void* data, int index);                      // member index's address (BIG_locateentry)
-void* func_003E2DA8(const void* data, int index);                      // member index's address (BIG_locateentryz)
-void func_003E2E50(const void* data, char* names, void** addresses);   // BIG_locate for a comma-separated list
-char* func_003E2F70(const void* data, int index, char* buffer);        // member index's name (BIG_locateentry)
-char* func_003E2FC8(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
+int BIG_version(const void* data);                                   // the version from BIG_debuginfo
+void* BIG_pointer(const void* data, int index);                      // member index's address (BIG_locateentry)
+void* BIG_pointerz(const void* data, int index);                      // member index's address (BIG_locateentryz)
+void BIG_locatemany(const void* data, char* names, void** addresses);   // BIG_locate for a comma-separated list
+char* BIG_name(const void* data, int index, char* buffer);        // member index's name (BIG_locateentry)
+char* BIG_namez(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
 // Sets up the file name table in buffer for count names (FILESYS_initadr).
-int func_003E4040(int count, char* buffer);
+int CDVD_init(int count, char* buffer);
 // Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
-int func_003E3538(int fd);
+int FILEDEV_getstartsector(int fd);
 // FILEDEV_getsize's size call for device 1 (the disc); the last three arguments are 0 there (unnamed).
-int func_003E48D8(int fd, int a, int b, int c);
+int CDVD_getentry(int fd, int a, int b, int c);
 // Finishes the running operation with this success flag and starts the next (PSP name and signature).
 void iFILESYS_CommandCompleteCallback(int success);
 
@@ -232,26 +232,26 @@ void iFILESYS_CommandCompleteCallback(int success);
 int FILESYS_init(int handles, int names, int ops);
 void FILESYS_restore(void);
 // An operation's error code and userdata.
-int func_003DCF10(int op);
-void* func_003DCF40(int op);
+int FILESYS_operror(int op);
+void* FILESYS_opuserdata(int op);
 // Queues an operation that does nothing.
-int func_003DD878(int handle, int priority, void* userdata);
+int FILESYS_null(int handle, int priority, void* userdata);
 // Sets the priority limit of the operations that may start.
-void func_003DDE50(int priority);
+void FILESYS_setminpriority(int priority);
 // Set and copy the current directory.
-void func_003DDE78(const char* path);
-void func_003DDF80(char* dest);
+void FILESYS_setcurrentpath(const char* path);
+void FILESYS_getcurrentpath(char* dest);
 // Called first by FILESYS_restore (unnamed).
-void func_003E44B0(void);
+void CDVD_restore(void);
 // The synchronous task systemInit removes before adding its own (unnamed, 0x3E4000).
-int func_003E4000(void);
+int CDVD_checkread(void);
 // Fills a FILESYSOPTS with the default options (the caller sets size first), and installs one (unnamed).
-void func_003DE928(FILESYSOPTS* opts);
-int func_003DE9B8(const FILESYSOPTS* opts);
+void FILESYS_getopts(FILESYSOPTS* opts);
+int FILESYS_setopts(const FILESYSOPTS* opts);
 // The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
 int FILEDEV_readexec(void); // returns 0
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
-int func_003E4648(int fd, void* data, int offset, int size);
+int CDVD_readstep(int fd, void* data, int offset, int size);
 
 #ifdef __cplusplus
 }
@@ -274,11 +274,11 @@ extern volatile tUnknownFileDevReadReq gReadRequest;
 // Declared without a size so it is reached by address, not $gp.
 extern int D_00450C40[];
 // Where that file's read position is, so a read that continues it needs no seek (FILEDEV_readexec; unnamed).
-extern int D_00450C4C[];
-// The disc and host path prefixes func_003DDE78 recognises, the current directory it keeps, its "/" and the
+extern int hostreadpos[];
+// The disc and host path prefixes FILESYS_setcurrentpath recognises, the current directory it keeps, its "/" and the
 // memory FILESYS_restore frees. Declared without sizes so they are reached by address, not $gp.
-extern const char* D_00450C08[];
-extern const char* D_00450C50[];
+extern const char* hostroot[];
+extern const char* hostdevice[];
 extern char currentdirectory[];
 extern char D_00495D78[];
 extern char* pFileDeviceMem[];
@@ -334,7 +334,7 @@ struct HANDLE_def {
     } info;
     /* 0x004 */ int length;
     /* 0x008 */ int bigoffset; // 0 for a file on the device
-    /* 0x00C */ int Unknown0C;  // func_003E3538's result at open
+    /* 0x00C */ int Unknown0C;  // FILEDEV_getstartsector's result at open
     /* 0x010 */ char name[0x100];
 };
 

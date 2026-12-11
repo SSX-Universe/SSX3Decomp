@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F61D0", func_003F61D0);
+INCLUDE_ASM("_UnknownLib/func_003F61D0", UsbKbdInit);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x88];
@@ -26,39 +26,39 @@ typedef struct {
     void (*UnknownC0)();
 } tUnknown00525F80;
 
-extern tUnknown00525F80 D_00525F80;
+extern tUnknown00525F80 usbkbdstate;
 
-int func_003F5DA8(const char* path, const char* args);
+int UsbKbdLoadModule(const char* path, const char* args);
 int func_0040C028(int* count);
-void func_003F6358();
-void func_003F61C8();
-void func_003F5F08(void);
-int func_003F5F88(void);
+void UsbKbdConfigure();
+void UsbKbdNullCallback();
+void UsbKbdUpdateInfo(void);
+int UsbKbdCheckConnections(void);
 
-int func_003F61D0(const char* path, const char* args, tUnknown00525F80Entry* entries, void (*first)(),
+int UsbKbdInit(const char* path, const char* args, tUnknown00525F80Entry* entries, void (*first)(),
                   void (*second)())
 {
     int i;
-    if (func_003F5DA8(path, args) < 0 || func_0040C028(&D_00525F80.Unknown90) == -1) {
+    if (UsbKbdLoadModule(path, args) < 0 || func_0040C028(&usbkbdstate.Unknown90) == -1) {
         return -1;
     }
-    if (D_00525F80.Unknown90 > 8) {
-        D_00525F80.Unknown90 = 8;
+    if (usbkbdstate.Unknown90 > 8) {
+        usbkbdstate.Unknown90 = 8;
     }
-    D_00525F80.UnknownA8 = entries;
-    for (i = 0; i < D_00525F80.Unknown90; i++) {
-        D_00525F80.Unknown10[i] = 0;
-        D_00525F80.Unknown94[i] = 0;
+    usbkbdstate.UnknownA8 = entries;
+    for (i = 0; i < usbkbdstate.Unknown90; i++) {
+        usbkbdstate.Unknown10[i] = 0;
+        usbkbdstate.Unknown94[i] = 0;
         entries[i].Unknown88 = 0;
     }
-    D_00525F80.UnknownA4 = 0;
-    D_00525F80.UnknownB8 = 0x3C;
-    D_00525F80.UnknownB4 = 0x3C;
-    D_00525F80.UnknownA0 = 0;
-    D_00525F80.UnknownBC = first ? first : func_003F6358;
-    D_00525F80.UnknownC0 = second ? second : func_003F61C8;
-    func_003F5F08();
-    while (func_003F5F88()) {
+    usbkbdstate.UnknownA4 = 0;
+    usbkbdstate.UnknownB8 = 0x3C;
+    usbkbdstate.UnknownB4 = 0x3C;
+    usbkbdstate.UnknownA0 = 0;
+    usbkbdstate.UnknownBC = first ? first : UsbKbdConfigure;
+    usbkbdstate.UnknownC0 = second ? second : UsbKbdNullCallback;
+    UsbKbdUpdateInfo();
+    while (UsbKbdCheckConnections()) {
     }
     return 0;
 }

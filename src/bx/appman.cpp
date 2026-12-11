@@ -4,7 +4,7 @@
 #include "_Unknown/cAppModule.h"
 #include "synctask.h"
 
-int func_00319D18(int, int);
+int betweenModules(int, int);
 void func_00319D10();
 
 INCLUDE_ASM("bx/appman", __7cAppMan);
@@ -101,7 +101,7 @@ void cAppMan::mainLoop()
                 ActiveModule->purge();
                 checkHalt();
                 delete ActiveModule;
-                func_00319D18(1, 1);
+                betweenModules(1, 1);
                 func_00319D10();
                 updates = 0;
                 ActiveModule = LoadingModule;

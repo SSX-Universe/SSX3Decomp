@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B8700", func_003B8700);
+INCLUDE_ASM("_UnknownLib/func_003B8700", SNDCTRL_drylevel);
 #ifdef SKIP_ASM
 /* include/snd.h is C++ only, so what this function uses is declared here (names from the PSP build; the callees
    with C++ names use their compiler names). */
@@ -19,11 +19,11 @@ extern tUnknownSndGlobals sndgs;
 
 int SNDVOICEI_get__Fi(int sound);
 int iSNDpatchkey__FiPi(int voice, int* channel);
-void func_003C2EC8(int channel);
+void SNDPLATFORM_setdrylevel(int channel);
 
 /* Sets a sound's dry level: stores it in every channel the sound's voice patch key walks and applies it to the
-   driver (func_003C2EC8, PSP SNDDRV_applyDryLevel). Returns the voice index, negative for a dead handle. */
-int func_003B8700(int sound, int drylevel)
+   driver (SNDPLATFORM_setdrylevel, PSP SNDDRV_applyDryLevel). Returns the voice index, negative for a dead handle. */
+int SNDCTRL_drylevel(int sound, int drylevel)
 {
     int voice;
     int channel;
@@ -33,7 +33,7 @@ int func_003B8700(int sound, int drylevel)
         channel = -1;
         while (iSNDpatchkey__FiPi(voice, &channel) != 0) {
             sndgs.chan[channel].drylevel = drylevel;
-            func_003C2EC8(channel);
+            SNDPLATFORM_setdrylevel(channel);
         }
     }
     return voice;

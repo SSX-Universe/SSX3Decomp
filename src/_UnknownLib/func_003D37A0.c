@@ -25,7 +25,7 @@ typedef struct {
     short Target;
 } tUnknownBranch;
 
-extern tUnknown0044F420* D_0044F420[];
+extern tUnknown0044F420* pfstate[];
 
 // Picks the node that follows path node `node` for a selector value from the node's branch table (PATHI_pickBranch
 // in DevvyDont's decomp; name kept func_): the first branch whose range holds the selector wins, else the branch with
@@ -33,7 +33,7 @@ extern tUnknown0044F420* D_0044F420[];
 // as the selector and counts it down.
 int PATHI_nextnode(int node, int selector)
 {
-    tUnknown0044F420* pathPlayer = D_0044F420[0];
+    tUnknown0044F420* pathPlayer = pfstate[0];
     int nextNode = -1;
     unsigned int* nodeRec = pathPlayer->Unknown34 + pathPlayer->Unknown38[node];
     unsigned int w0 = nodeRec[0];

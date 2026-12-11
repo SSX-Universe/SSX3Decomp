@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BFB90", func_003BFB90);
+INCLUDE_ASM("_UnknownLib/func_003BFB90", DTSENC_transform5);
 #ifdef SKIP_ASM
 // Transform stage of the DTS filterbank: pairwise row sums over four blocks of eight vec4 rows on VU0 (DTSENC_transformStage5
 // in DevvyDont's decomp; name kept func_). The first block forms vf1+vf2, vf3+vf4, vf2+vf3 and vf6+vf8, the next three
 // vf2+vf4 and vf6+vf8, the other rows passing through. One hand-written block, as the retail loop interleaves the
-// counter and pointer updates with the stores (the same style as func_003BF8D0).
-void func_003BFB90(void* src, void* dst)
+// counter and pointer updates with the stores (the same style as DTSENC_transform2).
+void DTSENC_transform5(void* src, void* dst)
 {
     int i;
     __asm__ volatile(".set noreorder

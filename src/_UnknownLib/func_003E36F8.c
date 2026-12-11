@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E36F8", func_003E36F8);
+INCLUDE_ASM("_UnknownLib/func_003E36F8", CDVD_hashname);
 #ifdef SKIP_ASM
 unsigned int strlen(const char* s);
 
 // A hash of a non-empty string, last character first.
-int func_003E36F8(const char* name, int hash)
+int CDVD_hashname(const char* name, int hash)
 {
     const char* p = name + strlen(name) - 1;
     do {

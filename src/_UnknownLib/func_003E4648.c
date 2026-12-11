@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E4648", func_003E4648);
+INCLUDE_ASM("_UnknownLib/func_003E4648", CDVD_readstep);
 #ifdef SKIP_ASM
 // A file table entry; a name follows it, so the entries are longer than this.
 typedef struct {
@@ -37,8 +37,8 @@ typedef struct {
     char* buffer;              // 0x3C
 } tUnknownCdState;
 
-extern tUnknownCdOptions D_00450C58 __attribute__((section(".data")));
-extern tUnknownCdState D_00519C40;
+extern tUnknownCdOptions cdoptions __attribute__((section(".data")));
+extern tUnknownCdState gDiscState;
 
 void MEM_copy(void* dest, void* source, int count);
 void SignalSema(int sema);
@@ -50,14 +50,14 @@ static inline void NextStep(tUnknownCdRead* read, int count)
 {
     if (count < 0x800) {
         read->sectors = 1;
-        D_00519C40.flags |= 1;
+        gDiscState.flags |= 1;
         read->chunk = count;
     } else if ((int)read->dest & 0x3F) {
         read->sectors = 1;
-        D_00519C40.flags |= 1;
+        gDiscState.flags |= 1;
         read->chunk = 0x800;
     } else {
-        D_00519C40.flags &= ~1;
+        gDiscState.flags &= ~1;
         read->chunk = count & ~0x7FF;
         read->sectors = read->chunk >> 11;
     }
@@ -66,11 +66,11 @@ static inline void NextStep(tUnknownCdRead* read, int count)
 // 88.80%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
-int func_003E4648(int file, char* dest, int offset, int size)
+int CDVD_readstep(int file, char* dest, int offset, int size)
 {
-    tUnknownCdEntry* entry = (tUnknownCdEntry*)(D_00519C40.table + (file - 1) * (D_00450C58.nameLength + 0xC));
+    tUnknownCdEntry* entry = (tUnknownCdEntry*)(gDiscState.table + (file - 1) * (cdoptions.nameLength + 0xC));
     int length = entry->size - offset;
-    tUnknownCdRead* read = &D_00519C40.read;
+    tUnknownCdRead* read = &gDiscState.read;
 
     if (length >= size) {
         length = size;
@@ -79,15 +79,15 @@ int func_003E4648(int file, char* dest, int offset, int size)
     read->dest = dest;
     if (read->head != 0) {
         read->sectors = 1;
-        D_00519C40.flags |= 1;
+        gDiscState.flags |= 1;
         read->chunk = read->head + length > 0x800 ? 0x800 - read->head : length;
     } else {
         NextStep(read, length);
     }
     read->remaining = length - read->chunk;
     read->sector = entry->sector + offset / 0x800;
-    if (read->sector == D_00519C40.buffered && read->chunk <= 0x800) {
-        MEM_copy(read->dest, D_00519C40.buffer + read->head, read->chunk);
+    if (read->sector == gDiscState.buffered && read->chunk <= 0x800) {
+        MEM_copy(read->dest, gDiscState.buffer + read->head, read->chunk);
         if (read->remaining > 0) {
             read->head = 0;
             read->dest += read->chunk;
@@ -95,14 +95,14 @@ int func_003E4648(int file, char* dest, int offset, int size)
             NextStep(read, read->remaining);
             read->remaining -= read->chunk;
         } else {
-            D_00519C40.flags &= ~2;
+            gDiscState.flags &= ~2;
             iFILESYS_CommandCompleteCallback(1);
             return length;
         }
     }
-    D_00519C40.flags |= 0xA;
-    D_00519C40.command = 3;
-    SignalSema(D_00519C40.sema);
+    gDiscState.flags |= 0xA;
+    gDiscState.command = 3;
+    SignalSema(gDiscState.sema);
     return length;
 }
 #endif

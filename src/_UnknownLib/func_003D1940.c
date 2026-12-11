@@ -14,10 +14,10 @@ typedef struct {
     int UnknownDC[0x10];
 } tUnknown0044F420;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
-extern int D_0044F430[];
-extern tUnknown0044F420* D_0044F420[];
+extern int pflock[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_switchproject(int value);
 void PATHI_releaseevent(int slot, int mode);
@@ -30,16 +30,16 @@ void PATH_clearallevents(unsigned int mask)
     int i, j;
     unsigned int fl, classBits, groupBits;
     if (D_0044F42C[0] != 0) {
-        if (D_0044F430[0] == 0) {
+        if (pflock[0] == 0) {
             if (PATHI_switchproject(-1) != 0) {
                 for (i = 0; i < 4; i++) {
-                    if (D_00517610[i].Unknown34 != 0) {
-                        fl = D_00517610[i].Unknown30;
+                    if (pfstates[i].Unknown34 != 0) {
+                        fl = pfstates[i].Unknown30;
                         classBits = fl & 0xF0000000;
                         if ((classBits & mask) != 0 && (groupBits = fl & 0x0F000000, (groupBits & mask) != 0)) {
                             if (PATHI_switchproject(i & 0xFF) != 0) {
                                 for (j = 0; j < 0x10; j++) {
-                                    if (D_0044F420[0]->UnknownDC[j] != 0) {
+                                    if (pfstate[0]->UnknownDC[j] != 0) {
                                         PATHI_releaseevent(j, 2);
                                     }
                                 }
@@ -47,8 +47,8 @@ void PATH_clearallevents(unsigned int mask)
                         }
                     }
                 }
-                D_0044F420[0] = 0;
-                D_0044F430[0] = 0;
+                pfstate[0] = 0;
+                pflock[0] = 0;
             }
         }
     }

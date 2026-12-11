@@ -28,10 +28,10 @@ void NetGameLinkDestroy(NetGameLinkRefT* link)
 }
 #endif
 
-INCLUDE_ASM("netgame/netgamelink", func_003E6878);
+INCLUDE_ASM("netgame/netgamelink", _NetGameLinkStatusCallback);
 #ifdef SKIP_ASM
 // The 'stat' call's completion: copies the status the IOP wrote. The link comes in as the ninth argument.
-int func_003E6878(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
+int _NetGameLinkStatusCallback(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7,
                   NetGameLinkRefT* link)
 {
     link->status = *(NetGameLinkStatusT*)UNCACHED(link->statusBuf);
@@ -55,11 +55,11 @@ NetGameLinkStatusT* NetGameLinkStatus(NetGameLinkRefT* link)
         link->statusBusy = 1;
         RpcBind(sLinkStatusState, 'gmlk', 'stat');
         if (!sync) {
-            RpcCall(sLinkStatusState, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)func_003E6878,
+            RpcCall(sLinkStatusState, 0, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, (int)_NetGameLinkStatusCallback,
                           link);
         } else {
             RpcCall(sLinkStatusState, 1, link->handle, 0, 0, 0, (int)link->statusBuf, 0x150, 1, 0);
-            func_003E6878(0, 0, 0, 0, 0, 0, 0, 0, link);
+            _NetGameLinkStatusCallback(0, 0, 0, 0, 0, 0, 0, 0, link);
         }
     }
     return &link->status;

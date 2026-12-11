@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CAC88", func_003CAC88);
+INCLUDE_ASM("_UnknownLib/func_003CAC88", applyaction);
 #ifdef SKIP_ASM
-// The time-stretch filter's state; only what this function uses is declared (see func_003CAFD0).
+// The time-stretch filter's state; only what this function uses is declared (see stretch).
 typedef struct {
     char Unknown00[0x2C];
     int Unknown2C;     // the window size, in frames
@@ -15,13 +15,13 @@ typedef struct {
 } tUnknownStretchState;
 
 void func_003C51E8(void* dest, void* source, int size);
-void func_003CAA28(void* a, void* b, void* out, int size, int shift); // crossfade
+void crossfade(void* a, void* b, void* out, int size, int shift); // crossfade
 
 // Applies the time-stretcher's action to the next window of input (applyaction in DevvyDont's decomp; name kept
 // func_): with no shift the window is copied to the output buffer; a positive shift copies part of it and cross-fades
 // the rest with the next window; a negative shift cross-fades and then copies the extra frames. Updates the input left,
 // the output frames ready and the input cursor, and resets the pending-window count and the output read index.
-void func_003CAC88(tUnknownStretchState* stretcher, char** cursor, int shift)
+void applyaction(tUnknownStretchState* stretcher, char** cursor, int shift)
 {
     char* prevBlock;
     char* nextBlock;
@@ -41,13 +41,13 @@ void func_003CAC88(tUnknownStretchState* stretcher, char** cursor, int shift)
         if (shift > 0) {
             int shiftBytes = shift * 4;
             func_003C51E8(&stretcher->Unknown838[0], prevBlock, shiftBytes);
-            func_003CAA28(prevBlock, nextBlock, &stretcher->Unknown838[shift], stretcher->Unknown2C, shift);
+            crossfade(prevBlock, nextBlock, &stretcher->Unknown838[shift], stretcher->Unknown2C, shift);
             stretcher->Unknown30 = stretcher->Unknown30 - stretcher->Unknown2C;
             stretcher->Unknown38 = stretcher->Unknown2C + shift;
             *cursor = nextBlock;
         } else {
             int blockLen, consumed, n;
-            func_003CAA28(prevBlock, nextBlock, &stretcher->Unknown838[0], stretcher->Unknown2C, shift);
+            crossfade(prevBlock, nextBlock, &stretcher->Unknown838[0], stretcher->Unknown2C, shift);
             blockLen = stretcher->Unknown2C;
             func_003C51E8(&stretcher->Unknown838[blockLen], nextBlock - shift * 4, (blockLen + shift) * 4);
             n = stretcher->Unknown2C;

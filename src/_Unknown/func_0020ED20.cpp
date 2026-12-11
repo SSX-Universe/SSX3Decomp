@@ -11,7 +11,7 @@ struct tUnknownRiderEntry {
     /* 0x00 */ int Unknown00;
     char Unknown04[0x14];
 };
-extern tUnknownRiderEntry D_004C8BC8[];
+extern tUnknownRiderEntry gRadarRiderInfo[];
 void updateRadarRider(int index);
 
 // Clears the table of entries for the riders in the AI and the flag that says it is in use (unnamed).
@@ -21,7 +21,7 @@ void updateRadarRiders()
         cAI* ai = SSXApp->Game->AI;
         for (int i = 0; i < ai->NumberOfRidersAllocated; i++) {
             updateRadarRider(i);
-            D_004C8BC8[i].Unknown00 = 0;
+            gRadarRiderInfo[i].Unknown00 = 0;
         }
         gRadarRidersReset = 0;
     }

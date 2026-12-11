@@ -21,8 +21,8 @@ typedef struct {
     int Unknown91C; // the number of pending events
 } tUnknown0044F420;
 
-extern tUnknown0044F420* D_0044F420[];
-extern void (*D_0044F428[])(tUnknownPathEventHeader* event, int mode); // the release hook
+extern tUnknown0044F420* pfstate[];
+extern void (*eventrelease[])(tUnknownPathEventHeader* event, int mode); // the release hook
 
 void* memcpy(void* dest, const void* source, unsigned int size);
 
@@ -32,7 +32,7 @@ void* memcpy(void* dest, const void* source, unsigned int size);
 // cancelled, 3 finished). The slot list is then shifted down and the count decremented.
 void PATHI_releaseevent(int idx, int mode)
 {
-    tUnknownPathEventHeader* event = D_0044F420[0]->Unknown00DC[idx];
+    tUnknownPathEventHeader* event = pfstate[0]->Unknown00DC[idx];
     int size = (event->Unknown0E & 0x3F) * 16 + 16;
     tUnknownPathEventHeader save;
     char* end;
@@ -40,23 +40,23 @@ void PATHI_releaseevent(int idx, int mode)
     unsigned int i;
     tUnknownPathEventHeader** slots;
     save = *event; // dead copy, kept: retail copies the header to the stack
-    end = (char*)D_0044F420[0] + 0x91C;
-    if ((char*)event >= (char*)D_0044F420[0] + 0x11C && (char*)event < end) {
+    end = (char*)pfstate[0] + 0x91C;
+    if ((char*)event >= (char*)pfstate[0] + 0x11C && (char*)event < end) {
         memcpy(event, (char*)event + size, end - (char*)event);
-        slots = D_0044F420[0]->Unknown00DC;
+        slots = pfstate[0]->Unknown00DC;
         for (i = 0; i < 17; i++) {
             tUnknownPathEventHeader* slotEvent = *slots;
             if (slotEvent > event && (char*)slotEvent < end)
                 *slots = (tUnknownPathEventHeader*)((char*)slotEvent - size);
             slots++;
         }
-    } else if (D_0044F428[0]) {
-        D_0044F428[0](event, mode);
+    } else if (eventrelease[0]) {
+        eventrelease[0](event, mode);
     }
-    pathPlayer = D_0044F420[0];
+    pathPlayer = pfstate[0];
     pathPlayer->Unknown00DC[idx] = 0;
     for (idx++; idx < 16; idx++)
         pathPlayer->Unknown00DC[idx - 1] = pathPlayer->Unknown00DC[idx];
-    D_0044F420[0]->Unknown91C--;
+    pfstate[0]->Unknown91C--;
 }
 #endif

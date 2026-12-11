@@ -14,9 +14,9 @@ int USTR_length(const unsigned short* str)
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/ustrcore", func_003DBCD8);
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_findchar);
 #ifdef SKIP_ASM
-int func_003DBCD8(const unsigned short* str, unsigned short ch)
+int USTR_findchar(const unsigned short* str, unsigned short ch)
 {
     int index;
     for (index = 0; str[index] != 0; index++) {
@@ -28,9 +28,9 @@ int func_003DBCD8(const unsigned short* str, unsigned short ch)
 }
 #endif
 
-INCLUDE_ASM("realcore/std/cmn/ustrcore", func_003DBD18);
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_find);
 #ifdef SKIP_ASM
-int func_003DBD18(const unsigned short* str, const unsigned short* sub)
+int USTR_find(const unsigned short* str, const unsigned short* sub)
 {
     int length = USTR_length(sub);
     int index;

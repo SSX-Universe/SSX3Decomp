@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF6F8", func_003CF6F8);
+INCLUDE_ASM("_UnknownLib/func_003CF6F8", SFILTER_splitterinit);
 #ifdef SKIP_ASM
 typedef struct {
     int (*Unknown00)();
@@ -17,13 +17,13 @@ typedef struct {
     short Unknown26;
 } tUnknown003CF6F8;
 
-int func_003CF5D0();
-void func_003CF6D0();
+int SFILTER_splitter();
+void SFILTER_splitterrestore();
 
-int func_003CF6F8(tUnknown003CF6F8* object)
+int SFILTER_splitterinit(tUnknown003CF6F8* object)
 {
-    object->Unknown04 = func_003CF6D0;
-    object->Unknown00 = func_003CF5D0;
+    object->Unknown04 = SFILTER_splitterrestore;
+    object->Unknown00 = SFILTER_splitter;
     object->Unknown08 = 0;
     object->Unknown0C = 0;
     object->Unknown10 = 0;

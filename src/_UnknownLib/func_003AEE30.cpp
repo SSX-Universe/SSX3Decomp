@@ -2,7 +2,7 @@
 #include "movie/movieplayer.h"
 #include "snd.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AEE30", func_003AEE30);
+INCLUDE_ASM("_UnknownLib/func_003AEE30", DestroyAudio);
 #ifdef SKIP_ASM
 // The audio stream object CreateAudio builds (name unknown).
 struct tUnknown003AEE30 {
@@ -13,7 +13,7 @@ struct tUnknown003AEE30 {
 };
 
 // Its destructor: destroys the SND stream and frees the buffer, then frees itself when bit 0 of the flags is set.
-extern "C" void func_003AEE30(tUnknown003AEE30* self, int flags)
+extern "C" void DestroyAudio(tUnknown003AEE30* self, int flags)
 {
     if (self->Unknown04) {
         SNDSTRM_destroy(self->Unknown0C);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C90C0", func_003C90C0);
+INCLUDE_ASM("_UnknownLib/func_003C90C0", SFILTER_connect);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[8];
@@ -12,7 +12,7 @@ typedef struct {
     unsigned char Unknown1A;
 } tUnknown003C90C0;
 
-int func_003C90C0(tUnknown003C90C0* source, tUnknown003C90C0* target, int output, int input)
+int SFILTER_connect(tUnknown003C90C0* source, tUnknown003C90C0* target, int output, int input)
 {
     if (output == 1 && input == 1 && !target->Unknown08) {
         source->Unknown10 = target;

@@ -1,15 +1,15 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E4000", func_003E4000);
+INCLUDE_ASM("_UnknownLib/func_003E4000", CDVD_checkread);
 #ifdef SKIP_ASM
-extern int D_00519C40[];
-void func_003E3D78();
+extern int gDiscState[];
+void CDVD_recoverread();
 
-int func_003E4000()
+int CDVD_checkread()
 {
-    if ((D_00519C40[0] & 6) == 6) {
-        D_00519C40[0] &= ~6;
-        func_003E3D78();
+    if ((gDiscState[0] & 6) == 6) {
+        gDiscState[0] &= ~6;
+        CDVD_recoverread();
     }
     return 0;
 }

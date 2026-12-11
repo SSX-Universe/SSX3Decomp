@@ -272,7 +272,7 @@ void cFEStateCharEquip::onCreateScreen()
     mPlayerRotation = 0;
     mPan = -1.0f;
     update3DPositions();
-    cAudioInterface::bxAudio()->func_0028F140(2);
+    cAudioInterface::bxAudio()->SetFrontEndMusicState(2);
 }
 #endif
 
@@ -517,7 +517,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
             mFolderStack[mCurrentStackPos] = folder;
             buildItemList(folder);
             refreshMenu(1, 1);
-            if (folder == D_004A11E0)
+            if (folder == gEquipCameraFolder)
                 mCameraState = 3;
             return;
         }
@@ -547,7 +547,7 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case cUIState::kONPREV:
         if (mCurrentStackPos > 0) {
-            if (mFolderStack[mCurrentStackPos] == D_004A11E0)
+            if (mFolderStack[mCurrentStackPos] == gEquipCameraFolder)
                 mCameraState = 4;
             updateHeading(mFolderStack[mCurrentStackPos - 1]);
             buildItemList(mFolderStack[mCurrentStackPos - 1]);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C96F0", func_003C96F0);
+INCLUDE_ASM("_UnknownLib/func_003C96F0", SFILTER_unpackmtpf);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -34,7 +34,7 @@ void* memset(void* dest, int value, int size);
 
 // Decodes up to `frames` frames into output, fetching the next packet when the current one runs out, and
 // returns how many were decoded.
-int func_003C96F0(tUnknownStream* stream, int frames, int unused, int* output)
+int SFILTER_unpackmtpf(tUnknownStream* stream, int frames, int unused, int* output)
 {
     int done = 0;
     tUnknownDecodeState state;

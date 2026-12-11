@@ -122,9 +122,9 @@ void cPS2GraphicsMan::WriteImageUpload16x16(int x, int y, char** packet)
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036ABA0__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2glow", CopyFogSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_0036ABA0(int index)
+void cPS2GraphicsMan::CopyFogSettings(int index)
 {
     tUnknownDepthFogState* state = &Unknown6C64[index];
     state->NearPlane = cDepthFog::NearPlane();
@@ -146,7 +146,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
         return;
     }
     if (cDepthFog::m_OverrideWP != 0) {
-        func_0036ABA0(index);
+        CopyFogSettings(index);
     }
     tUnknownDepthFogState* state = &Unknown6C64[index];
     if (state->Density == 0.0f && state->Exponent != 0) {
@@ -682,9 +682,9 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
 }
 #endif
 
-INCLUDE_ASM("render/ps2glow", func_0036C740__15cPS2GraphicsMani);
+INCLUDE_ASM("render/ps2glow", CopyGlowSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-void cPS2GraphicsMan::func_0036C740(int index)
+void cPS2GraphicsMan::CopyGlowSettings(int index)
 {
     tUnknownLightGlowState* state = &Unknown6CD4[index];
     state->MinIntensity = cLightGlow::PS2MinIntensity();
@@ -708,7 +708,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
         return;
     }
     if (cLightGlow::m_OverrideWP != 0) {
-        func_0036C740(index);
+        CopyGlowSettings(index);
     }
     tUnknownLightGlowState* glow = &Unknown6CD4[index];
     int alpha[4] = {

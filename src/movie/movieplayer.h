@@ -148,7 +148,7 @@ public:
     PspAvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound);
     PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                 int preload, int noSound);
-    // The PS2 also has constructors that take the extra arguments func_003ADEC8 does (the two unknowns the other
+    // The PS2 also has constructors that take the extra arguments Init does (the two unknowns the other
     // constructors pass as 0); the second defaults preload to 2.
     PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                 int audioBufferSize, int preload, int noSound);
@@ -170,9 +170,9 @@ public:
     int SetVolume(int volume);
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
-    // Unnamed (func_003ADEC8): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
+    // Unnamed (Init): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
     // pass as 0 (a second file and buffer for the audio).
-    void func_003ADEC8(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+    void Init(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                        int audioBufferSize, int preload, int noSound);
 
     /* 0x00 */ void* Unknown00; // the movie audio player (a PspAudioPlayer; IsAudioFinished asks it whether it has finished)
@@ -183,7 +183,7 @@ public:
     /* 0x14 */ int Unknown14; // non-zero when Unknown34 is a stream too
     /* 0x18 */ int Unknown18; // how the sources are read: 0 streamed, 1 loaded first, 2 from memory
     /* 0x1C */ int Unknown1C; // when zero, GetFirstFrame makes the audio stream
-    /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks func_003DE928 fills in
+    /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks FILESYS_getopts fills in
     /* 0x24 */ int Unknown24; // an async file handle; Unknown20 receives its data
     /* 0x28 */ void* Unknown28; // likewise
     /* 0x2C */ int Unknown2C; // likewise for Unknown28
@@ -295,13 +295,13 @@ public:
 // Unnamed (src/_UnknownLib/GetFrameRate): the decoder's codec's frame rate, 0 without a codec.
 float GetFrameRate(RCMP::DECODER* decoder);
 
-// A function of the movie library's C code (unnamed; _UnknownLib/func_003B11F0): whether a stream block's tag starts an
+// A function of the movie library's C code (unnamed; _UnknownLib/IsVideoChunkTag): whether a stream block's tag starts an
 // MPEG chunk.
 extern "C" {
-int func_003B11F0(int tag);
+int IsVideoChunkTag(int tag);
 // The MPEG header reader (unnamed): points the bit buffer at data, and reads the headers up to the first picture.
-void func_003B1228(int data);
-int func_003B13D8(void);
+void Initialize_Buffer(int data);
+int Get_Hdr(void);
 }
 
 #endif /* MOVIE_MOVIEPLAYER_H */

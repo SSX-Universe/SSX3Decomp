@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C7138", func_003C7138);
+INCLUDE_ASM("_UnknownLib/func_003C7138", SNDrelease);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (the C++ callees by their compiler names).
 typedef struct {
@@ -33,7 +33,7 @@ int SNDPLATFORM_stop__Fi(int key);
 
 // Releases a sound: moves each of its voices into the release part of its volume envelope (a voice with no release
 // segment is stopped). Returns the voice found, negative when the sound is gone. (devvy SNDrelease)
-int func_003C7138(int handle)
+int SNDrelease(int handle)
 {
     int key;
     int voice = SNDVOICEI_get__Fi(handle);

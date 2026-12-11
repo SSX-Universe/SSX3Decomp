@@ -16,10 +16,10 @@ typedef struct {
     void* Unknown58[24]; // the voices
 } tUnknown0044F420;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 extern unsigned char D_0044F42C[];
-extern int D_0044F430[];
-extern tUnknown0044F420* D_0044F420[];
+extern int pflock[];
+extern tUnknown0044F420* pfstate[];
 
 int PATHI_switchproject(int value);
 void PATHI_setsfxfade(void* voice, int sendTarget, int unused, int level);
@@ -37,15 +37,15 @@ void PATH_sfxfade(unsigned int mask, int sendTarget, int b)
     int i, j;
     if (D_0044F42C[0] == 0)
         return;
-    if (D_0044F430[0] != 0)
+    if (pflock[0] != 0)
         return;
     if (PATHI_switchproject(-1) == 0)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
-        if (D_00517610[i].Unknown34 == 0)
+        if (pfstates[i].Unknown34 == 0)
             continue;
-        playerMask = D_00517610[i].Unknown30;
+        playerMask = pfstates[i].Unknown30;
         if (has(playerMask & 0xF0000000, mask) == 0)
             continue;
         if (has(playerMask & 0x0F000000, mask) == 0)
@@ -53,13 +53,13 @@ void PATH_sfxfade(unsigned int mask, int sendTarget, int b)
         if (PATHI_switchproject(i) == 0)
             continue;
         for (j = 0; j < 24; j++) {
-            void* pathVoice = D_0044F420[0]->Unknown58[j];
+            void* pathVoice = pfstate[0]->Unknown58[j];
             if (pathVoice != 0 && (((mask >> j) ^ 1) & 1) == 0) {
-                PATHI_setsfxfade(pathVoice, sendTarget, b, D_0044F420[0]->Unknown18);
+                PATHI_setsfxfade(pathVoice, sendTarget, b, pfstate[0]->Unknown18);
             }
         }
     }
-    D_0044F430[0] = 0;
-    D_0044F420[0] = 0;
+    pflock[0] = 0;
+    pfstate[0] = 0;
 }
 #endif

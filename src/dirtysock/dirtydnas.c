@@ -8,8 +8,8 @@ extern void (*_DirtyDnasRelInit)(void* param, int flags);
 extern int (*_DirtyDnasRelUpdt)(int idle);
 extern int (*_DirtyDnasRelExit)(void* result);
 
-extern char _dnasimports[]; // what the overlay's "_reloctable" slots are filled with; ends where func_003FD908 starts
-void func_003FD908__Fv(void);
+extern char _dnasimports[]; // what the overlay's "_reloctable" slots are filled with; ends where _dnasimportsend starts
+void _dnasimportsend__Fv(void);
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasInit);
 #ifdef SKIP_ASM
@@ -26,7 +26,7 @@ int DirtyDnasInit(void* data, int size)
     if (table == 0) {
         return -2;
     }
-    imports.size = (char*)func_003FD908__Fv - _dnasimports;
+    imports.size = (char*)_dnasimportsend__Fv - _dnasimports;
     imports.base = table;
     imports.table = _dnasimports;
     DirtyElfRelocate(&elf, &imports);

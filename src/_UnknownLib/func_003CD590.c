@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CD590", func_003CD590);
+INCLUDE_ASM("_UnknownLib/func_003CD590", reftolpc);
 #ifdef SKIP_ASM
 // Converts MicroTalk's 12 reflection coefficients into the 12 coefficients of the synthesis filter (lattice to direct
 // form, done through the impulse response; reftolpc in DevvyDont's decomp, name kept func_).
-void func_003CD590(float* coeffs, float* out)
+void reftolpc(float* coeffs, float* out)
 {
     float work[12];
     float y[12];

@@ -93,11 +93,11 @@ int GetSpeechVolumeIdentifier(cSSXAudio* audio, int channel, char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", func_0029F000);
+INCLUDE_ASM("_Unknown/cSSXAudio_29ED18", SpeechVolumeCallback);
 #ifdef SKIP_ASM
 // The applied volume of a control (unnamed): only when the first flag is clear; control 2 ducks the music first,
 // control 11 has its own value.
-extern "C" float* func_0029F000(cSSXAudio* audio, int skip, eVolumeControl control, int channel)
+extern "C" float* SpeechVolumeCallback(cSSXAudio* audio, int skip, eVolumeControl control, int channel)
 {
     if (!skip) {
         if (control == 2) {

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C1980", func_003C1980);
+INCLUDE_ASM("_UnknownLib/func_003C1980", SNDDRV_enableinterrupts);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 extern tUnknown0050A8E8 sndgs;
 
 // Counts one more call and switches interrupts back on (sync before ei, as the PS2 requires).
-int func_003C1980(void)
+int SNDDRV_enableinterrupts(void)
 {
     sndgs.Unknown1C0++;
     __asm__ volatile("sync");

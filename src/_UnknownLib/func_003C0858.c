@@ -1,11 +1,11 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C0858", func_003C0858);
+INCLUDE_ASM("_UnknownLib/func_003C0858", SNDDRV_vu0save);
 #ifdef SKIP_ASM
 // Saves the VU0 register file (vf1-vf31, the accumulator and the MAC flags) into a 0x208-byte buffer before the
 // sound thread uses VU0 (SNDDRV_saveVu0 in DevvyDont's decomp; name kept func_). Hand-written in retail, so one
 // inline asm block. Kept from retail: the flags are written back with ctc2 to $vi16 and stored a second time at 0x204.
-void func_003C0858(void* buf)
+void SNDDRV_vu0save(void* buf)
 {
     __asm__ volatile(".set push
 "

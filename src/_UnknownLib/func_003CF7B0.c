@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CF7B0", func_003CF7B0);
+INCLUDE_ASM("_UnknownLib/func_003CF7B0", SFILTER_nodeinit);
 #ifdef SKIP_ASM
 typedef struct Func003CF7B0Obj {
     /* 0x00 */ char unk00[8];
@@ -13,7 +13,7 @@ typedef struct Func003CF7B0Obj {
     /* 0x1C */ int unk1C;
 } Func003CF7B0Obj;
 
-int func_003CF7B0(Func003CF7B0Obj* obj) {
+int SFILTER_nodeinit(Func003CF7B0Obj* obj) {
     obj->unk08 = 0;
     obj->unk0C = 0;
     obj->unk10 = 0;

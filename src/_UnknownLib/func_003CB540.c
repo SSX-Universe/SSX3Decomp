@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CB540", func_003CB540);
+INCLUDE_ASM("_UnknownLib/func_003CB540", SFILTER_rsf);
 #ifdef SKIP_ASM
 // Where a resampler gets its input: read() produces samples into dst (scratch is spare room) and returns how many.
 typedef struct tUnknownSource {
@@ -23,7 +23,7 @@ typedef struct {
 // 77.16%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
 // Produces count samples into out, resampling the source linearly (four vectors a pass with VU0) when the step
 // is not 1.0. work is scratch for the input. Returns count, or what the source returned when it had nothing.
-int func_003CB540(tUnknownResampler* self, int count, float* work, float* out)
+int SFILTER_rsf(tUnknownResampler* self, int count, float* work, float* out)
 {
     float* last;
     int n;

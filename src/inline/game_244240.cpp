@@ -169,7 +169,7 @@ INCLUDE_ASM("inline/game_244240", getCardStatus__17cMCOverlayManager);
 
 INCLUDE_ASM("inline/game_244240", forceCardStatusAck__17cMCOverlayManager);
 
-INCLUDE_ASM("inline/game_244240", func_002447D8__17cMCOverlayManager);
+INCLUDE_ASM("inline/game_244240", getLastDeviceIndex__17cMCOverlayManager);
 
 INCLUDE_ASM("inline/game_244240", setNewFileName__17cMCOverlayManagerPCUs);
 

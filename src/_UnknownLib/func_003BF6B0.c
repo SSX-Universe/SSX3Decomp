@@ -1,10 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003BF6B0", func_003BF6B0);
+INCLUDE_ASM("_UnknownLib/func_003BF6B0", DTSENC_window8);
 #ifdef SKIP_ASM
 // Windows one block for the DTS analysis filterbank with the 8-tap prototype filter (DTSENC_windowBlock8Tap in the
-// DevvyDont decomp; name kept func_), like func_003BF5A0 with eight taps. One hand-written VU0/MMI block.
-void func_003BF6B0(void* input, void* weights, void* out)
+// DevvyDont decomp; name kept func_), like DTSENC_window6 with eight taps. One hand-written VU0/MMI block.
+void DTSENC_window8(void* input, void* weights, void* out)
 {
     int i = 16; /* 16 passes, four outputs each */
     __asm__ volatile(

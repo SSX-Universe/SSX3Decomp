@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8F48", func_003C8F48);
+INCLUDE_ASM("_UnknownLib/func_003C8F48", SFILTER_add);
 #ifdef SKIP_ASM
 typedef struct tUnknownNode {
     char Unknown00[8];
@@ -12,7 +12,7 @@ typedef struct tUnknownNode {
 } tUnknownNode;
 
 // Inserts a node into the list headed at *head, after the nodes of lower priority (name unknown).
-void func_003C8F48(tUnknownNode** head, tUnknownNode* node)
+void SFILTER_add(tUnknownNode** head, tUnknownNode* node)
 {
     tUnknownNode* previous = 0;
     tUnknownNode* next = *head;

@@ -8,6 +8,6 @@ RCMP::PspAvPlayer::PspAvPlayer(const char* videoFile, int videoBufferSize, const
                                int preload, int noSound)
 {
     Unknown60 = 0;
-    func_003ADEC8(videoFile, 0, videoBufferSize, audioFile, 0, audioBufferSize, preload, noSound);
+    Init(videoFile, 0, videoBufferSize, audioFile, 0, audioBufferSize, preload, noSound);
 }
 #endif

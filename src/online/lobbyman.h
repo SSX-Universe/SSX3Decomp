@@ -54,7 +54,7 @@ public:
     // the registers read).
     void destroyBuddyApi(); // descriptive name
     void addMessageSenders(); // unnamed; onrosterupdate calls it when the first roster has arrived
-    int func_002628C0(int kind); // unnamed; kind (0 to 3) when the buddy API exists, otherwise -1
+    int getPresenceState(int kind); // unnamed; kind (0 to 3) when the buddy API exists, otherwise -1
     // Unnamed: stores a received message (sender, text, time text).
     void addMessage(const char* sender, const char* text, const char* time); // descriptive name
     int getMessageCount(const char* name); // unnamed; onReceiveMessage compares the result with 31
@@ -64,7 +64,7 @@ public:
     // The challenge received from the named player, or null.
     cChallenger* getChallenger(const char* player); // descriptive name
     int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
-    bool func_00263490(const char* name); // func_002633F8 of the buddy with this name
+    bool isUsingSameResource(const char* name); // isUsingSameResource of the buddy with this name
     bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
     // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
     ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::destroy calls it out of line)
@@ -114,7 +114,7 @@ public:
     int getMessageCount();                       // the number of messages
     const cBXString* getChallengerName(int index); // the name of the challenger at index, or 0
     int func_00263338(int index);              // 1 when the buddy at index has UnknownA7 bit 0 or is temporary
-    bool func_002633F8(int index);             // true when the "S" field of the buddy at index is UnknownEC
+    bool isUsingSameResource(int index);             // true when the "S" field of the buddy at index is UnknownEC
     int findBuddy(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* getMessage(int index); // the message at index, or 0
     void removeMessage(int index);             // deletes the message at index
@@ -406,7 +406,7 @@ public:
     void sendRequest(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
     void requestLostAccount(const char* email); // descriptive name
     void requestLostPassword(const char* accountName); // descriptive name
-    const char* func_0025DA90(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
+    const char* getCurrentRoomName(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
     void onroomlistupdate(LobbyApiMsgT* msg);

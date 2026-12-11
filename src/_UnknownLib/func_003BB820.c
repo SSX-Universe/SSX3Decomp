@@ -44,11 +44,11 @@ typedef struct {
 extern tSndGlobals sndgs;
 
 void* memset(void* dest, int value, int size);
-int func_003C7218(tAttr* attributes);                  /* attribute defaults */
+int SNDI_initsampleattr(tAttr* attributes);                  /* attribute defaults */
 int SNDI_gettag__FP10SNDTAGINFO(tTag* tag);
 void* SNDMEMI_allocz__Fi(int size);
 void func_003C51E8(void* dest, void* source, int size); /* copies */
-void func_003BBDA0(int bank, unsigned char* src, tFormat* hdr, tAttr* out, tDesc* extra); /* a GSTR patch */
+void SNDI_parsepatchtags(int bank, unsigned char* src, tFormat* hdr, tAttr* out, tDesc* extra); /* a GSTR patch */
 
 /* Reads a patch's sample format, attributes and description from its tags. */
 void SNDI_patchtohdr__FPvP11TAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESCPUc(char* bank, unsigned char* src, tFormat* hdr,
@@ -69,7 +69,7 @@ void SNDI_patchtohdr__FPvP11TAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDS
     memset(out, 0, 104);
     memset(extra, 0, 0x1C);
     if (!(src[0] == 'P' && src[1] == 'T') && src[0] == 'G' && src[1] == 'S' && src[2] == 'T' && src[3] == 'R') {
-        func_003BBDA0(0, src, hdr, out, extra);
+        SNDI_parsepatchtags(0, src, hdr, out, extra);
         if (isGstr) {
             *isGstr = 1;
         }
@@ -78,7 +78,7 @@ void SNDI_patchtohdr__FPvP11TAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDS
     if (isGstr) {
         *isGstr = 0;
     }
-    func_003C7218(out);
+    SNDI_initsampleattr(out);
     rec.ptag = src + 4;
     hdr->samplerate = 22050;
     hdr->channels = 1;

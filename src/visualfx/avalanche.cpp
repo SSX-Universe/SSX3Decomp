@@ -359,7 +359,7 @@ void tAvalancheNode::fixVelocity(t4Vector& velocity)
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 #ifdef SKIP_ASM
 // Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
-extern int D_004A3AC8;
+extern int kAvalancheNodeSteps;
 // Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
 extern int gAvalancheBounceStatic;
 
@@ -405,7 +405,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
         tIntersectInfo info;
         float hit = -1.0f;
 
-        for (int j = 0; j < D_004A3AC8; j++) {
+        for (int j = 0; j < kAvalancheNodeSteps; j++) {
             velocity -= gravityVector;
             position = position + velocity;
             fixVelocity(velocity);

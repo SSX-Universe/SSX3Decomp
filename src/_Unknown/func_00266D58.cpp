@@ -4,8 +4,8 @@
 #include "dirtysock.h"
 #include "online/voipman.h"
 
-extern "C" void func_003F6AB8(unsigned int address, int port, int port2); // connects the voice module to a peer
-extern "C" void func_003F6C10(int level, int unknown);                     // sets the voice level
+extern "C" void IopRpcVoipStart(unsigned int address, int port, int port2); // connects the voice module to a peer
+extern "C" void IopRpcVoipSetLevel(int level, int unknown);                     // sets the voice level
 
 INCLUDE_ASM("_Unknown/func_00266D58", voipStart__FPvUi);
 #ifdef SKIP_ASM
@@ -16,10 +16,10 @@ void voipStart(void* voip, unsigned int address)
 {
     int* words = static_cast<int*>(voip);
     if (words[0] == 0) {
-        func_003F6AB8(address, 6000, 6000);
+        IopRpcVoipStart(address, 6000, 6000);
         int level = gVoipLevel;
         words[0] = 1;
-        func_003F6C10(level, 85);
+        IopRpcVoipSetLevel(level, 85);
         if (gVoipLevel < 10) {
             voipStopSession(voip);
         } else {

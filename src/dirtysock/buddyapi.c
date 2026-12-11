@@ -100,17 +100,17 @@ void* HashStrDel(void* hasher, const char* name);
 
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
-int func_003F5D88(ProtoAriesRefT* ref); // the connection's millisecond tick
+int ProtoAriesTick(ProtoAriesRefT* ref); // the connection's millisecond tick
 extern BuddyProdT D_004512D8[];         // the product names
-extern int D_004512B0[];                // the tag of each request slot: 'addu', 'delu', 'send'
-extern const char* D_004512C0[];        // the SHOW text of each presence state
+extern int _BuddyApi_SlotTags[];                // the tag of each request slot: 'addu', 'delu', 'send'
+extern const char* _BuddyApi_strShow[];        // the SHOW text of each presence state
 
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
 void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
 void _BuddyApiPresSend(BuddyApiRefT* ref);
 BuddyHostT* ProtoNameAsync(const char* name, int timeout); // dirtysock/protoname
 void _BuddyApiSetCallback(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, void* userData, int timeout);
-void func_003F0610(BuddyApiRefT* ref, int state);
+void _BuddyApiStatus(BuddyApiRefT* ref, int state);
 void BuddyApiFlush(BuddyApiRefT* ref);
 int BuddyApiDisconnect(BuddyApiRefT* ref);
 
@@ -282,7 +282,7 @@ void _BuddyApiPresRecv(BuddyApiRefT* ref, BuddyMsgT* msg, BuddyRosterT* player)
 
     TagFieldGetString(TagFieldFind(msg->data, "SHOW"), text, sizeof(text), "");
     for (i = 0; i < 6; i++) {
-        if (strcmp(D_004512C0[i], text) == 0) {
+        if (strcmp(_BuddyApi_strShow[i], text) == 0) {
             player->show = i;
             break;
         }
@@ -358,10 +358,10 @@ void _BuddyApiPresSend(BuddyApiRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0610);
+INCLUDE_ASM("dirtysock/buddyapi", _BuddyApiStatus);
 #ifdef SKIP_ASM
 // Changes the connection state and tells the connect callback.
-void func_003F0610(BuddyApiRefT* ref, int state)
+void _BuddyApiStatus(BuddyApiRefT* ref, int state)
 {
     ref->state = state;
     if (ref->connCallback != 0) {
@@ -384,9 +384,9 @@ void _BuddyApiSetCallback(BuddyApiRefT* ref, int slot, BuddyCallbackT callback, 
     int expires = 0;
 
     if (timeout > 0) {
-        expires = func_003F5D88(ref->aries) + timeout * 1000;
+        expires = ProtoAriesTick(ref->aries) + timeout * 1000;
     }
-    ref->slots[slot].tag = D_004512B0[slot];
+    ref->slots[slot].tag = _BuddyApi_SlotTags[slot];
     ref->slots[slot].id = ++ref->lastId;
     ref->slots[slot].userData = userData;
     ref->slots[slot].callback = callback;
@@ -426,19 +426,19 @@ void BuddyApiDestroy(BuddyApiRefT* ref)
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0800);
+INCLUDE_ASM("dirtysock/buddyapi", BuddyApiStatus);
 #ifdef SKIP_ASM
 typedef struct Func003F0800Obj {
     /* 0x00 */ char unk00[0x8];
     /* 0x08 */ int unk8;
 } Func003F0800Obj;
 
-int func_003F0800(const Func003F0800Obj* obj) {
+int BuddyApiStatus(const Func003F0800Obj* obj) {
     return obj->unk8;
 }
 #endif
 
-INCLUDE_ASM("dirtysock/buddyapi", func_003F0808);
+INCLUDE_ASM("dirtysock/buddyapi", BuddyApiDebug);
 #ifdef SKIP_ASM
 typedef struct Func003F0808Obj {
     /* 0x000 */ char unk000[0x504];
@@ -446,7 +446,7 @@ typedef struct Func003F0808Obj {
     /* 0x508 */ int unk508;
 } Func003F0808Obj;
 
-void func_003F0808(Func003F0808Obj* obj, int value504, int value508) {
+void BuddyApiDebug(Func003F0808Obj* obj, int value504, int value508) {
     obj->unk504 = value504;
     obj->unk508 = value508;
 }
@@ -529,8 +529,8 @@ int BuddyApiConnect(BuddyApiRefT* ref, const char* server, int port, int timeout
     }
 
     ref->host = ProtoNameAsync(server, timeout * 1000);
-    func_003F0610(ref, 1);
-    ref->connExpires = func_003F5D88(ref->aries) + timeout * 1000;
+    _BuddyApiStatus(ref, 1);
+    ref->connExpires = ProtoAriesTick(ref->aries) + timeout * 1000;
     ref->presState = -1;
     return 0;
 }
@@ -547,9 +547,9 @@ int BuddyApiDisconnect(BuddyApiRefT* ref)
     _BuddyApiTransact(ref, 'DISC', "");
     ProtoAriesUnlisten(ref->aries);
     if (ref->state == 5) {
-        func_003F0610(ref, 6);
+        _BuddyApiStatus(ref, 6);
     }
-    func_003F0610(ref, 0);
+    _BuddyApiStatus(ref, 0);
     ref->connCallback = 0;
     BuddyApiFlush(ref);
     return 0;
@@ -816,13 +816,13 @@ INCLUDE_ASM("dirtysock/buddyapi", BuddyApiPresSend);
 #ifdef SKIP_ASM
 int BuddyApiPresSend(BuddyApiRefT* ref, const char* resource, int state, int delay)
 {
-    unsigned int now = func_003F5D88(ref->aries);
+    unsigned int now = ProtoAriesTick(ref->aries);
     const char* show;
 
     if (state >= 1 && state <= 5) {
-        show = D_004512C0[state];
+        show = _BuddyApi_strShow[state];
     } else {
-        show = D_004512C0[0];
+        show = _BuddyApi_strShow[0];
     }
     ref->presBase[0] = 0;
     TagFieldSetString(ref->presBase, sizeof(ref->presBase), "RSRC", resource);
@@ -873,7 +873,7 @@ INCLUDE_ASM("dirtysock/buddyapi", BuddyApiUpdate);
 #ifdef SKIP_ASM
 void BuddyApiUpdate(BuddyApiRefT* ref)
 {
-    unsigned int now = func_003F5D88(ref->aries);
+    unsigned int now = ProtoAriesTick(ref->aries);
     char name[0x20];
     BuddyMsgT msg;
     char* data;
@@ -894,7 +894,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
                 _BuddyApiTransact(ref, 'AUTH', ref->connRecord);
             }
             if (i < 0) {
-                func_003F0610(ref, 2);
+                _BuddyApiStatus(ref, 2);
                 ref->connCallback = 0;
             }
             ref->host->Free(ref->host);
@@ -903,7 +903,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
     }
 
     if (ref->connExpires != 0 && ref->connExpires < now) {
-        func_003F0610(ref, 3);
+        _BuddyApiStatus(ref, 3);
         ref->connCallback = 0;
     }
 
@@ -917,7 +917,7 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
         for (i = 0; i < 3; i++) {
             if (ref->slots[i].callback != 0 && ref->slots[i].expires != 0 && ref->slots[i].expires < now) {
                 ProtoAriesUnlisten(ref->aries);
-                func_003F0610(ref, 6);
+                _BuddyApiStatus(ref, 6);
                 break;
             }
         }
@@ -942,10 +942,10 @@ void BuddyApiUpdate(BuddyApiRefT* ref)
             _BuddyApiDebug(ref, "recv: ", &msg);
         }
         if (msg.kind == -1 && msg.code == -1) {
-            func_003F0610(ref, 5);
+            _BuddyApiStatus(ref, 5);
         }
         if (msg.kind == -1 && msg.code == 0xFEFEFEFE) {
-            func_003F0610(ref, 6);
+            _BuddyApiStatus(ref, 6);
         }
         if (msg.kind == 'PING') {
             ProtoAriesSend(ref->aries, 'PING', msg.code, msg.data, -1);

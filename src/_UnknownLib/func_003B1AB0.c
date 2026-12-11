@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B1AB0", func_003B1AB0);
+INCLUDE_ASM("_UnknownLib/func_003B1AB0", sequence_extension);
 #ifdef SKIP_ASM
-// The bit reader layer state, as far as the sequence extension touches it (see func_003B14F0).
+// The bit reader layer state, as far as the sequence extension touches it (see sequence_header).
 struct tUnknownLayerData {
     /* 0x000 */ char Unknown000[0x420];
     /* 0x420 */ int Mpeg2Flag;
@@ -10,31 +10,31 @@ struct tUnknownLayerData {
 };
 
 extern struct tUnknownLayerData* D_0050A088;
-extern int D_005095DC;
-extern int D_00509520; // profile and level
-extern int D_00509524; // progressive sequence
-extern int D_00509528; // chroma format
-extern int D_0050952C; // low delay
-extern int D_00509530; // frame rate extension numerator
-extern int D_00509534; // frame rate extension denominator
-extern int D_00509510; // frame rate code
-extern int D_00509514; // bit rate value
-extern int D_00509518; // vbv buffer size
+extern int layer_id;
+extern int profile_and_level_indication; // profile and level
+extern int progressive_sequence; // progressive sequence
+extern int chroma_format; // chroma format
+extern int low_delay; // low delay
+extern int frame_rate_extension_n; // frame rate extension numerator
+extern int frame_rate_extension_d; // frame rate extension denominator
+extern int frame_rate_code; // frame rate code
+extern int bit_rate_value; // bit rate value
+extern int vbv_buffer_size; // vbv buffer size
 extern int D_005094EC; // profile
 extern int D_005094F0; // level
-extern int D_005094F4; // horizontal size
-extern int D_005094F8; // vertical size
-extern float D_00509504;  // bit rate in bits per second (value * 400)
-extern float D_00509508;  // frame rate
-extern float D_0044C388[]; // frame rate for each code
+extern int horizontal_size; // horizontal size
+extern int vertical_size; // vertical size
+extern float bit_rate;  // bit rate in bits per second (value * 400)
+extern float frame_rate;  // frame rate
+extern float frame_rate_Table[]; // frame rate for each code
 extern char D_004954B8[]; // "sequence_extension"
 
-int func_003B1300(int bits);     // reads that many bits
-void func_003B2360(char* where); // checks a marker bit
+int Get_Bits(int bits);     // reads that many bits
+void marker_bit(char* where); // checks a marker bit
 
 // Parses an MPEG-2 sequence extension (sequence_extension in the reference decoder): profile and level, chroma format,
 // the size, bit rate and buffer extensions, and the frame rate as the code's rate scaled by (n + 1) / (d + 1).
-void func_003B1AB0(void)
+void sequence_extension(void)
 {
     int horizontalExtension;
     int verticalExtension;
@@ -43,32 +43,32 @@ void func_003B1AB0(void)
     struct tUnknownLayerData* layer = D_0050A088;
     layer->Mpeg2Flag = 1;
     layer->ScalableMode = 0;
-    D_005095DC = 0;
-    D_00509520 = func_003B1300(8);
-    D_00509524 = func_003B1300(1);
-    D_00509528 = func_003B1300(2);
-    horizontalExtension = func_003B1300(2);
-    verticalExtension = func_003B1300(2);
-    bitRateExtension = func_003B1300(12);
-    func_003B2360(D_004954B8);
-    vbvExtension = func_003B1300(8);
-    D_0050952C = func_003B1300(1);
-    D_00509530 = func_003B1300(2);
-    D_00509534 = func_003B1300(5);
-    D_00509508 = D_0044C388[D_00509510] * ((float)(D_00509530 + 1) / (float)(D_00509534 + 1));
-    if ((D_00509520 >> 7) & 1) {
-        if ((D_00509520 & 0xF) == 5) {
+    layer_id = 0;
+    profile_and_level_indication = Get_Bits(8);
+    progressive_sequence = Get_Bits(1);
+    chroma_format = Get_Bits(2);
+    horizontalExtension = Get_Bits(2);
+    verticalExtension = Get_Bits(2);
+    bitRateExtension = Get_Bits(12);
+    marker_bit(D_004954B8);
+    vbvExtension = Get_Bits(8);
+    low_delay = Get_Bits(1);
+    frame_rate_extension_n = Get_Bits(2);
+    frame_rate_extension_d = Get_Bits(5);
+    frame_rate = frame_rate_Table[frame_rate_code] * ((float)(frame_rate_extension_n + 1) / (float)(frame_rate_extension_d + 1));
+    if ((profile_and_level_indication >> 7) & 1) {
+        if ((profile_and_level_indication & 0xF) == 5) {
             D_005094EC = 133;
             D_005094F0 = 8;
         }
     } else {
-        D_005094EC = D_00509520 >> 4;
-        D_005094F0 = D_00509520 & 0xF;
+        D_005094EC = profile_and_level_indication >> 4;
+        D_005094F0 = profile_and_level_indication & 0xF;
     }
-    D_005094F4 = (horizontalExtension << 12) | (D_005094F4 & 0xFFF);
-    D_005094F8 = (verticalExtension << 12) | (D_005094F8 & 0xFFF);
-    D_00509514 = D_00509514 + (bitRateExtension << 18);
-    D_00509504 = D_00509514 * 400.0f;
-    D_00509518 = D_00509518 + (vbvExtension << 10);
+    horizontal_size = (horizontalExtension << 12) | (horizontal_size & 0xFFF);
+    vertical_size = (verticalExtension << 12) | (vertical_size & 0xFFF);
+    bit_rate_value = bit_rate_value + (bitRateExtension << 18);
+    bit_rate = bit_rate_value * 400.0f;
+    vbv_buffer_size = vbv_buffer_size + (vbvExtension << 10);
 }
 #endif

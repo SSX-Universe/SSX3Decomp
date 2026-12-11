@@ -15,7 +15,7 @@ typedef struct {
     float Unknown174[324];          // the adaptive codebook
 } tUnknownUtkState;
 
-unsigned int func_003CD1F8(tUnknownUtkState* stream, int count); // reads count bits
+unsigned int getbits(tUnknownUtkState* stream, int count); // reads count bits
 
 // Starts a MicroTalk decoder on new data (CMTBLKDecf_initmut in DevvyDont's decomp; name kept func_): points the bit
 // reader at the data with its first byte loaded. A whole init also reads the stream header (the reduced-bandwidth flag,
@@ -32,11 +32,11 @@ void func_003CD6F0(char* decoder, unsigned char* data, char* stateMem, int whole
     utkState->Unknown00 = data + 1;
     utkState->Unknown04 = *data;
     if (wholeInit != 0) {
-        utkState->Unknown0C = func_003CD1F8(utkState, 1);
-        utkState->Unknown10 = 0x20 - func_003CD1F8(utkState, 4);
-        n = func_003CD1F8(utkState, 4);
+        utkState->Unknown0C = getbits(utkState, 1);
+        utkState->Unknown10 = 0x20 - getbits(utkState, 4);
+        n = getbits(utkState, 4);
         utkState->Unknown14[0] = (float)(unsigned)(n + 1) * 8.0f;
-        i = func_003CD1F8(utkState, 6);
+        i = getbits(utkState, 6);
         gainStep = (float)(unsigned)i * 0.001f + 1.04f;
         for (i = 1; i < 64; i++) {
             utkState->Unknown14[i] = utkState->Unknown14[i - 1] * gainStep;

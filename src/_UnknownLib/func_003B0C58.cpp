@@ -66,19 +66,19 @@ struct tUnknownLayer {
 
 extern tUnknownLayer D_00509648;
 extern tUnknownLayer* D_0050A088 __attribute__((section(".data")));
-extern int D_005094D4 __attribute__((section(".data"))); // the coded width and height, and half of each
-extern int D_005094D8 __attribute__((section(".data")));
-extern int D_005094DC __attribute__((section(".data")));
-extern int D_005094E0 __attribute__((section(".data")));
-extern int D_005094F4 __attribute__((section(".data"))); // the picture's width and height
-extern int D_005094F8 __attribute__((section(".data")));
-extern int D_005094FC __attribute__((section(".data"))); // the width and height in macroblocks
-extern int D_00509500 __attribute__((section(".data")));
-extern int D_00509524 __attribute__((section(".data"))); // progressive sequence
-extern int D_00509548 __attribute__((section(".data")));
-extern int D_00509584 __attribute__((section(".data"))); // picture structure
-extern int D_0050958C __attribute__((section(".data")));
-extern int D_005095A0 __attribute__((section(".data")));
+extern int Coded_Picture_Width __attribute__((section(".data"))); // the coded width and height, and half of each
+extern int Coded_Picture_Height __attribute__((section(".data")));
+extern int Chroma_Width __attribute__((section(".data")));
+extern int Chroma_Height __attribute__((section(".data")));
+extern int horizontal_size __attribute__((section(".data"))); // the picture's width and height
+extern int vertical_size __attribute__((section(".data")));
+extern int mb_width __attribute__((section(".data"))); // the width and height in macroblocks
+extern int mb_height __attribute__((section(".data")));
+extern int progressive_sequence __attribute__((section(".data"))); // progressive sequence
+extern int matrix_coefficients __attribute__((section(".data")));
+extern int picture_structure __attribute__((section(".data"))); // picture structure
+extern int frame_pred_frame_dct __attribute__((section(".data")));
+extern int progressive_frame __attribute__((section(".data")));
 
 int MpegCallback(void* mpeg, void* unused, void* player); // the decoder's no-data callback
 
@@ -103,26 +103,26 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
     Unknown04 = 1;
     int data = chunk->Unknown4;
     D_0050A088 = &D_00509648;
-    func_003B1228(data);
-    func_003B13D8();
+    Initialize_Buffer(data);
+    Get_Hdr();
     int mpeg2 = D_00509648.Unknown420;
     if (mpeg2 == 0) {
-        D_00509524 = 1;
-        D_005095A0 = 1;
-        D_00509584 = 3;
-        D_0050958C = 1;
-        D_00509548 = 5;
+        progressive_sequence = 1;
+        progressive_frame = 1;
+        picture_structure = 3;
+        frame_pred_frame_dct = 1;
+        matrix_coefficients = 5;
     }
-    D_005094FC = (D_005094F4 + 15) / 16;
-    D_00509500 = (mpeg2 != 0 && D_00509524 == 0) ? (D_005094F8 + 31) / 32 * 2 : (D_005094F8 + 15) / 16;
-    int w = D_005094FC * 16;
-    D_005094D4 = w;
+    mb_width = (horizontal_size + 15) / 16;
+    mb_height = (mpeg2 != 0 && progressive_sequence == 0) ? (vertical_size + 31) / 32 * 2 : (vertical_size + 15) / 16;
+    int w = mb_width * 16;
+    Coded_Picture_Width = w;
     mWidth = w;
-    int h = D_00509500 * 16;
-    D_005094D8 = h;
+    int h = mb_height * 16;
+    Coded_Picture_Height = h;
     mHeight = h;
-    D_005094DC = w >> 1;
-    D_005094E0 = h >> 1;
+    Chroma_Width = w >> 1;
+    Chroma_Height = h >> 1;
     int n = Unknown28->m_IData.m_MaxFramesOutstanding;
     for (int i = 0; i < n; i++) {
         AddFrame(mWidth, mHeight);

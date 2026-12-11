@@ -24,7 +24,7 @@ public:
     static void construct();
     static void destroy();
     const char* getSignature(); // not static: LobbyMan::onchatmsg calls it on mCommSystem
-    // Lists the network settings saved on a device into D_00536790 (mNumNetConn of them) and returns true; the
+    // Lists the network settings saved on a device into gNetConfigList (mNumNetConn of them) and returns true; the
     // debug menu passes "mc0:" (unnamed).
     bool queryNetConn(const char* name); // descriptive name
     int getNetConnError() const { return mNetConnError; }
@@ -64,7 +64,7 @@ public:
 
 
 // The listed settings are 0x100-byte records at 0x00536790; these point at their two strings.
-extern NetConfigRecT D_00536790[10];
+extern NetConfigRecT gNetConfigList[10];
 extern char D_00536794[10][0x100]; // names
 extern char D_005367D2[10][0x100]; // titles, in UTF-8
 extern int D_004A2EBC; // how many it listed

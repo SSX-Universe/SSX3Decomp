@@ -1,9 +1,9 @@
 #include "common.h"
 #include "shape.h"
 
-INCLUDE_ASM("shape/cmn/shpmemalloc", func_003B4458);
+INCLUDE_ASM("shape/cmn/shpmemalloc", SHAPE_setmemcallbacks);
 #ifdef SKIP_ASM
-void func_003B4458(void* (*alloc)(const char* name, int size, int flags),
+void SHAPE_setmemcallbacks(void* (*alloc)(const char* name, int size, int flags),
                    void* (*allocAlign)(const char* name, int size, int align, int offset, int flags),
                    void (*free)(void* block))
 {

@@ -1,19 +1,19 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F65A0", func_003F65A0);
+INCLUDE_ASM("_UnknownLib/func_003F65A0", UsbKbdShiftEntry);
 #ifdef SKIP_ASM
-extern short D_004513DC[];
-extern short D_0045133A[];
-extern short D_00451350[];
+extern short _CharMap2[];
+extern short _CharMap0[];
+extern short _CharMap1[];
 
-short* func_003F65A0(unsigned int code)
+short* UsbKbdShiftEntry(unsigned int code)
 {
     if (code - 0x2E < 8) {
-        return &D_004513DC[code];
+        return &_CharMap2[code];
     }
     if (code - 0x87 >= 5) {
-        return &D_00451350[code];
+        return &_CharMap1[code];
     }
-    return &D_0045133A[code];
+    return &_CharMap0[code];
 }
 #endif

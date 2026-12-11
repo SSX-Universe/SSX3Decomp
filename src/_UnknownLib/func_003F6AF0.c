@@ -1,12 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6AF0", func_003F6AF0);
+INCLUDE_ASM("_UnknownLib/func_003F6AF0", IopRpcVoipStop);
 #ifdef SKIP_ASM
-int func_003F6960(int command, int arg1, int arg2, void* buffer, int size);
-extern char D_00526140[];
+int IopRpcCall(int command, int arg1, int arg2, void* buffer, int size);
+extern char _IopRpc_RecvData[];
 
-void func_003F6AF0()
+void IopRpcVoipStop()
 {
-    func_003F6960(3, 0, 0, D_00526140, 0x80);
+    IopRpcCall(3, 0, 0, _IopRpc_RecvData, 0x80);
 }
 #endif

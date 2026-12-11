@@ -8,7 +8,7 @@ struct tUnknownSlotRequest {
     /* 0x8 */ int Position;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AEB40).
+// One music stream slot (unnamed, see gMusicStreamSlots and func_002AEB40).
 struct tUnknownMusicSlot {
     /* 0x00 */ int Handle;
     /* 0x04 */ int Patch;
@@ -29,16 +29,16 @@ struct tUnknownMusicSlot {
     /* 0x6C */ tUnknownSlotRequest* Requests;
 };
 
-extern tUnknownMusicSlot* D_004D3E98[];
+extern tUnknownMusicSlot* gMusicStreamSlots[];
 
-INCLUDE_ASM("_Unknown/func_002AEC58", func_002AEC58);
+INCLUDE_ASM("_Unknown/func_002AEC58", pathxSND_getposition);
 #ifdef SKIP_ASM
 // PATHI_serviceplayers for one music slot, returning its elapsed and remaining time through the pointers: -1 for an empty
 // slot, -2 for one with no stream, else 0 (devvy: pathxSND_refreshPlayer). As in retail, a playing request's zero
 // check tests the pointers rather than the times, and the slot keeps the pointers, not the times.
-int func_002AEC58(int index, int* elapsed, int* remaining)
+int pathxSND_getposition(int index, int* elapsed, int* remaining)
 {
-    tUnknownMusicSlot* slot = D_004D3E98[index];
+    tUnknownMusicSlot* slot = gMusicStreamSlots[index];
     *elapsed = 0;
     *remaining = 0;
     if (slot == 0) {

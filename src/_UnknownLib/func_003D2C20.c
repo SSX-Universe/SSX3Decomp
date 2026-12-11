@@ -16,8 +16,8 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern unsigned char D_0044F42C; // the path system is up
-extern int D_0044F430;           // the selected path id
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern int pflock;           // the selected path id
+extern tUnknownPathPlayer* pfstate; // the selected path player
 
 int PATHI_switchproject(int index); // selects a player
 int PATHI_switchvoice(int id);    // selects the player with that id
@@ -42,7 +42,7 @@ int PATH_bytesperms(int pathId, int multiplier)
 
     ratio = 0.0f;
     max = 0.0f;
-    if (D_0044F42C == 0 || D_0044F430 != 0 || PATHI_switchproject(-1) == 0) {
+    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     if (PATHI_switchvoice(pathId & 0xFF000000) == 0) {
@@ -52,7 +52,7 @@ int PATH_bytesperms(int pathId, int multiplier)
     while (i < 24 && bitClear((long)pathId >> i)) {
         i++;
     }
-    player = D_0044F420;
+    player = pfstate;
     base = player->Data;
     if (((tUnknownPathData*)base)->Voices < i) {
         return 0;
@@ -64,8 +64,8 @@ int PATH_bytesperms(int pathId, int multiplier)
         }
     }
     rounded = (unsigned int)((double)(ratio * multiplier) + 0.5);
-    D_0044F430 = 0;
-    D_0044F420 = 0;
+    pflock = 0;
+    pfstate = 0;
     return rounded;
 }
 #endif

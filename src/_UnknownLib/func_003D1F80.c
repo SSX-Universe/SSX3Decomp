@@ -19,7 +19,7 @@ typedef struct {
     char Unknown920[8];
 } tUnknown00517610;
 
-extern tUnknown00517610 D_00517610[];
+extern tUnknown00517610 pfstates[];
 
 int PATH_milliseconds__Fv(void);
 
@@ -29,8 +29,8 @@ int PATHI_addevent(unsigned int handle, tUnknown003D1F80Entry* entry)
     int result = -8;
     int i;
     for (i = 0; i < 4; i++) {
-        if (D_00517610[i].Unknown34 && (D_00517610[i].Unknown30 & group) == group) {
-            int count = D_00517610[i].Unknown91C;
+        if (pfstates[i].Unknown34 && (pfstates[i].Unknown30 & group) == group) {
+            int count = pfstates[i].Unknown91C;
             int time;
             if (count >= 0x10) {
                 return -0xD;
@@ -39,8 +39,8 @@ int PATHI_addevent(unsigned int handle, tUnknown003D1F80Entry* entry)
             time = PATH_milliseconds__Fv();
             entry->Unknown08 = time;
             entry->Unknown00 = time;
-            D_00517610[i].UnknownDC[count++] = entry;
-            D_00517610[i].Unknown91C = count;
+            pfstates[i].UnknownDC[count++] = entry;
+            pfstates[i].Unknown91C = count;
         }
     }
     return result;

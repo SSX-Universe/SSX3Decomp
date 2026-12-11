@@ -1,14 +1,14 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CC878", func_003CC878);
+INCLUDE_ASM("_UnknownLib/func_003CC878", SNDMIXI_sendfxtoiop);
 #ifdef SKIP_ASM
 extern int D_00515B54[]; // (first word) where the effect send goes (the IOP's buffer), 0 when it is not wanted
-extern float D_00515D80[]; // the effect send buffer
+extern float sndfxsend[]; // the effect send buffer
 
 // Delivers the effect send to the IOP (SNDMIXI_sendFxToIop in DevvyDont's decomp; name kept func_): scales the send
 // buffer's floats by 127, converts them to integers into the destination and clears the buffer, 16 per pass. It is
 // hand-written VU0 code in retail, so it is one inline asm block here.
-void func_003CC878(int n)
+void SNDMIXI_sendfxtoiop(int n)
 {
     int* dst = (int*)D_00515B54[0];
     if (dst != 0) {
@@ -49,7 +49,7 @@ void func_003CC878(int n)
                          "sqc2 $vf5, -0x10($6)\n\t"
                          ".set pop\n"
                          :
-                         : "r"(n), "r"(D_00515D80), "r"(dst)
+                         : "r"(n), "r"(sndfxsend), "r"(dst)
                          : "$4", "$5", "$6", "$8", "memory");
     }
 }

@@ -1,8 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003E3098", func_003E3098);
+INCLUDE_ASM("_UnknownLib/func_003E3098", FILEDEV_resolvename);
 #ifdef SKIP_ASM
-extern char* D_00450C50[];        // the host device root ("host0:")
+extern char* hostdevice[];        // the host device root ("host0:")
 extern char currentdirectory[0x100]; // the current directory
 extern char* CDdevicename[];     // "cd:"
 extern int currentfilesystem[];
@@ -18,17 +18,17 @@ char* strcat(char* dest, char* source);
 // default, or unless its third character is the ':'. Host paths get the host root back in front, a name not starting
 // with a slash or '~' gets the current directory in front, and backslashes become slashes. A refused name returns
 // before kind is written.
-void func_003E3098(char* path, char* out, int* kind)
+void FILEDEV_resolvename(char* path, char* out, int* kind)
 {
     int k;
     out[0] = 0;
     k = currentfilesystem[0];
     if (strchr(path, 58) != 0) {
-        int n = strlen(D_00450C50[0]);
+        int n = strlen(hostdevice[0]);
         if (strncmp(path, CDdevicename[0], 3) == 0) {
             k = 1;
             path += 3;
-        } else if (strncmp(path, D_00450C50[0], n) == 0) {
+        } else if (strncmp(path, hostdevice[0], n) == 0) {
             path += n;
             k = 2;
         } else {
@@ -39,7 +39,7 @@ void func_003E3098(char* path, char* out, int* kind)
         }
     }
     if (k == 2) {
-        strcat(out, D_00450C50[0]);
+        strcat(out, hostdevice[0]);
     }
     if (path[0] != 92 && path[0] != 47 && path[0] != 0x7E) {
         strcat(out, currentdirectory);

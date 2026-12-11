@@ -21,7 +21,7 @@ struct tUnknown2108F8Entry {
     int Unknown14;
 };
 
-extern tUnknown2108F8Entry D_004C8BC8[6];
+extern tUnknown2108F8Entry gRadarRiderInfo[6];
 extern int gRadarRidersReset;
 
 // Resets six 0x18-byte entries (first word 1, the rest 0) and sets the flag gRadarRidersReset (devvy: the radar's
@@ -30,7 +30,7 @@ void resetRadarRiders()
 {
     int i;
     for (i = 0; i < 6; i++) {
-        D_004C8BC8[i].Reset();
+        gRadarRiderInfo[i].Reset();
     }
     gRadarRidersReset = 1;
 }

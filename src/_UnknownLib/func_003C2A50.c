@@ -3,7 +3,7 @@
 INCLUDE_ASM("_UnknownLib/func_003C2A50", SNDPLATFORM_setvol__Fi);
 #ifdef SKIP_ASM
 /* The parts of the sound library structures this uses (snd.h is C++ only): CHANPUB (0x8C bytes), sndgs and the sound
-   platform state at D_0050AD00 (see snd.h for the full layouts). */
+   platform state at SndDrvPs2 (see snd.h for the full layouts). */
 typedef struct {
     int handle;
     short voices[6];
@@ -52,9 +52,9 @@ typedef struct {
     char UnknownCB4[0xE98 - 0xCB4];
     tSpeakers speakers[1];
 } tSndPlatform;
-extern tSndPlatform D_0050AD00;
+extern tSndPlatform SndDrvPs2;
 extern tSpeakers D_0050BB98[]; /* the same speaker gains */
-void func_003C8560(int voice, int output, float gain); /* the mixer voices dry gain (unnamed) */
+void SNDMIX_setdrygain(int voice, int output, float gain); /* the mixer voices dry gain (unnamed) */
 
 /* Applies a channel's volume and speaker gains to each of its voices (SNDDRV_applyVolume in the DevvyDont decomp). */
 void SNDPLATFORM_setvol__Fi(int key)
@@ -69,19 +69,19 @@ void SNDPLATFORM_setvol__Fi(int key)
     if (ch->rendermode & 8) {
         for (i = 0; i < ch->numchan; i++) {
             if (sndgs.outputspdifmode != 2) {
-                D_0050AD00.table->a[ch->voices[i]].l = D_0050AD00.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
-                D_0050AD00.table->a[ch->voices[i]].r = D_0050AD00.speakers[ch->voices[i]].p[0] * ch->finalvol * 127.0f;
+                SndDrvPs2.table->a[ch->voices[i]].l = SndDrvPs2.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
+                SndDrvPs2.table->a[ch->voices[i]].r = SndDrvPs2.speakers[ch->voices[i]].p[0] * ch->finalvol * 127.0f;
             } else {
                 if (sndgs.outputchannels == 4) {
-                    D_0050AD00.table->a[ch->voices[i]].l = D_0050AD00.speakers[ch->voices[i]].p[3] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i]].r = D_0050AD00.speakers[ch->voices[i]].p[0] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i] + 0x18].l = D_0050AD00.speakers[ch->voices[i]].p[2] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i] + 0x18].r = D_0050AD00.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i]].l = SndDrvPs2.speakers[ch->voices[i]].p[3] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i]].r = SndDrvPs2.speakers[ch->voices[i]].p[0] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i] + 0x18].l = SndDrvPs2.speakers[ch->voices[i]].p[2] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i] + 0x18].r = SndDrvPs2.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
                 } else {
-                    D_0050AD00.table->a[ch->voices[i]].l = D_0050AD00.speakers[ch->voices[i]].p[4] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i]].r = D_0050AD00.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i] + 0x18].l = D_0050AD00.speakers[ch->voices[i]].p[3] * ch->finalvol * 127.0f;
-                    D_0050AD00.table->a[ch->voices[i] + 0x18].r = D_0050AD00.speakers[ch->voices[i]].p[2] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i]].l = SndDrvPs2.speakers[ch->voices[i]].p[4] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i]].r = SndDrvPs2.speakers[ch->voices[i]].p[1] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i] + 0x18].l = SndDrvPs2.speakers[ch->voices[i]].p[3] * ch->finalvol * 127.0f;
+                    SndDrvPs2.table->a[ch->voices[i] + 0x18].r = SndDrvPs2.speakers[ch->voices[i]].p[2] * ch->finalvol * 127.0f;
                 }
             }
         }
@@ -90,7 +90,7 @@ void SNDPLATFORM_setvol__Fi(int key)
         sc = ch->finalvol * (float)ch->drylevel * 0.0078740157186985016f;
         for (i = 0; i < ch->numchan; i++) {
             for (j = 0; j < outputCount; j++) {
-                D_0050AD00.table->b[ch->voices[i] - sndgs.voicesspu].c[j] = sc * D_0050AD00.speakers[ch->voices[i]].p[j] * 127.0f;
+                SndDrvPs2.table->b[ch->voices[i] - sndgs.voicesspu].c[j] = sc * SndDrvPs2.speakers[ch->voices[i]].p[j] * 127.0f;
             }
         }
     } else {
@@ -98,7 +98,7 @@ void SNDPLATFORM_setvol__Fi(int key)
         sc = ch->finalvol * (float)ch->drylevel * 0.0078740157186985016f;
         for (i = 0; i < ch->numchan; i++) {
             for (j = 0; j < outputCount; j++) {
-                func_003C8560(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), j, sc * D_0050BB98[ch->voices[i]].p[j]);
+                SNDMIX_setdrygain(ch->voices[i] - (sndgs.voicesspu + sndgs.voicesiopcpu), j, sc * D_0050BB98[ch->voices[i]].p[j]);
             }
         }
     }

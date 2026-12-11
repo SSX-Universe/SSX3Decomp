@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_002AE9F8", func_002AE9F8);
+INCLUDE_ASM("_Unknown/func_002AE9F8", pathxSND_releasehold);
 #ifdef SKIP_ASM
 #include "snd.h"
 
@@ -10,20 +10,20 @@ struct tUnknownStreamSound {
     /* 0x4 */ int Handle;
 };
 
-// One music stream slot (unnamed, see D_004D3E98 and func_002AF838).
+// One music stream slot (unnamed, see gMusicStreamSlots and pathxSND_stop).
 struct tUnknownStreamSlot {
     char Unknown00[0x64];
     /* 0x64 */ char IsSound; // set when the slot plays a bank sound rather than a stream
     char Unknown65[7];
     /* 0x6C */ tUnknownStreamSound* Sound;
 };
-extern tUnknownStreamSlot* D_004D3E98[];
+extern tUnknownStreamSlot* gMusicStreamSlots[];
 
 // Sets the hold of the music slot with the index through SNDSTRM_modifyhold, unless it plays a bank sound
 // (unnamed). C: part of the sound server's C code.
-extern "C" void func_002AE9F8(int index, int hold)
+extern "C" void pathxSND_releasehold(int index, int hold)
 {
-    tUnknownStreamSlot* slot = D_004D3E98[index];
+    tUnknownStreamSlot* slot = gMusicStreamSlots[index];
     if (!slot->IsSound) {
         SNDSTRM_modifyhold(slot->Sound->Handle, hold);
     }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C8968", func_003C8968);
+INCLUDE_ASM("_UnknownLib/func_003C8968", MIX_audio);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[5];
@@ -11,9 +11,9 @@ typedef struct {
 
 extern tUnknown00515B40 sndmix;
 
-void func_003C85D0(int* values, int count);
+void MIX_audioslice(int* values, int count);
 
-void func_003C8968(int* source, int count)
+void MIX_audio(int* source, int count)
 {
     int values[8];
     int i;
@@ -21,7 +21,7 @@ void func_003C8968(int* source, int count)
         values[i] = source[i];
     }
     while (count > 0) {
-        func_003C85D0(values, count < 0x201 ? count : 0x200);
+        MIX_audioslice(values, count < 0x201 ? count : 0x200);
         for (i = 0; i < sndmix.Unknown05; i++) {
             values[i] += sndmix.Unknown0C;
         }

@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6358", func_003F6358);
+INCLUDE_ASM("_UnknownLib/func_003F6358", UsbKbdConfigure);
 #ifdef SKIP_ASM
 int func_0040C550(int port, int mode);
 int func_0040C628(int port, int mode);
@@ -9,7 +9,7 @@ int func_0040C770(int port, int arg1);
 int func_0040C810(int mode, int* result);
 int func_0040D4A0(int port);
 
-void func_003F6358(int port, int enable)
+void UsbKbdConfigure(int port, int enable)
 {
     int result;
     if (enable) {

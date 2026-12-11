@@ -65,10 +65,10 @@ void PRINT_init()
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5C60);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore);
 #ifdef SKIP_ASM
 // Marks the tables as not set up, so the next print sets them up again.
-void func_003E5C60()
+void PRINT_restore()
 {
     if (PRINTinitialized != 0) {
         PRINTinitialized = 0;
@@ -131,10 +131,10 @@ void PRINT_setdevicestate(PRINTDEVICE device, int state)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5E38);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate);
 #ifdef SKIP_ASM
 // Whether a device is on.
-int func_003E5E38(PRINTDEVICE device)
+int PRINT_getdevicestate(PRINTDEVICE device)
 {
     if (PRINTinitialized == 0) {
         PRINT_init();
@@ -143,10 +143,10 @@ int func_003E5E38(PRINTDEVICE device)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", func_003E5E88);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename);
 #ifdef SKIP_ASM
 // Installs a device's output function.
-void func_003E5E88(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text))
+void PRINT_setdevicename(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text))
 {
     if (PRINTinitialized == 0) {
         PRINT_init();

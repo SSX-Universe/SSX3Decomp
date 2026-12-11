@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C9520", func_003C9520);
+INCLUDE_ASM("_UnknownLib/func_003C9520", SFILTER_unpackmtlf);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown00[0x1C];
@@ -21,7 +21,7 @@ int func_003CDE68(int handle, int** output, int count);
 void func_003CE0B8(int handle, tUnknown003CE078* request, int flags);
 void func_003CDDE8(int handle, int source, int size, int count);
 
-int func_003C9520(tUnknown003C9520* stream, int count, int unused, int* output)
+int SFILTER_unpackmtlf(tUnknown003C9520* stream, int count, int unused, int* output)
 {
     while (count > 0) {
         int read = func_003CDE68(stream->Unknown1C, &output, count);

@@ -1,17 +1,17 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003F6670", func_003F6670);
+INCLUDE_ASM("_UnknownLib/func_003F6670", UsbKbdConvertRaw);
 #ifdef SKIP_ASM
 int func_0040D268(int shift, int arg1, int arg2, int key);
 
-extern unsigned char D_00451458[];
+extern unsigned char _CharKeys[];
 
-void func_003F6670(char* output, const int* flags, int shift, int key)
+void UsbKbdConvertRaw(char* output, const int* flags, int shift, int key)
 {
     unsigned int index = key - 0x54;
     if (index < 16) {
         if ((unsigned int)key < 0x59 || (flags[0] & 1)) {
-            output[1] = D_00451458[index];
+            output[1] = _CharKeys[index];
         } else {
             output[1] = 0;
         }

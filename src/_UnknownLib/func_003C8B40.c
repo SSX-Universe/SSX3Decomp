@@ -9,14 +9,14 @@ typedef struct {
 } tUnknown515B40Entry;
 
 extern tUnknown515B40Entry* D_00515D1C[];
-void func_003CB110(void* data, int value);
+void SFILTER_timestretchsetratio(void* data, int value);
 
 void MIX_settimemult(int entry, int value)
 {
     tUnknown515B40Entry* item = D_00515D1C[0] + entry;
     void* data = item->Unknown4C;
     if (data) {
-        func_003CB110(data, value);
+        SFILTER_timestretchsetratio(data, value);
     }
 }
 #endif

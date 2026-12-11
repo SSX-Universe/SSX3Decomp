@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C19A8", func_003C19A8);
+INCLUDE_ASM("_UnknownLib/func_003C19A8", SNDDRV_thread);
 #ifdef SKIP_ASM
 // The sound driver's state (only what the sound thread uses is named).
 typedef struct {
@@ -39,12 +39,12 @@ typedef struct {
     volatile unsigned int ServerTick;
 } tUnknownSoundState;
 
-extern tUnknownDriver D_0050AD00;
+extern tUnknownDriver SndDrvPs2;
 extern tUnknownSoundState sndgs;
 extern void (*gMutexLockFn)(void);       // locks the sound thread's mutex
 extern void (*gMutexUnlockFn)(void);       // unlocks it
-extern void (*D_0050C848)(void* a, int b, int c); // the DTS encoder
-extern char D_0050C910[];
+extern void (*snddtsencode)(void* a, int b, int c); // the DTS encoder
+extern char snddrvthreadstate[];
 extern char D_0050C800[];
 
 int WaitSema(int semaId);
@@ -54,22 +54,22 @@ void SNDSYSI_timerservice__Fi(int ticks);
 void SNDSYSI_variabletimerservice__Fv(void);
 void SNDPKTPLAYI_flushcallbackdata__Fv(void);
 void func_003C51E8(void* dest, void* source, int size);
-void func_003C1298(void);               // frees the ended voices
-void func_003C0858(char* buffer);       // saves VU0
-void func_003C08F8(char* buffer);       // restores VU0
-void func_003C09B8(void);               // saves the scratchpad
-void func_003C0A60(void);               // restores the scratchpad
-void func_003C8968(char** buffers, int frames); // mixes into the PCM buffers
+void SNDDRV_freeendedvoices(void);               // frees the ended voices
+void SNDDRV_vu0save(char* buffer);       // saves VU0
+void SNDDRV_vu0restore(char* buffer);       // restores VU0
+void SNDDRV_sprsave(void);               // saves the scratchpad
+void SNDDRV_sprrestore(void);               // restores the scratchpad
+void MIX_audio(char** buffers, int frames); // mixes into the PCM buffers
 
 // The sound thread: mixes, encodes and sends one buffer to the IOP every time its semaphore is signalled
 // (SNDDRV_thread in DevvyDont's decomp; name kept func_). Never returns.
-void func_003C19A8(void)
+void SNDDRV_thread(void)
 {
     unsigned int status;
 
     for (;;) {
-        WaitSema(D_0050AD00.Semaphore);
-        if (D_0050AD00.Started == 0) {
+        WaitSema(SndDrvPs2.Semaphore);
+        if (SndDrvPs2.Started == 0) {
             continue;
         }
         gMutexLockFn();
@@ -77,29 +77,29 @@ void func_003C19A8(void)
             sndgs.PreTick();
         }
         SNDSYSI_timerservice__Fi(94);
-        if (D_0050AD00.Unknown1AA8 < 0) {
+        if (SndDrvPs2.Unknown1AA8 < 0) {
             sndgs.Unknown1C0++;
         }
         SNDSYSI_variabletimerservice__Fv();
-        func_003C51E8(D_0050AD00.Unknown000 + 0x800, (char*)&D_0050AD00 + 0xA40, 0x240);
-        func_003C1298();
-        func_003C0858(D_0050C910);
-        if (D_0050AD00.ScratchpadSave != 0) {
-            func_003C09B8();
+        func_003C51E8(SndDrvPs2.Unknown000 + 0x800, (char*)&SndDrvPs2 + 0xA40, 0x240);
+        SNDDRV_freeendedvoices();
+        SNDDRV_vu0save(snddrvthreadstate);
+        if (SndDrvPs2.ScratchpadSave != 0) {
+            SNDDRV_sprsave();
         }
-        func_003C8968(D_0050AD00.Buffers, D_0050AD00.Frames);
+        MIX_audio(SndDrvPs2.Buffers, SndDrvPs2.Frames);
         if (sndgs.OutputMode & 2) {
-            D_0050C848(D_0050AD00.Encode, D_0050AD00.EncodeArg1, D_0050AD00.EncodeArg2);
+            snddtsencode(SndDrvPs2.Encode, SndDrvPs2.EncodeArg1, SndDrvPs2.EncodeArg2);
         } else if (sndgs.OutputChannels == 1) {
-            func_003C51E8(D_0050AD00.Buffers[1], D_0050AD00.Buffers[0], D_0050AD00.Frames << 1);
+            func_003C51E8(SndDrvPs2.Buffers[1], SndDrvPs2.Buffers[0], SndDrvPs2.Frames << 1);
         }
-        if (D_0050AD00.ScratchpadSave != 0) {
-            func_003C0A60();
+        if (SndDrvPs2.ScratchpadSave != 0) {
+            SNDDRV_sprrestore();
         }
-        func_003C08F8(D_0050C910);
+        SNDDRV_vu0restore(snddrvthreadstate);
         SNDPKTPLAYI_flushcallbackdata__Fv();
-        *D_0050AD00.Tick1 = sndgs.ServerTick;
-        *D_0050AD00.Tick2 = sndgs.ServerTick;
+        *SndDrvPs2.Tick1 = sndgs.ServerTick;
+        *SndDrvPs2.Tick2 = sndgs.ServerTick;
         FlushCache(0);
         do {
             __asm__ volatile("di");

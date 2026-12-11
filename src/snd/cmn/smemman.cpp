@@ -31,7 +31,7 @@ INCLUDE_ASM("snd/cmn/smemman", SNDMEMI_restore__Fv);
 #ifdef SKIP_ASM
 int SNDMEMI_restore()
 {
-    return func_003C6240();
+    return SNDMEMI_percentused();
 }
 #endif
 

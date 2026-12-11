@@ -37,7 +37,7 @@ public:
     // Unnamed: nudges pos by two random offsets along 0x50 and 0x40 (see docs/unnamed_symbols.md).
     void jitterPosition(t4Vector& pos); // descriptive name
     void updateLOD(); // descriptive name
-    void func_002E2260(); // updates emitter 9 from the hip skeleton position
+    void updateHipEmitter(); // updates emitter 9 from the hip skeleton position
     void updateSnowTrail(); // descriptive name
     void updateSnowBuildup(); // updates emitter 8
     void updateBreathPuffs(); // updates emitter 4

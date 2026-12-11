@@ -28,9 +28,9 @@ typedef struct {
     tUnknownRampSetting Ramp[1];
 } tUnknownPathPlayer;
 
-extern tUnknownPathPlayer* D_0044F420; // the selected path player
+extern tUnknownPathPlayer* pfstate; // the selected path player
 extern unsigned int D_0044F438;        // the path tick
-int func_002AF6C0(int sound, int volume); // sets a monitor's volume
+int pathxSND_setvolume(int sound, int volume); // sets a monitor's volume
 
 // Steps a path voice's volume ramp (PATHI_stepVolumeRamp in DevvyDont's decomp; name kept func_): sets the volume
 // along the curve, or the node volume once the ramp has run out.
@@ -51,8 +51,8 @@ void PATHI_setfadevolume(tUnknownPathVoice* voice)
     unsigned sel;
 
     diff = (float)voice->To - (float)voice->From;
-    rampSetting.dur = D_0044F420->Ramp[0].Duration;
-    rampSetting.mode = D_0044F420->Ramp[0].Mode;
+    rampSetting.dur = pfstate->Ramp[0].Duration;
+    rampSetting.mode = pfstate->Ramp[0].Mode;
     pos = 1;
     if (diff < 0.0f) {
         pos = 0;
@@ -60,7 +60,7 @@ void PATHI_setfadevolume(tUnknownPathVoice* voice)
     rampSetting.neg = pos;
     elapsed = (float)(unsigned)(D_0044F438 - voice->Start) / (float)rampSetting.dur;
     if (elapsed >= 1.0f) {
-        func_002AF6C0(voice->Sound, voice->NodeVolume);
+        pathxSND_setvolume(voice->Sound, voice->NodeVolume);
         none = -1;
         voice->From = none;
         sel = none;
@@ -93,7 +93,7 @@ void PATHI_setfadevolume(tUnknownPathVoice* voice)
     }
     if (curve >= 0.0f && curve <= 1.0f) {
         curve = lowLevel + diff * curve;
-        func_002AF6C0(voice->Sound, (int)curve);
+        pathxSND_setvolume(voice->Sound, (int)curve);
     }
 }
 #endif
