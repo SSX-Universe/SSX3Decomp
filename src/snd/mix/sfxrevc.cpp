@@ -30,12 +30,10 @@ extern unsigned char* sndfxtables;
 extern int sndfxcount;
 extern int sndfxlayout;                     // the channel layout
 extern int sndfxnumrecords;                 // the node fed by the send
-extern signed char sndoutputcover[][6][6][6]; // which other outputs an output covers
 
 // Which other outputs an output covers, by layout and number of outputs: [layout - 1][outputs - 1][output][other],
-// -1 for none. Its users index it from sndoutputcover, a label 252 bytes before it (inside sndanglegains), as
-// retail's code folds the two -1s into the address.
-signed char D_0044E260[6][6][6][6] = {
+// -1 for none. Retail's code folds the two -1s into the table's address.
+signed char sndoutputcover[6][6][6][6] = {
     {
         { { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 } },
         { { 1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 } },
@@ -214,7 +212,6 @@ void SNDMIXI_modlapifxadd(int frames)
     int i, j;
     SFILTERNODE* node;
     signed char* route;
-    signed char* table;
     char* buffer;
 
     memset(done, 0, 0x18);
@@ -240,8 +237,7 @@ void SNDMIXI_modlapifxadd(int frames)
             node->filterfn(node, frames, scratch, wet, i + 1);
             sndmix.mix(frames, wet, sndmix.pmixbuf[i], 1.0f);
             done[i] = 1;
-            table = (signed char*)sndoutputcover[sndfxlayout];
-            route = table + sndmix.mc.Unknown5 * 36 + i * 6;
+            route = &sndoutputcover[sndfxlayout - 1][sndmix.mc.Unknown5 - 1][i][0];
             for (j = 0; j < sndmix.mc.Unknown5; j++, route++) {
                 if (*route >= 0) {
                     sndmix.mix(frames, wet, sndmix.pmixbuf[*route], 1.0f);

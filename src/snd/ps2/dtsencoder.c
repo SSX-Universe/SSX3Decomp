@@ -252,10 +252,7 @@ float snddtslfefilter[14] = {
     0.00794326421f, -0.969853103f, 1.96960402f, 1.0f, -1.9643358f, -0.978793859f, 1.97855461f, 1.0f,
     -1.99518478f, -0.992509604f, 1.9922787f, 1.0f, -1.99741805f, 0.0f,
 };
-// The scale factor index for peaks under 4.
-signed char snddtslfescale[4] = {
-    0, 2, 6, 9,
-};
+extern signed char snddtslfescale[4]; // snd/ps2/snddrv defines it: its .data starts with it
 
 void DTSENC_dmatospr(void* source, void* dest, int count, int flags);   // DMA to the scratchpad
 void DTSENC_dmafromspr(void* source, void* dest, int count, int flags); // DMA from the scratchpad

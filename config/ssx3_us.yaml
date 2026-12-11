@@ -1197,7 +1197,7 @@ segments:
       - [0x34d690, .data, snd/cmn/srandom]
       - [0x34d6a8, data]  # 88 zero bytes before dtsencoder's tables
       - [0x34d700, .data, snd/ps2/dtsencoder]
-      - [0x34ed3c, data]
+      - [0x34ed38, .data, snd/ps2/snddrv]
       - [0x34f180, .data, snd/cmn/ssys]
       - [0x34f1c8, .data, snd/cmn/sdefaultspeakers]
       - [0x34f260, .data, snd/mix/sfxrevc]
@@ -1491,7 +1491,7 @@ segments:
       - [0x396740, .rodata, shape/cmn/shpgetoffset]
       - [0x3967b8, .rodata, shape/cmn/shpclone]
       - [0x3967c0, .rodata, shape/cmn/shpisclut]
-      - [0x396830, .rodata, snd/ps2/snddrv]
+      - [0x396828, .rodata, snd/ps2/snddrv]
       - [0x3968a0, .rodata, snd/cmn/ssys]
       - [0x3969a0, .rodata, snd/mix/sfxrevc]
       - [0x3969d0, .rodata, lib/path/pathaction]

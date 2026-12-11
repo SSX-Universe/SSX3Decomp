@@ -29,5 +29,4 @@ int SHAPE_isclut(int type)
 }
 #endif
 
-INCLUDE_RODATA("shape/cmn/shpisclut", D_00495828);
 

@@ -251,9 +251,12 @@ the keyboard's strings; retail dropped the table). Two things learnt:
 
 Left in asm from that block, and why:
 
-- **snd/ps2/snddrv** (0x0044DD3C-0x0044E180): sndanglegains is `short[512]` (SNDDRV_azimuthgains reads up to
-  0x400 bytes) and holds the `sndoutputcover` label that sfxrevc's matched code refers to; a C definition can't
-  keep a label inside an array.
+- **snd/ps2/snddrv**: moved (manager, 2026-12-12 evening). Its `.data` starts at 0x0044DD38 with
+  `snddtslfescale` (dtsencoder only reads it): from that 8-aligned start the arrays are 8-aligned, so the word at
+  0x0044DD44 is padding and the end pads to 0x0044E180. `sndanglegains` is `short[512]` (`size:0x400`); the inner
+  `sndoutputcover` label is gone, and the name moved to the real table at 0x0044E260 (was `D_0044E260`), which
+  SNDMIXI_modlapifxadd indexes as `&sndoutputcover[layout - 1][outputs - 1][i][0]` (GCC folds the -1s, as retail).
+  The module path's `"host0:"` (0x00495828) is snddrv's first `.rodata`, not shpisclut's.
 - **lib/path** (0x0044ED48-0x0044FF90): most of it is `.eh_frame` records (CIE/FDE: `0x10, 0, 0x78010001...`, listed
   by the crtstuff table at 0x0043CE00): EA PathFinder was built with exceptions, and we build with `-fno-exceptions`.
 - **snd/cmn/stagpat's freekey** (and the byte/short/word after it): the PSP has freekey as a static of
