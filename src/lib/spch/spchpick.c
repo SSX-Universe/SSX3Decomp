@@ -13,58 +13,48 @@ int iSPCH_MatchSample(VoxSentence* r, VoxPhrase* pat, int* vals, unsigned char* 
 
     if (n >= 5) {
         ok = 0;
-    } else if (n > 0) {
-        unsigned int* mp = pat->mask;
-        i = 0;
-        do {
+    } else {
+        for (i = 0; i < n; i++) {
             unsigned int id = bits[i];
-            int bit;
-            unsigned int v;
+            unsigned int bit;
+            int v;
+            unsigned int* mp;
 
             ok = 0;
-            if (id >= 32) {
-                break;
-            }
-            bit = 1 << id;
-            if (bit & *mp) {
-                unsigned int m;
+            if (id < 32) {
+                bit = 1 << id;
                 v = pat->ids[i];
-                if (v == 0 || v == 0xFE) {
-                    ok = 1;
-                } else {
-                    if (v == 0xFF) {
+                mp = &pat->mask[i];
+                if (bit & *mp) {
+                    if (v == 0 || v == 0xFE) {
+                        ok = 1;
+                    } else if (v == 0xFF) {
                         unsigned int c = pat->idx[i];
                         if (c & 0x80) {
+                            unsigned char* words;
                             c &= 0x7F;
-                            ok = 1;
-                            m = ((unsigned int*)((unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8) + ((r->b6 * 4 + 3) & 0xFFFFFFFC)))[c];
+                            words = (unsigned char*)r + ((((r->b4 >> 2) + 3) & 0xFFFFFFFC) + 8) + ((r->b6 * 4 + 3) & 0xFFFFFFFC);
+                            ok = 0;
+                            if (bit & ((int*)words)[c]) ok = 1;
                         } else {
-                            EventSpec key = *(EventSpec*)vals;
+                            EventSpec key;
                             unsigned char* out;
+                            key = *(EventSpec*)vals;
                             if (iSPCH_GetGlobalMatchParmsArray(&key, (void**)&out)) {
-                                ok = 1;
-                                if (id != out[c]) {
-                                    ok = 0;
-                                }
+                                ok = 0;
+                                if (id == out[c]) ok = 1;
                             }
-                            goto next;
                         }
                     } else {
-                        ok = 1;
-                        m = vals[v];
-                    }
-                    if (!(bit & m)) {
                         ok = 0;
+                        if (bit & *(vals + v)) ok = 1;
                     }
                 }
-            }
-        next:
-            if (!ok) {
+            } else {
                 break;
             }
-            i++;
-            mp++;
-        } while (i < n);
+            if (!ok) break;
+        }
     }
     return ok;
 }
