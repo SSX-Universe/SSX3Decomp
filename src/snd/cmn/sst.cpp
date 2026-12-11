@@ -81,7 +81,7 @@ void SNDSTRMI_removerequest(int request)
     SNDSTREAMREQUEST* pRequest = SNDSTRMI_getrequestptr(request);
 
     SNDLINKI_remove(&stream->Unknown11C, pRequest);
-    SNDLINKI_push(stream->Unknown128, pRequest);
+    SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)pRequest);
     if (stream->Unknown134 == pRequest) {
         stream->Unknown134 = 0;
     }
@@ -402,7 +402,7 @@ found:
     SNDLINKI_init(&stream->Unknown11C);
     SNDLINKI_init(stream->Unknown128);
     for (i = 0; i < requests; i++) {
-        SNDLINKI_push(stream->Unknown128, &node[i]);
+        SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)&node[i]);
     }
     stream->Unknown08 = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
                                           reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_framescallback)), stream, packetMemory,
@@ -461,9 +461,9 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
         return -1;
     }
     SNDSYS_entercritical();
-    SNDSTREAMREQUEST* request = static_cast<SNDSTREAMREQUEST*>(SNDLINKI_pop(stream->Unknown128));
+    SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)SNDLINKI_pop((SNDLINKLIST*)stream->Unknown128);
     memset(request, 0, sizeof(SNDSTREAMREQUEST));
-    SNDLINKI_pushtail(&stream->Unknown11C, request);
+    SNDLINKI_pushtail((SNDLINKLIST*)&stream->Unknown11C, (SNDLINKNODE*)request);
     request->Unknown08 = offset;
     stream->Unknown0C += 0x100;
     if (stream->Unknown0C < 0) {
@@ -543,11 +543,11 @@ int SNDSTRM_purge(int handle)
         }
     }
     do {
-        void* request = SNDLINKI_pop(&stream->Unknown11C);
+        void* request = SNDLINKI_pop((SNDLINKLIST*)&stream->Unknown11C);
         if (!request) {
             break;
         }
-        SNDLINKI_push(stream->Unknown128, request);
+        SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)request);
     } while (1);
     stream->Unknown10 = 0;
     stream->Unknown134 = 0;

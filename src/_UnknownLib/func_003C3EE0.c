@@ -69,7 +69,7 @@ extern tSndPlatform SndDrvPs2;
 void SNDPLATFORM_setpitch__Fi(int key);
 void SNDPLATFORM_set3dpos__Fi(int key);
 void SNDPLATFORM_setdrylevel(int key);
-int SNDPLATFORM_setfxlevel(int key, int bus);
+int SNDPLATFORM_setfxlevel__Fii(int key, int bus);
 void MIX_playinit(int voice, int samplerep, int unknown, int data, int loop, int stretch, int numchan, int frames,
                    int sustainstart, int sustainend, int a, int b, int platformver, int channel);
 int SNDPLATFORM_timemult__Fii(int key, int timemult);
@@ -89,7 +89,7 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
         SNDPLATFORM_setpitch__Fi(key);
         SNDPLATFORM_set3dpos__Fi(key);
         SNDPLATFORM_setdrylevel(key);
-        SNDPLATFORM_setfxlevel(key, 0);
+        SNDPLATFORM_setfxlevel__Fii(key, 0);
         for (i = 0; i < ch->numchan; i++) {
             SndDrvPs2.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
             SndDrvPs2.Unknown1AB8 += 0x800000;
@@ -103,7 +103,7 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
     } else if (ch->rendermode & 0x100) {
         SNDPLATFORM_setpitch__Fi(key);
         SNDPLATFORM_set3dpos__Fi(key);
-        SNDPLATFORM_setfxlevel(key, 0);
+        SNDPLATFORM_setfxlevel__Fii(key, 0);
         for (i = 0; i < ch->numchan; i++) {
             SndDrvPs2.UnknownEB0[ch->voices[i]].w = *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
             SndDrvPs2.Unknown1AB8 += 0x800000;
@@ -118,7 +118,7 @@ int SNDPLATFORM_playtimbre__FP15SNDIPATCHHEADERPviiiii(tPatchHeader* patchHeader
         }
         SNDPLATFORM_setpitch__Fi(ch->voices[0]);
         SNDPLATFORM_set3dpos__Fi(ch->voices[0]);
-        SNDPLATFORM_setfxlevel(ch->voices[0], 0);
+        SNDPLATFORM_setfxlevel__Fii(ch->voices[0], 0);
         SNDPLATFORM_timemult__Fii(ch->voices[0], timeMult);
         SNDDRV_setcliplevel(ch->voices[0], clip);
         SNDPLATFORM_lowpass__Fii(ch->voices[0], lowpass);

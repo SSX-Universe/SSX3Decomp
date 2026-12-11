@@ -65,7 +65,7 @@ void PRINT_init()
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_restore__Fv);
 #ifdef SKIP_ASM
 // Marks the tables as not set up, so the next print sets them up again.
 void PRINT_restore()
@@ -131,7 +131,7 @@ void PRINT_setdevicestate(PRINTDEVICE device, int state)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getdevicestate__F11PRINTDEVICE);
 #ifdef SKIP_ASM
 // Whether a device is on.
 int PRINT_getdevicestate(PRINTDEVICE device)
@@ -143,7 +143,7 @@ int PRINT_getdevicestate(PRINTDEVICE device)
 }
 #endif
 
-INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename);
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setdevicename__F11PRINTDEVICEPCcPF12PRINTCHANNELPCc_v);
 #ifdef SKIP_ASM
 // Installs a device's output function.
 void PRINT_setdevicename(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text))
@@ -164,5 +164,42 @@ void PRINT_setchannelstate(PRINTCHANNEL channel, int state)
         PRINT_init();
     }
     PRINT_movechannel(channel, state);
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_getchannelstate__F12PRINTCHANNEL);
+#ifdef SKIP_ASM
+// Whether a channel is on.
+int PRINT_getchannelstate(PRINTCHANNEL channel)
+{
+    if (PRINTinitialized == 0) {
+        PRINT_init();
+    }
+    return PRINTchannellist[channel].enabled;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_setchannelname__F12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+void PRINT_setchannelname(PRINTCHANNEL channel, const char* name)
+{
+    if (PRINTinitialized == 0) {
+        PRINT_init();
+    }
+    PRINTchannellist[channel].name = name;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_todevice__F11PRINTDEVICE12PRINTCHANNELPCc);
+#ifdef SKIP_ASM
+// Passes a string to a print device's function.
+void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string)
+{
+    if (!PRINTinitialized) {
+        PRINT_init();
+    }
+    if (PRINTdevicelist[device].func) {
+        (device + PRINTdevicelist)->func(channel, string);
+    }
 }
 #endif
