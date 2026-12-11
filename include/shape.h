@@ -61,10 +61,10 @@ void* SHAPE_unpack(void* shape);
 // Shape allocator hook (PSP global SHAPE_memalloc): name, size, flags. Set by SHAPE_setmemcallbacks.
 extern void* (*SHAPE_memalloc)(const char* name, int size, int flags);
 // The other two allocator hooks, set with it (unnamed; see docs/unnamed_symbols.md): an aligned allocator
-// (MEM_allocalign by default: name, size, align, offset, flags) and the free function. Declared as incomplete
-// arrays, as retail keeps them out of the gp-relative small data.
-extern void* (*SHAPE_memallocalign[])(const char* name, int size, int align, int offset, int flags);
-extern void (*SHAPE_memfree[])(void* block);
+// (MEM_allocalign by default: name, size, align, offset, flags) and the free function. The shape library is
+// built with -G0, so they aren't gp-relative small data.
+extern void* (*SHAPE_memallocalign)(const char* name, int size, int align, int offset, int flags);
+extern void (*SHAPE_memfree)(void* block);
 // Sets the three allocator hooks (shape/cmn/shpmemalloc, unnamed).
 void SHAPE_setmemcallbacks(void* (*alloc)(const char* name, int size, int flags),
                    void* (*allocAlign)(const char* name, int size, int align, int offset, int flags),

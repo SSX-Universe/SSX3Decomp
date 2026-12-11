@@ -1,6 +1,8 @@
 #include "common.h"
 #include "snd.h"
 
+int D_0044C474 = 0;
+
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midigetseqindex__Fi);
 #ifdef SKIP_ASM
 int SNDI_midigetseqindex(int handle)
@@ -77,15 +79,15 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
     SNDMIDIPARTIAL* partial = 0;
     SNDPLAYOPTS opts;
-    int end = D_0044C474[0] + 25;
+    int end = D_0044C474 + 25;
     int found = 0;
     int i;
     int bank;
     int patch;
 
-    for (i = ++D_0044C474[0]; i < end; i++) {
-        D_0044C474[0] = i % 24;
-        partial = &sndms.smp[D_0044C474[0]];
+    for (i = ++D_0044C474; i < end; i++) {
+        D_0044C474 = i % 24;
+        partial = &sndms.smp[D_0044C474];
         if (SNDVOICEI_get(partial->shandle) < 0) {
             found = 1;
             break;
