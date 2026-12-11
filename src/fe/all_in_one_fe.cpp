@@ -62,3 +62,242 @@ tARGB gUnselectedColour(0.6f, 1.0f, 1.0f, 1.0f);
 tARGB cOVState_HEAT_STANDINGS::sSelectedColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB gUnusedWhiteColour(1.0f, 1.0f, 1.0f, 1.0f);
 #endif
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$24cFEStateReadMessagePopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$20cFEStateNetMessenger);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cFEStateRelogin);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cFEStateNetNews);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$13cFEStateStats);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$13cFEStateLogin);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$23cFEStateCreateDuplicate);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateCreateStep2);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateCreateStep1);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$21cFEStateNetAccountMem);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$21cFEStateAuthDNASError);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$16cFEStateAuthDNAS);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cFEStateNetConfig);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$29cFEStateOnlineCharacterSelect);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$30cFEStateChallengeReceivedPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$22cFEStateChallengePopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$21cFEStateSelectPersona);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$21cFEUseExistingAccount);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_00469178);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_00469248);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$8cOVSound);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cFEUISound);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateRequestLine);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_00469448);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$29cFEPopupSelectMultiplayerMode);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_004695E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cFEStateTrophyRoom);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_00469788);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$20cFEStateMountainRoom);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateVideoPlayer);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$21cFEStatePreviewReward);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$31cFEStateRewardGalleryCheatChars);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$25cFEStateRewardGalleryToys);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$27cFEStateRewardGalleryVideos);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$32cFEStateRewardGalleryConceptArts);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$33cFEStateRewardGalleryTradingCards);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$28cFEStateRewardGalleryPosters);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046A3C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cFEStateCharEquip);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$20cFEStateNetHelpPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$26cFEStateNetCreateRoomPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cFEStateLobbyMenu);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$24cFEStateNetQuickMessages);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateNetSSXWorld);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$25cFEStateNetQuickPlayPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$23cFEStateOnlineAgreement);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$22cFEStateOnlineMainMenu);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$16cFEStateChatRoom);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$22cFEStateBraggingRights);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cBraggingRightsMenu);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046B090);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046B160);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cFEPopupScreenPos);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$24cFEPopupVideoCalibration);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEPopupOptionReset);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$13cFEStateLegal);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cFEStateMemCard);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$13cFEBlankPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$11cFEStateNet);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046B918);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046B9E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$13cFEStateTitle);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cFEStateTransition);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cFEStateBackground);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046BD28);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046BDF8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$14cKeyboardPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$9cFELocale);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateProfileLoad);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046C158);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$27cFEStateOptionsDeviceSelect);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$23cFEStateOptionsSaveLoad);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$25cFEStateOptionsController);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cFEStateOptionsHUD);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$20cFEStateOptionsSound);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$19cFEStateOptionsGame);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cFEStateOptions);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cFEPopupConfirm);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cFEMemCard);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$16cUIStateBuyPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$12cScreenPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cPopupInfo);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046CCC0);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046CD90);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046CE60);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$23cFEStateCheatCharSelect);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cFEStateCharSelect);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$8cFEState);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cScreenKeyboard);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$8cFEInput);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cDebugLobbyScreen);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D378);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D3D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D428);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D480);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoom);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D530);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D588);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D5E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$t11AccountMenu2ZQ217cDebugLobbyScreen8OnCreateZQ217cDebugLobbyScreen7OnLogin);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$t18AccountDetailsMenu1ZQ217cDebugLobbyScreen8OnCreate);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$t18AccountDetailsMenu1ZQ217cDebugLobbyScreen7OnLogin);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D740);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D798);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$7cRealFE);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$9cFECustom);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cUILocaleInterface);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$3cFE);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$15cPrivateMessage);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$9cFECamera);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D900);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$12cDebugScreen);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$10cAppModule);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046D9B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046DB88);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046DB98);
+
+INCLUDE_RODATA("fe/all_in_one_fe", D_0046DBA8);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$18cUICustomInterface);
+
+INCLUDE_RODATA("fe/all_in_one_fe", _vt$17cUISoundInterface);
+

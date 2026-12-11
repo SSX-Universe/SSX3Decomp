@@ -28,3 +28,32 @@ unsigned int calcChecksum(const unsigned char* bytes, int count)
     return crc;
 }
 #endif
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478078);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478110);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478140);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478160);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478178);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478190);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakRaceLocations);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakFreestyleLocations);
+
+INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakFreerideLocations);
+

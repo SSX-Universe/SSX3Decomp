@@ -345,3 +345,46 @@ INCLUDE_ASM("ui/uivector", func_003A3F48__Fii);
 // this name through config/static_inits.txt (scripts/rename_static_init.py); its stubs func_003A6648 and
 // func_003A6668 are other _Unknown files.
 #endif
+
+INCLUDE_RODATA("ui/uivector", _vt$9cUIVector);
+
+INCLUDE_RODATA("ui/uivector", _vt$13cUITextScroll);
+
+INCLUDE_RODATA("ui/uivector", _vt$9cUISlider);
+
+INCLUDE_RODATA("ui/uivector", _vt$11cUIProgress);
+
+INCLUDE_RODATA("ui/uivector", _vt$12cUIScrollBar);
+
+INCLUDE_RODATA("ui/uivector", _vt$7cUIText);
+
+INCLUDE_RODATA("ui/uivector", _vt$9cUIScreen);
+
+INCLUDE_RODATA("ui/uivector", _vt$9cUIThread);
+
+INCLUDE_RODATA("ui/uivector", _vt$8cUIState);
+
+INCLUDE_RODATA("ui/uivector", _vt$10cUIListBox);
+
+INCLUDE_RODATA("ui/uivector", _vt$7cUIPair);
+
+INCLUDE_RODATA("ui/uivector", _vt$7cUIMenu);
+
+INCLUDE_RODATA("ui/uivector", _vt$8cUIGroup);
+
+INCLUDE_RODATA("ui/uivector", _vt$7cUIIcon);
+
+INCLUDE_RODATA("ui/uivector", _vt$15cListOpSetFocus);
+
+INCLUDE_RODATA("ui/uivector", D_00494BB8);
+
+INCLUDE_RODATA("ui/uivector", _vt$8cUIThing);
+
+INCLUDE_RODATA("ui/uivector", D_00494C98);
+
+INCLUDE_RODATA("ui/uivector", _vt$9cListNode);
+
+INCLUDE_RODATA("ui/uivector", _vt$13cListOperator);
+
+INCLUDE_RODATA("ui/uivector", _vt$12cUIAnimation);
+

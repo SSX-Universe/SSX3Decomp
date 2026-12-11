@@ -321,5 +321,109 @@ void cRollerModifier::collide()
 }
 #endif
 
+INCLUDE_RODATA("object/rollermodifier", _vt$14cAnimDeltaNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$14cAnimComboNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cRailManNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cParticleNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$7cSkyBox);
+
 INCLUDE_RODATA("object/rollermodifier", _vt$15cRollerModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$20cMultiSplineModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cSplineModifier);
+
+INCLUDE_RODATA("object/rollermodifier", D_0048F338);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cMagnetModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cParentModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$17cPositionModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cMeshAnimNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cFloatingNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$10cFenceNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cFlagManager);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$8cFlagSet);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cFlagNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cSpringRailNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$14cFloatRailNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cFlexRailNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cFlexBridgeNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cCounterNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cConveyorNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cDebounceNode);
+
+INCLUDE_RODATA("object/rollermodifier", D_00490898);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cAnimTeeterNode);
+
+INCLUDE_RODATA("object/rollermodifier", D_00490AB0);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$14cMeshAnimFrame);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$10cAnimFrame);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cAnimObjectNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cAnimNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$11cObjectNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cMoveNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cRailModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cRailLink);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cHaloModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$24cDynamicParticleModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$17cParticleModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cEffectModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$11cEffectLink);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$15cDynamicEmitter);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$16cPhysicsModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$18cTransformModifier);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$10cBoostNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cRestoreNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cHideNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cDeadFadeNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$9cDeadNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$13cInstanceNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cSortObjNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$12cTypeObjNode);
+
+INCLUDE_RODATA("object/rollermodifier", _vt$8cObjNode);
 

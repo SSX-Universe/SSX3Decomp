@@ -391,6 +391,8 @@ void postPeakForeshadowMessage(int peak)
 }
 #endif
 
+INCLUDE_RODATA("fe/messagecenter", D_0046DDF8);
+
 INCLUDE_ASM("fe/messagecenter", flagPeakEventMessage__Fiii);
 #ifdef SKIP_ASM
 // For game events 6-11, sets the event's flag (or the one after it when unknown is set) unless the event's

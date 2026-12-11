@@ -506,3 +506,770 @@ tHUDIcon gRadarIcons[11] = {
 };
 tARGB kChatSelectedColour(1.0f, 1.0f, 1.0f, 1.0f);
 #endif
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E38);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E48);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E58);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E70);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E80);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471E90);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00471EA8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$17cOVState_AUTOSAVE);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472108);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004721E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$20cOVState_SAVEOPTIONS);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$19cOVState_SAVEREPLAY);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004725C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004726A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472778);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472850);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$16cOVState_PROFILE);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472AB0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472B88);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472C60);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472D38);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472E10);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472EE8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00472FC0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473098);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473170);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473248);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$12cOVState_MAP);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004733F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004734D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004735B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473688);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473760);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473838);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473908);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004739D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$13cFEStateLodge);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473B78);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473C50);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473D28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473E00);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473ED8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00473FB0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474088);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$13cOVStateHUD1P);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474230);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474244);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$18cOVState_ViewPopup);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$22cOVState_MESSAGECENTER);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$12cPDATemplate);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$19cOVState_SAVEPROMPT);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$15cOVState_GIVEUP);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$24cOVState_QUITCOMPETITION);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$22cOVState_QUITCHALLENGE);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$25cOVState_RESTARTCHALLENGE);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$13cOVState_QUIT);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$16cOVState_RESTART);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$15cOVState_REPLAY);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$30cOVState_BASSSP_FINAL_FINISHOV);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$18cOVTemplate_Dialog);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$18cOVTemplate_Simple);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", _vt$8cOVState);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474EE0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474EF8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F10);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F40);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F58);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F70);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474F88);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474FA0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474FB8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474FD0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00474FE8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475000);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475018);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475030);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475048);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475060);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475078);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475090);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004750A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004750C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004750D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004750F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475108);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475120);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475130);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475140);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475158);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475170);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475188);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004751A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004751B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004751D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004751E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004751F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475200);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475210);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475220);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475230);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475248);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475260);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475278);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475288);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475298);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004752A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004752B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004752D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004752E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475300);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475318);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475330);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475348);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475358);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475368);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475378);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475388);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475398);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004753A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004753C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004753D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004753E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004753F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475408);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475418);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475428);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475438);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475450);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475468);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475480);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475498);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004754B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004754C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004754D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004754E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475500);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475510);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475520);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475538);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475550);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475560);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475570);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475588);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004755A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004755B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004755C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004755D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004755E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475600);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475610);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475620);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475630);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475640);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475658);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475670);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475680);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475690);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004756A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004756C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004756D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004756E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004756F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475700);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475710);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475720);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475730);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475740);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475750);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475760);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475770);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475780);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475790);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004757A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004757C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004757D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004757E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004757F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475808);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475818);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475828);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475838);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475850);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475868);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475880);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475890);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004758F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475900);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475910);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475920);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475930);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475940);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475950);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475960);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475970);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475980);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475990);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004759A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004759B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004759C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004759D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004759E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A00);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A10);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A40);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A58);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A70);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A88);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475A98);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475AB0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475AC0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475AD8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475AF0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B08);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B20);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B38);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B50);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B68);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B80);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475B98);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475BB0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475BC8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475BE0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475BF8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C10);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C40);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C58);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C70);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475C88);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475CA0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475CB8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475CD0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475CE8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D00);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D18);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D30);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D48);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D60);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D78);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475D90);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475DA8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475DC0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475DD8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475DF0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E08);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E20);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E38);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E50);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E68);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E80);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475E98);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475EB0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475EC8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475EE0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475EF8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F10);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F28);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F40);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F58);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F70);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475F88);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475FA0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475FB8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475FD0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00475FE8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476000);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476018);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476030);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476048);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476060);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476078);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476090);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004760A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004760C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004760D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004760F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476108);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476120);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476138);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476150);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476168);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476180);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476198);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004761B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004761C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004761E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004761F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476210);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476228);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476240);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476258);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476270);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476288);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004762A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004762B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004762D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004762E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476300);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476318);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476330);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476348);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476360);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476378);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476390);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004763A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004763C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004763D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004763F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476410);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476428);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476440);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476458);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476470);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476488);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004764A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004764B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004764D0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004764E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476500);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476518);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476530);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476548);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476568);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476588);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476598);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765B8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765E8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004765F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476610);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476620);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476630);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476640);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476650);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476660);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476670);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476680);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476690);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004766A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004766B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004766C8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004766E0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004766F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476718);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476730);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476740);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476758);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476770);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476788);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004767A8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004767C0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004767D8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004767F8);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476810);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476820);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476830);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476840);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476850);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476860);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476870);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476880);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476890);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004768A0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004768B0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476940);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00476BEC);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477000);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477048);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477120);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_004773F0);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477480);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477B40);
+
+INCLUDE_RODATA("fe/all_in_one_fe2", D_00477B88);
+
