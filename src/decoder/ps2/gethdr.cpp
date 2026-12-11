@@ -1,0 +1,650 @@
+#include "common.h"
+#include "mpeg2dec.h"
+
+// The MPEG-2 reference decoder's header parser (mpeg2decode's gethdr.c; the file name is the reference decoder's).
+// The PS2 build compiled it as C++: its call to Error is mangled, its own functions keep C names (mpeg2dec.h).
+
+// The reference decoder's globals (global.h).
+extern int horizontal_size;
+extern int vertical_size;
+extern int aspect_ratio_information;
+extern int frame_rate_code;
+extern int bit_rate_value;
+extern int vbv_buffer_size;
+extern int constrained_parameters_flag;
+extern int layer_id;
+extern int profile_and_level_indication;
+extern int progressive_sequence;
+extern int chroma_format;
+extern int low_delay;
+extern int frame_rate_extension_n;
+extern int frame_rate_extension_d;
+extern int profile;
+extern int level;
+extern float bit_rate;   // bit rate in bits per second (value * 400)
+extern float frame_rate;
+extern float frame_rate_Table[]; // frame rate for each code
+extern int video_format;
+extern int color_description;
+extern int color_primaries;
+extern int transfer_characteristics;
+extern int matrix_coefficients;
+extern int display_horizontal_size;
+extern int display_vertical_size;
+extern int lower_layer_prediction_horizontal_size;
+extern int lower_layer_prediction_vertical_size;
+extern int horizontal_subsampling_factor_m;
+extern int horizontal_subsampling_factor_n;
+extern int vertical_subsampling_factor_m;
+extern int vertical_subsampling_factor_n;
+extern int drop_flag;
+extern int hour;
+extern int minute;
+extern int sec;
+extern int frame;
+extern int closed_gop;
+extern int broken_link;
+extern int temporal_reference;
+extern int picture_coding_type;
+extern int vbv_delay;
+extern int full_pel_forward_vector;
+extern int forward_f_code;
+extern int full_pel_backward_vector;
+extern int backward_f_code;
+extern int f_code[2][2];
+extern int intra_dc_precision;
+extern int picture_structure; // 3: a frame picture
+extern int top_field_first;
+extern int frame_pred_frame_dct;
+extern int concealment_motion_vectors;
+extern int intra_vlc_format;
+extern int repeat_first_field;
+extern int chroma_420_type;
+extern int progressive_frame;
+extern int composite_display_flag;
+extern int v_axis;
+extern int field_sequence;
+extern int sub_carrier;
+extern int burst_amplitude;
+extern int sub_carrier_phase;
+extern int frame_center_horizontal_offset[3];
+extern int frame_center_vertical_offset[3];
+extern int lower_layer_temporal_reference;
+extern int lower_layer_horizontal_offset;
+extern int lower_layer_vertical_offset;
+extern int spatial_temporal_weight_code_table_index;
+extern int lower_layer_progressive_frame;
+extern int lower_layer_deinterlaced_field_select;
+extern int copyright_flag;
+extern int copyright_identifier;
+extern int original_or_copy;
+extern int copyright_number_1;
+extern int copyright_number_2;
+extern int copyright_number_3;
+extern int True_Framenum;
+extern int D_0044C378; // Temporal_Reference_Base in the reference decoder
+extern int D_0044C37C; // True_Framenum_max
+extern int D_0044C380; // Temporal_Reference_GOP_Reset
+extern int D_0044C3C8; // Update_Temporal_Reference_Tacking_Data's temporal_reference_wrap
+extern int D_0044C3CC; // and temporal_reference_old
+
+extern unsigned char scan[];                           // the zigzag scan order
+extern unsigned char default_intra_quantizer_matrix[]; // the default intra matrix
+extern unsigned char Non_Linear_quantizer_scale[];
+
+// The marker bit labels and error messages.
+extern char D_00495450[]; // "sequence_header()"
+extern char D_00495468[]; // "group_of_pictures_header()"
+extern char D_004954B8[]; // "sequence_extension"
+extern char D_004954D0[]; // "sequence_display_extension"
+extern char D_004954F0[]; // "sequence_scalable_extension()"
+extern char D_00495510[]; // "temporal scalability not implemented\n"
+extern char D_00495538[]; // "picture_display_extension, first marker bit"
+extern char D_00495568[]; // "picture_display_extension, second marker bit"
+extern char D_00495598[]; // "picture_spatial_scalable_extension(), first marker bit"
+extern char D_004955D0[]; // "picture_spatial_scalable_extension(), second marker bit"
+extern char D_00495608[];
+extern char D_00495630[];
+extern char D_00495658[];
+extern char D_00495688[];
+
+void sequence_header(void);
+void group_of_pictures_header(void);
+void picture_header(void);
+void extension_and_user_data(void);
+void sequence_extension(void);
+void sequence_display_extension(void);
+void quant_matrix_extension(void);
+void sequence_scalable_extension(void);
+void picture_display_extension(void);
+void picture_coding_extension(void);
+void picture_spatial_scalable_extension(void);
+void picture_temporal_scalable_extension(void);
+int extra_bit_information(void);
+void user_data(void);
+void copyright_extension(void);
+void Update_Temporal_Reference_Tacking_Data(void);
+
+INCLUDE_ASM("decoder/ps2/gethdr", Get_Hdr);
+#ifdef SKIP_ASM
+// Reads headers up to the next picture header (1) or the sequence end code (0).
+int Get_Hdr(void)
+{
+    for (;;) {
+        next_start_code();
+        switch ((int)Get_Bits32()) {
+        case 0x1B3:
+            sequence_header();
+            break;
+        case 0x1B8:
+            group_of_pictures_header();
+            break;
+        case 0x100:
+            picture_header();
+            return 1;
+        case 0x1B7:
+            return 0;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", next_start_code);
+#ifdef SKIP_ASM
+// Aligns to a byte and skips bytes until the next 24 bits are 1.
+void next_start_code(void)
+{
+    Flush_Buffer(ld->Incnt & 7);
+    while (Show_Bits(24) != 1) {
+        Flush_Buffer(8);
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", sequence_header__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG sequence header: the picture size, aspect ratio, frame rate, bit rate, buffer size and the quantiser
+// matrices (read in zigzag order, or the defaults), then the extension and user data that follow.
+void sequence_header(void)
+{
+    int i;
+    int pos = (int)ld->Rdptr; /* the reference decoder reads the bit position for a trace; unused */
+    horizontal_size = Get_Bits(12);
+    vertical_size = Get_Bits(12);
+    aspect_ratio_information = Get_Bits(4);
+    frame_rate_code = Get_Bits(4);
+    bit_rate_value = Get_Bits(18);
+    marker_bit(D_00495450);
+    vbv_buffer_size = Get_Bits(10);
+    constrained_parameters_flag = Get_Bits(1);
+    if ((ld->load_intra_quantizer_matrix = Get_Bits(1)) != 0) {
+        for (i = 0; i < 64; i++) {
+            ld->intra_quantizer_matrix[scan[i]] = Get_Bits(8);
+        }
+    } else {
+        for (i = 0; i < 64; i++) {
+            ld->intra_quantizer_matrix[i] = default_intra_quantizer_matrix[i];
+        }
+    }
+    if ((ld->load_non_intra_quantizer_matrix = Get_Bits(1)) != 0) {
+        for (i = 0; i < 64; i++) {
+            ld->non_intra_quantizer_matrix[scan[i]] = Get_Bits(8);
+        }
+    } else {
+        for (i = 0; i < 64; i++) {
+            ld->non_intra_quantizer_matrix[i] = 16;
+        }
+    }
+    for (i = 0; i < 64; i++) {
+        ld->chroma_intra_quantizer_matrix[i] = ld->intra_quantizer_matrix[i];
+        ld->chroma_non_intra_quantizer_matrix[i] = ld->non_intra_quantizer_matrix[i];
+    }
+    extension_and_user_data();
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", group_of_pictures_header__Fv);
+#ifdef SKIP_ASM
+void group_of_pictures_header(void)
+{
+    if (ld == &base) {
+        D_0044C378 = D_0044C37C + 1;
+        D_0044C380 = 1;
+    }
+    drop_flag = Get_Bits(1);
+    hour = Get_Bits(5);
+    minute = Get_Bits(6);
+    marker_bit(D_00495468);
+    sec = Get_Bits(6);
+    frame = Get_Bits(6);
+    closed_gop = Get_Bits(1);
+    broken_link = Get_Bits(1);
+    extension_and_user_data();
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", picture_header__Fv);
+#ifdef SKIP_ASM
+void picture_header(void)
+{
+    ld->pict_scal = 0;
+    temporal_reference = Get_Bits(0xA);
+    picture_coding_type = Get_Bits(3);
+    vbv_delay = Get_Bits(0x10);
+    if ((unsigned int)(picture_coding_type - 2) < 2) {
+        full_pel_forward_vector = Get_Bits(1);
+        forward_f_code = Get_Bits(3);
+    }
+    if (picture_coding_type == 3) {
+        full_pel_backward_vector = Get_Bits(1);
+        backward_f_code = Get_Bits(3);
+    }
+    extra_bit_information();
+    extension_and_user_data();
+    Update_Temporal_Reference_Tacking_Data();
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", slice_header);
+#ifdef SKIP_ASM
+int slice_header(void)
+{
+    int result;
+    int value;
+    if (ld->MPEG2_Flag && vertical_size > 0xAF0) {
+        result = Get_Bits(3);
+    } else {
+        result = 0;
+    }
+    if (ld->scalable_mode == 1) {
+        ld->priority_breakpoint = Get_Bits(7);
+    }
+    value = Get_Bits(5);
+    layer_data* layer = ld;
+    int scale;
+    if (layer->MPEG2_Flag) {
+        if (layer->q_scale_type) {
+            scale = Non_Linear_quantizer_scale[value];
+        } else {
+            scale = value << 1;
+        }
+    } else {
+        scale = value;
+    }
+    layer->quantizer_scale = scale;
+    if (Get_Bits(1)) {
+        ld->intra_slice = Get_Bits(1);
+        Get_Bits(1);
+        Get_Bits(6);
+        extra_bit_information();
+    } else {
+        ld->intra_slice = 0;
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", extension_and_user_data__Fv);
+#ifdef SKIP_ASM
+// Parses the extension and user-data blocks that follow a header: aligns to the next start code, then while it is an
+// extension (0x1B5) dispatches on its 4-bit id, for user data (0x1B2) skips it.
+void extension_and_user_data(void)
+{
+    unsigned int code;
+    next_start_code();
+    while ((code = Show_Bits(0x20)) == 0x1B5 || code == 0x1B2) {
+        if (code == 0x1B5) {
+            Flush_Buffer32();
+            switch (Get_Bits(4)) {
+            case 1:
+                sequence_extension();
+                break;
+            case 2:
+                sequence_display_extension();
+                break;
+            case 3:
+                quant_matrix_extension();
+                break;
+            case 5:
+                sequence_scalable_extension();
+                break;
+            case 6:
+                break;
+            case 7:
+                picture_display_extension();
+                break;
+            case 8:
+                picture_coding_extension();
+                break;
+            case 9:
+                picture_spatial_scalable_extension();
+                break;
+            case 10:
+                picture_temporal_scalable_extension();
+                break;
+            case 4:
+                copyright_extension();
+                break;
+            }
+            next_start_code();
+        } else {
+            Flush_Buffer32();
+            user_data();
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", sequence_extension__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG-2 sequence extension: profile and level, chroma format, the size, bit rate and buffer extensions,
+// and the frame rate as the code's rate scaled by (n + 1) / (d + 1).
+void sequence_extension(void)
+{
+    int horizontalExtension;
+    int verticalExtension;
+    int bitRateExtension;
+    int vbvExtension;
+    layer_data* layer = ld;
+    layer->MPEG2_Flag = 1;
+    layer->scalable_mode = 0;
+    layer_id = 0;
+    profile_and_level_indication = Get_Bits(8);
+    progressive_sequence = Get_Bits(1);
+    chroma_format = Get_Bits(2);
+    horizontalExtension = Get_Bits(2);
+    verticalExtension = Get_Bits(2);
+    bitRateExtension = Get_Bits(12);
+    marker_bit(D_004954B8);
+    vbvExtension = Get_Bits(8);
+    low_delay = Get_Bits(1);
+    frame_rate_extension_n = Get_Bits(2);
+    frame_rate_extension_d = Get_Bits(5);
+    frame_rate = frame_rate_Table[frame_rate_code] * ((float)(frame_rate_extension_n + 1) / (float)(frame_rate_extension_d + 1));
+    if ((profile_and_level_indication >> 7) & 1) {
+        if ((profile_and_level_indication & 0xF) == 5) {
+            profile = 133;
+            level = 8;
+        }
+    } else {
+        profile = profile_and_level_indication >> 4;
+        level = profile_and_level_indication & 0xF;
+    }
+    horizontal_size = (horizontalExtension << 12) | (horizontal_size & 0xFFF);
+    vertical_size = (verticalExtension << 12) | (vertical_size & 0xFFF);
+    bit_rate_value = bit_rate_value + (bitRateExtension << 18);
+    bit_rate = bit_rate_value * 400.0f;
+    vbv_buffer_size = vbv_buffer_size + (vbvExtension << 10);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", sequence_display_extension__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG-2 sequence display extension: video format, the optional colour description and the display size.
+void sequence_display_extension(void)
+{
+    video_format = Get_Bits(3);
+    color_description = Get_Bits(1);
+    if (color_description != 0) {
+        color_primaries = Get_Bits(8);
+        transfer_characteristics = Get_Bits(8);
+        matrix_coefficients = Get_Bits(8);
+    }
+    display_horizontal_size = Get_Bits(0xE);
+    marker_bit(D_004954D0);
+    display_vertical_size = Get_Bits(0xE);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", quant_matrix_extension__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG-2 quant matrix extension: for each of the four load flags that is set it reads 64 8-bit values in
+// zigzag order; a luma matrix also replaces its chroma matrix.
+void quant_matrix_extension(void)
+{
+    layer_data** reader = &ld;
+    {
+        unsigned int loadFlag = Get_Bits(1);
+        (*reader)->load_intra_quantizer_matrix = loadFlag;
+        if (loadFlag != 0) {
+            int i;
+            for (i = 0; i < 64; i++) {
+                unsigned int value = Get_Bits(8);
+                int k = scan[i];
+                layer_data* layer = ld;
+                layer->intra_quantizer_matrix[k] = value;
+                layer->chroma_intra_quantizer_matrix[k] = value;
+            }
+        }
+    }
+    {
+        unsigned int loadFlag = Get_Bits(1);
+        ld->load_non_intra_quantizer_matrix = loadFlag;
+        if (loadFlag != 0) {
+            int i;
+            for (i = 0; i < 64; i++) {
+                unsigned int value = Get_Bits(8);
+                int k = scan[i];
+                layer_data* layer = ld;
+                layer->non_intra_quantizer_matrix[k] = value;
+                layer->chroma_non_intra_quantizer_matrix[k] = value;
+            }
+        }
+    }
+    {
+        unsigned int loadFlag = Get_Bits(1);
+        ld->load_chroma_intra_quantizer_matrix = loadFlag;
+        if (loadFlag != 0) {
+            int i;
+            for (i = 0; i < 64; i++) {
+                unsigned int value = Get_Bits(8);
+                int k = scan[i];
+                layer_data* layer = ld;
+                layer->chroma_intra_quantizer_matrix[k] = value;
+            }
+        }
+    }
+    {
+        unsigned int loadFlag = Get_Bits(1);
+        ld->load_chroma_non_intra_quantizer_matrix = loadFlag;
+        if (loadFlag != 0) {
+            int i;
+            for (i = 0; i < 64; i++) {
+                unsigned int value = Get_Bits(8);
+                int k = scan[i];
+                layer_data* layer = ld;
+                layer->chroma_non_intra_quantizer_matrix[k] = value;
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", sequence_scalable_extension__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG-2 sequence scalable extension.
+void sequence_scalable_extension(void)
+{
+    ld->scalable_mode = Get_Bits(2) + 1;
+    layer_id = Get_Bits(4);
+    if (ld->scalable_mode == 2) {
+        lower_layer_prediction_horizontal_size = Get_Bits(0xE);
+        marker_bit(D_004954F0);
+        lower_layer_prediction_vertical_size = Get_Bits(0xE);
+        horizontal_subsampling_factor_m = Get_Bits(5);
+        horizontal_subsampling_factor_n = Get_Bits(5);
+        vertical_subsampling_factor_m = Get_Bits(5);
+        vertical_subsampling_factor_n = Get_Bits(5);
+    }
+    if (ld->scalable_mode == 4) {
+        Error(D_00495510);
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", picture_display_extension__Fv);
+#ifdef SKIP_ASM
+// Parses an MPEG-2 picture display extension: the number of frame centre offsets depends on the sequence and picture
+// structure, each one is two 16-bit values.
+void picture_display_extension(void)
+{
+    int n;
+    int i;
+    if (progressive_sequence != 0) {
+        if (repeat_first_field == 0) {
+            n = 1;
+        } else {
+            n = top_field_first != 0 ? 3 : 2;
+        }
+    } else if (picture_structure != 3) {
+        n = 1;
+    } else {
+        n = repeat_first_field != 0 ? 3 : 2;
+    }
+    for (i = 0; i < n; i++) {
+        frame_center_horizontal_offset[i] = Get_Bits(0x10);
+        marker_bit(D_00495538);
+        frame_center_vertical_offset[i] = Get_Bits(0x10);
+        marker_bit(D_00495568);
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", picture_coding_extension__Fv);
+#ifdef SKIP_ASM
+void picture_coding_extension(void)
+{
+    f_code[0][0] = Get_Bits(4);
+    f_code[0][1] = Get_Bits(4);
+    f_code[1][0] = Get_Bits(4);
+    f_code[1][1] = Get_Bits(4);
+    intra_dc_precision = Get_Bits(2);
+    picture_structure = Get_Bits(2);
+    top_field_first = Get_Bits(1);
+    frame_pred_frame_dct = Get_Bits(1);
+    concealment_motion_vectors = Get_Bits(1);
+    ld->q_scale_type = Get_Bits(1);
+    intra_vlc_format = Get_Bits(1);
+    ld->alternate_scan = Get_Bits(1);
+    repeat_first_field = Get_Bits(1);
+    chroma_420_type = Get_Bits(1);
+    progressive_frame = Get_Bits(1);
+    composite_display_flag = Get_Bits(1);
+    if (composite_display_flag) {
+        v_axis = Get_Bits(1);
+        field_sequence = Get_Bits(3);
+        sub_carrier = Get_Bits(1);
+        burst_amplitude = Get_Bits(7);
+        sub_carrier_phase = Get_Bits(8);
+    }
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", picture_spatial_scalable_extension__Fv);
+#ifdef SKIP_ASM
+// Reads an MPEG-2 picture spatial scalable extension: the lower layer's temporal reference, its signed 15-bit
+// horizontal and vertical offsets (each followed by a checked marker bit), the spatial-temporal weight table index and
+// two lower-layer field flags.
+void picture_spatial_scalable_extension(void)
+{
+    ld->pict_scal = 1;
+    lower_layer_temporal_reference = Get_Bits(10);
+    marker_bit(D_00495598);
+    lower_layer_horizontal_offset = Get_Bits(0xF);
+    if (lower_layer_horizontal_offset >= 0x4000) {
+        lower_layer_horizontal_offset -= 0x8000;
+    }
+    marker_bit(D_004955D0);
+    lower_layer_vertical_offset = Get_Bits(0xF);
+    if (lower_layer_vertical_offset >= 0x4000) {
+        lower_layer_vertical_offset -= 0x8000;
+    }
+    spatial_temporal_weight_code_table_index = Get_Bits(2);
+    lower_layer_progressive_frame = Get_Bits(1);
+    lower_layer_deinterlaced_field_select = Get_Bits(1);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", picture_temporal_scalable_extension__Fv);
+#ifdef SKIP_ASM
+void picture_temporal_scalable_extension(void)
+{
+    Error(D_00495608);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", extra_bit_information__Fv);
+#ifdef SKIP_ASM
+// Skips bytes while Get_Bits1 is nonzero; returns how many.
+int extra_bit_information(void)
+{
+    int count = 0;
+    while (Get_Bits1()) {
+        Flush_Buffer(8);
+        count++;
+    }
+    return count;
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", marker_bit);
+#ifdef SKIP_ASM
+void marker_bit(char* text)
+{
+    Get_Bits(1);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", user_data__Fv);
+#ifdef SKIP_ASM
+void user_data(void)
+{
+    next_start_code();
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", copyright_extension__Fv);
+#ifdef SKIP_ASM
+void copyright_extension(void)
+{
+    copyright_flag = Get_Bits(1);
+    copyright_identifier = Get_Bits(8);
+    original_or_copy = Get_Bits(1);
+    Get_Bits(7);
+    marker_bit(D_00495630);
+    copyright_number_1 = Get_Bits(0x14);
+    marker_bit(D_00495658);
+    copyright_number_2 = Get_Bits(0x16);
+    marker_bit(D_00495688);
+    copyright_number_3 = Get_Bits(0x16);
+}
+#endif
+
+INCLUDE_ASM("decoder/ps2/gethdr", Update_Temporal_Reference_Tacking_Data__Fv);
+#ifdef SKIP_ASM
+void Update_Temporal_Reference_Tacking_Data(void)
+{
+    if (ld != &base) {
+        return;
+    }
+    if (picture_coding_type != 3) {
+        int previous = D_0044C3CC;
+        if (temporal_reference != previous) {
+            if (D_0044C3C8) {
+                D_0044C3C8 = 0;
+                D_0044C378 += 0x400;
+            }
+            if (temporal_reference < previous && !D_0044C380) {
+                D_0044C3C8 = 1;
+            }
+            D_0044C380 = 0;
+            D_0044C3CC = temporal_reference;
+        }
+    }
+    True_Framenum = D_0044C378 + temporal_reference;
+    if (D_0044C3C8 && D_0044C3CC >= temporal_reference) {
+        True_Framenum += 0x400;
+    }
+    D_0044C37C = D_0044C37C < True_Framenum ? True_Framenum : D_0044C37C;
+}
+#endif

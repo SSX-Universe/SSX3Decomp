@@ -194,6 +194,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `be/bedbprofile` | 19 | 1 | 0 | 20 |
+| `decoder/ps2/gethdr` | 20 | 0 | 0 | 20 |
 | `inline/fememcard_1DDD28` | 20 | 0 | 0 | 20 |
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
@@ -239,6 +240,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
 | `be/beintecon` | 17 | 0 | 0 | 17 |
 | `be/beintoption` | 17 | 0 | 0 | 17 |
+| `decoder/cmn/rcmpbase` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
 | `main/crowdman2d` | 16 | 1 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
@@ -268,6 +270,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/lensfx` | 16 | 0 | 0 | 16 |
 | `be/beintcharacter` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
+| `decoder/ps2/rcmp_ps2_sony_codec` | 11 | 4 | 0 | 15 |
 | `dirtysock/rpc-e` | 13 | 2 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `render/bxps2ds` | 14 | 1 | 0 | 15 |
@@ -439,6 +442,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/cBXLoadIndicator` | 6 | 1 | 0 | 7 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
+| `decoder/ps2/getbits` | 7 | 0 | 0 | 7 |
 | `fe/ovstateautosave` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
 | `inline/animnode_361060` | 7 | 0 | 0 | 7 |
@@ -1175,7 +1179,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/Pause` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/ReleaseFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/UnPause` | 1 | 0 | 0 | 1 |
@@ -1227,65 +1230,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003B03F8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0400` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B0408` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0410` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0430` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B04A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B04F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0538` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0580` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B05C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0600` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B06B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B06F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0720` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0738` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0758` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0770` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B07B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B07D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B07F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B08E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0948` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003B09A0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003B0B10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0B40` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0C58` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003B0FA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0FA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B0FB8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1050` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B10D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1140` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003B11A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B11E8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1228` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1258` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1270` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1290` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1300` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1340` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B13A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B13D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1498` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B14F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B16E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B17A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1878` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1988` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1AB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1CC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1D58` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1EE0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B1FC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B20B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B2230` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B22F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B2318` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B2360` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B2380` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B23A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B2440` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5B20` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5B68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B6670` | 1 | 0 | 0 | 1 |
@@ -5635,14 +5580,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::Ps2AvPlayer::Pause` | Matching | 87.50% | 32 |
 
-### `_UnknownLib/ReleaseFrame`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::ReleaseFrame(RCMP::FRAME *)` | Matching | 91.67% | 48 |
-
 ### `_UnknownLib/SNDPLATFORM_packetoverhead`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -6051,254 +5988,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::AV_SUBTITLE::SetB(unsigned int)` | Matching | 100.00% | 8 |
 
-### `_UnknownLib/func_003B0410`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::RCMP_SYSTEM::RCMP_SYSTEM(void)` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B0430`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::DECODER(RCMP::CODEC_IDATA const *)` | Matching | 96.43% | 112 |
-
-### `_UnknownLib/func_003B04A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::~DECODER(void)` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/func_003B04F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::ChooseCodec(RCMP::CODEC *, RCMP::CHUNK *)` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003B0538`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::FreeChosenCodec` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/func_003B0580`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::GetCurrentFrameNumber` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003B05C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `GetFrameRate(RCMP::DECODER*)` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003B0600`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003B06B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::GetChunk` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/func_003B06F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::ReleaseChunk(RCMP::CHUNK *)` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/func_003B0720`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::CHUNK::CHUNK(void)` | Matching | 83.33% | 24 |
-
-### `_UnknownLib/func_003B0738`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::CODEC_IDATA::CODEC_IDATA(void)` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B0758`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::CODEC_IDATA::CODEC_IDATA(RCMP::STREAMER *, void (*)(RCMP::DECODER *, RCMP::STREAMER *, RCMP::CHUNK **), void (*)(RCMP::DECODER *, RCMP::STREAMER *, RCMP::CHUNK *), unsigned int)` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/func_003B0770`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B0770(int, int)` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/func_003B07B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B07B8()` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003B07D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003B07D8()` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003B07F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
-
-### `_UnknownLib/func_003B08E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DestroyFrame(void*, int)` | Matching | 96.15% | 104 |
-
-### `_UnknownLib/func_003B0948`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL(void)` | Partial | 56.50% | 88 |
-
-### `_UnknownLib/func_003B09A0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL(void)` | Partial | 94.17% | 368 |
-
-### `_UnknownLib/func_003B0B10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MpegCallback(void *, void *, void *)` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003B0B40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `FeedMpegData(void *, void *, void *)` | Matching | 98.57% | 280 |
-
-### `_UnknownLib/func_003B0C58`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER *, RCMP::CHUNK *)` | Partial | 99.90% | 840 |
-
-### `_UnknownLib/func_003B0FA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::GetCurrentFrameNumber` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003B0FA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::GetFrameRate` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003B0FB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::DecodeFrame` | Matching | 97.37% | 152 |
-
-### `_UnknownLib/func_003B1050`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003B10D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `AllocFrame(PS2_SONY_CODEC_INTERNAL*)` | Matching | 96.43% | 112 |
-
-### `_UnknownLib/func_003B1140`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Partial | 71.83% | 96 |
-
-### `_UnknownLib/func_003B11A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::PS2_SONY_CODEC_create(void)` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/func_003B11E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Error(char*)` | Matching | 100.00% | 8 |
-
 ### `_UnknownLib/func_003B11F0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -6306,222 +5995,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `IsVideoChunkTag` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003B1228`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Initialize_Buffer` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003B1258`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Show_Bits` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/func_003B1270`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Get_Bits1` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B1290`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Flush_Buffer` | Matching | 96.43% | 112 |
-
-### `_UnknownLib/func_003B1300`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Get_Bits` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003B1340`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Flush_Buffer32` | Matching | 96.15% | 104 |
-
-### `_UnknownLib/func_003B13A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Get_Bits32` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003B13D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Get_Hdr` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003B1498`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `next_start_code` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003B14F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `sequence_header` | Matching | 99.19% | 496 |
-
-### `_UnknownLib/func_003B16E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `group_of_pictures_header` | Matching | 100.00% | 200 |
-
-### `_UnknownLib/func_003B17A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `picture_header` | Matching | 100.00% | 208 |
-
-### `_UnknownLib/func_003B1878`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `slice_header` | Matching | 98.53% | 272 |
-
-### `_UnknownLib/func_003B1988`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `extension_and_user_data` | Matching | 98.51% | 296 |
-
-### `_UnknownLib/func_003B1AB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `sequence_extension` | Matching | 99.24% | 528 |
-
-### `_UnknownLib/func_003B1CC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `sequence_display_extension` | Matching | 97.37% | 152 |
-
-### `_UnknownLib/func_003B1D58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `quant_matrix_extension` | Matching | 98.98% | 392 |
-
-### `_UnknownLib/func_003B1EE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `sequence_scalable_extension` | Matching | 98.28% | 232 |
-
-### `_UnknownLib/func_003B1FC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `picture_display_extension` | Matching | 100.00% | 240 |
-
-### `_UnknownLib/func_003B20B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `picture_coding_extension` | Matching | 98.94% | 376 |
-
-### `_UnknownLib/func_003B2230`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `picture_spatial_scalable_extension` | Matching | 98.00% | 200 |
-
-### `_UnknownLib/func_003B22F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `picture_temporal_scalable_extension` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003B2318`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `extra_bit_information` | Matching | 94.44% | 72 |
-
-### `_UnknownLib/func_003B2360`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `marker_bit` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B2380`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `user_data` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003B23A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `copyright_extension` | Matching | 100.00% | 160 |
-
-### `_UnknownLib/func_003B2440`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Update_Temporal_Reference_Tacking_Data` | Matching | 100.00% | 232 |
 
 ### `_UnknownLib/func_003B5B20`
 
@@ -13025,6 +12498,93 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_CryptXOR_Init` | Matching | 89.80% | 40 |
 | `_CryptXOR_Shutdown` | Matching | 87.00% | 32 |
 | `CryptXORQueryType` | Matching | 75.00% | 16 |
+
+### `decoder/cmn/rcmpbase`
+
+17 matching, 0 partial, 0 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
+| `RCMP::DECODER::ReleaseChunk(RCMP::CHUNK *)` | Matching | 100.00% | 40 |
+| `RCMP::CODEC_IDATA::CODEC_IDATA(RCMP::STREAMER *, void (*)(RCMP::DECODER *, RCMP::STREAMER *, RCMP::CHUNK **), void (*)(RCMP::DECODER *, RCMP::STREAMER *, RCMP::CHUNK *), unsigned int)` | Matching | 100.00% | 24 |
+| `func_003B07B8()` | Matching | 100.00% | 32 |
+| `func_003B07D8()` | Matching | 100.00% | 32 |
+| `RCMP::DECODER::DECODER(RCMP::CODEC_IDATA const *)` | Matching | 96.43% | 112 |
+| `RCMP::DECODER::~DECODER(void)` | Matching | 95.45% | 88 |
+| `RCMP::DECODER::FreeChosenCodec` | Matching | 94.44% | 72 |
+| `RCMP::DECODER::GetChunk` | Matching | 94.44% | 72 |
+| `func_003B0770(int, int)` | Matching | 94.44% | 72 |
+| `RCMP::DECODER::ChooseCodec(RCMP::CODEC *, RCMP::CHUNK *)` | Matching | 93.75% | 64 |
+| `RCMP::DECODER::GetCurrentFrameNumber` | Matching | 93.75% | 64 |
+| `GetFrameRate(RCMP::DECODER*)` | Matching | 93.75% | 64 |
+| `RCMP::DECODER::ReleaseFrame(RCMP::FRAME *)` | Matching | 91.67% | 48 |
+| `RCMP::RCMP_SYSTEM::RCMP_SYSTEM(void)` | Matching | 87.50% | 32 |
+| `RCMP::CODEC_IDATA::CODEC_IDATA(void)` | Matching | 87.50% | 32 |
+| `RCMP::CHUNK::CHUNK(void)` | Matching | 83.33% | 24 |
+
+### `decoder/ps2/getbits`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `Initialize_Buffer` | Matching | 100.00% | 48 |
+| `Show_Bits` | Matching | 100.00% | 24 |
+| `Get_Bits32` | Matching | 100.00% | 48 |
+| `Flush_Buffer` | Matching | 96.43% | 112 |
+| `Flush_Buffer32` | Matching | 96.15% | 104 |
+| `Get_Bits` | Matching | 93.75% | 64 |
+| `Get_Bits1` | Matching | 87.50% | 32 |
+
+### `decoder/ps2/gethdr`
+
+20 matching, 0 partial, 0 not started (20 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `next_start_code` | Matching | 100.00% | 88 |
+| `group_of_pictures_header()` | Matching | 100.00% | 200 |
+| `picture_header()` | Matching | 100.00% | 208 |
+| `picture_display_extension()` | Matching | 100.00% | 240 |
+| `picture_temporal_scalable_extension()` | Matching | 100.00% | 32 |
+| `copyright_extension()` | Matching | 100.00% | 160 |
+| `Update_Temporal_Reference_Tacking_Data()` | Matching | 100.00% | 232 |
+| `sequence_extension()` | Matching | 99.24% | 528 |
+| `sequence_header()` | Matching | 99.19% | 496 |
+| `quant_matrix_extension()` | Matching | 98.98% | 392 |
+| `picture_coding_extension()` | Matching | 98.94% | 376 |
+| `slice_header` | Matching | 98.53% | 272 |
+| `extension_and_user_data()` | Matching | 98.51% | 296 |
+| `sequence_scalable_extension()` | Matching | 98.28% | 232 |
+| `picture_spatial_scalable_extension()` | Matching | 98.00% | 200 |
+| `Get_Hdr` | Matching | 97.92% | 192 |
+| `sequence_display_extension()` | Matching | 97.37% | 152 |
+| `extra_bit_information()` | Matching | 94.44% | 72 |
+| `marker_bit` | Matching | 87.50% | 32 |
+| `user_data()` | Matching | 87.50% | 32 |
+
+### `decoder/ps2/rcmp_ps2_sony_codec`
+
+11 matching, 4 partial, 0 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MpegCallback(void *, void *, void *)` | Matching | 100.00% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::GetCurrentFrameNumber` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
+| `Error(char*)` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER *, RCMP::CHUNK *)` | Partial | 99.90% | 840 |
+| `FeedMpegData(void *, void *, void *)` | Matching | 98.57% | 280 |
+| `RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
+| `PS2_SONY_CODEC_INTERNAL::DecodeFrame` | Matching | 97.37% | 152 |
+| `AllocFrame(PS2_SONY_CODEC_INTERNAL*)` | Matching | 96.43% | 112 |
+| `DestroyFrame(void*, int)` | Matching | 96.15% | 104 |
+| `RCMP::PS2_SONY_CODEC_create(void)` | Matching | 94.44% | 72 |
+| `PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL(void)` | Partial | 94.17% | 368 |
+| `PS2_SONY_CODEC_INTERNAL::GetFrameRate` | Matching | 75.00% | 16 |
+| `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Partial | 71.83% | 96 |
+| `PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL(void)` | Partial | 56.50% | 88 |
 
 ### `dirtysock/buddyapi`
 

@@ -183,6 +183,9 @@ STATIC_INIT_UNITS = static_init_units()
 # lbu 0x1(a0) ...), which -fforce-addr always folds into the base. -fno-force-addr comes after COMMON_CXXFLAGS.
 UNIT_CFLAGS = {
                "src/shape/cmn/": " -G0", "src/realcore/": " -G0", "src/snd/": " -G0", "src/netgame/": " -G0",
+               # the RCMP movie library's decoder (rcmpbase, the PS2 Sony codec and its MPEG-2 header reader): -G0 like
+               # the rest of the 0x3AE000-0x3D5FFF library range (G0_UNKNOWNLIB_RANGE below)
+               "src/decoder/": " -G0",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
