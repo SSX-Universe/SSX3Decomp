@@ -370,11 +370,13 @@ def data_progress():
     return done, DATA_END - DATA_START - prebuilt_only_data_bytes()
 
 PREBUILT_DIRS = ("sce/", "libc/", "libgcc/")
+UNPLACED_DIRS = ("_Unknown/", "_UnknownLib/")
 
 
 def files_progress():
     """(files used, original, created). Files used = every .c/.cpp unit in the yaml plus every .h under src/,
-    leaving out the prebuilt Sony SDK, libc and libgcc units and the empty placeholder files. A file is original
+    leaving out the prebuilt Sony SDK, libc and libgcc units, the unplaced _Unknown/_UnknownLib units (not real
+    files yet) and the empty placeholder files. A file is original
     when an original build names it (config/file_evidence.txt: retail, prototype and PSP strings, maps and DWARF),
     compared by file name. A .cpp/.c we created for a header an original build names (or a header for a named
     .cpp/.c) counts as original too; so do inline-copy units (src/inline/<header>_<addr>), by their header."""
@@ -389,7 +391,7 @@ def files_progress():
     used = set()
     for m in re.finditer(r"- \[0x[0-9A-Fa-f]+, (?:c|cpp), ([^\]]+)\]", (ROOT / "config" / "ssx3_us.yaml").read_text()):
         u = m.group(1).strip()
-        if u.startswith(PREBUILT_DIRS):
+        if u.startswith(PREBUILT_DIRS + UNPLACED_DIRS):
             continue
         for ext in (".cpp", ".c"):
             if (ROOT / "src" / (u + ext)).exists():
@@ -397,7 +399,7 @@ def files_progress():
                 break
     for h in (ROOT / "src").rglob("*.h"):
         rel = h.relative_to(ROOT / "src").as_posix()
-        if not rel.startswith(PREBUILT_DIRS):
+        if not rel.startswith(PREBUILT_DIRS + UNPLACED_DIRS):
             used.add(rel)
     original = 0
     for f in used:

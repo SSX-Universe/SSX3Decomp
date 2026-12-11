@@ -49,9 +49,9 @@
   <rect x="435.6" y="446" width="177.0" height="18" class="created"/>
   <text x="24" y="482" class="detail">2,620 of 2,635 variables named · 1,832 original (green) · 788 created (blue)</text>
   <text x="24" y="510" class="label">Files</text>
-  <text x="616" y="510" class="pct" text-anchor="end">43.17%</text>
+  <text x="616" y="510" class="pct" text-anchor="end">82.59%</text>
   <rect x="24" y="520" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="520" width="255.5" height="18" rx="4" class="done"/>
-  <rect x="279.5" y="520" width="336.5" height="18" class="created"/>
-  <text x="24" y="556" class="detail">2,546 files used · 1,099 original (green) · 1,447 created (blue)</text>
+  <rect x="24" y="520" width="488.9" height="18" rx="4" class="done"/>
+  <rect x="512.9" y="520" width="103.1" height="18" class="created"/>
+  <text x="24" y="556" class="detail">1,327 files used · 1,096 original (green) · 231 created (blue)</text>
 </svg>
