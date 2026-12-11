@@ -28,6 +28,8 @@ struct tUnknownCrowdAnim2D {
 
 // What the 2D crowd renderer keeps (name unknown); loadCrowdTextures fills it. Size 0x10.
 struct tUnknownCrowdRender2D {
+    tUnknownCrowdRender2D();  // loads the textures
+    ~tUnknownCrowdRender2D(); // purges them
     /* 0x0 */ char* Unknown00; // the loaded shape file
     /* 0x4 */ int Unknown04;   // width of the first shape
     /* 0x8 */ int Unknown08;   // height of the first shape
@@ -44,14 +46,12 @@ struct tUnknownCrowdTexSet {
 };
 
 // The texture sets in .data (one).
-extern tUnknownCrowdTexSet D_00445D38[1];
+extern tUnknownCrowdTexSet gCrowdTexSets[1];
 // The shape file's name.
 extern const char D_004875C0[];
 
 // 2D crowd rendering. These functions have no PSP counterpart and keep func_ names until the class is known
 // (see docs/unnamed_symbols.md).
-void* func_002DB6D8(void* object);
-void func_002DB700(void* object, int flags);
 void loadCrowdTextures(tUnknownCrowdRender2D* crowd); // descriptive name
 void purgeCrowdTextures(tUnknownCrowdRender2D* crowd); // descriptive name
 void* newCrowdAnim(void* data); // descriptive name

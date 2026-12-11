@@ -125,9 +125,11 @@ void cLookAtChaseAlgorithm::updateAlgorithm(bool ignoreCollisions)
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", func_00162560__Fv);
+INCLUDE_ASM("camera/race/racealgorithms", renderDebugInfo__21cLookAtChaseAlgorithm);
 #ifdef SKIP_ASM
-void func_00162560() {}
+// Named after the PSP function in this place (cLookAtChaseAlgorithm::renderDebugInfo); retail's debug drawing
+// is compiled out.
+void cLookAtChaseAlgorithm::renderDebugInfo() {}
 #endif
 
 #ifdef SKIP_ASM

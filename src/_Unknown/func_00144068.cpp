@@ -1,6 +1,7 @@
 #include "common.h"
+#include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/func_00144068", func_00144068__Fv);
+INCLUDE_ASM("_Unknown/func_00144068", OnLoseState__15cAIStateHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00144068() {}
+void cAIStateHandler::OnLoseState(cAI& ai) {}
 #endif

@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/railmodifier.h"
 
-INCLUDE_ASM("_Unknown/func_00360D90", func_00360D90__Fv);
+INCLUDE_ASM("_Unknown/func_00360D90", writeToReplayFrame__9cRailLinkP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void func_00360D90() {}
+void cRailLink::writeToReplayFrame(cBxReplayFrame* data) {}
 #endif

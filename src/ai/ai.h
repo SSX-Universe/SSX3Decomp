@@ -82,6 +82,8 @@ public:
 class cShutdownHandler : public cAIStateHandler {
 public:
     virtual void OnGainState(cAI& ai);
+    virtual void OnLoseState(cAI& ai);
+    virtual void OnUpdate(cAI& ai);
 };
 
 // How riders are ranked during a race (PSP values).

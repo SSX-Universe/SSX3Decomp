@@ -478,6 +478,7 @@ public:
     tPose getPose();
     void updateRotation(float angle);
     void setupCameraShake(float base, float spread, float variance);
+    void renderDebugInfo(); // PSP name (by position); empty in retail
     void updateCameraShake(bool shaking, bool useDistance, float base, float spread, float variance);
     virtual void snap(int viewIndex);
     virtual void snapCurrent();

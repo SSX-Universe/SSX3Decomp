@@ -1,6 +1,7 @@
 #include "common.h"
+#include "ai/ai.h"
 
-INCLUDE_ASM("_Unknown/func_00113E78", func_00113E78__Fv);
+INCLUDE_ASM("_Unknown/func_00113E78", OnLoseState__16cShutdownHandlerR3cAI);
 #ifdef SKIP_ASM
-void func_00113E78() {}
+void cShutdownHandler::OnLoseState(cAI& ai) {}
 #endif

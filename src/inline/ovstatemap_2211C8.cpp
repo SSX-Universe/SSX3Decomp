@@ -12,3 +12,5 @@ INCLUDE_ASM("inline/ovstatemap_2211C8", __18cOVState_TRANSPORT);
 INCLUDE_ASM("inline/ovstatemap_2211C8", __18cOVState_TRANSPORTP9cUIEngine12tOVStateEnum);
 
 INCLUDE_ASM("inline/ovstatemap_2211C8", _$_18cOVState_TRANSPORT);
+
+INCLUDE_ASM("inline/ovstatemap_2211C8", onMenuGainFocus__18cOVState_TRANSPORTP8cUIGroup);

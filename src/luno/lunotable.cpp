@@ -20,15 +20,13 @@ luno::cLunoTable::cLunoTable(int size)
 }
 #endif
 
-INCLUDE_ASM("luno/lunotable", func_00224DD0__Q24luno10cLunoTableRCQ24luno10cLunoTable);
+INCLUDE_ASM("luno/lunotable", __Q24luno10cLunoTableRCQ24luno10cLunoTable);
 #ifdef SKIP_ASM
-// This is the copy constructor (tables share their data). It is written as a method that returns this
-// because declaring the constructor changes the stack layout of cLunoVar::readFromReplayFrame.
-luno::cLunoTable* luno::cLunoTable::func_00224DD0(const luno::cLunoTable& other)
+// Tables share their data.
+luno::cLunoTable::cLunoTable(const luno::cLunoTable& other)
 {
     Data = other.Data;
     Data->RefCount++;
-    return this;
 }
 #endif
 

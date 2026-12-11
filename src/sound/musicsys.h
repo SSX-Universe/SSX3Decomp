@@ -65,8 +65,8 @@ struct tUnknownMusicStream {
     void Pause(); // sets the stream's pitch to 0 and calls PATH_pause(..., 1)
     void Resume(); // sets the pitch back to 0x1000 and calls PATH_pause(..., 0)
     void SendEvent(int value, int force);
-    void func_002B2120();
-    void func_002B2140();
+    void SetControl(int value);
+    void SetLatency(int value);
     void SetLowpass(int value); // clamps to 0..0xFFFF
     void Start(int value);
     void SetLoopVolume(signed char value);
@@ -148,7 +148,7 @@ public:
     int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void SetControl(int unused); // callers pass 0x7F
     void MUSIC_Stop(); // descriptive name
-    void func_002B3C60();
+    void SetLatency(int value);
     void MUSIC_SetVolume(signed char value); // descriptive name
     void MUSIC_SetLoopEnabled(int value);
     void MUSIC_SetLowpass(int value);

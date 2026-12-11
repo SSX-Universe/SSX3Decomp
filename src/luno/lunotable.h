@@ -38,7 +38,7 @@ public:
 class cLunoTable {
 public:
     cLunoTable(int size);
-    cLunoTable* func_00224DD0(const cLunoTable& other);
+    cLunoTable(const cLunoTable& other);
     ~cLunoTable();
     cLunoTable& operator=(const cLunoTable& other);
     void constructTable(int size);

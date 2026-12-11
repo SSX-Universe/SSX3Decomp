@@ -21,7 +21,7 @@ bool ParseInt(char** text, unsigned int* length, int* result);
 void ParseKeyword(char** text, unsigned int* length, char** words, unsigned int* lengths, unsigned int count,
                    unsigned int* index);
 
-INCLUDE_ASM("_UnknownLib/func_003AF7F0", func_003AF7F0__21tUnknownSubtitleArrayPcUi);
+INCLUDE_ASM("_UnknownLib/func_003AF7F0", Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi);
 #ifdef SKIP_ASM
 // The column names a header row can use.
 struct tUnknownSubtitleWords {
@@ -39,8 +39,9 @@ static inline int PreviousRow(int row)
 // 84.76%: same behaviour, see docs/problematic_functions.md.
 // Reads the subtitles from a tab-separated text. The header row (the first row naming a known column) says which
 // column holds which setting; each row after it makes one subtitle, starting as a copy of the one before.
-void tUnknownSubtitleArray::func_003AF7F0(char* text, unsigned int length)
+void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
 {
+    char* text = static_cast<char*>(data);
     tUnknownSubtitleWords words = D_00495340;
     unsigned int lengths[13];
     int columns[13];
