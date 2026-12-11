@@ -416,10 +416,10 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
             sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg, network);
             popup->info.setPopupMessage(Unknown71C);
         } else {
-            cancel = true;
             unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
             sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg + 1, network);
             popup->info.setPopupMessage(Unknown71C);
+            cancel = true;
         }
         break;
     case 0x14: {
