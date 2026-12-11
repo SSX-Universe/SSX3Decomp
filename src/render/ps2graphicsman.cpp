@@ -3820,7 +3820,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
         }
         if (code == 0) {
             if (prevCode == 0) {
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.AddVertex(*vertex, cur);
             } else if (i != 0) {
                 int codes[2];
                 tBxVertex vertices[2];
@@ -3832,10 +3832,10 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
                 vertices[1] = *vertex;
                 codes[1] = code;
                 ClipLineSegment(vertices, points, codes);
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.BeginStrip(vertices[0], points[0]);
+                builder.AddVertex(*vertex, cur);
             } else {
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.BeginStrip(*vertex, cur);
             }
         } else if (prevCode == 0) {
             tBxVertex vertices[2];
@@ -3848,7 +3848,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
             vertices[1] = *vertex;
             codes[1] = code;
             ClipLineSegment(vertices, points, codes);
-            builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+            builder.AddVertex(vertices[1], points[1]);
         } else if ((prevCode & code) == 0) {
             tBxVertex vertices[2];
             t4Vector points[2];
@@ -3860,8 +3860,8 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
             vertices[1] = *vertex;
             codes[1] = code;
             if (ClipLineSegment(vertices, points, codes)) {
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+                builder.BeginStrip(vertices[0], points[0]);
+                builder.AddVertex(vertices[1], points[1]);
             }
         }
         prev = cur;
@@ -4768,19 +4768,19 @@ cLineBuilder::~cLineBuilder()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC9tBxVertexRC8t4Vector);
 #ifdef SKIP_ASM
 // RGBAQ, ST and XYZ for one vertex (pos.w is Q).
-void cLineBuilder::AddVertex(const tUnknownLineVertex& vertex, const t4Vector& pos)
+void cLineBuilder::AddVertex(const tBxVertex& vertex, const t4Vector& pos)
 {
-    mpUncached[0] = vertex.R | (unsigned long)vertex.G << 8 | (unsigned long)vertex.B << 16 |
-                    (unsigned long)vertex.A << 24 | (unsigned long)*(const int*)&pos.w << 32;
+    mpUncached[0] = vertex.r | (unsigned long)vertex.g << 8 | (unsigned long)vertex.b << 16 |
+                    (unsigned long)vertex.a << 24 | (unsigned long)*(const int*)&pos.w << 32;
     union {
         float f;
         int i;
     } us, ut;
-    us.f = vertex.U * pos.w;
-    ut.f = vertex.V * pos.w;
+    us.f = vertex.u * pos.w;
+    ut.f = vertex.v * pos.w;
     mpUncached[1] = (unsigned long)us.i | ((unsigned long)ut.i << 32);
     mpUncached[2] = (int)pos.x | (unsigned long)(int)pos.y << 16 | (unsigned long)(int)(pos.z * pos.w) << 32;
     mpUncached += 3;
@@ -4788,9 +4788,9 @@ void cLineBuilder::AddVertex(const tUnknownLineVertex& vertex, const t4Vector& p
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", BeginStrip__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", BeginStrip__12cLineBuilderRC9tBxVertexRC8t4Vector);
 #ifdef SKIP_ASM
-void cLineBuilder::BeginStrip(const tUnknownLineVertex& vertex, const t4Vector& pos)
+void cLineBuilder::BeginStrip(const tBxVertex& vertex, const t4Vector& pos)
 {
     if (Unknown08 == 0) {
         Unknown08 = mpUncached;

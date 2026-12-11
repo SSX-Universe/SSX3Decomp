@@ -201,8 +201,8 @@ void cUIListBox::updateLocale()
 INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 #ifdef SKIP_ASM
 // tBxVertex with the position as plain floats: the PSP's position is a t4vect, which has no constructor, and retail
-// runs no constructor loop over these arrays.
-struct tUnknownListBoxVertex {
+// runs no constructor loop over these arrays. (The real name isn't known.)
+struct tListBoxVertex {
     /* 0x00 */ float u;
     /* 0x04 */ float v;
     /* 0x08 */ float one;
@@ -262,7 +262,7 @@ void cUIListBox::render2D(float x, float y)
     cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
     // Bit 2 of mAttrLocale (the PSP's isTextBoxFlag): retail tests it in the word that starts the object.
     if (locale && ((*reinterpret_cast<const int*>(locale) >> 26) & 1)) {
-        tUnknownListBoxVertex vertices[5];
+        tListBoxVertex vertices[5];
         t3Vector corner = mPosition;
         corner.x += x;
         corner.y += y;

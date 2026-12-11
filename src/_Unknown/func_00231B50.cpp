@@ -3,9 +3,9 @@
 #include "vector.h"
 
 // A vertex of the unit quad (the layout of tBxVertex, with an empty constructor: retail runs a constructor loop
-// over the four of them). Size 0x30.
-struct tUnknownQuadVertex {
-    tUnknownQuadVertex() {}
+// over the four of them). Size 0x30. (The real name isn't known.)
+struct tSplashVertex {
+    tSplashVertex() {}
 
     /* 0x00 */ float u;
     /* 0x04 */ float v;
@@ -26,7 +26,7 @@ INCLUDE_ASM("_Unknown/func_00231B50", drawSplash__FPvi);
 // neutral-coloured vertices from (0, 0) to (1, 1) through the triangle-strip slot. The first argument is unused.
 void drawSplash(void*, int texture)
 {
-    tUnknownQuadVertex verts[4];
+    tSplashVertex verts[4];
     t4Vector corner;
 
     for (int i = 0; i < 4; i++) {

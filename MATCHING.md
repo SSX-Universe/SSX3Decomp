@@ -25399,7 +25399,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::ShadowClearLockTexture(int, tARGB const &)` | Matching | 98.48% | 264 |
 | `cPS2GridMesh::PackColour(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
 | `cPS2GraphicsMan::GetRGBScale` | Matching | 98.28% | 232 |
-| `cLineBuilder::AddVertex(tUnknownLineVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
+| `cLineBuilder::AddVertex(tBxVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
 | `cPS2GraphicsMan::GetBufferBlocks(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::SetRGBScale(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::DrawTrailStrips(BoardTrailInfoT const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
@@ -25411,7 +25411,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::UploadImage(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
 | `cLineBuilder::CloseStrip` | Matching | 97.22% | 144 |
-| `cLineBuilder::BeginStrip(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
+| `cLineBuilder::BeginStrip(tBxVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 95.56% | 3896 |

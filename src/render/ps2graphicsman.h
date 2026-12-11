@@ -561,25 +561,14 @@ public:
 };
 
 // Writes GS line primitives into a packet. Only what decompiled code uses is declared.
-// One line vertex as cLineBuilder reads it (no source name): texture coordinates and the colour bytes.
-struct tUnknownLineVertex {
-    /* 0x00 */ float U;
-    /* 0x04 */ float V;
-    /* 0x08 */ char Unknown08[0x8];
-    /* 0x10 */ unsigned int R;
-    /* 0x14 */ unsigned int G;
-    /* 0x18 */ unsigned int B;
-    /* 0x1C */ unsigned int A;
-};
-
 class cLineBuilder {
 public:
     cLineBuilder(unsigned long*& packet);
     ~cLineBuilder(); // closes the packet and queues it with the current draw state
     // Unnamed; see docs/unnamed_symbols.md.
     void CloseStrip();                                                     // closes the open strip
-    void AddVertex(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex
-    void BeginStrip(const tUnknownLineVertex& vertex, const t4Vector& pos); // starts a strip
+    void AddVertex(const tBxVertex& vertex, const t4Vector& pos);  // adds a vertex (reads the texture coordinates and colour)
+    void BeginStrip(const tBxVertex& vertex, const t4Vector& pos); // starts a strip
 
     /* 0x00 */ unsigned long** mppPacket;
     /* 0x04 */ unsigned long* mpUncached; // the packet pointer in the uncached-accelerated segment

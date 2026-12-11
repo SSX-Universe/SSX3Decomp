@@ -21,13 +21,13 @@ cBoardTrailFX::cBoardTrailFX()
     for (i = 0; i < 48; i++) {
         SliceCaps[i] = -1;
     }
-    BufVerts[0] = new ("BoardTrailVertices", 0, 0) tUnknownBoardTrailVertex[6 * 54];
+    BufVerts[0] = new ("BoardTrailVertices", 0, 0) tBoardTrailVertex[6 * 54];
     // The same index as the loop above: a second variable swaps the registers.
     for (i = 1; i < 6; i++) {
         BufVerts[i] = BufVerts[0] + i * 54;
     }
     BufId = 0;
-    MEM_fill(BufVerts[0], 0, 6 * 54 * sizeof(tUnknownBoardTrailVertex));
+    MEM_fill(BufVerts[0], 0, 6 * 54 * sizeof(tBoardTrailVertex));
     reset();
 }
 #endif
