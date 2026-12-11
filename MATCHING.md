@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,828 | 98.34% |
-| Partial | 231 | 1.64% |
+| Matching | 13,829 | 98.35% |
+| Partial | 230 | 1.64% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,061** | |
 
-Code matched: 2,745,828 of 3,135,772 bytes (87.56%).
+Code matched: 2,747,076 of 3,135,772 bytes (87.60%).
 
 Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -155,7 +155,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uimenu_3A4FE0` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 28 | 1 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
-| `fe/ovstatehud` | 24 | 4 | 0 | 28 |
+| `fe/ovstatehud` | 25 | 3 | 0 | 28 |
 | `inline/ai_144070` | 28 | 0 | 0 | 28 |
 | `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
@@ -5504,13 +5504,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBackgroundMan::renderImage` | Matching | 99.53% | 944 |
 | `cDebugLobbyScreen::draw` | Matching | 99.45% | 3336 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
+| `cDebugMenuScreen::update` | Partial | 99.44% | 4376 |
 | `cDebugMenuScreen::connectNetworkGame` | Matching | 99.44% | 272 |
 | `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 99.43% | 816 |
 | `cHeartBeat::draw(int)` | Matching | 99.39% | 696 |
 | `ContinueMenu::ContinueMenu(void)` | Matching | 99.17% | 96 |
 | `cDebugFE::render` | Matching | 99.16% | 512 |
 | `cTrackFileMan::scanLocations` | Matching | 99.05% | 504 |
-| `cDebugMenuScreen::update` | Partial | 98.90% | 4376 |
 | `cDebugLobbyScreen::cDebugLobbyScreen(void)` | Matching | 98.53% | 280 |
 | `cDebugFE::load` | Matching | 98.49% | 504 |
 | `cBackgroundMan::loadImages` | Matching | 98.32% | 312 |
@@ -7351,13 +7351,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen` | Matching | 99.42% | 1464 |
 | `cOVState_FINAL_STANDINGS::onGainTransition(bool)` | Partial | 99.29% | 3648 |
 | `cOVState_RACE_FINISHOV::onCreateScreen` | Matching | 99.04% | 1256 |
+| `cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen` | Partial | 98.15% | 1360 |
 | `cOVState_FINAL_STANDINGS::onInputBegin(cUIInput *)` | Matching | 97.98% | 208 |
 | `cOVState_RACE_FINISHOV::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_BASSSP_QUAL_FINISHOV::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_FINAL_STANDINGS::onCreateScreen` | Matching | 97.73% | 176 |
 | `cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing *)` | Matching | 96.67% | 120 |
 | `cOVState_HEAT_STANDINGS::onInputBegin(cUIInput *)` | Matching | 96.63% | 120 |
-| `cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen` | Partial | 95.78% | 1360 |
 | `cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
 | `cOVState_PEAKCHALLENGE_RESULTS::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 89.80% | 40 |
@@ -7381,7 +7381,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-24 matching, 4 partial, 0 not started (28 total)
+25 matching, 3 partial, 0 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -7391,6 +7391,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Hide(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 40 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, char const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, unsigned short const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
+| `cBXLoadIndicator::Render` | Matching | 99.93% | 1248 |
 | `cOVStateHUD1P::onCreateScreen` | Matching | 99.87% | 3680 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, tRect *)` | Matching | 99.48% | 784 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, unsigned short const *, int, tRect *)` | Matching | 99.48% | 784 |
@@ -7405,12 +7406,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
 | `cOVStateHUD1P::onUpdate` | Partial | 98.01% | 6336 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
-| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Partial | 97.46% | 1168 |
+| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Partial | 97.48% | 1168 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cBXLoadIndicator::Render` | Partial | 83.97% | 1248 |
 | `cOVStateHUD1P::onRender2D` | Partial | 83.67% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
@@ -16756,7 +16756,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.23% | 1592 |
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 72.60% | 1168 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 75.56% | 1168 |
 
 ### `render/ps2graphicsman`
 
