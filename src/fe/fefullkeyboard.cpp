@@ -1274,8 +1274,9 @@ INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
 bool cKeyboardPopup::onGainTransition(bool gain)
 {
     if (gain) {
-        mbCapsOn = true;
+        char frameName[16];
         mbTransistionDone = true;
+        mbCapsOn = true;
         if (gpUsbKeyboard) {
             mbCapsOn = (gpUsbKeyboard->mKeyboards[0].Flags >> 1) & 1;
         }
@@ -1286,11 +1287,10 @@ bool cKeyboardPopup::onGainTransition(bool gain)
         miViewableStartIndex = 0;
         miViewableEndIndex = 0;
         miCursorPos = 0;
-        redrawScreen();
-        char frameName[16];
         bool compact = false;
-        bool expanded = false;
         bool regular = false;
+        bool expanded = false;
+        redrawScreen();
         switch (meType) {
         case 0:
             regular = true;
@@ -1315,35 +1315,35 @@ bool cKeyboardPopup::onGainTransition(bool gain)
         if (mpBackRegular) {
             mpBackRegular->setVisible(regular);
         }
-        unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32(frameName));
+        int frame = mpScreen->getFrameByLabel(GetHashValue32(frameName));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
-        cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("CharacterCursor"));
-        if (thing) {
-            thing->getSize(mvSizeCursor);
-            mvPosCursor = thing->mPosition;
+        cUIThing* cursor = mpScreen->getObjectByHashName(GetHashValue32("CharacterCursor"));
+        if (cursor) {
+            cursor->getSize(mvSizeCursor);
+            mvPosCursor = cursor->mPosition;
         }
-        thing = mpScreen->getObjectByHashName(GetHashValue32("EnterValue"));
-        if (thing) {
-            thing->getSize(mvSizeEnter);
-            mvPosEnter = thing->mPosition;
+        cUIThing* enter = mpScreen->getObjectByHashName(GetHashValue32("EnterValue"));
+        if (enter) {
+            enter->getSize(mvSizeEnter);
+            mvPosEnter = enter->mPosition;
             mvPosCursor.y = mvSizeEnter.y + mvPosEnter.y;
         }
-        thing = mpScreen->getObjectByHashName(GetHashValue32("Name bar"));
-        if (thing) {
-            t3Vector offset = thing->mPosition;
+        cUIThing* nameBar = mpScreen->getObjectByHashName(GetHashValue32("Name bar"));
+        if (nameBar) {
+            t3Vector offset = nameBar->mPosition;
             mvPosEnter.x += offset.x;
             mvPosEnter.y += offset.y;
             mvPosEnter.z += offset.z;
         }
-        thing = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorLeft"));
-        if (thing) {
-            thing->setVisible(false);
+        cUIThing* extendLeft = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorLeft"));
+        if (extendLeft) {
+            extendLeft->setVisible(false);
         }
-        thing = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorRight"));
-        if (thing) {
-            thing->setVisible(false);
+        cUIThing* extendRight = mpScreen->getObjectByHashName(GetHashValue32("ExtendCursorRight"));
+        if (extendRight) {
+            extendRight->setVisible(false);
         }
         if (mbSetInputText) {
             setInputText(mszEditString);

@@ -220,15 +220,6 @@ Same instructions and branch layout as retail. Only the order of two loop-invari
 
 The same leftover as `cOVState_PROFILE::displayOn` (fe/ovstateprofile, 98.60%), whose loop has the same shape: retail sets `&mTitle` (s6) before the slot counter (s4 = 0) in the delay slot of the first `getObjectByHashName`, and ours sets them the other way round. Everything else matches. Tried: the counter order in the `for`, and moving `firstEmpty`, `name` and the string buffer. A fix for one should fix both.
 
-## fe/fefullkeyboard: onGainTransition__14cKeyboardPopupb (96.05%)
-
-Same code and same size; only the registers differ. Retail keeps `this` in s0 and the constant 1 (mbTransistionDone,
-the caps store and the `meType == 1` compare) in s1; ours puts `this` in s1 and the constant in s0, so every
-`this`-relative operand differs. Tried: the three layout bools declared before or after redrawScreen() and in every
-order, a switch with an explicit case 1 sharing the default (this gave the right branch layout), the caps flag as a
-ternary, and storing mbCapsOn before mbTransistionDone.
-2026-12-11 (w2): mbTransistionDone stored first (96.05), chained `a = b = true` either way (96.05/96.04), an int one local for both stores (96.04). No gain.
-
 ## Function boundaries added from DevvyDont's split (review later)
 
 Not unmatched functions: splat had merged these into the function before them (or left them as local labels),
