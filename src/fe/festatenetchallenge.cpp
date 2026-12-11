@@ -1830,8 +1830,9 @@ void cFEStateOnlineCharacterSelect::showRiderFrame(int index, int opponent, bool
             if (opponent) {
                 valueName = D_00441350;
                 attributeName = D_00441378;
+                const unsigned char* attributes = network->networkOpt.oppCharacterAttributes;
                 for (int i = 0; i < 7; i++) {
-                    values[i] = network->networkOpt.oppCharacterAttributes[i];
+                    values[i] = attributes[i];
                 }
             } else {
                 valueName = D_00441340;
@@ -1851,18 +1852,19 @@ void cFEStateOnlineCharacterSelect::showRiderFrame(int index, int opponent, bool
                 }
             }
             for (int i = 0; i < 7; i++) {
-                char digit = i + '0';
-                valueName[0] = digit;
+                valueName[0] = i + '0';
                 cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(valueName)));
-                attributeName[0] = digit;
+                attributeName[0] = i + '0';
                 cUIProgress* bar =
                     static_cast<cUIProgress*>(mpScreen->getObjectByHashName(GetHashValue32(attributeName)));
                 if (text && bar) {
-                    sprintf(number, D_004A12C0, values[i] / 5);
+                    int value = values[i];
+                    int shown = value / 5;
+                    sprintf(number, D_004A12C0, shown);
                     text->setVisible(true);
                     text->setAsciiString(number);
                     bar->mNumValues = 0x37;
-                    bar->setValue(values[i]);
+                    bar->setValue(value);
                 }
             }
         }
