@@ -518,13 +518,18 @@ INCLUDE_RODATA("fe/fereal", D_004611A8);
 
 INCLUDE_ASM("fe/fereal", getPrevState__9cFECustomP8cUIStatei);
 #ifdef SKIP_ASM
-// 80.91%: same behaviour; some identical case bodies are merged differently. See docs/problematic_functions.md.
+// True on the online path (cFEStateNet::fePathIsOnline, which needs a cFEStateNet).
+static inline bool isOnlinePath()
+{
+    return gFEPath == 1;
+}
+
 // Makes the screen that going back from state leads to, or 0; id is what the caller passed on.
 cUIState* cFECustom::getPrevState(cUIState* state, int id)
 {
     switch (state->getHashName()) {
     case 9:
-        if (gFEPath == 1) {
+        if (isOnlinePath()) {
             return new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
         }
         switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
@@ -538,7 +543,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
             }
             return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
         }
-        return 0;
+        break;
     case 23:
         return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, 1);
     case 13:
@@ -576,15 +581,23 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_LOCATION;
         cUITemplate_MAP::setMapStyle(kMAPSTYLE_FE_SELECTPEAKEVENT);
         return new ("cFEStateEventSelect", 0, 0) cFEStateEventSelect(mpEngine, 0);
-    case 8:
-        switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
-        case 0:
-        case 1:
-        case 2:
-            return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
+    case 12:
+        return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, state->mUserNum);
+    case 8: {
+        int path = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath();
+        if (path >= 3) {
+            goto other;
         }
-        // fall through
+        if (path < 0) {
+            goto other;
+        }
+    }
+    case 5:
+    case 11:
+    case 22:
+        return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
     case 35:
+    other:
         if (Unknown0C == 0x18) {
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
         } else if (Unknown0C == 9) {
@@ -592,30 +605,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         } else if (Unknown0C == 0x27) {
             return new ("cFEStateLodge", 0, 0) cFEStateLodge(mpEngine);
         }
-        return 0;
-    case 33:
-        switch (id) {
-        case 0:
-            if (Unknown0C == 0x22) {
-                return new ("cFEStateOptions", 0, 0) cFEStateOptions(mpEngine, false);
-            }
-            return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
-        case 1:
-            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
-            return 0;
-        case 2:
-            if (gFEPath == 1) {
-                return new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine);
-            }
-            return 0;
-        }
-        return 0;
-    case 5:
-    case 11:
-    case 22:
-        return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
-    case 12:
-        return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, state->mUserNum);
+        break;
     case 28:
     case 29:
     case 30:
@@ -625,6 +615,23 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
     case 37:
     case 38:
         return new ("cFEStateOptions", 0, 0) cFEStateOptions(mpEngine, false);
+    case 33:
+        switch (id) {
+        case 0:
+            if (Unknown0C == 0x22) {
+                return new ("cFEStateOptions", 0, 0) cFEStateOptions(mpEngine, false);
+            }
+            return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
+        case 1:
+            SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
+            break;
+        case 2:
+            if (isOnlinePath()) {
+                return new ("cFEStateNetSSXWorld", 0, 0) cFEStateNetSSXWorld(mpEngine);
+            }
+            break;
+        }
+        break;
     case 2:
     case 39:
         return new ("cFEStateTitle", 0, 0) cFEStateTitle(mpEngine);
@@ -636,13 +643,13 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
             return new ("cFEStateLodgeRiderDetail", 0, 0) cFEStateLodgeRiderDetail(mpEngine);
         }
         return new ("cFEStateCharSetup", 0, 0) cFEStateCharSetup(mpEngine, state->mUserNum);
-    case 46:
-        if (!gInLodge) {
-            return new ("cFEStateRiderDetail", 0, 0) cFEStateRiderDetail(mpEngine, state->mUserNum);
-        }
-        // fall through
     case 42:
         return new ("cFEStateLodgeRiderDetail", 0, 0) cFEStateLodgeRiderDetail(mpEngine);
+    case 46:
+        if (gInLodge) {
+            return new ("cFEStateLodgeRiderDetail", 0, 0) cFEStateLodgeRiderDetail(mpEngine);
+        }
+        return new ("cFEStateRiderDetail", 0, 0) cFEStateRiderDetail(mpEngine, state->mUserNum);
     case 44:
         return new ("cFEStateMountainRoom", 0, 0) cFEStateMountainRoom(mpEngine, state->mUserNum);
     case 45:
