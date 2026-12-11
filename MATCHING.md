@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,833 | 98.39% |
-| Partial | 224 | 1.59% |
+| Matching | 13,835 | 98.41% |
+| Partial | 222 | 1.58% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,754,340 of 3,135,756 bytes (87.84%).
+Code matched: 2,755,692 of 3,135,756 bytes (87.88%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -83,7 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 50 | 0 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
-| `camera/camera` | 46 | 3 | 0 | 49 |
+| `camera/camera` | 47 | 2 | 0 | 49 |
 | `fe/fefullkeyboard` | 48 | 1 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -166,7 +166,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fefullkeyboard_1DE288` | 27 | 0 | 0 | 27 |
 | `inline/transformmodifier_360B00` | 27 | 0 | 0 | 27 |
 | `object/effectmodifier` | 27 | 0 | 0 | 27 |
-| `object/flagnode` | 26 | 1 | 0 | 27 |
+| `object/flagnode` | 27 | 0 | 0 | 27 |
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
 | `av/cmn/avsubtitle` | 24 | 2 | 0 | 26 |
@@ -1771,13 +1771,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Matching | 99.98% | 1304 |
 | `cRider::checkOpponentCollisions` | Matching | 99.98% | 1512 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
+| `cRider::checkRailBodyCollisions` | Partial | 99.82% | 1536 |
 | `cRider::checkRailBoardCollisions` | Matching | 99.75% | 1840 |
 | `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Matching | 99.56% | 912 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
-| `cRider::checkRailBodyCollisions` | Partial | 97.84% | 1536 |
-| `cRider::checkHandplantCollisions(bool)` | Partial | 97.34% | 784 |
+| `cRider::checkHandplantCollisions(bool)` | Partial | 97.51% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
 | `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
 | `cRider::reactToCollision(tCollideInfo const &, eSurfaceType)` | Partial | 94.08% | 1952 |
@@ -3370,7 +3370,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-46 matching, 3 partial, 0 not started (49 total)
+47 matching, 2 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3396,13 +3396,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::init(float, float, float, int)` | Matching | 99.95% | 312 |
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
+| `cFECamera::lookAt(t4Vector const &, t4Vector const &)` | Matching | 99.33% | 600 |
 | `cRiderCameraTarget::getLandingAngle(void) const` | Matching | 98.96% | 392 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
 | `cSimpleCamera::getPitch` | Matching | 97.62% | 168 |
 | `initCamShakeValues()` | Matching | 97.54% | 184 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
-| `cFECamera::lookAt(t4Vector const &, t4Vector const &)` | Partial | 95.83% | 600 |
 | `cCamera::avoidGround` | Partial | 95.58% | 1896 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 | `cCamera::updateCamMat` | Partial | 95.23% | 1584 |
@@ -13916,7 +13916,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/flagnode`
 
-26 matching, 1 partial, 0 not started (27 total)
+27 matching, 0 partial, 0 not started (27 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13932,7 +13932,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFlagSet::CreateMesh(tInstanceRecord *)` | Matching | 99.99% | 1424 |
 | `cFlagSet::update` | Matching | 99.98% | 408 |
 | `cFlagSet::updateGrid(t3Vector *)` | Matching | 99.73% | 1600 |
-| `cFlagSet::render` | Partial | 99.23% | 752 |
+| `cFlagSet::render` | Matching | 99.45% | 752 |
 | `cFlagManager::update` | Matching | 98.94% | 400 |
 | `tFlagState::tFlagState(tMakeFlagData *)` | Matching | 98.80% | 336 |
 | `cFlagSet::RemoveFlag(tInstanceRecord *)` | Matching | 97.92% | 192 |
@@ -15193,11 +15193,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
 | `iFILE_addbigreadcallback` | Matching | 98.51% | 296 |
+| `iFILESYS_ExecCommand` | Partial | 98.31% | 1144 |
 | `FILESYS_read` | Matching | 98.15% | 216 |
 | `FILESYS_init` | Matching | 97.73% | 176 |
 | `reservehandle()` | Matching | 97.71% | 192 |
 | `iFILESYS_CommandCompleteCallback` | Matching | 97.62% | 168 |
-| `iFILESYS_ExecCommand` | Partial | 97.61% | 1144 |
 | `iFILE_addbigopencallback` | Matching | 97.50% | 176 |
 | `FILESYS_restore` | Matching | 97.05% | 176 |
 | `FILESYS_null` | Matching | 96.43% | 112 |
