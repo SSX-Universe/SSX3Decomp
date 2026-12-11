@@ -16,6 +16,10 @@
 #include "eamath.h"
 #include "fe/fecustom.h"
 
+// The character IDs in the order the character select screens list them. This unit's .data (the front end was
+// one unity unit: fe/festatecharsetup, fe/festatenetconfig and fe/festatenetchallenge read it too).
+char kCharSelectOrder[10] = { 4, 0, 8, 5, 9, 6, 7, 3, 2, 1 };
+
 INCLUDE_ASM("fe/festatecharselect", __18cFEStateCharSelectP9cUIEnginec);
 #ifdef SKIP_ASM
 // Listens to every controller except those of the players before this one.

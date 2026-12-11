@@ -183,6 +183,38 @@ object/flagnode, render/bxps2deferman and animation/gameanimmap (its 10,720 byte
   (online/dnasman's `kDNASAuthDecodeKey`), so the C++ build matches; at the final cleanup it has to move below its
   users.
 
+On 2026-12-12, after the placement pass (every function in a real file), the Data figure went from 200,024 to
+332,560 bytes:
+
+- **Unity vtable blocks.** The ai, be, main, front end (both units), object and ui units were built as unity
+  translation units (the `all_in_one_*` units and their `$I`/`$D` stubs), and each ends its `.rodata` with a block of
+  vtables in reverse definition order, followed by some tables. Those blocks were the biggest unnamed pieces. Each
+  now belongs to the unit that stands for its unity build where `.text` order allows: ai/ai, be/all_in_one_be,
+  main/all_in_one_main, fe/all_in_one_fe, fe/all_in_one_fe2, object/rollermodifier and ui/uivector, with the tables
+  after the last inline-copy piece in main/all_in_one_main_stubs and fe/all_in_one_fe2_stubs.
+  inline/ovstates_21C640's two vtables joined fe/all_in_one_fe2's block. Inside a unity unit the split between files
+  is ours, not retail's, so these owners are placeholders: the final cleanup has to rebuild the unity units anyway.
+- **The other unnamed `.rodata` pieces** went to the unit whose functions use most of their labels, when that unit
+  lies between the neighbouring owned pieces in `.text` order and owns no other piece; otherwise to the owned piece
+  before them (owner by position, mostly inside the visualfx and camera unity units). The library pieces follow
+  `split_data.py`'s plan. Left: the libc/dirtysock block at 0x00496A58 (mostly prebuilt-only) and ai/player's
+  `jtbl_00457EA0` (56 bytes): ai/player's getControlCmd uses it, but its migrated copy would have to come before
+  INCLUDE_RODATA lines that sit above that function.
+- **ai/ridermetrix's trick name tables** are C++ with their strings: the compiler emits the long strings into
+  `.rodata` and the short ones (8 bytes or less) and gStrTrickNameTolate into `.sdata` exactly where retail has them.
+  `"Air"` stays the named array `D_004A0FD8` because ai/ai's `D_00459D70` points at it.
+  The first INCLUDE_RODATA after literals needs the literals' 8-byte alignment: `align:8` on its symbol in
+  `symbol_addrs.txt` makes splat emit `.align 3` (D_00457820).
+- **`.data`**: kCareerMessageCategories (fe/messagecenter), kCRC16Table (fe/all_in_one_fe2_stubs), gAudioTables
+  (sound/ssxSFX), the Shift-JIS tables (util/bxmemcard) and kCharSelectOrder (fe/festatecharselect). The 8 zero
+  bytes after gAudioTables (AudioTable[4] on the PSP) stay a small asm piece: no 8-byte variable can be in `.data`.
+
+Still blocked: fe/ovstatelodge's `.data` (gLodgeState at 0x00441B14 is `gLodgeOptionUnlocked + 28`: the array is
+int[18], but a decompiled body writes `gLodgeState[0]`, so the label can't go until that body changes),
+main/gamerender's kFrustumCellBounds (declared `t4Vector[2]`, which has constructors: the definition needs a POD
+type), the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
+`ic_X_Y` strings in `.sdata` before fe/festaterewards, `.lit4` and the library data blocks.
+
 ## The front end was built as unity translation units
 
 Retail has exactly two copies of the `" "` that fe/ovstates.h's inline cOVState constructor copies (D_004A1390,
