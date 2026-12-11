@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,850 | 98.51% |
-| Partial | 207 | 1.47% |
+| Matching | 13,854 | 98.54% |
+| Partial | 203 | 1.44% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,765,932 of 3,135,756 bytes (88.21%).
+Code matched: 2,767,732 of 3,135,756 bytes (88.26%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -29,7 +29,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `online/lobbyman` | 186 | 0 | 0 | 186 |
 | `util/menu` | 172 | 1 | 0 | 173 |
-| `scripter/ssxscriptengine` | 139 | 1 | 0 | 140 |
+| `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 123 | 11 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
@@ -202,7 +202,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2bezierman` | 19 | 3 | 0 | 22 |
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
-| `be/bedbprofile` | 19 | 1 | 0 | 20 |
+| `be/bedbprofile` | 20 | 0 | 0 | 20 |
 | `decoder/ps2/gethdr` | 20 | 0 | 0 | 20 |
 | `inline/fememcard_1DDD28` | 20 | 0 | 0 | 20 |
 | `inline/setupman_269008` | 20 | 0 | 2 | 22 |
@@ -244,7 +244,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
 | `realcore/file/ps2/cdvd` | 15 | 3 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
-| `sound/monitor` | 17 | 1 | 0 | 18 |
+| `sound/monitor` | 18 | 0 | 0 | 18 |
 | `ui/uilistbox` | 17 | 1 | 0 | 18 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `util/comm/commendian` | 18 | 0 | 0 | 18 |
@@ -524,7 +524,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/physicsmodifier_360C08` | 6 | 0 | 0 | 6 |
 | `input/ps2pad` | 6 | 0 | 0 | 6 |
 | `intersect/bxtree` | 6 | 0 | 0 | 6 |
-| `intersect/nash` | 5 | 1 | 0 | 6 |
+| `intersect/nash` | 6 | 0 | 0 | 6 |
 | `lib/path/pathcontrol` | 6 | 0 | 0 | 6 |
 | `luno/lunovm` | 3 | 3 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
@@ -2323,7 +2323,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbprofile`
 
-19 matching, 1 partial, 0 not started (20 total)
+20 matching, 0 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2337,11 +2337,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBECharProfileDB::updateScoreStats(eBELocationID, eBEGameEvent, unsigned int)` | Matching | 100.00% | 200 |
 | `cBEProfileLib::initSlots(int)` | Matching | 99.96% | 328 |
 | `cBEProfileLib::init(int, int)` | Matching | 99.60% | 992 |
+| `cBEProfileLib::setBoltEquipped(int, bool)` | Matching | 99.34% | 608 |
 | `cBEProfileLib::equipDefaultBolts` | Matching | 99.22% | 512 |
 | `cBEProfileLib::func_001521F0` | Matching | 98.81% | 336 |
 | `cBECharProfileDB::updateMedalStats(eBELocationID, eBEGameEvent, int)` | Matching | 98.53% | 272 |
 | `cBEProfileLib::func_001520E8(int *)` | Matching | 98.48% | 264 |
-| `cBEProfileLib::setBoltEquipped(int, bool)` | Partial | 96.25% | 608 |
 | `cBECharProfileDB::getScoreStats(eBELocationID, eBEGameEvent)` | Matching | 95.00% | 80 |
 | `cBEProfileLib::restoreEquipped` | Matching | 94.44% | 72 |
 | `cBEProfileLib::hasVisitedPeak(eBEPeakID)` | Matching | 93.89% | 72 |
@@ -6498,8 +6498,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderTime(int, int, int, int, int, cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, tARGB const *)` | Matching | 98.96% | 384 |
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
 | `cOVStateHUD1P::onUpdate` | Partial | 98.01% | 6336 |
+| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Partial | 97.69% | 1168 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
-| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Partial | 97.48% | 1168 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
@@ -12052,7 +12052,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/nash`
 
-5 matching, 1 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12060,8 +12060,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `nash::Cell::movenode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &, nash::CellKey const &)` | Matching | 100.00% | 1048 |
 | `nash::Octant::addnode(nash::NodeType, nash::Node *, nash::CellKey const &)` | Matching | 100.00% | 776 |
 | `nash::Nash::movenode(nash::NodeType, nash::Node *, tBoundBox const &, tBoundBox const &)` | Matching | 99.58% | 944 |
+| `nash::Nash::findkey(nash::CellKey &, tBoundBox const &)` | Matching | 99.41% | 696 |
 | `nash::Cell::addnode(nash::NodeType, nash::Node *, nash::CellKey const &, nash::CellKey const &)` | Matching | 99.06% | 424 |
-| `nash::Nash::findkey(nash::CellKey &, tBoundBox const &)` | Partial | 97.11% | 696 |
 
 ### `intersect/overlaplist`
 
@@ -16650,7 +16650,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/ssxscriptengine`
 
-139 matching, 1 partial, 0 not started (140 total)
+140 matching, 0 partial, 0 not started (140 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16727,6 +16727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::GetSubjectRider(int, cScriptPlayerMain *)` | Matching | 98.96% | 448 |
 | `cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCategory, int, int, int)` | Matching | 98.96% | 424 |
 | `tNISList::AddByScriptIndex(int, int, int, int, int)` | Matching | 98.81% | 336 |
+| `tNISList::SetupNextScript(int, bool)` | Matching | 98.78% | 328 |
 | `tNISList::PlayNextScript` | Matching | 98.77% | 328 |
 | `cSSXScriptEngine::cSSXScriptEngine(void)` | Matching | 98.62% | 408 |
 | `tNISList::GetVideoDBRecord(tNISListEntry *)` | Matching | 98.61% | 288 |
@@ -16742,7 +16743,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXScriptEngine::RemoveObject(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::PurgeScriptBank(int)` | Matching | 97.62% | 168 |
 | `cSSXScriptEngine::AsyncLoadScriptBank(int, char const *, int, int, char *, int)` | Matching | 97.50% | 160 |
-| `tNISList::SetupNextScript(int, bool)` | Partial | 97.35% | 328 |
 | `tNISList::GetScriptPlayer(int)` | Matching | 97.22% | 144 |
 | `tNISList::OnScriptUpdate(int, cScriptPlayerMain *, float, float)` | Matching | 97.22% | 144 |
 | `cSSXScriptEngine::PlayNISList(eNISList, bool, bool)` | Matching | 97.22% | 144 |
@@ -18898,7 +18898,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/monitor`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18913,8 +18913,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMonitor::~cMonitor(void)` | Matching | 99.78% | 296 |
 | `cMonitor::cMonitor(int, eSOUNDDEF_MODE)` | Matching | 99.75% | 256 |
 | `cMonitor::MONITOR_Create(int, int (cController::*)(cController &, cMonitorInstance *), void *, int, int, int, int)` | Matching | 98.15% | 216 |
+| `cMonitor::MONITOR_DestroyAll(int (cController::*)(cController &, cMonitorInstance *))` | Matching | 97.62% | 168 |
 | `cMonitor::MONITOR_GetFreeInstance(int)` | Matching | 96.43% | 112 |
-| `cMonitor::MONITOR_DestroyAll(int (cController::*)(cController &, cMonitorInstance *))` | Partial | 96.19% | 168 |
 | `MONITOR_Callback()` | Matching | 91.58% | 48 |
 | `cMonitorInstance::~cMonitorInstance(void)` | Matching | 90.00% | 40 |
 | `cMonitorInstance::cMonitorInstance(void)` | Matching | 83.33% | 24 |
