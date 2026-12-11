@@ -3753,3 +3753,17 @@ INCLUDE_RODATA("fe/ovstatemap", D_00471940);
 
 INCLUDE_RODATA("fe/ovstatemap", D_00471958);
 
+INCLUDE_RODATA("fe/ovstatemap", D_00471968);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471980);
+
+INCLUDE_RODATA("fe/ovstatemap", D_00471998);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004719B0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004719C0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004719D0);
+
+INCLUDE_RODATA("fe/ovstatemap", D_004719E0);
+

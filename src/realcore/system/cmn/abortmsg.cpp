@@ -55,3 +55,21 @@ INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495EF0);
 
 INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F00);
 
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F18);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F20);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F30);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F48);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F68);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F78);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F88);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495F98);
+
+INCLUDE_RODATA("realcore/system/cmn/abortmsg", D_00495FB0);
+

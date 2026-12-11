@@ -388,3 +388,5 @@ INCLUDE_RODATA("ui/uivector", _vt$13cListOperator);
 
 INCLUDE_RODATA("ui/uivector", _vt$12cUIAnimation);
 
+INCLUDE_RODATA("ui/uivector", D_00494D40);
+

@@ -1248,3 +1248,14 @@ INCLUDE_ASM("bx/dynamicmem", func_003200E0__Fv);
 #ifdef SKIP_ASM
 void func_003200E0() {}
 #endif
+
+INCLUDE_RODATA("bx/dynamicmem", _vt$16cPS2ExecutionMan);
+
+INCLUDE_RODATA("bx/dynamicmem", _vt$7cAppMan);
+
+INCLUDE_RODATA("bx/dynamicmem", _vt$13cExecutionMan);
+
+INCLUDE_RODATA("bx/dynamicmem", InitSeed);
+
+INCLUDE_RODATA("bx/dynamicmem", D_0048DCD4);
+

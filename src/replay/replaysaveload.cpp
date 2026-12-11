@@ -531,3 +531,8 @@ INCLUDE_ASM("replay/replaysaveload", func_002722C0);
 #ifdef SKIP_ASM
 // GCC's _GLOBAL_$I$ stub for the static initialiser (named through config/static_inits.txt).
 #endif
+
+INCLUDE_RODATA("replay/replaysaveload", _vt$12cReplayFrame);
+
+INCLUDE_RODATA("replay/replaysaveload", _vt$15cReplayFramePtr);
+

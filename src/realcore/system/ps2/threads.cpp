@@ -52,6 +52,16 @@ int THREAD_create(THREAD* thread, void (*entry)(void* arg), void* stack, int sta
 }
 #endif
 
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DC8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DD0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DD8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DE0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495DF0);
+
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_createparam);
 #ifdef SKIP_ASM
 // Creates and starts a thread running entry(arg). Priorities 97 to 103 are used as given, any other becomes 100.
@@ -310,3 +320,36 @@ void THREAD_exit(void) {
     ExitDeleteThread();
 }
 #endif
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E58);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E60);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E68);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E70);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E78);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E80);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495E90);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EA0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EA8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EB0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EB8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EC0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EC8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495ED0);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495ED8);
+
+INCLUDE_RODATA("realcore/system/ps2/threads", D_00495EE0);
+

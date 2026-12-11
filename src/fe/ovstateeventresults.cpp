@@ -320,6 +320,8 @@ void cOVState_FINAL_STANDINGS::onCreateScreen()
 }
 #endif
 
+INCLUDE_RODATA("fe/ovstateeventresults", D_0046E340);
+
 INCLUDE_RODATA("fe/ovstateeventresults", D_0046E360);
 
 INCLUDE_RODATA("fe/ovstateeventresults", D_0046E378);

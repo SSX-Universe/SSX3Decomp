@@ -427,3 +427,5 @@ INCLUDE_RODATA("object/rollermodifier", _vt$12cTypeObjNode);
 
 INCLUDE_RODATA("object/rollermodifier", _vt$8cObjNode);
 
+INCLUDE_RODATA("object/rollermodifier", D_00491FA0);
+

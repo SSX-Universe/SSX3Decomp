@@ -573,6 +573,10 @@ int cPathSys::loadStartpoints(char* data)
 }
 #endif
 
+INCLUDE_RODATA("path/pathsys", _vt$18tSetupUnreadyEvent);
+
+INCLUDE_RODATA("path/pathsys", _vt$16tSetupReadyEvent);
+
 INCLUDE_RODATA("path/pathsys", D_00481438);
 
 INCLUDE_RODATA("path/pathsys", _vt$10cTrackPath);

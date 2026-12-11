@@ -390,6 +390,8 @@ void cUIText::setUnicodeStringByID(unsigned int stringID)
 }
 #endif
 
+INCLUDE_RODATA("ui/uitext", D_00494078);
+
 INCLUDE_RODATA("ui/uitext", D_00494088);
 
 INCLUDE_RODATA("ui/uitext", D_00494098);

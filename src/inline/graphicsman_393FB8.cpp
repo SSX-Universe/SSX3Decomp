@@ -544,6 +544,19 @@ INCLUDE_ASM("inline/graphicsman_393FB8", getIntensity__12cGraphicsManfi);
 
 INCLUDE_ASM("inline/graphicsman_393FB8", getIntensityInv__12cGraphicsManfi);
 
+INCLUDE_RODATA("inline/graphicsman_393FB8", _vt$9cLightMan);
+
+INCLUDE_RODATA("inline/graphicsman_393FB8", _vt$13cPS2BezierMan);
+
+INCLUDE_RODATA("inline/graphicsman_393FB8", _vt$10cBezierMan);
+
+INCLUDE_RODATA("inline/graphicsman_393FB8", _vt$11cGarbageMan);
+
+INCLUDE_RODATA("inline/graphicsman_393FB8", _vt$12cGraphicsMan);
+
 INCLUDE_ASM("inline/graphicsman_393FB8", calcLightPowf__12cGraphicsManfi);
 
 INCLUDE_ASM("inline/graphicsman_393FB8", adjustDistanceIntensity__12cGraphicsManff);
+
+INCLUDE_RODATA("inline/graphicsman_393FB8", D_00493D50);
+

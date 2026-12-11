@@ -426,5 +426,7 @@ void tCrowd3DBlock::readFromReplayFrame(cReplayFramePtr* data)
 }
 #endif
 
+INCLUDE_RODATA("object/crowdman3d", D_0048E758);
+
 INCLUDE_RODATA("object/crowdman3d", D_0048E768);
 

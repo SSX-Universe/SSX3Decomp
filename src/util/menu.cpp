@@ -3116,3 +3116,13 @@ INCLUDE_RODATA("util/menu", _vt$5cMenu);
 
 INCLUDE_RODATA("util/menu", _vt$9cMenuItem);
 
+INCLUDE_RODATA("util/menu", _vt$11cPS2MemCard);
+
+INCLUDE_RODATA("util/menu", _vt$8cMemCard);
+
+INCLUDE_RODATA("util/menu", D_00487450);
+
+INCLUDE_RODATA("util/menu", D_00487460);
+
+INCLUDE_RODATA("util/menu", D_00487470);
+

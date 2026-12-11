@@ -1486,6 +1486,8 @@ void cFEStateOptionsController::vibratePad(char player, float strength1, float s
 }
 #endif
 
+INCLUDE_RODATA("fe/festateoptions", D_0045DD20);
+
 INCLUDE_RODATA("fe/festateoptions", D_0045DD30);
 
 INCLUDE_RODATA("fe/festateoptions", D_0045DD40);

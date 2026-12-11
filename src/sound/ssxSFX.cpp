@@ -2963,3 +2963,12 @@ int cSSXAudio::GetSpeechInstanceBank(int unknown)
     return -1;
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482DF8);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E10);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E28);
+
+INCLUDE_RODATA("sound/ssxSFX", D_00482E40);
+

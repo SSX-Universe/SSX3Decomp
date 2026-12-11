@@ -224,3 +224,16 @@ void cOVState_ONLINE_CHAT::pushKeyboard(int unknown, bool password, int miscData
     Unknown0DC = unknown;
 }
 #endif
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471CE8);
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471D00);
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471D10);
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471D20);
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471D30);
+
+INCLUDE_RODATA("fe/ovstateonlinechat", D_00471D40);
+

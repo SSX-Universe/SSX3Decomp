@@ -99,6 +99,10 @@ extern char D_004A13F8[];
 const char* kCharSetupElementNames[10] = {D_0045D700, D_0045D710, D_0045D720, D_004A13C0, D_004A13C8, D_0045D730, D_0045D740, D_0045D750, D_0045D760, D_0045D770};
 const char* kCheatCharPicNames[6] = {D_004A13D0, D_004A13D8, D_004A13E0, D_004A13E8, D_004A13F0, D_004A13F8};
 
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D698);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D6A8);
+
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__18cFEStateCharSelectP8cUIThingUi);
 #ifdef SKIP_ASM
 void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)

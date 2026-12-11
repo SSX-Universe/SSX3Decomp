@@ -103,3 +103,34 @@ void cScriptObjTransition::ResumeObjScript()
     mpCameraManager->ResumeObjScript();
 }
 #endif
+
+INCLUDE_RODATA("scripter/scriptobjtransition", _vt$16cScriptObjCamera);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482100);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482168);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_004821A0);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_004821B8);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", _vt$10cVidEngine);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", _vt$23cScriptSoundBankManager);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482260);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482298);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_004822E0);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482318);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482360);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_00482398);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", D_004823DC);
+
+INCLUDE_RODATA("scripter/scriptobjtransition", _vt$19cScriptEntityCamera);
+

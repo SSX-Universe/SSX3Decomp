@@ -381,6 +381,16 @@ void cPS2MemCard::SetReadClose()
 }
 #endif
 
+INCLUDE_RODATA("util/bxps2memcard", D_00485FF0);
+
+INCLUDE_RODATA("util/bxps2memcard", D_00486030);
+
+INCLUDE_RODATA("util/bxps2memcard", D_00486088);
+
+INCLUDE_RODATA("util/bxps2memcard", D_00486098);
+
+INCLUDE_RODATA("util/bxps2memcard", D_004860A8);
+
 INCLUDE_ASM("util/bxps2memcard", SetState__11cPS2MemCardi);
 #ifdef SKIP_ASM
 void AsciiToShiftJIS(void*, unsigned short* dest, const char* src); // ASCII to Shift-JIS
@@ -1007,6 +1017,8 @@ bool cPS2MemCard::IsFileSlotDisabled(int slot)
     return Files[slot].Disabled != 0;
 }
 #endif
+
+INCLUDE_RODATA("util/bxps2memcard", D_004861F8);
 
 INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -1910,4 +1922,14 @@ void cPS2MemCard::StartDelete()
     }
 }
 #endif
+
+INCLUDE_RODATA("util/bxps2memcard", D_00486490);
+
+INCLUDE_RODATA("util/bxps2memcard", D_004864A0);
+
+INCLUDE_RODATA("util/bxps2memcard", D_004864B8);
+
+INCLUDE_RODATA("util/bxps2memcard", D_004864D0);
+
+INCLUDE_RODATA("util/bxps2memcard", D_004864E8);
 

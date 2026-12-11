@@ -553,3 +553,6 @@ void cBEBoltInterface::func_0014BE38(int charID, int boltID, int value)
     gBoltDB.func_0014C5D8(charID, boltID, value);
 }
 #endif
+
+INCLUDE_RODATA("be/beintbolt", D_0045A5E8);
+

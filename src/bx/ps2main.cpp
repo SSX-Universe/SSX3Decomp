@@ -431,3 +431,18 @@ void loadExec(const char* file, int argc, char** argv)
     LoadExecPS2(file, argc, argv);
 }
 #endif
+
+INCLUDE_RODATA("bx/ps2main", D_0048DA88);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DA98);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DAA8);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DAB8);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DAC8);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DAD8);
+
+INCLUDE_RODATA("bx/ps2main", D_0048DAE8);
+

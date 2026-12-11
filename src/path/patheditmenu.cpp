@@ -65,3 +65,65 @@ INCLUDE_RODATA("path/patheditmenu", D_00467A58);
 
 INCLUDE_RODATA("path/patheditmenu", D_00467A60);
 
+INCLUDE_RODATA("path/patheditmenu", D_00467A70);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A80);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A90);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467A98);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AA8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AB8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AC8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AD8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AE0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467AF0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467B00);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467B30);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467B40);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467B70);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467BA8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467BD0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467C08);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467C28);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467C58);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467C88);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467CC8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467CF0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467D20);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467D38);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467D70);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DA8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DC0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DC8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DD0);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DD8);
+
+INCLUDE_RODATA("path/patheditmenu", D_00467DE0);
+

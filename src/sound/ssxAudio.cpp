@@ -997,6 +997,40 @@ inline void cSSXAudio::ApplyDuck(int control, float level)
     info.mAppliedVolume = info.mDuckedVolume * mMixLevel[control];
 }
 
+INCLUDE_RODATA("sound/ssxAudio", _vt$12cDataManager);
+
+INCLUDE_RODATA("sound/ssxAudio", _vt$22cScriptAnimBankManager);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004825F8);
+
+INCLUDE_RODATA("sound/ssxAudio", kRoleToFilterEnumMappingTable);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482660);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004826C0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004826D8);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004826F0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482760);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482778);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482790);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482820);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004828B0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004828C0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004828D0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004828E0);
+
+INCLUDE_RODATA("sound/ssxAudio", D_004828F0);
+
 INCLUDE_ASM("sound/ssxAudio", SetCurrVolume__9cSSXAudio14eVolumeControlf);
 #ifdef SKIP_ASM
 // Sets a control's volume (0 to 1) and reapplies it.
@@ -1638,6 +1672,14 @@ void cSSXAudio::InitSoundLevels(eGameAudioStates state)
     SetCurrVolume(keVolumeControl_ArcadeSpeech, GetCurrSetVolume(keVolumeControl_ArcadeSpeech));
 }
 #endif
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482930);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482940);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482950);
+
+INCLUDE_RODATA("sound/ssxAudio", D_00482960);
 
 INCLUDE_ASM("sound/ssxAudio", SetPreset__9cSSXAudioi);
 #ifdef SKIP_ASM

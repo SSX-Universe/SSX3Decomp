@@ -724,3 +724,24 @@ bool cScreenKeyboard::onInput(const cUIInput* input)
     return true;
 }
 #endif
+
+INCLUDE_RODATA("fe/feinput", D_0045D550);
+
+INCLUDE_RODATA("fe/feinput", D_0045D560);
+
+INCLUDE_RODATA("fe/feinput", D_0045D570);
+
+INCLUDE_RODATA("fe/feinput", D_0045D588);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5A0);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5B0);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5C0);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5D0);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5E0);
+
+INCLUDE_RODATA("fe/feinput", D_0045D5F0);
+

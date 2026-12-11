@@ -2017,6 +2017,16 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
 }
 #endif
 
+INCLUDE_RODATA("render/ps2graphicsman", D_00492878);
+
+INCLUDE_RODATA("render/ps2graphicsman", D_00492888);
+
+INCLUDE_RODATA("render/ps2graphicsman", D_00492898);
+
+INCLUDE_RODATA("render/ps2graphicsman", D_004928D8);
+
+INCLUDE_RODATA("render/ps2graphicsman", D_004928E8);
+
 INCLUDE_ASM("render/ps2graphicsman", GetBufferBlocks__15cPS2GraphicsManiiiii);
 #ifdef SKIP_ASM
 // The GS memory two frame buffers and a z buffer of this size take, in 256-byte blocks (2048-pixel pages
@@ -4401,6 +4411,8 @@ bool cPS2GraphicsMan::UploadImage(int unknown1, int unknown2, int unknown3, int 
 }
 #endif
 
+INCLUDE_RODATA("render/ps2graphicsman", D_00492DB0);
+
 INCLUDE_ASM("render/ps2graphicsman", UploadImageRows__15cPS2GraphicsManiiiiiiii);
 #ifdef SKIP_ASM
 // Uploads rows of an image from main memory to the GS through the scratchpad (gs_uploadImage in the DevvyDont
@@ -6288,3 +6300,10 @@ tTenVectors::tTenVectors(float v0x, float v0y, float v0z, float v1x, float v1y, 
     v[9][3] = 0.0f;
 }
 #endif
+
+INCLUDE_RODATA("render/ps2graphicsman", D_00492E18);
+
+INCLUDE_RODATA("render/ps2graphicsman", jtbl_00492E30);
+
+INCLUDE_RODATA("render/ps2graphicsman", jtbl_00492E50);
+
