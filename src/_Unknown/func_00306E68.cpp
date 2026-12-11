@@ -13,12 +13,12 @@ INCLUDE_ASM("_Unknown/func_00306E68", CheckGateFunc__FiPQ24luno9cLunoCArg);
 // passed. Returns the result (devvy: CheckGateFunc; no source name).
 luno::cLunoVar CheckGateFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tCheckGateData sDefaults = tCheckGateData(WScriptNullType());
-    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
+    static tCheckGateData init = tCheckGateData(WScriptNullType());
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt, luno::kLunoVarInt, luno::kLunoVarInt,
                                                 luno::kLunoVarNil};
     tCheckGateData data;
     tCheckGateData* params = &data;
-    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+    GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     int result = cWScriptMan::TheWScriptMan->checkGate(params->InstId1, params->InstId2, params->InstId3);
     if (result == 1) {

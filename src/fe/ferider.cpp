@@ -338,7 +338,7 @@ void cFERider::compileModel()
 {
     mCompiledModel = true;
     cGraphicsMan::TheGraphicsMan->InitTextureFiles(0, 0);
-    cGraphicsMan::TheGraphicsMan->SetTexRefs(mNumTextureRefs, mTextureRefs);
+    cGraphicsMan::TheGraphicsMan->SetTextureRefs(mNumTextureRefs, mTextureRefs);
     mpAnimModel->compile(true);
     mpRiderAnim = new ("RiderAnim", 0, 0) cRiderAnim;
     mpRiderAnim->linkToFERider(this);

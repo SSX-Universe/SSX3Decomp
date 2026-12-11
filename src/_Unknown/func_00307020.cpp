@@ -23,11 +23,11 @@ INCLUDE_ASM("_Unknown/func_00307020", ShowMessageIconFunc__FiPQ24luno9cLunoCArg)
 // the message center could take one.
 luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tShowMessageIconData sDefaults = tShowMessageIconData(WScriptNullType());
-    static const luno::eLunoVarType sTypes[] = {luno::kLunoVarInt, luno::kLunoVarInt};
+    static tShowMessageIconData init = tShowMessageIconData(WScriptNullType());
+    static const luno::eLunoVarType types[] = {luno::kLunoVarInt, luno::kLunoVarInt};
     tShowMessageIconData data;
     tShowMessageIconData* params = &data;
-    GET_SCRIPT_ARGS(params, &sDefaults, sTypes, numArgs, args);
+    GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     bool shown = canPostMessage(params->TitleId, params->MsgId) != 0;
     return luno::cLunoVar(static_cast<int>(shown));

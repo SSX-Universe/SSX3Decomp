@@ -2348,12 +2348,12 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchor, cScriptPlayerMain* playe
         }
         break;
     case 20: case 21: case 22: {
-        static t3Vector offsets[3] = {
+        static t3Vector kPodiumOffsetTable[3] = {
             t3Vector(-20.0f, 0.0f, 340.0f),
             t3Vector(-20.0f, -275.0f, 280.0f),
             t3Vector(-20.0f, 275.0f, 280.0f),
         };
-        const t3Vector& base = offsets[anchor - 20];
+        const t3Vector& base = kPodiumOffsetTable[anchor - 20];
         t4Vector offset(base.x, base.y, base.z, 0.0f);
         FillOrientationFromObjectOrientationInfo(0, pos, roll, pitch, yaw, kSECTION_SKY_G, &offset);
         break;

@@ -39,15 +39,15 @@
   <text x="24" y="362" class="label">Function names</text>
   <text x="616" y="362" class="pct" text-anchor="end">97.48%</text>
   <rect x="24" y="372" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="372" width="491.0" height="18" rx="4" class="done"/>
-  <rect x="515.0" y="372" width="86.1" height="18" class="created"/>
-  <text x="24" y="408" class="detail">13,706 of 14,061 functions named · 11,661 original (green) · 2,045 created (blue)</text>
+  <rect x="24" y="372" width="491.1" height="18" rx="4" class="done"/>
+  <rect x="515.1" y="372" width="86.0" height="18" class="created"/>
+  <text x="24" y="408" class="detail">13,706 of 14,061 functions named · 11,664 original (green) · 2,042 created (blue)</text>
   <text x="24" y="436" class="label">Variable names</text>
   <text x="616" y="436" class="pct" text-anchor="end">99.43%</text>
   <rect x="24" y="446" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="446" width="411.6" height="18" rx="4" class="done"/>
-  <rect x="435.6" y="446" width="177.0" height="18" class="created"/>
-  <text x="24" y="482" class="detail">2,620 of 2,635 variables named · 1,832 original (green) · 788 created (blue)</text>
+  <rect x="24" y="446" width="442.1" height="18" rx="4" class="done"/>
+  <rect x="466.1" y="446" width="146.5" height="18" class="created"/>
+  <text x="24" y="482" class="detail">2,620 of 2,635 variables named · 1,968 original (green) · 652 created (blue)</text>
   <text x="24" y="510" class="label">Files</text>
   <text x="616" y="510" class="pct" text-anchor="end">82.59%</text>
   <rect x="24" y="520" width="592" height="18" rx="4" class="track"/>

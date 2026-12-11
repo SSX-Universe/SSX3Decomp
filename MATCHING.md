@@ -18814,7 +18814,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cFEStateProfileLoad::~cFEStateProfileLoad(void)` | Matching | 0.00% | 40 |
 | `cFEStateProfileLoad::cFEStateProfileLoad(void)` | Matching | 0.00% | 64 |
-| `cFEStateProfileLoad::setTypeOfQuit(int)` | Matching | 0.00% | 8 |
+| `cFEStateProfileLoad::setQuitPath(int)` | Matching | 0.00% | 8 |
 
 ### `inline/festateprofileselect_1DE1B8`
 
@@ -19484,10 +19484,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStartScreen::~cStartScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::~cGameLoadScreen(void)` | Matching | 0.00% | 48 |
 | `cGameLoadScreen::cGameLoadScreen(void)` | Matching | 0.00% | 64 |
-| `cGameLoadScreen::getTexID(int)` | Matching | 0.00% | 16 |
+| `cGameLoadScreen::getTexttureID(int)` | Matching | 0.00% | 16 |
 | `cFELoadScreen::~cFELoadScreen(void)` | Matching | 0.00% | 48 |
 | `cFELoadScreen::cFELoadScreen(void)` | Matching | 0.00% | 64 |
-| `cFELoadScreen::getTexID(int)` | Matching | 0.00% | 16 |
+| `cFELoadScreen::getTexttureID(int)` | Matching | 0.00% | 16 |
 
 ### `inline/loadscreens_245228`
 
@@ -25124,7 +25124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cGraphicsMan::SetTexRefs(int, tTextureRef const *)` | Matching | 100.00% | 56 |
+| `cGraphicsMan::SetTextureRefs(int, tTextureRef const *)` | Matching | 100.00% | 56 |
 | `cGraphicsMan::GetTextureID(char *)` | Matching | 100.00% | 456 |
 | `cGraphicsMan::InitTextureFiles(int, char const **)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::update` | Matching | 100.00% | 8 |
