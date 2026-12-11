@@ -7,6 +7,24 @@
 #include "realmem.h"
 #include "ustr.h"
 #include <string.h>
+#include "network/gamecomm.h"
+
+// This unit's .sdata.
+#ifndef SKIP_ASM
+char D_004A2ED0[] = " ";
+#endif
+int gOverlayBigHandle = -1; // the handle of slusovf.big
+tDNASKey gDNASAuthKey = { { (int)0xA0AC7CF6, 0x55A0E8E6 } };
+#ifndef SKIP_ASM
+char D_004A2EE0[] = "ElfData";
+#endif
+// Retail's decodeAuthData reads the key by absolute address with unaligned loads, so the key's size
+// isn't known there: the C++ build must only see the header's unsized declaration. At the final cleanup the
+// key has to be defined after decodeAuthData (see docs/data_sections.md).
+#ifndef SKIP_ASM
+char kDNASAuthDecodeKey[4] = { (char)0xAB, 0x48, (char)0x89, 0x23 };
+#endif
+cGameComm* cGameComm::mGameComm = 0;
 
 INCLUDE_ASM("online/dnasman", __9tDNASAuth);
 #ifdef SKIP_ASM

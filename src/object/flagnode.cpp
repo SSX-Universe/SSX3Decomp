@@ -592,3 +592,5 @@ void cFlagManager::readFromReplayFrame(cBxReplayFrame* frame)
 }
 #endif
 
+INCLUDE_RODATA("object/flagnode", D_0048E850);
+

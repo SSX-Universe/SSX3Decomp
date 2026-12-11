@@ -98,3 +98,24 @@ void cSndPlayOpts::OPTS_Radius(float radius, float vanish)
     }
 }
 #endif
+
+INCLUDE_RODATA("sound/sndplayopts", D_00483178);
+
+INCLUDE_RODATA("sound/sndplayopts", D_00483188);
+
+INCLUDE_RODATA("sound/sndplayopts", D_00483198);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831A8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831B8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831C8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831D8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831E8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_004831F8);
+
+INCLUDE_RODATA("sound/sndplayopts", D_00483208);
+

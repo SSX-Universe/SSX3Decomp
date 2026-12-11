@@ -93,6 +93,49 @@ char D_004A2C28[] = "%d";
 char D_004A2C30[] = "|%s.ssh";
 #endif
 
+// This unit's .data: the load screen picture names (the strings are this unit's .sdata above).
+extern char D_004A2AE0[]; // "moby"
+extern char D_004A2AE8[];
+extern char D_004A2AF0[];
+extern char D_004A2AF8[];
+extern char D_004A2B00[];
+extern char D_004A2B08[];
+extern char D_004A2B10[];
+extern char D_004A2B18[];
+extern char D_004A2B20[];
+extern char D_004A2B28[];
+extern char D_004A2B40[]; // "ARA1"
+extern char D_004A2B48[];
+extern char D_004A2B50[];
+extern char D_004A2B58[];
+extern char D_004A2B60[];
+extern char D_004A2B68[];
+extern char D_004A2B70[];
+extern char D_004A2B78[];
+extern char D_004A2B80[];
+extern char D_004A2B88[];
+extern char D_004A2B90[];
+extern char D_004A2B98[];
+extern char D_004A2BA0[];
+extern char D_004A2BA8[];
+extern char D_004A2BB0[];
+extern char D_004A2BB8[];
+extern char D_004A2BC0[];
+const char* kLoadScreenCharacterPictureNames[10] = {
+    D_004A2AE0, D_004A2AE8, D_004A2AF0, D_004A2AF8, D_004A2B00,
+    D_004A2B08, D_004A2B10, D_004A2B18, D_004A2B20, D_004A2B28,
+};
+const char* kLoadScreenLocationPictureNames[17] = {
+    D_004A2B40, D_004A2B48, D_004A2B50, D_004A2B58, D_004A2B60, D_004A2B68,
+    D_004A2B70, D_004A2B78, D_004A2B80, D_004A2B88, D_004A2B90, D_004A2B98,
+    D_004A2BA0, D_004A2BA8, D_004A2BB0, D_004A2BB8, D_004A2BC0,
+};
+// Not referenced by any code (purpose unknown). The word before it is alignment.
+int D_00442998[32] = {
+    0, 1, -1, -1, -1, 3, 0, 1, -1, -1, 4, 2, 3, 0, 1, 0,
+    5, -1, -1, -1, -1, 6, -1, -1, -1, -1, 4, 2, 3, 0, 1, 0,
+};
+
 INCLUDE_ASM("main/loadscreens", loseFocus__11cLoadScreen);
 #ifdef SKIP_ASM
 bool cLoadScreen::loseFocus()

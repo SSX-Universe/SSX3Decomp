@@ -237,3 +237,7 @@ void cBESaveInterface::purgeInterface()
 }
 #endif
 
+INCLUDE_RODATA("be/beintsavefile", D_0045A7E0);
+
+INCLUDE_RODATA("be/beintsavefile", D_0045A7F0);
+

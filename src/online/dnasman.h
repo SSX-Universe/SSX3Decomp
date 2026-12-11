@@ -4,7 +4,7 @@
 #include "common.h"
 
 // The four bytes the downloaded configuration is XORed with (small data).
-extern const char kDNASAuthDecodeKey[];
+extern char kDNASAuthDecodeKey[];
 
 // The key the library is given (small data).
 // Two words, not bytes: the word alignment lets GCC copy it with ldl/ldr straight off gp, as retail does.

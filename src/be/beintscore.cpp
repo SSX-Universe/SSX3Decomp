@@ -339,6 +339,8 @@ void cBEScoreInterface::processHighlight(cBECharProfileDB* profile, eBEChallenge
 }
 #endif
 
+INCLUDE_RODATA("be/beintscore", D_0045A858);
+
 INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderStatsii);
 #ifdef SKIP_ASM
 // Updates the character's career bests and the highlights they reach (only on game path 0). The first
