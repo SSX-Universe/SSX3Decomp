@@ -406,6 +406,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `scripter/scriptobjcam` | 9 | 1 | 0 | 10 |
 | `scripter/videngine` | 10 | 0 | 0 | 10 |
+| `snd/mix/sfxrevc` | 9 | 1 | 0 | 10 |
 | `sound/asyncsys` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/focusbox` | 9 | 0 | 0 | 9 |
@@ -639,6 +640,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptobjgs` | 4 | 0 | 0 | 4 |
 | `snd/cmn/salloc` | 4 | 0 | 0 | 4 |
 | `snd/cmn/satospkr` | 3 | 1 | 0 | 4 |
+| `snd/mix/sfecho` | 4 | 0 | 0 | 4 |
+| `snd/mix/sfreson` | 4 | 0 | 0 | 4 |
 | `snd/mix/supmutf` | 4 | 0 | 0 | 4 |
 | `snd/mix/supmutlf` | 4 | 0 | 0 | 4 |
 | `snd/mix/supxaf` | 4 | 0 | 0 | 4 |
@@ -698,9 +701,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/ssysreal` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysserv` | 3 | 0 | 0 | 3 |
 | `snd/cmn/stagpat` | 3 | 0 | 0 | 3 |
+| `snd/mix/sfamplf` | 3 | 0 | 0 | 3 |
+| `snd/mix/sfbpffir8` | 3 | 0 | 0 | 3 |
+| `snd/mix/sfclip` | 3 | 0 | 0 | 3 |
 | `snd/mix/sfhpffir8` | 3 | 0 | 0 | 3 |
 | `snd/mix/sflpf` | 3 | 0 | 0 | 3 |
+| `snd/mix/sflpffir8` | 3 | 0 | 0 | 3 |
+| `snd/mix/sfmixer` | 3 | 0 | 0 | 3 |
 | `snd/mix/sfrsf` | 2 | 1 | 0 | 3 |
+| `snd/mix/sfsplit` | 3 | 0 | 0 | 3 |
+| `snd/mix/sfsrc` | 3 | 0 | 0 | 3 |
 | `snd/mix/supf` | 3 | 0 | 0 | 3 |
 | `snd/mix/suplf` | 3 | 0 | 0 | 3 |
 | `snd/mix/supmutpf` | 3 | 0 | 0 | 3 |
@@ -797,6 +807,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/visualeffectstest` | 2 | 0 | 0 | 2 |
 | `shape/cmn/locatshp` | 2 | 0 | 0 | 2 |
 | `shape/cmn/shpdepth` | 2 | 0 | 0 | 2 |
+| `snd/cmn/SNDI_findprime` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sbadd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sballoc` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
@@ -995,54 +1006,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C9188` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C9DA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C9E50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CB328` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CB4A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CB528` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBB78` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBC00` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBC10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBC20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBC58` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CBEC8` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003CC070` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CC630` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CC848` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CC878` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE0E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE118` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE1A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE1B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CE410` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEE08` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEE88` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEED0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEF20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEFB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CEFF8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF060` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF128` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF158` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF178` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF298` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF2C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF300` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF408` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF498` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF4D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF5D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF6D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF6F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF740` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF798` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF7B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF7D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF958` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF998` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CF9D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CFA98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CFB38` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CFB68` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CFB98` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -1141,6 +1109,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shptype` | 1 | 0 | 0 | 1 |
 | `sharedlogin/llsharedlogin` | 1 | 0 | 0 | 1 |
 | `snd/cmn/SNDI_cos` | 1 | 0 | 0 | 1 |
+| `snd/cmn/SNDI_mult16` | 1 | 0 | 0 | 1 |
+| `snd/cmn/SNDI_root1x` | 1 | 0 | 0 | 1 |
 | `snd/cmn/SNDI_sin` | 1 | 0 | 0 | 1 |
 | `snd/cmn/s3dlow` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
@@ -2641,110 +2611,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `MIXI_convert16tofloat` | Matching | 100.00% | 264 |
 
-### `_UnknownLib/func_003CB328`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_clip` | Matching | 100.00% | 384 |
-
-### `_UnknownLib/func_003CB4A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_clipsetlevel` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003CB528`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_clipinit` | Matching | 100.00% | 16 |
-
-### `_UnknownLib/func_003CBB78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIXI_mixscaled(int, float *, float *, float)` | Matching | 100.00% | 136 |
-
-### `_UnknownLib/func_003CBC00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_setfxdest` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003CBC10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_getwetbuffer` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003CBC20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_channelmap` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003CBC58`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDMIXI_runfx` | Matching | 100.00% | 624 |
-
-### `_UnknownLib/func_003CBEC8`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDMIXI_freefx` | Partial | 95.38% | 424 |
-
-### `_UnknownLib/func_003CC070`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDMIXI_buildfx` | Matching | 99.65% | 1472 |
-
-### `_UnknownLib/func_003CC630`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_startsoftwarefx` | Matching | 99.25% | 536 |
-
-### `_UnknownLib/func_003CC848`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_stopsoftwarefx` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003CC878`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDMIXI_sendfxtoiop` | Matching | 97.50% | 160 |
-
 ### `_UnknownLib/func_003CE0E0`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -2784,246 +2650,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `Snd::lpcsynthesis(int, float const *, float *, float *)` | Matching | 99.58% | 944 |
-
-### `_UnknownLib/func_003CEE08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_lpfFIR8` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003CEE88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_createLPFFIR8` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003CEED0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_modifyLPFFIR8` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003CEF20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_bpfFIR8` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003CEFB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_createBPFFIR8` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003CEFF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_modifyBPFFIR8` | Matching | 100.00% | 104 |
-
-### `_UnknownLib/func_003CF060`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_amplf` | Matching | 100.00% | 200 |
-
-### `_UnknownLib/func_003CF128`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_amplfinit` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003CF158`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_amplfsetgain` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003CF178`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_mixer` | Matching | 100.00% | 288 |
-
-### `_UnknownLib/func_003CF298`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_mixerrestore` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/func_003CF2C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_mixerinit` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003CF300`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_twopolerun` | Matching | 98.48% | 264 |
-
-### `_UnknownLib/func_003CF408`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_twopole` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003CF498`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_twopoleinit` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003CF4D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_twopoleset` | Matching | 98.44% | 256 |
-
-### `_UnknownLib/func_003CF5D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_splitter` | Matching | 100.00% | 256 |
-
-### `_UnknownLib/func_003CF6D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_splitterrestore` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/func_003CF6F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_splitterinit` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003CF740`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_source` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003CF798`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_sourceinit` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/func_003CF7B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_nodeinit` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003CF7D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_echo` | Matching | 98.98% | 392 |
-
-### `_UnknownLib/func_003CF958`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_echorestore` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003CF998`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_echoinit` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003CF9D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_echoset` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003CFA98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_sqrtseries` | Matching | 97.50% | 160 |
-
-### `_UnknownLib/func_003CFB38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_echolength` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003CFB68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_isqrt` | Matching | 91.67% | 48 |
-
-### `_UnknownLib/func_003CFB98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_primelength` | Matching | 100.00% | 152 |
 
 ### `_UnknownLib/func_003E6428`
 
@@ -19082,6 +18708,31 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDI_cos(float)` | Matching | 98.08% | 208 |
 
+### `snd/cmn/SNDI_findprime`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_findprime(int, int)` | Matching | 100.00% | 152 |
+| `SNDI_cheapsqrt(int)` | Matching | 91.67% | 48 |
+
+### `snd/cmn/SNDI_mult16`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_findmult16(int, int)` | Matching | 100.00% | 48 |
+
+### `snd/cmn/SNDI_root1x`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_rootof1plusx(float)` | Matching | 97.50% | 160 |
+
 ### `snd/cmn/SNDI_sin`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -19855,6 +19506,47 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `Snd::CMTBLKDecf::operator delete(void *)` | Matching | 90.00% | 40 |
 | `Snd::CMTBLKDecf::SetState(Snd::MTFSTATE *, int)` | Matching | 87.50% | 32 |
 
+### `snd/mix/sfamplf`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_amplf(void *, int, void *, void *, int)` | Matching | 100.00% | 200 |
+| `SFILTER_createAMPLF(AMPLFSTATE*)` | Matching | 100.00% | 48 |
+| `SFILTER_modifyAMPLF(AMPLFSTATE*, int*)` | Matching | 87.50% | 32 |
+
+### `snd/mix/sfbpffir8`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_createBPFFIR8(BPFSTATE*)` | Matching | 100.00% | 72 |
+| `SFILTER_modifyBPFFIR8(BPFSTATE*, int*)` | Matching | 100.00% | 104 |
+| `SFILTER_bpfFIR8(void *, int, void *, void *, int)` | Matching | 97.22% | 144 |
+
+### `snd/mix/sfclip`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_clip(void *, int, void *, void *, int)` | Matching | 100.00% | 384 |
+| `SFILTER_clipinit` | Matching | 100.00% | 16 |
+| `SFILTER_clipsetlevel` | Matching | 96.88% | 128 |
+
+### `snd/mix/sfecho`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_echo(void *, int, void *, void *, int)` | Matching | 98.98% | 392 |
+| `SFILTER_modifyECHO(ECHOSTATE*, int*)` | Matching | 97.92% | 192 |
+| `SFILTER_echorestore(void*)` | Matching | 93.75% | 64 |
+| `SFILTER_createECHO(ECHOSTATE*)` | Matching | 93.75% | 64 |
+
 ### `snd/mix/sfft16`
 
 2 matching, 0 partial, 0 not started (2 total)
@@ -19910,6 +19602,37 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFILTER_modifyLPFRC(LPFRCSTATE*, int*)` | Matching | 100.00% | 96 |
 | `SFILTER_lpfRC(void *, int, void *, void *, int)` | Matching | 97.83% | 184 |
 
+### `snd/mix/sflpffir8`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_lpfFIR8(void *, int, void *, void *, int)` | Matching | 100.00% | 128 |
+| `SFILTER_createLPFFIR8(LPFSTATE*)` | Matching | 100.00% | 72 |
+| `SFILTER_modifyLPFFIR8(LPFSTATE*, int*)` | Matching | 100.00% | 80 |
+
+### `snd/mix/sfmixer`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_mixer(void *, int, void *, void *, int)` | Matching | 100.00% | 288 |
+| `SFILTER_mixerrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_createMIX(MIXERSTATE*)` | Matching | 93.75% | 64 |
+
+### `snd/mix/sfreson`
+
+4 matching, 0 partial, 0 not started (4 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_createRESON(RESONSTATE*)` | Matching | 100.00% | 56 |
+| `resonx87(RESONSTATE *, int, void *, void *)` | Matching | 98.48% | 264 |
+| `SFILTER_modifyRESON(RESONSTATE*, int*)` | Matching | 98.44% | 256 |
+| `SFILTER_reson(void *, int, void *, void *, int)` | Matching | 97.22% | 144 |
+
 ### `snd/mix/sfrsf`
 
 2 matching, 1 partial, 0 not started (3 total)
@@ -19919,6 +19642,43 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFILTER_rsfsetpitch(RSFSTATE*, int)` | Matching | 100.00% | 8 |
 | `SFILTER_rsfinit(RSFSTATE*, int, int)` | Matching | 95.00% | 80 |
 | `SFILTER_rsf(void *, int, void *, void *, int)` | Partial | 83.99% | 1512 |
+
+### `snd/mix/sfsplit`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_splitter(void *, int, void *, void *, int)` | Matching | 100.00% | 256 |
+| `SFILTER_splitrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_createSPLIT(SPLITSTATE*)` | Matching | 100.00% | 72 |
+
+### `snd/mix/sfsrc`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SFILTER_src(void *, int, void *, void *, int)` | Matching | 100.00% | 88 |
+| `SFILTER_initSOURCE(SRCSTATE*, void*)` | Matching | 100.00% | 24 |
+| `SFILTER_createSOURCE(SRCSTATE*)` | Matching | 100.00% | 32 |
+
+### `snd/mix/sfxrevc`
+
+9 matching, 1 partial, 0 not started (10 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIXI_mixscaled(int, float *, float *, float)` | Matching | 100.00% | 136 |
+| `remap(int, int, int)` | Matching | 100.00% | 56 |
+| `SNDMIXI_modlapifxadd` | Matching | 100.00% | 624 |
+| `MIX_restorereverb` | Matching | 100.00% | 48 |
+| `SNDMIXI_initfx(int, void*)` | Matching | 99.65% | 1472 |
+| `MIX_initreverb` | Matching | 99.25% | 536 |
+| `SNDMIXI_sendfxtoiop` | Matching | 97.50% | 160 |
+| `SNDMIXI_restorefx2()` | Partial | 95.38% | 424 |
+| `MIX_setfxdest` | Matching | 75.00% | 16 |
+| `MIX_getwetbuffer` | Matching | 75.00% | 16 |
 
 ### `snd/mix/sinit16`
 
