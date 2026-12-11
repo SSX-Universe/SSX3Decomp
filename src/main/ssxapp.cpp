@@ -110,6 +110,23 @@ char D_004A29F0[] = ";1";
 char D_004A29F8[] = "PPP.IRX";
 #endif
 
+// This unit's .data: the texture big files initload adds (their names are in this unit's .rodata).
+extern char D_00479938[];
+extern char D_00479950[];
+extern char D_00479968[];
+extern char D_00479980[];
+extern char D_00479998[];
+extern char D_004799B0[];
+extern char D_004799C8[];
+extern char D_004799E0[];
+extern char D_004799F8[];
+extern char D_00479A10[];
+extern char D_00479A28[];
+const char* kTextureBigFileNames[11] = {
+    D_00479938, D_00479950, D_00479968, D_00479980, D_00479998, D_004799B0,
+    D_004799C8, D_004799E0, D_004799F8, D_00479A10, D_00479A28,
+};
+
 INCLUDE_ASM("main/ssxapp", __7cSSXApp);
 #ifdef SKIP_ASM
 cSSXApp::cSSXApp()

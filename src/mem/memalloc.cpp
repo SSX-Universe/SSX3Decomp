@@ -3,6 +3,10 @@
 #include "bx/memman.h"
 #include "bx/meminfoman.h"
 
+// This unit's .sdata.
+int mb_default = 0;
+int (*MEM_allocfailcallback)(const char* name, int size, int flags) = 0;
+
 INCLUDE_ASM("mem/memalloc", MEM_allocaligna__FPCciiiib);
 #ifdef SKIP_ASM
 void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown)

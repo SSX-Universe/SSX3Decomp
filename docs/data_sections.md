@@ -167,6 +167,22 @@ What blocks the larger pieces (they need the types worked out, not tooling):
 - Pointer tables to strings (fe/festaterewards, fe/ovstatepause, fe/festateruleselect, main/loadscreens...):
   their strings are `INCLUDE_RODATA` constants; they move when the unit's functions do.
 
+On 2026-12-11 (h4, batch 1; proposals for every remaining piece are in
+[reports/data_proposals.md](reports/data_proposals.md)): the `.data` of main/ssxapp (kTextureBigFileNames),
+main/loadscreens (the picture name tables and an unreferenced int table) and fe/festateruleselect (its rule tables),
+the `.sdata` of fe/festateoptions, online/dnasman and mem/memalloc, and the `.rodata` pieces of
+camera/cameracontroller, ui/uiscreen, sound/sndplayopts, be/beintcharacter, be/beintsavefile, be/beintscore,
+object/flagnode, render/bxps2deferman and animation/gameanimmap (its 10,720 bytes of animation names, 505
+`INCLUDE_RODATA` lines). Two things learnt:
+
+- **Define all owned data above the first `INCLUDE_ASM`.** GCC remembers the last section it switched to and
+  doesn't know that an `INCLUDE_ASM` switched back to `.text`, so a `.sdata` variable defined after one (when the
+  variable before it in the file was also `.sdata`) lands in `.text`.
+- **A variable its users read by absolute address** (`%hi/%lo`, unaligned `lwl/lwr` for a `char[]`) was unsized
+  where they were compiled. Keep the header's declaration unsized and define the variable inside `#ifndef SKIP_ASM`
+  (online/dnasman's `kDNASAuthDecodeKey`), so the C++ build matches; at the final cleanup it has to move below its
+  users.
+
 ## The front end was built as unity translation units
 
 Retail has exactly two copies of the `" "` that fe/ovstates.h's inline cOVState constructor copies (D_004A1390,

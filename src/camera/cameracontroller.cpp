@@ -167,6 +167,60 @@ void cChaseCameraController::createChaseAlgorithmCut(eCamAlgoType type, cCTActio
 }
 #endif
 
+INCLUDE_RODATA("camera/cameracontroller", D_0045B220);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B230);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B240);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B250);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B278);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B298);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B2B0);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B2D8);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B300);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B328);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B348);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B370);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B390);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B3B0);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B3D0);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B3F8);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B420);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B448);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B470);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B498);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B4C0);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B4E8);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B510);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B538);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B558);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B578);
+
+INCLUDE_RODATA("camera/cameracontroller", D_0045B598);
+
 INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmBlend__22cChaseCameraController12eCamAlgoTypeP9cCTActionf);
 #ifdef SKIP_ASM
 // Makes the chase algorithm for a camera type, adds it with the blend time (no blend in a replay) and snaps it.

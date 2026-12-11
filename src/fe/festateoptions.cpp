@@ -69,6 +69,56 @@ const char* kGameOptionListWidgetNames[4] = {D_004A1568, D_004A1570, D_004A1578,
 const char* kGameOptionHelpStrings[4] = {D_0045DE60, D_0045DE70, D_0045DE88, 0};
 const char* kGameOptionHelpWidgetNames[4] = {D_0045DEA0, D_0045DEB0, D_0045DEC0, 0};
 
+// This unit's .sdata. Its string literals are shared by the front end's unity build, so they are
+// defined here for the functions linked from asm.
+#ifndef SKIP_ASM
+char D_004A14C8[] = "%s-%s*";
+#endif
+int gGameOptionsChanged = 0;
+int gSoundOptionsChanged = 0;
+int gHUDOptionsChanged = 0;
+int gControllerOptionsChanged = 0;
+int gSavePromptUp = 0;
+#ifndef SKIP_ASM
+char D_004A14E8[] = "yes";
+char D_004A14F0[] = "no";
+char D_004A14F8[] = "1";
+char D_004A1500[] = "2";
+char D_004A1508[] = "3";
+char D_004A1510[] = "4";
+char D_004A1518[] = "5";
+char D_004A1520[] = "6";
+char D_004A1528[] = "7";
+char D_004A1530[] = "8";
+char D_004A1538[] = "barsps2";
+#endif
+extern char D_0045DD68[]; // "cFEPopupOptionReset", then "brightps2"
+extern char D_004A1538[];
+const char* kCalibrationImageNames[2] = { D_0045DD68 + 0x18, D_004A1538 };
+#ifndef SKIP_ASM
+char D_004A1548[] = "156thx";
+char D_004A1550[] = "hl left";
+char D_004A1558[] = "hl up";
+char D_004A1560[] = "hl down";
+char D_004A1568[] = "1lb";
+char D_004A1570[] = "2lb";
+char D_004A1578[] = "4lb";
+char D_004A1580[] = "ongroup";
+char D_004A1588[] = "fegroup";
+char D_004A1590[] = "2sl";
+char D_004A1598[] = "3sl";
+char D_004A15A0[] = "4sl";
+char D_004A15A8[] = "5lb";
+char D_004A15B0[] = "6lb";
+char D_004A15B8[] = "7lb";
+#endif
+extern char D_0045E038[]; // "t", then "CtrlPS2_default" and "CtrlPS2_pro"
+const char* kpPadConfigDefaultPic = D_0045E038 + 0x10;
+const char* kpPadConfigProPic = D_0045E038 + 0x20;
+#ifndef SKIP_ASM
+char D_004A15C8[] = "3lb";
+#endif
+
 INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.

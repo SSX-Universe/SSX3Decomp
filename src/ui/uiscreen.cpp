@@ -151,6 +151,10 @@ cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
 }
 #endif
 
+INCLUDE_RODATA("ui/uiscreen", D_00493E00);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493E10);
+
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 #ifdef SKIP_ASM
 // Steps the thread towards its stop frame (or on, without one) and runs the packets of the frame it was on.
@@ -410,6 +414,22 @@ cUIThing* cUIScreen::createObjectByHashName(unsigned int hashname)
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("ui/uiscreen", D_00493EF0);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F00);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F10);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F20);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F30);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F40);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F50);
+
+INCLUDE_RODATA("ui/uiscreen", D_00493F60);
 
 INCLUDE_ASM("ui/uiscreen", createObjectByStruct__9cUIScreenP13tUIBaseObject);
 #ifdef SKIP_ASM
