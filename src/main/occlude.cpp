@@ -56,55 +56,93 @@ void cOcclusionMan::removeVisCurtain(tVisCurtainRecord* pRecord)
 
 INCLUDE_ASM("main/occlude", updateView__13cOcclusionManRC9tBoundBox);
 #ifdef SKIP_ASM
+// The view matrix's translation row, by value.
+static inline t4Vector viewPosition()
+{
+    return *reinterpret_cast<const t4Vector*>(&cGraphicsMan::TheGraphicsMan->GetView().Unknown00[3][0]);
+}
+
+// The squared 3D distance between two points (VU0 inline asm, like the EA::Math helpers in include/vector.h).
+static inline float distanceSquared(const t4Vector& a, const t4Vector& b)
+{
+    float result;
+    int bits;
+    asm("lqc2 $vf3, %2\n"
+        "lqc2 $vf4, %3\n"
+        "vsub.xyzw $vf5, $vf3, $vf4\n"
+        "vaddw.x $vf6, $vf0, $vf0w\n"
+        "vmul.xyzw $vf7, $vf5, $vf5\n"
+        "vadday.x ACC, $vf7, $vf7y\n"
+        "vmaddz.x $vf7, $vf6, $vf7z\n"
+        "qmfc2.ni %1, $vf7\n"
+        "mtc1 %1, %0"
+        : "=f"(result), "=&r"(bits)
+        : "m"(a), "m"(b));
+    return result;
+}
+
 // Sets up the (at most two) nearest vis curtains in view of the camera box: those whose bounds overlap the box and
 // are not clipped by the net matrix, with the camera in front of the curtain's plane.
 void cOcclusionMan::updateView(const tBoundBox& box)
 {
     m_iNumActive = 0;
     m_uiVisMask = 0;
-    if (m_iNumPlanes) {
-        t4Matrix net = cGraphicsMan::TheGraphicsMan->GetNetMatrix();
-        t4Vector eye = *reinterpret_cast<const t4Vector*>(&cGraphicsMan::TheGraphicsMan->GetView().Unknown00[3][0]) * -1.0f;
-        const float* m = reinterpret_cast<const float*>(&cGraphicsMan::TheGraphicsMan->GetView());
-        {
-        t4Vector tmp;
-        tmp.x = eye.x * m[0] + eye.y * m[1] + eye.z * m[2] + eye.w * m[3];
-        tmp.y = eye.x * m[4] + eye.y * m[5] + eye.z * m[6] + eye.w * m[7];
-        tmp.z = eye.x * m[8] + eye.y * m[9] + eye.z * m[10] + eye.w * m[11];
-        tmp.w = eye.x * m[12] + eye.y * m[13] + eye.z * m[14] + eye.w * m[15];
-            eye = tmp;
-        }
-        m_iNumInView = 0;
-        tVisCurtainRecord* rec = m_pPlanes;
-        eye.w = 1.0f;
-        while (rec) {
-            tVisCurtainRecord* pVis = rec;
-            const float* bounds = reinterpret_cast<const float*>(reinterpret_cast<const char*>(pVis) + 0xA0);
-            t4Vector lo(bounds[0], bounds[1], bounds[2], 1.0f);
-            t4Vector hi(bounds[3], bounds[4], bounds[5], 1.0f);
-            rec = rec->m_pNext;
-            bool hit = box.MinPoint.x <= hi.x && lo.x <= box.MaxPoint.x && box.MinPoint.y <= hi.y
-                && lo.y <= box.MaxPoint.y && box.MinPoint.z <= hi.z && lo.z <= box.MaxPoint.z;
-            if (hit && cGraphicsMan::TheGraphicsMan->ClipBoundBox(lo, hi, net) ^ 1) {
+    if (m_iNumPlanes == 0) {
+        return;
+    }
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
+    t4Matrix net = graphics->GetNetMatrix();
+    t4Vector eye = viewPosition() * -1.0f;
+    const float* m = reinterpret_cast<const float*>(&cGraphicsMan::TheGraphicsMan->GetView());
+    eye = t4Vector(eye.x * m[0] + eye.y * m[1] + eye.z * m[2] + eye.w * m[3],
+                   eye.x * m[4] + eye.y * m[5] + eye.z * m[6] + eye.w * m[7],
+                   eye.x * m[8] + eye.y * m[9] + eye.z * m[10] + eye.w * m[11],
+                   eye.x * m[12] + eye.y * m[13] + eye.z * m[14] + eye.w * m[15]);
+    m_iNumInView = 0;
+    eye.w = 1.0f;
+    tVisCurtainRecord* rec = m_pPlanes;
+    while (rec != 0) {
+        tVisCurtainRecord* pVis = rec;
+        rec = rec->m_pNext;
+        const float* bounds = reinterpret_cast<const float*>(pVis->UnknownA0);
+        tBoundBox bb;
+        bb.MinPoint.x = bounds[0];
+        bb.MinPoint.y = bounds[1];
+        bb.MinPoint.z = bounds[2];
+        bb.MinPoint.w = 1.0f;
+        bb.MaxPoint.x = bounds[3];
+        bb.MaxPoint.y = bounds[4];
+        bb.MaxPoint.z = bounds[5];
+        bb.MaxPoint.w = 1.0f;
+        int overlap = box.MinPoint.x <= bb.MaxPoint.x && bb.MinPoint.x <= box.MaxPoint.x
+                   && box.MinPoint.y <= bb.MaxPoint.y && bb.MinPoint.y <= box.MaxPoint.y
+                   && box.MinPoint.z <= bb.MaxPoint.z && bb.MinPoint.z <= box.MaxPoint.z;
+        if (overlap) {
+            bool visible = cGraphicsMan::TheGraphicsMan->ClipBoundBox(bb.MinPoint, bb.MaxPoint, net) ^ 1;
+            if (visible) {
                 if (!(0.0f < eye * pVis->Unknown50[0])) {
-                    t4Vector delta = eye - *reinterpret_cast<const t4Vector*>(pVis);
-                    float dist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+                    float dist = distanceSquared(eye, *reinterpret_cast<const t4Vector*>(pVis));
                     m_InView[m_iNumInView].pVis = pVis;
                     m_InView[m_iNumInView].fDist = dist;
                     m_iNumInView++;
                 }
             }
         }
-        if (m_iNumInView) {
-            qsort(m_InView, m_iNumInView, 8, _VisSortFunc);
-            m_iNumActive = m_iNumInView < 3 ? m_iNumInView : 2;
-            for (int i = 0; i < m_iNumActive; i++) {
-                m_uiVisMask |= 1 << i;
-                updateVisPlane(eye, m_InView[i].pVis);
-                loadOcclusionSlot(i, m_InView[i].pVis->Unknown50[0],
-                              *reinterpret_cast<const t4Matrix*>(&m_InView[i].pVis->Unknown50[1]));
-            }
-        }
+    }
+    if (m_iNumInView == 0) {
+        return;
+    }
+    qsort(m_InView, m_iNumInView, 8, _VisSortFunc);
+    int n = m_iNumInView;
+    if (n > 2) {
+        n = 2;
+    }
+    m_iNumActive = n;
+    for (int i = 0; i < m_iNumActive; i++) {
+        m_uiVisMask |= 1 << i;
+        updateVisPlane(eye, m_InView[i].pVis);
+        loadOcclusionSlot(i, m_InView[i].pVis->Unknown50[0],
+                          *reinterpret_cast<const t4Matrix*>(&m_InView[i].pVis->Unknown50[1]));
     }
 }
 #endif
