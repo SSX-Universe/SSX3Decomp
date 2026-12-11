@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-11.
+Snapshot as of 2026-12-12.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -132,6 +132,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `inline/beintnetwork_15C250` | 35 | 0 | 0 | 35 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
+| `snd/ps2/dtsencoder` | 35 | 0 | 0 | 35 |
 | `camera/trigger/cameratriggerman` | 33 | 1 | 0 | 34 |
 | `fe/ferider` | 33 | 1 | 0 | 34 |
 | `fe/festatebigradio` | 33 | 1 | 0 | 34 |
@@ -892,41 +893,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003BB820` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BBDA0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003BC6B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BC930` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BC968` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BCA28` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BCAE8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BCBA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BD078` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BD220` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BD5B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BD9C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BDE08` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BE6E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BECA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BED30` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF0F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF3E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF440` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF4C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF5A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF6B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF800` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF8D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BF960` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFAC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFB90` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFC50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFD60` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFE80` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BFFA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C01A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C03E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C04F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0564` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C05E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0640` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C06B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C07A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C0858` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C08F8` | 1 | 0 | 0 | 1 |
@@ -1698,286 +1664,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDpitchbend(int, int)` | Matching | 97.83% | 184 |
-
-### `_UnknownLib/func_003BC930`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDSYS_linkdtsencoder` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/func_003BC968`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_dmatospr` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003BCA28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_dmafromspr` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003BCAE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_putbits` | Matching | 97.83% | 184 |
-
-### `_UnknownLib/func_003BCBA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_writeheader` | Matching | 100.00% | 1240 |
-
-### `_UnknownLib/func_003BD078`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_encodelfe` | Matching | 99.06% | 424 |
-
-### `_UnknownLib/func_003BD220`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_filterblock` | Matching | 99.57% | 920 |
-
-### `_UnknownLib/func_003BD5B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize40` | Matching | 100.00% | 1032 |
-
-### `_UnknownLib/func_003BD9C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_packscales40` | Matching | 100.00% | 1096 |
-
-### `_UnknownLib/func_003BDE08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize51` | Matching | 100.00% | 2264 |
-
-### `_UnknownLib/func_003BE6E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_packscales51` | Matching | 99.73% | 1472 |
-
-### `_UnknownLib/func_003BECA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_getbuffersize` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003BED30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_init` | Matching | 99.58% | 960 |
-
-### `_UnknownLib/func_003BF0F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_encodeframe` | Matching | 100.00% | 752 |
-
-### `_UnknownLib/func_003BF3E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_copyblock` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/func_003BF440`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_s16tofloat` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003BF4C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_window4` | Matching | 96.43% | 224 |
-
-### `_UnknownLib/func_003BF5A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_window6` | Matching | 100.00% | 272 |
-
-### `_UnknownLib/func_003BF6B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_window8` | Matching | 97.62% | 336 |
-
-### `_UnknownLib/func_003BF800`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform1` | Matching | 100.00% | 208 |
-
-### `_UnknownLib/func_003BF8D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform2` | Matching | 91.67% | 144 |
-
-### `_UnknownLib/func_003BF960`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform3` | Matching | 100.00% | 352 |
-
-### `_UnknownLib/func_003BFAC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform4` | Matching | 98.08% | 208 |
-
-### `_UnknownLib/func_003BFB90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform5` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003BFC50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform6` | Matching | 98.53% | 272 |
-
-### `_UnknownLib/func_003BFD60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform7` | Matching | 95.83% | 288 |
-
-### `_UnknownLib/func_003BFE80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform8` | Matching | 100.00% | 288 |
-
-### `_UnknownLib/func_003BFFA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform9` | Matching | 100.00% | 512 |
-
-### `_UnknownLib/func_003C01A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_transform10` | Matching | 99.31% | 576 |
-
-### `_UnknownLib/func_003C03E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_bandpeaks` | Matching | 95.59% | 272 |
-
-### `_UnknownLib/func_003C04F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize12bit` | Matching | 100.00% | 116 |
-
-### `_UnknownLib/func_003C0564`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize10bit` | Matching | 93.55% | 124 |
-
-### `_UnknownLib/func_003C05E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize8bit` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C0640`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_quantize5bit` | Matching | 100.00% | 112 |
-
-### `_UnknownLib/func_003C06B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `DTSENC_decimatelfe` | Matching | 98.39% | 248 |
 
 ### `_UnknownLib/func_003C07A8`
 
@@ -19877,6 +19563,48 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SFILTER_unpackxapf(void *, int, void *, void *, int)` | Matching | 100.00% | 392 |
 | `SFILTER_unpackxapfrestore(void*)` | Matching | 100.00% | 40 |
 | `SFILTER_unpackxapfinit(void*, UNPACKINITPARAMS*)` | Matching | 97.37% | 152 |
+
+### `snd/ps2/dtsencoder`
+
+35 matching, 0 partial, 0 not started (35 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `DTSENC_writeheader` | Matching | 100.00% | 1240 |
+| `DTSENC_quantize40` | Matching | 100.00% | 1032 |
+| `DTSENC_packscales40` | Matching | 100.00% | 1096 |
+| `DTSENC_quantize51` | Matching | 100.00% | 2264 |
+| `DTSENC_encodeframe` | Matching | 100.00% | 752 |
+| `DTSENC_window6` | Matching | 100.00% | 272 |
+| `DTSENC_transform1` | Matching | 100.00% | 208 |
+| `DTSENC_transform3` | Matching | 100.00% | 352 |
+| `DTSENC_transform8` | Matching | 100.00% | 288 |
+| `DTSENC_transform9` | Matching | 100.00% | 512 |
+| `DTSENC_quantize12bit` | Matching | 100.00% | 116 |
+| `DTSENC_quantize8bit` | Matching | 100.00% | 96 |
+| `DTSENC_quantize5bit` | Matching | 100.00% | 112 |
+| `DTSENC_packscales51` | Matching | 99.73% | 1472 |
+| `DTSENC_init` | Matching | 99.58% | 960 |
+| `DTSENC_filterblock` | Matching | 99.57% | 920 |
+| `DTSENC_transform10` | Matching | 99.31% | 576 |
+| `DTSENC_encodelfe` | Matching | 99.06% | 424 |
+| `DTSENC_transform6` | Matching | 98.53% | 272 |
+| `DTSENC_decimatelfe` | Matching | 98.39% | 248 |
+| `DTSENC_transform4` | Matching | 98.08% | 208 |
+| `DTSENC_dmatospr` | Matching | 97.92% | 192 |
+| `DTSENC_dmafromspr` | Matching | 97.92% | 192 |
+| `DTSENC_transform5` | Matching | 97.92% | 192 |
+| `DTSENC_putbits` | Matching | 97.83% | 184 |
+| `DTSENC_window8` | Matching | 97.62% | 336 |
+| `DTSENC_getbuffersize` | Matching | 97.22% | 144 |
+| `DTSENC_s16tofloat` | Matching | 96.88% | 128 |
+| `DTSENC_window4` | Matching | 96.43% | 224 |
+| `DTSENC_copyblock` | Matching | 95.83% | 96 |
+| `DTSENC_transform7` | Matching | 95.83% | 288 |
+| `DTSENC_bandpeaks` | Matching | 95.59% | 272 |
+| `DTSENC_quantize10bit` | Matching | 93.55% | 124 |
+| `SNDSYS_linkdtsencoder` | Matching | 92.86% | 56 |
+| `DTSENC_transform2` | Matching | 91.67% | 144 |
 
 ### `sound/all_in_one_sound`
 
