@@ -12,13 +12,13 @@ typedef struct {
     int Unknown54;
 } tUnknown003D63F8;
 
-extern int D_0044F438[];
+extern int milliseconds[];
 int pathxSND_getfxlevel(int id);
 
 void PATHI_customsfxfade(tUnknown003D63F8* object, int value1, int value2)
 {
     int result;
-    object->Unknown10 = D_0044F438[0];
+    object->Unknown10 = milliseconds[0];
     object->Unknown15 = value2;
     result = pathxSND_getfxlevel(object->Unknown54);
     object->Unknown16 = value1;

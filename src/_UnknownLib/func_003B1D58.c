@@ -15,8 +15,8 @@ typedef struct {
     int loadChromaNonIntraQuantizerMatrix;
 } tUnknownBitReader;
 
-extern tUnknownBitReader* D_0050A088;
-extern unsigned char D_0044C218[]; // the zigzag scan order
+extern tUnknownBitReader* ld;
+extern unsigned char scan[]; // the zigzag scan order
 int Get_Bits(int bits);       // reads that many bits from the bit reader
 
 // Parses an MPEG-2 quant matrix extension (quant_matrix_extension in DevvyDont's decomp; name kept func_): for each of
@@ -24,7 +24,7 @@ int Get_Bits(int bits);       // reads that many bits from the bit reader
 // matrix.
 void quant_matrix_extension(void)
 {
-    tUnknownBitReader** reader = &D_0050A088;
+    tUnknownBitReader** reader = &ld;
     {
         unsigned int loadFlag = Get_Bits(1);
         (*reader)->loadIntraQuantizerMatrix = loadFlag;
@@ -32,8 +32,8 @@ void quant_matrix_extension(void)
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
-                int k = D_0044C218[i];
-                tUnknownBitReader* layer = D_0050A088;
+                int k = scan[i];
+                tUnknownBitReader* layer = ld;
                 layer->intraQuantizerMatrix[k] = value;
                 layer->chromaIntraQuantizerMatrix[k] = value;
             }
@@ -41,13 +41,13 @@ void quant_matrix_extension(void)
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        D_0050A088->loadNonIntraQuantizerMatrix = loadFlag;
+        ld->loadNonIntraQuantizerMatrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
-                int k = D_0044C218[i];
-                tUnknownBitReader* layer = D_0050A088;
+                int k = scan[i];
+                tUnknownBitReader* layer = ld;
                 layer->nonIntraQuantizerMatrix[k] = value;
                 layer->chromaNonIntraQuantizerMatrix[k] = value;
             }
@@ -55,26 +55,26 @@ void quant_matrix_extension(void)
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        D_0050A088->loadChromaIntraQuantizerMatrix = loadFlag;
+        ld->loadChromaIntraQuantizerMatrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
-                int k = D_0044C218[i];
-                tUnknownBitReader* layer = D_0050A088;
+                int k = scan[i];
+                tUnknownBitReader* layer = ld;
                 layer->chromaIntraQuantizerMatrix[k] = value;
             }
         }
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        D_0050A088->loadChromaNonIntraQuantizerMatrix = loadFlag;
+        ld->loadChromaNonIntraQuantizerMatrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
-                int k = D_0044C218[i];
-                tUnknownBitReader* layer = D_0050A088;
+                int k = scan[i];
+                tUnknownBitReader* layer = ld;
                 layer->chromaNonIntraQuantizerMatrix[k] = value;
             }
         }

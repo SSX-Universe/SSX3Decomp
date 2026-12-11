@@ -17,7 +17,7 @@ typedef struct {
 } tUnknown0044F420;
 
 extern tUnknown0044F420* pfstate[];
-extern unsigned int D_0044F438[];
+extern unsigned int milliseconds[];
 
 // Takes a second argument (status) that it never reads: PATH_clearallevents passes 2 in a1, this function its status.
 void PATHI_releaseevent(int index, int status);
@@ -42,7 +42,7 @@ int PATHI_serviceeventqueue(void)
         }
         status = ((entry->Unknown0C >> 22) & 0x3F) < ((entry->Unknown0C >> 16) & 0x3F) ? 0 : 3;
         size = entry->Unknown04;
-        if (size && entry->Unknown00 + size < D_0044F438[0]) {
+        if (size && entry->Unknown00 + size < milliseconds[0]) {
             status = 1;
         }
         if (status) {

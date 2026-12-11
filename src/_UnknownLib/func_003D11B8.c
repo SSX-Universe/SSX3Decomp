@@ -49,7 +49,7 @@ typedef struct {
     short* Unknown38; // the node offsets, in words
 } tUnknownPathPlayer;
 
-extern unsigned char D_0044F42C;        // the path system is up
+extern unsigned char inited;        // the path system is up
 extern int pflock;                  // the selected id
 extern int debugchannels;                  // debug flags
 extern tUnknownPathPlayer* pfstate;  // the selected slot
@@ -77,7 +77,7 @@ int PATH_status(unsigned int id, tUnknownPathStatus* info)
     int len;
 
     ret = -8;
-    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
+    if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     info->Unknown00 = -1;

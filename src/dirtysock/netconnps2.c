@@ -11,8 +11,8 @@ int RpcAliveEE(void);
 void RpcStartEE(int arg);
 void RpcSync(void);
 
-extern int D_004A4BA0; // gp+0x1AB0: set once NetConnStartup has run
-extern int D_004A4BA4; // gp+0x1AB4: the IOP side's ref
+extern int _NetConn_bStarted; // gp+0x1AB0: set once NetConnStartup has run
+extern int _NetConn_pRef; // gp+0x1AB4: the IOP side's ref
 extern char D_004512E8[]; // the MAC string NetConnMAC builds once: '$' and 12 hex digits
 extern const char D_00497028[]; // hex digits
 
@@ -22,7 +22,7 @@ int NetConnStartup(const char* params)
 {
     char call[0x10];
 
-    if (D_004A4BA0 != 0) {
+    if (_NetConn_bStarted != 0) {
         return -1;
     }
     if (RpcAliveEE() <= 0) {
@@ -30,8 +30,8 @@ int NetConnStartup(const char* params)
         RpcSync();
     }
     RpcBind(call, 'netw', 'crea');
-    RpcCall(call, 1, 0, '1731', (int)params, -1, 0, 0, 1, &D_004A4BA4);
-    D_004A4BA0 = 1;
+    RpcCall(call, 1, 0, '1731', (int)params, -1, 0, 0, 1, &_NetConn_pRef);
+    _NetConn_bStarted = 1;
     return 0;
 }
 #endif
@@ -44,7 +44,7 @@ int NetConnQuery(const char* device, NetConfigRecT* list, int size)
     int result;
 
     RpcBind(call, 'netw', 'list');
-    RpcCall(call, 5, D_004A4BA4, 0, (int)device, -1, (int)list, size << 8, 1, &result);
+    RpcCall(call, 5, _NetConn_pRef, 0, (int)device, -1, (int)list, size << 8, 1, &result);
     return result;
 }
 #endif
@@ -61,7 +61,7 @@ int NetConnConnect(const NetConfigRecT* config, const char* param)
         param = "";
     }
     RpcBind(call, 'netw', 'star');
-    RpcCall(call, 1, D_004A4BA4, 0, (int)config, -1, 0, 0, 1, &result);
+    RpcCall(call, 1, _NetConn_pRef, 0, (int)config, -1, 0, 0, 1, &result);
     return result;
 }
 #endif
@@ -75,36 +75,36 @@ int NetConnStatus(int kind, int data, void* buf)
     int value;
 
     if (kind == 'open') {
-        return D_004A4BA0;
+        return _NetConn_bStarted;
     }
     if (kind == 'onln') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &result);
+        RpcCall(call, 1, _NetConn_pRef, 'host', 0, 0, 0, 0, 1, &result);
         return result != 0;
     }
     if (kind == 'conn') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 5, D_004A4BA4, 'conn', 0, 0, data, (int)buf, 1, &result);
+        RpcCall(call, 5, _NetConn_pRef, 'conn', 0, 0, data, (int)buf, 1, &result);
         return result;
     }
     if (kind == 'host') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 1, D_004A4BA4, 'host', 0, 0, 0, 0, 1, &value);
+        RpcCall(call, 1, _NetConn_pRef, 'host', 0, 0, 0, 0, 1, &value);
         return value;
     }
     if (kind == 'addr') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 1, D_004A4BA4, 'addr', 0, 0, 0, 0, 1, &value);
+        RpcCall(call, 1, _NetConn_pRef, 'addr', 0, 0, 0, 0, 1, &value);
         return value;
     }
     if (kind == 'macx') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 5, D_004A4BA4, 'macx', 0, 0, data, (int)buf, 1, 0);
+        RpcCall(call, 5, _NetConn_pRef, 'macx', 0, 0, data, (int)buf, 1, 0);
         return 0;
     }
     if (kind == 'bbnd' || kind == 'type') {
         RpcBind(call, 'netw', 'stat');
-        RpcCall(call, 1, D_004A4BA4, 'type', 0, 0, data, (int)buf, 1, &result);
+        RpcCall(call, 1, _NetConn_pRef, 'type', 0, 0, data, (int)buf, 1, &result);
         if (kind == 'bbnd') {
             result = (result >> 2) & 1;
         }
@@ -149,7 +149,7 @@ int NetConnDisconnect(void)
     char call[0x10];
 
     RpcBind(call, 'netw', 'shut');
-    RpcCall(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
+    RpcCall(call, 1, _NetConn_pRef, 0, 0, 0, 0, 0, 1, 0);
     return 0;
 }
 #endif
@@ -160,13 +160,13 @@ int NetConnShutdown(void)
 {
     char call[0x10];
 
-    if (D_004A4BA0 == 0) {
+    if (_NetConn_bStarted == 0) {
         return -1;
     }
     NetConnDisconnect();
     RpcBind(call, 'netw', 'dest');
-    RpcCall(call, 1, D_004A4BA4, 0, 0, 0, 0, 0, 1, 0);
-    D_004A4BA0 = 0;
+    RpcCall(call, 1, _NetConn_pRef, 0, 0, 0, 0, 0, 1, 0);
+    _NetConn_bStarted = 0;
     return 0;
 }
 #endif

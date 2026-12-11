@@ -63,7 +63,7 @@ typedef struct {
     tUnknownPathTrack* tracks[24]; // 0x58
 } tUnknownPathPlayer;
 
-extern unsigned char D_0044F42C;         // set once the library is initialised
+extern unsigned char inited;         // set once the library is initialised
 extern char volscale;
 extern int pflock;                   // the selected id
 extern tUnknownPathPlayer* pfstate;   // the selected player
@@ -89,7 +89,7 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
     int i;
     unsigned char* c = (unsigned char*)mem; // the start of mem, then the walk through the path and the name
 
-    if (!D_0044F42C || pflock || !PATHI_switchproject(-1)) {
+    if (!inited || pflock || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     // The lowest set bit of the track mask.

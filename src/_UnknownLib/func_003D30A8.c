@@ -7,7 +7,7 @@ typedef struct {
     int Unknown54;
 } tUnknown003D5290;
 
-extern unsigned char D_0044F42C[];
+extern unsigned char inited[];
 extern void* pfstate[];
 extern int pflock[];
 
@@ -17,7 +17,7 @@ void pathxSND_setstreammem(int handle, int arg1, int arg2);
 
 void PATH_setstreamparms(int id, int arg1, int arg2)
 {
-    if (D_0044F42C[0] && !pflock[0] && PATHI_switchproject(-1)) {
+    if (inited[0] && !pflock[0] && PATHI_switchproject(-1)) {
         tUnknown003D5290* entry = PATHI_gettrackptr(id);
         pathxSND_setstreammem(entry ? entry->Unknown54 : -8, arg1, arg2);
         pflock[0] = 0;

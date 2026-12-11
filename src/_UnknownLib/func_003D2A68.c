@@ -17,7 +17,7 @@ struct tUnknownPathVoice {
     int Sound;
 };
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
 extern tUnknownPathPlayer* pfstate; // the selected path player
 extern tUnknownPathPlayer pfstates[];
@@ -44,7 +44,7 @@ struct tUnknownPathVoice* PATH_destroy(unsigned int mask)
     unsigned int id, classBits, groupBits;
     int left;
 
-    if (D_0044F42C == 0) {
+    if (inited == 0) {
         return 0;
     }
     if (pflock != 0) {
@@ -82,9 +82,9 @@ done:
         PATHI_sortprojects();
     }
     left = PATH_numtracks(0x0F000000);
-    if (D_0044F42C != 0 && left == 0 && voice != 0) {
+    if (inited != 0 && left == 0 && voice != 0) {
         pathxSND_destroy();
-        D_0044F42C = 0;
+        inited = 0;
     }
     pflock = 0;
     pfstate = 0;

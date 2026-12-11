@@ -15,7 +15,7 @@ typedef struct {
 } tUnknown0044F420;
 
 extern tUnknown00517610 pfstates[];
-extern unsigned char D_0044F42C[];
+extern unsigned char inited[];
 extern int pflock[];
 extern tUnknown0044F420* pfstate[];
 
@@ -24,7 +24,7 @@ int PATHI_switchproject(int value);
 void PATH_setfadetime(unsigned int handle, int value)
 {
     int i;
-    if (!D_0044F42C[0] || pflock[0] || !PATHI_switchproject(-1)) {
+    if (!inited[0] || pflock[0] || !PATHI_switchproject(-1)) {
         return;
     }
     handle &= 0x0F000000;

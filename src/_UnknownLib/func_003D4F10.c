@@ -37,7 +37,7 @@ typedef struct {
 
 extern unsigned char servicetype; // the pass kind
 extern tUnknownPathPlayer* pfstate; // the selected path player
-extern unsigned int D_0044F438; // the path tick
+extern unsigned int milliseconds; // the path tick
 
 int PATHI_serviceeventqueue(void);                       // services the pending events
 void PATHI_setfadevolume(tUnknownPathVoice* voice);  // steps the volume ramp
@@ -77,7 +77,7 @@ void PATHI_serviceproject(void)
             continue;
         }
         ok = 0;
-        end = D_0044F438 + voice->LookAhead;
+        end = milliseconds + voice->LookAhead;
         if (voice->Unknown36 >= 0) {
             ok = voice->Unknown30 != 0;
         }
@@ -96,7 +96,7 @@ void PATHI_serviceproject(void)
             continue;
         }
         if (voice->HoldTime != 0) {
-            if (D_0044F438 + (step >> 1) >= voice->HoldTime) {
+            if (milliseconds + (step >> 1) >= voice->HoldTime) {
                 pathxSND_releasehold(voice->Sound, 0);
                 voice->HoldTime = 0;
             }

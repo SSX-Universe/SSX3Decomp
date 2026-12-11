@@ -7,7 +7,7 @@ typedef struct {
     int Unknown54;
 } tUnknown003D5290;
 
-extern unsigned char D_0044F42C[];
+extern unsigned char inited[];
 extern int pflock[];
 extern int pfstate[];
 
@@ -19,7 +19,7 @@ int PATH_unloadsubbank(int id, int value)
 {
     int result = 0;
     tUnknown003D5290* entry;
-    if (!D_0044F42C[0] || pflock[0] || !PATHI_switchproject(-1)) {
+    if (!inited[0] || pflock[0] || !PATHI_switchproject(-1)) {
         return -0x12;
     }
     entry = PATHI_gettrackptr(id);

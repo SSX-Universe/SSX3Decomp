@@ -8,7 +8,7 @@ typedef struct {
     int Unknown42C;
 } tUnknown0050A088;
 
-extern tUnknown0050A088* D_0050A088[];
+extern tUnknown0050A088* ld[];
 extern int f_code[];
 extern int intra_dc_precision[];
 extern int picture_structure[];
@@ -40,9 +40,9 @@ void picture_coding_extension(void)
     top_field_first[0] = Get_Bits(1);
     frame_pred_frame_dct[0] = Get_Bits(1);
     concealment_motion_vectors[0] = Get_Bits(1);
-    D_0050A088[0]->Unknown428 = Get_Bits(1);
+    ld[0]->Unknown428 = Get_Bits(1);
     intra_vlc_format[0] = Get_Bits(1);
-    D_0050A088[0]->Unknown42C = Get_Bits(1);
+    ld[0]->Unknown42C = Get_Bits(1);
     repeat_first_field[0] = Get_Bits(1);
     chroma_420_type[0] = Get_Bits(1);
     progressive_frame[0] = Get_Bits(1);

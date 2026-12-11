@@ -13,10 +13,10 @@ typedef struct {
 extern tUnknownBank pfstates[4];
 extern tUnknownBank* pfstate; // the current bank
 extern unsigned int pflock;  // its id, or -1
-extern unsigned char D_0044F42C; // the path system is up
-extern unsigned char D_0044F42D; // paused
+extern unsigned char inited; // the path system is up
+extern unsigned char paused; // paused
 extern unsigned char servicetype; // the pass kind
-extern int D_0044F438;           // the tick time
+extern int milliseconds;           // the tick time
 
 int PATH_milliseconds__Fv(void);
 void PATHI_serviceplayers__Fi(int on);
@@ -42,15 +42,15 @@ static inline unsigned int selectBank(int i)
 void PATHI_service(unsigned char k)
 {
     unsigned char i;
-    if (D_0044F42D != 0)
+    if (paused != 0)
         return;
-    if (D_0044F42C == 0)
+    if (inited == 0)
         return;
     if (pflock != 0)
         return;
     servicetype = k;
     pflock = 0xFFFFFFFF;
-    D_0044F438 = PATH_milliseconds__Fv();
+    milliseconds = PATH_milliseconds__Fv();
     PATHI_serviceplayers__Fi(0);
     for (i = 0; i < 4; i++) {
         if (pfstates[i].Unknown34 == 0)

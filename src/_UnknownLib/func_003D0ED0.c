@@ -26,7 +26,7 @@ typedef struct {
 } tUnknown00517610;
 
 extern tUnknown00517610 pfstates[];
-extern unsigned char D_0044F42C[];
+extern unsigned char inited[];
 extern int pflock[];
 extern void* pfstate[];
 
@@ -49,7 +49,7 @@ int PATH_branchto(unsigned int mask, int val)
     tUnknownPathItem item;
     tUnknownPathEvent eventHeader;
     unsigned int i;
-    if (D_0044F42C[0] == 0 || pflock[0] != 0 || PATHI_switchproject(-1) == 0) {
+    if (inited[0] == 0 || pflock[0] != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     func_memset(&eventHeader, 0, 16);

@@ -29,7 +29,7 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* pfstate; // the selected path player
-extern unsigned int D_0044F438;        // the path tick
+extern unsigned int milliseconds;        // the path tick
 int pathxSND_setvolume(int sound, int volume); // sets a monitor's volume
 
 // Steps a path voice's volume ramp (PATHI_stepVolumeRamp in DevvyDont's decomp; name kept func_): sets the volume
@@ -58,7 +58,7 @@ void PATHI_setfadevolume(tUnknownPathVoice* voice)
         pos = 0;
     }
     rampSetting.neg = pos;
-    elapsed = (float)(unsigned)(D_0044F438 - voice->Start) / (float)rampSetting.dur;
+    elapsed = (float)(unsigned)(milliseconds - voice->Start) / (float)rampSetting.dur;
     if (elapsed >= 1.0f) {
         pathxSND_setvolume(voice->Sound, voice->NodeVolume);
         none = -1;

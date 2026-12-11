@@ -13,8 +13,8 @@ typedef struct {
 
 extern tUnknown00517610 pfstates[];
 extern int pflock[];
-extern unsigned char D_0044F42C[];
-extern unsigned char D_0044F42D[];
+extern unsigned char inited[];
+extern unsigned char paused[];
 extern int debugchannels[];
 extern int pfstate[];
 
@@ -32,10 +32,10 @@ int PATHI_init(void)
             pfstates[i].Unknown58[j] = 0;
         }
     }
-    D_0044F42C[0] = 1;
+    inited[0] = 1;
     debugchannels[0] = 0x100;
     pfstate[0] = 0;
-    D_0044F42D[0] = 0;
+    paused[0] = 0;
     return 0;
 }
 #endif

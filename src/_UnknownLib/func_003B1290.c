@@ -8,7 +8,7 @@ typedef struct {
     int Unknown8;                  // 32 less than the number of bits in it
 } tUnknownBitReader;
 
-extern tUnknownBitReader* D_0050A088;
+extern tUnknownBitReader* ld;
 
 // ORs the next byte into the buffer (the reader is taken through a pointer to the local, which gives retail's copy of
 // the reader pointer; see Flush_Buffer32).
@@ -20,7 +20,7 @@ static inline void fillByte(tUnknownBitReader** r, int bits)
 // Drops count bits from the bit reader and refills its buffer a byte at a time (see Flush_Buffer32).
 void Flush_Buffer(int count)
 {
-    tUnknownBitReader* reader = D_0050A088;
+    tUnknownBitReader* reader = ld;
     int bits;
     reader->Unknown4 <<= count;
     bits = reader->Unknown8 - count;
@@ -28,6 +28,6 @@ void Flush_Buffer(int count)
         fillByte(&reader, bits);
         bits += 8;
     }
-    D_0050A088->Unknown8 = bits;
+    ld->Unknown8 = bits;
 }
 #endif

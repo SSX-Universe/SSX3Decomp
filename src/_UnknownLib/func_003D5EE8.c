@@ -27,7 +27,7 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* pfstate; // the selected path player
-extern unsigned int D_0044F438;        // the path tick
+extern unsigned int milliseconds;        // the path tick
 int pathxSND_setdrylevel(int sound, int level); // sets a monitor's dry level
 
 // Steps a path voice's dry-level ramp (PATHI_stepDryRamp in DevvyDont's decomp; name kept func_): the volume
@@ -56,7 +56,7 @@ void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice)
         pos = 0;
     }
     rampSetting.neg = pos;
-    elapsed = (float)(unsigned)(D_0044F438 - voice->Start) / (float)rampSetting.dur;
+    elapsed = (float)(unsigned)(milliseconds - voice->Start) / (float)rampSetting.dur;
     if (elapsed >= 1.0f) {
         pathxSND_setdrylevel(voice->Sound, voice->To);
         none = -1;

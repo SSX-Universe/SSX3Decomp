@@ -31,7 +31,7 @@ typedef struct {
 } tUnknownPlayer;
 
 extern tUnknownPlayer pfstates[];
-extern unsigned char D_0044F42C;        // the path system is up
+extern unsigned char inited;        // the path system is up
 extern int pflock;                  // the selected id
 extern tUnknownPlayer* pfstate;      // the selected slot
 
@@ -49,7 +49,7 @@ int PATH_event(unsigned int mask, short prog)
     int result = 0;
     unsigned int bit;
     unsigned int i;
-    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
+    if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     bit = 0x1000000 << ((prog & 0xF00) >> 8);
