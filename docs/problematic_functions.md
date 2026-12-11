@@ -493,15 +493,6 @@ Only the registers for the last `cMusicSys` virtual call differ (retail loads th
 v0), the same difference as `cFEStateLobbyMenu::onCreateScreen`.
 
 
-## scripter/ssxscriptengine: `SetupNextScript__8tNISListib` (97.4%)
-
-Only the registers differ: retail keeps `this` in s2 and the loop index in s1, our build swaps them. Declaring
-the index before or inside the loop didn't change it.
-Also tried (opus-2, 2026-11-30): `int i = index;` with an empty for-init (DevvyDont's form, 97.35%), the count after i (94.1%) and
-looping on index itself (94.1%).
-Also tried (2026-12-10, agent-1): DevvyDont's `engine = mpNISEngine` local in the by-index branch, alone and with `int i = index` before an empty for-init: both 97.35%.
-Also tried (2026-12-12, opus-hard-2): `for (int i = index; ...)` (97.35%), GetNumEntries() in the loop test (78.61%),
-the skip test as nested ifs (97.35%).
 ## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
 
 Same calls, arguments and stores. Retail reads each mode's 0x90 word through its own induction variable (i * 0xA4

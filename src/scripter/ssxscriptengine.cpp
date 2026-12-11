@@ -894,8 +894,9 @@ int tNISList::SetupNextScript(int index, bool skip)
             return i;
         }
         if (!IsVideo(entry)) {
+            cSSXScriptEngine* engine = mpNISEngine;
             if (entry->scriptIndex >= 0) {
-                entry->scriptHandle = mpNISEngine->RequestScriptByIndex(
+                entry->scriptHandle = engine->RequestScriptByIndex(
                     entry->scriptIndex, entry->aiCharIndexMain, entry->aiCharIndexSupport0,
                     entry->aiCharIndexSupport1);
             } else {
