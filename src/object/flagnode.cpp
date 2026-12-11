@@ -304,7 +304,6 @@ void cFlagSet::update()
 
 INCLUDE_ASM("object/flagnode", render__8cFlagSet);
 #ifdef SKIP_ASM
-// 99.23%: only the over-saturate mask constants' registers differ (see docs/problematic_functions.md).
 // Draws every flag of the set that is loaded and on screen, with the scrolled texture matrix.
 void cFlagSet::render()
 {
@@ -315,8 +314,9 @@ void cFlagSet::render()
     gfx->PushDrawState();
     *gfx->CurrentDrawState() = sDrawState::s_defaultDrawState;
     if (mFlagData.mOverSaturate) {
-        sDrawState* state = GrMan->CurrentDrawState();
-        state->Unknown0[0] = (state->Unknown0[0] & ~0xFF000) | ((0xFF << 12) & 0xFF000);
+        // The context in a local gives retail's register order for the mask constants (a literal 0 is 99.23%).
+        unsigned int context = 0;
+        GrMan->CurrentDrawState()->alphaFix(0xFF, context);
         GrMan->CurrentDrawState()->blendMode(11);
     } else {
         gfx->CurrentDrawState()->blendMode(5);

@@ -384,19 +384,6 @@ ClipBoundBox's adjusted this (s0) before it stores the box and calls GetNetMatri
 GetNetMatrix, which also renumbers the saved registers. The box as one `t4Vector box[2]` (as cDeadFadeNode); two
 separate locals gave 85.81%.
 
-## cFlagSet::render (object/flagnode, render__8cFlagSet) - 99.23%
-
-Same behaviour. Only the over-saturate alpha mask differs: retail loads its two constants (0xFFF00FFF and
-0xFF000) into v1 and a0, ours into a0 and v1. The box goes to ClipBoundBox as temporaries,
-`t4Vector(instance->m_fvMin, 1.0f)` (w1's cFenceNode::render form, #4443), which fixed the vtable lookup
-around GetNetMatrix (94.52% to 97.74%). A `const t4Matrix& transform` taken at the top of the `clipped != 1` block
-puts its address in the branch's delay slot as retail does (99.23%).
-
-Tried for the mask: `~0xFF000u`, a shifted constant, 0xFFF00FFF written out, operands swapped, a local for
-the word, the cleared value or 0xFF, a pointer to the word, and `gfx` or `state` in place of D_004A5B80 for the
-two draw-state uses (worse). Earlier: box as t4Vector[2] (loop, 82-87%), a t4Matrix local for the net matrix
-(copy, 82%), box and texture matrix in sibling or nested blocks, continue instead of nested if.
-
 ## cFXLoader::cFXLoader (visualfx/fxloader, __9cFXLoaderb)
 
 99.72%. In the 81-effect loop, retail keeps effect * 4 in s2 and effect + 1 in s3; ours has them the other way
