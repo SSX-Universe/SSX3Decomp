@@ -30,7 +30,7 @@ struct tBEGrabDB {
     /* 0x10 */ tBEUber* UberVars;
 };
 // The grab table (name from a July 17 assert, "kGrabDB[i].numUbers < 8 * sizeof(ubers[i].canBuyMask)").
-extern tBEGrabDB kGrabDB[];
+extern const tBEGrabDB kGrabDB[];
 
 // Back-end interface to the BAGT trick tables. Only the members decompiled so far are declared.
 class cBEBAGTInterface : public cBEInterface {

@@ -289,7 +289,6 @@ int cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab grab) const
 
 INCLUDE_ASM("be/beintbagt", initDefaultUberVariants__FiP11tBEBAGTData);
 #ifdef SKIP_ASM
-// 89.93%: the switch matches; the slot loop differs (docs/problematic_functions.md).
 // Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
 // of each slot available except the first two and the chosen second uber's.
 void initDefaultUberVariants(int character, tBEBAGTData* data)

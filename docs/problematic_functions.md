@@ -51,7 +51,7 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ai/ai | `InitPlayers__3cAI` | 94.14% | equivalent | Register allocation: retail keeps the player counter in $fp and the human count on the stack; ours is the other way round, which also swaps two saved registers and adds two instructions. Tried: declaration order, const/reference count, no count local, counter increment placement, indexing the arrays by each counter |
 | main/sectionman | `activate__11cSectionMan13eBELocationID15eSectionManMode` | 98.23% | equivalent | Only the `sky != 49` test after setSky differs: retail does `xori v0,s6,0x31; beqz`, ours `li v0,0x31; beq` (one instruction shorter). Everything else matches with `int sky = 49; if (...)`, which may help load too. Tried: bool and int locals, inline predicates, `sky ^ 49`, `== false` forms and ternary sky declarations; separate locals get hoisted above the loop 2026-12-06 (8 more): `sky ^ 49`, `(sky != 49) != 0` and eBESectionID casts fold back to `li`/`beq` (98.23%); a bool local or an inline bool helper does give `xori`, but GCC computes it right after `sky` is set and spills newMode (92.93%), where retail computes it after setSky. |
 | main/sectionman | `load__11cSectionMan13eBELocationID15eSectionManMode` | 98.17% | equivalent | The sky default as `int sky = 49; if (id >= 0) sky = id;` (the PSP build shape, 2026-12-09, was 92.90% with a ternary) gives retail's registers. Left: the sky test: retail has `xori v0, s6, 0x31; beqz` (476 bytes against 480), ours `li v0, 0x31; beq`. Tried for the test: a bool or int local before the `if` (92.69%, right size, but GCC computes it where sky is set and spills newMode), the bool declared before the unload loop (91.03%) or after mbLocationIsActivated (90.90%), `!noSky`, `sky - 49`, `sky ^ 49`, `!(sky == 49)`, `(sky != 49) != false` (98.17%). Tried for the default: a skyID local with a ternary or an if, `sky < 0 ? 49` on the read value, `>= 0 ?` ternary (92.90%; skyID with the if gives 98.17%); earlier: mode in place or a new variable |
-| main/gamestate | `preloadUpdate__18cGFTrackStartState` | 98.96% | equivalent | One scheduling difference: in the else branch of the first-time back-country video, retail loads ScriptEngine after `li 31` (just before `li 30; movn` for `location == 15 ? 30 : 31`), ours before it. The lists-loaded flag matches as a `long` set in nested ifs through an inline `state == 1` helper (DevvyDont's form); the event range needs its bounds in locals at the top of the case. Tried for the ternary: a local, if/else assignment both ways, `(location != 15) + 30`; if/else calls (96.43%). |
+| main/gamestate | `preloadUpdate__18cGFTrackStartState` | 98.96% | equivalent | One scheduling difference: in the else branch of the first-time back-country video, retail loads ScriptEngine after `li 31` (just before `li 30; movn` for `location == 15 ? 30 : 31`), ours before it. The lists-loaded flag matches as a `long` set in nested ifs through an inline `state == 1` helper (DevvyDont's form); the event range needs its bounds in locals at the top of the case. Tried for the ternary: a local, if/else assignment both ways, `(location != 15) + 30`; if/else calls (96.43%). 2026-12-12 (opus-hard-2): `location != 15 ? 31 : 30` (98.76%), `31 - (location == 15)` (98.96%). |
 | main/gamestate | `update__18cGFUserSelectState` | 99.27% | equivalent | Only the mMode read after the inlined cPauseState::pop(): retail loads it again for the lodge test, ours keeps the value loaded for the pause-menu test in a2. The pause-menu test needs a bool local to get retail's `xori`; the map style flag must be declared before the interface lookup. Tried: bool locals for both tests, a switch for the first, mMode as int or as the PSP enum. 2026-12-07: the cause is in cse (cse_end_of_basic_block / invalidate_skipped_set): it reuses the first mMode load after the `if` only when it can skip the block, and it gives up when the block holds a store that is in a struct, goes through a pointer or reference or has a varying address (or a call, or the join label has a second use). Stores to the static scalars StackIdx and Flags do not count. pop() with an indirect store (`int& idx = StackIdx; idx--;`) makes this function MATCH but breaks 7 callers that match today; pop() as `StackIdx--; set(Stack[StackIdx]);` gives the reload (99.60%) but breaks 12. So pop() stays as it is and the extra store belongs to this block in the PS2 source (PSP has a plain `if (mMode != 1) pop();`, no bool). set() is a game.h inline on the PS2 (its copy is at 0x244240, called only from the cGame constructor). Also tried: the flag built from false or true (97.91%, 98.19%), `(cond) == false` (98.47%), do-while with break (99.44%), a ternary, and the PSP pop() shape with `old = Stack[StackIdx--]` and a return value (no change). 2026-12-10 (agent-1): DevvyDont's `eUserSelectStatus ns` local set per case with one `mCurrState = ns` at the end 99.32%; with their lodge early-out and a mode local in the first case, no change. DevvyDont gets the reload by reading mMode through an `int*` local. |
 | fe/festatenetaccount | `func_001ABCD0__11cFEStateNetPCcP8cUIStateUii` | 95.60% | equivalent | Only the order of four instructions around the cBXString temporary: retail stores D_004A4E8C before the constructor call and sets its this in the delay slot; ours the reverse. Tried the store before and after taking the lobby pointer, inline setters and a const reference temporary |
 | fe/festatenetchallenge | `func_001AF098__22cFEStateChallengePopupb` | 94.50% | equivalent | Same code; at the end retail loads the AI count (D_004A4E8C) before the list box pointer, ours after. Tried: the count in an `unsigned char` or `int` local, a cast, one call after the if/else with a count local (83.80%), an early return (81.90%) and the test inverted. |
@@ -526,6 +526,8 @@ the index before or inside the loop didn't change it.
 Also tried (opus-2, 2026-11-30): `int i = index;` with an empty for-init (DevvyDont's form, 97.35%), the count after i (94.1%) and
 looping on index itself (94.1%).
 Also tried (2026-12-10, agent-1): DevvyDont's `engine = mpNISEngine` local in the by-index branch, alone and with `int i = index` before an empty for-init: both 97.35%.
+Also tried (2026-12-12, opus-hard-2): `for (int i = index; ...)` (97.35%), GetNumEntries() in the loop test (78.61%),
+the skip test as nested ifs (97.35%).
 ## render/ps2graphicsman: `EnumerateDisplayModes__15cPS2GraphicsMan` (83.87%)
 
 Same calls, arguments and stores. Retail reads each mode's 0x90 word through its own induction variable (i * 0xA4
@@ -641,22 +643,6 @@ setPopupMessage and the miMiscData store.
 
 In the loop that clears the six entries retail builds sprintf's arguments in another order and ends with `bnezl`; the
 last lines also differ in where the entry's colour is built.
-
-## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (89.93%)
-## be/beintbagt: `func_00150558__FiP16tUnknownBAGTData` (86.94%)
-
-Fills the first 15 slots of a career's tUnknownBAGTData with a character's default uber variants (a 9-case
-switch plus default, which matches, shared tails included), then sets each slot's two variant masks. In the
-slot loop retail indexes each field from the slot address (`i*6 + data`, then +2/+4) and keeps the masks in
-registers; this build hoists `data+2`/`data+4` out of the loop. Tried: unsigned short/int/unsigned int mask
-locals, for and do-while loops, the count in a local, a slot reference or pointer (85.99%), and four forms
-of the final mask (`~((1 << UberVar[1]) | 3)` is best). Best: a `slots` pointer local.
-July 17's copy (0x0014E9D0-ish, found with the retail-to-July map) reads `kGrabDB[i].numUbers` before clearing
-the two masks, then reloads both masks from memory inside the `numUbers != 0` block; this build forwards the
-zero stores instead. It also recomputes `i*6` per access with the stride in separate registers. Tried
-(2026-12-08): every access as `data->Slots[i]` with in-memory `|=` (79-82%), the final mask as two `&=` or
-one expression, stores and loads through different expressions (`ubers` local vs `data->Slots`, 83-86.6%).
-2026-12-10 (agent-1): the DevvyDont loop (`i` at function scope, both masks cleared then or-ed in place in the inner loop, then `Unknown4 &= 0xFFFC` and `Unknown2 = (Unknown2 & 0xFFFC) & ~(1 << UberVar[1])`) through a `slots` pointer: 89.93%, 20 bytes short. Retail keeps the masks in registers across the inner loop and saves s2 (a 0x40 frame where ours is 0x30). Tried since: the same loop through `data->Slots[i]` (80.91%), `slots` used in the switch too (no change), our accumulating loop with `i` at function scope (86.94%), that loop with the DevvyDont tail (89.26%) or with no count guard (86.62%).
 
 ## be/beintbagt: `func_0014FF90__C16cBEBAGTInterfaceiiPi` (79.00%) 2026-12-06: four more orders of the two reads and the store (45.00–75.50%).
 
@@ -995,6 +981,10 @@ store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6
 
 ## shape/cmn/shpgetoffset: swizzle offset code (partials)
 - SHAPEI_pixeloffset8 (76.62%): the 8-bit offset. Same operations; what is left is register choice (retail copies both arguments with daddu first and keeps the terms in a3/a4). 2026-12-06: computing `lx` and `lo` first, then folding the block terms back into `y` and `x` and the product into `width`, moved it from 57% to 76.62%; SHAPEI_pixeloffset4 next to it matched by writing `lo` before `lx`.
+  2026-12-12 (opus-hard-2, at 88.38%): 14 more forms, none better: x folded into one statement (57.29%), lx before lo
+  (76.62-82.21%), the y term unparenthesised (50.38%), x before y (57.29%), lx terms swapped (83.76%), the lo terms
+  reordered (85.15-86.03%), the y terms swapped (82.94%), `x + y * width / 2` (88.09%), row/col locals (63.50% /
+  79.12%), the result in y (81.76%).
 - SHAPEI_pixeloffset16 (58%): the 16-bit offset (retail branches on page x < width / 128 with a delay-slot add). Same arithmetic; scheduling and registers differ.
 - SHAPE_getpixeloffset (81.89%) and SHAPE_getpixeladr (83.95%): the shape pixel offset and pixel address. Logic checked branch by branch against the asm; retail keeps the shape pointer in s2 with x and y in s4/s5 and the working copies in s6/s7, and keeps a second copy of the type byte; our allocator numbers them differently and one block of the 0x60 (DXT) path is scheduled differently. Tried locals declared before/after the depth call, a ternary or an if for bpp (the ternary matches retail movn/movz). Round 3: reading the type byte into an int and comparing it as an unsigned char gives retail's second andi copy in SHAPE_getpixeloffset (80.94% to 81.89%) but lowers SHAPE_getpixeladr (82.49%), so only SHAPE_getpixeloffset uses it.
 
@@ -1405,6 +1395,8 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   cBEProfileLib[10]) makes this function MATCH, but every user then compiles differently (with `operator[]` or with
   a conversion to cBEProfileLib*: beintreward, beintstat, beintscore, beintplayer, beintsavefile and belibrary drop),
   and the users index it as a plain [3][10] array in retail. How retail gets both isn't known.
+- 2026-12-12 (opus-hard-2): a `typedef cBEProfileLib tBEProfileRow[10]; tBEProfileRow cBELibrary::profileLib[3];`
+  definition is still a [3][10] array to GCC: no change (50.02% in be/all_in_one_be).
 ## `fe/hudradar` — `renderProgress__13cHUDRiderPartP6cRider`
 
 - DevvyDont's cHUDRadar::renderTracker (src/fe/ovstatetrophy.cpp), ported into tUnknownHUDRiderPart. The PSP build has
@@ -1580,3 +1572,26 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   morphOffset local used for both morph pointers, the bone mask bit tested with `== 0` (no sign extension).
 - **Tried:** a ternary for the morph pointer, a pointer walk for the morph blend, the priority declared apart,
   the level count as a loop variable.
+
+## be/bedbbolt: `equipFlaggedBolts__9cBEBoltDB` (98.86%)
+
+Only the register of the owner slot and of slot 4: retail puts each findSlot result in a0, ours in v0 and a1 (the
+career pointer, dead by then). The inner findSlot (the paired bolt) matches. Tried (2026-12-12, opus-hard-2): one
+`slot` local reused for both (94.96%, one instruction more) or for either one (98.86% / 94.96%), findSlot calls with
+no locals (98.86%), the findSlot ternary written out as an if with a null-initialised local (91.31%).
+
+## be/bedbprofile: `setBoltEquipped__13cBEProfileLibib` (96.25%)
+
+Only block layout at the end: retail keeps a separate `return 0` block after the first child loop (the second
+loop's failure branches to it) and does not thread the `!equip` test of the final condition (a `bnez s7` where ours
+has `b`). Tried (2026-12-12, opus-hard-2): `equip != wasEquipped` (94.97%), `equip ? !wasEquipped : wasEquipped`
+(93.55%), the two terms with their tests swapped (91.61%, right size), a bool return type (no change).
+
+## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (75.22%)
+
+Same calls and draw-state writes. `SetTextureClamp(3, 0)` (the per-stage form) gives retail's unfolded
+`and -0xd; ori 0xc`; the one-argument form folds it to a plain `ori` (73.13%). Left: retail hoists the five lui/ori
+draw-state masks (depth mask, depth test, alpha test, alpha ref, alpha sort ref) into s3-s7 before the loop and keeps
+`started` in a6, saved round the DrawSprite call (frame 0xF0); ours hoists the default draw state address and -0xd
+instead and keeps `started` in s3 (frame 0xC0). The same pattern as cGame::renderVideo. Tried: `bool started` (no
+change).

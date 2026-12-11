@@ -395,10 +395,6 @@ void systemInit()
     TIMER_init(0x3C);
     opts.size = 0x24;
     FILESYS_getopts(&opts);
-    opts.free = MEM_free;
-    opts.free = MEM_free;
-    opts.Unknown0C = 2;
-    opts.free = MEM_free;
     opts.malloc = (char* (*)(const char*, int, int))MEM_alloc;
     opts.free = MEM_free;
     opts.Unknown0C = 2;
