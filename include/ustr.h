@@ -21,6 +21,11 @@ int USTR_compare(const unsigned short* a, const unsigned short* b);
 int USTR_ncompare(const unsigned short* a, const unsigned short* b, int count);
 void USTR_copy(unsigned short* dest, const unsigned short* src);
 void USTR_ncopy(unsigned short* dest, const unsigned short* src, int count);
+// Copies format to output, replacing %1 and %2 with first and second (unnamed; not in the PSP map). format1 passes
+// no second string.
+void USTR_format1(unsigned short* output, const unsigned short* format, const unsigned short* first);
+void USTR_format2(unsigned short* output, const unsigned short* format, const unsigned short* first,
+                  const unsigned short* second);
 // Widens a byte string. A "\x" escape with four lower-case hex digits (as USTR_strcpyW writes them) becomes
 // one wide character; the six bytes are always skipped.
 void USTR_strcpyA(unsigned short* dest, const char* src);

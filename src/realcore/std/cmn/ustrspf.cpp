@@ -3,11 +3,26 @@
 #include "stdlib.h"
 #include "string.h"
 
+INCLUDE_ASM("realcore/std/cmn/ustrspf", output_unsigned);
+#ifdef SKIP_ASM
+// Writes value in the given base backwards from end, using digits; returns the first character.
+unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
+                              const unsigned short* digits)
+{
+    if (value == 0) {
+        *--end = digits[0];
+    } else {
+        do {
+            *--end = digits[value % base];
+            value /= base;
+        } while (value);
+    }
+    return end;
+}
+#endif
+
 INCLUDE_ASM("realcore/std/cmn/ustrspf", output_signed);
 #ifdef SKIP_ASM
-unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
-                              const unsigned short* digits);
-
 // Writes the digits of value's magnitude backwards from end.
 unsigned short* output_signed(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
 {

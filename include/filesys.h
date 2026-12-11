@@ -27,6 +27,16 @@ typedef struct FILESYSOPTS {
 // The file system's options (the PSP's gFileSysOpts, 0x503E78 in its DWARF data).
 extern FILESYSOPTS gFileSysOpts;
 
+// The disc file system's settings (realcore/file/ps2/cdvd), which FILESYS_getopts and FILESYS_setopts mirror into
+// gFileSysOpts (the real name isn't known).
+typedef struct tCdOptions { // descriptive name
+    /* 0x0 */ char* Root;     // the root directory's name, or ""
+    /* 0x4 */ int NameLength; // the path length kept in each file table entry
+    /* 0x8 */ int MediaMode;  // sceCdMmode's media
+    /* 0xC */ int Unknown0C;
+} tCdOptions;
+extern tCdOptions cdoptions;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -226,16 +236,16 @@ void* BIG_pointerz(const void* data, int index);                      // member 
 void BIG_locatemany(const void* data, char* names, void** addresses);   // BIG_locate for a comma-separated list
 char* BIG_name(const void* data, int index, char* buffer);        // member index's name (BIG_locateentry)
 char* BIG_namez(const void* data, int index, char* buffer);        // member index's name (BIG_locateentryz)
-// Sets up the file name table in buffer for count names (FILESYS_initadr).
-int CDVD_init(int count, char* buffer);
-// Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
-int FILEDEV_getstartsector(int fd);
-// FILEDEV_getsize's size call for device 1 (the disc); the last three arguments are 0 there (unnamed).
-int CDVD_getentry(int fd, int a, int b, int c);
+// Starts the disc file system with a file table of up to n files in files (FILESYS_initadr); returns the number of
+// files, or 0.
+unsigned int CDVD_init(unsigned int n, void* files);
+// Copies out disc file table entry index's (from 1) name and its two values; returns the size (unnamed).
+int CDVD_getentry(int index, char* name, int* first, int* second);
+// Looks a path up in the disc's file table; 1 and the entry number (from 1) in *index when found (unnamed).
+int CDVD_findfile(const char* name, unsigned int mode, int* index);
 // Finishes the running operation with this success flag and starts the next (PSP name and signature).
 void iFILESYS_CommandCompleteCallback(int success);
 
-// The sync task FILEDEV_init starts: does a pending device read (sceLseek and sceRead). Unnamed; it is where the
 // Allocates the file system's memory and sets it up (0 handles, names or ops pick the defaults).
 int FILESYS_init(int handles, int names, int ops);
 void FILESYS_restore(void);
@@ -257,11 +267,9 @@ int CDVD_checkread(void);
 // (bool on the PSP).
 int FILESYS_getopts(FILESYSOPTS* pfso);
 int FILESYS_setopts(const FILESYSOPTS* pfso);
-// The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
-int FILEDEV_readexec(void); // returns 0
+// Recovers the drive after the tray was opened (unnamed); returns 0.
+int CDVD_recoverread(void);
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
-// Recovers the drive after the tray was opened (unnamed).
-void CDVD_recoverread(void);
 int CDVD_readstep(int fd, void* data, int offset, int size);
 
 #ifdef __cplusplus
@@ -314,6 +322,12 @@ int FILEDEV_close(int fd);
 // FILEDEV_write(int, void*, int, int).
 int FILEDEV_readreq(int fd, void* data, int offset, int size); // 1 if queued
 int FILEDEV_write(int fd, void* data, int offset, int size); // returns 0
+// Turns a file name into a device path in out and its device (1 disc, 2 host) in *device.
+void FILEDEV_resolvename(const char* path, char* out, int* device);
+// The pending device read FILEDEV_init's sync task does: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback.
+int FILEDEV_readexec(void); // returns 0
+// Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
+int FILEDEV_getstartsector(int fd);
 
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
 // The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.

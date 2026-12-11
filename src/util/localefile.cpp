@@ -21,10 +21,10 @@ cLocaleFile::~cLocaleFile()
 
 INCLUDE_ASM("util/localefile", getStringByIndex__11cLocaleFileUi);
 #ifdef SKIP_ASM
-// The string for a string table index (LOC_getstring on the string table data).
+// The string for a string table index (LOCALE_getstr on the string table data).
 unsigned short* cLocaleFile::getStringByIndex(unsigned int index)
 {
-    return LOC_getstring(mpStringTableData, index);
+    return LOCALE_getstr(mpStringTableData, index);
 }
 #endif
 
@@ -67,7 +67,7 @@ void cLocaleFile::InitLocale(const char* path, char language)
     int size;
     mLanguage = language;
     mpStringTableData = FILE_load(path, 0);
-    mNumEntries = LOC_getinfo(mpStringTableData, 2);
+    mNumEntries = LOCALE_getstate(mpStringTableData, 2);
     size = reinterpret_cast<int*>(mpStringTableData)[1];
     mpHashTableHeader = mpStringTableData + size;
     if (strncmp(mpHashTableHeader, "LOCT", 4) != 0) {

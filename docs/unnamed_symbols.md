@@ -150,8 +150,8 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `cAnimModel::disablePart(int partID, int lod)` (0x0030EA80, was mislabelled delbigsync__14Bigfile_Loaderii):
   disables a part's level of detail (all four when lod < 0); the part leaves AllEnabledPartsMask once none is
   enabled. Called by cRider::loadRider and OnStartObjectUse.
-- `LOC_getinfo` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `cLocaleFile::getStringByIndex` gets a string through LOC_getstring on the table data.
-- `LOC_getstring` (library, used by util/localefile): `(table, index)`, returns the string for a string table index; `cLocaleFile::getStringByIndex` passes it mpStringTableData.
+- `LOCALE_getstate` (library, used by util/localefile): `(table, 2)`, gives the string table entry count; `cLocaleFile::getStringByIndex` gets a string through LOCALE_getstr on the table data.
+- `LOCALE_getstr` (library, used by util/localefile): `(table, index)`, returns the string for a string table index; `cLocaleFile::getStringByIndex` passes it mpStringTableData.
 
 - `gpAsyncSys (was D_004A3610)`: the cAsyncSys instance, stored by the cAsyncSys constructor (the PSP stores it the same way; no PSP name).
 - `0x00319BD8` `resizeBlock(void*, unsigned int)` (bx/memman): resizes a block (new, copy, free; allocation tag "resizeBlock"). DevvyDont calls it cMemMan::internalResizeBlock; the PSP build has no such function.

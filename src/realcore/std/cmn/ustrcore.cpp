@@ -100,3 +100,39 @@ void USTR_copycstr(unsigned short* dest, const char* src)
     dest[i] = 0;
 }
 #endif
+
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_format1);
+#ifdef SKIP_ASM
+// USTR_format2 with no second string.
+void USTR_format1(unsigned short* output, const unsigned short* format, const unsigned short* first)
+{
+    USTR_format2(output, format, first, 0);
+}
+#endif
+
+INCLUDE_ASM("realcore/std/cmn/ustrcore", USTR_format2);
+#ifdef SKIP_ASM
+// Copies the format string, replacing %1 and %2 with the two strings.
+void USTR_format2(unsigned short* output, const unsigned short* format, const unsigned short* first,
+                   const unsigned short* second)
+{
+    while (*format) {
+        if (*format == '%') {
+            if (format[1] == '1') {
+                USTR_copy(output, first);
+                format += 2;
+                output += USTR_length(first);
+                continue;
+            }
+            if (format[1] == '2') {
+                USTR_copy(output, second);
+                format += 2;
+                output += USTR_length(second);
+                continue;
+            }
+        }
+        *output++ = *format++;
+    }
+    *output = 0;
+}
+#endif

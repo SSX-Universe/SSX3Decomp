@@ -1,18 +1,17 @@
 #include "common.h"
 #include "filesys.h"
 
-/* The CD settings the options mirror (the real name isn't known). */
-typedef struct tCDOptions { // descriptive name
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int nameLength; // the path length stored with each file table entry
-    /* 0x8 */ int Unknown8;
-    /* 0xC */ int UnknownC;
-} tCDOptions;
-
-extern tCDOptions cdoptions;
-
 void MEM_clear(void* dest, int count);
 void MEM_copy(void* dest, const void* source, int count);
+
+INCLUDE_ASM("realcore/file/cmn/filesysopts", FILESYS_setmemcallbacks);
+#ifdef SKIP_ASM
+// Sets the file system's memory hooks.
+void FILESYS_setmemcallbacks(char* (*malloc)(const char* name, int size, int memtype), int (*free)(void* address)) {
+    gFileSysOpts.malloc = malloc;
+    gFileSysOpts.free = free;
+}
+#endif
 
 INCLUDE_ASM("realcore/file/cmn/filesysopts", FILESYS_getopts);
 #ifdef SKIP_ASM
@@ -23,9 +22,9 @@ int FILESYS_getopts(FILESYSOPTS* pfso)
     if (size > 0x24) {
         MEM_clear(pfso, size);
     }
-    gFileSysOpts.Unknown18 = cdoptions.Unknown0;
-    gFileSysOpts.Unknown10 = cdoptions.nameLength;
-    gFileSysOpts.Unknown14 = cdoptions.UnknownC != 0;
+    gFileSysOpts.Unknown18 = (int)cdoptions.Root;
+    gFileSysOpts.Unknown10 = cdoptions.NameLength;
+    gFileSysOpts.Unknown14 = cdoptions.Unknown0C != 0;
     gFileSysOpts.Unknown1C = (int)hostdevice[0];
     MEM_copy(pfso, &gFileSysOpts, size);
     return 1;
@@ -41,10 +40,10 @@ int FILESYS_setopts(const FILESYSOPTS* pfso)
         MEM_clear(&gFileSysOpts, 0x24);
     }
     MEM_copy(&gFileSysOpts, pfso, pfso->size);
-    cdoptions.Unknown0 = gFileSysOpts.Unknown18;
-    cdoptions.nameLength = gFileSysOpts.Unknown10;
-    cdoptions.Unknown8 = gFileSysOpts.Unknown0C;
-    cdoptions.UnknownC = gFileSysOpts.Unknown14;
+    cdoptions.Root = (char*)gFileSysOpts.Unknown18;
+    cdoptions.NameLength = gFileSysOpts.Unknown10;
+    cdoptions.MediaMode = gFileSysOpts.Unknown0C;
+    cdoptions.Unknown0C = gFileSysOpts.Unknown14;
     hostdevice[0] = (const char*)gFileSysOpts.Unknown1C;
     return 1;
 }

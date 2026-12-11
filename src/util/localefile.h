@@ -2,6 +2,7 @@
 #define UTIL_LOCALEFILE_H
 
 #include "common.h"
+#include "localelib.h"
 
 // A string's hash and its ID (PSP layout). Size 0x8.
 struct tHashEntry {
@@ -9,9 +10,6 @@ struct tHashEntry {
     /* 0x4 */ unsigned int mID;
 };
 
-// Unnamed routines of the string table library (see docs/unnamed_symbols.md).
-int LOC_getinfo(const char* data, int arg);
-unsigned short* LOC_getstring(const char* data, unsigned int id); // the string for a string table ID
 
 // One loaded string table. Only the members used by decompiled code are declared.
 class cLocaleFile {

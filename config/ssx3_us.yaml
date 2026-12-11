@@ -1180,53 +1180,20 @@ segments:
       - [0x2dc040, c, lib/spch/spchrule]
       - [0x2dc4d0, c, lib/spch/spchrand]
       - [0x2dc838, c, lib/spch/spchsamp]
-      - [0x2dc9d8, cpp, _UnknownLib/func_003DB9D8]  # needs to be sorted
-      - [0x2dcaa8, c, _UnknownLib/func_003DBAA8]  # needs to be sorted
-      - [0x2dcac8, c, realcore/std/cmn/locale]
-      - [0x2dcb68, cpp, _UnknownLib/func_003DBB68]  # needs to be sorted
-      - [0x2dcc98, c, _UnknownLib/func_003DBC98]  # needs to be sorted
+      - [0x2dc9d8, c, realcore/std/cmn/locale]
       - [0x2dcca0, cpp, realcore/std/cmn/ustrcore]
-      - [0x2dced0, c, _UnknownLib/func_003DBED0]  # needs to be sorted
-      - [0x2dcef0, c, _UnknownLib/func_003DBEF0]  # needs to be sorted
-      - [0x2dcfd8, c, _UnknownLib/func_003DBFD8]  # needs to be sorted
-      - [0x2dd038, cpp, realcore/std/cmn/ustrspf]
+      - [0x2dcfd8, cpp, realcore/std/cmn/ustrspf]
       - [0x2dda40, cpp, realcore/std/cmn/strconv]
       - [0x2ddbd8, cpp, realcore/file/ps2/filesys]
-      - [0x2df910, c, _UnknownLib/func_003DE910]  # needs to be sorted
-      - [0x2df928, c, realcore/file/cmn/filesysopts]
+      - [0x2df910, c, realcore/file/cmn/filesysopts]
       - [0x2dfa48, cpp, realcore/file/cmn/syncfile]
       - [0x2dfe70, cpp, realcore/file/cmn/hlafile]
       - [0x2e0bd0, cpp, realcore/file/cmn/stream]
       - [0x2e2700, cpp, realcore/file/cmn/hlsfile]
       - [0x2e3190, cpp, realcore/file/cmn/loadpack]
-      - [0x2e3310, c, _UnknownLib/FILE_loadpackatz]  # needs to be sorted
-      - [0x2e3470, c, _UnknownLib/FILE_loadpackat]  # needs to be sorted
       - [0x2e3490, cpp, realcore/file/cmn/locatbig]
-      - [0x2e4020, cpp, _UnknownLib/func_003E3020]  # needs to be sorted
-      - [0x2e4098, c, _UnknownLib/func_003E3098]  # needs to be sorted
-      - [0x2e4208, cpp, _UnknownLib/func_003E3208]  # needs to be sorted
-      - [0x2e42f8, cpp, _UnknownLib/func_003E32F8]  # needs to be sorted
-      - [0x2e4350, cpp, _UnknownLib/func_003E3350]  # needs to be sorted
-      - [0x2e43b0, c, _UnknownLib/func_003E33B0]  # needs to be sorted
-      - [0x2e4478, cpp, _UnknownLib/func_003E3478]  # needs to be sorted
-      - [0x2e44e8, cpp, _UnknownLib/func_003E34E8]  # needs to be sorted
-      - [0x2e4538, c, _UnknownLib/func_003E3538]  # needs to be sorted
-      - [0x2e4588, c, _UnknownLib/func_003E3588]  # needs to be sorted
-      - [0x2e45b0, c, _UnknownLib/func_003E35B0]  # needs to be sorted
-      - [0x2e4618, c, _UnknownLib/func_003E3618]  # needs to be sorted
-      - [0x2e46f8, c, realcore/file/ps2/cdvd]
-      - [0x2e49a8, c, _UnknownLib/func_003E39A8]  # needs to be sorted
-      - [0x2e4ad8, c, _UnknownLib/func_003E3AD8]  # needs to be sorted
-      - [0x2e4b00, c, _UnknownLib/func_003E3B00]  # needs to be sorted
-      - [0x2e4be0, c, _UnknownLib/func_003E3BE0]  # needs to be sorted
-      - [0x2e4d78, c, _UnknownLib/func_003E3D78]  # needs to be sorted
-      - [0x2e5000, c, _UnknownLib/func_003E4000]  # needs to be sorted
-      - [0x2e5040, c, _UnknownLib/func_003E4040]  # needs to be sorted
-      - [0x2e54b0, c, _UnknownLib/func_003E44B0]  # needs to be sorted
-      - [0x2e5508, c, _UnknownLib/func_003E4508]  # needs to be sorted
-      - [0x2e5648, c, _UnknownLib/func_003E4648]  # needs to be sorted
-      - [0x2e58d8, c, _UnknownLib/func_003E48D8]  # needs to be sorted
-      - [0x2e5968, c, _UnknownLib/func_003E4968]  # needs to be sorted
+      - [0x2e4020, cpp, realcore/file/ps2/filedev]
+      - [0x2e4588, c, realcore/file/ps2/cdvd]
       - [0x2e59b8, cpp, realcore/system/cmn/realexit]
       - [0x2e5af0, cpp, realcore/system/ps2/inittmr]
       - [0x2e5e98, cpp, realcore/system/cmn/timer]
@@ -1243,7 +1210,7 @@ segments:
       - [0x2e7428, c, _UnknownLib/func_003E6428]  # needs to be sorted
       - [0x2e7448, cpp, realcore/system/cmn/memfill]
       - [0x2e7574, asm]  # MEM_copy + func_003E665C: the second branches into the first
-      - [0x2e7690, c, _UnknownLib/func_003E6690]  # needs to be sorted
+      - [0x2e7690, cpp, realcore/system/ps2/timermode]
       - [0x2e76f0, c, netgame/netgamelink]
       - [0x2e7e08, c, netgame/netgameutil]
       - [0x2e8340, c, dirtysock/protoping-e]
