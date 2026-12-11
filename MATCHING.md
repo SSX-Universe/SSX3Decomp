@@ -533,6 +533,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/bxshadow` | 5 | 1 | 0 | 6 |
 | `render/tube` | 5 | 1 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
+| `snd/mix/sfilter` | 6 | 0 | 0 | 6 |
+| `snd/ps2/snddrv_tail` | 6 | 0 | 0 | 6 |
 | `sound/icepick/worldtrigger` | 6 | 0 | 0 | 6 |
 | `util/bxmemcard` | 6 | 0 | 0 | 6 |
 | `util/huffread` | 5 | 1 | 0 | 6 |
@@ -576,6 +578,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/vifpacket` | 4 | 1 | 0 | 5 |
 | `render/vu0patch` | 5 | 0 | 0 | 5 |
 | `shape/cmn/unpackf` | 4 | 1 | 0 | 5 |
+| `snd/cmn/seffect` | 5 | 0 | 0 | 5 |
+| `snd/cmn/slinklst` | 5 | 0 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
 | `sound/banksys` | 4 | 1 | 0 | 5 |
@@ -698,7 +702,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `shape/cmn/shpclone` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsize` | 3 | 0 | 0 | 3 |
 | `shape/cmn/shpsubs` | 1 | 2 | 0 | 3 |
-| `snd/cmn/slinklst` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysreal` | 3 | 0 | 0 | 3 |
 | `snd/cmn/ssysserv` | 3 | 0 | 0 | 3 |
 | `snd/cmn/stagpat` | 3 | 0 | 0 | 3 |
@@ -813,13 +816,16 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sballoc` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclcptch` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sclnt100` | 2 | 0 | 0 | 2 |
+| `snd/cmn/sctlfilt` | 2 | 0 | 0 | 2 |
+| `snd/cmn/smath64` | 2 | 0 | 0 | 2 |
 | `snd/cmn/srandom` | 2 | 0 | 0 | 2 |
 | `snd/cmn/sstovrhd` | 2 | 0 | 0 | 2 |
 | `snd/cmn/susercb` | 2 | 0 | 0 | 2 |
 | `snd/extern/coda/cmn/coda` | 2 | 0 | 0 | 2 |
 | `snd/mix/sfft16` | 2 | 0 | 0 | 2 |
-| `snd/mix/sfilter` | 2 | 0 | 0 | 2 |
 | `snd/mix/sfir8` | 2 | 0 | 0 | 2 |
+| `snd/mix/smixconv` | 2 | 0 | 0 | 2 |
+| `snd/mix/smixfilt` | 2 | 0 | 0 | 2 |
 | `snd/mix/suppf` | 2 | 0 | 0 | 2 |
 | `sound/all_in_one_sound_stubs` | 2 | 0 | 0 | 2 |
 | `ui/uivector_tail` | 2 | 0 | 0 | 2 |
@@ -832,23 +838,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B5B20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B6670` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B6788` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8010` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8218` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8290` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B82B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B83A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B84E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8700` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8CC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B8D30` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BB820` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BBDA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003BC6B8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C07A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C0858` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C08F8` | 1 | 0 | 0 | 1 |
@@ -911,27 +900,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C5068` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C5128` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C51E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C6240` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C6278` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C6320` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C6380` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C64A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C7138` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C7218` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C8B80` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C8E28` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C8EC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C9010` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C9040` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C90C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C9188` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C9DA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C9E50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CE0E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CE118` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CE1A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CE1B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CE410` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -1035,35 +1003,45 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/SNDI_root1x` | 1 | 0 | 0 | 1 |
 | `snd/cmn/SNDI_sin` | 1 | 0 | 0 | 1 |
 | `snd/cmn/s3dlow` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sattrdef` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sautovol` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sbend` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrcpy` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbhdrsze` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbnkuse` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sbpatinf` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbplay` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbremove` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbvalid` | 1 | 0 | 0 | 1 |
 | `snd/cmn/scalcfx` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sctrldry` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sdefaultspeakers` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sexithndl` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sfxlevel` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgetdata` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgetpvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgettag` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sgparse` | 1 | 0 | 0 | 1 |
 | `snd/cmn/slib` | 0 | 1 | 0 | 1 |
 | `snd/cmn/slowpass` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smemhigh` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smemlargest` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smemlmt` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidaz` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidptch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sover` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spantoaz` | 1 | 0 | 0 | 1 |
+| `snd/cmn/spat2hdr` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spatkey` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spitch` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spktctoh` | 1 | 0 | 0 | 1 |
 | `snd/cmn/splysdef` | 1 | 0 | 0 | 1 |
 | `snd/cmn/spoutlat` | 1 | 0 | 0 | 1 |
+| `snd/cmn/srelease` | 1 | 0 | 0 | 1 |
 | `snd/cmn/srender` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sresopat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/srrange` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqavol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sseqpaus` | 1 | 0 | 0 | 1 |
@@ -1083,6 +1061,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstqreqi` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstqueuemem` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstrmdry` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstsetgl` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sststat` | 1 | 0 | 0 | 1 |
@@ -1092,10 +1071,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/stimerem` | 1 | 0 | 0 | 1 |
 | `snd/cmn/stpparse` | 0 | 1 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
+| `snd/extern/coda/ps2/lpcsynthesis` | 1 | 0 | 0 | 1 |
 | `snd/mix/sfir` | 1 | 0 | 0 | 1 |
 | `snd/mix/sinit16` | 1 | 0 | 0 | 1 |
 | `snd/mix/sinitut` | 1 | 0 | 0 | 1 |
 | `snd/mix/sinitxa` | 1 | 0 | 0 | 1 |
+| `snd/mix/smixclip` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixfram` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixhip` | 1 | 0 | 0 | 1 |
 | `snd/mix/smixlowp` | 0 | 1 | 0 | 1 |
@@ -1135,142 +1116,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00410C10()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/SNDPLATFORM_packetoverhead`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_packetoverhead()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/SNDPLATFORM_packetplaycreate`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003B5B20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDmemlimits` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003B6670`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDBANK_patchinfo` | Matching | 98.57% | 280 |
-
-### `_UnknownLib/func_003B6788`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDBANKI_resolvepatch` | Matching | 100.00% | 152 |
-
-### `_UnknownLib/func_003B8010`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDSTRM_drylevel` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/func_003B8218`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_fxlevelentry` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003B8290`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_fxbusflags` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003B82B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_fxrestore` | Matching | 98.28% | 232 |
-
-### `_UnknownLib/func_003B83A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_fxbuslevel` | Matching | 100.00% | 320 |
-
-### `_UnknownLib/func_003B84E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_fxpairlevel` | Matching | 95.00% | 80 |
-
-### `_UnknownLib/func_003B8700`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDCTRL_drylevel` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003B8CC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDCTRL_filteradd` | Matching | 96.15% | 104 |
-
-### `_UnknownLib/func_003B8D30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDCTRL_filterremove` | Matching | 96.15% | 104 |
-
-### `_UnknownLib/func_003BB820`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_patchtohdr(void*, TAGGEDPATCH*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*, unsigned char*)` | Matching | 99.72% | 1408 |
-
-### `_UnknownLib/func_003BBDA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_parsepatchtags` | Matching | 100.00% | 608 |
-
-### `_UnknownLib/func_003BC6B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDpitchbend(int, int)` | Matching | 97.83% | 184 |
 
 ### `_UnknownLib/func_003C07A8`
 
@@ -1767,174 +1612,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003C6240`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDMEMI_percentused` | Matching | 92.86% | 56 |
-
-### `_UnknownLib/func_003C6278`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDLINKI_init` | Matching | 100.00% | 16 |
-
-### `_UnknownLib/func_003C6320`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDLINKI_remove` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C6380`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSNDmulu64` | Matching | 100.00% | 296 |
-
-### `_UnknownLib/func_003C64A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSNDdivu64` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003C7138`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDrelease` | Matching | 100.00% | 224 |
-
-### `_UnknownLib/func_003C7218`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_initsampleattr` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/func_003C8B80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_setclip` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003C8E28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_filteradd` | Matching | 100.00% | 152 |
-
-### `_UnknownLib/func_003C8EC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIX_filterremove` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/func_003C9010`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_release` | Matching | 91.67% | 48 |
-
-### `_UnknownLib/func_003C9040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_releasegraph` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003C90C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_connect` | Matching | 100.00% | 200 |
-
-### `_UnknownLib/func_003C9188`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SFILTER_disconnect` | Matching | 98.21% | 224 |
-
-### `_UnknownLib/func_003C9DA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIXI_convert16tofloatunaligned` | Matching | 97.73% | 176 |
-
-### `_UnknownLib/func_003C9E50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `MIXI_convert16tofloat` | Matching | 100.00% | 264 |
-
-### `_UnknownLib/func_003CE0E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_getmastervoice(int)` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003CE118`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_getsamplechan(int)` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003CE1A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_packetplaydestroy(int)` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003CE1B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_packetplay(int, int, int, int, int, int, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*)` | Matching | 100.00% | 456 |
-
-### `_UnknownLib/func_003CE410`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `Snd::lpcsynthesis(int, float const *, float *, float *)` | Matching | 99.58% | 944 |
 
 ### `_UnknownLib/func_003E6428`
 
@@ -18064,6 +17741,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDI_freespkrtable()` | Matching | 93.75% | 64 |
 | `SNDI_precalcaztospkrvol()` | Partial | 72.86% | 1040 |
 
+### `snd/cmn/sattrdef`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SND_attrsetdef` | Matching | 97.06% | 136 |
+
 ### `snd/cmn/sautovol`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18090,6 +17775,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDBANKI_alloc()` | Matching | 100.00% | 64 |
 | `SNDBANKI_getppatch(BANKVER5*, int)` | Matching | 93.75% | 64 |
 
+### `snd/cmn/sbend`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDpitchbend(int, int)` | Matching | 97.83% | 184 |
+
 ### `snd/cmn/sbhdrcpy`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18113,6 +17806,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDbankinuse` | Matching | 100.00% | 160 |
+
+### `snd/cmn/sbpatinf`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDBANK_patchinfo` | Matching | 98.57% | 280 |
 
 ### `snd/cmn/sbplay`
 
@@ -18164,6 +17865,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
 | `SNDSYS_remove100hzclient` | Matching | 98.21% | 224 |
 
+### `snd/cmn/sctlfilt`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDCTRL_filteradd` | Matching | 96.15% | 104 |
+| `SNDCTRL_filterremove` | Matching | 96.15% | 104 |
+
+### `snd/cmn/sctrldry`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDCTRL_drylevel` | Matching | 97.22% | 144 |
+
 ### `snd/cmn/sdefaultspeakers`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18171,6 +17889,18 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_defaultspeakers()` | Matching | 98.96% | 384 |
+
+### `snd/cmn/seffect`
+
+5 matching, 0 partial, 0 not started (5 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_fxbuslevel` | Matching | 100.00% | 320 |
+| `SNDI_fxlevelentry(int, int)` | Matching | 99.00% | 120 |
+| `SNDI_fxrestore` | Matching | 98.28% | 232 |
+| `SNDI_fxpairlevel(int, int, int, float*)` | Matching | 94.50% | 80 |
+| `SNDI_fxbusflags(unsigned long)` | Matching | 90.00% | 40 |
 
 ### `snd/cmn/sexithndl`
 
@@ -18212,6 +17942,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDI_gettag(SNDTAGINFO*)` | Matching | 98.39% | 248 |
 
+### `snd/cmn/sgparse`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_patchtohdrgen(void*, unsigned char*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*)` | Matching | 99.93% | 608 |
+
 ### `snd/cmn/slib`
 
 0 matching, 1 partial, 0 not started (1 total)
@@ -18222,13 +17960,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/slinklst`
 
-3 matching, 0 partial, 0 not started (3 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `SNDLINKI_init(SNDLINKLIST*)` | Matching | 100.00% | 16 |
 | `SNDLINKI_push(SNDLINKLIST*, SNDLINKNODE*)` | Matching | 100.00% | 48 |
 | `SNDLINKI_pushtail(SNDLINKLIST*, SNDLINKNODE*)` | Matching | 100.00% | 48 |
 | `SNDLINKI_pop(SNDLINKLIST*)` | Matching | 100.00% | 56 |
+| `SNDLINKI_remove(SNDLINKLIST*, SNDLINKNODE*)` | Matching | 100.00% | 96 |
 
 ### `snd/cmn/slowpass`
 
@@ -18246,6 +17986,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDmastervol` | Matching | 97.83% | 184 |
 
+### `snd/cmn/smath64`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `iSNDmulu64` | Matching | 100.00% | 296 |
+| `iSNDdivu64` | Matching | 100.00% | 88 |
+
+### `snd/cmn/smemhigh`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDMEMI_percentused` | Matching | 92.86% | 56 |
+
 ### `snd/cmn/smemlargest`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18253,6 +18010,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDmemlargest` | Matching | 100.00% | 56 |
+
+### `snd/cmn/smemlmt`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDmemlimits` | Matching | 100.00% | 72 |
 
 ### `snd/cmn/smemman`
 
@@ -18326,6 +18091,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDI_pantoazimuth(int)` | Matching | 100.00% | 24 |
 
+### `snd/cmn/spat2hdr`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_patchtohdr(void*, TAGGEDPATCH*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*, unsigned char*)` | Matching | 99.72% | 1408 |
+
 ### `snd/cmn/spatkey`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18397,6 +18170,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSNDrandom()` | Matching | 98.33% | 240 |
 | `SNDI_randomseed(unsigned int)` | Matching | 93.75% | 64 |
 
+### `snd/cmn/srelease`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDrelease` | Matching | 100.00% | 224 |
+
 ### `snd/cmn/srender`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18404,6 +18185,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_validrendermode(int*, SNDIPATCHHEADER*)` | Matching | 100.00% | 232 |
+
+### `snd/cmn/sresopat`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDBANKI_asyncresolvepatch(int, TAGGEDPATCH*, char*, int*)` | Matching | 100.00% | 152 |
 
 ### `snd/cmn/srrange`
 
@@ -18605,6 +18394,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDSTRM_queuemem` | Matching | 90.00% | 40 |
+
+### `snd/cmn/sstrmdry`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_drylevel` | Matching | 100.00% | 64 |
 
 ### `snd/cmn/sstrstat`
 
@@ -18823,6 +18620,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `Snd::CMTBLKDecf::operator delete(void *)` | Matching | 90.00% | 40 |
 | `Snd::CMTBLKDecf::SetState(Snd::MTFSTATE *, int)` | Matching | 87.50% | 32 |
 
+### `snd/extern/coda/ps2/lpcsynthesis`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `Snd::lpcsynthesis(int, float const *, float *, float *)` | Matching | 99.58% | 944 |
+
 ### `snd/mix/sfamplf`
 
 3 matching, 0 partial, 0 not started (3 total)
@@ -18885,12 +18690,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/mix/sfilter`
 
-2 matching, 0 partial, 0 not started (2 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFILTER_add` | Matching | 100.00% | 104 |
+| `SFILTER_connect` | Matching | 100.00% | 200 |
+| `SFILTER_disconnect` | Matching | 98.21% | 224 |
+| `SFILTER_releasegraph` | Matching | 96.88% | 128 |
 | `SFILTER_remove` | Matching | 95.83% | 96 |
+| `SFILTER_release` | Matching | 91.67% | 48 |
 
 ### `snd/mix/sfir`
 
@@ -19021,6 +18830,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `MIXI_initunpackxa` | Matching | 100.00% | 72 |
 
+### `snd/mix/smixclip`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIX_setclip` | Matching | 99.77% | 176 |
+
+### `snd/mix/smixconv`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIXI_convert16tofloat(int, short*, float*)` | Matching | 100.00% | 264 |
+| `MIXI_convert16tofloatunaligned(int, short*, float*)` | Matching | 97.73% | 176 |
+
 ### `snd/mix/smixer`
 
 18 matching, 0 partial, 0 not started (18 total)
@@ -19045,6 +18871,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDI_New(unsigned int, const char*)` | Matching | 87.50% | 32 |
 | `SNDI_Delete(void*)` | Matching | 87.50% | 32 |
 | `MIX_setresamplequality` | Matching | 72.50% | 16 |
+
+### `snd/mix/smixfilt`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `MIX_filteradd` | Matching | 99.74% | 152 |
+| `MIX_filterremove` | Matching | 96.76% | 136 |
 
 ### `snd/mix/smixfram`
 
@@ -19236,6 +19071,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `DTSENC_quantize10bit` | Matching | 93.55% | 124 |
 | `SNDSYS_linkdtsencoder` | Matching | 92.86% | 56 |
 | `DTSENC_transform2` | Matching | 91.67% | 144 |
+
+### `snd/ps2/snddrv_tail`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDDRV_getmastervoice(int)` | Matching | 100.00% | 56 |
+| `SNDPLATFORM_packetoverhead()` | Matching | 100.00% | 8 |
+| `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
+| `SNDPLATFORM_packetplaydestroy(int)` | Matching | 100.00% | 8 |
+| `SNDPLATFORM_packetplay(int, int, int, int, int, int, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*)` | Matching | 100.00% | 456 |
+| `SNDDRV_getsamplechan(int)` | Matching | 96.88% | 128 |
 
 ### `sound/all_in_one_sound`
 
