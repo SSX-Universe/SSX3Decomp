@@ -38,7 +38,6 @@ void cCTBoundObjEllipse::limitPoint(t4Vector& point)
 
 INCLUDE_ASM("camera/trigger/cameratriggeractions", limitPoint__14cCTBoundObjBoxR8t4Vector);
 #ifdef SKIP_ASM
-// 96.62% (same behaviour): see docs/problematic_functions.md.
 // Moves a point outside the box to the nearest point of the box (PSP cCTBoundObjBox::limitPoint): takes it into
 // the box frame, clamps it to the faces at +-Scale and takes it back.
 void cCTBoundObjBox::limitPoint(t4Vector& point)
@@ -65,13 +64,12 @@ void cCTBoundObjBox::limitPoint(t4Vector& point)
             local -= d * axes[i];
         }
     }
-    t4Matrix back;
-    back.setIdentity();
-    back.translate(t4Vector(Pos, 1.0f));
-    back.rotate(t4Vector::XAxis, Pitch);
-    back.rotate(t4Vector::YAxis, Roll);
-    back.rotate(t4Vector::ZAxis, Heading);
-    point = back * local;
+    m.setIdentity();
+    m.translate(t4Vector(Pos, 1.0f));
+    m.rotate(t4Vector::XAxis, Pitch);
+    m.rotate(t4Vector::YAxis, Roll);
+    m.rotate(t4Vector::ZAxis, Heading);
+    point = m * local;
     point.w = 1.0f;
 }
 #endif
