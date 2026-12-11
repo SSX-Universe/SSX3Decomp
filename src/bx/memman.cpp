@@ -118,3 +118,17 @@ INCLUDE_ASM("bx/memman", func_00319D08__Fv);
 #ifdef SKIP_ASM
 void func_00319D08() {}
 #endif
+
+INCLUDE_ASM("bx/memman", func_00319D10__Fv);
+#ifdef SKIP_ASM
+void func_00319D10() {}
+#endif
+
+INCLUDE_ASM("bx/memman", betweenModules__Fii);
+#ifdef SKIP_ASM
+// A PS2-only stub that cAppMan::mainLoop calls with (1, 1) between modules (no PSP counterpart; unnamed).
+int betweenModules(int, int)
+{
+    return 0;
+}
+#endif

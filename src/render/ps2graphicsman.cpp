@@ -53,6 +53,15 @@ tDisplayMode gDisplayModes[8] = {
 int D_0044B960[24] = {0}; // unreferenced zeros after the modes
 unsigned int kVif1ResetQword[4] = {0x6008000, 0, 0, 0};
 
+INCLUDE_ASM("render/ps2graphicsman", construct__12cGraphicsMan);
+#ifdef SKIP_ASM
+// The PS2 build always makes the PS2 graphics manager.
+cGraphicsMan* cGraphicsMan::construct()
+{
+    return new ("PS2GraphicsMan", 0, 0) cPS2GraphicsMan;
+}
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 extern t4Vector gLightSetup[3]; // light set-up values Init fills (no source name; _Unknown/func_00393048)
@@ -1239,7 +1248,6 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
 }
 #endif
 
-
 INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCUsffffRC5tARGBf);
 #ifdef SKIP_ASM
 // Draws text at (x, y) on the plane at depth z as one GS sprite per glyph, scaled by (scaleX, scaleY), with texture
@@ -1356,7 +1364,6 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     }
 }
 #endif
-
 
 INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertex);
 #ifdef SKIP_ASM
@@ -1523,9 +1530,9 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
 
 INCLUDE_ASM("render/ps2graphicsman", BeginMenuVertices__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
-extern char D_12B0[]; // VU1 micro addresses (absolute, no relocation)
-extern char D_12B8[];
-extern int gMenuMicroProgram; // chooses between the two microprograms; cleared when a packet starts
+ // VU1 micro addresses (absolute, no relocation)
+
+ // chooses between the two microprograms; cleared when a packet starts
 
 // Starts a menu vertex packet of numVertices vertices (tBxVertex, 0x30 bytes each) and returns where
 // the caller writes them; EndMenuVertices closes it.
@@ -1921,7 +1928,6 @@ static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& sh
     p[7] = 1;
     p += 8;
 }
-
 
 // Draws a character model flat in shade, as its shadow: an untextured, fixed-alpha draw state, then for each
 // material flagged 1 a colour header and the blended matrices of each of its tracks. Ported from DevvyDont's

@@ -1244,3 +1244,7 @@ void cDynamicMemMan::free(void* ptr)
 }
 #endif
 
+INCLUDE_ASM("bx/dynamicmem", func_003200E0__Fv);
+#ifdef SKIP_ASM
+void func_003200E0() {}
+#endif

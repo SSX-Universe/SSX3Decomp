@@ -9,12 +9,37 @@
 #include "render/ps2scratchpad.h"
 #include "render/bxps2tex.h"
 #include "render/bxps2ds.h"
+#include "bx/memman.h"
 
 extern int kBezierVUProgramsLevel0[];
 extern int kBezierVUProgramsLevel1[];
 extern int kBezierVUProgramsLevel2[];
 extern int kBezierVUProgramsLevel3[];
 int* kBezierVUProgramsByLevel[4] = {kBezierVUProgramsLevel0, kBezierVUProgramsLevel1, kBezierVUProgramsLevel2, kBezierVUProgramsLevel3};
+
+INCLUDE_ASM("render/ps2bezierman", __13cPS2BezierMan);
+#ifdef SKIP_ASM
+cPS2BezierMan::cPS2BezierMan()
+{
+    Init();
+}
+#endif
+
+INCLUDE_ASM("render/ps2bezierman", _$_13cPS2BezierMan);
+#ifdef SKIP_ASM
+cPS2BezierMan::~cPS2BezierMan()
+{
+    Purge();
+}
+#endif
+
+INCLUDE_ASM("render/ps2bezierman", construct__10cBezierMan);
+#ifdef SKIP_ASM
+cBezierMan* cBezierMan::construct()
+{
+    return new ("PS2BezierMan", 0, 0) cPS2BezierMan;
+}
+#endif
 
 INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM

@@ -13,6 +13,167 @@
 #define D_CTRL EE_REG(0x1000E000)
 #define D_PCR EE_REG(0x1000E020)
 
+// One quadword (no source name).
+struct tGifQuad {
+    unsigned int Words[4];
+} __attribute__((aligned(16)));
+
+// .data: written to the VIF1 FIFO before each GIF DMA (a path 3 unmask).
+tGifQuad kGifDmaVifQuad = {{0x6000000, 0x0, 0x0, 0x0}};
+
+INCLUDE_ASM("render/dmautil", sendGifDma__FPvii);
+#ifdef SKIP_ASM
+// Starts a normal mode GIF DMA (D2) of qwc quadwords from data: first writes kGifDmaVifQuad to the VIF1 FIFO and 4 to
+// GIF_MODE (intermittent mode); an address above 0x6FFFFFFF (the scratchpad) becomes its scratchpad form. flags & 4
+// waits for the channel to be idle first, flags & 2 waits for the transfer to finish (devvy: dma_sendGifNormal).
+void sendGifDma(void* data, int qwc, int flags)
+{
+    unsigned int madr = reinterpret_cast<unsigned int>(data);
+    if (flags & 4) {
+        while (*reinterpret_cast<volatile unsigned int*>(0x1000A000) & 0x100) {
+        }
+    }
+    *reinterpret_cast<tGifQuad*>(0x10005000) = kGifDmaVifQuad;
+    *reinterpret_cast<volatile unsigned int*>(0x10003010) = 4;
+    if (madr > 0x6FFFFFFF) {
+        *reinterpret_cast<volatile unsigned int*>(0x1000A010) = (madr & 0x3FF0) | 0x80000000;
+    } else {
+        *reinterpret_cast<volatile unsigned int*>(0x1000A010) = madr;
+    }
+    *reinterpret_cast<volatile unsigned int*>(0x1000A020) = qwc;
+    *reinterpret_cast<volatile unsigned int*>(0x1000A000) = 0x101;
+    if (flags & 2) {
+        while (*reinterpret_cast<volatile unsigned int*>(0x1000A000) & 0x100) {
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("render/dmautil", sendVif0Dma__FUiii);
+#ifdef SKIP_ASM
+// Starts a normal mode VIF0 DMA (D0) of qwc quadwords at madr: an address above 0x6FFFFFFF (the scratchpad) becomes
+// its scratchpad form. flags & 4 waits for the channel to be idle first, flags & 2 waits for the transfer to finish
+// (devvy: dma_sendVif0Normal).
+void sendVif0Dma(unsigned int madr, int qwc, int flags)
+{
+    if (flags & 4) {
+        while (*(volatile unsigned int*)0x10008000 & 0x100) {
+        }
+    }
+    if (madr > 0x6FFFFFFF) {
+        *(volatile unsigned int*)0x10008010 = (madr & 0x3FF0) | 0x80000000;
+    } else {
+        *(volatile unsigned int*)0x10008010 = madr;
+    }
+    *(volatile unsigned int*)0x10008020 = qwc;
+    *(volatile unsigned int*)0x10008000 = 0x100;
+    if (flags & 2) {
+        while (*(volatile unsigned int*)0x10008000 & 0x100) {
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("render/dmautil", dmaSendVif1Normal__FUiii);
+#ifdef SKIP_ASM
+// Starts a normal mode VIF1 DMA (D1) of qwc quadwords from madr (CHCR 0x101): an address above 0x6FFFFFFF (the
+// scratchpad) becomes its scratchpad form. flags & 4 waits for the channel to be idle first, flags & 2 waits for the
+// transfer to finish (devvy: dma_sendVif1Normal).
+void dmaSendVif1Normal(unsigned int madr, int qwc, int flags)
+{
+    if (flags & 4) {
+        while (*(volatile unsigned int*)0x10009000 & 0x100) {
+        }
+    }
+    if (madr > 0x6FFFFFFF) {
+        *(volatile unsigned int*)0x10009010 = (madr & 0x3FF0) | 0x80000000;
+    } else {
+        *(volatile unsigned int*)0x10009010 = madr;
+    }
+    *(volatile unsigned int*)0x10009020 = qwc;
+    *(volatile unsigned int*)0x10009000 = 0x101;
+    if (flags & 2) {
+        while (*(volatile unsigned int*)0x10009000 & 0x100) {
+        }
+    }
+}
+#endif
+
+// EE hardware registers (names from Sony eeregs.h).
+#define EE_REG(addr) reinterpret_cast<volatile unsigned int*>(addr)
+#define D1_CHCR EE_REG(0x10009000)
+#define D1_MADR EE_REG(0x10009010)
+#define D1_QWC EE_REG(0x10009020)
+
+INCLUDE_ASM("render/dmautil", dmaRecvVif1Normal__FUiii);
+#ifdef SKIP_ASM
+// Starts a normal-mode VIF1 DMA of qwc quadwords to madr (CHCR 0x100: direction to memory). An address above
+// 0x6FFFFFFF (the scratchpad) becomes its DMA form, (address & 0x3FF0) | 0x80000000. Flag 4 waits for the channel to
+// be idle first, flag 2 waits for the transfer to finish. No caller.
+void dmaRecvVif1Normal(unsigned int madr, int qwc, int flags)
+{
+    if (flags & 4) {
+        while (*D1_CHCR & 0x100) {
+        }
+    }
+    if (madr > 0x6FFFFFFF) {
+        *D1_MADR = (madr & 0x3FF0) | 0x80000000;
+    } else {
+        *D1_MADR = madr;
+    }
+    *D1_QWC = qwc;
+    *D1_CHCR = 0x100;
+    if (flags & 2) {
+        while (*D1_CHCR & 0x100) {
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("render/dmautil", dmaToScratchpad__FPvT0ii);
+#ifdef SKIP_ASM
+// Copies qwc quadwords from main memory at madr to the scratchpad offset sadr with the toSPR DMA channel (D9).
+// flags & 4 waits for the channel to be idle first, flags & 2 waits for the transfer to finish. Devvy:
+// dma_copyToScratchpad.
+void dmaToScratchpad(void* madr, void* sadr, int qwc, int flags)
+{
+    if (flags & 4) {
+        while (*(volatile unsigned int*)0x1000D400 & 0x100) {
+        }
+    }
+    *(volatile unsigned int*)0x1000D410 = (unsigned int)madr;
+    *(volatile unsigned int*)0x1000D480 = (unsigned int)sadr & 0x3FFF;
+    *(volatile unsigned int*)0x1000D420 = qwc;
+    *(volatile unsigned int*)0x1000D400 = 0x100;
+    if (flags & 2) {
+        while (*(volatile unsigned int*)0x1000D400 & 0x100) {
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("render/dmautil", dmaFromScratchpad__FPvT0ii);
+#ifdef SKIP_ASM
+// Copies qwc quadwords from the scratchpad offset sadr to main memory at madr with the fromSPR DMA channel (D8).
+// flags & 4 waits for the channel to be idle first, flags & 2 waits for the transfer to finish. Devvy:
+// dma_copyFromScratchpad.
+void dmaFromScratchpad(void* sadr, void* madr, int qwc, int flags)
+{
+    if (flags & 4) {
+        while (*(volatile unsigned int*)0x1000D000 & 0x100) {
+        }
+    }
+    *(volatile unsigned int*)0x1000D010 = (unsigned int)madr;
+    *(volatile unsigned int*)0x1000D080 = (unsigned int)sadr & 0x3FFF;
+    *(volatile unsigned int*)0x1000D020 = qwc;
+    *(volatile unsigned int*)0x1000D000 = 0x100;
+    if (flags & 2) {
+        while (*(volatile unsigned int*)0x1000D000 & 0x100) {
+        }
+    }
+}
+#endif
+
 INCLUDE_ASM("render/dmautil", sendVif1Chain__FPvi);
 #ifdef SKIP_ASM
 void sendVif1Chain(void* data, int flags)

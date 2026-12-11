@@ -5,6 +5,24 @@
 #include "_Unknown/cAppModule.h"
 #include "bx/ps2main.h"
 #include "network/gamecomm.h"
+#include "bx/bxutil.h"
+#include "bx/memman.h"
+#include "asyncfile.h"
+#include "filesys.h"
+#include "libscf.h"
+#include "ps2libc.h"
+#include "realmem.h"
+#include "realtimer.h"
+#include "synctask.h"
+#include "thread.h"
+#include "bx/appman.h"
+#include "libcdvd.h"
+#include "sifcmd.h"
+
+#ifndef SKIP_ASM
+// This unit's .sdata string literals, for its functions linked from asm.
+char D_004A3ED8[] = "cd:";
+#endif
 
 INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
@@ -314,5 +332,106 @@ INCLUDE_ASM("bx/ps2main", clearDiscTrayOpened__Fv);
 void clearDiscTrayOpened()
 {
     gDiscTrayOpened = 0;
+}
+#endif
+
+INCLUDE_ASM("bx/ps2main", discTraySyncTask__Fv);
+#ifdef SKIP_ASM
+extern int gDiscTrayClearRequest; // set to clear the tray count on the next call
+extern int gDiscState[]; // the disc state flags (first word)
+
+// The disc tray sync task systemInit installs (unnamed): clears the tray count when asked, and when the flags show
+// the tray moved, notes whether it was opened, clears those flags and calls CDVD_recoverread.
+int discTraySyncTask()
+{
+    int flags = gDiscState[0];
+    unsigned int count[2];
+    if (gDiscTrayClearRequest) {
+        gDiscTrayClearRequest = 0;
+        count[0] = 0;
+        sceCdTrayReq(2, &count[0]);
+    }
+    if ((flags & 6) == 6) {
+        count[1] = 0;
+        sceCdTrayReq(2, &count[1]);
+        if (count[1]) {
+            gDiscTrayOpened = 1;
+        }
+        gDiscState[0] &= ~6;
+        CDVD_recoverread();
+    }
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("bx/ps2main", systemInit__Fv);
+#ifdef SKIP_ASM
+// Boot-time setup: the IOP modules, the clock-seeded random numbers, the heap, timer, file system and the disc
+// device (the PSP build creates its own heap and loads PRX modules instead).
+void systemInit()
+{
+    sceCdCLOCK clock;
+    FILESYSOPTS opts;
+    char* heap;
+    int heapStart;
+
+    gpIopLoader->init();
+    gpIopLoader->loadModule("SIO2MAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("PADMAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("LIBSD.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("SNDDRV.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("MCMAN.IRX", 1, 0, 0);
+    gpIopLoader->loadModule("MCSERV.IRX", 1, 0, 0);
+    func_00409940();
+    func_003FF4A8(0);
+    sceCdReadClock(&clock);
+    BXsrand(((unsigned int*)&clock)[0] ^ (((unsigned int*)&clock)[1] << 3));
+    THREAD_init();
+    heap = (char*)func_004188C0(0x400);
+    func_00418910(heap);
+    heapStart = (((int)heap + 0x3F) & -0x40) + 0x800;
+    cMemMan::initialize((void*)heapStart, (int)EndOfHeap() - heapStart);
+    TIMER_setvideomode(1);
+    TIMER_init(0x3C);
+    opts.size = 0x24;
+    FILESYS_getopts(&opts);
+    opts.free = MEM_free;
+    opts.free = MEM_free;
+    opts.Unknown0C = 2;
+    opts.free = MEM_free;
+    opts.malloc = (char* (*)(const char*, int, int))MEM_alloc;
+    opts.free = MEM_free;
+    opts.Unknown0C = 2;
+    FILESYS_setopts(&opts);
+    FILESYS_init(0x30, 0x1F4, 0x20);
+    ASYNCFILE_init(0x10, 0);
+    SYNCTASK_del((void*)CDVD_checkread);
+    SYNCTASK_add((void*)discTraySyncTask, 0, 0);
+    FILESYS_setcurrentpath("cd:");
+}
+#endif
+
+INCLUDE_ASM("bx/ps2main", main);
+#ifdef SKIP_ASM
+int main(int argc, char** argv)
+{
+    systemInit();
+    cPS2ExecutionMan* execMan = new ("PS2ExecutionMan", 0, 0) cPS2ExecutionMan;
+    return cAppMan::getAppMan()->run(execMan, argc, argv);
+}
+#endif
+
+INCLUDE_ASM("bx/ps2main", loadExec__FPCciPPc);
+#ifdef SKIP_ASM
+// Runs another executable from the disc (unnamed): the app manager purges for the load, the drive is reset and
+// shut down, the SIF commands stopped, and LoadExecPS2 starts the file.
+void loadExec(const char* file, int argc, char** argv)
+{
+    cAppMan::TheAppMan->loadexecpurge();
+    sceCdMmode(2);
+    sceCdInit(0);
+    sceCdInit(5);
+    sceSifExitCmd();
+    LoadExecPS2(file, argc, argv);
 }
 #endif

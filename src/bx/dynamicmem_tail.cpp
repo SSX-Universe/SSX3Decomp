@@ -1,16 +1,17 @@
+// descriptive file name: the deferred tail of dynamicmem.cpp (template copies, static initialiser stubs), emitted after the inline/ copies; same translation unit as dynamicmem.cpp
 #include "common.h"
-
-INCLUDE_ASM("_Unknown/func_00320550", func_00320550__Fii);
-#ifdef SKIP_ASM
-// The bx library's statics (DevvyDont: the all-in-one bx unit, __sti__all_in_one_bx_cpp). GCC builds this unit's
-// static initialiser from them, in this order; its symbol gets the name func_00320550__Fii through
-// config/static_inits.txt (the $I and $D stubs are in _Unknown/func_00320B28 and _Unknown/func_00320B48).
-// Rough partial: see docs/problematic_functions.md.
 #include "vector.h"
 #include "argb.h"
 #include "bx/bxutil.h"
 #include "bx/dynamicmem.h"
 #include "bx/ps2main.h"
+
+INCLUDE_ASM("bx/dynamicmem_tail", func_00320550__Fii);
+#ifdef SKIP_ASM
+// The bx library's statics (DevvyDont: the all-in-one bx unit, __sti__all_in_one_bx_cpp). GCC builds this unit's
+// static initialiser from them, in this order; its symbol gets the name func_00320550__Fii through
+// config/static_inits.txt (the $I and $D stubs are in bx/dynamicmem_tail2).
+// Rough partial: see docs/problematic_functions.md.
 
 int* initBlockManRecord(int* record);
 

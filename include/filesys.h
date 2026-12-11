@@ -259,6 +259,8 @@ int FILESYS_setopts(const FILESYSOPTS* opts);
 // The pending device read: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback (PSP name).
 int FILEDEV_readexec(void); // returns 0
 // Reads from a disc file: what FILEDEV_readreq calls for device 1 (unnamed).
+// Recovers the drive after the tray was opened (unnamed).
+void CDVD_recoverread(void);
 int CDVD_readstep(int fd, void* data, int offset, int size);
 
 #ifdef __cplusplus

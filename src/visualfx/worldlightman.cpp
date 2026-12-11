@@ -12,8 +12,18 @@
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
 #include "object/flexrailnode.h"
+#include "object/instancenode.h"
 
 extern tWorldPainterRegionType D_004A5598;
+
+INCLUDE_ASM("visualfx/worldlightman", getInstanceLights__FP15tInstanceRecord);
+#ifdef SKIP_ASM
+// Looks up an instance's irradiance in the world light manager (bit 12 of its flags asks for a refresh).
+cIrradiance* getInstanceLights(tInstanceRecord* instance)
+{
+    return SSXApp->Game->WorldLightMan->getRealTimeLights(instance, (instance->m_iFlags >> 12) & 1);
+}
+#endif
 
 INCLUDE_ASM("visualfx/worldlightman", __14cWorldLightManP7cBXNash);
 #ifdef SKIP_ASM

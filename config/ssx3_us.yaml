@@ -742,25 +742,21 @@ segments:
       - [0x1e5d88, cpp, visualfx/snowfall]
       - [0x1e7320, cpp, visualfx/speedboostfx]
       - [0x1e91e8, cpp, visualfx/boardtrailfx]
-      - [0x1eb538, cpp, _Unknown/func_002EA538]  # needs to be sorted
       - [0x1eb670, cpp, visualfx/cutscenetransitionman]
       - [0x1ebae0, cpp, visualfx/trickboostfx]
       - [0x1ec8f0, cpp, visualfx/transitions]
       - [0x1ed3e0, cpp, visualfx/ps2lensfx]
       - [0x1ed9d0, cpp, visualfx/boltonfx]
-      - [0x1edf78, cpp, _Unknown/func_002ECF78]  # needs to be sorted
       - [0x1edfa0, cpp, visualfx/renderstateman]
       - [0x1f03b0, cpp, visualfx/airstreamer]
       - [0x1f0f98, cpp, visualfx/visualeffectsman]
       - [0x1f1360, cpp, visualfx/aivisualeffectsman]
-      - [0x1f1510, cpp, _Unknown/cVisualEffectsMan_construct]  # needs to be sorted
-      - [0x1f1548, cpp, _Unknown/cPS2VisualEffectsMan]
+      - [0x1f1510, cpp, visualfx/ps2visualeffectsman]
       - [0x1f1e88, cpp, visualfx/punchfx]
       - [0x1f2768, cpp, visualfx/attachedemitterfx]
       - [0x1f3588, cpp, visualfx/splashfx]
       - [0x1f5380, cpp, visualfx/sunfx]
-      - [0x1f6148, cpp, _Unknown/func_002F5148]  # needs to be sorted
-      - [0x1f6180, cpp, visualfx/worldlightman]
+      - [0x1f6148, cpp, visualfx/worldlightman]
       - [0x1f7238, cpp, visualfx/cheatfx]
       - [0x1f7b88, cpp, _Unknown/func_002F6B88]  # needs to be sorted
       - [0x1f8a50, cpp, _Unknown/func_002F7A50]  # needs to be sorted
@@ -809,21 +805,10 @@ segments:
       - [0x1f92e0, cpp, _Unknown/func_002F82E0]  # needs to be sorted
       - [0x1f9310, cpp, inline/visualeffectsman_2F8310]
       - [0x1f9340, cpp, inline/aivisualeffectsman_2F8340]
-      - [0x1f9370, cpp, _Unknown/func_002F8370]  # needs to be sorted
-      - [0x1f9390, cpp, _Unknown/func_002F8390]  # needs to be sorted
-      - [0x1f93b0, cpp, _Unknown/func_002F83B0]  # needs to be sorted
-      - [0x1f9ff8, cpp, _Unknown/func_002F8FF8]  # needs to be sorted
-      - [0x1fa000, cpp, _Unknown/func_002F9000]  # needs to be sorted
-      - [0x1fa040, cpp, _Unknown/func_002F9040]  # needs to be sorted
-      - [0x1fa818, cpp, _Unknown/func_002F9818]  # needs to be sorted
-      - [0x1fa838, cpp, _Unknown/func_002F9838]  # needs to be sorted
-      - [0x1fb5f8, cpp, _Unknown/func_002FA5F8]  # needs to be sorted
-      - [0x1fb600, cpp, _Unknown/func_002FA600]  # needs to be sorted
-      - [0x1fb640, cpp, _Unknown/func_002FA640]  # needs to be sorted
-      - [0x1fbe18, cpp, _Unknown/func_002FAE18]  # needs to be sorted
+      - [0x1f9370, cpp, visualfx/cheatfx_tail]
+      - [0x1f93b0, cpp, visualfx/attachedemittertypes0]
+      - [0x1fa838, cpp, visualfx/attachedemittertypes10]
       - [0x1fbe38, cpp, wscript/wscriptfunc]
-      - [0x207e68, cpp, _Unknown/func_00306E68]  # needs to be sorted
-      - [0x208020, cpp, _Unknown/func_00307020]  # needs to be sorted
       - [0x208128, cpp, wscript/wscriptmission]
       - [0x208598, cpp, wscript/wscriptprocess]
       - [0x209228, cpp, wscript/wscripttask]
@@ -836,9 +821,8 @@ segments:
       - [0x20e258, cpp, inline/wscriptman_30D258]
       - [0x20e390, cpp, inline/wscriptprocess_30D390]
       - [0x20e420, cpp, inline/wscripttask_30D420]
-      - [0x20e478, cpp, _Unknown/func_0030D478]  # needs to be sorted
       - [0x20e480, cpp, inline/wscriptmission_30D480]
-      - [0x20e498, cpp, _Unknown/func_0030D498]  # needs to be sorted
+      - [0x20e498, cpp, wscript/wscriptman_tail]
       - [0x20e4b8, cpp, animation/animmodel]
       - [0x211f18, cpp, animation/animdatabase]
       - [0x2125c8, cpp, animation/rideranimbase]
@@ -846,46 +830,28 @@ segments:
       - [0x214508, cpp, animation/animsequencer]
       - [0x215978, cpp, animation/mdfarchive]
       - [0x215d60, cpp, animation/gameanimmap]
-      - [0x216a20, cpp, _Unknown/func_00315A20]  # needs to be sorted
-      - [0x217878, cpp, _Unknown/func_00316878]  # needs to be sorted
+      - [0x216a20, cpp, animation/cfmsavcurves]
       - [0x217898, cpp, bx/bigfile]
-      - [0x217a00, cpp, _Unknown/func_00316A00]  # needs to be sorted
-      - [0x217a20, cpp, bx/blockman]
+      - [0x217a00, cpp, bx/blockman]
       - [0x217cd0, cpp, bx/appman]
       - [0x218618, cpp, bx/hashname]
       - [0x2187c8, cpp, bx/bxutil]
-      - [0x218d10, cpp, _Unknown/func_00317D10]  # needs to be sorted
-      - [0x218d18, cpp, _Unknown/func_00317D18]  # needs to be sorted
-      - [0x218d20, cpp, bx/bx]
-      - [0x218fc0, cpp, _Unknown/func_00317FC0]  # needs to be sorted
-      - [0x218fc8, cpp, _Unknown/func_00317FC8]  # needs to be sorted
+      - [0x218d10, cpp, bx/bx]
       - [0x218fe8, cpp, bx/bxstring]
       - [0x21a610, cpp, bx/ioploader]
-      - [0x21a690, cpp, _Unknown/tIopLoader]
       - [0x21a9d0, cpp, bx/memman]
-      - [0x21ad10, cpp, _Unknown/func_00319D10]  # needs to be sorted
-      - [0x21ad18, cpp, _Unknown/func_00319D18]  # needs to be sorted
       - [0x21ad20, cpp, bx/memblockman]
       - [0x21b268, cpp, bx/vu0state]
       - [0x21b490, cpp, bx/ps2main]
-      - [0x21bd20, cpp, _Unknown/func_0031AD20]  # needs to be sorted
-      - [0x21bdb0, cpp, _Unknown/systemInit]  # needs to be sorted
-      - [0x21bf80, cpp, _Unknown/main]  # needs to be sorted
-      - [0x21c008, cpp, _Unknown/func_0031B008]  # needs to be sorted
       - [0x21c088, cpp, bx/math3d]
       - [0x21d350, cpp, bx/md5]
       - [0x21e5a8, cpp, bx/cubicspline]
       - [0x21f1d8, cpp, bx/dynamicmem]
-      - [0x2210e0, cpp, _Unknown/func_003200E0]  # needs to be sorted
       - [0x2210e8, cpp, inline/memblockman_3200E8]
-      - [0x221550, cpp, _Unknown/func_00320550]  # needs to be sorted
+      - [0x221550, cpp, bx/dynamicmem_tail]
       - [0x221920, cpp, inline/appman_320920]
-      - [0x221950, cpp, _Unknown/cExecutionMan_prepause]  # needs to be sorted
-      - [0x221958, cpp, _Unknown/cExecutionMan_postpause]  # needs to be sorted
-      - [0x221960, cpp, inline/appman_320960]
       - [0x221ad8, cpp, inline/ps2main_320AD8]
-      - [0x221b28, cpp, _Unknown/func_00320B28]  # needs to be sorted
-      - [0x221b48, cpp, _Unknown/func_00320B48]  # needs to be sorted
+      - [0x221b28, cpp, bx/dynamicmem_tail2]
       - [0x221b68, cpp, bx/meminfoman]
       - [0x221bf0, cpp, input/input]
       - [0x221ca0, cpp, input/inputmap]
@@ -1015,34 +981,21 @@ segments:
       - [0x26a1f8, cpp, render/graphicsman]
       - [0x26b428, cpp, render/ps2glow]
       - [0x26dbf8, cpp, render/particle]
-      - [0x272940, cpp, _Unknown/func_00371940]  # needs to be sorted
-      - [0x272a58, cpp, _Unknown/func_00371A58]  # needs to be sorted
-      - [0x272b40, cpp, _Unknown/func_00371B40]  # needs to be sorted
-      - [0x272c28, cpp, _Unknown/func_00371C28]  # needs to be sorted
-      - [0x272d10, cpp, _Unknown/func_00371D10]  # needs to be sorted
-      - [0x272dd8, cpp, _Unknown/func_00371DD8]  # needs to be sorted
-      - [0x272ea0, cpp, render/dmautil]
+      - [0x272940, cpp, render/dmautil]
       - [0x273500, cpp, render/tube]
       - [0x273b20, cpp, render/texref]
       - [0x273b30, cpp, render/beziercache]
       - [0x275c90, cpp, render/bezierman]
       - [0x275ce0, cpp, render/bxshadow]
       - [0x2769e8, cpp, render/detailSystem]
-      - [0x276a08, cpp, _Unknown/func_00375A08]  # needs to be sorted
-      - [0x276a40, cpp, render/ps2graphicsman]
+      - [0x276a08, cpp, render/ps2graphicsman]
       - [0x28a260, cpp, render/irradiance]
-      - [0x28be10, cpp, _Unknown/cLightMan_ctor]  # needs to be sorted
-      - [0x28be28, cpp, _Unknown/func_0038AE28]  # needs to be sorted
-      - [0x28be60, cpp, _Unknown/cPS2BezierMan_ctor]  # needs to be sorted
-      - [0x28beb0, cpp, _Unknown/func_0038AEB0]  # needs to be sorted
-      - [0x28bef8, cpp, _Unknown/cBezierMan_construct]  # needs to be sorted
-      - [0x28bf30, cpp, render/ps2bezierman]
-      - [0x28ebd0, cpp, render/lightman]
-      - [0x28ec50, cpp, render/ps2lightman]
+      - [0x28be10, cpp, render/lightman]
+      - [0x28be60, cpp, render/ps2bezierman]
+      - [0x28ebd0, cpp, render/ps2lightman]
       - [0x28f0a8, cpp, render/2drender]
       - [0x28fe78, cpp, render/plants]
       - [0x290300, cpp, render/ps2scratchpad]
-      - [0x2907b0, cpp, _Unknown/func_0038F7B0]  # needs to be sorted
       - [0x2907f8, cpp, render/visualeffectstest]
       - [0x290820, cpp, _Unknown/func_0038F820]  # needs to be sorted
       - [0x290930, cpp, _Unknown/func_0038F930]  # needs to be sorted
@@ -2045,7 +1998,7 @@ segments:
       - [0x346e40, .data, wscript/wscriptfunc]
       - [0x347380, data]
       - [0x347970, data, _Unknown/func_00306CB0]
-      - [0x347980, .data, _Unknown/func_00306E68]
+      - [0x347980, data, _Unknown/func_00306E68]  # CheckGateFunc's argument types (wscript/wscriptfunc), after its asm-only data
       - [0x347990, .data, animation/rideranimbase]
       - [0x34bf98, .data, intersect/tree]
       - [0x34bfd0, .data, object/fencenode]
@@ -2053,7 +2006,7 @@ segments:
       - [0x34c080, .data, render/bxps2deferman]
       - [0x34c200, .data, render/bxps2tex]
       - [0x34c420, .data, render/particle]
-      - [0x34c430, .data, _Unknown/func_00371940]
+      - [0x34c430, .data, render/dmautil]
       - [0x34c440, .data, render/ps2graphicsman]
       - [0x34c9d0, .data, render/ps2bezierman]
       - [0x34c9e0, .data, _Unknown/func_0038F820]
@@ -2370,7 +2323,7 @@ segments:
       - [0x393e68, .rodata, render/irradiance]
       - [0x393ea0, rodata]
       - [0x393eb0, .rodata, render/ps2bezierman]
-      - [0x393ee0, .rodata, render/lightman]
+      - [0x393ee0, .rodata, render/ps2lightman]
       - [0x393ef0, .rodata, render/ps2scratchpad]
       - [0x393f30, .rodata, render/font]
       - [0x393f60, rodata]
@@ -2936,7 +2889,7 @@ segments:
       - [0x3a4b48, .sdata, visualfx/ps2lensfx]
       - [0x3a4b58, sdata]
       - [0x3a4b68, sdata, _Unknown/func_002EF950]
-      - [0x3a4b88, .sdata, _Unknown/cPS2VisualEffectsMan]
+      - [0x3a4b88, .sdata, visualfx/ps2visualeffectsman]
       - [0x3a4bb0, .sdata, visualfx/attachedemitterfx]
       - [0x3a4bc0, .sdata, visualfx/cheatfx]
       - [0x3a4bc8, sdata]
@@ -2947,10 +2900,10 @@ segments:
       - [0x3a4c18, sdata]
       - [0x3a4df0, .sdata, animation/animmodel]
       - [0x3a4df8, sdata]
-      - [0x3a4e98, .sdata, _Unknown/tIopLoader]
+      - [0x3a4e98, .sdata, bx/ioploader]
       - [0x3a4eb0, .sdata, bx/memman]
       - [0x3a4ec8, sdata, _Unknown/func_0031AD20]
-      - [0x3a4ed8, .sdata, _Unknown/systemInit]
+      - [0x3a4ed8, .sdata, bx/ps2main]
       - [0x3a4ee0, .sdata, bx/math3d]
       - [0x3a4ef0, .sdata, input/inputparse]
       - [0x3a4fb0, sdata, input/ps2pad]

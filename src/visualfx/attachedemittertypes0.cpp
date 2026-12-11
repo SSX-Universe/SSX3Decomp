@@ -1,8 +1,10 @@
+// descriptive file name: the attached emitter types 0 to 9 (fillEmitterTypes0To9, its static initialiser and stubs); no PSP or prototype name, it sits between visualfx/cheatfx's tail and visualfx/attachedemittertypes10
 #include "common.h"
 #include "visualfx/attachedemitterfx.h"
 #include "object/particlenode.h"
+#include "cfm_sav.h"
 
-INCLUDE_ASM("_Unknown/func_002F83B0", fillEmitterTypes0To9__Fv);
+INCLUDE_ASM("visualfx/attachedemittertypes0", fillEmitterTypes0To9__Fv);
 #ifdef SKIP_ASM
 // Fills emitter types 0 to 9 of the table (ported from DevvyDont's
 // cAttachedEmitterFX_fillEmitterTypes0To9).
@@ -689,5 +691,37 @@ void fillEmitterTypes0To9()
     types[9].Chance = 1.0f;
     types[9].Pulse = 1.0f;
     types[9].PulseRate = 1.0f;
+}
+#endif
+
+INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F8FF8__Fv);
+#ifdef SKIP_ASM
+void func_002F8FF8() {}
+#endif
+
+INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F9000__FPCce);
+#ifdef SKIP_ASM
+// A variadic stub (retail has its debug printing compiled out) that returns its format string.
+const char* func_002F9000(const char* format, ...)
+{
+    return format;
+}
+#endif
+
+INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F9040__Fii);
+#ifdef SKIP_ASM
+// The static initialiser, which GCC builds from cfm_sav.h's colours. Its symbol gets this name through
+// config/static_inits.txt (scripts/rename_static_init.py).
+#endif
+
+// The $I stub of func_002F9040's unit: it runs the construction half of that unit's static initialiser.
+// Unnamed (func_002F9040): the unit's initialiser; the second argument is compared with 0xFFFF.
+void func_002F9040(int unknown1, int unknown2);
+
+INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F9818__Fv);
+#ifdef SKIP_ASM
+void func_002F9818()
+{
+    func_002F9040(1, 0xFFFF);
 }
 #endif

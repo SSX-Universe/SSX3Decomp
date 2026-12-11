@@ -22,6 +22,11 @@ void sceSifInitIopHeap(void);
 int sceFsReset(void);
 void* sceSifAllocIopHeap(int size);
 
+// Device control call (sceDevctl("dev9x:", 0x4402, ...) shuts DEV9 down).
+int sceDevctl(const char* devname, int cmd, const void* arg, unsigned int arglen, void* bufp, unsigned int buflen);
+// Finds a loaded IOP module by name (negative when not loaded).
+int sceSifSearchModuleByName(const char* name);
+
 #ifdef __cplusplus
 }
 #endif

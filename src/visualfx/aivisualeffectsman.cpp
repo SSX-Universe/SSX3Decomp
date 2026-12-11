@@ -49,7 +49,6 @@ cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan()
 }
 #endif
 
-
 INCLUDE_ASM("visualfx/aivisualeffectsman", update__22cPS2AIVisualEffectsMan);
 #ifdef SKIP_ASM
 void cPS2AIVisualEffectsMan::update()

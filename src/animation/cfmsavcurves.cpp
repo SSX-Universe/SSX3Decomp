@@ -1,7 +1,8 @@
+// descriptive file name: a unit with only cfm_sav tuning data (the physics and surface slip-friction curves, cfm_sav's colours) and its static initialiser; no PSP or prototype name, it sits between animation/gameanimmap and bx/bigfile
 #include "common.h"
 #include "cfm_sav_curves.h"
 
-INCLUDE_ASM("_Unknown/func_00315A20", func_00315A20__Fii);
+INCLUDE_ASM("animation/cfmsavcurves", func_00315A20__Fii);
 #ifdef SKIP_ASM
 // The static initialiser of the unit holding the tuning curves' defaults (DevvyDont: animation/gameanimmap.cpp).
 // Its objects in retail order: the nine physics curves, cfm_sav's Render colours, 18 surface slip-friction curves,
@@ -44,4 +45,16 @@ t2Vector cfm_sav::Surface_Physics_WipeoutRock_WipeoutRockSlipFriction[4] = { t2V
 t2Vector cfm_sav::Surface_Physics_Wood_WoodSlipFriction[4] = { t2Vector(0.0f, 0.0f), t2Vector(67.0f, 0.14641f), t2Vector(101.0f, 0.413075f), t2Vector(120.0f, 0.900004f) };
 
 #include "cfm_sav.h"
+#endif
+
+// The $I stub of func_00315A20's unit: it runs the construction half of that unit's static initialiser.
+// Unnamed (func_00315A20): the unit's initialiser; the second argument is compared with 0xFFFF.
+void func_00315A20(int unknown1, int unknown2);
+
+INCLUDE_ASM("animation/cfmsavcurves", func_00316878__Fv);
+#ifdef SKIP_ASM
+void func_00316878()
+{
+    func_00315A20(1, 0xFFFF);
+}
 #endif

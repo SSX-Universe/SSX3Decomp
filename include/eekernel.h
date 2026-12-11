@@ -71,6 +71,8 @@ int RemoveIntcHandler(int cause, int id);
 int DisableDmac(int channel);
 int AddDmacHandler2(int channel, int (*handler)(int channel, void* arg, void* addr), int next, void* arg);
 int RemoveDmacHandler(int channel, int id);
+// Replaces the running program with another executable.
+void LoadExecPS2(const char* file, int argc, char** argv);
 #ifdef __cplusplus
 }
 #endif
