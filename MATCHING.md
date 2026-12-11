@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,831 | 98.38% |
-| Partial | 226 | 1.61% |
+| Matching | 13,833 | 98.39% |
+| Partial | 224 | 1.59% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,749,740 of 3,135,756 bytes (87.69%).
+Code matched: 2,754,340 of 3,135,756 bytes (87.84%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -171,7 +171,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
 | `av/cmn/avsubtitle` | 24 | 2 | 0 | 26 |
 | `camera/race/allspinchasealgo` | 26 | 0 | 0 | 26 |
-| `online/setupman` | 25 | 1 | 0 | 26 |
+| `online/setupman` | 26 | 0 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
 | `animation/gameanimmap` | 25 | 0 | 0 | 25 |
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
@@ -269,7 +269,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/ridercollide` | 12 | 4 | 0 | 16 |
 | `be/bedbreward` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
-| `camera/trigger/cameratriggeractions` | 15 | 1 | 0 | 16 |
+| `camera/trigger/cameratriggeractions` | 16 | 0 | 0 | 16 |
 | `fe/festatenethelppopup` | 16 | 0 | 0 | 16 |
 | `fe/ovstatepreevent` | 16 | 0 | 0 | 16 |
 | `inline/feinput_1DD508` | 16 | 0 | 0 | 16 |
@@ -3845,7 +3845,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggeractions`
 
-15 matching, 1 partial, 0 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3858,12 +3858,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `get_cCTBoundObjBox(char**, cCTBoundObjBox&)` | Matching | 100.00% | 240 |
 | `get_cCTBoundObjLine(char**, cCTBoundObjLine&)` | Matching | 100.00% | 272 |
 | `get_cCTBoundObjPoint(char**, cCTBoundObjPoint&)` | Matching | 100.00% | 72 |
+| `cCTBoundObjBox::limitPoint(t4Vector &)` | Matching | 99.83% | 2896 |
 | `cCTBoundObjLine::limitPoint(t4Vector &)` | Matching | 99.76% | 1672 |
 | `cCTSpline::worldPoint(int)` | Matching | 99.72% | 1424 |
 | `get_camboundobj(char**, cCTBoundObj*&)` | Matching | 99.39% | 912 |
 | `get_camaction(char**, cCTAction*&)` | Matching | 98.72% | 568 |
 | `get_cCTBoundObjEllipse(char**, cCTBoundObjEllipse&)` | Matching | 98.33% | 240 |
-| `cCTBoundObjBox::limitPoint(t4Vector &)` | Partial | 97.52% | 2896 |
 | `get_cCTActionSwitchCam(char**, cCTActionSwitchCam&)` | Matching | 95.45% | 88 |
 
 ### `camera/trigger/cameratriggerlist`
@@ -14703,7 +14703,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `online/setupman`
 
-25 matching, 1 partial, 0 not started (26 total)
+26 matching, 0 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14716,11 +14716,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSetupMan::sendRank(char const *)` | Matching | 99.93% | 56 |
 | `cSetupMan::destroy` | Matching | 99.80% | 40 |
 | `cSetupMan::selectRow(int)` | Matching | 99.69% | 272 |
+| `cSetupMan::update` | Matching | 99.60% | 1704 |
 | `cSetupMan::construct(int, bool, bool)` | Matching | 99.58% | 104 |
 | `cSetupMan::abort(int)` | Matching | 99.54% | 280 |
 | `cSetupMan::opponentConfirmed(int)` | Matching | 99.53% | 264 |
 | `cSetupMan::opponentCancelled` | Matching | 99.35% | 192 |
-| `cSetupMan::update` | Partial | 98.96% | 1704 |
 | `cSetupMan::~cSetupMan(void)` | Matching | 98.96% | 384 |
 | `cSetupMan::setSetting(int, int)` | Matching | 98.32% | 288 |
 | `cSetupMan::confirmCharacter(void *)` | Matching | 98.23% | 296 |
