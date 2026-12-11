@@ -89,7 +89,7 @@ public:
     virtual void load();
     void gainFocus();
     void loadTexture(int kind); // kind is unused here
-    int getTexID(int index) { return mTexID[index]; } // unnamed (no caller)
+    int getTexttureID(int index) { return mTexID[index]; } // named after cFELoadScreen::getTexttureID (PSP); no caller
     void purge();
     bool loseFocus();
     void update();
@@ -194,7 +194,7 @@ public:
     bool render();
     // Loads the screen's pictures for kind 1 (hint) or 2 (plain) (unnamed; see docs/unnamed_symbols.md).
     void loadTexture(int kind); // PSP name (loadTexture(void) there; the PS2 takes the kind)
-    int getTexID(int index) { return mTexID[index]; } // unnamed (no caller)
+    int getTexttureID(int index) { return mTexID[index]; } // PSP name (its spelling); no caller
 
     /* 0x10 */ int mTexID[2];
     /* 0x18 */ int SplashTexID;

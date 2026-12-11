@@ -32,7 +32,7 @@ public:
     void initLoadScreen();
     void initSaveScreen();
     void startSave();
-    void setTypeOfQuit(int type) { mTypeOfQuit = type; } // unnamed
+    void setQuitPath(int type) { mTypeOfQuit = type; } // PSP name
 
     static int mScreenAction; // 1 create, 2 load, 3 save
 

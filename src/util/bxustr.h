@@ -15,6 +15,6 @@ void usprintf(unsigned short* dest, const char* format, ...);
 unsigned short* strncpy(unsigned short* dest, const unsigned short* src, int size);
 
 // Appends src to dest (unnamed; see docs/unnamed_symbols.md).
-unsigned short* strcat(unsigned short* dest, const unsigned short* src); // descriptive name
+unsigned short* strcat(unsigned short* dest, const unsigned short* src); // PSP name
 
 #endif /* UTIL_BXUSTR_H */

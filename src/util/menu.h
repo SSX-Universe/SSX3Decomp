@@ -417,7 +417,7 @@ public:
     void render(const tRect& rect);
     void setEnum(int* value) { Enum = value; }  // PSP name
     void setCaption(const char* caption) { Caption = caption; }  // PSP name
-    const char* getCaption() { return Caption; }  // descriptive name
+    const char* getCaption() const { return Caption; } // July 17 name
 
     /* 0x14 */ const char* Caption;
     /* 0x18 */ int NumTags;

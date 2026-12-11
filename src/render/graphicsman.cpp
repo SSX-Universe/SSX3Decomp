@@ -73,9 +73,9 @@ void cGraphicsMan::ForceActiveDrawState(const sDrawState& state)
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", SetTexRefs__12cGraphicsManiPC11tTextureRef);
+INCLUDE_ASM("render/graphicsman", SetTextureRefs__12cGraphicsManiPC11tTextureRef);
 #ifdef SKIP_ASM
-void cGraphicsMan::SetTexRefs(int count, const tTextureRef* refs)
+void cGraphicsMan::SetTextureRefs(int count, const tTextureRef* refs)
 {
     mNumTexRefs = count;
     MEM_copy(mTexRefs, refs, count * sizeof(tTextureRef));

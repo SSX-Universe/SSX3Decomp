@@ -23,10 +23,10 @@ INCLUDE_ASM("inline/loadscreens_243AB8", __15cGameLoadScreen);
 
 INCLUDE_RODATA("inline/loadscreens_243AB8", _vt$11cLoadScreen);
 
-INCLUDE_ASM("inline/loadscreens_243AB8", getTexID__15cGameLoadScreeni);
+INCLUDE_ASM("inline/loadscreens_243AB8", getTexttureID__15cGameLoadScreeni);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", _$_13cFELoadScreen);
 
 INCLUDE_ASM("inline/loadscreens_243AB8", __13cFELoadScreen);
 
-INCLUDE_ASM("inline/loadscreens_243AB8", getTexID__13cFELoadScreeni);
+INCLUDE_ASM("inline/loadscreens_243AB8", getTexttureID__13cFELoadScreeni);

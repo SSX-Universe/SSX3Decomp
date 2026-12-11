@@ -484,12 +484,12 @@ void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", CalcSortZ__15cPS2GraphicsManPv);
+INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 // The integer depth-sort key of a point: rebuilds the matrices first when they are stale, then on VU0 transforms the
 // point by the 0x58A0 matrix, scales its w by the vector at 0x5920 (w), clamps it to 0..its x and converts it
 // (DevvyDont's cPS2GraphicsMan_CalcSortZ, structure only; one hand-written block).
-int cPS2GraphicsMan::CalcSortZ(void* point)
+int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 {
     long sortZ;
     if (Unknown6B90 == 0) {
@@ -528,7 +528,7 @@ int cPS2GraphicsMan::CalcSortZ(void* point)
                          "cfc2.ni    %0, $vi1
 "
                          : "=&r"(sortZ)
-                         : "r"(this), "r"(point), "r"(&Unknown58A0)
+                         : "r"(this), "r"(&point), "r"(&Unknown58A0)
                          : "memory");
     return (int)sortZ;
 }

@@ -11,55 +11,55 @@
 0x00441360 literal
 0x00441378 literal
 0x00445E40 static GetScriptSectionMode::sModes
-0x00445E70 static MakeAnimDeltaFunc::sTypes // descriptive
-0x00445E98 static MakeAnimComboFunc::sTypes // descriptive
-0x00445ED0 static MakeAnimTeeterFunc::sTypes // descriptive
-0x00445EF8 static MakeConveyorFunc::sTypes // descriptive
-0x00445F28 static MakeFloatingFunc::sTypes // descriptive
-0x00445F48 static MakeAnimObjectFunc::sTypes // descriptive
-0x00445F70 static MakeBoostFunc::sTypes // descriptive
-0x00445F90 static MakeObjectFunc::sTypes // descriptive
-0x00445FA0 static MakeDeadFadeFunc::sTypes // descriptive
-0x00445FB0 static MakeDebounceFunc::sTypes // descriptive
-0x00445FC0 static MakeFlagFunc::sTypes // descriptive
-0x00446028 static MakeFenceFunc::sTypes // descriptive
-0x00446038 static MakeFlexBridgeFunc::sTypes // descriptive
-0x00446060 static MakeMeshAnimFunc::sTypes // descriptive
-0x004460A0 static AddRollerFunc::sTypes // descriptive
-0x004460B0 static MakeParticleFunc::sTypes // descriptive
-0x00446190 static AddRiderPositionFunc::sTypes // descriptive
-0x004461A8 static AddParentFunc::sTypes // descriptive
-0x004461C0 static AddChildFunc::sTypes // descriptive
-0x004461D8 static AddSplineFunc::sTypes // descriptive
-0x00446208 static AddMultiSplineFunc::sTypes // descriptive
-0x00446238 static AddUVScrollFunc::sTypes // descriptive
-0x00446268 static AddTexFlipFunc::sTypes // descriptive
-0x00446280 static AddBoostFunc::sTypes // descriptive
-0x004462A0 static AddParticleFunc::sTypes // descriptive
-0x00446380 static func_002FEE98::sTypes // descriptive
-0x00446470 static AddRailFunc::sTypes // descriptive
-0x00446480 static MakeFloatRailFunc::sTypes // descriptive
-0x004464D8 static MakeSpringRailFunc::sTypes // descriptive
-0x00446530 static AIEventFunc::sTypes // descriptive
-0x00446540 static SignalFunc::sTypes // descriptive
-0x00446550 static AttachAudioFunc::sTypes // descriptive
-0x00446560 static DetachAudioFunc::sTypes // descriptive
-0x00446570 static CollectInstFunc::sTypes // descriptive
-0x004465C8 static SectionFunc::sTypes // descriptive
-0x004465D8 static Crowd2dFunc::sTypes // descriptive
+0x00445E70 static MakeAnimDeltaFunc::types // PSP name
+0x00445E98 static MakeAnimComboFunc::types // PSP name
+0x00445ED0 static MakeAnimTeeterFunc::types // PSP name
+0x00445EF8 static MakeConveyorFunc::types // PSP name
+0x00445F28 static MakeFloatingFunc::types // PSP name
+0x00445F48 static MakeAnimObjectFunc::types // PSP name
+0x00445F70 static MakeBoostFunc::types // PSP name
+0x00445F90 static MakeObjectFunc::types // PSP name
+0x00445FA0 static MakeDeadFadeFunc::types // PSP name
+0x00445FB0 static MakeDebounceFunc::types // PSP name
+0x00445FC0 static MakeFlagFunc::types // PSP name
+0x00446028 static MakeFenceFunc::types // PSP name
+0x00446038 static MakeFlexBridgeFunc::types // PSP name
+0x00446060 static MakeMeshAnimFunc::types // PSP name
+0x004460A0 static AddRollerFunc::types // PSP name
+0x004460B0 static MakeParticleFunc::types // descriptive
+0x00446190 static AddRiderPositionFunc::types // PSP name
+0x004461A8 static AddParentFunc::types // PSP name
+0x004461C0 static AddChildFunc::types // PSP name
+0x004461D8 static AddSplineFunc::types // PSP name
+0x00446208 static AddMultiSplineFunc::types // PSP name
+0x00446238 static AddUVScrollFunc::types // PSP name
+0x00446268 static AddTexFlipFunc::types // PSP name
+0x00446280 static AddBoostFunc::types // PSP name
+0x004462A0 static AddParticleFunc::types // descriptive
+0x00446380 static AddDynamicParticleFunc::types // descriptive
+0x00446470 static AddRailFunc::types // PSP name
+0x00446480 static MakeFloatRailFunc::types // PSP name
+0x004464D8 static MakeSpringRailFunc::types // PSP name
+0x00446530 static AIEventFunc::types // PSP name
+0x00446540 static SignalFunc::types // PSP name
+0x00446550 static AttachAudioFunc::types // PSP name
+0x00446560 static DetachAudioFunc::types // PSP name
+0x00446570 static CollectInstFunc::types // PSP name
+0x004465C8 static SectionFunc::types // PSP name
+0x004465D8 static Crowd2dFunc::types // PSP name
 0x004465E8 static isGamePath::sPaths // descriptive
 0x004465F8 static isGameMode::sModes // descriptive
 0x00446618 static isGameEvent::sEvents // descriptive
-0x00446650 static UpdateDisplayTrickFunc::sTypes // descriptive
-0x00446690 static CameraShakeFunc::sTypes // descriptive
-0x004466A0 static AddMagnetFunc::sTypes // descriptive
-0x004466B0 static AddHaloFunc::sTypes // descriptive
-0x004466D8 static MiniAvalancheFunc::sTypes // descriptive
-0x004467A0 static SetAvalancheEmitterDataFunc::sTypes // descriptive
-0x00446880 static DangerStartFunc::sTypes // descriptive
-0x00446890 static MultiParticleFunc::sTypes // descriptive
-0x00446970 static MultiParticleInstFunc::sTypes // descriptive
-0x00446980 static func_00306E68::sTypes // descriptive
+0x00446650 static UpdateDisplayTrickFunc::types // PSP name
+0x00446690 static CameraShakeFunc::types // PSP name
+0x004466A0 static AddMagnetFunc::types // PSP name
+0x004466B0 static AddHaloFunc::types // PSP name
+0x004466D8 static MiniAvalancheFunc::types // descriptive
+0x004467A0 static SetAvalancheEmitterDataFunc::types // descriptive
+0x00446880 static DangerStartFunc::types // PSP name
+0x00446890 static MultiParticleFunc::types // PSP name
+0x00446970 static MultiParticleInstFunc::types // PSP name
+0x00446980 static CheckGateFunc::types // PSP name
 0x0044C378 static Temporal_Reference_Base
 0x0044C37C static True_Framenum_max
 0x0044C380 static Temporal_Reference_GOP_Reset
@@ -75,9 +75,9 @@
 0x0044FFA0 field D_0044FF90 // +0x10
 0x0044FFB0 field D_0044FFA8 // +0x8
 0x00450B8A field gRandArray // +0x2
-0x00450C0C static reserveop::nextid // descriptive
+0x00450C0C static reserveop::opcount // PSP name
 0x00450C40 static lasthandle (filedev file static; clashes with salloc lasthandle 0x44C478) // descriptive
-0x00450DA4 static func_003E62B0::trapflag // descriptive
+0x00450DA4 static DEBUG_break::trapflag // descriptive
 0x00450E00 static SYNCTASK_add::reentry // PSP name
 0x00450E04 static SYNCTASK_run::lastsystemtask // descriptive
 0x004512D8 static _BuddyApiProd::_ProdList // descriptive
@@ -1177,69 +1177,69 @@
 0x004A3BA0 literal
 0x004A3BB8 literal
 0x004A3BD8 static cameraShake::sShakeTypes
-0x004A3BE0 static MakeCounterFunc::sTypes // descriptive
+0x004A3BE0 static MakeCounterFunc::types // PSP name
 0x004A3BE8 literal
 0x004A3BF0 literal
 0x004A3BF8 literal
-0x004A3C00 static MakeDeadFunc::sTypes // descriptive
+0x004A3C00 static MakeDeadFunc::types // PSP name
 0x004A3C08 literal
-0x004A3C10 static HideInstanceFunc::sTypes // descriptive
+0x004A3C10 static HideInstanceFunc::types // descriptive
 0x004A3C18 literal
-0x004A3C20 static ShowInstanceFunc::sTypes // descriptive
-0x004A3C28 static PlayAudioFunc::sTypes // descriptive
-0x004A3C30 static ExpireFunc::sTypes // descriptive
-0x004A3C38 static LoseFocusFunc::sTypes // descriptive
-0x004A3C40 static TransportFunc::sTypes // descriptive
-0x004A3C48 static SetupMissionRiderFunc::sTypes // descriptive
-0x004A3C50 static RailFunc::sTypes // descriptive
-0x004A3C58 static NISFunc::sTypes // descriptive
-0x004A3C60 static CollectPoolFunc::sTypes // descriptive
-0x004A3C68 static CollectFunc::sTypes // descriptive
-0x004A3C70 static MissionFunc::sTypes // descriptive
-0x004A3C78 static MovieFunc::sTypes // descriptive
-0x004A3C80 static CollectCountFunc::sTypes // descriptive
-0x004A3C88 static AnimFrameFunc::sTypes // descriptive
-0x004A3C90 static AnimDirFunc::sTypes // descriptive
-0x004A3C98 static FrameUpdateEventFunc::sTypes // descriptive
-0x004A3CA0 static GotoTaskFunc::sTypes // descriptive
-0x004A3CA8 static AdvanceToTaskFunc::sTypes // descriptive
-0x004A3CB0 static RiderInVolumeFunc::sTypes // descriptive
-0x004A3CB8 static SetGamePathFunc::sTypes // descriptive
-0x004A3CC0 static SetGameModeFunc::sTypes // descriptive
-0x004A3CC8 static RemoveModifierFunc::sTypes // descriptive
-0x004A3CD0 static IsGamePathFunc::sTypes // descriptive
-0x004A3CD8 static IsGameModeFunc::sTypes // descriptive
-0x004A3CE0 static IsGameEventFunc::sTypes // descriptive
-0x004A3CE8 static SetCurrentInstanceFunc::sTypes // descriptive
-0x004A3CF0 static ProcessFunc::sTypes // descriptive
-0x004A3CF8 static EndMissionFunc::sTypes // descriptive
-0x004A3D00 static EndProcessFunc::sTypes // descriptive
-0x004A3D08 static EndTaskFunc::sTypes // descriptive
-0x004A3D10 static RiderActionFunc::sTypes // descriptive
-0x004A3D18 static HasActiveObjectFunc::sTypes // descriptive
-0x004A3D20 static AIRandomFunc::sTypes // descriptive
-0x004A3D28 static CurrentTrickFunc::sTypes // descriptive
-0x004A3D30 static RiderMetricFunc::sTypes // descriptive
-0x004A3D38 static Crowd3dFunc::sTypes // descriptive
-0x004A3D40 static UpdateDisplayPointsFunc::sTypes // descriptive
-0x004A3D48 static UpdateDisplayCountFunc::sTypes // descriptive
-0x004A3D50 static UpdateDisplayTicksFunc::sTypes // descriptive
-0x004A3D58 static UpdateDisplayHeightFunc::sTypes // descriptive
-0x004A3D60 static PassthroughGateFunc::sTypes // descriptive
-0x004A3D68 static AddFadeFunc::sTypes // descriptive
-0x004A3D70 static ReplayFunc::sTypes // descriptive
-0x004A3D78 static RiderHeightFunc::sTypes // descriptive
-0x004A3D80 static AddDebounceFunc::sTypes // descriptive
-0x004A3D88 static CameraFunc::sTypes // descriptive
-0x004A3D90 static LightningFunc::sTypes // descriptive
-0x004A3D98 static TriggerMiniAvalancheFunc::sTypes // descriptive
-0x004A3DA0 static AddAvaSplineFunc::sTypes // descriptive
-0x004A3DA8 static IsIconEnabledFunc::sTypes // descriptive
-0x004A3DB0 static MessageCenterFunc::sTypes // descriptive
-0x004A3DB8 static DangerEndFunc::sTypes // descriptive
-0x004A3DC0 static EnableDangerZoneFunc::sTypes // descriptive
-0x004A3DC8 static DisableDangerZoneFunc::sTypes // descriptive
-0x004A3DD0 static func_00307020::sTypes // descriptive
+0x004A3C20 static ShowInstanceFunc::types // descriptive
+0x004A3C28 static PlayAudioFunc::types // PSP name
+0x004A3C30 static ExpireFunc::types // PSP name
+0x004A3C38 static LoseFocusFunc::types // descriptive
+0x004A3C40 static TransportFunc::types // descriptive
+0x004A3C48 static SetupMissionRiderFunc::types // descriptive
+0x004A3C50 static RailFunc::types // PSP name
+0x004A3C58 static NISFunc::types // PSP name
+0x004A3C60 static CollectPoolFunc::types // PSP name
+0x004A3C68 static CollectFunc::types // descriptive
+0x004A3C70 static MissionFunc::types // PSP name
+0x004A3C78 static MovieFunc::types // PSP name
+0x004A3C80 static CollectCountFunc::types // descriptive
+0x004A3C88 static AnimFrameFunc::types // descriptive
+0x004A3C90 static AnimDirFunc::types // descriptive
+0x004A3C98 static FrameUpdateEventFunc::types // PSP name
+0x004A3CA0 static GotoTaskFunc::types // descriptive
+0x004A3CA8 static AdvanceToTaskFunc::types // descriptive
+0x004A3CB0 static RiderInVolumeFunc::types // descriptive
+0x004A3CB8 static SetGamePathFunc::types // descriptive
+0x004A3CC0 static SetGameModeFunc::types // PSP name
+0x004A3CC8 static RemoveModifierFunc::types // PSP name
+0x004A3CD0 static IsGamePathFunc::types // descriptive
+0x004A3CD8 static IsGameModeFunc::types // descriptive
+0x004A3CE0 static IsGameEventFunc::types // descriptive
+0x004A3CE8 static SetCurrentInstanceFunc::types // descriptive
+0x004A3CF0 static ProcessFunc::types // PSP name
+0x004A3CF8 static EndMissionFunc::types // descriptive
+0x004A3D00 static EndProcessFunc::types // descriptive
+0x004A3D08 static EndTaskFunc::types // descriptive
+0x004A3D10 static RiderActionFunc::types // descriptive
+0x004A3D18 static HasActiveObjectFunc::types // PSP name
+0x004A3D20 static AIRandomFunc::types // PSP name
+0x004A3D28 static CurrentTrickFunc::types // descriptive
+0x004A3D30 static RiderMetricFunc::types // descriptive
+0x004A3D38 static Crowd3dFunc::types // PSP name
+0x004A3D40 static UpdateDisplayPointsFunc::types // PSP name
+0x004A3D48 static UpdateDisplayCountFunc::types // PSP name
+0x004A3D50 static UpdateDisplayTicksFunc::types // PSP name
+0x004A3D58 static UpdateDisplayHeightFunc::types // descriptive
+0x004A3D60 static PassthroughGateFunc::types // descriptive
+0x004A3D68 static AddFadeFunc::types // PSP name
+0x004A3D70 static ReplayFunc::types // descriptive
+0x004A3D78 static RiderHeightFunc::types // descriptive
+0x004A3D80 static AddDebounceFunc::types // PSP name
+0x004A3D88 static CameraFunc::types // PSP name
+0x004A3D90 static LightningFunc::types // descriptive
+0x004A3D98 static TriggerMiniAvalancheFunc::types // descriptive
+0x004A3DA0 static AddAvaSplineFunc::types // descriptive
+0x004A3DA8 static IsIconEnabledFunc::types // descriptive
+0x004A3DB0 static MessageCenterFunc::types // PSP name
+0x004A3DB8 static DangerEndFunc::types // descriptive
+0x004A3DC0 static EnableDangerZoneFunc::types // PSP name
+0x004A3DC8 static DisableDangerZoneFunc::types // descriptive
+0x004A3DD0 static ShowMessageIconFunc::types // PSP name
 0x004A3DF0 literal
 0x004A3E88 literal
 0x004A3E98 literal
@@ -1380,7 +1380,7 @@
 0x004A4A80 literal
 0x004A4A88 literal
 0x004A4A90 literal
-0x004A4A94 static func_003EF090::cachedoffset // descriptive
+0x004A4A94 static LobbyZone::cachedoffset // descriptive
 0x004A4AD0 literal
 0x004A4AD8 literal
 0x004A4AE0 literal
@@ -1461,8 +1461,8 @@
 0x004A4DA8 static kWPR_Weather // PSP name
 0x004A4DB0 static kWPR_Danger // PSP name
 0x004A4DC0 static UnknownInvalidRegionType
-0x004A4DE8 static cCTBoundObjBox::limitPoint::axes (guard) // descriptive
-0x004A4DEC static cCTVolumeBox::containsPoint::axes (guard) // descriptive
+0x004A4DE8 static cCTBoundObjBox::limitPoint::Normal (guard) // PSP name
+0x004A4DEC static cCTVolumeBox::containsPoint::Normal (guard) // PSP name
 0x004A4DF0 static UnknownInvalidRegionType
 0x004A4DF8 static kAnimIDInvalid // PSP name
 0x004A4E00 static kNullNameField // PSP name
@@ -1598,7 +1598,7 @@
 0x004A51C0 static kWPR_Lighting // PSP name
 0x004A51C8 static kWPR_Weather // PSP name
 0x004A51D0 static kWPR_Danger // PSP name
-0x004A51D8 static cSSXScriptEngine::GetAnchorOrientation::offsets (guard) // descriptive
+0x004A51D8 static cSSXScriptEngine::GetAnchorOrientation::kPodiumOffsetTable (guard) // PSP name
 0x004A51E0 static kAnimIDInvalid // PSP name
 0x004A51E8 static kNullNameField // PSP name
 0x004A51EC field kNullNameField // +0x4
@@ -1736,174 +1736,174 @@
 0x004A55A0 static kWPR_Weather // PSP name
 0x004A55A8 static kWPR_Danger // PSP name
 0x004A55BC field kSplashScreenCenter // +0x4
-0x004A55C0 static MakeAnimDeltaFunc::sDefaults (guard) // descriptive
-0x004A55C4 static MakeAnimComboFunc::sDefaults (guard) // descriptive
-0x004A55C8 static MakeAnimTeeterFunc::sDefaults (guard) // descriptive
-0x004A55CC static MakeConveyorFunc::sDefaults (guard) // descriptive
-0x004A55D0 static MakeCounterFunc::sDefaults (guard) // descriptive
-0x004A55D4 static MakeFloatingFunc::sDefaults (guard) // descriptive
-0x004A55D8 static MakeAnimObjectFunc::sDefaults (guard) // descriptive
-0x004A55DC static MakeBoostFunc::sDefaults (guard) // descriptive
-0x004A55E0 static MakeObjectFunc::sDefaults (guard) // descriptive
-0x004A55E4 static MakeDeadFunc::sDefaults (guard) // descriptive
-0x004A55E8 static MakeDeadFadeFunc::sDefaults (guard) // descriptive
-0x004A55EC static MakeDebounceFunc::sDefaults (guard) // descriptive
-0x004A55F0 static MakeFlagFunc::sDefaults (guard) // descriptive
-0x004A55F4 static MakeFenceFunc::sDefaults (guard) // descriptive
-0x004A55F8 static MakeFlexBridgeFunc::sDefaults (guard) // descriptive
-0x004A55FC static MakeMeshAnimFunc::sDefaults (guard) // descriptive
-0x004A5600 static AddRollerFunc::sDefaults (guard) // descriptive
-0x004A5604 static MakeParticleFunc::sDefaults (guard) // descriptive
-0x004A5608 static AddRiderPositionFunc::sDefaults (guard) // descriptive
-0x004A560C static AddParentFunc::sDefaults (guard) // descriptive
-0x004A5610 static AddChildFunc::sDefaults (guard) // descriptive
-0x004A5614 static AddSplineFunc::sDefaults (guard) // descriptive
-0x004A5618 static AddMultiSplineFunc::sDefaults (guard) // descriptive
-0x004A561C static AddUVScrollFunc::sDefaults (guard) // descriptive
-0x004A5620 static AddTexFlipFunc::sDefaults (guard) // descriptive
-0x004A5624 static AddBoostFunc::sDefaults (guard) // descriptive
-0x004A5628 static AddParticleFunc::sDefaults (guard) // descriptive
-0x004A562C static func_002FEE98::sDefaults (guard) // descriptive
-0x004A5630 static AddRailFunc::sDefaults (guard) // descriptive
-0x004A5634 static MakeFloatRailFunc::sDefaults (guard) // descriptive
-0x004A5638 static MakeSpringRailFunc::sDefaults (guard) // descriptive
-0x004A563C static AIEventFunc::sDefaults (guard) // descriptive
-0x004A5640 static SignalFunc::sDefaults (guard) // descriptive
-0x004A5648 static HideInstanceFunc::sDefaults // descriptive
+0x004A55C0 static MakeAnimDeltaFunc::init (guard) // PSP name
+0x004A55C4 static MakeAnimComboFunc::init (guard) // PSP name
+0x004A55C8 static MakeAnimTeeterFunc::init (guard) // PSP name
+0x004A55CC static MakeConveyorFunc::init (guard) // PSP name
+0x004A55D0 static MakeCounterFunc::init (guard) // PSP name
+0x004A55D4 static MakeFloatingFunc::init (guard) // PSP name
+0x004A55D8 static MakeAnimObjectFunc::init (guard) // PSP name
+0x004A55DC static MakeBoostFunc::init (guard) // PSP name
+0x004A55E0 static MakeObjectFunc::init (guard) // PSP name
+0x004A55E4 static MakeDeadFunc::init (guard) // PSP name
+0x004A55E8 static MakeDeadFadeFunc::init (guard) // PSP name
+0x004A55EC static MakeDebounceFunc::init (guard) // PSP name
+0x004A55F0 static MakeFlagFunc::init (guard) // PSP name
+0x004A55F4 static MakeFenceFunc::init (guard) // PSP name
+0x004A55F8 static MakeFlexBridgeFunc::init (guard) // PSP name
+0x004A55FC static MakeMeshAnimFunc::init (guard) // PSP name
+0x004A5600 static AddRollerFunc::init (guard) // PSP name
+0x004A5604 static MakeParticleFunc::init (guard) // descriptive
+0x004A5608 static AddRiderPositionFunc::init (guard) // PSP name
+0x004A560C static AddParentFunc::init (guard) // PSP name
+0x004A5610 static AddChildFunc::init (guard) // PSP name
+0x004A5614 static AddSplineFunc::init (guard) // PSP name
+0x004A5618 static AddMultiSplineFunc::init (guard) // PSP name
+0x004A561C static AddUVScrollFunc::init (guard) // PSP name
+0x004A5620 static AddTexFlipFunc::init (guard) // PSP name
+0x004A5624 static AddBoostFunc::init (guard) // PSP name
+0x004A5628 static AddParticleFunc::init (guard) // descriptive
+0x004A562C static AddDynamicParticleFunc::init (guard) // descriptive
+0x004A5630 static AddRailFunc::init (guard) // PSP name
+0x004A5634 static MakeFloatRailFunc::init (guard) // PSP name
+0x004A5638 static MakeSpringRailFunc::init (guard) // PSP name
+0x004A563C static AIEventFunc::init (guard) // PSP name
+0x004A5640 static SignalFunc::init (guard) // PSP name
+0x004A5648 static HideInstanceFunc::init // descriptive
 0x004A564C field HideInstanceFunc::sDefaults // +0x4
-0x004A5650 static HideInstanceFunc::sDefaults (guard) // descriptive
-0x004A5658 static ShowInstanceFunc::sDefaults // descriptive
+0x004A5650 static HideInstanceFunc::init (guard) // descriptive
+0x004A5658 static ShowInstanceFunc::init // descriptive
 0x004A565C field ShowInstanceFunc::sDefaults // +0x4
-0x004A5660 static ShowInstanceFunc::sDefaults (guard) // descriptive
-0x004A5664 static PlayAudioFunc::sDefaults (guard) // descriptive
-0x004A5668 static AttachAudioFunc::sDefaults (guard) // descriptive
-0x004A566C static DetachAudioFunc::sDefaults (guard) // descriptive
-0x004A5670 static ExpireFunc::sDefaults (guard) // descriptive
-0x004A5678 static LoseFocusFunc::sDefaults // descriptive
+0x004A5660 static ShowInstanceFunc::init (guard) // descriptive
+0x004A5664 static PlayAudioFunc::init (guard) // PSP name
+0x004A5668 static AttachAudioFunc::init (guard) // PSP name
+0x004A566C static DetachAudioFunc::init (guard) // PSP name
+0x004A5670 static ExpireFunc::init (guard) // PSP name
+0x004A5678 static LoseFocusFunc::init // descriptive
 0x004A567C field LoseFocusFunc::sDefaults // +0x4
-0x004A5680 static LoseFocusFunc::sDefaults (guard) // descriptive
-0x004A5688 static TransportFunc::sDefaults // descriptive
+0x004A5680 static LoseFocusFunc::init (guard) // descriptive
+0x004A5688 static TransportFunc::init // descriptive
 0x004A568C field TransportFunc::sDefaults // +0x4
-0x004A5690 static TransportFunc::sDefaults (guard) // descriptive
-0x004A5698 static SetupMissionRiderFunc::sDefaults // descriptive
+0x004A5690 static TransportFunc::init (guard) // descriptive
+0x004A5698 static SetupMissionRiderFunc::init // descriptive
 0x004A569C field SetupMissionRiderFunc::sDefaults // +0x4
-0x004A56A0 static SetupMissionRiderFunc::sDefaults (guard) // descriptive
-0x004A56A4 static RailFunc::sDefaults (guard) // descriptive
-0x004A56A8 static NISFunc::sDefaults (guard) // descriptive
-0x004A56AC static CollectPoolFunc::sDefaults (guard) // descriptive
-0x004A56B0 static CollectInstFunc::sDefaults (guard) // descriptive
-0x004A56B4 static CollectFunc::sDefaults // descriptive
-0x004A56B8 static MissionFunc::sDefaults (guard) // descriptive
-0x004A56BC static MovieFunc::sDefaults (guard) // descriptive
-0x004A56C0 static CollectCountFunc::sDefaults // descriptive
+0x004A56A0 static SetupMissionRiderFunc::init (guard) // descriptive
+0x004A56A4 static RailFunc::init (guard) // PSP name
+0x004A56A8 static NISFunc::init (guard) // PSP name
+0x004A56AC static CollectPoolFunc::init (guard) // PSP name
+0x004A56B0 static CollectInstFunc::init (guard) // PSP name
+0x004A56B4 static CollectFunc::init // descriptive
+0x004A56B8 static MissionFunc::init (guard) // PSP name
+0x004A56BC static MovieFunc::init (guard) // PSP name
+0x004A56C0 static CollectCountFunc::init // descriptive
 0x004A56C4 field CollectCountFunc::sDefaults // +0x4
-0x004A56C8 static CollectCountFunc::sDefaults (guard) // descriptive
-0x004A56D0 static AnimFrameFunc::sDefaults // descriptive
+0x004A56C8 static CollectCountFunc::init (guard) // descriptive
+0x004A56D0 static AnimFrameFunc::init // descriptive
 0x004A56D4 field AnimFrameFunc::sDefaults // +0x4
-0x004A56D8 static AnimFrameFunc::sDefaults (guard) // descriptive
-0x004A56E0 static AnimDirFunc::sDefaults // descriptive
+0x004A56D8 static AnimFrameFunc::init (guard) // descriptive
+0x004A56E0 static AnimDirFunc::init // descriptive
 0x004A56E4 field AnimDirFunc::sDefaults // +0x4
-0x004A56E8 static AnimDirFunc::sDefaults (guard) // descriptive
-0x004A56EC static FrameUpdateEventFunc::sDefaults (guard) // descriptive
-0x004A56F0 static GotoTaskFunc::sDefaults // descriptive
+0x004A56E8 static AnimDirFunc::init (guard) // descriptive
+0x004A56EC static FrameUpdateEventFunc::init (guard) // PSP name
+0x004A56F0 static GotoTaskFunc::init // descriptive
 0x004A56F4 field GotoTaskFunc::sDefaults // +0x4
-0x004A56F8 static GotoTaskFunc::sDefaults (guard) // descriptive
-0x004A5700 static AdvanceToTaskFunc::sDefaults // descriptive
+0x004A56F8 static GotoTaskFunc::init (guard) // descriptive
+0x004A5700 static AdvanceToTaskFunc::init // descriptive
 0x004A5704 field AdvanceToTaskFunc::sDefaults // +0x4
-0x004A5708 static AdvanceToTaskFunc::sDefaults (guard) // descriptive
-0x004A5710 static RiderInVolumeFunc::sDefaults // descriptive
+0x004A5708 static AdvanceToTaskFunc::init (guard) // descriptive
+0x004A5710 static RiderInVolumeFunc::init // descriptive
 0x004A5714 field RiderInVolumeFunc::sDefaults // +0x4
-0x004A5718 static RiderInVolumeFunc::sDefaults (guard) // descriptive
-0x004A5720 static SetGamePathFunc::sDefaults // descriptive
+0x004A5718 static RiderInVolumeFunc::init (guard) // descriptive
+0x004A5720 static SetGamePathFunc::init // descriptive
 0x004A5724 field SetGamePathFunc::sDefaults // +0x4
-0x004A5728 static SetGamePathFunc::sDefaults (guard) // descriptive
-0x004A572C static SetGameModeFunc::sDefaults (guard) // descriptive
-0x004A5730 static SectionFunc::sDefaults (guard) // descriptive
-0x004A5734 static RemoveModifierFunc::sDefaults (guard) // descriptive
-0x004A5738 static IsGamePathFunc::sDefaults // descriptive
+0x004A5728 static SetGamePathFunc::init (guard) // descriptive
+0x004A572C static SetGameModeFunc::init (guard) // PSP name
+0x004A5730 static SectionFunc::init (guard) // PSP name
+0x004A5734 static RemoveModifierFunc::init (guard) // PSP name
+0x004A5738 static IsGamePathFunc::init // descriptive
 0x004A573C field IsGamePathFunc::sDefaults // +0x4
-0x004A5740 static IsGamePathFunc::sDefaults (guard) // descriptive
-0x004A5748 static IsGameModeFunc::sDefaults // descriptive
+0x004A5740 static IsGamePathFunc::init (guard) // descriptive
+0x004A5748 static IsGameModeFunc::init // descriptive
 0x004A574C field IsGameModeFunc::sDefaults // +0x4
-0x004A5750 static IsGameModeFunc::sDefaults (guard) // descriptive
-0x004A5758 static IsGameEventFunc::sDefaults // descriptive
+0x004A5750 static IsGameModeFunc::init (guard) // descriptive
+0x004A5758 static IsGameEventFunc::init // descriptive
 0x004A575C field IsGameEventFunc::sDefaults // +0x4
-0x004A5760 static IsGameEventFunc::sDefaults (guard) // descriptive
-0x004A5768 static SetCurrentInstanceFunc::sDefaults // descriptive
+0x004A5760 static IsGameEventFunc::init (guard) // descriptive
+0x004A5768 static SetCurrentInstanceFunc::init // descriptive
 0x004A576C field SetCurrentInstanceFunc::sDefaults // +0x4
-0x004A5770 static SetCurrentInstanceFunc::sDefaults (guard) // descriptive
-0x004A5774 static ProcessFunc::sDefaults (guard) // descriptive
-0x004A5778 static EndMissionFunc::sDefaults // descriptive
+0x004A5770 static SetCurrentInstanceFunc::init (guard) // descriptive
+0x004A5774 static ProcessFunc::init (guard) // PSP name
+0x004A5778 static EndMissionFunc::init // descriptive
 0x004A577C field EndMissionFunc::sDefaults // +0x4
-0x004A5780 static EndMissionFunc::sDefaults (guard) // descriptive
-0x004A5788 static EndProcessFunc::sDefaults // descriptive
+0x004A5780 static EndMissionFunc::init (guard) // descriptive
+0x004A5788 static EndProcessFunc::init // descriptive
 0x004A578C field EndProcessFunc::sDefaults // +0x4
-0x004A5790 static EndProcessFunc::sDefaults (guard) // descriptive
-0x004A5798 static EndTaskFunc::sDefaults // descriptive
+0x004A5790 static EndProcessFunc::init (guard) // descriptive
+0x004A5798 static EndTaskFunc::init // descriptive
 0x004A579C field EndTaskFunc::sDefaults // +0x4
-0x004A57A0 static EndTaskFunc::sDefaults (guard) // descriptive
-0x004A57A8 static RiderActionFunc::sDefaults // descriptive
+0x004A57A0 static EndTaskFunc::init (guard) // descriptive
+0x004A57A8 static RiderActionFunc::init // descriptive
 0x004A57AC field RiderActionFunc::sDefaults // +0x4
-0x004A57B0 static RiderActionFunc::sDefaults (guard) // descriptive
-0x004A57B4 static HasActiveObjectFunc::sDefaults (guard) // descriptive
-0x004A57B8 static AIRandomFunc::sDefaults (guard) // descriptive
-0x004A57C0 static CurrentTrickFunc::sDefaults // descriptive
+0x004A57B0 static RiderActionFunc::init (guard) // descriptive
+0x004A57B4 static HasActiveObjectFunc::init (guard) // PSP name
+0x004A57B8 static AIRandomFunc::init (guard) // PSP name
+0x004A57C0 static CurrentTrickFunc::init // descriptive
 0x004A57C4 field CurrentTrickFunc::sDefaults // +0x4
-0x004A57C8 static CurrentTrickFunc::sDefaults (guard) // descriptive
-0x004A57D0 static RiderMetricFunc::sDefaults // descriptive
+0x004A57C8 static CurrentTrickFunc::init (guard) // descriptive
+0x004A57D0 static RiderMetricFunc::init // descriptive
 0x004A57D4 field RiderMetricFunc::sDefaults // +0x4
-0x004A57D8 static RiderMetricFunc::sDefaults (guard) // descriptive
-0x004A57DC static Crowd3dFunc::sDefaults (guard) // descriptive
-0x004A57E0 static Crowd2dFunc::sDefaults (guard) // descriptive
-0x004A57E4 static UpdateDisplayPointsFunc::sDefaults (guard) // descriptive
-0x004A57E8 static UpdateDisplayCountFunc::sDefaults (guard) // descriptive
-0x004A57EC static UpdateDisplayTicksFunc::sDefaults (guard) // descriptive
-0x004A57F0 static UpdateDisplayHeightFunc::sDefaults // descriptive
+0x004A57D8 static RiderMetricFunc::init (guard) // descriptive
+0x004A57DC static Crowd3dFunc::init (guard) // PSP name
+0x004A57E0 static Crowd2dFunc::init (guard) // PSP name
+0x004A57E4 static UpdateDisplayPointsFunc::init (guard) // PSP name
+0x004A57E8 static UpdateDisplayCountFunc::init (guard) // PSP name
+0x004A57EC static UpdateDisplayTicksFunc::init (guard) // PSP name
+0x004A57F0 static UpdateDisplayHeightFunc::init // descriptive
 0x004A57F4 field UpdateDisplayHeightFunc::sDefaults // +0x4
-0x004A57F8 static UpdateDisplayHeightFunc::sDefaults (guard) // descriptive
-0x004A5800 static PassthroughGateFunc::sDefaults // descriptive
+0x004A57F8 static UpdateDisplayHeightFunc::init (guard) // descriptive
+0x004A5800 static PassthroughGateFunc::init // descriptive
 0x004A5804 field PassthroughGateFunc::sDefaults // +0x4
-0x004A5808 static PassthroughGateFunc::sDefaults (guard) // descriptive
-0x004A580C static UpdateDisplayTrickFunc::sDefaults (guard) // descriptive
-0x004A5810 static AddFadeFunc::sDefaults (guard) // descriptive
-0x004A5818 static ReplayFunc::sDefaults // descriptive
+0x004A5808 static PassthroughGateFunc::init (guard) // descriptive
+0x004A580C static UpdateDisplayTrickFunc::init (guard) // PSP name
+0x004A5810 static AddFadeFunc::init (guard) // PSP name
+0x004A5818 static ReplayFunc::init // descriptive
 0x004A581C field ReplayFunc::sDefaults // +0x4
-0x004A5820 static ReplayFunc::sDefaults (guard) // descriptive
-0x004A5828 static RiderHeightFunc::sDefaults // descriptive
+0x004A5820 static ReplayFunc::init (guard) // descriptive
+0x004A5828 static RiderHeightFunc::init // descriptive
 0x004A582C field RiderHeightFunc::sDefaults // +0x4
-0x004A5830 static RiderHeightFunc::sDefaults (guard) // descriptive
-0x004A5834 static AddDebounceFunc::sDefaults (guard) // descriptive
-0x004A5838 static CameraFunc::sDefaults (guard) // descriptive
-0x004A583C static CameraShakeFunc::sDefaults (guard) // descriptive
-0x004A5840 static AddMagnetFunc::sDefaults (guard) // descriptive
-0x004A5848 static LightningFunc::sDefaults // descriptive
+0x004A5830 static RiderHeightFunc::init (guard) // descriptive
+0x004A5834 static AddDebounceFunc::init (guard) // PSP name
+0x004A5838 static CameraFunc::init (guard) // PSP name
+0x004A583C static CameraShakeFunc::init (guard) // PSP name
+0x004A5840 static AddMagnetFunc::init (guard) // PSP name
+0x004A5848 static LightningFunc::init // descriptive
 0x004A584C field LightningFunc::sDefaults // +0x4
-0x004A5850 static LightningFunc::sDefaults (guard) // descriptive
-0x004A5854 static AddHaloFunc::sDefaults (guard) // descriptive
-0x004A5858 static MiniAvalancheFunc::sDefaults (guard) // descriptive
-0x004A5860 static TriggerMiniAvalancheFunc::sDefaults // descriptive
+0x004A5850 static LightningFunc::init (guard) // descriptive
+0x004A5854 static AddHaloFunc::init (guard) // PSP name
+0x004A5858 static MiniAvalancheFunc::init (guard) // descriptive
+0x004A5860 static TriggerMiniAvalancheFunc::init // descriptive
 0x004A5864 field TriggerMiniAvalancheFunc::sDefaults // +0x4
-0x004A5868 static TriggerMiniAvalancheFunc::sDefaults (guard) // descriptive
-0x004A5870 static AddAvaSplineFunc::sDefaults // descriptive
+0x004A5868 static TriggerMiniAvalancheFunc::init (guard) // descriptive
+0x004A5870 static AddAvaSplineFunc::init // descriptive
 0x004A5874 field AddAvaSplineFunc::sDefaults // +0x4
-0x004A5878 static AddAvaSplineFunc::sDefaults (guard) // descriptive
-0x004A587C static SetAvalancheEmitterDataFunc::sDefaults (guard) // descriptive
-0x004A5880 static IsIconEnabledFunc::sDefaults // descriptive
+0x004A5878 static AddAvaSplineFunc::init (guard) // descriptive
+0x004A587C static SetAvalancheEmitterDataFunc::init (guard) // descriptive
+0x004A5880 static IsIconEnabledFunc::init // descriptive
 0x004A5884 field IsIconEnabledFunc::sDefaults // +0x4
-0x004A5888 static IsIconEnabledFunc::sDefaults (guard) // descriptive
-0x004A588C static MessageCenterFunc::sDefaults (guard) // descriptive
-0x004A5890 static DangerStartFunc::sDefaults (guard) // descriptive
-0x004A5898 static DangerEndFunc::sDefaults // descriptive
+0x004A5888 static IsIconEnabledFunc::init (guard) // descriptive
+0x004A588C static MessageCenterFunc::init (guard) // PSP name
+0x004A5890 static DangerStartFunc::init (guard) // PSP name
+0x004A5898 static DangerEndFunc::init // descriptive
 0x004A589C field DangerEndFunc::sDefaults // +0x4
-0x004A58A0 static DangerEndFunc::sDefaults (guard) // descriptive
-0x004A58A4 static EnableDangerZoneFunc::sDefaults (guard) // descriptive
-0x004A58A8 static DisableDangerZoneFunc::sDefaults // descriptive
+0x004A58A0 static DangerEndFunc::init (guard) // descriptive
+0x004A58A4 static EnableDangerZoneFunc::init (guard) // PSP name
+0x004A58A8 static DisableDangerZoneFunc::init // descriptive
 0x004A58AC field DisableDangerZoneFunc::sDefaults // +0x4
-0x004A58B0 static DisableDangerZoneFunc::sDefaults (guard) // descriptive
-0x004A58B4 static MultiParticleFunc::sDefaults (guard) // descriptive
-0x004A58B8 static MultiParticleInstFunc::sDefaults (guard) // descriptive
-0x004A58BC static func_00306E68::sDefaults (guard) // descriptive
-0x004A58C0 static func_00307020::sDefaults (guard) // descriptive
+0x004A58B0 static DisableDangerZoneFunc::init (guard) // descriptive
+0x004A58B4 static MultiParticleFunc::init (guard) // PSP name
+0x004A58B8 static MultiParticleInstFunc::init (guard) // PSP name
+0x004A58BC static CheckGateFunc::init (guard) // PSP name
+0x004A58C0 static ShowMessageIconFunc::init (guard) // PSP name
 0x004A58C8 static kAnimIDInvalid // PSP name
 0x004A58D0 static kNullNameField // PSP name
 0x004A58D4 field kNullNameField // +0x4
@@ -2142,8 +2142,8 @@
 0x004C5370 static FE_HUD_Trick_kTrickColourLevel5 // PSP name
 0x004C5380 static FE_HUD_Trick_kTrickMultAnimColour // PSP name
 0x004C5390 static FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour // PSP name
-0x004C5450 static cCTBoundObjBox::limitPoint::axes // descriptive
-0x004C5480 static cCTVolumeBox::containsPoint::axes // descriptive
+0x004C5450 static cCTBoundObjBox::limitPoint::Normal // PSP name
+0x004C5480 static cCTVolumeBox::containsPoint::Normal // PSP name
 0x004C54B0 static Render_Halo_SUN_kSunColour // PSP name
 0x004C54C0 static Render_Halo_SUN_LENS0_kLens0Colour // PSP name
 0x004C54D0 static Render_Halo_SUN_LENS1_kLens1Colour // PSP name
@@ -2997,7 +2997,7 @@
 0x004D3740 static FE_HUD_Trick_kTrickColourLevel5 // PSP name
 0x004D3750 static FE_HUD_Trick_kTrickMultAnimColour // PSP name
 0x004D3760 static FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour // PSP name
-0x004D3770 static cSSXScriptEngine::GetAnchorOrientation::offsets // descriptive
+0x004D3770 static cSSXScriptEngine::GetAnchorOrientation::kPodiumOffsetTable // PSP name
 0x004D3798 static Render_Halo_SUN_kSunColour // PSP name
 0x004D37A8 static Render_Halo_SUN_LENS0_kLens0Colour // PSP name
 0x004D37B8 static Render_Halo_SUN_LENS1_kLens1Colour // PSP name
@@ -3523,78 +3523,78 @@
 0x004FB360 static FE_HUD_Trick_kTrickColourLevel5 // PSP name
 0x004FB370 static FE_HUD_Trick_kTrickMultAnimColour // PSP name
 0x004FB380 static FE_HUD_WipeoutMeter_kWipeoutRecoverFillColour // PSP name
-0x004FB390 static MakeAnimDeltaFunc::sDefaults // descriptive
-0x004FB3C0 static MakeAnimComboFunc::sDefaults // descriptive
-0x004FB400 static MakeAnimTeeterFunc::sDefaults // descriptive
-0x004FB430 static MakeConveyorFunc::sDefaults // descriptive
-0x004FB468 static MakeCounterFunc::sDefaults // descriptive
-0x004FB478 static MakeFloatingFunc::sDefaults // descriptive
-0x004FB498 static MakeAnimObjectFunc::sDefaults // descriptive
-0x004FB4C8 static MakeBoostFunc::sDefaults // descriptive
-0x004FB4F0 static MakeObjectFunc::sDefaults // descriptive
-0x004FB500 static MakeDeadFunc::sDefaults // descriptive
-0x004FB510 static MakeDeadFadeFunc::sDefaults // descriptive
-0x004FB528 static MakeDebounceFunc::sDefaults // descriptive
-0x004FB540 static MakeFlagFunc::sDefaults // descriptive
-0x004FB5B0 static MakeFenceFunc::sDefaults // descriptive
-0x004FB5C0 static MakeFlexBridgeFunc::sDefaults // descriptive
-0x004FB5E8 static MakeMeshAnimFunc::sDefaults // descriptive
-0x004FB628 static AddRollerFunc::sDefaults // descriptive
-0x004FB640 static MakeParticleFunc::sDefaults // descriptive
-0x004FB720 static AddRiderPositionFunc::sDefaults // descriptive
-0x004FB738 static AddParentFunc::sDefaults // descriptive
-0x004FB758 static AddChildFunc::sDefaults // descriptive
-0x004FB778 static AddSplineFunc::sDefaults // descriptive
-0x004FB7A8 static AddMultiSplineFunc::sDefaults // descriptive
-0x004FB7E0 static AddUVScrollFunc::sDefaults // descriptive
-0x004FB818 static AddTexFlipFunc::sDefaults // descriptive
-0x004FB830 static AddBoostFunc::sDefaults // descriptive
-0x004FB858 static AddParticleFunc::sDefaults // descriptive
-0x004FB938 static func_002FEE98::sDefaults // descriptive
-0x004FBA28 static AddRailFunc::sDefaults // descriptive
-0x004FBA38 static MakeFloatRailFunc::sDefaults // descriptive
-0x004FBA90 static MakeSpringRailFunc::sDefaults // descriptive
-0x004FBAE8 static AIEventFunc::sDefaults // descriptive
-0x004FBAF8 static SignalFunc::sDefaults // descriptive
-0x004FBB08 static PlayAudioFunc::sDefaults // descriptive
-0x004FBB18 static AttachAudioFunc::sDefaults // descriptive
-0x004FBB28 static DetachAudioFunc::sDefaults // descriptive
-0x004FBB38 static ExpireFunc::sDefaults // descriptive
-0x004FBB48 static RailFunc::sDefaults // descriptive
-0x004FBB58 static NISFunc::sDefaults // descriptive
-0x004FBB68 static CollectPoolFunc::sDefaults // descriptive
-0x004FBB78 static CollectInstFunc::sDefaults // descriptive
+0x004FB390 static MakeAnimDeltaFunc::init // PSP name
+0x004FB3C0 static MakeAnimComboFunc::init // PSP name
+0x004FB400 static MakeAnimTeeterFunc::init // PSP name
+0x004FB430 static MakeConveyorFunc::init // PSP name
+0x004FB468 static MakeCounterFunc::init // PSP name
+0x004FB478 static MakeFloatingFunc::init // PSP name
+0x004FB498 static MakeAnimObjectFunc::init // PSP name
+0x004FB4C8 static MakeBoostFunc::init // PSP name
+0x004FB4F0 static MakeObjectFunc::init // PSP name
+0x004FB500 static MakeDeadFunc::init // PSP name
+0x004FB510 static MakeDeadFadeFunc::init // PSP name
+0x004FB528 static MakeDebounceFunc::init // PSP name
+0x004FB540 static MakeFlagFunc::init // PSP name
+0x004FB5B0 static MakeFenceFunc::init // PSP name
+0x004FB5C0 static MakeFlexBridgeFunc::init // PSP name
+0x004FB5E8 static MakeMeshAnimFunc::init // PSP name
+0x004FB628 static AddRollerFunc::init // PSP name
+0x004FB640 static MakeParticleFunc::init // descriptive
+0x004FB720 static AddRiderPositionFunc::init // PSP name
+0x004FB738 static AddParentFunc::init // PSP name
+0x004FB758 static AddChildFunc::init // PSP name
+0x004FB778 static AddSplineFunc::init // PSP name
+0x004FB7A8 static AddMultiSplineFunc::init // PSP name
+0x004FB7E0 static AddUVScrollFunc::init // PSP name
+0x004FB818 static AddTexFlipFunc::init // PSP name
+0x004FB830 static AddBoostFunc::init // PSP name
+0x004FB858 static AddParticleFunc::init // descriptive
+0x004FB938 static AddDynamicParticleFunc::init // descriptive
+0x004FBA28 static AddRailFunc::init // PSP name
+0x004FBA38 static MakeFloatRailFunc::init // PSP name
+0x004FBA90 static MakeSpringRailFunc::init // PSP name
+0x004FBAE8 static AIEventFunc::init // PSP name
+0x004FBAF8 static SignalFunc::init // PSP name
+0x004FBB08 static PlayAudioFunc::init // PSP name
+0x004FBB18 static AttachAudioFunc::init // PSP name
+0x004FBB28 static DetachAudioFunc::init // PSP name
+0x004FBB38 static ExpireFunc::init // PSP name
+0x004FBB48 static RailFunc::init // PSP name
+0x004FBB58 static NISFunc::init // PSP name
+0x004FBB68 static CollectPoolFunc::init // PSP name
+0x004FBB78 static CollectInstFunc::init // PSP name
 0x004FBBD0 field CollectFunc::sDefaults // +0x5651C
-0x004FBBE0 static MissionFunc::sDefaults // descriptive
-0x004FBBF0 static MovieFunc::sDefaults // descriptive
-0x004FBC00 static FrameUpdateEventFunc::sDefaults // descriptive
-0x004FBC10 static SetGameModeFunc::sDefaults // descriptive
-0x004FBC20 static SectionFunc::sDefaults // descriptive
-0x004FBC30 static RemoveModifierFunc::sDefaults // descriptive
-0x004FBC40 static ProcessFunc::sDefaults // descriptive
-0x004FBC50 static HasActiveObjectFunc::sDefaults // descriptive
-0x004FBC60 static AIRandomFunc::sDefaults // descriptive
-0x004FBC70 static Crowd3dFunc::sDefaults // descriptive
-0x004FBC80 static Crowd2dFunc::sDefaults // descriptive
-0x004FBC98 static UpdateDisplayPointsFunc::sDefaults // descriptive
-0x004FBCA8 static UpdateDisplayCountFunc::sDefaults // descriptive
-0x004FBCB8 static UpdateDisplayTicksFunc::sDefaults // descriptive
-0x004FBCC8 static UpdateDisplayTrickFunc::sDefaults // descriptive
-0x004FBD10 static AddFadeFunc::sDefaults // descriptive
-0x004FBD20 static AddDebounceFunc::sDefaults // descriptive
-0x004FBD30 static CameraFunc::sDefaults // descriptive
-0x004FBD40 static CameraShakeFunc::sDefaults // descriptive
-0x004FBD58 static AddMagnetFunc::sDefaults // descriptive
-0x004FBD68 static AddHaloFunc::sDefaults // descriptive
-0x004FBD90 static MiniAvalancheFunc::sDefaults // descriptive
-0x004FBE58 static SetAvalancheEmitterDataFunc::sDefaults // descriptive
-0x004FBF38 static MessageCenterFunc::sDefaults // descriptive
-0x004FBF48 static DangerStartFunc::sDefaults // descriptive
-0x004FBF58 static EnableDangerZoneFunc::sDefaults // descriptive
-0x004FBF68 static MultiParticleFunc::sDefaults // descriptive
-0x004FC050 static MultiParticleInstFunc::sDefaults // descriptive
-0x004FC060 static func_00306E68::sDefaults // descriptive
-0x004FC070 static func_00307020::sDefaults // descriptive
+0x004FBBE0 static MissionFunc::init // PSP name
+0x004FBBF0 static MovieFunc::init // PSP name
+0x004FBC00 static FrameUpdateEventFunc::init // PSP name
+0x004FBC10 static SetGameModeFunc::init // PSP name
+0x004FBC20 static SectionFunc::init // PSP name
+0x004FBC30 static RemoveModifierFunc::init // PSP name
+0x004FBC40 static ProcessFunc::init // PSP name
+0x004FBC50 static HasActiveObjectFunc::init // PSP name
+0x004FBC60 static AIRandomFunc::init // PSP name
+0x004FBC70 static Crowd3dFunc::init // PSP name
+0x004FBC80 static Crowd2dFunc::init // PSP name
+0x004FBC98 static UpdateDisplayPointsFunc::init // PSP name
+0x004FBCA8 static UpdateDisplayCountFunc::init // PSP name
+0x004FBCB8 static UpdateDisplayTicksFunc::init // PSP name
+0x004FBCC8 static UpdateDisplayTrickFunc::init // PSP name
+0x004FBD10 static AddFadeFunc::init // PSP name
+0x004FBD20 static AddDebounceFunc::init // PSP name
+0x004FBD30 static CameraFunc::init // PSP name
+0x004FBD40 static CameraShakeFunc::init // PSP name
+0x004FBD58 static AddMagnetFunc::init // PSP name
+0x004FBD68 static AddHaloFunc::init // PSP name
+0x004FBD90 static MiniAvalancheFunc::init // descriptive
+0x004FBE58 static SetAvalancheEmitterDataFunc::init // descriptive
+0x004FBF38 static MessageCenterFunc::init // PSP name
+0x004FBF48 static DangerStartFunc::init // PSP name
+0x004FBF58 static EnableDangerZoneFunc::init // PSP name
+0x004FBF68 static MultiParticleFunc::init // PSP name
+0x004FC050 static MultiParticleInstFunc::init // PSP name
+0x004FC060 static CheckGateFunc::init // PSP name
+0x004FC070 static ShowMessageIconFunc::init // PSP name
 0x004FC080 static Render_Halo_SUN_kSunColour // PSP name
 0x004FC090 static Render_Halo_SUN_LENS0_kLens0Colour // PSP name
 0x004FC0A0 static Render_Halo_SUN_LENS1_kLens1Colour // PSP name
@@ -4108,8 +4108,8 @@
 0x00519C18 static getfreerequest::lastrequest // descriptive
 0x0051A480 static callbackthreadstack // descriptive
 0x0051AC80 static readerthreadstack // descriptive
-0x0051ED80 static func_003E3968::numequal // descriptive
-0x0051EED8 static func_003E6D78::_Rpc // descriptive
+0x0051ED80 static fi_cmp::numequal // descriptive
+0x0051EED8 static NetGameLinkControl::_Rpc // descriptive
 0x0051EEE8 static ProtoPingResponse::_Rpc // descriptive
 0x0051F000 static _SocketLookupDone::_Rpc // descriptive
 0x0051F010 static _SocketLookupFree::_Rpc // descriptive

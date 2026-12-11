@@ -370,11 +370,13 @@ def data_progress():
     return done, DATA_END - DATA_START - prebuilt_only_data_bytes()
 
 PREBUILT_DIRS = ("sce/", "libc/", "libgcc/")
+UNPLACED_DIRS = ("_Unknown/", "_UnknownLib/")
 
 
 def files_progress():
     """(files used, original, created). Files used = every .c/.cpp unit in the yaml plus every .h under src/,
-    leaving out the prebuilt Sony SDK, libc and libgcc units and the empty placeholder files. A file is original
+    leaving out the prebuilt Sony SDK, libc and libgcc units, the unplaced _Unknown/_UnknownLib units (not real
+    files yet) and the empty placeholder files. A file is original
     when an original build names it (config/file_evidence.txt: retail, prototype and PSP strings, maps and DWARF),
     compared by file name. A .cpp/.c we created for a header an original build names (or a header for a named
     .cpp/.c) counts as original too; so do inline-copy units (src/inline/<header>_<addr>), by their header."""
@@ -389,7 +391,7 @@ def files_progress():
     used = set()
     for m in re.finditer(r"- \[0x[0-9A-Fa-f]+, (?:c|cpp), ([^\]]+)\]", (ROOT / "config" / "ssx3_us.yaml").read_text()):
         u = m.group(1).strip()
-        if u.startswith(PREBUILT_DIRS):
+        if u.startswith(PREBUILT_DIRS + UNPLACED_DIRS):
             continue
         for ext in (".cpp", ".c"):
             if (ROOT / "src" / (u + ext)).exists():
@@ -397,7 +399,7 @@ def files_progress():
                 break
     for h in (ROOT / "src").rglob("*.h"):
         rel = h.relative_to(ROOT / "src").as_posix()
-        if not rel.startswith(PREBUILT_DIRS):
+        if not rel.startswith(PREBUILT_DIRS + UNPLACED_DIRS):
             used.add(rel)
     original = 0
     for f in used:
@@ -546,9 +548,9 @@ def write_graphic(final, snapshot_date):
   <rect x="{bar_x}" y="{y + 10}" width="{bar_w}" height="18" rx="4" class="track"/>
   <rect x="{bar_x}" y="{y + 10}" width="{done_w:.1f}" height="18" rx="4" class="done"/>
   <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="{part_class}"/>
-  <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
+  <text x="{bar_x}" y="{y + 42}" class="detail">{detail}</text>"""
 
-    height = 640
+    height = 484
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
@@ -566,9 +568,9 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}
-  <line x1="24" y1="300" x2="616" y2="300" class="rule"/>
-  <text x="24" y="330" class="section">Accuracy</text>{bar(362, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(436, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}{bar(510, "Files", files_original, files_created, files_total, f"{files_total:,} files used · {files_original:,} original (green) · {files_created:,} created (blue)", "created", False)}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(76, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(136, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(196, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}
+  <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
+  <text x="24" y="280" class="section">Accuracy</text>{bar(304, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(364, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}{bar(424, "Files", files_original, files_created, files_total, f"{files_total:,} files used · {files_original:,} original (green) · {files_created:,} created (blue)", "created", False)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

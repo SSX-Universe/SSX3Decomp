@@ -123,6 +123,7 @@ void cWipeoutMotion::loseFocus(eMotionState next)
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", stepItemMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
+// (Descriptive name. The PSP moved this code into cYardsaleItem::stepMotion(float) in ai/yardsale.cpp.)
 // Moves the loose board: its velocity with gravity and a little drag (capped at kph2cps(120)), and its rotation by
 // its spin, which slowly dies away.
 void cWipeoutMotion::stepItemMotion()
@@ -150,6 +151,7 @@ void cWipeoutMotion::stepItemMotion()
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", resolveItemMotion__14cWipeoutMotion);
 #ifdef SKIP_ASM
+// (Descriptive name. The PSP moved this code into cYardsaleItem::resolveMotion(cAnimModel*) in ai/yardsale.cpp.)
 // Collides the loose board with the terrain: pushes it out, then either bounces it (spinning it at random when it
 // has nearly stopped turning) or stops it where it lies.
 void cWipeoutMotion::resolveItemMotion()
