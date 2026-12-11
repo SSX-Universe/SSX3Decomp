@@ -39,7 +39,7 @@ public:
     /* 0x008 */ char Unknown008[0x4];
     // The strips are split into chunks that fit one DMA buffer (GetPacketSize fills these): a running size and
     // the number of strips and of vertices in each chunk.
-    /* 0x00C */ struct tUnknownGridChunk {
+    /* 0x00C */ struct tGridChunk {
         int Size;
         int NumStrips;
         int NumVertices;

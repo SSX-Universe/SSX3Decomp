@@ -121,8 +121,8 @@ luno::cLunoVar AnimDirFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar CheckGateFunc(int numArgs, luno::cLunoCArg* args);
 luno::cLunoVar ShowMessageIconFunc(int numArgs, luno::cLunoCArg* args);
 
-typedef luno::cLunoVar (*tUnknownLunoCFunc)(int numArgs, luno::cLunoCArg* args);
-tUnknownLunoCFunc gLunoCFuncHooks[114] = {
+typedef luno::cLunoVar (*tLunoCFunc)(int numArgs, luno::cLunoCArg* args);
+tLunoCFunc gLunoCFuncHooks[114] = {
     MakeObjectFunc,
     MakeDebounceFunc,
     MakeDeadFunc,
@@ -266,7 +266,7 @@ INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLu
 void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, cLunoVar& result)
 {
     const tChunkHeader* chunk = func.getChunk();
-    const tUnknownLunoFunctionArea* functions = reinterpret_cast<const tUnknownLunoFunctionArea*>(
+    const tLunoFunctionArea* functions = reinterpret_cast<const tLunoFunctionArea*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
     Registers[0] = table;
@@ -281,7 +281,7 @@ INCLUDE_ASM("luno/lunovm", run__Q24luno7cLunoVMRCQ24luno9cLunoFuncRCQ24luno10cLu
 void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, const cLunoVar& arg, cLunoVar& result)
 {
     const tChunkHeader* chunk = func.getChunk();
-    const tUnknownLunoFunctionArea* functions = reinterpret_cast<const tUnknownLunoFunctionArea*>(
+    const tLunoFunctionArea* functions = reinterpret_cast<const tLunoFunctionArea*>(
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
     Registers[0] = table;
@@ -330,7 +330,7 @@ static inline luno::cLunoVar modulo(const luno::cLunoVar& a, const luno::cLunoVa
     return D_004C9098;
 }
 // The table of C functions a script calls (in the wscript units).
-extern tUnknownLunoCFunc gLunoCFuncHooks[114];
+extern tLunoCFunc gLunoCFuncHooks[114];
 
 // 85.74%: retail keeps each int or float value it assigns (comparison results, loaded words) in its own stack slot
 // (0x30 to 0x6C) and spills code, numOps, args and numArgs, so every case keeps its own remove() before a shared
@@ -345,7 +345,7 @@ void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& result)
     int numOps = (func.getChunk()->FunctionOffset - sizeof(tChunkHeader)) / sizeof(int);
     cLunoCArg* args = 0;
     int numArgs = 0;
-    const tUnknownLunoFunctionArea* entry = reinterpret_cast<const tUnknownLunoFunctionArea*>(
+    const tLunoFunctionArea* entry = reinterpret_cast<const tLunoFunctionArea*>(
         chunk + func.getChunk()->FunctionOffset) + func.FuncNum;
     int maxArgs = entry->NumArgs;
     if (maxArgs > 0) {

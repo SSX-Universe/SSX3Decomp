@@ -45,7 +45,7 @@ struct tNetErrorReply {
 };
 
 // What the lobby sends back for a new persona (no source name).
-struct tUnknownPersonaReply {
+struct tPersonaReply {
     /* 0x0 */ int Unknown00; // an event code, passed on to the base
     /* 0x4 */ char Unknown04[0x4];
     /* 0x8 */ unsigned int Unknown08; // a four-character code
@@ -470,9 +470,9 @@ void cFEStateNetMessenger::onPopupEvent(cUIState* popup, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", onUserFound__20cFEStateNetMessengerP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserFound__20cFEStateNetMessengerP10tUserReply);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::onUserFound(tUnknownUserReply* reply)
+void cFEStateNetMessenger::onUserFound(tUserReply* reply)
 {
     Unknown6D0 = reply->Unknown08;
     Unknown6D8 = reply->Unknown10;
@@ -500,10 +500,10 @@ void cFEStateNetMessenger::showLookingForSelf()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", onUserNotFound__20cFEStateNetMessengerP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserNotFound__20cFEStateNetMessengerP10tUserReply);
 #ifdef SKIP_ASM
 // The reply to a user search that failed: the codes are 'inam' (a bad name) and 'iper' (no such user).
-void cFEStateNetMessenger::onUserNotFound(tUnknownUserReply* reply)
+void cFEStateNetMessenger::onUserNotFound(tUserReply* reply)
 {
     switch (*reinterpret_cast<int*>(&reply->Unknown08)) {
     case 'iper': {
@@ -538,9 +538,9 @@ void cFEStateNetMessenger::onUserNotFound(tUnknownUserReply* reply)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", onUserReply__20cFEStateNetMessengeriP17tUnknownUserReply);
+INCLUDE_ASM("fe/festatenetmessenger", onUserReply__20cFEStateNetMessengeriP10tUserReply);
 #ifdef SKIP_ASM
-int cFEStateNetMessenger::onUserReply(int event, tUnknownUserReply* reply)
+int cFEStateNetMessenger::onUserReply(int event, tUserReply* reply)
 {
     if (mAttrState.mHasPopup) {
         if (mPopup->getMiscData() == 0x807) {
@@ -597,10 +597,10 @@ int cFEStateNetMessenger::onNetEvent(int event, void* data)
         showLookingForSelf();
         break;
     case 0xE3:
-        onUserFound(static_cast<tUnknownUserReply*>(data));
+        onUserFound(static_cast<tUserReply*>(data));
         break;
     case 0x102:
-        onUserReply(event, static_cast<tUnknownUserReply*>(data));
+        onUserReply(event, static_cast<tUserReply*>(data));
         break;
     default:
         refreshPlayerOptions(getSelectedPlayer(), 0);

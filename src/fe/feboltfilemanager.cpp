@@ -14,9 +14,9 @@ cFEBoltFileManager* gpBoltFileManager = 0;
 
 INCLUDE_ASM("fe/feboltfilemanager", allocNode__21cBoltFileIndexManager);
 #ifdef SKIP_ASM
-tUnknownBoltIndexNode* cBoltFileIndexManager::allocNode()
+tBoltIndexNode* cBoltFileIndexManager::allocNode()
 {
-    tUnknownBoltIndexNode* node = mFreeList;
+    tBoltIndexNode* node = mFreeList;
     mFreeList = getNextNode(node);
     node->mNext = -1;
     if (mFreeList)
@@ -25,9 +25,9 @@ tUnknownBoltIndexNode* cBoltFileIndexManager::allocNode()
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", getPrevNode__21cBoltFileIndexManagerP21tUnknownBoltIndexNode);
+INCLUDE_ASM("fe/feboltfilemanager", getPrevNode__21cBoltFileIndexManagerP14tBoltIndexNode);
 #ifdef SKIP_ASM
-tUnknownBoltIndexNode* cBoltFileIndexManager::getPrevNode(tUnknownBoltIndexNode* node)
+tBoltIndexNode* cBoltFileIndexManager::getPrevNode(tBoltIndexNode* node)
 {
     if (node && node->mPrev >= 0)
         return &mNodes[node->mPrev];
@@ -35,9 +35,9 @@ tUnknownBoltIndexNode* cBoltFileIndexManager::getPrevNode(tUnknownBoltIndexNode*
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", getNextNode__21cBoltFileIndexManagerP21tUnknownBoltIndexNode);
+INCLUDE_ASM("fe/feboltfilemanager", getNextNode__21cBoltFileIndexManagerP14tBoltIndexNode);
 #ifdef SKIP_ASM
-tUnknownBoltIndexNode* cBoltFileIndexManager::getNextNode(tUnknownBoltIndexNode* node)
+tBoltIndexNode* cBoltFileIndexManager::getNextNode(tBoltIndexNode* node)
 {
     if (node && node->mNext >= 0)
         return &mNodes[node->mNext];
@@ -45,9 +45,9 @@ tUnknownBoltIndexNode* cBoltFileIndexManager::getNextNode(tUnknownBoltIndexNode*
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", getNodeIndex__21cBoltFileIndexManagerP21tUnknownBoltIndexNode);
+INCLUDE_ASM("fe/feboltfilemanager", getNodeIndex__21cBoltFileIndexManagerP14tBoltIndexNode);
 #ifdef SKIP_ASM
-int cBoltFileIndexManager::getNodeIndex(tUnknownBoltIndexNode* node)
+int cBoltFileIndexManager::getNodeIndex(tBoltIndexNode* node)
 {
     if (node)
         return node - mNodes;
@@ -57,12 +57,12 @@ int cBoltFileIndexManager::getNodeIndex(tUnknownBoltIndexNode* node)
 
 INCLUDE_ASM("fe/feboltfilemanager", findNode__21cBoltFileIndexManageriib);
 #ifdef SKIP_ASM
-tUnknownBoltIndexNode* cBoltFileIndexManager::findNode(int first, int second, bool create)
+tBoltIndexNode* cBoltFileIndexManager::findNode(int first, int second, bool create)
 {
     int key = (first << 16) | second;
     int bucket = key % 400;
-    tUnknownBoltIndexNode* prev = 0;
-    tUnknownBoltIndexNode* node = mBuckets[bucket];
+    tBoltIndexNode* prev = 0;
+    tBoltIndexNode* node = mBuckets[bucket];
     while (mFreeList || node) {
         if (!node) {
             if (create) {
@@ -90,9 +90,9 @@ tUnknownBoltIndexNode* cBoltFileIndexManager::findNode(int first, int second, bo
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", freeNode__21cBoltFileIndexManagerP21tUnknownBoltIndexNode);
+INCLUDE_ASM("fe/feboltfilemanager", freeNode__21cBoltFileIndexManagerP14tBoltIndexNode);
 #ifdef SKIP_ASM
-void cBoltFileIndexManager::freeNode(tUnknownBoltIndexNode* node)
+void cBoltFileIndexManager::freeNode(tBoltIndexNode* node)
 {
     if (node) {
         int bucket = node->mKey % 400;
@@ -141,7 +141,7 @@ INCLUDE_ASM("fe/feboltfilemanager", getIndexB__21cBoltFileIndexManagerii);
 #ifdef SKIP_ASM
 int cBoltFileIndexManager::getIndexB(int first, int second)
 {
-    tUnknownBoltIndexNode* node = findNode(first, second, false);
+    tBoltIndexNode* node = findNode(first, second, false);
     if (node && ((node->mMaskB >> first) & 1))
         return node->mValueB;
     return -1;
@@ -152,7 +152,7 @@ INCLUDE_ASM("fe/feboltfilemanager", setIndexB__21cBoltFileIndexManageriii);
 #ifdef SKIP_ASM
 void cBoltFileIndexManager::setIndexB(int first, int second, int value)
 {
-    tUnknownBoltIndexNode* node = findNode(first, second, value != -1);
+    tBoltIndexNode* node = findNode(first, second, value != -1);
     if (node) {
         if (value < 0) {
             if ((node->mMaskB >> first) & 1) {
@@ -172,7 +172,7 @@ INCLUDE_ASM("fe/feboltfilemanager", getIndexA__21cBoltFileIndexManagerii);
 #ifdef SKIP_ASM
 int cBoltFileIndexManager::getIndexA(int first, int second)
 {
-    tUnknownBoltIndexNode* node = findNode(first, second, false);
+    tBoltIndexNode* node = findNode(first, second, false);
     if (node && ((node->mMaskA >> first) & 1))
         return node->mValueA;
     return -1;
@@ -183,7 +183,7 @@ INCLUDE_ASM("fe/feboltfilemanager", setIndexA__21cBoltFileIndexManageriii);
 #ifdef SKIP_ASM
 void cBoltFileIndexManager::setIndexA(int first, int second, int value)
 {
-    tUnknownBoltIndexNode* node = findNode(first, second, value != -1);
+    tBoltIndexNode* node = findNode(first, second, value != -1);
     if (node) {
         if (value < 0) {
             if ((node->mMaskA >> first) & 1) {
@@ -223,7 +223,7 @@ void cFEBoltFileManager::init()
 {
     for (int group = 0; group < 10; group++) {
         for (int i = 0; i < 256; i++) {
-            tUnknownBoltFileSlot* slot = &mSlots[group][i];
+            tBoltFileSlot* slot = &mSlots[group][i];
             slot->mState = 0;
             slot->mName[0] = 0;
             slot->mData = 0;
@@ -259,10 +259,10 @@ void cFEBoltFileManager::purge()
 }
 #endif
 
-INCLUDE_ASM("fe/feboltfilemanager", unpackSlot__18cFEBoltFileManageriP20tUnknownBoltFileSlot);
+INCLUDE_ASM("fe/feboltfilemanager", unpackSlot__18cFEBoltFileManageriP13tBoltFileSlot);
 #ifdef SKIP_ASM
 // Unpacks the slot's data into a new buffer.
-void cFEBoltFileManager::unpackSlot(int group, tUnknownBoltFileSlot* slot)
+void cFEBoltFileManager::unpackSlot(int group, tBoltFileSlot* slot)
 {
     if (slot && slot->mData) {
         int size = unpacksizez(slot->mData);
@@ -295,7 +295,7 @@ void cFEBoltFileManager::loadNextSlot(int group)
     int best = -1;
     int bestGroup;
     int i;
-    tUnknownBoltFileSlot* file = mSlots[group];
+    tBoltFileSlot* file = mSlots[group];
     bestGroup = group;
     for (i = 0; i < 256; i++, file++) {
         if (file->mState == 3 && (bestUsed == 0 || file->mLastUsed < bestUsed)) {
@@ -335,7 +335,7 @@ void cFEBoltFileManager::update()
 {
     for (int group = 0; group < 10; group++) {
         for (int i = 0; i < 256; i++) {
-            tUnknownBoltFileSlot* slot = &mSlots[group][i];
+            tBoltFileSlot* slot = &mSlots[group][i];
             if (slot->Unknown10C && slot->mState == 2) {
                 int status = ASYNCFILE_getstatus(slot->Unknown108);
                 if (status == 1) {
@@ -362,7 +362,7 @@ INCLUDE_ASM("fe/feboltfilemanager", findFreeSlot__18cFEBoltFileManageri);
 #ifdef SKIP_ASM
 int cFEBoltFileManager::findFreeSlot(int group)
 {
-    tUnknownBoltFileSlot* slots = mSlots[group];
+    tBoltFileSlot* slots = mSlots[group];
     unsigned int bestUsed = 0;
     int best = -1;
     for (int i = 0; i < 256; i++) {
@@ -385,7 +385,7 @@ INCLUDE_ASM("fe/feboltfilemanager", findSlot__18cFEBoltFileManageriPCc);
 int cFEBoltFileManager::findSlot(int group, const char* fileName)
 {
     for (int i = 0; i < 256; i++) {
-        tUnknownBoltFileSlot* file = &mSlots[group][i];
+        tBoltFileSlot* file = &mSlots[group][i];
         if (file->mName[0] && strcmp(file->mName, fileName) == 0)
             return i;
     }
@@ -398,7 +398,7 @@ INCLUDE_ASM("fe/feboltfilemanager", freeSlot__18cFEBoltFileManagerii);
 // Frees a slot.
 void cFEBoltFileManager::freeSlot(int group, int slot)
 {
-    tUnknownBoltFileSlot* file = &mSlots[group][slot];
+    tBoltFileSlot* file = &mSlots[group][slot];
     if (file->mState == 2 && file->Unknown10C) {
         int size;
         ASYNCFILE_release(file->Unknown108, 0, &size);
@@ -426,7 +426,7 @@ void cFEBoltFileManager::makeRoom(int group, int size)
         for (int other = 0; other < 10; other++) {
             if (other != group) {
                 for (int i = 0; i < 256; i++) {
-                    tUnknownBoltFileSlot* file = &mSlots[other][i];
+                    tBoltFileSlot* file = &mSlots[other][i];
                     if (file->mData && file->Unknown114 == 0 && file->mState == 0) {
                         freeSlot(other, i);
                         if (mTotalSize + size <= 9999999)
@@ -439,7 +439,7 @@ void cFEBoltFileManager::makeRoom(int group, int size)
             int best = -1;
             unsigned int bestUsed = 0;
             for (int i = 0; i < 256; i++) {
-                tUnknownBoltFileSlot* file = &mSlots[group][i];
+                tBoltFileSlot* file = &mSlots[group][i];
                 if (file->mData && file->mState == 0 && file->Unknown114 == 0) {
                     if (best < 0 || file->mLastUsed < bestUsed) {
                         bestUsed = file->mLastUsed;
@@ -463,7 +463,7 @@ void cFEBoltFileManager::freeBytes(int group, int size)
     for (int other = 0; other < 10; other++) {
         if (other != group) {
             for (int i = 0; i < 256; i++) {
-                tUnknownBoltFileSlot* file = &mSlots[other][i];
+                tBoltFileSlot* file = &mSlots[other][i];
                 if (file->mData && file->Unknown114 == 0 && file->mState == 0) {
                     size -= file->mSize;
                     freeSlot(other, i);
@@ -477,7 +477,7 @@ void cFEBoltFileManager::freeBytes(int group, int size)
         int best = -1;
         unsigned int bestUsed = 0;
         for (int i = 0; i < 256; i++) {
-            tUnknownBoltFileSlot* file = &mSlots[group][i];
+            tBoltFileSlot* file = &mSlots[group][i];
             if (file->mData && file->mState == 0 && file->Unknown114 == 0) {
                 if (best < 0 || file->mLastUsed < bestUsed) {
                     bestUsed = file->mLastUsed;
@@ -498,7 +498,7 @@ INCLUDE_ASM("fe/feboltfilemanager", loadSlot__18cFEBoltFileManagerii);
 // Loads a slot's file, in the background if the slot asks for it.
 void cFEBoltFileManager::loadSlot(int group, int slot)
 {
-    tUnknownBoltFileSlot* file = &mSlots[group][slot];
+    tBoltFileSlot* file = &mSlots[group][slot];
     int size = BXFILE_sizez(file->mName);
     makeRoom(group, size);
     file->mData = new ("Bolt FileData", 0x60000000, 0) char[size];
@@ -529,7 +529,7 @@ int cFEBoltFileManager::requestFile(int group, const char* fileName, int arg3, i
 {
     int index = findSlot(group, fileName);
     if (index >= 0) {
-        tUnknownBoltFileSlot* file = &mSlots[group][index];
+        tBoltFileSlot* file = &mSlots[group][index];
         if (arg5)
             file->mLastUsed = 0;
         else
@@ -551,7 +551,7 @@ int cFEBoltFileManager::requestFile(int group, const char* fileName, int arg3, i
         file->Unknown114++;
     } else {
         index = findFreeSlot(group);
-        tUnknownBoltFileSlot* file = &mSlots[group][index];
+        tBoltFileSlot* file = &mSlots[group][index];
         freeSlot(group, index);
         if (arg5)
             file->mLastUsed = 0;
@@ -575,7 +575,7 @@ INCLUDE_ASM("fe/feboltfilemanager", releaseFile__18cFEBoltFileManagerii);
 // Releases a request for a slot.
 void cFEBoltFileManager::releaseFile(int group, int slot)
 {
-    tUnknownBoltFileSlot* file = &mSlots[group][slot];
+    tBoltFileSlot* file = &mSlots[group][slot];
     if (--file->Unknown114 <= 0) {
         if (file->mState == 2) {
             if (ASYNCFILE_getstatus(file->Unknown108) != 1)
@@ -601,9 +601,9 @@ INCLUDE_ASM("fe/feboltfilemanager", compareModelFiles__FPCvT0);
 int compareModelFiles(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
-    tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
-    tUnknownBoltFileSlot* first = &bank[key & 0xFFFF];
-    tUnknownBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
+    tBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
+    tBoltFileSlot* first = &bank[key & 0xFFFF];
+    tBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
     if (first->mState == 3 && first->Unknown110 == 8 && first->mLastUsed == 0) {
         if (second->mState == first->mState && second->Unknown110 == first->Unknown110 && second->mLastUsed == 0)
             return strcasecmp(first->mName, second->mName);
@@ -624,9 +624,9 @@ INCLUDE_ASM("fe/feboltfilemanager", compareTextureFiles__FPCvT0);
 int compareTextureFiles(const void* a, const void* b)
 {
     int key = *static_cast<const int*>(a);
-    tUnknownBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
-    tUnknownBoltFileSlot* first = &bank[key & 0xFFFF];
-    tUnknownBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
+    tBoltFileSlot* bank = gpBoltFileManager->mSlots[key >> 16];
+    tBoltFileSlot* first = &bank[key & 0xFFFF];
+    tBoltFileSlot* second = &bank[*static_cast<const int*>(b) & 0xFFFF];
     if (first->mState == 3 && first->Unknown110 == 0xB && first->mLastUsed == 0) {
         if (second->mState == first->mState && second->Unknown110 == first->Unknown110 && second->mLastUsed == 0)
             return strcasecmp(first->mName, second->mName);
@@ -652,7 +652,7 @@ void cFEBoltFileManager::queueModelFiles(int group)
     qsort(keys, 256, sizeof(int), compareModelFiles);
     for (int n = 0; n < 256; n++) {
         unsigned short index = keys[n] & 0xFFFF;
-        tUnknownBoltFileSlot* slot = &mSlots[group][index];
+        tBoltFileSlot* slot = &mSlots[group][index];
         if (slot->mLastUsed != 0 || slot->Unknown110 != 8)
             break;
         slot->mLastUsed = UnknownB4008[group]++;
@@ -673,7 +673,7 @@ void cFEBoltFileManager::queueTextureFiles(int group)
     qsort(keys, 256, sizeof(int), compareTextureFiles);
     for (int n = 0; n < 256; n++) {
         unsigned short index = keys[n] & 0xFFFF;
-        tUnknownBoltFileSlot* slot = &mSlots[group][index];
+        tBoltFileSlot* slot = &mSlots[group][index];
         if (slot->mLastUsed != 0 || slot->Unknown110 != 0xB)
             break;
         slot->mLastUsed = UnknownB4008[group]++;

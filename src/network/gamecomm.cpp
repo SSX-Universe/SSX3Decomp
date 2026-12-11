@@ -1005,7 +1005,7 @@ INCLUDE_ASM("network/gamecomm", sendPauseCmd__9cGameCommb);
 void cGameComm::sendPauseCmd(bool pause)
 {
     if (!mError && mConnected) {
-        tUnknownPauseCmd cmd;
+        tPauseCmd cmd;
         if (pause) {
             if (!mGameStartGate) {
                 setCountdown(0xE4C, 1);

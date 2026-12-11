@@ -7,9 +7,9 @@
 #include "bx/bxutil.h"
 #include "filesys.h"
 
-INCLUDE_ASM("sound/crowdsys", __21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
 #ifdef SKIP_ASM
-tUnknownCrowdFileList::tUnknownCrowdFileList()
+tCrowdFileList::tCrowdFileList()
 {
     mNumFiles = 0;
     for (int i = 4; i >= 0; i--)
@@ -17,17 +17,17 @@ tUnknownCrowdFileList::tUnknownCrowdFileList()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", _$_21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", _$_14tCrowdFileList);
 #ifdef SKIP_ASM
-tUnknownCrowdFileList::~tUnknownCrowdFileList()
+tCrowdFileList::~tCrowdFileList()
 {
     Purge();
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", Load__21tUnknownCrowdFileListPCci);
+INCLUDE_ASM("sound/crowdsys", Load__14tCrowdFileListPCci);
 #ifdef SKIP_ASM
-bool tUnknownCrowdFileList::Load(const char* name, int memFlags)
+bool tCrowdFileList::Load(const char* name, int memFlags)
 {
     // One condition with a comma: separate early returns lay out the two return paths differently.
     if (mNumFiles >= 5 || (mFiles[mNumFiles] = static_cast<char*>(FILE_loadz(name, memFlags)), !mFiles[mNumFiles]))
@@ -37,9 +37,9 @@ bool tUnknownCrowdFileList::Load(const char* name, int memFlags)
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", GetRandom__21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", GetRandom__14tCrowdFileList);
 #ifdef SKIP_ASM
-char* tUnknownCrowdFileList::GetRandom()
+char* tCrowdFileList::GetRandom()
 {
     if (mNumFiles == 0)
         return 0;
@@ -47,9 +47,9 @@ char* tUnknownCrowdFileList::GetRandom()
 }
 #endif
 
-INCLUDE_ASM("sound/crowdsys", Purge__21tUnknownCrowdFileList);
+INCLUDE_ASM("sound/crowdsys", Purge__14tCrowdFileList);
 #ifdef SKIP_ASM
-void tUnknownCrowdFileList::Purge()
+void tCrowdFileList::Purge()
 {
     for (int i = 0; i < mNumFiles; i++) {
         delete[] mFiles[i];
@@ -130,8 +130,8 @@ void tCrowdInstance::Update()
         entryMax[i] = 0;
         entrySum[i] = 0;
     }
-    tUnknownCrowdSlot* slot;
-    tUnknownCrowdEntry* entry;
+    tCrowdSlot* slot;
+    tCrowdEntry* entry;
     do {
         slot = &mSlots[k];
         entry = slot->mSound;
@@ -282,7 +282,7 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
     if (mNumActive >= 15 || !opts.OPTS_GetPos()) {
         return -1;
     }
-    tUnknownCrowdSlot* slot = 0;
+    tCrowdSlot* slot = 0;
     for (int i = 0; i < 15; i++) {
         if (!slot && !mSlots[i].mPosition) {
             slot = &mSlots[i];
@@ -339,7 +339,7 @@ INCLUDE_ASM("sound/crowdsys", StopSlot__14tCrowdInstanceif);
 void tCrowdInstance::StopSlot(int slot, float fadeTime)
 {
     if (slot >= 0 && mSlots[slot].mPosition) {
-        tUnknownCrowdEntry* sound = mSlots[slot].mSound;
+        tCrowdEntry* sound = mSlots[slot].mSound;
         mNumActive--;
         mSlots[slot].mPosition = 0;
         mSlots[slot].mSound = 0;

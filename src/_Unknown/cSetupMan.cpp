@@ -77,7 +77,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", clientRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::clientRowSelected(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row, 1));
 }
 #endif
 
@@ -85,7 +85,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", clientSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::clientSettingChanged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value, 1));
 }
 #endif
 
@@ -103,7 +103,7 @@ void cSetupMan::clientReady()
         break;
     }
     sendCharacter(11, mState, 0);
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupReadyEvent(1));
 }
 #endif
 
@@ -115,7 +115,7 @@ void cSetupMan::clientUnready()
         mState = 7;
     }
     sendCharacter(12, mState, 0);
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupUnreadyEvent(1));
 }
 #endif
 
@@ -123,7 +123,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", hostRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::hostRowSelected(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row, 1));
 }
 #endif
 
@@ -131,7 +131,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", rowAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::rowAcknowledged(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row));
 }
 #endif
 
@@ -139,7 +139,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", hostSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::hostSettingChanged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value, 1));
 }
 #endif
 
@@ -147,7 +147,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", settingAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::settingAcknowledged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value));
 }
 #endif
 
@@ -156,7 +156,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", hostReady__9cSetupMani);
 void cSetupMan::hostReady(int state)
 {
     mState = state;
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupReadyEvent(1));
 }
 #endif
 
@@ -165,7 +165,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", readyAcknowledged__9cSetupMani);
 void cSetupMan::readyAcknowledged(int state)
 {
     mState = state;
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupReadyEvent(0));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupReadyEvent(0));
 }
 #endif
 
@@ -174,7 +174,7 @@ INCLUDE_ASM("_Unknown/cSetupMan", hostUnready__9cSetupMani);
 void cSetupMan::hostUnready(int state)
 {
     mState = state;
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupUnreadyEvent(1));
 }
 #endif
 
@@ -183,6 +183,6 @@ INCLUDE_ASM("_Unknown/cSetupMan", unreadyAcknowledged__9cSetupMani);
 void cSetupMan::unreadyAcknowledged(int state)
 {
     mState = state;
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupUnreadyEvent(0));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupUnreadyEvent(0));
 }
 #endif

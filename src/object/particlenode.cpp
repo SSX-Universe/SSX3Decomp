@@ -227,9 +227,9 @@ INCLUDE_ASM("object/particlenode", setupMultiParticle__14cMultiParticle);
 #ifdef SKIP_ASM
 // An instance id that starts out invalid, as the PSP build tResourceID default constructor does. Our tResourceID
 // has an empty default constructor: giving it this one changes 14 functions in other units that retail builds
-// without the store. Same device as tUnknownRailInstId in object/flexrailnode.
-struct tUnknownParticleInstId {
-    tUnknownParticleInstId() { Id.m_ID = 0xFFFFFFFF; }
+// without the store. Same device as tRailInstId in object/flexrailnode.
+struct tParticleInstId {
+    tParticleInstId() { Id.m_ID = 0xFFFFFFFF; }
 
     tResourceID Id;
 };
@@ -237,7 +237,7 @@ struct tUnknownParticleInstId {
 // Makes the instance list (every slot invalid) and the emitter.
 void cMultiParticle::setupMultiParticle()
 {
-    InstIds = &(new ("InstIds", 0x20000000, 0) tUnknownParticleInstId[MaxInst])->Id;
+    InstIds = &(new ("InstIds", 0x20000000, 0) tParticleInstId[MaxInst])->Id;
     Emitter = new ("Emitter", 0x20000000, 0) cStaticEmitter;
     for (int i = 0; i < MaxInst; i++) {
         InstIds[i].m_ID = 0xFFFFFFFF;

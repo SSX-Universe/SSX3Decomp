@@ -11,7 +11,7 @@ class cFERider;
 
 // One entry of the emitter type table (no source name). Size 0x110; it starts with the particle data. The other
 // member names are descriptive, from how cAttachedEmitterFX's update reads them (DevvyDont's analysis).
-struct tUnknownAttachedEmitterType {
+struct tAttachedEmitterType {
     /* 0x000 */ tParticleData Particle;
     /* 0x0D8 */ float VelScale;         // the rider velocity's factor
     /* 0x0DC */ float NormalScale;      // the ground normal's factor
@@ -30,7 +30,7 @@ struct tUnknownAttachedEmitterType {
 };
 
 // The emitter type table (20 entries) and the number of cAttachedEmitterFX objects using it.
-extern tUnknownAttachedEmitterType* gpAttachedEmitterTypes;
+extern tAttachedEmitterType* gpAttachedEmitterTypes;
 extern int gNumAttachedEmitters;
 
 // Load the emitter type data; each is defined in its own _Unknown unit.
@@ -49,7 +49,7 @@ public:
     /* 0x200 */ int Unknown200; // set from the second argument of addEmitter
     /* 0x204 */ int Unknown204; // 1 while stopEmitter has set it
     /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by updateAttachedEmitters
-    /* 0x20C */ tUnknownAttachedEmitterType* mType;
+    /* 0x20C */ tAttachedEmitterType* mType;
 };
 
 // The emitters attached to one rider (or front-end rider). The name is the retail allocation tag. Size 0xA8.

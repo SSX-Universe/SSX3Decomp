@@ -24,7 +24,7 @@ struct tGlyph {
 };
 
 // The header of a font file in memory; no source name. Only the fields linkFont reads are declared.
-struct tUnknownFontFile {
+struct tFontFile {
     /* 0x00 */ char Unknown00[0xA];
     /* 0x0A */ short NumGlyphs;
     /* 0x0C */ char Unknown0C[0x4];

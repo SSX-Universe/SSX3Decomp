@@ -22,7 +22,7 @@ void postPeakMessage2(int peak, int second)
         if (getMessageFlag(0x22)) {
             return;
         }
-        tUnknownMessageCategory* categories = kCareerMessageCategories;
+        tMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             setMessageFlag(0x22, true);
             postMessage(categories[0x22].FirstItem + 1, 0);
@@ -35,7 +35,7 @@ void postPeakMessage2(int peak, int second)
         if (getMessageFlag(0x24)) {
             return;
         }
-        tUnknownMessageCategory* categories = kCareerMessageCategories;
+        tMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             setMessageFlag(0x24, true);
             postMessage(categories[0x24].FirstItem + 1, 0);
@@ -48,7 +48,7 @@ void postPeakMessage2(int peak, int second)
         if (getMessageFlag(0x26)) {
             return;
         }
-        tUnknownMessageCategory* categories = kCareerMessageCategories;
+        tMessageCategory* categories = kCareerMessageCategories;
         if (second) {
             setMessageFlag(0x26, true);
             postMessage(categories[0x26].FirstItem + 1, 0);

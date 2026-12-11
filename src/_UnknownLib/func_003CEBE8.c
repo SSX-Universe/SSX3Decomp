@@ -10,11 +10,11 @@ typedef struct {
     float Unknown_F4;
     float Unknown_F8;
     signed char Unknown_FC; // set when the matrix must be rebuilt
-} tUnknownFir;
+} tFir;
 
 // A symmetric 9-tap FIR filter over n float samples on VU0, 16 samples per pass (SNDI_fir8 in the DevvyDont decomp;
 // name kept func_). n must be a positive multiple of 16.
-void SNDI_fir8(tUnknownFir* filter, int n, float* src, float* dst)
+void SNDI_fir8(tFir* filter, int n, float* src, float* dst)
 {
     if (filter->Unknown_FC != 0) {
         float *matrix = filter->Unknown00;

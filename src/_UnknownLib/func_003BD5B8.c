@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003BD5B8", DTSENC_quantize40);
 typedef struct {
     int* Unknown00;              // the input
     unsigned char Unknown04[24]; // a scale factor index per band
-} tUnknownChannel;
+} tChannel;
 
 // The encoder state.
 typedef struct {
@@ -16,7 +16,7 @@ typedef struct {
     unsigned char* Unknown08;    // the output frame
     float Unknown0C[24];         // band weights
     int Unknown6C[6];
-    tUnknownChannel* Unknown84[5];
+    tChannel* Unknown84[5];
 } tUnknown0050AC68;
 
 // The work area.
@@ -39,7 +39,7 @@ void DTSENC_quantize8bit(void* band, void* codes, float scale);   // 8-bit codes
 // (DTSENC_quantizeChannel40 in the DevvyDont decomp; name kept func_).
 void DTSENC_quantize40(int ch)
 {
-    tUnknownChannel* blk;
+    tChannel* blk;
     unsigned char *sf;
     unsigned char *out;
     unsigned short *quantized;

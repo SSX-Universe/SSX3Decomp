@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003BED30", DTSENC_init);
 typedef struct {
     int Unknown00;               // the filter history
     unsigned char Unknown04[24];
-} tUnknownChannel;
+} tChannel;
 
 // The encoder state (0x98 bytes).
 typedef struct {
@@ -18,7 +18,7 @@ typedef struct {
     unsigned char* Unknown08;    // the output frame
     float Unknown0C[24];         // band weights
     int Unknown6C[6];
-    tUnknownChannel* Unknown84[5];
+    tChannel* Unknown84[5];
 } tUnknown0050AC68;
 
 extern tUnknown0050AC68* snddtsbitpos;
@@ -57,9 +57,9 @@ int DTSENC_init(int mode, int rate, char* buf)
     snddtsbitpos->Unknown08 = 0;
     snddtsbitpos->Unknown00 = mode;
     for (i = 0; i < snddtsbitpos->Unknown01; i++) {
-        tUnknownChannel* blk;
+        tChannel* blk;
         buf = (char *)((((int)buf - 1) | 0xF) + 1);
-        blk = (tUnknownChannel*)buf;
+        blk = (tChannel*)buf;
         snddtsbitpos->Unknown84[i] = blk;
         buf = (char *)((((int)buf + 0x1C - 1) | 0xF) + 1);
         blk->Unknown00 = (int)buf;

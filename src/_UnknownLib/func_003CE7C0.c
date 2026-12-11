@@ -10,7 +10,7 @@ typedef struct {
     float Unknown_F4;       // the low cutoff
     float Unknown_F8;       // the high cutoff
     signed char Unknown_FC; // set when the matrix must be rebuilt
-} tUnknownFir;
+} tFir;
 
 float SNDI_sin__Ff(float x);
 float SNDI_cos__Ff(float x);
@@ -18,7 +18,7 @@ float SNDI_cos__Ff(float x);
 // Computes the 5 coefficients of a symmetric windowed-sinc FIR filter (calcFIRCoeffs in the DevvyDont decomp; name
 // kept func_): type 2 is low-pass, 3 high-pass (cutoff clamped to 0.8, as for 4), 4 band-pass; Hamming window, divided
 // by the kernel's absolute gain.
-void calcFIRCoeffs(tUnknownFir* filter, int type)
+void calcFIRCoeffs(tFir* filter, int type)
 {
     int order = 4;
     int i;

@@ -10,15 +10,15 @@ class cSSXAudio;
 struct cCrowdAnim2D;
 
 // The ID of one crowd instance, invalid when the slot is free (no source name).
-struct tUnknownCrowd2DSlot {
-    tUnknownCrowd2DSlot() { Id.m_ID = 0xFFFFFFFF; }
+struct tCrowd2DSlot {
+    tCrowd2DSlot() { Id.m_ID = 0xFFFFFFFF; }
 
     /* 0x0 */ tResourceID Id;
 };
 
 // The part of a crowd instance that camera flashes appear in: a point and two edges of its quad, and the
 // time until its next flash (no source name). Size 0x40.
-struct tUnknownCrowd2DArea {
+struct tCrowd2DArea {
     /* 0x00 */ t4Vector Center;
     /* 0x10 */ t4Vector AxisX;
     /* 0x20 */ t4Vector AxisY;
@@ -26,7 +26,7 @@ struct tUnknownCrowd2DArea {
 };
 
 // A camera flash (no source name). Size 0x20.
-struct tUnknownCrowd2DFlash {
+struct tCrowd2DFlash {
     /* 0x00 */ t4Vector Position;
     /* 0x10 */ int Life;
 };
@@ -56,11 +56,11 @@ public:
 
     /* 0x0000 */ void* mRender; // the 2D crowd renderer (visualfx/crowdrender2d)
     /* 0x0004 */ cCrowdAnim2D* mAnim;
-    /* 0x0008 */ tUnknownCrowd2DSlot mSlots[128];
-    /* 0x0210 */ tUnknownCrowd2DArea mAreas[128];
+    /* 0x0008 */ tCrowd2DSlot mSlots[128];
+    /* 0x0210 */ tCrowd2DArea mAreas[128];
     /* 0x2210 */ int mLevel;
     /* 0x2214 */ int mNextFlash;
-    /* 0x2220 */ tUnknownCrowd2DFlash mFlashes[40];
+    /* 0x2220 */ tCrowd2DFlash mFlashes[40];
 };
 
 extern cCrowdMan2d* TheCrowdMan2d;

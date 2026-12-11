@@ -4,9 +4,9 @@ INCLUDE_ASM("_UnknownLib/func_003CF178", SFILTER_mixer);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names): a mixer node and its two input nodes.
 struct MIXERSTATE;
-typedef int (*tUnknownMixFn)(struct MIXERSTATE* node, int frames, void* src, float* dst, int requester);
+typedef int (*tMixFn)(struct MIXERSTATE* node, int frames, void* src, float* dst, int requester);
 typedef struct MIXERSTATE {
-    tUnknownMixFn Process;            // 0x00
+    tMixFn Process;            // 0x00
     char Unknown04[4];
     struct MIXERSTATE* Input1;   // 0x08
     struct MIXERSTATE* Input2;   // 0x0C

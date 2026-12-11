@@ -10,8 +10,8 @@ extern char D_22C8[];
 
 // A shared one-quadword DMA packet: a zero doubleword, then a VIF MSCAL of a VU1 microprogram (no source name).
 // world/ps2chunkresolve chains them by reference.
-struct tUnknownMscalPacket {
-    tUnknownMscalPacket(const char* program)
+struct tMscalPacket {
+    tMscalPacket(const char* program)
     {
         Dword[0] = 0;
         Dword[1] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(program) >> 3) | 0x14000000) << 32;
@@ -21,9 +21,9 @@ struct tUnknownMscalPacket {
 } __attribute__((aligned(16)));
 
 // Defined after cfm_sav.h colours and worldpainterquery.h statics, as in retail (DevvyDont: world/wscriptcache).
-tUnknownMscalPacket gChunkResolveTagA(D_2400);
-tUnknownMscalPacket gChunkResolveTagB(D_2270);
-tUnknownMscalPacket gChunkResolveTagC(D_22C8);
+tMscalPacket gChunkResolveTagA(D_2400);
+tMscalPacket gChunkResolveTagB(D_2270);
+tMscalPacket gChunkResolveTagC(D_22C8);
 #endif
 
 INCLUDE_ASM("_Unknown/func_003AD290", func_003AD290__Fii);

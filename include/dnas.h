@@ -8,8 +8,8 @@
 extern "C" {
 #endif
 
-struct tUnknownDNASParam;
-void DirtyDnasStart(struct tUnknownDNASParam* param);
+struct tDNASParam;
+void DirtyDnasStart(struct tDNASParam* param);
 // Takes the loaded authentication data; negative on error.
 int DirtyDnasInit(void* data, int size);
 // 0 once the authentication has finished.
@@ -17,7 +17,7 @@ int DirtyDnasUpdate(int handle);
 // Fills in the result (0x38C bytes); 0 on success.
 int DirtyDnasStop(void* result);
 // Start, then Update with !callback(context) until it stops returning 1, then Stop.
-int DirtyDnasExecute(struct tUnknownDNASParam* param, void* result, int (*callback)(void* context), void* context);
+int DirtyDnasExecute(struct tDNASParam* param, void* result, int (*callback)(void* context), void* context);
 
 #ifdef __cplusplus
 }

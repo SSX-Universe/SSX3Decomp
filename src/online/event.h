@@ -27,7 +27,7 @@ public:
 // of their destructor/clone pairs, which July 17 emits in reverse, and by the clone's size and type):
 //   ErrorEvent (0xC, type 0x102), BuddyErrorEvent (0xC, 0x102), NetErrorEvent (0xC, 0x116),
 //   AcctTooYoungEvent (0x10, 0x102), AcctLockedEvent (0x14, 0x102, two strings), FindPlayerEvent (0x2C, 0xE3).
-// Retail adds two classes July 17 lacks: ChatEvent (0x10, type 0xDE, two strings) and tUnknownDownEvent (0x10,
+// Retail adds two classes July 17 lacks: ChatEvent (0x10, type 0xDE, two strings) and tDownEvent (0x10,
 // 0x102 'down', one string), declared below.
 
 // A lobby request that failed (type 0x102), with the lobby's error code. Size 0xC.
@@ -111,9 +111,9 @@ public:
 };
 
 // An ErrorEvent whose code is 'down', with a string (retail only; placeholder name). Size 0x10.
-class tUnknownDownEvent : public ErrorEvent {
+class tDownEvent : public ErrorEvent {
 public:
-    tUnknownDownEvent(const char* text) : ErrorEvent('down'), Unknown0C(text) {}
+    tDownEvent(const char* text) : ErrorEvent('down'), Unknown0C(text) {}
     virtual Event* clone() const;
 
     /* 0x0C */ cBXString Unknown0C;
@@ -121,9 +121,9 @@ public:
 
 // A player's details from the lobby (type 0x10D; no source name). Size 0x164. LobbyMan::onchallengeresponse fills
 // it from the reply's M, N and A texts, its P and F numbers and the player's record.
-class tUnknownUserInfoEvent : public Event {
+class tUserInfoEvent : public Event {
 public:
-    tUnknownUserInfoEvent(const char* text1, const char* text2, const char* text3, int value1, int value2,
+    tUserInfoEvent(const char* text1, const char* text2, const char* text3, int value1, int value2,
                           const tFindPlayerData& stats)
         : Event(0x10D), Unknown148(value1), Unknown14C(value2)
     {
@@ -165,8 +165,8 @@ public:
 
 // The event behind type 0xEC (a challenge from another player, going by how the debug lobby uses it). Only the
 // player's name is known; the class name and size aren't.
-struct tUnknownChallengeEvent : public online::Event {
-    tUnknownChallengeEvent(const char* player) : online::Event(0xEC), Player(player) {}
+struct tChallengeEvent : public online::Event {
+    tChallengeEvent(const char* player) : online::Event(0xEC), Player(player) {}
 
     /* 0x8 */ cBXString Player;
 };
@@ -235,9 +235,9 @@ inline online::Event* online::ChatEvent::clone() const
     return new ("ChatEvent", 0x20000000, 0) ChatEvent(Unknown08, Unknown0C);
 }
 
-inline online::Event* online::tUnknownDownEvent::clone() const
+inline online::Event* online::tDownEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tUnknownDownEvent(Unknown0C);
+    return new ("NetEvent", 0x20000000, 0) tDownEvent(Unknown0C);
 }
 #endif
 
@@ -246,10 +246,10 @@ inline online::Event* online::tUnknownDownEvent::clone() const
 // These use string literals, static data or other headers, so the real build (which links every function
 // from asm) only gets the declarations (docs/data_sections.md).
 #ifdef SKIP_ASM
-inline online::Event* online::tUnknownUserInfoEvent::clone() const
+inline online::Event* online::tUserInfoEvent::clone() const
 {
     return new ("NetEvent", 0x20000000, 0)
-        tUnknownUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Unknown150);
+        tUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Unknown150);
 }
 #endif
 

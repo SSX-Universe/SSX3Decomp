@@ -16,7 +16,7 @@ typedef struct {
     char Unknown11;
     unsigned short nodes;       // 0x12
     char Unknown14[0xC];
-} tUnknownPathHeader;
+} tPathHeader;
 
 // A path player slot.
 typedef struct {
@@ -27,7 +27,7 @@ typedef struct {
     int Unknown18;
     char Unknown1C[0x14];
     int id;                     // 0x30
-    tUnknownPathHeader* file;   // 0x34: non-zero while the slot is in use
+    tPathHeader* file;   // 0x34: non-zero while the slot is in use
     short* nodeOffsets;         // 0x38
     char* Unknown3C;
     short* Unknown40;
@@ -39,12 +39,12 @@ typedef struct {
     char Unknown58[0xDC - 0x58];
     int UnknownDC[16];
     char Unknown11C[0x928 - 0x11C];
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer pfstates[];
+extern tPATHPlayer pfstates[];
 extern int pflock;                   // the selected id
 extern unsigned char inited;         // set once the library is initialised
-extern tUnknownPathPlayer* pfstate;   // the selected slot
+extern tPATHPlayer* pfstate;   // the selected slot
 
 int PATHI_init(void);
 int PATHI_switchvoice(int id);
@@ -52,7 +52,7 @@ int PATHI_switchvoice(int id);
 // 96.51%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Gives a path data file a free player slot and finds its tables. Returns the file's project number, -1 when there
 // is no free slot or the file is not a path file, or -18 while another slot is selected.
-int PATH_addmapfile(tUnknownPathHeader* file)
+int PATH_addmapfile(tPathHeader* file)
 {
     int result = -1;
     int slot = 4;
@@ -78,12 +78,12 @@ int PATH_addmapfile(tUnknownPathHeader* file)
         }
     }
     if (slot < 4 && file->magic == 0x50464478 && file->version == 4) {
-        tUnknownPathPlayer* player;
-        tUnknownPathHeader* data;
+        tPATHPlayer* player;
+        tPathHeader* data;
         char* node;
         short* offsets;
 
-        memset(&pfstates[slot], 0, sizeof(tUnknownPathPlayer));
+        memset(&pfstates[slot], 0, sizeof(tPATHPlayer));
         pfstates[slot].file = file;
         pfstates[slot].id = (0x10000000 << same) | (0x1000000 << project);
         PATHI_switchvoice(pfstates[slot].id);

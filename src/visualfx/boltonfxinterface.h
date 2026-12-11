@@ -10,8 +10,8 @@ class cRider;
 class cFERider;
 
 // One running bolt-on effect (no source name). Size 0xC.
-struct tUnknownBoltOnSlot {
-    tUnknownBoltOnSlot();
+struct tBoltOnSlot {
+    tBoltOnSlot();
 
     /* 0x0 */ int mEmitterSlot; // cAttachedEmitterFX's slot, or -1
     /* 0x4 */ int Unknown4;     // the second argument of cAttachedEmitterFX::addEmitter
@@ -36,7 +36,7 @@ public:
     /* 0x04 */ cRider* mRider;
     /* 0x08 */ cFERider* mFERider;
     /* 0x0C */ cAttachedEmitterFX* mEmitters;
-    /* 0x10 */ tUnknownBoltOnSlot mSlots[15];
+    /* 0x10 */ tBoltOnSlot mSlots[15];
     /* 0xC4 */ // vtable pointer
     virtual ~cBoltOnFXInterface();
 };

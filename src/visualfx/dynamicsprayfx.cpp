@@ -63,7 +63,7 @@ cDynamicSprayFX::cDynamicSprayFX()
     Unknown0C = 1;
     Unknown60 = 1;
     Emitters = new ("DynamicSprayEmitter", 0, 0) cDynamicColourEmitter[10];
-    Profiles = new ("DynamicSprayData", 0, 0) tUnknownSprayProfile[10];
+    Profiles = new ("DynamicSprayData", 0, 0) tSprayProfile[10];
     Profiles[0].Data.NumParticles = 2;
     Profiles[0].Data.NumBlur = 0;
     Profiles[0].Data.Duration = -1.0f;

@@ -54,7 +54,7 @@ void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
     gGlowFogColour[index] = colour;
     gGlowFogExponent[index] = state->Exponent;
     gGlowFogDensity[index] = state->Density;
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     int* clut = reinterpret_cast<int*>(ring->GetBuffer(table, 0x400, 0));
     int i;
     switch (state->Exponent) {
@@ -91,7 +91,7 @@ void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
 
 INCLUDE_ASM("render/ps2glow", WriteImageUpload16x16__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
-typedef int tUnknownQuadword __attribute__((mode(TI)));
+typedef int tQuadword __attribute__((mode(TI)));
 
 // Writes the DMA packet (0xB0 bytes at *packet) that uploads a 16x16 32-bit image at main memory address x to the GS
 // base pointer y: a GIF A+D list (BITBLTBUF, TRXPOS, TRXREG 16x16, TRXDIR host to local) and the IMAGE tag of 64
@@ -99,7 +99,7 @@ typedef int tUnknownQuadword __attribute__((mode(TI)));
 // cPS2GraphicsMan::writeImageUpload16x16).
 void cPS2GraphicsMan::WriteImageUpload16x16(int x, int y, char** packet)
 {
-    *(tUnknownQuadword*)(*packet + 0x00) = 0x10000006;
+    *(tQuadword*)(*packet + 0x00) = 0x10000006;
     *(unsigned long*)(*packet + 0x10) = ((unsigned long)0x10000000 << 32) | 4;
     *(unsigned long*)(*packet + 0x18) = 0xE;
     *(unsigned long*)(*packet + 0x20) = ((unsigned long)y << 32) | ((unsigned long)0x8000 << 33);
@@ -110,10 +110,10 @@ void cPS2GraphicsMan::WriteImageUpload16x16(int x, int y, char** packet)
     *(unsigned long*)(*packet + 0x48) = 82;
     *(unsigned long*)(*packet + 0x50) = 0;
     *(unsigned long*)(*packet + 0x58) = 83;
-    *(tUnknownQuadword*)(*packet + 0x60) = ((tUnknownQuadword)0x08000000 << 32) | 0x40;
+    *(tQuadword*)(*packet + 0x60) = ((tQuadword)0x08000000 << 32) | 0x40;
     *(unsigned long*)(*packet + 0x70) = ((unsigned long)x << 32) | 0x30000040;
     *(unsigned long*)(*packet + 0x78) = 0;
-    *(tUnknownQuadword*)(*packet + 0x80) = 0x10000002;
+    *(tQuadword*)(*packet + 0x80) = 0x10000002;
     *(unsigned long*)(*packet + 0x90) = ((unsigned long)0x10000000 << 32) | 1;
     *(unsigned long*)(*packet + 0x98) = 0xE;
     *(unsigned long*)(*packet + 0xA0) = 0;
@@ -154,7 +154,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     }
     char* table = gDepthFogTables + (index << 10);
     BuildDepthFogTable(table, index);
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
     int block = mpTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
     tTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
@@ -414,7 +414,7 @@ void cPS2GraphicsMan::QueueOffsetBlur(int texBase, int texWidth, int u, int v, i
     int vStart = (v << 4) + 8 + offset;
     int vEnd = ((v + vHeight) << 4) + 8 - offset;
     int cols = width / 32;
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     int zBase = Unknown5A80;
     int xEnd = width << 4;
     int x0;
@@ -567,7 +567,7 @@ void cPS2GraphicsMan::QueueGreySubtract(int frameAddr, int width, int height, in
 {
     int cols = width / 32;
     int step = (width / cols) << 4;
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     int frameWidth = width / 64;
     if (frameWidth <= 0) {
@@ -615,7 +615,7 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
 {
     int cols = width / 32;
     int step = (texWidth / cols) << 4;
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     int zPage = Unknown5A80;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     packet[0] = (cols * 4 + 13) | 0x10000000;
@@ -686,7 +686,7 @@ INCLUDE_ASM("render/ps2glow", CopyGlowSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::CopyGlowSettings(int index)
 {
-    tUnknownLightGlowState* state = &Unknown6CD4[index];
+    tLightGlowState* state = &Unknown6CD4[index];
     state->MinIntensity = cLightGlow::PS2MinIntensity();
     state->ModIntensity = cLightGlow::PS2ModIntensity();
     state->CopyIntensity = cLightGlow::PS2CopyIntensity();
@@ -710,7 +710,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     if (cLightGlow::m_OverrideWP != 0) {
         CopyGlowSettings(index);
     }
-    tUnknownLightGlowState* glow = &Unknown6CD4[index];
+    tLightGlowState* glow = &Unknown6CD4[index];
     int alpha[4] = {
         static_cast<int>(cLightGlow::m_PS2IntensityTex0 * 127.5f),
         static_cast<int>(cLightGlow::m_PS2IntensityTex1 * 127.5f),

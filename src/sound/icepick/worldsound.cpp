@@ -52,7 +52,7 @@ bool cWorldSound::ResolveAudioFile(char* file, tResourceID id)
     if (!file) {
         return false;
     }
-    tUnknownAudioFileHeader* header = reinterpret_cast<tUnknownAudioFileHeader*>(file);
+    tAudioFileHeader* header = reinterpret_cast<tAudioFileHeader*>(file);
     if (header->Endian != 0) {
         return false;
     }
@@ -80,7 +80,7 @@ INCLUDE_ASM("sound/icepick/worldsound", DesolveAudioFile__11cWorldSoundPc);
 #ifdef SKIP_ASM
 bool cWorldSound::DesolveAudioFile(char* file)
 {
-    tUnknownAudioFileHeader* header = reinterpret_cast<tUnknownAudioFileHeader*>(file);
+    tAudioFileHeader* header = reinterpret_cast<tAudioFileHeader*>(file);
     int numInstances = header->NumInstances;
     tInstanceAudio* instances = header->Instances;
     for (int i = 0; i < numInstances; i++) {

@@ -11,24 +11,24 @@ class cMeshAnimFrame;
 
 
 // One crowd instance of a block (no source name). Size 0x8.
-struct tUnknownCrowd3DInstance {
-    tUnknownCrowd3DInstance() { Id.m_ID = 0xFFFFFFFF; }
+struct tCrowd3DInstance {
+    tCrowd3DInstance() { Id.m_ID = 0xFFFFFFFF; }
     /* 0x0 */ tResourceID Id;
     /* 0x4 */ int TextureFrame; // the random flip texture it is drawn with
 };
 
 // The part of a block that a replay frame keeps (no source name). Size 0x10C.
-struct tUnknownCrowd3DSectionState {
+struct tCrowd3DSectionState {
     /* 0x000 */ int NumInstances;
     /* 0x004 */ tInvalidResourceID InstanceId; // the instance whose model and materials the block uses
     /* 0x008 */ unsigned int ModelIndex; // the model resource's index; 0xFFFFFFFF when the block is free
-    /* 0x00C */ tUnknownCrowd3DInstance Instances[32];
+    /* 0x00C */ tCrowd3DInstance Instances[32];
 };
 
 // One of the five blocks the 3D crowd manager keeps: up to 32 instances that share an animated model, and
 // the animation state they are drawn with (no source name). Size 0x1F4. Its methods are unnamed (see
 // docs/unnamed_symbols.md).
-class tCrowd3DBlock : public tUnknownCrowd3DSectionState {
+class tCrowd3DBlock : public tCrowd3DSectionState {
 public:
     tCrowd3DBlock() { init(); } // descriptive name
     ~tCrowd3DBlock() { purge(); } // descriptive name

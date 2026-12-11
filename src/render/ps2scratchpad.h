@@ -2,8 +2,8 @@
 #define RENDER_PS2SCRATCHPAD_H
 
 // A ring of scratchpad output buffers, each copied back to main memory by fromSPR DMA. No source name is known.
-struct tUnknownScratchpadRing {
-    tUnknownScratchpadRing() : Unknown00(0) { SetMode(3); } // the render statics build one (gScratchpadRing)
+struct tScratchpadRing {
+    tScratchpadRing() : Unknown00(0) { SetMode(3); } // the render statics build one (gScratchpadRing)
     /* 0x00 */ int Unknown00; // a mode SetMode switches (cPS2DeferManager::BuildChain sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by GetBuffer
@@ -32,7 +32,7 @@ struct tUnknownScratchpadRing {
 };
 
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).
-extern tUnknownScratchpadRing* SPRMan;
+extern tScratchpadRing* SPRMan;
 
 // Waits for the toSPR DMA channel (unnamed).
 void waitToScratchpad();

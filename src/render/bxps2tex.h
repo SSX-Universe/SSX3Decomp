@@ -77,19 +77,19 @@ struct tTexBlock {
 };
 
 // Per texture ID: when it was last used and how often (no source name). Size 0x8.
-struct tUnknownTexUsage {
+struct tTexUsage {
     /* 0x0 */ int Frame;
     /* 0x4 */ int Count;
 };
 
 // Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
 void resetTextureUsage(); // unnamed (bxps2tex)
-extern tUnknownTexUsage gTexUsage[2000];
+extern tTexUsage gTexUsage[2000];
 
 // A texture memory manager (no source name). Size 0x23F0; only what decompiled code uses is declared. The
 // block table is used through mBlocks, which can point at its uncached address.
-struct tUnknownTexMemMan {
-    tUnknownTexMemMan() { mBlocks = mBlockData; } // inlined in cPS2GraphicsMan::Init's new
+struct tTexMemMan {
+    tTexMemMan() { mBlocks = mBlockData; } // inlined in cPS2GraphicsMan::Init's new
     tTexBlock* GetBlock(int block) { return &mBlocks[block]; }
     void init(int base, int size, tPS2TexSlot* slots); // sets the memory range up
     void copyToScratchpad();                                       // switches to the uncached block table
@@ -203,8 +203,8 @@ public:
     /* 0x1F54 */ int Unknown1F54;
     /* 0x1F58 */ int Unknown1F58;
     /* 0x1F5C */ char Unknown1F5C[0x4];
-    /* 0x1F60 */ tUnknownTexMemMan mTexMem;
-    /* 0x4350 */ tUnknownTexMemMan mTexMem2; // for textures whose Unknown0C is 9
+    /* 0x1F60 */ tTexMemMan mTexMem;
+    /* 0x4350 */ tTexMemMan mTexMem2; // for textures whose Unknown0C is 9
 };
 
 #endif /* RENDER_BXPS2TEX_H */

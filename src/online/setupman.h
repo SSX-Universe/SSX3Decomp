@@ -8,9 +8,9 @@
 #include "online/event.h"
 
 // A 0x14-byte message the two machines exchange while they set a race up (no source name).
-struct tUnknownSetupMsg {
-    tUnknownSetupMsg() {}
-    tUnknownSetupMsg(int type, unsigned int value1, unsigned int value2) : Type(type), Unknown04(value1), Unknown08(value2) {}
+struct tSetupMsg {
+    tSetupMsg() {}
+    tSetupMsg(int type, unsigned int value1, unsigned int value2) : Type(type), Unknown04(value1), Unknown08(value2) {}
 
     /* 0x00 */ int Type;
     /* 0x04 */ unsigned int Unknown04;
@@ -20,19 +20,19 @@ struct tUnknownSetupMsg {
 
 // The events cSetupMan posts that carry data (no source names; vtables 0x00481150, 0x00481130, 0x004813E0 and
 // 0x004813C0, allocation tag "cSetupMan_Update").
-struct tUnknownSetupRowEvent : public online::Event { // type 0xFB, size 0x10
-    tUnknownSetupRowEvent(int row, int value08 = 0) : online::Event(0xFB), Unknown08(value08), Row(row) {}
-    virtual ~tUnknownSetupRowEvent() {}
+struct tSetupRowEvent : public online::Event { // type 0xFB, size 0x10
+    tSetupRowEvent(int row, int value08 = 0) : online::Event(0xFB), Unknown08(value08), Row(row) {}
+    virtual ~tSetupRowEvent() {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;
     /* 0x0C */ int Row;
 };
 
-struct tUnknownSetupSettingEvent : public online::Event { // type 0xFC, size 0x14
-    tUnknownSetupSettingEvent(int row, int value, int value08 = 0)
+struct tSetupSettingEvent : public online::Event { // type 0xFC, size 0x14
+    tSetupSettingEvent(int row, int value, int value08 = 0)
         : online::Event(0xFC), Unknown08(value08), Row(row), Value(value) {}
-    virtual ~tUnknownSetupSettingEvent() {}
+    virtual ~tSetupSettingEvent() {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;
@@ -40,15 +40,15 @@ struct tUnknownSetupSettingEvent : public online::Event { // type 0xFC, size 0x1
     /* 0x10 */ int Value;
 };
 
-struct tUnknownSetupReadyEvent : public online::Event { // type 0xFD, size 0xC
-    tUnknownSetupReadyEvent(int value08) : online::Event(0xFD), Unknown08(value08) {}
+struct tSetupReadyEvent : public online::Event { // type 0xFD, size 0xC
+    tSetupReadyEvent(int value08) : online::Event(0xFD), Unknown08(value08) {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;
 };
 
-struct tUnknownSetupUnreadyEvent : public online::Event { // type 0xFE, size 0xC
-    tUnknownSetupUnreadyEvent(int value08) : online::Event(0xFE), Unknown08(value08) {}
+struct tSetupUnreadyEvent : public online::Event { // type 0xFE, size 0xC
+    tSetupUnreadyEvent(int value08) : online::Event(0xFE), Unknown08(value08) {}
     virtual online::Event* clone() const;
 
     /* 0x08 */ int Unknown08;
@@ -126,15 +126,15 @@ public:
 // from asm) only gets the declarations (docs/data_sections.md).
 #ifdef SKIP_ASM
 // 95%: the field loads land in other registers (see docs/problematic_functions.md).
-inline online::Event* tUnknownSetupRowEvent::clone() const
+inline online::Event* tSetupRowEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tUnknownSetupRowEvent(Row, Unknown08);
+    return new ("NetEvent", 0x20000000, 0) tSetupRowEvent(Row, Unknown08);
 }
 
 // 95%: the field loads land in other registers (see docs/problematic_functions.md).
-inline online::Event* tUnknownSetupSettingEvent::clone() const
+inline online::Event* tSetupSettingEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tUnknownSetupSettingEvent(Row, Value, Unknown08);
+    return new ("NetEvent", 0x20000000, 0) tSetupSettingEvent(Row, Value, Unknown08);
 }
 #endif
 

@@ -752,7 +752,7 @@ void cBENewPlayerInterface::resetFromMissionMan(int rider)
 
 INCLUDE_ASM("be/beintplayer", getMessages__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
-tUnknownMessageList* cBENewPlayerInterface::getMessages(int rider)
+tMessageList* cBENewPlayerInterface::getMessages(int rider)
 {
     return &cBELibrary::profileLib[cBELibrary::getProfileIndex(rider)][tempPlayers[getPlayerID(rider)].cCharacterID].Messages;
 }

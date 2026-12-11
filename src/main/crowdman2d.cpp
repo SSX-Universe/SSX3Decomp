@@ -65,7 +65,7 @@ INCLUDE_ASM("main/crowdman2d", removeAll__11cCrowdMan2d);
 void cCrowdMan2d::removeAll()
 {
     for (int i = 0; i < 128; i++) {
-        if (mSlots[i].Id != tUnknownCrowd2DSlot().Id) {
+        if (mSlots[i].Id != tCrowd2DSlot().Id) {
             clearSlot(i);
         }
     }
@@ -77,7 +77,7 @@ INCLUDE_ASM("main/crowdman2d", removeSection__11cCrowdMan2dUi);
 void cCrowdMan2d::removeSection(unsigned int section)
 {
     for (int i = 0; i < 128; i++) {
-        if (mSlots[i].Id != tUnknownCrowd2DSlot().Id) {
+        if (mSlots[i].Id != tCrowd2DSlot().Id) {
             if (mSlots[i].Id.m_Section == section) {
                 clearSlot(i);
             }
@@ -155,7 +155,7 @@ INCLUDE_ASM("main/crowdman2d", add__11cCrowdMan2dG11tResourceID);
 void cCrowdMan2d::add(tResourceID id)
 {
     for (int i = 0; i < 64; i++) {
-        if (mSlots[i].Id == tUnknownCrowd2DSlot().Id) {
+        if (mSlots[i].Id == tCrowd2DSlot().Id) {
             setSlot(i, id);
             break;
         }
@@ -223,7 +223,7 @@ INCLUDE_ASM("main/crowdman2d", clearSlot__11cCrowdMan2di);
 #ifdef SKIP_ASM
 void cCrowdMan2d::clearSlot(int slot)
 {
-    mSlots[slot] = tUnknownCrowd2DSlot();
+    mSlots[slot] = tCrowd2DSlot();
 }
 #endif
 
@@ -278,7 +278,7 @@ void cCrowdMan2d::readFromReplayFrame(cReplayFramePtr* data)
 {
     removeAll();
     reset();
-    tUnknownCrowd2DSlot slots[128];
+    tCrowd2DSlot slots[128];
     data->read(reinterpret_cast<char*>(slots), sizeof(slots));
     for (int i = 0; i < 128; i++) {
         if (slots[i].Id.m_ID != 0xFFFFFFFF) {

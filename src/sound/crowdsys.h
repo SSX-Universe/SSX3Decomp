@@ -12,9 +12,9 @@
 enum eCrowdIntensity {};
 
 // A list of up to five loaded files, one of which is picked at random (no source name). Size 0x18.
-struct tUnknownCrowdFileList {
-    tUnknownCrowdFileList();
-    ~tUnknownCrowdFileList();
+struct tCrowdFileList {
+    tCrowdFileList();
+    ~tCrowdFileList();
     bool Load(const char* name, int memFlags); // loads a file into the next free slot
     char* GetRandom();                              // a random loaded file, or 0
     void Purge();                               // frees the files
@@ -26,9 +26,9 @@ struct tUnknownCrowdFileList {
 // The data for one intensity level (no source name), filled from CROWD.INF. Size 0x54, the stride in
 // cCrowdSys::CROWD_GetData. The member names are the CROWD.INF keys.
 struct tCrowdLevelData {
-    /* 0x00 */ tUnknownCrowdFileList mTrick;
-    /* 0x18 */ tUnknownCrowdFileList mFall;
-    /* 0x30 */ tUnknownCrowdFileList mAnticipate;
+    /* 0x00 */ tCrowdFileList mTrick;
+    /* 0x18 */ tCrowdFileList mFall;
+    /* 0x30 */ tCrowdFileList mAnticipate;
     /* 0x48 */ float mAttack;
     /* 0x4C */ float mDecay;
     /* 0x50 */ float mMaxBend;
@@ -39,8 +39,8 @@ class cSndPlayOpts;
 
 
 // One of an instance's three sounds at 0xE0 (no source name), shared by the slots that play it. Size 0x30.
-struct tUnknownCrowdEntry {
-    tUnknownCrowdEntry() {}
+struct tCrowdEntry {
+    tCrowdEntry() {}
     /* 0x00 */ int Unknown00; // the sound id it plays (AddSound's last argument), -1 when free
     /* 0x04 */ int mHandle;   // the bank monitor handle, -1 when stopped
     /* 0x08 */ int mRefCount; // how many slots use it
@@ -51,10 +51,10 @@ struct tUnknownCrowdEntry {
 };
 
 // One of an instance's fifteen sound slots (no source name). Size 0xC.
-struct tUnknownCrowdSlot {
+struct tCrowdSlot {
     /* 0x0 */ const t4Vector* mPosition; // the play options' position; non-null while the slot is in use
     /* 0x4 */ int Unknown4;              // the play options' volume
-    /* 0x8 */ tUnknownCrowdEntry* mSound;
+    /* 0x8 */ tCrowdEntry* mSound;
 };
 
 // One crowd ("CrowdInstances" is the retail allocation tag of the array). Size 0x190; only what decompiled
@@ -78,11 +78,11 @@ struct tCrowdInstance {
 
     /* 0x000 */ int Unknown000;
     /* 0x010 */ t4Vector mPosition;
-    /* 0x020 */ tUnknownCrowdSlot mSlots[15];
+    /* 0x020 */ tCrowdSlot mSlots[15];
     /* 0x0D4 */ int mNumActive;
     /* 0x0D8 */ int mBank;
     /* 0x0DC */ char Unknown0DC[0x4];
-    /* 0x0E0 */ tUnknownCrowdEntry mEntries[3];
+    /* 0x0E0 */ tCrowdEntry mEntries[3];
     /* 0x170 */ int mNumCrowdAmbience;
     /* 0x174 */ int mHandle;
     /* 0x178 */ int mVolume;
@@ -141,7 +141,7 @@ public:
     int MIDI_Play();                      // plays it with the current options (_Unknown/MIDI_Play)
     // The MIDI echo monitor callback (_Unknown/EchoCallback): plays the monitor sequence again at its volume through
     // gpCrowdSys; this is unused.
-    int EchoCallback(struct tUnknownEchoMonitor* monitor);
+    int EchoCallback(struct tEchoMonitor* monitor);
 
     // cMidiSys up to 0x14: cBankSys::mBank and mPatch (per play-options level: the bank and sound id of the
     // sound being started) at 0x4 and 0x8.

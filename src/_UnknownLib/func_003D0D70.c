@@ -7,12 +7,12 @@ typedef struct {
     char Unknown00;
     unsigned char Volume;
     unsigned char PreviousVolume;
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x58];
-    tUnknownPathVoice* Voices[24];
-} tUnknownPathPlayer;
+    tPathVoice* Voices[24];
+} tPATHPlayer;
 
 // One entry of the path player table (0x928 bytes); only its id and data are named.
 typedef struct {
@@ -20,12 +20,12 @@ typedef struct {
     unsigned int Id; // class bits 0xF0000000, group bits 0x0F000000
     int Data;        // 0 when the slot is unused
     char Unknown38[0x8F0];
-} tUnknownPathSlot;
+} tPathSlot;
 
 extern unsigned char inited; // the path system is up
 extern unsigned int pflock;  // the selected id
-extern tUnknownPathPlayer* pfstate;
-extern tUnknownPathSlot pfstates[];
+extern tPATHPlayer* pfstate;
+extern tPathSlot pfstates[];
 int PATHI_switchproject(int index); // selects a player
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
 {
@@ -59,7 +59,7 @@ int PATH_control(unsigned int mask, unsigned int value)
                 continue;
             }
             for (j = 0; j < 24; j++) {
-                tUnknownPathVoice* voice = pfstate->Voices[j];
+                tPathVoice* voice = pfstate->Voices[j];
                 if (voice != 0) {
                     unsigned char old = voice->Volume;
                     voice->Volume = value;

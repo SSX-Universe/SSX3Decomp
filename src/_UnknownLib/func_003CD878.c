@@ -14,17 +14,17 @@ typedef struct {
     float Unknown144[12];      // the filter history
     float Unknown174[324];     // the adaptive codebook
     float Unknown684[432];     // the frame
-} tUnknownTalkState;
+} tTalkState;
 
 extern float _3Snd$coeff_table[]; // Snd::coeff_table
 
-unsigned int getbits(tUnknownTalkState* reader, int count);                      // reads count bits
-void readsamples(tUnknownTalkState* reader, int voiced, float* out, int stride);     // reads the excitation
+unsigned int getbits(tTalkState* reader, int count);                      // reads count bits
+void readsamples(tTalkState* reader, int voiced, float* out, int stride);     // reads the excitation
 void interpolate(float* p);                                                          // interpolates every other sample
-void filter(tUnknownTalkState* object, int index, int count);                   // runs the synthesis filter
+void filter(tTalkState* object, int index, int count);                   // runs the synthesis filter
 
 // Decodes one MicroTalk frame (432 samples) in 4 subframes (decodemut in the DevvyDont decomp; name kept func_).
-void decodemut(tUnknownTalkState* ctx)
+void decodemut(tTalkState* ctx)
 {
     float exc[118];
     float delta[12];

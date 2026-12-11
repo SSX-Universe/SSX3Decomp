@@ -7,12 +7,12 @@ typedef struct {
     int Unknown0 : 8;
     unsigned int Unknown1 : 8;
     unsigned int Unknown2 : 16;
-} tUnknownPathLevel;
+} tPathLevel;
 
 typedef struct {
     char Unknown00[0xC];
     int Unknown0C;
-} tUnknownPathChunk;
+} tPathChunk;
 
 // A streamed path track. It lives at the start of the memory the caller gives, followed by its chunk records and
 // then the stream's own memory.
@@ -45,28 +45,28 @@ typedef struct {
     signed char Unknown2E;
     char Unknown2F;
     char Unknown30[4];
-    tUnknownPathLevel level[3]; // 0x34
+    tPathLevel level[3]; // 0x34
     char Unknown40[0x54 - 0x40];
     int sound;                  // 0x54: the stream
     int Unknown58;
     char path[0x80];            // 0x5C
     char name[0x20];            // 0xDC: the stream's name
-    tUnknownPathChunk* chunkList; // 0xFC
+    tPathChunk* chunkList; // 0xFC
     int Unknown100;
     char Unknown104[0xC];
-} tUnknownPathTrack; // 0x110
+} tPathTrack; // 0x110
 
 typedef struct {
     char Unknown00[0x2C];
     char Unknown2C;
     char Unknown2D[0x58 - 0x2D];
-    tUnknownPathTrack* tracks[24]; // 0x58
-} tUnknownPathPlayer;
+    tPathTrack* tracks[24]; // 0x58
+} tPATHPlayer;
 
 extern unsigned char inited;         // set once the library is initialised
 extern char volscale;
 extern int pflock;                   // the selected id
-extern tUnknownPathPlayer* pfstate;   // the selected player
+extern tPATHPlayer* pfstate;   // the selected player
 extern char D_00495B90[];                // the stream name format (a number and a file name)
 
 int PATHI_switchvoice(int id);
@@ -101,19 +101,19 @@ int PATH_createstream(int id, char* path, int priority, void* opts, int chunks, 
 
     result = -0xD;
     if (pfstate->tracks[track] == 0) {
-        tUnknownPathTrack* self = (tUnknownPathTrack*)mem;
+        tPathTrack* self = (tPathTrack*)mem;
         int ch;
         int used;
-        tUnknownPathLevel level;
+        tPathLevel level;
 
-        memset(self, 0, sizeof(tUnknownPathTrack));
-        mem += sizeof(tUnknownPathTrack);
-        self->chunkList = (tUnknownPathChunk*)mem;
-        mem += chunks * sizeof(tUnknownPathChunk);
+        memset(self, 0, sizeof(tPathTrack));
+        mem += sizeof(tPathTrack);
+        self->chunkList = (tPathChunk*)mem;
+        mem += chunks * sizeof(tPathChunk);
         used = mem - (char*)c;
         mem += 0x10 - used % 0x10;
         size -= mem - (char*)c;
-        memset(self->chunkList, 0, chunks * sizeof(tUnknownPathChunk));
+        memset(self->chunkList, 0, chunks * sizeof(tPathChunk));
         for (i = 0; i < chunks; i++) {
             self->chunkList[i].Unknown0C = -1;
         }

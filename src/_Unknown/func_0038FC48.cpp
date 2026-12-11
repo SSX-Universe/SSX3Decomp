@@ -13,7 +13,7 @@ struct tSwizzleRow16 {
     unsigned char b[16];
 };
 
-struct tUnknownTexRow32 {
+struct tTexRow32 {
     unsigned char b[32];
 };
 
@@ -53,8 +53,8 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
                 srcRow += 8;
             }
             Swizzle8Block(block, out);
-            tUnknownTexRow32* outRow = reinterpret_cast<tUnknownTexRow32*>(out);
-            tUnknownTexRow32* dstRow = reinterpret_cast<tUnknownTexRow32*>(dst + (slotY[id] * 8) * dstPitch + slotX[id] * 32);
+            tTexRow32* outRow = reinterpret_cast<tTexRow32*>(out);
+            tTexRow32* dstRow = reinterpret_cast<tTexRow32*>(dst + (slotY[id] * 8) * dstPitch + slotX[id] * 32);
             for (k = 0; k < 8; k++) {
                 *dstRow = *outRow;
                 outRow++;

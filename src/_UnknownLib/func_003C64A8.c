@@ -5,10 +5,10 @@ INCLUDE_ASM("_UnknownLib/func_003C64A8", iSNDdivu64);
 typedef struct {
     unsigned int lo;
     unsigned int hi;
-} tUnknownWord64;
+} tWord64;
 
 // Divides a 64-bit value by a 32-bit one, one bit at a time (SNDI_divide64); the quotient is 32 bits.
-unsigned int iSNDdivu64(tUnknownWord64 x, unsigned int divisor)
+unsigned int iSNDdivu64(tWord64 x, unsigned int divisor)
 {
     unsigned int lo, hi, quotient;
     int i;

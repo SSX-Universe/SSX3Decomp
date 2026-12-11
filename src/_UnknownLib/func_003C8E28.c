@@ -12,7 +12,7 @@ typedef struct {
     int (*Unknown0C)(void* state, int param, int channel); // init
     void* Unknown10;          // process
     void* Unknown14;          // release
-} tUnknownFilterDef;
+} tFilterDef;
 
 // The state the filter's node keeps (the PSP's SFILTERNODE).
 typedef struct {
@@ -21,18 +21,18 @@ typedef struct {
     char Unknown08[0x10];
     unsigned short Unknown18;
     char Unknown1A;
-} tUnknownFilterNode;
+} tFilterNode;
 
 extern char* D_00515D1C; // the mixer's voices, 0x60 bytes each
-void SFILTER_add(void* head, tUnknownFilterNode* node);
+void SFILTER_add(void* head, tFilterNode* node);
 void* SNDMEMI_allocz__Fi(int size); // SNDMEMI_allocz, a C++ function of the sound library
 
 // Builds a custom filter for a mixer voice from a descriptor and links it into the voice's chain (MIX_filteradd in
 // DevvyDont's decomp; name kept func_).
-void MIX_filteradd(int voice, int channel, tUnknownFilterDef* desc)
+void MIX_filteradd(int voice, int channel, tFilterDef* desc)
 {
     char* voiceState = D_00515D1C + voice * 0x60;
-    tUnknownFilterNode* node = SNDMEMI_allocz__Fi(desc->Unknown04);
+    tFilterNode* node = SNDMEMI_allocz__Fi(desc->Unknown04);
     desc->Unknown0C(node, desc->Unknown00, channel);
     node->Unknown18 = desc->Unknown08;
     node->Unknown00 = desc->Unknown10;

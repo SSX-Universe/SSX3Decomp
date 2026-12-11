@@ -3,7 +3,7 @@
 #include "intersect/aifwddiff.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
-#include "_Unknown/tUnknownVu0Patch.h"
+#include "_Unknown/tVu0Patch.h"
 
 INCLUDE_ASM("intersect/aifwddiff", __15cAIFwdDiffCache);
 #ifdef SKIP_ASM
@@ -153,7 +153,7 @@ INCLUDE_ASM("intersect/aifwddiff", TesselatePatch__15cAIFwdDiffCacheRC12tPatchRe
 // 10 x 10 points back (PSP name; the PSP evaluates the patch in C).
 void cAIFwdDiffCache::TesselatePatch(const tPatchRecord& patch, tAIFwdDiff* diff)
 {
-    tUnknownVu0Patch* vu0 = &gVu0Patch;
+    tVu0Patch* vu0 = &gVu0Patch;
     vu0->LoadBasis(&patch.m_fBm0);
     InitializeCache(diff);
     vu0->GetVi1();

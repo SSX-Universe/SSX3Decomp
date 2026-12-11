@@ -1502,7 +1502,7 @@ void cFEStateStats::fillResultsRows()
             cUIText* results = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
             sprintf(name, "pointsItem0%i", row);
             cUIText* points = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            tUnknownListEntry* entry = LobbyMan::mLobbyMan->getRankEntry(first, pa, pb);
+            tListEntry* entry = LobbyMan::mLobbyMan->getRankEntry(first, pa, pb);
             if (entry && count > 0) {
                 if (points) {
                     if (Unknown6EC) {

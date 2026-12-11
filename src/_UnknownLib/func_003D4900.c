@@ -7,15 +7,15 @@ typedef struct {
     int Unknown4;
     char Unknown8[8];
     unsigned int Unknown10;
-} tUnknownInfo;
+} tInfo;
 
-int PATHI_beatinfo(int handle, tUnknownInfo* info);
+int PATHI_beatinfo(int handle, tInfo* info);
 
 // Looks a handle up; an invalid one gives an empty result (Unknown4 0, Unknown10 -1). Returns Unknown10 and stores
 // Unknown4 through out when it is not null.
 int PATHI_timeremaining(int handle, int* out)
 {
-    tUnknownInfo info;
+    tInfo info;
     if (PATHI_beatinfo(handle, &info) < 0) {
         info.Unknown4 = 0;
         info.Unknown10 = 0xFFFFFFFF;

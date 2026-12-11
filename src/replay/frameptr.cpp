@@ -184,7 +184,7 @@ INCLUDE_ASM("replay/frameptr", readReplayInstance__15cReplayFramePtrP13cInstance
 tInstanceRecord* cReplayFramePtr::readReplayInstance(cInstanceNode* node)
 {
     tInstanceRecord* instance = 0;
-    tUnknownReplayInstance save;
+    tReplayInstance save;
     unsigned int invalid = 0xFFFFFFFF;
     save.Id.m_ID = invalid;
     read(reinterpret_cast<char*>(&save), sizeof(save));
@@ -215,7 +215,7 @@ INCLUDE_ASM("replay/frameptr", writeReplayInstance__15cReplayFramePtrP13cInstanc
 #ifdef SKIP_ASM
 void cReplayFramePtr::writeReplayInstance(cInstanceNode* node)
 {
-    tUnknownReplayInstance save;
+    tReplayInstance save;
     unsigned int invalid = 0xFFFFFFFF;
     save.Id.m_ID = invalid;
     tInstanceRecord* record = node->Instance;

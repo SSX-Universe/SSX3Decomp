@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003C7138", SNDrelease);
 typedef struct {
     int Unknown0;
     int Unknown4;
-} tUnknownEnvelope;
+} tEnvelope;
 
 typedef struct {
     char Unknown00[0x3C];
@@ -17,16 +17,16 @@ typedef struct {
     signed char curenvelope;
     signed char releaseenvelope;
     char Unknown5F[0xD];
-    tUnknownEnvelope* paenvelope;
+    tEnvelope* paenvelope;
     char Unknown70[0x1C];
-} tUnknownChannel; // 0x8C
+} tChannel; // 0x8C
 
 typedef struct {
     char Unknown000[0x1F0];
-    tUnknownChannel* chan;
-} tUnknownSndGlobals;
+    tChannel* chan;
+} tSndGlobals;
 
-extern tUnknownSndGlobals sndgs;
+extern tSndGlobals sndgs;
 int SNDVOICEI_get__Fi(int handle);
 int iSNDpatchkey__FiPi(int voice, int* key);
 int SNDPLATFORM_stop__Fi(int key);
@@ -38,11 +38,11 @@ int SNDrelease(int handle)
     int key;
     int voice = SNDVOICEI_get__Fi(handle);
     if (voice >= 0) {
-        tUnknownSndGlobals* globals;
+        tSndGlobals* globals;
         key = -1;
         globals = &sndgs;
         while (iSNDpatchkey__FiPi(voice, &key) != 0) {
-            tUnknownChannel* channel = &globals->chan[key];
+            tChannel* channel = &globals->chan[key];
             signed char next = channel->releaseenvelope;
             if (next < 0) {
                 SNDPLATFORM_stop__Fi(key);

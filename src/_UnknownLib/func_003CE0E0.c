@@ -7,14 +7,14 @@ typedef struct {
     char Unknown00[0x28];
     short Unknown28; // the index to use instead, or -1
     char Unknown2A[0x8C - 0x2A];
-} tUnknownEntry;
+} tEntry;
 
 typedef struct {
     char Unknown000[0x2F];
     unsigned char Unknown2F;
     unsigned char Unknown30;
     char Unknown31[0x1F0 - 0x31];
-    tUnknownEntry* Unknown1F0;
+    tEntry* Unknown1F0;
 } tUnknown0050A8E8;
 
 extern tUnknown0050A8E8 sndgs;
@@ -22,7 +22,7 @@ extern tUnknown0050A8E8 sndgs;
 // Looks an entry up by its index within the group and returns the index it redirects to (itself when it has none).
 int SNDDRV_getmastervoice(int index)
 {
-    tUnknownEntry* entry;
+    tEntry* entry;
     index += sndgs.Unknown30;
     index += sndgs.Unknown2F;
     entry = &sndgs.Unknown1F0[index];

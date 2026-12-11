@@ -8,10 +8,10 @@ typedef struct {
     int Unknown30; // the id
     char* Unknown34; // the entries; zero when the bank is not loaded
     char Unknown38[0x928 - 0x38];
-} tUnknownBank; // 0x928 bytes
+} tBank; // 0x928 bytes
 
-extern tUnknownBank pfstates[4];
-extern tUnknownBank* pfstate; // the current bank
+extern tBank pfstates[4];
+extern tBank* pfstate; // the current bank
 extern unsigned int pflock;           // its id, or -1
 
 // Makes bank `index` the current one when it is loaded, otherwise clears the id unless -1 was asked for; returns the

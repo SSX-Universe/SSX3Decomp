@@ -1,10 +1,10 @@
 #include "common.h"
-#include "_Unknown/tUnknownVu0Patch.h"
+#include "_Unknown/tVu0Patch.h"
 
-INCLUDE_ASM("_Unknown/func_003914F8", GetVi1__16tUnknownVu0Patch);
+INCLUDE_ASM("_Unknown/func_003914F8", GetVi1__9tVu0Patch);
 #ifdef SKIP_ASM
 // EA hand-written VU0 code: cfc2.i interlocks, so this waits for the microprogram before reading vi1.
-int tUnknownVu0Patch::GetVi1()
+int tVu0Patch::GetVi1()
 {
     int vi1;
     asm volatile("cfc2.i %0, $vi1" : "=r"(vi1));

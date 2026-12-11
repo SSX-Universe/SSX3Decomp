@@ -10,33 +10,33 @@ typedef struct {
     short Unknown18;
     char Unknown1A;
     char Unknown1B[0xD];
-} tUnknownFilter; // 0x28
+} tFilter; // 0x28
 
 typedef struct {
     char Unknown00[0x40];
     char Unknown40[0x18];
-    tUnknownFilter* Unknown58; // the low pass filter, created on demand
+    tFilter* Unknown58; // the low pass filter, created on demand
     char Unknown5C[0x4];
-} tUnknownVoice; // 0x60
+} tVoice; // 0x60
 
 typedef struct {
     char Unknown00[0x2A];
     unsigned short Unknown2A; // the output rate
 } tUnknown0050A8E8;
 
-extern tUnknownVoice* D_00515D1C;
+extern tVoice* D_00515D1C;
 extern tUnknown0050A8E8 sndgs;
 void* SNDMEMI_allocz__Fi(int size);
 int SNDMEMI_free__FPv(); // signature not known yet
-void SFILTER_createLPFRC(tUnknownFilter* filter);
-void SFILTER_modifyLPFRC(tUnknownFilter* filter, int* values);
-void SFILTER_add(char* list, tUnknownFilter* filter);
-void SFILTER_remove(char* list, tUnknownFilter* filter);
+void SFILTER_createLPFRC(tFilter* filter);
+void SFILTER_modifyLPFRC(tFilter* filter, int* values);
+void SFILTER_add(char* list, tFilter* filter);
+void SFILTER_remove(char* list, tFilter* filter);
 
 // 90.41%, see docs/problematic_functions.md. Sets a mixer voice's low pass cutoff as a fraction of the output rate (1.0 or more removes the filter).
 void MIX_setlowpass(int voice, float cutoff)
 {
-    tUnknownVoice* item = D_00515D1C + voice;
+    tVoice* item = D_00515D1C + voice;
     int values[3];
     float scaled;
 

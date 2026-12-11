@@ -190,7 +190,7 @@ void cOVState_REWARDS::checkRewardList(unsigned short* rewards, int index)
                             int character = cBELibrary::getCharacterID(cBELibrary::getRiderIndex(0));
                             int boltID = awards->iCharBoltID;
                             cBEBoltDB* bolts = cBEBoltInterface::getBoltDB();
-                            tUnknownCharBolt* bolt = bolts->getBoltAt(bolts->getBoltIndex(character, boltID));
+                            tCharBolt* bolt = bolts->getBoltAt(bolts->getBoltIndex(character, boltID));
                             if (bolt->Unknown34 & 0x800) {
                                 strcpy(label, SSXApp->FELocale->getStringByHash(GetHashValue32("kT_REWBoardGraphic")));
                             } else {

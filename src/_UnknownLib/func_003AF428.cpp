@@ -5,11 +5,11 @@
 struct tJustifyNames {
     const char* names[5];
 };
-struct tUnknownJustifyValues {
+struct tJustifyValues {
     RCMP::AV_SUBTITLE::JUSTIFY_ENUM values[5];
 };
 extern const tJustifyNames D_00495290;
-extern const tUnknownJustifyValues D_004952A8;
+extern const tJustifyValues D_004952A8;
 
 
 INCLUDE_ASM("_UnknownLib/func_003AF428", FindJust__FPcUi);
@@ -32,7 +32,7 @@ RCMP::AV_SUBTITLE::JUSTIFY_ENUM FindJust(char* text, unsigned int length)
         }
     }
     tJustifyNames names = D_00495290;
-    tUnknownJustifyValues values = D_004952A8;
+    tJustifyValues values = D_004952A8;
     justify = (RCMP::AV_SUBTITLE::JUSTIFY_ENUM)-1;
     for (j = 0; j < 5; j++) {
         if (MyStrCmpi(names.names[j], text) == 0) {

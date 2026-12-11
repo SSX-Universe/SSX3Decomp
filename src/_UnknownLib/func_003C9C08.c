@@ -12,7 +12,7 @@ typedef struct {
     int Unknown2C;            // frames played since the last report
     unsigned char Unknown30;  // set when the packets hold 16-bit samples
     unsigned char Unknown31;  // the player's channel
-} tUnknownUnpackState;
+} tUnpackState;
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 void* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* last);
@@ -22,7 +22,7 @@ void* memset(void* dest, int value, unsigned int size);
 // Filter process function: converts 16-bit PCM from a packet player to floats (devvy SFILTER_unpackpf; name kept
 // func_). First reports the frames played since the last call, then fills the output a packet at a time. Without a
 // packet the rest is zero-filled once anything played. Returns the frames produced since the report.
-int SFILTER_unpackpf(tUnknownUnpackState* node, int frames, int unused, int* output)
+int SFILTER_unpackpf(tUnpackState* node, int frames, int unused, int* output)
 {
     int blockLength;
     int last;

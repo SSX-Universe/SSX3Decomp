@@ -83,7 +83,7 @@ public:
     void submitChanges(); // submits the changes, if there are any
     void checkAccountChanges(); // marks the account's changed details
 
-    /* 0x6D0 */ tUnknownNetAccount* mpAccount;
+    /* 0x6D0 */ tNetAccount* mpAccount;
     /* 0x6D4 */ cBXString Unknown6D4;
     /* 0x6D8 */ cBXString Unknown6D8;
     /* 0x6DC */ cBXString Unknown6DC;
@@ -133,7 +133,7 @@ public:
     void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
     void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
 
-    /* 0x6D0 */ tUnknownNetAccount* mpAccount;
+    /* 0x6D0 */ tNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4; // set once the screen is built
     /* 0x6D8 */ int Unknown6D8;
     /* 0x6DC */ int Unknown6DC;
@@ -145,7 +145,7 @@ public:
     virtual bool func_001DE870() { return false; }
     cFEStateCreateDuplicate() : cFEStateNet(0, 0) {}
     virtual ~cFEStateCreateDuplicate() {}
-    cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account);
+    cFEStateCreateDuplicate(cUIEngine* engine, tNetAccount* account);
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onWidgetCreate(cUIThing* widget);
@@ -162,9 +162,9 @@ public:
     void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
     void onAccountMemPopupEvent(cUIState* popup, unsigned int event);
 
-    /* 0x6D0 */ tUnknownNetAccount* mpAccount;
+    /* 0x6D0 */ tNetAccount* mpAccount;
     /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ tUnknownNetAccount* Unknown6D8;
+    /* 0x6D8 */ tNetAccount* Unknown6D8;
     /* 0x6DC */ char Unknown6DC[0x4];
 };
 

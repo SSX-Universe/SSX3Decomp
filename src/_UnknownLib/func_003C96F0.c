@@ -14,31 +14,31 @@ typedef struct {
     int Unknown30;         // the format version
     void* Unknown34;       // the decoder
     unsigned char Unknown38; // the channel
-} tUnknownStream;
+} tStream;
 
 typedef struct {
     int Unknown0;
     int Unknown4;
     int Unknown8;
-} tUnknownDecodeState;
+} tDecodeState;
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 char* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* restart);
 int Decode__Q23Snd10CMTBLKDecfPPfi(void* decoder, int** output, int frames);
 // GetState__Q23Snd10CMTBLKDecf returns the struct by value; written with the hidden pointer so that the copy into state stays.
-void GetState__Q23Snd10CMTBLKDecf(tUnknownDecodeState* defaults, void* decoder);
-void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(void* decoder, tUnknownDecodeState* state, int channel);
+void GetState__Q23Snd10CMTBLKDecf(tDecodeState* defaults, void* decoder);
+void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(void* decoder, tDecodeState* state, int channel);
 void SetCodecVersion__Q23Snd10CMTBLKDecfi(void* decoder, int mode);
 void Feed__Q23Snd10CMTBLKDecfPvii(void* decoder, char* data, int bytes, int frames);
 void* memset(void* dest, int value, int size);
 
 // Decodes up to `frames` frames into output, fetching the next packet when the current one runs out, and
 // returns how many were decoded.
-int SFILTER_unpackmtpf(tUnknownStream* stream, int frames, int unused, int* output)
+int SFILTER_unpackmtpf(tStream* stream, int frames, int unused, int* output)
 {
     int done = 0;
-    tUnknownDecodeState state;
-    tUnknownDecodeState defaults;
+    tDecodeState state;
+    tDecodeState defaults;
     int restart;
 
     if (stream->Unknown28) {

@@ -12,11 +12,11 @@ typedef struct {
     short Unknown0C;
     char Unknown0E;
     char Unknown0F;
-} tUnknownPathItem;
+} tPathItem;
 
 typedef struct {
     int Unknown00[4];
-} tUnknownPathEvent;
+} tPathEvent;
 
 typedef struct {
     char Unknown00[0x30];
@@ -32,8 +32,8 @@ extern void* pfstate[];
 
 int PATHI_switchproject(int value);
 void* func_memset(void* dest, int value, int size) __asm__("memset"); // not the builtin, as retail calls it
-void PATHI_addaction(tUnknownPathEvent* header, tUnknownPathItem* item);
-int PATHI_copyevent(tUnknownPathEvent* header);
+void PATHI_addaction(tPathEvent* header, tPathItem* item);
+int PATHI_copyevent(tPathEvent* header);
 void PATHI_addevent(unsigned int mask, int event);
 
 static inline unsigned int has(unsigned int a, unsigned int b)
@@ -46,8 +46,8 @@ static inline unsigned int has(unsigned int a, unsigned int b)
 // -18 unless the path system is up and idle; clears the selection at the end.
 int PATH_branchto(unsigned int mask, int val)
 {
-    tUnknownPathItem item;
-    tUnknownPathEvent eventHeader;
+    tPathItem item;
+    tPathEvent eventHeader;
     unsigned int i;
     if (inited[0] == 0 || pflock[0] != 0 || PATHI_switchproject(-1) == 0) {
         return -18;

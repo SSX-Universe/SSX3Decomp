@@ -18,7 +18,7 @@ typedef struct {
 typedef struct {
     unsigned char* Data;
     float Error;
-} tUnknownCursor;
+} tCursor;
 
 int determineaction(int n, unsigned char** data, float* err, float ratio);
 
@@ -26,7 +26,7 @@ int determineaction(int n, unsigned char** data, float* err, float ratio);
 // (stretchframesneeded in DevvyDont's decomp; name kept func_). 86.3%: see docs/problematic_functions.md.
 int stretchframesneeded(tUnknown003CAEA0* self, int wanted)
 {
-    tUnknownCursor cursor;
+    tCursor cursor;
     int total;
     int step;
     int available;

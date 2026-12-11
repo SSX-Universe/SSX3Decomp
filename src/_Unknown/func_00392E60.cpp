@@ -1,9 +1,9 @@
 #include "common.h"
-#include "_Unknown/tUnknownVifPacket.h"
+#include "_Unknown/tVifPacket.h"
 
-INCLUDE_ASM("_Unknown/func_00392E60", openUnpack__17tUnknownVifPacketiiii);
+INCLUDE_ASM("_Unknown/func_00392E60", openUnpack__10tVifPacketiiii);
 #ifdef SKIP_ASM
-void tUnknownVifPacket::openUnpack(int writeLength, int cycleLength, int format, int vuAddr)
+void tVifPacket::openUnpack(int writeLength, int cycleLength, int format, int vuAddr)
 {
     char* ptr = Ptr;
     UnpackStart = ptr;

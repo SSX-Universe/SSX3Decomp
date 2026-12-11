@@ -9,21 +9,21 @@ typedef struct {
     int Unknown20Rest : 28;
     char Unknown24[8];
     short Unknown2C; // the node being repeated, -1 when none
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x34];
     unsigned int* Unknown34; // the node records
     short* Unknown38;        // the node index by node number
     char Unknown3C[0x1C];
-    tUnknownPathVoice* Unknown58[1]; // the voices
+    tPathVoice* Unknown58[1]; // the voices
 } tUnknown0044F420;
 
 typedef struct {
     signed char Lo; // the selector range
     signed char Hi;
     short Target;
-} tUnknownBranch;
+} tBranch;
 
 extern tUnknown0044F420* pfstate[];
 
@@ -37,8 +37,8 @@ int PATHI_nextnode(int node, int selector)
     int nextNode = -1;
     unsigned int* nodeRec = pathPlayer->Unknown34 + pathPlayer->Unknown38[node];
     unsigned int w0 = nodeRec[0];
-    tUnknownPathVoice* pathVoice = pathPlayer->Unknown58[(w0 >> 16) & 0x1F];
-    tUnknownBranch* branch = (tUnknownBranch*)(nodeRec + 4);
+    tPathVoice* pathVoice = pathPlayer->Unknown58[(w0 >> 16) & 0x1F];
+    tBranch* branch = (tBranch*)(nodeRec + 4);
     unsigned int i;
     if (pathVoice->Unknown2C == node) {
         selector = pathVoice->Repeat & 0x7F;
@@ -59,7 +59,7 @@ int PATHI_nextnode(int node, int selector)
         if (n <= 0) {
             nextNode = -1;
         } else {
-            tUnknownBranch* best = branch;
+            tBranch* best = branch;
             int bd = 0x7F;
             int k;
             for (k = 0; k < n; k++) {

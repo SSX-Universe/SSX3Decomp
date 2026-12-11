@@ -436,9 +436,9 @@ public:
     void parsePartsFromBuf(void* buf);
     // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
     // else the equipped ones) and returns how many.
-    int getEquippedBolts(struct tUnknownCharBolt** bolts); // descriptive name
-    void populateMdlLoadList(struct tUnknownCharBolt** bolts, int count); // PSP populateMdlLoadList, by its body
-    void populateTexLoadList(struct tUnknownCharBolt** bolts, int count); // PSP populateTexLoadList, by its body
+    int getEquippedBolts(struct tCharBolt** bolts); // descriptive name
+    void populateMdlLoadList(struct tCharBolt** bolts, int count); // PSP populateMdlLoadList, by its body
+    void populateTexLoadList(struct tCharBolt** bolts, int count); // PSP populateTexLoadList, by its body
     cAIPath* getAIPath() { return AIPath; }
     float getStartGateKneeOffset();
     float getStartGateHorizOffset();

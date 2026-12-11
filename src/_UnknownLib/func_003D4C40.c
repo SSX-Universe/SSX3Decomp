@@ -8,15 +8,15 @@ typedef struct {
     unsigned int Unknown30; // the id
     void* Unknown34;        // the path data; 0 when the slot is free
     char Unknown38[0x928 - 0x38];
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer pfstates[4];
+extern tPATHPlayer pfstates[4];
 
 // Sorts the path slots that have data by id, lowest first, by swapping whole records (PATHI_sortPlayers in the
 // DevvyDont decomp; name kept func_).
 void PATHI_sortprojects(void)
 {
-    tUnknownPathPlayer swap;
+    tPATHPlayer swap;
     int i;
     int j;
 

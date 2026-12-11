@@ -2,19 +2,19 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C62B8", SNDLINKI_pushtail);
 #ifdef SKIP_ASM
-typedef struct tUnknownListNode {
-    struct tUnknownListNode* next;
-    struct tUnknownListNode* prev;
-} tUnknownListNode;
+typedef struct tListNode {
+    struct tListNode* next;
+    struct tListNode* prev;
+} tListNode;
 
 typedef struct {
-    tUnknownListNode* head;
-    tUnknownListNode* tail;
+    tListNode* head;
+    tListNode* tail;
     int count;
-} tUnknownList;
+} tList;
 
 // Appends a node to a list.
-void SNDLINKI_pushtail(tUnknownList* list, tUnknownListNode* node)
+void SNDLINKI_pushtail(tList* list, tListNode* node)
 {
     node->next = 0;
     node->prev = list->tail;

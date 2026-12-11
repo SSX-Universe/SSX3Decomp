@@ -3,20 +3,20 @@
 INCLUDE_ASM("_UnknownLib/func_003CF5D0", SFILTER_splitter);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names).
-typedef struct tUnknownNode tUnknownNode;
-struct tUnknownNode {
-    int (*Unknown00)(tUnknownNode* node, int frames, char* output, char* work, int unknown);
+typedef struct tNode tNode;
+struct tNode {
+    int (*Unknown00)(tNode* node, int frames, char* output, char* work, int unknown);
 };
 
 typedef struct {
     char Unknown00[0x8];
-    tUnknownNode* Unknown08;    // the node it pulls its input from
+    tNode* Unknown08;    // the node it pulls its input from
     char Unknown0C[0x10];
     void* Unknown1C;            // the copy buffer
     int Unknown20;              // its capacity in floats
     short Unknown24;            // set when the next call must pull fresh input
     short Unknown26;            // set while the copy buffer is empty
-} tUnknownSplitter;
+} tSplitter;
 
 void SNDMEMI_free__FPv(void* memory);
 void* SNDMEMI_allocz__Fi(int size);
@@ -24,7 +24,7 @@ void func_003C51E8(void* dest, void* source, int size);
 
 // Filter callback of the splitter node: feeds one input to two consumers, pulling it once and replaying a copy.
 // Returns the number of frames, or the input's result when that is 0 or less.
-int SFILTER_splitter(tUnknownSplitter* self, int frames, char* work, char* output)
+int SFILTER_splitter(tSplitter* self, int frames, char* work, char* output)
 {
     int bytes;
     int result;

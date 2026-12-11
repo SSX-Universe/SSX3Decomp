@@ -83,13 +83,13 @@ extern cMemCard* gpNetConfigMemCard;
 extern int gNetConfigMemCardPort;
 
 // What fillConnectionQuality reads (no source name).
-struct tUnknownNetPlayer {
+struct tNetPlayer {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Unknown0C;
 };
 
 // What the chat window's message handler passes (no source name).
-struct tUnknownChatMessage {
+struct tChatMessage {
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ cBXString Unknown08; // who said it
     /* 0x0C */ cBXString Unknown0C; // the text
@@ -98,7 +98,7 @@ struct tUnknownChatMessage {
 void usprintf(unsigned short* dest, const char* format, ...);
 
 // What event 0xE3 passes: one player's lobby record (no source name).
-struct tUnknownPlayerReply {
+struct tPlayerReply {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ int Unknown14;
     /* 0x18 */ tLobbyPlayerStats Stats;
@@ -745,7 +745,7 @@ int cFEStateChallengePopup::onNetEvent(int event, void* data)
         fillPlayerInfo(mpScreen, data);
         break;
     case 0xE5:
-        fillConnectionQuality(mpScreen, static_cast<tUnknownNetPlayer*>(data));
+        fillConnectionQuality(mpScreen, static_cast<tNetPlayer*>(data));
         break;
     default:
         return cFEStateNet::onNetEvent(event, data);
@@ -875,7 +875,7 @@ INCLUDE_ASM("fe/festatenetchallenge", fillPlayerInfo__FP9cUIScreenPv);
 void fillPlayerInfo(cUIScreen* screen, void* data)
 {
     cBXString player(LobbyMan::mLobbyMan->Unknown98);
-    tUnknownPlayerReply* reply = static_cast<tUnknownPlayerReply*>(data);
+    tPlayerReply* reply = static_cast<tPlayerReply*>(data);
     tLobbyPlayerStats& stats = reply->Stats;
     LobbyMan::mLobbyMan->UnknownCC = reply->Stats;
     LobbyMan::mLobbyMan->pingPlayer(player, reply->Unknown14);
@@ -920,9 +920,9 @@ void fillPlayerInfo(cUIScreen* screen, void* data)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", fillConnectionQuality__FP9cUIScreenP17tUnknownNetPlayer);
+INCLUDE_ASM("fe/festatenetchallenge", fillConnectionQuality__FP9cUIScreenP10tNetPlayer);
 #ifdef SKIP_ASM
-void fillConnectionQuality(cUIScreen* screen, tUnknownNetPlayer* player)
+void fillConnectionQuality(cUIScreen* screen, tNetPlayer* player)
 {
     cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerConQuality")));
     if (text) {
@@ -1254,7 +1254,7 @@ int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
         fillPlayerInfo(mpScreen, data);
         break;
     case 0xE5:
-        fillConnectionQuality(mpScreen, static_cast<tUnknownNetPlayer*>(data));
+        fillConnectionQuality(mpScreen, static_cast<tNetPlayer*>(data));
         break;
     default:
         return cFEStateNet::onNetEvent(event, data);
@@ -2087,7 +2087,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
     }
 
     unsigned short text[0x200];
-    tUnknownRoomPlayer info;
+    tRoomPlayer info;
     LobbyMan::mLobbyMan->getUserInfo(player, &info);
 
     cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextRanking")));
@@ -2145,9 +2145,9 @@ void cFEStateChatRoom::showPlayerInfo(int player)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", addChatMessage__16cFEStateChatRoomP19tUnknownChatMessage);
+INCLUDE_ASM("fe/festatenetchallenge", addChatMessage__16cFEStateChatRoomP12tChatMessage);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::addChatMessage(tUnknownChatMessage* message)
+void cFEStateChatRoom::addChatMessage(tChatMessage* message)
 {
     if (mpScreen && Unknown6F0) {
         unsigned short lineSize = Unknown6F0->mLineSize;
@@ -2634,7 +2634,7 @@ int cFEStateChatRoom::onNetEvent(int event, void* data)
     }
     case 0xDE:
         if (!Unknown6F8) {
-            addChatMessage(static_cast<tUnknownChatMessage*>(data));
+            addChatMessage(static_cast<tChatMessage*>(data));
         }
         break;
     case 0xE1:
@@ -2675,7 +2675,7 @@ void cFEStateChatRoom::updatePlayerList()
             if (hidden) {
                 Unknown6D0[i]->setVisible(false);
             } else {
-                tUnknownRoomPlayer info;
+                tRoomPlayer info;
                 LobbyMan::mLobbyMan->getUserInfo(player, &info);
                 showConnectionQuality(mpScreen, i, info.Unknown10);
             }

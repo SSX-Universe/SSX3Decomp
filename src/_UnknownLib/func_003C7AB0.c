@@ -12,12 +12,12 @@ typedef struct {
     float SendWanted[1];
     float Last;           // the last sample
     SFILTERNODE* Source;
-} tUnknownVoice;
+} tVoice;
 
 typedef struct {
     char Unknown00[0x3C];
     float Last;
-} tUnknownTempBuffer;
+} tTempBuffer;
 
 typedef struct {
     char Unknown00[5];
@@ -26,23 +26,23 @@ typedef struct {
     signed char Sends[1]; // non-zero when that send is on
     char Unknown10[0xB0 - 0x10];
     float* TempBuffer0;
-    tUnknownTempBuffer* TempBuffer1;
+    tTempBuffer* TempBuffer1;
     char UnknownB8[0xD0 - 0xB8];
     void* MixBuffers[6];
     char UnknownE8[0x1E0 - 0xE8];
-    void (*Mix)(int frames, tUnknownTempBuffer* source, void* dest, float gain);
-} tUnknownMixer;
+    void (*Mix)(int frames, tTempBuffer* source, void* dest, float gain);
+} tMixer;
 
-extern tUnknownMixer sndmix;
+extern tMixer sndmix;
 extern char sndfxsend[]; // the effect send buffer
 
-void MIXI_interpolatemix(tUnknownTempBuffer* source, void* dest, float from, float to); // mixes with a gain ramp
+void MIXI_interpolatemix(tTempBuffer* source, void* dest, float from, float to); // mixes with a gain ramp
 
 // Plays the first 16 frames of a mixer voice while ramping its gains to their new values (SNDMIXI_volramp in
 // DevvyDont's decomp; name kept func_): pulls 16 frames through the voice's source; if none come the gains snap to
 // their targets and 0 is returned. Otherwise it keeps the last sample and, for the effect send and each output, ramps
 // from the current gain to the wanted one, or mixes at the wanted gain when it is unchanged and non-zero.
-int SNDMIXI_volramp(tUnknownVoice* voice)
+int SNDMIXI_volramp(tVoice* voice)
 {
     int i;
 

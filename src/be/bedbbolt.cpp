@@ -27,8 +27,8 @@ void cBEBoltDB::readTables()
     gTotalNumBolts = *reinterpret_cast<int*>(Unknown000);
     mTotalNumCharBolts = *reinterpret_cast<int*>(Unknown000 + 4);
     int offset = 8;
-    mpCharBolts = reinterpret_cast<tUnknownCharBolt*>(Unknown000 + offset);
-    offset += mTotalNumCharBolts * sizeof(tUnknownCharBolt);
+    mpCharBolts = reinterpret_cast<tCharBolt*>(Unknown000 + offset);
+    offset += mTotalNumCharBolts * sizeof(tCharBolt);
     Unknown020 = *reinterpret_cast<int*>(Unknown000 + offset);
     offset += 4;
     Unknown008 = reinterpret_cast<tBEBoltRecordB*>(Unknown000 + offset);
@@ -288,15 +288,15 @@ INCLUDE_ASM("be/bedbbolt", compactTables__9cBEBoltDB);
     }
 
 // The low bits of Unknown34 (bit 7: kept by compactTables).
-struct tUnknownBoltFlags {
+struct tBoltFlags {
     int Low : 7;
     int Kept : 1;
 };
 
 // Bit 7 of the flags (the low byte of Unknown34): the bolt is kept.
-static inline int isKept(tUnknownCharBolt* bolt)
+static inline int isKept(tCharBolt* bolt)
 {
-    return reinterpret_cast<tUnknownBoltFlags*>(&bolt->Unknown34)->Kept;
+    return reinterpret_cast<tBoltFlags*>(&bolt->Unknown34)->Kept;
 }
 
 // One flag test; a call, so the four tests below stay separate as in retail.
@@ -328,7 +328,7 @@ void cBEBoltDB::compactTables()
             id = players->getPlayerCharID(player);
         }
         if (id >= 0 && id < 10) {
-            tUnknownCharBolt* bolt = getFirstCharBolt(id);
+            tCharBolt* bolt = getFirstCharBolt(id);
             int n = getNumCharBolts(id);
             cBEProfileLib& career = cBELibrary::getCareer(player, id);
             int j;
@@ -357,7 +357,7 @@ void cBEBoltDB::compactTables()
                 }
             }
         } else if (id >= 10 && id < 30) {
-            tUnknownCharBolt* bolt = getFirstCharBolt(id);
+            tCharBolt* bolt = getFirstCharBolt(id);
             int n = getNumCharBolts(id);
             int j;
             for (j = 0; j < n; j++, bolt++) {
@@ -372,7 +372,7 @@ void cBEBoltDB::compactTables()
     }
     for (charID = 0; charID < 10; charID++) {
         cBEProfileLib& career = cBELibrary::profileLib[2][charID];
-        tUnknownCharBolt* bolt = getFirstCharBolt(charID);
+        tCharBolt* bolt = getFirstCharBolt(charID);
         int n = getNumCharBolts(charID);
         int j;
         for (j = 0; j < n; j++, bolt++) {
@@ -388,7 +388,7 @@ void cBEBoltDB::compactTables()
         }
     }
     for (charID2 = 10; charID2 < 30; charID2++) {
-        tUnknownCharBolt* bolt = getFirstCharBolt(charID2);
+        tCharBolt* bolt = getFirstCharBolt(charID2);
         int n = getNumCharBolts(charID2);
         int j;
         for (j = 0; j < n; j++, bolt++) {
@@ -400,13 +400,13 @@ void cBEBoltDB::compactTables()
             bolt->Unknown34 |= 0x80;
         }
     }
-    tUnknownCharBolt* out =
-        reinterpret_cast<tUnknownCharBolt*>(new (D_0045A628, 0, 0) char[keep * 0x38 + bytes + numRecords * 8]);
+    tCharBolt* out =
+        reinterpret_cast<tCharBolt*>(new (D_0045A628, 0, 0) char[keep * 0x38 + bytes + numRecords * 8]);
     tBEBoltRecordC* records = reinterpret_cast<tBEBoltRecordC*>(out + keep);
     char* strings = reinterpret_cast<char*>(records + numRecords);
     char* str = strings;
     numOut = 0;
-    tUnknownCharBolt* bolt = mpCharBolts;
+    tCharBolt* bolt = mpCharBolts;
     for (j = 0; j < mTotalNumCharBolts; j++, bolt++) {
         if (!isKept(bolt)) {
             continue;
@@ -533,19 +533,19 @@ void cBEBoltDB::purge()
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", getBoltIndex__9cBEBoltDBP16tUnknownCharBolt);
+INCLUDE_ASM("be/bedbbolt", getBoltIndex__9cBEBoltDBP9tCharBolt);
 #ifdef SKIP_ASM
 // The index of a bolt, which may be a copy of a table entry.
-int cBEBoltDB::getBoltIndex(tUnknownCharBolt* bolt)
+int cBEBoltDB::getBoltIndex(tCharBolt* bolt)
 {
-    tUnknownCharBolt* bolts = mpCharBolts;
+    tCharBolt* bolts = mpCharBolts;
     int index = bolt - bolts;
     if (index < 0 || index >= mTotalNumCharBolts) {
         int start = Unknown0A4[bolt->CharID];
         int end = start + mNumCharBolts[bolt->CharID];
         int i = start;
         if (i < end) {
-            tUnknownCharBolt* other = &bolts[start];
+            tCharBolt* other = &bolts[start];
             do {
                 if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
                     other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
@@ -571,7 +571,7 @@ int cBEBoltDB::getBoltIndex(int charID, int boltID)
     if (PathEventsCur[charID] == 0) {
         int i = Unknown0A4[charID];
         int end = i + mNumCharBolts[charID];
-        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        tCharBolt* bolt = &mpCharBolts[i];
         for (; i < end; i++, bolt++) {
             if (bolt->BoltID == boltID) {
                 return i;
@@ -591,7 +591,7 @@ int cBEBoltDB::getNumChildBolts(int charID, int parentBoltID)
         int count = 0;
         int i = Unknown0A4[charID];
         int end = i + mNumCharBolts[charID];
-        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        tCharBolt* bolt = &mpCharBolts[i];
         for (; i < end; bolt++, i++) {
             if (bolt->ParentBoltID == parentBoltID) {
                 count++;
@@ -608,12 +608,12 @@ int cBEBoltDB::getNumChildBolts(int charID, int parentBoltID)
 INCLUDE_ASM("be/bedbbolt", getChildBolts__9cBEBoltDBii);
 #ifdef SKIP_ASM
 // The first bolt under a parent, or 0.
-tUnknownCharBolt* cBEBoltDB::getChildBolts(int charID, int parentBoltID)
+tCharBolt* cBEBoltDB::getChildBolts(int charID, int parentBoltID)
 {
     if (parentBoltID == -1 || Unknown194[charID] == 0) {
         int i = Unknown0A4[charID];
         int end = i + mNumCharBolts[charID];
-        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        tCharBolt* bolt = &mpCharBolts[i];
         for (; i < end; i++, bolt++) {
             if (bolt->ParentBoltID == parentBoltID) {
                 return bolt;
@@ -628,16 +628,16 @@ tUnknownCharBolt* cBEBoltDB::getChildBolts(int charID, int parentBoltID)
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", listChildBolts__9cBEBoltDBiiPP16tUnknownCharBoltii);
+INCLUDE_ASM("be/bedbbolt", listChildBolts__9cBEBoltDBiiPP9tCharBoltii);
 #ifdef SKIP_ASM
 // Lists the bolts under the parent key, then, depth levels down, those under each of them.
-int cBEBoltDB::listChildBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all)
+int cBEBoltDB::listChildBolts(int charID, int key, tCharBolt** list, int depth, int all)
 {
     int count = 0;
     if (key == -1 || Unknown11C[charID] == 0) {
         int i = Unknown0A4[charID];
         int end = i + mNumCharBolts[charID];
-        tUnknownCharBolt* bolt = &mpCharBolts[i];
+        tCharBolt* bolt = &mpCharBolts[i];
         for (; i < end; i++, bolt++) {
             if (bolt->ParentBoltID == key) {
                 *list++ = bolt;
@@ -652,7 +652,7 @@ int cBEBoltDB::listChildBolts(int charID, int key, tUnknownCharBolt** list, int 
             }
         }
     } else {
-        tUnknownCharBolt* bolt = getChildBolts(charID, key);
+        tCharBolt* bolt = getChildBolts(charID, key);
         int num = Unknown11C[charID][key];
         for (int j = 0; j < num; j++, bolt++) {
             *list++ = bolt;
@@ -668,15 +668,15 @@ int cBEBoltDB::listChildBolts(int charID, int key, tUnknownCharBolt** list, int 
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", listGroupBolts__9cBEBoltDBiiPP16tUnknownCharBoltii);
+INCLUDE_ASM("be/bedbbolt", listGroupBolts__9cBEBoltDBiiPP9tCharBoltii);
 #ifdef SKIP_ASM
 // Lists the bolts whose Unknown08 is key, then, depth levels down, those under each of them.
-int cBEBoltDB::listGroupBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all)
+int cBEBoltDB::listGroupBolts(int charID, int key, tCharBolt** list, int depth, int all)
 {
     int count = 0;
     int i = Unknown0A4[charID];
     int end = i + mNumCharBolts[charID];
-    tUnknownCharBolt* bolt = &mpCharBolts[i];
+    tCharBolt* bolt = &mpCharBolts[i];
     for (; i < end; i++, bolt++) {
         if (bolt->Unknown08 == key) {
             *list++ = bolt;
@@ -692,9 +692,9 @@ int cBEBoltDB::listGroupBolts(int charID, int key, tUnknownCharBolt** list, int 
 }
 #endif
 
-INCLUDE_ASM("be/bedbbolt", hasParentBolt__9cBEBoltDBP16tUnknownCharBolti);
+INCLUDE_ASM("be/bedbbolt", hasParentBolt__9cBEBoltDBP9tCharBolti);
 #ifdef SKIP_ASM
-bool cBEBoltDB::hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID)
+bool cBEBoltDB::hasParentBolt(tCharBolt* bolt, int parentBoltID)
 {
     if (bolt == 0) {
         return false;
@@ -706,7 +706,7 @@ bool cBEBoltDB::hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID)
         return false;
     }
     int index = getBoltIndex(bolt->CharID, bolt->ParentBoltID);
-    tUnknownCharBolt* parent;
+    tCharBolt* parent;
     if (index < 0) {
         parent = 0;
     } else {
@@ -726,7 +726,7 @@ int cBEBoltDB::getNumCharBolts(int charID)
 
 INCLUDE_ASM("be/bedbbolt", getCharBolts__9cBEBoltDBi);
 #ifdef SKIP_ASM
-tUnknownCharBolt* cBEBoltDB::getCharBolts(int charID)
+tCharBolt* cBEBoltDB::getCharBolts(int charID)
 {
     return mNumCharBolts[charID] > 0 ? &mpCharBolts[Unknown0A4[charID]] : 0;
 }
@@ -734,7 +734,7 @@ tUnknownCharBolt* cBEBoltDB::getCharBolts(int charID)
 
 INCLUDE_ASM("be/bedbbolt", getFirstCharBolt__9cBEBoltDBi);
 #ifdef SKIP_ASM
-tUnknownCharBolt* cBEBoltDB::getFirstCharBolt(int charID)
+tCharBolt* cBEBoltDB::getFirstCharBolt(int charID)
 {
     return mNumCharBolts[charID] > 0 ? &mpCharBolts[Unknown0A4[charID]] : 0;
 }

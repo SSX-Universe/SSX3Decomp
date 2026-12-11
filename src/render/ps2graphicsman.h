@@ -14,22 +14,22 @@ struct tLightRecord;
 
 // Node of a singly linked list of objects owned by the list (addGarbageNode pushes one, purgeGarbageNodes deletes every
 // one through its virtual destructor). Like the PSP cGarbageMan::Trash/Purge, but the list is passed in.
-struct tUnknownGarbageNodeBase {
+struct tGarbageNodeBase {
     /* 0x00 */ int Unknown00;
 };
 
-class tUnknownGarbageNodeVirtual : public tUnknownGarbageNodeBase {
+class tGarbageNodeVirtual : public tGarbageNodeBase {
 public:
-    /* 0x04 */ virtual ~tUnknownGarbageNodeVirtual();
+    /* 0x04 */ virtual ~tGarbageNodeVirtual();
 };
 
-class tUnknownGarbageNode : public tUnknownGarbageNodeVirtual {
+class tGarbageNode : public tGarbageNodeVirtual {
 public:
-    /* 0x08 */ tUnknownGarbageNode* mNext;
+    /* 0x08 */ tGarbageNode* mNext;
 };
 
-void addGarbageNode(tUnknownGarbageNode* node, tUnknownGarbageNode** head);
-void purgeGarbageNodes(tUnknownGarbageNode* node);
+void addGarbageNode(tGarbageNode* node, tGarbageNode** head);
+void purgeGarbageNodes(tGarbageNode* node);
 
 // One strip for DrawTrailStrips/DrawTrailStripsEach (no source name). Size 0x14.
 struct tBxVertex;
@@ -535,7 +535,7 @@ public:
         float Density;
         tARGB Colour;
     } Unknown6C64[2];
-    /* 0x6CA4 */ struct tUnknownScreenTintState {
+    /* 0x6CA4 */ struct tScreenTintState {
         float ColourR;
         float ColourG;
         float ColourB;
@@ -543,7 +543,7 @@ public:
         float FillG;
         float FillB;
     } Unknown6CA4[2];
-    /* 0x6CD4 */ struct tUnknownLightGlowState {
+    /* 0x6CD4 */ struct tLightGlowState {
         float MinIntensity;
         float ModIntensity;
         float CopyIntensity;

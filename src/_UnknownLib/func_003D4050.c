@@ -13,13 +13,13 @@ typedef struct {
     short Unknown0C;
     char Unknown0E;
     char Unknown0F;
-} tUnknownPathItem;
+} tPathItem;
 
 typedef struct {
     char Unknown00[0x18];
     int Unknown18; // the segment's start time
     char Unknown1C[4];
-} tUnknownPathSegment;
+} tPathSegment;
 
 typedef struct {
     int Unknown00; // the current voice, negative when none
@@ -33,8 +33,8 @@ typedef struct {
 extern tUnknown0044F420* pfstate[];
 
 void* func_memset(void* dest, int value, int size) __asm__("memset"); // not the builtin, as retail calls it
-void PATHI_beatinfo(int voicePlayer, tUnknownPathSegment* segment);
-void PATHI_addaction(void* header, tUnknownPathItem* item);
+void PATHI_beatinfo(int voicePlayer, tPathSegment* segment);
+void PATHI_addaction(void* header, tPathItem* item);
 void* PATHI_copyevent(void* header);
 void PATHI_addevent(int mask, void* event);
 
@@ -43,9 +43,9 @@ void PATHI_addevent(int mask, void* event);
 // Returns the queued copy of the event, or 0.
 void* PATHI_nodeevent(int idx)
 {
-    tUnknownPathItem item;
-    tUnknownPathItem eventHeader;
-    tUnknownPathSegment buf;
+    tPathItem item;
+    tPathItem eventHeader;
+    tPathSegment buf;
     tUnknown0044F420* pathPlayer = pfstate[0];
     char* nodeRec = pathPlayer->Unknown34 + pathPlayer->Unknown38[idx] * 4;
     void* eventCopy = 0;

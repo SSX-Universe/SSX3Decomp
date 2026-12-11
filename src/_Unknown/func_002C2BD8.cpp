@@ -4,7 +4,7 @@
 #include "mutex.h"
 #include "util/gamelinkalloc.h"
 
-INCLUDE_ASM("_Unknown/func_002C2BD8", GameLinkSetFuncs__FP21tUnknownGameLinkFuncs);
+INCLUDE_ASM("_Unknown/func_002C2BD8", GameLinkSetFuncs__FP14tGameLinkFuncs);
 #ifdef SKIP_ASM
 int gameLinkGetTick();
 extern "C" void* gameLinkRealloc(void* block, const char* name, int size, int temporary);
@@ -21,7 +21,7 @@ extern "C" void* func_004187E8(const void* key, const void* base, size_t count, 
 
 // The system functions the GAMELINK library is given: strings, threads, mutexes, memory and the timer. (The real
 // name isn't known.)
-struct tUnknownGameLinkFuncs {
+struct tGameLinkFuncs {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ size_t (*Strlen)(const char* string);
     /* 0x08 */ char* (*Strcpy)(char* dest, const char* source);
@@ -49,7 +49,7 @@ struct tUnknownGameLinkFuncs {
 };
 
 // Fills in the GAMELINK function table (unnamed; the "ISTR" table's filler is istrFillFuncs).
-void GameLinkSetFuncs(tUnknownGameLinkFuncs* funcs)
+void GameLinkSetFuncs(tGameLinkFuncs* funcs)
 {
     funcs->Alloc = gameLinkAlloc;
     funcs->Realloc = gameLinkRealloc;

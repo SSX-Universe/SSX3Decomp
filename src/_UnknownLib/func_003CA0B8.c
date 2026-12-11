@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003CA0B8", SFILTER_unpackxalf);
 typedef struct {
     float Unknown0;
     float Unknown4;
-} tUnknownHistory;
+} tHistory;
 
 // A looped EA-XA decoder node.
 typedef struct {
@@ -25,22 +25,22 @@ typedef struct {
     int Unknown48;    // the sustain end
     float Unknown4C;  // the saved history
     float Unknown50;
-} tUnknownXaLoop;
+} tXaLoop;
 
 int Feed__Q23Snd12CEAXABLKDecfPvii(void* decoder, int data, int bytes, int frames); // feeds data
 int Decode__Q23Snd12CEAXABLKDecfPPfi(void* decoder, float** pout, int n);             // decodes frames
-tUnknownHistory GetState__Q23Snd12CEAXABLKDecf(void* decoder);
-void SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(void* decoder, const tUnknownHistory* history);
+tHistory GetState__Q23Snd12CEAXABLKDecf(void* decoder);
+void SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(void* decoder, const tHistory* history);
 
 // Decodes frames of a looped EA-XA ADPCM sample (SFILTER_unpackxalf in the DevvyDont decomp; name kept func_): codec
 // versions below 3 refeed 28-frame blocks around the sustain loop, restoring the decoder history; later versions refeed
 // the loop data.
-int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
+int SFILTER_unpackxalf(tXaLoop* node, int n, void* source, float* buf)
 {
     int used = 0;
     int got;
     float* dst = buf;
-    tUnknownHistory history;
+    tHistory history;
     struct {
         int Unknown0[2];
         float Unknown8[30];

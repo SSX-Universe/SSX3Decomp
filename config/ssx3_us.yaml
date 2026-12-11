@@ -554,7 +554,7 @@ segments:
       - [0x169790, cpp, inline/event_268790]
       - [0x169890, cpp, inline/lobbyman_268890]
       - [0x16a008, cpp, _Unknown/cSetupMan]
-      - [0x16ada0, cpp, _Unknown/tUnknownSetupReadyEvent]  # needs to be sorted
+      - [0x16ada0, cpp, _Unknown/tSetupReadyEvent]  # needs to be sorted
       - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
       - [0x16aec0, cpp, path/aipath]
       - [0x16b068, cpp, path/trackpath]
@@ -923,7 +923,7 @@ segments:
       - [0x218fe8, cpp, bx/bxstring]
       - [0x21a610, cpp, _Unknown/func_00319610]  # needs to be sorted
       - [0x21a660, cpp, _Unknown/func_00319660]  # needs to be sorted
-      - [0x21a690, cpp, _Unknown/tUnknownIopLoader]
+      - [0x21a690, cpp, _Unknown/tIopLoader]
       - [0x21a9d0, cpp, bx/memman]
       - [0x21ad08, cpp, _Unknown/func_00319D08]  # needs to be sorted
       - [0x21ad10, cpp, _Unknown/func_00319D10]  # needs to be sorted
@@ -3125,7 +3125,7 @@ segments:
       - [0x3a4c18, sdata]
       - [0x3a4df0, .sdata, animation/animmodel]
       - [0x3a4df8, sdata]
-      - [0x3a4e98, .sdata, _Unknown/tUnknownIopLoader]
+      - [0x3a4e98, .sdata, _Unknown/tIopLoader]
       - [0x3a4eb0, .sdata, bx/memman]
       - [0x3a4ec8, sdata, _Unknown/func_0031AD20]
       - [0x3a4ed8, .sdata, _Unknown/systemInit]

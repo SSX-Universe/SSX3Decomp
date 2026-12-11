@@ -5,12 +5,12 @@ INCLUDE_ASM("_UnknownLib/func_003CBEC8", SNDMIXI_freefx);
 typedef struct {
     int Unknown00;
     void (*Callback)(void* self); // the effect's shutdown hook
-} tUnknownEffect;
+} tEffect;
 
 extern int sndfxinited;
 extern int sndfxcount;
 extern char* sndfxdesc;
-extern tUnknownEffect** sndfxnodes;
+extern tEffect** sndfxnodes;
 extern void** sndfxoutputs;
 extern void* sndfxbufa;
 extern void* sndfxbufb;

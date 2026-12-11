@@ -9,7 +9,7 @@ INCLUDE_ASM("_Unknown/func_002127E8", func_002127E8__Fii);
 #include "fe/messagerecord.h"
 #include "cfm_sav.h"
 
-tUnknownMessageRecord gCareerMessageRecords[256] = {
+tMessageRecord gCareerMessageRecords[256] = {
     {0, 1, 0, 3, GetHashValue32("kT_MSGSubjectBCReminder"), GetHashValue32("kT_MSGREMBC1Mac1")},
     {1, 1, 0, 3, GetHashValue32("kT_MSGSubjectBCReminder"), GetHashValue32("kT_MSGREMBC1Mac2")},
     {2, 1, 0, 3, GetHashValue32("kT_MSGSubjectBCReminder"), GetHashValue32("kT_MSGREMBC1Mac3")},

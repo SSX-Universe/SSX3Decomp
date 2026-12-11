@@ -5,11 +5,11 @@
 #include "vector.h"
 
 struct tPatchRecord;
-struct tUnknownPatchEntry;
-struct tUnknownMixedPatchEntry;
+struct tPatchEntry;
+struct tMixedPatchEntry;
 
 // One 12-byte entry of the cache's per-level tables (no source name).
-struct tUnknownBezierCacheEntry {
+struct tBezierCacheEntry {
     /* 0x0 */ tPatchRecord* Patch;
     /* 0x4 */ unsigned int Unknown4;
     /* 0x8 */ int Unknown8; // -1 when unused
@@ -45,13 +45,13 @@ struct tBezierCache {
     // none is free).
     int CachePatch(const tPatchRecord* patch, int level, int view, bool flag);
     // Unnamed: marks the cache entries of count list entries as used in this view (bit view, and 0xC).
-    void markUsed(int count, const tUnknownPatchEntry* entries, int level, int view);
-    void markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view);
+    void markUsed(int count, const tPatchEntry* entries, int level, int view);
+    void markUsed(int count, const tMixedPatchEntry* entries, int level, int view);
     void Age(); // unnamed; DrawPatches calls it in view 0
 
     /* 0x000 */ int mCacheSize[3];                     // entries per level
     /* 0x00C */ char* Unknown00C[3];                   // the entry buffers ("4x4CacheRecord" etc.), 12 bytes per entry
-    /* 0x018 */ tUnknownBezierCacheEntry* Unknown018[3]; // the same buffers as entries
+    /* 0x018 */ tBezierCacheEntry* Unknown018[3]; // the same buffers as entries
     /* 0x024 */ int* Unknown024[3];                    // "4x4FreeList" etc.
     /* 0x030 */ int* Unknown030[3];                    // the same: free entry indices
     /* 0x03C */ int mFreeListSP[3];                     // number of free entry indices

@@ -15,23 +15,23 @@ typedef struct __attribute__((packed)) {
     char Unknown1A[6];
     signed char NameLength;
     char Name[1];
-} tUnknownCdRecord;
+} tCdRecord;
 
 // The CD file system state, as seen from cdstate (0x20 into it).
 typedef struct {
     char Unknown00[0xC];
     int Sector;
-} tUnknownCdState;
+} tCdState;
 
 // One entry of the raw file list (0x108 bytes).
 typedef struct {
     char Path[0x100];
     int Sector;
     int Size;
-} tUnknownCdFile;
+} tCdFile;
 
-extern tUnknownCdState cdstate;
-extern tUnknownCdFile* cdfilelist __attribute__((section(".data"))); // the raw file list
+extern tCdState cdstate;
+extern tCdFile* cdfilelist __attribute__((section(".data"))); // the raw file list
 extern int cdnumfiles __attribute__((section(".data")));             // the number of files in it
 extern char cdcurrentpath[];          // the path the walk is at
 extern char cdsectorbuffer[];          // the sector buffer
@@ -48,19 +48,19 @@ void CDVD_scandir(int sector, int sectors)
     char saved[0x100];
     char copy[0x800];
     int savedSector;
-    tUnknownCdRecord* record;
-    tUnknownCdFile* file;
-    tUnknownCdState* state = &cdstate;
+    tCdRecord* record;
+    tCdFile* file;
+    tCdState* state = &cdstate;
     char* path = cdcurrentpath;
 
     sectors--;
     savedSector = state->Sector;
     state->Sector = sector;
     record = CDVD_readsector();
-    record = (tUnknownCdRecord*)((char*)record + record->Length);
-    record = (tUnknownCdRecord*)((char*)record + record->Length);
+    record = (tCdRecord*)((char*)record + record->Length);
+    record = (tCdRecord*)((char*)record + record->Length);
     for (;;) {
-        for (; record->Length != 0; record = (tUnknownCdRecord*)((char*)record + record->Length)) {
+        for (; record->Length != 0; record = (tCdRecord*)((char*)record + record->Length)) {
             if (record->Flags & 2) {
                 memcpy(name, record->Name, record->NameLength);
                 name[record->NameLength] = '/';

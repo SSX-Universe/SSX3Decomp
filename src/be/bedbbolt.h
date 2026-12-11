@@ -9,7 +9,7 @@
 // accessors.
 
 // One character bolt-on. Size 0x38. Only the members used by decompiled code are declared.
-struct tUnknownCharBolt {
+struct tCharBolt {
     /* 0x00 */ signed char CharID;
     /* 0x01 */ signed char Unknown01;
     /* 0x02 */ char Unknown02[2];
@@ -73,24 +73,24 @@ public:
     void compactTables(); // compacts the tables to the bolts in use
     void equipFlaggedBolts();
     void purge(); // frees the tables
-    int getBoltIndex(tUnknownCharBolt* bolt); // descriptive name
-    tUnknownCharBolt* getChildBolts(int charID, int parentBoltID); // descriptive name
-    int listGroupBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
+    int getBoltIndex(tCharBolt* bolt); // descriptive name
+    tCharBolt* getChildBolts(int charID, int parentBoltID); // descriptive name
+    int listGroupBolts(int charID, int key, tCharBolt** list, int depth, int all);
     tBEBoltRecordB* findGroupRecords(int charID, int group, int set, int* count);
     int getBoltIndex(int charID, int boltID); // the bolt's index, or -1
     // The bolt at an index, or 0 (no source names).
-    tUnknownCharBolt* getBoltAt(int index)
+    tCharBolt* getBoltAt(int index)
     {
         if (index < 0)
             return 0;
         return &mpCharBolts[index];
     }
-    tUnknownCharBolt* getBolt(int charID, int boltID) { return getBoltAt(getBoltIndex(charID, boltID)); }
+    tCharBolt* getBolt(int charID, int boltID) { return getBoltAt(getBoltIndex(charID, boltID)); }
     int getNumChildBolts(int charID, int parentBoltID); // descriptive name
-    bool hasParentBolt(tUnknownCharBolt* bolt, int parentBoltID); // descriptive name
+    bool hasParentBolt(tCharBolt* bolt, int parentBoltID); // descriptive name
     int getNumCharBolts(int charID); // descriptive name
-    tUnknownCharBolt* getCharBolts(int charID); // descriptive name
-    tUnknownCharBolt* getFirstCharBolt(int charID);
+    tCharBolt* getCharBolts(int charID); // descriptive name
+    tCharBolt* getFirstCharBolt(int charID);
     int getFirstBoltIndex(int charID);
     int getNumTableBRecords(int charID);
     int getNumGroupRecords(int charID, int group);
@@ -100,10 +100,10 @@ public:
     tBEBoltRecordC* getTableCRecords(int charID);
     int getNumTableDRecords(int charID);                   // records in Unknown010
     tBEBoltRecordC* getTableDRecords(int charID); // the character's records in Unknown010, or 0
-    int listChildBolts(int charID, int key, tUnknownCharBolt** list, int depth, int all);
+    int listChildBolts(int charID, int key, tCharBolt** list, int depth, int all);
 
     /* 0x000 */ char* Unknown000; // delete[]d with the tables
-    /* 0x004 */ tUnknownCharBolt* mpCharBolts;
+    /* 0x004 */ tCharBolt* mpCharBolts;
     /* 0x008 */ tBEBoltRecordB* Unknown008;
     /* 0x00C */ tBEBoltRecordC* Unknown00C;
     /* 0x010 */ tBEBoltRecordC* Unknown010;

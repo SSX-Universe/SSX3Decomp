@@ -5,8 +5,8 @@
 #ifdef SKIP_ASM
 // Four points of a curve, (0, 0.004) to (120, 0.07) (no source name or header known; this unit builds 19 copies,
 // D_004D5120 to D_004D5360, one every 0x20 bytes).
-struct tUnknownCurve {
-    tUnknownCurve()
+struct tCurve {
+    tCurve()
     {
         X0 = 0.0f;
         Y0 = 0.004f;
@@ -26,25 +26,25 @@ struct tUnknownCurve {
     float X3;
     float Y3;
 };
-tUnknownCurve D_004D5120;
-tUnknownCurve D_004D5140;
-tUnknownCurve D_004D5160;
-tUnknownCurve D_004D5180;
-tUnknownCurve D_004D51A0;
-tUnknownCurve D_004D51C0;
-tUnknownCurve D_004D51E0;
-tUnknownCurve D_004D5200;
-tUnknownCurve D_004D5220;
-tUnknownCurve D_004D5240;
-tUnknownCurve D_004D5260;
-tUnknownCurve D_004D5280;
-tUnknownCurve D_004D52A0;
-tUnknownCurve D_004D52C0;
-tUnknownCurve D_004D52E0;
-tUnknownCurve D_004D5300;
-tUnknownCurve D_004D5320;
-tUnknownCurve D_004D5340;
-tUnknownCurve D_004D5360;
+tCurve D_004D5120;
+tCurve D_004D5140;
+tCurve D_004D5160;
+tCurve D_004D5180;
+tCurve D_004D51A0;
+tCurve D_004D51C0;
+tCurve D_004D51E0;
+tCurve D_004D5200;
+tCurve D_004D5220;
+tCurve D_004D5240;
+tCurve D_004D5260;
+tCurve D_004D5280;
+tCurve D_004D52A0;
+tCurve D_004D52C0;
+tCurve D_004D52E0;
+tCurve D_004D5300;
+tCurve D_004D5320;
+tCurve D_004D5340;
+tCurve D_004D5360;
 
 // The menu colours (names from the symbol map; util/menu.cpp reads kGraphBackColor and kGraphLineColor).
 tARGB kBoxSelectedColor(0.2f, 0.7f, 0.7f, 1.4f);

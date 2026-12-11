@@ -8,14 +8,14 @@ typedef struct {
     char Unknown00[0x5F];
     unsigned char drylevel;
     char Unknown60[0x2C];
-} tUnknownSndChannel; /* size 0x8C */
+} tSndChannel; /* size 0x8C */
 
 typedef struct {
     char Unknown000[0x1F0];
-    tUnknownSndChannel* chan; /* indexed by channel number */
-} tUnknownSndGlobals;
+    tSndChannel* chan; /* indexed by channel number */
+} tSndGlobals;
 
-extern tUnknownSndGlobals sndgs;
+extern tSndGlobals sndgs;
 
 int SNDVOICEI_get__Fi(int sound);
 int iSNDpatchkey__FiPi(int voice, int* channel);

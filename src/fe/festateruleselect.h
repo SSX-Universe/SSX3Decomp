@@ -76,7 +76,7 @@ public:
 };
 
 // The data of the bragging rights screen's online events (no source name).
-struct tUnknownBraggingEvent {
+struct tBraggingEvent {
     /* 0x00 */ char Unknown00[0x8]; // online::Event
     /* 0x08 */ int mPlayer;
     /* 0x0C */ int mRow;

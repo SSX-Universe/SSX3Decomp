@@ -1,12 +1,12 @@
 #include "common.h"
 #include "vector.h"
-#include "_Unknown/tUnknownVu0Patch.h"
+#include "_Unknown/tVu0Patch.h"
 
-INCLUDE_ASM("_Unknown/func_00391418", LoadBasis__16tUnknownVu0PatchPC8t4Matrix);
+INCLUDE_ASM("_Unknown/func_00391418", LoadBasis__9tVu0PatchPC8t4Matrix);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's vu0_runProgramWithMatrices: the 16 basis rows go to vf1-vf16, then VU0 runs its
 // microprogram from address 0 (vcallmsr through vi27).
-void tUnknownVu0Patch::LoadBasis(const t4Matrix* basis)
+void tVu0Patch::LoadBasis(const t4Matrix* basis)
 {
     asm volatile(".set push\n"
                  ".set noreorder\n"

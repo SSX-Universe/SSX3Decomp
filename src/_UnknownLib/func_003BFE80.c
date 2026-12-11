@@ -3,9 +3,9 @@
 INCLUDE_ASM("_UnknownLib/func_003BFE80", DTSENC_transform8);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage8 in the DevvyDont decomp; name kept func_), in small VU0 inline-asm steps.
-typedef struct { int w[4]; } __attribute__((aligned(16))) tUnknownV4Int;
+typedef struct { int w[4]; } __attribute__((aligned(16))) tV4Int;
 
-static inline void vu0LoadTwiddles15and16(const tUnknownV4Int *p) {
+static inline void vu0LoadTwiddles15and16(const tV4Int *p) {
     __asm__ volatile(
         "lqc2       $vf15, 0x0(%0)\n"
         "lqc2       $vf16, 0x10(%0)\n"
@@ -36,9 +36,9 @@ static inline void vu0StoreV12At70Of(void *p) {
     __asm__ volatile("sqc2       $vf12, 0x70(%0)\n" : : "r"(p) : "memory");
 }
 
-typedef struct { float lanes[4]; } __attribute__((aligned(16))) tUnknownV4;
+typedef struct { float lanes[4]; } __attribute__((aligned(16))) tV4;
 
-static inline void vu0LoadRows1to8(const tUnknownV4* p)
+static inline void vu0LoadRows1to8(const tV4* p)
 {
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n"
                      "lqc2 $vf2, 0x10(%0)\n"
@@ -85,7 +85,7 @@ static inline void vu0ScaleResultsBy16(void) {
         "vmulw.xyzw $vf12, $vf12, $vf16w\n");
 }
 
-static inline void vu0LoadTwiddle16At20(const tUnknownV4 *p) {
+static inline void vu0LoadTwiddle16At20(const tV4 *p) {
     __asm__ volatile("lqc2       $vf16, 0x20(%0)\n" : : "r"(p) : "memory");
 }
 
@@ -105,7 +105,7 @@ static inline void vu0SubRowHalves(void) {
         "vsub.xyzw  $vf12, $vf1, $vf5\n");
 }
 
-void DTSENC_transform8(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
+void DTSENC_transform8(tV4 *src, tV4 *dst, tV4 *output) {
     int i;
     vu0LoadTwiddles15and16(dst);
     vu0LoadRows1to8(src);

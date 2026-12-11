@@ -4,9 +4,9 @@ INCLUDE_ASM("_UnknownLib/func_003CB328", SFILTER_clip);
 #ifdef SKIP_ASM
 // A filter node: its process function is at +0x0 (no source names; only what this function uses is declared).
 struct CLIPSTATE;
-typedef int (*tUnknownClipFn)(struct CLIPSTATE* node, int frames, short* dst, short* src, int requester);
+typedef int (*tClipFn)(struct CLIPSTATE* node, int frames, short* dst, short* src, int requester);
 typedef struct CLIPSTATE {
-    tUnknownClipFn Process;             // 0x00
+    tClipFn Process;             // 0x00
     char Unknown04[4];
     struct CLIPSTATE* Input;     // 0x08: the node feeding it
     char Unknown0C[0xE];

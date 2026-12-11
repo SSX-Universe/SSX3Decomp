@@ -32,7 +32,7 @@ public:
 class cChallenger;
 
 // An entry of the buddy roster's display list (DirtySock's roster record; only what is read is declared).
-struct tUnknownBuddy {
+struct tBuddy {
     /* 0x00 */ char Name[0x20];
     /* 0x20 */ char Unknown20[0x20]; // text; emptied in a new record
     /* 0x40 */ char Unknown40[0x14]; // text; a new record gets BuddyMan's UnknownEC
@@ -103,11 +103,11 @@ public:
     void setPresence(int state, int detail, const char* text0, const char* text1, const char* text2); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md). The buddy list is a DirtySock display list.
     int getRosterCount();                       // the number of buddies
-    tUnknownBuddy* getRosterEntry(int index);   // the buddy at index, or 0
+    tBuddy* getRosterEntry(int index);   // the buddy at index, or 0
     int isTemporary(int index);              // flag bit 20 of the buddy at index (a temporary buddy)
     int isTemporary(const char* name);       // isTemporary of the buddy with this name
-    tUnknownBuddy* getBuddy(int index);   // the buddy at index when its flag 4 is set, or 0
-    tUnknownBuddy* getBlocked(int index);   // the buddy at index when its flag 0x200 is set, or 0
+    tBuddy* getBuddy(int index);   // the buddy at index when its flag 4 is set, or 0
+    tBuddy* getBlocked(int index);   // the buddy at index when its flag 0x200 is set, or 0
     int findBuddy(const cBXString* name);  // the index of the buddy with this name, or -1
     bool hasChallenged(const char* name);      // true when this player has challenged
     bool isBlocked(const char* name);      // true when this name is blocked
@@ -124,7 +124,7 @@ public:
     // Adds the named player to the roster as a buddy (kind 0), a blocked player (1) or a temporary buddy (2).
     // *result: 0 sent, 1 the list is full (40), 2 no room for a temporary buddy (10), 3 the name is our own.
     // existing is the player's current record, or 0.
-    int addRosterEntry(const char* name, int kind, int* result, tUnknownBuddy* existing);
+    int addRosterEntry(const char* name, int kind, int* result, tBuddy* existing);
     int getBuddyCount(); // unnamed; the number of roster entries that aren't temporary buddies (at most 40)
     int getTemporaryCount(); // unnamed; the number of temporary buddies (at most 10)
     void removeTemporary(int index);  // removes the buddy at index when isTemporary is set for it
@@ -174,10 +174,10 @@ public:
 };
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
-struct tUnknownNetAccount {
+struct tNetAccount {
     // Defined in inline/lobbyman_268890, not here: LobbyMan's constructor calls it out of line, and a header body gets
     // inlined there.
-    tUnknownNetAccount();
+    tNetAccount();
 
     /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
     /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword
@@ -241,7 +241,7 @@ public:
 };
 
 // What LobbyMan::getUserInfo fills in about one player of the room's list (no source name).
-struct tUnknownRoomPlayer {
+struct tRoomPlayer {
     /* 0x00 */ int Rank;
     /* 0x04 */ int Wins;
     /* 0x08 */ int NumGames;
@@ -251,7 +251,7 @@ struct tUnknownRoomPlayer {
 };
 
 // A room record of the lobby's room list (no source name).
-struct tUnknownRoom {
+struct tRoom {
     /* 0x00 */ char Unknown00[0xA];
     /* 0x0A */ short Flags; // bit 0: locked
     /* 0x0C */ char Unknown0C[0x10];
@@ -259,7 +259,7 @@ struct tUnknownRoom {
 };
 
 // A player record of the room's player list (no source name).
-struct tUnknownLobbyUser {
+struct tLobbyUser {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Flags; // bit 21 is read by getUserName and isPlayerInGame
     /* 0x08 */ char Name[0x20];
@@ -270,7 +270,7 @@ struct tUnknownLobbyUser {
 };
 
 // An entry of the current list of the lobby manager, as the results screen reads it (no source name).
-struct tUnknownListEntry {
+struct tListEntry {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Rank;
     /* 0x08 */ char Name[0x20]; // the player name
@@ -334,11 +334,11 @@ public:
     void requestNews(int unknown); // unnamed; the news screen calls it with 1
     void requestQuickMatch(void** options, int controller); // unnamed; asks for a quick match
     void leaveRoom(); // unnamed; asks for a quick match ('quik'), then state 1 and event 0xE7
-    void getUserInfo(int player, tUnknownRoomPlayer* info); // unnamed; the shown player at index
+    void getUserInfo(int player, tRoomPlayer* info); // unnamed; the shown player at index
     int getRankCount(); // unnamed; the number of entries in the current list (0 with no connection)
     // Unnamed: the entry at index of the current list, or null. Stores its first field in *value and its
     // field at 4 in *rank.
-    tUnknownListEntry* getRankEntry(int index, int* value, int* rank); // descriptive name
+    tListEntry* getRankEntry(int index, int* value, int* rank); // descriptive name
     int isInRoom(); // unnamed; nonzero once the lobby is in a room
     // Unnamed (DevvyDont: reportRaceResult): reports the finished online race ('rank'); see lobbyman.cpp.
     void reportResults(int sendAuth, int myIndex, int otherIndex, const tRiderStats* myStats, const tRiderStats* otherStats); // descriptive name
@@ -348,8 +348,8 @@ public:
     // Resets and deletes the instance (LobbyMan::mLobbyMan), then destroys cGameComm if it exists (unnamed).
     static void destroy(); // descriptive name
     void disconnect(); // unnamed; resets the connection state
-    void createAccount(tUnknownNetAccount* account); // unnamed; submits the account
-    void editAccount(tUnknownNetAccount* account); // unnamed; submits an edited account
+    void createAccount(tNetAccount* account); // unnamed; submits the account
+    void editAccount(tNetAccount* account); // unnamed; submits an edited account
     void destroyGameUtil(); // unnamed
     void sendChat(const char* message); // unnamed; sends a message ("mesg")
     void update(); // unnamed; the per-frame update
@@ -494,8 +494,8 @@ public:
     /* 0x104 */ unsigned int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
     /* 0x178 */ unsigned int Unknown178[29]; // the id of each list's last 'snap' request
     /* 0x1EC */ DispListT* Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
-    /* 0x260 */ tUnknownNetAccount Unknown260;
-    /* 0x2B0 */ tUnknownNetAccount Unknown2B0; // size of the instance is 0x300
+    /* 0x260 */ tNetAccount Unknown260;
+    /* 0x2B0 */ tNetAccount Unknown2B0; // size of the instance is 0x300
 };
 
 // Unnamed (see docs/unnamed_symbols.md): a pointer into the lobby unit's data, nonzero at its start after a

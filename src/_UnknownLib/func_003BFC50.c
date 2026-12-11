@@ -4,15 +4,15 @@ INCLUDE_ASM("_UnknownLib/func_003BFC50", DTSENC_transform6);
 #ifdef SKIP_ASM
 typedef struct {
     float lanes[4];
-} __attribute__((aligned(16))) tUnknownV4;
+} __attribute__((aligned(16))) tV4;
 
 // The VU0 steps of the transform below, each a small inline-asm block (as in the DevvyDont decomp).
-static inline void vu0LoadTwiddle(const tUnknownV4* p)
+static inline void vu0LoadTwiddle(const tV4* p)
 {
     __asm__ volatile("lqc2 $vf16, 0x0(%0)\n" : : "r"(p) : "memory");
 }
 
-static inline void vu0LoadRows1to8(const tUnknownV4* p)
+static inline void vu0LoadRows1to8(const tV4* p)
 {
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n"
                      "lqc2 $vf2, 0x10(%0)\n"
@@ -54,7 +54,7 @@ static inline void vu0ScaleY2Z1()
                      "vmulz.xyzw $vf1, $vf1, $vf16z\n");
 }
 
-static inline void vu0StoreHeadInPlace(tUnknownV4* p)
+static inline void vu0StoreHeadInPlace(tV4* p)
 {
     __asm__ volatile("sqc2 $vf3, 0x20(%0)\n"
                      "sqc2 $vf4, 0x30(%0)\n"
@@ -68,7 +68,7 @@ static inline void vu0StoreHeadInPlace(tUnknownV4* p)
                      : "memory");
 }
 
-static inline void vu0StoreV2At10(tUnknownV4* p)
+static inline void vu0StoreV2At10(tV4* p)
 {
     __asm__ volatile("sqc2 $vf2, 0x10(%0)\n" : : "r"(p) : "memory");
 }
@@ -93,7 +93,7 @@ static inline void vu0ButterflyPairs()
                      "vadd.xyzw $vf7, $vf7, $vf12\n");
 }
 
-static inline void vu0StoreRows1to7(tUnknownV4* p)
+static inline void vu0StoreRows1to7(tV4* p)
 {
     __asm__ volatile("sqc2 $vf1, 0x0(%0)\n"
                      "sqc2 $vf2, 0x10(%0)\n"
@@ -107,7 +107,7 @@ static inline void vu0StoreRows1to7(tUnknownV4* p)
                      : "memory");
 }
 
-static inline void vu0StoreV8At70(tUnknownV4* p)
+static inline void vu0StoreV8At70(tV4* p)
 {
     __asm__ volatile("sqc2 $vf8, 0x70(%0)\n" : : "r"(p) : "memory");
 }
@@ -115,7 +115,7 @@ static inline void vu0StoreV8At70(tUnknownV4* p)
 // One stage of the DTS filterbank's transform (DTSENC_transformStage6 in the DevvyDont decomp; name kept func_):
 // twiddle-scaled butterflies done in place over four blocks of eight rows. The twiddle vector comes from the second
 // argument.
-void DTSENC_transform6(tUnknownV4* src, tUnknownV4* dst)
+void DTSENC_transform6(tV4* src, tV4* dst)
 {
     int i;
     vu0LoadTwiddle(dst);

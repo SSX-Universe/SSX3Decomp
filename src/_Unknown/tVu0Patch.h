@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TUNKNOWNVU0PATCH_H
-#define UNKNOWN_TUNKNOWNVU0PATCH_H
+#ifndef UNKNOWN_TVU0PATCH_H
+#define UNKNOWN_TVU0PATCH_H
 
 #include "common.h"
 #include "vector.h"
@@ -9,8 +9,8 @@
 // PS2 only; the PSP evaluates patches in C). The render statics (func_00393048) build it, and its constructor fills
 // cSinCosTable::gSinCosTable. cPS2GraphicsMan::Init stores the VIF0 DMA channel in it and has it upload the two VU0
 // microprogram chains (retail passes the object to both). The patch methods are EA hand-written VU0 code.
-struct tUnknownVu0Patch {
-    tUnknownVu0Patch()
+struct tVu0Patch {
+    tVu0Patch()
     {
         Unknown0 = 0;
         buildSinTable(cSinCosTable::gSinCosTable);
@@ -27,6 +27,6 @@ struct tUnknownVu0Patch {
     /* 0x0 */ struct sceDmaChan* Unknown0; // the VIF0 DMA channel (sceDmaGetChan(0))
 };
 
-extern tUnknownVu0Patch gVu0Patch;
+extern tVu0Patch gVu0Patch;
 
-#endif /* UNKNOWN_TUNKNOWNVU0PATCH_H */
+#endif /* UNKNOWN_TVU0PATCH_H */

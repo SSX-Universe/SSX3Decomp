@@ -38,9 +38,9 @@ INCLUDE_ASM("inline/event_267E18", _$_Q26online15AcctLockedEvent);
 
 INCLUDE_ASM("inline/event_267E18", clone__CQ26online15AcctLockedEvent);
 
-INCLUDE_ASM("inline/event_267E18", _$_Q26online17tUnknownDownEvent);
+INCLUDE_ASM("inline/event_267E18", _$_Q26online10tDownEvent);
 
-INCLUDE_ASM("inline/event_267E18", clone__CQ26online17tUnknownDownEvent);
+INCLUDE_ASM("inline/event_267E18", clone__CQ26online10tDownEvent);
 
 INCLUDE_ASM("inline/event_267E18", _$_Q26online15FindPlayerEvent);
 

@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003CC630", MIX_startsoftwarefx);
 typedef struct {
     char Unknown00[8];
     int Counts[12]; // the node and link counts, by channel layout
-} tUnknownFxHeader;
+} tFxHeader;
 
 // The mixer state.
 typedef struct {
@@ -15,9 +15,9 @@ typedef struct {
     char Unknown06[0xF - 0x6];
     signed char Send;
     void* Output;
-} tUnknownMixer;
+} tMixer;
 
-extern tUnknownFxHeader sndfxheader;
+extern tFxHeader sndfxheader;
 extern int sndfxheaderdata[];
 extern int sndfxrecordsize[];  // each node type's size
 extern int sndfxinited;
@@ -25,7 +25,7 @@ extern int sndfxcount;
 extern int sndfxlayout;
 extern unsigned char* sndfxbufa;
 extern unsigned char* sndfxbufb;
-extern tUnknownMixer sndmix;
+extern tMixer sndmix;
 
 void MIX_stopsoftwarefx(void);                  // stops the current effect
 void func_003C51E8(void* dest, void* source, int size);

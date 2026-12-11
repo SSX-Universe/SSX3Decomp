@@ -4,9 +4,9 @@ INCLUDE_ASM("_UnknownLib/func_003CF7D0", SFILTER_echo);
 #ifdef SKIP_ASM
 // The echo node and its input node; only what this function uses is declared.
 struct ECHOSTATE;
-typedef int (*tUnknownEchoFn)(struct ECHOSTATE* node, int frames, float* dst, float* src, int requester);
+typedef int (*tEchoFn)(struct ECHOSTATE* node, int frames, float* dst, float* src, int requester);
 typedef struct ECHOSTATE {
-    tUnknownEchoFn Process;           // 0x00
+    tEchoFn Process;           // 0x00
     char Unknown04[4];
     struct ECHOSTATE* Input;   // 0x08: the node feeding it
     char Unknown0C[0xE];

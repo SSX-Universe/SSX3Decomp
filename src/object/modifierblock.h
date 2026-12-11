@@ -142,7 +142,7 @@ public:
 class tIntersectInfo;
 
 // What a modifier block saves ahead of its modifiers (no source name). Size 0x34.
-struct tUnknownModifierBlockReplay {
+struct tModifierBlockReplay {
     /* 0x00 */ int Flags; // bit 0 transform, 1 UV scroll, 2 texture flip, 3 physics, 4 effects, 5 rails
     /* 0x04 */ int TransformType;
     /* 0x08 */ int PhysicsType;

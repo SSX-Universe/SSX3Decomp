@@ -8,7 +8,7 @@
 #include "util/surfprop.h"
 
 // One spray emitter's profile: a tParticleData and 0x10 more bytes (stride 0xE8 in the ctor and setupEmitters).
-struct tUnknownSprayProfile {
+struct tSprayProfile {
     /* 0x00 */ tParticleData Data;
     /* 0xD8 */ float Unknown[4]; // [0..2] scale the rider velocity / ground normal in the emitter updates
 };
@@ -56,7 +56,7 @@ public:
     /* 0x20 */ float Unknown20; // emitter 4's blink timer
     /* 0x24 */ float Unknown24; // emitter 4's blink period; a random value in [0.4, 0.5) after resetBlink
     /* 0x28 */ cDynamicColourEmitter* Emitters; // ten emitters
-    /* 0x2C */ tUnknownSprayProfile* Profiles; // ten, one per emitter
+    /* 0x2C */ tSprayProfile* Profiles; // ten, one per emitter
     /* 0x30 */ t4Vector Unknown30;
     /* 0x40 */ t4Vector Unknown40;
     /* 0x50 */ t4Vector Unknown50;

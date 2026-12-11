@@ -5,7 +5,7 @@
 #include "be/belibrary.h"
 
 // Per peak: how many times its race and its score events got a first medal (no source name). Size 0x8.
-struct tUnknownPeakCounts {
+struct tPeakCounts {
     /* 0x0 */ int raceCount;
     /* 0x4 */ int scoreCount;
 };
@@ -20,7 +20,7 @@ public:
 
     /* 0x000 */ char Unknown000[0xAD0];
     /* 0xAD0 */ tBETrackScore mScoreStats[26];
-    /* 0xBA0 */ tUnknownPeakCounts UnknownBA0[3];
+    /* 0xBA0 */ tPeakCounts UnknownBA0[3];
     /* 0xBB8 */ char mCareerHighlights[8];
 };
 

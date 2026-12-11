@@ -10,11 +10,11 @@
 #include "main/game.h"
 #include "replay/replay.h"
 
-INCLUDE_ASM("_Unknown/func_001E1AD0", pickRandomMessage__FP23tUnknownMessageCategoryi);
+INCLUDE_ASM("_Unknown/func_001E1AD0", pickRandomMessage__FP16tMessageCategoryi);
 #ifdef SKIP_ASM
 // Picks a random record of the category that the character didn't send and that isn't posted yet; 0x100 if
 // there is none.
-int pickRandomMessage(tUnknownMessageCategory* category, int character)
+int pickRandomMessage(tMessageCategory* category, int character)
 {
     int* picks = new ("AddForeshadowMessage", 0x100, 0) int[category->Count];
     int count = 0;

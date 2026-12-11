@@ -20,7 +20,7 @@ class cFEStateNetHelpPopup;
 // declared.
 
 // What the buddy server answers a user search with (no source name).
-struct tUnknownUserReply {
+struct tUserReply {
     /* 0x00 */ int Unknown00; // an event code, passed on to the base
     /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ cBXString Unknown08; // the user found, or a four-character error code
@@ -56,10 +56,10 @@ public:
     int getListIndex(int index); // descriptive name
     void onKeyboardDone(); // descriptive name
     void findUser(const char* name); // descriptive name
-    void onUserFound(tUnknownUserReply* reply); // descriptive name
+    void onUserFound(tUserReply* reply); // descriptive name
     void showLookingForSelf(); // descriptive name
-    void onUserNotFound(tUnknownUserReply* reply); // descriptive name
-    int onUserReply(int event, tUnknownUserReply* reply); // descriptive name
+    void onUserNotFound(tUserReply* reply); // descriptive name
+    int onUserReply(int event, tUserReply* reply); // descriptive name
     void setScrollButton(int selected, int count); // descriptive name
     void getNextBuddy(); // descriptive name
     void clearNames(); // descriptive name

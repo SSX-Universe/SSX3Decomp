@@ -5,13 +5,13 @@
 INCLUDE_ASM("_Unknown/func_002C29D0", gameLinkCreateThread__FPFPv_vPvi);
 #ifdef SKIP_ASM
 // A thread of the GAMELINK function table with its stack (no source name). Size 0xC.
-struct tUnknownGameLinkThread {
+struct tGameLinkThread {
     /* 0x0 */ void* Stack;
     /* 0x4 */ THREAD Thread;
 };
 
 // Frees a thread and its stack (gameLinkDestroyThread without its first test; no source name).
-static inline void destroyThread(tUnknownGameLinkThread* thread)
+static inline void destroyThread(tGameLinkThread* thread)
 {
     if (thread) {
         if (thread->Stack) {
@@ -29,9 +29,9 @@ static inline int stackValid(void* stack)
 
 // The thread creator of the GAMELINK function table: allocates the thread and its stack and starts entry(arg) at
 // priority 99. Returns 0 when it can't (unnamed; gameLinkDestroyThread frees what it returns).
-tUnknownGameLinkThread* gameLinkCreateThread(void (*entry)(void* arg), void* arg, int stackSize)
+tGameLinkThread* gameLinkCreateThread(void (*entry)(void* arg), void* arg, int stackSize)
 {
-    tUnknownGameLinkThread* thread = static_cast<tUnknownGameLinkThread*>(gameLinkAlloc(0, sizeof(tUnknownGameLinkThread), 0));
+    tGameLinkThread* thread = static_cast<tGameLinkThread*>(gameLinkAlloc(0, sizeof(tGameLinkThread), 0));
     thread->Stack = 0;
     thread->Stack = gameLinkAlloc("threadstack", stackSize, 0);
     if (thread->Stack) {

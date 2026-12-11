@@ -13,7 +13,7 @@ typedef struct {
     int Unknown30;         // the packet player
     int Unknown34;         // frames written since the last packet
     unsigned char Unknown38; // the channel
-} tUnknownStream;
+} tStream;
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 short* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* restart);
@@ -24,7 +24,7 @@ void* memset(void* dest, int value, int size);
 
 // Writes up to `count` frames to the sink, fetching the next packet when the current one runs out, and returns how
 // many were written.
-int SFILTER_unpackxapf(tUnknownStream* stream, int count, int unused, int* output)
+int SFILTER_unpackxapf(tStream* stream, int count, int unused, int* output)
 {
     int first = 0;
     int done = 0;

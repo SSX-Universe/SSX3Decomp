@@ -1348,11 +1348,11 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         if (Unknown0004 == 0xC) {
             closeMenus(&MenuSys);
             Unknown0004 = 0xF;
-            Unknown1C0C = static_cast<tUnknownChallengeEvent*>(event)->Player;
+            Unknown1C0C = static_cast<tChallengeEvent*>(event)->Player;
             mChallengeMenu.NameItem.Caption = Unknown1C0C;
             MenuSys.pushMenu(&mChallengeMenu);
         } else {
-            LobbyMan::mLobbyMan->declineChallenge(static_cast<tUnknownChallengeEvent*>(event)->Player);
+            LobbyMan::mLobbyMan->declineChallenge(static_cast<tChallengeEvent*>(event)->Player);
         }
         break;
     }
@@ -1582,7 +1582,7 @@ void cDebugLobbyScreen::createAccount(const char* first, const char* second)
     Unknown1C04 = first;
     Unknown1C08 = second;
     Unknown0004 = 4;
-    tUnknownNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
+    tNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
     account->Unknown00 = first;
     account->Unknown04 = second;
     account->Unknown08 = second;

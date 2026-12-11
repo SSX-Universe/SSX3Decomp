@@ -34,8 +34,8 @@ public:
 
 // One entry of the PS2 fog particle manager's 256-entry table; it has an empty constructor (cGame::loadTrack's
 // inlined cPS2FogParticleMan constructor keeps the remains of the array loop). No source name.
-struct tUnknownFogParticle {
-    tUnknownFogParticle() {}
+struct tFogParticle {
+    tFogParticle() {}
     /* 0x00 */ t4Vector TopLeft;     // screen corners: the projected centre minus and plus the scaled radius
     /* 0x10 */ t4Vector BottomRight;
     /* 0x20 */ float Colour[4];      // alpha, red, green, blue (0-128)
@@ -50,7 +50,7 @@ public:
     virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
     virtual void platformrender(); // slot 3 (PSP name): draws the sorted sprites
     /* 0x008 */ char Unknown008[0x8];
-    /* 0x010 */ tUnknownFogParticle Unknown010[256];
+    /* 0x010 */ tFogParticle Unknown010[256];
 };
 
 #endif /* VISUALFX_FOGPARTICLEMAN_H */

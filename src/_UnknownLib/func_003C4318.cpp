@@ -13,7 +13,7 @@ struct SNDVOICERECORD {
     int Start;
     int Unknown1C;
 };
-struct tUnknownVoicePair {
+struct tVoicePair {
     int Value;
     int Unknown04;
 };
@@ -26,10 +26,10 @@ int SNDPLATFORM_getcurframe(int key)
     SNDVOICERECORD* rec = &D_0050BB98[key];
     unsigned int mode = channel->rendermode;
     if (mode & 0x8) {
-        return (unsigned int)((((tUnknownVoicePair*)D_0050BB98)[key - 0xCB].Value - rec->Start) * 0x1C) >> 4;
+        return (unsigned int)((((tVoicePair*)D_0050BB98)[key - 0xCB].Value - rec->Start) * 0x1C) >> 4;
     }
     if (mode & 0x100) {
-        return ((tUnknownVoicePair*)D_0050BB98)[key - sndgs.sso.set.voicesspu - 0x9B].Value;
+        return ((tVoicePair*)D_0050BB98)[key - sndgs.sso.set.voicesspu - 0x9B].Value;
     }
     return MIX_getframe(key - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
 }

@@ -73,7 +73,7 @@ void cPunchFX::update()
                 + t4Vector(FXRand(-spread, spread), FXRand(-spread, spread), FXRand(-spread, spread), 0.0f);
             Unknown90[i] = FXRand(15.0f, maxSize);
 
-            Unknown50[i] = tUnknownPunchColor(1.0f, FXRand(PunchStrength * 0.9f));
+            Unknown50[i] = tPunchColor(1.0f, FXRand(PunchStrength * 0.9f));
         }
     }
 }

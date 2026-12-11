@@ -85,7 +85,7 @@ void cSetupMan::update()
         if (mIsRanked || mState == 10) {
             if (mIsHost) {
                 mState = 12;
-                tUnknownSetupMsg msg(15, 0, 0);
+                tSetupMsg msg(15, 0, 0);
                 sendMessage(&msg, sizeof(msg));
             }
         } else {
@@ -96,14 +96,14 @@ void cSetupMan::update()
         }
     }
 
-    tUnknownSetupMsg msg;
+    tSetupMsg msg;
     if (!readMessage(&msg, sizeof(msg))) {
         return;
     }
     if (msg.Type == 15) {
         if (!mIsHost) {
             mState = 12;
-            tUnknownSetupMsg reply(msg.Type, 0, 0);
+            tSetupMsg reply(msg.Type, 0, 0);
             sendMessage(&reply, sizeof(reply));
         }
         mState = 13;
@@ -311,7 +311,7 @@ INCLUDE_ASM("online/setupman", sendRank__9cSetupManPCc);
 #ifdef SKIP_ASM
 void cSetupMan::sendRank(const char* text)
 {
-    tUnknownSetupMsg msg(0x10, LobbyMan::mLobbyMan->UnknownB8.Rank, 0);
+    tSetupMsg msg(0x10, LobbyMan::mLobbyMan->UnknownB8.Rank, 0);
     sendMessage(&msg, sizeof(msg));
 }
 #endif
@@ -351,7 +351,7 @@ INCLUDE_ASM("online/setupman", sendCharacter__9cSetupManiii);
 #ifdef SKIP_ASM
 void cSetupMan::sendCharacter(int type, int charID, int state)
 {
-    tUnknownSetupMsg msg;
+    tSetupMsg msg;
     msg.Type = type;
     msg.Unknown04 = charID;
     msg.Unknown08 = state;
@@ -504,9 +504,9 @@ void cSetupMan::selectRow(int row)
         } else {
             type = 7;
         }
-        tUnknownSetupMsg msg(type, row, mState);
+        tSetupMsg msg(type, row, mState);
         sendMessage(&msg, sizeof(msg));
-        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupRowEvent(row));
+        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row));
     }
 }
 #endif
@@ -527,9 +527,9 @@ void cSetupMan::setSetting(int row, int value)
         } else {
             type = 9;
         }
-        tUnknownSetupMsg msg(type, row, value);
+        tSetupMsg msg(type, row, value);
         sendMessage(&msg, sizeof(msg));
-        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tUnknownSetupSettingEvent(row, value));
+        LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value));
     }
 }
 #endif
@@ -554,7 +554,7 @@ void cSetupMan::sendReady()
     } else {
         type = 11;
     }
-    tUnknownSetupMsg msg(type, mState, 0xFFFFFFFF);
+    tSetupMsg msg(type, mState, 0xFFFFFFFF);
     sendMessage(&msg, sizeof(msg));
 }
 #endif
@@ -573,7 +573,7 @@ void cSetupMan::sendUnready()
         } else {
             type = 13;
         }
-        tUnknownSetupMsg msg(type, mState, 0xFFFFFFFF);
+        tSetupMsg msg(type, mState, 0xFFFFFFFF);
         sendMessage(&msg, sizeof(msg));
     }
 }
@@ -591,7 +591,7 @@ void cSetupMan::abort(int event)
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(lobbyEvent));
         }
-        tUnknownSetupMsg msg(type, 0xFFFFFFFF, 0);
+        tSetupMsg msg(type, 0xFFFFFFFF, 0);
         sendMessage(&msg, sizeof(msg));
         LobbyMan::mLobbyMan->withdrawChallenge(event);
         mState = 11;

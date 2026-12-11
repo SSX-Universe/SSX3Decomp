@@ -10,7 +10,7 @@
 #include "visualfx/splashfx.h"
 #include "bx/bxutil.h"
 #include "eamath.h"
-#include "_Unknown/tUnknownVu0Patch.h"
+#include "_Unknown/tVu0Patch.h"
 
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
@@ -78,8 +78,8 @@ struct tPathArrowRecord {
 tPathArrowRecord gTubeRecords[8];
 
 // A 32-bit colour: an 8-bit field, then 24 bits, all set (no source name).
-struct tUnknownColour32 {
-    tUnknownColour32()
+struct tColour32 {
+    tColour32()
     {
         Unknown0[0] = 0xFF;
         Word = Unknown0[0] | 0xFFFFFF00;
@@ -89,7 +89,7 @@ struct tUnknownColour32 {
         unsigned int Word;
     };
 };
-tUnknownColour32 kOpaqueWhite32;
+tColour32 kOpaqueWhite32;
 
 tARGB cSplashToggles::m_DropTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_DropTintMax(0.8f, 0.8f, 0.85f, 1.0f);
@@ -152,9 +152,9 @@ t4Vector D_00504A00[5][5];
 t4Vector D_00504B90[8][8];
 t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
-tUnknownScratchpadRing gScratchpadRing;
+tScratchpadRing gScratchpadRing;
 
-tUnknownVu0Patch gVu0Patch;
+tVu0Patch gVu0Patch;
 
 tARGB cSnowfallToggles::m_SnowFlakeColour(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);

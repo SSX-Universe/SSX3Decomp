@@ -1,7 +1,7 @@
 #include "common.h"
-#include "_Unknown/tUnknownVifPacket.h"
+#include "_Unknown/tVifPacket.h"
 
-INCLUDE_ASM("_Unknown/func_00392E98", closeUnpack__17tUnknownVifPacketi);
+INCLUDE_ASM("_Unknown/func_00392E98", closeUnpack__10tVifPacketi);
 #ifdef SKIP_ASM
 // The STCYCL/UNPACK word pair's second word: the VU address (low 16 bits), the element count, the FLG bit when the
 // address was nonzero and the format, as the high word.
@@ -13,7 +13,7 @@ static inline long PackUnpackWord(int vuAddr, int count, int useTops, int format
 // Closes the unpack block openUnpack opened: writes its STCYCL and UNPACK codes at the block start. A negative count
 // takes the element count from the bytes written since the start (less the 16 byte header) divided by the format's
 // element size, then scaled by the larger over the smaller of the cycle lengths (devvy: vifPacket_closeUnpack).
-void tUnknownVifPacket::closeUnpack(int count)
+void tVifPacket::closeUnpack(int count)
 {
     int n;
     int requested = count;

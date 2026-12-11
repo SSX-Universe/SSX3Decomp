@@ -7,7 +7,7 @@
 #include "render/beziercache.h"
 
 // One 256-byte entry of the VIF packet cache.
-struct tUnknownVifCacheEntry {
+struct tVifCacheEntry {
     char Unknown00[0x100];
 };
 
@@ -20,7 +20,7 @@ struct tBezierElement {
 };
 
 // An entry of the three patch lists.
-struct tUnknownPatchEntry {
+struct tPatchEntry {
     /* 0x0 */ tPatchRecord* Patch;
     /* 0x4 */ int Flag; // the bool AddPatch is given
     /* 0x8 */ int Type; // which list: 0, 1 or 2
@@ -29,17 +29,17 @@ struct tUnknownPatchEntry {
 };
 
 // An entry of the list for patches whose four lod bytes do not agree on one of those three levels. Type is 2 if
-// any lod byte is 8, else 0. DrawPatches passes it to QueueMixedPatch as a tUnknownPatchEntry.
-struct tUnknownMixedPatchEntry : public tUnknownPatchEntry {
+// any lod byte is 8, else 0. DrawPatches passes it to QueueMixedPatch as a tPatchEntry.
+struct tMixedPatchEntry : public tPatchEntry {
     /* 0x10 */ unsigned char Lod[4];
 };
 
 // A patch QueuePatches queued without a pass (no source name).
-struct tUnknownQueuedPatch {
+struct tQueuedPatch {
     /* 0x0 */ short Textures[2]; // the patch's m_sTextures[0] and [1]
     /* 0x4 */ int Level;
-    /* 0x8 */ tUnknownVifCacheEntry* Vif;
-    /* 0xC */ const tUnknownPatchEntry* Entry;
+    /* 0x8 */ tVifCacheEntry* Vif;
+    /* 0xC */ const tPatchEntry* Entry;
 };
 
 // The PS2 patch renderer (the PSP's cPSPBezierMan). Size 0x9C90. Only the members used by decompiled code are
@@ -74,26 +74,26 @@ public:
     void ClearPatchLists();
     // Unnamed: CheckProjectiveTexturesHits for the bounding box of the patch.
     unsigned int GetProjTexMask(tPatchRecord* patch); // descriptive name
-    tUnknownVifCacheEntry* GetVifCache(int entry, int buffer);
+    tVifCacheEntry* GetVifCache(int entry, int buffer);
     // Unnamed: queues the snow sparkles of a patch, as many as its size and the sparkle settings ask for.
-    void DrawSparkles(const tPatchRecord* patch, const tUnknownPatchEntry* entry, unsigned long*& packet); // descriptive name
+    void DrawSparkles(const tPatchRecord* patch, const tPatchEntry* entry, unsigned long*& packet); // descriptive name
     // Unnamed: sets up the sparkle draw state and queues the sparkles of patch list 3 and of the mixed list's
     // entries with a type above 0 (DrawPatches).
     void QueueSparkles(unsigned long*& packet);
     // Unnamed: queues a patch whose cache entry is ready: a call of its cached VIF data and the passes the patch
     // asks for, or, with none, records it in Unknown5368 (DrawPatches).
-    void QueuePatches(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    void QueuePatches(int level, int index, const tPatchEntry* entry, unsigned long*& packet);
     // Unnamed: QueuePatches for a level 2 patch, with an optional upload of the patch's four lod bytes and
     // control points first (DrawPatches passes the mixed list's).
-    void QueueMixedPatch(int index, const tUnknownPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
+    void QueueMixedPatch(int index, const tPatchEntry* entry, const unsigned char* lod, unsigned long*& packet);
     // Unnamed: writes a cache entry's VIF packet (DrawPatches).
     void BuildVifCache(int level, int index); // descriptive name
     // Unnamed: queues the reflection pass, which uploads the cache entry's normals and Unknown360, then starts a
     // VU1 program from programs (kBezierVUProgramsByLevel[level]) (DrawPatches).
-    void DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
-                       const int* programs, const tUnknownPatchEntry* entry, unsigned long*& packet);
+    void DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+                       const int* programs, const tPatchEntry* entry, unsigned long*& packet);
     // Unnamed: adds a pass for each projective texture in mask, each starting a VU1 program from programs.
-    void DrawProjTexPasses(int type, const int* programs, const tUnknownPatchEntry* entry, int mask,
+    void DrawProjTexPasses(int type, const int* programs, const tPatchEntry* entry, int mask,
                        unsigned long*& packet);
 
     /* 0x0008 */ char Unknown008[0x8];
@@ -116,22 +116,22 @@ public:
     /* 0x0430 */ float Unknown430[3];
     /* 0x043C */ int Unknown43C; // the sparkle count, sent with Unknown420's quadword pair
     // Three buffers that Purge frees; their element types aren't known.
-    /* 0x0440 */ tUnknownVifCacheEntry* Unknown440; // 900 entries
-    /* 0x0444 */ tUnknownVifCacheEntry* Unknown444; // 220 entries
-    /* 0x0448 */ tUnknownVifCacheEntry* Unknown448; // 140 entries
-    /* 0x044C */ tUnknownVifCacheEntry* VifCache[3]; // the same three buffers
+    /* 0x0440 */ tVifCacheEntry* Unknown440; // 900 entries
+    /* 0x0444 */ tVifCacheEntry* Unknown444; // 220 entries
+    /* 0x0448 */ tVifCacheEntry* Unknown448; // 140 entries
+    /* 0x044C */ tVifCacheEntry* VifCache[3]; // the same three buffers
     // Four patch lists, each a count and its entries; ClearPatches empties them.
     /* 0x0458 */ int Unknown458;
-    /* 0x045C */ tUnknownPatchEntry Unknown45C[900];
+    /* 0x045C */ tPatchEntry Unknown45C[900];
     /* 0x3C9C */ int Unknown3C9C;
-    /* 0x3CA0 */ tUnknownPatchEntry Unknown3CA0[220];
+    /* 0x3CA0 */ tPatchEntry Unknown3CA0[220];
     /* 0x4A60 */ int Unknown4A60;
-    /* 0x4A64 */ tUnknownPatchEntry Unknown4A64[50];
+    /* 0x4A64 */ tPatchEntry Unknown4A64[50];
     /* 0x4D84 */ int Unknown4D84;
-    /* 0x4D88 */ tUnknownMixedPatchEntry Unknown4D88[75];
+    /* 0x4D88 */ tMixedPatchEntry Unknown4D88[75];
     /* 0x5364 */ int Unknown5364;
     // Patches QueuePatches queued without a pass (the count isn't known; the array is sized to fill the class).
-    /* 0x5368 */ tUnknownQueuedPatch Unknown5368[1170];
+    /* 0x5368 */ tQueuedPatch Unknown5368[1170];
     char Unknown9C88[0x8];
 };
 
@@ -208,7 +208,7 @@ inline bool cPS2BezierMan::IsShadowsEnabled()
     return mShadowsEnabled;
 }
 
-inline tUnknownVifCacheEntry* cPS2BezierMan::GetVifCache(int entry, int buffer)
+inline tVifCacheEntry* cPS2BezierMan::GetVifCache(int entry, int buffer)
 {
     return &VifCache[buffer][entry];
 }

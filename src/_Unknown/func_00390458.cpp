@@ -6,7 +6,7 @@ INCLUDE_ASM("_Unknown/func_00390458", SaveScreenTint__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SaveScreenTint(int index)
 {
-    tUnknownScreenTintState* state = &Unknown6CA4[index];
+    tScreenTintState* state = &Unknown6CA4[index];
     state->ColourR = cScreenTint::ColourR();
     state->ColourG = cScreenTint::ColourG();
     state->ColourB = cScreenTint::ColourB();

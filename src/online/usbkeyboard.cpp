@@ -77,7 +77,7 @@ void cUsbKeyboard::poll()
     }
     UsbKbdUpdate();
     for (int i = 0; i < 8; i++) {
-        tUnknownKeyboard* keyboard = &mKeyboards[i];
+        tKeyboard* keyboard = &mKeyboards[i];
         keyboard->Bits.Connected = UsbKbdIsConnected(i) == 1;
         if (!keyboard->Bits.Connected) {
             keyboard->Flags = 0;
@@ -128,7 +128,7 @@ void cUsbKeyboard::clearKeys(int port)
 #endif
 
 // One keyboard's ring of key pairs: the count taken in, the read position and 64 (key, character) pairs. Size 0x8C.
-struct tUnknownKeySlot {
+struct tKeySlot {
     int Count;
     int Read;
     unsigned char Keys[64][2];
@@ -137,7 +137,7 @@ struct tUnknownKeySlot {
 
 // The USB keyboard reader, the slots from +0 and the enable flag at +0x460 (only what this function uses).
 struct cUSBKeyReader {
-    tUnknownKeySlot Slots[8];
+    tKeySlot Slots[8];
     int Enabled;
 };
 

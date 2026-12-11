@@ -5,9 +5,9 @@ INCLUDE_ASM("_UnknownLib/func_003E3618", CDVD_readsector);
 typedef struct {
     int Unknown00[2];
     int mediaMode; // 0x08
-} tUnknownCdSettings;
+} tCdSettings;
 
-extern tUnknownCdSettings cdoptions;
+extern tCdSettings cdoptions;
 extern int gDiscState[]; // the disc state (the sector to read is the word at 0x2C)
 extern char cdsectorbuffer[]; // the sector buffer
 

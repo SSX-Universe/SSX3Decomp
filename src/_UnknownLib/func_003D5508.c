@@ -5,7 +5,7 @@ INCLUDE_ASM("_UnknownLib/func_003D5508", PATH_volume);
 typedef struct {
     char Unknown00[0x58];
     void* Voices[24];
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
 // One entry of the path player table (0x928 bytes); only its id and data are named.
 typedef struct {
@@ -13,13 +13,13 @@ typedef struct {
     unsigned int Id; // class bits 0xF0000000, group bits 0x0F000000
     int Data;        // 0 when the slot is unused
     char Unknown38[0x8F0];
-} tUnknownPathSlot;
+} tPathSlot;
 
 extern unsigned char inited; // the path system is up
 extern signed char volscale;   // the global level
 extern unsigned int pflock;  // the selected id
-extern tUnknownPathPlayer* pfstate;
-extern tUnknownPathSlot pfstates[];
+extern tPATHPlayer* pfstate;
+extern tPathSlot pfstates[];
 int PATHI_switchproject(int index); // selects a player
 void PATHI_volume(void* voice, int level);
 static inline unsigned int hasBits(unsigned int a, unsigned int b)

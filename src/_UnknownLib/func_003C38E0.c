@@ -14,15 +14,15 @@ typedef struct {
     char Unknown26[0x2A];
     unsigned short azimuthOffsets[6]; // 0x50
     char Unknown5C[0x30];
-} tUnknownSndChannel; // 0x8C
+} tSndChannel; // 0x8C
 
 typedef struct {
     char Unknown00[0x47];
     unsigned char outputchannels;
     unsigned char outputlfe;
     char Unknown49[0x1F0 - 0x49];
-    tUnknownSndChannel* chans; // 0x1F0
-} tUnknownSndGlobals;
+    tSndChannel* chans; // 0x1F0
+} tSndGlobals;
 
 // The speaker gains of a voice; a channel's own record also keeps its last direction at the end.
 typedef union {
@@ -32,30 +32,30 @@ typedef union {
         short dx;
         short dy;
     } direction;
-} tUnknownSndGains;
+} tSndGains;
 
 // The speaker direction and level of each input channel, for each way of laying them out.
 typedef struct {
     unsigned short azimuth;
     short level;
-} tUnknownSndSource;
+} tSndSource;
 
 typedef struct {
     char Unknown00[0xC];
     int UnknownC;
     int Unknown10;
     char Unknown14[0xC];
-} tUnknownSndVoiceState; // 0x20
+} tSndVoiceState; // 0x20
 
 typedef struct {
     char Unknown000[0xE8C];
-    tUnknownSndVoiceState voice[1];
-} tUnknownSndPlatform;
+    tSndVoiceState voice[1];
+} tSndPlatform;
 
-extern tUnknownSndGlobals sndgs;
-extern tUnknownSndGains D_0050BB98[];
-extern tUnknownSndSource D_0050AB20[][6];
-extern tUnknownSndPlatform SndDrvPs2;
+extern tSndGlobals sndgs;
+extern tSndGains D_0050BB98[];
+extern tSndSource D_0050AB20[][6];
+extern tSndPlatform SndDrvPs2;
 
 void SNDDRV_azimuthgains(unsigned int angle, float* out);
 void SNDDRV_mirrorgains(int angle, float* x, float* y, int dx, int dy);
@@ -66,8 +66,8 @@ void SNDPLATFORM_setvol__Fi(int key);
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos__Fi(int key)
 {
-    tUnknownSndChannel* ch = &sndgs.chans[key];
-    tUnknownSndGains* gains = &D_0050BB98[key];
+    tSndChannel* ch = &sndgs.chans[key];
+    tSndGains* gains = &D_0050BB98[key];
     float rear[8];
     int i;
     int j;

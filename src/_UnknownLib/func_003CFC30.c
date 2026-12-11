@@ -9,7 +9,7 @@ typedef struct {
     unsigned int Flags;     // byte 1: what to do; bits 16-19: what to test; 20-21: block; 22: negate;
                             // 23-25: the comparison; 26: done
     unsigned int data;
-} tUnknownPathItem;
+} tPathItem;
 
 typedef struct {
     unsigned int Start;
@@ -17,15 +17,15 @@ typedef struct {
     unsigned int Stamp;
     unsigned short Unknown0C;
     unsigned short Unknown0E; // the low 6 bits: the item count
-    tUnknownPathItem Items[1];
-} tUnknownPathEvent;
+    tPathItem Items[1];
+} tPathEvent;
 
 typedef struct {
     short Unknown0;
     unsigned short Unknown2;
     unsigned int Unknown4;
     unsigned int Unknown8;
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00;
@@ -35,7 +35,7 @@ typedef struct {
     signed char Unknown04;
     char Unknown05[0x2A];
     unsigned char Unknown2F;
-    tUnknownPathNode* next;  // 0x30
+    tPATHNode* next;  // 0x30
     signed char Unknown34;
     char Unknown35;
     short node;              // 0x36
@@ -46,7 +46,7 @@ typedef struct {
     char Unknown58[0xA8];
     int state;               // 0x100
     char Unknown104[0xC];
-} tUnknownPathTrack; // 0x110
+} tPathTrack; // 0x110
 
 typedef struct {
     unsigned int Unknown00[4];
@@ -54,7 +54,7 @@ typedef struct {
     int Unknown14;
     int Unknown18;
     int Unknown1C;
-} tUnknownPathTiming;
+} tPathTiming;
 
 typedef struct {
     char Unknown00[8];
@@ -76,20 +76,20 @@ typedef struct {
     short vars[16];          // 0xBC
     char UnknownDC[0x91C - 0xDC];
     int Unknown91C;
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate;
+extern tPATHPlayer* pfstate;
 extern unsigned int milliseconds; // the path tick
 extern int debugchannels;          // the log flags
 extern char D_004959D0[];       // the bad node message
 
-tUnknownPathTrack* PATHI_gettrackptr(int id);
-int PATHI_beatinfo(tUnknownPathTrack* track, tUnknownPathTiming* timing);
-int PATHI_queuenode(tUnknownPathTrack* track);
+tPathTrack* PATHI_gettrackptr(int id);
+int PATHI_beatinfo(tPathTrack* track, tPathTiming* timing);
+int PATHI_queuenode(tPathTrack* track);
 int PATHI_enternode(int id, int start, int vel);
-int PATHI_trackstatus(tUnknownPathTrack* track);
-void PATHI_skiptoendwhile(tUnknownPathItem* first, tUnknownPathItem* last);
-void PATHI_conditiondone(tUnknownPathItem* first, int count, tUnknownPathItem* last);
+int PATHI_trackstatus(tPathTrack* track);
+void PATHI_skiptoendwhile(tPathItem* first, tPathItem* last);
+void PATHI_conditiondone(tPathItem* first, int count, tPathItem* last);
 void PATHI_printf(const char* format, ...);
 void func_002AEC28(int sound);
 void pathxSND_stop(int sound);
@@ -98,10 +98,10 @@ void pathxSND_setfxlevel(int sound, int fx, int level);
 void pathxSND_setdrylevel(int sound, int value);
 int pathxSND_getdrylevel(int sound);
 int pathxSND_getfxlevel(int sound);
-void PATHI_customvolumefade(tUnknownPathTrack* track, int target, int time);
-void PATHI_customsfxfade(tUnknownPathTrack* track, int target, int time);
-void PATHI_customdrylevelfade(tUnknownPathTrack* track, int target, int time);
-void PATHI_volume(tUnknownPathTrack* track, int level);
+void PATHI_customvolumefade(tPathTrack* track, int target, int time);
+void PATHI_customsfxfade(tPathTrack* track, int target, int time);
+void PATHI_customdrylevelfade(tPathTrack* track, int target, int time);
+void PATHI_volume(tPathTrack* track, int level);
 void* PATHI_copyevent(void* event);
 int PATHI_addevent(unsigned int id, void* event);
 void PATHI_clearalleventfilters(void);
@@ -109,17 +109,17 @@ void PATHI_seteventfilter(void* event, int on);
 
 // 95.78%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Runs one item of a path event on each track it names. Returns nonzero once the item is done.
-int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
+int PATHI_serviceaction(tPathEvent* event, tPathItem* item)
 {
     unsigned int data = item->data;
     int saved = pfstate->Unknown91C;
     int result = 0;
     int i;
-    tUnknownPathTrack save;
-    tUnknownPathTiming timing;
+    tPathTrack save;
+    tPathTiming timing;
 
     for (i = 0; i < 24; i++) {
-        tUnknownPathTrack* track;
+        tPathTrack* track;
 
         if (!(item->Unknown00 & (1 << i))) {
             continue;
@@ -153,8 +153,8 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 item->data = timing.Unknown18;
                 break;
             case 3: {
-                tUnknownPathNode* node =
-                    (tUnknownPathNode*)(pfstate->data + pfstate->offsets[track->node] * 4);
+                tPATHNode* node =
+                    (tPATHNode*)(pfstate->data + pfstate->offsets[track->node] * 4);
                 if (!(item->data & 0xF)) {
                     item->data = (item->data & 0xFF000FFF) | ((node->Unknown8 >> 20) << 12);
                     item->data = ((int)item->data & ~0xF) | 1;
@@ -318,8 +318,8 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 break;
             }
             case 2: {
-                tUnknownPathNode* node =
-                    (tUnknownPathNode*)(pfstate->data + pfstate->offsets[(short)data] * 4);
+                tPATHNode* node =
+                    (tPATHNode*)(pfstate->data + pfstate->offsets[(short)data] * 4);
                 switch ((item->Flags >> 23) & 7) {
                 case 0:
                     item->Flags |= 0x4000000;
@@ -566,7 +566,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             }
             }
             if (!(item->Flags & 0x4000000)) {
-                PATHI_skiptoendwhile(item, (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
+                PATHI_skiptoendwhile(item, (tPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
             }
             if (item->Flags & 0x400000) {
                 item->Flags = (item->Flags & ~0x4000000) | (((((int)item->Flags >> 26) ^ 1) & 1) << 26);
@@ -574,7 +574,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
             if ((item->Flags & 0x300000) == 0x100000 || (item->Flags & 0x300000) == 0x200000) {
                 if (item->Flags & 0x4000000) {
                     PATHI_conditiondone(item, (item->Flags >> 26) & 1,
-                                  (tUnknownPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
+                                  (tPathItem*)((char*)event + (event->Unknown0E & 0x3F) * 0x10));
                 }
                 item->Flags |= 0x4000000;
             }

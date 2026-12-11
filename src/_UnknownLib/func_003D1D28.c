@@ -8,7 +8,7 @@ typedef struct {
     unsigned int Time;  // 0 when it has none
     unsigned int Flags; // 0x4000000: skipped
     unsigned int Unknown0C;
-} tUnknownPathItem;
+} tPathItem;
 
 // A pending path event: its items follow the 0x10-byte header.
 typedef struct {
@@ -19,17 +19,17 @@ typedef struct {
     unsigned int Count : 6;
     unsigned int Index : 6;
     unsigned int Unknown0C_hi : 4;
-    tUnknownPathItem Items[1];
-} tUnknownPathEvent;
+    tPathItem Items[1];
+} tPathEvent;
 
 typedef struct {
     char Unknown00[0xDC];
-    tUnknownPathEvent* Events[16];
-} tUnknownPathPlayer;
+    tPathEvent* Events[16];
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tPATHPlayer* pfstate; // the selected path player
 extern unsigned int milliseconds;        // the path tick
-int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // runs an item, 0 when it isn't ready yet
+int PATHI_serviceaction(tPathEvent* event, tPathItem* item); // runs an item, 0 when it isn't ready yet
 
 // Runs the due items of a pending event of the selected path player and returns how many it got through
 // (PATHI_runEventItems in DevvyDont's decomp; name kept func_). An item time earlier than the event start is made
@@ -37,10 +37,10 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // ru
 // PATHI_serviceaction, and the first that isn't ready stops the walk.
 int PATHI_serviceevent(int slot)
 {
-    tUnknownPathEvent* event = pfstate->Events[slot];
+    tPathEvent* event = pfstate->Events[slot];
     unsigned int i = event->Index;
     int count = 0;
-    tUnknownPathItem* item;
+    tPathItem* item;
     if (i < event->Count) {
         do {
             item = &event->Items[i];

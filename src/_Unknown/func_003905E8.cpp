@@ -9,7 +9,7 @@ INCLUDE_ASM("_Unknown/func_003905E8", DrawScreenTintPass__15cPS2GraphicsManiPPc)
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
-    tUnknownScreenTintState* tint = &Unknown6CA4[index];
+    tScreenTintState* tint = &Unknown6CA4[index];
     int framePage = Unknown5A84;
     int zPage = Unknown5A80;
     int bottom = Unknown59B0[index].H;

@@ -82,7 +82,7 @@ int findSpeechBank(int range);
 extern int gSpeechEnabled;
 
 // One of the speech system's ten entries (no source name). Size 0x20.
-struct tUnknownSpeechEntry {
+struct tSpeechEntry {
     /* 0x00 */ int mActive;
     /* 0x04 */ int mTimer; // counted down by SPEECH_UpdateEntries; the entry ends at 0
     /* 0x08 */ int mChannel;
@@ -154,7 +154,7 @@ public:
     /* 0x00C */ void (*mCallback)(int);
     /* 0x010 */ int mCallbackIndex;
     /* 0x014 */ char Unknown014[0x4];
-    /* 0x018 */ tUnknownSpeechEntry mEntries[10];
+    /* 0x018 */ tSpeechEntry mEntries[10];
     /* 0x158 */ char mBigFiles[5][20]; // the speech archives: common, then one per language
     // vtable pointer at 0x1BC. Slot order from the retail vtable 0x483870. Slots 2 and 3 are the inline virtuals
     // July 17 emits out of line (8-byte stubs); cSpeechInstance::FindBank calls slot 2 with (int, char*) and

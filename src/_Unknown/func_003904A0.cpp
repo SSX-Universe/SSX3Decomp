@@ -17,12 +17,12 @@ void cPS2GraphicsMan::QueueScreenTintPass(int index, unsigned long** chain, char
     if (cScreenTint::OverrideWP() != 0) {
         SaveScreenTint(index);
     }
-    tUnknownScreenTintState* state = &Unknown6CA4[index];
+    tScreenTintState* state = &Unknown6CA4[index];
     if (state->ColourR == 1.0f && state->ColourG == 1.0f && state->ColourB == 1.0f && state->FillR == 0.0f &&
         state->FillG == 0.0f && state->FillB == 0.0f) {
         return;
     }
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
     DrawScreenTintPass(index, &packet);
     *upload = ring->FlushTo(packet, 4);

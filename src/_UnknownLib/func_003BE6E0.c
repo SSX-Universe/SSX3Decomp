@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003BE6E0", DTSENC_packscales51);
 typedef struct {
     int* Unknown00;              // the input
     unsigned char Unknown04[24]; // a 7-bit scale factor index per band
-} tUnknownChannel;
+} tChannel;
 
 // The encoder state.
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     char Unknown02[6];
     unsigned char* Unknown08;    // the output frame
     char Unknown0C[0x84 - 0x0C];
-    tUnknownChannel* Unknown84[5];
+    tChannel* Unknown84[5];
 } tUnknown0050AC68;
 
 extern tUnknown0050AC68* snddtsbitpos;
@@ -30,7 +30,7 @@ void DTSENC_packscales51(int* inputs)
     signed char index;
     unsigned char *outCursor;
     unsigned char *sf;
-    tUnknownChannel* blk;
+    tChannel* blk;
     int i;
 
     outCursor = snddtsbitpos->Unknown08 + 0xAA;

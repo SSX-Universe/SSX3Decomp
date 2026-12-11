@@ -3,21 +3,21 @@
 INCLUDE_ASM("_UnknownLib/func_003CA6A8", SFILTER_ft16);
 #ifdef SKIP_ASM
 // A filter node: its process function is at +0x0 (only what this function uses is declared).
-typedef struct tUnknownFilterNode {
-    int (*Process)(struct tUnknownFilterNode* node, int frames, short* dst, float* src, int requester);
-} tUnknownFilterNode;
+typedef struct tFilterNode {
+    int (*Process)(struct tFilterNode* node, int frames, short* dst, float* src, int requester);
+} tFilterNode;
 
 typedef struct {
     char Unknown00[8];
-    tUnknownFilterNode* Next; // the node feeding it
+    tFilterNode* Next; // the node feeding it
     char Unknown0C[0xE];
     unsigned char Requester;
-} tUnknownFt16State;
+} tFt16State;
 
 // Converts a mixer output from floats to 16-bit samples (SFILTER_ft16 in DevvyDont's decomp; name kept func_): pulls the
 // frames from the input node first (passing on a result of 0 or less), then one hand-written VU0 + MMI block clamps the
 // floats to -32768..32767 and packs them, 16 per pass (ppach and the trapping addi have no gcc pattern). Returns n.
-int SFILTER_ft16(tUnknownFt16State* self, int n, float* src, short* dst)
+int SFILTER_ft16(tFt16State* self, int n, float* src, short* dst)
 {
     if (self->Next) {
         int framesIn = self->Next->Process(self->Next, n, dst, src, self->Requester);

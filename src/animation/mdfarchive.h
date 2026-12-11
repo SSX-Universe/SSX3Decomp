@@ -8,7 +8,7 @@
 
 struct tMdfBlendedMatrix;
 
-// One key of a tUnknownMdfMaterial track: an offset into the model data, made a pointer by ResolveCharModel,
+// One key of a tMdfMaterial track: an offset into the model data, made a pointer by ResolveCharModel,
 // and a second offset relative to it. Size 0x8.
 struct tMdfKey {
     /* 0x0 */ int Unknown0;
@@ -16,23 +16,23 @@ struct tMdfKey {
 };
 
 // Size 0x8.
-struct tUnknownMdfTrack {
+struct tMdfTrack {
     /* 0x0 */ tMdfKey* Keys;
     /* 0x4 */ int NumKeys;
 };
 
 // A textured record of the model data (ResolveCharModel looks its name up as a texture). Size 0x14.
-struct tUnknownMdfMaterial {
+struct tMdfMaterial {
     /* 0x00 */ int Flags;       // 0x8000 for alpha names ("alph..." or "ea...")
     /* 0x04 */ int TextureId;   // an index into the name records until resolved
     /* 0x08 */ short EnvMap;    // N of an "envN" second name
     /* 0x0A */ short Alpha;     // the name record's alpha scaled by 128
     /* 0x0C */ int NumTracks;
-    /* 0x10 */ tUnknownMdfTrack* Tracks;
+    /* 0x10 */ tMdfTrack* Tracks;
 };
 
-// The 32-byte name record a tUnknownMdfMaterial's TextureId indexes before it is resolved.
-struct tUnknownMdfTextureName {
+// The 32-byte name record a tMdfMaterial's TextureId indexes before it is resolved.
+struct tMdfTextureName {
     /* 0x00 */ char Name[16];
     /* 0x10 */ char SecondName[4];
     /* 0x14 */ float Alpha;
@@ -56,7 +56,7 @@ struct tMdfModelHeader {
     // matching places.
     /* 0x18 */ int mOffsetBones;
     /* 0x1C */ int mOffsetHotSpots;
-    /* 0x20 */ int Unknown20;   // the tUnknownMdfMaterial records
+    /* 0x20 */ int Unknown20;   // the tMdfMaterial records
     /* 0x24 */ char Unknown24[8];
     /* 0x2C */ int mOffsetVerts;
     /* 0x30 */ int Unknown30;   // the tMpfMatrixBlock records
@@ -67,7 +67,7 @@ struct tMdfModelHeader {
     /* 0x40 */ float* Unknown40; // ResolveCharModel's morphWeights (PSP parameter name)
     /* 0x44 */ short Unknown44; // number of blended matrices
     /* 0x46 */ short Unknown46; // number of tMpfMatrixBlock
-    /* 0x48 */ short Unknown48; // number of tUnknownMdfMaterial
+    /* 0x48 */ short Unknown48; // number of tMdfMaterial
     /* 0x4A */ short mNumBones;
     /* 0x4C */ short Unknown4C;
     /* 0x4E */ short Unknown4E;

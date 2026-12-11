@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003D32B8", PATHI_beatinfo);
 typedef struct {
     int Unknown0;
     unsigned int Unknown4; // the length
-} tUnknownPathLength;
+} tPathLength;
 
 // A node record.
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     unsigned int Unknown4;   // bits 20-23: channels; bits 24-27: a multiplier
     unsigned int Unknown8;
     unsigned int UnknownC;   // flags
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00[0x20];
@@ -28,7 +28,7 @@ typedef struct {
     unsigned int Unknown40;
     char Unknown44[0x54 - 0x44];
     int Unknown54;             // the sound
-} tUnknownPathVoice;
+} tPathVoice;
 
 // Where a voice is within its node.
 typedef struct {
@@ -42,26 +42,26 @@ typedef struct {
     int Unknown10;                // up to the next segment boundary
     int Unknown14;
     int Unknown18;                // the start
-} tUnknownPathTiming;
+} tPathTiming;
 
 typedef struct {
     char Unknown00[0x34];
     char* Unknown34;                 // the path data
     short* Unknown38;                // the node offsets, in words
     char Unknown3C[0x50 - 0x3C];
-    tUnknownPathLength* Unknown50;
-} tUnknownPathPlayer;
+    tPathLength* Unknown50;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected slot
+extern tPATHPlayer* pfstate; // the selected slot
 
 int pathxSND_getposition(int sound, unsigned int* end, unsigned int* start); // the sound's stream positions
 
 // Works out which segment of its node a path voice is in and optionally fills the timing (PATHI_getVoiceSegment in the
 // DevvyDont decomp; name kept func_).
-int PATHI_beatinfo(tUnknownPathVoice* pathVoice, tUnknownPathTiming* timing)
+int PATHI_beatinfo(tPathVoice* pathVoice, tPathTiming* timing)
 {
-    tUnknownPathNode* nodeRec;
-    tUnknownPathLength lenEntry;
+    tPATHNode* nodeRec;
+    tPathLength lenEntry;
     unsigned int end;
     unsigned int start;
     float len;
@@ -74,7 +74,7 @@ int PATHI_beatinfo(tUnknownPathVoice* pathVoice, tUnknownPathTiming* timing)
     float toNextSeg;
     int n;
 
-    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[pathVoice->Unknown36] * 4);
+    nodeRec = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[pathVoice->Unknown36] * 4);
     lenEntry = pfstate->Unknown50[nodeRec->Unknown0 - 1];
     len = lenEntry.Unknown4;
     if (nodeRec->Unknown4 & 0x0F000000) {

@@ -99,7 +99,7 @@ public:
 };
 
 // In front of each channel's data in an entity header; no source name.
-struct tUnknownInSeqChannelBlock {
+struct tInSeqChannelBlock {
     /* 0x0 */ unsigned short type;
     /* 0x2 */ unsigned short size;
 };

@@ -7,9 +7,9 @@ typedef struct {
     char Unknown00[0x40];
     SFILTERNODE* Unknown40; // head of the filter chain
     char Unknown44[0x1C];
-} tUnknownVoice; // 0x60
+} tVoice; // 0x60
 
-extern tUnknownVoice* D_00515D1C; // the mixer's voices
+extern tVoice* D_00515D1C; // the mixer's voices
 void SFILTER_remove(SFILTERNODE** head, SFILTERNODE* filter);
 void SNDMEMI_free__FPv(void* ptr);
 
@@ -17,7 +17,7 @@ void SNDMEMI_free__FPv(void* ptr);
 // must not be empty.
 void MIX_filterremove(int voice, int order)
 {
-    tUnknownVoice* item;
+    tVoice* item;
     SFILTERNODE* filter;
 
     item = &D_00515D1C[voice];

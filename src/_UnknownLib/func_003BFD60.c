@@ -4,9 +4,9 @@ INCLUDE_ASM("_UnknownLib/func_003BFD60", DTSENC_transform7);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage7 in the DevvyDont decomp; name kept func_): sums and
 // differences of row halves scaled by two twiddle vectors, four blocks of eight rows, in small VU0 inline-asm steps.
-typedef struct { float lanes[4]; } __attribute__((aligned(16))) tUnknownV4;
+typedef struct { float lanes[4]; } __attribute__((aligned(16))) tV4;
 
-static inline void vu0LoadRows1to8(const tUnknownV4* p)
+static inline void vu0LoadRows1to8(const tV4* p)
 {
     __asm__ volatile("lqc2 $vf1, 0x0(%0)\n"
                      "lqc2 $vf2, 0x10(%0)\n"
@@ -21,7 +21,7 @@ static inline void vu0LoadRows1to8(const tUnknownV4* p)
                      : "memory");
 }
 
-static inline void vu0LoadTwiddles15and16_FD60(const tUnknownV4 *p) {
+static inline void vu0LoadTwiddles15and16_FD60(const tV4 *p) {
     __asm__ volatile(
         "lqc2       $vf15, 0x0(%0)\n"
         "lqc2       $vf16, 0x10(%0)\n"
@@ -94,7 +94,7 @@ static inline void vu0AddSubRows1to4Loop(void) {
         "vsub.xyzw  $vf12, $vf1, $vf3\n");
 }
 
-void DTSENC_transform7(tUnknownV4 *src, tUnknownV4 *dst, tUnknownV4 *output) {
+void DTSENC_transform7(tV4 *src, tV4 *dst, tV4 *output) {
     int i;
     vu0LoadTwiddles15and16_FD60(dst);
     vu0LoadRows1to8(src);

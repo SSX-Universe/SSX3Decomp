@@ -5,7 +5,7 @@ INCLUDE_ASM("_UnknownLib/func_003C4B70", SNDPLATFORM_memalloc);
 typedef struct {
     unsigned short Start;
     unsigned short Size;
-} tUnknownSegment;
+} tSegment;
 
 // The sound driver's state (only the SPU RAM segment table is named).
 typedef struct {
@@ -14,10 +14,10 @@ typedef struct {
     unsigned short Low;
     unsigned short High;
     unsigned short Max;
-    tUnknownSegment* Segments;
-} tUnknownDriver;
+    tSegment* Segments;
+} tDriver;
 
-extern tUnknownDriver SndDrvPs2;
+extern tDriver SndDrvPs2;
 extern unsigned short D_0050A910; // the most segments allowed
 void SNDDRV_clipsegment(int* start, int* length); // clips a free gap to what the SPU can use
 int sceSifAllocIopHeap(int size);
@@ -33,8 +33,8 @@ int SNDPLATFORM_memalloc(int type, int size)
     int i;
     int j;
     int gapStart;
-    tUnknownSegment* segment;
-    tUnknownSegment* prev;
+    tSegment* segment;
+    tSegment* prev;
 
     i = 0;
     if (type == 0x100) {

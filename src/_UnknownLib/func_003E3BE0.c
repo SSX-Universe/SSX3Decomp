@@ -12,7 +12,7 @@ typedef struct {
     int buffer;    // destination
     char* files;
     int* sector;   // the sector buffer
-} tUnknownCdRead;
+} tCdRead;
 
 // The CD file system state (0x40 bytes of it are named).
 typedef struct {
@@ -24,10 +24,10 @@ typedef struct {
     int cached;  // the sector in the sector buffer
     int Unknown18;
     int Unknown1C;
-    tUnknownCdRead read;
-} tUnknownCdState;
+    tCdRead read;
+} tCdState;
 
-extern tUnknownCdState gDiscState;
+extern tCdState gDiscState;
 int WaitSema(int semaId);
 int sceCdGetError(void);
 void MEM_copy(int destination, int source, int size);
@@ -38,7 +38,7 @@ void iFILESYS_CommandCompleteCallback(int result);
 // (CDVD_readerThread in DevvyDont's decomp; name kept func_). Never returns.
 void CDVD_readerthread(void)
 {
-    tUnknownCdRead* read = &gDiscState.read;
+    tCdRead* read = &gDiscState.read;
 
     while (1) {
         int flags;

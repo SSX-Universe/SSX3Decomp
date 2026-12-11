@@ -36,7 +36,7 @@ void cBEProfileLib::equipDefaultBolts()
         }
     }
     int numBolts = db->getNumCharBolts(UnknownBC0);
-    tUnknownCharBolt* bolt = db->getCharBolts(UnknownBC0);
+    tCharBolt* bolt = db->getCharBolts(UnknownBC0);
     bool changed = false;
     for (int j = 0; j < numBolts; j++, bolt++) {
         if (bolt->getUnknown0E() == 0) {
@@ -145,7 +145,7 @@ void cBEProfileLib::init(int character, int resetSlots)
     memset(&mCareerBests, 0, sizeof(mCareerBests));
     Messages.Count = 0;
     for (int message = 0; message < 25; message++) {
-        tUnknownMessageEntry& entry = Messages.Entries[message]; // the reference gives retail's code
+        tMessageEntry& entry = Messages.Entries[message]; // the reference gives retail's code
         entry.Item = 0;
         Messages.ReadFlags &= ~(1 << message);
     }
@@ -181,7 +181,7 @@ INCLUDE_ASM("be/bedbprofile", initSlots__13cBEProfileLibi);
 #ifdef SKIP_ASM
 void cBEProfileLib::initSlots(int character)
 {
-    tUnknownCharBolt* bolt = gBoltDB.getCharBolts(character);
+    tCharBolt* bolt = gBoltDB.getCharBolts(character);
     int numBolts = gBoltDB.getNumCharBolts(character);
     UnknownBC0 = character;
     Unknown28C = numBolts;
@@ -253,7 +253,7 @@ INCLUDE_ASM("be/bedbprofile", setBoltEquipped__13cBEProfileLibib);
 int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-    tUnknownCharBolt* bolt = db->getBolt(UnknownBC0, boltID);
+    tCharBolt* bolt = db->getBolt(UnknownBC0, boltID);
     tBEProfileSlot* slot = findSlot(boltID);
     int exclusive = bolt->Unknown34 & 1;
     bool always = false;
@@ -271,7 +271,7 @@ int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
         }
         if (exclusive) {
             int parent = bolt->ParentBoltID;
-            tUnknownCharBolt* other = db->getChildBolts(UnknownBC0, parent);
+            tCharBolt* other = db->getChildBolts(UnknownBC0, parent);
             int count = db->getNumChildBolts(UnknownBC0, parent);
             for (int i = 0; i < count; i++, other++) {
                 if (other->BoltID != boltID) {
@@ -288,7 +288,7 @@ int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
             }
         }
     } else if (wasEquipped || always) {
-        tUnknownCharBolt* child = db->getChildBolts(UnknownBC0, boltID);
+        tCharBolt* child = db->getChildBolts(UnknownBC0, boltID);
         int count = db->getNumChildBolts(UnknownBC0, boltID);
         for (int i = 0; i < count; i++, child++) {
             if (!setBoltEquipped(child->BoltID, 0)) {
@@ -348,7 +348,7 @@ int cBEProfileLib::func_001520E8(int* found)
 {
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int numBolts = db->getNumCharBolts(UnknownBC0);
-    tUnknownCharBolt* bolt = db->getCharBolts(UnknownBC0);
+    tCharBolt* bolt = db->getCharBolts(UnknownBC0);
     *found = 0;
     for (int i = 0; i < numBolts; i++, bolt++) {
         if (bolt->Unknown34 & 0x1000) {
@@ -373,7 +373,7 @@ int cBEProfileLib::func_001521F0()
     tBEBoltRecordC* defaults = db->getTableDRecords(UnknownBC0);
     int numDefaults = db->getNumTableDRecords(UnknownBC0);
     for (int i = 0; i < numDefaults; i++, defaults++) {
-        tUnknownCharBolt* list[525];
+        tCharBolt* list[525];
         int count = db->listChildBolts(UnknownBC0, defaults->Unknown04, list, -1, 1);
         int j;
         for (j = 0; j < count; j++) {

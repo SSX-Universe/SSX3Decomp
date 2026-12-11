@@ -393,7 +393,7 @@ INCLUDE_ASM("object/modifierblock", writeToReplayFrame__14tModifierBlockP14cBxRe
 #ifdef SKIP_ASM
 void tModifierBlock::writeToReplayFrame(cBxReplayFrame* data)
 {
-    tUnknownModifierBlockReplay state;
+    tModifierBlockReplay state;
     state.Flags = 0;
     state.PhysicsType = 0;
     state.TransformType = 0;
@@ -458,7 +458,7 @@ INCLUDE_ASM("object/modifierblock", readFromReplayFrame__14tModifierBlockP14cBxR
 #ifdef SKIP_ASM
 void tModifierBlock::readFromReplayFrame(cBxReplayFrame* data)
 {
-    tUnknownModifierBlockReplay state;
+    tModifierBlockReplay state;
     RootTransform = 0;
     UVScroll = 0;
     TexFlip = 0;

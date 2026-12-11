@@ -20,7 +20,7 @@ typedef struct {
     int Unknown1B04;
     int Unknown1B08;             // its length
     int Unknown1B0C;
-} tUnknownSndCommandState;
+} tSndCommandState;
 
 // The parts of sndgs this uses (the PSP's sso.set).
 typedef struct {
@@ -32,10 +32,10 @@ typedef struct {
     unsigned char outputchannels;
     unsigned char outputlfe;
     unsigned char outputspdifmode;
-} tUnknownSndSettings;
+} tSndSettings;
 
-extern tUnknownSndCommandState SndDrvPs2;
-extern tUnknownSndSettings sndgs;
+extern tSndCommandState SndDrvPs2;
+extern tSndSettings sndgs;
 extern char snddrvcmdbuffer[]; // the command buffer
 
 void MIX_setfxdest(char* buffer); // sets where the effect send is written

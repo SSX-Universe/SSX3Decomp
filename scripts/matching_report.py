@@ -369,6 +369,51 @@ def data_progress():
             done += min(next_off, DATA_END) - off
     return done, DATA_END - DATA_START - prebuilt_only_data_bytes()
 
+PREBUILT_DIRS = ("sce/", "libc/", "libgcc/")
+
+
+def files_progress():
+    """(files used, original, created). Files used = every .c/.cpp unit in the yaml plus every .h under src/,
+    leaving out the prebuilt Sony SDK, libc and libgcc units and the empty placeholder files. A file is original
+    when an original build names it (config/file_evidence.txt: retail, prototype and PSP strings, maps and DWARF),
+    compared by file name. A .cpp/.c we created for a header an original build names (or a header for a named
+    .cpp/.c) counts as original too; so do inline-copy units (src/inline/<header>_<addr>), by their header."""
+    import re
+    names = set()
+    ev = ROOT / "config" / "file_evidence.txt"
+    if ev.exists():
+        for line in ev.read_text().splitlines():
+            if line and not line.startswith("#"):
+                names.add(line.split("\t")[0].rsplit("/", 1)[-1])
+    stems = {n.rsplit(".", 1)[0] for n in names}
+    used = set()
+    for m in re.finditer(r"- \[0x[0-9A-Fa-f]+, (?:c|cpp), ([^\]]+)\]", (ROOT / "config" / "ssx3_us.yaml").read_text()):
+        u = m.group(1).strip()
+        if u.startswith(PREBUILT_DIRS):
+            continue
+        for ext in (".cpp", ".c"):
+            if (ROOT / "src" / (u + ext)).exists():
+                used.add(u + ext)
+                break
+    for h in (ROOT / "src").rglob("*.h"):
+        rel = h.relative_to(ROOT / "src").as_posix()
+        if not rel.startswith(PREBUILT_DIRS):
+            used.add(rel)
+    original = 0
+    for f in used:
+        try:
+            if (ROOT / "src" / f).read_text(errors="ignore").startswith("//Known file in project"):
+                continue
+        except OSError:
+            pass
+        base = f.rsplit("/", 1)[-1].lower()
+        stem = base.rsplit(".", 1)[0]
+        if f.startswith("inline/"):
+            stem = re.sub(r"_[0-9A-Fa-f]{6,8}$", "", stem)
+        if base in names or stem in stems:
+            original += 1
+    return len(used), original, len(used) - original
+
 
 # Data sections of the retail ELF (from its section headers): real variables live in these.
 DATA_SECTIONS = [(0x0043CE00, 0x0043CE00 + 0x19A0C),   # .data
@@ -488,6 +533,7 @@ def write_graphic(final, snapshot_date):
 
     data_done, data_total = data_progress()
     funcs_named, funcs_created, funcs_total, vars_named, vars_created, vars_total = name_progress(final)
+    files_total, files_original, files_created = files_progress()
     width, bar_x, bar_w = 640, 24, 592
 
     def bar(y, label, done, part, whole, detail, part_class="partial", pct_of_both=False):
@@ -502,7 +548,7 @@ def write_graphic(final, snapshot_date):
   <rect x="{bar_x + done_w:.1f}" y="{y + 10}" width="{part_w:.1f}" height="18" class="{part_class}"/>
   <text x="{bar_x}" y="{y + 46}" class="detail">{detail}</text>"""
 
-    height = 458
+    height = 640
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <style>
     .bg {{ fill: #0d1117; }}
@@ -515,10 +561,14 @@ def write_graphic(final, snapshot_date):
     .done {{ fill: #3fb950; }}
     .partial {{ fill: #d29922; }}
     .created {{ fill: #388bfd; }}
+    .rule {{ stroke: #30363d; stroke-width: 1; }}
+    .section {{ font: 600 16px sans-serif; fill: #e6edf3; }}
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}{bar(306, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(380, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(84, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(158, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(232, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}
+  <line x1="24" y1="300" x2="616" y2="300" class="rule"/>
+  <text x="24" y="330" class="section">Accuracy</text>{bar(362, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(436, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}{bar(510, "Files", files_original, files_created, files_total, f"{files_total:,} files used · {files_original:,} original (green) · {files_created:,} created (blue)", "created", False)}
 </svg>
 """
     GRAPHIC.parent.mkdir(exist_ok=True)

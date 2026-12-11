@@ -76,13 +76,13 @@ extern cMemCard* gpNetConfigMemCard;
 extern int gNetConfigMemCardPort;
 
 // What fillConnectionQuality reads (no source name).
-struct tUnknownNetPlayer {
+struct tNetPlayer {
     /* 0x00 */ char Unknown00[0xC];
     /* 0x0C */ int Unknown0C;
 };
 
 // What the chat window's message handler passes (no source name).
-struct tUnknownChatMessage {
+struct tChatMessage {
     /* 0x00 */ char Unknown00[0x8];
     /* 0x08 */ cBXString Unknown08; // who said it
     /* 0x0C */ cBXString Unknown0C; // the text
@@ -91,7 +91,7 @@ struct tUnknownChatMessage {
 void usprintf(unsigned short* dest, const char* format, ...);
 
 // What event 0xE3 passes: one player's lobby record (no source name).
-struct tUnknownPlayerReply {
+struct tPlayerReply {
     /* 0x00 */ char Unknown00[0x14];
     /* 0x14 */ int Unknown14;
     /* 0x18 */ tLobbyPlayerStats Stats;
@@ -983,7 +983,7 @@ int cFEStateNetConfig::onNetEvent(int event, void* data)
         case 0x105:
         case 0x115:
         case 0x116: {
-            tUnknownUserReply* reply = static_cast<tUnknownUserReply*>(data);
+            tUserReply* reply = static_cast<tUserReply*>(data);
             int code = *reinterpret_cast<int*>(&reply->Unknown08);
             if (code == 0) {
                 break;
@@ -1146,7 +1146,7 @@ void cFEStateAuthDNAS::onCreateScreen()
             group->setVisible(false);
         }
     }
-    Unknown6D0 = new ("cFEStateAuthDNASCreate", 0x100, 0) tUnknownDNASAuth;
+    Unknown6D0 = new ("cFEStateAuthDNASCreate", 0x100, 0) tDNASAuth;
     Unknown6E4 = 1;
     cBEOptionInterface* optionInterface =
         static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
@@ -1254,7 +1254,7 @@ void cFEStateAuthDNAS::onUpdate()
         break;
     }
     case 3: {
-        tUnknownDNASAuth* auth = Unknown6D0;
+        tDNASAuth* auth = Unknown6D0;
         if (auth->Unknown1C) {
             cFEStateNetConfig* config = static_cast<cFEStateNetConfig*>(mpParentState);
             const unsigned short* body = auth->Unknown450;

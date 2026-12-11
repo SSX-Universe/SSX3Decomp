@@ -7,7 +7,7 @@
 #include "ai/rideranim.h"
 #include "animation/animmodel.h"
 
-tUnknownAttachedEmitterType* gpAttachedEmitterTypes = 0;
+tAttachedEmitterType* gpAttachedEmitterTypes = 0;
 int gNumAttachedEmitters = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -33,8 +33,8 @@ INCLUDE_ASM("visualfx/attachedemitterfx", initAttachedEmitterTypes__Fv);
 #ifdef SKIP_ASM
 void initAttachedEmitterTypes()
 {
-    gpAttachedEmitterTypes = reinterpret_cast<tUnknownAttachedEmitterType*>(
-        new ("AttachedEmitterTypeData", 0, 0) char[20 * sizeof(tUnknownAttachedEmitterType)]);
+    gpAttachedEmitterTypes = reinterpret_cast<tAttachedEmitterType*>(
+        new ("AttachedEmitterTypeData", 0, 0) char[20 * sizeof(tAttachedEmitterType)]);
     fillEmitterTypes0To9();
     fillEmitterTypes10To19();
 }
@@ -144,7 +144,7 @@ void updateAttachedEmitters(void* data)
         if (!fx->mEmitters[i]) {
             continue;
         }
-        tUnknownAttachedEmitterType* type = fx->mEmitters[i]->mType;
+        tAttachedEmitterType* type = fx->mEmitters[i]->mType;
         if (fx->mEmitters[i]->Unknown204 == 0 && type->MinSpeed * 27.777779f <= speed &&
             speed <= type->MaxSpeed * 27.777779f) {
             emit = 1;

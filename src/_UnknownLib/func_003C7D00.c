@@ -8,17 +8,17 @@ typedef struct {
     unsigned char Unknown4; // the number of voices
     unsigned char Unknown5; // the number of buses
     char Unknown6[6];
-} tUnknownConfig;
+} tConfig;
 
 typedef struct {
     int Unknown00[6]; // word members keep the alignment retail addresses by
     short Unknown18;
     char Unknown1A;
     char Unknown1B;
-} tUnknownBus;
+} tBus;
 
 typedef struct {
-    tUnknownConfig Config;
+    tConfig Config;
     char Unknown00C[3];
     char Unknown00F[1];
     char Unknown010[0xA8 - 0x10];
@@ -28,7 +28,7 @@ typedef struct {
     char* UnknownD0[6];
     char Unknown0E8[0x104 - 0xE8];
     int Unknown104[12];
-    tUnknownBus Unknown134[6];
+    tBus Unknown134[6];
     void* Unknown1DC;
 } tUnknown00515B40;
 
@@ -54,12 +54,12 @@ void MIXI_initunpack16(void);
 void MIXI_initunpackxa(void);
 void MIXI_initunpackmt(void);
 void MIX_reset(void);
-void SFILTER_ft16init(tUnknownBus* bus);
-void SFILTER_add(int* list, tUnknownBus* bus);
+void SFILTER_ft16init(tBus* bus);
+void SFILTER_add(int* list, tBus* bus);
 
 // Sets up the mixing buffers and
 // buses from the configuration, taking memory from the caller's block while it lasts.
-void MIX_create(const tUnknownConfig* config)
+void MIX_create(const tConfig* config)
 {
     int i;
     char* memory;

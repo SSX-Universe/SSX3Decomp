@@ -7,11 +7,11 @@ typedef struct {
     unsigned int Unknown04; // 0 when the entry has no limit
     char Unknown08[4];
     unsigned int Unknown0C; // two 6-bit counts at bits 16 and 22
-} tUnknownEntry;
+} tEntry;
 
 typedef struct {
     char Unknown00[0xDC];
-    tUnknownEntry* Unknown0DC[16];
+    tEntry* Unknown0DC[16];
     char Unknown11C[0x800];
     int Unknown91C; // the number of entry slots in use
 } tUnknown0044F420;
@@ -29,7 +29,7 @@ int PATHI_serviceeventqueue(void)
     int i;
     int total = 0;
     for (i = 0; i < 16; i++) {
-        tUnknownEntry* entry;
+        tEntry* entry;
         int status;
         unsigned int size;
         if (i >= pfstate[0]->Unknown91C) {

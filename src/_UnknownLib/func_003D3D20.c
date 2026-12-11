@@ -15,7 +15,7 @@ typedef struct {
     char Unknown30[6];
     short Unknown36;              // the node
     char Unknown38[0x110 - 0x38];
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     unsigned short Unknown0;
@@ -23,33 +23,33 @@ typedef struct {
     unsigned int Unknown4;   // bits 20-23: channels; bits 24-27: a multiplier
     int Unknown8;
     int UnknownC;            // flags
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00[0x34];
     char* Unknown34;                 // the path data
     short* Unknown38;                // the node offsets, in words
     char Unknown3C[0x58 - 0x3C];
-    tUnknownPathVoice* Unknown58[32];
+    tPathVoice* Unknown58[32];
     char UnknownD8[0x91C - 0xD8];
     int Unknown91C;                  // the pending events
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected slot
+extern tPATHPlayer* pfstate; // the selected slot
 
 int PATHI_nextnode(int node, int selector);          // picks a branch
 int PATHI_enternode(int id, int start, int selector); // follows the control nodes
 void PATHI_nodeevent(int node);                       // posts the hand-over
-int PATHI_queuenode(tUnknownPathVoice* voice);        // queues the voice's node
+int PATHI_queuenode(tPathVoice* voice);        // queues the voice's node
 
 // Moves a path voice on to its next node and queues it, or hands the path to another voice (PATHI_advanceVoice in the
 // DevvyDont decomp; name kept func_). The voice and the event count are restored when queueing fails.
 void PATHI_seeknextnode(int idx)
 {
-    tUnknownPathVoice save;
-    tUnknownPathVoice* pathVoice;
-    tUnknownPathVoice* w;
-    tUnknownPathNode* nodeRec;
+    tPathVoice save;
+    tPathVoice* pathVoice;
+    tPathVoice* w;
+    tPATHNode* nodeRec;
     int old;
     int ch;
     int sel;
@@ -63,7 +63,7 @@ void PATHI_seeknextnode(int idx)
     save = *pathVoice;
     ch = -1;
     k = pathVoice->Unknown36;
-    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
+    nodeRec = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
     n = pathVoice->Unknown20_4;
     if (pathVoice->Unknown2F) {
         ch = 1;
@@ -77,7 +77,7 @@ void PATHI_seeknextnode(int idx)
     if (sel >= 0) {
         sel = PATHI_enternode(pathVoice->Unknown36, sel, pathVoice->Unknown01);
     }
-    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[sel] * 4);
+    nodeRec = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[sel] * 4);
     w = pfstate->Unknown58[nodeRec->Unknown2 & 0x1F];
     if (w != 0 && w != pathVoice) {
         pathVoice->Unknown36 = -1;

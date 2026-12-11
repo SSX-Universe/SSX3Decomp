@@ -12,17 +12,17 @@ typedef struct {
     short Unknown0A;
     short Unknown0C;
     unsigned short Unknown0E;
-} tUnknownPathEventHeader;
+} tPathEventHeader;
 
 typedef struct {
     char Unknown00[0xDC];
-    tUnknownPathEventHeader* Unknown00DC[17]; // the pending events
+    tPathEventHeader* Unknown00DC[17]; // the pending events
     char Unknown120[0x91C - 0x120];
     int Unknown91C; // the number of pending events
 } tUnknown0044F420;
 
 extern tUnknown0044F420* pfstate[];
-extern void (*eventrelease[])(tUnknownPathEventHeader* event, int mode); // the release hook
+extern void (*eventrelease[])(tPathEventHeader* event, int mode); // the release hook
 
 void* memcpy(void* dest, const void* source, unsigned int size);
 
@@ -32,22 +32,22 @@ void* memcpy(void* dest, const void* source, unsigned int size);
 // cancelled, 3 finished). The slot list is then shifted down and the count decremented.
 void PATHI_releaseevent(int idx, int mode)
 {
-    tUnknownPathEventHeader* event = pfstate[0]->Unknown00DC[idx];
+    tPathEventHeader* event = pfstate[0]->Unknown00DC[idx];
     int size = (event->Unknown0E & 0x3F) * 16 + 16;
-    tUnknownPathEventHeader save;
+    tPathEventHeader save;
     char* end;
     tUnknown0044F420* pathPlayer;
     unsigned int i;
-    tUnknownPathEventHeader** slots;
+    tPathEventHeader** slots;
     save = *event; // dead copy, kept: retail copies the header to the stack
     end = (char*)pfstate[0] + 0x91C;
     if ((char*)event >= (char*)pfstate[0] + 0x11C && (char*)event < end) {
         memcpy(event, (char*)event + size, end - (char*)event);
         slots = pfstate[0]->Unknown00DC;
         for (i = 0; i < 17; i++) {
-            tUnknownPathEventHeader* slotEvent = *slots;
+            tPathEventHeader* slotEvent = *slots;
             if (slotEvent > event && (char*)slotEvent < end)
-                *slots = (tUnknownPathEventHeader*)((char*)slotEvent - size);
+                *slots = (tPathEventHeader*)((char*)slotEvent - size);
             slots++;
         }
     } else if (eventrelease[0]) {

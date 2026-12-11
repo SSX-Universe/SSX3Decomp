@@ -13,11 +13,11 @@ typedef struct {
 typedef struct {
     int Unknown0; // IOP memory
     char Unknown4[0xC];
-} tUnknownIopBuffer;
+} tIopBuffer;
 
 typedef struct {
     char Unknown0000[0xE8C];
-    tUnknownIopBuffer UnknownE8C[1];
+    tIopBuffer UnknownE8C[1];
     char UnknownE9C[0x1AA0 - 0xE9C];
     void* Unknown1AA0;
     int Unknown1AA4; // the semaphore
@@ -36,7 +36,7 @@ typedef struct {
 typedef struct {
     int status;
     char Unknown04[0x2C];
-} tUnknownThreadStatus;
+} tThreadStatus;
 
 extern tUnknown0050A8E8 sndgs;
 extern tUnknown0050AD00 SndDrvPs2;
@@ -49,7 +49,7 @@ void DisableIntc(int cause);
 int RemoveIntcHandler(int cause, int handler);
 void EnableIntc(int cause);
 void SNDDRV_iopcall(int a, int b, int c);
-void ReferThreadStatus(int thread, tUnknownThreadStatus* status);
+void ReferThreadStatus(int thread, tThreadStatus* status);
 void DeleteThread(int thread);
 void TerminateThread(int thread);
 void DeleteSema(int sema);
@@ -60,7 +60,7 @@ void MIX_destroy(void);
 
 int SNDPLATFORM_restore__Fv(void)
 {
-    tUnknownThreadStatus status;
+    tThreadStatus status;
     unsigned int end;
     int i;
 

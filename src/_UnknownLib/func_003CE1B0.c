@@ -12,30 +12,30 @@ typedef struct {
     unsigned char Unknown23; // CHANPUB::numchan
     unsigned short Unknown24; // CHANPUB::rendermode
     char Unknown26[0x66];
-} tUnknownSndChan; // 0x8C
+} tSndChan; // 0x8C
 
 typedef struct {
     char Unknown00[0x2F];
     unsigned char Unknown2F; // voicesiopcpu
     unsigned char Unknown30; // voicesspu
     char Unknown31[0x1BF];
-    tUnknownSndChan* Unknown1F0;
-} tUnknownSndGlobals;
+    tSndChan* Unknown1F0;
+} tSndGlobals;
 
 typedef struct {
     unsigned short Unknown00;
     unsigned char Unknown02;
     unsigned char Unknown03; // SNDSAMPLEFORMAT::samplerep
-} tUnknownSndFormat;
+} tSndFormat;
 
 typedef struct {
     char Unknown00[7];
     unsigned char Unknown07; // SNDSAMPLEATTR::platformver
     char Unknown08[0x10];
     void* Unknown18[6]; // SNDSAMPLEATTR::ptsdata
-} tUnknownSndAttr;
+} tSndAttr;
 
-extern tUnknownSndGlobals sndgs;
+extern tSndGlobals sndgs;
 
 int SNDPLATFORM_setpitch__Fi(int key);
 void SNDPLATFORM_set3dpos__Fi(int key);
@@ -51,10 +51,10 @@ void MIX_play(int voice);
 // Starts the voices of a packet channel (the channel must be a SPU or IOP one: rendermode bits 4 and not 8); returns 0.
 int SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR(int chan, int voice, int timemult, int pad2,
                                                                       int lowpasscutoff, int highpasscutoff,
-                                                                      tUnknownSndFormat* format,
-                                                                      tUnknownSndAttr* attributes)
+                                                                      tSndFormat* format,
+                                                                      tSndAttr* attributes)
 {
-    tUnknownSndChan* channel = &sndgs.Unknown1F0[voice];
+    tSndChan* channel = &sndgs.Unknown1F0[voice];
     int i;
 
     if ((channel->Unknown24 & 8) == 0) {

@@ -10,12 +10,12 @@ typedef struct {
     char Unknown0E;
     char Unknown0F[0x54 - 0xF];
     void* Unknown54;
-} tUnknownObject;
+} tObject;
 
 void pathxSND_fade(void* target, int value, int arg2, int arg3);
 
 // Sets the object's level (a percentage of its scale) on its target (PATHI_startVolumeFade).
-void PATHI_fade(tUnknownObject* object, int level, int arg2)
+void PATHI_fade(tObject* object, int level, int arg2)
 {
     int x;
     object->Unknown0E = level;

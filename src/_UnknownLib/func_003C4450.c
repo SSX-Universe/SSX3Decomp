@@ -10,12 +10,12 @@ typedef struct {
     unsigned short Unknown0C;
     unsigned char Priority;
     char Unknown0F;
-} tUnknownTransfer;
+} tTransfer;
 
 typedef struct {
     int Unknown00;
     int Staging; // the IOP staging address
-} tUnknownPort;
+} tPort;
 
 // The sound driver's state (only the transfer queue and the staging ports are named).
 typedef struct {
@@ -25,10 +25,10 @@ typedef struct {
     unsigned char Running;
     char Unknown0CC3;
     unsigned int StartTick;
-    tUnknownTransfer Queue[28];
+    tTransfer Queue[28];
     char Unknown0E88[4];
     int Staging;
-} tUnknownDriver;
+} tDriver;
 
 // The 0x30-byte request sent to the IOP.
 typedef struct {
@@ -41,16 +41,16 @@ typedef struct {
     unsigned short Length;
     unsigned short Priority;
     char Unknown24[0xC];
-} tUnknownRequest;
+} tRequest;
 
 typedef struct {
     char Unknown000[0x180];
     unsigned int audiotick;
-} tUnknownSoundState;
+} tSoundState;
 
-extern tUnknownSoundState sndgs;
-extern tUnknownDriver SndDrvPs2;
-extern tUnknownRequest snddrvrequest;
+extern tSoundState sndgs;
+extern tDriver SndDrvPs2;
+extern tRequest snddrvrequest;
 void SNDDRV_sendblock(int source, int staging, int length, int inInterrupt); // copies the data to the IOP
 void sceSifSendCmd(int command, void* packet, int size, int a, int b, int c);
 void isceSifSendCmd(int command, void* packet, int size, int a, int b, int c);
@@ -64,9 +64,9 @@ void SNDDRV_startnexttransfer(int inInterrupt)
     unsigned int best = 0xFFFFFFFF;
     unsigned char priority = 0;
     int i;
-    tUnknownTransfer* chosen;
+    tTransfer* chosen;
     for (i = 0; i < 28; i++) {
-        tUnknownTransfer* entry = &SndDrvPs2.Queue[i];
+        tTransfer* entry = &SndDrvPs2.Queue[i];
         if (entry->Key != 0) {
             count++;
             if (priority < entry->Priority) {

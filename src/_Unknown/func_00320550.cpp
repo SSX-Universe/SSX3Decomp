@@ -35,8 +35,8 @@ const tRGB tRGB::kWhite(1.0f, 1.0f, 1.0f);
 const tRGB tRGB::kGray(0.25f, 0.25f, 0.25f);
 
 // The IOP loader object; gpIopLoader points at it.
-extern tUnknownIopLoader gIopLoader;
-tUnknownIopLoader* gpIopLoader = &gIopLoader;
+extern tIopLoader gIopLoader;
+tIopLoader* gpIopLoader = &gIopLoader;
 
 const t2Vector t2Vector::Zero(0.0f, 0.0f);
 const t2Vector t2Vector::XAxis(1.0f, 0.0f);

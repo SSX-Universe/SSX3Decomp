@@ -9,7 +9,7 @@ typedef struct {
     unsigned int Unknown4;
     unsigned int Unknown8;
     unsigned int UnknownC;
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00[0x20];
@@ -19,8 +19,8 @@ typedef struct {
     char Unknown24[0x2C - 0x24];
     short Unknown2C;              // the repeating node
     char Unknown2E[2];
-    tUnknownPathNode* Unknown30;  // the current record
-} tUnknownPathVoice;
+    tPATHNode* Unknown30;  // the current record
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x30];
@@ -31,9 +31,9 @@ typedef struct {
     short* Unknown40;                // the event offsets, in words
     char Unknown44[0x54 - 0x44];
     unsigned int* Unknown54;         // the cues
-    tUnknownPathVoice* Unknown58[32];
+    tPathVoice* Unknown58[32];
     char UnknownD8[0x928 - 0xD8];
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
 // A timed event item.
 typedef struct {
@@ -46,7 +46,7 @@ typedef struct {
     unsigned long Unknown0D_0 : 7; // the cue
     unsigned long Unknown0D_7 : 1;
     unsigned short Unknown0E; // the delay
-} tUnknownItem;
+} tItem;
 
 // The event header the item is appended to.
 typedef struct {
@@ -57,29 +57,29 @@ typedef struct {
     unsigned long Unknown0C_12 : 4;
     unsigned long Unknown0C_16 : 6;
     unsigned long Unknown0C_22 : 10;
-} tUnknownQueue;
+} tQueue;
 
-extern tUnknownPathPlayer* pfstate;       // the selected slot
+extern tPATHPlayer* pfstate;       // the selected slot
 extern void (*songprogress)(int id, int node); // the node change callback
 extern int pflock;                       // the selected id
 extern unsigned int milliseconds;              // the tick
-extern tUnknownPathPlayer pfstates[];
+extern tPATHPlayer pfstates[];
 
 int PATHI_routenode(int index, int value);  // remaps a node
 int PATHI_nextnode(int node, int selector); // picks a branch
 void* memset(void* dest, int value, int size);
-void PATHI_addaction(tUnknownQueue* queue, const tUnknownItem* item);
-void* PATHI_copyevent(tUnknownQueue* event); // copies an event
+void PATHI_addaction(tQueue* queue, const tItem* item);
+void* PATHI_copyevent(tQueue* event); // copies an event
 int PATHI_addevent(unsigned int handle, void* event); // queues it
 
 // Follows a path from a node through its control nodes until a playable node and returns it (PATHI_followPath in the
 // DevvyDont decomp; name kept func_).
 int PATHI_enternode(int id, int start, int vel)
 {
-    tUnknownItem ev;
-    tUnknownQueue eventHeader;
-    tUnknownPathNode* nodeRec;
-    tUnknownPathVoice* pathVoice;
+    tItem ev;
+    tQueue eventHeader;
+    tPATHNode* nodeRec;
+    tPathVoice* pathVoice;
     unsigned int t;
     unsigned int w;
     short k;
@@ -88,7 +88,7 @@ int PATHI_enternode(int id, int start, int vel)
 
     save = vel;
     k = PATHI_routenode(id, start);
-    nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
+    nodeRec = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
     pathVoice = pfstate->Unknown58[nodeRec->Unknown2 & 0x1F];
     while (nodeRec->Unknown0 <= 0) {
         type = nodeRec->Unknown0;
@@ -137,7 +137,7 @@ int PATHI_enternode(int id, int start, int vel)
         t = PATHI_nextnode(k, vel);
         vel = save;
         k = PATHI_routenode(id, t);
-        nodeRec = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
+        nodeRec = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[k] * 4);
     }
     return (short)PATHI_routenode(id, k);
 }

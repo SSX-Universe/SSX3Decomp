@@ -7,20 +7,20 @@ typedef struct {
     unsigned int Id;  // the path id (class and group bits)
     void* Data;       // 0 when the slot is free
     char Unknown38[0x20];
-    struct tUnknownPathVoice* Voices[24];
+    struct tPathVoice* Voices[24];
     int UnknownB8; // cleared with the slot
     char UnknownBC[0x928 - 0xBC];
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
-struct tUnknownPathVoice {
+struct tPathVoice {
     char Unknown00[0x54];
     int Sound;
 };
 
 extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
-extern tUnknownPathPlayer* pfstate; // the selected path player
-extern tUnknownPathPlayer pfstates[];
+extern tPATHPlayer* pfstate; // the selected path player
+extern tPATHPlayer pfstates[];
 
 int PATHI_switchproject(int index);       // selects a player
 int PATH_numtracks(unsigned int mask); // counts the voices the mask names
@@ -37,9 +37,9 @@ static inline int isOff(unsigned int mask, int bit)
 // (PATH_closeVoice in DevvyDont's decomp; name kept func_). Returns the closed voice, 0 when none or the system isn't
 // up and idle. Likely a retail bug, kept: when nothing matches, the "player empty" step still runs on the stale
 // selection.
-struct tUnknownPathVoice* PATH_destroy(unsigned int mask)
+struct tPathVoice* PATH_destroy(unsigned int mask)
 {
-    struct tUnknownPathVoice* voice = 0;
+    struct tPathVoice* voice = 0;
     int i, j;
     unsigned int id, classBits, groupBits;
     int left;

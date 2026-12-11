@@ -50,7 +50,7 @@ int DirtyDnasInit(void* data, int size)
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasStart);
 #ifdef SKIP_ASM
-void DirtyDnasStart(struct tUnknownDNASParam* param)
+void DirtyDnasStart(struct tDNASParam* param)
 {
     _DirtyDnasRelInit(param, 0x1020000);
 }
@@ -74,7 +74,7 @@ int DirtyDnasStop(void* result)
 
 INCLUDE_ASM("dirtysock/dirtydnas", DirtyDnasExecute);
 #ifdef SKIP_ASM
-int DirtyDnasExecute(struct tUnknownDNASParam* param, void* result, int (*callback)(void* context), void* context)
+int DirtyDnasExecute(struct tDNASParam* param, void* result, int (*callback)(void* context), void* context)
 {
     int none;
     _DirtyDnasRelInit(param, 0x1020000);

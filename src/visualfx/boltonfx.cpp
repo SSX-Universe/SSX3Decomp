@@ -2,9 +2,9 @@
 #include "visualfx/boltonfxinterface.h"
 #include "visualfx/attachedemitterfx.h"
 
-INCLUDE_ASM("visualfx/boltonfx", __18tUnknownBoltOnSlot);
+INCLUDE_ASM("visualfx/boltonfx", __11tBoltOnSlot);
 #ifdef SKIP_ASM
-tUnknownBoltOnSlot::tUnknownBoltOnSlot()
+tBoltOnSlot::tBoltOnSlot()
 {
     mEmitterSlot = -1;
 }

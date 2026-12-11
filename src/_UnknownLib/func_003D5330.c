@@ -10,9 +10,9 @@ typedef struct {
     char Unknown38[0x20];
     int Unknown58[24];   // the slot's 24 entries; a non-zero one is in use
     char UnknownB8[0x928 - 0xB8];
-} tUnknownPathSlot; // 0x928
+} tPathSlot; // 0x928
 
-extern tUnknownPathSlot pfstates[4];
+extern tPathSlot pfstates[4];
 
 // Counts the entries in use across the slots whose bit (0x1000000 << slot) is set in the mask.
 int PATH_numtracks(unsigned int mask)

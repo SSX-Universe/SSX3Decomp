@@ -102,7 +102,7 @@ public:
     void func_00147758(int rider, int value);
     int getRiderHumanIndex(int player);
     // The rider's message list, one of its flags, and setting a flag (see docs/unnamed_symbols.md).
-    tUnknownMessageList* getMessages(int rider); // descriptive name
+    tMessageList* getMessages(int rider); // descriptive name
     bool getFlag(int rider, int flag); // descriptive name
     void setFlag(int rider, int flag, bool value); // descriptive name
     unsigned int getNumRaceMedalsOnPeak(int rider, eBEPeakID peak) const;

@@ -6,12 +6,12 @@ typedef struct {
     char Unknown00[0x1C];
     int Unknown1C;
     void* Unknown20; // memory the object owns
-} tUnknownOwner;
+} tOwner;
 
 void SNDMEMI_free__FPv(void* memory);
 
 // Frees the object's memory, if it has any.
-void SFILTER_echorestore(tUnknownOwner* owner)
+void SFILTER_echorestore(tOwner* owner)
 {
     if (owner->Unknown20) {
         SNDMEMI_free__FPv(owner->Unknown20);

@@ -38,9 +38,9 @@ void cBoltOnFXInterface::assignCharBolts()
     }
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int count;
-    tUnknownBoltOnSlot* slots = mSlots;
+    tBoltOnSlot* slots = mSlots;
     count = db->getNumCharBolts(charID);
-    tUnknownCharBolt* bolt = db->getCharBolts(charID);
+    tCharBolt* bolt = db->getCharBolts(charID);
     for (int i = 0; i < count; i++, bolt++) {
         int kind = bolt->Unknown11;
         if (kind == -1) {

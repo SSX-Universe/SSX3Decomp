@@ -25,27 +25,27 @@ typedef struct {
     unsigned int HoldTime;
     char Unknown50[4];
     int Sound;
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0xC];
     unsigned int StepA;
     unsigned int StepB;
     char Unknown14[0x58 - 0x14];
-    tUnknownPathVoice* Voices[24];
-} tUnknownPathPlayer;
+    tPathVoice* Voices[24];
+} tPATHPlayer;
 
 extern unsigned char servicetype; // the pass kind
-extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tPATHPlayer* pfstate; // the selected path player
 extern unsigned int milliseconds; // the path tick
 
 int PATHI_serviceeventqueue(void);                       // services the pending events
-void PATHI_setfadevolume(tUnknownPathVoice* voice);  // steps the volume ramp
-void PATHI_setsfxfadevolume(tUnknownPathVoice* voice);  // steps the send ramp
-void PATHI_setdrylevelfadevolume(tUnknownPathVoice* voice);  // steps the dry ramp
+void PATHI_setfadevolume(tPathVoice* voice);  // steps the volume ramp
+void PATHI_setsfxfadevolume(tPathVoice* voice);  // steps the send ramp
+void PATHI_setdrylevelfadevolume(tPathVoice* voice);  // steps the dry ramp
 void pathxSND_releasehold(int sound, int value);      // releases the hold
 int PATHI_getplayerstatus__Fi(int sound);              // is the monitor streaming
-int PATHI_queuedrequests(tUnknownPathVoice* voice);   // the amount queued
+int PATHI_queuedrequests(tPathVoice* voice);   // the amount queued
 int PATHI_getplayervolume__Fi(int sound);              // the monitor's volume
 void PATHI_seeknextnode(int index);                 // advances a voice
 
@@ -57,7 +57,7 @@ void PATHI_serviceproject(void)
     int isB = servicetype == 'B';
     unsigned int step;
     unsigned int i;
-    tUnknownPathVoice* voice;
+    tPathVoice* voice;
     unsigned int end;
     int ok;
     int queued;

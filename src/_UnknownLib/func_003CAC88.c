@@ -12,7 +12,7 @@ typedef struct {
     int Unknown3C;     // the output read index
     int Unknown40[0x1FE]; // the window kept for the next call
     int Unknown838[1]; // the output
-} tUnknownStretchState;
+} tStretchState;
 
 void func_003C51E8(void* dest, void* source, int size);
 void crossfade(void* a, void* b, void* out, int size, int shift); // crossfade
@@ -21,7 +21,7 @@ void crossfade(void* a, void* b, void* out, int size, int shift); // crossfade
 // func_): with no shift the window is copied to the output buffer; a positive shift copies part of it and cross-fades
 // the rest with the next window; a negative shift cross-fades and then copies the extra frames. Updates the input left,
 // the output frames ready and the input cursor, and resets the pending-window count and the output read index.
-void applyaction(tUnknownStretchState* stretcher, char** cursor, int shift)
+void applyaction(tStretchState* stretcher, char** cursor, int shift)
 {
     char* prevBlock;
     char* nextBlock;

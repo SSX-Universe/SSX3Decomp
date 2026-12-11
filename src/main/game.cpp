@@ -493,9 +493,9 @@ void cGame::purge()
         // The two records are the riders' totals (same 0xAC layout as tRiderStats).
         int other = network->getIsHost() == 0;
         int local = network->getIsHost() != 0;
-        cBENetworkInterface::networkOpt.Unknown330 = reinterpret_cast<const tUnknownNetworkRecord&>(
+        cBENetworkInterface::networkOpt.Unknown330 = reinterpret_cast<const tNetworkRecord&>(
             SSXApp->Game->AI->Riders[other]->RiderMetrix->getTotals());
-        cBENetworkInterface::networkOpt.Unknown3DC = reinterpret_cast<const tUnknownNetworkRecord&>(
+        cBENetworkInterface::networkOpt.Unknown3DC = reinterpret_cast<const tNetworkRecord&>(
             SSXApp->Game->AI->Riders[local]->RiderMetrix->getTotals());
         network->submit();
     }

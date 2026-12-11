@@ -8,17 +8,17 @@ extern const char kDNASAuthDecodeKey[];
 
 // The key the library is given (small data).
 // Two words, not bytes: the word alignment lets GCC copy it with ldl/ldr straight off gp, as retail does.
-struct tUnknownDNASKey {
+struct tDNASKey {
     int Words[2];
 };
-extern tUnknownDNASKey gDNASAuthKey;
+extern tDNASKey gDNASAuthKey;
 
 // The parameters DirtyDnasStart starts the authentication with. Size 0xA0.
-struct tUnknownDNASParam {
+struct tDNASParam {
     /* 0x00 */ char Unknown00[0x48];
     /* 0x48 */ unsigned char* Unknown48; // CONFIG.DAT
     /* 0x4C */ int Unknown4C;            // its size
-    /* 0x50 */ tUnknownDNASKey Key;
+    /* 0x50 */ tDNASKey Key;
     /* 0x58 */ char Unknown58[0x8];
     /* 0x60 */ int Unknown60;            // its length
     /* 0x64 */ char Unknown64[0x4];
@@ -33,7 +33,7 @@ struct tUnknownDNASParam {
 };
 
 // What the DNAS library reports once authentication has finished. Size 0x38C.
-struct tUnknownDNASResult {
+struct tDNASResult {
     /* 0x000 */ char Unknown000[0x8];
     /* 0x008 */ unsigned short Unknown008[0x20];
     /* 0x048 */ unsigned short Unknown048[0x80];
@@ -42,9 +42,9 @@ struct tUnknownDNASResult {
 };
 
 // The object the DNAS authentication screen drives (no source name).
-struct tUnknownDNASAuth {
-    tUnknownDNASAuth(); // 0x002561B8
-    ~tUnknownDNASAuth();
+struct tDNASAuth {
+    tDNASAuth(); // 0x002561B8
+    ~tDNASAuth();
     void reset(); // descriptive name
     void func_00256250(); // empty
     // Starts step 1: loads OVERLAY.DAT.
@@ -74,8 +74,8 @@ struct tUnknownDNASAuth {
     /* 0x018 */ int Unknown18; // the asyncfile request
     /* 0x01C */ int Unknown1C; // set when authentication succeeded
     /* 0x020 */ int Unknown20;
-    /* 0x024 */ tUnknownDNASParam Param;
-    /* 0x0C4 */ tUnknownDNASResult Unknown0C4;
+    /* 0x024 */ tDNASParam Param;
+    /* 0x0C4 */ tDNASResult Unknown0C4;
     /* 0x450 */ unsigned short Unknown450[0x100];
     /* 0x650 */ unsigned short Unknown650[0x100];
     /* 0x850 */ unsigned short Unknown850[0x100];

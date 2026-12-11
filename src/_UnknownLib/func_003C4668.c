@@ -9,14 +9,14 @@ typedef struct {
     short Unknown0C; // size
     char Unknown0E; // priority
     char Unknown0F;
-} tUnknownTransfer; // 0x10
+} tTransfer; // 0x10
 
 typedef struct {
     char Unknown0000[0xCBC];
     volatile int Unknown0CBC; // the last transfer id (shared with the interrupt-driven transfer code)
     volatile unsigned char Unknown0CC0; // the number of queued transfers
     char Unknown0CC1[7];
-    tUnknownTransfer Unknown0CC8[28];
+    tTransfer Unknown0CC8[28];
 } tUnknown0050AD00;
 
 extern tUnknown0050AD00 SndDrvPs2;
@@ -29,7 +29,7 @@ int SNDDRV_queuetransfer(int location, int source, int dest, int size, int prior
 {
     int status;
     int i;
-    tUnknownTransfer* slot;
+    tTransfer* slot;
     if (size & 0x3F) {
         size += 0x40;
         size &= 0xFFFFFFC0;

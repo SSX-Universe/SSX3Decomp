@@ -2,21 +2,21 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C62E8", SNDLINKI_pop);
 #ifdef SKIP_ASM
-typedef struct tUnknownListNode {
-    struct tUnknownListNode* next;
-    struct tUnknownListNode* prev;
-} tUnknownListNode;
+typedef struct tListNode {
+    struct tListNode* next;
+    struct tListNode* prev;
+} tListNode;
 
 typedef struct {
-    tUnknownListNode* head;
-    tUnknownListNode* tail;
+    tListNode* head;
+    tListNode* tail;
     int count;
-} tUnknownList;
+} tList;
 
 // Takes the first node off a list; null when it is empty.
-tUnknownListNode* SNDLINKI_pop(tUnknownList* list)
+tListNode* SNDLINKI_pop(tList* list)
 {
-    tUnknownListNode* node = list->head;
+    tListNode* node = list->head;
     if (node) {
         list->head = node->next;
         if (list->head == 0) {

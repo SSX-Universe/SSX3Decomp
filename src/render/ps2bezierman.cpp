@@ -20,7 +20,7 @@ INCLUDE_ASM("render/ps2bezierman", Init__13cPS2BezierMan);
 #ifdef SKIP_ASM
 // Texture coordinates for the 6x6 and 8x8 patch grids, in the block after the base matrix gPatchBaseMatrix (the 6x6 table
 // has room for eight columns; see docs/unnamed_symbols.md).
-struct tUnknownBezierUvTables {
+struct tBezierUvTables {
     /* 0x00 */ char Unknown00[0x40]; // gPatchBaseMatrix, the base matrix
     /* 0x40 */ t2Vector Grid6[8][6];
     /* 0x1C0 */ t2Vector Grid8[8][8];
@@ -29,9 +29,9 @@ struct tUnknownBezierUvTables {
 void cPS2BezierMan::Init()
 {
     mCache.Init(900, 0xDC, 0x8C, 0, 0x92, 0x5D);
-    Unknown440 = new ("4x4VifCache", 0, 0) tUnknownVifCacheEntry[900];
-    Unknown444 = new ("6x6VifCache", 0, 0) tUnknownVifCacheEntry[220];
-    Unknown448 = new ("8x8VifCache", 0, 0) tUnknownVifCacheEntry[140];
+    Unknown440 = new ("4x4VifCache", 0, 0) tVifCacheEntry[900];
+    Unknown444 = new ("6x6VifCache", 0, 0) tVifCacheEntry[220];
+    Unknown448 = new ("8x8VifCache", 0, 0) tVifCacheEntry[140];
     VifCache[0] = Unknown440;
     mLmapStart = 0;
     VifCache[1] = Unknown444;
@@ -46,12 +46,12 @@ void cPS2BezierMan::Init()
     ClearPatchLists();
     for (int i = 0; i < 6; i++) {
         for (int j = 0; j < 6; j++) {
-            reinterpret_cast<tUnknownBezierUvTables*>(&gPatchBaseMatrix)->Grid6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
+            reinterpret_cast<tBezierUvTables*>(&gPatchBaseMatrix)->Grid6[j][i] = t2Vector(j * 0.2f, i * 0.2f);
         }
     }
     for (int i = 0; i < 8; i++) {
         for (int j = 0; j < 8; j++) {
-            reinterpret_cast<tUnknownBezierUvTables*>(&gPatchBaseMatrix)->Grid8[j][i] =
+            reinterpret_cast<tBezierUvTables*>(&gPatchBaseMatrix)->Grid8[j][i] =
                 t2Vector(j * (1.0f / 7.0f), i * (1.0f / 7.0f));
         }
     }
@@ -105,7 +105,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
         switch (lod[0]) {
         case 4:
             if (Unknown458 < 900) {
-                tUnknownPatchEntry* entry = &Unknown45C[Unknown458++];
+                tPatchEntry* entry = &Unknown45C[Unknown458++];
                 entry->Flag = flag;
                 entry->Patch = patch;
                 entry->Type = 0;
@@ -114,7 +114,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
             break;
         case 6:
             if (Unknown3C9C < 220) {
-                tUnknownPatchEntry* entry = &Unknown3CA0[Unknown3C9C++];
+                tPatchEntry* entry = &Unknown3CA0[Unknown3C9C++];
                 entry->Flag = flag;
                 entry->Type = 1;
                 entry->Patch = patch;
@@ -123,7 +123,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
             break;
         case 8:
             if (Unknown4A60 < 50) {
-                tUnknownPatchEntry* entry = &Unknown4A64[Unknown4A60++];
+                tPatchEntry* entry = &Unknown4A64[Unknown4A60++];
                 entry->Flag = flag;
                 entry->Type = 2;
                 entry->Patch = patch;
@@ -132,7 +132,7 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
             break;
         }
     } else if (Unknown4D84 < 75) {
-        tUnknownMixedPatchEntry* entry = &Unknown4D88[Unknown4D84++];
+        tMixedPatchEntry* entry = &Unknown4D88[Unknown4D84++];
         entry->Flag = flag;
         entry->Patch = patch;
         entry->Type = (lod[0] == 8 || lod[1] == 8 || lod[2] == 8 || lod[3] == 8) ? 2 : 0;
@@ -271,7 +271,7 @@ void cPS2BezierMan::DrawPatches()
 
     int i;
     for (i = 0; i < Unknown4A60; i++) {
-        tUnknownPatchEntry* entry = &Unknown4A64[i];
+        tPatchEntry* entry = &Unknown4A64[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
             entry->Unknown0C = mCache.CachePatch(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
@@ -282,7 +282,7 @@ void cPS2BezierMan::DrawPatches()
         QueuePatches(2, entry->Unknown0C, entry, packet);
     }
     for (i = 0; i < Unknown3C9C; i++) {
-        tUnknownPatchEntry* entry = &Unknown3CA0[i];
+        tPatchEntry* entry = &Unknown3CA0[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
             entry->Unknown0C = mCache.CachePatch(patch, 1, viewIndex, (patch->m_iFlags & 0x600000) != 0);
@@ -293,7 +293,7 @@ void cPS2BezierMan::DrawPatches()
         QueuePatches(1, entry->Unknown0C, entry, packet);
     }
     for (i = 0; i < Unknown458; i++) {
-        tUnknownPatchEntry* entry = &Unknown45C[i];
+        tPatchEntry* entry = &Unknown45C[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
             entry->Unknown0C = mCache.CachePatch(patch, 0, viewIndex, false);
@@ -306,7 +306,7 @@ void cPS2BezierMan::DrawPatches()
     graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
     graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
     for (i = 0; i < Unknown4D84; i++) {
-        tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
+        tMixedPatchEntry* entry = &Unknown4D88[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
             entry->Unknown0C = mCache.CachePatch(patch, 2, viewIndex, (patch->m_iFlags & 0x600000) != 0);
@@ -327,12 +327,12 @@ void cPS2BezierMan::DrawPatches()
         unsigned long* start = packet;
         unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
         for (int n = 0; n < Unknown5364; n++) {
-            tUnknownQueuedPatch* queued = &Unknown5368[n];
+            tQueuedPatch* queued = &Unknown5368[n];
             cTexKey textures = *reinterpret_cast<const cTexKey*>(queued->Textures);
             if (!(textures == key)) {
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
                 packet = end;
-                reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
+                reinterpret_cast<tDMAChainer*>(deferEntry)
                     ->append(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
                 packet += 2;
                 start = packet;
@@ -354,7 +354,7 @@ void cPS2BezierMan::DrawPatches()
         }
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
         packet = end;
-        reinterpret_cast<tUnknownDMAChainer*>(deferEntry)
+        reinterpret_cast<tDMAChainer*>(deferEntry)
             ->append(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
         packet += 2;
     }
@@ -523,14 +523,14 @@ static inline void queueDeferPacket(cPS2GraphicsMan* graphics, unsigned long* st
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", QueuePatches__13cPS2BezierManiiPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", QueuePatches__13cPS2BezierManiiPC11tPatchEntryRPUl);
 #ifdef SKIP_ASM
-void cPS2BezierMan::QueuePatches(int level, int index, const tUnknownPatchEntry* entry, unsigned long*& packet)
+void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry, unsigned long*& packet)
 {
     bool queued = false;
-    tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[level][index];
+    tBezierCacheEntry* cacheEntry = &mCache.Unknown018[level][index];
     tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
-    tUnknownVifCacheEntry* vif = &VifCache[level][index];
+    tVifCacheEntry* vif = &VifCache[level][index];
     int n = level * 2 + 4;
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     bool reflection = (patch->m_iFlags & 0x600000) && n;
@@ -606,14 +606,14 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tUnknownPatchEntry*
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", QueueMixedPatch__13cPS2BezierManiPC18tUnknownPatchEntryPCUcRPUl);
+INCLUDE_ASM("render/ps2bezierman", QueueMixedPatch__13cPS2BezierManiPC11tPatchEntryPCUcRPUl);
 #ifdef SKIP_ASM
-void cPS2BezierMan::QueueMixedPatch(int index, const tUnknownPatchEntry* entry, const unsigned char* lod,
+void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const unsigned char* lod,
                                   unsigned long*& packet)
 {
-    tUnknownBezierCacheEntry* cacheEntry = &mCache.Unknown018[2][index];
+    tBezierCacheEntry* cacheEntry = &mCache.Unknown018[2][index];
     tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
-    tUnknownVifCacheEntry* vif = &VifCache[2][index];
+    tVifCacheEntry* vif = &VifCache[2][index];
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     bool reflection = (patch->m_iFlags & 0x600000) != 0;
     if (reflection) {
@@ -677,12 +677,12 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tUnknownPatchEntry* entry, 
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", DrawSpecularPass__13cPS2BezierManPC24tUnknownBezierCacheEntryPC12tPatchRecordiPCiPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawSpecularPass__13cPS2BezierManPC17tBezierCacheEntryPC12tPatchRecordiPCiPC11tPatchEntryRPUl);
 #ifdef SKIP_ASM
 // Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
 // entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
-void cPS2BezierMan::DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
-                                  const int* programs, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
+                                  const int* programs, const tPatchEntry* entry,
                                   unsigned long*& packet)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -742,12 +742,12 @@ void cPS2BezierMan::DrawSpecularPass(const tUnknownBezierCacheEntry* cacheEntry,
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", DrawProjTexPasses__13cPS2BezierManiPCiPC18tUnknownPatchEntryiRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawProjTexPasses__13cPS2BezierManiPCiPC11tPatchEntryiRPUl);
 #ifdef SKIP_ASM
 // Adds one pass over the patch for each projective texture in mask: a packet that loads the texture's matrix and
 // calls the cached VIF data, queued with the defer manager like cPS2GraphicsMan::AddDMAToWorld (the callers pass 2
 // as type).
-void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatchEntry* entry,
                                   int mask, unsigned long*& packet)
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -799,7 +799,7 @@ void vuRandom(float* value)
 }
 #endif
 
-INCLUDE_ASM("render/ps2bezierman", DrawSparkles__13cPS2BezierManPC12tPatchRecordPC18tUnknownPatchEntryRPUl);
+INCLUDE_ASM("render/ps2bezierman", DrawSparkles__13cPS2BezierManPC12tPatchRecordPC11tPatchEntryRPUl);
 #ifdef SKIP_ASM
 // The VU1 microprogram the sparkle packet starts (an address in VU1 micro memory).
 extern char D_1460[];
@@ -819,7 +819,7 @@ static inline void func_0038D690_copy(unsigned long*& p, const void* source, int
 // Queues a packet that runs the sparkle microprogram over the patch's control points (built in the scratchpad
 // ring), with a sparkle count from the patch's diagonal and the snow sparkle settings (half for the 4x4 and 6x6
 // levels).
-void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tUnknownPatchEntry* entry,
+void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tPatchEntry* entry,
                                   unsigned long*& packet)
 {
     if (patch->m_iFlags & 0x800000) {
@@ -875,16 +875,16 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
         graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
         graphics->SetAlphaSort(2, 0);
         for (int i = 0; i < Unknown4A60; i++) {
-            const tUnknownPatchEntry* entry = &Unknown4A64[i];
+            const tPatchEntry* entry = &Unknown4A64[i];
             tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
             DrawSparkles(patch, entry, packet);
         }
         for (int i = 0; i < Unknown4D84; i++) {
-            const tUnknownMixedPatchEntry* entry = &Unknown4D88[i];
+            const tMixedPatchEntry* entry = &Unknown4D88[i];
             if (entry->Type > 0) {
                 tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));
-                // The mixed entries begin like tUnknownPatchEntry.
-                DrawSparkles(patch, reinterpret_cast<const tUnknownPatchEntry*>(entry), packet);
+                // The mixed entries begin like tPatchEntry.
+                DrawSparkles(patch, reinterpret_cast<const tPatchEntry*>(entry), packet);
             }
         }
         graphics->PopDrawState();

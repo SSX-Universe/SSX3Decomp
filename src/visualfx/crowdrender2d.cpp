@@ -13,12 +13,12 @@
 // The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by loadCrowdTextures.
 tCrowdAnim gCrowdTexSets[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
 // One step of a crowd animation's state change (no source name).
-struct tUnknownCrowdAnimStep {
+struct tCrowdAnimStep {
     int Set;      // the texture set to change to
     int PlayType; // how to play it
     int When;     // 0: at the first frame, 1: at the last frame, 2: at once
 };
-tUnknownCrowdAnimStep gCrowdAnimSteps[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
+tCrowdAnimStep gCrowdAnimSteps[1] = {{0, 4, 3}}; // the next 4 bytes are alignment padding
 int gCrowdStateFirstStep[4] = {0}; // each state's first step
 
 INCLUDE_ASM("visualfx/crowdrender2d", __14cCrowdRender2D);
@@ -165,10 +165,10 @@ void updateCrowdAnim(void* object)
         return;
     }
     anim->Unknown18 = tick;
-    tUnknownCrowdAnimStep* row = &gCrowdAnimSteps[gCrowdStateFirstStep[anim->Unknown00]];
+    tCrowdAnimStep* row = &gCrowdAnimSteps[gCrowdStateFirstStep[anim->Unknown00]];
     // Retail adds the offset first, as integer arithmetic does.
-    tUnknownCrowdAnimStep* step = reinterpret_cast<tUnknownCrowdAnimStep*>(
-        anim->Unknown04 * sizeof(tUnknownCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
+    tCrowdAnimStep* step = reinterpret_cast<tCrowdAnimStep*>(
+        anim->Unknown04 * sizeof(tCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
     if (step->Set == anim->Unknown04) {
         anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, gCrowdTexSets[step->Set].Unknown04,
                                         reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));

@@ -262,7 +262,7 @@ INCLUDE_ASM("be/beintbolt", getNumSelectableBolts__16cBEBoltInterfacei);
 int cBEBoltInterface::getNumSelectableBolts(int charID)
 {
     int num = gBoltDB.getNumCharBolts(charID);
-    tUnknownCharBolt* bolt = gBoltDB.getCharBolts(charID);
+    tCharBolt* bolt = gBoltDB.getCharBolts(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown01 == 0) {
@@ -273,13 +273,13 @@ int cBEBoltInterface::getNumSelectableBolts(int charID)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", getSelectableBolts__16cBEBoltInterfaceiP16tUnknownCharBolt);
+INCLUDE_ASM("be/beintbolt", getSelectableBolts__16cBEBoltInterfaceiP9tCharBolt);
 #ifdef SKIP_ASM
 // Copies the character's bolts with Unknown01 clear into list and returns how many.
-int cBEBoltInterface::getSelectableBolts(int charID, tUnknownCharBolt* list)
+int cBEBoltInterface::getSelectableBolts(int charID, tCharBolt* list)
 {
     int num = gBoltDB.getNumCharBolts(charID);
-    tUnknownCharBolt* bolt = gBoltDB.getCharBolts(charID);
+    tCharBolt* bolt = gBoltDB.getCharBolts(charID);
     int count = 0;
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown01 == 0) {
@@ -299,7 +299,7 @@ int cBEBoltInterface::getEquippedBoltTotal(int profile, int character)
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     int num = gBoltDB.getNumCharBolts(character);
     int total = 0;
-    tUnknownCharBolt* bolt = gBoltDB.getCharBolts(character);
+    tCharBolt* bolt = gBoltDB.getCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
         if (career.findSlot(bolt->BoltID)->Unknown2 & 0x10) {
             total += bolt->Unknown0C;
@@ -320,7 +320,7 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     career.setBoltOwned(boltID, true);
     cBEBoltDB* db;
-    tUnknownCharBolt* bolt = cBEBoltInterface::getBoltDB()->getCharBolts(character);
+    tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getCharBolts(character);
     int num = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->getUnknown0E() == -boltID) {
@@ -328,7 +328,7 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
         }
     }
     db = cBEBoltInterface::getBoltDB();
-    tUnknownCharBolt* paid = db->getBolt(character, boltID);
+    tCharBolt* paid = db->getBolt(character, boltID);
     if (pay) {
         return econ->reduceMoney(profile, static_cast<eBECharacters>(character), paid->getUnknown0E());
     }
@@ -394,7 +394,7 @@ int cBEBoltInterface::getEquippedModelNames(int profile, int character, char* pa
     int count = 0;
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* career = getCareer(profile, character);
-    tUnknownCharBolt* bolt = db->getCharBolts(character);
+    tCharBolt* bolt = db->getCharBolts(character);
     int num = db->getNumCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
         if (bolt->Unknown2C && (career->findSlot(bolt->BoltID)->Unknown2 & 0x10)) {
@@ -423,10 +423,10 @@ int cBEBoltInterface::getEquippedModelNames(int rider, char* paths)
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiiP16tUnknownCharBoltPc);
+INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiiP9tCharBoltPc);
 #ifdef SKIP_ASM
 // A '$' in a model file name is a character that another equipped bolt-on of the same type fills in.
-bool cBEBoltInterface::getBoltModelName(int profile, int character, tUnknownCharBolt* bolt, char* path)
+bool cBEBoltInterface::getBoltModelName(int profile, int character, tCharBolt* bolt, char* path)
 {
     signed char type = bolt->Unknown02[1];
     if (type == -1 || !bolt->Unknown2C) {
@@ -441,7 +441,7 @@ bool cBEBoltInterface::getBoltModelName(int profile, int character, tUnknownChar
     char* mark = strchr(path, '$');
     if (mark) {
         int num = db->getNumCharBolts(character);
-        tUnknownCharBolt* other = db->getCharBolts(character);
+        tCharBolt* other = db->getCharBolts(character);
         for (int i = 0; i < num; i++, other++) {
             if (other->Unknown02[1] != type) {
                 continue;
@@ -467,9 +467,9 @@ bool cBEBoltInterface::getBoltModelName(int profile, int character, tUnknownChar
 }
 #endif
 
-INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiP16tUnknownCharBoltPc);
+INCLUDE_ASM("be/beintbolt", getBoltModelName__16cBEBoltInterfaceiP9tCharBoltPc);
 #ifdef SKIP_ASM
-bool cBEBoltInterface::getBoltModelName(int rider, tUnknownCharBolt* bolt, char* path)
+bool cBEBoltInterface::getBoltModelName(int rider, tCharBolt* bolt, char* path)
 {
     return getBoltModelName(getProfileIndex(rider), getCharacterID(rider), bolt, path);
 }
@@ -484,7 +484,7 @@ int cBEBoltInterface::getEquippedTextureNames(int profile, int character, char* 
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* career = getCareer(profile, character);
     int num = db->getNumCharBolts(character);
-    tUnknownCharBolt* bolt = db->getCharBolts(character);
+    tCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < num; i++, bolt++) {
         const char* name = bolt->Unknown28;
         if (name && (career->findSlot(bolt->BoltID)->Unknown2 & 0x10)) {

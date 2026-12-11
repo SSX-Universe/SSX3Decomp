@@ -1102,7 +1102,7 @@ struct tAnimVariantIndex {
 };
 
 // The AI animation of each probability variant, in order (see docs/unnamed_symbols.md). No source name.
-struct tUnknownAnimVariantList {
+struct tAnimVariantList {
     int AIDs[472];
 };
 

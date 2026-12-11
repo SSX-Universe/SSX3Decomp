@@ -7,12 +7,12 @@ typedef struct {
     char* name;
     unsigned int sector;
     int size;
-} tUnknownCdEntry;
+} tCdEntry;
 
 typedef struct {
     char* root;
     int nameLength;
-} tUnknownCdOptions;
+} tCdOptions;
 
 // The read in progress.
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
     int sector;
     int sectors;
     char* dest;
-} tUnknownCdRead;
+} tCdRead;
 
 // The CD file system state.
 typedef struct {
@@ -32,13 +32,13 @@ typedef struct {
     int command;               // 0x10
     int buffered;              // 0x14: the sector in the buffer
     int Unknown18[2];
-    tUnknownCdRead read;       // 0x20
+    tCdRead read;       // 0x20
     char* table;               // 0x38
     char* buffer;              // 0x3C
-} tUnknownCdState;
+} tCdState;
 
-extern tUnknownCdOptions cdoptions __attribute__((section(".data")));
-extern tUnknownCdState gDiscState;
+extern tCdOptions cdoptions __attribute__((section(".data")));
+extern tCdState gDiscState;
 
 void MEM_copy(void* dest, void* source, int count);
 void SignalSema(int sema);
@@ -46,7 +46,7 @@ void iFILESYS_CommandCompleteCallback(int result);
 
 // Plans the next step of a read: whole sectors straight to the destination when it is aligned for DMA, else one
 // sector through the buffer.
-static inline void NextStep(tUnknownCdRead* read, int count)
+static inline void NextStep(tCdRead* read, int count)
 {
     if (count < 0x800) {
         read->sectors = 1;
@@ -68,9 +68,9 @@ static inline void NextStep(tUnknownCdRead* read, int count)
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, char* dest, int offset, int size)
 {
-    tUnknownCdEntry* entry = (tUnknownCdEntry*)(gDiscState.table + (file - 1) * (cdoptions.nameLength + 0xC));
+    tCdEntry* entry = (tCdEntry*)(gDiscState.table + (file - 1) * (cdoptions.nameLength + 0xC));
     int length = entry->size - offset;
-    tUnknownCdRead* read = &gDiscState.read;
+    tCdRead* read = &gDiscState.read;
 
     if (length >= size) {
         length = size;

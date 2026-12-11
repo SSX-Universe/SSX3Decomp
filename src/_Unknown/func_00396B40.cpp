@@ -3,7 +3,7 @@
 
 INCLUDE_ASM("_Unknown/func_00396B40", InitCharMatrices__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
-typedef int tUnknownQuadword __attribute__((mode(TI)));
+typedef int tQuadword __attribute__((mode(TI)));
 extern char D_1150[]; // the VU1 microprogram address the packet calls (an absolute symbol)
 
 // Starts a character model batch: sets the top draw state's mode bits to 6, points it at the packet cursor and
@@ -22,9 +22,9 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
     packet[3] = 0x6C0A000701000101;
     packet[1] = 0;
     packet += 4;
-    tUnknownQuadword* source = (tUnknownQuadword*)mIrradiance;
+    tQuadword* source = (tQuadword*)mIrradiance;
     for (int i = 0; i < 10; i++) {
-        ((tUnknownQuadword*)packet)[i] = source[i];
+        ((tQuadword*)packet)[i] = source[i];
     }
     packet[20] = 0;
     packet[21] = (unsigned long)(((unsigned int)D_1150 >> 3) | 0x14000000) << 32;

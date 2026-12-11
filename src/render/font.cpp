@@ -100,7 +100,7 @@ INCLUDE_ASM("render/font", linkFont__5cFontPCci);
 // Copies the file's glyph table, then downloads its texture. A non-breaking space takes the space's glyph.
 void cFont::linkFont(const char* data, int memFlags)
 {
-    const tUnknownFontFile* file = reinterpret_cast<const tUnknownFontFile*>(data);
+    const tFontFile* file = reinterpret_cast<const tFontFile*>(data);
     const tGlyph* table = reinterpret_cast<const tGlyph*>(data + file->GlyphTableOffset);
     Offset = t2Vector(file->OffsetX, file->OffsetY);
     NumGlyphs = file->NumGlyphs;

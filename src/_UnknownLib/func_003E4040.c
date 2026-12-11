@@ -18,25 +18,25 @@ typedef struct {
     short Unknown1E;
     signed char Unknown20;      // the length of the name
     char Unknown21[1];
-} __attribute__((packed)) tUnknownDirRecord;
+} __attribute__((packed)) tDirRecord;
 
 typedef struct {
     char Unknown00[0x9C];
-    tUnknownDirRecord Unknown9C; // the root directory
-} __attribute__((packed)) tUnknownVolume;
+    tDirRecord Unknown9C; // the root directory
+} __attribute__((packed)) tVolume;
 
 typedef struct {
     char Unknown000[0x100];     // the path
     unsigned int Unknown100;    // the sector
     unsigned int Unknown104;    // the size
-} tUnknownFileEntry;
+} tFileEntry;
 
 typedef struct {
     char* Unknown0;             // the name
     unsigned int Unknown4;      // the sector
     unsigned int Unknown8;      // the size
     char* UnknownC;             // the path
-} tUnknownBuiltinFile;
+} tBuiltinFile;
 
 typedef struct {
     int Unknown00;
@@ -47,7 +47,7 @@ typedef struct {
     int Unknown14;
     int Unknown18;
     int Unknown1C;
-    tUnknownBuiltinFile* Unknown20;                            // a built-in file list
+    tBuiltinFile* Unknown20;                            // a built-in file list
 } tUnknown00450C10;
 
 typedef struct {
@@ -86,7 +86,7 @@ typedef struct {
     int Unknown18;
     unsigned int Unknown1C;
     unsigned int Unknown20;
-} tUnknownThreadParam;
+} tThreadParam;
 
 typedef struct {
     int Unknown00;
@@ -95,11 +95,11 @@ typedef struct {
     int Unknown0C;
     unsigned int Unknown10;
     unsigned int Unknown14;
-} tUnknownSemaParam;
+} tSemaParam;
 
 extern tUnknown00450C10 gFileSysOpts;
 extern tUnknown00450C58 cdoptions;
-extern tUnknownFileEntry* cdfilelist __attribute__((section(".data")));
+extern tFileEntry* cdfilelist __attribute__((section(".data")));
 extern unsigned int cdnumfiles __attribute__((section(".data")));     // the number of files listed
 extern int cdhashseed __attribute__((section(".data")));              // the hash seed
 extern tUnknown00519C40 gDiscState;
@@ -123,9 +123,9 @@ char* strcpy(char* dest, const char* source);
 char* strcat(char* dest, const char* source);
 int strlen(const char* string);
 int strncmp(const char* a, const char* b, int count);
-tUnknownDirRecord* CDVD_readsector(void);                                   // reads the current sector
+tDirRecord* CDVD_readsector(void);                                   // reads the current sector
 void CDVD_scandir(unsigned int sector, unsigned int count);              // lists a directory
-int CDVD_buildfiletable(tUnknownFileEntry* list, void* table, int count, int seed); // builds the file table
+int CDVD_buildfiletable(tFileEntry* list, void* table, int count, int seed); // builds the file table
 int CreateSema(void* param);
 int CreateThread(void* param);
 int StartThread(int thread, void* arg);
@@ -140,17 +140,17 @@ void SYNCTASK_add(void (*task)(void), int a, int b);
 // (CDVD_initFileSystem in the DevvyDont decomp; name kept func_).
 unsigned int CDVD_init(unsigned int n, void* files)
 {
-    tUnknownThreadParam tp;
-    tUnknownSemaParam sp;
+    tThreadParam tp;
+    tSemaParam sp;
     char toc[0x1000];
     char path[0x100];
     char name[0x10];
     int ok;
-    tUnknownBuiltinFile* builtinFile;
-    tUnknownFileEntry* dirEntry;
+    tBuiltinFile* builtinFile;
+    tFileEntry* dirEntry;
     char* pathChar;
-    tUnknownVolume* pvd;
-    tUnknownDirRecord* rec;
+    tVolume* pvd;
+    tDirRecord* rec;
 
     ok = 0;
     MEM_fill(&gDiscState, 0, 0x40);
@@ -196,12 +196,12 @@ unsigned int CDVD_init(unsigned int n, void* files)
             builtinFile++;
         }
     } else {
-        pvd = (tUnknownVolume*)CDVD_readsector();
+        pvd = (tVolume*)CDVD_readsector();
         cdcurrentpath[1] = 0;
         cdcurrentpath[0] = '/';
         if (*cdoptions.Unknown0 != 0) {
             gDiscState.Unknown2C = pvd->Unknown9C.Unknown02;
-            for (rec = CDVD_readsector(); (char*)rec <= cdsectorbuffer + 0x800; rec = (tUnknownDirRecord*)((char*)rec + rec->Unknown00)) {
+            for (rec = CDVD_readsector(); (char*)rec <= cdsectorbuffer + 0x800; rec = (tDirRecord*)((char*)rec + rec->Unknown00)) {
                 if (strncmp(rec->Unknown21, cdoptions.Unknown0, rec->Unknown20) == 0) {
                     strcat(cdcurrentpath, cdoptions.Unknown0);
                     strcat(cdcurrentpath, D_00495DF0);

@@ -6,10 +6,10 @@ typedef struct {
     unsigned char* Unknown0; // the next byte to read
     unsigned int Unknown4;   // the bits not yet used
     int Unknown8;            // how many of them
-} tUnknownBitReader;
+} tBitReader;
 
 // Drops count bits, refilling a byte when fewer than 8 are left.
-void discardbits(tUnknownBitReader* reader, int count)
+void discardbits(tBitReader* reader, int count)
 {
     reader->Unknown4 >>= count;
     reader->Unknown8 -= count;

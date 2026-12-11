@@ -410,8 +410,8 @@ INCLUDE_ASM("object/crowdman3d", writeToReplayFrame__13tCrowd3DBlockP15cReplayFr
 #ifdef SKIP_ASM
 void tCrowd3DBlock::writeToReplayFrame(cReplayFramePtr* data)
 {
-    data->write(reinterpret_cast<const char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
-                sizeof(tUnknownCrowd3DSectionState));
+    data->write(reinterpret_cast<const char*>(static_cast<tCrowd3DSectionState*>(this)),
+                sizeof(tCrowd3DSectionState));
 }
 #endif
 
@@ -419,8 +419,8 @@ INCLUDE_ASM("object/crowdman3d", readFromReplayFrame__13tCrowd3DBlockP15cReplayF
 #ifdef SKIP_ASM
 void tCrowd3DBlock::readFromReplayFrame(cReplayFramePtr* data)
 {
-    data->read(reinterpret_cast<char*>(static_cast<tUnknownCrowd3DSectionState*>(this)),
-               sizeof(tUnknownCrowd3DSectionState));
+    data->read(reinterpret_cast<char*>(static_cast<tCrowd3DSectionState*>(this)),
+               sizeof(tCrowd3DSectionState));
     freeAnim();
     setupAnim();
 }

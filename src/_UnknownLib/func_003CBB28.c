@@ -10,11 +10,11 @@ typedef struct {
     short Unknown24;
     short Unknown26;
     int Unknown28[4];
-} tUnknownObject;
+} tObject;
 
 void SFILTER_rsf(void);
 
-void SFILTER_rsfinit(tUnknownObject* object)
+void SFILTER_rsfinit(tObject* object)
 {
     int i;
     object->Unknown00 = SFILTER_rsf;

@@ -3,9 +3,9 @@
 INCLUDE_ASM("_UnknownLib/func_003CBC58", SNDMIXI_runfx);
 #ifdef SKIP_ASM
 // A filter chain node: its process function comes first.
-typedef struct tUnknownNode {
-    int (*Process)(struct tUnknownNode* self, int frames, void* source, void* dest, int requester);
-} tUnknownNode;
+typedef struct tNode {
+    int (*Process)(struct tNode* self, int frames, void* source, void* dest, int requester);
+} tNode;
 
 typedef struct {
     char Unknown00[5];
@@ -19,13 +19,13 @@ typedef struct {
     void* UnknownD0[6];      // the mix buffers
     char UnknownE8[0x1E0 - 0xE8];
     void (*Unknown1E0)(int frames, void* source, void* dest, float gain);
-} tUnknownMixer;
+} tMixer;
 
-extern tUnknownMixer sndmix;
+extern tMixer sndmix;
 extern char sndfxsend[];                 // the effect send buffer; the idle count is at 0x1800
 extern char* sndfxdesc;                  // the effect description
-extern tUnknownNode** sndfxnodes;         // its nodes
-extern tUnknownNode** sndfxoutputs;         // the output nodes, from 1
+extern tNode** sndfxnodes;         // its nodes
+extern tNode** sndfxoutputs;         // the output nodes, from 1
 extern int sndfxlayout;                    // the channel layout
 extern int sndfxnumrecords;                    // the node fed by the send
 extern signed char sndoutputcover[][6][6][6]; // which other outputs an output covers
@@ -33,7 +33,7 @@ extern signed char sndoutputcover[][6][6][6]; // which other outputs an output c
 void* memset(void* dest, int value, int size);
 void func_003C51E8(void* dest, const void* source, int size); // copies
 int SNDI_getb__FPvi(void* data, int bytes);
-void SFILTER_sourceinit(tUnknownNode* node, void* source);         // sets a node's source
+void SFILTER_sourceinit(tNode* node, void* source);         // sets a node's source
 
 // Runs the software effect after a mix slice (SNDMIXI_runFx in the DevvyDont decomp; name kept func_): with a send
 // destination the send buffer is copied there; otherwise, until 3000 slices pass without input, the send feeds the
@@ -44,7 +44,7 @@ void SNDMIXI_runfx(int frames)
     void* scratch;
     void* wet;
     int i, j;
-    tUnknownNode* node;
+    tNode* node;
     signed char* route;
     signed char* table;
     char* buffer;

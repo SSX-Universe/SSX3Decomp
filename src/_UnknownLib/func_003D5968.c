@@ -13,14 +13,14 @@ typedef struct {
     short Unknown36; // the node, negative when none
     char Unknown38[0x1C];
     int Unknown54; // the voice
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x58];
-    tUnknownPathVoice* Unknown58[0x18];
-} tUnknownPathPlayer;
+    tPathVoice* Unknown58[0x18];
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tPATHPlayer* pfstate; // the selected path player
 int PATHI_getplayervolume__Fi(int voice); // a voice's volume
 void pathxSND_stop(int voice);    // stops a voice
 void pathxSND_setvolume(int voice, int volume);
@@ -30,7 +30,7 @@ void pathxSND_setvolume(int voice, int volume);
 void PATHI_finishfades(unsigned int mask)
 {
     int i;
-    tUnknownPathVoice* voice;
+    tPathVoice* voice;
     int nodeVolume;
     int target;
     for (i = 0; i < 0x18; i++) {

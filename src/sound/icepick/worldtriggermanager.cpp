@@ -505,10 +505,10 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance
         patch = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
         instance = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Random) {
-        patch = static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        patch = static_cast<tRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
         int random = cAudioInterface::bxAudio()->GetStreamSys()->SndRand() & 0x7FFF;
-        tUnknownRandomTriggerType* type =
-            static_cast<tUnknownRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct);
+        tRandomTriggerType* type =
+            static_cast<tRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct);
         int roll = random * type->WeightRange / 0x7FFFu;
         if (roll < type->Weight[0]) {
             instance = type->Instance[0];

@@ -198,7 +198,7 @@ inline int cBENetworkInterface::getOpponentCharacterID() const
 
 inline void cBENetworkInterface::setMyStats(const tRiderStats& stats)
 {
-    networkOpt.Unknown330 = reinterpret_cast<const tUnknownNetworkRecord&>(stats);
+    networkOpt.Unknown330 = reinterpret_cast<const tNetworkRecord&>(stats);
 }
 
 inline const tRiderStats* cBENetworkInterface::getMyStats() const
@@ -208,7 +208,7 @@ inline const tRiderStats* cBENetworkInterface::getMyStats() const
 
 inline void cBENetworkInterface::setOpponentStats(const tRiderStats& stats)
 {
-    networkOpt.Unknown3DC = reinterpret_cast<const tUnknownNetworkRecord&>(stats);
+    networkOpt.Unknown3DC = reinterpret_cast<const tNetworkRecord&>(stats);
 }
 
 inline const tRiderStats* cBENetworkInterface::getOpponentStats() const

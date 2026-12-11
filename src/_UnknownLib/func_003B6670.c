@@ -21,14 +21,14 @@ typedef struct SNDSAMPLEDESC SNDSAMPLEDESC;
 typedef struct {
     void* phdr; /* the bank's header */
     char Unknown04[0xC];
-} tUnknownBankEntry;
+} tBankEntry;
 
 typedef struct {
     char Unknown000[0x1F4];
-    tUnknownBankEntry* banklist; /* indexed by bank handle */
-} tUnknownSndGlobals;
+    tBankEntry* banklist; /* indexed by bank handle */
+} tSndGlobals;
 
-extern tUnknownSndGlobals sndgs;
+extern tSndGlobals sndgs;
 
 int SNDBANKI_valid(int bank);
 void* SNDBANKI_getppatch__FP8BANKVER5i(void* header, int patch);

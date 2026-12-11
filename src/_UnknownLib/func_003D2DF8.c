@@ -7,7 +7,7 @@ typedef struct {
     unsigned int Order; // the entry with the smallest one is released first
     unsigned int Size1;
     unsigned int Size2;
-} tUnknownPathRequest;
+} tPATHRequest;
 
 // A path's request table: the entries follow the 0xC-byte header.
 typedef struct {
@@ -15,7 +15,7 @@ typedef struct {
     unsigned short Policy; // 0: evict the oldest bank, 1: release the smallest, 2: no limit
     unsigned int Limit1;
     unsigned int Limit2;
-} tUnknownPathRequests;
+} tPathRequests;
 
 typedef struct {
     char Unknown00[0x54];
@@ -24,15 +24,15 @@ typedef struct {
     char Request[0x104 - 0x5C];
     unsigned int Total1;
     unsigned int Total2;
-} tUnknownPathVoice;
+} tPathVoice;
 
 extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
 extern int pfstate;           // the selected path player
 
 int PATHI_switchproject(int id);                          // selects the player
-tUnknownPathVoice* PATHI_gettrackptr(int id);           // finds a path's voice
-tUnknownPathRequests* PATHI_gettrackdata(int id);        // gets a path's request table
+tPathVoice* PATHI_gettrackptr(int id);           // finds a path's voice
+tPathRequests* PATHI_gettrackdata(int id);        // gets a path's request table
 int PATH_unloadsubbank(int id, int index);               // releases a request
 int pathxSND_freeoldestbank(int id);                          // frees the oldest bank
 int pathxSND_loadbank(int sound, char* request, int index, int handle);
@@ -43,9 +43,9 @@ int pathxSND_loadbank(int sound, char* request, int index, int handle);
 int PATH_loadsubbank(int pathId, int idx, int userHandle)
 {
     int ret = 0;
-    tUnknownPathVoice* voice;
-    tUnknownPathRequests* table;
-    tUnknownPathRequest* entry;
+    tPathVoice* voice;
+    tPathRequests* table;
+    tPATHRequest* entry;
 
     if (inited != 0) {
         if (pflock != 0) {
@@ -60,7 +60,7 @@ ok:
     voice = PATHI_gettrackptr(pathId);
     if (voice != 0) {
         table = PATHI_gettrackdata(pathId);
-        entry = (tUnknownPathRequest*)(table + 1);
+        entry = (tPATHRequest*)(table + 1);
         entry += idx;
         if (table != 0 && table->Policy != 2) {
             if (table->Limit1 < voice->Total1 + entry->Size1 || table->Limit2 < voice->Total2 + entry->Size2) {
@@ -68,7 +68,7 @@ ok:
                     unsigned int min = 0x7FFFFFFF;
                     int sel = -1;
                     int i;
-                    entry = (tUnknownPathRequest*)(table + 1);
+                    entry = (tPATHRequest*)(table + 1);
                     for (i = 0; i < table->Count; i++, entry++) {
                         if (entry->Order <= min) {
                             min = entry->Order;

@@ -5,29 +5,29 @@ INCLUDE_ASM("_UnknownLib/func_003C1298", SNDDRV_freeendedvoices);
 typedef struct {
     int Unknown0; // the key
     int Unknown4; // what is left
-} tUnknownVoiceKey;
+} tVoiceKey;
 
 typedef struct {
     int Unknown0; // the key
     int Unknown4;
     int Unknown8;
     int UnknownC;
-} tUnknownMixerVoice;
+} tMixerVoice;
 
 // The voice block the IOP writes back.
 typedef struct {
     char Unknown000[0x20];
-    tUnknownVoiceKey Unknown020[48];
-    tUnknownMixerVoice Unknown1A0[1];
-} tUnknownVoiceBlock;
+    tVoiceKey Unknown020[48];
+    tMixerVoice Unknown1A0[1];
+} tVoiceBlock;
 
 // The sound driver state.
 typedef struct {
     char Unknown000[0x83C];
-    tUnknownVoiceKey Unknown83C[48];   // the copies of the voice keys
-    tUnknownVoiceKey Unknown9BC[94];   // and of the mixer voice keys
+    tVoiceKey Unknown83C[48];   // the copies of the voice keys
+    tVoiceKey Unknown9BC[94];   // and of the mixer voice keys
     int UnknownCAC;
-    tUnknownVoiceBlock* UnknownCB0;
+    tVoiceBlock* UnknownCB0;
 } tUnknown0050AD00;
 
 // A channel (0x8C bytes).
@@ -39,7 +39,7 @@ typedef struct {
     char Unknown24[4];
     short Unknown28;      // the master channel; -1 when it is its own
     char Unknown2A[0x8C - 0x2A];
-} tUnknownChannel;
+} tChannel;
 
 typedef struct {
     char Unknown000[0x2F];
@@ -48,7 +48,7 @@ typedef struct {
     char Unknown31[0x49 - 0x31];
     unsigned char Unknown49; // the SPDIF mode
     char Unknown4A[0x1F0 - 0x4A];
-    tUnknownChannel* Unknown1F0;
+    tChannel* Unknown1F0;
 } tUnknown0050A8E8;
 
 extern tUnknown0050A8E8 sndgs;

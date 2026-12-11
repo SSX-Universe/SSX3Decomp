@@ -7,25 +7,25 @@ typedef struct {
     int Unknown0;
     int Unknown4;
     float Unknown8;
-} tUnknownCode;
+} tCode;
 
 // The bit reader (getbits, discardbits).
 typedef struct {
     unsigned char* Unknown0;
     unsigned int Unknown4;
     int Unknown8;
-} tUnknownBitReader;
+} tBitReader;
 
 extern unsigned char sndvlctable[][256];  // the code for the next 8 bits, by table
-extern tUnknownCode _3Snd$decode_table[]; // Snd::decode_table (PSP name)
+extern tCode _3Snd$decode_table[]; // Snd::decode_table (PSP name)
 
-unsigned int getbits(tUnknownBitReader* reader, int count); // reads count bits
-void discardbits(tUnknownBitReader* reader, int count);         // drops count bits
+unsigned int getbits(tBitReader* reader, int count); // reads count bits
+void discardbits(tBitReader* reader, int count);         // drops count bits
 
 // Decodes the excitation of one MicroTalk subframe, 108 samples (readsamples in the DevvyDont decomp; name kept
 // func_). Voiced frames use the variable-length code: symbols 4 and up are values, 2-3 a run of 7 to 70 zeros, 0-1 an
 // escape (7 plus a unary count, then a sign bit). Unvoiced frames use 2-bit codes: -2, +2, or 0 in a single bit.
-void readsamples(tUnknownBitReader* reader, int voiced, float* out, int stride)
+void readsamples(tBitReader* reader, int voiced, float* out, int stride)
 {
     int state, pos, sym, n, i;
 

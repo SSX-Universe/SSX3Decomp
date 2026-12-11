@@ -1070,8 +1070,8 @@ bool cScriptPlayerEntity::SetupPlay()
             heap.AllocMem(mpSystemHeader->numChannels * sizeof(cScriptPlayerChannel*)));
         const char* pData = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
         for (int i = 0; i < mpSystemHeader->numChannels; i++) {
-            const tUnknownInSeqChannelBlock* block = reinterpret_cast<const tUnknownInSeqChannelBlock*>(pData);
-            pData += sizeof(tUnknownInSeqChannelBlock);
+            const tInSeqChannelBlock* block = reinterpret_cast<const tInSeqChannelBlock*>(pData);
+            pData += sizeof(tInSeqChannelBlock);
             switch (block->type) {
             case 0:
                 mpChannelPlayers[i] = new (heap) cScriptPlayerChannelSpline;
@@ -1174,8 +1174,8 @@ bool cScriptPlayerEntity::Restart()
     bool hasKeysLeft = false;
     const char* data = reinterpret_cast<const char*>(mpSystemHeader) + mpSystemHeader->headerSize;
     for (int i = 0; i < mpSystemHeader->numChannels; i++) {
-        const tUnknownInSeqChannelBlock* block = reinterpret_cast<const tUnknownInSeqChannelBlock*>(data);
-        data += sizeof(tUnknownInSeqChannelBlock);
+        const tInSeqChannelBlock* block = reinterpret_cast<const tInSeqChannelBlock*>(data);
+        data += sizeof(tInSeqChannelBlock);
         mpChannelPlayers[i]->Stop();
         int channelEvents = 0;
         hasKeysLeft = mpChannelPlayers[i]->Play(data, this, channelEvents) || hasKeysLeft;

@@ -4,7 +4,7 @@
 #include "common.h"
 
 // One entry of the bolt file index (no source name). Size 0x10.
-struct tUnknownBoltIndexNode {
+struct tBoltIndexNode {
     /* 0x0 */ int mKey; // (first << 16) | second; -1 when free
     /* 0x4 */ short mMaskA; // bit n: mValueA is set for n
     /* 0x6 */ short mMaskB;
@@ -19,26 +19,26 @@ struct tUnknownBoltIndexNode {
 class cBoltFileIndexManager {
 public:
     cBoltFileIndexManager();
-    tUnknownBoltIndexNode* allocNode(); // takes the first free entry
-    tUnknownBoltIndexNode* getPrevNode(tUnknownBoltIndexNode* node); // the previous entry in the chain
-    tUnknownBoltIndexNode* getNextNode(tUnknownBoltIndexNode* node); // the next one
-    int getNodeIndex(tUnknownBoltIndexNode* node);                    // the entry's index, or -1
-    tUnknownBoltIndexNode* findNode(int first, int second, bool create); // looks a key up
-    void freeNode(tUnknownBoltIndexNode* node);                          // returns an entry to the free list
+    tBoltIndexNode* allocNode(); // takes the first free entry
+    tBoltIndexNode* getPrevNode(tBoltIndexNode* node); // the previous entry in the chain
+    tBoltIndexNode* getNextNode(tBoltIndexNode* node); // the next one
+    int getNodeIndex(tBoltIndexNode* node);                    // the entry's index, or -1
+    tBoltIndexNode* findNode(int first, int second, bool create); // looks a key up
+    void freeNode(tBoltIndexNode* node);                          // returns an entry to the free list
     void reset();                                                     // empties the table
     int getIndexB(int first, int second);             // value B for the key, or -1
     void setIndexB(int first, int second, int value); // sets value B; -1 clears it
     int getIndexA(int first, int second);             // value A
     void setIndexA(int first, int second, int value);
 
-    /* 0x0000 */ tUnknownBoltIndexNode mNodes[400];
-    /* 0x1900 */ tUnknownBoltIndexNode* mBuckets[400];
-    /* 0x1F40 */ tUnknownBoltIndexNode* mFreeList;
+    /* 0x0000 */ tBoltIndexNode mNodes[400];
+    /* 0x1900 */ tBoltIndexNode* mBuckets[400];
+    /* 0x1F40 */ tBoltIndexNode* mFreeList;
 };
 
 // One file slot of the bolt file manager (no source name). Size 0x120; only what decompiled code uses is
 // declared.
-struct tUnknownBoltFileSlot {
+struct tBoltFileSlot {
     /* 0x000 */ int mState; // -1, 0, 1 or 2
     /* 0x004 */ char mName[0x100];
     /* 0x104 */ void* mData;
@@ -58,7 +58,7 @@ public:
     ~cFEBoltFileManager();
     void init(); // empties the slots and the index
     void purge(); // descriptive name
-    void unpackSlot(int group, tUnknownBoltFileSlot* slot);
+    void unpackSlot(int group, tBoltFileSlot* slot);
     void loadNextSlot(int group);
     void update(); // descriptive name
     int findSlot(int group, const char* fileName); // descriptive name
@@ -82,7 +82,7 @@ public:
     void* getSlotData(int group, int slot);
     void* takeData(int group, int slot); // takes the slot's data
 
-    /* 0x00000 */ tUnknownBoltFileSlot mSlots[10][256];
+    /* 0x00000 */ tBoltFileSlot mSlots[10][256];
     /* 0xB4000 */ int mTotalSize;
     /* 0xB4004 */ int UnknownB4004;
     /* 0xB4008 */ int UnknownB4008[10];

@@ -3,9 +3,9 @@
 INCLUDE_ASM("_UnknownLib/func_003C85D0", MIX_audioslice);
 #ifdef SKIP_ASM
 // A filter chain node: its process function comes first.
-typedef struct tUnknownNode {
-    int (*Process)(struct tUnknownNode* self, int frames, void* source, void* dest, int requester);
-} tUnknownNode;
+typedef struct tNode {
+    int (*Process)(struct tNode* self, int frames, void* source, void* dest, int requester);
+} tNode;
 
 // A mixer voice (0x60 bytes).
 typedef struct {
@@ -17,9 +17,9 @@ typedef struct {
     float Unknown34[1];       // the effect send in use
     float Unknown38[1];       // the effect send to ramp to
     float Unknown3C;          // the last sample
-    tUnknownNode* Unknown40;  // the head of the filter chain
+    tNode* Unknown40;  // the head of the filter chain
     char Unknown44[0x60 - 0x44];
-} tUnknownMixVoice;
+} tMixVoice;
 
 typedef struct {
     char Unknown00[4];
@@ -35,19 +35,19 @@ typedef struct {
     float* UnknownD0[6];      // the mix buffers
     float UnknownE8[6];       // their left over levels
     float Unknown100[1];      // the send's
-    tUnknownNode* Unknown104[6];
-    tUnknownNode* Unknown11C[6];
+    tNode* Unknown104[6];
+    tNode* Unknown11C[6];
     char Unknown134[0x1DC - 0x134];
-    tUnknownMixVoice* Unknown1DC;
+    tMixVoice* Unknown1DC;
     void (*Unknown1E0)(int frames, float* source, float* dest, float gain);
-} tUnknownMixer;
+} tMixer;
 
-extern tUnknownMixer sndmix;
+extern tMixer sndmix;
 extern float sndfxsend[]; // the effect send buffer
 
 void* memset(void* dest, int value, int size);
 void MIXI_interpolateto0(float* level, float* buffer); // fades a left over level to 0
-int SNDMIXI_volramp(tUnknownMixVoice* voice);      // ramps changed gains over the first frames
+int SNDMIXI_volramp(tMixVoice* voice);      // ramps changed gains over the first frames
 void MIXI_stop(int voice);                   // stops a voice
 
 // Mixes one slice of the software mixer into the output buffers (MIX_audioslice in the DevvyDont decomp; name kept
@@ -55,7 +55,7 @@ void MIXI_stop(int voice);                   // stops a voice
 // each output's filters.
 void MIX_audioslice(float** outs, int frames)
 {
-    tUnknownMixVoice* voice;
+    tMixVoice* voice;
     int i;
     int j;
     int k;

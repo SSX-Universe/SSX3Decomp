@@ -2,11 +2,11 @@
 
 // A range of ASCII characters that map onto consecutive Shift-JIS codes: the code of base, and the character it
 // starts at.
-struct tUnknownSjisRange {
+struct tSjisRange {
     unsigned short base;
     unsigned short first;
 };
-extern tUnknownSjisRange kSjisAsciiRanges[]; // digits, upper case, lower case
+extern tSjisRange kSjisAsciiRanges[]; // digits, upper case, lower case
 extern unsigned short kSjisPunctuation[];    // the punctuation, in ASCII order from the space
 
 INCLUDE_ASM("_Unknown/func_002C2338", asciiToShiftJIS__FUc);

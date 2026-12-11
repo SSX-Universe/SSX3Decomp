@@ -15,19 +15,19 @@ typedef struct {
     unsigned int Unknown20;
     int Unknown24;
     int Unknown28;
-} tUnknownPathStatus;
+} tPathStatus;
 
 typedef struct {
     int Unknown00; // the node
     int Unknown04;
     int Unknown08; // the part
     int Unknown0C; // the request
-} tUnknownPathRequest;
+} tPATHRequest;
 
 typedef struct {
     int Unknown0;
     unsigned int Unknown4; // bits 20-23: a divisor; bits 24-27: a multiplier
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00[0x20];
@@ -40,23 +40,23 @@ typedef struct {
     int Unknown54;                 // the sound
     char Unknown58[0xDC - 0x58];
     char UnknownDC[0xFC - 0xDC];   // the name
-    tUnknownPathRequest* UnknownFC;
-} tUnknownPathVoice;
+    tPATHRequest* UnknownFC;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x34];
     char* Unknown34;  // the path data
     short* Unknown38; // the node offsets, in words
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
 extern unsigned char inited;        // the path system is up
 extern int pflock;                  // the selected id
 extern int debugchannels;                  // debug flags
-extern tUnknownPathPlayer* pfstate;  // the selected slot
+extern tPATHPlayer* pfstate;  // the selected slot
 extern char D_00495B10[];               // "( %.8s ) PATH_status - currentrequest %d not found"
 
 int PATHI_switchproject(int index);
-tUnknownPathVoice* PATHI_gettrackptr(unsigned int id);
+tPathVoice* PATHI_gettrackptr(unsigned int id);
 int PATHI_switchvoice(unsigned int id);
 int pathxSND_status(int sound, int* offset, int* length, int unknown);
 void PATHI_printf(const char* format, ...);
@@ -64,12 +64,12 @@ void PATHI_printf(const char* format, ...);
 // Fills a status block for the path voice an id names: the node, part and position (PATH_status in the DevvyDont
 // decomp; name kept func_). Returns the current request, -8 without a voice or request, a sound error, or -18 when the
 // system is not ready.
-int PATH_status(unsigned int id, tUnknownPathStatus* info)
+int PATH_status(unsigned int id, tPathStatus* info)
 {
     int ret;
-    tUnknownPathVoice* pathVoice;
-    tUnknownPathPlayer* pathPlayer;
-    tUnknownPathNode* nodeFormat;
+    tPathVoice* pathVoice;
+    tPATHPlayer* pathPlayer;
+    tPATHNode* nodeFormat;
     unsigned int i;
     unsigned int total;
     unsigned int perChannel;
@@ -107,7 +107,7 @@ int PATH_status(unsigned int id, tUnknownPathStatus* info)
                     info->Unknown00 = pathVoice->UnknownFC[i].Unknown00;
                     total = info->Unknown0C;
                     info->Unknown08 = pathVoice->UnknownFC[i].Unknown08;
-                    nodeFormat = (tUnknownPathNode*)(pathPlayer->Unknown34 + pathPlayer->Unknown38[info->Unknown00] * 4);
+                    nodeFormat = (tPATHNode*)(pathPlayer->Unknown34 + pathPlayer->Unknown38[info->Unknown00] * 4);
                     perChannel = total;
                     if (nodeFormat->Unknown4 & 0xF00000) {
                         info->Unknown10 = total / ((nodeFormat->Unknown4 >> 20) & 0xF);

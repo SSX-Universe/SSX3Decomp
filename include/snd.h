@@ -170,12 +170,12 @@ int pathxSND_play(int index, int priority, const char* fileName, unsigned int ke
 int pathxSND_setvolume(int index, int volume);
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.
-struct tUnknownSndU64 {
+struct tSndU64 {
     unsigned int lo;
     unsigned int hi;
 };
-tUnknownSndU64 iSNDmulu64(unsigned int a, unsigned int b);
-unsigned int iSNDdivu64(tUnknownSndU64 value, unsigned int divisor);
+tSndU64 iSNDmulu64(unsigned int a, unsigned int b);
+unsigned int iSNDdivu64(tSndU64 value, unsigned int divisor);
 
 // Called by cMidiSys's constructor and destructor; they return 0.
 int SNDmidiinit();

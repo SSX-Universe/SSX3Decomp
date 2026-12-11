@@ -13,7 +13,7 @@ typedef struct {
     signed char NodeVolume;
     char Unknown35[0x54 - 0x35];
     int Sound;
-} tUnknownPathVoice;
+} tPathVoice;
 
 // One ramp setting of a path player (8 bytes).
 typedef struct {
@@ -21,20 +21,20 @@ typedef struct {
     unsigned short Unknown02;
     unsigned int Mode : 7;
     unsigned int Unknown04_hi : 25;
-} tUnknownRampSetting;
+} tRampSetting;
 
 typedef struct {
     char Unknown00[0x14];
-    tUnknownRampSetting Ramp[1];
-} tUnknownPathPlayer;
+    tRampSetting Ramp[1];
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tPATHPlayer* pfstate; // the selected path player
 extern unsigned int milliseconds;        // the path tick
 int pathxSND_setvolume(int sound, int volume); // sets a monitor's volume
 
 // Steps a path voice's volume ramp (PATHI_stepVolumeRamp in DevvyDont's decomp; name kept func_): sets the volume
 // along the curve, or the node volume once the ramp has run out.
-void PATHI_setfadevolume(tUnknownPathVoice* voice)
+void PATHI_setfadevolume(tPathVoice* voice)
 {
     struct {
         unsigned mode : 7;

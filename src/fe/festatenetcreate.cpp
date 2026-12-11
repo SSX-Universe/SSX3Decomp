@@ -31,7 +31,7 @@
 #include "util/menu.h"
 
 // What the lobby sends back for a new persona (no source name; also declared in festatenetaccount.cpp).
-struct tUnknownPersonaReply {
+struct tPersonaReply {
     /* 0x0 */ int Unknown00; // an event code, passed on to the base
     /* 0x4 */ char Unknown04[0x4];
     /* 0x8 */ unsigned int Unknown08; // a four-character code
@@ -747,7 +747,7 @@ static inline bool hasText(cBXString& s)
 // True when the account form's name, password, confirmation and e-mail are all filled in (DevvyDont's form).
 bool cFEStateCreateStep1::isFormComplete()
 {
-    tUnknownNetAccount* account = mpAccount;
+    tNetAccount* account = mpAccount;
     bool ok = true;
     ok = ok && hasText(account->Unknown00);
     ok = ok && hasText(account->Unknown04);
@@ -1389,11 +1389,11 @@ INCLUDE_ASM("fe/festatenetcreate", onSubmitError__19cFEStateCreateStep2Pv);
 #ifdef SKIP_ASM
 void cFEStateCreateStep2::onSubmitError(void* data)
 {
-    tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
+    tPersonaReply* reply = static_cast<tPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x6475706C: // 'dupl'
         gotoState(new ("cFEStateCreateDuplicate", 0, 0)
-                          cFEStateCreateDuplicate(mpEngine, reinterpret_cast<tUnknownNetAccount*>(1)));
+                          cFEStateCreateDuplicate(mpEngine, reinterpret_cast<tNetAccount*>(1)));
         break;
     case 0x746F6F79: // 'tooy'
         checkAge(reply->Unknown0C);
@@ -1819,9 +1819,9 @@ int cFEStateCreateStep2::checkLegalAccepted()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetcreate", __23cFEStateCreateDuplicateP9cUIEngineP18tUnknownNetAccount);
+INCLUDE_ASM("fe/festatenetcreate", __23cFEStateCreateDuplicateP9cUIEngineP11tNetAccount);
 #ifdef SKIP_ASM
-cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine* engine, tUnknownNetAccount* account)
+cFEStateCreateDuplicate::cFEStateCreateDuplicate(cUIEngine* engine, tNetAccount* account)
     : cFEStateNet(engine, 0)
 {
     mpAccount = account;
@@ -2030,7 +2030,7 @@ int cFEStateCreateDuplicate::onNetEvent(int event, void* data)
         gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(mpEngine));
         break;
     case 0x102:
-        if (static_cast<tUnknownPersonaReply*>(data)->Unknown08 == 0x6475706C) { // 'dupl'
+        if (static_cast<tPersonaReply*>(data)->Unknown08 == 0x6475706C) { // 'dupl'
             if (mPopup && (mPopup->miMiscData == 0x820 || mPopup->miMiscData == 0x815)) {
                 mpEngine->getStateStack()->pop(1);
             }
@@ -2679,7 +2679,7 @@ INCLUDE_ASM("fe/festatenetcreate", onJoinRoomError__17cFEStateLobbyMenuPv);
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::onJoinRoomError(void* data)
 {
-    tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
+    tPersonaReply* reply = static_cast<tPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x66756C6C: // 'full'
     case 0x75726F6D: { // 'urom'
@@ -2718,7 +2718,7 @@ INCLUDE_ASM("fe/festatenetcreate", onCreateRoomError__17cFEStateLobbyMenuPv);
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::onCreateRoomError(void* data)
 {
-    tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
+    tPersonaReply* reply = static_cast<tPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x66756C6C: { // 'full'
         cScreenPopup* popup = createPopup();

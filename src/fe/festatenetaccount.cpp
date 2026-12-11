@@ -47,7 +47,7 @@ struct tNetErrorReply {
 };
 
 // What the lobby sends back for a new persona (no source name).
-struct tUnknownPersonaReply {
+struct tPersonaReply {
     /* 0x0 */ int Unknown00; // an event code, passed on to the base
     /* 0x4 */ char Unknown04[0x4];
     /* 0x8 */ unsigned int Unknown08; // a four-character code
@@ -1047,7 +1047,7 @@ void cFEStateNet::fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, voi
         break;
     case 'down':
         {
-        cBXString text(static_cast<const online::tUnknownDownEvent*>(error)->Unknown0C);
+        cBXString text(static_cast<const online::tDownEvent*>(error)->Unknown0C);
         int pos;
         while ((pos = text.find('\n', 0)) != -1) {
             int next = pos + 1;
@@ -2662,7 +2662,7 @@ INCLUDE_ASM("fe/festatenetaccount", onPersonaError__21cFEStateSelectPersonaPv);
 // The lobby's answer to a new persona: a duplicate name, an invalid one, or a rejected one.
 void cFEStateSelectPersona::onPersonaError(void* data)
 {
-    tUnknownPersonaReply* reply = static_cast<tUnknownPersonaReply*>(data);
+    tPersonaReply* reply = static_cast<tPersonaReply*>(data);
     switch (reply->Unknown08) {
     case 0x6475706C: // 'dupl'
         gotoState(new ("cFEStateCreateDuplicate", 0, 0) cFEStateCreateDuplicate(mpEngine, 0));

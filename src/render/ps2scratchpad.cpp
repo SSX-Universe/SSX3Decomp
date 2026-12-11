@@ -3,12 +3,12 @@
 #include "eeasm.h"
 #include "render/ps2scratchpad.h"
 
-INCLUDE_ASM("render/ps2scratchpad", SetMode__22tUnknownScratchpadRingi);
+INCLUDE_ASM("render/ps2scratchpad", SetMode__15tScratchpadRingi);
 #ifdef SKIP_ASM
 void waitToScratchpad(); // unnamed (_Unknown): waits for the toSPR DMA channel
 
 // Unnamed: switches the ring to a mode (its buffer count and size) and lays the buffers out in the scratchpad.
-void tUnknownScratchpadRing::SetMode(int mode)
+void tScratchpadRing::SetMode(int mode)
 {
     if (Unknown00 == mode) {
         return;
@@ -74,9 +74,9 @@ void tUnknownScratchpadRing::SetMode(int mode)
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", GetBuffer__22tUnknownScratchpadRingPcii);
+INCLUDE_ASM("render/ps2scratchpad", GetBuffer__15tScratchpadRingPcii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::GetBuffer(char* dest, int size, int flags)
+char* tScratchpadRing::GetBuffer(char* dest, int size, int flags)
 {
     if (flags & 4) {
         waitFromScratchpad();
@@ -94,9 +94,9 @@ char* tUnknownScratchpadRing::GetBuffer(char* dest, int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", Load__22tUnknownScratchpadRingPcii);
+INCLUDE_ASM("render/ps2scratchpad", Load__15tScratchpadRingPcii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::Load(char* source, int size, int flags)
+char* tScratchpadRing::Load(char* source, int size, int flags)
 {
     char* buffer = GetBuffer(source, size, 0);
     dmaToScratchpad(source, buffer, size >> 4, flags);
@@ -104,17 +104,17 @@ char* tUnknownScratchpadRing::Load(char* source, int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", FlushAll__22tUnknownScratchpadRingi);
+INCLUDE_ASM("render/ps2scratchpad", FlushAll__15tScratchpadRingi);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::FlushAll(int flags)
+char* tScratchpadRing::FlushAll(int flags)
 {
     return Flush(Sizes[CurBuffer] << 4, flags);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", Flush__22tUnknownScratchpadRingii);
+INCLUDE_ASM("render/ps2scratchpad", Flush__15tScratchpadRingii);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::Flush(int size, int flags)
+char* tScratchpadRing::Flush(int size, int flags)
 {
     if (size == 0) {
         if (flags & 6) {
@@ -133,26 +133,26 @@ char* tUnknownScratchpadRing::Flush(int size, int flags)
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", FlushTo__22tUnknownScratchpadRingPci);
+INCLUDE_ASM("render/ps2scratchpad", FlushTo__15tScratchpadRingPci);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::FlushTo(char* end, int flags)
+char* tScratchpadRing::FlushTo(char* end, int flags)
 {
     int size = end - ScratchpadBuffers[CurBuffer];
     return Flush(size + (-size & 0xF), flags);
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", Next__22tUnknownScratchpadRing);
+INCLUDE_ASM("render/ps2scratchpad", Next__15tScratchpadRing);
 #ifdef SKIP_ASM
-void tUnknownScratchpadRing::Next()
+void tScratchpadRing::Next()
 {
     CurBuffer = (CurBuffer + 1) % BufferCount;
 }
 #endif
 
-INCLUDE_ASM("render/ps2scratchpad", GetDestEnd__22tUnknownScratchpadRingPc);
+INCLUDE_ASM("render/ps2scratchpad", GetDestEnd__15tScratchpadRingPc);
 #ifdef SKIP_ASM
-char* tUnknownScratchpadRing::GetDestEnd(char* end)
+char* tScratchpadRing::GetDestEnd(char* end)
 {
     int size = end - ScratchpadBuffers[CurBuffer];
     return DestAddrs[CurBuffer] + ((size + (-size & 0xF)) >> 4 << 4);

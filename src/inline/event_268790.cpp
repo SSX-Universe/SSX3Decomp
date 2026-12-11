@@ -6,6 +6,6 @@
 #endif
 #include "online/event.h"
 
-INCLUDE_ASM("inline/event_268790", _$_Q26online21tUnknownUserInfoEvent);
+INCLUDE_ASM("inline/event_268790", _$_Q26online14tUserInfoEvent);
 
-INCLUDE_ASM("inline/event_268790", clone__CQ26online21tUnknownUserInfoEvent);
+INCLUDE_ASM("inline/event_268790", clone__CQ26online14tUserInfoEvent);

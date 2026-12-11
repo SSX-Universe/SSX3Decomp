@@ -5,15 +5,15 @@
 
 // One message of a character's list (no source name): which record of fe/messagecenter's table at 0x004C6C08 it
 // shows, and its variant.
-struct tUnknownMessageEntry {
+struct tMessageEntry {
     /* 0x00 */ int Item;
     /* 0x04 */ unsigned char Variant;
 };
 
 // A character's messages and which of them have been read (no source name). Kept in the career record
 // (cBEProfileLib::Messages); fe/messagecenter shows them.
-struct tUnknownMessageList {
-    /* 0x00 */ tUnknownMessageEntry Entries[25];
+struct tMessageList {
+    /* 0x00 */ tMessageEntry Entries[25];
     /* 0xC8 */ unsigned int ReadFlags;
     /* 0xCC */ unsigned char Count;
 };
@@ -515,7 +515,7 @@ public:
     /* 0xBDF */ tBEStatDB statDB; // PSP 0x460
     /* 0xBE6 */ tBEBAGTData UnknownBE6; // cBEBAGTInterface::submit stores it
     /* 0xDE4 */ tRiderBest mCareerBests; // written by cBEScoreInterface::processRiderBest
-    /* 0xE38 */ tUnknownMessageList Messages; // the character's message list
+    /* 0xE38 */ tMessageList Messages; // the character's message list
     /* 0xF08 */ int UnknownF08[8]; // a bit per flag, set from fe/messagecenter
     // No source names. The pointer locals give retail's code.
     bool getFlag(int flag)
@@ -572,7 +572,7 @@ struct tBEGrabPointsDB { // size 0x8
 };
 
 // A 0xAC-byte record the network settings hold two of (no source name; its fields aren't known).
-struct tUnknownNetworkRecord {
+struct tNetworkRecord {
     /* 0x00 */ int Unknown00[0x2B];
 };
 
@@ -591,8 +591,8 @@ struct tBENetworkDB {
     /* 0x308 */ char strPassword[30];
     /* 0x328 */ int Unknown328;
     /* 0x32C */ int Unknown32C;
-    /* 0x330 */ tUnknownNetworkRecord Unknown330;
-    /* 0x3DC */ tUnknownNetworkRecord Unknown3DC;
+    /* 0x330 */ tNetworkRecord Unknown330;
+    /* 0x3DC */ tNetworkRecord Unknown3DC;
     /* 0x488 */ char Unknown488[0x10];
     /* 0x498 */ char Unknown498[0x10];
     /* 0x4A8 */ unsigned char oppCharacterAttributes[7];
@@ -606,12 +606,12 @@ struct tBEHighScore {
 };
 
 // A character's two rivals (no source name). Size 0xC.
-struct tUnknownRivalPair {
+struct tRivalPair {
     /* 0x0 */ int Character;
     /* 0x4 */ int Unknown4;
     /* 0x8 */ int Unknown8;
 };
-extern tUnknownRivalPair D_004406F8[10];
+extern tRivalPair D_004406F8[10];
 // The platinum thresholds, four bytes per location (see getPlatinumGoal; PSP's tBEPlatinumDB is six bytes).
 struct tBEPlatinumDB {
     /* 0x00 */ short Unknown00;

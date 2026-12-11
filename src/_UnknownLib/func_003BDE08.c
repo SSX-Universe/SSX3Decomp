@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003BDE08", DTSENC_quantize51);
 typedef struct {
     int* Unknown0;
     unsigned char Unknown4[24]; // a scale factor index per band
-} tUnknownChannelBlock;
+} tChannelBlock;
 
 typedef struct {
     unsigned char Unknown00;
@@ -15,7 +15,7 @@ typedef struct {
     unsigned char* Unknown08; // the output frame
     float Unknown0C[24];      // a weight per band
     int Unknown6C[6];
-    tUnknownChannelBlock* Unknown84[5]; // per channel
+    tChannelBlock* Unknown84[5]; // per channel
 } tUnknown0050AC68;
 
 typedef struct {
@@ -39,7 +39,7 @@ void DTSENC_quantize5bit(void* samples, unsigned short* out, float scale); // 5-
 // 14-23 (two bands per pass). The second 8 samples of each band go 0x35C bytes further on.
 void DTSENC_quantize51(int ch)
 {
-    tUnknownChannelBlock* block;
+    tChannelBlock* block;
     unsigned char* scale;
     unsigned char* out;
     unsigned short* quantized;

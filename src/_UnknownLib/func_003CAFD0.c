@@ -14,18 +14,18 @@ typedef struct {
     int Unknown34;            // the frames held in Unknown40
     char Unknown38[8];
     int Unknown40[1];         // the window kept for the next call
-} tUnknownStretchState;
+} tStretchState;
 
-int transferframes(tUnknownStretchState* self, int* wanted, int** output);
+int transferframes(tStretchState* self, int* wanted, int** output);
 int determineaction(int n, unsigned char** data, float* err, float t);
-int applyaction(tUnknownStretchState* self, char** input, int shift);
+int applyaction(tStretchState* self, char** input, int shift);
 void func_003C51E8(void* dest, void* source, int size);
 
 // Produces time-scaled output frames from input frames at the ratio in the state (stretch in DevvyDont's decomp; name
 // kept func_): hands out the frames that are ready, then while a window of input remains decides an action (when two
 // windows are there), applies it and hands out again. A positive last shift keeps one window back; whatever is still
 // wanted is copied straight from the input.
-int stretch(tUnknownStretchState* self, int cnt, char* buf, char* dst)
+int stretch(tStretchState* self, int cnt, char* buf, char* dst)
 {
     int total = transferframes(self, &cnt, (int**)&dst);
     int shift;

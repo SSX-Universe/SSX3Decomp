@@ -24,7 +24,7 @@ struct cGSPacket {
 };
 
 // Links blocks of DMA data into a chain (class and member names not known).
-struct tUnknownDMAChainer {
+struct tDMAChainer {
     // Unnamed: adds a block (its address and the address of its closing tag). The previous block's closing
     // tag, written through the uncached mirror, becomes a "next" tag pointing at this block.
     void append(unsigned int address, unsigned int tail); // descriptive name

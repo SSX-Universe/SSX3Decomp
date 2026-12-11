@@ -671,7 +671,7 @@ INCLUDE_ASM("sound/speechsys", SPEECH_AddEntry__10cSpeechSysiiiifib);
 int cSpeechSys::SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4, float unknown5, int unknown6,
                                      bool refresh)
 {
-    tUnknownSpeechEntry* entries = mEntries;
+    tSpeechEntry* entries = mEntries;
     int freeIndex = -1;
     for (int i = 0; i < 10; i++) {
         if (mEntries[i].mActive) {
@@ -689,7 +689,7 @@ int cSpeechSys::SPEECH_AddEntry(int channel, int id, int unknown3, int unknown4,
     if (freeIndex == -1) {
         return 0;
     }
-    tUnknownSpeechEntry* entry = entries + freeIndex;
+    tSpeechEntry* entry = entries + freeIndex;
     entry->mActive = 1;
     mEntries[freeIndex].mTimer = 180;
     mEntries[freeIndex].mChannel = channel;

@@ -11,12 +11,12 @@ int cBlockMan::allignSize(int size)
 }
 #endif
 
-INCLUDE_ASM("bx/blockman", init__9cBlockManiPC21tUnknownBlockPoolDesci);
+INCLUDE_ASM("bx/blockman", init__9cBlockManiPC14tBlockPoolDesci);
 #ifdef SKIP_ASM
 // Allocates one buffer holding the pool table and every pool's blocks, and links each pool's blocks into a
 // free list.
 // 96.47% (same behaviour): see docs/problematic_functions.md.
-void cBlockMan::init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment)
+void cBlockMan::init(int numPools, const tBlockPoolDesc* descs, int alignment)
 {
     Allignment = alignment;
     int tableSize = allignSize(numPools * sizeof(tBlockGroup));

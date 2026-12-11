@@ -934,13 +934,13 @@ tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
 
 INCLUDE_ASM("animation/rideranimbase", initMaps__15cAIAnimEventMap);
 #ifdef SKIP_ASM
-extern const tUnknownAnimVariantList D_00489D60;
+extern const tAnimVariantList D_00489D60;
 
 // Records where each AI animation's variants start and how many there are. The list keeps one animation's
 // variants together.
 void cAIAnimEventMap::initMaps()
 {
-    tUnknownAnimVariantList variants = D_00489D60;
+    tAnimVariantList variants = D_00489D60;
     for (int i = 0; i < kAID_Num; i++) {
         AIDProbVarIndex[i].NumVar = 0;
     }
@@ -1259,7 +1259,7 @@ void cRiderAnimBase::updateAnimation(float timeWarp, bool minimalOnly)
 INCLUDE_ASM("animation/rideranimbase", expireAnimation__14cRiderAnimBase);
 #ifdef SKIP_ASM
 // A finished sequence and the sequencer that plays it.
-struct tUnknownExpiredSequence {
+struct tExpiredSequence {
     cAnimSequence* Sequence;
     cAnimSequencer* Sequencer;
 };
@@ -1267,7 +1267,7 @@ struct tUnknownExpiredSequence {
 void cRiderAnimBase::expireAnimation()
 {
     int numExpired = 0;
-    tUnknownExpiredSequence expired[32];
+    tExpiredSequence expired[32];
 
     // Collect first: the rules change the play lists.
     for (int i = 0; i < kSEQR_Num; i++) {

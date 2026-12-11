@@ -12,7 +12,7 @@ typedef struct {
     /* 0x30 */ unsigned int* Record;
     char Unknown34[2];
     /* 0x36 */ short Node;
-} tUnknownPathVoice;
+} tPathVoice;
 
 // The selected path player (devvy: sPath, PATHI_players[]); only the fields used here, by offset.
 typedef struct {
@@ -20,12 +20,12 @@ typedef struct {
     /* 0x04 */ unsigned int LeadingPosition;
     /* 0x08 */ int LeadingBits;
     char Unknown0C[0x4C];
-    /* 0x58 */ tUnknownPathVoice* Voices[24];
-} tUnknownPathPlayer;
+    /* 0x58 */ tPathVoice* Voices[24];
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate;
+extern tPATHPlayer* pfstate;
 
-static inline int IsValidVoice(tUnknownPathVoice* voice)
+static inline int IsValidVoice(tPathVoice* voice)
 {
     return voice->Node >= 0 && voice->Record != 0;
 }
@@ -39,7 +39,7 @@ void PATHI_getmastertrack(void)
     pfstate->LeadingPosition = 0;
     pfstate->LeadingBits = 0;
     for (i = 0; i < 24; i++) {
-        tUnknownPathVoice* voice = pfstate->Voices[i];
+        tPathVoice* voice = pfstate->Voices[i];
         if (voice != 0 && voice->Paused == 0 && IsValidVoice(voice) &&
             pfstate->LeadingPosition < voice->Position) {
             pfstate->LeadingPosition = voice->Position;

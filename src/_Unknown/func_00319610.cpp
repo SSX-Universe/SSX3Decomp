@@ -1,16 +1,16 @@
 #include "common.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("_Unknown/func_00319610", init__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/func_00319610", init__10tIopLoader);
 #ifdef SKIP_ASM
 extern "C" void func_00426408(int arg);
 extern "C" void sceSifInitIopHeap(void);
 extern "C" int sceCdInit(int mode);
 extern "C" int sceCdMmode(int media);
 extern "C" int sceFsReset(void);
-extern "C" void ResetIopAndLoadModules(tUnknownIopLoader* loader);
+extern "C" void ResetIopAndLoadModules(tIopLoader* loader);
 
-void tUnknownIopLoader::init()
+void tIopLoader::init()
 {
     func_00426408(0);
     sceSifInitIopHeap();

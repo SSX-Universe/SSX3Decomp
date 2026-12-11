@@ -25,11 +25,11 @@ void postPeakForeshadowMessage(int peak)
         if (getMessageFlag(0x1C) || getMessageFlag(0x1D)) {
             return;
         }
-        tUnknownMessageCategory* category;
+        tMessageCategory* category;
         if (character != 3) {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1C]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1C]; }
         } else {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1D]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1D]; }
         }
         int item = pickRandomMessage(category, character);
         if (item != 0x100) {
@@ -41,11 +41,11 @@ void postPeakForeshadowMessage(int peak)
         if (getMessageFlag(0x1E) || getMessageFlag(0x1F)) {
             return;
         }
-        tUnknownMessageCategory* category;
+        tMessageCategory* category;
         if (character != 7) {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1E]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1E]; }
         } else {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1F]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1F]; }
         }
         int item = pickRandomMessage(category, character);
         if (item != 0x100) {
@@ -57,11 +57,11 @@ void postPeakForeshadowMessage(int peak)
         if (getMessageFlag(0x20) || getMessageFlag(0x21)) {
             return;
         }
-        tUnknownMessageCategory* category;
+        tMessageCategory* category;
         if (character != 8) {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x20]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x20]; }
         } else {
-            { tUnknownMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x21]; }
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x21]; }
         }
         int item = pickRandomMessage(category, character);
         if (item != 0x100) {

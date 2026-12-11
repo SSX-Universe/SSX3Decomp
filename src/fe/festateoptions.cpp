@@ -255,7 +255,7 @@ int CheatToggle(const char* code)
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
                 cBEBoltDB* db = cBEBoltInterface::getBoltDB();
-                tUnknownCharBolt* item = db->getCharBolts(character);
+                tCharBolt* item = db->getCharBolts(character);
                 int count = db->getNumCharBolts(character);
                 cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {
@@ -281,7 +281,7 @@ int CheatToggle(const char* code)
     if (GetHashValue32(buffer) == 0x70694D5) { // "shoppingspree"
         for (int profile = 0; profile < 3; profile++) {
             for (int character = 0; character < 10; character++) {
-                tUnknownCharBolt* item = cBEBoltInterface::getBoltDB()->getCharBolts(character);
+                tCharBolt* item = cBEBoltInterface::getBoltDB()->getCharBolts(character);
                 int count = cBEBoltInterface::getBoltDB()->getNumCharBolts(character);
                 cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {

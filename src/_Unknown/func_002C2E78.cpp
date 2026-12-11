@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-INCLUDE_ASM("_Unknown/func_002C2E78", istrFillFuncs__FP17tUnknownIstrFuncs);
+INCLUDE_ASM("_Unknown/func_002C2E78", istrFillFuncs__FP10tIstrFuncs);
 #ifdef SKIP_ASM
 void* istrAlloc(const char* name, int size, int temporary);
 extern "C" void* istrRealloc(void* block, const char* name, int size, int temporary);
@@ -12,7 +12,7 @@ void* istrMemcpy(void* dest, const void* source, int count);
 int istrWideLength(const unsigned short* string);
 
 // The memory and string functions an EA library is given ("ISTR data" allocations). (The real name isn't known.)
-struct tUnknownIstrFuncs {
+struct tIstrFuncs {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ char* (*Strcat)(char* dest, const char* source);
     /* 0x08 */ size_t (*Strlen)(const char* string);
@@ -30,7 +30,7 @@ struct tUnknownIstrFuncs {
 };
 
 // Fills in the function table (unnamed; the "GAMELINK" table's filler is GameLinkSetFuncs).
-void istrFillFuncs(tUnknownIstrFuncs* funcs)
+void istrFillFuncs(tIstrFuncs* funcs)
 {
     funcs->Alloc = istrAlloc;
     funcs->Realloc = istrRealloc;

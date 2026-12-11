@@ -15,7 +15,7 @@ public:
     void poll();
 
     // One of the eight keyboards the library can report. Size 0x8C.
-    struct tUnknownKeyboard {
+    struct tKeyboard {
         /* 0x00 */ int Unknown00; // the key ring's count (cleared by clearKeys)
         /* 0x04 */ int Unknown04; // the key ring's read position
         /* 0x08 */ unsigned char Keys[64][2]; // the ring: the reader's two translated bytes per key
@@ -32,7 +32,7 @@ public:
             } Bits;
         };
     };
-    /* 0x000 */ tUnknownKeyboard mKeyboards[8];
+    /* 0x000 */ tKeyboard mKeyboards[8];
     /* 0x460 */ int mbInitialised; // the library started; the destructor shuts it down
 };
 

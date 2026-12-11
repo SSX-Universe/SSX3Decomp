@@ -4,7 +4,7 @@ INCLUDE_ASM("_Unknown/func_00317AE8", UpdateFloatRange);
 #ifdef SKIP_ASM
 // Running statistics of the samples added (unnamed): their sum and sum of squares, the smallest and largest, and
 // how many there are.
-struct tUnknownSampleStats {
+struct tSampleStats {
     /* 0x00 */ float Sum;
     /* 0x04 */ float SumOfSquares;
     /* 0x08 */ float Min;
@@ -12,7 +12,7 @@ struct tUnknownSampleStats {
     /* 0x10 */ int Count;
 };
 
-extern "C" void UpdateFloatRange(tUnknownSampleStats* stats, float sample)
+extern "C" void UpdateFloatRange(tSampleStats* stats, float sample)
 {
     if (stats->Count == 0) {
         stats->Max = sample;

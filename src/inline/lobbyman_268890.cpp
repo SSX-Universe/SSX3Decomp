@@ -6,9 +6,9 @@
 #include "online/lobbyman.h"
 
 // The account record's constructor (LobbyMan's constructor builds the two at +0x260 and +0x2B0).
-INCLUDE_ASM("inline/lobbyman_268890", __18tUnknownNetAccount);
+INCLUDE_ASM("inline/lobbyman_268890", __11tNetAccount);
 #ifdef SKIP_ASM
-tUnknownNetAccount::tUnknownNetAccount() {}
+tNetAccount::tNetAccount() {}
 #endif
 
 // A second copy of cPrivateMessage's destructor (the named one is at 0x1DCAF0); config/copy_names.txt gives it
@@ -34,24 +34,24 @@ BuddyMan::~BuddyMan()
 // Two copies of a one-line getter that returns the word at offset 0 of its object. The classes are unknown
 // (nothing calls them directly; the online classes are not in the PSP build), so each gets a placeholder.
 #ifdef SKIP_ASM
-struct tUnknownLobbyWordA {
+struct tLobbyWordA {
     /* 0x0 */ int Unknown00;
     int getUnknown00() const;
 };
-struct tUnknownLobbyWordB {
+struct tLobbyWordB {
     /* 0x0 */ int Unknown00;
     int getUnknown00() const;
 };
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C18tUnknownLobbyWordA);
+INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C11tLobbyWordA);
 #ifdef SKIP_ASM
-int tUnknownLobbyWordA::getUnknown00() const { return Unknown00; }
+int tLobbyWordA::getUnknown00() const { return Unknown00; }
 #endif
 
-INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C18tUnknownLobbyWordB);
+INCLUDE_ASM("inline/lobbyman_268890", getUnknown00__C11tLobbyWordB);
 #ifdef SKIP_ASM
-int tUnknownLobbyWordB::getUnknown00() const { return Unknown00; }
+int tLobbyWordB::getUnknown00() const { return Unknown00; }
 #endif
 
 INCLUDE_ASM("inline/lobbyman_268890", invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate__8LobbyManP12LobbyApiMsgTP12LobbyApiRefTP12LobbyApiMsgTPv);

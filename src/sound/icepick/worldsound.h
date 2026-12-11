@@ -82,7 +82,7 @@ struct tInstanceAudio : public nash::Node {
 };
 
 // The start of a section's audio file; the instance audio records follow it. No PSP name.
-struct tUnknownAudioFileHeader {
+struct tAudioFileHeader {
     /* 0x0 */ char Endian; // 0 for a file this build can read
     /* 0x1 */ char Unknown01[0xB];
     /* 0xC */ int NumInstances;

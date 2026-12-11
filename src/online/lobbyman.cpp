@@ -169,7 +169,7 @@ INCLUDE_ASM("online/lobbyman", compareRoomNames__FPvN30);
 // Sorts the room list by name.
 int compareRoomNames(void* ref, void* arg, void* reca, void* recb)
 {
-    return strcasecmp(static_cast<tUnknownRoom*>(reca)->Name, static_cast<tUnknownRoom*>(recb)->Name);
+    return strcasecmp(static_cast<tRoom*>(reca)->Name, static_cast<tRoom*>(recb)->Name);
 }
 #endif
 
@@ -178,7 +178,7 @@ INCLUDE_ASM("online/lobbyman", compareUserNames__FPvN30);
 // Sorts the player list by name.
 int compareUserNames(void* ref, void* arg, void* reca, void* recb)
 {
-    return strcasecmp(static_cast<tUnknownLobbyUser*>(reca)->Name, static_cast<tUnknownLobbyUser*>(recb)->Name);
+    return strcasecmp(static_cast<tLobbyUser*>(reca)->Name, static_cast<tLobbyUser*>(recb)->Name);
 }
 #endif
 
@@ -187,7 +187,7 @@ INCLUDE_ASM("online/lobbyman", isUserNotInGame__FPvN20);
 // A list filter: shows the players whose flag bit 21 is clear.
 int isUserNotInGame(void* ref, void* arg, void* rec)
 {
-    return ((static_cast<tUnknownLobbyUser*>(rec)->Flags >> 21) ^ 1) & 1;
+    return ((static_cast<tLobbyUser*>(rec)->Flags >> 21) ^ 1) & 1;
 }
 #endif
 
@@ -196,7 +196,7 @@ INCLUDE_ASM("online/lobbyman", compareRankValues__FPvN30);
 // Sorts a rank list by its entries' first field, highest first.
 int compareRankValues(void* ref, void* arg, void* reca, void* recb)
 {
-    return static_cast<tUnknownListEntry*>(recb)->Unknown00 - static_cast<tUnknownListEntry*>(reca)->Unknown00;
+    return static_cast<tListEntry*>(recb)->Unknown00 - static_cast<tListEntry*>(reca)->Unknown00;
 }
 #endif
 
@@ -207,8 +207,8 @@ int compareRankStats(void* ref, void* arg, void* reca, void* recb)
 {
     int a[2];
     int b[2];
-    TagFieldGetStructure(static_cast<tUnknownListEntry*>(reca)->Stat, a, sizeof(a), "l*");
-    TagFieldGetStructure(static_cast<tUnknownListEntry*>(recb)->Stat, b, sizeof(b), "l*");
+    TagFieldGetStructure(static_cast<tListEntry*>(reca)->Stat, a, sizeof(a), "l*");
+    TagFieldGetStructure(static_cast<tListEntry*>(recb)->Stat, b, sizeof(b), "l*");
     return b[0] - a[0];
 }
 #endif
@@ -221,8 +221,8 @@ int compareUserPing(void* ref, void* arg, void* reca, void* recb)
     int a[2];
     int b[2];
 
-    TagFieldGetStructure(static_cast<tUnknownLobbyUser*>(reca)->Unknown28, a, sizeof(a), "l*");
-    TagFieldGetStructure(static_cast<tUnknownLobbyUser*>(recb)->Unknown28, b, sizeof(b), "l*");
+    TagFieldGetStructure(static_cast<tLobbyUser*>(reca)->Unknown28, a, sizeof(a), "l*");
+    TagFieldGetStructure(static_cast<tLobbyUser*>(recb)->Unknown28, b, sizeof(b), "l*");
     return a[0] - b[0];
 }
 #endif
@@ -666,7 +666,7 @@ void LobbyMan::update()
             } else if (state == 3) {
                 if (status == 0x400) {
                     const char* text = LobbyApiInfoPtr(LobbyApi, 'down');
-                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::tUnknownDownEvent(text));
+                    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::tDownEvent(text));
                     disconnect();
                 } else {
                     int expired = mRequestTimeout < 0.0f;
@@ -839,11 +839,11 @@ void LobbyMan::onlobbyconnect(LobbyApiMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", createAccount__8LobbyManP18tUnknownNetAccount);
+INCLUDE_ASM("online/lobbyman", createAccount__8LobbyManP11tNetAccount);
 #ifdef SKIP_ASM
 // Sends the create-account request ('acct') from the record the create screens filled in, then posts event
 // 0xCA.
-void LobbyMan::createAccount(tUnknownNetAccount* account)
+void LobbyMan::createAccount(tNetAccount* account)
 {
     char request[0x200];
     char spam[0x10];
@@ -923,11 +923,11 @@ void LobbyMan::onaccountcreated(LobbyApiMsgT* msg)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", editAccount__8LobbyManP18tUnknownNetAccount);
+INCLUDE_ASM("online/lobbyman", editAccount__8LobbyManP11tNetAccount);
 #ifdef SKIP_ASM
 // Sends the edit-account request ('edit') with what the record marks as changed (the password, the two
 // mail choices, the e-mail address), then posts event 0xCD.
-void LobbyMan::editAccount(tUnknownNetAccount* account)
+void LobbyMan::editAccount(tNetAccount* account)
 {
     char request[0x200];
     char spam[0x10];
@@ -1415,7 +1415,7 @@ INCLUDE_ASM("online/lobbyman", pingPlayer__8LobbyMani);
 void LobbyMan::pingPlayer(int index)
 {
     if (Unknown00) {
-        tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, index));
+        tLobbyUser* user = static_cast<tLobbyUser*>(DispListIndex(Unknown60, index));
         if (user != 0) {
             LobbyApiPing(LobbyApi, user->Name, lookupPlayerAddress(user->Name, user->Unknown30), 5000,
                          LobbyFunctor<&LobbyMan::onAbuseReportReceived>::invoke, this);
@@ -1642,7 +1642,7 @@ void LobbyMan::requestOnlineStatus(const char* persona)
 
 INCLUDE_ASM("online/lobbyman", onchallengeresponse__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// The reply to a request for a player's details: posts a tUnknownUserInfoEvent, or the error unless it is 'uusr'.
+// The reply to a request for a player's details: posts a tUserInfoEvent, or the error unless it is 'uusr'.
 void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
 {
     int error = msg->Error;
@@ -1667,7 +1667,7 @@ void LobbyMan::onchallengeresponse(LobbyApiMsgT* msg)
         stats.Unknown00[3] = values[6];
         stats.Unknown00[4] = flags;
         mEvents.push_back(new ("NetEvent", 0x20000000, 0)
-                              online::tUnknownUserInfoEvent(text1, text2, text3, value, flags, stats));
+                              online::tUserInfoEvent(text1, text2, text3, value, flags, stats));
     } else if (error != 'uusr') {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
     }
@@ -1758,7 +1758,7 @@ const char* LobbyMan::getRoomName(int room)
     if (Unknown00 == 0) {
         return 0;
     }
-    return static_cast<tUnknownRoom*>(DispListIndex(Unknown5C, room))->Name;
+    return static_cast<tRoom*>(DispListIndex(Unknown5C, room))->Name;
 }
 #endif
 
@@ -1769,7 +1769,7 @@ bool LobbyMan::isRoomLocked(int room)
     if (Unknown00 == 0) {
         return false;
     }
-    int flags = static_cast<tUnknownRoom*>(DispListIndex(Unknown5C, room))->Flags;
+    int flags = static_cast<tRoom*>(DispListIndex(Unknown5C, room))->Flags;
     return flags & 1;
 }
 #endif
@@ -1792,7 +1792,7 @@ const char* LobbyMan::getUserName(int index, int* flag)
     if (Unknown00 == 0) {
         return 0;
     }
-    tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, index));
+    tLobbyUser* user = static_cast<tLobbyUser*>(DispListIndex(Unknown60, index));
     if (user) {
         if (flag) {
             *flag = (user->Flags >> 21) & 1;
@@ -1810,7 +1810,7 @@ int LobbyMan::isPlayerInGame(int player)
     if (Unknown00 == 0) {
         return 0;
     }
-    tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, player));
+    tLobbyUser* user = static_cast<tLobbyUser*>(DispListIndex(Unknown60, player));
     if (user) {
         return (user->Flags >> 21) & 1;
     }
@@ -1818,13 +1818,13 @@ int LobbyMan::isPlayerInGame(int player)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", getUserInfo__8LobbyManiP18tUnknownRoomPlayer);
+INCLUDE_ASM("online/lobbyman", getUserInfo__8LobbyManiP11tRoomPlayer);
 #ifdef SKIP_ASM
-void LobbyMan::getUserInfo(int player, tUnknownRoomPlayer* info)
+void LobbyMan::getUserInfo(int player, tRoomPlayer* info)
 {
     int values[16];
     if (Unknown00) {
-        tUnknownLobbyUser* user = static_cast<tUnknownLobbyUser*>(DispListIndex(Unknown60, player));
+        tLobbyUser* user = static_cast<tLobbyUser*>(DispListIndex(Unknown60, player));
         const char* stat;
         if (user && user->Stat) {
             stat = user->Stat;
@@ -1862,13 +1862,13 @@ int LobbyMan::getRankCount()
 
 INCLUDE_ASM("online/lobbyman", getRankEntry__8LobbyManiPiT2);
 #ifdef SKIP_ASM
-tUnknownListEntry* LobbyMan::getRankEntry(int index, int* value, int* rank)
+tListEntry* LobbyMan::getRankEntry(int index, int* value, int* rank)
 {
     int values[2];
     if (Unknown00 == 0) {
         return 0;
     }
-    tUnknownListEntry* entry = static_cast<tUnknownListEntry*>(DispListIndex(Unknown1EC[UnknownF8], index));
+    tListEntry* entry = static_cast<tListEntry*>(DispListIndex(Unknown1EC[UnknownF8], index));
     if (entry) {
         TagFieldGetStructure(entry->Stat, values, sizeof(values), "l*");
         *rank = values[1];
@@ -2760,7 +2760,7 @@ INCLUDE_ASM("online/lobbyman", addToRoster__8BuddyManPCciPi);
 #ifdef SKIP_ASM
 void BuddyMan::addToRoster(const char* name, int kind, int* result)
 {
-    tUnknownBuddy* buddy = static_cast<tUnknownBuddy*>(BuddyApiFind(UnknownC8, name));
+    tBuddy* buddy = static_cast<tBuddy*>(BuddyApiFind(UnknownC8, name));
     if (buddy == 0) {
         addRosterEntry(name, kind, result, 0);
         if (*result != 0) {
@@ -2819,11 +2819,11 @@ void BuddyMan::addToRoster(const char* name, int kind, int* result)
 }
 #endif
 
-INCLUDE_ASM("online/lobbyman", addRosterEntry__8BuddyManPCciPiP13tUnknownBuddy);
+INCLUDE_ASM("online/lobbyman", addRosterEntry__8BuddyManPCciPiP6tBuddy);
 #ifdef SKIP_ASM
-int BuddyMan::addRosterEntry(const char* name, int kind, int* result, tUnknownBuddy* existing)
+int BuddyMan::addRosterEntry(const char* name, int kind, int* result, tBuddy* existing)
 {
-    tUnknownBuddy record;
+    tBuddy record;
     if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, name) == 0) {
         *result = 3;
         return 0;
@@ -2938,7 +2938,7 @@ INCLUDE_ASM("online/lobbyman", isTemporary__8BuddyMani);
 #ifdef SKIP_ASM
 int BuddyMan::isTemporary(int index)
 {
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy) {
         return (buddy->Flags >> 20) & 1;
     }
@@ -2960,7 +2960,7 @@ int BuddyMan::findBuddy(const char* name)
 {
     int count = getRosterCount();
     for (int i = 0; i < count; i++) {
-        tUnknownBuddy* buddy = getRosterEntry(i);
+        tBuddy* buddy = getRosterEntry(i);
         if (buddy && strcmp(buddy->Name, name) == 0) {
             return i;
         }
@@ -2978,7 +2978,7 @@ int BuddyMan::findBuddy(const cBXString* name)
     }
     int count = getRosterCount();
     for (int i = 0; i < count; i++) {
-        tUnknownBuddy* buddy = getRosterEntry(i);
+        tBuddy* buddy = getRosterEntry(i);
         if (buddy && strcasecmp(*name, buddy->Name) == 0) {
             return i;
         }
@@ -3000,20 +3000,20 @@ int BuddyMan::getRosterCount()
 
 INCLUDE_ASM("online/lobbyman", getRosterEntry__8BuddyMani);
 #ifdef SKIP_ASM
-tUnknownBuddy* BuddyMan::getRosterEntry(int index)
+tBuddy* BuddyMan::getRosterEntry(int index)
 {
     if (index < 0 || getRosterCount() < index) {
         return 0;
     }
-    return static_cast<tUnknownBuddy*>(DispListIndex(UnknownCC, index));
+    return static_cast<tBuddy*>(DispListIndex(UnknownCC, index));
 }
 #endif
 
 INCLUDE_ASM("online/lobbyman", getBuddy__8BuddyMani);
 #ifdef SKIP_ASM
-tUnknownBuddy* BuddyMan::getBuddy(int index)
+tBuddy* BuddyMan::getBuddy(int index)
 {
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy && (buddy->Flags & 4)) {
         return buddy;
     }
@@ -3023,9 +3023,9 @@ tUnknownBuddy* BuddyMan::getBuddy(int index)
 
 INCLUDE_ASM("online/lobbyman", getBlocked__8BuddyMani);
 #ifdef SKIP_ASM
-tUnknownBuddy* BuddyMan::getBlocked(int index)
+tBuddy* BuddyMan::getBlocked(int index)
 {
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy && (buddy->Flags & 0x200)) {
         return buddy;
     }
@@ -3110,7 +3110,7 @@ INCLUDE_ASM("online/lobbyman", getMessageCount__8BuddyMani);
 // The number of messages from the buddy at index, or -1.
 int BuddyMan::getMessageCount(int index)
 {
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy == 0) {
         return -1;
     }
@@ -3235,7 +3235,7 @@ INCLUDE_ASM("online/lobbyman", removeTemporary__8BuddyMani);
 void BuddyMan::removeTemporary(int index)
 {
     if (isTemporary(index)) {
-        tUnknownBuddy* buddy = getRosterEntry(index);
+        tBuddy* buddy = getRosterEntry(index);
         if (buddy) {
             cBXString name(buddy->Name);
             BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
@@ -3269,7 +3269,7 @@ void BuddyMan::removeChallenger(const char* player)
         mChallengers.erase(it);
         delete challenger;
         if (isTemporary(player) && !hasMessageFrom(player)) {
-            tUnknownBuddy* buddy = getRosterEntry(findBuddy(player));
+            tBuddy* buddy = getRosterEntry(findBuddy(player));
             if (buddy) {
                 BuddyApiDel(UnknownC8, buddy, BuddyFunctor<&BuddyMan::onBuddyDelete>::invoke, this, 600);
             }
@@ -3348,7 +3348,7 @@ int BuddyMan::func_00263338(int index)
     if (index < 0 || getRosterCount() < index) {
         return 0;
     }
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy == 0) {
         return 0;
     }
@@ -3376,7 +3376,7 @@ bool BuddyMan::isUsingSameResource(int index)
     if (index < 0 || getRosterCount() < index) {
         return false;
     }
-    tUnknownBuddy* buddy = getRosterEntry(index);
+    tBuddy* buddy = getRosterEntry(index);
     if (buddy == 0) {
         return false;
     }

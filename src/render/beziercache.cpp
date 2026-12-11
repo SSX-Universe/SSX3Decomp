@@ -27,15 +27,15 @@ void tBezierCache::Init(int num0, int num1, int num2, int blocks0, int blocks1, 
     mCacheSize[0] = num0;
     mCacheSize[1] = num1;
     mCacheSize[2] = num2;
-    Unknown00C[0] = new ("4x4CacheRecord", 0, 0) char[num0 * sizeof(tUnknownBezierCacheEntry)];
-    Unknown00C[1] = new ("6x6CacheRecord", 0, 0) char[num1 * sizeof(tUnknownBezierCacheEntry)];
-    Unknown00C[2] = new ("8x8CacheRecord", 0, 0) char[num2 * sizeof(tUnknownBezierCacheEntry)];
-    Unknown018[0] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[0]);
-    Unknown018[1] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[1]);
-    Unknown018[2] = reinterpret_cast<tUnknownBezierCacheEntry*>(Unknown00C[2]);
-    MEM_fill(Unknown00C[0], 0, num0 * sizeof(tUnknownBezierCacheEntry));
-    MEM_fill(Unknown00C[1], 0, num1 * sizeof(tUnknownBezierCacheEntry));
-    MEM_fill(Unknown00C[2], 0, num2 * sizeof(tUnknownBezierCacheEntry));
+    Unknown00C[0] = new ("4x4CacheRecord", 0, 0) char[num0 * sizeof(tBezierCacheEntry)];
+    Unknown00C[1] = new ("6x6CacheRecord", 0, 0) char[num1 * sizeof(tBezierCacheEntry)];
+    Unknown00C[2] = new ("8x8CacheRecord", 0, 0) char[num2 * sizeof(tBezierCacheEntry)];
+    Unknown018[0] = reinterpret_cast<tBezierCacheEntry*>(Unknown00C[0]);
+    Unknown018[1] = reinterpret_cast<tBezierCacheEntry*>(Unknown00C[1]);
+    Unknown018[2] = reinterpret_cast<tBezierCacheEntry*>(Unknown00C[2]);
+    MEM_fill(Unknown00C[0], 0, num0 * sizeof(tBezierCacheEntry));
+    MEM_fill(Unknown00C[1], 0, num1 * sizeof(tBezierCacheEntry));
+    MEM_fill(Unknown00C[2], 0, num2 * sizeof(tBezierCacheEntry));
 
     Unknown024[0] = new ("4x4FreeList", 0, 0) int[num0];
     Unknown024[1] = new ("6x6FreeList", 0, 0) int[num1];
@@ -639,7 +639,7 @@ int tBezierCache::CachePatch(const tPatchRecord* patch, int level, int view, boo
     BuildPositions(patch, pos, level);
     BuildUVs(patch, uv, level);
     BuildLightmapUVs(patch, lightMap, level);
-    tUnknownBezierCacheEntry* entry = Unknown018[level] + slot;
+    tBezierCacheEntry* entry = Unknown018[level] + slot;
     tPatchRecord* record = const_cast<tPatchRecord*>(patch);
     entry->Patch = record;
     short* patchSlots = reinterpret_cast<short*>(&record->Unknown1A6);
@@ -670,30 +670,30 @@ int tBezierCache::CachePatch(const tPatchRecord* patch, int level, int view, boo
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC18tUnknownPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC11tPatchEntryii);
 #ifdef SKIP_ASM
-void tBezierCache::markUsed(int count, const tUnknownPatchEntry* entries, int level, int view)
+void tBezierCache::markUsed(int count, const tPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {
         int index = entries[i].Unknown0C;
         if (index >= 0) {
-            tUnknownBezierCacheEntry* entry = Unknown018[level] + index;
+            tBezierCacheEntry* entry = Unknown018[level] + index;
             entry->Unknown4 |= mask;
         }
     }
 }
 #endif
 
-INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC23tUnknownMixedPatchEntryii);
+INCLUDE_ASM("render/beziercache", markUsed__12tBezierCacheiPC16tMixedPatchEntryii);
 #ifdef SKIP_ASM
-void tBezierCache::markUsed(int count, const tUnknownMixedPatchEntry* entries, int level, int view)
+void tBezierCache::markUsed(int count, const tMixedPatchEntry* entries, int level, int view)
 {
     unsigned int mask = (1 << view) | 0xC;
     for (int i = 0; i < count; i++) {
         int index = entries[i].Unknown0C;
         if (index >= 0) {
-            tUnknownBezierCacheEntry* entry = Unknown018[level] + index;
+            tBezierCacheEntry* entry = Unknown018[level] + index;
             entry->Unknown4 |= mask;
         }
     }
@@ -710,9 +710,9 @@ void tBezierCache::Age()
     for (level = 0; level < 3; level++) {
         int i;
         int count = mCacheSize[level];
-        tUnknownBezierCacheEntry* list = Unknown018[level];
+        tBezierCacheEntry* list = Unknown018[level];
         for (i = 0; i < count; i++) {
-            tUnknownBezierCacheEntry* entry = &list[i];
+            tBezierCacheEntry* entry = &list[i];
             int flags = entry->Unknown4;
             if (flags & 4) {
                 entry->Unknown4 = flags & ~4;

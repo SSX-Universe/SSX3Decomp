@@ -10,17 +10,17 @@ typedef struct {
     unsigned char NumChan; // 0x23: the number of voices
     unsigned short RenderMode;
     char Unknown26[0x66];
-} tUnknownChan;
+} tChan;
 
 typedef struct {
     char Unknown000[0x2F];
     unsigned char VoicesIopCpu;
     unsigned char VoicesSpu;
     char Unknown031[0x1BF];
-    tUnknownChan* Chan; // 0x1F0
-} tUnknownSndGlobal;
+    tChan* Chan; // 0x1F0
+} tSndGlobal;
 
-extern tUnknownSndGlobal sndgs;
+extern tSndGlobal sndgs;
 void MIX_setclip(int mixerVoice, int amount); // MIX_setClipFilter
 
 // Sets the clip level of a channel's software-mixer voices (SNDDRV_setClipLevel in DevvyDont's decomp; name kept
@@ -28,7 +28,7 @@ void MIX_setclip(int mixerVoice, int amount); // MIX_setClipFilter
 // voice's clipping node for a positive amount and removes it for 0 or less.
 void SNDDRV_setcliplevel(int channelIndex, int amount)
 {
-    tUnknownChan* channel;
+    tChan* channel;
     int i;
     channel = &sndgs.Chan[channelIndex];
     if (channel->RenderMode & 4) {

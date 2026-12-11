@@ -62,7 +62,7 @@ void cPS2FogParticleMan::platformrender()
         int rest = left - n;
         packet += 10;
         for (int i = start; i < start + n; i++) {
-            tUnknownFogParticle* sprite = &Unknown010[mSortKey[i].mIdx];
+            tFogParticle* sprite = &Unknown010[mSortKey[i].mIdx];
             float q = sprite->TopLeft.w;
             packet[0] = floatBits(st0[0] * q) | (static_cast<unsigned long>(floatBits(st0[1] * q)) << 32);
             packet[1] = (int)sprite->Colour[1] | (static_cast<unsigned long>((int)sprite->Colour[2]) << 8) |

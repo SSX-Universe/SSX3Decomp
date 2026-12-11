@@ -9,9 +9,9 @@
 class cUIText;
 class cUIIcon;
 class cTextureElement;
-#include "be/belibrary.h" // tUnknownMessageList (kept in each character's career record)
+#include "be/belibrary.h" // tMessageList (kept in each character's career record)
 
-#include "fe/messagerecord.h" // tUnknownMessageCategory, tUnknownMessageRecord and their tables
+#include "fe/messagerecord.h" // tMessageCategory, tMessageRecord and their tables
 
 // Unnamed (see docs/unnamed_symbols.md).
 int getNumMessageSlots(int type, bool flag);
@@ -31,10 +31,10 @@ int findMessage(int item);
 int getNumMessages();
 int getFirstUnreadMessage(int* index);
 int getNextCategoryRecord(int item);
-tUnknownMessageEntry* getMessage(int index);
+tMessageEntry* getMessage(int index);
 int getMessageRecord(int index);
 unsigned char getMessageVariant(int index);
-tUnknownMessageList* getMessageList();
+tMessageList* getMessageList();
 // The message list's per-message flags of the first rider (see docs/unnamed_symbols.md).
 bool getMessageFlag(int flag);
 void setMessageFlag(int flag, bool value);
@@ -62,7 +62,7 @@ void postRaceRankMessage(int location, int rank);
 void postFreestyleRankMessage(int location, int rank);
 void postCategoryMessage(int category); // empty
 bool isMessageFromChar(int sender, int character);
-int pickRandomMessage(tUnknownMessageCategory* category, int character);
+int pickRandomMessage(tMessageCategory* category, int character);
 void postPeakMessage(int peak, int second);
 int getCharMessageCategory(int index);
 void postPeakMessage2(int peak, int second);

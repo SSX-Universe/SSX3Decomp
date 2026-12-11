@@ -10,14 +10,14 @@ char D_004A3EA0[] = ";1";
 char D_004A3EA8[] = "dev9x:";
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", getModulePath__17tUnknownIopLoaderPcPCc);
+INCLUDE_ASM("_Unknown/tIopLoader", getModulePath__10tIopLoaderPcPCc);
 #ifdef SKIP_ASM
 #include <string.h>
 #include <stdio.h>
 
 // Builds a module's full path: a name with a device prefix ("host0:...") is used as is, anything else goes in
 // the modules folder with the ISO 9660 version suffix.
-void tUnknownIopLoader::getModulePath(char* path, const char* name)
+void tIopLoader::getModulePath(char* path, const char* name)
 {
     if (strchr(name, ':')) {
         strcpy(path, name);
@@ -29,9 +29,9 @@ void tUnknownIopLoader::getModulePath(char* path, const char* name)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", loadModule__17tUnknownIopLoaderPCciiT1);
+INCLUDE_ASM("_Unknown/tIopLoader", loadModule__10tIopLoaderPCciiT1);
 #ifdef SKIP_ASM
-int tUnknownIopLoader::loadModule(const char* name, int retry, int argLength, const char* args)
+int tIopLoader::loadModule(const char* name, int retry, int argLength, const char* args)
 {
     char path[256];
     int result;
@@ -44,9 +44,9 @@ int tUnknownIopLoader::loadModule(const char* name, int retry, int argLength, co
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", unloadModule__17tUnknownIopLoaderi);
+INCLUDE_ASM("_Unknown/tIopLoader", unloadModule__10tIopLoaderi);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::unloadModule(int moduleId)
+void tIopLoader::unloadModule(int moduleId)
 {
     int result;
 
@@ -55,23 +55,23 @@ void tUnknownIopLoader::unloadModule(int moduleId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", loadMsifRpc__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/tIopLoader", loadMsifRpc__10tIopLoader);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::loadMsifRpc()
+void tIopLoader::loadMsifRpc()
 {
     gpIopLoader->loadModule("MSIFRPC.IRX", 1, 0, 0);
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", exitMsifRpc__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/tIopLoader", exitMsifRpc__10tIopLoader);
 #ifdef SKIP_ASM
-void tUnknownIopLoader::exitMsifRpc()
+void tIopLoader::exitMsifRpc()
 {
     sceSifMExitRpc();
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", ResetIopAndLoadModules);
+INCLUDE_ASM("_Unknown/tIopLoader", ResetIopAndLoadModules);
 #ifdef SKIP_ASM
 extern "C" void func_00426408(int arg);
 extern "C" int sceCdInit(int mode);
@@ -81,7 +81,7 @@ extern "C" int sceSifSyncIop(void);
 extern "C" void sceSifInitIopHeap(void);
 
 // Reboots the IOP with the DNAS 2.71 image (unnamed) and waits for it to come back.
-extern "C" void ResetIopAndLoadModules(tUnknownIopLoader* loader)
+extern "C" void ResetIopAndLoadModules(tIopLoader* loader)
 {
     char path[256];
     func_00426408(0);
@@ -97,7 +97,7 @@ extern "C" void ResetIopAndLoadModules(tUnknownIopLoader* loader)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", PowerOffThread);
+INCLUDE_ASM("_Unknown/tIopLoader", PowerOffThread);
 #ifdef SKIP_ASM
 extern "C" int sceDevctl(const char* devname, int cmd, const void* arg, unsigned int arglen, void* bufp, unsigned int buflen);
 extern "C" int sceCdPowerOff(int* result);
@@ -117,7 +117,7 @@ extern "C" void PowerOffThread(int semaId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", powerOffCallback__Fi);
+INCLUDE_ASM("_Unknown/tIopLoader", powerOffCallback__Fi);
 #ifdef SKIP_ASM
 // The drive power-off callback (unnamed): wakes the power-off thread (PowerOffThread) through its semaphore.
 void powerOffCallback(int semaId)
@@ -126,7 +126,7 @@ void powerOffCallback(int semaId)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tUnknownIopLoader", startPowerOffThread__17tUnknownIopLoader);
+INCLUDE_ASM("_Unknown/tIopLoader", startPowerOffThread__10tIopLoader);
 #ifdef SKIP_ASM
 extern "C" int sceSifSearchModuleByName(const char* name);
 extern "C" void sceCdPOffCallback(void (*callback)(int), int arg);
@@ -136,7 +136,7 @@ extern int gPowerOffThreadId;                     // its thread id (gp data)
 
 // Only when the DEV9 module is loaded: creates the semaphore and the thread (PowerOffThread, which waits on it) that
 // power the console off, and registers powerOffCallback as the drive power-off callback.
-void tUnknownIopLoader::startPowerOffThread()
+void tIopLoader::startPowerOffThread()
 {
     ThreadParam thread;
     SemaParam sema;

@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003D3658", PATHI_calcwaitbeat);
 typedef struct {
     int Unknown0;
     unsigned int Unknown4; // the length
-} tUnknownPathLength;
+} tPathLength;
 
 // A node record.
 typedef struct {
@@ -14,12 +14,12 @@ typedef struct {
     unsigned short Unknown2;
     unsigned int Unknown4; // bits 20-23: channels; bits 24-27: a multiplier
     unsigned int Unknown8; // bits 8-9: how to choose; bits 20-31: a node number
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     char Unknown00[0x30];
     int Unknown30;
-} tUnknownPathVoice;
+} tPathVoice;
 
 // Where a voice is within its node (PATHI_beatinfo fills it in).
 typedef struct {
@@ -31,26 +31,26 @@ typedef struct {
     int Unknown10;
     int Unknown14;
     int Unknown18; // the start
-} tUnknownPathTiming;
+} tPathTiming;
 
 typedef struct {
     char Unknown00[0x34];
     char* Unknown34; // the path data
     short* Unknown38; // the node offsets, in words
     char Unknown3C[0x50 - 0x3C];
-    tUnknownPathLength* Unknown50;
-} tUnknownPathPlayer;
+    tPathLength* Unknown50;
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate; // the selected slot
+extern tPATHPlayer* pfstate; // the selected slot
 
-int PATHI_beatinfo(tUnknownPathVoice* voice, tUnknownPathTiming* timing);
+int PATHI_beatinfo(tPathVoice* voice, tPathTiming* timing);
 
 // 96.65%: same behaviour, see docs/problematic_functions.md.
 // Gives the branch value of a node for a voice, by the mode of the node it points at.
-int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathVoice* voice, tUnknownPathTiming* timing)
+int PATHI_calcwaitbeat(tPATHNode* node, tPathVoice* voice, tPathTiming* timing)
 {
-    tUnknownPathNode* target = (tUnknownPathNode*)(pfstate->Unknown34 + pfstate->Unknown38[node->Unknown8 >> 20] * 4);
-    tUnknownPathLength length;
+    tPATHNode* target = (tPATHNode*)(pfstate->Unknown34 + pfstate->Unknown38[node->Unknown8 >> 20] * 4);
+    tPathLength length;
     unsigned int info;
     int segment;
     int result;

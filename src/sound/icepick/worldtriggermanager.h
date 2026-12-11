@@ -40,7 +40,7 @@ struct tBankedTriggerType : public tTriggerType {
 
 // A random trigger's settings: one patch and four instances with their weights (no source name; 0x38 bytes
 // in the file).
-struct tUnknownRandomTriggerType : public tTriggerType {
+struct tRandomTriggerType : public tTriggerType {
     /* 0x10 */ int Patch;
     /* 0x14 */ int Instance[4];
     /* 0x24 */ int Weight[4]; // the last one isn't read: the last instance takes what is left

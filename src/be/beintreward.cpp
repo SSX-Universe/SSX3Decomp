@@ -168,9 +168,9 @@ int cBERewardInterface::pickUnownedBolt(int profile, int character, int category
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int total = db->getNumCharBolts(character);
-    tUnknownCharBolt* bolts = db->getCharBolts(character);
+    tCharBolt* bolts = db->getCharBolts(character);
     int count = 0;
-    tUnknownCharBolt* bolt = bolts;
+    tCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
         if (category == 0 && (reinterpret_cast<unsigned char*>(&bolt->Unknown34)[1] & 1)) {
             if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {
@@ -225,9 +225,9 @@ int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
     cBEProfileLib& career = cBELibrary::getCareer(profile, character);
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     int total = db->getNumCharBolts(character);
-    tUnknownCharBolt* bolts = db->getCharBolts(character);
+    tCharBolt* bolts = db->getCharBolts(character);
     int count = 0;
-    tUnknownCharBolt* bolt = bolts;
+    tCharBolt* bolt = bolts;
     for (int i = 0; i < total; i++, bolt++) {
         if (bolt->Unknown34 & 0x800) {
             if (!(career.findSlot(bolt->BoltID)->Unknown2 & 2)) {

@@ -61,7 +61,7 @@ struct tDeferPacket {
 };
 
 // A draw state kept for the frame (no source name); size 0x18.
-struct tUnknownDeferStateSlot {
+struct tDeferStateSlot {
     /* 0x00 */ sDrawState State;
     /* 0x14 */ int Unknown14;
 };
@@ -75,7 +75,7 @@ public:
 };
 
 // One slot of cPS2DeferManager's draw-layer-sorted list (no source name).
-struct tUnknownDeferSortSlot {
+struct tDeferSortSlot {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ tDeferEntry* Head;
 };
@@ -110,11 +110,11 @@ public:
     /* 0x00004 */ char Unknown00004[0x7C];
     /* 0x00080 */ tDeferPacket Packets[0xA28];
     /* 0x51480 */ int Unknown51480; // the previous frame's Unknown57484 (Clear)
-    /* 0x51484 */ tUnknownDeferStateSlot StateSlots[0x400]; // the draw states Init sets up
+    /* 0x51484 */ tDeferStateSlot StateSlots[0x400]; // the draw states Init sets up
     /* 0x57484 */ int Unknown57484;
-    /* 0x57488 */ tUnknownDeferStateSlot* Unknown57488; // the first state Init saved
-    /* 0x5748C */ tUnknownDeferStateSlot* Unknown5748C; // the second
-    /* 0x57490 */ tUnknownDeferStateSlot* Unknown57490; // the third
+    /* 0x57488 */ tDeferStateSlot* Unknown57488; // the first state Init saved
+    /* 0x5748C */ tDeferStateSlot* Unknown5748C; // the second
+    /* 0x57490 */ tDeferStateSlot* Unknown57490; // the third
     /* 0x57494 */ int Unknown57494; // used entries of Unknown57498
     /* 0x57498 */ tDeferEntry Unknown57498[0x800]; // the hash chain entries (DrawPatches adds them)
     char Unknown67498[0x674A0 - 0x67498];
@@ -122,7 +122,7 @@ public:
     /* 0x678A0 */ tDeferEntry* Buckets[256];
     /* 0x67CA0 */ tDeferEntry* Unknown67CA0; // the last entry SortPackets added
     /* 0x67CA4 */ int NumSortSlots;                     // used slots of SortSlots, in draw layer order
-    /* 0x67CA8 */ tUnknownDeferSortSlot SortSlots[0x400];
+    /* 0x67CA8 */ tDeferSortSlot SortSlots[0x400];
     /* 0x69CA8 */ sDrawState Unknown69CA8;              // the draw state the chain was last set to
     /* 0x69CBC */ unsigned int Unknown69CBC; // the address the chain was last set to (SetupDrawState)
     /* 0x69CC0 */ int Unknown69CC0; // the current entry of ViewStates (SelectViewState)

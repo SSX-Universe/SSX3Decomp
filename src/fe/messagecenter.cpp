@@ -105,8 +105,8 @@ INCLUDE_ASM("fe/messagecenter", isRecordOfKind__Fii);
 // Whether a record's category is of the given kind.
 bool isRecordOfKind(int kind, int item)
 {
-    const tUnknownMessageRecord* r = &gCareerMessageRecords[item];
-    const tUnknownMessageCategory* c = &kCareerMessageCategories[r->Category];
+    const tMessageRecord* r = &gCareerMessageRecords[item];
+    const tMessageCategory* c = &kCareerMessageCategories[r->Category];
     return c->Kind == kind;
 }
 #endif
@@ -116,7 +116,7 @@ INCLUDE_ASM("fe/messagecenter", isCategoryOfKind__Fii);
 // Whether a category is of the given kind.
 bool isCategoryOfKind(int kind, int category)
 {
-    const tUnknownMessageCategory* c = &kCareerMessageCategories[category];
+    const tMessageCategory* c = &kCareerMessageCategories[category];
     return c->Kind == kind;
 }
 #endif
@@ -128,11 +128,11 @@ int getRecordPosition(int item)
 {
     int pos = 0;
     int j = 0;
-    const tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
-    const tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
+    const tMessageRecord* rec = &gCareerMessageRecords[item];
+    const tMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     while (j <= item) {
-        const tUnknownMessageRecord* r = &gCareerMessageRecords[j];
-        const tUnknownMessageCategory* c = &kCareerMessageCategories[r->Category];
+        const tMessageRecord* r = &gCareerMessageRecords[j];
+        const tMessageCategory* c = &kCareerMessageCategories[r->Category];
         if (c->FirstItem + c->Count - 1 >= item) {
             if (c->Kind == cat->Kind) {
                 pos += 1 + (item - c->FirstItem);
@@ -227,7 +227,7 @@ INCLUDE_ASM("fe/messagecenter", postMessage__FiUc);
 // Posts a message (a full inbox drops its oldest one first) and tells the HUD.
 void postMessage(int item, unsigned char variant)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     if (list->Count == 25) {
         remMessage(0);
     }
@@ -273,7 +273,7 @@ INCLUDE_ASM("fe/messagecenter", remMessage__Fi);
 // Removes a message from the first rider's list, shifting the later ones (and their read flags) down.
 void remMessage(int index)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     for (int i = index; i < list->Count - 1; i++) {
         list->Entries[i] = list->Entries[i + 1];
         if (list->ReadFlags & (1 << (i + 1))) {
@@ -291,7 +291,7 @@ INCLUDE_ASM("fe/messagecenter", remMessageByRecord__Fi);
 // Removes the first message with the given record from the list.
 void remMessageByRecord(int item)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     for (int i = 0; i < list->Count; i++) {
         if (item == list->Entries[i].Item) {
             remMessage(i);
@@ -306,10 +306,10 @@ INCLUDE_ASM("fe/messagecenter", remCategoryMessages__Fi);
 // Removes every message whose record is in the given category from the list.
 void remCategoryMessages(int category)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     int j = 0;
     for (int i = 0; i < list->Count; i++) {
-        const tUnknownMessageRecord* rec = &gCareerMessageRecords[list->Entries[j].Item];
+        const tMessageRecord* rec = &gCareerMessageRecords[list->Entries[j].Item];
         if (category == rec->Category) {
             remMessage(j);
         } else {
@@ -324,7 +324,7 @@ INCLUDE_ASM("fe/messagecenter", findMessage__Fi);
 // The index in the list of the first message with the given record, or -1.
 int findMessage(int item)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     for (int i = 0; i < list->Count; i++) {
         if (item == list->Entries[i].Item) {
             return i;
@@ -347,7 +347,7 @@ INCLUDE_ASM("fe/messagecenter", getNumUnreadMessages__Fv);
 #ifdef SKIP_ASM
 int getNumUnreadMessages()
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     int unread = 0;
     for (int i = 0; i < list->Count; i++) {
         if (!(list->ReadFlags & (1 << i))) {
@@ -363,7 +363,7 @@ INCLUDE_ASM("fe/messagecenter", getFirstUnreadMessage__FPi);
 // The first unread message in the list: stores its index and returns its record, or -1.
 int getFirstUnreadMessage(int* index)
 {
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     for (int i = 0; i < list->Count; i++) {
         if (!(list->ReadFlags & (1 << i))) {
             *index = i;
@@ -379,10 +379,10 @@ INCLUDE_ASM("fe/messagecenter", getNextCategoryRecord__Fi);
 // The record after this one when it is in the same category, else -1.
 int getNextCategoryRecord(int item)
 {
-    const tUnknownMessageRecord* a = &gCareerMessageRecords[item];
+    const tMessageRecord* a = &gCareerMessageRecords[item];
     int next = item + 1;
     int result = -1;
-    const tUnknownMessageRecord* b = &gCareerMessageRecords[next];
+    const tMessageRecord* b = &gCareerMessageRecords[next];
     if (b->Category == a->Category) {
         result = next;
     }
@@ -423,7 +423,7 @@ bool canPostMessage(int titleId, int messageId)
 INCLUDE_ASM("fe/messagecenter", getMessage__Fi);
 #ifdef SKIP_ASM
 // A message of the list.
-tUnknownMessageEntry* getMessage(int index)
+tMessageEntry* getMessage(int index)
 {
     return &getMessageList()->Entries[index];
 }
@@ -536,7 +536,7 @@ void postPeakTrophyMessages(int rider)
 
 INCLUDE_ASM("fe/messagecenter", getMessageList__Fv);
 #ifdef SKIP_ASM
-tUnknownMessageList* getMessageList()
+tMessageList* getMessageList()
 {
     return static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->getMessages(0);
 }
@@ -757,7 +757,7 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
     if (!widget) {
         return;
     }
-    tUnknownMessageList* list = getMessageList();
+    tMessageList* list = getMessageList();
     int extra = getNumMessageSlots(4, true);
     int total = getNumMessages();
     switch (event) {
@@ -773,8 +773,8 @@ void cOVState_MESSAGECENTER::onWidgetEvent(cUIThing* widget, unsigned int event)
             openViewPopup(item, current + 1);
         } else if (index + extra >= 0) {
             int item = widget->mMiscData;
-            tUnknownMessageRecord* entry = &gCareerMessageRecords[item];
-            tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
+            tMessageRecord* entry = &gCareerMessageRecords[item];
+            tMessageCategory* info = &kCareerMessageCategories[entry->Category];
             if (info->Folder != 0 && item == info->FirstItem) {
                 setMessageFlag(entry->Category, !getMessageFlag(entry->Category));
                 updateMessageCount();
@@ -835,9 +835,9 @@ void cOVState_MESSAGECENTER::updateButtons()
         hideWidgetSafe(mButtonText3);
         if (mButtonText1) {
             int record = getSlotRecord(4, -row, true);
-            tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
+            tMessageRecord* entry = &gCareerMessageRecords[record];
             int category = entry->Category;
-            tUnknownMessageCategory* info = &kCareerMessageCategories[category];
+            tMessageCategory* info = &kCareerMessageCategories[category];
             if (record == info->FirstItem) {
                 if (getMessageFlag(category)) {
                     mButtonText1->setUnicodeStringByID(GetHashValue32("kT_BTNCollapse"));
@@ -1059,11 +1059,11 @@ unsigned char cOVState_MESSAGECENTER::getSeriesPosition(int record)
     if (gMessageCenterSeriesMode == 0) {
         return 0xFF;
     }
-    tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
+    tMessageRecord* entry = &gCareerMessageRecords[record];
     if (entry->Flag == 1) {
         int n = getRecordPosition(record);
         int divisor = 1;
-        tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
+        tMessageCategory* info = &kCareerMessageCategories[entry->Category];
         switch (info->Kind) {
         case 3:
             divisor = 10;
@@ -1090,9 +1090,9 @@ INCLUDE_ASM("fe/messagecenter", func_001E4C78__22cOVState_MESSAGECENTERiiiUc);
 void cOVState_MESSAGECENTER::func_001E4C78(int item, int row, int record, unsigned char variant)
 {
     char text[16];
-    tUnknownMessageRecord* entry = &gCareerMessageRecords[record];
-    tUnknownMessageCategory* info = &kCareerMessageCategories[entry->Category];
-    tUnknownMessageList* list = getMessageList();
+    tMessageRecord* entry = &gCareerMessageRecords[record];
+    tMessageCategory* info = &kCareerMessageCategories[entry->Category];
+    tMessageList* list = getMessageList();
     if (item == -1) {
         if (info->Folder != 0) {
             if (record == info->FirstItem) {
@@ -1329,8 +1329,8 @@ INCLUDE_ASM("fe/messagecenter", updateMessage__18cOVState_ViewPopup);
 // Fills in the popup's widgets from the message record being shown.
 void cOVState_ViewPopup::updateMessage()
 {
-    tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
-    tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
+    tMessageRecord* rec = &gCareerMessageRecords[mItem];
+    tMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     if (cat->Type == 4) {
         if (mButtonCross) {
             mButtonCross->setVisible(false);
@@ -1366,7 +1366,7 @@ INCLUDE_ASM("fe/messagecenter", setSubject__18cOVState_ViewPopupi);
 // Sets the subject line (a message flagged 1 builds its own, see setNumberedSubject).
 void cOVState_ViewPopup::setSubject(int item)
 {
-    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
+    tMessageRecord* rec = &gCareerMessageRecords[item];
     if (rec->Flag == 1) {
         setNumberedSubject(item);
     } else if (mSubject) {
@@ -1454,7 +1454,7 @@ INCLUDE_ASM("fe/messagecenter", setBody__18cOVState_ViewPopupi);
 // Shows the message body for a message flagged 0 or 1.
 void cOVState_ViewPopup::setBody(int item)
 {
-    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
+    tMessageRecord* rec = &gCareerMessageRecords[item];
     int flag = rec->Flag;
     if (flag < 2) {
         if (flag >= 0) {
@@ -1472,7 +1472,7 @@ void cOVState_ViewPopup::onWidgetEvent(cUIThing*, unsigned int event)
 {
     switch (event) {
     case cUIState::kONOPTION: {
-        tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
+        tMessageRecord* rec = &gCareerMessageRecords[mItem];
         if (kCareerMessageCategories[rec->Category].Type == 4) {
             break;
         }
@@ -1495,7 +1495,7 @@ INCLUDE_ASM("fe/messagecenter", showNextMessage__18cOVState_ViewPopup);
 void cOVState_ViewPopup::showNextMessage()
 {
     int item = mItem;
-    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
+    tMessageRecord* rec = &gCareerMessageRecords[item];
     if (kCareerMessageCategories[rec->Category].Type == 4) {
         int next = getNextCategoryRecord(item);
         if (next == -1) {
@@ -1507,7 +1507,7 @@ void cOVState_ViewPopup::showNextMessage()
         updateMessage();
     } else if (getNumUnreadMessages() > 0) {
         int index;
-        tUnknownMessageList* list = getMessageList();
+        tMessageList* list = getMessageList();
         mItem = getFirstUnreadMessage(&index);
         list->ReadFlags |= 1 << index;
         mRow = getNumMessages() - index;
@@ -1529,7 +1529,7 @@ int cOVState_ViewPopup::onWidgetMenu(cUIMenu*, unsigned int event, unsigned int)
     case cUIMenu::kONMISC:
         return cUIThing::kDONOTHING;
     case cUIMenu::kONOPTION: {
-        tUnknownMessageRecord* rec = &gCareerMessageRecords[mItem];
+        tMessageRecord* rec = &gCareerMessageRecords[mItem];
         return kCareerMessageCategories[rec->Category].Type != 4;
     }
     }
@@ -1548,8 +1548,8 @@ unsigned char cOVState_ViewPopup::getSeriesPosition(int item)
     }
     int number = getRecordPosition(item);
     int divisor = 1;
-    tUnknownMessageRecord* rec = &gCareerMessageRecords[item];
-    tUnknownMessageCategory* cat = &kCareerMessageCategories[rec->Category];
+    tMessageRecord* rec = &gCareerMessageRecords[item];
+    tMessageCategory* cat = &kCareerMessageCategories[rec->Category];
     switch (cat->Kind) {
     case 3:
         divisor = 10;

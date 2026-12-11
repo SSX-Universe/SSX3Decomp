@@ -1,5 +1,5 @@
-#ifndef _UNKNOWN_TUNKNOWNVIFPACKET_H
-#define _UNKNOWN_TUNKNOWNVIFPACKET_H
+#ifndef _UNKNOWN_TVIFPACKET_H
+#define _UNKNOWN_TVIFPACKET_H
 
 #include "common.h"
 
@@ -7,7 +7,7 @@
 // render/playerlights and render/graphicsman and nothing in retail calls them. An unpack block is opened
 // by openUnpack, which reserves one quadword for the STCYCL and UNPACK codes that func_00392E98 writes
 // when the block is closed.
-struct tUnknownVifPacket {
+struct tVifPacket {
     void openUnpack(int writeLength, int cycleLength, int format, int vuAddr); // descriptive
     void closeUnpack(int count); // descriptive (devvy: vifPacket_closeUnpack)
 
@@ -23,4 +23,4 @@ struct tUnknownVifPacket {
     /* 0x2C */ int UnpackOpen;     // descriptive
 };
 
-#endif /* _UNKNOWN_TUNKNOWNVIFPACKET_H */
+#endif /* _UNKNOWN_TVIFPACKET_H */

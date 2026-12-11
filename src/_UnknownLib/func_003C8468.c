@@ -3,11 +3,11 @@
 INCLUDE_ASM("_UnknownLib/func_003C8468", MIX_stop);
 #ifdef SKIP_ASM
 // Only what this function uses is declared (no source names); see MIX_create and MIX_destroy for the mixer.
-typedef struct tUnknownNode {
+typedef struct tNode {
     char Unknown00[4];
-    void (*Unknown04)(struct tUnknownNode* node);
-    struct tUnknownNode* Unknown08;
-} tUnknownNode;
+    void (*Unknown04)(struct tNode* node);
+    struct tNode* Unknown08;
+} tNode;
 
 typedef struct {
     char Unknown00;
@@ -15,9 +15,9 @@ typedef struct {
     float Unknown04[12];
     float Unknown34[2];
     float Unknown3C;
-    tUnknownNode* Unknown40;
+    tNode* Unknown40;
     char Unknown44[0x1C];
-} tUnknownVoice; // 0x60 bytes
+} tVoice; // 0x60 bytes
 
 typedef struct {
     char Unknown000[5];
@@ -26,7 +26,7 @@ typedef struct {
     float UnknownE8[6];
     float Unknown100[2];
     char Unknown108[0x1DC - 0x108];
-    tUnknownVoice* Unknown1DC;
+    tVoice* Unknown1DC;
 } tUnknown00515B40;
 
 extern tUnknown00515B40 sndmix;
@@ -37,8 +37,8 @@ void SNDMEMI_free__FPv(void* memory);
 // and marks the voice unused.
 void MIX_stop(int index)
 {
-    tUnknownVoice* voice = &sndmix.Unknown1DC[index];
-    tUnknownNode* node;
+    tVoice* voice = &sndmix.Unknown1DC[index];
+    tNode* node;
     int i;
     for (i = 0; i < 1; i++) {
         sndmix.Unknown100[i] += voice->Unknown34[i] * voice->Unknown3C;

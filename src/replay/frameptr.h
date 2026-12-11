@@ -37,7 +37,7 @@ struct tNumObj {
 };
 
 // A node's instance as saved in a replay frame: which one it is and its flags (no source name). Size 0x8.
-struct tUnknownReplayInstance {
+struct tReplayInstance {
     /* 0x0 */ tResourceID Id;
     /* 0x4 */ unsigned short Flags;
 };

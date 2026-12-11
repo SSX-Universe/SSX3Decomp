@@ -10,7 +10,7 @@
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
-#include "_Unknown/tUnknownVu0Patch.h"
+#include "_Unknown/tVu0Patch.h"
 #include "render/font.h"
 #include "ui/uivector.h"
 #include "visualfx/boardwakefx.h"
@@ -1388,7 +1388,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices)
         gsReg0 = 0x4C;
         tag = 0x41F;
     }
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(ring->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     int blockSize = ring->DefaultSize;
@@ -1704,7 +1704,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             ComputeNetMatrix();
         }
         int refIndex = 0;
-        const tUnknownMdfMaterial* material = reinterpret_cast<const tUnknownMdfMaterial*>(data + header->Unknown20);
+        const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(data + header->Unknown20);
         t4Matrix* matrices = Unknown13E8;
         SetTexture(GetCharSpecID(material->EnvMap), 1);
         m_pCurrentDrawState->clampMode(3, 1);
@@ -1749,8 +1749,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 unsigned long* start = VifPtr;
                 unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
                 tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
-                tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
-                for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                     DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                     packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(track->Keys->Unknown0)) << 32 |
                                 0x50000000;
@@ -1790,8 +1790,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     // A variable, not a literal: retail carries its bits in a register into each word.
                     float morphScale = 12800.0f;
                     tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
-                    tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
-                    for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                    tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                    for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                         int numKeys = track->NumKeys;
                         tMdfKey* key = track->Keys;
@@ -1852,8 +1852,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     }
                 } else {
                     tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
-                    tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
-                    for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                    tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
+                    for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                         tMdfKey* key = track->Keys;
                         tMdfKey* keysEnd = key + track->NumKeys;
@@ -1940,7 +1940,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
     m_pCurrentDrawState->alphaTestRef(0x14);
     m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
     m_pCurrentDrawState->m_textureState.m_texid[1] = -1;
-    const tUnknownMdfMaterial* material = reinterpret_cast<const tUnknownMdfMaterial*>(data + header->Unknown20);
+    const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(data + header->Unknown20);
     for (int i = 0; i < header->Unknown48; i++, material++) {
         if (material->Flags & 1) {
             packet[0] = 0x10000003;
@@ -3194,7 +3194,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             m_pCurrentDrawState->m_textureState.m_texid[1] = material->Unknown02[0];
             const t4Matrix* matrix2 = animMats2;
             int packetFlags = flags;
-            tUnknownDeferStateSlot* slot = 0;
+            tDeferStateSlot* slot = 0;
             if (cRenderToggles::m_DisableMeshReflection != 0) {
                 matFlags &= ~0x600000;
             }
@@ -3372,7 +3372,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                         deferMan->SortSlots[deferMan->NumSortSlots].Unknown0 = sortKey;
                         deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
                     }
-                    reinterpret_cast<tUnknownDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(start),
+                    reinterpret_cast<tDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(start),
                                                                                 reinterpret_cast<unsigned int>(end));
                     VifPtr = end + 2;
                 } else {
@@ -5259,20 +5259,20 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", addGarbageNode__FP19tUnknownGarbageNodePP19tUnknownGarbageNode);
+INCLUDE_ASM("render/ps2graphicsman", addGarbageNode__FP12tGarbageNodePP12tGarbageNode);
 #ifdef SKIP_ASM
-void addGarbageNode(tUnknownGarbageNode* node, tUnknownGarbageNode** head)
+void addGarbageNode(tGarbageNode* node, tGarbageNode** head)
 {
     node->mNext = *head;
     *head = node;
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", purgeGarbageNodes__FP19tUnknownGarbageNode);
+INCLUDE_ASM("render/ps2graphicsman", purgeGarbageNodes__FP12tGarbageNode);
 #ifdef SKIP_ASM
-void purgeGarbageNodes(tUnknownGarbageNode* node)
+void purgeGarbageNodes(tGarbageNode* node)
 {
-    tUnknownGarbageNode* next;
+    tGarbageNode* next;
     while (node) {
         next = node->mNext;
         delete node;
@@ -5322,14 +5322,14 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
     header->Unknown38 = reinterpret_cast<tMdfBlendedMatrix*>(data + header->Unknown34);
     header->Unknown3C = reinterpret_cast<tMpfMatrixBlock*>(data + header->Unknown30);
     tMdfBone* bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
-    tUnknownMdfMaterial* materials = reinterpret_cast<tUnknownMdfMaterial*>(data + header->Unknown20);
+    tMdfMaterial* materials = reinterpret_cast<tMdfMaterial*>(data + header->Unknown20);
     header->Unknown40 = morphWeights;
     for (int i = 0; i < header->Unknown46; i++) {
         header->Unknown3C[i].Ids = reinterpret_cast<int*>(data + reinterpret_cast<int>(header->Unknown3C[i].Ids));
     }
     for (int i = 0; i < header->Unknown48; i++) {
         materials[i].Tracks =
-            reinterpret_cast<tUnknownMdfTrack*>(data + reinterpret_cast<int>(materials[i].Tracks));
+            reinterpret_cast<tMdfTrack*>(data + reinterpret_cast<int>(materials[i].Tracks));
         for (int j = 0; j < materials[i].NumTracks; j++) {
             materials[i].Tracks[j].Keys = reinterpret_cast<tMdfKey*>(
                 data + reinterpret_cast<int>(materials[i].Tracks[j].Keys));
@@ -5339,7 +5339,7 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
                 materials[i].Tracks[j].Keys[k].Unknown4 += materials[i].Tracks[j].Keys[k].Unknown0;
             }
         }
-        tUnknownMdfTextureName* name = reinterpret_cast<tUnknownMdfTextureName*>(data + materials[i].TextureId * 32);
+        tMdfTextureName* name = reinterpret_cast<tMdfTextureName*>(data + materials[i].TextureId * 32);
         char* nameText = name->Name;
         char* secondName = name->SecondName;
         if (secondName[0]) {

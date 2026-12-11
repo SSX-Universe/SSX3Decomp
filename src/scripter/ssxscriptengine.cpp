@@ -55,16 +55,16 @@ extern tVideoDB D_0048247C[];
 #endif
 
 // One step of a start sequence (no source name).
-struct tUnknownNISSequenceStep {
+struct tNISSequenceStep {
     /* 0x0 */ eSSXScriptCategory category;
     /* 0x4 */ int viewIndex;
 };
-extern const tUnknownNISSequenceStep D_00481E48[];
-extern const tUnknownNISSequenceStep D_00481E68[];
-extern const tUnknownNISSequenceStep D_00481E80[]; // the network game's start sequence
+extern const tNISSequenceStep D_00481E48[];
+extern const tNISSequenceStep D_00481E68[];
+extern const tNISSequenceStep D_00481E80[]; // the network game's start sequence
 
 // One start sequence per game path.
-const tUnknownNISSequenceStep* kNISStartSequences[4] = {D_00481E48, D_00481E68, D_00481E68, 0};
+const tNISSequenceStep* kNISStartSequences[4] = {D_00481E48, D_00481E68, D_00481E68, 0};
 // A table of 256 ints that no decompiled code reads.
 int D_00445498[256] = {
     0x23, 0x25, 0x26, 0x28, 0x29, 0x29, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 0x30, 0x31, 0x31, 0x32, 0x33,
@@ -2567,7 +2567,7 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
     case 0: {
         cBE::getBE()->getInterface(kInt_Newrace);
         // Pairs of script category and view, ending with a negative category.
-        const tUnknownNISSequenceStep* sequence = kNISStartSequences[cBENewRaceInterface::newRace.cGamePath];
+        const tNISSequenceStep* sequence = kNISStartSequences[cBENewRaceInterface::newRace.cGamePath];
         cBENetworkInterface* network =
             static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
         if (network->getIsNetworkGame()) {

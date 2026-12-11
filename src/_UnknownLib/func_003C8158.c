@@ -15,7 +15,7 @@ typedef struct {
     int Unknown20;  // the CPU byte
     int Unknown24;  // the platform version
     int Unknown28;  // out: the get-frame function
-} tUnknownUnpackInit;
+} tUnpackInit;
 
 // The start of a filter chain node.
 typedef struct {
@@ -24,36 +24,36 @@ typedef struct {
     char Unknown08[0x10];
     short Unknown18;        // the order in the chain
     signed char Unknown1A;  // the priority
-} tUnknownFilter;
+} tFilter;
 
 // A mixer voice (0x60 bytes).
 typedef struct {
     char Unknown00;               // the state
     char Unknown01[0x3F];
-    tUnknownFilter* Unknown40;    // the head of the filter chain
+    tFilter* Unknown40;    // the head of the filter chain
     int Unknown44;                // the get-frame function
-    tUnknownFilter* Unknown48;    // the decoder
-    tUnknownFilter* Unknown4C;    // the time stretcher
+    tFilter* Unknown48;    // the decoder
+    tFilter* Unknown4C;    // the time stretcher
     int Unknown50;
     int Unknown54;
     int Unknown58;
     int Unknown5C;
-} tUnknownMixVoice;
+} tMixVoice;
 
 typedef struct {
     char Unknown00[0x18];
-    void (*Unknown18[6][3])(tUnknownFilter*, tUnknownUnpackInit*); // the decoder inits, by format and play type
+    void (*Unknown18[6][3])(tFilter*, tUnpackInit*); // the decoder inits, by format and play type
     int Unknown60[6][3];                                           // their state sizes
     char UnknownA8[0x1DC - 0xA8];
-    tUnknownMixVoice* Unknown1DC;
-} tUnknownMixer;
+    tMixVoice* Unknown1DC;
+} tMixer;
 
-extern tUnknownMixer sndmix;
+extern tMixer sndmix;
 extern unsigned char D_0050AA62;
 
 void* SNDMEMI_allocz__Fi(int size);
-void SFILTER_add(tUnknownFilter** head, tUnknownFilter* node); // links a node into the chain
-void SFILTER_timestretchinit(tUnknownFilter* node, int data, int voice);   // sets up the time stretcher
+void SFILTER_add(tFilter** head, tFilter* node); // links a node into the chain
+void SFILTER_timestretchinit(tFilter* node, int data, int voice);   // sets up the time stretcher
 
 // Sets up a mixer voice for playback (MIX_playinit in DevvyDont's decomp; name kept func_): clears the voice's
 // state, picks the decoder from the sample format (8, 10, 4, 22, 16, 23) and the play type, allocates and
@@ -62,8 +62,8 @@ void MIX_playinit(int id, int format, int type, int sampleData, int loopStart, i
                    int totalFrames, int sustainStart, int sustainEnd, int unused10, int unused11, int platformVersion,
                    int priority)
 {
-    tUnknownUnpackInit init;
-    tUnknownMixVoice* voice;
+    tUnpackInit init;
+    tMixVoice* voice;
     int n, k;
 
     voice = &sndmix.Unknown1DC[id];

@@ -38,12 +38,12 @@ tARGB kColourHeader(1.0f, 0.5f, 1.0f, 1.0f);
 cFEFlowState gFlowState;
 // festatenet's flag gNetChallengePending (set by the net main menu, cleared by the challenge screens) and the word after
 // it, zeroed by a constructor (unnamed; the PSP initialiser has no such pair).
-struct tUnknownNetChallengeFlags {
-    tUnknownNetChallengeFlags() : Unknown00(0), Unknown04(0) {}
+struct tNetChallengeFlags {
+    tNetChallengeFlags() : Unknown00(0), Unknown04(0) {}
     int Unknown00;
     int Unknown04;
 };
-tUnknownNetChallengeFlags gNetChallengePending;
+tNetChallengeFlags gNetChallengePending;
 tARGB kFEUnknownColour(1.0f, 0.0f, 0.1f, 0.9f);
 tARGB gPopupWhite(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB gPopupBlack(1.0f, 0.0f, 0.0f, 0.0f);

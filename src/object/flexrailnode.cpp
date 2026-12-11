@@ -15,8 +15,8 @@
 #include "world/chunkresolve.h"
 
 // The rail's instance ids while a constructor gathers them: an array of these starts out invalid.
-struct tUnknownRailInstId {
-    tUnknownRailInstId() { Id.m_ID = 0xFFFFFFFF; }
+struct tRailInstId {
+    tRailInstId() { Id.m_ID = 0xFFFFFFFF; }
 
     tResourceID Id;
 };
@@ -321,7 +321,7 @@ cFloatRailNode::cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailDa
     LSpring = data->LSpring;
     LDamp = data->LDamp;
     ForceScale = data->ForceScale;
-    tUnknownRailInstId ids[8];
+    tRailInstId ids[8];
     int meshes[8];
     int count = 0;
     const _tResourceID* id = data->InstIds;
@@ -472,7 +472,7 @@ cSpringRailNode::cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRai
     ASpring = data->ASpring;
     ADamp = data->ADamp;
     TorqueScale = data->TorqueScale;
-    tUnknownRailInstId ids[8];
+    tRailInstId ids[8];
     int meshes[8];
     int count = 0;
     const _tResourceID* id = data->InstIds;

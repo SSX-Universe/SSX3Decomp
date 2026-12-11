@@ -10,33 +10,33 @@ typedef struct {
     short Unknown18;
     char Unknown1A;
     char Unknown1B[0x1D];
-} tUnknownVoiceBus; // 0x38
+} tVoiceBus; // 0x38
 
 typedef struct {
     char Unknown00[0x40];
     char Unknown40[0x10];
-    tUnknownVoiceBus* Unknown50; // allocated on first use
+    tVoiceBus* Unknown50; // allocated on first use
     char Unknown54[0xC];
-} tUnknownVoice; // 0x60
+} tVoice; // 0x60
 
 typedef struct {
     char Unknown00[0xE];
     unsigned char UnknownE;
     char Unknown0F[0x1CD];
-    tUnknownVoice* Unknown1DC; // the mixer's voices
+    tVoice* Unknown1DC; // the mixer's voices
 } tUnknown00515B40;
 
 extern tUnknown00515B40 sndmix;
 extern unsigned char D_0050AA62; // in sndgs
 void* SNDMEMI_allocz__Fi(int size);
-void SFILTER_rsfinit(tUnknownVoiceBus* bus, int unknown1, int unknown2);
-void SFILTER_add(char* list, tUnknownVoiceBus* bus);
-void SFILTER_rsfsetpitch(tUnknownVoiceBus* bus, int pitch);
+void SFILTER_rsfinit(tVoiceBus* bus, int unknown1, int unknown2);
+void SFILTER_add(char* list, tVoiceBus* bus);
+void SFILTER_rsfsetpitch(tVoiceBus* bus, int pitch);
 
 // Sets a mixer voice's pitch (capped at 0x20000), creating its bus on first use.
 void MIX_setpitch(int voice, int pitch)
 {
-    tUnknownVoice* item;
+    tVoice* item;
     if (pitch > 0x20000) {
         pitch = 0x20000;
     }

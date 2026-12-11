@@ -5,7 +5,7 @@ INCLUDE_ASM("_UnknownLib/func_003C4EC8", SNDDRV_memlargest);
 typedef struct {
     unsigned short Start;
     unsigned short Size;
-} tUnknownSegment;
+} tSegment;
 
 // The sound driver's state (only the SPU RAM segment table is named).
 typedef struct {
@@ -14,10 +14,10 @@ typedef struct {
     unsigned short Low;
     unsigned short High;
     unsigned short Max;
-    tUnknownSegment* Segments;
-} tUnknownDriver;
+    tSegment* Segments;
+} tDriver;
 
-extern tUnknownDriver SndDrvPs2;
+extern tDriver SndDrvPs2;
 void SNDDRV_clipsegment(int* start, int* length); // clips a free gap to what the SPU can use
 
 // Finds the largest free block of SPU RAM (SNDPLATFORM_memlargestunused in DevvyDont's decomp; name kept func_):
@@ -29,8 +29,8 @@ int SNDDRV_memlargest(int* out)
     int length;
     int best = 0;
     int i;
-    tUnknownSegment* seg;
-    tUnknownSegment* prev;
+    tSegment* seg;
+    tSegment* prev;
 
     if (SndDrvPs2.Count == 0) {
         start = SndDrvPs2.Low;

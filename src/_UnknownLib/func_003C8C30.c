@@ -7,7 +7,7 @@ typedef struct {
     char Unknown00[0x40];
     char filters[0x1C]; // the head of the voice's filter chain (+0x40)
     void* highpass;     // the high-pass filter node, 0 when none (+0x5C)
-} tUnknownMixVoice;
+} tMixVoice;
 
 // The high-pass filter's 0x120-byte node; only the members this function sets are declared.
 typedef struct {
@@ -17,9 +17,9 @@ typedef struct {
     unsigned short Unknown18; // the priority
     char Unknown1A;
     char Unknown1B[0x105];
-} tUnknownHighpassNode;
+} tHighpassNode;
 
-extern tUnknownMixVoice* D_00515D1C; // the mixer's voices
+extern tMixVoice* D_00515D1C; // the mixer's voices
 extern unsigned short D_0050A912;    // the output rate
 
 void* SNDMEMI_allocz__Fi(int size);
@@ -35,17 +35,17 @@ void SFILTER_modifyHPFFIR8(void* node, int* cfg); // sets cutoff and rate
 void MIX_sethighpass(int voice, int cutoff)
 {
     int sp[2];
-    tUnknownMixVoice* voiceState;
+    tMixVoice* voiceState;
     char* buf;
 
     voiceState = D_00515D1C + voice;
     if (cutoff > 0) {
         if ((char*)voiceState->highpass == 0) {
-            tUnknownHighpassNode* node = (tUnknownHighpassNode*)SNDMEMI_allocz__Fi(0x120);
+            tHighpassNode* node = (tHighpassNode*)SNDMEMI_allocz__Fi(0x120);
             voiceState->highpass = node;
             node->Unknown04 = 0;
-            ((tUnknownHighpassNode*)voiceState->highpass)->Unknown18 = 0x50;
-            ((tUnknownHighpassNode*)voiceState->highpass)->Unknown1A = 0;
+            ((tHighpassNode*)voiceState->highpass)->Unknown18 = 0x50;
+            ((tHighpassNode*)voiceState->highpass)->Unknown1A = 0;
             SFILTER_createHPFFIR8(voiceState->highpass);
             SFILTER_add(voiceState->filters, voiceState->highpass);
         }

@@ -20,11 +20,11 @@ extern char D_00480F30[]; // allocation tag
 extern char D_00537190[]; // 0x40 bytes
 extern int gSharedLoginDeviceFailed; // cleared when a request starts
 // What the constructor passes to SLoginInit; no source name.
-struct tUnknownLoginConfig {
+struct tLoginConfig {
     /* 0x0 */ const struct tSLoginCallbacks* Unknown0;
     /* 0x4 */ int Unknown4;
 };
-extern tUnknownLoginConfig gSharedLoginConfig;
+extern tLoginConfig gSharedLoginConfig;
 extern char gLoginWorkBuffer[]; // the request's work buffer; also the first of two 0x11-byte strings
 extern char gLoginWorkString2[];
 

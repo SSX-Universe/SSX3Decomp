@@ -18,7 +18,7 @@ struct tBlockGroup {
 };
 
 // The pools to make.
-struct tUnknownBlockPoolDesc {
+struct tBlockPoolDesc {
     /* 0x0 */ int NumBlocks;
     /* 0x4 */ int BlockSize;
 };
@@ -27,7 +27,7 @@ struct tUnknownBlockPoolDesc {
 class cBlockMan {
 public:
     int allignSize(int size); // PSP name (and spelling)
-    void init(int numPools, const tUnknownBlockPoolDesc* descs, int alignment); // PSP name
+    void init(int numPools, const tBlockPoolDesc* descs, int alignment); // PSP name
     void* alloc(int size); // PSP name
     void free(void* block); // PSP name
     bool isBlock(void* block); // PSP name: whether block lies inside the pools' memory

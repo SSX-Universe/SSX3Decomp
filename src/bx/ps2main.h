@@ -10,7 +10,7 @@
 void systemInit();
 
 // Loads IOP modules from the disc (placeholder name; the PS2 build only).
-struct tUnknownIopLoader {
+struct tIopLoader {
     // Loads name with args (argLength bytes, NUL-separated); retries on failure when retry is set.
     // Returns the module's result, negative on failure.
     int loadModule(const char* name, int retry, int argLength, const char* args); // descriptive name
@@ -30,7 +30,7 @@ struct tUnknownIopLoader {
     void startPowerOffThread();
 };
 // The loader systemInit and initOnline use (unnamed gp data).
-extern tUnknownIopLoader* gpIopLoader;
+extern tIopLoader* gpIopLoader;
 
 // Save area for the VU0 registers (placeholder name). Size 0x210.
 struct tVu0State {

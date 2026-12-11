@@ -14,7 +14,7 @@ INCLUDE_ASM("_Unknown/func_002560B0", runDnasAuth__Fv);
 // Runs the DNAS authentication to the end, stepping it once a tick (the debug menu's network mode 4; unnamed).
 void runDnasAuth()
 {
-    tUnknownDNASAuth* auth = new ("DNASMAN", 0x20000000, 0) tUnknownDNASAuth;
+    tDNASAuth* auth = new ("DNASMAN", 0x20000000, 0) tDNASAuth;
     auth->loadOverlay(0);
     while (!auth->isLoaded()) {
         auth->update();

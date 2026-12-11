@@ -4,9 +4,9 @@ INCLUDE_ASM("_UnknownLib/func_003BF960", DTSENC_transform3);
 #ifdef SKIP_ASM
 // A stage of the DTS filterbank transform (DTSENC_transformStage3 in the DevvyDont decomp; name kept func_), in small
 // VU0 inline-asm steps.
-typedef struct { float lanes[4]; } __attribute__((aligned(16))) tUnknownV4;
+typedef struct { float lanes[4]; } __attribute__((aligned(16))) tV4;
 
-static inline void vu0LoadRows16(const tUnknownV4 *p) {
+static inline void vu0LoadRows16(const tV4 *p) {
     __asm__ volatile(
         "lqc2       $vf1, 0x0(%0)\n"
         "lqc2       $vf2, 0x10(%0)\n"
@@ -27,7 +27,7 @@ static inline void vu0LoadRows16(const tUnknownV4 *p) {
         : : "r"(p) : "memory");
 }
 
-static inline void vu0StoreFirstRow(tUnknownV4 *d) {
+static inline void vu0StoreFirstRow(tV4 *d) {
     __asm__ volatile("sqc2       $vf1, 0x80(%0)\n" : : "r"(d) : "memory");
 }
 
@@ -50,7 +50,7 @@ static inline void vu0AddNext1to15(void) {
         "vadd.xyzw  $vf15, $vf15, $vf16\n");
 }
 
-static inline void vu0StoreOddSums(tUnknownV4 *d) {
+static inline void vu0StoreOddSums(tV4 *d) {
     __asm__ volatile(
         "sqc2       $vf1, 0x0(%0)\n"
         "sqc2       $vf3, 0x10(%0)\n"
@@ -63,7 +63,7 @@ static inline void vu0StoreOddSums(tUnknownV4 *d) {
         : : "r"(d) : "memory");
 }
 
-static inline void vu0StoreEvenSums(tUnknownV4 *d) {
+static inline void vu0StoreEvenSums(tV4 *d) {
     __asm__ volatile(
         "sqc2       $vf2, 0x90(%0)\n"
         "sqc2       $vf4, 0xA0(%0)\n"
@@ -75,7 +75,7 @@ static inline void vu0StoreEvenSums(tUnknownV4 *d) {
         : : "r"(d) : "memory");
 }
 
-static inline void vu0LoadEvenRows(const tUnknownV4 *p) {
+static inline void vu0LoadEvenRows(const tV4 *p) {
     __asm__ volatile(
         "lqc2       $vf1, 0x100(%0)\n"
         "lqc2       $vf2, 0x120(%0)\n"
@@ -88,7 +88,7 @@ static inline void vu0LoadEvenRows(const tUnknownV4 *p) {
         : : "r"(p) : "memory");
 }
 
-static inline void vu0StoreCopy8(tUnknownV4 *d) {
+static inline void vu0StoreCopy8(tV4 *d) {
     __asm__ volatile(
         "sqc2       $vf1, 0x100(%0)\n"
         "sqc2       $vf2, 0x110(%0)\n"
@@ -101,7 +101,7 @@ static inline void vu0StoreCopy8(tUnknownV4 *d) {
         : : "r"(d) : "memory");
 }
 
-static inline void vu0LoadOddRows(const tUnknownV4 *p) {
+static inline void vu0LoadOddRows(const tV4 *p) {
     __asm__ volatile(
         "lqc2       $vf1, 0x110(%0)\n"
         "lqc2       $vf2, 0x130(%0)\n"
@@ -114,7 +114,7 @@ static inline void vu0LoadOddRows(const tUnknownV4 *p) {
         : : "r"(p) : "memory");
 }
 
-static inline void vu0StoreFirstRow2(tUnknownV4 *d) {
+static inline void vu0StoreFirstRow2(tV4 *d) {
     __asm__ volatile("sqc2       $vf1, 0x180(%0)\n" : : "r"(d) : "memory");
 }
 
@@ -129,7 +129,7 @@ static inline void vu0AddNext1to7(void) {
         "vadd.xyzw  $vf7, $vf7, $vf8\n");
 }
 
-static inline void vu0StoreSums7(tUnknownV4 *d) {
+static inline void vu0StoreSums7(tV4 *d) {
     __asm__ volatile(
         ".set noreorder\n"
         "sqc2       $vf1, 0x190(%0)\n"
@@ -143,7 +143,7 @@ static inline void vu0StoreSums7(tUnknownV4 *d) {
         : : "r"(d) : "memory");
 }
 
-void DTSENC_transform3(tUnknownV4 *src, tUnknownV4 *dst) {
+void DTSENC_transform3(tV4 *src, tV4 *dst) {
     vu0LoadRows16(src);
     vu0StoreFirstRow(dst);
     vu0AddNext1to15();

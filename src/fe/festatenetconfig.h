@@ -17,8 +17,8 @@ class cUIScrollBar;
 class cBEInterface;
 class cBXString;
 class cUITextScroll;
-struct tUnknownNetPlayer;
-struct tUnknownChatMessage;
+struct tNetPlayer;
+struct tChatMessage;
 
 // Which of the challenge popup's rule list boxes an event allows (no source name). Size 0x10.
 struct tChallengeEventOptions {
@@ -149,7 +149,7 @@ public:
     virtual void setupHelp(cUIState* popup); // fills the help popup
     virtual int onNetEvent(int event, void* data); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
-    void addChatMessage(tUnknownChatMessage* message); // adds "name: text" to the chat window
+    void addChatMessage(tChatMessage* message); // adds "name: text" to the chat window
     void onKeyboardDone(); // descriptive name
     void fillPlayerRow(int item, bool unknown); // for the entry of "PlayerListItem00" to "05"
     // Selects the named player in PlayerListMenu.
@@ -216,7 +216,7 @@ public:
     virtual int handleEvent(int event, void* data);
     bool onLoseTransition();
 
-    /* 0x6D0 */ tUnknownDNASAuth* Unknown6D0;
+    /* 0x6D0 */ tDNASAuth* Unknown6D0;
     /* 0x6D4 */ cUIText* mpTextAuth;
     /* 0x6D8 */ cUIThing* mpTextCancel;
     /* 0x6DC */ cUIThing* mpXButton;
@@ -344,7 +344,7 @@ public:
 };
 
 // Shows a player's connection quality (unnamed).
-void fillConnectionQuality(cUIScreen* screen, tUnknownNetPlayer* player);
+void fillConnectionQuality(cUIScreen* screen, tNetPlayer* player);
 
 // Splits "<level>.<name>" and writes the localised level, a space and the name (unnamed).
 void formatPlayerLevel(const char* source, unsigned short* dest);

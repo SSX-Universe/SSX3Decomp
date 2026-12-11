@@ -6,16 +6,16 @@ INCLUDE_ASM("_UnknownLib/func_003C7480", SNDI_defaultspeakers);
 struct SNDSPEAKERLAYOUT6 {
     int Unknown[6];
 };
-struct tUnknownLayout4 {
+struct tLayout4 {
     int Unknown[4];
 };
 
 // The layouts func_003C38E0 pans with (+0x238 of sndgs).
 struct SNDSPEAKERLAYOUTS {
     struct SNDSPEAKERLAYOUT6 a, b, c, d, e;
-    struct tUnknownLayout4 f;
+    struct tLayout4 f;
     int Unknown[2];
-    struct tUnknownLayout4 g;
+    struct tLayout4 g;
 };
 
 extern struct SNDSPEAKERLAYOUTS D_0050AB20;
@@ -24,8 +24,8 @@ extern struct SNDSPEAKERLAYOUT6 sndspkrlayout1;
 extern struct SNDSPEAKERLAYOUT6 sndspkrlayout2;
 extern struct SNDSPEAKERLAYOUT6 sndspkrlayout3;
 extern struct SNDSPEAKERLAYOUT6 sndspkrlayout4;
-extern struct tUnknownLayout4 sndspkrlayout5;
-extern struct tUnknownLayout4 sndspkrlayout6;
+extern struct tLayout4 sndspkrlayout5;
+extern struct tLayout4 sndspkrlayout6;
 
 // Restores the default speaker layouts (SNDI_setDefaultSpeakerLayouts in DevvyDont's decomp; name kept func_): copies
 // the seven default tables (five of six speakers, two of four) into the layouts the panner uses.

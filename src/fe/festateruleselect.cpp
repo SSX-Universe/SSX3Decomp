@@ -1289,7 +1289,7 @@ INCLUDE_ASM("fe/festateruleselect", onNetEvent__22cFEStateBraggingRightsiPv);
 #ifdef SKIP_ASM
 int cFEStateBraggingRights::onNetEvent(int event, void* data)
 {
-    tUnknownBraggingEvent* message = static_cast<tUnknownBraggingEvent*>(data);
+    tBraggingEvent* message = static_cast<tBraggingEvent*>(data);
     switch (event) {
     case 0xFB:
         mMenuCtrl[message->mPlayer].mpPlayerMenu->setSelectedByIndex(message->mRow);

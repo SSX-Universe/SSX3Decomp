@@ -23,7 +23,7 @@ typedef struct {
     int EncodeArg1;
     char Unknown1AF8[4];
     int EncodeArg2;
-} tUnknownDriver;
+} tDriver;
 
 // The sound state (only what the sound thread uses is named).
 typedef struct {
@@ -37,10 +37,10 @@ typedef struct {
     void (*PreTick)(void);
     void (*PostTick)(void);
     volatile unsigned int ServerTick;
-} tUnknownSoundState;
+} tSoundState;
 
-extern tUnknownDriver SndDrvPs2;
-extern tUnknownSoundState sndgs;
+extern tDriver SndDrvPs2;
+extern tSoundState sndgs;
 extern void (*gMutexLockFn)(void);       // locks the sound thread's mutex
 extern void (*gMutexUnlockFn)(void);       // unlocks it
 extern void (*snddtsencode)(void* a, int b, int c); // the DTS encoder

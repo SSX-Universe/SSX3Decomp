@@ -1,11 +1,11 @@
 #include "common.h"
 #include "bx/ps2main.h"
 
-INCLUDE_ASM("_Unknown/func_00319660", getModuleFolder__17tUnknownIopLoaderPc);
+INCLUDE_ASM("_Unknown/func_00319660", getModuleFolder__10tIopLoaderPc);
 #ifdef SKIP_ASM
 #include <stdio.h>
 
-void tUnknownIopLoader::getModuleFolder(char* path)
+void tIopLoader::getModuleFolder(char* path)
 {
     sprintf(path, "%sDATA\\MODULES\\", "cdrom0:\\");
 }

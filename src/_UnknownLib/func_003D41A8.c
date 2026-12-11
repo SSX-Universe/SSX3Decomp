@@ -5,7 +5,7 @@ INCLUDE_ASM("_UnknownLib/func_003D41A8", PATHI_queuenode);
 typedef struct {
     int Unknown0;          // the offset
     unsigned int Unknown4; // the length
-} tUnknownPathLength;
+} tPathLength;
 
 typedef struct {
     short Unknown0;        // the length entry, from 1
@@ -13,14 +13,14 @@ typedef struct {
     unsigned int Unknown4; // bits 20-23: channels; bits 24-27: a multiplier
     unsigned int Unknown8; // bits 8-9: how to choose; bits 20-31: the next node
     unsigned int UnknownC; // flags
-} tUnknownPathNode;
+} tPATHNode;
 
 typedef struct {
     int Unknown00;         // the node
     unsigned int Unknown04; // its length
     int Unknown08;         // the part
     int Unknown0C;         // the stream request
-} tUnknownPathChunk;
+} tPathChunk;
 
 typedef struct {
     char Unknown00[4];
@@ -34,7 +34,7 @@ typedef struct {
     unsigned int Unknown20_24 : 8;
     char Unknown24[0xB];
     unsigned char Unknown2F;   // set when the track follows another
-    tUnknownPathNode* next;    // 0x30
+    tPATHNode* next;    // 0x30
     signed char Unknown34;
     char Unknown35;
     short node;                // 0x36
@@ -48,10 +48,10 @@ typedef struct {
     int request;               // 0x58
     char path[0x80];           // 0x5C
     char Unknown0DC[0x20];
-    tUnknownPathChunk* chunkList; // 0xFC
+    tPathChunk* chunkList; // 0xFC
     char Unknown100[0xC];
     unsigned int Unknown10C;   // when to look again
-} tUnknownPathTrack;
+} tPathTrack;
 
 typedef struct {
     unsigned int Unknown0_0 : 4;
@@ -62,7 +62,7 @@ typedef struct {
     unsigned int Unknown10; // up to the next boundary
     int Unknown14;
     int Unknown18;
-} tUnknownPathTiming;
+} tPathTiming;
 
 typedef struct {
     int Unknown00;             // the leading track
@@ -70,27 +70,27 @@ typedef struct {
     char* data;                // 0x34
     short* offsets;            // 0x38: of the nodes, in words
     char Unknown3C[0x50 - 0x3C];
-    tUnknownPathLength* lengths; // 0x50
+    tPathLength* lengths; // 0x50
     char Unknown54[4];
-    tUnknownPathTrack* tracks[24]; // 0x58
-} tUnknownPathPlayer;
+    tPathTrack* tracks[24]; // 0x58
+} tPATHPlayer;
 
-extern tUnknownPathPlayer* pfstate;
+extern tPATHPlayer* pfstate;
 extern unsigned int milliseconds; // the time now
 extern unsigned int D_0044F79C; // when the last follow-on was queued
 
 int func_002AEAA8(int sound, int index);
 int PATHI_getplayervolume__Fi(int sound);
 int pathxSND_play(int sound, int hold, char* path, int offset, int length, int volume, int part, int flags);
-int PATHI_calcwaitbeat(tUnknownPathNode* node, tUnknownPathTrack* track, tUnknownPathTiming* timing);
-int PATHI_beatinfo(tUnknownPathTrack* track, tUnknownPathTiming* timing);
+int PATHI_calcwaitbeat(tPATHNode* node, tPathTrack* track, tPathTiming* timing);
+int PATHI_beatinfo(tPathTrack* track, tPathTiming* timing);
 
-static inline tUnknownPathNode* PathNode(int index)
+static inline tPATHNode* PathNode(int index)
 {
-    return (tUnknownPathNode*)(pfstate->data + pfstate->offsets[index] * 4);
+    return (tPATHNode*)(pfstate->data + pfstate->offsets[index] * 4);
 }
 
-static inline void LeadTiming(tUnknownPathTrack* track, tUnknownPathTiming* timing)
+static inline void LeadTiming(tPathTrack* track, tPathTiming* timing)
 {
     if (PATHI_beatinfo(track, timing) < 0) {
         timing->Unknown04 = 0;
@@ -101,7 +101,7 @@ static inline void LeadTiming(tUnknownPathTrack* track, tUnknownPathTiming* timi
 static inline int PathOffset(int index)
 {
     int offset = 0;
-    tUnknownPathNode* node;
+    tPATHNode* node;
     if (index < 0 || index >= *(unsigned short*)(pfstate->data + 0x12)) {
         return 0;
     }
@@ -115,17 +115,17 @@ static inline int PathOffset(int index)
 // 92.86%: same behaviour, see docs/problematic_functions.md. EA path library (C).
 // Queues the next piece of a track's current node on its stream, timed against the leading track when it follows
 // one. Returns the stream request, 0 when there is no node, or -9999 when it is too early.
-int PATHI_queuenode(tUnknownPathTrack* self)
+int PATHI_queuenode(tPathTrack* self)
 {
-    tUnknownPathTrack* lead = 0;
+    tPathTrack* lead = 0;
     int offset;
     int how = 0;
     int hold = 0;
     int picked = 0;
     int queued = 0;
-    tUnknownPathTiming timing;
-    tUnknownPathTiming other;
-    tUnknownPathNode* node;
+    tPathTiming timing;
+    tPathTiming other;
+    tPATHNode* node;
     unsigned int i;
 
     int part;
@@ -248,7 +248,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
         }
 
         if (self->request >= 0) {
-            tUnknownPathChunk* record = &self->chunkList[self->chunk];
+            tPathChunk* record = &self->chunkList[self->chunk];
             record->Unknown0C = self->request;
             node = PathNode(self->node);
             record->Unknown00 = self->node;

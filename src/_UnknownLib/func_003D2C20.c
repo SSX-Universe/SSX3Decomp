@@ -6,18 +6,18 @@ INCLUDE_ASM("_UnknownLib/func_003D2C20", PATH_bytesperms);
 typedef struct {
     char Unknown00[0xD];
     unsigned char Voices;
-} tUnknownPathData;
+} tPathData;
 
 typedef struct {
     char Unknown00[0x34];
     int* Data;     // the path data (words)
     char Unknown38[0x14];
     int* Table;    // each voice's first entry, as a word offset into the data
-} tUnknownPathPlayer;
+} tPATHPlayer;
 
 extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
-extern tUnknownPathPlayer* pfstate; // the selected path player
+extern tPATHPlayer* pfstate; // the selected path player
 
 int PATHI_switchproject(int index); // selects a player
 int PATHI_switchvoice(int id);    // selects the player with that id
@@ -35,7 +35,7 @@ int PATH_bytesperms(int pathId, int multiplier)
 {
     float ratio, max;
     unsigned int i;
-    tUnknownPathPlayer* player;
+    tPATHPlayer* player;
     int* base;
     int* segment;
     int rounded;
@@ -54,7 +54,7 @@ int PATH_bytesperms(int pathId, int multiplier)
     }
     player = pfstate;
     base = player->Data;
-    if (((tUnknownPathData*)base)->Voices < i) {
+    if (((tPathData*)base)->Voices < i) {
         return 0;
     }
     for (segment = base + player->Table[i]; segment < base + player->Table[i + 1] - 2; segment += 2) {

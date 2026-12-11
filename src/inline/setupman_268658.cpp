@@ -6,10 +6,10 @@
 #endif
 #include "online/setupman.h"
 
-INCLUDE_ASM("inline/setupman_268658", _$_21tUnknownSetupRowEvent);
+INCLUDE_ASM("inline/setupman_268658", _$_14tSetupRowEvent);
 
-INCLUDE_ASM("inline/setupman_268658", clone__C21tUnknownSetupRowEvent);
+INCLUDE_ASM("inline/setupman_268658", clone__C14tSetupRowEvent);
 
-INCLUDE_ASM("inline/setupman_268658", _$_25tUnknownSetupSettingEvent);
+INCLUDE_ASM("inline/setupman_268658", _$_18tSetupSettingEvent);
 
-INCLUDE_ASM("inline/setupman_268658", clone__C25tUnknownSetupSettingEvent);
+INCLUDE_ASM("inline/setupman_268658", clone__C18tSetupSettingEvent);

@@ -7,18 +7,18 @@ typedef struct {
     char Unknown00[0x18];
     unsigned short rendermode; // which kinds of sample the timbre needs (0x100 or 8)
     char Unknown1A[0xCC - 0x1A];
-} tUnknownTimbre;
+} tTimbre;
 
 // The sound library's C++ functions, by their mangled names.
-int SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER(void** cursor, tUnknownTimbre* timbre);
-void SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi(tUnknownTimbre* timbre, int event);
-void SNDPLATFORM_asyncresolvetimbre(tUnknownTimbre* timbre, char* samples, int* state); // resolves the timbre's samples
+int SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER(void** cursor, tTimbre* timbre);
+void SNDBANKI_userdatacallback__FP15SNDIPATCHHEADERi(tTimbre* timbre, int event);
+void SNDPLATFORM_asyncresolvetimbre(tTimbre* timbre, char* samples, int* state); // resolves the timbre's samples
 
 // Resolves a patch's sample addresses against the uploaded sample data and sends its user data (SNDBANKI_resolve-
 // PatchSamples in DevvyDont's decomp; name kept func_). Returns 0.
 int SNDBANKI_resolvepatch(int type, void* patch, char* mem, int* state)
 {
-    tUnknownTimbre timbre;
+    tTimbre timbre;
     void* cursor;
     int more;
 

@@ -6,7 +6,7 @@ INCLUDE_ASM("_UnknownLib/func_003C2EC8", SNDPLATFORM_setdrylevel);
 typedef struct {
     char Unknown00[8];
     long Unknown08; // one bit per voice: dry (on) or not
-} tUnknownVoiceMask;
+} tVoiceMask;
 
 // The sound system state and one of its channels (SNDGLOBALSTATE and CHANPUB in snd.h, which is C++ only).
 typedef struct {
@@ -18,20 +18,20 @@ typedef struct {
     char Unknown26[0x39];
     signed char DryLevel; // 0x5F
     char Unknown60[0x2C];
-} tUnknownChan;
+} tChan;
 
 typedef struct {
     char Unknown000[0x49];
     unsigned char OutputSpdifMode;
     char Unknown04A[0x1A6];
-    tUnknownChan* Chan; // 0x1F0
-} tUnknownSndGlobal;
+    tChan* Chan; // 0x1F0
+} tSndGlobal;
 
-extern tUnknownSndGlobal sndgs;
+extern tSndGlobal sndgs;
 
 typedef struct {
     char Unknown0000[0xCB0];
-    tUnknownVoiceMask* Unknown0CB0;
+    tVoiceMask* Unknown0CB0;
 } tUnknown0050AD00;
 
 extern tUnknown0050AD00 SndDrvPs2;
@@ -42,7 +42,7 @@ void SNDPLATFORM_setvol__Fi(int chan);
 // dry level is non-zero; the other modes fold the dry level into the volume, so they recompute it.
 void SNDPLATFORM_setdrylevel(int idx)
 {
-    tUnknownChan* channel = &sndgs.Chan[idx];
+    tChan* channel = &sndgs.Chan[idx];
     int i;
     if (channel->RenderMode & 8) {
         for (i = 0; i < channel->NumChan; i++) {

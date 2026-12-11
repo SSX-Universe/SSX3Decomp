@@ -8,35 +8,35 @@ typedef struct {
     int Unknown4;
     int Unknown8;
     unsigned int UnknownC; // 0x20000000: disabled
-} tUnknownEvent;
+} tEvent;
 
 // A path data header: the event count at 0xF.
 typedef struct {
     char Unknown00[0xF];
     unsigned char Unknown0F;
-} tUnknownPathHeader;
+} tPathHeader;
 
 // A path player slot (0x928 bytes).
 typedef struct {
     char Unknown00[0x30];
     unsigned int Unknown30;            // the id
-    tUnknownPathHeader* Unknown34;     // the path data; 0 when the slot is free
+    tPathHeader* Unknown34;     // the path data; 0 when the slot is free
     char Unknown38[8];
     short* Unknown40;                  // the event offsets, in words
     char Unknown44[0xDC - 0x44];
-    tUnknownEvent* UnknownDC[16];      // the pending events
+    tEvent* UnknownDC[16];      // the pending events
     char Unknown11C[0x91C - 0x11C];
     int Unknown91C;                    // their count
     char Unknown920[0x928 - 0x920];
-} tUnknownPlayer;
+} tPlayer;
 
-extern tUnknownPlayer pfstates[];
+extern tPlayer pfstates[];
 extern unsigned char inited;        // the path system is up
 extern int pflock;                  // the selected id
-extern tUnknownPlayer* pfstate;      // the selected slot
+extern tPlayer* pfstate;      // the selected slot
 
 int PATHI_switchproject(int index);                       // selects a slot
-tUnknownEvent* PATHI_copyevent(tUnknownEvent* event); // copies an event into the selected slot's buffer
+tEvent* PATHI_copyevent(tEvent* event); // copies an event into the selected slot's buffer
 int PATH_milliseconds__Fv(void);                        // the time in milliseconds
 
 static __inline__ unsigned int UnkHas(unsigned int a, unsigned int b) { return a & b; }
@@ -56,8 +56,8 @@ int PATH_event(unsigned int mask, short prog)
     prog &= 0xFF;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
-        tUnknownPathHeader* header;
-        tUnknownEvent* event;
+        tPathHeader* header;
+        tEvent* event;
         unsigned int top;
         int k, err;
         if (pfstates[i].Unknown34 == 0)
@@ -76,7 +76,7 @@ int PATH_event(unsigned int mask, short prog)
             result = -13;
             break;
         }
-        event = (tUnknownEvent*)((char*)header + pfstate->Unknown40[prog] * 4);
+        event = (tEvent*)((char*)header + pfstate->Unknown40[prog] * 4);
         if (event->UnknownC & 0x20000000)
             continue;
         err = -8;

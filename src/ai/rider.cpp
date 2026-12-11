@@ -286,9 +286,9 @@ void cRider::addRiderMetrix()
 }
 #endif
 
-INCLUDE_ASM("ai/rider", getEquippedBolts__6cRiderPP16tUnknownCharBolt);
+INCLUDE_ASM("ai/rider", getEquippedBolts__6cRiderPP9tCharBolt);
 #ifdef SKIP_ASM
-int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
+int cRider::getEquippedBolts(tCharBolt** bolts)
 {
     int count = 0;
     cBEBoltInterface* equipment =
@@ -299,7 +299,7 @@ int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
 
     if (cheat) {
         character = cheat;
-        tUnknownCharBolt* bolt = db->getCharBolts(character);
+        tCharBolt* bolt = db->getCharBolts(character);
         int total = db->getNumCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             bolts[count++] = bolt;
@@ -309,7 +309,7 @@ int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
 
     cBEProfileLib* career = equipment->getCareer(AIIndex);
     int total = db->getNumCharBolts(character);
-    tUnknownCharBolt* bolt = db->getCharBolts(character);
+    tCharBolt* bolt = db->getCharBolts(character);
     for (int i = 0; i < total; i++, bolt++) {
         int index = career->Unknown288[bolt->BoltID];
         tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
@@ -321,10 +321,10 @@ int cRider::getEquippedBolts(tUnknownCharBolt** bolts)
 }
 #endif
 
-INCLUDE_ASM("ai/rider", populateMdlLoadList__6cRiderPP16tUnknownCharBolti);
+INCLUDE_ASM("ai/rider", populateMdlLoadList__6cRiderPP9tCharBolti);
 #ifdef SKIP_ASM
 // Adds the model file of each bolt to the load list, then sorts the model files by name.
-void cRider::populateMdlLoadList(tUnknownCharBolt** bolts, int count)
+void cRider::populateMdlLoadList(tCharBolt** bolts, int count)
 {
     for (int i = 0; i < count; i++, bolts++) {
         MdlTexLoader->addMdlFile((*bolts)->Unknown28);
@@ -334,11 +334,11 @@ void cRider::populateMdlLoadList(tUnknownCharBolt** bolts, int count)
 }
 #endif
 
-INCLUDE_ASM("ai/rider", populateTexLoadList__6cRiderPP16tUnknownCharBolti);
+INCLUDE_ASM("ai/rider", populateTexLoadList__6cRiderPP9tCharBolti);
 #ifdef SKIP_ASM
 // Adds the texture file of each bolt to the load list, then sorts the texture files by name. A cheat character
 // uses the bolts' own textures; otherwise the bolt interface builds the path for the rider's profile.
-void cRider::populateTexLoadList(tUnknownCharBolt** bolts, int count)
+void cRider::populateTexLoadList(tCharBolt** bolts, int count)
 {
     cBEBoltInterface* equipment =
         static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
@@ -382,10 +382,10 @@ void cRider::parsePartsFromBuf(void* buf)
     cMdfArchive archive;
     archive.attachArchive(buf);
 
-    tUnknownCharBolt* bolts[50];
+    tCharBolt* bolts[50];
     int count = getEquippedBolts(bolts);
     for (int i = 0; i < count; i++) {
-        tUnknownCharBolt* bolt = bolts[i];
+        tCharBolt* bolt = bolts[i];
         for (int lod = 0; lod < 4; lod++) {
             const char* name = bolt->Unknown18[lod];
             if (name) {
@@ -561,7 +561,7 @@ void cRider::loadRider()
         Unknown88C->setAnimModel(AnimModel);
         LoadingState = 1;
     case 1: {
-        tUnknownCharBolt* bolts[80];
+        tCharBolt* bolts[80];
         int count = getEquippedBolts(bolts);
         AnimModel->init(count + 1, 1);
         MdlTexLoader = new (D_004579A0, 0x100, 0) tRiderLoadList;
@@ -2531,7 +2531,7 @@ void cRider::OnStartObjectUse(int playerId)
         cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
         int total = db->getNumCharBolts(character);
-        tUnknownCharBolt* bolt = db->getCharBolts(character);
+        tCharBolt* bolt = db->getCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             int part = bolt->Unknown10;
             if (part >= 0 && (bolt->Unknown34 & 0x40)) {
@@ -2582,7 +2582,7 @@ void cRider::OnEndObjectUse(int playerId)
         cBEProfileLib* career = equipment->getCareer(AIIndex);
         int character = getIdentity();
         int total = db->getNumCharBolts(character);
-        tUnknownCharBolt* bolt = db->getCharBolts(character);
+        tCharBolt* bolt = db->getCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
             int part = bolt->Unknown10;
             if (part >= 0 && (bolt->Unknown34 & 0x40)) {

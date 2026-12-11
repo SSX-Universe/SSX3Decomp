@@ -14,11 +14,11 @@ typedef struct {
     short Unknown36;
     char Unknown38[0x1C];
     int Unknown54; // the voice's sound
-} tUnknownPathVoice;
+} tPathVoice;
 
 typedef struct {
     char Unknown00[0x58];
-    tUnknownPathVoice* Unknown58[24]; // the voices
+    tPathVoice* Unknown58[24]; // the voices
 } tUnknown0044F420;
 
 extern tUnknown00517610 pfstates[];
@@ -58,7 +58,7 @@ void PATH_stop(unsigned int mask)
         if (PATHI_switchproject(i) == 0)
             continue;
         for (j = 0; j < 24; j++) {
-            tUnknownPathVoice* pathVoice = pfstate[0]->Unknown58[j];
+            tPathVoice* pathVoice = pfstate[0]->Unknown58[j];
             if (pathVoice != 0) {
                 pathxSND_stop(pathVoice->Unknown54);
                 pathVoice->Unknown36 = -1;

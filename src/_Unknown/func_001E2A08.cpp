@@ -23,7 +23,7 @@ void postAggressionMessage(int character, int tick)
         return;
     }
     int index = getCharMessageCategory(character);
-    tUnknownMessageCategory* category = &kCareerMessageCategories[index];
+    tMessageCategory* category = &kCareerMessageCategories[index];
     if (getMessageFlag(index)) {
         if (tick < 5) {
             setMessageFlag(index, false);

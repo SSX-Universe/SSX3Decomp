@@ -10,7 +10,7 @@ typedef struct {
     int Unknown0C;  // the sector
     int Unknown10;  // the sectors left
     char* Unknown14; // the destination
-} tUnknownCdRequest;
+} tCdRequest;
 
 typedef struct {
     int Unknown00;  // flags
@@ -19,7 +19,7 @@ typedef struct {
     int Unknown0C;  // the semaphore
     char Unknown10[0x1C - 0x10];
     char Unknown1C[4]; // the read mode
-    tUnknownCdRequest Unknown20;
+    tCdRequest Unknown20;
     int Unknown38;
     char* Unknown3C; // a sector buffer
 } tUnknown00519C40;
@@ -52,7 +52,7 @@ void SignalSema(int sema);
 // name kept func_).
 int CDVD_recoverread(void)
 {
-    tUnknownCdRequest req;
+    tCdRequest req;
     int tries;
     int busy;
 

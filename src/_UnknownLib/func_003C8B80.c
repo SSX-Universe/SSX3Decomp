@@ -8,7 +8,7 @@ typedef struct {
     char filters[0x14]; // the head of the voice's filter chain (+0x40)
     void* clip;         // the clipping filter node, 0 when none (+0x54)
     char Unknown58[8];
-} tUnknownMixVoice;
+} tMixVoice;
 
 // The clipping filter's 0x50-byte node; only the members this function sets are declared.
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
     char Unknown1A[0x36];
 } CLIPSTATE;
 
-extern tUnknownMixVoice* D_00515D1C; // the mixer's voices
+extern tMixVoice* D_00515D1C; // the mixer's voices
 
 // The sound library's functions (C++ names mangled), the filter chain and the clip filter's helpers.
 void* SNDMEMI_allocz__Fi(int size);
@@ -34,7 +34,7 @@ void SFILTER_clipinit(void* node);              // prepares a new clip node
 // frees it.
 void MIX_setclip(int voice, int level)
 {
-    tUnknownMixVoice* voiceState = D_00515D1C + voice;
+    tMixVoice* voiceState = D_00515D1C + voice;
     if (level > 0) {
         if (voiceState->clip == 0) {
             CLIPSTATE* n = (CLIPSTATE*)SNDMEMI_allocz__Fi(0x50);

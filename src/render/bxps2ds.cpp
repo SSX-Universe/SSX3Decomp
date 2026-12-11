@@ -271,9 +271,9 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
 }
 #endif
 
-INCLUDE_ASM("render/bxps2ds", append__18tUnknownDMAChainerUiUi);
+INCLUDE_ASM("render/bxps2ds", append__11tDMAChainerUiUi);
 #ifdef SKIP_ASM
-void tUnknownDMAChainer::append(unsigned int address, unsigned int tail)
+void tDMAChainer::append(unsigned int address, unsigned int tail)
 {
     if (Unknown0C) {
         unsigned long* tag = reinterpret_cast<unsigned long*>(Unknown10 | 0x30000000);
@@ -302,12 +302,12 @@ void cPS2DeferManager::Init()
     gfx->SetBlendMode(1);
     gfx->SetBlendMode(0x11, 1);
     sDrawState* stateUnknown57488 = gfx->CurrentDrawState();
-    tUnknownDeferStateSlot* slotUnknown57488 = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown57488 = &StateSlots[Unknown51480++];
     slotUnknown57488->State = *stateUnknown57488;
     Unknown57488 = slotUnknown57488;
     gfx->SetBlendMode(2, 1);
     sDrawState* stateUnknown5748C = gfx->CurrentDrawState();
-    tUnknownDeferStateSlot* slotUnknown5748C = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown5748C = &StateSlots[Unknown51480++];
     slotUnknown5748C->State = *stateUnknown5748C;
     Unknown5748C = slotUnknown5748C;
     gfx->SetBlendMode(5);
@@ -315,7 +315,7 @@ void cPS2DeferManager::Init()
     gfx->SetAlphaSort(1, 0);
     gfx->SetPixelTest(1, 3, 0x5C);
     sDrawState* stateUnknown57490 = gfx->CurrentDrawState();
-    tUnknownDeferStateSlot* slotUnknown57490 = &StateSlots[Unknown51480++];
+    tDeferStateSlot* slotUnknown57490 = &StateSlots[Unknown51480++];
     slotUnknown57490->State = *stateUnknown57490;
     Unknown57490 = slotUnknown57490;
     Unknown57484 = Unknown51480;
@@ -413,7 +413,7 @@ static inline void addPacket(cPS2DeferManager* self, const tDeferPacket* packet)
             self->SortSlots[self->NumSortSlots++].Head = created;
         }
     }
-    reinterpret_cast<tUnknownDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(packet->Start),
+    reinterpret_cast<tDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(packet->Start),
                                                                 reinterpret_cast<unsigned int>(packet->End));
     if (packet->Flag != 0) {
         tDeferEntry* previous = self->Unknown67CA0;
@@ -429,7 +429,7 @@ void cPS2DeferManager::SortPackets()
 {
     Unknown67CA0 = 0;
     SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     int bytes = ring->DefaultSize << 4;
     int chunk = bytes / sizeof(tDeferPacket);
     int chunks = mNumSubmitDMA / chunk;
@@ -473,7 +473,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     WriteDrawState(&p);
     RadixSortSlots();
     resetTextureUsage();
-    tUnknownScratchpadRing* ring = SPRMan;
+    tScratchpadRing* ring = SPRMan;
     int mode = ring->Unknown00;
     ring->SetMode(5);
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -709,14 +709,14 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
 
 INCLUDE_ASM("render/bxps2ds", RadixSortSlots__16cPS2DeferManager);
 #ifdef SKIP_ASM
-extern tUnknownDeferSortSlot gRadixSortBuffer[]; // the radix sort's second buffer (no source name)
+extern tDeferSortSlot gRadixSortBuffer[]; // the radix sort's second buffer (no source name)
 
 // Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
 void cPS2DeferManager::RadixSortSlots()
 {
-    tUnknownScratchpadRing* ring = SPRMan;
-    tUnknownDeferSortSlot* src = SortSlots;
-    tUnknownDeferSortSlot* dst = gRadixSortBuffer;
+    tScratchpadRing* ring = SPRMan;
+    tDeferSortSlot* src = SortSlots;
+    tDeferSortSlot* dst = gRadixSortBuffer;
     int count = NumSortSlots;
     int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->GetBuffer(0, -1, 0));
     int i;
@@ -744,7 +744,7 @@ void cPS2DeferManager::RadixSortSlots()
             int n = offsets[(static_cast<unsigned int>(src[k].Unknown0) >> shift) & 0xFF]++;
             dst[n] = src[k];
         }
-        tUnknownDeferSortSlot* other = dst;
+        tDeferSortSlot* other = dst;
         dst = src;
         src = other;
     }

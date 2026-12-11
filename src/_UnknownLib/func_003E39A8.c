@@ -8,9 +8,9 @@ typedef struct {
     int Unknown00;
     int nameLength; // 0x04, the path length stored with each entry
     int Unknown08;
-} tUnknownCdSettings;
+} tCdSettings;
 
-extern tUnknownCdSettings cdoptions;
+extern tCdSettings cdoptions;
 extern int D_0051ED80[]; // set by the comparator when two hashes are equal
 int CDVD_hashname(char* path, int seed); // the path hash
 int fi_cmp(const void* a, const void* b); // compares two entries by hash

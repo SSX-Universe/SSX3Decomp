@@ -7,21 +7,21 @@ typedef struct {
     void* addr;
     int size;
     int mode;
-} tUnknownSifDma;
+} tSifDma;
 
 int FlushCache(int operation);
 int iFlushCache(int operation);
 int sceSifDmaStat(int id);
 int isceSifDmaStat(int id);
-int sceSifSetDma(tUnknownSifDma* data, int count);
-int isceSifSetDma(tUnknownSifDma* data, int count);
+int sceSifSetDma(tSifDma* data, int count);
+int isceSifSetDma(tSifDma* data, int count);
 
 extern int snddrvlastdma[]; // the last transfer
 
 // Sends a block to the IOP once the last transfer is done.
 void SNDDRV_sendblock(void* data, void* addr, int size, int fromInterrupt)
 {
-    tUnknownSifDma transfer;
+    tSifDma transfer;
     transfer.data = data;
     transfer.size = size;
     transfer.addr = addr;

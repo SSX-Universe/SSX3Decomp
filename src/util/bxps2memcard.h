@@ -13,7 +13,7 @@ extern int gLastMcSyncResult; // the result of the last sceMcSync
 extern int gMcInfoFormat;
 
 // A device's slot in cPS2MemCard. Size 0x14; no source name.
-struct tUnknownMemCardDevice {
+struct tMemCardDevice {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Unknown04; // GetFreeSpace returns it; GetFreeSpace gives the current device's
     /* 0x08 */ int Result;    // the last libmc result for the device
@@ -22,7 +22,7 @@ struct tUnknownMemCardDevice {
 };
 
 // A save file's entry in cPS2MemCard. Size 0x78; no source name.
-struct tUnknownMemCardFile {
+struct tMemCardFile {
     /* 0x00 */ int Broken; // set by SetBrokenFile
     /* 0x04 */ int Unknown04; // a non-zero value also counts as broken
     /* 0x08 */ int Disabled;
@@ -193,8 +193,8 @@ public:
     /* 0x00F9 */ char FilePath[0x40];
     /* 0x0139 */ char DirName[0x40];
     /* 0x0179 */ char Unknown0179[0x3];
-    /* 0x017C */ tUnknownMemCardDevice Devices[2];
-    /* 0x01A4 */ tUnknownMemCardFile Files[6];
+    /* 0x017C */ tMemCardDevice Devices[2];
+    /* 0x01A4 */ tMemCardFile Files[6];
     /* 0x0474 */ char Unknown0474[0xC];
     /* 0x0480 */ char Unknown0480[0x10]; // a libmc directory entry, filled by sceMcGetDir
     /* 0x0490 */ int FileSize;           // its FileSizeByte

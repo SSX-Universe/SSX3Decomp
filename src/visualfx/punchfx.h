@@ -9,9 +9,9 @@ class cReplayFramePtr;
 
 // One impact sprite's colour: four floats (no source name). The empty constructor keeps retail's array
 // constructor loop.
-struct tUnknownPunchColor {
-    tUnknownPunchColor() {}
-    tUnknownPunchColor(float first, float rest)
+struct tPunchColor {
+    tPunchColor() {}
+    tPunchColor(float first, float rest)
     {
         Unknown0 = first;
         Unknown4 = rest;
@@ -40,7 +40,7 @@ public:
     void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void render(); // PSP name; placed by the PSP method order (ctor, dtor, reset, update, render)
     /* 0x10 */ t4Vector Unknown10[4];           // sprite positions
-    /* 0x50 */ tUnknownPunchColor Unknown50[4]; // sprite colours
+    /* 0x50 */ tPunchColor Unknown50[4]; // sprite colours
     /* 0x90 */ float Unknown90[4];              // sprite sizes
     /* 0xA0 */ int mActive;
 };

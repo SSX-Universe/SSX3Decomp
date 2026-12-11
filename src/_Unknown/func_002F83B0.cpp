@@ -8,7 +8,7 @@ INCLUDE_ASM("_Unknown/func_002F83B0", fillEmitterTypes0To9__Fv);
 // cAttachedEmitterFX_fillEmitterTypes0To9).
 void fillEmitterTypes0To9()
 {
-    tUnknownAttachedEmitterType* types = gpAttachedEmitterTypes;
+    tAttachedEmitterType* types = gpAttachedEmitterTypes;
     types[0].Particle.NumParticles = 1;
     types[0].Particle.NumBlur = 0;
     types[0].Particle.Duration = -1.0f;

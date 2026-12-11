@@ -9,25 +9,25 @@ typedef struct {
     char Unknown10[0x18];
     short Unknown28; // CHANPUB::masterchan
     char Unknown2A[0x62];
-} tUnknownSndChan; // 0x8C
+} tSndChan; // 0x8C
 
 typedef struct {
     char Unknown00[0x2F];
     unsigned char Unknown2F; // voicesiopcpu
     unsigned char Unknown30; // voicesspu
     char Unknown31[0x1BF];
-    tUnknownSndChan* Unknown1F0;
-} tUnknownSndGlobals;
+    tSndChan* Unknown1F0;
+} tSndGlobals;
 
-extern tUnknownSndGlobals sndgs;
+extern tSndGlobals sndgs;
 
 // Which sample channel (1 to 5) of its master a voice is; 0 when it has no master (the master's own slot 0 also gives
 // 0). Devvy: SNDDRV_getsamplechan.
 int SNDDRV_getsamplechan(int voice)
 {
-    tUnknownSndGlobals* state = &sndgs;
+    tSndGlobals* state = &sndgs;
     int index = voice + state->Unknown30 + state->Unknown2F;
-    tUnknownSndChan* channel;
+    tSndChan* channel;
     int master;
     short* member;
     int slot;

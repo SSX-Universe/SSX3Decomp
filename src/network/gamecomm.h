@@ -41,7 +41,7 @@ struct tSyncSettings {
 };
 
 // The data of a pause packet (type 3). Size 0xC; only the first byte is set. No source name.
-struct tUnknownPauseCmd {
+struct tPauseCmd {
     /* 0x0 */ unsigned char mUnPause;
     /* 0x1 */ char Unknown1[0xB];
 };

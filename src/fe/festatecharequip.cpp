@@ -1032,10 +1032,10 @@ INCLUDE_ASM("fe/festatecharequip", hasOwnedItems__17cFEStateCharEquipP9cBEBoltDB
 #ifdef SKIP_ASM
 int cFEStateCharEquip::hasOwnedItems(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
-    tUnknownCharBolt* list[525];
+    tCharBolt* list[525];
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
-        tUnknownCharBolt* bolt = list[i];
+        tCharBolt* bolt = list[i];
         if (bolt->Unknown34 & 4) {
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
@@ -1051,10 +1051,10 @@ INCLUDE_ASM("fe/festatecharequip", isFolderSoldOut__17cFEStateCharEquipP9cBEBolt
 #ifdef SKIP_ASM
 int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, int folder)
 {
-    tUnknownCharBolt* list[525];
+    tCharBolt* list[525];
     int count = db->listGroupBolts(mCategory, folder, list, -1, 1);
     for (int i = 0; i < count; i++) {
-        tUnknownCharBolt* bolt = list[i];
+        tCharBolt* bolt = list[i];
         if (bolt->Unknown34 & 4) {
             int slot = profile->Unknown288[bolt->BoltID];
             tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
@@ -1070,7 +1070,7 @@ INCLUDE_ASM("fe/festatecharequip", buildItemList__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
 int cFEStateCharEquip::buildItemList(int folder)
 {
-    tUnknownCharBolt* list[525];
+    tCharBolt* list[525];
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     cBEBoltDB* db = cBEBoltInterface::getBoltDB();
     cBEProfileLib* profile = bolts->getCareer(mUserNum, mCategory);
@@ -1080,7 +1080,7 @@ int cFEStateCharEquip::buildItemList(int folder)
     bool equipping = mMode == 1;
     if (equipping) {
         for (int i = 0; i < count; i++) {
-            tUnknownCharBolt* bolt = list[i];
+            tCharBolt* bolt = list[i];
             if (!bolt->mName)
                 continue;
             if (!(bolt->Unknown34 & 4)) {
@@ -1100,7 +1100,7 @@ int cFEStateCharEquip::buildItemList(int folder)
         }
     } else {
         for (int i = 0; i < count; i++) {
-            tUnknownCharBolt* bolt = list[i];
+            tCharBolt* bolt = list[i];
             if (!bolt->mName)
                 continue;
             if (!(bolt->Unknown34 & 4)) {
@@ -1326,7 +1326,7 @@ void cFEStateCharEquip::updateHeading(int folder)
         if (folder == gRootBoltFolder) {
             mpHeadingText->setUnicodeStringByID(GetHashValue32("kT_FECategories"));
         } else {
-            tUnknownCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCategory, folder);
+            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCategory, folder);
             mpHeadingText->setUnicodeStringByID(GetHashValue32(bolt->mName));
         }
     }

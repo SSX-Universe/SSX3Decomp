@@ -2,19 +2,19 @@
 
 INCLUDE_ASM("_UnknownLib/func_003C6320", SNDLINKI_remove);
 #ifdef SKIP_ASM
-typedef struct tUnknownListNode {
-    struct tUnknownListNode* next;
-    struct tUnknownListNode* prev;
-} tUnknownListNode;
+typedef struct tListNode {
+    struct tListNode* next;
+    struct tListNode* prev;
+} tListNode;
 
 typedef struct {
-    tUnknownListNode* head;
-    tUnknownListNode* tail;
+    tListNode* head;
+    tListNode* tail;
     int count;
-} tUnknownList;
+} tList;
 
 // Takes a node off a list.
-void SNDLINKI_remove(tUnknownList* list, tUnknownListNode* node)
+void SNDLINKI_remove(tList* list, tListNode* node)
 {
     if (node == list->head) {
         list->head = node->next;
