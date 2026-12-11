@@ -265,29 +265,25 @@ int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
     } else {
         slot->Unknown2 &= ~0x10;
     }
-    if (equip) {
-        if (wasEquipped) {
-            return 1;
-        }
-        if (exclusive) {
-            int parent = bolt->ParentBoltID;
-            tCharBolt* other = db->getChildBolts(UnknownBC0, parent);
-            int count = db->getNumChildBolts(UnknownBC0, parent);
-            for (int i = 0; i < count; i++, other++) {
-                if (other->BoltID != boltID) {
-                    int index = Unknown288[other->BoltID];
-                    if (index >= 0) {
-                        tBEProfileSlot* entry = &Unknown290[index];
-                        if ((entry->Unknown2 & 0x10) || (other->Unknown34 & 8)) {
-                            if (!setBoltEquipped(other->BoltID, 0)) {
-                                return 0;
-                            }
-                        }
+    if (equip && wasEquipped) {
+        return 1;
+    }
+    if (equip && exclusive) {
+        int parent = bolt->ParentBoltID;
+        tCharBolt* other = db->getChildBolts(UnknownBC0, parent);
+        int count = db->getNumChildBolts(UnknownBC0, parent);
+        for (int i = 0; i < count; i++, other++) {
+            int otherID = other->BoltID;
+            if (otherID != boltID) {
+                int index = Unknown288[otherID];
+                if (index >= 0 && (Unknown290[index].isEquipped() || (other->Unknown34 & 8))) {
+                    if (!setBoltEquipped(otherID, 0)) {
+                        return 0;
                     }
                 }
             }
         }
-    } else if (wasEquipped || always) {
+    } else if (!equip && (wasEquipped || always)) {
         tCharBolt* child = db->getChildBolts(UnknownBC0, boltID);
         int count = db->getNumChildBolts(UnknownBC0, boltID);
         for (int i = 0; i < count; i++, child++) {

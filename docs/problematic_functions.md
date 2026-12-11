@@ -278,7 +278,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `loadNextSlot__18cFEBoltFileManageri` | 92.57% | equivalent | Same loops. 2026-12-09: walking each group with a slot pointer (`file = mSlots[g]; for (i = 0; i < 256; i++, file++)`) gives retail's hoisted 0x12000 stride and per-search constant 3 (79.25% -> 92.43%); keeping the parameter as the original group with a separate bestGroup result gives 92.57%. Left: register allocation (bestUsed and the outer index swap a5/a6), and retail copies the group argument before the first multiply. Tried with the pointer form: the four declaration orders of original/best/bestUsed/file (92.35-92.43%), an `original` copy. Worse: the two searches as one inlined helper (62-64%), a per-group slots local (88.75%). Before: a bestGroup local, reassigning the parameter, `continue`, direct indexing |
 | fe/feboltfilemanager | `compareModelFiles__FPCvT0` | 88.94% | equivalent | Retail loads the manager pointer after both index multiplies and uses other registers. Tried: key locals in either order, pointer arithmetic, a slots pointer, a static inline accessor |
 | fe/feboltfilemanager | `compareTextureFiles__FPCvT0` | 88.94% | equivalent | As compareModelFiles (type 0xB) |
-| be/bedbprofile | `setBoltEquipped__13cBEProfileLibib` | 96.25% | equivalent | Only the last condition's branches (and a return-0 block that follows from them) differ: after the equip/wasEquipped tests retail keeps `bnez equip` to the return 1, ours knows equip is set there and branches unconditionally. Tried both clause orders, nested ifs, early returns, xor and ternary forms, a bool return type and local result flags |
 | be/bedbbolt | `equipFlaggedBolts__9cBEBoltDB` | 98.86% | equivalent | One nop short: retail keeps each looked-up slot in a0 and the record count in a2; ours uses v0/a1 and a0. One loop counter `i` for both loops (DevvyDont) gave 98.60% to 98.86%. Tried (40): pointer and index loops, reused and separate slot locals (one slot local for all three: 94.96%), inline accessors and helpers, findSlot as if/else, an index local and a short index (DevvyDont getEntry_14AFB0) |
 | be/bedbbolt | `compactTables__9cBEBoltDB` | 99.42% | equivalent | Ported from DevvyDont draft. Retail reads the flags word for the first loop and copies it (`lw v0; daddu a0, v0`) before testing bit 7; ours loads it straight into a0. That one copy shifts the rest by 4 bytes (loop alignment nop) and two spill slots (0x3C/0x40) swap. The kept test needs a signed 1-bit bitfield (lbu, dsrl 7), and the four 0x100-0x800 tests need the inline helper (fold merges them into 0xF00 otherwise). Tried: test-then-copy, flags declared outside the loop, numRecords declared first/late, unsigned and wider bitfield types |
 | network/gamecomm | `updateMessageDisplay__9cGameComm` | 97.90% | equivalent | Same instructions and branches; retail keeps this in s3 and the hud state in s2, ours the reverse. Tried: a cUIStateStack* local, declaring the hud/text locals in other places, one chained expression for the hud lookup, !ui |
@@ -1501,13 +1500,6 @@ Only the register of the owner slot and of slot 4: retail puts each findSlot res
 career pointer, dead by then). The inner findSlot (the paired bolt) matches. Tried (2026-12-12, opus-hard-2): one
 `slot` local reused for both (94.96%, one instruction more) or for either one (98.86% / 94.96%), findSlot calls with
 no locals (98.86%), the findSlot ternary written out as an if with a null-initialised local (91.31%).
-
-## be/bedbprofile: `setBoltEquipped__13cBEProfileLibib` (96.25%)
-
-Only block layout at the end: retail keeps a separate `return 0` block after the first child loop (the second
-loop's failure branches to it) and does not thread the `!equip` test of the final condition (a `bnez s7` where ours
-has `b`). Tried (2026-12-12, opus-hard-2): `equip != wasEquipped` (94.97%), `equip ? !wasEquipped : wasEquipped`
-(93.55%), the two terms with their tests swapped (91.61%, right size), a bool return type (no change).
 
 ## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (75.22%)
 
