@@ -687,8 +687,8 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
     }
     command = gFileDevice.Unknown30;
     if (command != 0 && command->priority <= gFileDevice.Unknown08) {
-        gFileDevice.Unknown0C--;
         gFileDevice.Unknown30 = command->next;
+        gFileDevice.Unknown0C--;
     } else {
         command = 0;
     }
