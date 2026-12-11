@@ -3,19 +3,23 @@
 #include "synctask.h"
 #include "thread.h"
 
+// This unit's .data: the tick the timeout below ends at, the tick of the last TIMER_elapsedticks call, and two
+// words nothing in the game reads.
+int timertimeout = 0;
+int timerlastelapsed = 0;
+int D_00450DF0 = 0;
+int D_00450DF4 = 0;
+
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_gettick);
 #ifdef SKIP_ASM
-extern volatile int ticks[];
 
 int TIMER_gettick(void) {
-    return ticks[0];
+    return ticks;
 }
 #endif
 
 INCLUDE_ASM("realcore/system/cmn/timer", TIMER_elapsedticks);
 #ifdef SKIP_ASM
-extern int timerlastelapsed; // the tick of the last TIMER_elapsedticks call
-extern int timertimeout; // the tick the timeout below ends at
 
 // Ticks since the last call.
 int TIMER_elapsedticks(void)
@@ -34,7 +38,7 @@ void TIMER_reset(void)
 {
     int* deadline = &timertimeout;
     timerlastelapsed = 0;
-    ticks[0] = 0;
+    ticks = 0;
     *deadline = 0;
 }
 #endif

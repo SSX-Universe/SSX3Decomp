@@ -2,6 +2,18 @@
 #include "eekernel.h"
 #include "realexit.h"
 #include "realtimer.h"
+#include "abortmsg.h"
+
+// This unit's .data: the timer subroutines, the rate and tick counts, the abort flag and handler, and tmrint's state.
+void (*tmrsub[8])(void) = { 0 };
+int TIMERhz = 0;
+volatile int ticks = 0;
+volatile int libticks = 0;
+int REALabortflag = 0;
+void (*REALabortmessage)(const char* format, ...) = SYSTEM_abortmessage;
+int hTimerId = 0;
+unsigned short uSecTime = 0;
+int bInTimerSubroutine = 0;
 
 // EE timers 0 and 1.
 #define T0_COUNT (*reinterpret_cast<volatile int*>(0x10000000))
@@ -52,8 +64,8 @@ int TIMER_init(int hz)
         int lines;
 
         T0_MODE = 0x83;
-        end = ticks[0] + TIMERhz;
-        while (ticks[0] < end) {
+        end = ticks + TIMERhz;
+        while (ticks < end) {
         }
         lines = T0_COUNT - count;
         T0_COUNT = count;
@@ -95,7 +107,7 @@ int tmrint(int cause)
     T1_COMP = uSecTime + T1_COMP - T1_COUNT;
     T1_COUNT = 0;
     T1_MODE |= 0x400;
-    ticks[0]++;
+    ticks++;
     libticks++;
     for (int i = 0; i < 8; i++) {
         if (tmrsub[i] != 0) {

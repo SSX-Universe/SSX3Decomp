@@ -5,7 +5,6 @@
 #include "stdarg.h"
 #include "stdio.h"
 
-extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
 const char* REALabortfilename = 0; // the source file SYSTEM_abortmessage reports, or NULL
 int REALabortlinenum = 0;          // and its line
 

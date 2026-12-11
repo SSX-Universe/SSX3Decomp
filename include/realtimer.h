@@ -12,9 +12,9 @@ int tmrint(int cause);
 extern int hTimerId;
 extern unsigned short uSecTime;
 // The tick counts are volatile: the timer interrupt advances them while other code waits on them.
-extern volatile int ticks[];
+extern volatile int ticks;
 extern volatile int libticks;
-extern void (*tmrsub[])(void);
+extern void (*tmrsub[8])(void);
 // Nonzero while in a timer client or other interrupt handler; the thread and mutex code then uses the i... calls
 // (PSP name).
 extern int bInTimerSubroutine;

@@ -266,8 +266,10 @@ Left in asm from that block, and why:
   word after hostdevice (single words, since an 8-byte array gets 8-byte alignment from the EE's 64-bit word;
   hostdevice is one pointer, nothing reads a second), cdvd owns `cdoptions` (16 bytes: cdnamesize and UseDisc were its
   NameLength and MediaMode) to cdhashseed. Their strings ("cd:", "host0:", "") are their own .rodata, and
-  pad_owned_data now pads C-owned .rodata to 8 too, so threads' strings start where retail has them. Still open: inittmr's and timer's words (REALabortflag and REALabortmessage sit
-  inside inittmr's piece; the 8 bytes after timerlastelapsed have no type).
+  pad_owned_data now pads C-owned .rodata to 8 too, so threads' strings start where retail has them. inittmr and timer moved too: nothing sits between them in text order, so inittmr owns
+  tmrsub to bInTimerSubroutine (REALabortflag and REALabortmessage included; `ticks` is a single int) and timer the two
+  words after timerlastelapsed. The 0x00450D78 piece (ten unread words, timerlinerate, DEBUG_break's flag) is the rest
+  of realexit's .data.
 - **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
   `&_CharMap0[code]`) falls in the padding between them; usbkbd's own tables (`_CharMap1` at 8, `_CharMap2` at a
   4-byte step) aren't separate arrays as labelled.
