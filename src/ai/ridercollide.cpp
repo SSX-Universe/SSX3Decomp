@@ -653,13 +653,12 @@ bool cRider::checkHandplantCollisions(bool unknown)
 
     float speed = ~Velocity;
     t4Vector direction;
+    tIntersectInfo info;
     if (speed > 27.777779f) {
         direction = Velocity / speed;
     } else {
         direction = getFront();
     }
-
-    tIntersectInfo info;
     t4Vector point = Orientation.P + direction * 300.0f;
     if (!OverlapList->splineIntersect(point, &info, 2, 300.0f)) {
         return false;
@@ -670,7 +669,7 @@ bool cRider::checkHandplantCollisions(bool unknown)
     if (~(info.Ipos - point) > 300.0f) {
         return false;
     }
-    if ((info.Ipos - Orientation.P) * Velocity < 0.0f) {
+    if (Velocity * (info.Ipos - Orientation.P) < 0.0f) {
         return false;
     }
 
