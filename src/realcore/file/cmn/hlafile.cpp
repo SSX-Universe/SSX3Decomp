@@ -42,7 +42,7 @@ void newrequestid(REQUESTSTRUCTtag* req);
 REQUESTSTRUCTtag* locaterequest(int id);
 
 // hlafile's file statics, with their PSP names.
-extern REQUESTSTRUCTtag* request; // the request array (PSP name)
+REQUESTSTRUCTtag* request = 0; // the request array (PSP name); this unit's whole .data
 extern int numrequests; // PSP name
 extern REQUESTQUEUE freequeue; // the queue of free requests (PSP map name, 8 bytes)
 extern int requestidcounter; // PSP name

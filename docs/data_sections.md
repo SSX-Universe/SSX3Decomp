@@ -261,7 +261,8 @@ Left in asm from that block, and why:
   by the crtstuff table at 0x0043CE00): EA PathFinder was built with exceptions, and we build with `-fno-exceptions`.
 - **snd/cmn/stagpat's freekey** (and the byte/short/word after it): the PSP has freekey as a static of
   SNDBANKI_findfreekey, so it moves with that function.
-- **realcore leftovers**: hlafile's D_00450C18 (28 bytes) and filedev/cdvd's words (CDdevicename to cdhashseed:
+- **realcore leftovers**: hlafile moved (manager, 2026-12-12 evening: D_00450C18 was gFileSysOpts + 8, the struct's
+  tail cut off by the piece boundary; hlafile's .data is just `request`), and filedev/cdvd's words (CDdevicename to cdhashseed:
   which file each belongs to isn't settled), inittmr's and timer's words (REALabortflag and REALabortmessage sit
   inside inittmr's piece; the 8 bytes after timerlastelapsed have no type).
 - **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
