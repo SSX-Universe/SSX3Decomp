@@ -722,6 +722,9 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
   stores written out in DevvyDont's order (86.30%), and a static inline taking the marker pointer, in either order
   (no change). Earlier: a switch or a shared element local (both merge the six branches), a loop condition for the
   table's end test, a wrapped or ranged trophy test and function-scope loop counters.
+  2026-12-12 (manager, 5 tries): race markers through `this->` (91.34%), the increment as its own statement
+  (91.26%), `*(mpRaceMarkers + numRace)` for the race case only (83.78%, but 1092 bytes against 1088), the same
+  for all six arrays (59.36%) or all but the increments (62.32%).
 - `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
   stack spill slot. Tried: shared or separate loop counters and locals declared in other places. 2026-12-11 (w2): a text local for setChallengeName + setVisible (94.58), unsigned j (99.33), a background local (93.72), a function-scope j (99.98), pointer arithmetic for the background (97.31), a do/while (94.46), static_cast<cUIThing*> on the background in either loop (99.98), the medal test inverted (76.74). No gain.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
