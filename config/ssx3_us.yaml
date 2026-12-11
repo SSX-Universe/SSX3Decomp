@@ -72,8 +72,6 @@ segments:
       - [0x13180, cpp, ai/riderpath]
       - [0x14138, cpp, ai/airpredictor]
       - [0x14b10, cpp, ai/aistate]
-      - [0x14e70, cpp, _Unknown/func_00113E70]  # needs to be sorted
-      - [0x14e78, cpp, _Unknown/func_00113E78]  # needs to be sorted
       - [0x14e80, cpp, ai/ridercontrol]
       - [0x17938, cpp, _Unknown/func_00116938]  # needs to be sorted
       - [0x17950, cpp, ai/ridermetrix]
@@ -616,7 +614,6 @@ segments:
       - [0x190d00, cpp, sound/banksys]
       - [0x1916b8, cpp, _Unknown/func_002906B8]  # needs to be sorted
       - [0x191b58, cpp, sound/ssxSFX]
-      - [0x19fd18, cpp, _Unknown/cSSXAudio_29ED18]
       - [0x1a00a0, cpp, sound/ssxSpeech]
       - [0x1a5b68, cpp, _Unknown/func_002A4B68]  # needs to be sorted
       - [0x1a5ba8, cpp, sound/crowdsys]
@@ -1036,7 +1033,6 @@ segments:
       - [0x25a228, cpp, object/animdelta]
       - [0x25a460, cpp, object/splinemodifier]
       - [0x25c670, cpp, object/railmodifier]
-      - [0x25dfe0, cpp, _Unknown/func_0035CFE0]  # needs to be sorted
       - [0x25dfe8, cpp, object/rollermodifier]
       - [0x2600b8, cpp, object/texflipmodifier]
       - [0x2606e8, cpp, object/uvscrollmodifier]
@@ -1258,8 +1254,7 @@ segments:
       - [0x2ace40, cpp, world/ps2chunkresolve]
       - [0x2ad7c8, cpp, world/wscriptcache]
       - [0x2ae188, cpp, _Unknown/func_003AD188]  # needs to be sorted
-      - [0x2ae198, cpp, _Unknown/func_003AD198]  # needs to be sorted
-      - [0x2ae1a8, cpp, world/worldinterface]
+      - [0x2ae198, cpp, world/worldinterface]
       - [0x2ae250, cpp, _Unknown/func_003AD250]  # needs to be sorted
       - [0x2ae290, cpp, _Unknown/func_003AD290]  # needs to be sorted
       - [0x2aec18, cpp, _Unknown/func_003ADC18]  # needs to be sorted
@@ -1394,7 +1389,6 @@ segments:
       - [0x2b5478, cpp, shape/cmn/shpclone]
       - [0x2b5708, cpp, shape/cmn/shpisclut]
       - [0x2b5740, cpp, realcore/codec/cmn/unpack]
-      - [0x2b59b0, c, _UnknownLib/func_003B49B0]  # needs to be sorted
       - [0x2b59d0, cpp, _UnknownLib/REF_decode]  # needs to be sorted
       - [0x2b5d00, cpp, realcore/codec/cmn/refsize]
       - [0x2b5dd8, cpp, snd/cmn/ssysinit]
@@ -1928,8 +1922,7 @@ segments:
       - [0x2e3190, cpp, realcore/file/cmn/loadpack]
       - [0x2e3310, c, _UnknownLib/FILE_loadpackatz]  # needs to be sorted
       - [0x2e3470, c, _UnknownLib/FILE_loadpackat]  # needs to be sorted
-      - [0x2e3490, cpp, _UnknownLib/func_003E2490]  # BIG_stricmp: realcore BIG code (locatbig), C++ like BIG_debuginfo
-      - [0x2e3500, cpp, realcore/file/cmn/locatbig]
+      - [0x2e3490, cpp, realcore/file/cmn/locatbig]
       - [0x2e4020, cpp, _UnknownLib/func_003E3020]  # needs to be sorted
       - [0x2e4098, c, _UnknownLib/func_003E3098]  # needs to be sorted
       - [0x2e4208, cpp, _UnknownLib/func_003E3208]  # needs to be sorted
@@ -1979,17 +1972,8 @@ segments:
       - [0x2e7448, cpp, realcore/system/cmn/memfill]
       - [0x2e7574, asm]  # MEM_copy + func_003E665C: the second branches into the first
       - [0x2e7690, c, _UnknownLib/func_003E6690]  # needs to be sorted
-      - [0x2e76f0, c, _UnknownLib/func_003E66F0]  # needs to be sorted
-      - [0x2e77f8, c, netgame/netgamelink]
-      - [0x2e7d78, c, _UnknownLib/func_003E6D78]  # needs to be sorted
+      - [0x2e76f0, c, netgame/netgamelink]
       - [0x2e7e08, c, netgame/netgameutil]
-      - [0x2e7fc8, c, _UnknownLib/func_003E6FC8]  # needs to be sorted
-      - [0x2e8038, c, _UnknownLib/func_003E7038]  # needs to be sorted
-      - [0x2e80b8, c, _UnknownLib/func_003E70B8]  # needs to be sorted
-      - [0x2e8120, c, _UnknownLib/func_003E7120]  # needs to be sorted
-      - [0x2e81b0, c, _UnknownLib/func_003E71B0]  # needs to be sorted
-      - [0x2e8218, c, _UnknownLib/func_003E7218]  # needs to be sorted
-      - [0x2e82a0, c, _UnknownLib/func_003E72A0]  # needs to be sorted
       - [0x2e8340, c, dirtysock/protoping-e]
       - [0x2e86a8, c, dirtysock/lobbyapi]
       - [0x2ebe68, c, dirtysock/tags]

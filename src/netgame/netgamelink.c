@@ -18,6 +18,50 @@ extern int sLinkStatusState[];
 extern int sLinkRecvState[];
 extern int sLinkSendState[];
 
+// DirtySock rpc helpers, declared the same way in netgame/netgamelink.
+int RpcBind(void* call, int module, int command);
+int RpcCall(void* call, int sync, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6,
+            void* arg7);
+void RpcBuffer(void* buffer, int length);
+void* RpcAlloc(int size); // realmem.h declares it too, but that header is C++ only
+
+INCLUDE_ASM("netgame/netgamelink", NetGameLinkCreate);
+#ifdef SKIP_ASM
+// Makes the EE side of a game link: one block holds the ref, the 64-byte aligned status, receive and ack buffers,
+// all registered with the rpc layer, then the IOP side is asked to create its half ('gmlk' 'crea'). The owner
+// argument isn't used.
+NetGameLinkRefT* NetGameLinkCreate(void* comm, int owner, int bufLen)
+{
+    char call[0x10];
+    int size;
+    int buf;
+    NetGameLinkRefT* link;
+
+    size = bufLen + 0x394;
+    link = (NetGameLinkRefT*)RpcAlloc(size);
+    memset(link, 0, size);
+    // buf is advanced in place through the three 64-byte aligned buffers.
+    buf = ((int)link + 0x1BF) & ~0x3F;
+    link->recvBuf = (char*)buf;
+    link->statusBusy = -1;
+    link->unk168 = bufLen;
+    buf += bufLen;
+    buf += 0x3F;
+    buf &= ~0x3F;
+    link->sendSize = bufLen;
+    link->statusBuf = (NetGameLinkStatusT*)buf;
+    buf += 399;
+    buf &= ~0x3F;
+    link->sendAck = (int*)buf;
+    RpcBuffer(link->statusBuf, 0x150);
+    RpcBuffer(link->recvBuf, link->unk168);
+    RpcBuffer(link->sendAck, 4);
+    RpcBind(call, 'gmlk', 'crea');
+    RpcCall(call, 1, (int)comm, bufLen, (int)&link->sendAck, 4, 0, 0, 1, link);
+    return link;
+}
+#endif
+
 INCLUDE_ASM("netgame/netgamelink", NetGameLinkDestroy);
 #ifdef SKIP_ASM
 void NetGameLinkDestroy(NetGameLinkRefT* link)
@@ -139,5 +183,19 @@ int NetGameLinkSend(NetGameLinkRefT* link, void* packet, int len)
     RpcBind(sLinkSendState, 'gmlk', 'send');
     RpcCall(sLinkSendState, 1, link->handle, 0, (int)packet, len, 0, 0, 0, 0);
     return 1;
+}
+#endif
+
+INCLUDE_ASM("netgame/netgamelink", NetGameLinkControl);
+#ifdef SKIP_ASM
+extern char D_0051EED8[];
+
+// Sends the 'gmlk' module's 'ctrl' command with a value and returns its result.
+int NetGameLinkControl(const int* link, int command, int value)
+{
+    int result;
+    RpcBind(D_0051EED8, 'gmlk', 'ctrl');
+    RpcCall(D_0051EED8, 1, *link, command, (int)&value, 4, 0, 0, 1, &result);
+    return result;
 }
 #endif

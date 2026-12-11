@@ -234,3 +234,12 @@ void cShutdownHandler::OnGainState(cAI& ai)
 }
 #endif
 
+INCLUDE_ASM("ai/aistate", OnUpdate__16cShutdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cShutdownHandler::OnUpdate(cAI& ai) {}
+#endif
+
+INCLUDE_ASM("ai/aistate", OnLoseState__16cShutdownHandlerR3cAI);
+#ifdef SKIP_ASM
+void cShutdownHandler::OnLoseState(cAI& ai) {}
+#endif

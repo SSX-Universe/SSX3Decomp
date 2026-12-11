@@ -7,6 +7,15 @@
 #include "ai/ai.h"
 #include "ai/rider.h"
 
+INCLUDE_ASM("world/worldinterface", getOcclusionMan__Fv);
+#ifdef SKIP_ASM
+// Returns the game's occlusion manager.
+cOcclusionMan* getOcclusionMan()
+{
+    return SSXApp->Game->OcclusionMan;
+}
+#endif
+
 INCLUDE_ASM("world/worldinterface", flushWorldLightCache__15cWorldInterface);
 #ifdef SKIP_ASM
 void cWorldInterface::flushWorldLightCache()

@@ -314,3 +314,7 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
 }
 #endif
 
+INCLUDE_ASM("object/railmodifier", render__13cRailModifier);
+#ifdef SKIP_ASM
+void cRailModifier::render() {}
+#endif

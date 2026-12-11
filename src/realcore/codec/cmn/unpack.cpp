@@ -98,3 +98,11 @@ int unpacksizez(const void* src)
     return len;
 }
 #endif
+
+INCLUDE_ASM("realcore/codec/cmn/unpack", unpacksize);
+#ifdef SKIP_ASM
+int unpacksize(const void* src)
+{
+    return unpacksizez(src);
+}
+#endif
