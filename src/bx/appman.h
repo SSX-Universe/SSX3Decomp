@@ -27,11 +27,11 @@ public:
     virtual bool isLoadDone();
     virtual void prepause();
     virtual void postpause();
-    virtual void halt(); // descriptive name
+    virtual void halt(); // PSP name (cPSPExecutionMan::halt overrides it, ssxa map)
     virtual void signalHalt();
     void checkHalt(bool signal);
     static cExecutionMan* getTheExecutionMan();
-    void halt(void (*callback)(void* data), void* data); // descriptive name
+    void halt(void (*callback)(void* data), void* data); // PSP name (ssxa map)
     // Runs cAppMan's timer function (PSP name).
     void timerFunction();
 
@@ -92,7 +92,7 @@ public:
     void postpause() { ExecutionMan->postpause(); }
     // The application manager (small data, PSP name).
     static cAppMan* TheAppMan;
-    void halt(void (*callback)(void* data), void* data); // descriptive name
+    void halt(void (*callback)(void* data), void* data); // PSP name (ssxa map)
     int getTick() { return Tick; }
     int getTimerHz() { return TimerHz; }
     bool isLoading() { return LoadingModule != 0; }

@@ -39,9 +39,9 @@
   <text x="24" y="304" class="label">Function names</text>
   <text x="616" y="304" class="pct" text-anchor="end">97.48%</text>
   <rect x="24" y="314" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="314" width="491.3" height="18" rx="4" class="done"/>
-  <rect x="515.3" y="314" width="85.8" height="18" class="created"/>
-  <text x="24" y="346" class="detail">13,706 of 14,061 functions named · 11,669 original (green) · 2,037 created (blue)</text>
+  <rect x="24" y="314" width="491.5" height="18" rx="4" class="done"/>
+  <rect x="515.5" y="314" width="85.6" height="18" class="created"/>
+  <text x="24" y="346" class="detail">13,706 of 14,061 functions named · 11,673 original (green) · 2,033 created (blue)</text>
   <text x="24" y="364" class="label">Variable names</text>
   <text x="616" y="364" class="pct" text-anchor="end">99.43%</text>
   <rect x="24" y="374" width="592" height="18" rx="4" class="track"/>
