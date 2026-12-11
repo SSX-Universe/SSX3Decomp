@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uitextscroll.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003A6250.
+// follow inline/uitextscroll_3A62A0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uitextscroll.h"

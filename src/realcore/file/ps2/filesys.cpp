@@ -9,8 +9,8 @@
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 extern int cdnamesize;
 
-// Take a free operation and a free open-file slot (PSP names and signatures; _UnknownLib/reserveop and
-// _UnknownLib/reservehandle).
+// Take a free operation and a free open-file slot (PSP names and signatures; realcore/file/ps2/filesys and
+// realcore/file/ps2/filesys).
 FILEOPERATION_def* reserveop();
 HANDLE_def* reservehandle();
 // Reports a failed operation (PSP name and signature).

@@ -2,7 +2,7 @@
 #define FE_MESSAGERECORD_H
 
 // The career message tables, apart from messagecenter.h so the front end's static initialiser
-// (_Unknown/func_002127E8, which defines gCareerMessageRecords) needn't include fe/ovstates.h: its cOVState
+// (fe/all_in_one_fe2, which defines gCareerMessageRecords) needn't include fe/ovstates.h: its cOVState
 // constructor's " " literal would land at the start of that unit's .sdata.
 
 #include "common.h"

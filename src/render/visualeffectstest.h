@@ -3,7 +3,7 @@
 
 #pragma interface
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // The HUD test and world painter display settings that cVisualEffectsTestMenu edits (PSP names, in the PSP
 // order; the PSP's m_lastElementId has no PS2 counterpart in this block). Retail vtable 0x00492FD0.

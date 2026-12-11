@@ -257,7 +257,7 @@ public:
     bool IsSuperpipeLocation(int location); // true for locations 11 to 13; see docs/unnamed_symbols.md
     void BigChallengeComplete(); // PSP name
     void CountdownGateDrop(); // PSP name (by order); cGFGateState::update calls it when the start gate opens
-    // The body of cMusicSys slot 1 for cSSXAudio: plays one beat of a loop (_Unknown/cSSXAudio_28BF78).
+    // The body of cMusicSys slot 1 for cSSXAudio: plays one beat of a loop (SetMusicMode, in sound/ssxMusic).
     int MusicBeatCallback(class cMonitorInstance* cue);
     void func_0028C8C0(int value); // sets the member at 0x6250
     void SetMusicMode(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
@@ -642,7 +642,7 @@ public:
     void SetActivePlayList(const char* name);
     int DelayMonitorTriggers();
     int HandleDelayMonitorTriggers(); // the monitor callback DelayMonitorTriggers posts
-    void StopTone(float fadeTime); // _Unknown/StopTone
+    void StopTone(float fadeTime); // sound/ssxSFX
     void ResetAttachedSounds();
     void TurboOff(class cRider* rider); // PSP name
     void ReactToWPMusicEvent(cRider* rider, tWPInGameData* data); // sound/ssxMusic

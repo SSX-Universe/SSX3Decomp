@@ -18,7 +18,7 @@
 #include "intersect/bxnash.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "ai/rideranim.h"
 
 INCLUDE_ASM("ai/motion/wipeoutmotion", __14cWipeoutMotioni);

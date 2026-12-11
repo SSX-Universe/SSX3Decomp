@@ -177,7 +177,7 @@ STATIC_INIT_UNITS = static_init_units()
 # strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
 # EA's realcore, snd, shape and netgame libraries address their globals absolutely (lui/addiu), never through
 # $gp. So does EA's PathFinder (lib/path, 0x003CFC30-0x003D6497). DirtySock and the 0x003D6498-0x003DBFFF library
-# do use $gp, so _UnknownLib and dirtysock/ keep the default,
+# do use $gp, so dirtysock/ and that library keep the default,
 # except DirtyDnas and DirtyElf, which address their globals and strings absolutely too.
 # realcore/file/cmn/locatbig is C++ (the PSP map mangles BIG_debuginfo and its statics) but was built without
 # -fforce-addr: retail keeps the inlined getm reader's pointer in a register (addiu a0,s0,12; lbu 0xc(s0);
@@ -187,14 +187,12 @@ UNIT_CFLAGS = {
                # EA PathFinder was C before it was C++ here: retail reads its globals the way plain-C units do, without -fforce-addr.
                "src/lib/path/": " -G0 -fno-force-addr",
                # the RCMP movie library's decoder (rcmpbase, the PS2 Sony codec and its MPEG-2 header reader): -G0 like
-               # the rest of the 0x3AE000-0x3D5FFF library range (G0_UNKNOWNLIB_RANGE below)
+               # the rest of the 0x3AE000-0x3D5FFF library range
                "src/decoder/": " -G0",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
                "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr",
-               # FILEDEV_init: realcore file code split out to _UnknownLib; reaches its globals by lui/%lo like realcore
-               "src/_UnknownLib/func_003E3020.cpp": " -G0",
                # The RCMP movie library was built with RTTI, unlike the game code: word 1 of its retail vtables
                # (CODEC 0x456810, PS2_SONY_CODEC_INTERNAL 0x456850, RCMP_SYSTEM 0x456890, DECODER 0x4568A8) points
                # at each class's __tf function, where RTTI off leaves 0. These inline units emit those functions.
@@ -207,46 +205,16 @@ UNIT_CFLAGS = {
                # the PS2 sound driver: built without -fforce-addr, as SNDDRV_setupiopfx, startnexttransfer, queuetransfer,
                # playtimbre and SNDPLATFORM_init only match that way (address bases kept apart). Says nothing about C or C++.
                "src/snd/ps2/snddrv.cpp": " -fno-force-addr",
-               # AV_SUBTITLE_ARRAY (RCMP movie library): -G0 like the library's _UnknownLib units (G0_UNKNOWNLIB_RANGE).
+               # AV_SUBTITLE_ARRAY (RCMP movie library): -G0 like the rest of that library.
                "src/av/cmn/avsubtitle.cpp": " -G0",
-               # the RCMP Ps2AvPlayer (0x3ADDC0-0x3AEACF): its globals and float constants are absolute, as in the -G0
-               # _UnknownLib range it was split from
+               # the RCMP Ps2AvPlayer (0x3ADDC0-0x3AEACF): its globals and float constants are absolute, as in the rest
+               # of the -G0 library range
                "src/av/ps2/ps2avplayer.cpp": " -G0",
                }
 
-# _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds
-# their float constants inline (lui/ori/mtc1) and reads their globals by lui/%lo. No gp-relative access is in this
-# range (the gp-using library starts at 0x3EF000 and keeps -G8).
-G0_UNKNOWNLIB_RANGE = (0x3AE000, 0x3D6000)
-
-
-def _unknownlib_starts():
-    """Start address of every _UnknownLib unit, from its segment in the splat yaml (vram = file offset + 0xFF000)."""
-    starts = {}
-    seg = re.compile(r"^\s*- \[0x([0-9a-fA-F]+), (?:c|cpp), (_UnknownLib/[^\]\s]+)\]")
-    for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "ssx3_us.yaml")):
-        m = seg.match(line)
-        if m:
-            starts.setdefault(m.group(2), int(m.group(1), 16) + 0xFF000)
-    return starts
-
-
-_UNKNOWNLIB_STARTS = None
-
-
 def unit_cflags(src_paths) -> str:
-    global _UNKNOWNLIB_STARTS
     paths = [str(s).replace("\\", "/") for s in src_paths]
-    flags = "".join(flags for prefix, flags in UNIT_CFLAGS.items() if any(p.startswith(prefix) for p in paths))
-    if any(p.startswith("src/_UnknownLib/") for p in paths):
-        if _UNKNOWNLIB_STARTS is None:
-            _UNKNOWNLIB_STARTS = _unknownlib_starts()
-        for p in paths:
-            unit = os.path.splitext(p[len("src/"):])[0]
-            start = _UNKNOWNLIB_STARTS.get(unit)
-            if start is not None and G0_UNKNOWNLIB_RANGE[0] <= start < G0_UNKNOWNLIB_RANGE[1]:
-                return flags + " -G0"
-    return flags
+    return "".join(flags for prefix, flags in UNIT_CFLAGS.items() if any(p.startswith(prefix) for p in paths))
 
 
 def cpp_current_rule(src_paths) -> str:

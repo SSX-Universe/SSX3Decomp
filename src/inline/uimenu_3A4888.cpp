@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uimenu.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cListNode.
+// follow ui/uidef.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uimenu.h"

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uimenu.h (see src/inline/README.md). In retail they follow
-// _Unknown/func_003A4FB8 (cUIIcon::setTileUV(float, float)).
+// inline/uiicon_3A4DF0 (cUIIcon::setTileUV(float, float)).
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uimenu.h"

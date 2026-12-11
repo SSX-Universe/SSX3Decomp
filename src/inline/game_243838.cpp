@@ -3,10 +3,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
-#pragma implementation "cAppModule.h"
+#pragma implementation "appmodule.h"
 #endif
 #include "main/game.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 
 INCLUDE_ASM("inline/game_243838", _$_5cGame);
 

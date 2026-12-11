@@ -1,7 +1,7 @@
 #ifndef UI_UILISTBOX_H
 #define UI_UILISTBOX_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"

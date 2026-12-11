@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in replay.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002F7BD8.
+// follow inline/lensfx_2F7BD0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "replay.h"

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in rendertoggles.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003961A8.
+// follow inline/rendertoggles_3961D8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "rendertoggles.h"

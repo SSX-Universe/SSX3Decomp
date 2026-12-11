@@ -5,7 +5,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "loadscreens.h"
-#pragma implementation "cGameLoadState.h"
+#pragma implementation "gameloadstate.h"
 #pragma implementation "feloadhintstate.h"
 #pragma implementation "festateload.h"
 #pragma implementation "feloadstateinlodge.h"
@@ -13,7 +13,7 @@
 #pragma implementation "streampause.h"
 #endif
 #include "main/loadscreens.h"
-#include "_Unknown/cGameLoadState.h"
+#include "main/gameloadstate.h"
 #include "fe/feloadhintstate.h"
 #include "fe/festateload.h"
 #include "fe/feloadstateinlodge.h"

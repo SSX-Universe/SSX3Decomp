@@ -7,7 +7,7 @@
 #pragma implementation "opaquevirtual.h"
 #endif
 #include "util/menu.h"
-#include "_Unknown/opaquevirtual.h"
+#include "visualfx/opaquevirtual.h"
 
 INCLUDE_ASM("inline/menu_2D39F8", zeroValue__9cMenuItem);
 
@@ -151,7 +151,7 @@ INCLUDE_ASM("inline/menu_2D39F8", setCaption__14cGraphMenuItemPCc);
 
 INCLUDE_ASM("inline/menu_2D39F8", _$_10cErrorMenu);
 
-// A second out-of-line copy of cOpaqueVirtual's inline destructor (the first, _Unknown/func_002D4030, carries the
+// A second out-of-line copy of cOpaqueVirtual's inline destructor (the first, visualfx/opaquevirtual, carries the
 // name); config/copy_names.txt gives this copy the retail placeholder name.
 INCLUDE_ASM("inline/menu_2D39F8", func_002D3FD8);
 

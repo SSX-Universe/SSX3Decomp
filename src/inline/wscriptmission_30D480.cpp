@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in wscriptmission.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_0030D478.
+// follow inline/wscripttask_30D420.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "wscriptmission.h"

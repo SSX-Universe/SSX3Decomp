@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in game.h, memcard.h, gamemodeman.h, input.h, gameobjnodes.h, streampause.h,
-// gamecomm.h (see docs/decomp_workflow.md, "Inline copies"). In retail they follow _Unknown/func_00244238.
+// gamecomm.h (see docs/decomp_workflow.md, "Inline copies"). In retail they follow inline/gamestate_243C80.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "game.h"
@@ -33,7 +33,7 @@
 #include "world/streamman.h"
 #include "intersect/bxnash.h"
 #include "sound/icepick/worldsound.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "object/skybox.h"
 #include "bx/bigfile.h"
 #include "bx/bxstring.h"

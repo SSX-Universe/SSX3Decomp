@@ -1,14 +1,14 @@
 #ifndef VISUALFX_AVALANCHE_H
 #define VISUALFX_AVALANCHE_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"
 #include "object/instancenode.h"
 #include "render/particle.h"
 #include "object/particlenode.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 struct tAvalanche;
 class cReplayFramePtr;
@@ -213,7 +213,7 @@ struct tAvalanchePositionalData {
 // cVisualEffect's). Only what decompiled code uses is declared.
 class cAvalanche : public cVisualEffect {
 public:
-    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    // Static accessors, in member order (their out-of-line copies are in src/inline units).
     static int& Enable() { return m_Enable; }
     static int& Recalc() { return m_Recalc; }
     static float& Brightness() { return m_Brightness; }

@@ -123,7 +123,7 @@ struct tTexMemMan {
     /* 0x23EC */ char Unknown23EC[0x4];
 };
 
-// The uncached address of a range, and its release (defined in their own _Unknown units).
+// The uncached address of a range, and its release (defined in their own src/inline units).
 void* loadScratchpad(void* ptr, int size, int mode);
 void storeScratchpad(void* ptr, int size, int mode);
 

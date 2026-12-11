@@ -3,7 +3,7 @@
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 
 // A front-end screen that fades in and out. Only the members used by decompiled code are declared.
 class cFadeScreen : public cAppModule {

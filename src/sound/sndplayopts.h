@@ -79,7 +79,7 @@ public:
     void OPTS_CloseOnEnd(bool close);
     void OPTS_TwoPlayerPan(bool pan);
     void OPTS_TwoPlayerSide(int side);
-    // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; _Unknown/OPTS_Radius).
+    // Sets mRadius, and mVanish to vanish, or to radius when vanish is negative (unnamed; sound/sndplayopts).
     void OPTS_Radius(float radius, float vanish);
 
     // virtual base pointer (cSoundSys) at 0x0

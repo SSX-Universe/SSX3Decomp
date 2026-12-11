@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in magnetmodifier.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003619D8.
+// follow inline/parentmodifier_3618C8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "magnetmodifier.h"

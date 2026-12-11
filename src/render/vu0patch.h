@@ -1,5 +1,5 @@
-#ifndef UNKNOWN_TVU0PATCH_H
-#define UNKNOWN_TVU0PATCH_H
+#ifndef RENDER_VU0PATCH_H
+#define RENDER_VU0PATCH_H
 
 #include "common.h"
 #include "vector.h"
@@ -29,4 +29,4 @@ struct tVu0Patch {
 
 extern tVu0Patch gVu0Patch;
 
-#endif /* UNKNOWN_TVU0PATCH_H */
+#endif /* RENDER_VU0PATCH_H */

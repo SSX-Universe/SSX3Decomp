@@ -153,14 +153,14 @@ extern "C" {
 int SNDBANKI_valid(int bank);                   // 0 for a usable bank, -8 when it is not loaded, -18 while it is locked
 int SNDPLATFORM_memfree(int type, void* mem);       // frees sound memory; 0, or -8 for an unknown SPU address
 // Refreshes one music slot of the sound server and gives its elapsed and remaining time; -1 for an empty slot, -2
-// for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; _Unknown/pathxSND_getposition, called by the path
+// for one with no stream, else 0 (devvy: pathxSND_refreshPlayer; sound/soundsys, called by the path
 // library PATHI_beatinfo).
 int pathxSND_getposition(int index, int* elapsed, int* remaining);
-// Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; _Unknown/pathxSND_play,
+// Plays a bank patch or queues a file section on a sound server slot (devvy: pathxSND_play; sound/soundsys,
 // called by the path library PATHI_queuenode).
 int pathxSND_play(int index, int priority, const char* fileName, unsigned int key, int length, signed char volume,
                   int patchOffset, int purge);
-// Sets a sound server slot's volume (devvy: pathxSND_setVolume; _Unknown/pathxSND_setvolume).
+// Sets a sound server slot's volume (devvy: pathxSND_setVolume; sound/soundsys).
 int pathxSND_setvolume(int index, int volume);
 
 // The library's 64-bit helpers (names unknown): a 32x32-bit product as two words, and that divided by a 32-bit value.

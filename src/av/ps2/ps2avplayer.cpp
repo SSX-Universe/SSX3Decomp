@@ -364,14 +364,14 @@ bool RCMP::Ps2AvPlayer::IsAudioFinished()
 #include "movie/movieplayer.h"
 #include "realtimer.h"
 
-// Unnamed (src/_UnknownLib/SetAudioPitch): sets the audio stream's speed (PSP PspAudioPlayer::SetSpeed).
+// Unnamed (src/av/ps2/ps2audioplayer): sets the audio stream's speed (PSP PspAudioPlayer::SetSpeed).
 void SetAudioPitch(void* audio, unsigned int speed);
 
 INCLUDE_ASM("av/ps2/ps2avplayer", SetSpeed__Q24RCMP11Ps2AvPlayerUi);
 #ifdef SKIP_ASM
 // Caps the speed at 0x4000, hands it to the audio stream and the clock (retail has AV_MS_TIMER::Update inline here, but
 // it is a call in GetFirstFrame, so it can't be an inline in the header; it is expanded by hand instead; the
-// out-of-line copy is in _UnknownLib/Update).
+// out-of-line copy is in ai/dangerman).
 int RCMP::Ps2AvPlayer::SetSpeed(unsigned int speed)
 {
     unsigned int capped;

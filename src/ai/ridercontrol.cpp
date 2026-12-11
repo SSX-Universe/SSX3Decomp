@@ -15,7 +15,7 @@
 #include "ai/ai.h"
 #include "be/beintcharacter.h"
 #include "be/be.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "ai/airpredictor.h"
 #include "animation/animmodel.h"
 #include "bx/bxutil.h"

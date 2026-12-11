@@ -6,7 +6,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "bx/appman.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "util/surfprop.h"
 #include "visualfx/renderstateman.h"
 #include "visualfx/splashfx.h"

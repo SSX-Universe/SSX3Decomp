@@ -17,7 +17,7 @@ public:
 void createVoipMan();
 void destroyVoipMan();
 
-// The VoIP manager's functions (online/voipman and the _Unknown units after it). No PSP or July 17 names; see
+// The VoIP manager's functions (online/voipman and the src/inline units after it). No PSP or July 17 names; see
 // docs/unnamed_symbols.md. Each takes the VoIP object (VoipMan, declared in network/gamecomm.h).
 // Starts VoIP with the machine's local address (the debug menu's network game setup).
 void voipStart(void* voip, unsigned int address);

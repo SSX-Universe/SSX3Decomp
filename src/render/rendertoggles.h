@@ -1,16 +1,16 @@
 #ifndef RENDER_RENDERTOGGLES_H
 #define RENDER_RENDERTOGGLES_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // Debug-menu render switches (PSP names).
 class cRenderToggles : public cVisualEffect {
 public:
-    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    // Static accessors, in member order (their out-of-line copies are in src/inline units).
     static int& AIUpdatesPerRender() { return m_AIUpdatesPerRender; }
     static int& DisplayRenderStats() { return m_DisplayRenderStats; }
     static int& ResetStats() { return m_ResetStats; }

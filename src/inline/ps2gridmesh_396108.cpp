@@ -5,7 +5,7 @@
 #pragma implementation "ps2gridmesh.h"
 #endif
 #ifdef SKIP_ASM
-#pragma implementation "cVisualEffect.h"
+#pragma implementation "visualeffect.h"
 #endif
 #include "render/ps2gridmesh.h"
 
@@ -30,7 +30,7 @@ void cPS2TexMan::ClearActiveTextures()
 
 // A second out-of-line copy of cVisualEffect's inline destructor (the first carries the name); config/copy_names.txt
 // gives this copy the retail placeholder name.
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 INCLUDE_ASM("inline/ps2gridmesh_396108", func_00396160);
 

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in fepopupmultiplayermode.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001E02C8.
+// follow inline/festaterewards_1DF9D8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "fepopupmultiplayermode.h"

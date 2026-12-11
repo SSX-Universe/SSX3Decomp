@@ -134,7 +134,7 @@ public:
     /* 0x6AED4 */ tScissorRect Unknown6AED4[32]; // the scissor table (SetScissor's)
     /* 0x6AFD4 */ char Unknown6AFD4[0x12C]; // size 0x6B100 (cPS2GraphicsMan::Init's new)
 
-    cPS2DeferManager(); // _Unknown/func_00394D50
+    cPS2DeferManager(); // inline/ps2defermanager_395000
     tDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).

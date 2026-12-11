@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uitext.h (see src/inline/README.md). In retail they follow
-// _Unknown/func_003A5D60.
+// inline/uitext_3A5DA8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uitext.h"

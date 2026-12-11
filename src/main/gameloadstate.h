@@ -1,5 +1,5 @@
-#ifndef _UNKNOWN_CGAMELOADSTATE_H
-#define _UNKNOWN_CGAMELOADSTATE_H
+#ifndef MAIN_GAMELOADSTATE_H
+#define MAIN_GAMELOADSTATE_H
 
 #include "common.h"
 #include "ui/uistate.h"
@@ -433,4 +433,4 @@ inline void cGameLoadState::updateWidget(char userNum)
 }
 #endif
 
-#endif /* _UNKNOWN_CGAMELOADSTATE_H */
+#endif /* MAIN_GAMELOADSTATE_H */

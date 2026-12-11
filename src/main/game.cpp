@@ -11,7 +11,7 @@
 #include "world/streamman.h"
 #include "intersect/bxnash.h"
 #include "sound/icepick/worldsound.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "main/sectionman.h"
 #include "object/skybox.h"
 #include "bx/bigfile.h"

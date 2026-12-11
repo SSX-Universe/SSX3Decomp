@@ -2,7 +2,7 @@
 // unit's inline copies, and calcChecksum, emitted after it.
 #include "common.h"
 
-// Unnamed (src/_Unknown/func_002127E8): its second argument is compared with 0xFFFF, the first is a flag.
+// Unnamed (src/fe/all_in_one_fe2): its second argument is compared with 0xFFFF, the first is a flag.
 void func_002127E8(int unknown1, int unknown2);
 
 INCLUDE_ASM("fe/all_in_one_fe2_stubs", func_00222428__Fv);

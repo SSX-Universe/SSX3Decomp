@@ -312,7 +312,7 @@ public:
     static int m_isPlaying; // movies started
 };
 
-// Unnamed (src/_UnknownLib/GetFrameRate): the decoder's codec's frame rate, 0 without a codec.
+// Unnamed (src/decoder/cmn/rcmpbase): the decoder's codec's frame rate, 0 without a codec.
 float GetFrameRate(RCMP::DECODER* decoder);
 
 namespace RCMP {

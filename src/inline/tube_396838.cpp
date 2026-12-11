@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in tube.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00396820.
+// follow inline/tube_396838.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "tube.h"

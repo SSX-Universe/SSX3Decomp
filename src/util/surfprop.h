@@ -91,4 +91,14 @@ namespace Grass { extern t2Vector* GrassSlipFriction; }
 namespace Pavement { extern t2Vector* PavementSlipFriction; }
 namespace Concrete { extern t2Vector* ConcreteSlipFriction; }
 
+class cSurfPropCache {
+public:
+    cSurfPropCache() {}
+    void init();
+    void purge();
+    const tSurfData* getSurfData(eSurfaceType type) const { return &SurfData[type]; }
+
+    /* 0x000 */ tSurfData SurfData[eST_Num];
+};
+
 #endif /* UTIL_SURFPROP_H */

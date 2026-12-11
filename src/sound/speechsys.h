@@ -75,7 +75,7 @@ public:
 // The speech config file's name (small data).
 extern const char* kpSpeechConfigFilename;
 
-// The speech library's request callback (_Unknown/findSpeechBank; calls SPEECH_FindBank).
+// The speech library's request callback (sound/speechsys; calls SPEECH_FindBank).
 int findSpeechBank(int range);
 
 // Set while SPEECH_ClearRequests silences a channel (small data).

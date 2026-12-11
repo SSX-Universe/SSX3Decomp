@@ -1,7 +1,7 @@
 #ifndef FE_FEPOPUP_H
 #define FE_FEPOPUP_H
 
-// The cPopupInfo setters are inline; their out-of-line copies are the _Unknown/cPopupInfo_* units
+// The cPopupInfo setters are inline; their out-of-line copies are the fe/fepopup* units
 // (#pragma implementation).
 #pragma interface
 

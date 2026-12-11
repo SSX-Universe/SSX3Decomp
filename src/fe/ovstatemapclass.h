@@ -1,5 +1,5 @@
-#ifndef COVSTATE_MAP_H
-#define COVSTATE_MAP_H
+#ifndef FE_OVSTATEMAPCLASS_H
+#define FE_OVSTATEMAPCLASS_H
 #pragma interface
 
 #include "common.h"
@@ -71,4 +71,4 @@ inline cOVState_MAP::~cOVState_MAP()
 
 inline void cOVState_MAP::onMenuGainFocus(cUIGroup *) {}
 
-#endif /* COVSTATE_MAP_H */
+#endif /* FE_OVSTATEMAPCLASS_H */

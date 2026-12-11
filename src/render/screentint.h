@@ -5,12 +5,12 @@
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // Screen tint and lightning flashes. Only the members decompiled so far are declared.
 class cScreenTint : public cVisualEffect {
 public:
-    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    // Static accessors, in member order (their out-of-line copies are in src/inline units).
     static int& Enable() { return m_Enable; }
     static int& OverrideWP() { return m_OverrideWP; }
     static int& DisplayValues() { return m_DisplayValues; }

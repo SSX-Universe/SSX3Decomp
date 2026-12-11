@@ -4,10 +4,10 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "debugfe.h"
-#pragma implementation "cAppModule.h"
+#pragma implementation "appmodule.h"
 #endif
 #include "fe/debugfe.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 
 INCLUDE_ASM("inline/debugfe_1DC900", _$_10cAppModule);
 

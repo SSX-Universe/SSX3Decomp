@@ -1,17 +1,17 @@
 #ifndef RENDER_PLANTS_H
 #define RENDER_PLANTS_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 #include "vector.h"
 
 // The swaying plants. Only the settings used by decompiled code are declared (PSP names).
 class cPlants : public cVisualEffect {
 public:
-    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    // Static accessors, in member order (their out-of-line copies are in src/inline units).
     static int& Enable() { return m_Enable; }
     static float& SwayAmplitude() { return m_SwayAmplitude; }
     static float& SwayOffset() { return m_SwayOffset; }

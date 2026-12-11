@@ -356,7 +356,7 @@ void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
 INCLUDE_ASM("main/gamerender", __cl__C15FrustumCallbackRCQ24nash4CellRCQ24nash7CellKey);
 #ifdef SKIP_ASM
 // The corners of a nash cell's box in cell units, grown by 0.2 of a cell on each side (data split
-// _Unknown/func_0022A830).
+// main/gamerender).
 extern t4Vector kFrustumCellBounds[2];
 
 // A cell's bounding sphere: its middle, with a radius of 0.7 * sqrt(3) cell sizes.

@@ -82,7 +82,7 @@ public:
     cScreenKeyboard(cUIState* state);
     virtual bool onInput(const cUIInput* input);
     void initScreenKeyboard(cUIScreen* screen);
-    // Unnamed (no PSP or July 17 copy); see _Unknown/cScreenKeyboard.
+    // Unnamed (no PSP or July 17 copy); see fe/feinput.
     void setInputText(const char* text);       // sets the text, cursor at its end
     void kbMoveLeft();                       // selection left
     void kbMoveRight();                       // selection right

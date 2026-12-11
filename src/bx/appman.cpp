@@ -1,7 +1,7 @@
 #include "common.h"
 #include "bx/appman.h"
 #include "eamath.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 #include "synctask.h"
 
 int betweenModules(int, int);

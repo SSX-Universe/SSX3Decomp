@@ -7,7 +7,7 @@
 #include "vector.h"
 #include "object/objnode.h"
 #include "argb.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // Debug-menu settings of the screen splashes. Only the settings used by decompiled code are declared.
 class cSplashToggles : public cVisualEffect {

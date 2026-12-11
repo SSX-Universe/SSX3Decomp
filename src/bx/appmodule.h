@@ -1,5 +1,5 @@
-#ifndef CAPPMODULE_H
-#define CAPPMODULE_H
+#ifndef BX_APPMODULE_H
+#define BX_APPMODULE_H
 
 #pragma interface
 
@@ -26,4 +26,4 @@ inline void cAppModule::purge() {}
 
 inline void cAppModule::gainFocus() {}
 
-#endif /* CAPPMODULE_H */
+#endif /* BX_APPMODULE_H */

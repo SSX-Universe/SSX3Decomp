@@ -1012,7 +1012,7 @@ INCLUDE_ASM("util/bxps2memcard", Update__11cPS2MemCard);
 #ifdef SKIP_ASM
 extern const int D_00487450[]; // the expected sizes of the save's three files, by state 12, 13 and 14
 extern short gMcIconTitle[];     // the title in the icon.sys just read (Shift-JIS)
-// Converts a Shift-JIS string to ASCII (in _Unknown/ShiftJISToAscii; the first argument is unused).
+// Converts a Shift-JIS string to ASCII (in util/bxmemcard; the first argument is unused).
 void ShiftJISToAscii(void* self, char* dst, const short* src);
 
 // Runs the card state machine once a frame. A finished sceMcGetInfo stores the card's type, free space, format and

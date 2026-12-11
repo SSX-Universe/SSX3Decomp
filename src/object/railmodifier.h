@@ -2,7 +2,7 @@
 #define OBJECT_RAILMODIFIER_H
 
 // The out-of-line copies of this header's inlines (and its vtables) are emitted by
-// src/_Unknown/func_00360D40.cpp (#pragma implementation).
+// src/inline/railmodifier_360D40.cpp (#pragma implementation).
 #pragma interface
 
 #include "common.h"

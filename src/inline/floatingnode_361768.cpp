@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in floatingnode.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00361760.
+// follow inline/flagnode_361750.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "floatingnode.h"

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ssxapp.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002438E8.
+// follow inline/game_243838.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ssxapp.h"

@@ -6,7 +6,7 @@
 #include "common.h"
 #include "vector.h"
 #include "ai/rider.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 class cReplayFramePtr;
 
 // The texture columns the board trails are drawn with (PSP names).

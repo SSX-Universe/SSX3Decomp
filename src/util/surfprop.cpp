@@ -1,6 +1,6 @@
 #include "common.h"
 #include "cfm_sav_curves.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "realmem.h"
 
 extern char D_004D5120[];

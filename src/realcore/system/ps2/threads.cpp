@@ -16,7 +16,7 @@ extern MUTEX threadmutex;
 extern int timerlinerate;
 // "THREAD_yieldticks - ERROR SETTING WAKEUP ALARM." and a newline (unsplit .rodata).
 extern const char D_00495E20[];
-// The wakeup alarm handler (_UnknownLib/alarmwakeup.c): wakes the thread passed as its argument.
+// The wakeup alarm handler (realcore/system/ps2/threads.cpp): wakes the thread passed as its argument.
 extern "C" int alarmwakeup(int alarm, unsigned short time, int thread);
 
 INCLUDE_ASM("realcore/system/ps2/threads", THREAD_init);

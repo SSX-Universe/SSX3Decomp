@@ -45,7 +45,7 @@ struct tFogParticle {
 // bytes (cGame::loadTrack's allocation).
 class cPS2FogParticleMan : public cFogParticleMan {
 public:
-    virtual ~cPS2FogParticleMan() {} // out-of-line copy in _Unknown/func_002F7F60
+    virtual ~cPS2FogParticleMan() {} // out-of-line copy in inline/fogparticleman_2F7F30
     // Slot 2 (PSP name, from cPSPFogParticleMan's override): adds a sprite for each fog sphere of the volumes.
     virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
     virtual void platformrender(); // slot 3 (PSP name): draws the sorted sprites

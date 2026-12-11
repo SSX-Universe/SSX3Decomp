@@ -5,7 +5,7 @@
 #include "ui/uistate.h"
 #include "fe/fecustom.h"
 
-// ~cFEState has an out-of-line copy in src/_Unknown/func_001DD750.cpp (#pragma implementation).
+// ~cFEState has an out-of-line copy in src/inline/festate_1DD6A8.cpp (#pragma implementation).
 #pragma interface
 
 // Base class of the front-end states. Adds no members to cUIState (size 0x48).

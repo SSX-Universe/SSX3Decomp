@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in font.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001DC980.
+// follow inline/debugfe_1DC900.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "font.h"

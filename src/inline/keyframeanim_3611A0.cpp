@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in keyframeanim.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cAnimObjectNode.
+// follow object/animobject.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "keyframeanim.h"

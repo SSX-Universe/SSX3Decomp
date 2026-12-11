@@ -1,10 +1,10 @@
-#ifndef CPRESTARTSCREEN_H
-#define CPRESTARTSCREEN_H
+#ifndef MAIN_PRESTARTSCREEN_H
+#define MAIN_PRESTARTSCREEN_H
 
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 
 class cInitLoadScreen;
 
@@ -29,4 +29,4 @@ inline cPreStartScreen::~cPreStartScreen() {}
 
 inline void cPreStartScreen::load() {}
 
-#endif /* CPRESTARTSCREEN_H */
+#endif /* MAIN_PRESTARTSCREEN_H */

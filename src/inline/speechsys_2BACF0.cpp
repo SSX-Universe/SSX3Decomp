@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in speechsys.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002BACE8.
+// follow inline/musicsys_2BAC30.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "speechsys.h"

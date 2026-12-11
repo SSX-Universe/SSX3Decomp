@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in plants.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003964C8.
+// follow inline/plants_3964F8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "plants.h"

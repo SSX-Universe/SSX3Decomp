@@ -7,7 +7,7 @@
 #include "bx/memman.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "visualfx/attachedemitterfx.h"
 #include "visualfx/dynamicsprayfx.h"
 #include "visualfx/renderstateman.h"

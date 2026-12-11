@@ -3,7 +3,7 @@
 #include "intersect/aifwddiff.h"
 #include "bx/memman.h"
 #include "world/worldcache.h"
-#include "_Unknown/tVu0Patch.h"
+#include "render/vu0patch.h"
 
 INCLUDE_ASM("intersect/aifwddiff", __15cAIFwdDiffCache);
 #ifdef SKIP_ASM

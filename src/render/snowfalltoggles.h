@@ -5,7 +5,7 @@
 
 #include "common.h"
 #include "argb.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // The snowfall's debug settings (PSP names).
 class cSnowfallToggles : public cVisualEffect {

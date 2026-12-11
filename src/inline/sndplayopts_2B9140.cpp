@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in sndplayopts.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002B9138.
+// follow inline/soundsys_2B9138.
 #ifdef SKIP_ASM
 #pragma implementation "sndplayopts.h"
 #endif

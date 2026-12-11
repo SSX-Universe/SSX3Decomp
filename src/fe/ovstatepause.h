@@ -4,7 +4,7 @@
 
 #include "common.h"
 
-#include "_Unknown/cOVTemplate_PauseMenu.h"
+#include "fe/ovtemplatepausemenu.h"
 
 // The pause menus. Each one fills in its option list and menu type, then runs the template's setup.
 class cOVState_PAUSE_COMPETE : public cOVTemplate_PauseMenu {

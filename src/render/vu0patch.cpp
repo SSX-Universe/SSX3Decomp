@@ -1,7 +1,7 @@
 #include "common.h"
 #include "eekernel.h"
 #include "eamath.h"
-#include "_Unknown/tVu0Patch.h"
+#include "render/vu0patch.h"
 #include "vector.h"
 
 INCLUDE_ASM("render/vu0patch", UploadProgramChainA__9tVu0Patch);

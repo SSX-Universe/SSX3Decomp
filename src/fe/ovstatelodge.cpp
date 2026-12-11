@@ -1130,7 +1130,7 @@ void cFEStateCareerStats::setupMenuFocus(int statsState)
 
 INCLUDE_ASM("fe/ovstatelodge", setupHighlightsList__19cFEStateCareerStats);
 #ifdef SKIP_ASM
-// Retail data owned by _Unknown/cFEStateCareerStats_setupHighlightsList: the monster trick of each highlight, and
+// Retail data owned by fe/ovstatelodge: the monster trick of each highlight, and
 // the name prefix of each of the eight highlight categories.
 extern unsigned int kHighlightMonsterTricks[24];
 extern char* kHighlightCategoryPrefixes[8];

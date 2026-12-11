@@ -35,7 +35,7 @@
 #include "render/lightman.h"
 #include "render/bezierman.h"
 #include "shape.h"
-#include "_Unknown/cPreStartScreen.h"
+#include "main/prestartscreen.h"
 #include <string.h>
 #include <stdio.h>
 #include "bx/ps2main.h"

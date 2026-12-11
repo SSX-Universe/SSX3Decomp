@@ -2,9 +2,9 @@
 // follow inline/ovstatemap_2211C8.
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "cOVState_MAP.h"
+#pragma implementation "ovstatemapclass.h"
 #endif
-#include "_Unknown/cOVState_MAP.h"
+#include "fe/ovstatemapclass.h"
 
 INCLUDE_ASM("inline/cOVState_MAP_2212C8", __12cOVState_MAP);
 

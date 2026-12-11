@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ps2defermanager.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/Find.
+// follow inline/ps2defermanager_395000.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ps2defermanager.h"

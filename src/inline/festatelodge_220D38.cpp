@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in festatelodge.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00220AD0.
+// follow inline/ovstatehud_21CBA0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festatelodge.h"

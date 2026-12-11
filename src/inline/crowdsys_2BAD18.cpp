@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in crowdsys.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002BAD00.
+// follow inline/speechsys_2BACF0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "crowdsys.h"

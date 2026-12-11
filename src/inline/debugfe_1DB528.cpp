@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in debugfe.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/activate.
+// follow main/sectionman.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "debugfe.h"

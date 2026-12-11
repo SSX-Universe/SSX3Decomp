@@ -18,7 +18,7 @@
 #include "intersect/intersectorder.h"
 #include "intersect/overlaplist.h"
 #include "main/ssxapp.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (unnamed)
 #include "main/game.h"
 #include "be/beintstat.h"

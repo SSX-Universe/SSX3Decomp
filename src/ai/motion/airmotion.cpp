@@ -15,7 +15,7 @@
 #include "object/instancenode.h"
 #include "replay/frameptr.h"
 #include "util/surfprop.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "object/instancenode.h"
 #include "eamath.h"
 #include "world/worldcache.h"

@@ -21,7 +21,7 @@ INCLUDE_ASM("inline/particle_3965C0", getSubEmitterVelocity__C25cBaseClass_Dynam
 INCLUDE_ASM("inline/particle_3965C0", getSubEmitterPositionVelocity__C25cBaseClass_DynamicEmitteriRPC8t4VectorT2);
 INCLUDE_ASM("inline/particle_3965C0", getSubEmitterPositionVelocity__C25cBaseClass_DynamicEmitteriR8t4VectorT2);
 
-#include "_Unknown/historyring.h"
+#include "render/particle.h"
 
 INCLUDE_ASM("inline/particle_3965C0", GetRingRecord__FP12tHistoryRingiPPcN22);
 #ifdef SKIP_ASM
@@ -39,7 +39,7 @@ void GetRingRecord(tHistoryRing* self, int offset, char** record, char** record2
 
 INCLUDE_ASM("inline/particle_3965C0", ReadRingEntry__FP12tHistoryRingiP8t4VectorT2P11tPackedWord);
 #ifdef SKIP_ASM
-#include "_Unknown/historyring.h"
+#include "render/particle.h"
 
 // Reads the entry that is offset places after the head into the three outputs (unnamed).
 void ReadRingEntry(tHistoryRing* ring, int offset, t4Vector* outA, t4Vector* outB, tPackedWord* outWord)
@@ -52,7 +52,7 @@ void ReadRingEntry(tHistoryRing* ring, int offset, t4Vector* outA, t4Vector* out
 }
 #endif
 
-#include "_Unknown/historyring.h"
+#include "render/particle.h"
 
 INCLUDE_ASM("inline/particle_3965C0", ReadRingWord__FP11tPackedWordP12tHistoryRingi);
 #ifdef SKIP_ASM

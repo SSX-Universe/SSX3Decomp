@@ -1,5 +1,5 @@
-#ifndef _UNKNOWN_TVIFPACKET_H
-#define _UNKNOWN_TVIFPACKET_H
+#ifndef RENDER_VIFPACKET_H
+#define RENDER_VIFPACKET_H
 
 #include "common.h"
 
@@ -23,4 +23,4 @@ struct tVifPacket {
     /* 0x2C */ int UnpackOpen;     // descriptive
 };
 
-#endif /* _UNKNOWN_TVIFPACKET_H */
+#endif /* RENDER_VIFPACKET_H */

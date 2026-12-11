@@ -1,7 +1,7 @@
 #include "common.h"
 #include "visualfx/visualeffectsman.h"
 #include "bx/memman.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "render/graphicsman.h"

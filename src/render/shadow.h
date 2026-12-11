@@ -4,7 +4,7 @@
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // The rider shadows. Only the settings used by decompiled code are declared (PSP names).
 class cShadow : public cVisualEffect {

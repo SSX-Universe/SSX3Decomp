@@ -10,7 +10,7 @@
 #include <string.h>
 #include "world/chunkresolve.h"
 #include "eamath.h"
-#include "_Unknown/tVu0Patch.h"
+#include "render/vu0patch.h"
 #include "render/font.h"
 #include "ui/uivector.h"
 #include "visualfx/boardwakefx.h"

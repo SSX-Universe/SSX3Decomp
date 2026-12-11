@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in railmodifier.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00360D38.
+// follow inline/effectmodifier_360C98.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "railmodifier.h"

@@ -79,7 +79,7 @@ void c2DRender::drawRect(tBxVertex* verts, const float* rect, const t3Matrix* ma
 
 INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderP9tBxVertexPCfPC8t3Matrix);
 #ifdef SKIP_ASM
-// Transforms a 2D point by a matrix (_Unknown/transformPoint).
+// Transforms a 2D point by a matrix (render/2drender).
 t4Vector transformPoint(const t2Vector* point, const t3Matrix* matrix);
 
 // Fills the four vertex positions of a quad from rect {x, y, w, h}, transforms each by mat and draws it as a strip

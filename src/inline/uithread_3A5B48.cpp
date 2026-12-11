@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uithread.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cUIState.
+// follow fe/fepopup.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uithread.h"

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uiengine.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001411A0.
+// follow inline/railslidemotion_141040.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uiengine.h"

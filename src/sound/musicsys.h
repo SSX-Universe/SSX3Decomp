@@ -19,7 +19,7 @@ struct tPathPlayer;
 // Returns the gMusicStreamSlots entry for a PATH_getplayer result (sound/soundsys; sound/pathxsnd.h has the type).
 tPathPlayer* getMusicStreamSlot(int index);
 
-// Removes an owner's music bank (unnamed; _Unknown/pathxSND_unloadbank). It is a C function: a .c unit calls it too.
+// Removes an owner's music bank (unnamed; sound/soundsys). It is a C function: a .c unit calls it too.
 extern "C" {
 int pathxSND_unloadbank(int owner, int id);
 }

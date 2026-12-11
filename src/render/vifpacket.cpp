@@ -1,5 +1,5 @@
 #include "common.h"
-#include "_Unknown/tVifPacket.h"
+#include "render/vifpacket.h"
 
 #include "eamath.h"
 
@@ -121,7 +121,7 @@ const char* func_00393008(const char* format, ...)
 #include "visualfx/splashfx.h"
 #include "bx/bxutil.h"
 #include "eamath.h"
-#include "_Unknown/tVu0Patch.h"
+#include "render/vu0patch.h"
 
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
@@ -181,7 +181,7 @@ int DS_YUVENABLE_MASKf = DS_YUVENABLE_MASK(-1);
 sTextureState sTextureState::s_defaultTextureState;
 sDrawState sDrawState::s_defaultDrawState;
 
-// A record of the unnamed class _Unknown/func_00372AA0 builds (no source name); the constructor does nothing.
+// A record of the unnamed class render/tube builds (no source name); the constructor does nothing.
 struct tPathArrowRecord {
     tPathArrowRecord() {}
     char Unknown00[0x30];

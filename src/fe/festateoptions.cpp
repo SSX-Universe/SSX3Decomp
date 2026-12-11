@@ -46,7 +46,7 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include <string.h>
 #include "argb.h"
 
-// Lower-cases a string in place (src/_Unknown/strToLower).
+// Lower-cases a string in place (src/util/bxustr).
 void strToLower(char* string);
 
 extern const char D_0045DE00[];

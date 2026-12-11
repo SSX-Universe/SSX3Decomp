@@ -1,11 +1,11 @@
 #ifndef RENDER_DEPTHFOG_H
 #define RENDER_DEPTHFOG_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 #include "argb.h"
 
 // The depth fog. Only the settings used by decompiled code are declared (PSP names).

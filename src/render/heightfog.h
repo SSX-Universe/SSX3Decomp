@@ -4,7 +4,7 @@
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 // Fog that thickens towards the ground. Only the settings used by decompiled code are declared (PSP names).
 class cHeightFog : public cVisualEffect {

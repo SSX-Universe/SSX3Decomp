@@ -1,11 +1,11 @@
 #ifndef RENDER_DETAILSYSTEM_H
 #define RENDER_DETAILSYSTEM_H
 
-// Inline methods have out-of-line copies in _Unknown units (#pragma implementation).
+// Inline methods have out-of-line copies in src/inline units (#pragma implementation).
 #pragma interface
 
 #include "common.h"
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 struct tPatchRecord;
 
@@ -18,7 +18,7 @@ public:
     virtual void update();
     virtual void addPatch(const tPatchRecord* patch) {} // empty on the PS2
 
-    // Static accessors, in member order (their out-of-line copies are in _Unknown units).
+    // Static accessors, in member order (their out-of-line copies are in src/inline units).
     static int& Enable() { return m_Enable; }
     static float& SpinScale() { return m_SpinScale; } // named after the member like its siblings
     static float& PS2SparkleCount() { return m_PS2SparkleCount; } // named after the member like its siblings

@@ -72,7 +72,7 @@ evidence. Nothing is invented: a function, variable or field with no known name 
   keep this until some evidence names them.
 - `D_XXXXXXXX`: unnamed data.
 - `UnknownXX[...]`: struct padding for members that aren't known yet.
-- `_Unknown/...`: translation units whose original file isn't known yet.
+- `_Unknown/...`: the old name for translation units whose original file wasn't known; every unit is now placed in a real file.
 
 Open questions about names are tracked in [docs/unnamed_symbols.md](docs/unnamed_symbols.md), and functions
 that don't match yet in [docs/problematic_functions.md](docs/problematic_functions.md).

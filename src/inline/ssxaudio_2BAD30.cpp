@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ssxaudio.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cCrowdSys_CROWD_GetData.
+// follow inline/crowdsys_2BAD18.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ssxaudio.h"

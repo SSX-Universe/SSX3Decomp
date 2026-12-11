@@ -2,9 +2,9 @@
 // follow inline/replay_2F7BE0.
 #include "common.h"
 #ifdef SKIP_ASM
-#pragma implementation "cVisualEffect.h"
+#pragma implementation "visualeffect.h"
 #endif
-#include "_Unknown/cVisualEffect.h"
+#include "render/visualeffect.h"
 
 INCLUDE_ASM("inline/cVisualEffect_2F7BF0", _$_13cVisualEffect);
 

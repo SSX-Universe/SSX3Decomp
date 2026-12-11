@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in festatecharselect.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_001DD800.
+// follow inline/festate_1DD6A8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "festatecharselect.h"

@@ -3,7 +3,7 @@
 #include "argb.h"
 #include <stdio.h>
 #include "ui/uithread.h"
-#include "_Unknown/cOVTemplate_PauseMenu.h"
+#include "fe/ovtemplatepausemenu.h"
 #include "fe/ovstatepause.h"
 #include "ui/uithing.h"
 #include "ui/uimenu.h"

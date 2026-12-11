@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in memcard.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002D2988.
+// follow util/all_in_one_util.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "memcard.h"

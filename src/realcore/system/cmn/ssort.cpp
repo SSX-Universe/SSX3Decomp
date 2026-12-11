@@ -1,4 +1,5 @@
 #include "common.h"
+#include <stdio.h>
 
 // File name from FIFA 2005's librealsystemz.a (ssort.cpp.obj).
 
@@ -40,5 +41,16 @@ void SORT_shell(int count, int* keys, int* order)
             order[j + h] = value;
         }
     } while (h > 1);
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/ssort", func_003E6428__FiPCc);
+#ifdef SKIP_ASM
+// Prints a string, ignoring its first argument (no name or caller known; no counterpart in the PSP map, FIFA 2005's
+// librealsystemz, NASCAR 2005, GoldenEye or MoH). It sits between SORT_shell and memfill's MEM_fill, so it goes with
+// the file before it.
+int func_003E6428(int unused, const char* text)
+{
+    return printf(text);
 }
 #endif

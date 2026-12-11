@@ -1,7 +1,7 @@
 #ifndef OBJECT_PARENTMODIFIER_H
 #define OBJECT_PARENTMODIFIER_H
 
-// The two destructors are inline; their out-of-line copies are in _Unknown units (#pragma implementation).
+// The two destructors are inline; their out-of-line copies are in src/inline units (#pragma implementation).
 // The July 17 build has them as linkonce sections.
 #pragma interface
 

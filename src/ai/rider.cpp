@@ -54,7 +54,7 @@
 #include "network/gamecomm.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "stdlib.h"
 #include "intersect/worldinttypes.h"
 #include "sound/bankmanager.h"

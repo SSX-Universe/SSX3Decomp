@@ -1,5 +1,5 @@
-#ifndef COVTEMPLATE_PAUSEMENU_H
-#define COVTEMPLATE_PAUSEMENU_H
+#ifndef FE_OVTEMPLATEPAUSEMENU_H
+#define FE_OVTEMPLATEPAUSEMENU_H
 #pragma interface
 
 #include "common.h"
@@ -41,4 +41,4 @@ public:
     /* 0x110 */ int mPauseMenuType; // tOVStateEnum
 };
 
-#endif /* COVTEMPLATE_PAUSEMENU_H */
+#endif /* FE_OVTEMPLATEPAUSEMENU_H */

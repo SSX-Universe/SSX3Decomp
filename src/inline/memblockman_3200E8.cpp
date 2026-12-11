@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in memblockman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003200E0.
+// follow bx/dynamicmem.
 #include "common.h"
 #include "bx/memblockman.h"
 

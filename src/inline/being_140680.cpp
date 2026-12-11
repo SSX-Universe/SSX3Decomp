@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in being.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_0013FB20.
+// follow ai/all_in_one_ai.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "being.h"

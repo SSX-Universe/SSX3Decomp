@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in object/avasplinemodifier.h (see src/inline/README.md). In retail they
-// follow _Unknown/cMagnetModifier.
+// follow object/parentmodifier.
 #ifdef SKIP_ASM
 #pragma implementation "avasplinemodifier.h"
 #endif

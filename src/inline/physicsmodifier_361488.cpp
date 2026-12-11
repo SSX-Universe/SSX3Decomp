@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in physicsmodifier.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/cAnimTeeterNode.
+// follow object/animteeter.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "physicsmodifier.h"

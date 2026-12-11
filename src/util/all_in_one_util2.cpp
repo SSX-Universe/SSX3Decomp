@@ -27,7 +27,7 @@ INCLUDE_ASM("util/all_in_one_util2", func_002D40C0__Fii);
 #endif
 
 // The $I stub of func_002D40C0's unit: it runs the construction half of that unit's static initialiser.
-// Unnamed (src/_Unknown/func_002D40C0): the unit's initialiser; the second argument is compared with 0xFFFF.
+// Unnamed (src/util/all_in_one_util2): the unit's initialiser; the second argument is compared with 0xFFFF.
 void func_002D40C0(int unknown1, int unknown2);
 
 INCLUDE_ASM("util/all_in_one_util2", func_002D48D0__Fv);

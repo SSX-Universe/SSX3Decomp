@@ -11,7 +11,7 @@
 #include "animation/animmodel.h"
 #include "main/ssxapp.h"
 #include "main/game.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "intersect/riderspheretree.h"
 #include "intersect/worldrider.h"
 #include "intersect/intersectorder.h"

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in detailsystem.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00396958.
+// follow inline/detailsystem_396960.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "detailsystem.h"
@@ -8,7 +8,7 @@
 
 // Out-of-line copies of the inlines in render/detailsystem.h (#pragma implementation).
 // An out-of-line copy of an inline in detailsystem.h (see docs/decomp_workflow.md, "Inline copies"); with
-// _Unknown/func_00396958 it sits just before inline/detailsystem_396960.
+// inline/detailsystem_396960 it sits just before inline/detailsystem_396960.
 #ifdef SKIP_ASM
 #pragma implementation "detailsystem.h"
 #endif

@@ -137,9 +137,9 @@ public:
     // An instance's crowd intensity (its Unknown18C), or 0 past the last one; the 2D crowd manager uses it as its
     // level (unnamed).
     int GetInstanceIntensity(int instance);
-    void MIDI_Open(int bank, char* data); // in _Unknown/MIDI_Open
-    int MIDI_Play();                      // plays it with the current options (_Unknown/MIDI_Play)
-    // The MIDI echo monitor callback (_Unknown/EchoCallback): plays the monitor sequence again at its volume through
+    void MIDI_Open(int bank, char* data); // in sound/midisys
+    int MIDI_Play();                      // plays it with the current options (sound/midisys)
+    // The MIDI echo monitor callback (sound/midisys): plays the monitor sequence again at its volume through
     // gpCrowdSys; this is unused.
     int EchoCallback(struct tEchoMonitor* monitor);
 

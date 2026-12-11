@@ -8,7 +8,7 @@
 #include "path/pathsys.h"
 #include "ai/riderstates.h"
 #include "animation/animmodel.h"
-#include "_Unknown/cSurfPropCache.h"
+#include "util/surfprop.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
 

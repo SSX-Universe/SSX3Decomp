@@ -2,7 +2,7 @@
 #include "main/ssxapp.h"
 #include <string.h>
 #include "eekernel.h"
-#include "_Unknown/cAppModule.h"
+#include "bx/appmodule.h"
 #include "bx/ps2main.h"
 #include "network/gamecomm.h"
 #include "bx/bxutil.h"

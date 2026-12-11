@@ -208,7 +208,7 @@ inline t3Vector t3Vector::operator!() const return result
 inline float deg2rad(float degrees) { return degrees * (3.141593f / 180.0f); }
 
 // Table sine and cosine (PSP name; the PSP build's sincos is out of line, the PS2's is inline).
-// Fills a table of 640 sine values, 512 steps to a turn, and returns it (unnamed; _Unknown/buildSinTable).
+// Fills a table of 640 sine values, 512 steps to a turn, and returns it (unnamed; render/vifpacket).
 float* buildSinTable(float* table);
 
 class cSinCosTable {
