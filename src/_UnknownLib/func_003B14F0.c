@@ -1,19 +1,9 @@
 #include "common.h"
+#include "mpeg2dec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B14F0", sequence_header);
 #ifdef SKIP_ASM
-// The bit reader layer state, as far as the sequence header touches it (the layer_data of the MPEG-2 reference decoder).
-struct tUnknownLayerData {
-    /* 0x000 */ int Unknown000[4];
-    /* 0x010 */ int IntraMatrix[64];
-    /* 0x110 */ int NonIntraMatrix[64];
-    /* 0x210 */ int ChromaIntraMatrix[64];
-    /* 0x310 */ int ChromaNonIntraMatrix[64];
-    /* 0x410 */ int LoadIntraMatrix;
-    /* 0x414 */ int LoadNonIntraMatrix;
-};
-
-extern struct tUnknownLayerData* ld;
+extern layer_data* ld;
 extern int horizontal_size; // horizontal size
 extern int vertical_size; // vertical size
 extern int aspect_ratio_information; // aspect ratio code
@@ -35,7 +25,7 @@ void extension_and_user_data(void);        // extension and user data
 void sequence_header(void)
 {
     int i;
-    int pos = ld->Unknown000[0]; /* the reference decoder reads the bit position for a trace; unused */
+    int pos = (int)ld->Rdptr; /* the reference decoder reads the bit position for a trace; unused */
     horizontal_size = Get_Bits(12);
     vertical_size = Get_Bits(12);
     aspect_ratio_information = Get_Bits(4);
@@ -44,27 +34,27 @@ void sequence_header(void)
     marker_bit(D_00495450);
     vbv_buffer_size = Get_Bits(10);
     constrained_parameters_flag = Get_Bits(1);
-    if ((ld->LoadIntraMatrix = Get_Bits(1)) != 0) {
+    if ((ld->load_intra_quantizer_matrix = Get_Bits(1)) != 0) {
         for (i = 0; i < 64; i++) {
-            ld->IntraMatrix[scan[i]] = Get_Bits(8);
+            ld->intra_quantizer_matrix[scan[i]] = Get_Bits(8);
         }
     } else {
         for (i = 0; i < 64; i++) {
-            ld->IntraMatrix[i] = default_intra_quantizer_matrix[i];
+            ld->intra_quantizer_matrix[i] = default_intra_quantizer_matrix[i];
         }
     }
-    if ((ld->LoadNonIntraMatrix = Get_Bits(1)) != 0) {
+    if ((ld->load_non_intra_quantizer_matrix = Get_Bits(1)) != 0) {
         for (i = 0; i < 64; i++) {
-            ld->NonIntraMatrix[scan[i]] = Get_Bits(8);
+            ld->non_intra_quantizer_matrix[scan[i]] = Get_Bits(8);
         }
     } else {
         for (i = 0; i < 64; i++) {
-            ld->NonIntraMatrix[i] = 16;
+            ld->non_intra_quantizer_matrix[i] = 16;
         }
     }
     for (i = 0; i < 64; i++) {
-        ld->ChromaIntraMatrix[i] = ld->IntraMatrix[i];
-        ld->ChromaNonIntraMatrix[i] = ld->NonIntraMatrix[i];
+        ld->chroma_intra_quantizer_matrix[i] = ld->intra_quantizer_matrix[i];
+        ld->chroma_non_intra_quantizer_matrix[i] = ld->non_intra_quantizer_matrix[i];
     }
     extension_and_user_data();
 }

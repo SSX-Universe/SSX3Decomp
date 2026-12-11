@@ -78,10 +78,10 @@ bool cMoviePlayer::init(tMoviePlayOptions& options)
     }
     m_fSpeed = m_PlayOp.fPlaySpeed;
     if (m_PlayOp.sAudioFileName && *m_PlayOp.sAudioFileName) {
-        m_pPlayer = new RCMP::PspAvPlayer(m_PlayOp.sVideoFileName, 0x60000, m_PlayOp.sAudioFileName, 0x20000,
+        m_pPlayer = new RCMP::Ps2AvPlayer(m_PlayOp.sVideoFileName, 0x60000, m_PlayOp.sAudioFileName, 0x20000,
                                           preload, noSound);
     } else {
-        m_pPlayer = new RCMP::PspAvPlayer(m_PlayOp.sVideoFileName, 0x80000, preload, noSound);
+        m_pPlayer = new RCMP::Ps2AvPlayer(m_PlayOp.sVideoFileName, 0x80000, preload, noSound);
     }
     return true;
 }

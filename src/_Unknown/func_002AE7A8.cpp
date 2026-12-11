@@ -1,41 +1,11 @@
 #include "common.h"
+#include "_Unknown/pathxsnd.h"
 #include "snd.h"
 
 INCLUDE_ASM("_Unknown/func_002AE7A8", pathxSND_play);
 #ifdef SKIP_ASM
-// A request of a sound server slot (unnamed; see pathxSND_getposition). Size 0xC.
-struct tUnknownSlotRequest {
-    /* 0x0 */ int Length;
-    /* 0x4 */ int Handle;
-    /* 0x8 */ int Position;
-};
-
-// One sound server slot (unnamed, devvy: tPathPlayer; see pathxSND_getposition). Size 0x70.
-struct tUnknownSoundSlot {
-    /* 0x00 */ int Handle; // the stream, or the bank last played from
-    /* 0x04 */ int Patch;
-    char Unknown08[0x20];
-    /* 0x28 */ const char* PreloadData;
-    /* 0x2C */ unsigned int PreloadSize;
-    /* 0x30 */ SNDPLAYOPTS Options;
-    char Unknown48[0x1C];
-    /* 0x64 */ signed char IsBankPlayer;
-    /* 0x65 */ signed char Dirty;
-    /* 0x66 */ signed char NumRequests;
-    char Unknown67[5];
-    /* 0x6C */ tUnknownSlotRequest* Requests;
-};
-
-// A loaded bank record of the sound server (unnamed, devvy: tPathBank). Size 0x28.
-struct tUnknownSoundBank {
-    char Unknown00[4];
-    /* 0x04 */ int Handle;
-    char Unknown08[0x1C];
-    /* 0x24 */ int LastPlayTime; // ms (PATH_milliseconds) when it was last played from
-};
-
-extern tUnknownSoundSlot* gMusicStreamSlots[];
-extern tUnknownSoundBank gMusicBanks[];
+extern tPathPlayer* gMusicStreamSlots[];
+extern tPathBank gMusicBanks[];
 int findMusicBank(int owner, int id);
 unsigned int PATH_milliseconds();
 
@@ -48,7 +18,7 @@ int pathxSND_play(int index, int priority, const char* fileName, unsigned int ke
 {
     int bankHandle = -1;
     signed char dirty = 1;
-    tUnknownSoundSlot* slot = gMusicStreamSlots[index];
+    tPathPlayer* slot = gMusicStreamSlots[index];
     if (volume >= 0) {
         slot->Options.vol = volume;
         pathxSND_setvolume(index, volume);
@@ -73,7 +43,7 @@ int pathxSND_play(int index, int priority, const char* fileName, unsigned int ke
         slot->Handle = bankHandle;
         slot->Requests[0].Handle = handle;
         slot->Requests[0].Length = length;
-        slot->Dirty = dirty;
+        slot->Stopped = dirty;
     } else {
         unsigned int offset = key << 7;
         int i;
@@ -96,7 +66,7 @@ int pathxSND_play(int index, int priority, const char* fileName, unsigned int ke
             slot->Requests[0].Handle = handle;
             slot->Requests[0].Length = length;
         }
-        slot->Dirty = dirty;
+        slot->Stopped = dirty;
     }
     return handle;
 }

@@ -52,7 +52,7 @@ const char* cBECharacterInterface::getShortNameByCharacter(int character, int fi
     if (field >= 10 && field < 30) {
         return cBELibrary::cheatCharacterDB[field - 10];
     }
-    return D_00530990[character].Name;
+    return cBELibrary::characterDB[character].cShortName;
 }
 #endif
 

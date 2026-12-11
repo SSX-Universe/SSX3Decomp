@@ -417,7 +417,7 @@ tARGB D_004C8BA8(1.0f, 1.0f, 0.0f, 0.0f);
 tARGB D_004C8BB8 = cfm_sav::Unknown2;
 
 tRadarRiderInfo gRadarRiderInfo[6];
-tUnknownRadarIcon gRadarIcons[11] = {
+tHUDIcon gRadarIcons[11] = {
     {GetHashValue32("radarline"), 8.0f, 8.0f, 0},
     {GetHashValue32("radar1P ply"), 43.0f, 23.0f, 0},
     {GetHashValue32("radar1P encpu"), 30.0f, 18.0f, 0},

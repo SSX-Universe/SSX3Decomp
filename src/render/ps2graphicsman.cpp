@@ -1748,7 +1748,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             if (material->Flags & 1) {
                 unsigned long* start = VifPtr;
                 unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-                tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
                 tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                 for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                     DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
@@ -1789,7 +1789,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 if (weighted) {
                     // A variable, not a literal: retail carries its bits in a register into each word.
                     float morphScale = 12800.0f;
-                    tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                    tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
                     tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
@@ -1851,7 +1851,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         }
                     }
                 } else {
-                    tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+                    tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
                     tUnknownMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tUnknownMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
@@ -1945,7 +1945,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
         if (material->Flags & 1) {
             packet[0] = 0x10000003;
             DrawCharShadowModel_colour(packet, shade);
-            tUnknownMdfMatrixRefs* refs = &header->Unknown3C[refIndex];
+            tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
             for (int j = 0; j < material->NumTracks; j++, refs++) {
                 DrawCharShadowModel_matrices(packet, Unknown13E8, refs->Count, refs->Ids);
                 packet[0] = static_cast<unsigned long>(
@@ -3040,23 +3040,6 @@ struct tRenderModelScratch {
     /* 0x7C0 */ t4Matrix ReflectTex; // Reflect into texture space (the packet's second matrix)
 };
 
-// One entry of a model's mesh hierarchy (tModelRecord::m_MeshHeirarchy; no source name). Size 0x10.
-struct tUnknownMeshHierarchy {
-    /* 0x0 */ int Parent; // -1 for a root
-    /* 0x4 */ tMeshRecord* Mesh;
-    /* 0x8 */ int Unknown8;
-    /* 0xC */ const t4Matrix* Matrix;
-};
-
-// The two texture ids packed as a defer key (as bxps2ds.cpp's file-local tUnknownTexKeyPair).
-union tUnknownRenderModelTexKey {
-    unsigned int Value;
-    struct {
-        short U;
-        short V;
-    } Ids;
-};
-
 // Irradiance of an instance (render/irradiance; no header declares it).
 cIrradiance* getInstanceLights(tInstanceRecord* instance);
 // The texture-space projection of reflections (defined in _Unknown/func_00393048).
@@ -3125,18 +3108,18 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     (*world) = (*xform);
     if (animMats == 0) {
-        const tUnknownMeshHierarchy* hier = reinterpret_cast<const tUnknownMeshHierarchy*>(model->m_MeshHeirarchy);
+        const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
         scratch->Matrix = (*world).scale((*scaleV));
-        if (model->m_iNumMeshes >= 2 || hier->Matrix != &t4Matrix::Identity) {
+        if (model->m_iNumMeshes >= 2 || hier->m_MeshMatrix.m_pMatrix != &t4Matrix::Identity) {
             float s = instance->m_fScale;
             t4Vector scale(s, s, s, 1.0f);
             bones = boneMats;
             t4Matrix* bone = boneMats;
             for (int i = 0; i < model->m_iNumMeshes; i++, hier++, bone++) {
-                if (hier->Parent != -1) {
-                    *bone = animscalemult(boneMats[hier->Parent], *hier->Matrix, scale);
+                if (hier->m_iParentID != -1) {
+                    *bone = animscalemult(boneMats[hier->m_iParentID], *hier->m_MeshMatrix.m_pMatrix, scale);
                 } else {
-                    *bone = *hier->Matrix;
+                    *bone = *hier->m_MeshMatrix.m_pMatrix;
                     t4Vector offset = bone->getOffset();
                     offset.x *= scale.x;
                     offset.y *= scale.y;
@@ -3171,9 +3154,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         m_pCurrentDrawState->setDrawLayer(7);
         m_pCurrentDrawState->depthMaskMode(1);
     }
-    const tUnknownMeshHierarchy* hier = reinterpret_cast<const tUnknownMeshHierarchy*>(model->m_MeshHeirarchy);
+    const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (int i = 0; i < model->m_iNumMeshes; i++, hier++) {
-        const tMeshRecord* mesh = hier->Mesh;
+        const tMeshRecord* mesh = hier->m_Mesh.m_pMesh;
         if (mesh == 0 || mesh->m_iNumContexts == 0) {
             continue;
         }
@@ -3368,8 +3351,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 if (slot != 0) {
                     cPS2DeferManager* deferMan = mpDeferMan;
                     cTexKey key;
-                    reinterpret_cast<tUnknownRenderModelTexKey*>(&key)->Ids.U = m_pCurrentDrawState->m_textureState.m_texid[0];
-                    reinterpret_cast<tUnknownRenderModelTexKey*>(&key)->Ids.V = m_pCurrentDrawState->m_textureState.m_texid[1];
+                    reinterpret_cast<tTexKeyPair*>(&key)->Ids.U = m_pCurrentDrawState->m_textureState.m_texid[0];
+                    reinterpret_cast<tTexKeyPair*>(&key)->Ids.V = m_pCurrentDrawState->m_textureState.m_texid[1];
                     slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
                     int unknown = deferMan->Unknown69CC0;
@@ -3665,7 +3648,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
         int padding = 43 - first - over;
         const t4Vector* lastPosition;
         const t4Vector* lastVelocity;
-        const tUnknownByteColour* lastColour;
+        const tByteColour* lastColour;
         if (done < ringSize) {
             int lastIndex = RenderDynamicParticleEmitter_wrap(done, oldest, ringSize);
             lastPosition = &emitter->m_positions[lastIndex];
@@ -3692,7 +3675,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
         q[0] = 0;
         q[1] = static_cast<unsigned long>(0x6E2CC06E) << 32;
         q += 2;
-        tUnknownByteColour colours[44];
+        tByteColour colours[44];
         MEM_copy(colours, &emitter->m_colours[firstIndex], first * 4);
         if (over > 0) {
             MEM_copy(&colours[first], emitter->m_colours, over * 4);
@@ -5337,7 +5320,7 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
                                        tMdfBlendedMatrix* blendedMats, float* morphWeights)
 {
     header->Unknown38 = reinterpret_cast<tMdfBlendedMatrix*>(data + header->Unknown34);
-    header->Unknown3C = reinterpret_cast<tUnknownMdfMatrixRefs*>(data + header->Unknown30);
+    header->Unknown3C = reinterpret_cast<tMpfMatrixBlock*>(data + header->Unknown30);
     tMdfBone* bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
     tUnknownMdfMaterial* materials = reinterpret_cast<tUnknownMdfMaterial*>(data + header->Unknown20);
     header->Unknown40 = morphWeights;
@@ -5409,7 +5392,7 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
     next:;
     }
     for (int i = 0; i < header->Unknown46; i++) {
-        tUnknownMdfMatrixRefs* refs = &header->Unknown3C[i];
+        tMpfMatrixBlock* refs = &header->Unknown3C[i];
         for (int j = 0; j < refs->Count; j++) {
             refs->Ids[j] = header->Unknown38[refs->Ids[j]].m_iMatrixId;
         }

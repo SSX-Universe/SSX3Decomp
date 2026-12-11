@@ -1,17 +1,8 @@
+// The out-of-line copy of PS2_SONY_CODEC_INTERNAL's operator delete (inline in movie/ps2sonycodec.h).
 #include "common.h"
-#include "movie/movieplayer.h"
-
-// The Sony codec library allocation operators (only the one defined here is declared).
-class PS2_SONY_CODEC_INTERNAL {
-public:
-    void operator delete(void* ptr);
-};
+#ifdef SKIP_ASM
+#pragma implementation "ps2sonycodec.h"
+#endif
+#include "movie/ps2sonycodec.h"
 
 INCLUDE_ASM("_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl", __dl__23PS2_SONY_CODEC_INTERNALPv);
-#ifdef SKIP_ASM
-// Frees through the movie library's memory hooks.
-void PS2_SONY_CODEC_INTERNAL::operator delete(void* ptr)
-{
-    RCMP::rcmp_sys.Free(ptr);
-}
-#endif

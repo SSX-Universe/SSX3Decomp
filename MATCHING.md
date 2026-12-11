@@ -1261,7 +1261,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/UnPause` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/Update` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/___Q24RCMP11PspAvPlayer` | 1 | 0 | 0 | 1 |
+| `_UnknownLib/___Q24RCMP11Ps2AvPlayer` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_002516F0` | 1 | 0 | 0 | 1 |
@@ -3891,7 +3891,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `resetPathPlayer(tUnknownPathPlayer*)` | Matching | 95.00% | 80 |
+| `resetPathPlayer(tPathPlayer*)` | Matching | 95.00% | 80 |
 
 ### `_Unknown/func_002AE188`
 
@@ -4644,7 +4644,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `tUnknown2D4030::~tUnknown2D4030(void)` | Matching | 0.00% | 48 |
+| `cOpaqueVirtual::~cOpaqueVirtual(void)` | Matching | 0.00% | 48 |
 
 ### `_Unknown/func_002D4060`
 
@@ -6044,7 +6044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2GraphicsMan::SetBlendMatrices(tUnknownMatrixList *, t4Matrix *, unsigned long **)` | Matching | 98.44% | 256 |
+| `cPS2GraphicsMan::SetBlendMatrices(tMpfMatrixBlock *, t4Matrix *, unsigned long **)` | Matching | 98.44% | 256 |
 
 ### `_Unknown/func_003970F8`
 
@@ -6471,7 +6471,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::GetFirstFrame(unsigned int, int)` | Matching | 99.37% | 632 |
+| `RCMP::Ps2AvPlayer::GetFirstFrame(unsigned int, int)` | Matching | 99.37% | 632 |
 
 ### `_UnknownLib/GetFrame`
 
@@ -6479,7 +6479,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::GetFrame(float)` | Matching | 95.00% | 80 |
+| `RCMP::Ps2AvPlayer::GetFrame(float)` | Matching | 95.00% | 80 |
 
 ### `_UnknownLib/HasCodec`
 
@@ -6495,7 +6495,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::IsAudioFinished` | Matching | 100.00% | 40 |
+| `RCMP::Ps2AvPlayer::IsAudioFinished` | Matching | 100.00% | 40 |
 
 ### `_UnknownLib/IsTimeForDecode`
 
@@ -6503,7 +6503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::IsTimeForDecode` | Matching | 98.21% | 224 |
+| `RCMP::Ps2AvPlayer::IsTimeForDecode` | Matching | 98.21% | 224 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
 
@@ -6511,7 +6511,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 100.00% | 144 |
+| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 0.00% | 144 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl`
 
@@ -6519,7 +6519,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 90.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 0.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw`
 
@@ -6527,7 +6527,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, void *)` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, void *)` | Matching | 0.00% | 8 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150`
 
@@ -6535,7 +6535,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0`
 
@@ -6543,7 +6543,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int)` | Matching | 93.75% | 64 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int)` | Matching | 0.00% | 64 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd`
 
@@ -6551,7 +6551,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 90.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 0.00% | 40 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn`
 
@@ -6559,7 +6559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, void *)` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, void *)` | Matching | 0.00% | 8 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120`
 
@@ -6567,7 +6567,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
 
 ### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180`
 
@@ -6575,7 +6575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int)` | Matching | 93.75% | 64 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int)` | Matching | 0.00% | 64 |
 
 ### `_UnknownLib/Pause`
 
@@ -6583,7 +6583,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::Pause` | Matching | 87.50% | 32 |
+| `RCMP::Ps2AvPlayer::Pause` | Matching | 87.50% | 32 |
 
 ### `_UnknownLib/REF_decode`
 
@@ -6623,7 +6623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::UnPause` | Matching | 87.50% | 32 |
+| `RCMP::Ps2AvPlayer::UnPause` | Matching | 87.50% | 32 |
 
 ### `_UnknownLib/Update`
 
@@ -6633,13 +6633,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::AV_MS_TIMER::Update` | Matching | 94.12% | 136 |
 
-### `_UnknownLib/___Q24RCMP11PspAvPlayer`
+### `_UnknownLib/___Q24RCMP11Ps2AvPlayer`
 
 1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::~PspAvPlayer(void)` | Matching | 98.81% | 336 |
+| `RCMP::Ps2AvPlayer::~Ps2AvPlayer(void)` | Matching | 98.81% | 336 |
 
 ### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
 
@@ -6679,7 +6679,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::PspAvPlayer(char const *, int, int, int)` | Matching | 100.00% | 72 |
+| `RCMP::Ps2AvPlayer::Ps2AvPlayer(char const *, int, int, int)` | Matching | 100.00% | 72 |
 
 ### `_UnknownLib/func_003ADE08`
 
@@ -6687,7 +6687,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::PspAvPlayer(char const *, int, char const *, int, int, int)` | Matching | 100.00% | 80 |
+| `RCMP::Ps2AvPlayer::Ps2AvPlayer(char const *, int, char const *, int, int, int)` | Matching | 100.00% | 80 |
 
 ### `_UnknownLib/func_003ADE58`
 
@@ -6695,7 +6695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::PspAvPlayer(char const *, int, int, char const *, int, int, int, int)` | Matching | 92.86% | 56 |
+| `RCMP::Ps2AvPlayer::Ps2AvPlayer(char const *, int, int, char const *, int, int, int, int)` | Matching | 92.86% | 56 |
 
 ### `_UnknownLib/func_003ADE90`
 
@@ -6703,7 +6703,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::PspAvPlayer(char const *, int, int, char const *, int, int, int)` | Matching | 92.86% | 56 |
+| `RCMP::Ps2AvPlayer::Ps2AvPlayer(char const *, int, int, char const *, int, int, int)` | Matching | 92.86% | 56 |
 
 ### `_UnknownLib/func_003ADEC8`
 
@@ -6711,7 +6711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::Init(char const *, int, int, char const *, int, int, int, int)` | Matching | 99.63% | 1072 |
+| `RCMP::Ps2AvPlayer::Init(char const *, int, int, char const *, int, int, int, int)` | Matching | 99.63% | 1072 |
 
 ### `_UnknownLib/func_003AE2F8`
 
@@ -6719,7 +6719,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::SetSubtitle(RCMP::AV_SUBTITLE_ARRAY *)` | Matching | 100.00% | 8 |
+| `RCMP::Ps2AvPlayer::SetSubtitle(RCMP::AV_SUBTITLE_ARRAY *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003AE718`
 
@@ -6727,7 +6727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::GetSubtitle` | Matching | 96.15% | 104 |
+| `RCMP::Ps2AvPlayer::GetSubtitle` | Matching | 96.15% | 104 |
 
 ### `_UnknownLib/func_003AE888`
 
@@ -6735,7 +6735,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::SetSpeed(unsigned int)` | Matching | 100.00% | 176 |
+| `RCMP::Ps2AvPlayer::SetSpeed(unsigned int)` | Matching | 100.00% | 176 |
 
 ### `_UnknownLib/func_003AE978`
 
@@ -6743,7 +6743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::SetVolume(int)` | Matching | 100.00% | 40 |
+| `RCMP::Ps2AvPlayer::SetVolume(int)` | Matching | 100.00% | 40 |
 
 ### `_UnknownLib/func_003AE9A0`
 
@@ -6751,7 +6751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAvPlayer::SyncedAudioTime` | Matching | 100.00% | 304 |
+| `RCMP::Ps2AvPlayer::SyncedAudioTime` | Matching | 100.00% | 304 |
 
 ### `_UnknownLib/func_003AEAD0`
 
@@ -6791,7 +6791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `CreateAudio(tUnknownMovieAudioObject*, int, int)` | Matching | 100.00% | 240 |
+| `CreateAudio(RCMP::Ps2AudioPlayer*, int, int)` | Matching | 100.00% | 240 |
 
 ### `_UnknownLib/func_003AEE30`
 
@@ -6799,7 +6799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `DestroyAudio` | Matching | 100.00% | 104 |
+| `DestroyAudio(RCMP::Ps2AudioPlayer*, int)` | Matching | 100.00% | 104 |
 
 ### `_UnknownLib/func_003AEE98`
 
@@ -6831,7 +6831,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspAudioPlayer::IsAudioFinished` | Matching | 100.00% | 104 |
+| `RCMP::Ps2AudioPlayer::IsAudioFinished` | Matching | 100.00% | 104 |
 
 ### `_UnknownLib/func_003AF010`
 
@@ -7175,7 +7175,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::PspSonyFrame::PspSonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
+| `RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
 
 ### `_UnknownLib/func_003B08E0`
 
@@ -13166,7 +13166,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBECharacterInterface::getNationality(int)` | Matching | 100.00% | 48 |
 | `cBECharacterInterface::getScale(int) const` | Matching | 99.79% | 344 |
 | `cBECharacterInterface::getShortName(int)` | Matching | 99.64% | 112 |
-| `cBECharacterInterface::getShortNameByCharacter(int, int)` | Matching | 98.57% | 56 |
+| `cBECharacterInterface::getShortNameByCharacter(int, int)` | Matching | 99.29% | 56 |
 | `cBECharacterInterface::getThis` | Matching | 94.35% | 80 |
 | `cBECharacterInterface::getWeight(int)` | Matching | 93.75% | 64 |
 | `cBECharacterInterface::getAge(int)` | Matching | 93.75% | 64 |
@@ -13565,8 +13565,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEScoreInterface::getNumberOfWinsOnTrack(int, eBELocationID, eBEGameEvent)` | Matching | 97.73% | 176 |
 | `cBEScoreInterface::getBestMedalOnTrack(int, eBELocationID, eBEGameEvent)` | Matching | 97.73% | 176 |
 | `cBEScoreInterface::processHighlight(cBECharProfileDB *, eBEChallengeType, int)` | Matching | 97.22% | 144 |
+| `cBEScoreInterface::getCurrentHighScoreCharName(int)` | Matching | 96.63% | 120 |
 | `cBEScoreInterface::discard` | Matching | 96.43% | 112 |
-| `cBEScoreInterface::getCurrentHighScoreCharName(int)` | Matching | 96.30% | 120 |
 | `cBEScoreInterface::getCurrentHighScoreUserName(int)` | Matching | 96.12% | 104 |
 | `cBEScoreInterface::convertRankToMedal(int)` | Matching | 95.45% | 88 |
 | `cBEScoreInterface::getThis` | Matching | 95.29% | 96 |
@@ -24952,7 +24952,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2DeferManager::WriteVu1ProgramSetup(int, int, unsigned int, unsigned long **)` | Matching | 99.86% | 4464 |
 | `cPS2DeferManager::SelectViewState(t4Matrix const *)` | Matching | 99.73% | 1488 |
 | `cPS2DeferManager::WriteDrawState(unsigned long **)` | Matching | 99.33% | 600 |
-| `cPS2DeferManager::SetScissor(tUnknownScissor const &)` | Matching | 98.48% | 264 |
+| `cPS2DeferManager::SetScissor(tScissorRect const &)` | Matching | 98.48% | 264 |
 | `cPS2DeferManager::SetDrawState(sDrawState const &)` | Matching | 93.75% | 64 |
 
 ### `render/bxps2ds`
@@ -28819,9 +28819,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoolMenuItem::input` | Matching | 98.08% | 208 |
 | `cGraphMenuItem::cGraphMenuItem(int, int, int, int, t2Vector *, t2Vector const &, t2Vector const &)` | Matching | 97.96% | 216 |
 | `cMenu::remItem(int)` | Matching | 97.92% | 192 |
-| `cUnknownMessageMenu::cUnknownMessageMenu(char const *, char const *)` | Matching | 97.92% | 192 |
+| `cErrorMenu::cErrorMenu(char const *, char const *)` | Matching | 97.92% | 192 |
 | `cVectorTitleMenuItem::preRender` | Matching | 97.73% | 176 |
-| `cUnknownMessageMenu::cUnknownMessageMenu(void)` | Matching | 97.73% | 176 |
+| `cErrorMenu::cErrorMenu(void)` | Matching | 97.73% | 176 |
 | `cMenu::setFocus(int)` | Matching | 97.50% | 160 |
 | `cEnumMenuItem::render(tRect const &)` | Matching | 97.22% | 144 |
 | `cFloatMenuItem::cFloatMenuItem(int, float *, float, float, char const *)` | Matching | 97.22% | 144 |

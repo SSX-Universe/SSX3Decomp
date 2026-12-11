@@ -6,8 +6,6 @@
 
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 extern char D_00495210[]; // the empty allocation name
-struct tUnknownMovieAudioObject;
-tUnknownMovieAudioObject* CreateAudio(tUnknownMovieAudioObject* mem, int stream, int size); // builds the audio stream in mem
 void GetChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK** chunk);
 void ReleaseChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK* chunk);
 int func_003AEEF8(void* audio); // releases the audio stream hold
@@ -17,10 +15,10 @@ static inline bool MemoryCallbacksSet(tRealMemFuncs* sys)
     return sys->Alloc && sys->Free;
 }
 
-INCLUDE_ASM("_UnknownLib/GetFirstFrame", GetFirstFrame__Q24RCMP11PspAvPlayerUii);
+INCLUDE_ASM("_UnknownLib/GetFirstFrame", GetFirstFrame__Q24RCMP11Ps2AvPlayerUii);
 #ifdef SKIP_ASM
 // Queues the movie's data, builds the audio stream, the decoder and the timer, and returns the first frame.
-RCMP::FRAME* RCMP::PspAvPlayer::GetFirstFrame(unsigned int flags, int timeout)
+RCMP::FRAME* RCMP::Ps2AvPlayer::GetFirstFrame(unsigned int flags, int timeout)
 {
     STREAM_setpriority(Unknown34, 0x97, 0x33);
     STREAM_setpriority(Unknown30, 0x97, 0x33);
@@ -39,8 +37,8 @@ RCMP::FRAME* RCMP::PspAvPlayer::GetFirstFrame(unsigned int flags, int timeout)
     }
     if (!Unknown1C) {
         Unknown00 = CreateAudio(
-            static_cast<tUnknownMovieAudioObject*>(rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.Unknown8)), Unknown34, Unknown3C);
-        Unknown54 = *(int*)((char*)Unknown00 + 0xC) >= 0;
+            static_cast<Ps2AudioPlayer*>(rcmp_sys.Alloc(D_00495210, 0x14, 0, 0, rcmp_sys.Unknown8)), Unknown34, Unknown3C);
+        Unknown54 = Unknown00->Stream >= 0;
     } else {
         Unknown54 = 0;
     }

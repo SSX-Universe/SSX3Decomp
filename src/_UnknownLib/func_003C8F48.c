@@ -1,36 +1,28 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("_UnknownLib/func_003C8F48", SFILTER_add);
 #ifdef SKIP_ASM
-typedef struct tUnknownNode {
-    char Unknown00[8];
-    struct tUnknownNode* Unknown08; // next
-    struct tUnknownNode* Unknown0C;
-    struct tUnknownNode* Unknown10; // previous
-    char Unknown14[4];
-    unsigned short Unknown18;       // the priority
-} tUnknownNode;
-
 // Inserts a node into the list headed at *head, after the nodes of lower priority (name unknown).
-void SFILTER_add(tUnknownNode** head, tUnknownNode* node)
+void SFILTER_add(SFILTERNODE** head, SFILTERNODE* node)
 {
-    tUnknownNode* previous = 0;
-    tUnknownNode* next = *head;
-    if (next && next->Unknown18 < node->Unknown18) {
+    SFILTERNODE* previous = 0;
+    SFILTERNODE* next = *head;
+    if (next && next->priority < node->priority) {
         previous = next;
-        while ((next = previous->Unknown08) != 0 && next->Unknown18 < node->Unknown18) {
+        while ((next = previous->pfnnext) != 0 && next->priority < node->priority) {
             previous = next;
         }
     }
-    node->Unknown08 = next;
+    node->pfnnext = next;
     if (next) {
-        next->Unknown10 = node;
+        next->pfnprev1 = node;
     }
     if (previous == 0) {
         *head = node;
     } else {
-        previous->Unknown08 = node;
-        node->Unknown10 = previous;
+        previous->pfnnext = node;
+        node->pfnprev1 = previous;
     }
 }
 #endif

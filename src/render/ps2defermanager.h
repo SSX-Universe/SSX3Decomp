@@ -6,13 +6,26 @@
 #include "render/graphicsman.h"
 
 class cDrawStateList;
-struct tUnknownScissor;
 
 class cTexKey {
 public:
     /* 0x0 */ unsigned int Value;
 
     bool operator==(cTexKey other) const { return Value == other.Value; }
+};
+
+// The two texture ids packed as a cTexKey's value (the real name isn't known).
+union tTexKeyPair {
+    unsigned int Value;
+    struct {
+        short U;
+        short V;
+    } Ids;
+    void set(short u, short v)
+    {
+        Ids.U = u;
+        Ids.V = v;
+    }
 };
 
 // No source name; one entry of cPS2DeferManager's hash chains.
@@ -81,12 +94,14 @@ struct tDeferViewState {
     /* 0x170 */ t4Vector ScreenOffset;
 };
 
-// One scissor of cPS2DeferManager's table (no source name).
-struct tUnknownPortRect {
+// A scissor rectangle (the real name isn't known): four halfwords set from the viewport window.
+// cPS2GraphicsMan::SetScissorFromWindow fits the window to the screen, and cPS2DeferManager::SetScissor finds or
+// adds them in its table.
+struct tScissorRect {
     /* 0x0 */ unsigned short X;
     /* 0x2 */ unsigned short Y;
-    /* 0x4 */ unsigned short Width;
-    /* 0x6 */ unsigned short Height;
+    /* 0x4 */ unsigned short W;
+    /* 0x6 */ unsigned short H;
 };
 
 class cPS2DeferManager {
@@ -116,14 +131,14 @@ public:
     char Unknown69CCC[0x4];
     /* 0x69CD0 */ tDeferViewState ViewStates[12];
     /* 0x6AED0 */ int Unknown6AED0;
-    /* 0x6AED4 */ tUnknownPortRect Unknown6AED4[32]; // the scissor table (SetScissor's)
+    /* 0x6AED4 */ tScissorRect Unknown6AED4[32]; // the scissor table (SetScissor's)
     /* 0x6AFD4 */ char Unknown6AFD4[0x12C]; // size 0x6B100 (cPS2GraphicsMan::Init's new)
 
     cPS2DeferManager(); // _Unknown/func_00394D50
     tDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).
-    void SetScissor(const tUnknownScissor& scissor); // descriptive name
+    void SetScissor(const tScissorRect& scissor); // descriptive name
     void SetDrawState(const sDrawState& state); // unnamed: sets Unknown69CA8
     // Takes the graphics manager's view matrices (from cPS2GraphicsMan::Unknown5780; it compares 0xE0 bytes in).
     void SelectViewState(const t4Matrix* matrices);

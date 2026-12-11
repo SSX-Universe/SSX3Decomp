@@ -740,9 +740,9 @@ INCLUDE_ASM("render/particle", Allocate__21cDynamicColourEmitter);
 void cDynamicColourEmitter::Allocate()
 {
     // Retail takes m_colours' address before the base call (it keeps this + 0x204 in a saved register).
-    tUnknownByteColour** colours = &m_colours;
+    tByteColour** colours = &m_colours;
     cBaseClass_DynamicEmitter::Allocate();
-    *colours = new ("DynEmitterData Colours", 0, 0) tUnknownByteColour[m_numSubEmitters];
+    *colours = new ("DynEmitterData Colours", 0, 0) tByteColour[m_numSubEmitters];
 }
 #endif
 
@@ -765,7 +765,7 @@ void cDynamicColourEmitter::reset()
 {
     cBaseClass_DynamicEmitter::reset();
     for (int i = 0; i < m_numSubEmitters; i++) {
-        static tUnknownByteColour clear(0, 0, 0, 0);
+        static tByteColour clear(0, 0, 0, 0);
         m_colours[i] = clear;
     }
 }

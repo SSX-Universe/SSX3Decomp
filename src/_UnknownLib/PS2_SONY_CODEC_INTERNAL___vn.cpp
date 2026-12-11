@@ -1,16 +1,8 @@
+// The out-of-line copy of PS2_SONY_CODEC_INTERNAL's placement new[] (inline in movie/ps2sonycodec.h).
 #include "common.h"
-
-// The Sony codec library allocation operators (only the one defined here is declared).
-class PS2_SONY_CODEC_INTERNAL {
-public:
-    void* operator new[](unsigned int size, void* place);
-};
+#ifdef SKIP_ASM
+#pragma implementation "ps2sonycodec.h"
+#endif
+#include "movie/ps2sonycodec.h"
 
 INCLUDE_ASM("_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn", __vn__23PS2_SONY_CODEC_INTERNALUiPv);
-#ifdef SKIP_ASM
-// Placement new[]: returns place.
-void* PS2_SONY_CODEC_INTERNAL::operator new[](unsigned int size, void* place)
-{
-    return place;
-}
-#endif

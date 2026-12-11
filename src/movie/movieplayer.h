@@ -45,7 +45,8 @@ struct VIDEO_DRIVER {
 
 class cGraphicsMan;
 
-// EA's movie library. The PS2 build keeps the PspAvPlayer name the PSP build uses.
+// EA's movie library. The PSP build's player classes are PspAvPlayer, PspAudioPlayer and PspSonyFrame; no PS2 build
+// has their names, so they are named Ps2... here (descriptive).
 namespace RCMP {
 struct FRAME;
 struct DECODER;
@@ -129,35 +130,40 @@ struct AV_MS_TIMER {
     /* 0x14 */ char Unknown14[0x4];
 };
 
-// The movie's audio player (PSP name). The PS2 build plays it through an SND stream; only the stream handle is
-// known.
-class PspAudioPlayer {
+// The movie's audio player (the PSP build calls it PspAudioPlayer; the PS2 name isn't known). The PS2 build plays it through
+// an SND tap stream, so its layout is its own (size 0x14; the PSP's is 0xB0). CreateAudio builds one and
+// DestroyAudio is its destructor.
+class Ps2AudioPlayer {
 public:
     bool IsAudioFinished();
 
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Stream;
+    /* 0x00 */ float mSpeed;          // 1.0 from CreateAudio (the PSP's member at 0 is mSpeed too)
+    /* 0x04 */ void* mSoundBuffer;    // the stream's buffer, freed through rcmp_sys
+    /* 0x08 */ char Unknown08[0x4];
+    /* 0x0C */ int Stream;            // the SND stream
+    /* 0x10 */ int Request;           // the stream request queued by CreateAudio
 };
 
 class AV_SUBTITLE;
 class AV_SUBTITLE_ARRAY;
 
-class PspAvPlayer {
+// The movie player (the PSP build calls it PspAvPlayer; the PS2 name isn't known).
+class Ps2AvPlayer {
 public:
     // Allocates through the movie library's memory callbacks (inline in the PSP build too).
     static void* operator new(unsigned int size);
     // The PSP build's last two arguments are nested enums whose names aren't known. The PS2 build has a
     // second constructor for a movie with its own audio file.
-    PspAvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound);
-    PspAvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
+    Ps2AvPlayer(const char* videoFile, int videoBufferSize, int preload, int noSound);
+    Ps2AvPlayer(const char* videoFile, int videoBufferSize, const char* audioFile, int audioBufferSize,
                 int preload, int noSound);
     // The PS2 also has constructors that take the extra arguments Init does (the two unknowns the other
     // constructors pass as 0); the second defaults preload to 2.
-    PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+    Ps2AvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                 int audioBufferSize, int preload, int noSound);
-    PspAvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
+    Ps2AvPlayer(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                 int audioBufferSize, int noSound);
-    ~PspAvPlayer();
+    ~Ps2AvPlayer();
     static void operator delete(void* ptr);
     FRAME* GetFirstFrame(unsigned int flags, int timeout);
     DECODER* GetDecoder() const { return mDecoder; }
@@ -181,7 +187,7 @@ public:
     void Init(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                        int audioBufferSize, int preload, int noSound);
 
-    /* 0x00 */ void* Unknown00; // the movie audio player (a PspAudioPlayer; IsAudioFinished asks it whether it has finished)
+    /* 0x00 */ Ps2AudioPlayer* Unknown00; // the movie audio player (IsAudioFinished asks it whether it has finished)
     /* 0x04 */ void* Unknown04; // freed through rcmp_sys by the destructor
     /* 0x08 */ void* Unknown08; // likewise
     /* 0x0C */ const char* Unknown0C; // the video file (or data)
@@ -216,6 +222,12 @@ public:
 CODEC* PS2_SONY_CODEC_create();
 VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer);
 }
+
+// Builds the audio player in mem: a tap stream on the given source with one request queued (names descriptive).
+RCMP::Ps2AudioPlayer* CreateAudio(RCMP::Ps2AudioPlayer* self, int tap, int requestId);
+// The audio player's destructor: destroys the stream, frees the buffer, and frees the player when bit 0 of the
+// flags is set (descriptive name).
+void DestroyAudio(RCMP::Ps2AudioPlayer* self, int flags);
 
 // How a movie is played (PSP layout; PS2 bools are 4 bytes). Size 0x24 on PS2.
 struct tMoviePlayOptions {
@@ -256,12 +268,12 @@ inline RCMP::CODEC::~CODEC()
 {
 }
 
-inline void RCMP::PspAvPlayer::operator delete(void* ptr)
+inline void RCMP::Ps2AvPlayer::operator delete(void* ptr)
 {
     RCMP::rcmp_sys.Free(ptr);
 }
 
-inline void* RCMP::PspAvPlayer::operator new(unsigned int size)
+inline void* RCMP::Ps2AvPlayer::operator new(unsigned int size)
 {
     return RCMP::rcmp_sys.Alloc(D_004A2E98, size, 0, 0, RCMP::rcmp_sys.Unknown8);
 }
@@ -293,7 +305,7 @@ public:
     /* 0x0C */ RCMP::FRAME* mpCurrFrame;
     /* 0x10 */ float m_fSpeed;
     /* 0x14 */ tMoviePlayOptions m_PlayOp;
-    /* 0x38 */ RCMP::PspAvPlayer* m_pPlayer; // the AV player
+    /* 0x38 */ RCMP::Ps2AvPlayer* m_pPlayer; // the AV player
     /* 0x3C */ RCMP::VIDEO_DRIVER* m_pVd;
     /* 0x40 */ bool mbNewFrame;
 

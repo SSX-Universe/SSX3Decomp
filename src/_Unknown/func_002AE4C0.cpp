@@ -1,4 +1,5 @@
 #include "common.h"
+#include "_Unknown/pathxsnd.h"
 #include "snd.h"
 #include "stdio.h"
 #include "sound/musicsys.h"
@@ -16,30 +17,8 @@ extern char D_00483288[];
 const char* kpSpeechConfigFilename = D_00483288 + 0x10;
 cSpeechSys* gpSpeechSys = 0;
 
-// A sound player slot of the sound server (0x70 bytes; no source name, devvy: tPathPlayer). resetPathPlayer has its own
-// copy that declares only what it sets.
-struct tUnknownPathPlayer {
-    /* 0x00 */ int Handle; // the SND stream, or -1
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ char Unknown0C[0x4];
-    /* 0x10 */ int Unknown10;
-    /* 0x14 */ int Level; // 127 once opened
-    /* 0x18 */ char Unknown18[0x4];
-    /* 0x1C */ char Name[0x14];
-    /* 0x30 */ SNDPLAYOPTS Options;
-    /* 0x48 */ char Unknown48[0x14];
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ char Unknown60[4];
-    /* 0x64 */ signed char IsBankPlayer;
-    /* 0x65 */ char Unknown65;
-    /* 0x66 */ signed char RequestCount;
-    /* 0x67 */ char Unknown67[5];
-    /* 0x6C */ char* Requests; // RequestCount entries of 12 bytes; the handle is at +4
-};
-
 int findFreeMusicStreamSlot(void);
-void resetPathPlayer(tUnknownPathPlayer* player);
+void resetPathPlayer(tPathPlayer* player);
 
 INCLUDE_ASM("_Unknown/func_002AE4C0", PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i);
 #ifdef SKIP_ASM
@@ -55,15 +34,15 @@ int PATHI_createplayer(char* name, SNDPLAYOPTS* desc, int count, int maxChunks, 
     }
     gMusicStreamSlots[slot] = reinterpret_cast<int*>(mem);
     mem += 0x70;
-    resetPathPlayer(reinterpret_cast<tUnknownPathPlayer*>(gMusicStreamSlots[slot]));
-    tUnknownPathPlayer* player = reinterpret_cast<tUnknownPathPlayer*>(gMusicStreamSlots[slot]);
-    player->Requests = mem;
+    resetPathPlayer(reinterpret_cast<tPathPlayer*>(gMusicStreamSlots[slot]));
+    tPathPlayer* player = reinterpret_cast<tPathPlayer*>(gMusicStreamSlots[slot]);
+    player->Requests = reinterpret_cast<tPathRequest*>(mem);
     mem = count * 12 + mem;
     int offset = mem - reinterpret_cast<char*>(player);
     mem = mem + (0x10 - offset % 16);
     size -= mem - reinterpret_cast<char*>(player);
     for (int i = 0; i < count; i++) {
-        *reinterpret_cast<int*>(player->Requests + i * 12 + 4) = -1;
+        *reinterpret_cast<int*>(reinterpret_cast<char*>(player->Requests) + i * 12 + 4) = -1;
     }
     if (desc) {
         player->Options = *desc;
@@ -80,9 +59,9 @@ int PATHI_createplayer(char* name, SNDPLAYOPTS* desc, int count, int maxChunks, 
     if (player->Handle < 0 && player->IsBankPlayer == 0) {
         return player->Handle;
     }
-    player->RequestCount = count;
-    player->Level = 0x7F;
-    player->Unknown10 = 0;
+    player->NumRequests = count;
+    player->DryLevel = 0x7F;
+    player->FxLevel = 0;
     return slot;
 }
 #endif

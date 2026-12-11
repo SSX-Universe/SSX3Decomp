@@ -1,10 +1,10 @@
 #include "common.h"
 #include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AE718", GetSubtitle__Q24RCMP11PspAvPlayer);
+INCLUDE_ASM("_UnknownLib/func_003AE718", GetSubtitle__Q24RCMP11Ps2AvPlayer);
 #ifdef SKIP_ASM
 // The subtitle for the decoded frame, or for the goal frame before the first decode (PSP name).
-RCMP::AV_SUBTITLE* RCMP::PspAvPlayer::GetSubtitle()
+RCMP::AV_SUBTITLE* RCMP::Ps2AvPlayer::GetSubtitle()
 {
     if (mSubtitleArray != 0) {
         if (mFrame != 0) {

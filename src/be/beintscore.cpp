@@ -229,7 +229,7 @@ const char* cBEScoreInterface::getCurrentHighScoreCharName(int index)
 {
     cBE::getBE()->getInterface(kInt_Newrace); // the result isn't used
     tBEHighScore* table = cBELibrary::getHighScoreTable(cBELibrary::raceDB.iLocationIdx, cBENewRaceInterface::newRace.cGameEvent);
-    return table != 0 ? D_00530990[table[index].cCharacter].Name : kpEmptyScoreName;
+    return table != 0 ? cBELibrary::characterDB[table[index].cCharacter].cShortName : kpEmptyScoreName;
 }
 #endif
 

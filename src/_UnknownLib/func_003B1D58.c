@@ -1,21 +1,9 @@
 #include "common.h"
+#include "mpeg2dec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B1D58", quant_matrix_extension);
 #ifdef SKIP_ASM
-// The MPEG-2 decoder's layer state (only the quantiser matrices and their load flags are named).
-typedef struct {
-    char Unknown000[0x10];
-    int intraQuantizerMatrix[64];
-    int nonIntraQuantizerMatrix[64];
-    int chromaIntraQuantizerMatrix[64];
-    int chromaNonIntraQuantizerMatrix[64];
-    int loadIntraQuantizerMatrix;
-    int loadNonIntraQuantizerMatrix;
-    int loadChromaIntraQuantizerMatrix;
-    int loadChromaNonIntraQuantizerMatrix;
-} tUnknownBitReader;
-
-extern tUnknownBitReader* ld;
+extern layer_data* ld;
 extern unsigned char scan[]; // the zigzag scan order
 int Get_Bits(int bits);       // reads that many bits from the bit reader
 
@@ -24,58 +12,58 @@ int Get_Bits(int bits);       // reads that many bits from the bit reader
 // matrix.
 void quant_matrix_extension(void)
 {
-    tUnknownBitReader** reader = &ld;
+    layer_data** reader = &ld;
     {
         unsigned int loadFlag = Get_Bits(1);
-        (*reader)->loadIntraQuantizerMatrix = loadFlag;
+        (*reader)->load_intra_quantizer_matrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
                 int k = scan[i];
-                tUnknownBitReader* layer = ld;
-                layer->intraQuantizerMatrix[k] = value;
-                layer->chromaIntraQuantizerMatrix[k] = value;
+                layer_data* layer = ld;
+                layer->intra_quantizer_matrix[k] = value;
+                layer->chroma_intra_quantizer_matrix[k] = value;
             }
         }
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        ld->loadNonIntraQuantizerMatrix = loadFlag;
+        ld->load_non_intra_quantizer_matrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
                 int k = scan[i];
-                tUnknownBitReader* layer = ld;
-                layer->nonIntraQuantizerMatrix[k] = value;
-                layer->chromaNonIntraQuantizerMatrix[k] = value;
+                layer_data* layer = ld;
+                layer->non_intra_quantizer_matrix[k] = value;
+                layer->chroma_non_intra_quantizer_matrix[k] = value;
             }
         }
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        ld->loadChromaIntraQuantizerMatrix = loadFlag;
+        ld->load_chroma_intra_quantizer_matrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
                 int k = scan[i];
-                tUnknownBitReader* layer = ld;
-                layer->chromaIntraQuantizerMatrix[k] = value;
+                layer_data* layer = ld;
+                layer->chroma_intra_quantizer_matrix[k] = value;
             }
         }
     }
     {
         unsigned int loadFlag = Get_Bits(1);
-        ld->loadChromaNonIntraQuantizerMatrix = loadFlag;
+        ld->load_chroma_non_intra_quantizer_matrix = loadFlag;
         if (loadFlag != 0) {
             int i;
             for (i = 0; i < 64; i++) {
                 unsigned int value = Get_Bits(8);
                 int k = scan[i];
-                tUnknownBitReader* layer = ld;
-                layer->chromaNonIntraQuantizerMatrix[k] = value;
+                layer_data* layer = ld;
+                layer->chroma_non_intra_quantizer_matrix[k] = value;
             }
         }
     }

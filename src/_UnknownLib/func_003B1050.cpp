@@ -1,20 +1,6 @@
 #include "common.h"
 #include "libmpeg.h"
-#include "movie/movieplayer.h"
-
-// The PS2 Sony movie codec (RCMP::CODEC's PS2 implementation; the PSP build's PspSonyCodec). Only what GetFrame
-// touches is known.
-class PS2_SONY_CODEC_INTERNAL : public RCMP::CODEC {
-public:
-    RCMP::FRAME* GetFrame(unsigned int goalFrame);
-    void ReleaseFrame(RCMP::FRAME* frame);
-    RCMP::FRAME* DecodeFrame(); // decodes the next picture (PSP DecodeFrame)
-
-    /* 0x04 */ char Unknown04[0xC];
-    /* 0x10 */ unsigned int mCurrentFrameNumber;
-    /* 0x14 */ char Unknown14[0x1C];
-    /* 0x30 */ char mMpeg[0x4]; // the sceMpeg decoder starts here
-};
+#include "movie/ps2sonycodec.h"
 
 INCLUDE_ASM("_UnknownLib/func_003B1050", GetFrame__23PS2_SONY_CODEC_INTERNALUi);
 #ifdef SKIP_ASM

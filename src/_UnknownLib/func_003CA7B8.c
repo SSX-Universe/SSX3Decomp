@@ -1,40 +1,22 @@
 #include "common.h"
+#include "sndfilter.h"
 
 INCLUDE_ASM("_UnknownLib/func_003CA7B8", SFILTER_lpfRC);
 #ifdef SKIP_ASM
-typedef struct tUnknown003CA7B8Source {
-    int (*Unknown00)(struct tUnknown003CA7B8Source* source, int count, float* output, float* input, int channel);
-} tUnknown003CA7B8Source;
-
-typedef struct {
-    float Unknown00;
-    float Unknown04;
-    float Unknown08;
-} tUnknown003CA7B8Filter;
-
-typedef struct {
-    char Unknown00[8];
-    tUnknown003CA7B8Source* Unknown08;
-    char Unknown0C[0xE];
-    unsigned char Unknown1A;
-    char Unknown1B;
-    tUnknown003CA7B8Filter Unknown1C;
-} tUnknown003CA7B8;
-
-int SFILTER_lpfRC(tUnknown003CA7B8* node, int count, float* input, float* output)
+int SFILTER_lpfRC(LPFRCSTATE* node, int count, float* input, float* output)
 {
     int i;
-    tUnknown003CA7B8Filter* filter;
-    if (node->Unknown08) {
-        int result = node->Unknown08->Unknown00(node->Unknown08, count, output, input, node->Unknown1A);
+    LPFRC* filter;
+    if (node->sfn.pfnnext) {
+        int result = node->sfn.pfnnext->filterfn(node->sfn.pfnnext, count, output, input, node->sfn.requester);
         if (result <= 0) {
             return result;
         }
     }
-    filter = &node->Unknown1C;
+    filter = &node->lpf;
     for (i = 0; i < count; i++) {
-        float value = filter->Unknown00 * filter->Unknown04 + filter->Unknown08 * input[i];
-        filter->Unknown00 = value;
+        float value = filter->accumulator * filter->leakage + filter->inverse * input[i];
+        filter->accumulator = value;
         output[i] = value;
     }
     return count;

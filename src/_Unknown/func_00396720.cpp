@@ -1,27 +1,16 @@
 #include "common.h"
-
-// A ring buffer of 0x10-byte records with a parallel array of words (0x178 = capacity, 0x17C = head index).
-struct tUnknown00396720 {
-    char Unknown000[0x178];
-    int Unknown178;
-    int Unknown17C;
-    char Unknown180[0x20];
-    char* Unknown1A0;
-    char* Unknown1A4;
-    char Unknown1A8[0x5C];
-    char* Unknown204;
-};
+#include "_Unknown/historyring.h"
 
 INCLUDE_ASM("_Unknown/func_00396720", GetRingRecord);
 #ifdef SKIP_ASM
-// Gives the addresses of the record at (head + 1 + offset) modulo the capacity: the 0x10-byte record's first two
-// fields and the matching word.
-extern "C" void GetRingRecord(tUnknown00396720* self, int offset, char** record, char** record2, char** word)
+// Gives the addresses of the record at (head + 1 + offset) modulo the capacity: the record in both vector tables
+// and the matching word.
+extern "C" void GetRingRecord(tHistoryRing* self, int offset, char** record, char** record2, char** word)
 {
-    int head = self->Unknown17C + 1;
-    int index = (offset + head) % self->Unknown178;
-    *record = self->Unknown1A0 + index * 0x10;
-    *record2 = self->Unknown1A4 + index * 0x10;
-    *word = self->Unknown204 + index * 4;
+    int head = self->Head + 1;
+    int index = (offset + head) % self->Size;
+    *record = reinterpret_cast<char*>(self->VectorsA) + index * 0x10;
+    *record2 = reinterpret_cast<char*>(self->VectorsB) + index * 0x10;
+    *word = reinterpret_cast<char*>(self->Words) + index * 4;
 }
 #endif

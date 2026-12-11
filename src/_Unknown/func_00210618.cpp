@@ -1,34 +1,13 @@
 #include "common.h"
+#include "fe/radarriderinfo.h"
 #include "ai/ai.h"
 #include "ai/rider.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
 
-// The radar's course header (unnamed): the path node count and the course length.
-struct tUnknownRadarCourse {
-    /* 0x00 */ int NumPathNodes;
-    char Unknown04[0xC];
-    /* 0x10 */ float CourseLength;
-};
-
-// One node of the radar's course path (unnamed; size 0x14; the distance along the course is at 0x10).
-struct tUnknownRadarSegment {
-    char Unknown00[0x10];
-    /* 0x10 */ float Distance;
-};
-
-// One rider's radar slot (unnamed). Size 0x18.
-struct tUnknownRadarRider {
-    /* 0x00 */ int Reset;
-    /* 0x04 */ int PathNode;
-    /* 0x08 */ float Distance;
-    /* 0x0C */ float LateralPos;
-    int Unknown10[2];
-};
-
-extern tUnknownRadarCourse* gpRadarCourse;
-extern tUnknownRadarSegment* gpRadarSegments;
-extern tUnknownRadarRider gRadarRiderInfo[];
+extern tRadarCourse* gpRadarCourse;
+extern tRadarPathNode* gpRadarSegments;
+extern tRadarRiderInfo gRadarRiderInfo[];
 float getRadarRiderLateralPos(int index);
 
 INCLUDE_ASM("_Unknown/func_00210618", updateRadarRider__Fi);
@@ -38,8 +17,8 @@ INCLUDE_ASM("_Unknown/func_00210618", updateRadarRider__Fi);
 // data or past the race's rider count (devvy: updateRadarRider).
 void updateRadarRider(int index)
 {
-    tUnknownRadarCourse* course = gpRadarCourse;
-    tUnknownRadarSegment* segments = gpRadarSegments;
+    tRadarCourse* course = gpRadarCourse;
+    tRadarPathNode* segments = gpRadarSegments;
     if (course == 0) {
         return;
     }
@@ -48,7 +27,7 @@ void updateRadarRider(int index)
         return;
     }
     float travelled = course->CourseLength - race->Riders[index]->getDistanceLeft();
-    if (gRadarRiderInfo[index].Reset == 0) {
+    if (gRadarRiderInfo[index].NeedsReset == 0) {
         float previous = gRadarRiderInfo[index].Distance;
         float change = travelled - previous;
         float limit = 138.88890075683594f;

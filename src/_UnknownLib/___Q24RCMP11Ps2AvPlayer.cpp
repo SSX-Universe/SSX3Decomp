@@ -2,7 +2,6 @@
 #include "movie/movieplayer.h"
 #include "stream.h"
 
-extern "C" void DestroyAudio(void* audio, int flags); // the movie audio stream's destructor
 // The memory callbacks FILESYS_getopts fills in (the caller sets size first); Unknown8 frees a block.
 struct tRCMPMemCallbacks {
     int size;
@@ -12,9 +11,9 @@ struct tRCMPMemCallbacks {
 };
 extern "C" void FILESYS_getopts(tRCMPMemCallbacks* callbacks);
 
-INCLUDE_ASM("_UnknownLib/___Q24RCMP11PspAvPlayer", _$_Q24RCMP11PspAvPlayer);
+INCLUDE_ASM("_UnknownLib/___Q24RCMP11Ps2AvPlayer", _$_Q24RCMP11Ps2AvPlayer);
 #ifdef SKIP_ASM
-RCMP::PspAvPlayer::~PspAvPlayer()
+RCMP::Ps2AvPlayer::~Ps2AvPlayer()
 {
     if (mDecoder) {
         delete mDecoder;
