@@ -2,6 +2,8 @@
 #include "string.h"
 #include "snd.h"
 
+signed char snddefaultenvelope[8] = { -1, -1, -1, 127, 127, 0, 0, 0 };
+
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
 // 97.51%, see docs/problematic_functions.md.
