@@ -316,59 +316,63 @@ static inline float randomBelow(const int& count)
 
 INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
 #ifdef SKIP_ASM
-// 96.42%, see docs/problematic_functions.md.
+// 97.15%, see docs/problematic_functions.md.
 // Measures the view camera's speed (km/h), clears the screen when it jumps, adds the queued splashes, and moves
 // the drops and crystals. Now and then one random crystal sheds a drop.
 void cSplashManager::update()
 {
-    if (cSplashToggles::m_Enable && mViewIndex < SSXApp->getGame()->getNumGameView()) {
-        t4Vector position = SSXApp->getGame()->getGameView(mViewIndex)->getPosition();
-        if (mLastCameraPositionValid) {
-            float distancePerSecond = ~(position - mLastCameraPosition) * (1.0f / (1.0f / 60.0f));
-            mLastCameraSpeed = distancePerSecond * 0.036f;
+    if (!cSplashToggles::m_Enable) {
+        return;
+    }
+    if (mViewIndex >= SSXApp->getGame()->getNumGameView()) {
+        return;
+    }
+    t4Vector position = SSXApp->getGame()->getGameView(mViewIndex)->getPosition();
+    if (mLastCameraPositionValid) {
+        float distancePerSecond = ~(position - mLastCameraPosition) * (1.0f / (1.0f / 60.0f));
+        mLastCameraSpeed = distancePerSecond * 0.036f;
+    } else {
+        mLastCameraSpeed = 0.0f;
+        mLastCameraPositionValid = true;
+    }
+    if (mLastCameraSpeed > 1000.0f) {
+        reset();
+        mLastCameraSpeed = 0.0f;
+    }
+    mLastCameraPosition = position;
+    AddSplashes();
+
+    for (int i = 0; i < mNumActiveDrops;) {
+        mDropList[i].update(mLastCameraSpeed);
+        if (mDropList[i].active()) {
+            i++;
         } else {
-            mLastCameraSpeed = 0.0f;
-            mLastCameraPositionValid = true;
+            mDropList[i] = mDropList[mNumActiveDrops - 1];
+            mNumActiveDrops--;
         }
-        if (mLastCameraSpeed > 1000.0f) {
-            reset();
-            mLastCameraSpeed = 0.0f;
-        }
-        mLastCameraPosition = position;
-        AddSplashes();
+    }
 
-        for (int i = 0; i < mNumActiveDrops;) {
-            mDropList[i].update(mLastCameraSpeed);
-            if (mDropList[i].active()) {
-                i++;
-            } else {
-                mDropList[i] = mDropList[mNumActiveDrops - 1];
-                mNumActiveDrops--;
-            }
-        }
+    int spawnIndex = -1;
+    if (randomBelow(mNumActiveCrystals) / cSplashToggles::NumIceCrystals() <
+            cSplashToggles::PercentageIceCrystalSpawnChance() &&
+        mNumActiveCrystals > 0) {
+        spawnIndex = BXrand() % mNumActiveCrystals;
+    }
 
-        int spawnIndex = -1;
-        if (randomBelow(mNumActiveCrystals) / cSplashToggles::NumIceCrystals() <
-                cSplashToggles::PercentageIceCrystalSpawnChance() &&
-            mNumActiveCrystals > 0) {
-            spawnIndex = BXrand() % mNumActiveCrystals;
-        }
-
-        for (int j = 0; j < mNumActiveCrystals;) {
-            mCrystalList[j].update(mLastCameraSpeed);
-            if (mCrystalList[j].active()) {
-                if (spawnIndex == j && mCrystalList[j].mNumSpawned < cSplashToggles::MaxSpawnPerCrystal()) {
-                    mCrystalList[j].mNumSpawned++;
-                    t2Vector size = mCrystalList[j].mSize * 0.6f;
-                    if (size.x > cSplashToggles::DropMinSize() && size.y > cSplashToggles::DropMinSize()) {
-                        AddDrop(mCrystalList[j].mPosition, size);
-                    }
+    for (int j = 0; j < mNumActiveCrystals;) {
+        mCrystalList[j].update(mLastCameraSpeed);
+        if (mCrystalList[j].active()) {
+            if (spawnIndex == j && mCrystalList[j].mNumSpawned < cSplashToggles::MaxSpawnPerCrystal()) {
+                mCrystalList[j].mNumSpawned++;
+                t2Vector size = mCrystalList[j].mSize * 0.6f;
+                if (size.x > cSplashToggles::DropMinSize() && size.y > cSplashToggles::DropMinSize()) {
+                    AddDrop(mCrystalList[j].mPosition, size);
                 }
-                j++;
-            } else {
-                mCrystalList[j] = mCrystalList[mNumActiveCrystals - 1];
-                mNumActiveCrystals--;
             }
+            j++;
+        } else {
+            mCrystalList[j] = mCrystalList[mNumActiveCrystals - 1];
+            mNumActiveCrystals--;
         }
     }
 }

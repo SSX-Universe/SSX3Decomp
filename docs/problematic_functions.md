@@ -712,10 +712,11 @@ off &x, a source pointer, swapped stores, *(&y)), assigning a t2Vector, copying 
 a named unit vector, vector * float. `component()` stands for the PSP's reference-returning t2vect::x()/y(); it
 is what makes retail's reloads of the random state.
 
-## visualfx/splashfx: `update__14cSplashManager` (96.42%)
+## visualfx/splashfx: `update__14cSplashManager` (97.15%)
 What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
 different point, and the AddDrop argument set-up is ordered differently (4 bytes shorter). `randomBelow` is
 frand(count) with the count read after BXrand(), as retail does.
+2026-12-12 (manager, DevvyDont structure): two early returns give 97.15% (kept). No gain from element pointers (94.7%), one shared counter for both loops, size computed before the increment (95.3%) or a nested size test. Left: `this` in s0 where retail has s1 (the crystal index swaps with it), and retail forms &size (a2) before the numSpawned store; ours in the AddDrop delay slot.
 ## fe/festateruleselect: `updateBE__22cFEStateBraggingRightsiii` (95.23%, assembler layout)
 
 The function's source did not change and it matched before the rest of the unit was decompiled. cc1plus emits no nops
