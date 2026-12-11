@@ -73,13 +73,13 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             gRadarRiderInfo[i].RelLateralValid = 1;
         }
     }
-    tUnknownMenuVertex verts[4];
+    tBxVertex verts[4];
     for (int i = 0; i < 4; i++) {
-        verts[i].R = 0x80;
-        verts[i].G = 0x80;
-        verts[i].B = 0x80;
-        verts[i].A = 0x80;
-        verts[i].Uv.z = 1.0f;
+        verts[i].r = 0x80;
+        verts[i].g = 0x80;
+        verts[i].b = 0x80;
+        verts[i].a = 0x80;
+        verts[i].one = 1.0f;
     }
     float x = Unknown20.X;
     if (right == 0) {
@@ -101,34 +101,34 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     float windowStart = myDistance - 5000.0f;
     float windowEnd = windowStart + 10000.0f;
     t4Vector corner;
-    verts[0].Uv.x = lineTexture->mLeft;
-    verts[0].Uv.y = lineTexture->mTop;
-    verts[1].Uv.x = lineTexture->mRight;
-    verts[1].Uv.y = lineTexture->mTop;
-    verts[2].Uv.x = lineTexture->mLeft;
-    verts[2].Uv.y = lineTexture->mBottom;
-    verts[3].Uv.x = lineTexture->mRight;
-    verts[3].Uv.y = lineTexture->mBottom;
+    verts[0].u = lineTexture->mLeft;
+    verts[0].v = lineTexture->mTop;
+    verts[1].u = lineTexture->mRight;
+    verts[1].v = lineTexture->mTop;
+    verts[2].u = lineTexture->mLeft;
+    verts[2].v = lineTexture->mBottom;
+    verts[3].u = lineTexture->mRight;
+    verts[3].v = lineTexture->mBottom;
     corner.x = x - 2.7497661f;
     corner.y = bottom;
     corner.z = 0.0f;
     corner.w = 1.0f;
-    verts[0].Position = corner;
+    verts[0].p = corner;
     corner.x = x + 2.7497661f;
     corner.y = bottom;
     corner.z = 0.0f;
     corner.w = 1.0f;
-    verts[1].Position = corner;
+    verts[1].p = corner;
     corner.x = x - 2.7497661f;
     corner.y = top;
     corner.z = 0.0f;
     corner.w = 1.0f;
-    verts[2].Position = corner;
+    verts[2].p = corner;
     corner.x = x + 2.7497661f;
     corner.y = top;
     corner.z = 0.0f;
     corner.w = 1.0f;
-    verts[3].Position = corner;
+    verts[3].p = corner;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(lineTexture->mSourceShape, 0);
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
@@ -183,58 +183,58 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         }
         int alpha = static_cast<int>(fade * 128.0f);
         for (int k = 0; k < 4; k++) {
-            verts[k].A = alpha;
+            verts[k].a = alpha;
         }
-        verts[0].Uv.x = u0;
-        verts[0].Uv.y = texture->mTop;
-        verts[1].Uv.x = u1;
-        verts[1].Uv.y = texture->mTop;
-        verts[2].Uv.x = u0;
-        verts[2].Uv.y = texture->mBottom;
-        verts[3].Uv.x = u1;
-        verts[3].Uv.y = texture->mBottom;
+        verts[0].u = u0;
+        verts[0].v = texture->mTop;
+        verts[1].u = u1;
+        verts[1].v = texture->mTop;
+        verts[2].u = u0;
+        verts[2].v = texture->mBottom;
+        verts[3].u = u1;
+        verts[3].v = texture->mBottom;
         if (right != 0) {
             corner.x = x;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[0].Position = corner;
+            verts[0].p = corner;
             corner.x = x + entry->Width;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[1].Position = corner;
+            verts[1].p = corner;
             corner.x = x;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[2].Position = corner;
+            verts[2].p = corner;
             corner.x = x + entry->Width;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[3].Position = corner;
+            verts[3].p = corner;
         } else {
             corner.x = x - entry->Width;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[0].Position = corner;
+            verts[0].p = corner;
             corner.x = x;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[1].Position = corner;
+            verts[1].p = corner;
             corner.x = x - entry->Width;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[2].Position = corner;
+            verts[2].p = corner;
             corner.x = x;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
-            verts[3].Position = corner;
+            verts[3].p = corner;
         }
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
@@ -243,7 +243,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
 
     // The course markers in the window, as the half of the icon facing away from the line.
     for (int i = 0; i < 4; i++) {
-        verts[i].A = 0x80;
+        verts[i].a = 0x80;
     }
     if (header->NumMarkers != 0) {
         int showKind1 = 1;
@@ -290,60 +290,60 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             } else {
                 u1 = (u0 + u1) * 0.5f;
             }
-            verts[0].Uv.x = u0;
-            verts[0].Uv.y = texture->mTop;
-            verts[1].Uv.x = u1;
-            verts[1].Uv.y = texture->mTop;
-            verts[2].Uv.x = u0;
-            verts[2].Uv.y = texture->mBottom;
-            verts[3].Uv.x = u1;
-            verts[3].Uv.y = texture->mBottom;
+            verts[0].u = u0;
+            verts[0].v = texture->mTop;
+            verts[1].u = u1;
+            verts[1].v = texture->mTop;
+            verts[2].u = u0;
+            verts[2].v = texture->mBottom;
+            verts[3].u = u1;
+            verts[3].v = texture->mBottom;
             int alpha = static_cast<int>(fade * 128.0f);
             for (int k = 0; k < 4; k++) {
-                verts[k].A = alpha;
+                verts[k].a = alpha;
             }
             if (right != 0) {
                 corner.x = x;
                 corner.y = y0;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[0].Position = corner;
+                verts[0].p = corner;
                 corner.x = x + halfWidth;
                 corner.y = y0;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[1].Position = corner;
+                verts[1].p = corner;
                 corner.x = x;
                 corner.y = y1;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[2].Position = corner;
+                verts[2].p = corner;
                 corner.x = x + halfWidth;
                 corner.y = y1;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[3].Position = corner;
+                verts[3].p = corner;
             } else {
                 corner.x = x - halfWidth;
                 corner.y = y0;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[0].Position = corner;
+                verts[0].p = corner;
                 corner.x = x;
                 corner.y = y0;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[1].Position = corner;
+                verts[1].p = corner;
                 corner.x = x - halfWidth;
                 corner.y = y1;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[2].Position = corner;
+                verts[2].p = corner;
                 corner.x = x;
                 corner.y = y1;
                 corner.z = 0.0f;
                 corner.w = 1.0f;
-                verts[3].Position = corner;
+                verts[3].p = corner;
             }
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);

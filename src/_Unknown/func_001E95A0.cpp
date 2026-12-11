@@ -30,13 +30,13 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
         }
         float midY = pos.y + scale.y * line->height * 0.5f;
         float fontY = line->fontOffsetY * scale.y;
-        tUnknownMenuVertex verts[4];
+        tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
-            verts[i].A = static_cast<int>(colour.A * 128.0f);
-            verts[i].R = static_cast<int>(colour.R * 128.0f);
-            verts[i].G = static_cast<int>(colour.G * 128.0f);
-            verts[i].B = static_cast<int>(colour.B * 128.0f);
-            verts[i].Uv.z = 1.0f;
+            verts[i].a = static_cast<int>(colour.A * 128.0f);
+            verts[i].r = static_cast<int>(colour.R * 128.0f);
+            verts[i].g = static_cast<int>(colour.G * 128.0f);
+            verts[i].b = static_cast<int>(colour.B * 128.0f);
+            verts[i].one = 1.0f;
         }
         tTextPictElemSpec* elem = line->elems;
         for (int i = 0; i < line->numElems; i++, elem++) {
@@ -50,18 +50,18 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                 t2Vector size(pict->size.x * scale.x, pict->size.y * scale.y);
                 float top = midY - size.y * 0.5f;
                 float bottom = top + size.y;
-                verts[0].Uv.x = pict->uv0.x;
-                verts[0].Uv.y = pict->uv0.y;
-                verts[1].Uv.x = pict->uv1.x;
-                verts[1].Uv.y = pict->uv0.y;
-                verts[2].Uv.x = pict->uv0.x;
-                verts[2].Uv.y = pict->uv1.y;
-                verts[3].Uv.x = pict->uv1.x;
-                verts[3].Uv.y = pict->uv1.y;
-                verts[0].Position = t4Vector(pos.x, top, 0.0f, 1.0f);
-                verts[1].Position = t4Vector(pos.x + size.x, top, 0.0f, 1.0f);
-                verts[2].Position = t4Vector(pos.x, bottom, 0.0f, 1.0f);
-                verts[3].Position = t4Vector(pos.x + size.x, bottom, 0.0f, 1.0f);
+                verts[0].u = pict->uv0.x;
+                verts[0].v = pict->uv0.y;
+                verts[1].u = pict->uv1.x;
+                verts[1].v = pict->uv0.y;
+                verts[2].u = pict->uv0.x;
+                verts[2].v = pict->uv1.y;
+                verts[3].u = pict->uv1.x;
+                verts[3].v = pict->uv1.y;
+                verts[0].p = t4Vector(pos.x, top, 0.0f, 1.0f);
+                verts[1].p = t4Vector(pos.x + size.x, top, 0.0f, 1.0f);
+                verts[2].p = t4Vector(pos.x, bottom, 0.0f, 1.0f);
+                verts[3].p = t4Vector(pos.x + size.x, bottom, 0.0f, 1.0f);
                 cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_textureState.m_texid[0] = pict->texID;
                 cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
                 pos.x += size.x;

@@ -123,11 +123,11 @@ void cSimpleTube::render()
         cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();
-        graphics->UnknownVirtual71((m_numSegments + 1) * 4 + 2, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
+        graphics->UnknownVirtual71((m_numSegments + 1) * 4 + 2, reinterpret_cast<tBxVertex*>(m_vertices), 0);
         for (int i = 0; i < m_numSegments + 1; i++) {
             m_vertices[i].p = m_positions[i];
         }
-        graphics->RenderLineStrip(m_numSegments + 1, reinterpret_cast<tUnknownMenuVertex*>(m_vertices), 0);
+        graphics->RenderLineStrip(m_numSegments + 1, reinterpret_cast<tBxVertex*>(m_vertices), 0);
         graphics->PopDrawState();
     }
 }

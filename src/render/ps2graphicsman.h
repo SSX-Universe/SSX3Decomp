@@ -196,7 +196,7 @@ public:
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ, float farZ,
                                          bool unknown1, bool unknown2);
     virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name
-    virtual void RenderLineStrip(int numVertices, const struct tUnknownMenuVertex* vertices, int unknown); // slot 73
+    virtual void RenderLineStrip(int numVertices, const struct tBxVertex* vertices, int unknown); // slot 73
     virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade);
     virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
@@ -209,13 +209,13 @@ public:
     virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform); // slot 93
     // Unnamed: the cSpeedBoostFX render fills numVertices strip vertices in the returned buffer, then calls
     // EndMenuVertices to send them (the PSP allocates a deferred vertex buffer and calls AddFormattedTriStrip).
-    struct tUnknownMenuVertex* BeginMenuVertices(int numVertices);
+    struct tBxVertex* BeginMenuVertices(int numVertices);
     // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
     // overlap by two vertices. Unnamed.
-    void DrawMenuStrip(int numVertices, const struct tUnknownMenuVertex* vertices);
+    void DrawMenuStrip(int numVertices, const struct tBxVertex* vertices);
     // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
     // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
-    bool ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes);
+    bool ClipLineSegment(struct tBxVertex* vertices, t4Vector* points, int* codes);
     // Sets the dither matrix Unknown59E0 from 16 ints, clearing each entry's reserved bit. Unnamed.
     void SetDitherMatrix(const int* fields);
     void EndMenuVertices();
@@ -561,25 +561,14 @@ public:
 };
 
 // Writes GS line primitives into a packet. Only what decompiled code uses is declared.
-// One line vertex as cLineBuilder reads it (no source name): texture coordinates and the colour bytes.
-struct tUnknownLineVertex {
-    /* 0x00 */ float U;
-    /* 0x04 */ float V;
-    /* 0x08 */ char Unknown08[0x8];
-    /* 0x10 */ unsigned int R;
-    /* 0x14 */ unsigned int G;
-    /* 0x18 */ unsigned int B;
-    /* 0x1C */ unsigned int A;
-};
-
 class cLineBuilder {
 public:
     cLineBuilder(unsigned long*& packet);
     ~cLineBuilder(); // closes the packet and queues it with the current draw state
     // Unnamed; see docs/unnamed_symbols.md.
     void CloseStrip();                                                     // closes the open strip
-    void AddVertex(const tUnknownLineVertex& vertex, const t4Vector& pos); // adds a vertex
-    void BeginStrip(const tUnknownLineVertex& vertex, const t4Vector& pos); // starts a strip
+    void AddVertex(const tBxVertex& vertex, const t4Vector& pos);  // adds a vertex (reads the texture coordinates and colour)
+    void BeginStrip(const tBxVertex& vertex, const t4Vector& pos); // starts a strip
 
     /* 0x00 */ unsigned long** mppPacket;
     /* 0x04 */ unsigned long* mpUncached; // the packet pointer in the uncached-accelerated segment

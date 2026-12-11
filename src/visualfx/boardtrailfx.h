@@ -54,9 +54,10 @@ public:
 };
 
 // One entry of a board trail's vertex strips: 0x30 bytes on the PS2, of which reset() sets the texture
-// coordinates. No PSP name for the PS2 form.
-struct tUnknownBoardTrailVertex {
-    tUnknownBoardTrailVertex() {}
+// coordinates. The layout of tBxVertex with an empty constructor (new[] runs a constructor loop). (The real name
+// isn't known.)
+struct tBoardTrailVertex {
+    tBoardTrailVertex() {}
     /* 0x00 */ float u;
     /* 0x04 */ float v;
     /* 0x08 */ float q;
@@ -106,7 +107,7 @@ public:
     /* 0x04 */ float LeftRandWidth;
     /* 0x08 */ float RightRandWidth;
     /* 0x0C */ int BufId;
-    /* 0x10 */ tUnknownBoardTrailVertex* BufVerts[6];
+    /* 0x10 */ tBoardTrailVertex* BufVerts[6];
     /* 0x28 */ int CurSliceCap;
     /* 0x2C */ short SliceCaps[48];
     /* 0x8C */ int BufHead;

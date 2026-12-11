@@ -121,16 +121,16 @@ void cAngerFX::update()
 INCLUDE_ASM("visualfx/angerfx", render__8cAngerFX);
 #ifdef SKIP_ASM
 // Fills one strip vertex (PSP name, as in cPlayerIndicatorFX's beam; the alpha is scaled by 128 on the PS2).
-static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+static inline void makebxvert(tBxVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
 {
-    vert.R = (int)(colour.R * 255.0f);
-    vert.G = (int)(colour.G * 255.0f);
-    vert.B = (int)(colour.B * 255.0f);
-    vert.A = (int)(colour.A * 128.0f);
-    vert.Uv.z = 1.0f;
-    vert.Position = pos;
-    vert.Uv.x = u;
-    vert.Uv.y = v;
+    vert.r = (int)(colour.R * 255.0f);
+    vert.g = (int)(colour.G * 255.0f);
+    vert.b = (int)(colour.B * 255.0f);
+    vert.a = (int)(colour.A * 128.0f);
+    vert.one = 1.0f;
+    vert.p = pos;
+    vert.u = u;
+    vert.v = v;
 }
 
 // Draws the anger glow of a computer rider for the current view: a camera-facing quad over its head, taller
@@ -178,7 +178,7 @@ void cAngerFX::render()
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(23), 0);
     tARGB colour = streamer->Colour;
     colour.A *= fade;
-    tUnknownMenuVertex verts[4];
+    tBxVertex verts[4];
     makebxvert(verts[0], low - side, colour, 0.0f, 1.0f);
     makebxvert(verts[1], low + side, colour, 1.0f, 1.0f);
     makebxvert(verts[2], high - side, colour, 0.0f, 0.0f);

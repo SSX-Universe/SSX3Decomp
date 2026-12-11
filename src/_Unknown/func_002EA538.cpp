@@ -4,7 +4,7 @@
 
 // One trail's strip, as the graphics manager draws it (PSP layout, size 0x14).
 struct BoardTrailInfoT {
-    /* 0x00 */ tUnknownBoardTrailVertex** verts;
+    /* 0x00 */ tBoardTrailVertex** verts;
     /* 0x04 */ int startIndex;
     /* 0x08 */ int stripLength;
     /* 0x0C */ float alphaMultiplier;

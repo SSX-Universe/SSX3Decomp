@@ -1358,14 +1358,14 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
 #endif
 
 
-INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC18tUnknownMenuVertex);
+INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertex);
 #ifdef SKIP_ASM
 extern char D_12B0[];
 extern char D_12B8[];
 extern int gMenuMicroProgram;
 
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
-void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tUnknownMenuVertex* vertices)
+void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices)
 {
     unsigned int microAddr;
     if (gMenuMicroProgram) {
@@ -1413,14 +1413,14 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tUnknownMenuVertex* v
         q[6] = static_cast<long>(n) * 3;
         q[7] = 0;
         q += 8;
-        tUnknownMenuVertex* dst = reinterpret_cast<tUnknownMenuVertex*>(q);
+        tBxVertex* dst = reinterpret_cast<tBxVertex*>(q);
         int count = n;
         while (count--) {
             *dst++ = *vertices++;
         }
         numVertices += 2;
         vertices -= 2;
-        q = reinterpret_cast<unsigned long*>(reinterpret_cast<tUnknownMenuVertex*>(q) + n);
+        q = reinterpret_cast<unsigned long*>(reinterpret_cast<tBxVertex*>(q) + n);
         q[0] = 0;
         q[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
         q += 2;
@@ -1527,9 +1527,9 @@ extern char D_12B0[]; // VU1 micro addresses (absolute, no relocation)
 extern char D_12B8[];
 extern int gMenuMicroProgram; // chooses between the two microprograms; cleared when a packet starts
 
-// Starts a menu vertex packet of numVertices vertices (tUnknownMenuVertex, 0x30 bytes each) and returns where
+// Starts a menu vertex packet of numVertices vertices (tBxVertex, 0x30 bytes each) and returns where
 // the caller writes them; EndMenuVertices closes it.
-tUnknownMenuVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
+tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
 {
     unsigned int microAddr = (gMenuMicroProgram != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
     gMenuMicroProgram = 0;
@@ -1566,7 +1566,7 @@ tUnknownMenuVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
     reinterpret_cast<unsigned long*>(Unknown5A2C)[0] = 0;
     reinterpret_cast<unsigned long*>(Unknown5A2C)[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
     Unknown5A2C += 0x10;
-    tUnknownMenuVertex* vertices = reinterpret_cast<tUnknownMenuVertex*>(words);
+    tBxVertex* vertices = reinterpret_cast<tBxVertex*>(words);
     return vertices;
 }
 #endif
@@ -3773,13 +3773,13 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC18tUnknownMenuVertexi);
+INCLUDE_ASM("render/ps2graphicsman", RenderLineStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
 // Draws a line strip through the vertices' positions, clipped to the bounds Unknown6B70/Unknown6B80 after the clip
 // transform: a segment inside continues the open strip, one entering or leaving is clipped and the inside part
 // drawn, and one crossing the bounds with both ends outside is drawn as a strip of its own. The last argument is
 // unused on the PS2. Ported from DevvyDont's matching body (statement order kept).
-void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex* vertex, int unknown)
+void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, int unknown)
 {
     t4Vector prev;
     int i;
@@ -3791,7 +3791,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
     prevCode = -1;
     cLineBuilder builder(VifPtr);
     for (i = 0; i < numVertices; i++, vertex++) {
-        t4Vector cur = Unknown6B30 * vertex->Position;
+        t4Vector cur = Unknown6B30 * vertex->p;
         int code = 0;
         cur.w = 1.0f / cur.w;
         cur.x *= cur.w;
@@ -3820,10 +3820,10 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
         }
         if (code == 0) {
             if (prevCode == 0) {
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.AddVertex(*vertex, cur);
             } else if (i != 0) {
                 int codes[2];
-                tUnknownMenuVertex vertices[2];
+                tBxVertex vertices[2];
                 t4Vector points[2];
                 points[0] = prev;
                 vertices[0] = vertex[-1];
@@ -3832,13 +3832,13 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
                 vertices[1] = *vertex;
                 codes[1] = code;
                 ClipLineSegment(vertices, points, codes);
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.BeginStrip(vertices[0], points[0]);
+                builder.AddVertex(*vertex, cur);
             } else {
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(vertex), cur);
+                builder.BeginStrip(*vertex, cur);
             }
         } else if (prevCode == 0) {
-            tUnknownMenuVertex vertices[2];
+            tBxVertex vertices[2];
             t4Vector points[2];
             int codes[2];
             points[0] = prev;
@@ -3848,9 +3848,9 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
             vertices[1] = *vertex;
             codes[1] = code;
             ClipLineSegment(vertices, points, codes);
-            builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+            builder.AddVertex(vertices[1], points[1]);
         } else if ((prevCode & code) == 0) {
-            tUnknownMenuVertex vertices[2];
+            tBxVertex vertices[2];
             t4Vector points[2];
             int codes[2];
             points[0] = prev;
@@ -3860,8 +3860,8 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tUnknownMenuVertex*
             vertices[1] = *vertex;
             codes[1] = code;
             if (ClipLineSegment(vertices, points, codes)) {
-                builder.BeginStrip(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[0]), points[0]);
-                builder.AddVertex(*reinterpret_cast<const tUnknownLineVertex*>(&vertices[1]), points[1]);
+                builder.BeginStrip(vertices[0], points[0]);
+                builder.AddVertex(vertices[1], points[1]);
             }
         }
         prev = cur;
@@ -3942,23 +3942,23 @@ void cPS2GraphicsMan::DrawSphere(const t4Vector& center, float radius, const tAR
     m_pCurrentDrawState->blendMode(1);
     PushView();
     IdentityView();
-    tUnknownMenuVertex vertices[17];
+    tBxVertex vertices[17];
     int i = 0;
     for (int k = 0; k < 16; k += step) {
-        vertices[i].R = (int)(colour.R * 128.0f);
-        vertices[i].G = (int)(colour.G * 128.0f);
-        vertices[i].B = (int)(colour.B * 128.0f);
-        vertices[i].A = (int)(colour.A * 128.0f);
+        vertices[i].r = (int)(colour.R * 128.0f);
+        vertices[i].g = (int)(colour.G * 128.0f);
+        vertices[i].b = (int)(colour.B * 128.0f);
+        vertices[i].a = (int)(colour.A * 128.0f);
         t4Vector point = viewCentre + circle[k] * radius;
-        vertices[i].Position = point;
+        vertices[i].p = point;
         i++;
     }
-    vertices[i].R = (int)(colour.R * 128.0f);
-    vertices[i].G = (int)(colour.G * 128.0f);
-    vertices[i].B = (int)(colour.B * 128.0f);
-    vertices[i].A = (int)(colour.A * 128.0f);
+    vertices[i].r = (int)(colour.R * 128.0f);
+    vertices[i].g = (int)(colour.G * 128.0f);
+    vertices[i].b = (int)(colour.B * 128.0f);
+    vertices[i].a = (int)(colour.A * 128.0f);
     t4Vector point = viewCentre + circle[0] * radius;
-    vertices[i].Position = point;
+    vertices[i].p = point;
     i++;
     RenderLineStrip(i, vertices, 0);
     m_pCurrentDrawState->blendMode(1);
@@ -4470,12 +4470,12 @@ void cPS2GraphicsMan::UploadImageRows(int src, int dbp, int w, int height, int d
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP18tUnknownMenuVertexP8t4VectorPi);
+INCLUDE_ASM("render/ps2graphicsman", ClipLineSegment__15cPS2GraphicsManP9tBxVertexP8t4VectorPi);
 #ifdef SKIP_ASM
 // Clips the segment from vertices[0] to vertices[1] against the near and far planes (w), then y and x, moving each
 // outside end onto the plane and interpolating its texture coordinates and colour; codes are the two ends'
 // outcodes. False when both ends end up outside the same plane (DevvyDont: clipLineSegment).
-bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vector* points, int* codes)
+bool cPS2GraphicsMan::ClipLineSegment(struct tBxVertex* vertices, t4Vector* points, int* codes)
 {
     int outside = codes[0] | codes[1];
     if (outside & 0x20) {
@@ -4490,20 +4490,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = points[0].y - dy;
         points[k].z = Unknown6B70.z;
         points[k].w = Unknown6B70.w;
-        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + tv * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + tv * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
         if (points[k].x < Unknown6B70.x) {
             codes[k] |= 2;
@@ -4534,20 +4534,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = points[0].y - dy;
         points[k].z = Unknown6B80.z;
         points[k].w = Unknown6B80.w;
-        vertices[k].Uv.x = vertices[0].Uv.x + tv * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + tv * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + tv * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + tv * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         tv * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
         if (points[k].x < Unknown6B70.x) {
             codes[k] |= 2;
@@ -4576,20 +4576,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = Unknown6B70.y;
         points[k].z = points[0].z - dz;
         points[k].w = points[0].w - dw;
-        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
         if (points[k].x < Unknown6B70.x) {
             codes[k] |= 2;
@@ -4612,20 +4612,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = Unknown6B80.y;
         points[k].z = points[0].z - dz;
         points[k].w = points[0].w - dw;
-        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
         if (points[k].x < Unknown6B70.x) {
             codes[k] |= 2;
@@ -4649,20 +4649,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = points[0].y - dy;
         points[k].z = points[0].z - dz;
         points[k].w = points[0].w - dw;
-        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
     }
     if (outside & 1) {
@@ -4676,20 +4676,20 @@ bool cPS2GraphicsMan::ClipLineSegment(struct tUnknownMenuVertex* vertices, t4Vec
         points[k].y = points[0].y - dy;
         points[k].z = points[0].z - dz;
         points[k].w = points[0].w - dw;
-        vertices[k].Uv.x = vertices[0].Uv.x + t * (vertices[1].Uv.x - vertices[0].Uv.x);
-        vertices[k].Uv.y = vertices[0].Uv.y + t * (vertices[1].Uv.y - vertices[0].Uv.y);
-        vertices[k].R = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].R)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].R) -
-                                                                   static_cast<unsigned int>(vertices[0].R)));
-        vertices[k].G = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].G)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].G) -
-                                                                   static_cast<unsigned int>(vertices[0].G)));
-        vertices[k].B = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].B)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].B) -
-                                                                   static_cast<unsigned int>(vertices[0].B)));
-        vertices[k].A = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].A)) +
-                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].A) -
-                                                                   static_cast<unsigned int>(vertices[0].A)));
+        vertices[k].u = vertices[0].u + t * (vertices[1].u - vertices[0].u);
+        vertices[k].v = vertices[0].v + t * (vertices[1].v - vertices[0].v);
+        vertices[k].r = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].r)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].r) -
+                                                                   static_cast<unsigned int>(vertices[0].r)));
+        vertices[k].g = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].g)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].g) -
+                                                                   static_cast<unsigned int>(vertices[0].g)));
+        vertices[k].b = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].b)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].b) -
+                                                                   static_cast<unsigned int>(vertices[0].b)));
+        vertices[k].a = static_cast<int>(static_cast<float>(static_cast<unsigned int>(vertices[0].a)) +
+                                         t * static_cast<float>(static_cast<unsigned int>(vertices[1].a) -
+                                                                   static_cast<unsigned int>(vertices[0].a)));
         codes[k] = 0;
     }
     return true;
@@ -4768,19 +4768,19 @@ cLineBuilder::~cLineBuilder()
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", AddVertex__12cLineBuilderRC9tBxVertexRC8t4Vector);
 #ifdef SKIP_ASM
 // RGBAQ, ST and XYZ for one vertex (pos.w is Q).
-void cLineBuilder::AddVertex(const tUnknownLineVertex& vertex, const t4Vector& pos)
+void cLineBuilder::AddVertex(const tBxVertex& vertex, const t4Vector& pos)
 {
-    mpUncached[0] = vertex.R | (unsigned long)vertex.G << 8 | (unsigned long)vertex.B << 16 |
-                    (unsigned long)vertex.A << 24 | (unsigned long)*(const int*)&pos.w << 32;
+    mpUncached[0] = vertex.r | (unsigned long)vertex.g << 8 | (unsigned long)vertex.b << 16 |
+                    (unsigned long)vertex.a << 24 | (unsigned long)*(const int*)&pos.w << 32;
     union {
         float f;
         int i;
     } us, ut;
-    us.f = vertex.U * pos.w;
-    ut.f = vertex.V * pos.w;
+    us.f = vertex.u * pos.w;
+    ut.f = vertex.v * pos.w;
     mpUncached[1] = (unsigned long)us.i | ((unsigned long)ut.i << 32);
     mpUncached[2] = (int)pos.x | (unsigned long)(int)pos.y << 16 | (unsigned long)(int)(pos.z * pos.w) << 32;
     mpUncached += 3;
@@ -4788,9 +4788,9 @@ void cLineBuilder::AddVertex(const tUnknownLineVertex& vertex, const t4Vector& p
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", BeginStrip__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector);
+INCLUDE_ASM("render/ps2graphicsman", BeginStrip__12cLineBuilderRC9tBxVertexRC8t4Vector);
 #ifdef SKIP_ASM
-void cLineBuilder::BeginStrip(const tUnknownLineVertex& vertex, const t4Vector& pos)
+void cLineBuilder::BeginStrip(const tBxVertex& vertex, const t4Vector& pos)
 {
     if (Unknown08 == 0) {
         Unknown08 = mpUncached;

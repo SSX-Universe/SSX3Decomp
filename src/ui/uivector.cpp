@@ -254,7 +254,7 @@ void cUIVector::render2D(float x, float y)
             mpVertices[i].b = static_cast<unsigned int>(mpVertexColour[i].B * 0.5f);
         }
         cGraphicsMan::TheGraphicsMan->RenderLineStrip(mAttrVector.mNumVertices,
-                                                      reinterpret_cast<const tUnknownMenuVertex*>(mpVertices), 0);
+                                                      reinterpret_cast<const tBxVertex*>(mpVertices), 0);
     }
 }
 #endif

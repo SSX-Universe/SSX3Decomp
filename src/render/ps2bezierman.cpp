@@ -374,19 +374,19 @@ INCLUDE_ASM("render/ps2bezierman", drawWireGrid__FPC8t3VectorPC8t2Vectori);
 void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
 {
     cGraphicsMan* graphics = GrMan;
-    tUnknownMenuVertex verts[64];
+    tBxVertex verts[64];
     for (int row = 0; row < n; row++) {
         for (int i = 0; i < n; i++) {
             int index = row * n + i;
             t4Vector position(points[index], 1.0f);
-            verts[i].Position = position;
-            verts[i].Uv.x = uvs[index].x;
-            verts[i].Uv.y = uvs[index].y;
-            verts[i].Uv.z = 1.0f;
-            verts[i].B = 0x80;
-            verts[i].G = 0x80;
-            verts[i].R = 0x80;
-            verts[i].A = 0x80;
+            verts[i].p = position;
+            verts[i].u = uvs[index].x;
+            verts[i].v = uvs[index].y;
+            verts[i].one = 1.0f;
+            verts[i].b = 0x80;
+            verts[i].g = 0x80;
+            verts[i].r = 0x80;
+            verts[i].a = 0x80;
         }
         graphics->RenderLineStrip(n, verts, 0);
     }
@@ -394,14 +394,14 @@ void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
         for (int i = 0; i < n; i++) {
             int index = i * n + column;
             t4Vector position(points[index], 1.0f);
-            verts[i].Position = position;
-            verts[i].Uv.x = uvs[index].x;
-            verts[i].Uv.y = uvs[index].y;
-            verts[i].Uv.z = 1.0f;
-            verts[i].B = 0x80;
-            verts[i].G = 0x80;
-            verts[i].R = 0x80;
-            verts[i].A = 0x80;
+            verts[i].p = position;
+            verts[i].u = uvs[index].x;
+            verts[i].v = uvs[index].y;
+            verts[i].one = 1.0f;
+            verts[i].b = 0x80;
+            verts[i].g = 0x80;
+            verts[i].r = 0x80;
+            verts[i].a = 0x80;
         }
         graphics->RenderLineStrip(n, verts, 0);
     }

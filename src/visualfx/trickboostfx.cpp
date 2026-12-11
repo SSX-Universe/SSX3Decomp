@@ -127,9 +127,9 @@ void cTrickBoostFX::render()
         addVertex(&vertices[3][counts[3]++], colour, 1.0f, v, mPositionBuffer[slot][3]);
         addVertex(&vertices[3][counts[3]++], colour, 0.0f, v, mPositionBuffer[slot][0]);
     }
-    // tBxVertex has the layout of tUnknownMenuVertex.
+    // tBxVertex has the layout of tBxVertex.
     for (int i = 0; i < 4; i++) {
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(counts[i], reinterpret_cast<const tUnknownMenuVertex*>(vertices[i]), 0);
+        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(counts[i], reinterpret_cast<const tBxVertex*>(vertices[i]), 0);
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }

@@ -151,25 +151,25 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
     m_pGrMan->SetView(t4Matrix::Identity);
     m_pGrMan->m_pCurrentDrawState->setDrawLayer(Unknown3C);
 
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
-        vertices[i].A = 128;
-        vertices[i].R = 128;
-        vertices[i].G = 128;
-        vertices[i].B = 128;
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = 128;
+        vertices[i].r = 128;
+        vertices[i].g = 128;
+        vertices[i].b = 128;
+        vertices[i].one = 1.0f;
     }
     float width = Unknown4C * 16.0f;
     float left = Unknown40 + 0.5f;
-    vertices[0].Uv.x = 0.0f;
-    vertices[0].Uv.y = 0.0f;
+    vertices[0].u = 0.0f;
+    vertices[0].v = 0.0f;
     float right = left + width;
-    vertices[1].Uv.x = 1.0f;
-    vertices[1].Uv.y = 0.0f;
-    vertices[2].Uv.x = 0.0f;
-    vertices[2].Uv.y = 1.0f;
-    vertices[3].Uv.x = 1.0f;
-    vertices[3].Uv.y = 1.0f;
+    vertices[1].u = 1.0f;
+    vertices[1].v = 0.0f;
+    vertices[2].u = 0.0f;
+    vertices[2].v = 1.0f;
+    vertices[3].u = 1.0f;
+    vertices[3].v = 1.0f;
 
     int tile = 0;
     for (int row = 0; row < Unknown1C; row++) {
@@ -178,10 +178,10 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
             float top = Unknown44 + 0.5f + offset;
             float height = Unknown24[j] * Unknown50;
             GrMan->SetTexture(m_ppTex[tile]->m_iTexID, 0);
-            vertices[0].Position = t4Vector(left, top, Unknown48, 1.0f);
-            vertices[1].Position = t4Vector(right, top, Unknown48, 1.0f);
-            vertices[2].Position = t4Vector(left, top + height, Unknown48, 1.0f);
-            vertices[3].Position = t4Vector(right, top + height, Unknown48, 1.0f);
+            vertices[0].p = t4Vector(left, top, Unknown48, 1.0f);
+            vertices[1].p = t4Vector(right, top, Unknown48, 1.0f);
+            vertices[2].p = t4Vector(left, top + height, Unknown48, 1.0f);
+            vertices[3].p = t4Vector(right, top + height, Unknown48, 1.0f);
             offset += height;
             m_pGrMan->UnknownVirtual71(4, vertices, 0);
             tile++;

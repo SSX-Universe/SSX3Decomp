@@ -270,16 +270,16 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
 #endif
 
 // Fills one strip vertex (PSP name, from cPlayerIndicatorFX's beam; the alpha is scaled by 128 on the PS2).
-static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+static inline void makebxvert(tBxVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
 {
-    vert.R = (int)(colour.R * 255.0f);
-    vert.G = (int)(colour.G * 255.0f);
-    vert.B = (int)(colour.B * 255.0f);
-    vert.A = (int)(colour.A * 128.0f);
-    vert.Uv.z = 1.0f;
-    vert.Position = pos;
-    vert.Uv.x = u;
-    vert.Uv.y = v;
+    vert.r = (int)(colour.R * 255.0f);
+    vert.g = (int)(colour.G * 255.0f);
+    vert.b = (int)(colour.B * 255.0f);
+    vert.a = (int)(colour.A * 128.0f);
+    vert.one = 1.0f;
+    vert.p = pos;
+    vert.u = u;
+    vert.v = v;
 }
 
 INCLUDE_ASM("visualfx/speedboostfx", render__13cSpeedBoostFX);
@@ -310,8 +310,8 @@ void cSpeedBoostFX::render()
     cGraphicsMan::TheGraphicsMan->SetBlendMode(7);
     // The streamers: a strip per hand. The trail below reuses their stack.
     {
-        tUnknownMenuVertex left[42];
-        tUnknownMenuVertex right[42];
+        tBxVertex left[42];
+        tBxVertex right[42];
         int numVerts = 0;
         float fadeScale = 1.0f / static_cast<float>((mStreamBufLen - 1) * (mStreamBufLen - 1));
         const t4Matrix& hipMat = AnimModel->SkelMatrices[HipSkelIndex];
@@ -355,7 +355,7 @@ void cSpeedBoostFX::render()
 
     if (mSpeedBoostTrailNumSegs >= 2) {
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
-        tUnknownMenuVertex* tv = graphics->BeginMenuVertices(mSpeedBoostTrailNumSegs * 2);
+        tBxVertex* tv = graphics->BeginMenuVertices(mSpeedBoostTrailNumSegs * 2);
         float length = mTrailLength <? mSpeedBoostTrailCurrentLength;
         float dist = 0.0f;
         int k;

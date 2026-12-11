@@ -24903,11 +24903,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `transformPoint(const t2Vector*, const t3Matrix*)` | Matching | 100.00% | 112 |
 | `c2DRender::drawRect(tBxVertex *, tRect const &, tRect const &, t3Matrix const &)` | Matching | 99.99% | 480 |
-| `c2DRender::drawRect(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
-| `c2DRender::drawRotRect(tUnknownMenuVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
+| `c2DRender::drawRect(tBxVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
+| `c2DRender::drawRotRect(tBxVertex *, float const *, t3Matrix const *)` | Matching | 99.99% | 384 |
 | `c2DRender::drawRotRect(tBxVertex *, tRect const &, tRect const &)` | Matching | 99.99% | 328 |
-| `c2DRender::drawRect(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
-| `c2DRender::drawRotRect(tUnknownMenuVertex *, float const *)` | Matching | 99.98% | 232 |
+| `c2DRender::drawRect(tBxVertex *, float const *)` | Matching | 99.98% | 232 |
+| `c2DRender::drawRotRect(tBxVertex *, float const *)` | Matching | 99.98% | 232 |
 | `c2DRender::drawLine(t4Vector *, t4Vector *, float *)` | Matching | 99.98% | 232 |
 | `c2DRender::drawRotRect(tBxVertex *, tRect const &, tRect const &, t3Matrix const &)` | Matching | 99.16% | 480 |
 | `c2DRender::drawRect(tBxVertex *, tRect const &, tRect const &)` | Matching | 98.80% | 336 |
@@ -25358,7 +25358,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::~cLineBuilder(void)` | Matching | 99.99% | 384 |
 | `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Matching | 99.99% | 672 |
 | `cPS2GraphicsMan::DrawRotatedSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &, float, int)` | Matching | 99.99% | 1640 |
-| `cPS2GraphicsMan::DrawMenuStrip(int, tUnknownMenuVertex const *)` | Matching | 99.99% | 880 |
+| `cPS2GraphicsMan::DrawMenuStrip(int, tBxVertex const *)` | Matching | 99.99% | 880 |
 | `cPS2GraphicsMan::EndMenuVertices` | Matching | 99.99% | 272 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
@@ -25368,7 +25368,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader *, char *, int *, int &, tMdfBlendedMatrix *, float *)` | Matching | 99.97% | 1248 |
 | `cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 99.96% | 4168 |
 | `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType, bool, int)` | Matching | 99.93% | 568 |
-| `cPS2GraphicsMan::ClipLineSegment(tUnknownMenuVertex *, t4Vector *, int *)` | Matching | 99.92% | 5000 |
+| `cPS2GraphicsMan::ClipLineSegment(tBxVertex *, t4Vector *, int *)` | Matching | 99.92% | 5000 |
 | `cPS2GraphicsMan::RenderSnowBoxFluffs(tSnowBoxData const &)` | Partial | 99.86% | 992 |
 | `cPS2GraphicsMan::DrawSphere(t4Vector const &, float, tARGB const &, int)` | Matching | 99.86% | 1104 |
 | `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Partial | 99.85% | 992 |
@@ -25379,7 +25379,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SendTrailRibbon(tBxVertex **, int, int, int, int, bool, float, float)` | Matching | 99.66% | 1272 |
 | `cPS2GraphicsMan::SetViewportOrthographic(float, float, float, float, float, float, bool, bool)` | Matching | 99.65% | 1272 |
 | `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.65% | 1200 |
-| `cPS2GraphicsMan::RenderLineStrip(int, tUnknownMenuVertex const *, int)` | Matching | 99.63% | 1088 |
+| `cPS2GraphicsMan::RenderLineStrip(int, tBxVertex const *, int)` | Matching | 99.63% | 1088 |
 | `cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex **, int, int, int, int, int, float, float)` | Matching | 99.59% | 1040 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::ApplyDisplayMode(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Partial | 99.45% | 1024 |
@@ -25399,7 +25399,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::ShadowClearLockTexture(int, tARGB const &)` | Matching | 98.48% | 264 |
 | `cPS2GridMesh::PackColour(short *, int, tARGB const &)` | Matching | 98.44% | 256 |
 | `cPS2GraphicsMan::GetRGBScale` | Matching | 98.28% | 232 |
-| `cLineBuilder::AddVertex(tUnknownLineVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
+| `cLineBuilder::AddVertex(tBxVertex const &, t4Vector const &)` | Matching | 98.15% | 216 |
 | `cPS2GraphicsMan::GetBufferBlocks(int, int, int, int, int)` | Matching | 98.06% | 248 |
 | `cPS2GraphicsMan::SetRGBScale(tRGB const &)` | Matching | 98.00% | 200 |
 | `cPS2GraphicsMan::DrawTrailStrips(BoardTrailInfoT const *, int, int, int, bool, float, float)` | Matching | 97.92% | 192 |
@@ -25411,7 +25411,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::UploadImage(int, int, int, int, int)` | Matching | 97.37% | 152 |
 | `cPS2GraphicsMan::Purge` | Matching | 97.22% | 144 |
 | `cLineBuilder::CloseStrip` | Matching | 97.22% | 144 |
-| `cLineBuilder::BeginStrip(tUnknownLineVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
+| `cLineBuilder::BeginStrip(tBxVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
 | `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 95.56% | 3896 |
@@ -28785,7 +28785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphMenuItem::input` | Matching | 99.99% | 1088 |
 | `cMenuSys::input` | Matching | 99.99% | 392 |
 | `cMenu::render` | Matching | 99.99% | 1064 |
-| `drawRect(tUnknownMenuVertex *, tRect const &, tRect const &)` | Matching | 99.99% | 328 |
+| `drawRect(tBxVertex *, tRect const &, tRect const &)` | Matching | 99.99% | 328 |
 | `cCharMenuItem::input` | Matching | 99.98% | 536 |
 | `cIntMenuItem::input` | Matching | 99.98% | 536 |
 | `cColorMenuItem::input` | Matching | 99.97% | 368 |

@@ -547,7 +547,7 @@ identical. Likely fixed once the unit's rodata strings are split out as named sy
 A `long` (64-bit) result gives retail's `addiu v1,1; movz v1,zero,v0`: it solved `BuddyMan::isConnected` and
 `cFEUseExistingAccount::validateFields`. `cFEStateCreateStep1::isFormComplete` is still 93.85% with long locals.
 
-## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC18tUnknownLineVertexRC8t4Vector` (81.6%)
+## render/ps2graphicsman: `func_00384FD0__12cLineBuilderRC9tBxVertexRC8t4Vector` (81.6%)
 
 Same three packet words. Retail moves the S float to an int through the stack (`swc1`/`lw`, sign-extended) and T with
 `mfc1`. Ours uses `mfc1` and zero-extends S. A signed S (`*(int*)&s` or a signed union) crashes cc1plus ("insn does not

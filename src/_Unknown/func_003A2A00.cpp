@@ -46,9 +46,9 @@ void cTextureElement::renderRot(tRect destRect, t3Matrix transform, tARGB colour
     quadVerts[3].u = rightU;
     quadVerts[3].v = bottomV;
     if (flags & 4) {
-        G2D->drawRotRect(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &destRect.X, &transform);
+        G2D->drawRotRect(reinterpret_cast<tBxVertex*>(quadVerts), &destRect.X, &transform);
     } else {
-        G2D->drawRect(reinterpret_cast<tUnknownMenuVertex*>(quadVerts), &destRect.X, &transform);
+        G2D->drawRect(reinterpret_cast<tBxVertex*>(quadVerts), &destRect.X, &transform);
     }
 }
 #endif

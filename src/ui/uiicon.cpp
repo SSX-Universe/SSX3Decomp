@@ -52,50 +52,50 @@ static inline t4Vector RotateXY(const t3Matrix& m, const t4Vector& v)
 // its position and tinted with mColour.
 void cUIIcon::render2D(float x, float y)
 {
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
 
     if (mpTextureElem) {
         cGraphicsMan::TheGraphicsMan->SetTexture(mpTextureElem->mSourceShape, 0);
-        vertices[0].Uv.x = mpTextureElem->mLeft;
-        vertices[0].Uv.y = mpTextureElem->mTop;
-        vertices[1].Uv.x = mpTextureElem->mRight;
-        vertices[1].Uv.y = mpTextureElem->mTop;
-        vertices[2].Uv.x = mpTextureElem->mLeft;
-        vertices[2].Uv.y = mpTextureElem->mBottom;
-        vertices[3].Uv.x = mpTextureElem->mRight;
-        vertices[3].Uv.y = mpTextureElem->mBottom;
+        vertices[0].u = mpTextureElem->mLeft;
+        vertices[0].v = mpTextureElem->mTop;
+        vertices[1].u = mpTextureElem->mRight;
+        vertices[1].v = mpTextureElem->mTop;
+        vertices[2].u = mpTextureElem->mLeft;
+        vertices[2].v = mpTextureElem->mBottom;
+        vertices[3].u = mpTextureElem->mRight;
+        vertices[3].v = mpTextureElem->mBottom;
     } else if (mTextureID > 0) {
         cGraphicsMan::TheGraphicsMan->SetTexture(mTextureID, 0);
-        vertices[0].Uv.x = 0.0f;
-        vertices[0].Uv.y = 0.0f;
-        vertices[1].Uv.x = 1.0f;
-        vertices[1].Uv.y = 0.0f;
-        vertices[2].Uv.x = 0.0f;
-        vertices[2].Uv.y = 1.0f;
-        vertices[3].Uv.x = 1.0f;
-        vertices[3].Uv.y = 1.0f;
+        vertices[0].u = 0.0f;
+        vertices[0].v = 0.0f;
+        vertices[1].u = 1.0f;
+        vertices[1].v = 0.0f;
+        vertices[2].u = 0.0f;
+        vertices[2].v = 1.0f;
+        vertices[3].u = 1.0f;
+        vertices[3].v = 1.0f;
     } else {
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     }
 
     if (mAttrIcon.mIconFlip) {
-        swapFloats(vertices[0].Uv.x, vertices[1].Uv.x);
-        swapFloats(vertices[0].Uv.y, vertices[1].Uv.y);
-        swapFloats(vertices[2].Uv.x, vertices[3].Uv.x);
-        swapFloats(vertices[2].Uv.y, vertices[3].Uv.y);
+        swapFloats(vertices[0].u, vertices[1].u);
+        swapFloats(vertices[0].v, vertices[1].v);
+        swapFloats(vertices[2].u, vertices[3].u);
+        swapFloats(vertices[2].v, vertices[3].v);
     }
 
     for (char i = 0; i < mAttrIcon.mIconRotate; i++) {
-        float t = vertices[0].Uv.x;
-        vertices[0].Uv.x = vertices[2].Uv.x;
-        vertices[2].Uv.x = vertices[3].Uv.x;
-        vertices[3].Uv.x = vertices[1].Uv.x;
-        vertices[1].Uv.x = t;
-        t = vertices[0].Uv.y;
-        vertices[0].Uv.y = vertices[2].Uv.y;
-        vertices[2].Uv.y = vertices[3].Uv.y;
-        vertices[3].Uv.y = vertices[1].Uv.y;
-        vertices[1].Uv.y = t;
+        float t = vertices[0].u;
+        vertices[0].u = vertices[2].u;
+        vertices[2].u = vertices[3].u;
+        vertices[3].u = vertices[1].u;
+        vertices[1].u = t;
+        t = vertices[0].v;
+        vertices[0].v = vertices[2].v;
+        vertices[2].v = vertices[3].v;
+        vertices[3].v = vertices[1].v;
+        vertices[1].v = t;
     }
 
     t3Vector pos(mPosition);
@@ -123,22 +123,22 @@ void cUIIcon::render2D(float x, float y)
 
     t3Vector topLeft(pos - mPosition);
     t3Vector bottomRight((pos + size) - mPosition);
-    vertices[0].Position = RotateXY(rotation, t4Vector(topLeft.x, topLeft.y, 0.0f, 1.0f));
-    vertices[1].Position = RotateXY(rotation, t4Vector(bottomRight.x, topLeft.y, 0.0f, 1.0f));
-    vertices[2].Position = RotateXY(rotation, t4Vector(topLeft.x, bottomRight.y, 0.0f, 1.0f));
-    vertices[3].Position = RotateXY(rotation, t4Vector(bottomRight.x, bottomRight.y, 0.0f, 1.0f));
-    vertices[0].Position += t4Vector(mPosition, 0.0f);
-    vertices[1].Position += t4Vector(mPosition, 0.0f);
-    vertices[2].Position += t4Vector(mPosition, 0.0f);
-    vertices[3].Position += t4Vector(mPosition, 0.0f);
+    vertices[0].p = RotateXY(rotation, t4Vector(topLeft.x, topLeft.y, 0.0f, 1.0f));
+    vertices[1].p = RotateXY(rotation, t4Vector(bottomRight.x, topLeft.y, 0.0f, 1.0f));
+    vertices[2].p = RotateXY(rotation, t4Vector(topLeft.x, bottomRight.y, 0.0f, 1.0f));
+    vertices[3].p = RotateXY(rotation, t4Vector(bottomRight.x, bottomRight.y, 0.0f, 1.0f));
+    vertices[0].p += t4Vector(mPosition, 0.0f);
+    vertices[1].p += t4Vector(mPosition, 0.0f);
+    vertices[2].p += t4Vector(mPosition, 0.0f);
+    vertices[3].p += t4Vector(mPosition, 0.0f);
 
     for (int i = 0; i < 4; i++) {
-        vecZ(vertices[i].Position) = 0.0f;
-        vertices[i].A = static_cast<int>(mColour.A * 128.0f);
-        vertices[i].R = static_cast<int>(mColour.R * 128.0f);
-        vertices[i].G = static_cast<int>(mColour.G * 128.0f);
-        vertices[i].B = static_cast<int>(mColour.B * 128.0f);
-        vertices[i].Uv.z = 1.0f;
+        vecZ(vertices[i].p) = 0.0f;
+        vertices[i].a = static_cast<int>(mColour.A * 128.0f);
+        vertices[i].r = static_cast<int>(mColour.R * 128.0f);
+        vertices[i].g = static_cast<int>(mColour.G * 128.0f);
+        vertices[i].b = static_cast<int>(mColour.B * 128.0f);
+        vertices[i].one = 1.0f;
     }
 
     cGraphicsMan::TheGraphicsMan->PushDrawState();

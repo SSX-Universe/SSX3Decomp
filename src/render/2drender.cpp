@@ -22,48 +22,48 @@ t4Vector transformPoint(const t2Vector* point, const t3Matrix* m)
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRect__9c2DRenderP18tUnknownMenuVertexPCf);
+INCLUDE_ASM("render/2drender", drawRect__9c2DRenderP9tBxVertexPCf);
 #ifdef SKIP_ASM
 // Sets the four vertex positions of a quad from rect {x, y, w, h}, in strip order, at z 0 and w 1, and draws it
 // (devvy: c2DRender::drawRect(verts, rect)).
-void c2DRender::drawRect(tUnknownMenuVertex* verts, const float* rect)
+void c2DRender::drawRect(tBxVertex* verts, const float* rect)
 {
-    verts[0].Position = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
-    verts[1].Position = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
-    verts[2].Position = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
-    verts[3].Position = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
+    verts[0].p = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
+    verts[1].p = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
+    verts[2].p = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
+    verts[3].p = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
     cGraphicsMan* graphics = GrMan;
     graphics->UnknownVirtual71(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderP18tUnknownMenuVertexPCf);
+INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderP9tBxVertexPCf);
 #ifdef SKIP_ASM
 // Sets the four vertex positions of a quad from rect {x, y, w, h} with the corners turned a quarter turn (vertex 0
 // bottom left, 1 top left, 2 bottom right, 3 top right), and draws it (devvy: c2DRender::drawRotRect(verts, rect)).
-void c2DRender::drawRotRect(tUnknownMenuVertex* verts, const float* rect)
+void c2DRender::drawRotRect(tBxVertex* verts, const float* rect)
 {
-    verts[1].Position = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
-    verts[3].Position = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
-    verts[0].Position = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
-    verts[2].Position = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
+    verts[1].p = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
+    verts[3].p = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
+    verts[0].p = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
+    verts[2].p = t4Vector(rect[0] + rect[2], rect[1] + rect[3], 0.0f, 1.0f);
     GrMan->UnknownVirtual71(4, verts, 0);
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRect__9c2DRenderP18tUnknownMenuVertexPCfPC8t3Matrix);
+INCLUDE_ASM("render/2drender", drawRect__9c2DRenderP9tBxVertexPCfPC8t3Matrix);
 #ifdef SKIP_ASM
 // Unnamed: transforms a 2D point by the matrix (returns the vector through a hidden pointer).
 t4Vector transformPoint(const t2Vector* point, const t3Matrix* m);
 
 // Sets the four vertex positions of a quad from rect {x, y, w, h} like drawRect, transforms each corner by the
 // 3x3 matrix and draws it (devvy: c2DRender::drawRect1).
-void c2DRender::drawRect(tUnknownMenuVertex* verts, const float* rect, const t3Matrix* mat)
+void c2DRender::drawRect(tBxVertex* verts, const float* rect, const t3Matrix* mat)
 {
-    t4Vector* corner0 = &verts[0].Position;
-    t4Vector* corner1 = &verts[1].Position;
-    t4Vector* corner2 = &verts[2].Position;
-    t4Vector* corner3 = &verts[3].Position;
+    t4Vector* corner0 = &verts[0].p;
+    t4Vector* corner1 = &verts[1].p;
+    t4Vector* corner2 = &verts[2].p;
+    t4Vector* corner3 = &verts[3].p;
     *corner0 = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
     *corner1 = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
     *corner2 = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
@@ -77,19 +77,19 @@ void c2DRender::drawRect(tUnknownMenuVertex* verts, const float* rect, const t3M
 }
 #endif
 
-INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderP18tUnknownMenuVertexPCfPC8t3Matrix);
+INCLUDE_ASM("render/2drender", drawRotRect__9c2DRenderP9tBxVertexPCfPC8t3Matrix);
 #ifdef SKIP_ASM
 // Transforms a 2D point by a matrix (_Unknown/transformPoint).
 t4Vector transformPoint(const t2Vector* point, const t3Matrix* matrix);
 
 // Fills the four vertex positions of a quad from rect {x, y, w, h}, transforms each by mat and draws it as a strip
 // (c2DRender_drawRotRect1 in the DevvyDont decomp). Same corner order as c2DRender::drawRotRect.
-void c2DRender::drawRotRect(tUnknownMenuVertex* verts, const float* rect, const t3Matrix* mat)
+void c2DRender::drawRotRect(tBxVertex* verts, const float* rect, const t3Matrix* mat)
 {
-    t4Vector* corner0 = &verts[0].Position;
-    t4Vector* corner1 = &verts[1].Position;
-    t4Vector* corner2 = &verts[2].Position;
-    t4Vector* corner3 = &verts[3].Position;
+    t4Vector* corner0 = &verts[0].p;
+    t4Vector* corner1 = &verts[1].p;
+    t4Vector* corner2 = &verts[2].p;
+    t4Vector* corner3 = &verts[3].p;
     *corner1 = t4Vector(rect[0], rect[1], 0.0f, 1.0f);
     *corner3 = t4Vector(rect[0] + rect[2], rect[1], 0.0f, 1.0f);
     *corner0 = t4Vector(rect[0], rect[1] + rect[3], 0.0f, 1.0f);
@@ -122,7 +122,7 @@ void c2DRender::drawRect(tBxVertex* verts, const tRect& rect, const tRect& uv)
     verts[3].u = uv.X + uv.W;
     verts[3].v = uv.Y + uv.H;
     cGraphicsMan* graphics = GrMan;
-    graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+    graphics->UnknownVirtual71(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 
@@ -145,7 +145,7 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
     verts[3].u = uv.X;
     verts[3].v = uv.Y + uv.H;
     cGraphicsMan* graphics = GrMan;
-    graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+    graphics->UnknownVirtual71(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 
@@ -173,7 +173,7 @@ void c2DRender::drawRect(tBxVertex* verts, const tRect& rect, const tRect& uv, c
     verts[2].p = transformPoint(reinterpret_cast<t2Vector*>(&verts[2].p), &matrix);
     verts[3].p = transformPoint(reinterpret_cast<t2Vector*>(&verts[3].p), &matrix);
     cGraphicsMan* graphics = GrMan;
-    graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+    graphics->UnknownVirtual71(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 
@@ -207,7 +207,7 @@ void c2DRender::drawRotRect(tBxVertex* verts, const tRect& rect, const tRect& uv
     *corner2 = transformPoint(reinterpret_cast<const t2Vector*>(&corner2->x), &transform);
     *corner3 = transformPoint(reinterpret_cast<const t2Vector*>(&corner3->x), &transform);
     cGraphicsMan* graphics = GrMan;
-    graphics->UnknownVirtual71(4, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+    graphics->UnknownVirtual71(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 
@@ -216,30 +216,30 @@ INCLUDE_ASM("render/2drender", drawRect__9c2DRenderRC8t2VectorT1RC5tARGBf);
 // A quad of four copies of one vertex: the colour scaled to 0-255 (alpha to 0-128), the corners and UVs per copy.
 void c2DRender::drawRect(const t2Vector& min, const t2Vector& max, const tARGB& colour, float z)
 {
-    tUnknownMenuVertex vertices[4];
-    vertices[0].Uv.z = 1.0f;
-    vertices[0].R = (int)(colour.R * 255.0f);
-    vertices[0].G = (int)(colour.G * 255.0f);
-    vertices[0].B = (int)(colour.B * 255.0f);
-    vertices[0].A = (int)(colour.A * 128.0f);
-    vertices[0].Position = t4Vector(min, z, 1.0f);
+    tBxVertex vertices[4];
+    vertices[0].one = 1.0f;
+    vertices[0].r = (int)(colour.R * 255.0f);
+    vertices[0].g = (int)(colour.G * 255.0f);
+    vertices[0].b = (int)(colour.B * 255.0f);
+    vertices[0].a = (int)(colour.A * 128.0f);
+    vertices[0].p = t4Vector(min, z, 1.0f);
     vertices[3] = vertices[0];
     vertices[2] = vertices[0];
     vertices[1] = vertices[0];
-    vertices[3].Position.x = max.x;
-    vertices[1].Position.x = max.x;
-    vertices[3].Position.y = max.y;
-    vertices[2].Position.y = max.y;
+    vertices[3].p.x = max.x;
+    vertices[1].p.x = max.x;
+    vertices[3].p.y = max.y;
+    vertices[2].p.y = max.y;
     float u0 = 0.0f;
     float u1 = 1.0f;
-    vertices[0].Uv.y = u0;
-    vertices[0].Uv.x = u0;
-    vertices[1].Uv.x = u1;
-    vertices[1].Uv.y = u0;
-    vertices[2].Uv.x = u0;
-    vertices[2].Uv.y = u1;
-    vertices[3].Uv.x = u1;
-    vertices[3].Uv.y = u1;
+    vertices[0].v = u0;
+    vertices[0].u = u0;
+    vertices[1].u = u1;
+    vertices[1].v = u0;
+    vertices[2].u = u0;
+    vertices[2].v = u1;
+    vertices[3].u = u1;
+    vertices[3].v = u1;
     GrMan->UnknownVirtual71(4, vertices, 0);
 }
 #endif
@@ -250,21 +250,21 @@ INCLUDE_ASM("render/2drender", drawLine__9c2DRenderP8t4VectorT1Pf);
 // (alpha to 0-128) and go to the line strip slot with a count of 2 (devvy: c2DRender::drawLine).
 void c2DRender::drawLine(t4Vector* start, t4Vector* end, float* colour)
 {
-    tUnknownMenuVertex verts[2];
+    tBxVertex verts[2];
     int red = (int)(colour[1] * 255.0f);
     int green = (int)(colour[2] * 255.0f);
     int blue = (int)(colour[3] * 255.0f);
     int alpha = (int)(colour[0] * 128.0f);
-    verts[0].Position = *start;
-    verts[1].Position = *end;
-    verts[1].R = red;
-    verts[1].G = green;
-    verts[1].B = blue;
-    verts[1].A = alpha;
-    verts[0].R = red;
-    verts[0].G = green;
-    verts[0].B = blue;
-    verts[0].A = alpha;
+    verts[0].p = *start;
+    verts[1].p = *end;
+    verts[1].r = red;
+    verts[1].g = green;
+    verts[1].b = blue;
+    verts[1].a = alpha;
+    verts[0].r = red;
+    verts[0].g = green;
+    verts[0].b = blue;
+    verts[0].a = alpha;
     GrMan->RenderLineStrip(2, verts, 0);
 }
 #endif

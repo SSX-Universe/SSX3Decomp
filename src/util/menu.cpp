@@ -476,22 +476,22 @@ void cMenu::postRender()
 }
 #endif
 
-INCLUDE_ASM("util/menu", drawRect__FP18tUnknownMenuVertexRC5tRectT1);
+INCLUDE_ASM("util/menu", drawRect__FP9tBxVertexRC5tRectT1);
 #ifdef SKIP_ASM
-void drawRect(tUnknownMenuVertex* vertices, const tRect& rect, const tRect& uv)
+void drawRect(tBxVertex* vertices, const tRect& rect, const tRect& uv)
 {
-    vertices[0].Position = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
-    vertices[0].Uv.x = uv.X;
-    vertices[0].Uv.y = uv.Y;
-    vertices[1].Position = t4Vector(rect.X + rect.W, rect.Y, 0.0f, 1.0f);
-    vertices[1].Uv.x = uv.X + uv.W;
-    vertices[1].Uv.y = uv.Y;
-    vertices[2].Position = t4Vector(rect.X, rect.Y + rect.H, 0.0f, 1.0f);
-    vertices[2].Uv.x = uv.X;
-    vertices[2].Uv.y = uv.Y + uv.H;
-    vertices[3].Position = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
-    vertices[3].Uv.x = uv.X + uv.W;
-    vertices[3].Uv.y = uv.Y + uv.H;
+    vertices[0].p = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
+    vertices[0].u = uv.X;
+    vertices[0].v = uv.Y;
+    vertices[1].p = t4Vector(rect.X + rect.W, rect.Y, 0.0f, 1.0f);
+    vertices[1].u = uv.X + uv.W;
+    vertices[1].v = uv.Y;
+    vertices[2].p = t4Vector(rect.X, rect.Y + rect.H, 0.0f, 1.0f);
+    vertices[2].u = uv.X;
+    vertices[2].v = uv.Y + uv.H;
+    vertices[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
+    vertices[3].u = uv.X + uv.W;
+    vertices[3].v = uv.Y + uv.H;
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
 }
 #endif
@@ -502,13 +502,13 @@ INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectRC5tARGB);
 // below the current one.
 void cMenu::drawBox(const tRect& rect, const tARGB& colour)
 {
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
-        vertices[i].A = static_cast<int>(colour.A * 128.0f);
-        vertices[i].R = static_cast<int>(colour.R * 128.0f);
-        vertices[i].G = static_cast<int>(colour.G * 128.0f);
-        vertices[i].B = static_cast<int>(colour.B * 128.0f);
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = static_cast<int>(colour.A * 128.0f);
+        vertices[i].r = static_cast<int>(colour.R * 128.0f);
+        vertices[i].g = static_cast<int>(colour.G * 128.0f);
+        vertices[i].b = static_cast<int>(colour.B * 128.0f);
+        vertices[i].one = 1.0f;
     }
 
     int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
@@ -581,23 +581,23 @@ void cMenu::renderUpArrow(const tRect& rect)
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
 
-    tUnknownMenuVertex vertices[6];
+    tBxVertex vertices[6];
     for (int i = 0; i < 6; i++) {
-        vertices[i].A = 128;
-        vertices[i].R = static_cast<int>(kTextSelectedColor.R * 128.0f);
-        vertices[i].G = static_cast<int>(kTextSelectedColor.G * 128.0f);
-        vertices[i].B = static_cast<int>(kTextSelectedColor.B * 128.0f);
-        vertices[i].Uv.x = 0.0f;
-        vertices[i].Uv.y = 0.0f;
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = 128;
+        vertices[i].r = static_cast<int>(kTextSelectedColor.R * 128.0f);
+        vertices[i].g = static_cast<int>(kTextSelectedColor.G * 128.0f);
+        vertices[i].b = static_cast<int>(kTextSelectedColor.B * 128.0f);
+        vertices[i].u = 0.0f;
+        vertices[i].v = 0.0f;
+        vertices[i].one = 1.0f;
     }
 
-    vertices[0].Position = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
-    vertices[1].Position = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
-    vertices[2].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
-    vertices[3].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f, 0.0f, 1.0f);
-    vertices[4].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
-    vertices[5].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
+    vertices[0].p = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[1].p = t4Vector(rect.X + 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
+    vertices[2].p = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
+    vertices[3].p = t4Vector(rect.X + rect.W * 0.5f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[4].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[5].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
 
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
 }
@@ -611,23 +611,23 @@ void cMenu::renderDownArrow(const tRect& rect)
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
 
-    tUnknownMenuVertex vertices[6];
+    tBxVertex vertices[6];
     for (int i = 0; i < 6; i++) {
-        vertices[i].A = 128;
-        vertices[i].R = static_cast<int>(kTextSelectedColor.R * 128.0f);
-        vertices[i].G = static_cast<int>(kTextSelectedColor.G * 128.0f);
-        vertices[i].B = static_cast<int>(kTextSelectedColor.B * 128.0f);
-        vertices[i].Uv.x = 0.0f;
-        vertices[i].Uv.y = 0.0f;
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = 128;
+        vertices[i].r = static_cast<int>(kTextSelectedColor.R * 128.0f);
+        vertices[i].g = static_cast<int>(kTextSelectedColor.G * 128.0f);
+        vertices[i].b = static_cast<int>(kTextSelectedColor.B * 128.0f);
+        vertices[i].u = 0.0f;
+        vertices[i].v = 0.0f;
+        vertices[i].one = 1.0f;
     }
 
-    vertices[0].Position = t4Vector(rect.X + 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
-    vertices[1].Position = t4Vector(rect.X + 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
-    vertices[2].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
-    vertices[3].Position = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
-    vertices[4].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
-    vertices[5].Position = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
+    vertices[0].p = t4Vector(rect.X + 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[1].p = t4Vector(rect.X + 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
+    vertices[2].p = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
+    vertices[3].p = t4Vector(rect.X + rect.W * 0.5f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
+    vertices[4].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
+    vertices[5].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
 
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
 }
@@ -2101,7 +2101,7 @@ void cTextMenuItem::render(const tRect& rect)
         float x2 = rect.X + (rect.W - right) - 16.0f;
         float y1 = bottom - 4.0f;
         float y2 = bottom - 1.0f;
-        tUnknownMenuVertex vertices[4];
+        tBxVertex vertices[4];
         float zero = 0.0f;
         float one = 1.0f;
         t4Vector position;
@@ -2109,32 +2109,32 @@ void cTextMenuItem::render(const tRect& rect)
         position.y = y1;
         position.z = zero;
         position.w = one;
-        vertices[0].Uv.y = zero;
-        vertices[0].Uv.x = zero;
-        vertices[0].Uv.z = one;
-        vertices[0].R = static_cast<int>(colour.R * 127.0f);
-        vertices[0].G = static_cast<int>(colour.G * 127.0f);
-        vertices[0].B = static_cast<int>(colour.B * 127.0f);
-        vertices[0].A = 0x7F;
-        vertices[0].Position = position;
+        vertices[0].v = zero;
+        vertices[0].u = zero;
+        vertices[0].one = one;
+        vertices[0].r = static_cast<int>(colour.R * 127.0f);
+        vertices[0].g = static_cast<int>(colour.G * 127.0f);
+        vertices[0].b = static_cast<int>(colour.B * 127.0f);
+        vertices[0].a = 0x7F;
+        vertices[0].p = position;
         position.x = x1;
         position.y = y2;
         position.z = zero;
         position.w = one;
         vertices[1] = vertices[0];
-        vertices[1].Position = position;
+        vertices[1].p = position;
         position.x = x2;
         position.y = y1;
         position.z = zero;
         position.w = one;
         vertices[2] = vertices[0];
-        vertices[2].Position = position;
+        vertices[2].p = position;
         position.x = x2;
         position.y = y2;
         position.z = zero;
         position.w = one;
         vertices[3] = vertices[0];
-        vertices[3].Position = position;
+        vertices[3].p = position;
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
         cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
@@ -2249,58 +2249,58 @@ void cColorMenuItem::render(const tRect& rect)
     bar.Y = rect.Y + rect.H - 6.0f - 10.0f;
     bar.W = 80.0f;
     bar.H = 10.0f;
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     float zero = 0.0f;
     float one = 1.0f;
     t4Vector position;
-    vertices[0].R = static_cast<int>(from.R * 128.0f);
-    vertices[0].G = static_cast<int>(from.G * 128.0f);
-    vertices[0].B = static_cast<int>(from.B * 128.0f);
-    vertices[0].A = 0x80;
-    vertices[0].Uv.y = zero;
-    vertices[0].Uv.x = zero;
-    vertices[0].Uv.z = one;
+    vertices[0].r = static_cast<int>(from.R * 128.0f);
+    vertices[0].g = static_cast<int>(from.G * 128.0f);
+    vertices[0].b = static_cast<int>(from.B * 128.0f);
+    vertices[0].a = 0x80;
+    vertices[0].v = zero;
+    vertices[0].u = zero;
+    vertices[0].one = one;
     position.x = bar.X;
     position.y = bar.Y;
     position.z = zero;
     position.w = one;
-    vertices[0].Position = position;
-    vertices[1].R = static_cast<int>(from.R * 128.0f);
-    vertices[1].G = static_cast<int>(from.G * 128.0f);
-    vertices[1].B = static_cast<int>(from.B * 128.0f);
-    vertices[1].A = 0x80;
-    vertices[1].Uv.y = zero;
-    vertices[1].Uv.x = zero;
-    vertices[1].Uv.z = one;
+    vertices[0].p = position;
+    vertices[1].r = static_cast<int>(from.R * 128.0f);
+    vertices[1].g = static_cast<int>(from.G * 128.0f);
+    vertices[1].b = static_cast<int>(from.B * 128.0f);
+    vertices[1].a = 0x80;
+    vertices[1].v = zero;
+    vertices[1].u = zero;
+    vertices[1].one = one;
     position.x = bar.X;
     position.y = bar.Y + bar.H;
     position.z = zero;
     position.w = one;
-    vertices[1].Position = position;
-    vertices[2].R = static_cast<int>(to.R * 128.0f);
-    vertices[2].G = static_cast<int>(to.G * 128.0f);
-    vertices[2].B = static_cast<int>(to.B * 128.0f);
-    vertices[2].A = 0x80;
-    vertices[2].Uv.y = zero;
-    vertices[2].Uv.x = zero;
-    vertices[2].Uv.z = one;
+    vertices[1].p = position;
+    vertices[2].r = static_cast<int>(to.R * 128.0f);
+    vertices[2].g = static_cast<int>(to.G * 128.0f);
+    vertices[2].b = static_cast<int>(to.B * 128.0f);
+    vertices[2].a = 0x80;
+    vertices[2].v = zero;
+    vertices[2].u = zero;
+    vertices[2].one = one;
     position.x = bar.X + bar.W;
     position.y = bar.Y;
     position.z = zero;
     position.w = one;
-    vertices[2].Position = position;
-    vertices[3].R = static_cast<int>(to.R * 128.0f);
-    vertices[3].G = static_cast<int>(to.G * 128.0f);
-    vertices[3].B = static_cast<int>(to.B * 128.0f);
-    vertices[3].A = 0x80;
-    vertices[3].Uv.y = zero;
-    vertices[3].Uv.x = zero;
-    vertices[3].Uv.z = one;
+    vertices[2].p = position;
+    vertices[3].r = static_cast<int>(to.R * 128.0f);
+    vertices[3].g = static_cast<int>(to.G * 128.0f);
+    vertices[3].b = static_cast<int>(to.B * 128.0f);
+    vertices[3].a = 0x80;
+    vertices[3].v = zero;
+    vertices[3].u = zero;
+    vertices[3].one = one;
     position.x = bar.X + bar.W;
     position.y = bar.Y + bar.H;
     position.z = zero;
     position.w = one;
-    vertices[3].Position = position;
+    vertices[3].p = position;
     if (Color->A != 1.0f) {
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     } else {
@@ -2310,30 +2310,30 @@ void cColorMenuItem::render(const tRect& rect)
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
 
     float marker = bar.X + bar.W * (*Color)[Adjust];
-    vertices[0].R = static_cast<int>(colour.R * 128.0f);
-    vertices[0].G = static_cast<int>(colour.G * 128.0f);
-    vertices[0].B = static_cast<int>(colour.B * 128.0f);
+    vertices[0].r = static_cast<int>(colour.R * 128.0f);
+    vertices[0].g = static_cast<int>(colour.G * 128.0f);
+    vertices[0].b = static_cast<int>(colour.B * 128.0f);
     position.x = marker - 5.0f;
     position.y = bar.Y - 7.0f;
     position.z = 0.0f;
     position.w = 1.0f;
-    vertices[0].Position = position;
-    vertices[1].R = static_cast<int>(colour.R * 128.0f);
-    vertices[1].G = static_cast<int>(colour.G * 128.0f);
-    vertices[1].B = static_cast<int>(colour.B * 128.0f);
+    vertices[0].p = position;
+    vertices[1].r = static_cast<int>(colour.R * 128.0f);
+    vertices[1].g = static_cast<int>(colour.G * 128.0f);
+    vertices[1].b = static_cast<int>(colour.B * 128.0f);
     position.x = marker;
     position.y = bar.Y - 2.0f;
     position.z = 0.0f;
     position.w = 1.0f;
-    vertices[1].Position = position;
-    vertices[2].R = static_cast<int>(colour.R * 128.0f);
-    vertices[2].G = static_cast<int>(colour.G * 128.0f);
-    vertices[2].B = static_cast<int>(colour.B * 128.0f);
+    vertices[1].p = position;
+    vertices[2].r = static_cast<int>(colour.R * 128.0f);
+    vertices[2].g = static_cast<int>(colour.G * 128.0f);
+    vertices[2].b = static_cast<int>(colour.B * 128.0f);
     position.x = marker + 5.0f;
     position.y = bar.Y - 7.0f;
     position.z = 0.0f;
     position.w = 1.0f;
-    vertices[2].Position = position;
+    vertices[2].p = position;
     cGraphicsMan::TheGraphicsMan->UnknownVirtual71(3, vertices, 0);
 }
 #endif
@@ -2591,37 +2591,37 @@ INCLUDE_ASM("util/menu", render__17cRGBTitleMenuItemRC5tRect);
 void cRGBTitleMenuItem::render(const tRect& rect)
 {
     textRender(rect, Caption, 0, 0);
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     tRect box;
     box.set(rect.X + rect.W - 16.0f - 20.0f, rect.Y + 6.0f + 2.0f, 20.0f, 17.0f);
-    vertices[0].R = static_cast<int>(Color->R * 128.0f);
-    vertices[0].G = static_cast<int>(Color->G * 128.0f);
-    vertices[0].B = static_cast<int>(Color->B * 128.0f);
-    vertices[0].A = static_cast<int>(Color->A * 128.0f);
-    vertices[0].Uv.x = vertices[0].Uv.y = 0.0f;
-    vertices[0].Uv.z = 1.0f;
-    vertices[0].Position = t4Vector(box.X, box.Y, 0.0f, 1.0f);
-    vertices[1].R = static_cast<int>(Color->R * 128.0f);
-    vertices[1].G = static_cast<int>(Color->G * 128.0f);
-    vertices[1].B = static_cast<int>(Color->B * 128.0f);
-    vertices[1].A = static_cast<int>(Color->A * 128.0f);
-    vertices[1].Uv.x = vertices[1].Uv.y = 0.0f;
-    vertices[1].Uv.z = 1.0f;
-    vertices[1].Position = t4Vector(box.X, box.Y + box.H, 0.0f, 1.0f);
-    vertices[2].R = static_cast<int>(Color->R * 128.0f);
-    vertices[2].G = static_cast<int>(Color->G * 128.0f);
-    vertices[2].B = static_cast<int>(Color->B * 128.0f);
-    vertices[2].A = static_cast<int>(Color->A * 128.0f);
-    vertices[2].Uv.x = vertices[2].Uv.y = 0.0f;
-    vertices[2].Uv.z = 1.0f;
-    vertices[2].Position = t4Vector(box.X + box.W, box.Y, 0.0f, 1.0f);
-    vertices[3].R = static_cast<int>(Color->R * 128.0f);
-    vertices[3].G = static_cast<int>(Color->G * 128.0f);
-    vertices[3].B = static_cast<int>(Color->B * 128.0f);
-    vertices[3].A = static_cast<int>(Color->A * 128.0f);
-    vertices[3].Uv.x = vertices[3].Uv.y = 0.0f;
-    vertices[3].Uv.z = 1.0f;
-    vertices[3].Position = t4Vector(box.X + box.W, box.Y + box.H, 0.0f, 1.0f);
+    vertices[0].r = static_cast<int>(Color->R * 128.0f);
+    vertices[0].g = static_cast<int>(Color->G * 128.0f);
+    vertices[0].b = static_cast<int>(Color->B * 128.0f);
+    vertices[0].a = static_cast<int>(Color->A * 128.0f);
+    vertices[0].u = vertices[0].v = 0.0f;
+    vertices[0].one = 1.0f;
+    vertices[0].p = t4Vector(box.X, box.Y, 0.0f, 1.0f);
+    vertices[1].r = static_cast<int>(Color->R * 128.0f);
+    vertices[1].g = static_cast<int>(Color->G * 128.0f);
+    vertices[1].b = static_cast<int>(Color->B * 128.0f);
+    vertices[1].a = static_cast<int>(Color->A * 128.0f);
+    vertices[1].u = vertices[1].v = 0.0f;
+    vertices[1].one = 1.0f;
+    vertices[1].p = t4Vector(box.X, box.Y + box.H, 0.0f, 1.0f);
+    vertices[2].r = static_cast<int>(Color->R * 128.0f);
+    vertices[2].g = static_cast<int>(Color->G * 128.0f);
+    vertices[2].b = static_cast<int>(Color->B * 128.0f);
+    vertices[2].a = static_cast<int>(Color->A * 128.0f);
+    vertices[2].u = vertices[2].v = 0.0f;
+    vertices[2].one = 1.0f;
+    vertices[2].p = t4Vector(box.X + box.W, box.Y, 0.0f, 1.0f);
+    vertices[3].r = static_cast<int>(Color->R * 128.0f);
+    vertices[3].g = static_cast<int>(Color->G * 128.0f);
+    vertices[3].b = static_cast<int>(Color->B * 128.0f);
+    vertices[3].a = static_cast<int>(Color->A * 128.0f);
+    vertices[3].u = vertices[3].v = 0.0f;
+    vertices[3].one = 1.0f;
+    vertices[3].p = t4Vector(box.X + box.W, box.Y + box.H, 0.0f, 1.0f);
     if (Color->A != 1.0f) {
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     } else {
@@ -2898,13 +2898,13 @@ extern const tARGB kGraphLineColor;
 extern const tARGB kGraphCursorColor;
 
 // Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
-static inline void setGraphColour(tUnknownMenuVertex* vertices, int n, const tARGB& colour)
+static inline void setGraphColour(tBxVertex* vertices, int n, const tARGB& colour)
 {
     for (int i = 0; i < n; i++) {
-        vertices[i].A = static_cast<int>(colour.A * 128.0f);
-        vertices[i].R = static_cast<int>(colour.R * 128.0f);
-        vertices[i].G = static_cast<int>(colour.G * 128.0f);
-        vertices[i].B = static_cast<int>(colour.B * 128.0f);
+        vertices[i].a = static_cast<int>(colour.A * 128.0f);
+        vertices[i].r = static_cast<int>(colour.R * 128.0f);
+        vertices[i].g = static_cast<int>(colour.G * 128.0f);
+        vertices[i].b = static_cast<int>(colour.B * 128.0f);
     }
 }
 
@@ -2941,14 +2941,14 @@ void cGraphMenuItem::render(const tRect& rect)
     graph.Y = rect.Y + (rect.H - height) * 0.5f;
     graph.X = rect.X + rect.W - 16.0f - graph.W;
     int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
-    tUnknownMenuVertex vertices[4];
+    tBxVertex vertices[4];
     int i;
     for (i = 0; i < 4; i++) {
-        vertices[i].A = static_cast<int>(kGraphBackColor.A * 128.0f);
-        vertices[i].R = static_cast<int>(kGraphBackColor.R * 128.0f);
-        vertices[i].G = static_cast<int>(kGraphBackColor.G * 128.0f);
-        vertices[i].B = static_cast<int>(kGraphBackColor.B * 128.0f);
-        vertices[i].Uv.z = 1.0f;
+        vertices[i].a = static_cast<int>(kGraphBackColor.A * 128.0f);
+        vertices[i].r = static_cast<int>(kGraphBackColor.R * 128.0f);
+        vertices[i].g = static_cast<int>(kGraphBackColor.G * 128.0f);
+        vertices[i].b = static_cast<int>(kGraphBackColor.B * 128.0f);
+        vertices[i].one = 1.0f;
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     {
@@ -2971,12 +2971,12 @@ void cGraphMenuItem::render(const tRect& rect)
         position.y = offsetY;
         position.z = 0.0f;
         position.w = 1.0f;
-        vertices[0].Position = position;
+        vertices[0].p = position;
         position.x = graph.X + graph.W;
         position.y = offsetY;
         position.z = 0.0f;
         position.w = 1.0f;
-        vertices[1].Position = position;
+        vertices[1].p = position;
         GrMan->RenderLineStrip(2, vertices, 0);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
@@ -2991,12 +2991,12 @@ void cGraphMenuItem::render(const tRect& rect)
         position.y = y0;
         position.z = 0.0f;
         position.w = 1.0f;
-        vertices[0].Position = position;
+        vertices[0].p = position;
         position.x = x1;
         position.y = y1;
         position.z = 0.0f;
         position.w = 1.0f;
-        vertices[1].Position = position;
+        vertices[1].p = position;
         GrMan->RenderLineStrip(2, vertices, 0);
     }
     if (Editing) {

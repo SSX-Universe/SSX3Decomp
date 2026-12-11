@@ -274,21 +274,21 @@ void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const
                                         const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
                                         const t3Vector& offset)
 {
-    tUnknownMenuVertex verts[3];
-    verts[2].Uv.z = 1.0f;
-    verts[1].Uv.z = 1.0f;
-    verts[0].Uv.z = 1.0f;
+    tBxVertex verts[3];
+    verts[2].one = 1.0f;
+    verts[1].one = 1.0f;
+    verts[0].one = 1.0f;
     if (uvs) {
         for (int i = 0; i < numTriangles; i++) {
             for (int j = 0; j < 3; j++) {
                 int index = triangles[j];
-                verts[j].Position = t4Vector(positions[index] + offset, 1.0f);
-                verts[j].A = static_cast<int>(colours[index].A * 0.5f);
-                verts[j].R = static_cast<int>(colours[index].R * 0.5f);
-                verts[j].G = static_cast<int>(colours[index].G * 0.5f);
-                verts[j].B = static_cast<int>(colours[index].B * 0.5f);
-                verts[j].Uv.x = component(uvs[index].x);
-                verts[j].Uv.y = component(uvs[index].y);
+                verts[j].p = t4Vector(positions[index] + offset, 1.0f);
+                verts[j].a = static_cast<int>(colours[index].A * 0.5f);
+                verts[j].r = static_cast<int>(colours[index].R * 0.5f);
+                verts[j].g = static_cast<int>(colours[index].G * 0.5f);
+                verts[j].b = static_cast<int>(colours[index].B * 0.5f);
+                verts[j].u = component(uvs[index].x);
+                verts[j].v = component(uvs[index].y);
             }
             triangles += 3;
             UnknownVirtual71(3, verts, 0);
@@ -297,14 +297,14 @@ void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const
         for (int i = 0; i < numTriangles; i++) {
             for (int j = 0; j < 3; j++) {
                 int index = triangles[j];
-                verts[j].Position = t4Vector(positions[index] + offset, 1.0f);
-                verts[j].A = static_cast<int>(colours[index].A * 0.5f);
-                verts[j].R = static_cast<int>(colours[index].R * 0.5f);
-                verts[j].G = static_cast<int>(colours[index].G * 0.5f);
-                verts[j].B = static_cast<int>(colours[index].B * 0.5f);
-                verts[j].Uv.z = 1.0f;
-                verts[j].Uv.x = 0.0f;
-                verts[j].Uv.y = 0.0f;
+                verts[j].p = t4Vector(positions[index] + offset, 1.0f);
+                verts[j].a = static_cast<int>(colours[index].A * 0.5f);
+                verts[j].r = static_cast<int>(colours[index].R * 0.5f);
+                verts[j].g = static_cast<int>(colours[index].G * 0.5f);
+                verts[j].b = static_cast<int>(colours[index].B * 0.5f);
+                verts[j].one = 1.0f;
+                verts[j].u = 0.0f;
+                verts[j].v = 0.0f;
             }
             triangles += 3;
             UnknownVirtual71(3, verts, 0);
@@ -392,7 +392,7 @@ void cGraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int
         verts[i].p = pos;
         t += step;
     }
-    RenderLineStrip(count, reinterpret_cast<const tUnknownMenuVertex*>(verts), 0);
+    RenderLineStrip(count, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif
 

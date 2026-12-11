@@ -60,16 +60,16 @@ void cPlayerIndicatorFX::update()
 #endif
 
 // Fills one beam vertex (PSP name; the PSP scales alpha by 255, the PS2 by 128).
-static inline void makebxvert(tUnknownMenuVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+static inline void makebxvert(tBxVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
 {
-    vert.R = (int)(colour.R * 255.0f);
-    vert.G = (int)(colour.G * 255.0f);
-    vert.B = (int)(colour.B * 255.0f);
-    vert.A = (int)(colour.A * 128.0f);
-    vert.Uv.z = 1.0f;
-    vert.Position = pos;
-    vert.Uv.x = u;
-    vert.Uv.y = v;
+    vert.r = (int)(colour.R * 255.0f);
+    vert.g = (int)(colour.G * 255.0f);
+    vert.b = (int)(colour.B * 255.0f);
+    vert.a = (int)(colour.A * 128.0f);
+    vert.one = 1.0f;
+    vert.p = pos;
+    vert.u = u;
+    vert.v = v;
 }
 
 INCLUDE_ASM("visualfx/playerindicatorfx", render__18cPlayerIndicatorFX);
@@ -119,7 +119,7 @@ void cPlayerIndicatorFX::render()
     t4Vector top = head + up * 130.0f;
     t4Vector side = right * 85.0f;
     tARGB faded(0.0f, CurColor.R, CurColor.G, CurColor.B);
-    tUnknownMenuVertex verts[8];
+    tBxVertex verts[8];
     makebxvert(verts[0], head - side, faded, 0.0f, 1.0f);
     makebxvert(verts[1], head + side, faded, 1.0f, 1.0f);
     makebxvert(verts[2], top - side, CurColor, 0.0f, 0.0f);

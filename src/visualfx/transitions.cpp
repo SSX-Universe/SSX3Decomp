@@ -50,7 +50,7 @@ void drawRect(const tRect& pos, const tRect& uv, const tARGB& colour, float z)
     verts[2].v = uv.Y + uv.H;
     verts[3].u = uv.X + uv.W;
     verts[3].v = uv.Y + uv.H;
-    GrMan->UnknownVirtual71(4, reinterpret_cast<tUnknownMenuVertex*>(verts), 0);
+    GrMan->UnknownVirtual71(4, reinterpret_cast<tBxVertex*>(verts), 0);
 }
 #endif
 
@@ -196,8 +196,8 @@ void cCircle_TObj::Draw(float alpha)
         InitVertex(bottom[j * 2], columns[j], clipY(mOriginY + heights[j]), mScreenColour);
         InitVertex(bottom[j * 2 + 1], columns[j], 480.0f, mScreenColour);
     }
-    GrMan->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(top), 0);
-    GrMan->UnknownVirtual71(80, reinterpret_cast<tUnknownMenuVertex*>(bottom), 0);
+    GrMan->UnknownVirtual71(80, reinterpret_cast<tBxVertex*>(top), 0);
+    GrMan->UnknownVirtual71(80, reinterpret_cast<tBxVertex*>(bottom), 0);
 }
 #endif
 
