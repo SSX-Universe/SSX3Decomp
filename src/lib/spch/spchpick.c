@@ -551,13 +551,13 @@ int iSPCH_TestMatchParms(SentencePickInfo* q, VoxSentence* r);
 
 /* iSPCH_SentenceLength, inlined. */
 static __inline__ int UnkQueue_percent(VoxSentence* r, SentencePickInfo* q) {
-    int n = r->b4 >> 2;
+    int v;
     int total = 0;
     int i;
     int result;
+    int n = r->b4 >> 2;
 
     for (i = 0; i < n; i++) {
-        int v;
         if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
             total += v;
         }
@@ -569,43 +569,55 @@ static __inline__ int UnkQueue_percent(VoxSentence* r, SentencePickInfo* q) {
     return result;
 }
 
-int iSPCH_ChooseSentenceIteratively(VoxSentence* r, SentencePickInfo* q, int limit) {
-    int done = 0;
-    int ok;
-    int i;
-    int n = r->b4 >> 2;
+/* Steps the selections to the next combination like an odometer; returns 1 when it wraps. */
+static __inline__ int UnkQueue_next(VoxSentence* r, PhrasePickInfo* entries) {
+    int wrapped = 0;
+    int stop = 0;
+    int k = (r->b4 >> 2) - 1;
+    PhrasePickInfo* e = &entries[k];
+    int t = e->count;
+    int end = e->start + t;
+    do {
+        if (++e->sel < end) {
+            stop = 1;
+        } else {
+            e->sel = e->start;
+            if (--k < 0) {
+                stop = 1;
+                wrapped = 1;
+            }
+            e = &entries[k];
+            t = e->count;
+            end = e->start + t;
+        }
+    } while (!stop);
+    return wrapped;
+}
 
+int iSPCH_ChooseSentenceIteratively(VoxSentence* r, SentencePickInfo* q, int limit) {
+    int ok = 0;
+    int done = 0;
+    int i;
+    int n;
+    int pct;
+    n = r->b4 >> 2;
     for (i = 0; i < n; i++) {
         q->entries[i].sel = q->entries[i].start;
     }
     do {
         ok = 1;
-        if (limit != 0 && limit < UnkQueue_percent(r, q)) {
-            ok = 0;
+        pct = 0;
+        if (limit != 0) {
+            pct = UnkQueue_percent(r, q);
+            if (limit < pct) ok = 0;
         }
-        if (ok && r->count != 0 && !iSPCH_TestMatchParms(q, r)) {
-            ok = 0;
+        if (ok) {
+            if (r->count != 0) {
+                if (iSPCH_TestMatchParms(q, r) == 0) ok = 0;
+            }
         }
         if (!ok) {
-            int k = (r->b4 >> 2) - 1;
-            int wrapped = 0;
-            int stop = 0;
-            PhrasePickInfo* e = &q->entries[k];
-            int end = e->start + e->count;
-            do {
-                if (++e->sel < end) {
-                    stop = 1;
-                } else {
-                    e->sel = e->start;
-                    if (--k < 0) {
-                        stop = 1;
-                        wrapped = 1;
-                    }
-                    e = &q->entries[k];
-                    end = e->start + e->count;
-                }
-            } while (!stop);
-            done = wrapped;
+            done = UnkQueue_next(r, q->entries);
         }
     } while (!done && !ok);
     return ok;
