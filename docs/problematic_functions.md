@@ -799,12 +799,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   loaded with 1 near the top (`li a2,1` / `li s1,1`), which is what stops that fold. A shared `bool yes = true;`
   local used as each stage's value reproduces retail's `li s1,1` and `movn` (but not the result registers), so the
   original has some shared true value there; what it was in the source is not known.
-## bx/cubicspline: evaluate__15cCSICubicSplinef 2026-12-06: with `linear = C * dx + D` and `quadratic = B * dx2` locals it is 93.00%: all registers match and only the loads of D and A are in the other order. Ten more orderings of the locals and operands (88.31–93.00%) don't swap them.
-
-- **Best:** 91.1% (`dx = x - X0; dx2 = dx * dx; return dx * A * dx2 + (C * dx + D + B * dx2);`).
-- **Differs:** float register allocation only: retail loads D into $f4 before A and B and keeps dx*dx in $f2;
-  ours swaps which of $f1/$f4 hold B and dx*dx. Same loads, multiplies and adds in the same order.
-- **Tried:** the plain polynomial `A*dx*dx*dx + B*dx*dx + C*dx + D`, `dx2 * B`, reusing `x` for dx.
 ## camera/trigger/triggeralgorithms: second copies of cCameraAlgorithm inlines (func_00176270 ... func_001765F8)
 
 - **What they are:** byte-identical second copies of header inlines whose first copy already has the real name

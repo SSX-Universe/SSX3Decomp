@@ -4,14 +4,17 @@
 
 INCLUDE_ASM("bx/cubicspline", evaluate__15cCSICubicSplinef);
 #ifdef SKIP_ASM
-// 93%: same operations, only D and A are loaded in the other order; see docs/problematic_functions.md
 float cCSICubicSpline::evaluate(float x)
 {
     float dx = x - X0;
+    float a = A;
+    float b = B;
+    float c = C;
+    float d = D;
     float dx2 = dx * dx;
-    float linear = C * dx + D;
-    float quadratic = B * dx2;
-    return dx * A * dx2 + (linear + quadratic);
+    float result = c * dx + d;
+    result += b * dx2;
+    return dx * a * dx2 + result;
 }
 #endif
 
