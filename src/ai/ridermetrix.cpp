@@ -23,6 +23,85 @@
 #include "be/beintecon.h"
 #include "ai/ai.h"
 
+// The trick name parts gGenTrickName joins, indexed by the fields of a tTrickNameDef. Their short strings
+// (8 bytes or less) and gStrTrickNameTolate land in .sdata, the rest of the strings in .rodata.
+const char* gStrTrickNameTakeoff[8] = {
+    "", "Switch ", "Rail To ", "Rail To Switch ", "Late ", "Nose Press To ", "Tail Press To ", 0,
+};
+const char* gStrTrickNameOrient[4] = {
+    "", "FS ", "BS ", 0,
+};
+const char* gStrTrickNameSpin[16] = {
+    "", "180 ", "360 ", "540 ", "720 ", "900 ", "1080 ", "1260 ", "1440 ", "1620 ", "1800 ", "1980 ", "2160 ",
+    "2340 ", "2520 ", 0,
+};
+const char* gStrTrickNameReps[6] = {
+    "", "", "Double ", "Triple ", "Quad ", "5x ",
+};
+const char* gStrTrickNameFlip[6] = {
+    "", "Front Flip ", "Back Flip ", "Rodeo ", "Misty ", 0,
+};
+const char* gStrTrickNameSpecial[56] = {
+    "", "???", "Crippler ", "Egg Flip ", "Mc Twist ", "Haakon Flip ", "Wetcat ", "Full On ", "Breakdancer ",
+    "Scratch Artist ", "Famous ", "DJ ", "Mindless ", "Banzai ", "Shiny ", "Torpedo ", "Twister ",
+    "Nose Picker ", "Horrifying ", "Gross ", "Backwash ", "Ambulance Trip ", "Ligament ", "Cartilage ",
+    "Hospitalized ", "Life Insurance ", "Tripped Out ", "Plain Brown Wrapper ", "Brown Bag ", "Lunch Box ",
+    "Grab Bag ", "Crippled Squirrel ", "Montezuma ", "Homesick ", "Double Jointed ", "Spider ", "Chunks ",
+    "Heimlich ", "Gargle ", "Sick ", "Shell Cracker ", "Deathwish ", "Iron Lung ", "Multiple Fracture ",
+    "Roadkill ", "Cheesy McQueen ", "Disco Dancer ", "Bento Box ", "Side of Fries ", "Washer Drier ",
+    "Tasty Mix ", "Funkadelic ", "Dizzy Dene ", "Big Toe ", "Flip A Nator ", 0,
+};
+const char* gStrTrickNamePostspin[16] = {
+    "", "180 ", "360 ", "540 ", "720 ", "900 ", "1080 ", "1260 ", "1440 ", "1620 ", "1800 ", "1980 ", "2160 ",
+    "2340 ", "2520 ", 0,
+};
+// "Air" is a named array, not a literal: ai/ai's D_00459D70 (with ControlStateNames) points at it too.
+char D_004A0FD8[] = "Air";
+const char* gStrTrickNameLand[6] = {
+    "", D_004A0FD8, "To Fakie", "To Rail", "To Nose Press", "To Tail Press",
+};
+const char* gStrTrickNameRail[6] = {
+    "", "50/50 Rail ", "Switch 50/50 Rail ", "FS Rail ", "BS Rail ", "Bonk ",
+};
+const char* gStrTrickNameRailspin[12] = {
+    "", "180 ", "360 ", "540 ", "720 ", "900 ", "1080 ", "1260 ", "1440 ", "1620 ", "1800 ", 0,
+};
+const char* gStrTrickNameTolate[2] = { "", "To Late " };
+const char* gStrTrickNameGrab[86] = {
+    "", "Combo Grab ", "", "Indy ", "Method ", "Mute ", "Stalefish ", "Nosegrab ", "Tailgrab ", "Stiffy ",
+    "Chicken Salad ", "Lein ", "Melancholy ", "Seatbelt ", "Shifty ", "Spaghetti ", "Stalemasky ",
+    "Swiss Cheese ", "", "SINFUL Indy ", "Method MADNESS ", "MUTATION ", "FILET O'Stalefish ", "NOSEBLEED ",
+    "Tail WAG ", "IFFY Stiffy ", "RUBBER Chicken Salad ", "MEAN Lein ", "GLEEFUL Melancholy ",
+    "BUCKLED Seatbelt ", "NIFTY Shifty ", "MEATBALLED Spaghetti ", "FRESH Stalemasky ", "RIPE Swiss Cheese ",
+    "", "Springer ", "Tricky Flicky ", "G-Money ", "Superman ", "Smithereen ", "Torpedo ", "Extended Play ",
+    "Can Opener ", "Mattrickulater ", "Karolicker ", "Judo ", "dnL BOOST ", "Reach Around ", "Mahogany ",
+    "jib O ", "Indian ", "Hand in Hand ", "Kort Martial ", "Clean Sweep ", "Counter Point ", "Bar Hop ",
+    "SSXorcist ", "dnL FlipIt ", "Katana ", "Amazing Spenco ", "Jay Tear ", "Morgan Grinder ", "Slinger ",
+    "Svelton ", "Lukeloo ", "Big Unit ", "Kickin A ", "Madonna ", "Vacation ", "Footloose ", "Trickitello ",
+    "Acrobat ", "Superman Barspin ", "Capo ", "Banger ", "Pommel Me ", "Walking the Dog ", "Sugar Rush ",
+    "LaLaLa Lock Step ", "Pirouette Grind ", "Guillotine ", "Dirt Nap ", "Old School Funk ", "Nibbler ",
+    "Ball O Fun ", 0,
+};
+const char* gStrTrickNameUberGrind[6] = {
+    "", "Handstand ", "Edge Grind ", "Butt Stand ", "Foot Surf ", 0,
+};
+const char* gStrTrickNameHandplant[4] = {
+    "", "Handplant ", "Handspring ", 0,
+};
+const char* gStrTrickNamePress[16] = {
+    "", "Nose Press ", "Tail Press ", "Nose Slide ", "Tail Slide ", "Nose Butter ", "Tail Butter ",
+    "Nose Butter the Muffin ", "Tail Butter the Muffin ", "Nose Butter Pressident ",
+    "Tail Butter Pressident ", "Nose Butter Buddha ", "Tail Butter Buddha ", "Butter ", "Like Butter ",
+    "Sweet Butter ",
+};
+const char* gStrTrickNameMonster[26] = {
+    "", "Da Housecat ", "Aphrodite ", "Thrice ", "Swollen Member ", "Yellowcard ", "Alpine Star ", "MxPx ",
+    "Ultimate dnL BOOST ", "Black Eyed Pea ", "Deepsky ", "Basement Jaxx ", "Fischerspooner ",
+    "Chemical Brother ", "X-Executioner ", "Ultimate dnL FlipIt ", "Juana's Addicion ", "Audio Bully ",
+    "Finger 11 ", "N.E.R.D. Fly or Die ", "Overseer ", "Stoneage ", "Autopilot Off ", "The Automator ",
+    "Placebo ", 0,
+};
+
 // The special trick for each spin and flip count, off a kicker and off a wall.
 unsigned char gKickerSpecial[29][11] = {
     { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
