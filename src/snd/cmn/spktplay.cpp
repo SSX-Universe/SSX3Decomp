@@ -91,24 +91,24 @@ int SNDPKTPLAY_overhead(int channels)
 
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAY_create);
 #ifdef SKIP_ASM
-// 88.03%, see docs/problematic_functions.md.
 int SNDPKTPLAY_create(void* preleasefunc, void* pframesfunc, void* pclientdata, void* mem, int memsize)
 {
     SNDPACKETCHAN* pc;
+    int handle;
     void* platformmem;
     int i;
 
-    i = 0;
     SNDSYS_entercritical();
-    for (; i < sndgs.sso.set.maxstreams; i++) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         if (sndpps.ppc[i] == 0) {
+            handle = i;
             goto found;
         }
     }
     SNDSYS_leavecritical();
     return -9;
 found:
-    if (SNDPLATFORM_packetplaycreate(i, mem) < 0) {
+    if (SNDPLATFORM_packetplaycreate(handle, mem) < 0) {
         SNDSYS_leavecritical();
         return -6;
     }
@@ -123,9 +123,9 @@ found:
     pc->pframesfunc = (void (*)(int, int, void*))pframesfunc;
     pc->pclientdata = pclientdata;
     pc->shandle = -1;
-    sndpps.ppc[i] = pc;
+    sndpps.ppc[handle] = pc;
     SNDSYS_leavecritical();
-    return i;
+    return handle;
 }
 #endif
 
