@@ -73,7 +73,7 @@ INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 #ifdef SKIP_ASM
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
 // The codes are only in the source as their hashes; the text in each comment was recovered by hashing the published
-// SSX 3 cheat codes. No published code matches 0x82DE683.
+// SSX 3 cheat codes. No published code matches 0x82DE683; "akwgonc" collides with it, so it unlocks the peak 2 pass too.
 // 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
 int CheatToggle(const char* code)
 {
@@ -181,7 +181,7 @@ int CheatToggle(const char* code)
         }
         return 1;
     }
-    if (GetHashValue32(buffer) == 0x82DE683) { // text not found; the peak 2 pass ("UP2" in the July 17 build's unlock list)
+    if (GetHashValue32(buffer) == 0x82DE683) { // real text not found; "akwgonc" has the same hash and works. Peak 2 pass ("UP2" in July 17's unlock list)
         for (int i = 0; i < 10; i++) {
             econ->getPeakPass(0, static_cast<eBECharacters>(i), kPEAK_2, true);
         }
