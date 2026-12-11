@@ -4,6 +4,19 @@
 INCLUDE_ASM("lib/spch/spchbank", SPCH_AddBank);
 #ifdef SKIP_ASM
 
+/* The first free bank slot, or -1 (an inline in the original; no source name). */
+static __inline__ int findFreeBank(void) {
+    int i, idx;
+    idx = -1;
+    for (i = 0; i < gNumBanks; i++) {
+        if (gVoxBanks[i] == 0) {
+            idx = i;
+            break;
+        }
+    }
+    return idx;
+}
+
 int SPCH_AddBank(VOXBANKHDR* s) {
     int result = -1;
     int i;
@@ -25,36 +38,27 @@ int SPCH_AddBank(VOXBANKHDR* s) {
                 }
             }
         }
-        {
-            int idx = -1;
-            for (i = 0; i < gNumBanks; i++) {
-                if (gVoxBanks[i] == 0) {
-                    idx = i;
-                    break;
-                }
-            }
-            result = idx;
-        }
+        result = findFreeBank();
         if (result >= 0) {
             if (s->flags & 0x80) {
                 unsigned char* bm = SLOT_DATA(s);
-                unsigned int n = bm[0];
-                if ((int)n > 0) {
+                int w = s->width;
+                int n = bm[0];
+                if (n > 0) {
                     unsigned int r = (unsigned int)gGameNum % n;
-                    unsigned int start = r * s->width / n;
-                    unsigned int end = (r + 1) * s->width / n;
+                    unsigned int start = r * w / n;
+                    unsigned int end = (r + 1) * w / n;
                     int bit = start & 7;
-                    unsigned char* q = bm + (start >> 3) + 1;
+                    unsigned int byte = (start >> 3) + 1;
                     int count = end - start;
-                    if (count > 0) {
-                        do {
-                            *q |= 1 << bit;
-                            bit++;
-                            if (bit == 8) {
-                                bit = 0;
-                                q++;
-                            }
-                        } while (--count != 0);
+                    int j;
+                    for (j = 0; j < count; j++) {
+                        bm[byte] |= 1 << bit;
+                        bit++;
+                        if (bit == 8) {
+                            bit = 0;
+                            byte++;
+                        }
                     }
                 }
             }
