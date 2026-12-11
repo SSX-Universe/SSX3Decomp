@@ -1,4 +1,6 @@
 #include "common.h"
+#include "cfm_sav_curves.h"
+#include "cfm_def.h"
 #include "replay/frameptr.h"
 #include "ai/motion/groundmotion.h"
 #include "eamath.h"
@@ -27,33 +29,20 @@ extern const t2Vector* kSteerTuneMinAttribEffect;
 extern const t2Vector* kSteerTuneMaxAttribEffect;
 extern const t2Vector* kLowSpeedRotation;
 
-extern char D_004FE960[];
-extern char D_004A6250[];
-extern char D_004FE9A0[];
-extern char D_004A6270[];
-extern char D_004FE9C0[];
-extern char D_004A6290[];
-extern char D_004FE980[];
-extern char D_004A62B0[];
-extern char D_004FEA20[];
-extern char D_004A62D0[];
-extern char D_004FEA00[];
-extern char D_004A62F0[];
-extern char D_004FE9E0[];
 
-const t2Vector* kPowderTiltBwd = reinterpret_cast<const t2Vector*>(D_004FE960);
-char* kMaxTurnKickAngleDef = D_004A6250;
-const t2Vector* kMaxTurnKickAngle = reinterpret_cast<const t2Vector*>(D_004FE9A0);
-char* kKickAngleSpeedDef = D_004A6270;
-const t2Vector* kKickAngleSpeed = reinterpret_cast<const t2Vector*>(D_004FE9C0);
-char* kDigMultDef = D_004A6290;
-const t2Vector* kDigMult = reinterpret_cast<const t2Vector*>(D_004FE980);
-char* kSteerTuneMinAttribEffectDef = D_004A62B0;
-const t2Vector* kSteerTuneMinAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA20);
-char* kSteerTuneMaxAttribEffectDef = D_004A62D0;
-const t2Vector* kSteerTuneMaxAttribEffect = reinterpret_cast<const t2Vector*>(D_004FEA00);
-char* kLowSpeedRotationDef = D_004A62F0;
-const t2Vector* kLowSpeedRotation = reinterpret_cast<const t2Vector*>(D_004FE9E0);
+const t2Vector* kPowderTiltBwd = cfm_sav::Physics_Cruise_kPowderTiltBwd;
+const t2Vector* kMaxTurnKickAngleDef = cfm_def::Physics_Turn_kMaxTurnKickAngle_data;
+const t2Vector* kMaxTurnKickAngle = cfm_sav::Physics_Turn_kMaxTurnKickAngle;
+const t2Vector* kKickAngleSpeedDef = cfm_def::Physics_Turn_kKickAngleSpeed_data;
+const t2Vector* kKickAngleSpeed = cfm_sav::Physics_Turn_kKickAngleSpeed;
+const t2Vector* kDigMultDef = cfm_def::Physics_Turn_kDigMult_data;
+const t2Vector* kDigMult = cfm_sav::Physics_Turn_kDigMult;
+const t2Vector* kSteerTuneMinAttribEffectDef = cfm_def::Physics_Turn_kSteerTuneMinAttribEffect_data;
+const t2Vector* kSteerTuneMinAttribEffect = cfm_sav::Physics_Turn_kSteerTuneMinAttribEffect;
+const t2Vector* kSteerTuneMaxAttribEffectDef = cfm_def::Physics_Turn_kSteerTuneMaxAttribEffect_data;
+const t2Vector* kSteerTuneMaxAttribEffect = cfm_sav::Physics_Turn_kSteerTuneMaxAttribEffect;
+const t2Vector* kLowSpeedRotationDef = cfm_def::Physics_Turn_kLowSpeedRotation_data;
+const t2Vector* kLowSpeedRotation = cfm_sav::Physics_Turn_kLowSpeedRotation;
 unsigned int kOnGroundSphereMask = 3;
 
 INCLUDE_ASM("ai/motion/groundmotion", __13cGroundMotioni);

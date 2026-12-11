@@ -33,6 +33,17 @@ struct tRGB {
     tRGB(float r, float g, float b) : R(r), G(g), B(b) {}
     inline tRGB(const tARGB& argb); // drops the alpha
 
+    // Named colours (PSP tRGB::k*).
+    static const tRGB kRed;
+    static const tRGB kBlue;
+    static const tRGB kYellow;
+    static const tRGB kPurple;
+    static const tRGB kGreen;
+    static const tRGB kOrange;
+    static const tRGB kBlack;
+    static const tRGB kWhite;
+    static const tRGB kGray;
+
     /* 0x0 */ float R;
     /* 0x4 */ float G;
     /* 0x8 */ float B;

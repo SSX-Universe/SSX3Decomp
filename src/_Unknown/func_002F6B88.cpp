@@ -1,4 +1,5 @@
 #include "common.h"
+#include "cfm_def.h"
 
 INCLUDE_ASM("_Unknown/func_002F6B88", func_002F6B88__Fii);
 #ifdef SKIP_ASM
@@ -34,32 +35,32 @@ tRenderState cRenderStateMan::m_state[kNumRenderStateQueryIds];
 tWPNameField cRenderStateMan::m_customIrradiance;
 
 // The effects' colours, each after a fixed colour of its own (unnamed): the copies take cfm_sav's render colours.
-tARGB D_004FAAF0 = tARGB(1.0f, 0.55f, 0.535f, 0.55f);
+tARGB cfm_def::Render_VisualFX_RenderState_ColourScale = tARGB(1.0f, 0.55f, 0.535f, 0.55f);
 tARGB ColourScale = cfm_sav::Render_VisualFX_RenderState_ColourScale;
-tARGB D_004FAB10 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB cfm_def::Render_VisualFX_RenderState_kDefaultGroundColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB kDefaultGroundColour = cfm_sav::Render_VisualFX_RenderState_kDefaultGroundColour;
-tARGB D_004FAB30 = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
+tARGB cfm_def::Render_VisualFX_RenderState_kDefaultLightMapColour = tARGB(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB kDefaultLightMapColour = cfm_sav::Render_VisualFX_RenderState_kDefaultLightMapColour;
 // The splash screen's centre (defined between the colour pairs: retail sets it there).
 t2Vector kSplashScreenCenter(320.0f, 240.0f);
-tARGB D_004FAB50 = tARGB(tRGB(1.0f, 1.0f, 0.5f));
+tARGB cfm_def::Render_Halo_SUN_kSunColour = tARGB(tRGB(1.0f, 1.0f, 0.5f));
 tARGB kSunColour = cfm_sav::Render_Halo_SUN_kSunColour;
-tARGB D_004FAB70 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS0_kLens0Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens0Colour = cfm_sav::Render_Halo_SUN_LENS0_kLens0Colour;
-tARGB D_004FAB90 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS1_kLens1Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens1Colour = cfm_sav::Render_Halo_SUN_LENS1_kLens1Colour;
-tARGB D_004FABB0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS2_kLens2Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens2Colour = cfm_sav::Render_Halo_SUN_LENS2_kLens2Colour;
-tARGB D_004FABD0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS3_kLens3Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens3Colour = cfm_sav::Render_Halo_SUN_LENS3_kLens3Colour;
-tARGB D_004FABF0 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS4_kLens4Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens4Colour = cfm_sav::Render_Halo_SUN_LENS4_kLens4Colour;
-tARGB D_004FAC10 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS5_kLens5Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens5Colour = cfm_sav::Render_Halo_SUN_LENS5_kLens5Colour;
-tARGB D_004FAC30 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS6_kLens6Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens6Colour = cfm_sav::Render_Halo_SUN_LENS6_kLens6Colour;
-tARGB D_004FAC50 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS7_kLens7Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens7Colour = cfm_sav::Render_Halo_SUN_LENS7_kLens7Colour;
-tARGB D_004FAC70 = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
+tARGB cfm_def::Render_Halo_SUN_LENS8_kLens8Colour = tARGB(1.0f, 1.0f, 1.0f, 0.0f);
 tARGB kLens8Colour = cfm_sav::Render_Halo_SUN_LENS8_kLens8Colour;
 #endif

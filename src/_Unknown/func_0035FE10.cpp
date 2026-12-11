@@ -1,4 +1,5 @@
 #include "common.h"
+#include "cfm_def.h"
 #include "cfm_sav.h"
 #include "vector.h"
 #include "argb.h"
@@ -10,7 +11,7 @@
 t4Matrix CatmullRom(-0.5f, 1.5f, -1.5f, 0.5f, 1.0f, -2.5f, 2.0f, -0.5f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f);
 // Two colours nothing else in retail reads (no source names): one from an RGB with alpha 1, one a copy of this
 // unit copy of the sky colour.
-static tARGB D_004FFB00 = tARGB(tRGB(0.23f, 0.28f, 0.5f));
+tARGB cfm_def::Render_Sky_kSkyColor = tARGB(tRGB(0.23f, 0.28f, 0.5f));
 static tARGB kSkyColor = cfm_sav::Render_Sky_kSkyColor;
 cBucketMan TheBucketMan;
 #endif

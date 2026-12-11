@@ -623,7 +623,6 @@ extern tBEHighScore kHighScoresDefault[26][5];
 
 // An interface singleton whose class isn't identified yet.
 class cBEInterface;
-extern cBEInterface* D_004A11C8;
 
 // One peak race's goals (PSP name and layout). Size 0x14.
 struct tBEPeakDB {

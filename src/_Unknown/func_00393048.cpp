@@ -1,4 +1,5 @@
 #include "common.h"
+#include "cfm_def.h"
 #include "cfm_sav.h"
 #include "render/graphicsman.h"
 #include "render/irradiance.h"
@@ -105,7 +106,7 @@ cRandom gRenderRandom;
 
 cIrradianceDataBase cIrradianceDataBase::TheDataBase;
 const t4Vector cIrradiance::kv4White(1.0f, 1.0f, 1.0f, 1.0f);
-tARGB D_00504820(tRGB(1.0f, 1.0f, 1.0f));
+tARGB cfm_def::Render_Irradiance_kAmbientModulate(tRGB(1.0f, 1.0f, 1.0f));
 tARGB kAmbientModulate = cfm_sav::Render_Irradiance_kAmbientModulate;
 
 // The VU1 microprograms the bezier patches run, per level of detail (render/ps2bezierman's

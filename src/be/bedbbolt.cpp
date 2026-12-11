@@ -2,6 +2,7 @@
 #include "be/bedbbolt.h"
 #include "realmem.h"
 #include "be/belibrary.h"
+#include "be/beintbolt.h"
 #include <string.h>
 #include "be/beintplayer.h"
 #include "be/be.h"
@@ -11,7 +12,7 @@
 
 // This unit's .sdata. The bolt-on file's name is in the unplaced .rodata piece before this unit's.
 extern char D_0045A5E8[]; // "data/char/boltps2.dat"
-cBEInterface* D_004A11C8 = 0;
+cBEInterface* cBEBoltInterface::instance = 0;
 const char* kpBoltDBFilename = D_0045A5E8;
 
 INCLUDE_ASM("be/bedbbolt", readTables__14cUnknownBoltDB);

@@ -10,8 +10,9 @@
 class cBEBoltInterface : public cBEInterface {
 public:
     cBEBoltInterface() : cBEInterface(kNoInit) {}
-    // Creates the interface on first use (tag "BEBoltInt"); the instance is D_004A11C8.
+    // Creates the interface on first use (tag "BEBoltInt"); the instance is cBEBoltInterface::instance.
     static cBEBoltInterface* getThis();
+    static cBEInterface* instance;
     int getNumSelectableBolts(int charID); // how many of the character's bolts have Unknown01 clear
     int getSelectableBolts(int charID, tUnknownCharBolt* list);
     const char* getIconFile(int charID); // the character's icon file
