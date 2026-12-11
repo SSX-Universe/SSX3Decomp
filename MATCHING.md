@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,825 | 98.32% |
-| Partial | 234 | 1.66% |
+| Matching | 13,828 | 98.34% |
+| Partial | 231 | 1.64% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,061** | |
 
-Code matched: 2,744,212 of 3,135,772 bytes (87.51%).
+Code matched: 2,745,828 of 3,135,772 bytes (87.56%).
 
 Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -174,7 +174,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/gameanimmap` | 25 | 0 | 0 | 25 |
 | `movie/ps2/ps2videodriver` | 25 | 0 | 0 | 25 |
 | `object/particlenode` | 25 | 0 | 0 | 25 |
-| `world/chunkresolve` | 24 | 1 | 0 | 25 |
+| `world/chunkresolve` | 25 | 0 | 0 | 25 |
 | `be/beintscore` | 24 | 0 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
@@ -182,7 +182,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/graphicsman` | 24 | 0 | 0 | 24 |
 | `ui/uistatestack` | 24 | 0 | 0 | 24 |
 | `ai/aistate` | 23 | 0 | 0 | 23 |
-| `bx/ps2main` | 22 | 1 | 0 | 23 |
+| `bx/ps2main` | 23 | 0 | 0 | 23 |
 | `fe/fereal` | 22 | 1 | 0 | 23 |
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
@@ -190,7 +190,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamerender` | 21 | 2 | 0 | 23 |
 | `realcore/file/cmn/hlsfile` | 23 | 0 | 0 | 23 |
 | `render/irradiance` | 21 | 2 | 0 | 23 |
-| `be/beintbagt` | 21 | 1 | 0 | 22 |
+| `be/beintbagt` | 22 | 0 | 0 | 22 |
 | `inline/appman_320920` | 22 | 0 | 0 | 22 |
 | `inline/event_267E18` | 22 | 0 | 0 | 22 |
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
@@ -875,12 +875,9 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B11F0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B5B20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B5B68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B6670` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B6788` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003B7E10` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8010` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8218` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003B8290` | 1 | 0 | 0 | 1 |
@@ -962,7 +959,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003C64A8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C7138` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C7218` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C7480` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C8B80` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C8E28` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003C8EC0` | 1 | 0 | 0 | 1 |
@@ -982,6 +978,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `bx/dynamicmem_tail` | 0 | 1 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
+| `decoder/ps2/rcmp_ps2_sony_codec_chunk_types` | 1 | 0 | 0 | 1 |
 | `dirtysock/lobbysort` | 0 | 1 | 0 | 1 |
 | `fe/all_in_one_fe` | 1 | 0 | 0 | 1 |
 | `inline/aifwddiff_340970` | 1 | 0 | 0 | 1 |
@@ -1087,6 +1084,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sbremove` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sbvalid` | 1 | 0 | 0 | 1 |
 | `snd/cmn/scalcfx` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sdefaultspeakers` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sexithndl` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sfxlevel` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sgetdata` | 1 | 0 | 0 | 1 |
@@ -1095,6 +1093,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/slib` | 0 | 1 | 0 | 1 |
 | `snd/cmn/slowpass` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smasterv` | 1 | 0 | 0 | 1 |
+| `snd/cmn/smemlargest` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidaz` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidplay` | 1 | 0 | 0 | 1 |
 | `snd/cmn/smidptch` | 1 | 0 | 0 | 1 |
@@ -1124,6 +1123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstopall` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstpmult` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstqreqi` | 1 | 0 | 0 | 1 |
+| `snd/cmn/sstqueuemem` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstrstat` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sstsetgl` | 1 | 0 | 0 | 1 |
 | `snd/cmn/sststat` | 1 | 0 | 0 | 1 |
@@ -1521,14 +1521,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDPLATFORM_packetplaycreate(int, void*)` | Matching | 100.00% | 8 |
 
-### `_UnknownLib/func_003B11F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IsVideoChunkTag` | Matching | 100.00% | 56 |
-
 ### `_UnknownLib/func_003B5B20`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -1536,14 +1528,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDmemlimits` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003B5B68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDmemlargest` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003B6670`
 
@@ -1560,14 +1544,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDBANKI_resolvepatch` | Matching | 100.00% | 152 |
-
-### `_UnknownLib/func_003B7E10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDSTRM_queuemem` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003B8010`
 
@@ -2216,14 +2192,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_initsampleattr` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/func_003C7480`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_defaultspeakers` | Matching | 98.96% | 384 |
 
 ### `_UnknownLib/func_003C8B80`
 
@@ -3705,7 +3673,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbagt`
 
-21 matching, 1 partial, 0 not started (22 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3714,6 +3682,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::getUberVariants(int, int, int *) const` | Matching | 100.00% | 40 |
 | `cBEBAGTInterface::getGrabPoints(eTrickNameGrab) const` | Matching | 100.00% | 24 |
 | `cBEBAGTInterface::getGrabPointsPerSec(eTrickNameGrab) const` | Matching | 100.00% | 24 |
+| `initDefaultUberVariants(int, tBEBAGTData*)` | Matching | 99.51% | 896 |
 | `cBEBAGTInterface::getThis` | Matching | 99.42% | 96 |
 | `cBEBAGTInterface::submit` | Matching | 98.80% | 368 |
 | `cBEBAGTInterface::discard` | Matching | 98.80% | 368 |
@@ -3724,7 +3693,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBAGTInterface::chooseUberVar(int, int, bool) const` | Matching | 98.28% | 232 |
 | `cBEBAGTInterface::isUberVariantNew(int, int, int) const` | Matching | 97.22% | 144 |
 | `cBEBAGTInterface::isUberVariantAvailable(int, int, int) const` | Matching | 97.22% | 144 |
-| `initDefaultUberVariants(int, tBEBAGTData*)` | Partial | 89.93% | 896 |
 | `cBEBAGTInterface::getGrabAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getGrabCycleAnim(int, int) const` | Matching | 87.50% | 32 |
 | `cBEBAGTInterface::getGrabName(int, int) const` | Matching | 87.50% | 32 |
@@ -4646,7 +4614,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/ps2main`
 
-22 matching, 1 partial, 0 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4664,7 +4632,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `main` | Matching | 99.68% | 136 |
 | `clearDiscTrayOpened()` | Matching | 99.50% | 8 |
 | `cPS2ExecutionMan::init(int)` | Matching | 99.24% | 584 |
-| `systemInit()` | Partial | 98.30% | 464 |
+| `systemInit()` | Matching | 98.56% | 464 |
 | `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
 | `cPS2ExecutionMan::loadThread(void *)` | Matching | 96.67% | 120 |
 | `cPS2ExecutionMan::_timerFunction(void *)` | Matching | 95.45% | 88 |
@@ -5444,6 +5412,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PS2_SONY_CODEC_INTERNAL::GetFrameRate` | Matching | 75.00% | 16 |
 | `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Partial | 71.83% | 96 |
 | `PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL(void)` | Partial | 56.50% | 88 |
+
+### `decoder/ps2/rcmp_ps2_sony_codec_chunk_types`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::PS2_SONY_CODEC_is_chunk_for_codec(unsigned int)` | Matching | 100.00% | 56 |
 
 ### `dirtysock/buddyapi`
 
@@ -14010,7 +13986,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdMan2d::addFlash(t4Vector const &, int)` | Matching | 95.00% | 80 |
 | `cCrowdMan2d::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cCrowdMan2d::clear` | Matching | 91.67% | 48 |
-| `cCrowdMan2d::renderFlashes` | Partial | 73.13% | 632 |
+| `cCrowdMan2d::renderFlashes` | Partial | 75.22% | 632 |
 
 ### `main/game`
 
@@ -18557,6 +18533,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSYS_add100hzclient` | Matching | 100.00% | 56 |
 | `SNDSYS_remove100hzclient` | Matching | 98.21% | 224 |
 
+### `snd/cmn/sdefaultspeakers`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDI_defaultspeakers()` | Matching | 98.96% | 384 |
+
 ### `snd/cmn/sexithndl`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -18630,6 +18614,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDmastervol` | Matching | 97.83% | 184 |
+
+### `snd/cmn/smemlargest`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDmemlargest` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/smemman`
 
@@ -18974,6 +18966,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDSTRM_queuerequestid` | Matching | 90.00% | 40 |
+
+### `snd/cmn/sstqueuemem`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDSTRM_queuemem` | Matching | 90.00% | 40 |
 
 ### `snd/cmn/sstrstat`
 
@@ -22208,7 +22208,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/chunkresolve`
 
-24 matching, 1 partial, 0 not started (25 total)
+25 matching, 0 partial, 0 not started (25 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -22225,7 +22225,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2ChunkResolve::init(nash::Nash *)` | Matching | 99.88% | 32 |
 | `cPS2ChunkResolve::resolve(eBxStreamDataType, tResourceID, char *)` | Matching | 99.73% | 1584 |
 | `cChunkResolve::resolveModelHeirarchy(tModelRecord *)` | Matching | 98.28% | 232 |
-| `cChunkResolve::cChunkResolve(void)` | Partial | 98.02% | 256 |
+| `cChunkResolve::cChunkResolve(void)` | Matching | 98.02% | 256 |
 | `cChunkResolve::calcMaxLightDistance(float, tLightRecord *)` | Matching | 97.78% | 184 |
 | `cChunkResolve::resolveMaterialBlocks(int, tMaterialBlockRecord *)` | Matching | 97.73% | 176 |
 | `cChunkResolve::resolveMesh(tMeshRecord *, tModelRecord *)` | Matching | 97.62% | 168 |
