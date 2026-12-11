@@ -13,6 +13,7 @@ tWorldBlockMemType cWorldMemoryMan::m_BlockMemType[kWBlockMem_Num] = {
     { kWBlockMem_32k, 0, 0x8000 },
     { kWBlockMem_128k, 0x35, 0x20000 },
 };
+float cWorldCache::m_SectionLoadPriority[3] = { 0.9f, 0.91f, 0.92f };
 
 INCLUDE_ASM("world/worldcache", init__20cWorldBlockAllocatorUiUi);
 #ifdef SKIP_ASM

@@ -2,8 +2,57 @@
 #include "sharedfileio.h"
 #include <string.h>
 
-extern int (*_SFIOProcessFuncs[])(int error, int* state, unsigned int* size);   // by SFIOStateT state
-extern int (*_SFIOValidateFuncs[])(int error, int state, unsigned int size);   // by SFIOStateT action
+// The state machine's handlers (all but the last table's are defined in this file and llsharedfileio).
+int _SFIOProcessNoAction(int error);
+int llSFIOProcessCreate(int error, int* state, unsigned int* size);
+int llSFIOProcessDelete(int error, int* state, unsigned int* size);
+int _SFIOProcessOpen(int error, int* state, unsigned int* size);
+int _SFIOProcessClose(int error, int* state, unsigned int* size);
+int _SFIOProcessSeekReadWrite(int error, int* state, unsigned int* size);
+int _SFIOProcessRecover(int error, int* state, unsigned int* size);
+int _SFIOValidateNoAction(int error);
+int _SFIOValidateMount(int error);
+int _SFIOValidateFind(int error);
+int _SFIOValidateGetFreeSpace(int error);
+int _SFIOValidateGetFreeEntry(int error);
+int _SFIOValidateCreate(int error);
+int _SFIOValidateOpen(int error);
+int _SFIOValidateSeekReadWrite(int error);
+int _SFIOValidateFlush(int error);
+int _SFIOValidateClose(int error);
+int _SFIOValidateDestroy(int error);
+int _SFIOValidateDelete(int error);
+int _SFIOValidateSetAttr(int error);
+int _SFIOValidateUnMount(int error);
+
+typedef int (*SFIOPROCESSFUNC)(int error, int* state, unsigned int* size);
+typedef int (*SFIOVALIDATEFUNC)(int error, int state, unsigned int size);
+
+// The process handler of each SFIOStateT state.
+SFIOPROCESSFUNC _SFIOProcessFuncs[14] = {
+    (SFIOPROCESSFUNC)_SFIOProcessNoAction, (SFIOPROCESSFUNC)llSFIOProcessCreate, (SFIOPROCESSFUNC)llSFIOProcessDelete,
+    (SFIOPROCESSFUNC)_SFIOProcessOpen, (SFIOPROCESSFUNC)llSFIOProcessCreate, (SFIOPROCESSFUNC)llSFIOProcessDelete,
+    (SFIOPROCESSFUNC)_SFIOProcessOpen, (SFIOPROCESSFUNC)_SFIOProcessClose, (SFIOPROCESSFUNC)_SFIOProcessSeekReadWrite,
+    (SFIOPROCESSFUNC)_SFIOProcessSeekReadWrite, (SFIOPROCESSFUNC)_SFIOProcessSeekReadWrite, (SFIOPROCESSFUNC)_SFIOProcessRecover,
+    (SFIOPROCESSFUNC)_SFIOProcessRecover, (SFIOPROCESSFUNC)_SFIOProcessRecover,
+};
+// The validate handler of each SFIOStateT action.
+SFIOVALIDATEFUNC _SFIOValidateFuncs[16] = {
+    (SFIOVALIDATEFUNC)_SFIOValidateNoAction, (SFIOVALIDATEFUNC)_SFIOValidateMount, (SFIOVALIDATEFUNC)_SFIOValidateFind,
+    (SFIOVALIDATEFUNC)_SFIOValidateGetFreeSpace, (SFIOVALIDATEFUNC)_SFIOValidateGetFreeEntry, (SFIOVALIDATEFUNC)_SFIOValidateCreate,
+    (SFIOVALIDATEFUNC)_SFIOValidateOpen, (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite, (SFIOVALIDATEFUNC)_SFIOValidateFlush,
+    (SFIOVALIDATEFUNC)_SFIOValidateClose, (SFIOVALIDATEFUNC)_SFIOValidateOpen, (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite,
+    (SFIOVALIDATEFUNC)_SFIOValidateFlush, (SFIOVALIDATEFUNC)_SFIOValidateClose, (SFIOVALIDATEFUNC)_SFIOValidateOpen,
+    (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite,
+};
+// Another table of validate handlers, after it; nothing refers to it.
+SFIOVALIDATEFUNC D_004514E0[14] = {
+    (SFIOVALIDATEFUNC)_SFIOValidateFlush, (SFIOVALIDATEFUNC)_SFIOValidateClose, (SFIOVALIDATEFUNC)_SFIOValidateDestroy,
+    (SFIOVALIDATEFUNC)_SFIOValidateDelete, (SFIOVALIDATEFUNC)_SFIOValidateDelete, (SFIOVALIDATEFUNC)_SFIOValidateDelete,
+    (SFIOVALIDATEFUNC)_SFIOValidateOpen, (SFIOVALIDATEFUNC)_SFIOValidateSetAttr, (SFIOVALIDATEFUNC)_SFIOValidateFlush,
+    (SFIOVALIDATEFUNC)_SFIOValidateClose, (SFIOVALIDATEFUNC)_SFIOValidateUnMount, (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite,
+    (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite, (SFIOVALIDATEFUNC)_SFIOValidateSeekReadWrite,
+};
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetFirstDevice);
 #ifdef SKIP_ASM

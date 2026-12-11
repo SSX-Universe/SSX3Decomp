@@ -217,6 +217,13 @@ def unit_cflags(src_paths) -> str:
     return "".join(flags for prefix, flags in UNIT_CFLAGS.items() if any(p.startswith(prefix) for p in paths))
 
 
+def linked_cflags(src_paths) -> str:
+    """The flags of UNIT_CFLAGS that the linked (obj/target) objects need too: only -G0. Those objects hold no
+    compiled code (their functions are INCLUDE_ASM), only the data a unit owns, and a -G0 library defines its
+    small variables in .data, as retail has them, where the game's -G8 would put them in .sdata."""
+    return " -G0" if "-G0" in unit_cflags(src_paths) else ""
+
+
 def cpp_current_rule(src_paths) -> str:
     """The rule for a C++ unit's -DSKIP_ASM object: cpp_ee_as_sti for a unit with a static_inits.txt entry
     (its object's static initialiser names get rewritten), plain cpp_ee_as for everything else."""
@@ -507,23 +514,25 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # CommonSegCpp subclasses CommonSegC, so it must be checked first
         elif isinstance(seg, splat.segtypes.common.cpp.CommonSegCpp):
             if dual_objects:
-                t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry,
+                          extra_flags=linked_cflags(entry.src_paths))
                 build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
                       out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)
             else:
-                build(entry.object_path, entry.src_paths, "cpp")
+                build(entry.object_path, entry.src_paths, "cpp", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
-                t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
+                t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry,
+                          extra_flags=linked_cflags(entry.src_paths))
                 build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
                       out_dir=f"{BUILD_DIR}obj/current",
                       extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)
             else:
-                build(entry.object_path, entry.src_paths, "cc")
+                build(entry.object_path, entry.src_paths, "cc", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "as", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry)
@@ -644,10 +653,17 @@ def pad_owned_data():
     path = ROOT / LD_PATH
     if not path.exists():
         return
+    # Some library objects weren't padded (snd/ps2/dtsencoder's .data ends at 0x0044DD3C, where snd/ps2/snddrv's
+    # starts), so a unit whose next yaml entry starts off an 8-byte boundary gets no padding.
     owned = set()      # (unit, section) for every `[0x..., .data|.sdata, <unit>]` entry of the yaml
+    entries = []
     for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
-        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data), ([^\]]+)\]", line)
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),", line)
         if m:
+            entries.append((int(m.group(1), 16), line))
+    for i, (start, line) in enumerate(entries):
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data), ([^\]]+)\]", line)
+        if m and (i + 1 >= len(entries) or entries[i + 1][0] % 8 == 0):
             owned.add((m.group(2).strip(), m.group(1)))
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []

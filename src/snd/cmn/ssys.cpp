@@ -3,6 +3,11 @@
 #include "sndsystem.h"
 #include "snd.h"
 
+// The library's version string (SNDSYSI_init sets its first byte).
+signed char sndlibauthor[64] = "SNDAUTHOR:  Rgerhards, Thursday 10:51AM Aug 21, 2003, V8.03.03";
+void* sndheap = 0;
+Snd::OutputMode sndoutputmode = Snd::OUTPUTMODE_PROLOGIC2;
+
 INCLUDE_ASM("snd/cmn/ssys", SetMaxBanks__Q23Snd6Systemi);
 #ifdef SKIP_ASM
 // Sets SNDSYSOPTS.set.maxbanks.

@@ -2,7 +2,14 @@
 #include "snd.h"
 
 // The Unknown1C0 value SNDSYSI_variabletimerservice last saw.
-extern int D_0044C468;
+int D_0044C468 = 0;
+
+namespace Snd {
+void DefaultMutexLockFn();
+void DefaultMutexUnlockFn();
+}
+void (*gMutexLockFn)() = Snd::DefaultMutexLockFn;
+void (*gMutexUnlockFn)() = Snd::DefaultMutexUnlockFn;
 
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_variabletimerservice__Fv);
 #ifdef SKIP_ASM

@@ -2,7 +2,44 @@
 #include "debug.h"
 #include "stdio.h"
 
-extern int PRINTinitialized; // nonzero once PRINT_init has run
+// The channel names (strings in the realcore/system/ps2/threads piece of .rodata).
+extern char D_00495E58[];
+extern char D_00495E60[];
+extern char D_00495E68[];
+extern char D_00495E70[];
+extern char D_00495E78[];
+extern char D_00495E80[];
+extern char D_00495E90[];
+extern char D_00495EA0[];
+extern char D_00495EA8[];
+extern char D_00495EB0[];
+extern char D_00495EB8[];
+extern char D_00495EC0[];
+extern char D_00495EC8[];
+extern char D_00495ED0[];
+extern char D_00495ED8[];
+extern char D_00495EE0[];
+
+// The channel table (PSP name): the named channels, then free ones.
+PRINTCHANNELINFO PRINTchannellist[64] = {
+    { D_00495E58, 1, 1 },
+    { D_00495E60, 0, 1 },
+    { D_00495E68, 1, 1 },
+    { D_00495E70, 0, 1 },
+    { D_00495E78, 0, 1 },
+    { D_00495E80, 0, 1 },
+    { D_00495E90, 0, 1 },
+    { D_00495EA0, 0, 1 },
+    { D_00495EA8, 0, 1 },
+    { D_00495EB0, 0, 1 },
+    { D_00495EB8, 0, 1 },
+    { D_00495EC0, 0, 1 },
+    { D_00495EC8, 0, 1 },
+    { D_00495ED0, 0, 1 },
+    { D_00495ED8, 0, 1 },
+    { D_00495EE0, 0, 1 },
+};
+int PRINTinitialized = 0; // nonzero once PRINT_init has run
 
 INCLUDE_ASM("realcore/system/cmn/printstr", PRINT_movedevice__F11PRINTDEVICEi);
 #ifdef SKIP_ASM

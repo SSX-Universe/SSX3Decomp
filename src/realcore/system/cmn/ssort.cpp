@@ -1,5 +1,6 @@
 #include "common.h"
 #include <stdio.h>
+#include "debug.h"
 
 // File name from FIFA 2005's librealsystemz.a (ssort.cpp.obj).
 
@@ -7,6 +8,20 @@
 int inctable[14] = {
     1, 4, 13, 40, 121, 364, 1093,
     3280, 9841, 29524, 88573, 265720, 797161, 0x7FFFFFFF,
+};
+
+int func_003E6428(int unused, const char* text);
+
+// The device names (strings in realcore/system/cmn/abortmsg's piece of .rodata).
+extern char D_00495F18[];
+extern char D_00495F20[];
+
+// The print device table (PSP name), 8 entries: two unnamed slots and the console, which prints with
+// func_003E6428 above.
+PRINTDEVICEINFO PRINTdevicelist[8] = {
+    { D_00495F18, 0, 0 },
+    { D_00495F18, 0, 0 },
+    { D_00495F20, (void (*)(PRINTCHANNEL, const char*))func_003E6428, 0 },
 };
 
 INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);

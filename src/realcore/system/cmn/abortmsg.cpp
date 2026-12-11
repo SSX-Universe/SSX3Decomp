@@ -6,8 +6,8 @@
 #include "stdio.h"
 
 extern void (*REALabortmessage)(const char* format, ...); // the abort message handler
-extern const char* REALabortfilename;                     // the source file SYSTEM_abortmessage reports, or NULL
-extern int REALabortlinenum;                             // and its line
+const char* REALabortfilename = 0; // the source file SYSTEM_abortmessage reports, or NULL
+int REALabortlinenum = 0;          // and its line
 
 INCLUDE_ASM("realcore/system/cmn/abortmsg", REAL_abortmessage);
 #ifdef SKIP_ASM

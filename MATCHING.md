@@ -17474,7 +17474,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDI_midiseqover(int)` | Matching | 97.22% | 144 |
 | `SNDmidistopall` | Matching | 95.83% | 96 |
 | `SNDI_midigetseqindex(int)` | Matching | 95.00% | 80 |
-| `SNDI_midiparsenoteon(int, SNDMIDICHAN*, int, int)` | Partial | 92.57% | 456 |
+| `SNDI_midiparsenoteon(int, SNDMIDICHAN*, int, int)` | Partial | 94.54% | 456 |
 
 ### `snd/cmn/smidplay`
 

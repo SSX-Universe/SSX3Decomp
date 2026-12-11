@@ -263,7 +263,12 @@ def prebuilt_only_data_bytes():
     tok = re.compile(r"\b([A-Za-z_$.][\w$.]*)\b")
     addr_tok = re.compile(r"(?:D|jtbl)_([0-9A-F]{8})")
     labels, file_end = [], {}
-    for f in sorted((asm_dir / "data").glob("*.s")):
+    # Only the unnamed pieces the yaml has now: splat doesn't delete the files of pieces that were renamed, split
+    # or moved into C, and a stale file's labels overlap the current ones (that made the total negative).
+    current = {f"{int(m.group(1), 16):X}.{m.group(2)}.s" for m in re.finditer(
+        r"- \[(0x[0-9A-Fa-f]+), (data|sdata|rodata|lit4)\]", (ROOT / "config" / "ssx3_us.yaml").read_text())}
+    data_files = [f for f in sorted((asm_dir / "data").glob("*.s")) if f.name in current]
+    for f in data_files:
         cur, pending, top = None, False, 0
         for line in f.read_text(errors="ignore").splitlines():
             m = re.match(r"\s*(?:dlabel|glabel)\s+(\S+)", line)
@@ -318,7 +323,7 @@ def prebuilt_only_data_bytes():
                 if i is not None:
                     refs[i].add("game")
     referrers = defaultdict(set)  # label -> data labels that point at it
-    for f in (asm_dir / "data").glob("*.s"):
+    for f in data_files:
         cur = None
         for line in f.read_text(errors="ignore").splitlines():
             m = re.match(r"\s*(?:dlabel|glabel)\s+(\S+)", line)

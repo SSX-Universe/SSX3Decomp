@@ -10,7 +10,7 @@ typedef struct ChecksumCRC32DataT {
     void* context;       // 0x10: passed to TibExtMemAlloc/TibExtMemFree
 } ChecksumCRC32DataT;
 
-extern ChecksumCRC32DataT _ChecksumCRC32_Data;
+ChecksumCRC32DataT _ChecksumCRC32_Data = { 0, 4, 0, 0xFFFFFFFF, 0 };
 extern const char _ChecksumCRC32_Type[]; // the checksum type's description (ChecksumCRC32QueryType)
 extern unsigned int gChecksumCRC32; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global)
 

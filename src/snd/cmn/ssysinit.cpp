@@ -3,8 +3,8 @@
 #include "string.h"
 
 // Whether SNDSYS_getopts has set the defaults yet, and the output capabilities it got then.
-extern int gotcaps;
-extern int D_0044C460;
+int gotcaps = 0;
+int D_0044C460 = 0;
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
 #ifdef SKIP_ASM

@@ -209,11 +209,64 @@ On 2026-12-12, after the placement pass (every function in a real file), the Dat
   (sound/ssxSFX), the Shift-JIS tables (util/bxmemcard) and kCharSelectOrder (fe/festatecharselect). The 8 zero
   bytes after gAudioTables (AudioTable[4] on the PSP) stay a small asm piece: no 8-byte variable can be in `.data`.
 
-Still blocked: fe/ovstatelodge's `.data` (gLodgeState at 0x00441B14 is `gLodgeOptionUnlocked + 28`: the array is
-int[18], but a decompiled body writes `gLodgeState[0]`, so the label can't go until that body changes),
-main/gamerender's kFrustumCellBounds (declared `t4Vector[2]`, which has constructors: the definition needs a POD
-type), the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
+Still blocked (2026-12-12 morning; see the afternoon pass below for what moved since): the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
 `ic_X_Y` strings in `.sdata` before fe/festaterewards, `.lit4` and the library data blocks.
+
+On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,868 bytes:
+
+- **Unblocked game pieces.** fe/ovstatelodge's `.data` (gLodgeState was `gLodgeOptionUnlocked + 28`: the PSP
+  onCreateScreen clears `gLodgeOptionUnlocked[7]`, so the body now does that and the label is gone; the highlight
+  prefix table points at its `INCLUDE_RODATA` strings by their `D_` names), main/gamerender's kFrustumCellBounds (a
+  plain `float[2][4]`, cast to `const t4Vector*` for vu0Micro570Cell) and ai/control/prewindcontrol's two
+  `tAIAnimID[9][kRSM_Num]` tables (every value has a name now; PSP shape `tAIAnimID (*)[5]`).
+- **Library `.data` and `-G0`.** `configure.py` now passes `-G0` (only that flag of `UNIT_CFLAGS`) to the linked
+  objects of the -G0 libraries too, so their small variables are defined in `.data` as retail has them. With that,
+  snd/ps2/dtsencoder (its 5.7 KB of encoder tables), snd/cmn/ssys (sndlibauthor, sndheap, sndoutputmode),
+  snd/cmn/sdefaultspeakers (the seven default layouts), snd/mix/sfxrevc, snd/extern/coda/cmn/eaxadecf (sndxafilter)
+  and snd/extern/coda/cmn/mtdecf (the MicroTalk tables) moved.
+- **Unpadded library objects.** dtsencoder's `.data` ends at 0x0044DD3C, where snddrv's starts: those objects weren't
+  padded to 8. `pad_owned_data` now pads a unit only when the next yaml entry starts on an 8-byte boundary.
+- **sfxrevc's output cover table** (1,296 bytes at 0x0044E260, `signed char[6][6][6][6]`, named `D_0044E260` for now)
+  is indexed `[layout - 1][outputs - 1]`, and retail folds the -1s into the address: its users load `sndoutputcover`,
+  a label 252 bytes earlier inside snddrv's sndanglegains. The label stays (SNDMIXI_modlapifxadd matches against it);
+  the table is defined in sfxrevc by position (between sdefaultspeakers' layouts and sndchannelmap).
+
+Later the same afternoon (to 344,096): decoder/ps2/gethdr (the reference decoder's tables: `scan` as `[2][64]`, the
+unreferenced colour conversion table `D_0044C2F8` (store.c's Inverse_Table_6_9) and the temporal reference words;
+the last 8 bytes stay asm, as they are Update_Temporal_Reference_Tacking_Data's function statics),
+cWorldCache::m_SectionLoadPriority (world/worldcache), snd/cmn/stpparse, spantoaz, srandom (SNDIrandseedorig only:
+the 88 zero bytes after it stay asm), shape/cmn/shpmemalloc and snd/cmn/ssysinit, ssysreal, sserver, smidi and
+salloc (4-byte words at 4-byte steps), realcore printstr (PRINTchannellist), abortmsg, ps2/threads, systask,
+file/cmn/hlsfile (sync_priority), PRINTdevicelist (in realcore/system/cmn/ssort with func_003E6428, its console
+device), dirtysock/buddyapi, netconnps2 and dirtydnas, sharedfileio's handler tables, checksum/checksumcrc32, and
+fe/fefullkeyboard's 64 unreferenced `ic_X_Y`/`bg_X_Y` strings (July 17 keeps a 64-pointer table of them next to
+the keyboard's strings; retail dropped the table). Two things learnt:
+
+- **Arrays are 8-aligned, so a one-element array can't stand in for a word at a 4-byte step.** `SHAPE_memallocalign`,
+  `SHAPE_memfree` and `D_0044C474` were declared `[]` to keep them out of `$gp` small data; with the libraries
+  at -G0 they are plain variables now (their users are unchanged in code).
+- **Stale asm files.** splat doesn't delete `asm/data` files of pieces that were split, renamed or moved into C.
+  `scripts/matching_report.py` now reads only the unnamed pieces the yaml lists (stale files made the Data total
+  negative).
+
+Left in asm from that block, and why:
+
+- **snd/ps2/snddrv** (0x0044DD3C-0x0044E180): sndanglegains is `short[512]` (SNDDRV_azimuthgains reads up to
+  0x400 bytes) and holds the `sndoutputcover` label that sfxrevc's matched code refers to; a C definition can't
+  keep a label inside an array.
+- **lib/path** (0x0044ED48-0x0044FF90): most of it is `.eh_frame` records (CIE/FDE: `0x10, 0, 0x78010001...`, listed
+  by the crtstuff table at 0x0043CE00): EA PathFinder was built with exceptions, and we build with `-fno-exceptions`.
+- **snd/cmn/stagpat's freekey** (and the byte/short/word after it): the PSP has freekey as a static of
+  SNDBANKI_findfreekey, so it moves with that function.
+- **realcore leftovers**: hlafile's D_00450C18 (28 bytes) and filedev/cdvd's words (CDdevicename to cdhashseed:
+  which file each belongs to isn't settled), inittmr's and timer's words (REALabortflag and REALabortmessage sit
+  inside inittmr's piece; the 8 bytes after timerlastelapsed have no type).
+- **dirtysock/rpc-e**: its two packets are 64-byte aligned, and usbkbd's `_CharMap0` label (used as
+  `&_CharMap0[code]`) falls in the padding between them; usbkbd's own tables (`_CharMap1` at 8, `_CharMap2` at a
+  4-byte step) aren't separate arrays as labelled.
+- **lib/spch** (0x0044FF90-0x00450C08): 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
+  same files reach other small variables through `$gp`, so the library was -G8 and those variables were bigger
+  than their labels say, or defined some other way; not known yet.
 
 ## The front end was built as unity translation units
 

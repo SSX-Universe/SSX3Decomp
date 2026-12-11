@@ -1,7 +1,11 @@
 #include "common.h"
 #include "sndblkdecf.h"
 
-extern float sndxafilter[]; // the decoder's filter coefficient pairs, indexed by each block's filter nibble
+// The decoder's filter coefficient pairs, indexed by each block's filter nibble: the first coefficients, then the
+// second ones.
+float sndxafilter[8] = {
+    0.0f, 0.9375f, 1.796875f, 1.53125f, 0.0f, 0.0f, -0.8125f, -0.859375f,
+};
 
 INCLUDE_ASM("snd/extern/coda/cmn/eaxadecf", process_raw_block__3SndPQ23Snd10MXAPACKETF);
 #ifdef SKIP_ASM

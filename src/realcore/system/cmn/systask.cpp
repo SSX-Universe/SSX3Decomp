@@ -15,11 +15,11 @@ struct SYNCTASK {
 // The synchronous task table, 16 slots (0x100 bytes).
 extern SYNCTASK systemtasksubs[];
 // How many SYNCTASK_add calls are in progress (raised and lowered around the table search; name unknown).
-extern int D_00450E00;
+int D_00450E00 = 0;
 // The current task tick (name unknown). Volatile: SYNCTASK_run rereads it around each call, as the timer moves it on.
 extern volatile int libticks;
 // The tick of the last SYNCTASK_run (name unknown).
-extern int D_00450E04;
+int D_00450E04 = 0;
 
 INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_init);
 #ifdef SKIP_ASM

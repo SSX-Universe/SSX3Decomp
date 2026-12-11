@@ -1,6 +1,8 @@
 #include "common.h"
 #include "snd.h"
 
+int lasthandle = 0;
+
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_isreserved__Fii);
 #ifdef SKIP_ASM
 int SNDVOICEI_isreserved(int voice, int count)

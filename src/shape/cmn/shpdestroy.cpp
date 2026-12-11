@@ -6,6 +6,6 @@ INCLUDE_ASM("shape/cmn/shpdestroy", SHAPE_destroy);
 void SHAPE_destroy(SHAPE* shape)
 {
     *reinterpret_cast<unsigned char*>(shape) = 0;
-    SHAPE_memfree[0](shape);
+    SHAPE_memfree(shape);
 }
 #endif
