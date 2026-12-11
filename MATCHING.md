@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,860 | 98.58% |
-| Partial | 197 | 1.40% |
+| Matching | 13,861 | 98.59% |
+| Partial | 196 | 1.39% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,774,100 of 3,135,756 bytes (88.47%).
+Code matched: 2,775,188 of 3,135,756 bytes (88.50%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -227,7 +227,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/attachedemitterfx` | 19 | 0 | 0 | 19 |
 | `world/world` | 19 | 0 | 0 | 19 |
 | `wscript/wscripttask` | 19 | 0 | 0 | 19 |
-| `ai/control/wipeoutcontrol` | 17 | 1 | 0 | 18 |
+| `ai/control/wipeoutcontrol` | 18 | 0 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
 | `ai/riderhandler` | 17 | 1 | 0 | 18 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
@@ -1426,7 +1426,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/wipeoutcontrol`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1438,7 +1438,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutControl::playWipeoutGroundAnim` | Matching | 99.83% | 232 |
 | `cWipeoutControl::playWipeoutAirRecoverAnim` | Matching | 99.80% | 200 |
 | `cWipeoutControl::playWipeoutGroundRecoverAnim` | Matching | 99.80% | 200 |
-| `cWipeoutControl::updateLaunch` | Partial | 99.58% | 1088 |
+| `cWipeoutControl::updateLaunch` | Matching | 99.63% | 1088 |
 | `cWipeoutControl::updateAir` | Matching | 99.53% | 864 |
 | `cWipeoutControl::playWipeoutHitTransitionAnim` | Matching | 99.20% | 552 |
 | `cWipeoutControl::update(tWipeoutCmd const &)` | Matching | 98.95% | 440 |

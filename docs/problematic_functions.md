@@ -996,18 +996,6 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   arms (no change). Retail does not cross-jump the lose-focus event_hl/course_hl tails, while ours does. DevvyDont
   keeps them apart only with fake vtable classes whose setVisible returns different types (not used).
 
-## ai/control/wipeoutcontrol: updateLaunch__15cWipeoutControl (99.58%)
-
-- **Best:** 99.58% (`scripts/check_func.py ai/control/wipeoutcontrol updateLaunch__15cWipeoutControl`).
-- **Now:** 2026-12-11 (h1): the conjugates go through a file-local inline that copies the quaternion w first and then
-  negates x, y and z, returned by value (as retail builds it in a temporary): 96.35% to 99.58%. The same form matched
-  cHandplantMotion::init. The velocity math is written out twice (the PSP calls cWipeoutControl::calcVelFromAnim
-  for the board): the rider copy initialises vel/diff/spin/angVel and the board copy assigns them.
-- **Differs:** only the two loads for invDt: retail loads the sequence's TotalTime before its TimeScale. Tried: a
-  total or dt local, the product operands swapped (99.53%), 1 / (dt / scale) (88.88%).
-  2026-12-12 (manager): the registers already match (TotalTime in fv0, TimeScale in ft0); only the scheduler's order
-  of the two loads differs. Tried `invDt = scale; invDt /= ...` (99.47%), 1 / (...) * scale (92.93%), dt / scale
-  then 1 / dt (88.88%), an elapsed local (99.58%).
 ## ai/riderhandler: `__13cRiderHandleri` (97.89%)
 
 - **Best:** 97.89% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).

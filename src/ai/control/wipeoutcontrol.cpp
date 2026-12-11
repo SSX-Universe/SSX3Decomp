@@ -121,7 +121,8 @@ void cWipeoutControl::updateLaunch()
     float percent = RiderAnim->getCurrentAnimFramePercent(kSEQR_Body);
     if (RiderAnim->isCurrentAnimEndFlag(kSEQR_Body)) {
         cAnimSequence* seq = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-        float invDt = seq->TimeScale / ((percent - PrevFramePercent) * seq->getTotalTime(0));
+        float rate = seq->TimeScale;
+        float invDt = rate / ((percent - PrevFramePercent) * seq->getTotalTime(0));
         // PSP cWipeoutControl::calcVelFromAnim, written out here for the rider and the board. FrameRateFactor is
         // read directly (PSP cRiderAnimBase::getFrameRateFactor) and the conjugate is PSP tquat::invert.
         t4Vector vel = (riderPose->P - RiderPrevPose.P) * RiderAnim->FrameRateFactor * invDt;
