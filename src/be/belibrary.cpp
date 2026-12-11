@@ -366,6 +366,9 @@ short cBELibrary::highlightLevel[kMaxChallenges][3] = {
     { 5, 8, 10 }, { 5, 8, 10 }, { 1500, 5000, 10000 }, { 10, 20, 100 }
 };
 
+// The attribute levels loadData adds 5 to for each character's start (all zero in retail).
+tBEStatDB kCharacterStartStatTable[10] = { { 0 } };
+
 INCLUDE_ASM("be/belibrary", __10cBELibrary);
 #ifdef SKIP_ASM
 // Loads the game data, sets up the default high scores and creates every back-end interface.

@@ -378,6 +378,10 @@ void cWorldCache::initPageMap()
 }
 #endif
 
+INCLUDE_RODATA("world/worldcache", D_00494DC0);
+
+INCLUDE_RODATA("world/worldcache", D_00494DD8);
+
 INCLUDE_RODATA("world/worldcache", D_00494DE8);
 
 INCLUDE_RODATA("world/worldcache", D_00494E00);
@@ -638,6 +642,10 @@ void cWorldCache::flushOnePage()
     }
 }
 #endif
+
+INCLUDE_RODATA("world/worldcache", D_00494E88);
+
+INCLUDE_RODATA("world/worldcache", D_00494E98);
 
 INCLUDE_ASM("world/worldcache", addBxStreamDataTest__11cWorldCacheUi17eBxStreamDataTypeG11tResourceIDUi);
 #ifdef SKIP_ASM
