@@ -1,5 +1,51 @@
 #include "common.h"
 #include "ustr.h"
+#include "stdlib.h"
+#include "string.h"
+
+INCLUDE_ASM("realcore/std/cmn/ustrspf", output_signed);
+#ifdef SKIP_ASM
+unsigned short* output_unsigned(unsigned short* end, unsigned int value, unsigned int base,
+                              const unsigned short* digits);
+
+// Writes the digits of value's magnitude backwards from end.
+unsigned short* output_signed(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
+{
+    if (value < 0) {
+        value = -value;
+    }
+    return output_unsigned(end, value, base, digits);
+}
+#endif
+
+INCLUDE_ASM("realcore/std/cmn/ustrspf", output_float);
+#ifdef SKIP_ASM
+// Writes the number backwards from end as wide characters.
+unsigned short* output_float(unsigned short* end, double value, int decimals)
+{
+    int point;
+    int sign;
+    int i = 0;
+    int used = 0;
+    char* digits = func_00418D48(value, decimals, &point, &sign);
+    int length = strlen(digits);
+    int total = point + decimals;
+    for (; i != total + 1; i++) {
+        if (i == decimals) {
+            *--end = '.';
+        } else {
+            int index = total - used;
+            if (length < index) {
+                *--end = '0';
+            } else {
+                *--end = (signed char)digits[index - 1];
+            }
+            used++;
+        }
+    }
+    return end;
+}
+#endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", output_number__FPPUsdiiiiPCUs);
 #ifdef SKIP_ASM

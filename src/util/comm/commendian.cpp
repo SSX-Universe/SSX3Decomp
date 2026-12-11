@@ -44,3 +44,43 @@ int get_t3Vector(char** stream, t3Vector& value)
 }
 #endif
 
+INCLUDE_ASM("util/comm/commendian", get_t4Vector__FPPcPf);
+#ifdef SKIP_ASM
+// Reads four floats from the stream into values; returns the bytes read (unnamed).
+int get_t4Vector(char** stream, float* values)
+{
+    int size = 0;
+    for (int i = 0; i < 4; i++) {
+        size += get_float(stream, values[i]);
+    }
+    return size;
+}
+#endif
+
+INCLUDE_ASM("util/comm/commendian", get_t4Matrix__FPPcPf);
+#ifdef SKIP_ASM
+// Reads sixteen floats from the stream into values (a matrix); returns the bytes read (unnamed).
+int get_t4Matrix(char** stream, float* values)
+{
+    int size = 0;
+    for (int i = 0; i < 16; i++) {
+        size += get_float(stream, values[i]);
+    }
+    return size;
+}
+#endif
+
+INCLUDE_ASM("util/comm/commendian", get_tQuaternion__FPPcR11tQuaternion);
+#ifdef SKIP_ASM
+// Reads a quaternion, w first, from a comm stream (unnamed). Returns the bytes read.
+int get_tQuaternion(char** stream, tQuaternion& value)
+{
+    float w, x, y, z;
+    int size = get_float(stream, w);
+    size += get_float(stream, x);
+    size += get_float(stream, y);
+    size += get_float(stream, z);
+    value = tQuaternion(w, x, y, z);
+    return size;
+}
+#endif

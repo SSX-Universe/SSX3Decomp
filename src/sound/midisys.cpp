@@ -103,3 +103,26 @@ int cCrowdSys::MIDI_Play()
     return handle;
 }
 #endif
+
+INCLUDE_ASM("sound/midisys", EchoCallback__9cCrowdSysP12tEchoMonitor);
+#ifdef SKIP_ASM
+// The monitor instance a crowd echo callback receives; only what this function uses is declared.
+struct tEchoMonitor {
+    char Unknown00[0x18];
+    float* Unknown18; // the vol control
+    int Unknown1C;    // the bank
+    char* Unknown20;  // the sequence
+    int Unknown24;    // the volume
+};
+
+// Monitor callback for a MIDI echo (cMidiSys_EchoCallback in the DevvyDont decomp; name kept func_): plays the
+// monitor sequence again at its volume through the crowd system.
+int cCrowdSys::EchoCallback(tEchoMonitor* obj)
+{
+    gpCrowdSys->MIDI_Open(obj->Unknown1C, obj->Unknown20);
+    gpCrowdSys->OPTS_VolControl(obj->Unknown18);
+    gpCrowdSys->OPTS_Vol(obj->Unknown24);
+    gpCrowdSys->MIDI_Play();
+    return 1;
+}
+#endif

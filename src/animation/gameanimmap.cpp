@@ -526,6 +526,16 @@ INCLUDE_RODATA("animation/gameanimmap", D_0048CF80);
 INCLUDE_RODATA("animation/gameanimmap", D_0048CF98);
 INCLUDE_RODATA("animation/gameanimmap", D_0048CFB0);
 
+INCLUDE_ASM("animation/gameanimmap", compareAnimSlots__FPCvT0);
+#ifdef SKIP_ASM
+int compareAnimSlots(const void* a, const void* b)
+{
+    int slotA = *static_cast<const int*>(a);
+    int slotB = *static_cast<const int*>(b);
+    return gameanimcmphack[slotA] < gameanimcmphack[slotB] ? -1 : 1;
+}
+#endif
+
 INCLUDE_ASM("animation/gameanimmap", __12cGameAnimMap);
 #ifdef SKIP_ASM
 cGameAnimMap::cGameAnimMap()

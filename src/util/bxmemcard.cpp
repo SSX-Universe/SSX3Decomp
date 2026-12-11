@@ -1,6 +1,8 @@
 #include "common.h"
 #include "util/bxps2memcard.h"
 #include "realmem.h"
+#include <string.h>
+#include "util/bxustr.h"
 
 INCLUDE_ASM("util/bxmemcard", __11cPS2MemCard);
 #ifdef SKIP_ASM
@@ -72,3 +74,21 @@ void cPS2MemCard::Init()
 }
 #endif
 
+INCLUDE_ASM("util/bxmemcard", GetDir__11cPS2MemCardPCUs);
+#ifdef SKIP_ASM
+void cPS2MemCard::GetDir(const unsigned short* dir)
+{
+    char name[0x3F0];
+    strcpy(name, dir);
+    GetDir(name);
+}
+#endif
+
+INCLUDE_ASM("util/bxmemcard", GetDir__11cPS2MemCardPCc);
+#ifdef SKIP_ASM
+void cPS2MemCard::GetDir(const char* dir)
+{
+    strcpy(DirName, dir);
+    SetState(5);
+}
+#endif

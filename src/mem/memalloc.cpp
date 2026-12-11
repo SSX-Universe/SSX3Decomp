@@ -228,3 +228,59 @@ void* MEM_alloc(const char* name, int size, int flags)
     return MEM_allocaligna(name, size, 0x80, 0, flags, true);
 }
 #endif
+
+INCLUDE_ASM("mem/memalloc", _MEM_alloc);
+#ifdef SKIP_ASM
+void* _MEM_alloc(const char* name, int size, int flags)
+{
+    return _MEM_allocaligna(name, size, 0x80, 0, flags, true);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", func_00252FF0);
+#ifdef SKIP_ASM
+void* func_00252FF0(const char* name, int size, int flags)
+{
+    return MEM_allocaligna(name, size, 0, 0, flags, false);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", func_00253018);
+#ifdef SKIP_ASM
+void* func_00253018(const char* name, int size, int flags)
+{
+    return _MEM_allocaligna(name, size, 0, 0, flags, false);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", MEM_allocsize);
+#ifdef SKIP_ASM
+void* MEM_allocsize(int size)
+{
+    return MEM_allocaligna(0, size, 0, 0, 0, true);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", _MEM_allocsize);
+#ifdef SKIP_ASM
+void* _MEM_allocsize(int size)
+{
+    return _MEM_allocaligna(0, size, 0, 0, 0, true);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", func_002530A0);
+#ifdef SKIP_ASM
+void* func_002530A0(int size)
+{
+    return MEM_allocaligna(0, size, 0, 0, 0, false);
+}
+#endif
+
+INCLUDE_ASM("mem/memalloc", func_002530D0);
+#ifdef SKIP_ASM
+void* func_002530D0(int size)
+{
+    return _MEM_allocaligna(0, size, 0, 0, 0, false);
+}
+#endif

@@ -71,7 +71,7 @@ void tIopLoader::exitMsifRpc()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/tIopLoader", ResetIopAndLoadModules);
+INCLUDE_ASM("_Unknown/tIopLoader", ResetIopAndLoadModules__FP10tIopLoader);
 #ifdef SKIP_ASM
 extern "C" void func_00426408(int arg);
 extern "C" int sceCdInit(int mode);
@@ -81,7 +81,7 @@ extern "C" int sceSifSyncIop(void);
 extern "C" void sceSifInitIopHeap(void);
 
 // Reboots the IOP with the DNAS 2.71 image (unnamed) and waits for it to come back.
-extern "C" void ResetIopAndLoadModules(tIopLoader* loader)
+void ResetIopAndLoadModules(tIopLoader* loader)
 {
     char path[256];
     func_00426408(0);

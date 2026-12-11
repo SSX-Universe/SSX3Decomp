@@ -20,3 +20,11 @@ void MEM_move(void* d, const void* s, int c)
     }
 }
 #endif
+
+INCLUDE_ASM("realcore/system/cmn/memmove", MEM_bcopy);
+#ifdef SKIP_ASM
+// MEM_move with the source first (bcopy order).
+void MEM_bcopy(const void* source, void* dest, int count) {
+    MEM_move(dest, source, count);
+}
+#endif

@@ -446,3 +446,14 @@ int FILE_unpacksizez(const char* name)
     return size;
 }
 #endif
+
+INCLUDE_ASM("realcore/file/cmn/hlsfile", FILE_unpacksize);
+#ifdef SKIP_ASM
+// The unpacked size of a (possibly packed) file, from its first 0x80 bytes.
+int FILE_unpacksize(const char* name) {
+    char header[0x80];
+
+    FILE_loadatz(name, header, 0x80);
+    return unpacksizez(header);
+}
+#endif

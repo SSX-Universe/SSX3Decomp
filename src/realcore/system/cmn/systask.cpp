@@ -1,6 +1,7 @@
 #include "common.h"
 #include "realmem.h"
 #include "synctask.h"
+#include "realtimer.h"
 
 // One synchronous task slot. Only the function is known (SYNCTASK_add stores it first; the PSP type of the
 // function is SYNCTASKFUNC). No PSP struct for the slot; July 17 checked, no name.
@@ -98,6 +99,20 @@ int SYNCTASK_run(int arg)
             systemtasksubs[i].UnknownC = 0;
             systemtasksubs[i].Unknown8 = libticks + systemtasksubs[i].Unknown4;
         }
+    }
+    return result;
+}
+#endif
+
+INCLUDE_ASM("realcore/system/cmn/systask", SYNCTASK_runticks);
+#ifdef SKIP_ASM
+// Runs the sync tasks for up to ticks ticks, stopping early when one returns nonzero.
+int SYNCTASK_runticks(int ticks)
+{
+    int result = 0;
+    int end = TIMER_gettick() + ticks;
+    while (TIMER_gettick() < end && !result) {
+        result = SYNCTASK_run(0);
     }
     return result;
 }

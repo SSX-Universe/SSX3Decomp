@@ -6,6 +6,7 @@
 #include "string.h"
 #include "bx/bxutil.h"
 #include "filesys.h"
+#include "sound/bankmonitor.h"
 
 INCLUDE_ASM("sound/crowdsys", __14tCrowdFileList);
 #ifdef SKIP_ASM
@@ -704,3 +705,20 @@ INCLUDE_RODATA("sound/crowdsys", D_00483128);
 
 INCLUDE_RODATA("sound/crowdsys", D_00483138);
 
+INCLUDE_ASM("sound/crowdsys", UpdateSwellCallback__9cCrowdSysP20cBankMonitorInstancef);
+#ifdef SKIP_ASM
+void cCrowdSys::UpdateSwellCallback(cBankMonitorInstance* monitor, float delta)
+{
+    static_cast<tCrowdInstance*>(monitor->GetPtr())->UpdateSwell(monitor, delta);
+}
+#endif
+
+INCLUDE_ASM("sound/crowdsys", GetInstanceIntensity__9cCrowdSysi);
+#ifdef SKIP_ASM
+int cCrowdSys::GetInstanceIntensity(int instance)
+{
+    if (instance < mNumInstances)
+        return mpCrowdInstances[instance].Unknown18C;
+    return 0;
+}
+#endif

@@ -15,6 +15,19 @@
 extern const char D_004A3590[]; // "data/"
 extern const char D_004832F8[]; // "%s%s%s.dat"
 
+INCLUDE_ASM("sound/speechsys", findSpeechBank__Fi);
+#ifdef SKIP_ASM
+int findSpeechBank(int request)
+{
+    int result;
+    if (!gSpeechEnabled)
+        result = gpSpeechSys->SPEECH_FindBank(request);
+    else
+        result = -1;
+    return result;
+}
+#endif
+
 INCLUDE_ASM("sound/speechsys", __11cSpeechBank);
 #ifdef SKIP_ASM
 cSpeechBank::cSpeechBank()

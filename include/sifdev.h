@@ -18,6 +18,8 @@ int sceSifStopModule(int modid, int args, const char* argp, int* result);
 int sceSifUnloadModule(int modid);
 // The IOP heap: set it up, and allocate from it (null when there is no room).
 void sceSifInitIopHeap(void);
+// Resets the IOP file system.
+int sceFsReset(void);
 void* sceSifAllocIopHeap(int size);
 
 #ifdef __cplusplus

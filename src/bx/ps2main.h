@@ -29,6 +29,9 @@ struct tIopLoader {
     // Starts a module looked up by name, behind a semaphore (doesn't use this).
     void startPowerOffThread();
 };
+
+// Resets the IOP side and loads the modules the loader knows (descriptive name).
+void ResetIopAndLoadModules(tIopLoader* loader);
 // The loader systemInit and initOnline use (unnamed gp data).
 extern tIopLoader* gpIopLoader;
 

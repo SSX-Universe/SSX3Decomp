@@ -3,6 +3,22 @@
 #include "bx/bx.h"
 #include "filesys.h"
 
+INCLUDE_ASM("bx/bx", __builtin_new);
+#ifdef SKIP_ASM
+void* operator new(unsigned int size)
+{
+    return operator new(size, "default", D_004A3E84, 0);
+}
+#endif
+
+INCLUDE_ASM("bx/bx", __builtin_vec_new);
+#ifdef SKIP_ASM
+void* operator new[](unsigned int size)
+{
+    return operator new(size, D_004A3E88, D_004A3E84, 0);
+}
+#endif
+
 INCLUDE_ASM("bx/bx", __nw__FUiPCcii);
 #ifdef SKIP_ASM
 void* operator new(unsigned int size, const char* name, int flags, int align)

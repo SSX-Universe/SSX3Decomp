@@ -11,5 +11,7 @@ extern "C" int SYNCTASK_run(int arg);
 extern "C" void SYNCTASK_add(void* func, int interval, int delay);
 // Clears the slot that holds func. The PSP build has no SYNCTASK_del, so the argument type is the slot's.
 extern "C" void SYNCTASK_del(void* func);
+// Runs the sync tasks for up to ticks ticks, stopping early when one returns nonzero.
+extern "C" int SYNCTASK_runticks(int ticks);
 
 #endif /* SYNCTASK_H */

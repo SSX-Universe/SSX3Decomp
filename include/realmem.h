@@ -86,6 +86,8 @@ int MEM_free(void* ptr);
 int func_002523D0(void* ptr); // frees a block, merging it with free neighbours (unnamed)
 void MEM_fill(void* dest, unsigned int val, int count);
 void MEM_move(void* d, const void* s, int c);
+// MEM_move with the source first (bcopy order).
+void MEM_bcopy(const void* source, void* dest, int count);
 void MEM_copy(void* dest, const void* source, int count);
 // Prints the blocks of the memory class with this ID (masked to 0-63), each line through print with the given
 // line format, then the total free memory.

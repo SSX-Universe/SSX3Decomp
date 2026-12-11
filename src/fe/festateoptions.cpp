@@ -44,6 +44,7 @@ extern cUISoundInterface gUISoundNull; // the silent default sound interface
 #include "be/bedbbolt.h"
 #include "fe/festatecharequip.h"
 #include <string.h>
+#include "argb.h"
 
 // Lower-cases a string in place (src/_Unknown/strToLower).
 void strToLower(char* string);
@@ -2126,3 +2127,36 @@ INCLUDE_RODATA("fe/festateoptions", D_0045E230);
 
 INCLUDE_RODATA("fe/festateoptions", D_0045E240);
 
+INCLUDE_ASM("fe/festateoptions", onWidgetEvent__21cFEStateProfileSelectP8cUIThingUi);
+#ifdef SKIP_ASM
+// Events 1 and 2 tint the widget (green, then white again); accepting tints it red and moves on.
+void cFEStateProfileSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
+{
+    if (widget == 0) {
+        return;
+    }
+    switch (event) {
+    case cUIState::kONNEXT: {
+        widget->setColour(tARGB(1.0f, 1.0f, 0.0f, 0.0f));
+        cUIState* next = getEngine()->getCustomInterface()->getNextState(this, widget->getMiscData());
+        if (next != 0) {
+            getEngine()->getStateStack()->push(next);
+        }
+        break;
+    }
+    case cUIState::kONPREV: {
+        cUIState* prev = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+        if (prev != 0) {
+            getEngine()->getStateStack()->push(prev);
+        }
+        break;
+    }
+    case cUIState::kONGAINFOCUS:
+        widget->setColour(tARGB(1.0f, 0.0f, 1.0f, 0.0f));
+        break;
+    case cUIState::kONLOSEFOCUS:
+        widget->setColour(tARGB(1.0f, 1.0f, 1.0f, 1.0f));
+        break;
+    }
+}
+#endif

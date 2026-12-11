@@ -194,6 +194,8 @@ int FILESYS_delbigsync(int handle, int arg);
 // gives up at the first failed write. Non-zero on success.
 int FILE_save(const char* path, const char* data, int size);
 int FILE_savez(const char* path, const char* data, int size);
+// The unpacked size of a (possibly packed) file, from its first 0x80 bytes.
+int FILE_unpacksize(const char* name);
 // The unpacked size of a (possibly compressed) file.
 int FILE_unpacksizez(const char* name);
 // Loads a (possibly compressed) file into address; returns the number of bytes loaded.
