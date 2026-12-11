@@ -257,6 +257,12 @@ Left in asm from that block, and why:
   `sndoutputcover` label is gone, and the name moved to the real table at 0x0044E260 (was `D_0044E260`), which
   SNDMIXI_modlapifxadd indexes as `&sndoutputcover[layout - 1][outputs - 1][i][0]` (GCC folds the -1s, as retail).
   The module path's `"host0:"` (0x00495828) is snddrv's first `.rodata`, not shpisclut's.
+- **Blocked until functions link from C** (manager, 2026-12-12 evening). These are data GCC emits only while it
+  compiles the function that owns them, so they can't move while that function links from asm:
+  function-local statics (snd/cmn/stagpat's freekey, gethdr's Update_Temporal statics, the wscript statics, the zero
+  bytes after srandom), `.lit4` literals, and the LobbyFunctor pointer-to-member constants in `.sdata` at
+  0x004A2FB0-0x004A2FC8 (`{0, -1, &LobbyMan::onroomlistupdate}` and the next two: template arguments of each
+  `LobbyFunctor::invoke` instantiation in inline/lobbyman_268890, likewise the pieces around it).
 - **lib/path** (0x0044ED48-0x0044FF90): most of it is `.eh_frame` records (CIE/FDE: `0x10, 0, 0x78010001...`, listed
   by the crtstuff table at 0x0043CE00): EA PathFinder was built with exceptions, and we build with `-fno-exceptions`.
 - **snd/cmn/stagpat's freekey** (and the byte/short/word after it): the PSP has freekey as a static of
