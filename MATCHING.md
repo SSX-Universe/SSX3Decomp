@@ -4748,8 +4748,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraJitterer::cCameraJitterer(void)` | Matching | 99.86% | 56 |
 | `cBasicCameraAlgorithm::getPose` | Matching | 99.53% | 848 |
 | `cManualCameraAlgorithm::update` | Matching | 99.30% | 608 |
+| `cSplineCamAlgorithm::update` | Partial | 99.19% | 576 |
 | `cManualChaseAlgorithm::update` | Matching | 99.10% | 544 |
-| `cSplineCamAlgorithm::update` | Partial | 98.94% | 576 |
 | `cCameraJitterer::updatePositionalJitter(float)` | Matching | 98.47% | 264 |
 | `cCameraJitterer::updateRollJitter(float)` | Matching | 98.37% | 248 |
 | `cRelativeChaseAlgorithm::snap(int)` | Matching | 97.22% | 144 |
@@ -5198,8 +5198,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::purge` | Matching | 99.99% | 488 |
 | `cActiveTriggerList::add(tCameraTrigger *)` | Matching | 99.58% | 96 |
 | `cCameraTriggerMan::doTriggerAction(cCTAction *, cRider &)` | Matching | 99.50% | 904 |
+| `cCameraTriggerMan::checkCollisions(cRider &)` | Partial | 99.49% | 3768 |
 | `cCameraTriggerMan::setTriggers(int)` | Matching | 99.35% | 624 |
-| `cCameraTriggerMan::checkCollisions(cRider &)` | Partial | 99.20% | 3768 |
 | `cCameraTriggerMan::reset` | Matching | 99.11% | 456 |
 | `cCameraTriggerStack::recordExitGetNext(unsigned int, bool *, unsigned int *)` | Matching | 97.92% | 192 |
 | `cCameraTriggerMan::cCameraTriggerMan(void)` | Matching | 97.06% | 136 |
