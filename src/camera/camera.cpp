@@ -305,10 +305,7 @@ void cFECamera::lookAt(const t4Vector& eye, const t4Vector& target)
     orientation.matrix(rotation);
     CamMat *= rotation;
     CamMat.translate(t4Vector(-t3Vector(Pose.P), 1.0f));
-    Direction.x = CamMat.Unknown00[0][2];
-    Direction.y = CamMat.Unknown00[1][2];
-    Direction.z = CamMat.Unknown00[2][2];
-    Direction.w = 0.0f;
+    Direction = t4Vector(CamMat.Unknown00[0][2], CamMat.Unknown00[1][2], CamMat.Unknown00[2][2], 0.0f);
 }
 #endif
 
