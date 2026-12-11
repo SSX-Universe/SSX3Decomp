@@ -277,7 +277,14 @@ Left in asm from that block, and why:
   ("cd:", its first .rodata, which starts at 0x00495D20, not 0x00495D28) and the operation counter D_00450C0C;
   filesysopts owns gFileSysOpts.
 - **lib/spch** (0x0044FF90-0x00450C08): Their order doesn't follow the text order (spchsamp's D_0044FFB0 comes before spchevnt's gEventDats),
-  so they may all be one globals unit's. 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
+  so they may all be one globals unit's. FIFA 2005's map (libspchz.a) shows that unit: `spchdata.o`, a
+  data-only object with gCallbacks (0x14), gEventDats (0x40), gVoxEvents, gVoxInGame (0x40), gFilterSetting (0x20)
+  and gExtVecs (0xC, SSX's gSPCH_ExtVecs; D_0044FFB0 is gExtVecs + 8, D_0044FF9C/D_0044FFA0 are inside gCallbacks),
+  then spchpick's and spchrand's (seedX, gRandArray) data. Still blocked: gEventChoice (an array, 0x500 in NASCAR)
+  starts at 0x0045006C, and the game's GCC 2.95 gives every array, struct and union 8-byte alignment on the EE
+  (mips DATA_ALIGNMENT, BITS_PER_WORD = 64), so it can't be placed there. The library was built with a compiler that
+  aligns differently (like the unpadded library sections elsewhere); the same goes for gPlayChosen (0x00450664)
+  and gNumSampleRequests (0x0045070C), descriptive labels that are probably inside other objects. 4-byte variables (gEventSearch, gVoxInGame...) sit in `.data` while the
   same files reach other small variables through `$gp`, so the library was -G8 and those variables were bigger
   than their labels say, or defined some other way; not known yet.
 
