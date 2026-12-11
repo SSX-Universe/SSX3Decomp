@@ -4,7 +4,6 @@ _Unknown/func_002438B0 _$_10cAppModule func_002438B0
 _Unknown/func_00396160 _$_13cVisualEffect func_00396160
 _Unknown/func_003A4DA8 _$_17cUISoundInterface func_003A4DA8
 _Unknown/func_002D3FD8 _$_14tUnknown2D4030 func_002D3FD8
-_Unknown/func_00395268 _$_15cPS2GraphicsMan func_00395268
 inline/uiscreen_3A5B98 __11tAttrScreen func_003A5CA8
 inline/uiicon_3A4DF0 __Q27cUIIcon9tAttrIcon func_003A4EB0
 inline/lobbyman_268890 _$_15cPrivateMessage func_002688E0

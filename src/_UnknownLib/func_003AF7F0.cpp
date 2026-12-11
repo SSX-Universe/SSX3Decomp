@@ -1,33 +1,17 @@
 #include "common.h"
 #include "string.h"
-#include "_UnknownLib/tUnknownSubtitle.h"
+#include "_UnknownLib/avsubtitle.h"
 #include "movie/movieplayer.h"
 
-void func_003B03A8(int* settings, int value);
-void func_003B03B0(int* settings, int value);
-void func_003B03B8(int* settings, int value);
-void func_003B03C0(int* settings, int value);
-void func_003B03C8(int* settings, int value);
-void func_003B03D0(int* settings, int value);
-void func_003B03D8(int* settings, int value);
-void func_003B03E0(int* settings, int value);
-void func_003B03E8(int* settings, int value);
-void func_003B03F0(char* settings, char value);
-void func_003B03F8(char* settings, char value);
-void func_003B0400(char* settings, char value);
-void func_003B0408(char* settings, char value);
-unsigned int ParseJustify(char* text, unsigned int length);
-bool ParseInt(char** text, unsigned int* length, int* result);
-void ParseKeyword(char** text, unsigned int* length, char** words, unsigned int* lengths, unsigned int count,
-                   unsigned int* index);
+inline void* operator new(unsigned int, void* where) { return where; }
 
 INCLUDE_ASM("_UnknownLib/func_003AF7F0", Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi);
 #ifdef SKIP_ASM
 // The column names a header row can use.
-struct tUnknownSubtitleWords {
+struct tSubtitleCommands {
     char* word[13];
 };
-extern const tUnknownSubtitleWords D_00495340;
+extern const tSubtitleCommands D_00495340;
 extern const char D_00495260[]; // the allocation name
 
 // The row whose values an empty or unreadable cell keeps.
@@ -36,13 +20,13 @@ static inline int PreviousRow(int row)
     return row - 1 > -1 ? row - 1 : 0;
 }
 
-// 84.76%: same behaviour, see docs/problematic_functions.md.
+// 86.10%: same behaviour, see docs/problematic_functions.md.
 // Reads the subtitles from a tab-separated text. The header row (the first row naming a known column) says which
 // column holds which setting; each row after it makes one subtitle, starting as a copy of the one before.
-void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
+void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
 {
-    char* text = static_cast<char*>(data);
-    tUnknownSubtitleWords words = D_00495340;
+    char* text = static_cast<char*>(Data);
+    tSubtitleCommands words = D_00495340;
     unsigned int lengths[13];
     int columns[13];
     unsigned int pos;
@@ -80,7 +64,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
                 char* at = c;
                 unsigned int left = length - pos;
                 unsigned int index;
-                ParseKeyword(&at, &left, words.word, lengths, 13, &index);
+                FindFirstCommand(&at, &left, words.word, lengths, 13, &index);
                 if (index != 0xFFFFFFFF) {
                     headerRow = rows;
                 }
@@ -93,8 +77,8 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
     }
 
     if (headerRow == -1) {
-        Count = 0;
-        Subtitles = 0;
+        mNumberOfSubtitle = 0;
+        mSubTitle = 0;
         return;
     }
 
@@ -102,17 +86,17 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
         int count = rows - headerRow - 1;
         int n = count - 1;
         unsigned int* raw = static_cast<unsigned int*>(
-            RCMP::rcmp_sys.Alloc(D_00495260, count * sizeof(tUnknownSubtitle) + 0x10, 0, 0, RCMP::rcmp_sys.Unknown8));
-        tUnknownSubtitle* subtitles = reinterpret_cast<tUnknownSubtitle*>(reinterpret_cast<char*>(raw) + 0x10);
-        tUnknownSubtitle* subtitle = subtitles;
+            RCMP::rcmp_sys.Alloc(D_00495260, count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.Unknown8));
+        RCMP::AV_SUBTITLE* subtitles = reinterpret_cast<RCMP::AV_SUBTITLE*>(reinterpret_cast<char*>(raw) + 0x10);
+        RCMP::AV_SUBTITLE* subtitle = subtitles;
         raw[0] = count;
         while (n != -1) {
-            InitSubtitle(subtitle);
+            new (subtitle) RCMP::AV_SUBTITLE;
             n--;
             subtitle++;
         }
-        Subtitles = subtitles;
-        Count = count;
+        mSubTitle = subtitles;
+        mNumberOfSubtitle = count;
     }
 
     column = 0;
@@ -134,7 +118,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
             unsigned int left = length - pos;
             unsigned int index;
             lineStart = 0;
-            ParseKeyword(&at, &left, words.word, lengths, 13, &index);
+            FindFirstCommand(&at, &left, words.word, lengths, 13, &index);
             switch (index) {
                 case 0:
                     columns[0] = column;
@@ -208,83 +192,83 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
             if (column == columns[0]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown14;
-                ParseInt(&at, &left, &value);
-                func_003B03D0(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mFrameNumber;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetFrameNumber(value);
             } else if (column == columns[1]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown10;
-                ParseInt(&at, &left, &value);
-                func_003B03C8(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mStrID;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetStrID(value);
             } else if (column == columns[2]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown08;
-                ParseInt(&at, &left, &value);
-                func_003B03B8(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mWidth;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetWidth(value);
             } else if (column == columns[3]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown0C;
-                ParseInt(&at, &left, &value);
-                func_003B03C0(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mHeight;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetHeight(value);
             } else if (column == columns[4]) {
-                int value = ParseJustify(text + pos, length - pos);
+                RCMP::AV_SUBTITLE::JUSTIFY_ENUM value = FindJust(text + pos, length - pos);
                 if (value != -1) {
-                    func_003B03D8(reinterpret_cast<int*>(&Subtitles[row]), value);
+                    mSubTitle[row].SetJustifyX(value);
                 } else {
-                    func_003B03D8(reinterpret_cast<int*>(&Subtitles[row]), Subtitles[PreviousRow(row)].Unknown18);
+                    mSubTitle[row].SetJustifyX(mSubTitle[PreviousRow(row)].mJustifyX);
                 }
             } else if (column == columns[5]) {
-                int value = ParseJustify(text + pos, length - pos);
+                RCMP::AV_SUBTITLE::JUSTIFY_ENUM value = FindJust(text + pos, length - pos);
                 if (value != -1) {
-                    func_003B03E0(reinterpret_cast<int*>(&Subtitles[row]), value);
+                    mSubTitle[row].SetJustifyY(value);
                 } else {
-                    func_003B03E0(reinterpret_cast<int*>(&Subtitles[row]), Subtitles[PreviousRow(row)].Unknown1C);
+                    mSubTitle[row].SetJustifyY(mSubTitle[PreviousRow(row)].mJustifyY);
                 }
             } else if (column == columns[6]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown20;
-                ParseInt(&at, &left, &value);
-                func_003B03E8(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mShapeIndex;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetShapeIndex(value);
             } else if (column == columns[7]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown00;
-                ParseInt(&at, &left, &value);
-                func_003B03A8(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mPosX;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetPosX(value);
             } else if (column == columns[8]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown04;
-                ParseInt(&at, &left, &value);
-                func_003B03B0(reinterpret_cast<int*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mPosY;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetPosY(value);
             } else if (column == columns[9]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown24;
-                ParseInt(&at, &left, &value);
-                func_003B03F0(reinterpret_cast<char*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mA;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetA(value);
             } else if (column == columns[10]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown25;
-                ParseInt(&at, &left, &value);
-                func_003B03F8(reinterpret_cast<char*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mR;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetR(value);
             } else if (column == columns[11]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown26;
-                ParseInt(&at, &left, &value);
-                func_003B0400(reinterpret_cast<char*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mG;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetG(value);
             } else if (column == columns[12]) {
                 char* at = text + pos;
                 unsigned int left = length - pos;
-                int value = Subtitles[PreviousRow(row)].Unknown27;
-                ParseInt(&at, &left, &value);
-                func_003B0408(reinterpret_cast<char*>(&Subtitles[row]), value);
+                int value = mSubTitle[PreviousRow(row)].mB;
+                ReadNumber(&at, &left, &value);
+                mSubTitle[row].SetB(value);
             }
             column = next;
             if (end != length) {
@@ -294,11 +278,11 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* data, unsigned int length)
             if (text[pos++] == '\n') {
                 int last;
                 row++;
-                last = Count - 1;
+                last = mNumberOfSubtitle - 1;
                 if ((unsigned int)row < (unsigned int)last) {
                     last = row;
                 }
-                Subtitles[last] = Subtitles[row - 1];
+                mSubTitle[last] = mSubTitle[row - 1];
                 column = 0;
                 lineStart = 1;
             }

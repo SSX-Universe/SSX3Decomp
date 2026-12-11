@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03D0", func_003B03D0__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03D0", SetFrameNumber__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B03D0(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetFrameNumber(unsigned int FrameNumber)
 {
-    settings[5] = value;
+    mFrameNumber = FrameNumber;
 }
 #endif

@@ -1,11 +1,11 @@
 #include "common.h"
 
-int SNDSYS_shutdown(); // signature not known yet
+int Restore__Q23Snd6System(void); // Snd::System::Restore()
 
 INCLUDE_ASM("snd/cmn/sexithndl", SNDREAL_exithandler__Fv);
 #ifdef SKIP_ASM
 int SNDREAL_exithandler__Fv(void)
 {
-    return SNDSYS_shutdown();
+    return Restore__Q23Snd6System();
 }
 #endif

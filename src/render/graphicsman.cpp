@@ -17,6 +17,7 @@
 #include "object/flagnode.h"
 #include "render/garbageman.h"
 #include "render/plants.h"
+#include "visualfx/transitionman.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -403,14 +404,13 @@ void cGraphicsMan::DeleteGridMesh(cGridMesh* mesh)
 }
 #endif
 
-INCLUDE_ASM("render/graphicsman", func_0036A1B0);
+INCLUDE_ASM("render/graphicsman", CreateScreenGrabTexture__12cGraphicsManR17tScreenGrabHandleUiUi);
 #ifdef SKIP_ASM
-// Clears the first word, sets the second to -1 and returns -1.
-extern "C" int func_0036A1B0(int unused, int* p)
+// The base graphics manager makes no texture: the handle is left empty (PSP name).
+void cGraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width, unsigned int height)
 {
-    p[0] = 0;
-    p[1] = -1;
-    return -1;
+    handle.mMemory = 0;
+    handle.mTextureId = -1;
 }
 #endif
 

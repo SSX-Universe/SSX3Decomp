@@ -1,9 +1,10 @@
 #include "common.h"
+#include "input/paddevice.h"
 
-INCLUDE_ASM("_Unknown/func_00327800", func_00327800);
+INCLUDE_ASM("_Unknown/func_00327800", numActuators__10cPadDevice);
 #ifdef SKIP_ASM
-// Returns 0 (a stubbed function).
-extern "C" int func_00327800(void)
+// The base pad has no actuators.
+int cPadDevice::numActuators()
 {
     return 0;
 }

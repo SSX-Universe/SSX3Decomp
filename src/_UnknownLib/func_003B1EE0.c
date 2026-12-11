@@ -19,7 +19,7 @@ extern char D_004954F0[]; // "sequence_scalable_extension", the marker bit's lab
 extern char D_00495510[]; // the unsupported temporal scalability message
 int Get_Bits(int bits); // reads that many bits from the bit reader
 void marker_bit(char* label); // checks a marker bit
-void func_003B11E8__Fv(char* message); // reports a fatal error
+void Error__FPc(char* text); // Error(char*), C++: reports a fatal error
 
 // Parses an MPEG-2 sequence scalable extension (sequence_scalable_extension in DevvyDont's decomp; name kept func_).
 void sequence_scalable_extension(void)
@@ -36,7 +36,7 @@ void sequence_scalable_extension(void)
         vertical_subsampling_factor_n = Get_Bits(5);
     }
     if (D_0050A088->scalableMode == 4) {
-        func_003B11E8__Fv(D_00495510);
+        Error__FPc(D_00495510);
     }
 }
 #endif

@@ -1,10 +1,11 @@
 #include "common.h"
+#include "render/graphicsman.h"
 
-INCLUDE_ASM("_Unknown/func_00393FB0", func_00393FB0);
+INCLUDE_ASM("_Unknown/func_00393FB0", GetDTV__C12cGraphicsMan);
 #ifdef SKIP_ASM
-// Returns 0 (a stubbed function).
-extern "C" int func_00393FB0(void)
+// The base graphics manager has no DTV mode (PSP name).
+bool cGraphicsMan::GetDTV() const
 {
-    return 0;
+    return false;
 }
 #endif

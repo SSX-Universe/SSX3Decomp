@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03D8", func_003B03D8__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03D8", SetJustifyX__Q24RCMP11AV_SUBTITLEQ34RCMP11AV_SUBTITLE12JUSTIFY_ENUM);
 #ifdef SKIP_ASM
-void func_003B03D8(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetJustifyX(JUSTIFY_ENUM Justify)
 {
-    settings[6] = value;
+    mJustifyX = Justify;
 }
 #endif

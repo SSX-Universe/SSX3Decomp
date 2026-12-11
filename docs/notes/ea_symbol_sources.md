@@ -164,7 +164,10 @@ Candidates not applied:
   `SNDPKTPLAYI_voicetopackethandle`; 0x3B8218-0x3B84E0 the `seffect` functions. Each needs its asm read.
 - 0x3C19A8 is the driver thread (calls the two timer services); the tables' `SNDDRV_*` names are the GameCube
   and PSP drivers', so the PS2 driver's statics stay unnamed.
-- 0x3C52F8-0x3C5FD0 are about thirty small SNDSYS_getopts / setopts wrappers that no table has.
+- 0x3C52F8-0x3C5FD0 are the Snd::System front end over SNDSYS_getopts / setopts (2026-12-11): names, enums and
+  parameter names from the PSP DWARF, member order and the namespace from the NASCAR / GoldenEye tables (include/sndsystem.h).
+  The 8-byte stubs 0x3C5AA0-0x3C5AB8 and 0x3C5BF0 are left unnamed (SetCompatibilityLevel, SetSse and SetSndInitsAram are
+  candidates, order not proven).
 
 ## Memory library (applied 2026-12-07)
 

@@ -1,18 +1,14 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AF230", GetEntry__FP13tUnknownArrayUi);
+INCLUDE_ASM("_UnknownLib/func_003AF230", GetSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi);
 #ifdef SKIP_ASM
-struct tUnknownArray {
-    char* Data;
-    unsigned int Count;
-};
-
-// Element index of an array of 0x34-byte records; a null pointer when the index is past the count.
-void* GetEntry(tUnknownArray* array, unsigned int index)
+// The subtitle at that index; 0 past the end (the index equal to the count still passes).
+RCMP::AV_SUBTITLE* RCMP::AV_SUBTITLE_ARRAY::GetSubtitle(unsigned int Subtitle)
 {
-    if (array->Count < index) {
+    if (mNumberOfSubtitle < Subtitle) {
         return 0;
     }
-    return array->Data + index * 0x34;
+    return &mSubTitle[Subtitle];
 }
 #endif

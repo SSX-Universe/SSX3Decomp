@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B0400", func_003B0400__FPcc);
+INCLUDE_ASM("_UnknownLib/func_003B0400", SetG__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B0400(char* settings, char value)
+void RCMP::AV_SUBTITLE::SetG(unsigned int g)
 {
-    settings[38] = value;
+    mG = g;
 }
 #endif

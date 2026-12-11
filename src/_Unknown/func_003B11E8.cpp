@@ -1,6 +1,7 @@
 #include "common.h"
 
-INCLUDE_ASM("_Unknown/func_003B11E8", func_003B11E8__Fv);
+INCLUDE_ASM("_Unknown/func_003B11E8", Error__FPc);
 #ifdef SKIP_ASM
-void func_003B11E8() {}
+// The MPEG-2 decoder's fatal error report (mpeg2decode name); retail compiles it out.
+void Error(char* text) {}
 #endif

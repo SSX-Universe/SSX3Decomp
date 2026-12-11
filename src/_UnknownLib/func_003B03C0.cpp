@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03C0", func_003B03C0__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03C0", SetHeight__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B03C0(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetHeight(unsigned int Height)
 {
-    settings[3] = value;
+    mHeight = Height;
 }
 #endif

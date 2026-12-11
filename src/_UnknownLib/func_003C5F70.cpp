@@ -1,21 +1,21 @@
 #include "common.h"
 #include "sndsysopts.h"
+#include "sndsystem.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5F70", func_003C5F70);
+INCLUDE_ASM("_UnknownLib/func_003C5F70", GetHeapThreshold__Q23Snd6SystemQ23Snd6DevicePf);
 #ifdef SKIP_ASM
-// Gives the sound heap threshold of the sound options as a fraction (the stored percentage / 100) in *out;
-// -5 if the first argument is nonzero.
-extern "C" int func_003C5F70(int invalid, float* out)
+// Gives the stored percentage as a fraction; only the main heap has one.
+Snd::Result Snd::System::GetHeapThreshold(Device device, float* pthreshold)
 {
-    SNDSYSOPTS options;
-    int result;
-    *out = 0.0f;
-    if (invalid != 0) {
-        result = -5;
+    SNDSYSOPTS sso;
+    Result result;
+    *pthreshold = 0.0f;
+    if (device != DEVICE_MAIN) {
+        result = RESULT_ERR_INVOPT;
     } else {
-        SNDSYS_getopts(&options);
-        result = 0;
-        *out = options.set.sndheapthreshold * 0.01f;
+        SNDSYS_getopts(&sso);
+        result = RESULT_OK;
+        *pthreshold = sso.set.sndheapthreshold * 0.01f;
     }
     return result;
 }

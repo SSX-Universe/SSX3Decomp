@@ -1,31 +1,21 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-// A record of a sorted table (0x34 bytes, ordered by the word at 0x14; no source names).
-struct tUnknownKeyRecord {
-    /* 0x00 */ char Unknown00[0x14];
-    /* 0x14 */ unsigned int key;
-    /* 0x18 */ char Unknown18[0x1C];
-};
-
-struct tUnknownKeyTable {
-    /* 0x0 */ tUnknownKeyRecord* records;
-    /* 0x4 */ int count;
-};
-
-INCLUDE_ASM("_UnknownLib/func_003AF258", FindKey__FP16tUnknownKeyTableUi);
+INCLUDE_ASM("_UnknownLib/func_003AF258", FindSubtitle__Q24RCMP17AV_SUBTITLE_ARRAYUi);
 #ifdef SKIP_ASM
-// 89.50%, see docs/problematic_functions.md. Binary search: the last record whose key is below the given one (the first when none is), 0 for an empty table.
-tUnknownKeyRecord* FindKey(tUnknownKeyTable* table, unsigned int key)
+// Binary search: the last subtitle whose frame number is below Frame (the first when none is), 0 when there are
+// none.
+RCMP::AV_SUBTITLE* RCMP::AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int Frame)
 {
-    if (table->count == 0) {
+    if (mNumberOfSubtitle == 0) {
         return 0;
     }
-    int hi = table->count;
-    tUnknownKeyRecord* records = table->records;
+    int hi = mNumberOfSubtitle;
+    AV_SUBTITLE* subtitles = mSubTitle;
     int lo = -1;
     while (hi - lo >= 2) {
         int mid = (hi + lo) / 2;
-        if (key <= records[mid].key) {
+        if (Frame <= subtitles[mid].mFrameNumber) {
             hi = mid;
         } else {
             lo = mid;
@@ -35,7 +25,7 @@ tUnknownKeyRecord* FindKey(tUnknownKeyTable* table, unsigned int key)
     if (i < 0) {
         i = 0;
     }
-    i = (i < table->count - 1) ? i : table->count - 1;
-    return &records[i];
+    i = (i < (int)mNumberOfSubtitle - 1) ? i : mNumberOfSubtitle - 1;
+    return &subtitles[i];
 }
 #endif

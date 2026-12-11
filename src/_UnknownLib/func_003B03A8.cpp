@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03A8", func_003B03A8__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03A8", SetPosX__Q24RCMP11AV_SUBTITLEi);
 #ifdef SKIP_ASM
-void func_003B03A8(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetPosX(int PosX)
 {
-    settings[0] = value;
+    mPosX = PosX;
 }
 #endif
