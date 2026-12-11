@@ -1,4 +1,5 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 #include "ctype.h"
 
 INCLUDE_ASM("_UnknownLib/func_003AF378", MyStrCmpi__FPCcT0);
@@ -11,7 +12,7 @@ static inline int toLower(int c)
     return c;
 }
 
-// Compares two strings ignoring case (MyStrCmpi in DevvyDont's decomp; name kept func_). Quirk: the differences are
+// Compares two strings ignoring case (PSP name). Quirk: the differences are
 // summed, and once a string ends the raw difference of the last characters is returned.
 int MyStrCmpi(const char* lhs, const char* rhs)
 {

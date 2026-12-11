@@ -64,8 +64,8 @@ struct tUnknownLayer {
     int Unknown420; // set for MPEG-2
 };
 
-extern tUnknownLayer D_00509648;
-extern tUnknownLayer* D_0050A088 __attribute__((section(".data")));
+extern tUnknownLayer base;
+extern tUnknownLayer* ld __attribute__((section(".data")));
 extern int Coded_Picture_Width __attribute__((section(".data"))); // the coded width and height, and half of each
 extern int Coded_Picture_Height __attribute__((section(".data")));
 extern int Chroma_Width __attribute__((section(".data")));
@@ -102,10 +102,10 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
     }
     Unknown04 = 1;
     int data = chunk->Unknown4;
-    D_0050A088 = &D_00509648;
+    ld = &base;
     Initialize_Buffer(data);
     Get_Hdr();
-    int mpeg2 = D_00509648.Unknown420;
+    int mpeg2 = base.Unknown420;
     if (mpeg2 == 0) {
         progressive_sequence = 1;
         progressive_frame = 1;

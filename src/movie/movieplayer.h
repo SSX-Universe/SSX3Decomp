@@ -139,6 +139,9 @@ public:
     /* 0x0C */ int Stream;
 };
 
+class AV_SUBTITLE;
+class AV_SUBTITLE_ARRAY;
+
 class PspAvPlayer {
 public:
     // Allocates through the movie library's memory callbacks (inline in the PSP build too).
@@ -170,6 +173,9 @@ public:
     int SetVolume(int volume);
     float GetGoalFrame() const { return mGoalFrame; }
     FRAME* GetFrame(float frame);
+    void SetSubtitle(AV_SUBTITLE_ARRAY* SubtitleArray);
+    // The subtitle for the current frame (the goal frame before the first decode); 0 without subtitles.
+    AV_SUBTITLE* GetSubtitle();
     // Unnamed (Init): the PSP's Init(video, size, preload, noSound) with extra arguments the constructors
     // pass as 0 (a second file and buffer for the audio).
     void Init(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
@@ -202,10 +208,12 @@ public:
     /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
     /* 0x64 */ DECODER* mDecoder;
     /* 0x68 */ char Unknown68[0x8];
-    /* 0x70 */ int Unknown70;
+    /* 0x70 */ AV_SUBTITLE_ARRAY* mSubtitleArray;
     /* 0x74 */ FRAME* mFrame; // the frame GetFrame decoded (no source name)
 };
 
+// Makes the Sony MPEG codec (named like the other platforms' MAD_CODEC_create and VP6_CODEC_create).
+CODEC* PS2_SONY_CODEC_create();
 VIDEO_DRIVER* SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer);
 }
 

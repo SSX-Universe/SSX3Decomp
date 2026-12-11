@@ -28,7 +28,7 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* pfstate; // the selected path player
-extern unsigned int D_0044F438;        // the path tick
+extern unsigned int milliseconds;        // the path tick
 int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item); // runs an item, 0 when it isn't ready yet
 
 // Runs the due items of a pending event of the selected path player and returns how many it got through
@@ -46,9 +46,9 @@ int PATHI_serviceevent(int slot)
             item = &event->Items[i];
             if (item->Time != 0) {
                 if (item->Time < event->Start) {
-                    item->Time += D_0044F438;
+                    item->Time += milliseconds;
                 }
-                if (item->Time < D_0044F438) {
+                if (item->Time < milliseconds) {
                     item->Flags |= 0x4000000;
                 }
             }
@@ -59,7 +59,7 @@ int PATHI_serviceevent(int slot)
             }
             count++;
             i++;
-            event->Stamp = D_0044F438;
+            event->Stamp = milliseconds;
             event->Index++;
         } while (i < event->Count);
     }

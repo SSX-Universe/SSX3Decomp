@@ -30,8 +30,8 @@ void SFILTER_unpackxapfrestore();
 int SNDDRV_getmastervoice(int id);
 int SNDPKTPLAYI_voicetopackethandle(int id);
 int SNDDRV_getsamplechan(int id);
-int func_003CCEF0(int size);
-void* func_003CCF40(int handle);
+int __nw__Q23Snd12CEAXABLKDecfUi(int size);
+void* __Q23Snd12CEAXABLKDecf(int handle);
 
 void SFILTER_unpackxapfinit(tUnknown003CA610* object, const tUnknown003CA610Source* source)
 {
@@ -44,6 +44,6 @@ void SFILTER_unpackxapfinit(tUnknown003CA610* object, const tUnknown003CA610Sour
     object->Unknown24 = source->Unknown0C;
     object->Unknown28 = 0;
     object->Unknown34 = 0;
-    object->Unknown1C = func_003CCF40(func_003CCEF0(0xA8));
+    object->Unknown1C = __Q23Snd12CEAXABLKDecf(__nw__Q23Snd12CEAXABLKDecfUi(0xA8));
 }
 #endif

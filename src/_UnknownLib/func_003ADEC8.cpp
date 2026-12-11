@@ -36,7 +36,7 @@ void RCMP::PspAvPlayer::Init(const char* videoFile, int videoDataSize, int video
     Unknown5C = 0;
     mDecoder = 0;
     Unknown00 = 0;
-    Unknown70 = 0;
+    mSubtitleArray = 0;
     mFrame = 0;
     Unknown0C = videoFile;
     Unknown10 = audioFile;

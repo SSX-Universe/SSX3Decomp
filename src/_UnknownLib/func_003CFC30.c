@@ -79,7 +79,7 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* pfstate;
-extern unsigned int D_0044F438; // the path tick
+extern unsigned int milliseconds; // the path tick
 extern int debugchannels;          // the log flags
 extern char D_004959D0[];       // the bad node message
 
@@ -130,7 +130,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
         }
         switch ((unsigned int)((unsigned char*)&item->Flags)[1]) {
         case 2: // wait for a time
-            if (D_0044F438 - event->Stamp >= data) {
+            if (milliseconds - event->Stamp >= data) {
                 item->Flags |= 0x4000000;
             }
             break;
@@ -162,7 +162,7 @@ int PATHI_serviceaction(tUnknownPathEvent* event, tUnknownPathItem* item)
                 if (((item->data >> 12) & 0xFFF) != node->Unknown8 >> 20) {
                     ((unsigned char*)&item->Flags)[1] = 2;
                     item->data = timing.Unknown18;
-                    event->Stamp = D_0044F438;
+                    event->Stamp = milliseconds;
                 } else {
                     ((unsigned char*)&item->Flags)[1] = mode;
                 }

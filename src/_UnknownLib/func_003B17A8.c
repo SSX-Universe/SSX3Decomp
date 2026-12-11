@@ -7,7 +7,7 @@ typedef struct {
     int Unknown430;
 } tUnknown0050A088;
 
-extern tUnknown0050A088* D_0050A088[];
+extern tUnknown0050A088* ld[];
 extern int temporal_reference[];
 extern unsigned int picture_coding_type[];
 extern int vbv_delay[];
@@ -23,7 +23,7 @@ void Update_Temporal_Reference_Tacking_Data(void);
 
 void picture_header(void)
 {
-    D_0050A088[0]->Unknown430 = 0;
+    ld[0]->Unknown430 = 0;
     temporal_reference[0] = Get_Bits(0xA);
     picture_coding_type[0] = Get_Bits(3);
     vbv_delay[0] = Get_Bits(0x10);

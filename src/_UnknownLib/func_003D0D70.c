@@ -22,7 +22,7 @@ typedef struct {
     char Unknown38[0x8F0];
 } tUnknownPathSlot;
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern unsigned int pflock;  // the selected id
 extern tUnknownPathPlayer* pfstate;
 extern tUnknownPathSlot pfstates[];
@@ -40,7 +40,7 @@ int PATH_control(unsigned int mask, unsigned int value)
     int i;
     int j;
     unsigned int id;
-    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
+    if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     if (value < 0x80) {

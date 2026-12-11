@@ -7,9 +7,9 @@ typedef struct Func003B1258Obj {
     /* 0x4 */ unsigned int unk4;
 } Func003B1258Obj;
 
-extern Func003B1258Obj* D_0050A088[];
+extern Func003B1258Obj* ld[];
 
 unsigned int Show_Bits(int bits) {
-    return D_0050A088[0]->unk4 >> (32 - bits);
+    return ld[0]->unk4 >> (32 - bits);
 }
 #endif

@@ -76,7 +76,7 @@ typedef struct {
 } tUnknownPathPlayer;
 
 extern tUnknownPathPlayer* pfstate;
-extern unsigned int D_0044F438; // the time now
+extern unsigned int milliseconds; // the time now
 extern unsigned int D_0044F79C; // when the last follow-on was queued
 
 int func_002AEAA8(int sound, int index);
@@ -149,7 +149,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
             if (total <= 0) {
                 hold = -1;
                 if (self->Unknown4C == 0) {
-                    self->Unknown4C = D_0044F438;
+                    self->Unknown4C = milliseconds;
                 }
             }
             self->part = -1;
@@ -187,7 +187,7 @@ int PATHI_queuenode(tUnknownPathTrack* self)
 
                 if (!picked) {
                     if (self->Unknown10C != 0) {
-                        if (self->Unknown10C >= D_0044F438 + 5) {
+                        if (self->Unknown10C >= milliseconds + 5) {
                             return -9999;
                         }
                         self->Unknown10C = 0;
@@ -203,12 +203,12 @@ int PATHI_queuenode(tUnknownPathTrack* self)
                             wait += other.Unknown04;
                         }
                     }
-                    self->Unknown48 = D_0044F438 + wait;
+                    self->Unknown48 = milliseconds + wait;
                 } else {
                     unsigned int mode = self->next->Unknown8 & 0x300;
                     if (mode == 0x100 || mode == 0x300) {
                         self->Unknown48 = 0;
-                        self->Unknown10C = timing.Unknown10 + D_0044F438;
+                        self->Unknown10C = timing.Unknown10 + milliseconds;
                         self->Unknown10C -= self->Unknown10C % 10;
                         return -9999;
                     }
@@ -218,15 +218,15 @@ int PATHI_queuenode(tUnknownPathTrack* self)
                             how = -how;
                             wait = timing.Unknown10 + timing.Unknown04 * how;
                         }
-                        self->Unknown48 = D_0044F438 + wait;
+                        self->Unknown48 = milliseconds + wait;
                     }
                 }
 
-                if (D_0044F438 - D_0044F79C >= self->length >> 1) {
+                if (milliseconds - D_0044F79C >= self->length >> 1) {
                     queued = 1;
                     self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
                                                   (signed char)total, self->part, 0);
-                    D_0044F79C = D_0044F438;
+                    D_0044F79C = milliseconds;
                 }
             } else {
                 self->Unknown48 = 0;

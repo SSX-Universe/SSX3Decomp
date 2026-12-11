@@ -1,26 +1,26 @@
 #include "common.h"
-#include "_UnknownLib/tUnknownSubtitle.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B0340", InitSubtitle__FP16tUnknownSubtitle);
+INCLUDE_ASM("_UnknownLib/func_003B0340", __Q24RCMP11AV_SUBTITLE);
 #ifdef SKIP_ASM
-tUnknownSubtitle* InitSubtitle(tUnknownSubtitle* self)
+// The default subtitle: at (32, 350), 600 by 50, white, centred both ways, with no string id or frame.
+RCMP::AV_SUBTITLE::AV_SUBTITLE()
 {
-    self->Unknown00 = 0x20;
-    self->Unknown04 = 0x15E;
-    self->Unknown08 = 0x258;
-    self->Unknown0C = 0x32;
-    self->Unknown10 = 0xFFFFFFFF;
-    self->Unknown24 = 0xFF;
-    self->Unknown25 = 0xFF;
-    self->Unknown26 = 0xFF;
-    self->Unknown18 = 2;
-    self->Unknown14 = 0xFFFFFFFF;
-    self->Unknown27 = 0xFF;
-    self->Unknown1C = 2;
-    self->Unknown20 = 0;
-    self->Unknown28 = 0;
-    self->Unknown2C = 0;
-    self->Unknown30 = 0;
-    return self;
+    mPosX = 0x20;
+    mPosY = 0x15E;
+    mWidth = 0x258;
+    mHeight = 0x32;
+    mStrID = 0xFFFFFFFF;
+    mA = 0xFF;
+    mR = 0xFF;
+    mG = 0xFF;
+    mJustifyX = JUST_CENTER;
+    mFrameNumber = 0xFFFFFFFF;
+    mB = 0xFF;
+    mJustifyY = JUST_CENTER;
+    mShapeIndex = 0;
+    mTexturePtr = 0;
+    mStringPtr = 0;
+    mWrapStringPtr = 0;
 }
 #endif

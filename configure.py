@@ -194,6 +194,12 @@ UNIT_CFLAGS = {
                # at each class's __tf function, where RTTI off leaves 0. These units emit those functions.
                "src/_UnknownLib/func_0042E200.cpp": " -frtti -G0", "src/_UnknownLib/func_0042E2B0.cpp": " -frtti -G0",
                "src/_UnknownLib/func_0042E458.cpp": " -frtti -G0", "src/_UnknownLib/func_0042E4C8.cpp": " -frtti -G0",
+               # Snd::CEAXABLKDecf::Decode, Snd::CMTBLKDecf::initmut and Decode: retail recomputes this+0x94 (&xap) for
+               # each decodexac call, indexes the state through its base and keeps &mOffset/&mRawframes in
+               # registers, as without -fforce-addr.
+               "src/_UnknownLib/func_003CCF90.cpp": " -fno-force-addr",
+               "src/_UnknownLib/func_003CD6F0.cpp": " -fno-force-addr",
+               "src/_UnknownLib/func_003CDE68.cpp": " -fno-force-addr",
                }
 
 # _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds

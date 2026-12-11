@@ -1,15 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AE2F8", func_003AE2F8);
+INCLUDE_ASM("_UnknownLib/func_003AE2F8", SetSubtitle__Q24RCMP11PspAvPlayerPQ24RCMP17AV_SUBTITLE_ARRAY);
 #ifdef SKIP_ASM
-struct tUnknown003AE2F8 {
-    char Unknown00[0x70];
-    int Unknown70;
-};
-
-// Stores a value in the object (a setter; the class is unknown).
-extern "C" void func_003AE2F8(tUnknown003AE2F8* self, int value)
+void RCMP::PspAvPlayer::SetSubtitle(AV_SUBTITLE_ARRAY* SubtitleArray)
 {
-    self->Unknown70 = value;
+    mSubtitleArray = SubtitleArray;
 }
 #endif

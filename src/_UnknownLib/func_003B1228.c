@@ -8,12 +8,12 @@ typedef struct {
     int Unknown8;
 } tUnknown0050A088;
 
-extern tUnknown0050A088* D_0050A088[];
+extern tUnknown0050A088* ld[];
 void Flush_Buffer(int bits);
 
 void Initialize_Buffer(int value)
 {
-    tUnknown0050A088* state = D_0050A088[0];
+    tUnknown0050A088* state = ld[0];
     state->Unknown0 = value;
     state->Unknown8 = 0;
     state->Unknown4 = 0;

@@ -10,7 +10,7 @@ typedef struct {
     void* Unknown28;
 } tUnknown003C9360;
 
-int func_003CDE68(void* source, int** output, int count);
+int Decode__Q23Snd10CMTBLKDecfPPfi(void* source, int** output, int count);
 void* memset(void* dest, int value, unsigned int size);
 
 // Reads count words, zeroing any the source can't supply.
@@ -20,7 +20,7 @@ int SFILTER_unpackmtf(tUnknown003C9360* object, int count, int unknown, int* out
     if (object->Unknown20 >= object->Unknown1C) {
         return -1;
     }
-    read = func_003CDE68(object->Unknown28, &output, count);
+    read = Decode__Q23Snd10CMTBLKDecfPPfi(object->Unknown28, &output, count);
     object->Unknown20 += read;
     output += read;
     if (read < count) {

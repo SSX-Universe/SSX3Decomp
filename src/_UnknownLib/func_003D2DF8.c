@@ -26,7 +26,7 @@ typedef struct {
     unsigned int Total2;
 } tUnknownPathVoice;
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
 extern int pfstate;           // the selected path player
 
@@ -47,7 +47,7 @@ int PATH_loadsubbank(int pathId, int idx, int userHandle)
     tUnknownPathRequests* table;
     tUnknownPathRequest* entry;
 
-    if (D_0044F42C != 0) {
+    if (inited != 0) {
         if (pflock != 0) {
             return -18;
         }

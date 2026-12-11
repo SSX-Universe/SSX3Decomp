@@ -4,9 +4,6 @@
 #include "synctask.h"
 
 extern char D_00495210[]; // the empty allocation name
-namespace RCMP {
-void* PS2_SONY_CODEC_create(); // makes the Sony codec (an RCMP CODEC)
-}
 
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 
@@ -56,7 +53,7 @@ void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
                 if (kind != 3) {
                     return;
                 }
-                if (decoder->ChooseCodec(static_cast<RCMP::CODEC*>(RCMP::PS2_SONY_CODEC_create()), chunk) != 2) {
+                if (decoder->ChooseCodec(RCMP::PS2_SONY_CODEC_create(), chunk) != 2) {
                     decoder->FreeChosenCodec();
                 }
                 return;

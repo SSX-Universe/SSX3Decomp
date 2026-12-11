@@ -1,11 +1,11 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003AF010", InitArray__FPi);
+INCLUDE_ASM("_UnknownLib/func_003AF010", __Q24RCMP17AV_SUBTITLE_ARRAY);
 #ifdef SKIP_ASM
-void* InitArray(int* p)
+RCMP::AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY()
 {
-    p[0] = 0;
-    p[1] = 0;
-    return p;
+    mSubTitle = 0;
+    mNumberOfSubtitle = 0;
 }
 #endif

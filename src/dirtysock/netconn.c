@@ -10,12 +10,12 @@ typedef struct NetConnIdleT {
     void* ref;
 } NetConnIdleT;
 
-static NetConnIdleT _NetConn_Idle[16];
+static NetConnIdleT _NetConn_IdleList[16];
 
 int NetConnIdleAdd(void (*func)(void* ref, unsigned int tick), void* ref)
 {
     int i;
-    NetConnIdleT* idle = _NetConn_Idle;
+    NetConnIdleT* idle = _NetConn_IdleList;
     for (i = 0; i < 16; i++, idle++) {
         if (idle->func == 0) {
             idle->func = func;
@@ -32,7 +32,7 @@ INCLUDE_ASM("dirtysock/netconn", NetConnIdleDel);
 int NetConnIdleDel(void (*func)(void* ref, unsigned int tick), void* ref)
 {
     int i;
-    NetConnIdleT* idle = _NetConn_Idle;
+    NetConnIdleT* idle = _NetConn_IdleList;
     for (i = 0; i < 16; i++, idle++) {
         if (idle->func == func && idle->ref == ref) {
             idle->func = 0;
@@ -46,8 +46,8 @@ int NetConnIdleDel(void (*func)(void* ref, unsigned int tick), void* ref)
 
 INCLUDE_ASM("dirtysock/netconn", NetConnIdle);
 #ifdef SKIP_ASM
-extern int D_004A4BA0;          // gp+0x1AB0: set once NetConnStartup (netconnps2) has run
-extern unsigned int D_004A4BAC; // gp+0x1ABC: when the rpc layer may next run
+extern int _NetConn_bStarted;          // gp+0x1AB0: set once NetConnStartup (netconnps2) has run
+extern unsigned int _NetConn_uIdleTime; // gp+0x1ABC: when the rpc layer may next run
 void RpcDone(void);       // the rpc layer update (unplaced, see docs/notes/dirtysock_names.md)
 
 void NetConnIdle(void)
@@ -55,14 +55,14 @@ void NetConnIdle(void)
     int i;
     NetConnIdleT* idle;
 
-    if (D_004A4BA0 != 0) {
-        if (RpcElapsed() < D_004A4BAC) {
+    if (_NetConn_bStarted != 0) {
+        if (RpcElapsed() < _NetConn_uIdleTime) {
             return;
         }
-        D_004A4BAC = RpcElapsed() + 5;
+        _NetConn_uIdleTime = RpcElapsed() + 5;
     }
     RpcDone();
-    for (i = 15, idle = _NetConn_Idle; i >= 0; i--, idle++) {
+    for (i = 15, idle = _NetConn_IdleList; i >= 0; i--, idle++) {
         if (idle->func != 0) {
             idle->func(idle->ref, RpcElapsed());
         }

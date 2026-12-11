@@ -22,8 +22,8 @@ typedef struct {
 } tUnknown0044F420;
 
 extern tUnknown00517610 pfstates[];
-extern unsigned char D_0044F42C[];
-extern unsigned char D_0044F42D[];
+extern unsigned char inited[];
+extern unsigned char paused[];
 extern int pflock[];
 extern tUnknown0044F420* pfstate[];
 
@@ -42,14 +42,14 @@ static inline unsigned int has(unsigned int a, unsigned int b)
 void PATH_pause(unsigned int mask, unsigned char val)
 {
     int i, j;
-    if (D_0044F42C[0] == 0)
+    if (inited[0] == 0)
         return;
     if (pflock[0] != 0)
         return;
     if (PATHI_switchproject(-1) == 0)
         return;
     if (mask == 0xFFFFFFFF)
-        D_0044F42D[0] = val;
+        paused[0] = val;
     for (i = 0; i < 4; i++) {
         unsigned int playerMask;
         if (pfstates[i].Unknown34 == 0)

@@ -43,7 +43,7 @@ typedef struct {
 
 extern tUnknownPathPlayer pfstates[];
 extern int pflock;                   // the selected id
-extern unsigned char D_0044F42C;         // set once the library is initialised
+extern unsigned char inited;         // set once the library is initialised
 extern tUnknownPathPlayer* pfstate;   // the selected slot
 
 int PATHI_init(void);
@@ -60,7 +60,7 @@ int PATH_addmapfile(tUnknownPathHeader* file)
     int project;
     int i;
 
-    if (!D_0044F42C) {
+    if (!inited) {
         PATHI_init();
     }
     if (pflock) {

@@ -7,11 +7,11 @@ typedef struct Func003CA000Obj {
     /* 0x1C */ void* unk1C;
 } Func003CA000Obj;
 
-extern void func_003CCF18(void* handle);
+extern void __dl__Q23Snd12CEAXABLKDecfPv(void* handle);
 
 void SFILTER_unpackxafrestore(Func003CA000Obj* obj) {
     if (obj->unk1C != 0) {
-        func_003CCF18(obj->unk1C);
+        __dl__Q23Snd12CEAXABLKDecfPv(obj->unk1C);
     }
 }
 #endif

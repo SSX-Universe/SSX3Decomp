@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03E8", func_003B03E8__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03E8", SetShapeIndex__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B03E8(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetShapeIndex(unsigned int i)
 {
-    settings[8] = value;
+    mShapeIndex = i;
 }
 #endif

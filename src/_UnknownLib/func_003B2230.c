@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003B2230", picture_spatial_scalable_extension);
 #ifdef SKIP_ASM
-extern char* D_0050A088[]; // the stream decoder state
+extern char* ld[]; // the stream decoder state
 extern int lower_layer_temporal_reference[];
 extern int lower_layer_horizontal_offset[];
 extern int lower_layer_vertical_offset[];
@@ -21,7 +21,7 @@ void marker_bit(char* label);
 // marks the stream as spatially scalable (+0x430).
 void picture_spatial_scalable_extension(void)
 {
-    *(int*)(D_0050A088[0] + 0x430) = 1;
+    *(int*)(ld[0] + 0x430) = 1;
     lower_layer_temporal_reference[0] = Get_Bits(10);
     marker_bit(D_00495598);
     lower_layer_horizontal_offset[0] = Get_Bits(0xF);

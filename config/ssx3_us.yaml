@@ -1579,45 +1579,45 @@ segments:
       - [0x2c6128, c, _UnknownLib/func_003C5128]  # needs to be sorted
       - [0x2c61e0, c, _UnknownLib/func_003C51E0]  # needs to be sorted
       - [0x2c61e8, asm]  # func_003C51E8 + func_003C52C8: the second branches into the first
-      - [0x2c62f8, c, _UnknownLib/func_003C52F8]  # needs to be sorted
-      - [0x2c6330, c, _UnknownLib/func_003C5330]  # needs to be sorted
-      - [0x2c6368, c, _UnknownLib/func_003C5368]  # needs to be sorted
-      - [0x2c63a0, c, _UnknownLib/func_003C53A0]  # needs to be sorted
-      - [0x2c63d8, c, _UnknownLib/func_003C53D8]  # needs to be sorted
-      - [0x2c6410, c, _UnknownLib/func_003C5410]  # needs to be sorted
-      - [0x2c6468, c, _UnknownLib/func_003C5468]  # needs to be sorted
-      - [0x2c64c0, c, _UnknownLib/func_003C54C0]  # needs to be sorted
-      - [0x2c6538, c, _UnknownLib/func_003C5538]  # needs to be sorted
-      - [0x2c6600, c, _UnknownLib/func_003C5600]  # needs to be sorted
-      - [0x2c6648, c, _UnknownLib/func_003C5648]  # needs to be sorted
-      - [0x2c6660, c, _UnknownLib/func_003C5660]  # needs to be sorted
-      - [0x2c6710, c, _UnknownLib/func_003C5710]  # needs to be sorted
-      - [0x2c6788, c, _UnknownLib/func_003C5788]  # needs to be sorted
-      - [0x2c67f0, c, _UnknownLib/func_003C57F0]  # needs to be sorted
-      - [0x2c6880, c, _UnknownLib/func_003C5880]  # needs to be sorted
-      - [0x2c6908, c, _UnknownLib/func_003C5908]  # needs to be sorted
-      - [0x2c6998, c, _UnknownLib/func_003C5998]  # needs to be sorted
+      - [0x2c62f8, cpp, _UnknownLib/func_003C52F8]  # needs to be sorted
+      - [0x2c6330, cpp, _UnknownLib/func_003C5330]  # needs to be sorted
+      - [0x2c6368, cpp, _UnknownLib/func_003C5368]  # needs to be sorted
+      - [0x2c63a0, cpp, _UnknownLib/func_003C53A0]  # needs to be sorted
+      - [0x2c63d8, cpp, _UnknownLib/func_003C53D8]  # needs to be sorted
+      - [0x2c6410, cpp, _UnknownLib/func_003C5410]  # needs to be sorted
+      - [0x2c6468, cpp, _UnknownLib/func_003C5468]  # needs to be sorted
+      - [0x2c64c0, cpp, _UnknownLib/func_003C54C0]  # needs to be sorted
+      - [0x2c6538, cpp, _UnknownLib/func_003C5538]  # needs to be sorted
+      - [0x2c6600, cpp, _UnknownLib/func_003C5600]  # needs to be sorted
+      - [0x2c6648, cpp, _UnknownLib/func_003C5648]  # needs to be sorted
+      - [0x2c6660, cpp, _UnknownLib/func_003C5660]  # needs to be sorted
+      - [0x2c6710, cpp, _UnknownLib/func_003C5710]  # needs to be sorted
+      - [0x2c6788, cpp, _UnknownLib/func_003C5788]  # needs to be sorted
+      - [0x2c67f0, cpp, _UnknownLib/func_003C57F0]  # needs to be sorted
+      - [0x2c6880, cpp, _UnknownLib/func_003C5880]  # needs to be sorted
+      - [0x2c6908, cpp, _UnknownLib/func_003C5908]  # needs to be sorted
+      - [0x2c6998, cpp, _UnknownLib/func_003C5998]  # needs to be sorted
       - [0x2c6a28, cpp, _UnknownLib/func_003C5A28]  # needs to be sorted
       - [0x2c6aa0, c, _UnknownLib/func_003C5AA0]  # needs to be sorted
       - [0x2c6aa8, c, _UnknownLib/func_003C5AA8]  # needs to be sorted
       - [0x2c6ab0, c, _UnknownLib/func_003C5AB0]  # needs to be sorted
       - [0x2c6ab8, c, _UnknownLib/func_003C5AB8]  # needs to be sorted
-      - [0x2c6ac0, c, _UnknownLib/func_003C5AC0]  # needs to be sorted
-      - [0x2c6af8, c, _UnknownLib/func_003C5AF8]  # needs to be sorted
+      - [0x2c6ac0, cpp, _UnknownLib/func_003C5AC0]  # needs to be sorted
+      - [0x2c6af8, cpp, _UnknownLib/func_003C5AF8]  # needs to be sorted
       - [0x2c6b30, cpp, _UnknownLib/func_003C5B30]  # needs to be sorted
-      - [0x2c6b80, c, _UnknownLib/func_003C5B80]  # needs to be sorted
-      - [0x2c6bb8, c, _UnknownLib/func_003C5BB8]  # needs to be sorted
+      - [0x2c6b80, cpp, _UnknownLib/func_003C5B80]  # needs to be sorted
+      - [0x2c6bb8, cpp, _UnknownLib/func_003C5BB8]  # needs to be sorted
       - [0x2c6bf0, c, _UnknownLib/func_003C5BF0]  # needs to be sorted
-      - [0x2c6bf8, c, _UnknownLib/func_003C5BF8]  # needs to be sorted
-      - [0x2c6c30, c, _UnknownLib/func_003C5C30]  # needs to be sorted
-      - [0x2c6df0, c, _UnknownLib/func_003C5DF0]  # needs to be sorted
-      - [0x2c6e08, c, _UnknownLib/func_003C5E08]  # needs to be sorted
-      - [0x2c6e30, c, _UnknownLib/func_003C5E30]  # needs to be sorted
-      - [0x2c6e58, c, _UnknownLib/func_003C5E58]  # needs to be sorted
-      - [0x2c6ed0, c, _UnknownLib/func_003C5ED0]  # needs to be sorted
-      - [0x2c6f18, c, _UnknownLib/func_003C5F18]  # needs to be sorted
+      - [0x2c6bf8, cpp, _UnknownLib/func_003C5BF8]  # needs to be sorted
+      - [0x2c6c30, cpp, _UnknownLib/func_003C5C30]  # needs to be sorted
+      - [0x2c6df0, cpp, _UnknownLib/func_003C5DF0]  # needs to be sorted
+      - [0x2c6e08, cpp, _UnknownLib/func_003C5E08]  # needs to be sorted
+      - [0x2c6e30, cpp, _UnknownLib/func_003C5E30]  # needs to be sorted
+      - [0x2c6e58, cpp, _UnknownLib/func_003C5E58]  # needs to be sorted
+      - [0x2c6ed0, cpp, _UnknownLib/func_003C5ED0]  # needs to be sorted
+      - [0x2c6f18, cpp, _UnknownLib/func_003C5F18]  # needs to be sorted
       - [0x2c6f70, cpp, _UnknownLib/func_003C5F70]  # needs to be sorted
-      - [0x2c6fd0, c, _UnknownLib/func_003C5FD0]  # needs to be sorted
+      - [0x2c6fd0, cpp, _UnknownLib/func_003C5FD0]  # needs to be sorted
       - [0x2c7018, cpp, snd/cmn/ssysserv]
       - [0x2c7158, cpp, _UnknownLib/func_003C6158]  # needs to be sorted
       - [0x2c7240, c, _UnknownLib/func_003C6240]  # needs to be sorted
@@ -1638,7 +1638,7 @@ segments:
       - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted
       - [0x2c8600, c, _UnknownLib/func_003C7600]  # needs to be sorted
       - [0x2c8828, c, _UnknownLib/func_003C7828]  # needs to be sorted
-      - [0x2c8aa8, cpp, _Unknown/func_003C7AA8]  # needs to be sorted
+      - [0x2c8aa8, c, _Unknown/func_003C7AA8]  # needs to be sorted
       - [0x2c8ab0, c, _UnknownLib/func_003C7AB0]  # needs to be sorted
       - [0x2c8cc0, c, _UnknownLib/func_003C7CC0]  # needs to be sorted
       - [0x2c8ce0, c, _UnknownLib/func_003C7CE0]  # needs to be sorted
@@ -1740,29 +1740,29 @@ segments:
       - [0x2cd928, c, _UnknownLib/func_003CC928]  # needs to be sorted
       - [0x2cd938, c, _UnknownLib/func_003CC938]  # needs to be sorted
       - [0x2cda08, c, _UnknownLib/func_003CCA08]  # needs to be sorted
-      - [0x2cdef0, c, _UnknownLib/func_003CCEF0]  # needs to be sorted
-      - [0x2cdf18, c, _UnknownLib/func_003CCF18]  # needs to be sorted
-      - [0x2cdf40, c, _UnknownLib/func_003CCF40]  # needs to be sorted
-      - [0x2cdf60, c, _UnknownLib/func_003CCF60]  # needs to be sorted
-      - [0x2cdf90, c, _UnknownLib/func_003CCF90]  # needs to be sorted
+      - [0x2cdef0, cpp, _UnknownLib/func_003CCEF0]  # needs to be sorted
+      - [0x2cdf18, cpp, _UnknownLib/func_003CCF18]  # needs to be sorted
+      - [0x2cdf40, cpp, _UnknownLib/func_003CCF40]  # needs to be sorted
+      - [0x2cdf60, cpp, _UnknownLib/func_003CCF60]  # needs to be sorted
+      - [0x2cdf90, cpp, _UnknownLib/func_003CCF90]  # needs to be sorted
       - [0x2ce138, cpp, _UnknownLib/func_003CD138]  # needs to be sorted
-      - [0x2ce190, c, _UnknownLib/func_003CD190]  # needs to be sorted
-      - [0x2ce1a8, c, _UnknownLib/func_003CD1A8]  # needs to be sorted
-      - [0x2ce1d0, c, _UnknownLib/func_003CD1D0]  # needs to be sorted
+      - [0x2ce190, cpp, _UnknownLib/func_003CD190]  # needs to be sorted
+      - [0x2ce1a8, cpp, _UnknownLib/func_003CD1A8]  # needs to be sorted
+      - [0x2ce1d0, cpp, _UnknownLib/func_003CD1D0]  # needs to be sorted
       - [0x2ce1f8, c, _UnknownLib/func_003CD1F8]  # needs to be sorted
       - [0x2ce260, c, _UnknownLib/func_003CD260]  # needs to be sorted
       - [0x2ce2b0, c, _UnknownLib/func_003CD2B0]  # needs to be sorted
       - [0x2ce518, c, _UnknownLib/func_003CD518]  # needs to be sorted
       - [0x2ce590, c, _UnknownLib/func_003CD590]  # needs to be sorted
       - [0x2ce690, c, _UnknownLib/func_003CD690]  # needs to be sorted
-      - [0x2ce6f0, c, _UnknownLib/func_003CD6F0]  # needs to be sorted
+      - [0x2ce6f0, cpp, _UnknownLib/func_003CD6F0]  # needs to be sorted
       - [0x2ce878, c, _UnknownLib/func_003CD878]  # needs to be sorted
-      - [0x2cedb8, c, _UnknownLib/func_003CDDB8]  # needs to be sorted
-      - [0x2cede8, c, _UnknownLib/func_003CDDE8]  # needs to be sorted
-      - [0x2cee68, c, _UnknownLib/func_003CDE68]  # needs to be sorted
-      - [0x2cf078, c, _UnknownLib/func_003CE078]  # needs to be sorted
-      - [0x2cf0b8, c, _UnknownLib/func_003CE0B8]  # needs to be sorted
-      - [0x2cf0d8, c, _UnknownLib/func_003CE0D8]  # needs to be sorted
+      - [0x2cedb8, cpp, _UnknownLib/func_003CDDB8]  # needs to be sorted
+      - [0x2cede8, cpp, _UnknownLib/func_003CDDE8]  # needs to be sorted
+      - [0x2cee68, cpp, _UnknownLib/func_003CDE68]  # needs to be sorted
+      - [0x2cf078, cpp, _UnknownLib/func_003CE078]  # needs to be sorted
+      - [0x2cf0b8, cpp, _UnknownLib/func_003CE0B8]  # needs to be sorted
+      - [0x2cf0d8, cpp, _UnknownLib/func_003CE0D8]  # needs to be sorted
       - [0x2cf0e0, c, _UnknownLib/func_003CE0E0]  # needs to be sorted
       - [0x2cf118, c, _UnknownLib/func_003CE118]  # needs to be sorted
       - [0x2cf198, cpp, _UnknownLib/SNDPLATFORM_packetoverhead]  # needs to be sorted

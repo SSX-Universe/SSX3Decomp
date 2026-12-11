@@ -22,7 +22,7 @@ typedef struct {
 } tUnknown0044F420;
 
 extern tUnknown00517610 pfstates[];
-extern unsigned char D_0044F42C[];
+extern unsigned char inited[];
 extern int pflock[];
 extern tUnknown0044F420* pfstate[];
 
@@ -40,7 +40,7 @@ void pathxSND_stop(int sound);
 void PATH_stop(unsigned int mask)
 {
     int i, j;
-    if (D_0044F42C[0] == 0)
+    if (inited[0] == 0)
         return;
     if (pflock[0] != 0)
         return;

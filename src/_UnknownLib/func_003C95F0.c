@@ -7,11 +7,11 @@ typedef struct Func003C95F0Obj {
     /* 0x1C */ void* unk1C;
 } Func003C95F0Obj;
 
-extern void func_003CD1D0(void* handle);
+extern void __dl__Q23Snd10CMTBLKDecfPv(void* handle);
 
 void SFILTER_unpackmtlfrestore(Func003C95F0Obj* obj) {
     if (obj->unk1C != 0) {
-        func_003CD1D0(obj->unk1C);
+        __dl__Q23Snd10CMTBLKDecfPv(obj->unk1C);
     }
 }
 #endif

@@ -15,7 +15,7 @@ typedef struct {
     char Unknown38[0x8F0];
 } tUnknownPathSlot;
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern signed char volscale;   // the global level
 extern unsigned int pflock;  // the selected id
 extern tUnknownPathPlayer* pfstate;
@@ -34,7 +34,7 @@ void PATH_volume(unsigned int mask, signed char level)
     int i;
     int j;
     unsigned int id;
-    if (D_0044F42C == 0) {
+    if (inited == 0) {
         return;
     }
     if (pflock != 0) {

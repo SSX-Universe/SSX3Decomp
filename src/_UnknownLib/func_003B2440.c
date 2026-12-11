@@ -2,8 +2,8 @@
 
 INCLUDE_ASM("_UnknownLib/func_003B2440", Update_Temporal_Reference_Tacking_Data);
 #ifdef SKIP_ASM
-extern char D_00509648[];
-extern char* D_0050A088[];
+extern char base[];
+extern char* ld[];
 extern int temporal_reference[];
 extern int picture_coding_type[];
 extern int D_0044C378[];
@@ -15,7 +15,7 @@ extern int True_Framenum[];
 
 void Update_Temporal_Reference_Tacking_Data(void)
 {
-    if (D_0050A088[0] != D_00509648) {
+    if (ld[0] != base) {
         return;
     }
     if (picture_coding_type[0] != 3) {

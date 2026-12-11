@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03B8", func_003B03B8__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03B8", SetWidth__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B03B8(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetWidth(unsigned int Width)
 {
-    settings[2] = value;
+    mWidth = Width;
 }
 #endif

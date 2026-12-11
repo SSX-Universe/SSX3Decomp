@@ -13,7 +13,7 @@ struct tUnknownLayerData {
     /* 0x414 */ int LoadNonIntraMatrix;
 };
 
-extern struct tUnknownLayerData* D_0050A088;
+extern struct tUnknownLayerData* ld;
 extern int horizontal_size; // horizontal size
 extern int vertical_size; // vertical size
 extern int aspect_ratio_information; // aspect ratio code
@@ -21,7 +21,7 @@ extern int frame_rate_code; // frame rate code
 extern int bit_rate_value; // bit rate value
 extern int vbv_buffer_size; // vbv buffer size
 extern int constrained_parameters_flag; // constrained parameters flag
-extern unsigned char D_0044C218[]; // the zigzag scan order
+extern unsigned char scan[]; // the zigzag scan order
 extern unsigned char default_intra_quantizer_matrix[]; // the default intra matrix
 extern char D_00495450[];          // "sequence_header"
 
@@ -35,7 +35,7 @@ void extension_and_user_data(void);        // extension and user data
 void sequence_header(void)
 {
     int i;
-    int pos = D_0050A088->Unknown000[0]; /* the reference decoder reads the bit position for a trace; unused */
+    int pos = ld->Unknown000[0]; /* the reference decoder reads the bit position for a trace; unused */
     horizontal_size = Get_Bits(12);
     vertical_size = Get_Bits(12);
     aspect_ratio_information = Get_Bits(4);
@@ -44,27 +44,27 @@ void sequence_header(void)
     marker_bit(D_00495450);
     vbv_buffer_size = Get_Bits(10);
     constrained_parameters_flag = Get_Bits(1);
-    if ((D_0050A088->LoadIntraMatrix = Get_Bits(1)) != 0) {
+    if ((ld->LoadIntraMatrix = Get_Bits(1)) != 0) {
         for (i = 0; i < 64; i++) {
-            D_0050A088->IntraMatrix[D_0044C218[i]] = Get_Bits(8);
+            ld->IntraMatrix[scan[i]] = Get_Bits(8);
         }
     } else {
         for (i = 0; i < 64; i++) {
-            D_0050A088->IntraMatrix[i] = default_intra_quantizer_matrix[i];
+            ld->IntraMatrix[i] = default_intra_quantizer_matrix[i];
         }
     }
-    if ((D_0050A088->LoadNonIntraMatrix = Get_Bits(1)) != 0) {
+    if ((ld->LoadNonIntraMatrix = Get_Bits(1)) != 0) {
         for (i = 0; i < 64; i++) {
-            D_0050A088->NonIntraMatrix[D_0044C218[i]] = Get_Bits(8);
+            ld->NonIntraMatrix[scan[i]] = Get_Bits(8);
         }
     } else {
         for (i = 0; i < 64; i++) {
-            D_0050A088->NonIntraMatrix[i] = 16;
+            ld->NonIntraMatrix[i] = 16;
         }
     }
     for (i = 0; i < 64; i++) {
-        D_0050A088->ChromaIntraMatrix[i] = D_0050A088->IntraMatrix[i];
-        D_0050A088->ChromaNonIntraMatrix[i] = D_0050A088->NonIntraMatrix[i];
+        ld->ChromaIntraMatrix[i] = ld->IntraMatrix[i];
+        ld->ChromaNonIntraMatrix[i] = ld->NonIntraMatrix[i];
     }
     extension_and_user_data();
 }

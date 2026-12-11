@@ -9,7 +9,7 @@ struct tUnknownLayerData {
     /* 0x424 */ int ScalableMode;
 };
 
-extern struct tUnknownLayerData* D_0050A088;
+extern struct tUnknownLayerData* ld;
 extern int layer_id;
 extern int profile_and_level_indication; // profile and level
 extern int progressive_sequence; // progressive sequence
@@ -20,8 +20,8 @@ extern int frame_rate_extension_d; // frame rate extension denominator
 extern int frame_rate_code; // frame rate code
 extern int bit_rate_value; // bit rate value
 extern int vbv_buffer_size; // vbv buffer size
-extern int D_005094EC; // profile
-extern int D_005094F0; // level
+extern int profile; // profile
+extern int level; // level
 extern int horizontal_size; // horizontal size
 extern int vertical_size; // vertical size
 extern float bit_rate;  // bit rate in bits per second (value * 400)
@@ -40,7 +40,7 @@ void sequence_extension(void)
     int verticalExtension;
     int bitRateExtension;
     int vbvExtension;
-    struct tUnknownLayerData* layer = D_0050A088;
+    struct tUnknownLayerData* layer = ld;
     layer->Mpeg2Flag = 1;
     layer->ScalableMode = 0;
     layer_id = 0;
@@ -58,12 +58,12 @@ void sequence_extension(void)
     frame_rate = frame_rate_Table[frame_rate_code] * ((float)(frame_rate_extension_n + 1) / (float)(frame_rate_extension_d + 1));
     if ((profile_and_level_indication >> 7) & 1) {
         if ((profile_and_level_indication & 0xF) == 5) {
-            D_005094EC = 133;
-            D_005094F0 = 8;
+            profile = 133;
+            level = 8;
         }
     } else {
-        D_005094EC = profile_and_level_indication >> 4;
-        D_005094F0 = profile_and_level_indication & 0xF;
+        profile = profile_and_level_indication >> 4;
+        level = profile_and_level_indication & 0xF;
     }
     horizontal_size = (horizontalExtension << 12) | (horizontal_size & 0xFFF);
     vertical_size = (verticalExtension << 12) | (vertical_size & 0xFFF);

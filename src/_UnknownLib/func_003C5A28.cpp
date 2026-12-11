@@ -1,24 +1,24 @@
 #include "common.h"
-#include "snd.h"
+#include "sndsysopts.h"
+#include "sndsystem.h"
 
-INCLUDE_ASM("_UnknownLib/func_003C5A28", SNDPLATFORM_getresamplequality__FiPf);
+INCLUDE_ASM("_UnknownLib/func_003C5A28", GetResampleQuality__Q23Snd6SystemQ23Snd6DevicePf);
 #ifdef SKIP_ASM
-// Gets one of the two resample qualities from the system options as a fraction: which = 0 the main CPU's, 1 the
-// IOP's; anything else is an error (-5).
-int SNDPLATFORM_getresamplequality(int which, float* out)
+// Gives the resample quality of the main CPU or the IOP as a fraction.
+Snd::Result Snd::System::GetResampleQuality(Device device, float* pQuality)
 {
-    SNDSYSOPTS options;
-    SNDSYS_getopts(&options);
-    switch (which) {
-    case 0:
-        *out = options.set.resamplequality * 0.01f;
+    SNDSYSOPTS sso;
+    SNDSYS_getopts(&sso);
+    switch (device) {
+    case DEVICE_MAIN:
+        *pQuality = sso.set.resamplequality * 0.01f;
         break;
-    case 1:
-        *out = options.set.iopcpuresamplequality * 0.01f;
+    case DEVICE_IOP:
+        *pQuality = sso.set.iopcpuresamplequality * 0.01f;
         break;
     default:
-        return -5;
+        return RESULT_ERR_INVOPT;
     }
-    return 0;
+    return RESULT_OK;
 }
 #endif

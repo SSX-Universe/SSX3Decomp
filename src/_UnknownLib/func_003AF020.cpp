@@ -1,26 +1,6 @@
 #include "common.h"
 #include "movie/movieplayer.h"
-
-namespace RCMP {
-// A subtitle (0x34 bytes). Only its destructor matters here.
-class AV_SUBTITLE {
-public:
-    ~AV_SUBTITLE() {}
-    static void operator delete[](void* ptr) { rcmp_sys.Free(ptr); }
-
-    char Unknown00[0x34];
-};
-
-// The subtitle array of a movie: the entries and their count.
-class AV_SUBTITLE_ARRAY {
-public:
-    ~AV_SUBTITLE_ARRAY();
-    static void operator delete(void* ptr) { rcmp_sys.Free(ptr); }
-
-    /* 0x0 */ AV_SUBTITLE* mSubTitle;
-    /* 0x4 */ int mNumberOfSubtitle;
-};
-}
+#include "_UnknownLib/avsubtitle.h"
 
 INCLUDE_ASM("_UnknownLib/func_003AF020", _$_Q24RCMP17AV_SUBTITLE_ARRAY);
 #ifdef SKIP_ASM

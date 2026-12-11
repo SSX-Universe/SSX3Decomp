@@ -17,7 +17,7 @@ typedef struct {
     char Unknown38[0x8F0];
 } tUnknownPathSlot;
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern unsigned int pflock;  // the selected id
 extern tUnknownPathPlayer* pfstate;
 extern tUnknownPathSlot pfstates[];
@@ -35,7 +35,7 @@ void PATH_fade(unsigned int mask, int volume, int milliseconds)
     int i;
     int j;
     unsigned int id;
-    if (D_0044F42C == 0) {
+    if (inited == 0) {
         return;
     }
     if (pflock != 0) {

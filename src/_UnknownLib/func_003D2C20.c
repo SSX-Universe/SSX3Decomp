@@ -15,7 +15,7 @@ typedef struct {
     int* Table;    // each voice's first entry, as a word offset into the data
 } tUnknownPathPlayer;
 
-extern unsigned char D_0044F42C; // the path system is up
+extern unsigned char inited; // the path system is up
 extern int pflock;           // the selected path id
 extern tUnknownPathPlayer* pfstate; // the selected path player
 
@@ -42,7 +42,7 @@ int PATH_bytesperms(int pathId, int multiplier)
 
     ratio = 0.0f;
     max = 0.0f;
-    if (D_0044F42C == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
+    if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
         return -18;
     }
     if (PATHI_switchvoice(pathId & 0xFF000000) == 0) {

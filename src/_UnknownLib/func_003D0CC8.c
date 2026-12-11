@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("_UnknownLib/func_003D0CC8", PATHI_trackstatus);
 #ifdef SKIP_ASM
-extern int D_0044F438[];   // the path tick (first word)
+extern int milliseconds[];   // the path tick (first word)
 extern char* pfstate[]; // the selected player (first word)
 int PATHI_beatinfo(char* voice, int* timing); // fills in the voice's current segment timing, negative when none
 
@@ -20,7 +20,7 @@ int PATHI_trackstatus(char* pathVoice)
         startTick = *(unsigned int*)(pathVoice + 0x4C);
         *(int*)(pathVoice + 0x100) = 2;
         if (startTick != 0) {
-            if ((unsigned int)D_0044F438[0] >= startTick) {
+            if ((unsigned int)milliseconds[0] >= startTick) {
                 *(int*)(pathVoice + 0x100) = 4;
             } else {
                 *(int*)(pathVoice + 0x100) = 3;

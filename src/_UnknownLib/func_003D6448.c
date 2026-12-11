@@ -12,13 +12,13 @@ typedef struct {
     int Unknown54;
 } tUnknown003D6448;
 
-extern int D_0044F438[];
+extern int milliseconds[];
 int pathxSND_getdrylevel(int id);
 
 void PATHI_customdrylevelfade(tUnknown003D6448* object, int value1, int value2)
 {
     int result;
-    object->Unknown18 = D_0044F438[0];
+    object->Unknown18 = milliseconds[0];
     object->Unknown1D = value2;
     result = pathxSND_getdrylevel(object->Unknown54);
     object->Unknown1E = value1;

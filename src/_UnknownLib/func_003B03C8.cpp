@@ -1,9 +1,10 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
-INCLUDE_ASM("_UnknownLib/func_003B03C8", func_003B03C8__FPii);
+INCLUDE_ASM("_UnknownLib/func_003B03C8", SetStrID__Q24RCMP11AV_SUBTITLEUi);
 #ifdef SKIP_ASM
-void func_003B03C8(int* settings, int value)
+void RCMP::AV_SUBTITLE::SetStrID(unsigned int StrID)
 {
-    settings[4] = value;
+    mStrID = StrID;
 }
 #endif

@@ -1,27 +1,26 @@
 #include "common.h"
+#include "_UnknownLib/avsubtitle.h"
 
 // The justification keyword table and its values, copied into locals by value like an initialised local array.
 struct tUnknownJustifyNames {
     const char* names[5];
 };
 struct tUnknownJustifyValues {
-    unsigned int values[5];
+    RCMP::AV_SUBTITLE::JUSTIFY_ENUM values[5];
 };
 extern const tUnknownJustifyNames D_00495290;
 extern const tUnknownJustifyValues D_004952A8;
 
-int MyStrCmpi(const char* a, const char* b); // case-insensitive compare
 
-INCLUDE_ASM("_UnknownLib/func_003AF428", ParseJustify__FPcUi);
+INCLUDE_ASM("_UnknownLib/func_003AF428", FindJust__FPcUi);
 #ifdef SKIP_ASM
-// Parses a justification keyword (RIGHT, TOP, CENTER, LEFT, BOTTOM) into its value (FindJust in DevvyDont's decomp;
-// name kept func_): ends the word at the first tab or carriage return, compares it case-insensitively with the names
+// Parses a justification keyword (RIGHT, TOP, CENTER, LEFT, BOTTOM) into its value (PSP name): ends the word at the first tab or carriage return, compares it case-insensitively with the names
 // and returns the matching value (0xFFFFFFFF for an unknown word), then restores the character.
-unsigned int ParseJustify(char* text, unsigned int length)
+RCMP::AV_SUBTITLE::JUSTIFY_ENUM FindJust(char* text, unsigned int length)
 {
     unsigned int i;
     char ch = '\t';
-    unsigned int justify;
+    RCMP::AV_SUBTITLE::JUSTIFY_ENUM justify;
     unsigned int j;
 
     for (i = 0; i < length; i++) {
@@ -34,7 +33,7 @@ unsigned int ParseJustify(char* text, unsigned int length)
     }
     tUnknownJustifyNames names = D_00495290;
     tUnknownJustifyValues values = D_004952A8;
-    justify = 0xFFFFFFFF;
+    justify = (RCMP::AV_SUBTITLE::JUSTIFY_ENUM)-1;
     for (j = 0; j < 5; j++) {
         if (MyStrCmpi(names.names[j], text) == 0) {
             justify = values.values[j];
