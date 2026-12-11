@@ -11,14 +11,14 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,830 | 98.36% |
+| Matching | 13,828 | 98.36% |
 | Partial | 229 | 1.63% |
 | Not started | 2 | 0.01% |
-| **Total** | **14,061** | |
+| **Total** | **14,059** | |
 
-Code matched: 2,748,844 of 3,135,772 bytes (87.66%).
+Code matched: 2,748,828 of 3,135,756 bytes (87.66%).
 
-Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
+Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
 ## Per-file summary
 
@@ -803,6 +803,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/strconv` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/abortmsg` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/memmove` | 2 | 0 | 0 | 2 |
+| `realcore/system/cmn/ssort` | 2 | 0 | 0 | 2 |
 | `realcore/system/cmn/validadr` | 2 | 0 | 0 | 2 |
 | `render/bezierman` | 2 | 0 | 0 | 2 |
 | `render/detailSystem` | 2 | 0 | 0 | 2 |
@@ -836,15 +837,12 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx_tail` | 2 | 0 | 0 | 2 |
 | `visualfx/fxloader` | 2 | 0 | 0 | 2 |
 | `visualfx/visualeffectsman` | 2 | 0 | 0 | 2 |
-| `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
-| `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `bx/dynamicmem_tail` | 0 | 1 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
 | `decoder/ps2/rcmp_ps2_sony_codec_chunk_types` | 1 | 0 | 0 | 1 |
+| `dirtysock/dnasimportsend` | 1 | 0 | 0 | 1 |
 | `dirtysock/lobbysort` | 0 | 1 | 0 | 1 |
 | `fe/all_in_one_fe` | 1 | 0 | 0 | 1 |
 | `inline/aifwddiff_340970` | 1 | 0 | 0 | 1 |
@@ -924,7 +922,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/system/cmn/crc` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memclear` | 1 | 0 | 0 | 1 |
 | `realcore/system/cmn/memfill` | 1 | 0 | 0 | 1 |
-| `realcore/system/cmn/ssort` | 1 | 0 | 0 | 1 |
 | `realcore/system/ps2/timermode` | 1 | 0 | 0 | 1 |
 | `render/renderToggles` | 1 | 0 | 0 | 1 |
 | `render/texref` | 1 | 0 | 0 | 1 |
@@ -1031,38 +1028,6 @@ Only files with at least one Matching or Partial function are listed here; files
 ## Full per-file breakdown
 
 Every unit, including ones with no progress yet. Matching and Partial functions are listed individually with their match percentage; Not Started functions are only counted (there's nothing to report per-function until an implementation is attempted).
-
-### `_Unknown/func_003FD908`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `_dnasimportsend()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00410408`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00410408()` | Matching | 100.00% | 8 |
-
-### `_Unknown/func_00410C10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_00410C10()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003E6428`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003E6428` | Matching | 87.50% | 32 |
 
 ### `ai/ai`
 
@@ -4294,6 +4259,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `DispListChange` | Matching | 87.50% | 32 |
 | `DispListDirty` | Matching | 87.50% | 32 |
 | `DispListGet` | Matching | 83.33% | 24 |
+
+### `dirtysock/dnasimportsend`
+
+1 matching, 0 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_dnasimportsend()` | Matching | 100.00% | 8 |
 
 ### `dirtysock/lobbyapi`
 
@@ -15373,11 +15346,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/system/cmn/ssort`
 
-1 matching, 0 partial, 0 not started (1 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SORT_shell` | Matching | 98.12% | 256 |
+| `func_003E6428(int, const char*)` | Matching | 87.50% | 32 |
 
 ### `realcore/system/cmn/systask`
 
