@@ -875,13 +875,12 @@ void cDebugMenuScreen::update()
         case 11:
             if (key == 3) {
                 Unknown8C34 = (Unknown8C34 + 1) % cAudioInterface::bxAudio()->Unknown6234;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
             } else if (key == 2) {
                 int count = cAudioInterface::bxAudio()->Unknown6234;
                 Unknown8C34 = (Unknown8C34 + count - 1) % cAudioInterface::bxAudio()->Unknown6234;
-            } else {
-                break;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
             }
-            cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
             break;
         case 12: {
             if (key == 6) {

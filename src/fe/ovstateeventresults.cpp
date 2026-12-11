@@ -1280,7 +1280,15 @@ void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
 
     cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
     int medal = cGameModeMan::iRanking[human];
-    if (medal == 0 || medal == 1 || medal == 2 || medal == 3) {
+    // Medals 0-3 are wins. Separate tests keep retail's ==0/==1/==2/!=3 branch chain (an || folds into a range test).
+    if (medal == 0)
+        goto won;
+    if (medal == 1)
+        goto won;
+    if (medal == 2)
+        goto won;
+    if (medal == 3) {
+    won:
         help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
     } else if (static_cast<unsigned int>(event - 6) < 3) {
         help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));

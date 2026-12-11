@@ -160,7 +160,7 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
         } else if (alignY > 0) {
             pos.y -= scale.y * line->height;
         }
-        float midY = pos.y + scale.y * line->height * 0.5f;
+        float midY = pos.y + line->height * scale.y * 0.5f;
         float fontY = line->fontOffsetY * scale.y;
         tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
@@ -3095,18 +3095,20 @@ void cBXLoadIndicator::Render()
     mpFont->ShadowColor = tARGB(1.0f, 0.0f, 0.0f, 0.0f);
     mpFont->ShadowOffset = *reinterpret_cast<t2Vector*>(&sShadowOffset);
     float width = mpFont->textExtent(mpFont->Scale.x, mpFont->Scale.y, mpLoadText, 0, false);
-    float x = 620.0f - width;
-    float y = 445.0f - mpFont->getMaxCharHeight() * 0.35f;
+    t4Vector pos(620.0f - width, 445.0f - mpFont->getMaxCharHeight() * 0.35f, 0.0f, 1.0f);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(31);
-    mpFont->text(x, y, mpLoadText);
+    mpFont->text(pos.x, pos.y, mpLoadText);
     mpFont->ShadowOffset = t2Vector(2.0f, 2.0f);
-    t4Vector pos(x - 17.0f, y, 0.0f, 1.0f);
-    t2Vector size(pulse * 18.0f, 18.0f);
+    // The spinner sits left of the text on the 445 line (retail resets y, not the text's raised y).
+    pos.x -= 17.0f;
+    pos.y = 445.0f;
+    t2Vector size;
     t2Vector uv0(0.0f, 0.0f);
+    size.x = pulse * 18.0f;
+    size.y = 18.0f;
     t2Vector uv1(1.0f, 1.0f);
-    tARGB colour(1.0f, 1.0f, 1.0f, 1.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_textureState.m_texid[0] = cGraphicsMan::TheGraphicsMan->m_EffectTexMap[70];
-    cGraphicsMan::TheGraphicsMan->DrawSprite(pos, size, uv0, uv1, colour);
+    cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(70), 0);
+    cGraphicsMan::TheGraphicsMan->DrawSprite(pos, size, uv0, uv1, tARGB(1.0f, 1.0f, 1.0f, 1.0f));
     cGraphicsMan::TheGraphicsMan->PopView();
     cGraphicsMan::TheGraphicsMan->PopViewport();
     cGraphicsMan::TheGraphicsMan->PopDrawState();

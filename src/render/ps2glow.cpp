@@ -312,8 +312,9 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[3] = 0xE;
     p[4] = static_cast<unsigned int>(Unknown5A84) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
     p[5] = 0x4C; // FRAME_1
-    int centreX = ((full - GetScreenWidth()) >> 1) << 4;
-    int centreY = ((full - GetScreenHeight()) >> 1) << 4;
+    // The restored XYOFFSET is the plain centring offset (retail reloads 0x1000 here; full now holds the Y offset).
+    int centreX = ((0x1000 - GetScreenWidth()) >> 1) << 4;
+    int centreY = ((0x1000 - GetScreenHeight()) >> 1) << 4;
     p[6] = centreX | (static_cast<unsigned long>(centreY) << 32);
     p[7] = 0x18; // XYOFFSET_1
     p[8] = Scissor.X | (static_cast<unsigned long>(Scissor.X - 1 + Scissor.W) << 16)
