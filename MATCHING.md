@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,845 | 98.48% |
-| Partial | 212 | 1.51% |
+| Matching | 13,850 | 98.51% |
+| Partial | 207 | 1.47% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,762,036 of 3,135,756 bytes (88.08%).
+Code matched: 2,765,932 of 3,135,756 bytes (88.21%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -61,7 +61,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/menu_2D39F8` | 73 | 0 | 0 | 73 |
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
 | `be/beintplayer` | 66 | 0 | 0 | 66 |
-| `fe/festatenetconfig` | 64 | 2 | 0 | 66 |
+| `fe/festatenetconfig` | 65 | 1 | 0 | 66 |
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/festateoptions` | 62 | 1 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
@@ -185,7 +185,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistatestack` | 24 | 0 | 0 | 24 |
 | `ai/aistate` | 23 | 0 | 0 | 23 |
 | `bx/ps2main` | 23 | 0 | 0 | 23 |
-| `fe/fereal` | 22 | 1 | 0 | 23 |
+| `fe/fereal` | 23 | 0 | 0 | 23 |
 | `fe/festatememcard` | 22 | 1 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `inline/uitextscroll_3A62A0` | 23 | 0 | 0 | 23 |
@@ -276,7 +276,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatebigradio_1E0510` | 16 | 0 | 0 | 16 |
 | `inline/ssxaudio_2BAD30` | 16 | 0 | 0 | 16 |
 | `inline/uitext_3A5DA8` | 16 | 0 | 0 | 16 |
-| `lib/spch/spchbank` | 15 | 1 | 0 | 16 |
+| `lib/spch/spchbank` | 16 | 0 | 0 | 16 |
 | `main/gamemode` | 16 | 0 | 0 | 16 |
 | `object/parentmodifier` | 15 | 1 | 0 | 16 |
 | `realcore/system/ps2/threads` | 16 | 0 | 0 | 16 |
@@ -338,7 +338,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 12 | 0 | 0 | 12 |
-| `bx/cubicspline` | 11 | 1 | 0 | 12 |
+| `bx/cubicspline` | 12 | 0 | 0 | 12 |
 | `camera/race/midslightsidechasealgo` | 12 | 0 | 0 | 12 |
 | `inline/debugfe_1DB528` | 12 | 0 | 0 | 12 |
 | `inline/detailsystem_396960` | 12 | 0 | 0 | 12 |
@@ -492,7 +492,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
 | `lib/path/pathaction` | 6 | 1 | 0 | 7 |
 | `lib/path/pathdebug` | 7 | 0 | 0 | 7 |
-| `main/occlude` | 6 | 1 | 0 | 7 |
+| `main/occlude` | 7 | 0 | 0 | 7 |
 | `mem/memclass` | 7 | 0 | 0 | 7 |
 | `mem/memstd` | 7 | 0 | 0 | 7 |
 | `object/boostmodifier` | 7 | 0 | 0 | 7 |
@@ -3151,7 +3151,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `bx/cubicspline`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3165,7 +3165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCubicSplineInterpolant::initAsClamped(int, float, float)` | Matching | 95.45% | 88 |
 | `cCubicSplineInterpolant::~cCubicSplineInterpolant(void)` | Matching | 94.44% | 72 |
 | `cCubicSplineInterpolant::SpewSplineNumbers` | Matching | 94.44% | 72 |
-| `cCSICubicSpline::evaluate(float)` | Partial | 93.00% | 64 |
+| `cCSICubicSpline::evaluate(float)` | Matching | 93.75% | 64 |
 | `cCubicSplineInterpolant::initAsNatural(int)` | Matching | 92.86% | 56 |
 
 ### `bx/dynamicmem`
@@ -5006,7 +5006,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fereal`
 
-22 matching, 1 partial, 0 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5020,6 +5020,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRealFE::load` | Matching | 99.65% | 616 |
 | `cRealFE::render` | Matching | 99.65% | 1432 |
 | `cFECustom::onScreenEvent(cUIScreen *, unsigned int)` | Matching | 99.62% | 104 |
+| `cFECustom::getPrevState(cUIState *, int)` | Matching | 99.27% | 1528 |
 | `cFECustom::getNextState(cUIState *, int)` | Matching | 99.17% | 3728 |
 | `cRealFE::loadStartState` | Matching | 98.73% | 480 |
 | `cRealFE::gainFocus` | Matching | 98.30% | 256 |
@@ -5032,7 +5033,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEFlowState::purge` | Matching | 93.75% | 64 |
 | `cFECustom::setPlayerCtrlMask(char, unsigned char)` | Matching | 83.33% | 24 |
 | `cFECustom::getPlayerCtrlMask(char) const` | Matching | 83.33% | 24 |
-| `cFECustom::getPrevState(cUIState *, int)` | Partial | 80.91% | 1528 |
 
 ### `fe/ferider`
 
@@ -5575,7 +5575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetconfig`
 
-64 matching, 2 partial, 0 not started (66 total)
+65 matching, 1 partial, 0 not started (66 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5612,6 +5612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::onWidgetCreate(cUIThing *)` | Matching | 99.19% | 496 |
 | `cFEStateAuthDNASError::onWidgetCreate(cUIThing *)` | Matching | 99.11% | 224 |
 | `cFEStateNetConfig::onAuthPopupEvent(cUIState *, unsigned int)` | Matching | 99.07% | 552 |
+| `cFEStateNetConfig::showCardPopup(int, int, int)` | Matching | 98.96% | 888 |
 | `cFEStateNetConfig::setupHelp(cUIState *)` | Matching | 98.87% | 248 |
 | `cFEStateNetAccountMem::cFEStateNetAccountMem(cUIEngine *, cUIState *, int, char const *, char const *)` | Matching | 98.86% | 352 |
 | `cFEStateNetAccountMem::onUpdate` | Matching | 98.85% | 392 |
@@ -5633,7 +5634,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetConfig::onClosePopupEvent(cUIState *, unsigned int)` | Matching | 95.83% | 96 |
 | `cFEStateAuthDNASError::onCreateScreen` | Matching | 95.77% | 104 |
 | `cFEStateNetAccountMem::~cFEStateNetAccountMem(void)` | Matching | 95.45% | 88 |
-| `cFEStateNetConfig::showCardPopup(int, int, int)` | Partial | 93.25% | 888 |
 | `cFEStateNetConfig::onDestroyScreen` | Matching | 91.67% | 48 |
 | `cFEStateAuthDNAS::handleEvent(int, void *)` | Matching | 91.67% | 48 |
 | `cFEStateAuthDNASError::handleEvent(int, void *)` | Matching | 91.67% | 48 |
@@ -12393,7 +12393,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchbank`
 
-15 matching, 1 partial, 0 not started (16 total)
+16 matching, 0 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12402,10 +12402,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_FindSubBank` | Matching | 99.93% | 120 |
 | `iSPCH_TestSubBankBounds` | Matching | 99.93% | 56 |
 | `SPCH_InitBankMem` | Matching | 99.69% | 64 |
+| `SPCH_AddBank` | Matching | 99.09% | 464 |
 | `iSPCHBank_GetSampleTimeInQueue` | Matching | 97.83% | 184 |
 | `iSPCHBank_AddToQueue` | Matching | 97.37% | 152 |
 | `SPCH_ReinitBanks` | Matching | 97.13% | 152 |
-| `SPCH_AddBank` | Partial | 96.94% | 464 |
 | `iSPCH_ClearCycleBits` | Matching | 96.67% | 120 |
 | `iSPCH_FindBank` | Matching | 96.08% | 104 |
 | `iSPCH_FindInsertPosition` | Matching | 95.75% | 96 |
@@ -13156,17 +13156,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/occlude`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOcclusionMan::cOcclusionMan(void)` | Matching | 100.00% | 24 |
 | `cOcclusionMan::_VisSortFunc(void const *, void const *)` | Matching | 100.00% | 56 |
+| `cOcclusionMan::updateView(tBoundBox const &)` | Matching | 99.98% | 952 |
 | `cOcclusionMan::updateVisPlane(t4Vector const &, tVisCurtainRecord *)` | Matching | 99.54% | 864 |
 | `cOcclusionMan::removeVisCurtain(tVisCurtainRecord *)` | Matching | 95.00% | 80 |
 | `cOcclusionMan::addVisCurtain(tVisCurtainRecord *)` | Matching | 91.67% | 48 |
 | `cOcclusionMan::~cOcclusionMan(void)` | Matching | 90.00% | 40 |
-| `cOcclusionMan::updateView(tBoundBox const &)` | Partial | 68.69% | 952 |
 
 ### `main/sectionman`
 
