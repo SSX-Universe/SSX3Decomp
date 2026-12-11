@@ -1,5 +1,7 @@
 // descriptive file name: the EA library's IOP RPC client for the voice module (IopRpc*, its statics _IopRpc_*),
 // between lib/usbkbd/usbkbd and sharedlogin/sharedlogin. The game calls it from main/ssxapp and the voice chat code.
+// C, as on main (its callers declare IopRpc* with C linkage). No other EA symbol table (Burnout 3, NFL Street 2/3
+// PS2, NASCAR/FIFA/GoldenEye GC) has this library, so the file name stays descriptive.
 #include "common.h"
 
 #ifdef SKIP_ASM

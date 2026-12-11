@@ -1505,36 +1505,8 @@ segments:
       - [0x32e380, asm, libgcc/_fixunsdfdi]
       - [0x32e470, asm, libgcc/_moddi3]
       - [0x32ead8, asm, libgcc/_umoddi3]
-      - [0x32f020, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame]  # needs to be sorted
-      - [0x32f0b0, cpp, _UnknownLib/func_0042E0B0]  # needs to be sorted
-      - [0x32f0b8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vn]  # needs to be sorted
-      - [0x32f0c0, cpp, _UnknownLib/func_0042E0C0]  # needs to be sorted
-      - [0x32f0c8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___nw]  # needs to be sorted
-      - [0x32f0d0, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vd]  # needs to be sorted
-      - [0x32f0f8, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___dl]  # needs to be sorted
-      - [0x32f120, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120]  # needs to be sorted
-      - [0x32f150, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150]  # needs to be sorted
-      - [0x32f180, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180]  # needs to be sorted
-      - [0x32f1c0, cpp, _UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0]  # needs to be sorted
-      - [0x32f200, cpp, _UnknownLib/func_0042E200]  # needs to be sorted
-      - [0x32f278, cpp, _UnknownLib/___Q24RCMP5CODEC]  # needs to be sorted
-      - [0x32f2b0, cpp, _UnknownLib/func_0042E2B0]  # needs to be sorted
-      - [0x32f2f0, cpp, _UnknownLib/GetCodecIData]  # needs to be sorted
-      - [0x32f2f8, cpp, _UnknownLib/HasCodec]  # needs to be sorted
-      - [0x32f308, cpp, _UnknownLib/func_0042E308]  # needs to be sorted
-      - [0x32f310, cpp, _UnknownLib/func_0042E310]  # needs to be sorted
-      - [0x32f318, cpp, _UnknownLib/func_0042E318]  # needs to be sorted
-      - [0x32f320, cpp, _UnknownLib/func_0042E320]  # needs to be sorted
-      - [0x32f328, cpp, _UnknownLib/func_0042E328]  # needs to be sorted
-      - [0x32f350, cpp, _UnknownLib/func_0042E350]  # needs to be sorted
-      - [0x32f378, cpp, _UnknownLib/func_0042E378]  # needs to be sorted
-      - [0x32f3a8, cpp, _UnknownLib/func_0042E3A8]  # needs to be sorted
-      - [0x32f3d8, cpp, _UnknownLib/func_0042E3D8]  # needs to be sorted
-      - [0x32f418, cpp, _UnknownLib/func_0042E418]  # needs to be sorted
-      - [0x32f458, cpp, _UnknownLib/func_0042E458]  # needs to be sorted
-      - [0x32f498, cpp, _UnknownLib/___Q24RCMP11RCMP_SYSTEM]  # needs to be sorted
-      - [0x32f4c8, cpp, _UnknownLib/func_0042E4C8]  # needs to be sorted
-      - [0x32f508, cpp, _UnknownLib/Update]  # needs to be sorted
+      - [0x32f020, cpp, inline/ps2sonycodec_42E020]
+      - [0x32f278, cpp, inline/movieplayer_42E278]
       
       # --- .vutext
       - [0x32f590, textbin, vutext]

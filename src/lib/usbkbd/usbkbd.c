@@ -1,5 +1,7 @@
 // descriptive file name: the EA library's USB keyboard reader (UsbKbd*, its state usbkbdstate), between
 // dirtysock/protoaries-e and lib/ioprpc. The game's side is online/usbkeyboard.
+// C, as on main (include/usbkb.h declares its calls with C linkage). No other EA symbol table (Burnout 3, NFL Street
+// 2/3 PS2, NASCAR/FIFA/GoldenEye GC) has this library, so the file name stays descriptive.
 #include "common.h"
 #include "kbreader.h"
 
