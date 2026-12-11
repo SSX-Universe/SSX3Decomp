@@ -566,14 +566,15 @@ bool cRider::checkRailBodyCollisions()
         return false;
     }
     tPose& pose = AnimModel->getSkelPose()[HipSkelIndex];
-    t4Vector axis = static_cast<tquat&>(pose.Q).getYAxis();
+    const t4Vector& axis = static_cast<tquat&>(pose.Q).getYAxis();
     tIntersectInfo info;
     if (!OverlapList->splineIntersect(pose.P, &info, 1, 300.0f)) {
         return false;
     }
     float speed = ~Velocity;
     if (speed > 0.001f) {
-        if ((info.Ipos - pose.P) * Velocity < speed * -0.2f) {
+        float toward = (info.Ipos - pose.P) * Velocity;
+        if (toward < speed * -0.2f) {
             return false;
         }
     }
