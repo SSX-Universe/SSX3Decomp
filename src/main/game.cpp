@@ -435,7 +435,7 @@ void cGame::load()
         }
     }
 
-    aivisualEffectsMan = new ("aivisualEffectsMan", 0, 0) cAIVisualEffectsObjNode;
+    aivisualEffectsMan = new ("AIVisualEffectsMan", 0, 0) cAIVisualEffectsObjNode;
     VisualEffectsMan = new ("VisualEffectsMan", 0, 0) cVisualEffectsObjNode;
     SSXStatsMan = new ("SSXStatsMan", 0, 0) cSSXStatsObjNode;
 }

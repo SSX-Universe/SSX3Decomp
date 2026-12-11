@@ -358,7 +358,6 @@ void SNDDRV_strcat(char* dest, const char* text); // appends text to dest
 void SNDDRV_initpacketbuffer(int rate);                      // lays out the IOP command buffer for an output rate
 void SNDDRV_initfx(int bus);
 void SNDDRV_setfxpair(int a, int b);
-void SNDI_defaultspeakers(); // sets up the default speaker layouts
 // The software mixer's public API (plain names in the PSP map).
 void MIX_create(struct MIXCONFIG* params);
 void MIX_destroy(void);
@@ -971,6 +970,7 @@ void SNDPLATFORM_setvol(int channel);
 void SNDMEMI_init(void* heap, int size);
 void SNDMEMI_constrain(unsigned int* addr, int* size); // cuts a gap off at the end of the heap
 void* SNDMEMI_allocz(int size); // allocates from the sound heap
+void SNDI_defaultspeakers(); // sets up the default speaker layouts (C++, like the other SNDI_ functions)
 void SNDI_randomseed(unsigned int seed);
 unsigned int iSNDrandom(void);
 int randrange(int range); // a random number from -range to range

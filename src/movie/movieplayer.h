@@ -315,10 +315,13 @@ public:
 // Unnamed (src/_UnknownLib/GetFrameRate): the decoder's codec's frame rate, 0 without a codec.
 float GetFrameRate(RCMP::DECODER* decoder);
 
-// A function of the movie library's C code (unnamed; _UnknownLib/IsVideoChunkTag): whether a stream block's tag starts an
-// MPEG chunk.
+namespace RCMP {
+// Whether a stream block's tag is one of the PS2 codec's chunks, "MPCh" or "MPCd"
+// (decoder/ps2/rcmp_ps2_sony_codec_chunk_types).
+int PS2_SONY_CODEC_is_chunk_for_codec(unsigned int tag);
+}
+
 extern "C" {
-int IsVideoChunkTag(int tag);
 // The MPEG header reader (unnamed): points the bit buffer at data, and reads the headers up to the first picture.
 void Initialize_Buffer(int data);
 int Get_Hdr(void);

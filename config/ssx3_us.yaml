@@ -856,7 +856,7 @@ segments:
       - [0x2b0010, cpp, av/cmn/avsubtitle]
       - [0x2b1410, cpp, decoder/cmn/rcmpbase]
       - [0x2b17f8, cpp, decoder/ps2/rcmp_ps2_sony_codec]
-      - [0x2b21f0, c, _UnknownLib/func_003B11F0]  # needs to be sorted
+      - [0x2b21f0, cpp, decoder/ps2/rcmp_ps2_sony_codec_chunk_types]
       - [0x2b2228, c, decoder/ps2/getbits]
       - [0x2b23d8, cpp, decoder/ps2/gethdr]
       - [0x2b3528, cpp, shape/cmn/creates]
@@ -882,7 +882,7 @@ segments:
       - [0x2b6910, cpp, snd/cmn/sclnt100]
       - [0x2b6a28, cpp, snd/cmn/susercb]
       - [0x2b6b20, cpp, _UnknownLib/func_003B5B20]  # needs to be sorted
-      - [0x2b6b68, c, _UnknownLib/func_003B5B68]  # needs to be sorted
+      - [0x2b6b68, c, snd/cmn/smemlargest]
       - [0x2b6ba0, cpp, snd/cmn/smemman]
       - [0x2b6f60, c, snd/cmn/spoutlat]
       - [0x2b6f98, cpp, snd/cmn/sbadd]
@@ -901,7 +901,7 @@ segments:
       - [0x2b8c40, cpp, snd/cmn/sstrstat]
       - [0x2b8d80, cpp, snd/cmn/ssthold]
       - [0x2b8de8, c, snd/cmn/sstqreqi]
-      - [0x2b8e10, c, _UnknownLib/func_003B7E10]  # needs to be sorted
+      - [0x2b8e10, c, snd/cmn/sstqueuemem]
       - [0x2b8e38, c, snd/cmn/sstcrtap]
       - [0x2b8e70, cpp, snd/cmn/sstvol]
       - [0x2b8eb0, cpp, snd/cmn/sstautov]
@@ -1040,7 +1040,7 @@ segments:
       - [0x2c82a0, cpp, snd/cmn/srrange]
       - [0x2c82f8, cpp, snd/cmn/sgetdata]
       - [0x2c8388, cpp, snd/cmn/sgettag]
-      - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted
+      - [0x2c8480, cpp, snd/cmn/sdefaultspeakers]
       - [0x2c8600, cpp, snd/mix/smixer]
       - [0x2c9a40, c, snd/mix/smixfram]
       - [0x2c9a88, cpp, snd/mix/smixptch]
