@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,829 | 98.35% |
-| Partial | 230 | 1.64% |
+| Matching | 13,830 | 98.36% |
+| Partial | 229 | 1.63% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,061** | |
 
-Code matched: 2,747,076 of 3,135,772 bytes (87.60%).
+Code matched: 2,748,844 of 3,135,772 bytes (87.66%).
 
 Not counted above: 1,045 functions (197,720 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -65,6 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/festateoptions` | 62 | 1 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
+| `snd/ps2/snddrv` | 59 | 3 | 0 | 62 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
 | `fe/ovstatemap` | 56 | 3 | 0 | 59 |
@@ -838,68 +839,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/func_003FD908` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410408` | 1 | 0 | 0 | 1 |
 | `_Unknown/func_00410C10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C07A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0858` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C08F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C09B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0A60` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0B10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0BE8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0C18` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0C90` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C0E28` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C1298` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C1578` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C15D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C1638` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003C1980` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C19A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C1B80` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003C2268` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C2438` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C2440` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C25E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C27E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C2A50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C2EC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3010` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C30C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3178` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3250` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3300` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3358` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3380` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C33E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3450` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3500` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C35F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C36A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C36C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3728` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3780` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C38E0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003C3EA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C3EE0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C42D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C42F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4318` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C43C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4450` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C45E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4668` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4788` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4898` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4918` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4978` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4A38` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4AF8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4B70` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003C4D78` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4E50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C4EC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C5068` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C5128` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003C51E0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
@@ -1116,502 +1055,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_00410C10()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003C07A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_vu0setmacflags` | Matching | 97.73% | 176 |
-
-### `_UnknownLib/func_003C0858`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_vu0save` | Matching | 100.00% | 160 |
-
-### `_UnknownLib/func_003C08F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_vu0restore` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003C09B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_sprsave` | Matching | 100.00% | 168 |
-
-### `_UnknownLib/func_003C0A60`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_sprrestore` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003C0B10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_iopcall` | Matching | 97.87% | 216 |
-
-### `_UnknownLib/func_003C0BE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_freegroupvoice` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003C0C18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_getvoicerange(int, int *, int *)` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003C0C90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_outputcaps()` | Matching | 99.02% | 408 |
-
-### `_UnknownLib/func_003C0E28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_outputset()` | Matching | 99.61% | 1136 |
-
-### `_UnknownLib/func_003C1298`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_freeendedvoices` | Matching | 99.46% | 736 |
-
-### `_UnknownLib/func_003C1578`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_sifcmdhandler` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C15D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_strcat` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/func_003C1638`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_initpacketbuffer` | Partial | 98.76% | 840 |
-
-### `_UnknownLib/func_003C1980`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_enableinterrupts` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003C19A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_thread` | Matching | 99.15% | 472 |
-
-### `_UnknownLib/func_003C1B80`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_init()` | Partial | 99.29% | 1768 |
-
-### `_UnknownLib/func_003C2268`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_restore()` | Matching | 99.14% | 464 |
-
-### `_UnknownLib/func_003C2438`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `iSNDserve()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003C2440`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_stop(int)` | Matching | 99.04% | 416 |
-
-### `_UnknownLib/func_003C25E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_setpitch(int)` | Matching | 99.22% | 512 |
-
-### `_UnknownLib/func_003C27E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_setfxlevel(int, int)` | Matching | 99.36% | 624 |
-
-### `_UnknownLib/func_003C2A50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_setvol(int)` | Matching | 100.00% | 1144 |
-
-### `_UnknownLib/func_003C2EC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_setdrylevel` | Matching | 100.00% | 328 |
-
-### `_UnknownLib/func_003C3010`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_timemult(int, int)` | Matching | 97.83% | 184 |
-
-### `_UnknownLib/func_003C30C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_setcliplevel` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003C3178`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_lowpass(int, int)` | Matching | 100.00% | 216 |
-
-### `_UnknownLib/func_003C3250`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_highpass` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003C3300`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_mutexalloc()` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003C3358`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_mutexfree()` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/func_003C3380`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_mutexlock()` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C33E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDI_mutexunlock()` | Matching | 100.00% | 112 |
-
-### `_UnknownLib/func_003C3450`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_setupiopfx` | Matching | 99.32% | 176 |
-
-### `_UnknownLib/func_003C3500`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_reverbmode` | Matching | 100.00% | 248 |
-
-### `_UnknownLib/func_003C35F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_initfx` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003C36A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_resetfx` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003C36C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_setfxpair` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C3728`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_azimuthgains` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/func_003C3780`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_mirrorgains` | Matching | 100.00% | 352 |
-
-### `_UnknownLib/func_003C38E0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_set3dpos(int)` | Partial | 21.48% | 1480 |
-
-### `_UnknownLib/func_003C3EA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_asyncresolvetimbre` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003C3EE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_playtimbre(SNDIPATCHHEADER*, void*, int, int, int, int, int)` | Matching | 100.00% | 1016 |
-
-### `_UnknownLib/func_003C42D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_download` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003C42F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_downloadcomplete` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003C4318`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_getcurframe(int)` | Matching | 100.00% | 168 |
-
-### `_UnknownLib/func_003C43C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_sendblock` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003C4450`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_startnexttransfer` | Matching | 98.92% | 408 |
-
-### `_UnknownLib/func_003C45E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_kicktransfers` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003C4668`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_queuetransfer` | Matching | 98.61% | 288 |
-
-### `_UnknownLib/func_003C4788`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_queuedownload` | Matching | 98.53% | 272 |
-
-### `_UnknownLib/func_003C4898`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_waittransfer` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003C4918`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_transferdone` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003C4978`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_dmatospr` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003C4A38`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_dmafromspr` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003C4AF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_clipsegment` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003C4B70`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_memalloc` | Partial | 93.88% | 520 |
-
-### `_UnknownLib/func_003C4D78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_memfree` | Matching | 98.15% | 216 |
-
-### `_UnknownLib/func_003C4E50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_memlimits(int, int)` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003C4EC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDDRV_memlargest` | Matching | 100.00% | 416 |
-
-### `_UnknownLib/func_003C5068`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_filteradd` | Matching | 100.00% | 192 |
-
-### `_UnknownLib/func_003C5128`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_filterremove` | Matching | 97.83% | 184 |
-
-### `_UnknownLib/func_003C51E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003E6428`
 
@@ -19071,6 +18514,75 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `DTSENC_quantize10bit` | Matching | 93.55% | 124 |
 | `SNDSYS_linkdtsencoder` | Matching | 92.86% | 56 |
 | `DTSENC_transform2` | Matching | 91.67% | 144 |
+
+### `snd/ps2/snddrv`
+
+59 matching, 3 partial, 0 not started (62 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `SNDDRV_vu0save` | Matching | 100.00% | 160 |
+| `SNDDRV_sprsave` | Matching | 100.00% | 168 |
+| `SNDDRV_sprrestore` | Matching | 100.00% | 176 |
+| `SNDDRV_freegroupvoice` | Matching | 100.00% | 48 |
+| `SNDPLATFORM_getvoicerange(int, int *, int *)` | Matching | 100.00% | 120 |
+| `SNDDRV_sifcmdhandler` | Matching | 100.00% | 96 |
+| `iSNDserve()` | Matching | 100.00% | 8 |
+| `SNDPLATFORM_setvol(int)` | Matching | 100.00% | 1144 |
+| `SNDPLATFORM_setdrylevel` | Matching | 100.00% | 328 |
+| `SNDDRV_setcliplevel` | Matching | 100.00% | 176 |
+| `SNDPLATFORM_lowpass(int, int)` | Matching | 100.00% | 216 |
+| `SNDPLATFORM_highpass` | Matching | 100.00% | 176 |
+| `SNDI_mutexalloc()` | Matching | 100.00% | 88 |
+| `SNDI_mutexfree()` | Matching | 100.00% | 40 |
+| `SNDI_mutexlock()` | Matching | 100.00% | 96 |
+| `SNDI_mutexunlock()` | Matching | 100.00% | 112 |
+| `SNDDRV_reverbmode` | Matching | 100.00% | 248 |
+| `SNDDRV_initfx` | Matching | 100.00% | 176 |
+| `SNDDRV_resetfx` | Matching | 100.00% | 32 |
+| `SNDDRV_setfxpair` | Matching | 100.00% | 96 |
+| `SNDDRV_mirrorgains` | Matching | 100.00% | 352 |
+| `SNDPLATFORM_asyncresolvetimbre` | Matching | 100.00% | 56 |
+| `SNDPLATFORM_playtimbre(SNDIPATCHHEADER*, void*, int, int, int, int, int)` | Matching | 100.00% | 1016 |
+| `SNDPLATFORM_getcurframe(int)` | Matching | 100.00% | 168 |
+| `SNDDRV_waittransfer` | Matching | 100.00% | 128 |
+| `SNDDRV_transferdone` | Matching | 100.00% | 96 |
+| `SNDDRV_clipsegment` | Matching | 100.00% | 120 |
+| `SNDPLATFORM_memlimits(int, int)` | Matching | 100.00% | 120 |
+| `SNDDRV_memlargest` | Matching | 100.00% | 416 |
+| `SNDPLATFORM_filteradd` | Matching | 100.00% | 192 |
+| `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
+| `SNDPLATFORM_init()` | Matching | 99.75% | 1768 |
+| `SNDPLATFORM_outputset()` | Matching | 99.61% | 1136 |
+| `SNDDRV_freeendedvoices` | Matching | 99.46% | 736 |
+| `SNDPLATFORM_setfxlevel(int, int)` | Matching | 99.36% | 624 |
+| `SNDDRV_setupiopfx` | Matching | 99.32% | 176 |
+| `SNDPLATFORM_setpitch(int)` | Matching | 99.22% | 512 |
+| `SNDDRV_thread` | Matching | 99.15% | 472 |
+| `SNDPLATFORM_restore()` | Matching | 99.14% | 464 |
+| `SNDPLATFORM_stop(int)` | Matching | 99.04% | 416 |
+| `SNDPLATFORM_outputcaps()` | Matching | 99.02% | 408 |
+| `SNDDRV_startnexttransfer` | Matching | 98.92% | 408 |
+| `SNDDRV_initpacketbuffer` | Partial | 98.76% | 840 |
+| `SNDDRV_queuetransfer` | Matching | 98.61% | 288 |
+| `SNDDRV_queuedownload` | Matching | 98.53% | 272 |
+| `SNDPLATFORM_memfree` | Matching | 98.15% | 216 |
+| `SNDDRV_vu0restore` | Matching | 97.92% | 192 |
+| `SNDDRV_dmatospr` | Matching | 97.92% | 192 |
+| `SNDDRV_dmafromspr` | Matching | 97.92% | 192 |
+| `SNDDRV_iopcall` | Matching | 97.87% | 216 |
+| `SNDPLATFORM_timemult(int, int)` | Matching | 97.83% | 184 |
+| `SNDPLATFORM_filterremove` | Matching | 97.83% | 184 |
+| `SNDDRV_vu0setmacflags` | Matching | 97.73% | 176 |
+| `SNDDRV_sendblock` | Matching | 97.22% | 144 |
+| `SNDDRV_kicktransfers` | Matching | 96.88% | 128 |
+| `SNDDRV_strcat` | Matching | 95.83% | 96 |
+| `SNDDRV_azimuthgains` | Matching | 95.45% | 88 |
+| `SNDPLATFORM_memalloc` | Partial | 93.88% | 520 |
+| `SNDDRV_enableinterrupts` | Matching | 90.00% | 40 |
+| `SNDPLATFORM_download` | Matching | 87.50% | 32 |
+| `SNDPLATFORM_downloadcomplete` | Matching | 87.50% | 32 |
+| `SNDPLATFORM_set3dpos(int)` | Partial | 21.48% | 1480 |
 
 ### `snd/ps2/snddrv_tail`
 
