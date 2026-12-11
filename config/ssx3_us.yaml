@@ -816,16 +816,11 @@ segments:
       - [0x2a2148, cpp, ui/uitextscroll]
       - [0x2a30a0, cpp, ui/textureelement]
       - [0x2a4280, cpp, ui/uivector]
-      - [0x2a4f08, cpp, _Unknown/func_003A3F08]  # needs to be sorted
-      - [0x2a4f48, cpp, _Unknown/func_003A3F48]  # needs to be sorted
       - [0x2a5778, cpp, inline/uianimation_3A4778]
       - [0x2a57a8, cpp, inline/uithing_3A47A8]
       - [0x2a5888, cpp, inline/uimenu_3A4888]
       - [0x2a5900, cpp, inline/uithing_3A4900]
-      - [0x2a5da8, cpp, _Unknown/func_003A4DA8]  # needs to be sorted
-      - [0x2a5dd8, cpp, _Unknown/func_003A4DD8]  # needs to be sorted
-      - [0x2a5de0, cpp, _Unknown/func_003A4DE0]  # needs to be sorted
-      - [0x2a5de8, cpp, _Unknown/func_003A4DE8]  # needs to be sorted
+      - [0x2a5da8, cpp, inline/uisound_3A4DA8]
       - [0x2a5df0, cpp, inline/uiicon_3A4DF0]
       - [0x2a5fe0, cpp, inline/uimenu_3A4FE0]
       - [0x2a6420, cpp, inline/uipair_3A5420]
@@ -835,29 +830,15 @@ segments:
       - [0x2a6b98, cpp, inline/uiscreen_3A5B98]
       - [0x2a6d60, cpp, inline/uitext_3A5DA8]
       - [0x2a6f58, cpp, inline/replay_3A5F58]
-      - [0x2a6f60, cpp, _Unknown/func_003A5F60]  # needs to be sorted
-      - [0x2a6fa0, cpp, inline/uiscreen_3A5FA0]
-      - [0x2a7000, cpp, _Unknown/func_003A6000]  # needs to be sorted
-      - [0x2a7008, cpp, inline/uiscreen_3A6008]
-      - [0x2a7018, cpp, _Unknown/func_003A6018]  # needs to be sorted
-      - [0x2a7020, cpp, _Unknown/func_003A6020]  # needs to be sorted
-      - [0x2a7028, cpp, _Unknown/func_003A6028]  # needs to be sorted
-      - [0x2a7030, cpp, _Unknown/func_003A6030]  # needs to be sorted
-      - [0x2a7038, cpp, _Unknown/func_003A6038]  # needs to be sorted
-      - [0x2a7088, cpp, _Unknown/func_003A6088]  # needs to be sorted
-      - [0x2a70d8, cpp, _Unknown/func_003A60D8]  # needs to be sorted
+      - [0x2a6f60, cpp, inline/uiscreen_3A5F60]
       - [0x2a70e0, cpp, inline/uiprogress_3A60E0]
       - [0x2a7190, cpp, inline/uislider_3A6190]
       - [0x2a7250, cpp, inline/uitextscroll_3A62A0]
       - [0x2a74f8, cpp, inline/uivector_3A6540]
       - [0x2a7548, cpp, inline/uithing_3A6548]
       - [0x2a75a0, cpp, inline/uilistbox_3A65A0]
-      - [0x2a75d8, cpp, _Unknown/func_003A65D8]  # needs to be sorted
-      - [0x2a75e8, cpp, _Unknown/func_003A65E8]  # needs to be sorted
-      - [0x2a7600, cpp, _Unknown/func_003A6600]  # needs to be sorted
       - [0x2a7618, cpp, inline/uivector_3A6618]
-      - [0x2a7648, cpp, _Unknown/func_003A6648]  # needs to be sorted
-      - [0x2a7668, cpp, _Unknown/func_003A6668]  # needs to be sorted
+      - [0x2a7648, cpp, ui/uivector_tail]
       - [0x2a7688, cpp, world/world]
       - [0x2a7d50, cpp, world/streamman]
       - [0x2a8598, cpp, world/worldcache]
@@ -865,39 +846,13 @@ segments:
       - [0x2ab2f0, cpp, world/chunkresolve]
       - [0x2ace40, cpp, world/ps2chunkresolve]
       - [0x2ad7c8, cpp, world/wscriptcache]
-      - [0x2ae188, cpp, _Unknown/func_003AD188]  # needs to be sorted
-      - [0x2ae198, cpp, world/worldinterface]
-      - [0x2ae250, cpp, _Unknown/func_003AD250]  # needs to be sorted
-      - [0x2ae290, cpp, _Unknown/func_003AD290]  # needs to be sorted
-      - [0x2aec18, cpp, _Unknown/func_003ADC18]  # needs to be sorted
-      - [0x2aec48, cpp, _Unknown/func_003ADC48]  # needs to be sorted
+      - [0x2ae188, cpp, world/worldinterface]
+      - [0x2aec18, cpp, inline/chunkresolve_3ADC18]
       - [0x2aec50, cpp, inline/wscriptcache_3ADC50]
-      - [0x2aeda0, cpp, _Unknown/func_003ADDA0]  # needs to be sorted
-      - [0x2aedc0, cpp, _UnknownLib/func_003ADDC0]  # needs to be sorted
-      - [0x2aee08, cpp, _UnknownLib/func_003ADE08]  # needs to be sorted
-      - [0x2aee58, cpp, _UnknownLib/func_003ADE58]  # needs to be sorted
-      - [0x2aee90, cpp, _UnknownLib/func_003ADE90]  # needs to be sorted
-      - [0x2aeec8, cpp, _UnknownLib/func_003ADEC8]  # needs to be sorted
-      - [0x2af2f8, cpp, _UnknownLib/func_003AE2F8]  # needs to be sorted
-      - [0x2af300, cpp, _UnknownLib/___Q24RCMP11Ps2AvPlayer]  # needs to be sorted
-      - [0x2af450, cpp, _UnknownLib/GetFirstFrame]  # needs to be sorted
-      - [0x2af6c8, cpp, _UnknownLib/GetFrame]  # needs to be sorted
-      - [0x2af718, cpp, _UnknownLib/func_003AE718]  # needs to be sorted
-      - [0x2af780, cpp, _UnknownLib/IsTimeForDecode]  # needs to be sorted
-      - [0x2af860, cpp, _UnknownLib/IsAudioFinished]  # needs to be sorted
-      - [0x2af888, cpp, _UnknownLib/func_003AE888]  # needs to be sorted
-      - [0x2af938, cpp, _UnknownLib/Pause]  # needs to be sorted
-      - [0x2af958, cpp, _UnknownLib/UnPause]  # needs to be sorted
-      - [0x2af978, cpp, _UnknownLib/func_003AE978]  # needs to be sorted
-      - [0x2af9a0, cpp, _UnknownLib/func_003AE9A0]  # needs to be sorted
+      - [0x2aeda0, cpp, world/worldinterface_tail]
+      - [0x2aedc0, cpp, av/ps2/ps2avplayer]
       - [0x2afad0, cpp, realcore/file/cmn/streamplus]
-      - [0x2afd20, cpp, _UnknownLib/func_003AED20]  # needs to be sorted
-      - [0x2afd40, cpp, _UnknownLib/func_003AED40]  # needs to be sorted
-      - [0x2afe30, cpp, _UnknownLib/func_003AEE30]  # needs to be sorted
-      - [0x2afe98, cpp, _UnknownLib/func_003AEE98]  # needs to be sorted
-      - [0x2afef8, cpp, _UnknownLib/func_003AEEF8]  # needs to be sorted
-      - [0x2aff48, cpp, _UnknownLib/func_003AEF48]  # needs to be sorted
-      - [0x2affa8, cpp, av/ps2/ps2audioplayer]
+      - [0x2afd40, cpp, av/ps2/ps2audioplayer]
       - [0x2b0010, cpp, av/cmn/avsubtitle]
       - [0x2b1410, cpp, decoder/cmn/rcmpbase]
       - [0x2b17f8, cpp, decoder/ps2/rcmp_ps2_sony_codec]
@@ -2100,7 +2055,6 @@ segments:
       - [0x3a1bb0, lit4, ui/uithing]
       - [0x3a1bf8, lit4, ui/uitext]
       - [0x3a1c00, lit4, ui/uivector]
-      - [0x3a1c18, lit4, _Unknown/func_003A3F48]
       - [0x3a1d30, lit4, world/worldview]
       - [0x3a1d38, lit4, world/chunkresolve]
       - [0x3a1d48, lit4]

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in wscriptcache.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003ADC48.
+// follow inline/chunkresolve_3ADC18.
 #include "common.h"
 #include "world/wscriptcache.h"
 

@@ -56,7 +56,7 @@ public:
     void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
     // One byte of flags.
     struct tAttrText {
-        tAttrText(); // out of line (_Unknown/func_003A65E8); uitext.cpp has its own inline copy
+        tAttrText(); // out of line (inline/uilistbox_3A65A0); uitext.cpp has its own inline copy
 
         unsigned char mFont : 2;
         unsigned char mShadow : 1;

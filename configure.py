@@ -206,6 +206,9 @@ UNIT_CFLAGS = {
                "src/snd/extern/coda/cmn/mtdecf.cpp": " -fno-force-addr",
                # AV_SUBTITLE_ARRAY (RCMP movie library): -G0 like the library's _UnknownLib units (G0_UNKNOWNLIB_RANGE).
                "src/av/cmn/avsubtitle.cpp": " -G0",
+               # the RCMP Ps2AvPlayer (0x3ADDC0-0x3AEACF): its globals and float constants are absolute, as in the -G0
+               # _UnknownLib range it was split from
+               "src/av/ps2/ps2avplayer.cpp": " -G0",
                }
 
 # _UnknownLib units whose yaml segment starts in 0x3AE000-0x3D5FFF (the RCMP movie and snd libraries) are -G0 like src/snd/: retail builds

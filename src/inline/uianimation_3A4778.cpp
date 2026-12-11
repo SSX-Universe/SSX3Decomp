@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uianimation.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003A3F48.
+// follow ui/uivector.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uianimation.h"

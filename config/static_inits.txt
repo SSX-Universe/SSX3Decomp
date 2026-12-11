@@ -24,10 +24,10 @@ camera/race/racealgorithms func_001673F8 func_00168298 -
 camera/camerastatics func_00179798 func_00179FA8 -
 fe/all_in_one_fe func_001DBC98 - -
 fe/all_in_one_fe2 func_002127E8__Fii - -
-_Unknown/func_003AD290 func_003AD290__Fii - -
+world/worldinterface func_003AD290__Fii - -
 be/all_in_one_be func_0015B028 - -
 animation/cfmsavcurves func_00315A20__Fii - -
-_Unknown/func_003A3F48 func_003A3F48__Fii - -
+ui/uivector func_003A3F48__Fii - -
 object/uvscrollmodifier func_0035FE10__Fii - -
 ai/all_in_one_ai func_0013FB20 - -
 render/vifpacket func_00393048__Fii - -

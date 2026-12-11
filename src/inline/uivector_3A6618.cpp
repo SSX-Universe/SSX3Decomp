@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in uivector.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_003A6600.
+// follow inline/uilistbox_3A65A0.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "uivector.h"

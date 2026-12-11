@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ui/uiicon.h (see src/inline/README.md). In retail they follow
-// _Unknown/func_003A4DE8. func_003A4EB0 is a second copy of the tAttrIcon constructor (the named one is at
+// inline/uisound_3A4DA8. func_003A4EB0 is a second copy of the tAttrIcon constructor (the named one is at
 // 0x0021CCC8).
 #ifdef SKIP_ASM
 #pragma implementation "uiicon.h"
