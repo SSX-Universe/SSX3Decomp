@@ -430,6 +430,7 @@ extern struct SNDDRVIOPDATA D_0050B740;
 // state's set-up.
 extern int (*snddtsgetsizes)(int mode, int quality, int* stateSize, int* workSize);
 extern int (*snddtsinit)(int mode, int quality, char* state);
+extern int (*snddtsencode)(int* data, int output, char* work); // encodes one frame
 extern int snddrvbound;          // set once SNDPLATFORM_init has loaded the IOP modules and bound the RPC
 extern int snddrvthread;          // the sound thread
 extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
