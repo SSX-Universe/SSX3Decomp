@@ -140,9 +140,20 @@ void nash::Octant::addnode(NodeType type, Node* node, const CellKey& key)
 
 INCLUDE_ASM("intersect/nash", findkey__Q24nash4NashRQ24nash7CellKeyRC9tBoundBox);
 #ifdef SKIP_ASM
-// 97.11%: see docs/problematic_functions.md (an int is moved into fv1 again where retail reuses it).
 // Starts at the cell around the box's centre whose level matches the box's largest side (at least level 11), then
 // moves up a level until the cell holds the box.
+// Rounds down to an int (EA::Math::fFloor in the PSP build): the conversion and its float copy stay in the FPU.
+static inline int fFloor(float f)
+{
+    float t;
+    int n;
+    asm("cvt.w.s %0, %2\n\tmfc1 %1, %0\n\tcvt.s.w %0, %0" : "=&f"(t), "=r"(n) : "f"(f));
+    if (f < t) {
+        n--;
+    }
+    return n;
+}
+
 void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
 {
     t4Vector size = box.MaxPoint - box.MinPoint;
@@ -160,28 +171,9 @@ void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
         key.level = 11;
     }
     float cell = ipow2f(key.level);
-    // Each coordinate rounds down (the PSP build calls EA::Math::fFloor).
-    float f = centre.x / cell;
-    float t = (float)(int)f;
-    int n = (int)f;
-    if (f < t) {
-        n--;
-    }
-    key.x = n;
-    f = centre.y / cell;
-    t = (float)(int)f;
-    n = (int)f;
-    if (f < t) {
-        n--;
-    }
-    key.y = n;
-    f = centre.z / cell;
-    t = (float)(int)f;
-    n = (int)f;
-    if (f < t) {
-        n--;
-    }
-    key.z = n;
+    key.x = fFloor(centre.x / cell);
+    key.y = fFloor(centre.y / cell);
+    key.z = fFloor(centre.z / cell);
     while (!key.isboxinside(box)) {
         key = key.parent();
     }
