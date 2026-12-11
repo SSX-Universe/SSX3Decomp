@@ -1231,6 +1231,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   2026-12-07): same size and calls; registers only in the first loop (retail loads `datastart` and copies it to the
   chunk pointer, ours loads the chunk pointer directly), in the order of two loads and in the end-chunk stores.
   Tried: `datatail` and chunk locals, switch / continue / `for (;;)` loop forms, direct field expressions.
+  2026-12-12 (manager, DevvyDont structure): datastart/dataend in locals before the wrap test, the else-if room check, `(partial & 0x3F) == 0`, `actualbufferstart - (partial % 0x40 - 0x40)`, readblocksize passed to FILESYS_read, `datastart += size`, the chunk pointer declared outside the loop: all 97.80%. Left: retail copies the loaded datastart into a0 for the chunk and forms &mutex (s0) after the skip loop; ours before it.
 - `SNDI_precalcaztospkrvol__Fv` (snd/cmn/satospkr, 72.86%, equivalent, first written 2026-12-07): 4 bytes longer.
   Same calls and table writes; the rounding's result register, the order the loop's addresses and `az + 1` are
   formed and the registers after them differ. Tried: forms of the inlined `SNDI_ftoiround`, a channel-count local,
