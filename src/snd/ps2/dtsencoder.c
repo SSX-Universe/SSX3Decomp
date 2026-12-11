@@ -1,7 +1,8 @@
 // descriptive file name: no SSX build or EA reference names the DTS encoder's file (the PSP has no DTS code; the
 // NASCAR 2005, FIFA 2005, MOH, GoldenEye and NFL Street 2 GameCube symbols and NFS Most Wanted have none either).
-// SNDSYS_linkdtsencoder and the DTSENC_* functions, between snd/cmn/sexithndl and the PS2 driver in retail. C, as
-// the rest of the snd library; -G0 like src/snd/.
+// SNDSYS_linkdtsencoder and the DTSENC_* functions, between snd/cmn/sexithndl and the PS2 driver in retail. -G0 like
+// src/snd/. C: compiled as C++ (tried 2026-12-12), 8 functions stop matching (DTSENC_dmatospr/dmafromspr grow from 192
+// to 236 bytes; filterblock, init, packscales40/51, encodeframe, transform8 change too), so the C front end built it.
 #include "common.h"
 
 // The encoder's per-channel block (0x1C bytes).
