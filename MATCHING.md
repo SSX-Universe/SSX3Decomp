@@ -5361,7 +5361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00327800` | Matching | 100.00% | 8 |
+| `cPadDevice::numActuators` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00327808`
 
@@ -5489,7 +5489,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00340A18` | Matching | 100.00% | 40 |
+| `cWorldSphere::GetIdealParam(void) const` | Matching | 100.00% | 40 |
 
 ### `_Unknown/func_00340B18`
 
@@ -5897,7 +5897,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00393FB0` | Matching | 100.00% | 8 |
+| `cGraphicsMan::GetDTV(void) const` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_00394B68`
 
@@ -5937,7 +5937,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00395268` | Matching | 0.00% | 32 |
+| `cPS2GraphicsMan::~cPS2GraphicsMan(void)` | Matching | 0.00% | 32 |
 
 ### `_Unknown/func_00396128`
 
@@ -6345,7 +6345,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B11E8()` | Matching | 100.00% | 8 |
+| `Error(char*)` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003C2438`
 
@@ -6361,7 +6361,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C7AA8()` | Matching | 100.00% | 8 |
+| `SNDMIX_setmasterlowpass` | Matching | 100.00% | 8 |
 
 ### `_Unknown/func_003D16C8`
 
@@ -6799,7 +6799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003AE2F8` | Matching | 100.00% | 8 |
+| `RCMP::PspAvPlayer::SetSubtitle(RCMP::AV_SUBTITLE_ARRAY *)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003AE718`
 
@@ -6807,7 +6807,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003AE718` | Matching | 96.15% | 104 |
+| `RCMP::PspAvPlayer::GetSubtitle` | Matching | 96.15% | 104 |
 
 ### `_UnknownLib/func_003AE888`
 
@@ -6919,7 +6919,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `InitArray(int*)` | Matching | 100.00% | 16 |
+| `RCMP::AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY(void)` | Matching | 100.00% | 16 |
 
 ### `_UnknownLib/func_003AF020`
 
@@ -6943,7 +6943,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `GetEntry(tUnknownArray*, unsigned int)` | Matching | 100.00% | 40 |
+| `RCMP::AV_SUBTITLE_ARRAY::GetSubtitle(unsigned int)` | Matching | 100.00% | 40 |
 
 ### `_UnknownLib/func_003AF258`
 
@@ -6951,7 +6951,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `FindKey(tUnknownKeyTable*, unsigned int)` | Matching | 97.50% | 160 |
+| `RCMP::AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int)` | Matching | 97.50% | 160 |
 
 ### `_UnknownLib/func_003AF2F8`
 
@@ -6959,7 +6959,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003AF2F8` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE_ARRAY::GetNumberOfSubtitle` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003AF300`
 
@@ -6967,7 +6967,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SkipWhitespace(char**, unsigned int*)` | Matching | 96.67% | 120 |
+| `SkipWhiteSpace(char**, unsigned int*)` | Matching | 96.67% | 120 |
 
 ### `_UnknownLib/func_003AF378`
 
@@ -6983,7 +6983,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `ParseJustify(char*, unsigned int)` | Matching | 100.00% | 312 |
+| `FindJust(char*, unsigned int)` | Matching | 100.00% | 312 |
 
 ### `_UnknownLib/func_003AF560`
 
@@ -6991,7 +6991,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `ParseInt(char**, unsigned int*, int*)` | Matching | 100.00% | 272 |
+| `ReadNumber(char**, unsigned int*, int*)` | Matching | 100.00% | 272 |
 
 ### `_UnknownLib/func_003AF670`
 
@@ -6999,7 +6999,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `ParseKeyword(char **, unsigned int *, char **, unsigned int *, unsigned int, unsigned int *)` | Matching | 98.96% | 384 |
+| `FindFirstCommand(char **, unsigned int *, char **, unsigned int *, unsigned int, unsigned int *)` | Matching | 98.96% | 384 |
 
 ### `_UnknownLib/func_003AF7F0`
 
@@ -7007,7 +7007,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 84.76% | 2896 |
+| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 86.10% | 2896 |
 
 ### `_UnknownLib/func_003B0340`
 
@@ -7015,7 +7015,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `InitSubtitle(tUnknownSubtitle*)` | Matching | 100.00% | 104 |
+| `RCMP::AV_SUBTITLE::AV_SUBTITLE(void)` | Matching | 100.00% | 104 |
 
 ### `_UnknownLib/func_003B03A8`
 
@@ -7023,7 +7023,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03A8(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetPosX(int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03B0`
 
@@ -7031,7 +7031,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03B0(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetPosY(int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03B8`
 
@@ -7039,7 +7039,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03B8(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetWidth(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03C0`
 
@@ -7047,7 +7047,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03C0(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetHeight(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03C8`
 
@@ -7055,7 +7055,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03C8(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetStrID(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03D0`
 
@@ -7063,7 +7063,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03D0(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetFrameNumber(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03D8`
 
@@ -7071,7 +7071,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03D8(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetJustifyX(RCMP::AV_SUBTITLE::JUSTIFY_ENUM)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03E0`
 
@@ -7079,7 +7079,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03E0(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetJustifyY(RCMP::AV_SUBTITLE::JUSTIFY_ENUM)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03E8`
 
@@ -7087,7 +7087,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03E8(int*, int)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetShapeIndex(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03F0`
 
@@ -7095,7 +7095,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03F0(char*, char)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetA(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B03F8`
 
@@ -7103,7 +7103,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B03F8(char*, char)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetR(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B0400`
 
@@ -7111,7 +7111,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B0400(char*, char)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetG(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B0408`
 
@@ -7119,7 +7119,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003B0408(char*, char)` | Matching | 100.00% | 8 |
+| `RCMP::AV_SUBTITLE::SetB(unsigned int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003B0410`
 
@@ -8511,7 +8511,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C52F8` | Matching | 100.00% | 56 |
+| `Snd::System::SetMaxBanks(int)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5330`
 
@@ -8519,7 +8519,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5330` | Matching | 92.86% | 56 |
+| `Snd::System::GetMaxBanks(int *)` | Matching | 92.86% | 56 |
 
 ### `_UnknownLib/func_003C5368`
 
@@ -8527,7 +8527,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5368` | Matching | 100.00% | 56 |
+| `Snd::System::SetMaxStreams(int)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C53A0`
 
@@ -8535,7 +8535,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C53A0` | Matching | 100.00% | 56 |
+| `Snd::System::SetStealEqualPriorityVoices(bool)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C53D8`
 
@@ -8543,7 +8543,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C53D8` | Matching | 100.00% | 56 |
+| `Snd::System::SetRandomSeed(unsigned int)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5410`
 
@@ -8551,7 +8551,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5410` | Matching | 95.45% | 88 |
+| `Snd::System::SetUpdateRate(float)` | Matching | 95.45% | 88 |
 
 ### `_UnknownLib/func_003C5468`
 
@@ -8559,7 +8559,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5468` | Matching | 95.45% | 88 |
+| `Snd::System::GetUpdateRate(float *)` | Matching | 95.45% | 88 |
 
 ### `_UnknownLib/func_003C54C0`
 
@@ -8567,7 +8567,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C54C0` | Matching | 99.67% | 120 |
+| `Snd::System::CapOutputMode(Snd::OutputMode, int *)` | Matching | 99.67% | 120 |
 
 ### `_UnknownLib/func_003C5538`
 
@@ -8575,7 +8575,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_getoutputmodename` | Matching | 97.80% | 200 |
+| `Snd::System::GetOutputModeName(Snd::OutputMode, char const **)` | Matching | 97.80% | 200 |
 
 ### `_UnknownLib/func_003C5600`
 
@@ -8583,7 +8583,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setoutputmode` | Matching | 94.44% | 72 |
+| `Snd::System::SetOutputMode(Snd::OutputMode)` | Matching | 94.44% | 72 |
 
 ### `_UnknownLib/func_003C5648`
 
@@ -8591,7 +8591,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_getoutputmode` | Matching | 83.33% | 24 |
+| `Snd::System::GetOutputMode(Snd::OutputMode *)` | Matching | 83.33% | 24 |
 
 ### `_UnknownLib/func_003C5660`
 
@@ -8599,7 +8599,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5660` | Matching | 100.00% | 176 |
+| `Snd::System::CapOutputSampleRate(Snd::Device, int, int *)` | Matching | 100.00% | 176 |
 
 ### `_UnknownLib/func_003C5710`
 
@@ -8607,7 +8607,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5710` | Matching | 100.00% | 120 |
+| `Snd::System::SetOutputSampleRate(Snd::Device, int)` | Matching | 100.00% | 120 |
 
 ### `_UnknownLib/func_003C5788`
 
@@ -8615,7 +8615,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5788` | Matching | 100.00% | 104 |
+| `Snd::System::GetOutputSampleRate(Snd::Device, int *)` | Matching | 100.00% | 104 |
 
 ### `_UnknownLib/func_003C57F0`
 
@@ -8623,7 +8623,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C57F0` | Matching | 100.00% | 144 |
+| `Snd::System::CapVoices(Snd::Device, int *)` | Matching | 100.00% | 144 |
 
 ### `_UnknownLib/func_003C5880`
 
@@ -8631,7 +8631,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5880` | Matching | 100.00% | 136 |
+| `Snd::System::SetVoices(Snd::Device, int)` | Matching | 100.00% | 136 |
 
 ### `_UnknownLib/func_003C5908`
 
@@ -8639,7 +8639,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5908` | Matching | 97.22% | 144 |
+| `Snd::System::GetVoices(Snd::Device, int *)` | Matching | 97.22% | 144 |
 
 ### `_UnknownLib/func_003C5998`
 
@@ -8647,7 +8647,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5998` | Matching | 97.22% | 144 |
+| `Snd::System::SetResampleQuality(Snd::Device, float)` | Matching | 97.22% | 144 |
 
 ### `_UnknownLib/func_003C5A28`
 
@@ -8655,7 +8655,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDPLATFORM_getresamplequality(int, float*)` | Matching | 100.00% | 120 |
+| `Snd::System::GetResampleQuality(Snd::Device, float *)` | Matching | 100.00% | 120 |
 
 ### `_UnknownLib/func_003C5AA0`
 
@@ -8695,7 +8695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setloadiopmodules` | Matching | 100.00% | 56 |
+| `Snd::System::SetSndLoadsIopModules(bool)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5AF8`
 
@@ -8703,7 +8703,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setiopmodulepath` | Matching | 100.00% | 56 |
+| `Snd::System::SetIopModulePath(char const *)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5B30`
 
@@ -8711,7 +8711,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setdtsquality` | Matching | 95.00% | 80 |
+| `Snd::System::SetDtsQuality(float)` | Matching | 95.00% | 80 |
 
 ### `_UnknownLib/func_003C5B80`
 
@@ -8719,7 +8719,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setroutemaincpufxtoiop` | Matching | 100.00% | 56 |
+| `Snd::System::SetRouteMainFxToIop(bool)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5BB8`
 
@@ -8727,7 +8727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setroutespufxtoiop` | Matching | 100.00% | 56 |
+| `Snd::System::SetRouteHardwareFxToIop(bool)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5BF0`
 
@@ -8743,7 +8743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5BF8` | Matching | 100.00% | 56 |
+| `Snd::System::SetAbortHandler(void (*)(char const *))` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003C5C30`
 
@@ -8751,7 +8751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5C30` | Matching | 99.91% | 448 |
+| `Snd::System::Init(int)` | Matching | 99.91% | 448 |
 
 ### `_UnknownLib/func_003C5DF0`
 
@@ -8759,7 +8759,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_isinitialized` | Matching | 83.33% | 24 |
+| `Snd::System::IsInited` | Matching | 83.33% | 24 |
 
 ### `_UnknownLib/func_003C5E08`
 
@@ -8767,7 +8767,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_shutdown` | Matching | 100.00% | 40 |
+| `Snd::System::Restore` | Matching | 100.00% | 40 |
 
 ### `_UnknownLib/func_003C5E30`
 
@@ -8775,7 +8775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setheap` | Matching | 90.00% | 40 |
+| `Snd::System::SetHeap(Snd::Device, void *, int)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003C5E58`
 
@@ -8783,7 +8783,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_getheap` | Matching | 96.67% | 120 |
+| `Snd::System::GetHeap(Snd::Device, void **, int *)` | Matching | 96.67% | 120 |
 
 ### `_UnknownLib/func_003C5ED0`
 
@@ -8791,7 +8791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDSYS_setfastram` | Matching | 100.00% | 72 |
+| `Snd::System::SetHeapFastRam(void *, int)` | Matching | 100.00% | 72 |
 
 ### `_UnknownLib/func_003C5F18`
 
@@ -8799,7 +8799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5F18` | Matching | 100.00% | 88 |
+| `Snd::System::SetHeapThreshold(Snd::Device, float)` | Matching | 100.00% | 88 |
 
 ### `_UnknownLib/func_003C5F70`
 
@@ -8807,7 +8807,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5F70` | Matching | 95.83% | 96 |
+| `Snd::System::GetHeapThreshold(Snd::Device, float *)` | Matching | 95.83% | 96 |
 
 ### `_UnknownLib/func_003C5FD0`
 
@@ -8815,7 +8815,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003C5FD0` | Matching | 100.00% | 72 |
+| `Snd::System::SetFunctionProfiler(void (*)(void), void (*)(void))` | Matching | 100.00% | 72 |
 
 ### `_UnknownLib/func_003C6158`
 
@@ -9743,7 +9743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CCEF0` | Matching | 90.00% | 40 |
+| `Snd::CEAXABLKDecf::operator new(unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003CCF18`
 
@@ -9751,7 +9751,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CCF18` | Matching | 90.00% | 40 |
+| `Snd::CEAXABLKDecf::operator delete(void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003CCF40`
 
@@ -9759,7 +9759,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CCF40` | Matching | 87.50% | 32 |
+| `Snd::CEAXABLKDecf::CEAXABLKDecf(void)` | Matching | 87.50% | 32 |
 
 ### `_UnknownLib/func_003CCF60`
 
@@ -9767,7 +9767,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CCF60` | Matching | 100.00% | 48 |
+| `Snd::CEAXABLKDecf::Feed(void *, int, int)` | Matching | 100.00% | 48 |
 
 ### `_UnknownLib/func_003CCF90`
 
@@ -9775,7 +9775,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CCF90` | Matching | 100.00% | 424 |
+| `Snd::CEAXABLKDecf::Decode(float **, int)` | Matching | 100.00% | 424 |
 
 ### `_UnknownLib/func_003CD138`
 
@@ -9783,7 +9783,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CD138` | Matching | 100.00% | 88 |
+| `Snd::CEAXABLKDecf::GetState` | Matching | 100.00% | 88 |
 
 ### `_UnknownLib/func_003CD190`
 
@@ -9791,7 +9791,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CD190` | Matching | 83.33% | 24 |
+| `Snd::CEAXABLKDecf::SetState(Snd::XAFSTATE *)` | Matching | 83.33% | 24 |
 
 ### `_UnknownLib/func_003CD1A8`
 
@@ -9799,7 +9799,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CD1A8` | Matching | 90.00% | 40 |
+| `Snd::CMTBLKDecf::operator new(unsigned int)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003CD1D0`
 
@@ -9807,7 +9807,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CD1D0` | Matching | 90.00% | 40 |
+| `Snd::CMTBLKDecf::operator delete(void *)` | Matching | 90.00% | 40 |
 
 ### `_UnknownLib/func_003CD1F8`
 
@@ -9863,7 +9863,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CD6F0` | Matching | 98.98% | 392 |
+| `Snd::CMTBLKDecf::initmut(unsigned char *, Snd::UTALKSTATE_CODA *, int)` | Matching | 98.98% | 392 |
 
 ### `_UnknownLib/func_003CD878`
 
@@ -9879,7 +9879,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CDDB8` | Matching | 91.67% | 48 |
+| `Snd::CMTBLKDecf::CMTBLKDecf(void)` | Matching | 91.67% | 48 |
 
 ### `_UnknownLib/func_003CDDE8`
 
@@ -9887,7 +9887,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CDDE8` | Matching | 100.00% | 128 |
+| `Snd::CMTBLKDecf::Feed(void *, int, int)` | Matching | 100.00% | 128 |
 
 ### `_UnknownLib/func_003CDE68`
 
@@ -9895,7 +9895,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CDE68` | Matching | 99.24% | 528 |
+| `Snd::CMTBLKDecf::Decode(float **, int)` | Matching | 99.24% | 528 |
 
 ### `_UnknownLib/func_003CE078`
 
@@ -9903,7 +9903,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CE078` | Matching | 100.00% | 64 |
+| `Snd::CMTBLKDecf::GetState` | Matching | 100.00% | 64 |
 
 ### `_UnknownLib/func_003CE0B8`
 
@@ -9911,7 +9911,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CE0B8` | Matching | 87.50% | 32 |
+| `Snd::CMTBLKDecf::SetState(Snd::MTFSTATE *, int)` | Matching | 87.50% | 32 |
 
 ### `_UnknownLib/func_003CE0D8`
 
@@ -9919,7 +9919,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_003CE0D8` | Matching | 100.00% | 8 |
+| `Snd::CMTBLKDecf::SetCodecVersion(int)` | Matching | 100.00% | 8 |
 
 ### `_UnknownLib/func_003CE0E0`
 
@@ -14848,9 +14848,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `NetConnIdle` | Matching | 99.64% | 144 |
-| `NetConnIdleAdd` | Matching | 99.38% | 64 |
-| `NetConnIdleDel` | Matching | 94.50% | 80 |
+| `NetConnIdleAdd` | Matching | 100.00% | 64 |
+| `NetConnIdle` | Matching | 99.92% | 144 |
+| `NetConnIdleDel` | Matching | 95.00% | 80 |
 
 ### `dirtysock/netconnps2`
 
@@ -25130,7 +25130,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::update` | Matching | 100.00% | 8 |
 | `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
 | `cGraphicsMan::PurgeTextures` | Matching | 100.00% | 40 |
-| `func_0036A1B0` | Matching | 100.00% | 16 |
+| `cGraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::FlushRenderer` | Matching | 99.94% | 136 |
 | `cGarbageMan::Update` | Matching | 99.90% | 168 |
 | `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
