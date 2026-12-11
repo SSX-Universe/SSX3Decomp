@@ -440,7 +440,7 @@ def name_progress(final):
 
     # config/data_extra.txt: header and function-local statics (named there, as their names repeat), and
     # addresses that aren't variables (literals, fields of a named object, SDK/libc-only data).
-    not_vars = set()
+    not_vars, statics = set(), set()
     extra_path = ROOT / "config" / "data_extra.txt"
     if extra_path.exists():
         for line in extra_path.read_text(errors="replace").splitlines():
@@ -451,6 +451,7 @@ def name_progress(final):
             if m.group(2) == "static" and m.group(3):
                 if a not in names or placeholder.match(names[a]):
                     names[a] = m.group(3)
+                    statics.add(a)
                     if re.search(r"\bdescriptive\b", m.group(4)):
                         descriptive.add(m.group(3))
             else:
@@ -463,6 +464,12 @@ def name_progress(final):
             objects.add(owner)
         elif RODATA[0] <= a < RODATA[1] and a in names and not placeholder.match(names[a]):
             objects.add(a)                      # named rodata: vtables, tables
+    # A header static has one copy per unit that includes the header: count each name once.
+    seen = set()
+    for a in sorted(objects & statics):
+        if names[a] in seen:
+            objects.discard(a)
+        seen.add(names[a])
     data_total = len(objects)
     named_objs = [names[a] for a in objects if a in names and not placeholder.match(names[a])]
     data_named = len(named_objs)
