@@ -24,9 +24,25 @@
 #include "ui/uithread.h"
 #include "ui/uiicon.h"
 #include "bx/memman.h"
+#include "be/belibrary.h"
+#include "replay/replay.h"
+#include "bx/appman.h"
+#include "be/beintscore.h"
+
+// This unit's .sdata: the message centre's state words (no source names) and a texture name nothing reads.
+char D_004A20B0[] = "ps2tri";
+char* D_004A20B8 = D_004A20B0;
+int gLastMessageUpdateTick = 0;
+int gMessageCenterOpen = 0;
+int gMessageCenterSeriesMode = 0;
+int gMessageCategoriesInit = 0;
+unsigned int gNetworkErrorMessage = 0xFFFFFFFF;
 
 #ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
+// This unit's .sdata string literals, for its functions linked from asm. "hud" is the HUD state's hash name
+// (cOVStateHUD1P reads it), but retail has it here, between this unit's .sdata words and
+// strings.
+char D_004A20D0[] = "hud";
 char D_004A20D8[] = "folder";
 char D_004A20E0[] = "btext3";
 char D_004A20E8[] = "btext1";
@@ -42,6 +58,865 @@ char D_004A2130[] = "Number";
 char D_004A2138[] = "%d";
 char D_004A2140[] = "%s - %s";
 char D_004A2148[] = "title";
+#endif
+
+INCLUDE_ASM("fe/messagecenter", initMessageCategories__Fv);
+#ifdef SKIP_ASM
+// 97.90%: only the store order within the runs differs; see docs/problematic_functions.md.
+// Sets each message category's record count and, from those, its first record.
+void initMessageCategories()
+{
+    // One count variable, reassigned for each run (retail reloads it into v1 per run, 6 twice).
+    int n;
+    kCareerMessageCategories[0].Count = 0;
+    n = 6;
+    kCareerMessageCategories[1].Count = n;
+    kCareerMessageCategories[2].Count = n;
+    kCareerMessageCategories[3].Count = n;
+    kCareerMessageCategories[4].Count = n;
+    kCareerMessageCategories[5].Count = n;
+    kCareerMessageCategories[6].Count = n;
+    n = 11;
+    kCareerMessageCategories[7].Count = n;
+    n = 17;
+    kCareerMessageCategories[8].Count = n;
+    n = 7;
+    kCareerMessageCategories[9].Count = n;
+    n = 6;
+    kCareerMessageCategories[10].Count = n;
+    n = 8;
+    kCareerMessageCategories[11].Count = n;
+    n = 3;
+    kCareerMessageCategories[12].Count = n;
+    kCareerMessageCategories[13].Count = n;
+    kCareerMessageCategories[14].Count = n;
+    kCareerMessageCategories[15].Count = n;
+    kCareerMessageCategories[16].Count = n;
+    kCareerMessageCategories[17].Count = n;
+    kCareerMessageCategories[18].Count = n;
+    kCareerMessageCategories[19].Count = n;
+    kCareerMessageCategories[20].Count = n;
+    kCareerMessageCategories[21].Count = n;
+    n = 4;
+    kCareerMessageCategories[22].Count = n;
+    kCareerMessageCategories[23].Count = n;
+    kCareerMessageCategories[24].Count = n;
+    kCareerMessageCategories[25].Count = n;
+    kCareerMessageCategories[26].Count = n;
+    kCareerMessageCategories[27].Count = n;
+    n = 16;
+    kCareerMessageCategories[28].Count = n;
+    kCareerMessageCategories[29].Count = n;
+    kCareerMessageCategories[30].Count = n;
+    kCareerMessageCategories[31].Count = n;
+    kCareerMessageCategories[32].Count = n;
+    kCareerMessageCategories[33].Count = n;
+    n = 2;
+    kCareerMessageCategories[34].Count = n;
+    kCareerMessageCategories[35].Count = n;
+    kCareerMessageCategories[36].Count = n;
+    kCareerMessageCategories[37].Count = n;
+    kCareerMessageCategories[38].Count = n;
+    kCareerMessageCategories[39].Count = n;
+    kCareerMessageCategories[40].Count = 0;
+    kCareerMessageCategories[41].Count = 0;
+    kCareerMessageCategories[42].Count = 0;
+    kCareerMessageCategories[43].Count = 0;
+    kCareerMessageCategories[44].Count = 0;
+    kCareerMessageCategories[45].Count = 0;
+    kCareerMessageCategories[46].Count = 0;
+    kCareerMessageCategories[47].Count = 0;
+    kCareerMessageCategories[48].Count = 0;
+    kCareerMessageCategories[49].Count = 0;
+    kCareerMessageCategories[50].Count = 0;
+    kCareerMessageCategories[51].Count = 0;
+    n = 1;
+    kCareerMessageCategories[52].Count = n;
+    kCareerMessageCategories[53].Count = n;
+    kCareerMessageCategories[54].Count = n;
+    kCareerMessageCategories[55].Count = n;
+    kCareerMessageCategories[56].Count = n;
+    kCareerMessageCategories[57].Count = n;
+    kCareerMessageCategories[58].Count = n;
+    kCareerMessageCategories[59].Count = n;
+    kCareerMessageCategories[60].Count = n;
+    kCareerMessageCategories[0].FirstItem = 0;
+    for (int i = 1; i < 61; i++) {
+        kCareerMessageCategories[i].FirstItem = kCareerMessageCategories[i - 1].FirstItem + kCareerMessageCategories[i - 1].Count;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", func_001E1450__Fv);
+#ifdef SKIP_ASM
+void func_001E1450() {}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", updateMessages__Fv);
+#ifdef SKIP_ASM
+void updateMessages()
+{
+    if (gMessageCenterOpen == 0) {
+        if (gMessageCategoriesInit == 0) {
+            gMessageCategoriesInit = 1;
+            initMessageCategories();
+        }
+        int tick = cAppMan::TheAppMan->Tick;
+        if (tick - gLastMessageUpdateTick > 600) {
+            postDueCategoryMessages(1);
+            gLastMessageUpdateTick = tick;
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postDueCategoryMessages__Fi);
+#ifdef SKIP_ASM
+// Calls postCategoryMessage for each category of the given type (and every type-5 one) whose flag isn't set.
+void postDueCategoryMessages(int type)
+{
+    for (int i = 0; i < 61; i++) {
+        if (!getMessageFlag(i)) {
+            int categoryType = kCareerMessageCategories[i].Type;
+            if (categoryType == type || categoryType == 5) {
+                postCategoryMessage(i);
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postCategoryMessage__Fi);
+#ifdef SKIP_ASM
+// Empty in retail; postDueCategoryMessages passes it a category.
+void postCategoryMessage(int category)
+{
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postRivalMessages__Fv);
+#ifdef SKIP_ASM
+// Posts the next rival message that is due: one of three for the first unopened peak whose rival event is open
+// and not yet played, first for the time events and then for the points events.
+void postRivalMessages()
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players =
+        static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int character = players->getRiderCharID(players->getHumanRider(false));
+
+    if (!getMessageFlag(1)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_1, true)
+            && !players->hasPlayedEvent(0, kLOCATION_ABC1, kGAMEEVENT_RIVALTIME)) {
+            setMessageFlag(1, true);
+            if (character != 3) {
+                postMessage(BXrand() % 3, 0);
+            } else {
+                postMessage(BXrand() % 3 + 3, 0);
+            }
+        }
+    } else if (!getMessageFlag(2)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_2, true)
+            && !players->hasPlayedEvent(0, kLOCATION_DBC2, kGAMEEVENT_RIVALTIME)) {
+            setMessageFlag(2, true);
+            if (character != 7) {
+                postMessage(BXrand() % 3 + 6, 0);
+            } else {
+                postMessage(BXrand() % 3 + 9, 0);
+            }
+        }
+    } else if (!getMessageFlag(3)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_3, true)
+            && !players->hasPlayedEvent(0, kLOCATION_EBC3, kGAMEEVENT_RIVALTIME)) {
+            setMessageFlag(3, true);
+            if (character != 8) {
+                postMessage(BXrand() % 3 + 12, 0);
+            } else {
+                postMessage(BXrand() % 3 + 15, 0);
+            }
+        }
+    }
+
+    if (!getMessageFlag(4)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_1, false)
+            && !players->hasPlayedEvent(0, kLOCATION_ABC1, kGAMEEVENT_RIVALPOINTS)) {
+            setMessageFlag(4, true);
+            if (character != 3) {
+                postMessage(BXrand() % 3 + 18, 0);
+            } else {
+                postMessage(BXrand() % 3 + 21, 0);
+            }
+        }
+    } else if (!getMessageFlag(5)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_2, false)
+            && !players->hasPlayedEvent(0, kLOCATION_DBC2, kGAMEEVENT_RIVALPOINTS)) {
+            setMessageFlag(5, true);
+            if (character != 7) {
+                postMessage(BXrand() % 3 + 24, 0);
+            } else {
+                postMessage(BXrand() % 3 + 27, 0);
+            }
+        }
+    } else if (!getMessageFlag(6)) {
+        if (!players->isRivalEventLocked(0, static_cast<eBECharacters>(character), kPEAK_3, false)
+            && !players->hasPlayedEvent(0, kLOCATION_EBC3, kGAMEEVENT_RIVALPOINTS)) {
+            setMessageFlag(6, true);
+            if (character != 8) {
+                postMessage(BXrand() % 3 + 30, 0);
+            } else {
+                postMessage(BXrand() % 3 + 33, 0);
+            }
+        }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", isMessageFromChar__Fii);
+#ifdef SKIP_ASM
+// Whether a message's sender is the given character (senders 0-9 are the riders).
+bool isMessageFromChar(int sender, int character)
+{
+    switch (sender) {
+    case 0:
+        return character == 0;
+    case 1:
+        return character == 1;
+    case 2:
+        return character == 2;
+    case 3:
+        return character == 3;
+    case 4:
+        return character == 4;
+    case 5:
+        return character == 5;
+    case 6:
+        return character == 6;
+    case 7:
+        return character == 7;
+    case 8:
+        return character == 8;
+    case 9:
+        return character == 9;
+    }
+    return false;
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", pickRandomMessage__FP16tMessageCategoryi);
+#ifdef SKIP_ASM
+// Picks a random record of the category that the character didn't send and that isn't posted yet; 0x100 if
+// there is none.
+int pickRandomMessage(tMessageCategory* category, int character)
+{
+    int* picks = new ("AddForeshadowMessage", 0x100, 0) int[category->Count];
+    int count = 0;
+    int i;
+    for (i = category->FirstItem; i < category->Count + category->FirstItem; i++) {
+        if (isMessageFromChar(gCareerMessageRecords[i].Sender, character) == 0 && findMessage(i) == -1) {
+            picks[count++] = i;
+        }
+    }
+    if (count == 0) {
+        return 0x100;
+    }
+    int item = picks[BXrand() % count];
+    delete[] picks;
+    return item;
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postPeakForeshadowMessage__Fi);
+#ifdef SKIP_ASM
+// Posts a random message of a peak's category once neither of its two flags is set; on each peak one character
+// (3, 7 and 8) gets the other category.
+void postPeakForeshadowMessage(int peak)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int character = players->getRiderCharID(players->getHumanRider(false));
+    switch (peak) {
+    case 0: {
+        if (getMessageFlag(0x1C) || getMessageFlag(0x1D)) {
+            return;
+        }
+        tMessageCategory* category;
+        if (character != 3) {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1C]; }
+        } else {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1D]; }
+        }
+        int item = pickRandomMessage(category, character);
+        if (item != 0x100) {
+            postMessage(item, 0);
+        }
+        break;
+    }
+    case 1: {
+        if (getMessageFlag(0x1E) || getMessageFlag(0x1F)) {
+            return;
+        }
+        tMessageCategory* category;
+        if (character != 7) {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1E]; }
+        } else {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x1F]; }
+        }
+        int item = pickRandomMessage(category, character);
+        if (item != 0x100) {
+            postMessage(item, 0);
+        }
+        break;
+    }
+    case 2: {
+        if (getMessageFlag(0x20) || getMessageFlag(0x21)) {
+            return;
+        }
+        tMessageCategory* category;
+        if (character != 8) {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x20]; }
+        } else {
+            { tMessageCategory* tbl = kCareerMessageCategories; category = &tbl[0x21]; }
+        }
+        int item = pickRandomMessage(category, character);
+        if (item != 0x100) {
+            postMessage(item, 0);
+        }
+        break;
+    }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", flagPeakEventMessage__Fiii);
+#ifdef SKIP_ASM
+// For game events 6-11, sets the event's flag (or the one after it when unknown is set) unless the event's
+// category flag is already set.
+void flagPeakEventMessage(int peak, int gameEvent, int unknown)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    int flag = 0;
+    switch (gameEvent) {
+    case 6:
+        if (!getMessageFlag(0x22)) {
+            flag = 0x28;
+        }
+        break;
+    case 7:
+        if (!getMessageFlag(0x24)) {
+            flag = 0x2C;
+        }
+        break;
+    case 8:
+        if (!getMessageFlag(0x26)) {
+            flag = 0x30;
+        }
+        break;
+    case 9:
+        if (!getMessageFlag(0x23)) {
+            flag = 0x2A;
+        }
+        break;
+    case 10:
+        if (!getMessageFlag(0x25)) {
+            flag = 0x2E;
+        }
+        break;
+    case 11:
+        if (!getMessageFlag(0x27)) {
+            flag = 0x32;
+        }
+        break;
+    }
+    if (flag) {
+        if (unknown) {
+            flag++;
+        }
+        setMessageFlag(flag, true);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postFlaggedPeakMessages__Fv);
+#ifdef SKIP_ASM
+// Posts the peak messages that flagPeakEventMessage flagged (first or second record) and clears the flags.
+void postFlaggedPeakMessages()
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    if (getMessageFlag(0x28)) {
+        postPeakMessage2(0, 0);
+        setMessageFlag(0x28, false);
+    } else if (getMessageFlag(0x29)) {
+        postPeakMessage2(0, 1);
+        setMessageFlag(0x29, false);
+    }
+    if (getMessageFlag(0x2C)) {
+        postPeakMessage2(1, 0);
+        setMessageFlag(0x2C, false);
+    } else if (getMessageFlag(0x2D)) {
+        postPeakMessage2(1, 1);
+        setMessageFlag(0x2D, false);
+    }
+    if (getMessageFlag(0x30)) {
+        postPeakMessage2(2, 0);
+        setMessageFlag(0x30, false);
+    } else if (getMessageFlag(0x31)) {
+        postPeakMessage2(2, 1);
+        setMessageFlag(0x31, false);
+    }
+    if (getMessageFlag(0x2A)) {
+        postPeakMessage(0, 0);
+        setMessageFlag(0x2A, false);
+    } else if (getMessageFlag(0x2B)) {
+        postPeakMessage(0, 1);
+        setMessageFlag(0x2B, false);
+    }
+    if (getMessageFlag(0x2E)) {
+        postPeakMessage(1, 0);
+        setMessageFlag(0x2E, false);
+    } else if (getMessageFlag(0x2F)) {
+        postPeakMessage(1, 1);
+        setMessageFlag(0x2F, false);
+    }
+    if (getMessageFlag(0x32)) {
+        postPeakMessage(2, 0);
+        setMessageFlag(0x32, false);
+    } else if (getMessageFlag(0x33)) {
+        postPeakMessage(2, 1);
+        setMessageFlag(0x33, false);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postPeakMessage__Fii);
+#ifdef SKIP_ASM
+// Posts a peak's message: the category's second record (setting its flag) when second is set, else the first.
+void postPeakMessage(int peak, int second)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (peak) {
+    case 0: {
+        if (getMessageFlag(0x23)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x23, true);
+            postMessage(categories[0x23].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x23].FirstItem, 0);
+        }
+        break;
+    }
+    case 1: {
+        if (getMessageFlag(0x25)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x25, true);
+            postMessage(categories[0x25].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x25].FirstItem, 0);
+        }
+        break;
+    }
+    case 2: {
+        if (getMessageFlag(0x27)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x27, true);
+            postMessage(categories[0x27].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x27].FirstItem, 0);
+        }
+        break;
+    }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postPeakMessage2__Fii);
+#ifdef SKIP_ASM
+// postPeakMessage for the other three categories (flags 0x22, 0x24 and 0x26).
+void postPeakMessage2(int peak, int second)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (peak) {
+    case 0: {
+        if (getMessageFlag(0x22)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x22, true);
+            postMessage(categories[0x22].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x22].FirstItem, 0);
+        }
+        break;
+    }
+    case 1: {
+        if (getMessageFlag(0x24)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x24, true);
+            postMessage(categories[0x24].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x24].FirstItem, 0);
+        }
+        break;
+    }
+    case 2: {
+        if (getMessageFlag(0x26)) {
+            return;
+        }
+        tMessageCategory* categories = kCareerMessageCategories;
+        if (second) {
+            setMessageFlag(0x26, true);
+            postMessage(categories[0x26].FirstItem + 1, 0);
+        } else {
+            postMessage(categories[0x26].FirstItem, 0);
+        }
+        break;
+    }
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", setPeakForeshadowFlags__Fi);
+#ifdef SKIP_ASM
+// Sets a peak's two foreshadowing flags (those postPeakForeshadowMessage checks).
+void setPeakForeshadowFlags(int peak)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (peak) {
+    case 0:
+        setMessageFlag(0x1C, true);
+        setMessageFlag(0x1D, true);
+        break;
+    case 1:
+        setMessageFlag(0x1E, true);
+        setMessageFlag(0x1F, true);
+        break;
+    case 2:
+        setMessageFlag(0x20, true);
+        setMessageFlag(0x21, true);
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postPeakCompleteMessage__Fi);
+#ifdef SKIP_ASM
+// Posts a peak's message 0xFC-0xFE once, flagged by 0x39-0x3B. Peak 1 tests flag 0x3A but sets 0x39 (as
+// retail does).
+void postPeakCompleteMessage(int peak)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (peak) {
+    case 0:
+        if (!getMessageFlag(0x39)) {
+            setMessageFlag(0x39, true);
+            postMessage(0xFC, 0);
+        }
+        break;
+    case 1:
+        if (!getMessageFlag(0x3A)) {
+            setMessageFlag(0x39, true);
+            postMessage(0xFD, 0);
+        }
+        break;
+    case 2:
+        if (!getMessageFlag(0x3B)) {
+            setMessageFlag(0x3B, true);
+            postMessage(0xFE, 0);
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postAwardMessage3C__Fv);
+#ifdef SKIP_ASM
+void postAwardMessage3C()
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    if (!getMessageFlag(0x3C)) {
+        setMessageFlag(0x3C, true);
+        postMessage(0xFF, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postAwardMessage38__Fv);
+#ifdef SKIP_ASM
+void postAwardMessage38()
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    if (!getMessageFlag(0x38)) {
+        setMessageFlag(0x38, true);
+        postMessage(0xFB, 0);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postRankMessage__Fiii);
+#ifdef SKIP_ASM
+void postRankMessage(int gameEvent, int location, int rank)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    switch (gameEvent) {
+    case 4:
+        postRaceRankMessage(location, rank);
+        break;
+    case 5:
+        postFreestyleRankMessage(location, rank);
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postRaceRankMessage__Fii);
+#ifdef SKIP_ASM
+// Posts a location's first-place (rank 0) or other message once, for game event 4 (postRankMessage).
+void postRaceRankMessage(int location, int rank)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int character = players->getRiderCharID(players->getHumanRider(false));
+    switch (location) {
+    case 14:
+        if (getMessageFlag(0x16)) {
+            return;
+        }
+        remCategoryMessages(1);
+        remCategoryMessages(0x16);
+        if (rank == 0) {
+            setMessageFlag(0x16, true);
+            if (character != 3) {
+                postMessage(0x74, 0);
+            } else {
+                postMessage(0x76, 0);
+            }
+        } else {
+            if (character != 3) {
+                postMessage(0x73, 0);
+            } else {
+                postMessage(0x75, 0);
+            }
+        }
+        break;
+    case 15:
+        if (getMessageFlag(0x17)) {
+            return;
+        }
+        remCategoryMessages(2);
+        remCategoryMessages(0x17);
+        if (rank == 0) {
+            setMessageFlag(0x17, true);
+            if (character != 7) {
+                postMessage(0x78, 0);
+            } else {
+                postMessage(0x7A, 0);
+            }
+        } else {
+            if (character != 7) {
+                postMessage(0x77, 0);
+            } else {
+                postMessage(0x79, 0);
+            }
+        }
+        break;
+    case 16:
+        if (getMessageFlag(0x18)) {
+            return;
+        }
+        remCategoryMessages(3);
+        remCategoryMessages(0x18);
+        if (rank == 0) {
+            setMessageFlag(0x18, true);
+            if (character != 8) {
+                postMessage(0x7C, 0);
+            } else {
+                postMessage(0x7E, 0);
+            }
+        } else {
+            if (character != 8) {
+                postMessage(0x7B, 0);
+            } else {
+                postMessage(0x7D, 0);
+            }
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postFreestyleRankMessage__Fii);
+#ifdef SKIP_ASM
+// postRaceRankMessage for game event 5.
+void postFreestyleRankMessage(int location, int rank)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    int character = players->getRiderCharID(players->getHumanRider(false));
+    switch (location) {
+    case 14:
+        if (getMessageFlag(0x19)) {
+            return;
+        }
+        remCategoryMessages(4);
+        remCategoryMessages(0x19);
+        if (rank == 0) {
+            setMessageFlag(0x19, true);
+            if (character != 3) {
+                postMessage(0x80, 0);
+            } else {
+                postMessage(0x82, 0);
+            }
+        } else {
+            if (character != 3) {
+                postMessage(0x7F, 0);
+            } else {
+                postMessage(0x81, 0);
+            }
+        }
+        break;
+    case 15:
+        if (getMessageFlag(0x1A)) {
+            return;
+        }
+        remCategoryMessages(5);
+        remCategoryMessages(0x1A);
+        if (rank == 0) {
+            setMessageFlag(0x1A, true);
+            if (character != 7) {
+                postMessage(0x84, 0);
+            } else {
+                postMessage(0x86, 0);
+            }
+        } else {
+            if (character != 7) {
+                postMessage(0x83, 0);
+            } else {
+                postMessage(0x85, 0);
+            }
+        }
+        break;
+    case 16:
+        if (getMessageFlag(0x1B)) {
+            return;
+        }
+        remCategoryMessages(6);
+        remCategoryMessages(0x1B);
+        if (rank == 0) {
+            setMessageFlag(0x1B, true);
+            if (character != 8) {
+                postMessage(0x88, 0);
+            } else {
+                postMessage(0x8A, 0);
+            }
+        } else {
+            if (character != 8) {
+                postMessage(0x87, 0);
+            } else {
+                postMessage(0x89, 0);
+            }
+        }
+        break;
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", postAggressionMessage__Fii);
+#ifdef SKIP_ASM
+// For another rider's character: once tick passes a random 15-22, posts a random message of the character's
+// category and sets its flag; if the flag is set already, clears it again while tick is below 5.
+void postAggressionMessage(int character, int tick)
+{
+    if (SSXApp->getGame()->getReplay()->isPlayback()) {
+        return;
+    }
+    cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    if (players->getRiderCharID(players->getHumanRider(false)) == character) {
+        return;
+    }
+    int index = getCharMessageCategory(character);
+    tMessageCategory* category = &kCareerMessageCategories[index];
+    if (getMessageFlag(index)) {
+        if (tick < 5) {
+            setMessageFlag(index, false);
+        }
+        return;
+    }
+    if ((int)(BXrand() & 7) + 15 < tick) {
+        postMessage(category->FirstItem + BXrand() % category->Count, 0);
+        setMessageFlag(index, true);
+    }
+}
+#endif
+
+INCLUDE_ASM("fe/messagecenter", getCharMessageCategory__Fi);
+#ifdef SKIP_ASM
+// The message category for an index 0-9 (categories 12-21); 61 (none) otherwise.
+int getCharMessageCategory(int index)
+{
+    switch (index) {
+    case 0:
+        return 0xC;
+    case 1:
+        return 0xD;
+    case 2:
+        return 0xE;
+    case 3:
+        return 0xF;
+    case 4:
+        return 0x10;
+    case 5:
+        return 0x11;
+    case 6:
+        return 0x12;
+    case 7:
+        return 0x13;
+    case 8:
+        return 0x14;
+    case 9:
+        return 0x15;
+    case 10:
+    default:
+        return 0x3D;
+    }
+}
 #endif
 
 INCLUDE_ASM("fe/messagecenter", getNumMessageSlots__Fib);

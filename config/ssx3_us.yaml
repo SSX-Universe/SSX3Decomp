@@ -288,45 +288,10 @@ segments:
       - [0xe1e98, cpp, inline/festatenetmainmenu_1E0E98]
       - [0xe2048, cpp, inline/uisound_1E1048]
       - [0xe22b0, cpp, fe/all_in_one_fe_stubs]
-      - [0xe22f0, cpp, _Unknown/func_001E12F0]  # needs to be sorted
-      - [0xe2450, cpp, _Unknown/func_001E1450]  # needs to be sorted
-      - [0xe2458, cpp, _Unknown/func_001E1458]  # needs to be sorted
-      - [0xe24c0, cpp, _Unknown/func_001E14C0]  # needs to be sorted
-      - [0xe2548, cpp, _Unknown/func_001E1548]  # needs to be sorted
-      - [0xe2550, cpp, _Unknown/func_001E1550]  # needs to be sorted
-      - [0xe2a30, cpp, _Unknown/func_001E1A30]  # needs to be sorted
-      - [0xe2ad0, cpp, _Unknown/func_001E1AD0]  # needs to be sorted
-      - [0xe2c10, cpp, _Unknown/func_001E1C10]  # needs to be sorted
-      - [0xe2dd0, cpp, _Unknown/func_001E1DD0]  # needs to be sorted
-      - [0xe2eb8, cpp, _Unknown/func_001E1EB8]  # needs to be sorted
-      - [0xe30d0, cpp, _Unknown/func_001E20D0]  # needs to be sorted
-      - [0xe3220, cpp, _Unknown/func_001E2220]  # needs to be sorted
-      - [0xe3370, cpp, _Unknown/func_001E2370]  # needs to be sorted
-      - [0xe3428, cpp, _Unknown/func_001E2428]  # needs to be sorted
-      - [0xe3518, cpp, _Unknown/func_001E2518]  # needs to be sorted
-      - [0xe3578, cpp, _Unknown/func_001E2578]  # needs to be sorted
-      - [0xe35d8, cpp, _Unknown/func_001E25D8]  # needs to be sorted
-      - [0xe3648, cpp, _Unknown/func_001E2648]  # needs to be sorted
-      - [0xe3828, cpp, _Unknown/func_001E2828]  # needs to be sorted
-      - [0xe3a08, cpp, _Unknown/func_001E2A08]  # needs to be sorted
-      - [0xe3b38, cpp, _Unknown/func_001E2B38]  # needs to be sorted
-      - [0xe3bb8, cpp, fe/messagecenter]
+      - [0xe22f0, cpp, fe/messagecenter]
       - [0xe6b80, cpp, fe/ovstateeventresults]
       - [0xe9ff0, cpp, fe/ovstatehiscorelist]
-      - [0xea2a8, cpp, _Unknown/func_001E92A8]  # needs to be sorted
-      - [0xea4e0, cpp, _Unknown/strcat]  # needs to be sorted
-      - [0xea540, cpp, _Unknown/USTR_sprintf]  # needs to be sorted
-      - [0xea5a0, cpp, _Unknown/func_001E95A0]  # needs to be sorted
-      - [0xeaa30, cpp, _Unknown/cOVStateHUD1P]
-      - [0xf26c0, cpp, _Unknown/func_001F16C0]  # needs to be sorted
-      - [0xf2840, cpp, _Unknown/cOVStateHUD1P_renderTime]  # needs to be sorted
-      - [0xf2b30, cpp, _Unknown/func_001F1B30]  # needs to be sorted
-      - [0xf2e28, cpp, _Unknown/func_001F1E28]  # needs to be sorted
-      - [0xf32e8, cpp, _Unknown/func_001F22E8]  # needs to be sorted
-      - [0xf35e0, cpp, _Unknown/func_001F25E0]  # needs to be sorted
-      - [0xf3aa0, cpp, _Unknown/func_001F2AA0]  # needs to be sorted
-      - [0xf3db0, cpp, _Unknown/func_001F2DB0]  # needs to be sorted
-      - [0xf40c0, cpp, _Unknown/cBXLoadIndicator]
+      - [0xea2a8, cpp, fe/ovstatehud]
       - [0xf4700, cpp, fe/ovstatelodge]
       - [0xf83a8, cpp, fe/ovstatemission]
       - [0xf8958, cpp, fe/ovstatenewrecord]
@@ -340,12 +305,12 @@ segments:
       - [0x10faa0, cpp, fe/hudradar]
       - [0x111940, cpp, fe/ovstateonlinechat]
       - [0x112088, cpp, fe/ovstateprofile]
-      - [0x113138, cpp, _Unknown/cOVState_AUTOSAVE]
+      - [0x113138, cpp, fe/ovstateautosave]
       - [0x113680, cpp, fe/all_in_one_fe2]
       - [0x11d640, cpp, inline/ovstates_21C640]
       - [0x11dae0, cpp, inline/messagecenter_21CAE0]
       - [0x11db70, cpp, inline/radarriderinfo_21CB70]
-      - [0x11dba0, cpp, fe/ovstatehud]
+      - [0x11dba0, cpp, inline/ovstatehud_21CBA0]
       - [0x121d38, cpp, inline/festatelodge_220D38]
       - [0x121d98, cpp, inline/festatelodgeriderdetail_220D98]
       - [0x121df8, cpp, inline/festatebuyattrib_220DF8]
@@ -362,9 +327,8 @@ segments:
       - [0x122df0, cpp, inline/ovstatepreevent_221DF0]
       - [0x123030, cpp, inline/ovstatereplay_222030]
       - [0x123100, cpp, inline/ovstaterewardslist_222100]
-      - [0x123218, cpp, fe/ovstateautosave]
+      - [0x123218, cpp, inline/ovstateautosave_222218]
       - [0x1233c0, cpp, inline/ovstatetrophy_2223C0]
-      - [0x1233e8, cpp, _Unknown/func_002223E8]  # needs to be sorted
       - [0x123428, cpp, fe/all_in_one_fe2_stubs]
       - [0x1234a0, cpp, luno/lunovm]
       - [0x125c00, cpp, luno/lunofunc]
@@ -384,15 +348,8 @@ segments:
       - [0x13d808, cpp, main/memcard]
       - [0x143500, cpp, main/occlude]
       - [0x143d10, cpp, main/streampause]
-      - [0x143d50, cpp, _Unknown/func_00242D50]  # needs to be sorted
-      - [0x143d90, cpp, _Unknown/func_00242D90]  # needs to be sorted
-      - [0x143df8, cpp, _Unknown/func_00242DF8]  # needs to be sorted
-      - [0x143e58, cpp, _Unknown/func_00242E58]  # needs to be sorted
-      - [0x143eb8, cpp, _Unknown/func_00242EB8]  # needs to be sorted
+      - [0x143d50, cpp, main/all_in_one_main]
       - [0x144838, cpp, inline/game_243838]
-      - [0x1448b0, cpp, _Unknown/func_002438B0]  # needs to be sorted
-      - [0x1448e0, cpp, _Unknown/func_002438E0]  # needs to be sorted
-      - [0x1448e8, cpp, _Unknown/func_002438E8]  # needs to be sorted
       - [0x1448f0, cpp, inline/ssxapp_2438F0]
       - [0x144a40, cpp, inline/fadescreen_243A40]
       - [0x144a70, cpp, inline/gamestate_243A70]
@@ -401,7 +358,7 @@ segments:
       - [0x144c80, cpp, inline/gamestate_243C80]
       - [0x145240, cpp, inline/game_244240]
       - [0x146228, cpp, inline/loadscreens_245228]
-      - [0x148e20, cpp, _Unknown/func_00247E20]  # needs to be sorted
+      - [0x148e20, cpp, main/all_in_one_main_stubs]
       - [0x148e60, cpp, main/visualeffectsmenu]
       - [0x1511e8, cpp, main/aivisualeffectsmenu]
       - [0x1526d0, cpp, mem/memblock]
@@ -422,10 +379,7 @@ segments:
       - [0x155350, cpp, movie/ps2/ps2videodriver]
       - [0x1567e0, cpp, network/commchannel]
       - [0x156860, cpp, network/commsystem]
-      - [0x157088, cpp, _Unknown/func_00256088]  # needs to be sorted
-      - [0x1570b0, cpp, _Unknown/func_002560B0]  # needs to be sorted
-      - [0x157188, cpp, _Unknown/func_00256188]  # needs to be sorted
-      - [0x1571b8, cpp, online/dnasman]
+      - [0x157088, cpp, online/dnasman]
       - [0x157698, cpp, network/dsockchannel]
       - [0x157bf8, cpp, network/gamecomm]
       - [0x15a098, cpp, online/lobbyman]
@@ -434,7 +388,7 @@ segments:
       - [0x167788, cpp, online/usbkeyboard]
       - [0x167ca0, cpp, online/voipman]
       - [0x168128, cpp, inline/bxvector_267128]
-      - [0x168468, cpp, _Unknown/func_00267468]  # needs to be sorted
+      - [0x168468, cpp, network/all_in_one_network]
       - [0x168d88, cpp, inline/commchannel_267D88]
       - [0x168e00, cpp, inline/dsockchannel_267E00]
       - [0x168e18, cpp, inline/event_267E18]
@@ -442,7 +396,7 @@ segments:
       - [0x169790, cpp, inline/event_268790]
       - [0x169890, cpp, inline/lobbyman_268890]
       - [0x16a008, cpp, inline/setupman_269008]
-      - [0x16aea0, cpp, _Unknown/func_00269EA0]  # needs to be sorted
+      - [0x16aea0, cpp, network/all_in_one_network_stubs]
       - [0x16aec0, cpp, path/aipath]
       - [0x16b068, cpp, path/trackpath]
       - [0x16b180, cpp, path/basepath]
@@ -472,7 +426,7 @@ segments:
       - [0x184450, cpp, scripter/scsndmgr]
       - [0x184798, cpp, scripter/videngine]
       - [0x184c20, cpp, inline/ssxscriptengine_283C20]
-      - [0x184e60, cpp, _Unknown/func_00283E60]  # needs to be sorted
+      - [0x184e60, cpp, scripter/all_in_one_scripter]
       - [0x1857a8, cpp, inline/datamanager_2847A8]
       - [0x1857c8, cpp, inline/scriptobj_2847C8]
       - [0x1857e8, cpp, inline/ssxscriptengine_2847E8]
@@ -486,7 +440,7 @@ segments:
       - [0x185a28, cpp, inline/scriptobjcam_284A28]
       - [0x185aa8, cpp, inline/scriptobjtransition_284AA8]
       - [0x185ae8, cpp, inline/scriptobjrider_284AE8]
-      - [0x185b80, cpp, _Unknown/func_00284B80]  # needs to be sorted
+      - [0x185b80, cpp, scripter/all_in_one_scripter_stubs]
       - [0x185ba0, cpp, sound/ssxAudio]
       - [0x18adf0, cpp, sound/asyncsys]
       - [0x18c180, cpp, sound/audiointerface]
@@ -569,17 +523,11 @@ segments:
       - [0x1bc100, cpp, worldpainter/worldpainterman]
       - [0x1bd500, cpp, worldpainter/worldpainterquery]
       - [0x1c26a8, cpp, worldpainter/quadtree]
-      - [0x1c3210, cpp, _Unknown/func_002C2210]  # needs to be sorted
-      - [0x1c3268, cpp, _Unknown/func_002C2268]  # needs to be sorted
-      - [0x1c32c8, cpp, _Unknown/cMemCard_CreateInstance]  # needs to be sorted
-      - [0x1c3300, cpp, _Unknown/cMemCard_DeleteInstance]  # needs to be sorted
-      - [0x1c3338, cpp, _Unknown/func_002C2338]  # needs to be sorted
-      - [0x1c3430, cpp, _Unknown/func_002C2430]  # needs to be sorted
+      - [0x1c3210, cpp, util/bxmemcard]
       - [0x1c34d0, cpp, util/bxustr]
       - [0x1c38a0, cpp, util/gamelink_real]
       - [0x1c3f18, cpp, util/surfprop]
-      - [0x1c4fa8, cpp, util/bxmemcard]
-      - [0x1c5210, cpp, util/bxps2memcard]
+      - [0x1c4fa8, cpp, util/bxps2memcard]
       - [0x1c7d70, cpp, util/localefile]
       - [0x1c7f78, cpp, util/consoleconfig]
       - [0x1c86c0, cpp, util/huffread]
@@ -1514,8 +1462,7 @@ segments:
       - [0x346438, .data, replay/replay]
       - [0x346488, .data, scripter/ssxscriptengine]
       - [0x346898, data, _Unknown/func_00290C10]
-      - [0x346940, data, _Unknown/func_002C2338]
-      - [0x346998, data, _Unknown/func_002C2430]
+      - [0x346940, data, util/bxmemcard]
       - [0x3469f0, .data, util/bxps2memcard]
       - [0x346ab0, .data, util/noisefunctions]
       - [0x346d38, .data, visualfx/crowdrender2d]
@@ -1692,7 +1639,7 @@ segments:
       - [0x372e28, rodata]
       - [0x375c58, .rodata, inline/ovstates_21C640]
       - [0x375e08, rodata]
-      - [0x378f30, .rodata, fe/ovstatehud]
+      - [0x378f30, .rodata, inline/ovstatehud_21CBA0]
       - [0x379078, rodata]
       - [0x37a780, .rodata, luno/lunovm]
       - [0x37a860, .rodata, luno/lunotable]
@@ -2017,7 +1964,7 @@ segments:
       - [0x39ebf8, lit4, fe/ovstates]
       - [0x39ec00, lit4, fe/hudradar]
       - [0x39ec48, lit4, fe/all_in_one_fe2]
-      - [0x39ed88, lit4, fe/ovstatehud]
+      - [0x39ed88, lit4, inline/ovstatehud_21CBA0]
       - [0x39ede8, lit4, luno/lunovar]
       - [0x39ef00, lit4, main/crowdman2d]
       - [0x39ef08, lit4, _Unknown/cGame_render]
@@ -2036,7 +1983,7 @@ segments:
       - [0x39f458, lit4, movie/ps2/ps2videodriver]
       - [0x39f570, lit4, _Unknown/func_00256AA8]
       - [0x39f578, lit4, network/gamecomm]
-      - [0x39f580, lit4, _Unknown/func_00267468]
+      - [0x39f580, lit4, network/all_in_one_network]
       - [0x39f698, lit4, _Unknown/func_0026A428]
       - [0x39f6a0, lit4, path/pathsys]
       - [0x39f7d0, lit4, replay/playbackman]
@@ -2248,14 +2195,12 @@ segments:
       - [0x3a3030, .sdata, fe/fememcard]
       - [0x3a3040, .sdata, fe/festatenethelppopup]
       - [0x3a3088, sdata]
-      - [0x3a30b0, .sdata, _Unknown/func_001E1458]
-      - [0x3a30d0, sdata]
-      - [0x3a30d8, .sdata, fe/messagecenter]
+      - [0x3a30b0, .sdata, fe/messagecenter]
       - [0x3a3150, .sdata, fe/ovstateeventresults]
       - [0x3a31b8, sdata, _Unknown/cOVStateHUD1P_onCreateScreen]
       - [0x3a3280, sdata]
       - [0x3a3298, sdata, _Unknown/cOVStateHUD1P_onRender2D]
-      - [0x3a32e8, .sdata, fe/ovstatehud]
+      - [0x3a32e8, .sdata, inline/ovstatehud_21CBA0]
       - [0x3a3318, .sdata, fe/ovstatelodge]
       - [0x3a33e0, sdata]
       - [0x3a33f0, .sdata, fe/ovstatemission]
@@ -2270,7 +2215,7 @@ segments:
       - [0x3a3598, .sdata, fe/ovstatemap]
       - [0x3a36f8, sdata]
       - [0x3a3710, sdata]
-      - [0x3a3770, .sdata, _Unknown/cOVState_AUTOSAVE]
+      - [0x3a3770, .sdata, fe/ovstateautosave]
       - [0x3a3778, sdata, fe/all_in_one_fe2]
       - [0x3a38a0, sdata]
       - [0x3a38b0, .sdata, main/ssxapp]
@@ -2297,8 +2242,7 @@ segments:
       - [0x3a3e98, .sdata, movie/movieplayer]
       - [0x3a3ea0, sdata, movie/ps2/ps2videodriver]
       - [0x3a3eb8, sdata]
-      - [0x3a3ec8, .sdata, _Unknown/func_002560B0]
-      - [0x3a3ed0, .sdata, online/dnasman]
+      - [0x3a3ec8, .sdata, online/dnasman]
       - [0x3a3ef0, .sdata, network/gamecomm]
       - [0x3a3ef8, sdata]
       - [0x3a3fb0, sdata, _Unknown/LobbyMan_invoke__Q28LobbyMant12LobbyFunctor1PM8LobbyManFP8LobbyManP12LobbyApiMsgT_v0_m1_42onroomlistupdate]

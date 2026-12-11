@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in commchannel.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00267468.
+// follow network/all_in_one_network.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "commchannel.h"

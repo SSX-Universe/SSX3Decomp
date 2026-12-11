@@ -19,7 +19,7 @@ struct tUIIcon : public tUIBaseObject {
 // bytes further on. Only the members used by decompiled code are declared.
 class cUIIcon : public cUIThing {
 public:
-    // PSP name; its constructor is out of line (fe/ovstatehud).
+    // PSP name; its constructor is out of line (inline/ovstatehud_21CBA0).
     struct tAttrIcon {
         tAttrIcon();
         unsigned char mIconTiled : 1;

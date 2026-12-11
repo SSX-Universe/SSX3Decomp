@@ -1,94 +1,134 @@
+// cMemCard's platform-independent part (PSP util/bxmemcard.cpp; July 17 has the file too): the ASCII/Shift-JIS
+// conversions, CreateInstance and DeleteInstance. cPS2MemCard follows in util/bxps2memcard.
 #include "common.h"
+#include "bx/memman.h"
 #include "util/bxps2memcard.h"
-#include "realmem.h"
-#include <string.h>
-#include "util/bxustr.h"
+#include "main/memcard.h"
 
-INCLUDE_ASM("util/bxmemcard", __11cPS2MemCard);
 #ifdef SKIP_ASM
-cPS2MemCard::cPS2MemCard()
-{
-    Init();
-}
+// The two per-character helpers, defined at the end of the file.
+short asciiToShiftJIS(unsigned char ascii);
+unsigned char shiftJISToAscii(int character);
 #endif
 
-INCLUDE_ASM("util/bxmemcard", _$_11cPS2MemCard);
+INCLUDE_ASM("util/bxmemcard", AsciiToShiftJIS__FPvPUsPCc);
 #ifdef SKIP_ASM
-cPS2MemCard::~cPS2MemCard()
+// Converts a NUL-terminated byte string to 16-bit characters through asciiToShiftJIS (the first argument is unused).
+void AsciiToShiftJIS(void*, unsigned short* dest, const char* src)
 {
-    CleanUp();
-    if (Unknown0030) {
-        MEM_free(Unknown0030);
+    while (*src) {
+        *dest++ = asciiToShiftJIS(*src++);
     }
+    *dest = 0;
 }
 #endif
 
-INCLUDE_ASM("util/bxmemcard", Init__11cPS2MemCard);
+INCLUDE_ASM("util/bxmemcard", ShiftJISToAscii__FPvPcPCs);
 #ifdef SKIP_ASM
-// Resets the card state, names, device slots and file list.
-void cPS2MemCard::Init()
+// Unnamed (devvy: cMemCard::ShiftJISToAscii; the first argument is an unused this): converts a zero-terminated
+// string of 16-bit Shift-JIS characters to ASCII, ending the output with a 0.
+void ShiftJISToAscii(void* self, char* dst, const short* src)
 {
-    Unknown0008 = 0x1C;
-    State = 0;
-    Device = 0;
-    Unknown0010 = 0;
-    Unknown0040 = 0;
-    Unknown004C = 0;
-    gMcInfoType = 0;
-    gMcInfoFree = 0;
-    gLastMcSyncResult = 0;
-    Unknown0018 = -1;
-    DeleteSlot = -1;
-    Unknown0038 = -1;
-    MaxFiles = 6;
-    Unknown0050 = 0;
-    Unknown0054 = 0;
-    TransferSize = 0;
-    SaveDataSize = 0;
-    TransferData = 0;
-    Unknown0030 = 0;
-    Unknown0034 = 0;
-    ReadFailed = 0;
-    WriteFailed = 0;
-    gMcInfoFormat = 0;
-    Unknown0028 = 0;
-    Unknown14E0 = 0;
-    Unknown14E8 = 0;
-    Unknown14E4 = 0;
-    Unknown003C = 0;
-    MEM_fill(FileName, 0, 0x40);
-    MEM_fill(FilePath, 0, 0x40);
-    MEM_fill(Unknown0079, 0, 0x40);
-    MEM_fill(DirName, 0, 0x40);
-    for (int i = 0; i < 2; i++) {
-        Devices[i].Unknown00 = 0;
-        Devices[i].Unknown04 = 0;
-        Devices[i].Result = 0;
-        Devices[i].Formatted = 0;
-        Devices[i].Changed = 0;
+    for (; *src != 0; src++, dst++) {
+        *dst = shiftJISToAscii(*src);
     }
-    MEM_fill(Unknown0480, 0, 0x40);
-    MEM_fill(Files, 0, sizeof(Files));
-    MEM_fill(DirEntries, 0, sizeof(DirEntries));
-    MEM_fill(ProductCode, 0, sizeof(ProductCode));
+    *dst = 0;
 }
 #endif
 
-INCLUDE_ASM("util/bxmemcard", GetDir__11cPS2MemCardPCUs);
+INCLUDE_ASM("util/bxmemcard", CreateInstance__8cMemCard);
 #ifdef SKIP_ASM
-void cPS2MemCard::GetDir(const unsigned short* dir)
+cMemCard* cMemCard::CreateInstance()
 {
-    char name[0x3F0];
-    strcpy(name, dir);
-    GetDir(name);
+    return new ("cPS2MemCard", 0x100, 0) cPS2MemCard;
 }
 #endif
 
-INCLUDE_ASM("util/bxmemcard", GetDir__11cPS2MemCardPCc);
+INCLUDE_ASM("util/bxmemcard", DeleteInstance__8cMemCardP8cMemCard);
 #ifdef SKIP_ASM
-void cPS2MemCard::GetDir(const char* dir)
+void cMemCard::DeleteInstance(cMemCard* pMemCard)
 {
-    strcpy(DirName, dir);
-    SetState(5);
+    delete pMemCard;
+}
+#endif
+
+// A range of ASCII characters that map onto consecutive Shift-JIS codes: the code of base, and the character it
+// starts at.
+struct tSjisRange {
+    unsigned short base;
+    unsigned short first;
+};
+extern tSjisRange kSjisAsciiRanges[]; // digits, upper case, lower case
+extern unsigned short kSjisPunctuation[];    // the punctuation, in ASCII order from the space
+
+INCLUDE_ASM("util/bxmemcard", asciiToShiftJIS__FUc);
+#ifdef SKIP_ASM
+// The Shift-JIS full-width form of a printable ASCII character, with its bytes swapped (the lead byte first in
+// memory), or 0 for any other character. cMemCard_AsciiToShiftJIS calls it for each character.
+short asciiToShiftJIS(unsigned char ascii)
+{
+    int offset = 0;
+    int range = 0;
+    unsigned short code;
+
+    if (ascii >= 0x20 && ascii <= 0x2F) {
+        offset = 1;
+    } else if (ascii >= 0x30 && ascii <= 0x39) {
+    } else if (ascii >= 0x3A && ascii <= 0x40) {
+        offset = 11;
+    } else if (ascii >= 0x41 && ascii <= 0x5A) {
+        range = 1;
+    } else if (ascii >= 0x5B && ascii <= 0x60) {
+        offset = 37;
+    } else if (ascii >= 0x61 && ascii <= 0x7A) {
+        range = 2;
+    } else if (ascii >= 0x7B && ascii <= 0x7E) {
+        offset = 0x3F;
+    } else {
+        return 0;
+    }
+    if (offset != 0) {
+        code = kSjisPunctuation[(ascii - 0x20) + 1 - offset];
+    } else {
+        code = kSjisAsciiRanges[range].base + ascii - kSjisAsciiRanges[range].first;
+    }
+    return (code << 8) | (code >> 8);
+}
+#endif
+
+extern unsigned char kSJISPunctuationToAscii[]; // the full-width punctuation, from trail byte 0x40 (so index = trail - 0x40)
+extern unsigned char kSjisTrailRanges[6]; // {first trail byte, ASCII of it} per range: digits, upper case, lower case
+
+INCLUDE_ASM("util/bxmemcard", shiftJISToAscii__Fi);
+#ifdef SKIP_ASM
+// Converts a Shift-JIS double-byte character (lead byte in the low byte, trail byte high) to ASCII, 0 when it has
+// none (DevvyDont's convertShiftJisCharToAscii, structure only). Lead 0x81 looks the trail byte up in the
+// punctuation table; lead 0x82 covers digits (trail 0x4F-0x58), upper case (0x60-0x79) and lower case (0x81-0x9A)
+// through the range table (a trail byte outside all three is mapped with the digits' entry).
+// The parameter is an int: retail uses the register as passed, with no 16-bit extension (a short or unsigned short
+// parameter gets one); the caller passes a sign-extended halfword.
+unsigned char shiftJISToAscii(int character)
+{
+    unsigned int code = character;
+    unsigned int trail = (code >> 8) & 0xFF;
+    int i = 0;
+    unsigned char* ascii = &kSjisTrailRanges[1];
+    code &= 0xFF;
+    if (code == 0x81) {
+        return kSJISPunctuationToAscii[trail - 0x40];
+    }
+    if (code == 0x82) {
+        if (trail - 0x4F < 10) {
+            i = 0;
+        } else if (trail - 0x60 < 26) {
+            i = 1;
+        } else if ((unsigned char)(trail + 0x7F) < 26) {
+            i = 2;
+        } else {
+            i = 0;
+        }
+        return ascii[i * 2] + (trail - kSjisTrailRanges[i * 2]);
+    }
+    return 0;
 }
 #endif

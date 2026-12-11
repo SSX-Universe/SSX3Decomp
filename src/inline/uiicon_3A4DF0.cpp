@@ -17,7 +17,7 @@ INCLUDE_ASM("inline/uiicon_3A4DF0", getType__7cUIIcon);
 
 INCLUDE_ASM("inline/uiicon_3A4DF0", func_003A4EB0);
 #ifdef SKIP_ASM
-// Retail's second copy of the constructor (the named one is fe/ovstatehud's). Built here from the same body so
+// Retail's second copy of the constructor (the named one is inline/ovstatehud_21CBA0's). Built here from the same body so
 // it can be compared; config/copy_names.txt gives it the retail placeholder name.
 cUIIcon::tAttrIcon::tAttrIcon()
 {

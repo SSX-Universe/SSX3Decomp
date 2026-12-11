@@ -25,7 +25,7 @@ const char* func_0015AFE8(const char* format, ...)
 
 #ifdef SKIP_ASM
 // A header file static (PSP name: kAnimIDInvalid, one copy in each of several PSP units); its header isn't known,
-// so this unit defines its copy itself, after cfm_sav.h's colours as in retail (as in _Unknown/func_00283E60).
+// so this unit defines its copy itself, after cfm_sav.h's colours as in retail (as in scripter/all_in_one_scripter).
 static tAnimID kAnimIDInvalid(-1, -1);
 #endif
 

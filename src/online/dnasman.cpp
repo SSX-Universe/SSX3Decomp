@@ -8,9 +8,13 @@
 #include "ustr.h"
 #include <string.h>
 #include "network/gamecomm.h"
+#include "synctask.h"
+#include "thread.h"
+#include "filesys.h"
 
-// This unit's .sdata.
+// This unit's .sdata (the first string is runDnasAuth's allocation name).
 #ifndef SKIP_ASM
+char D_004A2EC8[] = "DNASMAN";
 char D_004A2ED0[] = " ";
 #endif
 int gOverlayBigHandle = -1; // the handle of slusovf.big
@@ -25,6 +29,53 @@ char D_004A2EE0[] = "ElfData";
 char kDNASAuthDecodeKey[4] = { (char)0xAB, 0x48, (char)0x89, 0x23 };
 #endif
 cGameComm* cGameComm::mGameComm = 0;
+
+INCLUDE_ASM("online/dnasman", launchNetGui__Fv);
+#ifdef SKIP_ASM
+void loadExec(const char* file, int argc, char** argv); // LoadExecPS2 after shutting the disc down
+extern char* kNetGuiArgv[1];
+
+// Leaves the game for the network configuration GUI.
+void launchNetGui()
+{
+    loadExec("cdrom0:\\NETGUI\\NTGUI.ELF;1", 1, kNetGuiArgv);
+}
+#endif
+
+INCLUDE_ASM("online/dnasman", runDnasAuth__Fv);
+#ifdef SKIP_ASM
+// Runs the DNAS authentication to the end, stepping it once a tick (the debug menu's network mode 4; unnamed).
+void runDnasAuth()
+{
+    tDNASAuth* auth = new ("DNASMAN", 0x20000000, 0) tDNASAuth;
+    auth->loadOverlay(0);
+    while (!auth->isLoaded()) {
+        auth->update();
+        SYNCTASK_run(0);
+        THREAD_yieldticks(1);
+    }
+    auth->start();
+    while (!auth->isFinished()) {
+        auth->update();
+        SYNCTASK_run(0);
+        THREAD_yieldticks(1);
+    }
+    auth->purge();
+    delete auth;
+}
+#endif
+
+INCLUDE_ASM("online/dnasman", loadOverlayBig__Fv);
+#ifdef SKIP_ASM
+
+extern int gOverlayBigHandle; // the handle of slusovf.big
+
+// Mounts data/config/slusovf.big (the overlay archive).
+void loadOverlayBig()
+{
+    FILESYS_addbigsync("data/config/slusovf.big", 0, 100, &gOverlayBigHandle);
+}
+#endif
 
 INCLUDE_ASM("online/dnasman", __9tDNASAuth);
 #ifdef SKIP_ASM

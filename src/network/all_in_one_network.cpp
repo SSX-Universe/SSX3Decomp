@@ -1,3 +1,7 @@
+// The network code's unity translation unit (PSP __sti__all_in_one_network_cpp, ssxd_dvd.map): this file holds its
+// static initialiser, which GCC emits after the files' own functions (its symbol is named through
+// config/static_inits.txt). The deferred inline copies follow in the inline/ units from 0x267D88, then the
+// initialiser's $I stub (network/all_in_one_network_stubs).
 #include "common.h"
 #include "cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
@@ -10,7 +14,7 @@ static tWorldPainterRegionType UnknownInvalidRegionType(0xFF, 0xFFFFFF);
 
 #include "worldpainter/worldpainterquery.h"
 
-INCLUDE_ASM("_Unknown/func_00267468", func_00267468);
+INCLUDE_ASM("network/all_in_one_network", func_00267468);
 #ifdef SKIP_ASM
 // The static initialiser, which GCC builds from cfm_sav.h's colours, the region type above and
 // worldpainterquery.h's statics. Its symbol gets this name through config/static_inits.txt

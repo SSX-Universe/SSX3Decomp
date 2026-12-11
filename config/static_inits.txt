@@ -36,10 +36,10 @@ bx/dynamicmem_tail func_00320550__Fii - -
 ai/all_in_one_ai_stubs func_0013FB20 func_001448B8 -
 be/all_in_one_be_stubs func_0015B028 func_0015C8F0 func_0015C910
 fe/all_in_one_fe_stubs func_001DBC98 func_001E12B0 func_001E12D0
-_Unknown/func_00267468 func_00267468 - -
+network/all_in_one_network func_00267468 - -
 sound/all_in_one_sound_stubs func_002B8818 func_002BAEE8 -
-_Unknown/func_00269EA0 func_00267468 func_00269EA0 -
-_Unknown/func_00242EB8 func_00242EB8 - -
-_Unknown/func_00247E20 func_00242EB8 func_00247E20 func_00247E40
-_Unknown/func_00283E60 func_00283E60 - -
-_Unknown/func_00284B80 func_00283E60 func_00284B80 -
+network/all_in_one_network_stubs func_00267468 func_00269EA0 -
+main/all_in_one_main func_00242EB8 - -
+main/all_in_one_main_stubs func_00242EB8 func_00247E20 func_00247E40
+scripter/all_in_one_scripter func_00283E60 - -
+scripter/all_in_one_scripter_stubs func_00283E60 func_00284B80 -
