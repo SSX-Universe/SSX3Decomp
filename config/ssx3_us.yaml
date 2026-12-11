@@ -1216,7 +1216,9 @@ segments:
       - [0x35200c, .data, realcore/system/cmn/abortmsg]
       - [0x352018, .data, realcore/system/cmn/crc]
       - [0x352218, .data, realcore/system/cmn/ssort]
-      - [0x352250, data]
+      - [0x3522b0, .data, dirtysock/buddyapi]
+      - [0x3522e8, .data, dirtysock/netconnps2]
+      - [0x352300, data]
 
       # --- .rodata
       - [0x357900, .rodata, ai/rideranim]

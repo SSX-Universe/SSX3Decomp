@@ -100,9 +100,18 @@ void* HashStrDel(void* hasher, const char* name);
 
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
-extern BuddyProdT D_004512D8[];         // the product names
-extern int _BuddyApi_SlotTags[];                // the tag of each request slot: 'addu', 'delu', 'send'
-extern const char* _BuddyApi_strShow[];        // the SHOW text of each presence state
+// The tag of each request slot.
+int _BuddyApi_SlotTags[3] = { 'addu', 'delu', 'send' };
+// The SHOW text of each presence state (strings in .sdata, owned with the library's small data).
+extern char D_004A4AC8[];
+extern char D_004A4AC0[];
+extern char D_004A4AB8[];
+extern char D_004A4AB0[];
+extern char D_004A4AA8[];
+extern char D_004A4AA0[];
+const char* _BuddyApi_strShow[6] = { D_004A4AC8, D_004A4AC0, D_004A4AB8, D_004A4AB0, D_004A4AA8, D_004A4AA0 };
+// The product names: none, only the end marker.
+BuddyProdT D_004512D8[1] = { { 0, 0, 0 } };
 
 void _BuddyApiDebug(BuddyApiRefT* ref, const char* prefix, BuddyMsgT* msg);
 void _BuddyApiPrintfCode(BuddyApiRefT* ref, const char* format, ...);
