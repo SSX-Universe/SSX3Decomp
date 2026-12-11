@@ -23,7 +23,7 @@ struct FILELISTREQUEST {
     /* 0x10 */ int abortflag;
 };
 
-extern int sync_priority;
+int sync_priority = 100;
 int loadfileatom(int priority, void* data);
 int loadfileatatom(int priority, void* data);
 int loadfilesizeatom(int priority, void* data);

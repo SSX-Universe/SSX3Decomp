@@ -7,7 +7,7 @@
 #include "realmem.h"
 
 // The main thread (the PSP build's static s_PspMainThread, named for the PS2).
-extern THREAD s_Ps2MainThread;
+THREAD s_Ps2MainThread = { { 0, 0 } };
 // The mutex THREAD_init creates; its use is not known yet.
 extern MUTEX threadmutex;
 // reserved[0] of a thread that was set up ('PS2T').
