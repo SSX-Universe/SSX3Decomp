@@ -169,6 +169,78 @@ bool cFECustom::onScreenEvent(cUIScreen* screen, unsigned int event)
 }
 #endif
 
+INCLUDE_RODATA("fe/fereal", D_00460B68);
+
+INCLUDE_RODATA("fe/fereal", D_00460B80);
+
+INCLUDE_RODATA("fe/fereal", D_00460B90);
+
+INCLUDE_RODATA("fe/fereal", D_00460BA8);
+
+INCLUDE_RODATA("fe/fereal", D_00460BC0);
+
+INCLUDE_RODATA("fe/fereal", D_00460BD8);
+
+INCLUDE_RODATA("fe/fereal", D_00460BF0);
+
+INCLUDE_RODATA("fe/fereal", D_00460C08);
+
+INCLUDE_RODATA("fe/fereal", D_00460C20);
+
+INCLUDE_RODATA("fe/fereal", D_00460C38);
+
+INCLUDE_RODATA("fe/fereal", D_00460C50);
+
+INCLUDE_RODATA("fe/fereal", D_00460C68);
+
+INCLUDE_RODATA("fe/fereal", D_00460C80);
+
+INCLUDE_RODATA("fe/fereal", D_00460C98);
+
+INCLUDE_RODATA("fe/fereal", D_00460CB0);
+
+INCLUDE_RODATA("fe/fereal", D_00460CC8);
+
+INCLUDE_RODATA("fe/fereal", D_00460CE0);
+
+INCLUDE_RODATA("fe/fereal", D_00460CF8);
+
+INCLUDE_RODATA("fe/fereal", D_00460D10);
+
+INCLUDE_RODATA("fe/fereal", D_00460D28);
+
+INCLUDE_RODATA("fe/fereal", D_00460D40);
+
+INCLUDE_RODATA("fe/fereal", D_00460D60);
+
+INCLUDE_RODATA("fe/fereal", D_00460D78);
+
+INCLUDE_RODATA("fe/fereal", D_00460D90);
+
+INCLUDE_RODATA("fe/fereal", D_00460DC0);
+
+INCLUDE_RODATA("fe/fereal", D_00460DD8);
+
+INCLUDE_RODATA("fe/fereal", D_00460DF8);
+
+INCLUDE_RODATA("fe/fereal", D_00460E10);
+
+INCLUDE_RODATA("fe/fereal", D_00460E28);
+
+INCLUDE_RODATA("fe/fereal", D_00460E40);
+
+INCLUDE_RODATA("fe/fereal", D_00460E58);
+
+INCLUDE_RODATA("fe/fereal", D_00460E78);
+
+INCLUDE_RODATA("fe/fereal", D_00460EA0);
+
+INCLUDE_RODATA("fe/fereal", D_00460EC8);
+
+INCLUDE_RODATA("fe/fereal", D_00460EE8);
+
+INCLUDE_RODATA("fe/fereal", D_00460F08);
+
 INCLUDE_ASM("fe/fereal", getNextState__9cFECustomP8cUIStatei);
 #ifdef SKIP_ASM
 // Makes the screen that the choice id in state leads to, or 0 (also when it switches the app module instead).
@@ -437,6 +509,12 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("fe/fereal", D_00461188);
+
+INCLUDE_RODATA("fe/fereal", D_00461198);
+
+INCLUDE_RODATA("fe/fereal", D_004611A8);
 
 INCLUDE_ASM("fe/fereal", getPrevState__9cFECustomP8cUIStatei);
 #ifdef SKIP_ASM

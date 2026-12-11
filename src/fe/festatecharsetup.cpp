@@ -1011,6 +1011,20 @@ void SetButtonSize(cUIThing* thing, const cTextureElement* element, float scale)
 }
 #endif
 
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D920);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D930);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D940);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D950);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D960);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D970);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D980);
+
 INCLUDE_ASM("fe/festatecharsetup", sizeButtonIcons__17cFEStateUberTrick);
 #ifdef SKIP_ASM
 // Sizes a button instruction icon to its texture. Retail reloads the 0.8 for each button, as an inline does.
@@ -1463,6 +1477,52 @@ void cFEStateUberTrick::onWidgetCreate(cUIThing* widget)
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D9B8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D9C8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D9D8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D9E8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045D9F8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA08);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA18);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA28);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA38);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA48);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA58);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA70);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA88);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DA98);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DAA8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DAB8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DAC8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DAD8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DAE8);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DB00);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DB18);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DB30);
+
+INCLUDE_RODATA("fe/festatecharsetup", D_0045DB48);
 
 INCLUDE_ASM("fe/festatecharsetup", onWidgetEvent__17cFEStateUberTrickP8cUIThingUi);
 #ifdef SKIP_ASM

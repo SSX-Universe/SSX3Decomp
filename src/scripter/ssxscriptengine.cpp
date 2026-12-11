@@ -93,6 +93,17 @@ char D_004A3490[] = " ";
 const char* kpScriptMasterTableFilename = D_00481AB8 + 0x50;
 const char* kpScriptMasterTableDebugFilename = D_00481AB8 + 0x88;
 const char* kScriptMainDataBankFilename = D_00481AB8 + 0xC0;
+#ifndef SKIP_ASM
+char D_004A34A0[] = "hud";
+char D_004A34A8[] = "TRANSP";
+#endif
+cSSXScriptEngine* cSSXScriptEngine::mpScriptEngine = 0;
+#ifndef SKIP_ASM
+char D_004A34B8[] = ".dat";
+char D_004A34C0[] = ".big";
+char D_004A34C8[] = "scr";
+char D_004A34D0[] = "anm";
+#endif
 
 INCLUDE_ASM("scripter/ssxscriptengine", __8tNISList);
 #ifdef SKIP_ASM

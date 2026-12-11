@@ -2081,3 +2081,48 @@ void cFEStateProfileSelect::onCreateScreen()
     }
 }
 #endif
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0C0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0D0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0E0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E0F0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E100);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E110);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E130);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E140);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E150);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E168);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E178);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E190);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E1A0);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E1B8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E1C8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E1D8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E1E8);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E200);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E210);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E220);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E230);
+
+INCLUDE_RODATA("fe/festateoptions", D_0045E240);
+

@@ -74,6 +74,17 @@ bool cAvalanche::m_fileDataDeleteable = false;
 bool cAvalanche::m_resolved = false;
 int cAvalanche::m_numNodes = 0;
 bool cAvalanche::m_badCookie = false;
+// Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
+int kAvalancheNodeSteps = 2;
+// Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
+int gAvalancheBounceStatic = 0;
+#ifndef SKIP_ASM
+char D_004A3AD0[] = "xav";
+char D_004A3AD8[] = "sav";
+char D_004A3AE0[] = "gav";
+char D_004A3AE8[] = "buffer";
+char D_004A3AF0[] = "%s.%s";
+#endif
 
 INCLUDE_ASM("visualfx/avalanche", setPositionOffset__25tAvalanchePackedFrameDatafff);
 #ifdef SKIP_ASM
@@ -358,10 +369,6 @@ void tAvalancheNode::fixVelocity(t4Vector& velocity)
 
 INCLUDE_ASM("visualfx/avalanche", calculate__14tAvalancheNodeP10tAvalanche);
 #ifdef SKIP_ASM
-// Sub-steps per frame (2). Unnamed: a function-local static in the PSP build (see docs/unnamed_symbols.md).
-extern int kAvalancheNodeSteps;
-// Whether static-object hits bounce the node (0). Unnamed: a bool in the PSP build (see docs/unnamed_symbols.md).
-extern int gAvalancheBounceStatic;
 
 // Works out the node's path for its whole life: each frame of the history gets a position offset, a colour from the
 // patch below it and a rotation. Hits on animated instances and on the ground are added to avalanche, and both
