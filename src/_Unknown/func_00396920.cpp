@@ -1,6 +1,7 @@
 #include "common.h"
+#include "visualfx/avalanche.h"
 
-INCLUDE_ASM("_Unknown/func_00396920", func_00396920__Fv);
+INCLUDE_ASM("_Unknown/func_00396920", render__10cPathArrow);
 #ifdef SKIP_ASM
-void func_00396920() {}
+void cPathArrow::render() {}
 #endif

@@ -152,6 +152,7 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    virtual void onMenuGainFocus(cUIGroup* group); // empty in retail
 
     /* 0x9C */ cUITemplate_MAP mMap;
 };
@@ -160,6 +161,10 @@ public:
 // Out-of-line copies in inline/ovstatemap_2211C8 (#pragma implementation).
 
 inline cOVState_TRANSPORT::~cOVState_TRANSPORT()
+{
+}
+
+inline void cOVState_TRANSPORT::onMenuGainFocus(cUIGroup* group)
 {
 }
 

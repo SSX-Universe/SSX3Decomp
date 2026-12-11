@@ -1,4 +1,5 @@
 #include "common.h"
+#include "cfm_def.h"
 
 INCLUDE_ASM("_Unknown/func_0013FB20", func_0013FB20);
 #ifdef SKIP_ASM
@@ -35,8 +36,8 @@ float kFinishStopThreshCPS = kph2cps(10.0f);
 // The cfm tuning curves' data: four (x, y) keys each. PSP names cfm_def...<Physics::...>::data, in this order:
 // BoardPress kBPEasyBalanceRate, kBPHardBalanceRate; Cruise kPowderTiltBwd; Turn kMaxTurnKickAngle,
 // kKickAngleSpeed, kDigMult, kSteerTuneMinAttribEffect, kSteerTuneMaxAttribEffect, kLowSpeedRotation.
-t2Vector D_004A61F0[4] = { t2Vector(0.0f, 0.2f), t2Vector(0.4f, 0.4f), t2Vector(0.6f, 0.4f), t2Vector(1.0f, 0.2f) };
-t2Vector D_004A6210[4] = { t2Vector(0.0f, 0.3f), t2Vector(0.4f, 1.2f), t2Vector(0.6f, 1.2f), t2Vector(1.0f, 0.3f) };
+t2Vector cfm_def::Physics_BoardPress_kBPEasyBalanceRate_data[4] = { t2Vector(0.0f, 0.2f), t2Vector(0.4f, 0.4f), t2Vector(0.6f, 0.4f), t2Vector(1.0f, 0.2f) };
+t2Vector cfm_def::Physics_BoardPress_kBPHardBalanceRate_data[4] = { t2Vector(0.0f, 0.3f), t2Vector(0.4f, 1.2f), t2Vector(0.6f, 1.2f), t2Vector(1.0f, 0.3f) };
 
 float kSpinOutOfAng = deg2rad(45.0f);
 float kIntoSpinAbortAng = deg2rad(5.0f);
@@ -47,11 +48,11 @@ float kSpinNoDecayThresh = deg2rad(360.0f);
 float kFlipNoDecayThresh = deg2rad(360.0f);
 float kAirAdjFwdMaxAng = deg2rad(45.0f);
 
-t2Vector D_004A6230[4] = { t2Vector(0.0f, 0.2f), t2Vector(16.0f, 0.2f), t2Vector(80.0f, 1.0f), t2Vector(120.0f, 1.0f) };
-t2Vector D_004A6250[4] = { t2Vector(0.0f, 30.498f), t2Vector(20.0f, 30.498f), t2Vector(50.0f, 30.498f), t2Vector(120.0f, 30.498f) };
-t2Vector D_004A6270[4] = { t2Vector(0.0f, 1.0f), t2Vector(20.0f, 1.0f), t2Vector(50.0f, 1.0f), t2Vector(120.0f, 1.0f) };
-t2Vector D_004A6290[4] = { t2Vector(0.0f, 0.2f), t2Vector(20.0f, 0.7f), t2Vector(50.0f, 0.8f), t2Vector(120.0f, 1.0f) };
-t2Vector D_004A62B0[4] = { t2Vector(0.0f, 0.68162f), t2Vector(20.0f, 0.68162f), t2Vector(50.0f, 0.68162f), t2Vector(120.0f, 0.68162f) };
-t2Vector D_004A62D0[4] = { t2Vector(0.0f, 0.81286f), t2Vector(20.0f, 0.81286f), t2Vector(50.0f, 0.81286f), t2Vector(120.0f, 0.81286f) };
-t2Vector D_004A62F0[4] = { t2Vector(0.0f, 1.0f), t2Vector(20.0f, 1.0f), t2Vector(50.0f, 1.0f), t2Vector(120.0f, 1.0f) };
+t2Vector cfm_def::Physics_Cruise_kPowderTiltBwd_data[4] = { t2Vector(0.0f, 0.2f), t2Vector(16.0f, 0.2f), t2Vector(80.0f, 1.0f), t2Vector(120.0f, 1.0f) };
+t2Vector cfm_def::Physics_Turn_kMaxTurnKickAngle_data[4] = { t2Vector(0.0f, 30.498f), t2Vector(20.0f, 30.498f), t2Vector(50.0f, 30.498f), t2Vector(120.0f, 30.498f) };
+t2Vector cfm_def::Physics_Turn_kKickAngleSpeed_data[4] = { t2Vector(0.0f, 1.0f), t2Vector(20.0f, 1.0f), t2Vector(50.0f, 1.0f), t2Vector(120.0f, 1.0f) };
+t2Vector cfm_def::Physics_Turn_kDigMult_data[4] = { t2Vector(0.0f, 0.2f), t2Vector(20.0f, 0.7f), t2Vector(50.0f, 0.8f), t2Vector(120.0f, 1.0f) };
+t2Vector cfm_def::Physics_Turn_kSteerTuneMinAttribEffect_data[4] = { t2Vector(0.0f, 0.68162f), t2Vector(20.0f, 0.68162f), t2Vector(50.0f, 0.68162f), t2Vector(120.0f, 0.68162f) };
+t2Vector cfm_def::Physics_Turn_kSteerTuneMaxAttribEffect_data[4] = { t2Vector(0.0f, 0.81286f), t2Vector(20.0f, 0.81286f), t2Vector(50.0f, 0.81286f), t2Vector(120.0f, 0.81286f) };
+t2Vector cfm_def::Physics_Turn_kLowSpeedRotation_data[4] = { t2Vector(0.0f, 1.0f), t2Vector(20.0f, 1.0f), t2Vector(50.0f, 1.0f), t2Vector(120.0f, 1.0f) };
 #endif

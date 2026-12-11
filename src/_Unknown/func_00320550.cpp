@@ -24,28 +24,27 @@ tUnknownBlockManRecord gBlockManRecord;
 cRandom BXrandom;
 cRandom AIrandom;
 
-// Red, blue, yellow, purple, green, orange, black, white and grey (DevvyDont: tRGB::kRed ... kGray).
-tRGB D_004FF048(1.0f, 0.0f, 0.0f);
-tRGB D_004FF058(0.0f, 0.0f, 1.0f);
-tRGB D_004FF068(1.0f, 1.0f, 0.0f);
-tRGB D_004FF078(1.0f, 0.0f, 1.0f);
-tRGB D_004FF088(0.0f, 1.0f, 0.0f);
-tRGB D_004FF098(1.0f, 0.5f, 0.0f);
-tRGB D_004FF0A8(0.0f, 0.0f, 0.0f);
-tRGB D_004FF0B8(1.0f, 1.0f, 1.0f);
-tRGB D_004FF0C8(0.25f, 0.25f, 0.25f);
+const tRGB tRGB::kRed(1.0f, 0.0f, 0.0f);
+const tRGB tRGB::kBlue(0.0f, 0.0f, 1.0f);
+const tRGB tRGB::kYellow(1.0f, 1.0f, 0.0f);
+const tRGB tRGB::kPurple(1.0f, 0.0f, 1.0f);
+const tRGB tRGB::kGreen(0.0f, 1.0f, 0.0f);
+const tRGB tRGB::kOrange(1.0f, 0.5f, 0.0f);
+const tRGB tRGB::kBlack(0.0f, 0.0f, 0.0f);
+const tRGB tRGB::kWhite(1.0f, 1.0f, 1.0f);
+const tRGB tRGB::kGray(0.25f, 0.25f, 0.25f);
 
 // The IOP loader object; gpIopLoader points at it.
 extern tUnknownIopLoader gIopLoader;
 tUnknownIopLoader* gpIopLoader = &gIopLoader;
 
 const t2Vector t2Vector::Zero(0.0f, 0.0f);
-t2Vector D_004A5968(1.0f, 0.0f); // the 2D X axis
-t2Vector D_004A5970(0.0f, 1.0f); // the 2D Y axis
+const t2Vector t2Vector::XAxis(1.0f, 0.0f);
+const t2Vector t2Vector::YAxis(0.0f, 1.0f);
 const t3Vector t3Vector::Zero(0.0f, 0.0f, 0.0f);
-t3Vector D_004FF0E8(1.0f, 0.0f, 0.0f); // the 3D X axis
-t3Vector D_004FF0F8(0.0f, 1.0f, 0.0f); // the 3D Y axis
-t3Vector D_004FF108(0.0f, 0.0f, 1.0f); // the 3D Z axis
+const t3Vector t3Vector::XAxis(1.0f, 0.0f, 0.0f);
+const t3Vector t3Vector::YAxis(0.0f, 1.0f, 0.0f);
+const t3Vector t3Vector::ZAxis(0.0f, 0.0f, 1.0f);
 const t4Vector t4Vector::Zero(0.0f, 0.0f, 0.0f, 0.0f);
 const t4Vector t4Vector::Origin(0.0f, 0.0f, 0.0f, 1.0f);
 const t4Vector t4Vector::XAxis(1.0f, 0.0f, 0.0f, 0.0f);
@@ -55,8 +54,8 @@ const t4Vector t4Vector::ZAxis(0.0f, 0.0f, 1.0f, 0.0f);
 const t3Matrix t3Matrix::Identity = { { { 1.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } } };
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
-t4Matrix D_004FF1E0(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-                    0.0f); // the zero matrix
+const t4Matrix t4Matrix::Zero(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                              0.0f);
 const tQuaternion tquat::Identity(1.0f, 0.0f, 0.0f, 0.0f);
 const tPose tPose::Identity(t4Vector::Origin, tquat::Identity);
 cDynamicMemMan TheDynamicMemMan;

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in cOVState_MAP.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_002212C0.
+// follow inline/ovstatemap_2211C8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "cOVState_MAP.h"

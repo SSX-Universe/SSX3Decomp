@@ -20,7 +20,7 @@ INCLUDE_ASM("main/crowdman2d", __11cCrowdMan2d);
 cCrowdMan2d::cCrowdMan2d()
 {
     TheCrowdMan2d = this;
-    mRender = func_002DB6D8(operator new(0x10, D_0047B320, 0x20000000, 0));
+    mRender = new (D_0047B320, 0x20000000, 0) tUnknownCrowdRender2D;
     mAnim = static_cast<tUnknownCrowdAnim2D*>(newCrowdAnim(mRender));
     int texture = mAnim->Unknown10;
     gCrowdMaterial.m_sTexture = texture;
@@ -41,9 +41,7 @@ cCrowdMan2d::~cCrowdMan2d()
     removeAll();
     TheCrowdMan2d = 0;
     delete mAnim;
-    if (mRender != 0) {
-        func_002DB700(mRender, 3);
-    }
+    delete static_cast<tUnknownCrowdRender2D*>(mRender);
 }
 #endif
 

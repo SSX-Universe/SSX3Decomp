@@ -413,8 +413,8 @@ cBELibrary::~cBELibrary()
     cBENetworkInterface::instance = 0;
     delete cBEScoreInterface::instance;
     cBEScoreInterface::instance = 0;
-    delete D_004A11C8;
-    D_004A11C8 = 0;
+    delete cBEBoltInterface::instance;
+    cBEBoltInterface::instance = 0;
     delete cBEMissionInterface::instance;
     cBEMissionInterface::instance = 0;
     delete cBEEconInterface::instance;

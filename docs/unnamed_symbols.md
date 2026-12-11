@@ -59,9 +59,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 
 | # | Symbol | Address | Seen in | Note |
 |---|---|---|---|---|
-| 9 | `D_00445D38` | 0x00445D38 | `cCrowdRender2D_init__Fv` | crowdrender2d table: starts with 0, 0x10, then the strings "an00", "an01", "an02", ... (crowd animation names?). |
-| 10 | `D_00445D3C` | 0x00445D3C | `cCrowdRender2D_init`, `cCrowdRender2D_purge` | Inside #9 (the 0x10 word, perhaps a count). |
-| 11 | `D_00445D40` | 0x00445D40 | `cCrowdRender2D_init__Fv` | Inside #9: the animation name strings. |
 | 12 | `jtbl_00486630` | 0x00486630 | `input__8cMenuSys` (util/menu) | Switch jump table in `cMenuSys::input` (#5). |
 | 13 | `D_004866B8` | 0x004866B8 | `cEnumMenuItem::render` | String "-- Invalid --", shown when the value matches no tag. Will become a string literal. |
 | 14 | `D_004866E0` | 0x004866E0 | `cCharMenuItem::preRender`, `cIntMenuItem::preRender` | String "-9999999": the widest value, used to size the item. |
@@ -104,7 +101,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `kMAPCOLOR_HIGHLIGHTED_LOCKED (was D_004C8B28)` / `kMAPCOLOR_HIGHLIGHTED (was D_004C8B38)` (tARGB, bss): the world map's normal and highlighted text colours (used by `cOVState_MAP::setWidgetHiliteColor` and `func_002083D8`). Real names unknown.
 - `kMAPCOLOR_REGULAR_LOCKED (was D_004C8B48)` / `kMAPCOLOR_REGULAR (was D_004C8B58)` (tARGB, bss): the two colours `cOVState_MAP::setWidgetUnHiliteColor` picks between. Real names unknown.
 - `nextAnimFrame(void*, int, int, eAnimPlayType*)` (visualfx/crowdrender2d): steps a 2D crowd animation's frame (the object isn't used). DevvyDont calls it cCrowdAnim2D::advanceFrame; unconfirmed.
-- `func_002DB6D8`, `func_002DB700`, `loadCrowdTextures`, `purgeCrowdTextures`, `newCrowdAnim`, `initCrowdAnim` (visualfx/crowdrender2d): 2D crowd rendering. DevvyDont names them cCrowdRender2D's constructor, destructor, `init`, `purge`, `constructCrowdAnim2D` and cCrowdAnim2D's constructor; the PSP build has no such classes (only `Crowd2dFunc` and `tCrowd2dData`), so the class and the signatures are unconfirmed.
+- `tUnknownCrowdRender2D` (its constructor and destructor), `loadCrowdTextures`, `purgeCrowdTextures`, `newCrowdAnim`, `initCrowdAnim` (visualfx/crowdrender2d): 2D crowd rendering. DevvyDont names them cCrowdRender2D's constructor, destructor, `init`, `purge`, `constructCrowdAnim2D` and cCrowdAnim2D's constructor; the PSP build has no such classes (only `Crowd2dFunc` and `tCrowd2dData`), so the class and the signatures are unconfirmed.
 - `func_00320950`, `func_00320958` (_Unknown): empty functions; DevvyDont calls them `cExecutionMan::prepause`/`postpause`. Not in the PSP build.
 - `SetFrontEndMusicState` (sound/ssxMusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state. `cFEStateRewardsRoom::onCreateScreen` calls it with 6.
 - `SetFrontEndMusicState` (sound/ssxMusic): a `cSSXAudio` method that takes a state number (0-9), stores it at 0x6290 and does nothing if it is unchanged; the title screen calls it with 0. Probably sets the music state.
@@ -184,7 +181,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x00266DF8` `voipStop(void*)` and `0x004A33F4` `D_004A33F4` (gp+0x304): cGameComm::displayError passes the global to the function when it is set (the PSP calls stopSyncInput at that point).
 - `0x00266D58` `voipStart(void*, unsigned int)` and `0x00266E30` `voipStartSession(void*)`: called on `D_004A33F4` by fe/debugfe connectNetworkGame once its network channel is up, the first with the local address (VoIP setup, by their place after online/voipman). Declared in online/voipman.h.
 - `0x00266E88` `voipStopSession(void*)`: called on `D_004A33F4` by cRealFE::loadStartState (after an online race) just before voipStop; stops the VoIP session if the object has one (IopRpcVoipStopSession, then clears +0x4). Declared in online/voipman.h.
-- D_004A11C8: cBEBoltInterface's instance pointer (cBEBoltInterface::getThis creates it with the tag "BEBoltInt"; slot 9 of eBE_Interface in cBELibrary::~cBELibrary). Its real name is unknown (PSP has no bolt interface).
 - `func_00136F30__14cWipeoutMotion`, `func_00137138__14cWipeoutMotion`: called first by cWipeoutMotion::step and
   ::resolve, and do nothing unless UseBoardOrientation is set. The first moves the loose board (gravity, drag,
   rotation by BoardAngVelocity); the second collides it with the terrain. The PSP inlines a loop over the yardsale
@@ -269,7 +265,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002A41C8` `cSSXAudio::IsBigAirLocation(int location)` (sound/ssxSpeech): true when the location is 8, 9 or 10; the first test of IsBigAirEvent.
 - `0x002A4238` `cSSXAudio::IsSuperpipeLocation(int location)` (sound/ssxSpeech): true when the location is 11, 12 or 13; the first test of IsSuperpipeEvent.
 - sound/ssxSpeech: `0x002A3DE0` `func_002A3DE0__9cSSXAudioP6cRideri` (cRider*, int): a cSSXAudio member that LandedMonsterCombo calls with 8 for a local human rider; it skips replays and riders that fail IsArcadeSpeechOn.
-- `0x004A46B8`-`0x004A46D8` (gp+0x15C8..0x15E8): the shell renderer settings edited by cShellRendererMenu (enable, model and shell texture ids, near and far planes, distance scale, depth scale and brightness, max shells).
 - be/beintnewrace: `0x00145630` `func_00145630__19cBENewRaceInterfaceii` (int gameEvent, int difficulty): the last split points of a peak race event times 100; cBEEconInterface::getCashReward returns it as the cash of a medal.
 - util/bxps2memcard cPS2MemCard members: `func_002C48C0__11cPS2MemCardi` (runs the card state machine from the given state), `func_002C4788__11cPS2MemCardPCcPci` (starts reading the named file), `func_002C54D0__11cPS2MemCardiPc` (copies a file slot name), `func_002C5278__11cPS2MemCard` (clears the file list), `func_002C51D0__11cPS2MemCardi` (device error result or -10), `func_002C5320__11cPS2MemCardi` (free-space field of a device entry), `func_002C53C8__11cPS2MemCardi` (device changed flag).
 - be/beintreward: `0x00157EA0` `func_00157EA0__C18cBERewardInterfaceiii` (profile, character, song): sits where isSongOwned would go between isVideoOwned and isCheatCharOwned, but tests the play-list bits at 0xF78 (what getPlayList returns), not the owned bits buySong sets.

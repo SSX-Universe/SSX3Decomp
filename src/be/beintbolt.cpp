@@ -23,11 +23,11 @@ INCLUDE_ASM("be/beintbolt", getThis__16cBEBoltInterface);
 #ifdef SKIP_ASM
 cBEBoltInterface* cBEBoltInterface::getThis()
 {
-    if (D_004A11C8 == 0) {
-        D_004A11C8 = new ("BEBoltInt", 0, 0) cBEBoltInterface;
-        D_004A11C8->bIsActive = false;
+    if (cBEBoltInterface::instance == 0) {
+        cBEBoltInterface::instance = new ("BEBoltInt", 0, 0) cBEBoltInterface;
+        cBEBoltInterface::instance->bIsActive = false;
     }
-    return static_cast<cBEBoltInterface*>(D_004A11C8);
+    return static_cast<cBEBoltInterface*>(cBEBoltInterface::instance);
 }
 #endif
 

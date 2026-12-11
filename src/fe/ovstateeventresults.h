@@ -6,6 +6,7 @@
 #include "common.h"
 #include "fe/ovstates.h"
 #include "bx/hashname.h"
+#include "argb.h"
 
 class cUIInput;
 class cUIMenu;
@@ -23,6 +24,8 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual void onGainFocus(cUIState* previous);
     virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+
+    static tARGB sSelectedColour; // PSP name
 };
 
 class cOVState_FINAL_STANDINGS : public cOVState {

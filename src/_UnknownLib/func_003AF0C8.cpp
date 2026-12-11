@@ -9,12 +9,12 @@ void func_003B03C0(int* settings, int value);
 void func_003B03C8(int* settings, int value);
 void func_003B03D0(int* settings, int value);
 
-INCLUDE_ASM("_UnknownLib/func_003AF0C8", func_003AF0C8__21tUnknownSubtitleArrayUiiiii);
+INCLUDE_ASM("_UnknownLib/func_003AF0C8", Init__Q24RCMP17AV_SUBTITLE_ARRAYUiiiUiUi);
 #ifdef SKIP_ASM
 // Allocates count subtitles (array new: the count in a 0x10 byte header, then the elements), constructs each, sets
 // the first one's frame number to 0, then gives each the position, the size and its index as string id (devvy:
 // RCMP_AV_SUBTITLE_ARRAY::Init). Does not free earlier entries.
-void tUnknownSubtitleArray::func_003AF0C8(unsigned int count, int posX, int posY, int width, int height)
+void RCMP::AV_SUBTITLE_ARRAY::Init(unsigned int count, int posX, int posY, unsigned int width, unsigned int height)
 {
     int i = count - 1;
     unsigned int* raw = static_cast<unsigned int*>(RCMP::rcmp_sys.Alloc("", count * sizeof(tUnknownSubtitle) + 0x10, 0, 0, RCMP::rcmp_sys.Unknown8));

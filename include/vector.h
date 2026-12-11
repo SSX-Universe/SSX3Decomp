@@ -34,6 +34,8 @@ struct t2Vector : t2vect {
     }
 
     static const t2Vector Zero; // t2vect::Zero in the PSP build
+    static const t2Vector XAxis; // (1, 0)
+    static const t2Vector YAxis; // (0, 1)
 };
 
 inline t2Vector operator*(float scale, const t2Vector& v) { return t2Vector(v.x * scale, v.y * scale); }
@@ -116,6 +118,9 @@ struct t3Vector {
     /* 0x8 */ float z;
 
     static const t3Vector Zero; // (0, 0, 0); t3vect::Zero in the PSP build
+    static const t3Vector XAxis; // (1, 0, 0)
+    static const t3Vector YAxis; // (0, 1, 0)
+    static const t3Vector ZAxis; // (0, 0, 1)
 };
 
 inline t2Vector::t2Vector(const t3Vector& v)
@@ -909,6 +914,7 @@ struct __attribute__((aligned(16))) t4Matrix {
 
     /* 0x00 */ float Unknown00[4][4];
 
+    static const t4Matrix Zero;
     static const t4Matrix Identity;
 
     // VU0 copy of all four rows (t4Matrix::operator= in the PSP build).

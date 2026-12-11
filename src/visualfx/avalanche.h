@@ -112,6 +112,8 @@ struct tActiveAvalancheNode {
 class cPathArrow : public cVisualEffect {
 public:
     cPathArrow();
+    virtual void update(); // empty in retail
+    virtual void render(); // empty in retail
     static int& A() { return m_A; }
     static int& B() { return m_B; }
     static int& Enable() { return m_Enable; }

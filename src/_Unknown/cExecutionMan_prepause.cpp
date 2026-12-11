@@ -1,7 +1,7 @@
 #include "common.h"
+#include "bx/appman.h"
 
-INCLUDE_ASM("_Unknown/cExecutionMan_prepause", func_00320950__Fv);
+INCLUDE_ASM("_Unknown/cExecutionMan_prepause", prepause__13cExecutionMan);
 #ifdef SKIP_ASM
-// No PSP counterpart; DevvyDont calls it cExecutionMan::prepause (see docs/unnamed_symbols.md).
-void func_00320950() {}
+void cExecutionMan::prepause() {}
 #endif

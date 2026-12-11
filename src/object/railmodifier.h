@@ -78,6 +78,7 @@ public:
     void buildXform();
     void getInvMat(t4Matrix& mat);
     void writeToReplayFrame(cBxReplayFrame* data);
+    virtual void render(); // vtable slot 4, empty in retail
 
     /* 0x40 */ tInstanceRecord* Instance;
     /* 0x44 */ nash::Node* Node; // the rail's node in the collision octree

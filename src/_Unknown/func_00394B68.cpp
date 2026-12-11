@@ -1,6 +1,7 @@
 #include "common.h"
+#include "object/flagnode.h"
 
-INCLUDE_ASM("_Unknown/func_00394B68", func_00394B68__Fv);
+INCLUDE_ASM("_Unknown/func_00394B68", SetScale__9cGridMeshf);
 #ifdef SKIP_ASM
-void func_00394B68() {}
+void cGridMesh::SetScale(float scale) {}
 #endif

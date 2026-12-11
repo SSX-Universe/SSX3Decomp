@@ -420,7 +420,6 @@ segments:
       - [0x121f48, cpp, inline/ovstatemission_220F48]
       - [0x122138, cpp, inline/ovstates_221138]
       - [0x1221c8, cpp, inline/ovstatemap_2211C8]
-      - [0x1222c0, cpp, _Unknown/func_002212C0]  # needs to be sorted
       - [0x1222c8, cpp, inline/cOVState_MAP_2212C8]
       - [0x122408, cpp, inline/ovstates_221408]
       - [0x1224f8, cpp, inline/cOVTemplate_PauseMenu_2214F8]

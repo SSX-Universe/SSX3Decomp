@@ -1,6 +1,7 @@
 #include "common.h"
 #include "render/visualeffectstest.h"
 #include "main/visualeffectsmenu.h"
+#include "render/shellrenderer.h"
 #include "object/flagnode.h"
 #include "render/heightfog.h"
 #include "render/tube.h"
@@ -392,28 +393,19 @@ cDetailSystemMenu::cDetailSystemMenu()
 INCLUDE_ASM("main/visualeffectsmenu", __18cShellRendererMenu);
 #ifdef SKIP_ASM
 // The shell renderer's settings have no known names.
-extern int D_004A46B8;
-extern int D_004A46BC;
-extern int D_004A46C0;
-extern int D_004A46C4;
-extern int D_004A46C8;
-extern int D_004A46CC;
-extern float D_004A46D0;
-extern float D_004A46D4;
-extern int D_004A46D8;
 
 cShellRendererMenu::cShellRendererMenu()
     : TitleItem("Shell Renderer Menu"),
       SpaceItem(0x28),
-      EnableItem(ID_Enable, &D_004A46B8, 0, 1, "Enable"),
-      ModelTextureIdItem(ID_ModelTextureId, &D_004A46BC, 0, 200, "Model Texture Id"),
-      ShellTextureIdItem(ID_ShellTextureId, &D_004A46C0, 0, 200, "Shell Texture Id"),
-      NearPlaneItem(ID_NearPlane, &D_004A46C4, 1, 10000, "Near Plane"),
-      FarPlaneItem(ID_FarPlane, &D_004A46C8, 1, 10000, "Far Plane"),
-      DistScaleItem(ID_DistScale, &D_004A46CC, 1, 100000, "DistScale"),
-      DepthScaleItem(ID_DepthScale, &D_004A46D0, 0.00001f, 2.0f, "Depth Scale"),
-      DepthBrightnessItem(ID_DepthBrightness, &D_004A46D4, 0.0f, 1.0f, "Depth Brightness"),
-      MaxShellsItem(ID_MaxShells, &D_004A46D8, 1, 64, "Max Shells")
+      EnableItem(ID_Enable, &cShellRenderer::m_Enable, 0, 1, "Enable"),
+      ModelTextureIdItem(ID_ModelTextureId, &cShellRenderer::m_ModelTextureId, 0, 200, "Model Texture Id"),
+      ShellTextureIdItem(ID_ShellTextureId, &cShellRenderer::m_ShellTextureId, 0, 200, "Shell Texture Id"),
+      NearPlaneItem(ID_NearPlane, &cShellRenderer::m_NearPlane, 1, 10000, "Near Plane"),
+      FarPlaneItem(ID_FarPlane, &cShellRenderer::m_FarPlane, 1, 10000, "Far Plane"),
+      DistScaleItem(ID_DistScale, &cShellRenderer::m_DistScale, 1, 100000, "DistScale"),
+      DepthScaleItem(ID_DepthScale, &cShellRenderer::m_DepthScale, 0.00001f, 2.0f, "Depth Scale"),
+      DepthBrightnessItem(ID_DepthBrightness, &cShellRenderer::m_DepthBrightness, 0.0f, 1.0f, "Depth Brightness"),
+      MaxShellsItem(ID_MaxShells, &cShellRenderer::m_MaxShells, 1, 64, "Max Shells")
 {
     addItem(&TitleItem, -1);
     addItem(&SpaceItem, -1);

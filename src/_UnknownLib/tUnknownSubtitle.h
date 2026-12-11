@@ -27,16 +27,18 @@ struct tUnknownSubtitle {
 // Fills in the default settings (name unknown) and returns the object.
 tUnknownSubtitle* InitSubtitle(tUnknownSubtitle* self);
 
-// An array of subtitles (descriptive name): the pointer and the count.
-struct tUnknownSubtitleArray {
-    // Unnamed (devvy: RCMP_AV_SUBTITLE_ARRAY::Init): allocates the subtitles with the library's allocator and gives
-    // each the position, the size and its index as string id. Nothing calls it.
-    void func_003AF0C8(unsigned int count, int posX, int posY, int width, int height);
+namespace RCMP {
+// The movie library's subtitle array (PSP DWARF name and Init signatures): the pointer and the count.
+struct AV_SUBTITLE_ARRAY {
+    // Allocates the subtitles with the library's allocator and gives each the position, the size and its index as
+    // string id. Nothing calls it.
+    void Init(unsigned int NumberOfSubtitle, int x, int y, unsigned int w, unsigned int h);
 
-    // Unnamed: reads the subtitles from a tab-separated text file whose header row names the columns.
-    void func_003AF7F0(char* text, unsigned int length);
+    // Reads the subtitles from a tab-separated text file whose header row names the columns.
+    void Init(void* Data, unsigned int DataSize);
     /* 0x0 */ tUnknownSubtitle* Subtitles;
     /* 0x4 */ unsigned int Count;
 };
+}
 
 #endif /* _UNKNOWNLIB_TUNKNOWNSUBTITLE_H */

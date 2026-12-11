@@ -179,17 +179,17 @@ void tUnknownMusicStream::SendEvent(int value, int force)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B2120__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", SetControl__19tUnknownMusicStreami);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::func_002B2120()
+void tUnknownMusicStream::SetControl(int value)
 {
     PATH_control(0x11000001);
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B2140__19tUnknownMusicStream);
+INCLUDE_ASM("sound/musicsys", SetLatency__19tUnknownMusicStreami);
 #ifdef SKIP_ASM
-void tUnknownMusicStream::func_002B2140()
+void tUnknownMusicStream::SetLatency(int value)
 {
     PATH_latency(0x11000001);
 }
@@ -732,17 +732,17 @@ INCLUDE_ASM("sound/musicsys", SetControl__9cMusicSysi);
 void cMusicSys::SetControl(int unused)
 {
     if (Unknown418 && Unknown408) {
-        Unknown408->func_002B2120();
+        Unknown408->SetControl(unused);
     }
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3C60__9cMusicSys);
+INCLUDE_ASM("sound/musicsys", SetLatency__9cMusicSysi);
 #ifdef SKIP_ASM
-void cMusicSys::func_002B3C60()
+void cMusicSys::SetLatency(int value)
 {
     if (Unknown418 && Unknown408) {
-        Unknown408->func_002B2140();
+        Unknown408->SetLatency(value);
     }
 }
 #endif

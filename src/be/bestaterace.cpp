@@ -78,7 +78,7 @@ void cBERaceState::onExit()
 {
     cBEOptionInterface::instance->bIsActive = false;
     cBEScoreInterface::instance->bIsActive = false;
-    D_004A11C8->bIsActive = false;
+    cBEBoltInterface::instance->bIsActive = false;
     cBENewPlayerInterface::instance->bIsActive = false;
     cBENewRaceInterface::instance->bIsActive = false;
     cBEMissionInterface::instance->bIsActive = false;
@@ -95,7 +95,7 @@ void cBERaceState::onEnter()
 {
     cBEOptionInterface::instance->bIsActive = true;
     cBEScoreInterface::instance->bIsActive = true;
-    D_004A11C8->bIsActive = true;
+    cBEBoltInterface::instance->bIsActive = true;
     cBEMissionInterface::instance->bIsActive = true;
     cBEEconInterface::instance->bIsActive = true;
     cBEAggressionInterface::instance->bIsActive = true;
