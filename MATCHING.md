@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,854 | 98.54% |
-| Partial | 203 | 1.44% |
+| Matching | 13,857 | 98.56% |
+| Partial | 200 | 1.42% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,767,732 of 3,135,756 bytes (88.26%).
+Code matched: 2,771,092 of 3,135,756 bytes (88.37%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -84,7 +84,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
 | `camera/camera` | 47 | 2 | 0 | 49 |
-| `fe/fefullkeyboard` | 48 | 1 | 0 | 49 |
+| `fe/fefullkeyboard` | 49 | 0 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
 | `render/bxps2tex` | 48 | 1 | 0 | 49 |
@@ -93,7 +93,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rendertoggles_3961D8` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 44 | 3 | 0 | 47 |
-| `render/particle` | 45 | 2 | 0 | 47 |
+| `render/particle` | 46 | 1 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 44 | 1 | 0 | 45 |
@@ -532,7 +532,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/std/cmn/locale` | 6 | 0 | 0 | 6 |
 | `realcore/std/cmn/ustrspf` | 6 | 0 | 0 | 6 |
 | `render/bxshadow` | 5 | 1 | 0 | 6 |
-| `render/tube` | 5 | 1 | 0 | 6 |
+| `render/tube` | 6 | 0 | 0 | 6 |
 | `shape/cmn/creates` | 6 | 0 | 0 | 6 |
 | `snd/mix/sfilter` | 6 | 0 | 0 | 6 |
 | `snd/ps2/snddrv_tail` | 6 | 0 | 0 | 6 |
@@ -1513,7 +1513,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::cGroundMotion(int)` | Matching | 99.88% | 344 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
-| `cGroundMotion::step` | Partial | 97.18% | 6496 |
+| `cGroundMotion::step` | Partial | 97.33% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -4699,7 +4699,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/fefullkeyboard`
 
-48 matching, 1 partial, 0 not started (49 total)
+49 matching, 0 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4727,6 +4727,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::setStatic(unsigned short const *)` | Matching | 99.55% | 176 |
 | `cKeyboardPopup::redrawScreen` | Matching | 99.40% | 664 |
 | `cKeyboardPopup::updateViewable(bool)` | Matching | 99.35% | 856 |
+| `cKeyboardPopup::onGainTransition(bool)` | Matching | 99.14% | 960 |
 | `cKeyboardPopup::SetNameForKey(cUIText *, int)` | Matching | 99.13% | 504 |
 | `cKeyboardPopup::kbMoveLeft(bool)` | Matching | 98.81% | 336 |
 | `cKeyboardPopup::getObjName(int, char *, bool)` | Matching | 98.81% | 536 |
@@ -4746,7 +4747,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cKeyboardPopup::~cKeyboardPopup(void)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setPasswordText(char *)` | Matching | 96.15% | 104 |
 | `cKeyboardPopup::setStatic(char const *)` | Matching | 96.07% | 112 |
-| `cKeyboardPopup::onGainTransition(bool)` | Partial | 96.04% | 960 |
 | `cKeyboardPopup::onCreateScreen` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::setStatic(unsigned int)` | Matching | 95.77% | 104 |
 | `cKeyboardPopup::onGainFocus(cUIState *)` | Matching | 95.45% | 88 |
@@ -15731,7 +15731,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-45 matching, 2 partial, 0 not started (47 total)
+46 matching, 1 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15743,6 +15743,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::setTime(float)` | Matching | 100.00% | 16 |
 | `tParticleEmitter::step(float)` | Matching | 100.00% | 24 |
 | `cStaticEmitter::cStaticEmitter(void)` | Matching | 100.00% | 64 |
+| `tParticleEmitter::setupEmitter(t4Matrix const &, tParticleData const *, tBoundBox &, float)` | Matching | 100.00% | 1416 |
 | `cStaticEmitter::setTime(float)` | Matching | 100.00% | 80 |
 | `cStaticEmitter::~cStaticEmitter(void)` | Matching | 100.00% | 48 |
 | `cBaseClass_DynamicEmitter::purge(bool)` | Matching | 100.00% | 104 |
@@ -15763,7 +15764,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::setColour(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 97.92% | 192 |
 | `tParticleEmitter::setPlane(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 97.73% | 176 |
 | `cBaseClass_DynamicEmitter::cBaseClass_DynamicEmitter(void)` | Matching | 97.62% | 168 |
-| `tParticleEmitter::setupEmitter(t4Matrix const &, tParticleData const *, tBoundBox &, float)` | Partial | 97.58% | 1416 |
 | `cBaseClass_DynamicEmitter::setupEmitter(tParticleData const *, float)` | Partial | 97.53% | 776 |
 | `cBaseClass_DynamicEmitter::Allocate` | Matching | 96.84% | 152 |
 | `cStaticEmitter::readFromReplayFrame(cBxReplayFrame *)` | Matching | 96.15% | 104 |
@@ -16077,13 +16077,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/tube`
 
-5 matching, 1 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cSimpleTube::render` | Matching | 99.98% | 984 |
 | `cSimpleTube::cSimpleTube(int)` | Matching | 99.86% | 144 |
 | `cSimpleTube::updateColours` | Matching | 99.66% | 176 |
-| `cSimpleTube::render` | Partial | 97.52% | 984 |
 | `cPathArrow::cPathArrow(void)` | Matching | 96.69% | 128 |
 | `cSimpleTube::~cSimpleTube(void)` | Matching | 96.15% | 104 |
 | `cTube::update` | Matching | 87.50% | 32 |

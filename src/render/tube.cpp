@@ -102,20 +102,14 @@ INCLUDE_ASM("render/tube", render__11cSimpleTube);
 // Draws the tube as two strips, one each side of the path, then the path itself as a line.
 // The last strip index is written with << 1: with * 2 GCC folds it into the 0x60 stride as for the third, where retail keeps
 // a shift and a 0x30 multiply.
-// t4Vector -= with a memory clobber: retail reloads ScaleHeight() and m_numSegments after each store.
-static inline void subtractInPlace(t4Vector& a, const t4Vector& b)
-{
-    asm("lqc2 $vf3, %1\n\tlqc2 $vf4, %2\n\tvsub.xyzw $vf5, $vf3, $vf4\n\tsqc2 $vf5, %0" : "=m"(a) : "m"(a), "m"(b) : "memory");
-}
-
 void cSimpleTube::render()
 {
     if (Enable()) {
         t4Vector axis = !(m_positions[m_numSegments] - m_positions[0]);
         t4Vector right = (!(axis % t4Vector::ZAxis)) * ScaleWidth();
         t4Vector left = right * -1.0f;
-        subtractInPlace(right, t4Vector::ZAxis * ScaleHeight());
-        subtractInPlace(left, t4Vector::ZAxis * ScaleHeight());
+        right -= t4Vector::ZAxis * ScaleHeight();
+        left -= t4Vector::ZAxis * ScaleHeight();
         for (int i = 0; i < m_numSegments + 1; i++) {
             m_vertices[i * 2].p = m_positions[i] + left;
             m_vertices[i * 2 + 1].p = m_positions[i];

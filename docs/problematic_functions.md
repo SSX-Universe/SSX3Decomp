@@ -99,7 +99,7 @@ t4Matrix::operator=). **That the original source wrote them this way is a reason
 fact.** Review these when more evidence turns up (another EA game's source or headers, a debug build):
 - eamath.h: fAbs (`abs.s`), fSqrt (`sqrt.s`), the float truncation in fFloor/fCeil (`cvt.w.s`+`cvt.s.w`),
   fMin (`min.s`), fMax (`max.s`).
-- render/tube.cpp: subtractInPlace, a t4Vector -= with a memory clobber (DevvyDont's SubEq). vector.h's operator-= has none; cSimpleTube::render needs the reloads the clobber forces.
+- vector.h: operator-= now has a "memory" clobber (2026-12-12; cSimpleTube::render and tParticleEmitter::setupEmitter match with it, none lost), like operator*(float). Retail's VU0 operators look like they invalidate memory.
 - vector.h: tquat::operator* (the quaternion product, `vopmula`/`vmaddaw` sequence from cHandplantControl::playHandplantAnim).
 - vector.h: the existing VU0 t4Vector operators, and #1544's t4Matrix operator=, operator*=(float) (its
   float goes through a temp register to match retail's registers) and setOffset, and #1563's t4Vector
@@ -653,11 +653,6 @@ the pending vector.h constraint changes.
 
 - `setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf` (97.53%): retail converts `fCeil(life * 60.0f)` to
   an int a second time for the store; GCC reuses the first conversion.
-- `setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf` (97.58%): the PSP statements in order
-  (setSize, setLife, seed or randomize, stopMotion, Position/Xr0/Xr1 from transform, V0/Vr0-Vr2 divided by Damp,
-  setColour with 128 * the colours, setTime, calcBoundBox). Left: the loads of the second and fourth colour vectors
-  are scheduled in a different order. 92.76% with a volatile operator/. Tried `v * 128.0f`, a `scale` local
-  (both 97.58%) and a `life` local for setColour's duration (97.43%).
 ## fe/ferider: `__8cFERider` (99.56%)
 
 The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
@@ -1240,7 +1235,6 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
 | snd/cmn/sst | `SNDSTRMI_create` | 88.13% | equivalent | Same logic and calls. Retail keeps the buffer and the stream in two registers; ours spills one more value, which changes the register assignment. Tried: reusing the loop index, placing the handle copy at several points, advancing the buffer pointer itself. Also: The buffer pointer is not copied to the stream register before memset as retail does it (ours folds the copy), and the options pointer spills to a different slot. Tried the DevvyDont statement order, node index or pointer loop, a buffer cursor, store order. |
 | snd/cmn/sst | `SNDSTRMI_service` | 96.87% | equivalent | Same instructions apart from register choice: the frames left to submit and the 'more' flag are in s2/s1 where retail has s1/s2. Tried: declaration order, for/do loop forms, where the counter is decremented. |
 | fe/festatemainmenu | `onWidgetEvent__16cFEStateMainMenuP8cUIThingUi` | 98.57% | equivalent | Same code. Only the second half of the popup vtable address load is scheduled two instructions later. Tried: the multi-mode member set in or after the constructor, setters, a constructor argument, a stack local, and store orders. 2026-12-11 (w2): the state stack fetched before the mCtrlBits store, an int bits local, an int or char cast on the shift, mMultiMode stored again after, the store through a cUIState*, setAllCtrlBits (all 98.53), an engine local for the constructor (95.91). No gain. The current build is 98.53%. |
-| render/particle | `setupEmitter__16tParticleEmitterRC8t4MatrixPC13tParticleDataR9tBoundBoxf` | 97.58% | equivalent | The PSP statements in order; only the load order of two colour vectors before setColour differs. See "render/particle: the other tParticleEmitter and cBaseClass_DynamicEmitter partials" |
 | wscript/wscriptman | `__11cWScriptMan` | not kept | blocked | `cWScriptMan() { TheWScriptMan = this; World = cWorld::m_pTheWorld; MEM_fill(GlobalTables, 0, sizeof(GlobalTables)); init(); }` matches only when the default `tResourceID()` stores 0xFFFFFFFF (as the PSP build's does: MissionHeightInstId and each pool's InstIds[64] are set to -1) and cCollectPool gets `cCollectPool() { init(); }`. Giving tResourceID that constructor cost 14 other matching functions, so both were reverted. A fix needs the 14 users rewritten so they don't default-construct a tResourceID they then overwrite. |
 | dirtysock/tags | `TagFieldSetString` | 96.1% | equivalent | Testing and copying `*src` directly (no `c` local) took it from 93.0%. Left: retail loads 0x25 into two registers (one for the '%' compare, one for the '%' store) where ours shares one, which shifts the constant registers by one. Tried: int, char and unsigned int `c` locals, an explicit unsigned range test, a c = *src copy inside the loop. 2026-12-12 (manager, 6 tries): a switch over '=', '"', ':', '%' after the range test, with continue (86.43%) or an escape flag (83.77%); `(char)0x25`, a separate end++, `'%' == *src` (96.14%); indexed end[0..2] stores (90.22%). |
 | fe/festatenetcreate | `onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi` | 22.7% | equivalent | 2026-12-08: returns 0x101 on every path; for event 0 it walks the four channel pairs and on a match reads the list box's mNumEntries (0x318) without using it. Retail keeps that dead load and walks both arrays with pointers; ours drops the load. Tried: unused local, empty if on the count, break-then-return; 2026-12-10 (w2): `if (count) return 0x101;` before the return, `> 0`, `== 0` and an int local (all drop to 0% from the layout), a ternary, a switch on the count, a result variable (1.18%), a switch on the event (22.18%). No PSP copy. |

@@ -515,7 +515,8 @@ inline t4Vector& operator-=(t4Vector& a, const t4Vector& b)
         "sqc2 $vf5, %0\n"
         ".set pop"
         : "=m"(a)
-        : "o"(a), "o"(b));
+        : "o"(a), "o"(b)
+        : "memory");
     return a;
 }
 
