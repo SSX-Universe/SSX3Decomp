@@ -209,7 +209,7 @@ On 2026-12-12, after the placement pass (every function in a real file), the Dat
   (sound/ssxSFX), the Shift-JIS tables (util/bxmemcard) and kCharSelectOrder (fe/festatecharselect). The 8 zero
   bytes after gAudioTables (AudioTable[4] on the PSP) stay a small asm piece: no 8-byte variable can be in `.data`.
 
-Still blocked (2026-12-12 morning; see the afternoon pass below for what moved since): the 52 zero bytes after cTypeObjNode::ObjNodeCount, the wscript function-local statics, the unreferenced
+Still blocked (2026-12-12 morning; see the afternoon pass below for what moved since): the 52 zero bytes after cTypeObjNode::ObjNodeCount (since moved: objnode owns ObjNodeCount and its 4 bytes of padding; the 48 bytes at 0x0044B050 are unread and stay asm), the wscript function-local statics, the unreferenced
 `ic_X_Y` strings in `.sdata` before fe/festaterewards, `.lit4` and the library data blocks.
 
 On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,868 bytes:
