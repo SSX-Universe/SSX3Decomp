@@ -27,10 +27,10 @@ typedef struct {
     float Unknown50;
 } tUnknownXaLoop;
 
-int func_003CCF60(void* decoder, int data, int bytes, int frames); // feeds data
-int func_003CCF90(void* decoder, float** pout, int n);             // decodes frames
-tUnknownHistory func_003CD138(void* decoder);
-void func_003CD190(void* decoder, const tUnknownHistory* history);
+int Feed__Q23Snd12CEAXABLKDecfPvii(void* decoder, int data, int bytes, int frames); // feeds data
+int Decode__Q23Snd12CEAXABLKDecfPPfi(void* decoder, float** pout, int n);             // decodes frames
+tUnknownHistory GetState__Q23Snd12CEAXABLKDecf(void* decoder);
+void SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(void* decoder, const tUnknownHistory* history);
 
 // Decodes frames of a looped EA-XA ADPCM sample (SFILTER_unpackxalf in the DevvyDont decomp; name kept func_): codec
 // versions below 3 refeed 28-frame blocks around the sustain loop, restoring the decoder history; later versions refeed
@@ -52,11 +52,11 @@ int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
         if (node->Unknown40 == 0) {
             k = node->Unknown44 / 0x1C;
             k = k * 0x1C;
-            func_003CCF60(node->Unknown1C, node->Unknown34, k * 4, k);
+            Feed__Q23Snd12CEAXABLKDecfPvii(node->Unknown1C, node->Unknown34, k * 4, k);
             node->Unknown40 = 1;
         }
         while (n != 0) {
-            got = func_003CCF90(node->Unknown1C, &dst, n);
+            got = Decode__Q23Snd12CEAXABLKDecfPPfi(node->Unknown1C, &dst, n);
             dst += got;
             used += got;
             node->Unknown20 += got;
@@ -67,12 +67,12 @@ int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
                 rem = node->Unknown44 % 0x1C;
                 node->Unknown20 = node->Unknown44 - rem;
                 cnt = node->Unknown48 - node->Unknown20 + 1;
-                func_003CCF60(node->Unknown1C, node->Unknown34 + (node->Unknown20 / 0x1C) * 15, cnt * 4, cnt);
+                Feed__Q23Snd12CEAXABLKDecfPvii(node->Unknown1C, node->Unknown34 + (node->Unknown20 / 0x1C) * 15, cnt * 4, cnt);
                 if (node->Unknown3C == 0) {
-                    history = func_003CD138(node->Unknown1C);
+                    history = GetState__Q23Snd12CEAXABLKDecf(node->Unknown1C);
                     node->Unknown4C = history.Unknown0;
                     node->Unknown50 = history.Unknown4;
-                    got = func_003CCF90(node->Unknown1C, &dst, n);
+                    got = Decode__Q23Snd12CEAXABLKDecfPPfi(node->Unknown1C, &dst, n);
                     dst += got;
                     node->Unknown20 += got;
                     node->Unknown3C = 1;
@@ -81,9 +81,9 @@ int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
                 } else {
                     history.Unknown0 = node->Unknown4C;
                     history.Unknown4 = node->Unknown50;
-                    func_003CD190(node->Unknown1C, &history);
+                    SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(node->Unknown1C, &history);
                     scratchCursor = scratch.Unknown8;
-                    got = func_003CCF90(node->Unknown1C, &scratchCursor, rem);
+                    got = Decode__Q23Snd12CEAXABLKDecfPPfi(node->Unknown1C, &scratchCursor, rem);
                     node->Unknown20 += got;
                 }
             } else {
@@ -93,7 +93,7 @@ int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
         return used;
     }
     while (n > 0) {
-        got = func_003CCF90(node->Unknown1C, &dst, n);
+        got = Decode__Q23Snd12CEAXABLKDecfPPfi(node->Unknown1C, &dst, n);
         dst += got;
         n -= got;
         node->Unknown20 += got;
@@ -101,7 +101,7 @@ int SFILTER_unpackxalf(tUnknownXaLoop* node, int n, void* source, float* buf)
         if (got < n) {
             int cnt = node->Unknown28 - node->Unknown24 + 1;
             node->Unknown20 = node->Unknown24;
-            func_003CCF60(node->Unknown1C, node->Unknown2C, cnt * 4, cnt);
+            Feed__Q23Snd12CEAXABLKDecfPvii(node->Unknown1C, node->Unknown2C, cnt * 4, cnt);
         }
     }
     return used;

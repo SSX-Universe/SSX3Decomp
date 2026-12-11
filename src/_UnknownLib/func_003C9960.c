@@ -31,8 +31,8 @@ void SFILTER_unpackmtpfrestore();
 int SNDDRV_getmastervoice(int source);
 int SNDPKTPLAYI_voicetopackethandle(int value);
 int SNDDRV_getsamplechan(int source);
-int func_003CD1A8(int size);
-int func_003CDDB8(int memory);
+int __nw__Q23Snd10CMTBLKDecfUi(int size);
+int __Q23Snd10CMTBLKDecf(int memory);
 
 void SFILTER_unpackmtpfinit(tUnknown003C9960* self, tUnknown003C9960Params* params)
 {
@@ -44,7 +44,7 @@ void SFILTER_unpackmtpfinit(tUnknown003C9960* self, tUnknown003C9960Params* para
     self->Unknown30 = params->Unknown24;
     self->Unknown20 = params->Unknown0C;
     self->Unknown04 = SFILTER_unpackmtpfrestore;
-    self->Unknown34 = func_003CDDB8(func_003CD1A8(0xD68));
+    self->Unknown34 = __Q23Snd10CMTBLKDecf(__nw__Q23Snd10CMTBLKDecfUi(0xD68));
     self->Unknown28 = 0;
 }
 #endif

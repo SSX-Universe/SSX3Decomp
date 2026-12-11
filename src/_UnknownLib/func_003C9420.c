@@ -30,12 +30,12 @@ typedef struct {
 int SFILTER_unpackmtf();
 void SFILTER_unpackmtfrestore();
 void SFILTER_unpackgetframemtf();
-int func_003CD1A8(int size);
-int func_003CDDB8(int memory);
-tUnknown003CE078 func_003CE078(int handle);
-void func_003CE0B8(int handle, tUnknown003CE078* request, int flags);
-void func_003CE0D8(int handle, int mode);
-void func_003CDDE8(int handle, int source, int size, int count);
+int __nw__Q23Snd10CMTBLKDecfUi(int size);
+int __Q23Snd10CMTBLKDecf(int memory);
+tUnknown003CE078 GetState__Q23Snd10CMTBLKDecf(int handle);
+void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(int handle, tUnknown003CE078* request, int flags);
+void SetCodecVersion__Q23Snd10CMTBLKDecfi(int handle, int mode);
+void Feed__Q23Snd10CMTBLKDecfPvii(int handle, int source, int size, int count);
 
 void SFILTER_unpackmtfinit(tUnknown003C9420* self, tUnknown003C9420Params* params)
 {
@@ -47,16 +47,16 @@ void SFILTER_unpackmtfinit(tUnknown003C9420* self, tUnknown003C9420Params* param
     self->Unknown24 = params->Unknown24;
     params->Unknown28 = SFILTER_unpackgetframemtf;
     self->Unknown04 = SFILTER_unpackmtfrestore;
-    self->Unknown28 = func_003CDDB8(func_003CD1A8(0xD68));
-    status = func_003CE078(self->Unknown28);
+    self->Unknown28 = __Q23Snd10CMTBLKDecf(__nw__Q23Snd10CMTBLKDecfUi(0xD68));
+    status = GetState__Q23Snd10CMTBLKDecf(self->Unknown28);
     request = status;
     request.Unknown08 = 1;
-    func_003CE0B8(self->Unknown28, &request, 0);
+    SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(self->Unknown28, &request, 0);
     if (self->Unknown24 < 3) {
-        func_003CE0D8(self->Unknown28, 0);
+        SetCodecVersion__Q23Snd10CMTBLKDecfi(self->Unknown28, 0);
     } else {
-        func_003CE0D8(self->Unknown28, 1);
+        SetCodecVersion__Q23Snd10CMTBLKDecfi(self->Unknown28, 1);
     }
-    func_003CDDE8(self->Unknown28, params->Unknown00, self->Unknown1C * 4, self->Unknown1C);
+    Feed__Q23Snd10CMTBLKDecfPvii(self->Unknown28, params->Unknown00, self->Unknown1C * 4, self->Unknown1C);
 }
 #endif

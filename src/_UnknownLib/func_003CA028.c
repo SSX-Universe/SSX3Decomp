@@ -23,9 +23,9 @@ typedef struct {
 void SFILTER_unpackxaf();
 void SFILTER_unpackgetframexaf();
 void SFILTER_unpackxafrestore();
-int func_003CCEF0(int size);
-void* func_003CCF40(int handle);
-void func_003CCF60(void* object, int arg1, int size, int count);
+int __nw__Q23Snd12CEAXABLKDecfUi(int size);
+void* __Q23Snd12CEAXABLKDecf(int handle);
+void Feed__Q23Snd12CEAXABLKDecfPvii(void* object, int arg1, int size, int count);
 
 void SFILTER_unpackxafinit(tUnknown003CA028* object, tUnknown003CA028Source* source)
 {
@@ -34,8 +34,8 @@ void SFILTER_unpackxafinit(tUnknown003CA028* object, tUnknown003CA028Source* sou
     object->Unknown20 = source->Unknown00;
     object->Unknown24 = source->Unknown0C;
     object->Unknown28 = 0;
-    object->Unknown1C = func_003CCF40(func_003CCEF0(0xA8));
+    object->Unknown1C = __Q23Snd12CEAXABLKDecf(__nw__Q23Snd12CEAXABLKDecfUi(0xA8));
     source->Unknown28 = SFILTER_unpackgetframexaf;
-    func_003CCF60(object->Unknown1C, object->Unknown20, object->Unknown24 * 4, object->Unknown24);
+    Feed__Q23Snd12CEAXABLKDecfPvii(object->Unknown1C, object->Unknown20, object->Unknown24 * 4, object->Unknown24);
 }
 #endif

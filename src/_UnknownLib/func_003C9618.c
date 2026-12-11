@@ -32,11 +32,11 @@ typedef struct {
 int SFILTER_unpackmtlf();
 void SFILTER_unpackmtlfrestore();
 void SFILTER_unpackgetframemtlf();
-int func_003CD1A8(int size);
-int func_003CDDB8(int memory);
-tUnknown003CE078 func_003CE078(int handle);
-void func_003CE0B8(int handle, tUnknown003CE078* request, int flags);
-int func_003CDDE8(int handle, int source, int size, int count);
+int __nw__Q23Snd10CMTBLKDecfUi(int size);
+int __Q23Snd10CMTBLKDecf(int memory);
+tUnknown003CE078 GetState__Q23Snd10CMTBLKDecf(int handle);
+void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(int handle, tUnknown003CE078* request, int flags);
+int Feed__Q23Snd10CMTBLKDecfPvii(int handle, int source, int size, int count);
 
 void SFILTER_unpackmtlfinit(tUnknown003C9618* self, tUnknown003C9618Params* params)
 {
@@ -48,12 +48,12 @@ void SFILTER_unpackmtlfinit(tUnknown003C9618* self, tUnknown003C9618Params* para
     self->Unknown20 = 0;
     self->Unknown24 = params->Unknown10;
     self->Unknown28 = params->Unknown14;
-    self->Unknown1C = func_003CDDB8(func_003CD1A8(0xD68));
-    status = func_003CE078(self->Unknown1C);
+    self->Unknown1C = __Q23Snd10CMTBLKDecf(__nw__Q23Snd10CMTBLKDecfUi(0xD68));
+    status = GetState__Q23Snd10CMTBLKDecf(self->Unknown1C);
     request = status;
     request.Unknown08 = 1;
-    func_003CE0B8(self->Unknown1C, &request, 0);
-    func_003CDDE8(self->Unknown1C, params->Unknown00, self->Unknown24 * 4, self->Unknown24);
+    SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(self->Unknown1C, &request, 0);
+    Feed__Q23Snd10CMTBLKDecfPvii(self->Unknown1C, params->Unknown00, self->Unknown24 * 4, self->Unknown24);
     params->Unknown28 = SFILTER_unpackgetframemtlf;
 }
 #endif

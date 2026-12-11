@@ -10,7 +10,7 @@ typedef struct {
     int Unknown28;
 } tUnknown003C9F58;
 
-int func_003CCF90(int source, int** output, int count);
+int Decode__Q23Snd12CEAXABLKDecfPPfi(int source, int** output, int count);
 void* memset(void* dest, int value, unsigned int size);
 
 int SFILTER_unpackxaf(tUnknown003C9F58* stream, int count, int unused, int* output)
@@ -19,7 +19,7 @@ int SFILTER_unpackxaf(tUnknown003C9F58* stream, int count, int unused, int* outp
     if (stream->Unknown28 >= stream->Unknown24) {
         return -1;
     }
-    read = func_003CCF90(stream->Unknown1C, &output, count);
+    read = Decode__Q23Snd12CEAXABLKDecfPPfi(stream->Unknown1C, &output, count);
     stream->Unknown28 += read;
     output += read;
     if (read < count) {

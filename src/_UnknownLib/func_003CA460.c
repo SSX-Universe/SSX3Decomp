@@ -17,9 +17,9 @@ typedef struct {
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 short* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* restart);
-int func_003CCF90(int source, int** output, int count);
-void func_003CCF60(int sink, short* data, int size, int count);
-void func_003CD190(int sink, const float* xy);
+int Decode__Q23Snd12CEAXABLKDecfPPfi(int source, int** output, int count);
+void Feed__Q23Snd12CEAXABLKDecfPvii(int sink, short* data, int size, int count);
+void SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(int sink, const float* xy);
 void* memset(void* dest, int value, int size);
 
 // Writes up to `count` frames to the sink, fetching the next packet when the current one runs out, and returns how
@@ -35,7 +35,7 @@ int SFILTER_unpackxapf(tUnknownStream* stream, int count, int unused, int* outpu
         stream->Unknown34 = 0;
     }
     while (count > 0) {
-        int written = func_003CCF90(stream->Unknown1C, &output, count);
+        int written = Decode__Q23Snd12CEAXABLKDecfPPfi(stream->Unknown1C, &output, count);
         stream->Unknown28 += written;
         output += written;
         done += written;
@@ -51,11 +51,11 @@ int SFILTER_unpackxapf(tUnknownStream* stream, int count, int unused, int* outpu
                 if (first) {
                     xy[0] = stream->Unknown20[0];
                     xy[1] = stream->Unknown20[1];
-                    func_003CD190(stream->Unknown1C, xy);
+                    SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(stream->Unknown1C, xy);
                     stream->Unknown20 += 2;
                 }
                 stream->Unknown28 = 0;
-                func_003CCF60(stream->Unknown1C, stream->Unknown20, stream->Unknown24 * 4, stream->Unknown24);
+                Feed__Q23Snd12CEAXABLKDecfPvii(stream->Unknown1C, stream->Unknown20, stream->Unknown24 * 4, stream->Unknown24);
             } else {
                 if (count > 0 && stream->Unknown34) {
                     memset(output, 0, count * 4);

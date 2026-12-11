@@ -35,9 +35,9 @@ typedef struct {
 void SFILTER_unpackxalf();
 void SFILTER_unpackxalfrestore();
 void SFILTER_unpackgetframexalf();
-int func_003CCEF0(int size);
-int func_003CCF40(int memory);
-void func_003CCF60(int handle, int source, int size, int count);
+int __nw__Q23Snd12CEAXABLKDecfUi(int size);
+int __Q23Snd12CEAXABLKDecf(int memory);
+void Feed__Q23Snd12CEAXABLKDecfPvii(int handle, int source, int size, int count);
 
 void SFILTER_unpackxalfinit(tUnknown003CA388* self, tUnknown003CA388Params* params)
 {
@@ -48,7 +48,7 @@ void SFILTER_unpackxalfinit(tUnknown003CA388* self, tUnknown003CA388Params* para
     self->Unknown30 = params->Unknown24;
     self->Unknown24 = params->Unknown10;
     self->Unknown28 = params->Unknown14;
-    self->Unknown1C = func_003CCF40(func_003CCEF0(0xA8));
+    self->Unknown1C = __Q23Snd12CEAXABLKDecf(__nw__Q23Snd12CEAXABLKDecfUi(0xA8));
     params->Unknown28 = SFILTER_unpackgetframexalf;
     if (self->Unknown30 < 3) {
         self->Unknown34 = params->Unknown00;
@@ -58,7 +58,7 @@ void SFILTER_unpackxalfinit(tUnknown003CA388* self, tUnknown003CA388Params* para
         self->Unknown44 = params->Unknown10;
         self->Unknown48 = params->Unknown14;
     } else {
-        func_003CCF60(self->Unknown1C, params->Unknown00, self->Unknown24 * 4, self->Unknown24);
+        Feed__Q23Snd12CEAXABLKDecfPvii(self->Unknown1C, params->Unknown00, self->Unknown24 * 4, self->Unknown24);
     }
 }
 #endif

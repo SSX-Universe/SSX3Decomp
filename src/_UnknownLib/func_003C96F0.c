@@ -24,12 +24,12 @@ typedef struct {
 
 void SNDPKTPLAYI_freeframes__Fiii(int player, int channel, int frames);
 char* SNDPKTPLAYI_get__FiiPiT2(int player, int channel, int* frames, int* restart);
-int func_003CDE68(void* decoder, int** output, int frames);
-// func_003CE078 returns the struct by value; written with the hidden pointer so that the copy into state stays.
-void func_003CE078(tUnknownDecodeState* defaults, void* decoder);
-void func_003CE0B8(void* decoder, tUnknownDecodeState* state, int channel);
-void func_003CE0D8(void* decoder, int mode);
-void func_003CDDE8(void* decoder, char* data, int bytes, int frames);
+int Decode__Q23Snd10CMTBLKDecfPPfi(void* decoder, int** output, int frames);
+// GetState__Q23Snd10CMTBLKDecf returns the struct by value; written with the hidden pointer so that the copy into state stays.
+void GetState__Q23Snd10CMTBLKDecf(tUnknownDecodeState* defaults, void* decoder);
+void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(void* decoder, tUnknownDecodeState* state, int channel);
+void SetCodecVersion__Q23Snd10CMTBLKDecfi(void* decoder, int mode);
+void Feed__Q23Snd10CMTBLKDecfPvii(void* decoder, char* data, int bytes, int frames);
 void* memset(void* dest, int value, int size);
 
 // Decodes up to `frames` frames into output, fetching the next packet when the current one runs out, and
@@ -46,7 +46,7 @@ int SFILTER_unpackmtpf(tUnknownStream* stream, int frames, int unused, int* outp
         stream->Unknown28 = 0;
     }
     while (frames > 0) {
-        int count = func_003CDE68(stream->Unknown34, &output, frames);
+        int count = Decode__Q23Snd10CMTBLKDecfPPfi(stream->Unknown34, &output, frames);
         stream->Unknown2C += count;
         output += count;
         done += count;
@@ -59,32 +59,32 @@ int SFILTER_unpackmtpf(tUnknownStream* stream, int frames, int unused, int* outp
                 stream->Unknown2C = 0;
                 if (stream->Unknown30 < 3) {
                     if (restart == 0) {
-                        func_003CE078(&defaults, stream->Unknown34);
+                        GetState__Q23Snd10CMTBLKDecf(&defaults, stream->Unknown34);
                         state = defaults;
                         state.Unknown8 = 1;
-                        func_003CE0B8(stream->Unknown34, &state, 0);
+                        SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(stream->Unknown34, &state, 0);
                     } else {
-                        func_003CE078(&defaults, stream->Unknown34);
+                        GetState__Q23Snd10CMTBLKDecf(&defaults, stream->Unknown34);
                         state = defaults;
                         state.Unknown8 = 0;
-                        func_003CE0B8(stream->Unknown34, &state, 0);
+                        SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(stream->Unknown34, &state, 0);
                     }
-                    func_003CE0D8(stream->Unknown34, 0);
+                    SetCodecVersion__Q23Snd10CMTBLKDecfi(stream->Unknown34, 0);
                 } else {
                     if (restart == 0) {
-                        func_003CE078(&defaults, stream->Unknown34);
+                        GetState__Q23Snd10CMTBLKDecf(&defaults, stream->Unknown34);
                         state = defaults;
                         state.Unknown4 = 0;
                         state.Unknown8 = 1;
                     } else {
-                        func_003CE078(&defaults, stream->Unknown34);
+                        GetState__Q23Snd10CMTBLKDecf(&defaults, stream->Unknown34);
                         state = defaults;
                         state.Unknown8 = 0;
                     }
-                    func_003CE0B8(stream->Unknown34, &state, 0);
-                    func_003CE0D8(stream->Unknown34, 1);
+                    SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(stream->Unknown34, &state, 0);
+                    SetCodecVersion__Q23Snd10CMTBLKDecfi(stream->Unknown34, 1);
                 }
-                func_003CDDE8(stream->Unknown34, stream->Unknown1C + 1, stream->Unknown20 << 2, stream->Unknown20);
+                Feed__Q23Snd10CMTBLKDecfPvii(stream->Unknown34, stream->Unknown1C + 1, stream->Unknown20 << 2, stream->Unknown20);
             } else {
                 if (frames > 0 && stream->Unknown28) {
                     memset(output, 0, frames * 4);
