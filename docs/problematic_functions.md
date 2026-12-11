@@ -1005,6 +1005,9 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   for the board): the rider copy initialises vel/diff/spin/angVel and the board copy assigns them.
 - **Differs:** only the two loads for invDt: retail loads the sequence's TotalTime before its TimeScale. Tried: a
   total or dt local, the product operands swapped (99.53%), 1 / (dt / scale) (88.88%).
+  2026-12-12 (manager): the registers already match (TotalTime in fv0, TimeScale in ft0); only the scheduler's order
+  of the two loads differs. Tried `invDt = scale; invDt /= ...` (99.47%), 1 / (...) * scale (92.93%), dt / scale
+  then 1 / dt (88.88%), an elapsed local (99.58%).
 ## ai/riderhandler: `__13cRiderHandleri` (97.89%)
 
 - **Best:** 97.89% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).
