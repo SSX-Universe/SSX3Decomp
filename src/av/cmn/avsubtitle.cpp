@@ -277,6 +277,50 @@ void FindFirstCommand(char** ps, unsigned int* plen, char** words, unsigned int*
 }
 #endif
 
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495260);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495268);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495270);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495278);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495280);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495288);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495290);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952A8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952C0);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952C8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952D8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952E0);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952E8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952F0);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004952F8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495308);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495318);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495320);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495328);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495330);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495338);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_00495340);
+
 INCLUDE_ASM("av/cmn/avsubtitle", Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi);
 #ifdef SKIP_ASM
 // The row whose values an empty or unreadable cell keeps.
@@ -683,3 +727,12 @@ void RCMP::AV_SUBTITLE::SetB(unsigned int b)
     mB = b;
 }
 #endif
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004953B8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004953C0);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004953D8);
+
+INCLUDE_RODATA("av/cmn/avsubtitle", D_004953E8);
+

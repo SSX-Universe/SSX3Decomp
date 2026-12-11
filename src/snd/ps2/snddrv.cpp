@@ -2205,3 +2205,12 @@ int SNDPLATFORM_outputlatency(void)
     return 0;
 }
 #endif
+
+INCLUDE_RODATA("snd/ps2/snddrv", D_00495830);
+
+INCLUDE_RODATA("snd/ps2/snddrv", D_00495840);
+
+INCLUDE_RODATA("snd/ps2/snddrv", D_00495870);
+
+INCLUDE_RODATA("snd/ps2/snddrv", D_00495880);
+

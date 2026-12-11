@@ -119,6 +119,8 @@ struct PATHPROJECT { // descriptive (NFL Street 2: PathProject_t)
 
 extern char D_004959D0[]; // the bad node message
 
+INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
+
 INCLUDE_ASM("lib/path/pathaction", PATHI_serviceaction__FP9PATHEVENTP10PATHACTION);
 #ifdef SKIP_ASM
 // 95.78%: same behaviour, see docs/problematic_functions.md.

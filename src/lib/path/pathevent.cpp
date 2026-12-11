@@ -426,3 +426,6 @@ void PATHI_clearalleventfilters(void)
     }
 }
 #endif
+
+INCLUDE_RODATA("lib/path/pathevent", D_00495B48);
+

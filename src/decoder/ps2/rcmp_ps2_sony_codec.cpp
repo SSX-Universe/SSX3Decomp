@@ -328,3 +328,12 @@ INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", Error__FPc);
 // The MPEG-2 decoder's fatal error report (mpeg2decode name); retail compiles it out.
 void Error(char* text) {}
 #endif
+
+INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec", D_004953F0);
+
+INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec", D_00495400);
+
+INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec", D_00495410);
+
+INCLUDE_RODATA("decoder/ps2/rcmp_ps2_sony_codec", D_00495420);
+

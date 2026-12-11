@@ -279,3 +279,32 @@ INCLUDE_ASM("render/vifpacket", func_00393048__Fii);
 // the colours of cfm_sav.h. Its symbol gets this name through config/static_inits.txt
 // (scripts/rename_static_init.py).
 #endif
+
+INCLUDE_RODATA("render/vifpacket", _vt$11cScreenTint);
+
+INCLUDE_RODATA("render/vifpacket", _vt$18cVisualEffectsTest);
+
+INCLUDE_RODATA("render/vifpacket", _vt$13cDetailSystem);
+
+INCLUDE_RODATA("render/vifpacket", _vt$10cPathArrow);
+
+INCLUDE_RODATA("render/vifpacket", _vt$11cSimpleTube);
+
+INCLUDE_RODATA("render/vifpacket", _vt$5cTube);
+
+INCLUDE_RODATA("render/vifpacket", _vt$21cDynamicColourEmitter);
+
+INCLUDE_RODATA("render/vifpacket", _vt$25cBaseClass_DynamicEmitter);
+
+INCLUDE_RODATA("render/vifpacket", _vt$14cStaticEmitter);
+
+INCLUDE_RODATA("render/vifpacket", _vt$7cPlants);
+
+INCLUDE_RODATA("render/vifpacket", _vt$14cRenderToggles);
+
+INCLUDE_RODATA("render/vifpacket", _vt$12cPS2GridMesh);
+
+INCLUDE_RODATA("render/vifpacket", _vt$15cPS2GraphicsMan);
+
+INCLUDE_RODATA("render/vifpacket", D_00493650);
+
