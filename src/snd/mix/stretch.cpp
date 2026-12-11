@@ -141,68 +141,39 @@ int transferframes(TIMESTRETCHSTATE* ts, int* poutputframes, float** ppoutputdat
 
 INCLUDE_ASM("snd/mix/stretch", stretchframesneeded__FPvi);
 #ifdef SKIP_ASM
-typedef struct {
-    unsigned char* Data;
-    float Error;
-} tCursor;
-
-
-// Works out, without producing anything, how many samples the next `wanted` output samples would take
-// (stretchframesneeded in DevvyDont's decomp; name kept func_). 86.3%: see docs/problematic_functions.md.
+// Works out, without producing anything, how many samples the next `wanted` output samples would take.
 int stretchframesneeded(void* pstate, int wanted)
 {
     TIMESTRETCHSTATE* ts = (TIMESTRETCHSTATE*)pstate;
-    tCursor cursor;
+    unsigned char* data;
+    float err;
     int total;
     int step;
     int available;
-    int used;
     int block;
-    int limit;
+    int used;
     if (ts->outputsamples < wanted) {
         wanted -= ts->outputsamples;
-        cursor.Data = ts->psideband;
-        cursor.Error = ts->sampleerror;
+        data = ts->psideband;
+        err = ts->sampleerror;
         total = 0;
         step = 0;
         available = ts->framesleft;
-        if (wanted > 0 && available >= ts->windowsize) {
-            do {
-                step = 0;
-                if (available >= ts->windowsize * 2) {
-                    step = determineaction(ts->windowsize, ts->stretchratio, &cursor.Data, &cursor.Error);
-                }
-                if (step >= 0) {
-                    block = ts->windowsize;
-                    used = block + step;
-                    limit = block;
-                } else {
-                    limit = ts->windowsize;
-                    block = limit * 2;
-                    used = block + step;
-                }
-                total += block;
-                available -= block;
-                if (used >= wanted) {
-                    wanted = 0;
-                } else {
-                    wanted -= used;
-                }
-            } while (wanted > 0 && available >= limit);
+        while (wanted > 0) {
+            int limit = ts->windowsize;
+            if (available < limit) break;
+            step = 0;
+            if (available >= ts->windowsize * 2) step = determineaction(ts->windowsize, ts->stretchratio, &data, &err);
+            if (step >= 0) { block = ts->windowsize; used = block + step; } else { block = ts->windowsize * 2; used = block + step; }
+            total += block;
+            available -= block;
+            if (used >= wanted) wanted = 0; else wanted -= used;
         }
-        if (step > 0) {
-            total += ts->windowsize;
-        }
+        if (step > 0) total += ts->windowsize;
         if (wanted > 0) {
-            if (available < wanted) {
-                total += available;
-            } else {
-                total += wanted;
-            }
+            if (available < wanted) total += available; else total += wanted;
         }
-        if (ts->inputsamples < total) {
-            return total - ts->inputsamples;
-        }
+        if (ts->inputsamples < total) return total - ts->inputsamples;
     }
     return 0;
 }
