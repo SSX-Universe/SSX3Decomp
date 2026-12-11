@@ -57,8 +57,8 @@ int func_00251CF8(void);
 void* _MEM_alloc(const char* name, int size, int flags);
 void* func_00252FF0(const char* name, int size, int flags);
 void* func_00253018(const char* name, int size, int flags);
-void* func_00253040(int size);
-void* func_00253070(int size);
+void* MEM_allocsize(int size); // PSP name
+void* _MEM_allocsize(int size); // descriptive name (the _MEM_ twin of MEM_allocsize)
 void* func_002530A0(int size);
 void* func_002530D0(int size);
 // Fills in a block header (PSP signature). The name and the fourth argument aren't used on the PS2.

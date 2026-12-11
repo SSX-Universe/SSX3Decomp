@@ -56,7 +56,7 @@ public:
     virtual void updateNotifyHints(); // screen set-up (named getTextureElement from reward-gallery vtables before; the body disagrees)
     virtual void blinkNotifyHints(); // screen set-up (likewise named allocRewards before)
     // True here, false on the Blank screen and the DNAS error screen; updateSkip picks the buddy presence from it.
-    virtual bool func_001DE870();
+    virtual bool needsBuddyConnection(); // descriptive name
     virtual int canProcessEvents(); // nonzero while events can be processed
     virtual int onNetEvent(int event, void* data); // the events common to the online screens (0xDC-0x116)
     virtual void updateSkip();
@@ -70,16 +70,16 @@ public:
     void onStoredPopupEvent(cUIState* state, unsigned int event);
     void onLoginPopupEvent(cUIState* state, unsigned int event);
     void onOnlineCharSelectPopupEvent(cUIState* state, unsigned int event);
-    void func_001A92D8(cUIState* state, unsigned int event);
+    void onChallengePopupEvent(cUIState* state, unsigned int event); // descriptive name
     void onReturnPopupEvent(cUIState* state, unsigned int event);
-    void func_001A9638(cUIState* state, unsigned int event);
+    void onWaitPlayerPopupEvent(cUIState* state, unsigned int event); // descriptive name
     void onReloginPopupEvent(cUIState* state, unsigned int event);
     void onNetConfigPopupEvent(cUIState* state, unsigned int event);
     void onDefaultPopupEvent(cUIState* state, unsigned int event);
     // Writes one '*' per character of text (at least one space) into Unknown05C (unnamed).
     void maskPassword(const char* text); // descriptive name
     void showConnectionLost(); // unnamed
-    void func_001A94D8(); // empty in retail (in the festatenetaccount unit)
+    void onChallengeError(); // descriptive name; empty in retail (in the festatenetaccount unit)
     // Unnamed (see docs/unnamed_symbols.md).
     void showNetInterrupted(); // descriptive name
     const unsigned short* getErrorMessage(const struct tNetErrorReply* reply); // an error's message
@@ -138,7 +138,7 @@ public:
 void setFEPath(int path);
 
 // An online screen between cFEStateNet and cFEStateNetAccountMem (retail vtable 0x0046B6F8, constructor
-// 0x001ABF70; no source name). It shows the "Blank" screen and overrides func_001DE870 and updateSkip.
+// 0x001ABF70; no source name). It shows the "Blank" screen and overrides needsBuddyConnection and updateSkip.
 class cFEBlankPopup : public cFEStateNet {
 protected:
     cFEBlankPopup() : cFEStateNet(0, 0) {} // for the derived classes whose constructors aren't declared yet
@@ -147,7 +147,7 @@ public:
     cFEBlankPopup(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEBlankPopup() {} // inline in retail (copy at 0x001DE918)
     virtual void onCreateScreen();
-    virtual bool func_001DE870();
+    virtual bool needsBuddyConnection(); // descriptive name
     virtual void updateSkip();
 };
 
@@ -166,7 +166,7 @@ inline void cFEStateNet::setupHelp(cUIState* popup)
 {
 }
 
-inline bool cFEStateNet::func_001DE870()
+inline bool cFEStateNet::needsBuddyConnection()
 {
     return true;
 }
@@ -202,7 +202,7 @@ inline int cFEStateNet::canProcessEvents()
     return result;
 }
 
-inline bool cFEBlankPopup::func_001DE870()
+inline bool cFEBlankPopup::needsBuddyConnection()
 {
     return false;
 }

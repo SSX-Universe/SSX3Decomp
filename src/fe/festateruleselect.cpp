@@ -1389,7 +1389,7 @@ void cFEStateBraggingRights::onOnlineAbortPopupEvent(cUIState* state, unsigned i
         if (cSetupMan::mSetupMan != 0) {
             cSetupMan::mSetupMan->abort(0xF9);
         }
-        func_001A94D8();
+        onChallengeError();
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }

@@ -116,7 +116,7 @@ public:
 
     void fillMessages(); // unnamed; calls fillMessage for the ten messages
     // Popup handlers (unnamed): 0x83A and 0x83B.
-    void func_001C2C50(cUIState* popup, unsigned int event);
+    void onSaveQuickMessagePopupEvent(cUIState* popup, unsigned int event); // descriptive name
     void onResetKeysPopupEvent(cUIState* popup, unsigned int event);
     void fillMessage(int index); // unnamed; shows the index+1 label and the message text
     void onKeyboardDone(); // unnamed; stores the text the keyboard popup returned for message Unknown69C->miMiscData

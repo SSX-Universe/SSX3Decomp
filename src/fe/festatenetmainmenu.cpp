@@ -1277,7 +1277,7 @@ void cFEStateNetQuickMessages::onPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (popup->miMiscData) {
     case 0x83A:
-        func_001C2C50(popup, event);
+        onSaveQuickMessagePopupEvent(popup, event);
         break;
     case 0x83B:
         onResetKeysPopupEvent(popup, event);
@@ -1306,9 +1306,9 @@ void cFEStateNetQuickMessages::onResetKeysPopupEvent(cUIState* popup, unsigned i
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmainmenu", func_001C2C50__24cFEStateNetQuickMessagesP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetmainmenu", onSaveQuickMessagePopupEvent__24cFEStateNetQuickMessagesP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateNetQuickMessages::func_001C2C50(cUIState* popup, unsigned int event)
+void cFEStateNetQuickMessages::onSaveQuickMessagePopupEvent(cUIState* popup, unsigned int event)
 {
     switch (event) {
     case 0xF:

@@ -665,9 +665,9 @@ void cFEStateChallengePopup::showArrows(cUIThing* widget, bool visible)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001AF3E0__22cFEStateChallengePopupP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onChallengeErrorPopupEvent__22cFEStateChallengePopupP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateChallengePopup::func_001AF3E0(cUIState* state, unsigned int event)
+void cFEStateChallengePopup::onChallengeErrorPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         mpEngine->getStateStack()->popToState();
@@ -682,7 +682,7 @@ INCLUDE_ASM("fe/festatenetchallenge", onPopupEvent__22cFEStateChallengePopupP8cU
 void cFEStateChallengePopup::onPopupEvent(cUIState* state, unsigned int event)
 {
     if (state->miMiscData == 0x835) {
-        func_001AF3E0(state, event);
+        onChallengeErrorPopupEvent(state, event);
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }
@@ -1092,7 +1092,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
             switch (widget->mMiscData) {
             case 0xB:
                 if (Unknown6D4 == 0) {
-                    func_001B0C08();
+                    showWaitingForPlayer();
                     LobbyMan::mLobbyMan->acceptChallenge(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
                 }
                 break;
@@ -1116,16 +1116,16 @@ INCLUDE_ASM("fe/festatenetchallenge", onPopupEvent__30cFEStateChallengeReceivedP
 void cFEStateChallengeReceivedPopup::onPopupEvent(cUIState* state, unsigned int event)
 {
     if (state->miMiscData == 0x835) {
-        func_001B0628(state, event);
+        onChallengeErrorPopupEvent(state, event);
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0628__30cFEStateChallengeReceivedPopupP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onChallengeErrorPopupEvent__30cFEStateChallengeReceivedPopupP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateChallengeReceivedPopup::func_001B0628(cUIState* state, unsigned int event)
+void cFEStateChallengeReceivedPopup::onChallengeErrorPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         mpEngine->getStateStack()->popToState();
@@ -1244,7 +1244,7 @@ int cFEStateChallengeReceivedPopup::onNetEvent(int event, void* data)
     case 0x10C:
     case 0x112:
     case 0x113:
-        func_001B0C08();
+        showWaitingForPlayer();
         showChallengeErrorPopup(event);
         break;
     case 0xF3:
@@ -1350,9 +1350,9 @@ void cFEStateChallengeReceivedPopup::fillSettingsText(cBEInterface* playerInterf
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0C08__30cFEStateChallengeReceivedPopup);
+INCLUDE_ASM("fe/festatenetchallenge", showWaitingForPlayer__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
-void cFEStateChallengeReceivedPopup::func_001B0C08()
+void cFEStateChallengeReceivedPopup::showWaitingForPlayer()
 {
     Unknown6D4 = 1;
     if (mpScreen) {
@@ -1378,9 +1378,9 @@ void cFEStateChallengeReceivedPopup::func_001B0C08()
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B0D30__30cFEStateChallengeReceivedPopup);
+INCLUDE_ASM("fe/festatenetchallenge", hideWaitingForPlayer__30cFEStateChallengeReceivedPopup);
 #ifdef SKIP_ASM
-void cFEStateChallengeReceivedPopup::func_001B0D30()
+void cFEStateChallengeReceivedPopup::hideWaitingForPlayer()
 {
     Unknown6D4 = 0;
     if (mpScreen) {
@@ -1404,7 +1404,7 @@ INCLUDE_ASM("fe/festatenetchallenge", declineChallenge__30cFEStateChallengeRecei
 #ifdef SKIP_ASM
 void cFEStateChallengeReceivedPopup::declineChallenge()
 {
-    func_001B0C08();
+    showWaitingForPlayer();
     if (Unknown6D4) {
         LobbyMan::mLobbyMan->withdrawChallenge(0);
         if (!BuddyMan::mBuddyMan) {
@@ -1849,7 +1849,7 @@ void cFEStateOnlineCharacterSelect::onPopupEvent(cUIState* state, unsigned int e
         onAbortPopupEvent(state, event);
         break;
     case 0x835:
-        func_001A94D8();
+        onChallengeError();
         break;
     default:
         cFEStateNet::onPopupEvent(state, event);
@@ -2515,9 +2515,9 @@ void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int e
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B3760__16cFEStateChatRoomP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onChallengeSentPopupEvent__16cFEStateChatRoomP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B3760(cUIState* state, unsigned int event)
+void cFEStateChatRoom::onChallengeSentPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         mpEngine->getStateStack()->popToFloor();
@@ -2528,9 +2528,9 @@ void cFEStateChatRoom::func_001B3760(cUIState* state, unsigned int event)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetchallenge", func_001B37D8__16cFEStateChatRoomP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetchallenge", onChallengeReceivedPopupEvent__16cFEStateChatRoomP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateChatRoom::func_001B37D8(cUIState* state, unsigned int event)
+void cFEStateChatRoom::onChallengeReceivedPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF) {
         mpEngine->getStateStack()->popToFloor();
@@ -2550,10 +2550,10 @@ void cFEStateChatRoom::onPopupEvent(cUIState* state, unsigned int event)
         onPlayerOptionsPopupEvent(state, event);
         break;
     case 0x800:
-        func_001B3760(state, event);
+        onChallengeSentPopupEvent(state, event);
         break;
     case 0x801:
-        func_001B37D8(state, event);
+        onChallengeReceivedPopupEvent(state, event);
         break;
     default:
         cFEStateNet::onPopupEvent(state, event);

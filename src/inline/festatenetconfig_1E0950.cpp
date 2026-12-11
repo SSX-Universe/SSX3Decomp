@@ -29,7 +29,7 @@ INCLUDE_ASM("inline/festatenetconfig_1E0950", __17cFEStateNetConfig);
 
 INCLUDE_ASM("inline/festatenetconfig_1E0950", updateSkip__17cFEStateNetConfig);
 
-INCLUDE_ASM("inline/festatenetconfig_1E0950", func_001DE870__17cFEStateNetConfig);
+INCLUDE_ASM("inline/festatenetconfig_1E0950", needsBuddyConnection__17cFEStateNetConfig);
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatenetconfig_1E0950", __16cFEStateAuthDNAS);
@@ -40,7 +40,7 @@ INCLUDE_ASM("inline/festatenetconfig_1E0950", onLoseTransition__16cFEStateAuthDN
 
 INCLUDE_ASM("inline/festatenetconfig_1E0950", updateSkip__16cFEStateAuthDNAS);
 
-INCLUDE_ASM("inline/festatenetconfig_1E0950", func_001DE870__16cFEStateAuthDNAS);
+INCLUDE_ASM("inline/festatenetconfig_1E0950", needsBuddyConnection__16cFEStateAuthDNAS);
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatenetconfig_1E0950", __21cFEStateAuthDNASError);
@@ -49,7 +49,7 @@ INCLUDE_ASM("inline/festatenetconfig_1E0950", onLoseTransition__21cFEStateAuthDN
 
 INCLUDE_ASM("inline/festatenetconfig_1E0950", updateSkip__21cFEStateAuthDNASError);
 
-INCLUDE_ASM("inline/festatenetconfig_1E0950", func_001DE870__21cFEStateAuthDNASError);
+INCLUDE_ASM("inline/festatenetconfig_1E0950", needsBuddyConnection__21cFEStateAuthDNASError);
 
 INCLUDE_ASM("inline/festatenetconfig_1E0950", onGainTransition__21cFEStateNetAccountMemb);
 

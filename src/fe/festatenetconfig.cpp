@@ -454,9 +454,9 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetconfig", func_001B4C00__17cFEStateNetConfigP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetconfig", onCardNotDetectedPopupEvent__17cFEStateNetConfigP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateNetConfig::func_001B4C00(cUIState* state, unsigned int event)
+void cFEStateNetConfig::onCardNotDetectedPopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
         cFEStateNet::onPopupEvent(state, event);
@@ -958,7 +958,7 @@ void cFEStateNetConfig::onPopupEvent(cUIState* state, unsigned int event)
         onRetryCardPopupEvent(state, event);
         break;
     case 0x843:
-        func_001B4C00(state, event);
+        onCardNotDetectedPopupEvent(state, event);
         break;
     case 0x844:
         onNetGuiPopupEvent(state, event);

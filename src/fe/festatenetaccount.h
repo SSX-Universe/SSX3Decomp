@@ -47,7 +47,7 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
     virtual void updateSkip();
     // The handlers of popups 0x809, 0x80B and 0x80C (unnamed).
-    virtual void func_001A4928(cUIState* popup, unsigned int event);
+    virtual void onUserFoundPopupEvent(cUIState* popup, unsigned int event); // descriptive name
     virtual void onBuddyOptionsPopupEvent(cUIState* popup, unsigned int event);
     virtual void onPlayerOptionsPopupEvent(cUIState* popup, unsigned int event);
 
@@ -129,7 +129,7 @@ void keepScrollPosition(cUITextScroll* scroll, int width, int numLines, int oldL
 class cFEUseExistingAccount : public cFEStateNet {
 public:
     cFEUseExistingAccount(); // the default constructor (never called)
-    virtual bool func_001DE870(); // false
+    virtual bool needsBuddyConnection(); // false
     cFEUseExistingAccount(cUIEngine* engine);
     virtual ~cFEUseExistingAccount();
     virtual void onCreateScreen();
@@ -164,7 +164,7 @@ class cFEStateSelectPersona : public cFEStateNet {
 public:
     cFEStateSelectPersona(); // the default constructor (never called)
     virtual void updateSkip(); // empty in retail
-    virtual bool func_001DE870(); // false
+    virtual bool needsBuddyConnection(); // false
     cFEStateSelectPersona(cUIEngine* engine);
     virtual ~cFEStateSelectPersona();
     virtual void onCreateScreen();
@@ -179,7 +179,7 @@ public:
     // Unnamed (see docs/unnamed_symbols.md).
     void submitPersona(const char* name); // descriptive name
     void fillPersonaMenu(cUIMenu* menu); // descriptive name
-    void func_001AD930(cUIState* popup, unsigned int event);
+    void onMessengerErrorPopupEvent(cUIState* popup, unsigned int event); // descriptive name
     void onPersonaError(void* data); // descriptive name
 
     /* 0x6D0 */ int Unknown6D0; // set while a new persona's name is checked
@@ -195,7 +195,7 @@ inline cFEUseExistingAccount::cFEUseExistingAccount() : cFEStateNet(0, 0)
     mpTextForgotPassword = 0;
 }
 
-inline bool cFEUseExistingAccount::func_001DE870()
+inline bool cFEUseExistingAccount::needsBuddyConnection()
 {
     return false;
 }
@@ -208,7 +208,7 @@ inline cFEStateSelectPersona::~cFEStateSelectPersona()
 {
 }
 
-inline bool cFEStateSelectPersona::func_001DE870()
+inline bool cFEStateSelectPersona::needsBuddyConnection()
 {
     return false;
 }

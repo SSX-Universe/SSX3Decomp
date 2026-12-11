@@ -12,22 +12,22 @@ INCLUDE_ASM("inline/festatenetcreate_1E0CA0", __19cFEStateCreateStep1);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", _$_19cFEStateCreateStep1);
 
-INCLUDE_ASM("inline/festatenetcreate_1E0CA0", func_001DE870__19cFEStateCreateStep1);
+INCLUDE_ASM("inline/festatenetcreate_1E0CA0", needsBuddyConnection__19cFEStateCreateStep1);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", __19cFEStateCreateStep2);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", _$_19cFEStateCreateStep2);
 
-INCLUDE_ASM("inline/festatenetcreate_1E0CA0", func_001DE870__19cFEStateCreateStep2);
+INCLUDE_ASM("inline/festatenetcreate_1E0CA0", needsBuddyConnection__19cFEStateCreateStep2);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", __23cFEStateCreateDuplicate);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", _$_23cFEStateCreateDuplicate);
 
-INCLUDE_ASM("inline/festatenetcreate_1E0CA0", func_001DE870__23cFEStateCreateDuplicate);
+INCLUDE_ASM("inline/festatenetcreate_1E0CA0", needsBuddyConnection__23cFEStateCreateDuplicate);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", __13cFEStateLogin);
 
 INCLUDE_ASM("inline/festatenetcreate_1E0CA0", updateSkip__13cFEStateLogin);
 
-INCLUDE_ASM("inline/festatenetcreate_1E0CA0", func_001DE870__13cFEStateLogin);
+INCLUDE_ASM("inline/festatenetcreate_1E0CA0", needsBuddyConnection__13cFEStateLogin);

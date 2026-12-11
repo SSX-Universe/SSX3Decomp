@@ -18,7 +18,7 @@ INCLUDE_ASM("inline/festatenetbase_1DE7B0", onInputBegin__11cFEStateNetP8cUIInpu
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", setupHelp__11cFEStateNetP8cUIState);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE870__11cFEStateNet);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", needsBuddyConnection__11cFEStateNet);
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", getFEPath__11cFEStateNet);
 
@@ -33,7 +33,7 @@ INCLUDE_ASM("inline/festatenetbase_1DE7B0", canProcessEvents__11cFEStateNet);
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", __13cFEBlankPopup);
 
-INCLUDE_ASM("inline/festatenetbase_1DE7B0", func_001DE870__13cFEBlankPopup);
+INCLUDE_ASM("inline/festatenetbase_1DE7B0", needsBuddyConnection__13cFEBlankPopup);
 
 INCLUDE_ASM("inline/festatenetbase_1DE7B0", updateSkip__13cFEBlankPopup);
 

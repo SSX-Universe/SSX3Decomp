@@ -50,7 +50,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void updateSkip();
     // Slot 33, new in this class.
-    virtual void func_001AF3E0(cUIState* state, unsigned int event);
+    virtual void onChallengeErrorPopupEvent(cUIState* state, unsigned int event); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
     void lockSettings(bool locked); // descriptive name
     void showChallengeOptions();
@@ -87,9 +87,9 @@ public:
     virtual void onWidgetCreate(cUIThing* widget);
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     // Slot 33, new in this class.
-    virtual void func_001B0628(cUIState* state, unsigned int event);
-    void func_001B0C08();
-    void func_001B0D30();
+    virtual void onChallengeErrorPopupEvent(cUIState* state, unsigned int event); // descriptive name
+    void showWaitingForPlayer(); // descriptive name
+    void hideWaitingForPlayer(); // descriptive name
     void declineChallenge(); // descriptive name
     // Unnamed (see docs/unnamed_symbols.md).
     void fillSettingsText(cBEInterface* playerInterface, cUIScreen* screen); // descriptive name
@@ -156,8 +156,8 @@ public:
     void selectPlayer(const char* name); // descriptive name
     void fillPlayerList(int arg); // descriptive name
     void onPlayerOptionsPopupEvent(cUIState* state, unsigned int event);
-    void func_001B3760(cUIState* state, unsigned int event);
-    void func_001B37D8(cUIState* state, unsigned int event);
+    void onChallengeSentPopupEvent(cUIState* state, unsigned int event); // descriptive name
+    void onChallengeReceivedPopupEvent(cUIState* state, unsigned int event); // descriptive name
     void updatePlayerList(); // descriptive name
     void showPlayerInfo(int player); // descriptive name
 
@@ -180,7 +180,7 @@ public:
     cFEStateAuthDNASError(cUIEngine* engine, cUIState* parentState, const unsigned short* body,
                           const unsigned short* footer, const unsigned short* title);
     virtual ~cFEStateAuthDNASError();
-    virtual bool func_001DE870();
+    virtual bool needsBuddyConnection();
     virtual void updateSkip();
     virtual void onCreateScreen();
     virtual void onWidgetCreate(cUIThing* widget);
@@ -202,7 +202,7 @@ public:
 class cFEStateAuthDNAS : public cFEStateNet {
 public:
     cFEStateAuthDNAS(); // the default constructor (never called)
-    virtual bool func_001DE870(); // false
+    virtual bool needsBuddyConnection(); // false
     virtual void updateSkip(); // empty in retail
     cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState);
     virtual ~cFEStateAuthDNAS();
@@ -233,7 +233,7 @@ class cFEStateNetConfig : public cFEStateNet {
 public:
     cFEStateNetConfig(); // the default constructor (never called)
     virtual void updateSkip(); // empty in retail
-    virtual bool func_001DE870(); // false
+    virtual bool needsBuddyConnection(); // false
     cFEStateNetConfig(cUIEngine* engine);
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
@@ -262,7 +262,7 @@ public:
     void onLoginPopupEvent(cUIState* state, unsigned int event);
     void onNetGuiPopupEvent(cUIState* state, unsigned int event);
     void showCheckingCard(int arg); // descriptive name
-    void func_001B4C00(cUIState* state, unsigned int event);
+    void onCardNotDetectedPopupEvent(cUIState* state, unsigned int event); // descriptive name
     void onRetryCardPopupEvent(cUIState* state, unsigned int event);
     void recheckCard(int arg);
     void onClosePopupEvent(cUIState* state, unsigned int event);
@@ -428,7 +428,7 @@ inline void cFEStateNetConfig::updateSkip()
 {
 }
 
-inline bool cFEStateNetConfig::func_001DE870()
+inline bool cFEStateNetConfig::needsBuddyConnection()
 {
     return false;
 }
@@ -455,7 +455,7 @@ inline bool cFEStateAuthDNAS::onLoseTransition()
 
 inline void cFEStateAuthDNAS::updateSkip() {}
 
-inline bool cFEStateAuthDNAS::func_001DE870()
+inline bool cFEStateAuthDNAS::needsBuddyConnection()
 {
     return false;
 }
@@ -475,7 +475,7 @@ inline void cFEStateAuthDNASError::updateSkip()
 {
 }
 
-inline bool cFEStateAuthDNASError::func_001DE870()
+inline bool cFEStateAuthDNASError::needsBuddyConnection()
 {
     return false;
 }

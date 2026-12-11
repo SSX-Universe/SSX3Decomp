@@ -352,9 +352,9 @@ void cFEStateNetMessenger::findUser(const char* name)
 }
 #endif
 
-INCLUDE_ASM("fe/festatenetmessenger", func_001A4928__20cFEStateNetMessengerP8cUIStateUi);
+INCLUDE_ASM("fe/festatenetmessenger", onUserFoundPopupEvent__20cFEStateNetMessengerP8cUIStateUi);
 #ifdef SKIP_ASM
-void cFEStateNetMessenger::func_001A4928(cUIState* popup, unsigned int event)
+void cFEStateNetMessenger::onUserFoundPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
         if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, Unknown6D0) != 0) {
@@ -455,7 +455,7 @@ void cFEStateNetMessenger::onPopupEvent(cUIState* popup, unsigned int event)
 {
     switch (popup->miMiscData) {
     case 0x809:
-        func_001A4928(popup, event);
+        onUserFoundPopupEvent(popup, event);
         break;
     case 0x80B:
         onBuddyOptionsPopupEvent(popup, event);

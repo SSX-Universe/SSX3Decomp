@@ -19,7 +19,7 @@ class cUIText;
 class cFEStateLogin : public cFEStateNet {
 public:
     virtual void updateSkip() {}
-    virtual bool func_001DE870() { return false; }
+    virtual bool needsBuddyConnection() { return false; }
     cFEStateLogin() : cFEStateNet(0, 0) { Unknown6D0 = 0; }
     cFEStateLogin(cUIEngine* engine);
     virtual ~cFEStateLogin();
@@ -43,7 +43,7 @@ public:
 // "cFEStateCreateStep1", 0x6F4 bytes.
 class cFEStateCreateStep1 : public cFEStateNet {
 public:
-    virtual bool func_001DE870() { return false; }
+    virtual bool needsBuddyConnection() { return false; }
     cFEStateCreateStep1() : cFEStateNet(0, 0)
     {
         Unknown6EC = reinterpret_cast<void*>(1);
@@ -97,7 +97,7 @@ public:
 // "cFEStateCreateStep2", 0x6E0 bytes.
 class cFEStateCreateStep2 : public cFEStateNet {
 public:
-    virtual bool func_001DE870() { return false; }
+    virtual bool needsBuddyConnection() { return false; }
     cFEStateCreateStep2() : cFEStateNet(0, 0) {}
     virtual ~cFEStateCreateStep2() {}
     cFEStateCreateStep2(cUIEngine* engine);
@@ -142,7 +142,7 @@ public:
 // "cFEStateCreateDuplicate", 0x6E0 bytes.
 class cFEStateCreateDuplicate : public cFEStateNet {
 public:
-    virtual bool func_001DE870() { return false; }
+    virtual bool needsBuddyConnection() { return false; }
     cFEStateCreateDuplicate() : cFEStateNet(0, 0) {}
     virtual ~cFEStateCreateDuplicate() {}
     cFEStateCreateDuplicate(cUIEngine* engine, tNetAccount* account);

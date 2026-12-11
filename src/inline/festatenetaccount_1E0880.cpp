@@ -8,13 +8,13 @@
 
 INCLUDE_ASM("inline/festatenetaccount_1E0880", __21cFEUseExistingAccount);
 
-INCLUDE_ASM("inline/festatenetaccount_1E0880", func_001DE870__21cFEUseExistingAccount);
+INCLUDE_ASM("inline/festatenetaccount_1E0880", needsBuddyConnection__21cFEUseExistingAccount);
 
 // The default constructor (never called).
 INCLUDE_ASM("inline/festatenetaccount_1E0880", __21cFEStateSelectPersona);
 
 INCLUDE_ASM("inline/festatenetaccount_1E0880", _$_21cFEStateSelectPersona);
 
-INCLUDE_ASM("inline/festatenetaccount_1E0880", func_001DE870__21cFEStateSelectPersona);
+INCLUDE_ASM("inline/festatenetaccount_1E0880", needsBuddyConnection__21cFEStateSelectPersona);
 
 INCLUDE_ASM("inline/festatenetaccount_1E0880", updateSkip__21cFEStateSelectPersona);
