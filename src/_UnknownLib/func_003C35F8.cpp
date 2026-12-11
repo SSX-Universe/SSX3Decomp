@@ -9,8 +9,6 @@ extern int D_00515B50;
 
 extern "C" void SNDDRV_reverbmode(int value);
 extern "C" void SNDDRV_setupiopfx(int value);
-extern "C" void MIX_startsoftwarefx(int a, int b);
-extern "C" void MIX_stopsoftwarefx(void);
 
 // Applies the sound platform setting for one rendermode bit (8, 0x100 or 4), inside the critical section.
 extern "C" void SNDDRV_initfx(int rendermode)
@@ -25,9 +23,9 @@ extern "C" void SNDDRV_initfx(int rendermode)
             if (sndgs.sso.set.routemaincpufxtoiopcpu == 0) {
                 D_00515B50 = 0;
             }
-            MIX_stopsoftwarefx();
+            MIX_restorereverb();
         } else {
-            MIX_startsoftwarefx(sndgs.sso.set.outputrate, sndgs.fxbus0[0].Unknown04.Word);
+            MIX_initreverb(sndgs.sso.set.outputrate, (unsigned char*)sndgs.fxbus0[0].Unknown04.Word);
         }
     }
     SNDSYS_leavecritical();

@@ -1,40 +1,29 @@
 #include "common.h"
+#include "snd.h"
+#include <string.h>
 
-INCLUDE_ASM("_UnknownLib/func_003CF178", SFILTER_mixer);
+
+INCLUDE_ASM("snd/mix/sfmixer", SFILTER_mixer__FPviT0T0i);
 #ifdef SKIP_ASM
-// Only what this function uses is declared (no source names): a mixer node and its two input nodes.
-struct MIXERSTATE;
-typedef int (*tMixFn)(struct MIXERSTATE* node, int frames, void* src, float* dst, int requester);
-typedef struct MIXERSTATE {
-    tMixFn Process;            // 0x00
-    char Unknown04[4];
-    struct MIXERSTATE* Input1;   // 0x08
-    struct MIXERSTATE* Input2;   // 0x0C
-    char Unknown10[0xC];
-    float* Scratch;                   // 0x1C
-    int ScratchFrames;                // 0x20
-} MIXERSTATE;
 
-void SNDMEMI_free__FPv(void* memory);
-void* SNDMEMI_allocz__Fi(int size);
-
-// Filter-graph callback of the mixer node (SFILTER_mixer in DevvyDont's decomp; name kept func_): grows the scratch
+// Filter-graph callback of the mixer node (FIFA 2005 sfmixer.o): grows the scratch
 // buffer to n floats, pulls n frames from the first input into dst and from the second into the scratch buffer (a
 // result of 0 or less from either is returned as is), then a hand-written VU0 loop adds the scratch buffer into dst,
 // 16 floats per pass.
-int SFILTER_mixer(MIXERSTATE* self, int n, void* src, float* dst)
+int SFILTER_mixer(void* pstate, int n, void* src, void* dst, int requester)
 {
+    MIXERSTATE* self = (MIXERSTATE*)pstate;
     int inputResult;
     if (self->ScratchFrames < n) {
         if (self->Scratch)
-            SNDMEMI_free__FPv(self->Scratch);
+            SNDMEMI_free(self->Scratch);
         self->ScratchFrames = n;
-        self->Scratch = SNDMEMI_allocz__Fi(n << 2);
+        self->Scratch = (float*)SNDMEMI_allocz(n << 2);
     }
-    inputResult = self->Input1->Process(self->Input1, n, src, dst, 1);
+    inputResult = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, n, src, dst, 1);
     if (inputResult <= 0)
         return inputResult;
-    inputResult = self->Input2->Process(self->Input2, n, src, self->Scratch, 2);
+    inputResult = self->sfn.pfnnext2->filterfn(self->sfn.pfnnext2, n, src, self->Scratch, 2);
     if (inputResult <= 0)
         return inputResult;
     {
@@ -72,5 +61,32 @@ int SFILTER_mixer(MIXERSTATE* self, int n, void* src, float* dst)
                          : "$4", "$5", "$6", "memory");
     }
     return n;
+}
+#endif
+
+INCLUDE_ASM("snd/mix/sfmixer", SFILTER_mixerrestore__FPv);
+#ifdef SKIP_ASM
+void SFILTER_mixerrestore(void* pstate) {
+    MIXERSTATE* obj = (MIXERSTATE*)pstate;
+    if (obj->Scratch != 0) {
+        SNDMEMI_free(obj->Scratch);
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/mix/sfmixer", SFILTER_createMIX__FP10MIXERSTATE);
+#ifdef SKIP_ASM
+int SFILTER_createMIX(MIXERSTATE* object)
+{
+    object->sfn.restorefn = SFILTER_mixerrestore;
+    object->sfn.filterfn = SFILTER_mixer;
+    object->sfn.pfnnext = 0;
+    object->sfn.pfnnext2 = 0;
+    object->sfn.pfnprev1 = 0;
+    object->sfn.pfnprev2 = 0;
+    object->sfn.clean = 0;
+    object->Scratch = 0;
+    object->ScratchFrames = 0;
+    return 0;
 }
 #endif

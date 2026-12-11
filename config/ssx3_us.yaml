@@ -1107,20 +1107,9 @@ segments:
       - [0x2cb7b8, cpp, snd/mix/sflpf]
       - [0x2cb900, c, snd/mix/sfhpffir8]
       - [0x2cba28, cpp, snd/mix/stretch]
-      - [0x2cc328, c, _UnknownLib/func_003CB328]  # needs to be sorted
-      - [0x2cc4a8, c, _UnknownLib/func_003CB4A8]  # needs to be sorted
-      - [0x2cc528, c, _UnknownLib/func_003CB528]  # needs to be sorted
+      - [0x2cc328, cpp, snd/mix/sfclip]
       - [0x2cc538, cpp, snd/mix/sfrsf]
-      - [0x2ccb78, cpp, _UnknownLib/func_003CBB78]  # needs to be sorted
-      - [0x2ccc00, c, _UnknownLib/func_003CBC00]  # needs to be sorted
-      - [0x2ccc10, c, _UnknownLib/func_003CBC10]  # needs to be sorted
-      - [0x2ccc20, c, _UnknownLib/func_003CBC20]  # needs to be sorted
-      - [0x2ccc58, c, _UnknownLib/func_003CBC58]  # needs to be sorted
-      - [0x2ccec8, c, _UnknownLib/func_003CBEC8]  # needs to be sorted
-      - [0x2cd070, c, _UnknownLib/func_003CC070]  # needs to be sorted
-      - [0x2cd630, c, _UnknownLib/func_003CC630]  # needs to be sorted
-      - [0x2cd848, c, _UnknownLib/func_003CC848]  # needs to be sorted
-      - [0x2cd878, c, _UnknownLib/func_003CC878]  # needs to be sorted
+      - [0x2ccb78, cpp, snd/mix/sfxrevc]
       - [0x2cd918, cpp, snd/extern/coda/cmn/coda]
       - [0x2cd938, cpp, snd/extern/coda/cmn/eaxadecf]
       - [0x2ce1a8, cpp, snd/extern/coda/cmn/mtdecf]
@@ -1134,36 +1123,17 @@ segments:
       - [0x2cf410, cpp, _UnknownLib/func_003CE410]  # needs to be sorted
       - [0x2cf7c0, c, snd/mix/sfir]
       - [0x2cfb90, c, snd/mix/sfir8]
-      - [0x2cfe08, c, _UnknownLib/func_003CEE08]  # needs to be sorted
-      - [0x2cfe88, c, _UnknownLib/func_003CEE88]  # needs to be sorted
-      - [0x2cfed0, c, _UnknownLib/func_003CEED0]  # needs to be sorted
-      - [0x2cff20, c, _UnknownLib/func_003CEF20]  # needs to be sorted
-      - [0x2cffb0, c, _UnknownLib/func_003CEFB0]  # needs to be sorted
-      - [0x2cfff8, c, _UnknownLib/func_003CEFF8]  # needs to be sorted
-      - [0x2d0060, c, _UnknownLib/func_003CF060]  # needs to be sorted
-      - [0x2d0128, c, _UnknownLib/func_003CF128]  # needs to be sorted
-      - [0x2d0158, c, _UnknownLib/func_003CF158]  # needs to be sorted
-      - [0x2d0178, c, _UnknownLib/func_003CF178]  # needs to be sorted
-      - [0x2d0298, c, _UnknownLib/func_003CF298]  # needs to be sorted
-      - [0x2d02c0, c, _UnknownLib/func_003CF2C0]  # needs to be sorted
-      - [0x2d0300, c, _UnknownLib/func_003CF300]  # needs to be sorted
-      - [0x2d0408, c, _UnknownLib/func_003CF408]  # needs to be sorted
-      - [0x2d0498, c, _UnknownLib/func_003CF498]  # needs to be sorted
-      - [0x2d04d0, c, _UnknownLib/func_003CF4D0]  # needs to be sorted
-      - [0x2d05d0, c, _UnknownLib/func_003CF5D0]  # needs to be sorted
-      - [0x2d06d0, c, _UnknownLib/func_003CF6D0]  # needs to be sorted
-      - [0x2d06f8, c, _UnknownLib/func_003CF6F8]  # needs to be sorted
-      - [0x2d0740, c, _UnknownLib/func_003CF740]  # needs to be sorted
-      - [0x2d0798, c, _UnknownLib/func_003CF798]  # needs to be sorted
-      - [0x2d07b0, c, _UnknownLib/func_003CF7B0]  # needs to be sorted
-      - [0x2d07d0, c, _UnknownLib/func_003CF7D0]  # needs to be sorted
-      - [0x2d0958, c, _UnknownLib/func_003CF958]  # needs to be sorted
-      - [0x2d0998, c, _UnknownLib/func_003CF998]  # needs to be sorted
-      - [0x2d09d8, c, _UnknownLib/func_003CF9D8]  # needs to be sorted
-      - [0x2d0a98, c, _UnknownLib/func_003CFA98]  # needs to be sorted
-      - [0x2d0b38, c, _UnknownLib/func_003CFB38]  # needs to be sorted
-      - [0x2d0b68, c, _UnknownLib/func_003CFB68]  # needs to be sorted
-      - [0x2d0b98, c, _UnknownLib/func_003CFB98]  # needs to be sorted
+      - [0x2cfe08, cpp, snd/mix/sflpffir8]
+      - [0x2cff20, cpp, snd/mix/sfbpffir8]
+      - [0x2d0060, cpp, snd/mix/sfamplf]
+      - [0x2d0178, cpp, snd/mix/sfmixer]
+      - [0x2d0300, cpp, snd/mix/sfreson]
+      - [0x2d05d0, cpp, snd/mix/sfsplit]
+      - [0x2d0740, cpp, snd/mix/sfsrc]
+      - [0x2d07d0, cpp, snd/mix/sfecho]
+      - [0x2d0a98, cpp, snd/cmn/SNDI_root1x]
+      - [0x2d0b38, cpp, snd/cmn/SNDI_mult16]
+      - [0x2d0b68, cpp, snd/cmn/SNDI_findprime]
       - [0x2d0c30, cpp, lib/path/pathaction]
       - [0x2d1d70, cpp, lib/path/pathcontrol]
       - [0x2d2608, cpp, lib/path/pathdebug]

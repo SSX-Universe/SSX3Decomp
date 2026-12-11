@@ -383,6 +383,24 @@ void SFILTER_remove(SFILTERNODE** phead, SFILTERNODE* psfn);
 void MIXI_convert16tofloat(int frames, short* psrc, float* pdst);
 // Copies size bytes (hand-written assembly, so C linkage; unnamed).
 void func_003C51E8(void* dest, const void* source, int size);
+// The C filter files (snd/mix/sfir, sfir8, sfhpffir8, sfilter); the software effect (snd/mix/sfxrevc) and its
+// plain-named functions (FIFA 2005 sfxrevc.o, MOH: MIX_getwetbuffer, SNDMIXI_modlapifxadd, MIX_initreverb/restorereverb).
+void SNDI_fir8(void* filter, int count, void* src, void* dst);
+void SNDI_fir8init(void* filter);
+void calcFIRCoeffs(void* filter, int type);
+void SFILTER_createHPFFIR8(void* effect);
+void SFILTER_modifyHPFFIR8(void* effect, int* values);
+int SFILTER_connect(void* source, void* target, int output, int input);
+// The software effect's mixer calls (plain in the PSP map, like MIX_createFxglobals in sfxrevc.c.obj).
+struct CLIPSTATE;
+void SFILTER_clipsetlevel(struct CLIPSTATE* state, int value); // PS2-only (no FIFA/MOH/PSP entry); func_003C8B80.c calls it
+void SFILTER_clipinit(struct CLIPSTATE* obj);
+void MIX_setfxdest(int value);   // PS2-only; func_003C1638.c and func_003C2268.c call it
+void* MIX_getwetbuffer(void);
+void MIX_initreverb(int outputRate, unsigned char* data);
+void MIX_restorereverb(void);
+void SNDMIXI_modlapifxadd(int frames);
+void SNDMIXI_sendfxtoiop(int n); // PS2-only; func_003C3450.c installs it
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
 void SNDDRV_freegroupvoice(void* voice);
 void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
@@ -476,7 +494,7 @@ struct SNDMEMSTATE {
 };
 
 // One effect bus record (size 0x14). Bus 0's Unknown00 is compared with 1 by SNDDRV_initfx and its Unknown04 is the
-// output rate argument of MIX_startsoftwarefx; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
+// output rate argument of MIX_initreverb; bus 2's Unknown04 and Unknown08 are copied into the reverb settings by
 // SNDDRV_reverbmode. Unknown02 is the level SNDI_fxbuslevel stores.
 struct SNDFXBUS {
     /* 0x00 */ short Unknown00;
@@ -774,6 +792,41 @@ int SNDDRV_getmastervoice(int voice);
 int SNDDRV_getsamplechan(int voice);
 int SNDPKTPLAYI_voicetopackethandle(int voice);
 void MIXI_mixscaled(int frames, float* psrc, float* pdst, float gain);
+// The filter nodes (FIFA 2005 libsndgcz signatures; MOH mangles SFILTER_amplf__FPviT0T0i and the rest the same way).
+int SFILTER_clip(void* pstate, int n, void* psrc, void* pdst, int requester);
+int SFILTER_lpfFIR8(void* pstate, int count, void* psrc, void* pdst, int requester);
+int SFILTER_createLPFFIR8(LPFSTATE* object);
+void SFILTER_modifyLPFFIR8(LPFSTATE* object, int* values);
+int SFILTER_bpfFIR8(void* pstate, int count, void* psrc, void* pdst, int requester);
+int SFILTER_createBPFFIR8(BPFSTATE* object);
+void SFILTER_modifyBPFFIR8(BPFSTATE* object, int* values);
+int SFILTER_amplf(void* pstate, int n, void* psrc, void* pdst, int requester);
+int SFILTER_createAMPLF(AMPLFSTATE* obj);
+void SFILTER_modifyAMPLF(AMPLFSTATE* obj, int* value);
+int SFILTER_mixer(void* pstate, int n, void* psrc, void* pdst, int requester);
+void SFILTER_mixerrestore(void* pstate);
+int SFILTER_createMIX(MIXERSTATE* object);
+void resonx87(RESONSTATE* self, int count, void* pin, void* pout);
+int SFILTER_reson(void* pstate, int count, void* psrc, void* pdst, int requester);
+int SFILTER_createRESON(RESONSTATE* object);
+void SFILTER_modifyRESON(RESONSTATE* self, int* pparams);
+int SFILTER_splitter(void* pstate, int frames, void* psrc, void* pdst, int requester);
+void SFILTER_splitrestore(void* pstate);
+int SFILTER_createSPLIT(SPLITSTATE* object);
+int SFILTER_src(void* pstate, int count, void* psrc, void* pdst, int requester);
+void SFILTER_initSOURCE(SRCSTATE* obj, void* data);
+int SFILTER_createSOURCE(SRCSTATE* obj);
+int SFILTER_echo(void* pstate, int n, void* psrc, void* pdst, int requester);
+void SFILTER_echorestore(void* pstate);
+int SFILTER_createECHO(ECHOSTATE* self);
+void SFILTER_modifyECHO(ECHOSTATE* self, int* pparams);
+int remap(int first, int second, int third);
+void SNDMIXI_restorefx2(void);
+void SNDMIXI_initfx(int rate, void* data);
+float SNDI_rootof1plusx(float x);
+int SNDI_findmult16(int value1, int value2);
+int SNDI_cheapsqrt(int value);
+int SNDI_findprime(int rate, int time);
 void MIX_setfxsendlevel(int voice, int bus, float gain);
 void SFILTER_unpackfinit(void* pupsin, UNPACKINITPARAMS* pupip);
 void SFILTER_unpacklfinit(void* pstate, UNPACKINITPARAMS* pupip);

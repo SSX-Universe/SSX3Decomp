@@ -1,37 +1,26 @@
 #include "common.h"
+#include "snd.h"
+#include <string.h>
 
-INCLUDE_ASM("_UnknownLib/func_003CF7D0", SFILTER_echo);
+
+INCLUDE_ASM("snd/mix/sfecho", SFILTER_echo__FPviT0T0i);
 #ifdef SKIP_ASM
-// The echo node and its input node; only what this function uses is declared.
-struct ECHOSTATE;
-typedef int (*tEchoFn)(struct ECHOSTATE* node, int frames, float* dst, float* src, int requester);
-typedef struct ECHOSTATE {
-    tEchoFn Process;           // 0x00
-    char Unknown04[4];
-    struct ECHOSTATE* Input;   // 0x08: the node feeding it
-    char Unknown0C[0xE];
-    unsigned char Requester;          // 0x1A
-    char Unknown1B;
-    float* Delay;                     // 0x1C: the circular delay line
-    char Unknown20[4];
-    int Position;                     // 0x24
-    int Length;                       // 0x28: its length in samples
-    char Unknown2C[4];
-    float Levels[4];                  // 0x30: feedback, and its negative
-} ECHOSTATE;
 
-// Filter-graph callback of the echo node (SFILTER_echo in the DevvyDont decomp; name kept func_): pulls frames from its
+// Filter-graph callback of the echo node (FIFA 2005 sfecho.o): pulls frames from its
 // input, then in chunks that stop at the end of the circular delay line a VU0 loop computes per sample
 // d' = d * k.x + in, out = d' * k.y + d, writing d' back into the line and out to dst. It processes the full n even
 // when the input produced fewer frames; chunks must be multiples of 16.
-int SFILTER_echo(ECHOSTATE* self, int n, float* srcBuf, float* dstBuf)
+int SFILTER_echo(void* pstate, int n, void* psrc, void* pdst, int requester)
 {
+    ECHOSTATE* self = (ECHOSTATE*)pstate;
+    float* srcBuf = (float*)psrc;
+    float* dstBuf = (float*)pdst;
     float* src;
     float* dst;
     int rem;
     int chunk;
-    if (self->Input) {
-        chunk = self->Input->Process(self->Input, n, dstBuf, srcBuf, self->Requester);
+    if (self->sfn.pfnnext) {
+        chunk = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, n, dstBuf, srcBuf, self->sfn.requester);
         if (chunk <= 0)
             return chunk;
     }
@@ -107,5 +96,67 @@ int SFILTER_echo(ECHOSTATE* self, int n, float* srcBuf, float* dstBuf)
         } while (rem > 0);
     }
     return n;
+}
+#endif
+
+INCLUDE_ASM("snd/mix/sfecho", SFILTER_echorestore__FPv);
+#ifdef SKIP_ASM
+// Frees the delay line, if there is one.
+void SFILTER_echorestore(void* pstate)
+{
+    ECHOSTATE* self = (ECHOSTATE*)pstate;
+    if (self->Alloc) {
+        SNDMEMI_free(self->Alloc);
+        self->Alloc = 0;
+        self->Delay = 0;
+    }
+}
+#endif
+
+INCLUDE_ASM("snd/mix/sfecho", SFILTER_createECHO__FP9ECHOSTATE);
+#ifdef SKIP_ASM
+int SFILTER_createECHO(ECHOSTATE* self)
+{
+    self->sfn.restorefn = SFILTER_echorestore;
+    self->sfn.filterfn = SFILTER_echo;
+    self->sfn.pfnnext = 0;
+    self->sfn.pfnnext2 = 0;
+    self->sfn.pfnprev1 = 0;
+    self->sfn.pfnprev2 = 0;
+    self->sfn.clean = 0;
+    self->Alloc = 0;
+    self->Delay = 0;
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("snd/mix/sfecho", SFILTER_modifyECHO__FP9ECHOSTATEPi);
+#ifdef SKIP_ASM
+typedef struct {
+    int Unknown00;
+    int Unknown04;
+    int Unknown08;
+} tEchoParams;
+
+void SFILTER_modifyECHO(ECHOSTATE* self, int* pparams)
+{
+    tEchoParams* params = (tEchoParams*)pparams;
+    int first = params->Unknown00 >> 1;
+    int second = params->Unknown04 >> 8;
+    int third = params->Unknown08 >> 8;
+    int words;
+    int bytes;
+    unsigned int aligned;
+    SFILTER_echorestore(self);
+    self->Levels[0] = (float)first * 0.00787401572f;
+    self->Levels[1] = -self->Levels[0];
+    words = SNDI_findmult16(second, third);
+    bytes = words << 2;
+    self->Length = words;
+    self->Alloc = SNDMEMI_allocz(bytes + 0x10);
+    aligned = ((unsigned int)self->Alloc + 0xF) >> 4 << 4;
+    self->Delay = (float*)aligned;
+    memset((void*)aligned, 0, bytes);
+    self->Position = 0;
 }
 #endif
