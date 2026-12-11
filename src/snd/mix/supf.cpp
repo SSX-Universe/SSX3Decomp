@@ -1,5 +1,7 @@
 #include "common.h"
-#include "sndfilter.h"
+#include "snd.h"
+#include "sndblkdecf.h"
+#include <string.h>
 
 /* The 16-bit PCM one-shot filter's state (PSP names). Size 0x2C. */
 typedef struct UNPACKFSTATE {
@@ -10,9 +12,7 @@ typedef struct UNPACKFSTATE {
     /* 0x28 */ int bits16;
 } UNPACKFSTATE;
 
-void* memset(void* dest, int value, unsigned int size);
-
-INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfgetframe);
+INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfgetframe__FPv);
 #ifdef SKIP_ASM
 int SFILTER_unpackfgetframe(void* pstate)
 {
@@ -20,11 +20,13 @@ int SFILTER_unpackfgetframe(void* pstate)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supf", SFILTER_unpackf);
+INCLUDE_ASM("snd/mix/supf", SFILTER_unpackf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Converts framestoup frames of the sample to floats, zero-filling past its end; -1 once it has ended.
-int SFILTER_unpackf(UNPACKFSTATE* pups, int framestoup, float* psrcp, float* pdst)
+int SFILTER_unpackf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
 {
+    UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;
+    float* pdst = (float*)pdstv;
     unsigned int startframe = pups->curframe;
     unsigned int end = pups->totalframes;
     if (startframe >= end) {
@@ -46,12 +48,13 @@ int SFILTER_unpackf(UNPACKFSTATE* pups, int framestoup, float* psrcp, float* pds
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfinit);
+INCLUDE_ASM("snd/mix/supf", SFILTER_unpackfinit__FPvP16UNPACKINITPARAMS);
 #ifdef SKIP_ASM
-void SFILTER_unpackfinit(UNPACKFSTATE* pups, UNPACKINITPARAMS* pupip)
+void SFILTER_unpackfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    pups->sfn.filterfn = (SFILTERFN)SFILTER_unpackf;
-    pups->psample = pupip->psample;
+    UNPACKFSTATE* pups = (UNPACKFSTATE*)pstate;
+    pups->sfn.filterfn = SFILTER_unpackf;
+    pups->psample = (char*)pupip->psample;
     pups->curframe = 0;
     pups->totalframes = pupip->totalframes;
     pups->bits16 = pupip->bits16;

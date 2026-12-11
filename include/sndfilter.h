@@ -4,13 +4,20 @@
 /* EA SND's software filter graph (SFILTER_*; PSP DWARF names and layouts). Each filter's state starts with its
    graph node. */
 
-#include "sndmixconfig.h"
+// The settings MIX_create creates the software mixer with (names unknown). Size 0xC.
+struct MIXCONFIG {
+    /* 0x0 */ int Unknown0;           // the output rate
+    /* 0x4 */ unsigned char Unknown4; // the number of voices (sso.set.voicesmaincpu)
+    /* 0x5 */ unsigned char Unknown5; // the number of buses (the output channels, LFE included)
+    /* 0x6 */ unsigned char Unknown6;
+    /* 0x8 */ void (*Unknown8)(void* voice); // SNDDRV_freegroupvoice
+};
 
 typedef struct SFILTERNODE SFILTERNODE;
 
 /* The type names of the two callbacks are made up; the PSP DWARF only has the members. */
-typedef int (*SFILTERFN)(SFILTERNODE* node, int frames, float* dst, float* src, int requester);
-typedef void (*SFILTERRESTOREFN)(SFILTERNODE* node);
+typedef int (*SFILTERFN)(void* pstate, int frames, void* psrc, void* pdst, int requester);
+typedef void (*SFILTERRESTOREFN)(void* pstate);
 
 /* One node of the filter graph (size 0x1C). */
 struct SFILTERNODE {
@@ -107,9 +114,9 @@ typedef struct SNDMIXVOICE {
     /* 0x48 */ SFILTERNODE* pups;       /* the decoder */
     /* 0x4C */ SFILTERNODE* ptss;       /* the time stretcher */
     /* 0x50 */ RSFSTATE* prss;
-    /* 0x54 */ LPFRCSTATE* plps;
-    /* 0x58 */ SFILTERNODE* phps;
-    /* 0x5C */ int Unknown5C;           /* cleared by MIX_playinit; not in the PSP struct */
+    /* 0x54 */ void* Unknown54;         /* not cleared by MIX_playinit (the PSP has plps here) */
+    /* 0x58 */ LPFRCSTATE* plps;        /* MIX_setlowpass's filter */
+    /* 0x5C */ SFILTERNODE* phps;       /* the high pass filter (MIX_sethighpass) */
 } SNDMIXVOICE;
 
 /* The software mixer's state, sndmix (PSP names; the PS2 layout differs from the PSP's). Size 0x1E4. */
@@ -137,48 +144,5 @@ typedef struct SNDMIXSTATE {
 
 extern SNDMIXSTATE sndmix;
 
-#ifndef __cplusplus
-/* The CODA block decoders are C++ (sndblkdecf.h); the C filters call them by their compiler names, with these
-   C mirrors of their types. */
-typedef struct CEAXABLKDecf CEAXABLKDecf;
-typedef struct CMTBLKDecf CMTBLKDecf;
-
-typedef struct XAFSTATE {
-    /* 0x0 */ float sample1;
-    /* 0x4 */ float sample2;
-} XAFSTATE;
-
-typedef struct MTFSTATE {
-    /* 0x0 */ unsigned int shiftreg;
-    /* 0x4 */ unsigned int bufframes;
-    /* 0x8 */ int doWholeInit;
-} MTFSTATE;
-
-void* __nw__Q23Snd12CEAXABLKDecfUi(unsigned int size);
-void __dl__Q23Snd12CEAXABLKDecfPv(void* p);
-CEAXABLKDecf* __Q23Snd12CEAXABLKDecf(void* self);
-int Feed__Q23Snd12CEAXABLKDecfPvii(CEAXABLKDecf* self, void* pSampleData, int sampleDataSize, int numSamples);
-int Decode__Q23Snd12CEAXABLKDecfPPfi(CEAXABLKDecf* self, float** pDstBuf, int numSamples);
-XAFSTATE GetState__Q23Snd12CEAXABLKDecf(CEAXABLKDecf* self);
-void SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(CEAXABLKDecf* self, XAFSTATE* pxas);
-
-void* __nw__Q23Snd10CMTBLKDecfUi(unsigned int size);
-void __dl__Q23Snd10CMTBLKDecfPv(void* p);
-CMTBLKDecf* __Q23Snd10CMTBLKDecf(void* self);
-int Feed__Q23Snd10CMTBLKDecfPvii(CMTBLKDecf* self, void* pSampleData, int sampleDataSize, int numSamples);
-int Decode__Q23Snd10CMTBLKDecfPPfi(CMTBLKDecf* self, float** pDstBuf, int numSamples);
-MTFSTATE GetState__Q23Snd10CMTBLKDecf(CMTBLKDecf* self);
-void SetState__Q23Snd10CMTBLKDecfPQ23Snd8MTFSTATEi(CMTBLKDecf* self, MTFSTATE* pstate, int ignoresamples);
-void SetCodecVersion__Q23Snd10CMTBLKDecfi(CMTBLKDecf* self, int codecversion);
-
-/* The packet player (C++ in spktplay.cpp; snd.h declares them for C++). */
-void* SNDPKTPLAYI_get__FiiPiT2(int chan, int platchan, int* numframes, int* continuation);
-void SNDPKTPLAYI_freeframes__Fiii(int chan, int platchan, int frames);
-#endif
-
-int SNDDRV_getmastervoice(int voice);
-int SNDDRV_getsamplechan(int voice);
-int SNDPKTPLAYI_voicetopackethandle(int voice);
-void MIXI_convert16tofloat(int frames, short* psrc, float* pdst);
 
 #endif

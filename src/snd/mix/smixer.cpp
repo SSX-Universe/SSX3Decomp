@@ -1,36 +1,12 @@
 #include "common.h"
-#include "sndfilter.h"
+#include "snd.h"
+#include "sndblkdecf.h"
+#include <string.h>
 
-/* The part of the sound system's state (sndgs; snd.h's SNDGLOBALSTATE, which is C++) the mixer reads. */
-typedef struct tSndGlobalStateMixMem { // descriptive name
-    /* 0x00 */ char Unknown00[0x64];
-    /* 0x64 */ char* Unknown64;          /* memory the caller gave the library */
-    /* 0x68 */ unsigned int Unknown68;   /* and its size */
-} tSndGlobalStateMixMem;
+extern unsigned char D_0050AA62;  // in sndgs (0x17A): the CPU byte the decoders get
+extern float sndfxsend[];         // the effect send buffer
 
-extern tSndGlobalStateMixMem sndgs;
-extern unsigned char D_0050AA62;      /* in sndgs: the CPU byte the decoders get */
-extern unsigned int D_00515D24[];     /* what is left of the given memory */
-extern float sndfxsend[];             /* the effect send buffer */
-
-void* SNDMEMI_allocz__Fi(int size);
-void SNDMEMI_free__FPv(void* p);
-void* memset(void* dest, int value, unsigned int size);
-void CODASetNew(void* (*callback)(unsigned int s, const char* n));
-void CODASetDelete(void (*callback)(void* p));
-void SNDSYS_entercritical(void);
-void SNDSYS_leavecritical(void);
-void MIXI_initunpack16(void);
-void MIXI_initunpackxa(void);
-void MIXI_initunpackmt(void);
-void MIXI_mixscaled(int frames, float* src, float* dst, float gain);
-void SFILTER_ft16init(FT16STATE* ps);
-void SFILTER_add(SFILTERNODE** phead, SFILTERNODE* node); /* links a node into a chain by priority */
-int SFILTER_timestretchinit(TIMESTRETCHSTATE* ptss, unsigned char* psideband, int voice);
-void MIX_reset(void);
-void MIX_stop(int voice);
-
-INCLUDE_ASM("snd/mix/smixer", MIXI_interpolateto0);
+INCLUDE_ASM("snd/mix/smixer", MIXI_interpolateto0__FPfT0);
 #ifdef SKIP_ASM
 // Fades a leftover level out over the first 16 samples of a buffer (sample i gets level * (16 - i) / 17), then clears
 // it (devvy: MIXI_interpolateto0). The level is what voices stopped since the last slice left on that output.
@@ -88,7 +64,7 @@ INCLUDE_ASM("snd/mix/smixer", SNDMIX_setmasterlowpass);
 void SNDMIX_setmasterlowpass(float frequency) {}
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", SNDMIXI_volramp);
+INCLUDE_ASM("snd/mix/smixer", SNDMIXI_volramp__FP11SNDMIXVOICE);
 #ifdef SKIP_ASM
 // Plays the first 16 frames of a mixer voice while ramping its gains to their new values: pulls 16 frames through the
 // voice's filters; if none come the gains snap to their targets and 0 is returned. Otherwise it keeps the last sample
@@ -130,20 +106,20 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", SNDI_New);
+INCLUDE_ASM("snd/mix/smixer", SNDI_New__FUiPCc);
 #ifdef SKIP_ASM
 // The CODA decoders' allocator.
 void* SNDI_New(unsigned int s, const char* n)
 {
-    return SNDMEMI_allocz__Fi(s);
+    return SNDMEMI_allocz(s);
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", SNDI_Delete);
+INCLUDE_ASM("snd/mix/smixer", SNDI_Delete__FPv);
 #ifdef SKIP_ASM
 void SNDI_Delete(void* p)
 {
-    SNDMEMI_free__FPv(p);
+    SNDMEMI_free(p);
 }
 #endif
 
@@ -155,43 +131,43 @@ void MIX_create(struct MIXCONFIG* pmc)
     int i;
     char* ptemp;
 
-    CODASetNew(SNDI_New);
-    CODASetDelete(SNDI_Delete);
+    Snd::CODASetNew(SNDI_New);
+    Snd::CODASetDelete(SNDI_Delete);
     for (i = 0; i < 1; i++) {
         sndmix.wetbusactive[i] = 0;
     }
     sndmix.mc = *pmc;
     SNDSYS_entercritical();
-    ptemp = sndgs.Unknown64;
-    D_00515D24[0] = sndgs.Unknown68;
+    ptemp = (char*)sndgs.sso.set.fastramaddr;
+    D_00515D24 = sndgs.sso.set.fastramsize;
     for (i = 0; i < 2; i++) {
-        if (D_00515D24[0] >= 0x2058) {
-            D_00515D24[0] -= 0x2058;
+        if (D_00515D24 >= 0x2058) {
+            D_00515D24 -= 0x2058;
             sndmix.punalignedtempbuf[i] = (float*)ptemp;
             sndmix.ptempbuf[i] = (float*)ptemp;
             ptemp += 0x2058;
         } else {
-            sndmix.ptempbuf[i] = sndmix.punalignedtempbuf[i] = SNDMEMI_allocz__Fi(0x2058);
+            sndmix.ptempbuf[i] = sndmix.punalignedtempbuf[i] = (float*)SNDMEMI_allocz(0x2058);
         }
         while ((unsigned int)sndmix.ptempbuf[i] & 0x3F) {
             sndmix.ptempbuf[i]++;
         }
     }
     for (i = 0; i < sndmix.mc.Unknown5; i++) {
-        if (D_00515D24[0] >= 0x840) {
-            D_00515D24[0] -= 0x840;
+        if (D_00515D24 >= 0x840) {
+            D_00515D24 -= 0x840;
             sndmix.punalignedmixbuf[i] = (float*)ptemp;
             sndmix.pmixbuf[i] = (float*)ptemp;
             ptemp += 0x840;
         } else {
-            sndmix.pmixbuf[i] = sndmix.punalignedmixbuf[i] = SNDMEMI_allocz__Fi(0x840);
+            sndmix.pmixbuf[i] = sndmix.punalignedmixbuf[i] = (float*)SNDMEMI_allocz(0x840);
         }
         while ((unsigned int)sndmix.pmixbuf[i] & 0x3F) {
             sndmix.pmixbuf[i]++;
         }
     }
     if (sndmix.mc.Unknown4) {
-        sndmix.smv = SNDMEMI_allocz__Fi(sndmix.mc.Unknown4 * 0x60);
+        sndmix.smv = (SNDMIXVOICE*)SNDMEMI_allocz(sndmix.mc.Unknown4 * 0x60);
         memset(sndmix.smv, 0, sndmix.mc.Unknown4 * 0x60);
     }
     SNDSYS_leavecritical();
@@ -220,7 +196,7 @@ void MIX_destroy(void)
     unsigned int buffer;
     SNDSYS_entercritical();
     if (sndmix.smv != 0) {
-        SNDMEMI_free__FPv(sndmix.smv);
+        SNDMEMI_free(sndmix.smv);
         sndmix.smv = 0;
     }
     for (i = 0; i < 2; i++) {
@@ -228,7 +204,7 @@ void MIX_destroy(void)
         if ((buffer & 0x70000000) == 0x70000000) {
             sndmix.punalignedtempbuf[i] = 0;
         } else if (buffer != 0) {
-            SNDMEMI_free__FPv((void*)buffer);
+            SNDMEMI_free((void*)buffer);
             sndmix.punalignedtempbuf[i] = 0;
         }
     }
@@ -237,7 +213,7 @@ void MIX_destroy(void)
         if ((buffer & 0x70000000) == 0x70000000) {
             sndmix.punalignedmixbuf[i] = 0;
         } else if (buffer != 0) {
-            SNDMEMI_free__FPv((void*)buffer);
+            SNDMEMI_free((void*)buffer);
             sndmix.punalignedmixbuf[i] = 0;
         }
     }
@@ -280,8 +256,8 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
     psmv->filterhead = 0;
     psmv->pups = 0;
     psmv->prss = 0;
+    psmv->plps = 0;
     psmv->phps = 0;
-    psmv->Unknown5C = 0;
     psmv->ptss = 0;
     upip.bits16 = 1;
     upip.unpackgetframe = 0;
@@ -311,7 +287,7 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         }
     }
     if (sndmix.filterunpackinit[upindex][unpackType] != 0) {
-        psmv->pups = SNDMEMI_allocz__Fi(sndmix.filterunpacksize[upindex][unpackType]);
+        psmv->pups = (SFILTERNODE*)SNDMEMI_allocz(sndmix.filterunpacksize[upindex][unpackType]);
         upip.psample = psample;
         upip.ploopstart = ploopstart;
         upip.numchan = numchan;
@@ -332,11 +308,11 @@ void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* p
         if (playtype != 0) {
             voice = -1;
         }
-        psmv->ptss = SNDMEMI_allocz__Fi(6184);
+        psmv->ptss = (SFILTERNODE*)SNDMEMI_allocz(6184);
         psmv->ptss->restorefn = 0;
         psmv->ptss->priority = 200;
         psmv->ptss->requester = requester;
-        SFILTER_timestretchinit((TIMESTRETCHSTATE*)psmv->ptss, ptsdata, voice);
+        SFILTER_timestretchinit((TIMESTRETCHSTATE*)psmv->ptss, (unsigned char*)ptsdata, voice);
         SFILTER_add(&psmv->filterhead, psmv->ptss);
     }
     psmv->status = 1;
@@ -366,7 +342,7 @@ void MIX_play(int voice)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", MIXI_stop);
+INCLUDE_ASM("snd/mix/smixer", MIXI_stop__Fi);
 #ifdef SKIP_ASM
 void MIXI_stop(int voice)
 {
@@ -395,7 +371,7 @@ void MIX_stop(int voice)
             psmv->filterhead->restorefn(psmv->filterhead);
         }
         psfn = psmv->filterhead->pfnnext;
-        SNDMEMI_free__FPv(psmv->filterhead);
+        SNDMEMI_free(psmv->filterhead);
         psmv->filterhead = psfn;
     } while (psfn != 0);
     psmv->status = 0;
@@ -411,7 +387,7 @@ void SNDMIX_setdrygain(int voice, int channel, float gain)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/smixer", MIX_setfxsendlevel);
+INCLUDE_ASM("snd/mix/smixer", MIX_setfxsendlevel__Fiif);
 #ifdef SKIP_ASM
 void MIX_setfxsendlevel(int voice, int bus, float gain)
 {
@@ -501,7 +477,7 @@ void MIX_audio(void** poutputpassed, int frames)
     char* poutput[8];
     int i;
     for (i = 0; i < sndmix.mc.Unknown5; i++) {
-        poutput[i] = poutputpassed[i];
+        poutput[i] = (char*)poutputpassed[i];
     }
     while (frames > 0) {
         MIX_audioslice((float**)poutput, frames < 0x201 ? frames : 0x200);

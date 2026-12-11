@@ -1,7 +1,7 @@
 #include "common.h"
 #include "sndfilter.h"
 
-INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfsetpitch);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfsetpitch__FP8RSFSTATEi);
 #ifdef SKIP_ASM
 void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 {
@@ -9,13 +9,16 @@ void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf__FPviT0T0i);
 #ifdef SKIP_ASM
-// 77.16%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
+// 83.99%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
 // Produces count samples into out, resampling the source linearly (four vectors a pass with VU0) when the step
 // is not 1.0. work is scratch for the input. Returns count, or what the source returned when it had nothing.
-int SFILTER_rsf(RSFSTATE* self, int count, float* work, float* out)
+int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
 {
+    RSFSTATE* self = (RSFSTATE*)pstate;
+    float* work = (float*)pwork;
+    float* out = (float*)pout;
     float* last;
     int n;
     int need;
@@ -258,12 +261,13 @@ silent:
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfinit);
+INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsfinit__FP8RSFSTATEii);
 #ifdef SKIP_ASM
-void SFILTER_rsfinit(RSFSTATE* prss)
+// cpu and method are unused on the PS2.
+void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method)
 {
     int i;
-    prss->sfn.filterfn = (SFILTERFN)SFILTER_rsf;
+    prss->sfn.filterfn = SFILTER_rsf;
     prss->sfn.restorefn = 0;
     prss->acc16_16 = 0;
     prss->firstdone = 0;

@@ -1,11 +1,12 @@
 #include "common.h"
+#include "sndblkdecf.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CE410", lpcsynthesis);
+INCLUDE_ASM("_UnknownLib/func_003CE410", lpcsynthesis__3SndiPCfPfT3);
 #ifdef SKIP_ASM
 // MicroTalk 12-tap all-pole synthesis filter, in place over blocks of 12 samples (lpcSynthesisFilter in the
-// DevvyDont decomp; name kept func_). Hand-written FPU accumulator code, so the body is one asm block; the history
+// DevvyDont decomp; descriptive name). Hand-written FPU accumulator code, so the body is one asm block; the history
 // (newest first) is updated and at least one block always runs.
-void lpcsynthesis(int blockCount, const float* coefs, float* history, float* samples)
+void Snd::lpcsynthesis(int blockCount, const float* coefs, float* history, float* samples)
 {
     __asm__ volatile(
         ".set push\n.set noreorder\n.set noat\n"

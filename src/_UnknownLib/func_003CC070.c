@@ -43,8 +43,8 @@ int SFILTER_connect(void* source, void* target, int output, int input);
 void SFILTER_nodeinit(void* effect);
 void SFILTER_mixerinit(void* effect);
 void SFILTER_splitterinit(void* effect);
-void SFILTER_createLPFRC(void* effect);
-void SFILTER_modifyLPFRC(void* effect, int* values);
+int SFILTER_createLPFRC__FP10LPFRCSTATE(void* effect);
+void SFILTER_modifyLPFRC__FP10LPFRCSTATEPi(void* effect, int* values);
 void SFILTER_createLPFFIR8(void* effect);
 void SFILTER_modifyLPFFIR8(void* effect, int* values);
 void SFILTER_createHPFFIR8(void* effect);
@@ -91,8 +91,8 @@ void SNDMIXI_buildfx(int rate)
             values[0] = SNDI_getb__FPvi(record + 4, 2) << 8;
             values[1] = rate << 8;
             values[2] = SNDI_getb__FPvi(record + 6, 2);
-            SFILTER_createLPFRC(effect);
-            SFILTER_modifyLPFRC(effect, values);
+            SFILTER_createLPFRC__FP10LPFRCSTATE(effect);
+            SFILTER_modifyLPFRC__FP10LPFRCSTATEPi(effect, values);
             break;
         }
         case 2: {

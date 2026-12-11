@@ -119,11 +119,13 @@ void reftolpc(float* ref, float* lpc);
 void filter(UTALKSTATE_CODA* state, int index, int count);
 // Decodes the next MicroTalk frame.
 void decodemut(UTALKSTATE_CODA* state);
-} // namespace Snd
-
-extern "C" {
-// The MicroTalk synthesis filter loop (a C unit of its own on the PS2; the PSP inlines it into Snd::filter).
+// The MicroTalk synthesis filter loop (hand-written FPU code; the PSP has it inside filter, so the name is a
+// descriptive one and the namespace a guess).
 void lpcsynthesis(int blockCount, const float* coefs, float* history, float* samples);
-}
+
+// Install the allocation hooks (PSP names: Snd::CODASetNew, Snd::CODASetDelete).
+void CODASetNew(void* (*newfn)(unsigned int size, const char* name));
+void CODASetDelete(void (*deletefn)(void* p));
+} // namespace Snd
 
 #endif /* SNDBLKDECF_H */

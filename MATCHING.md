@@ -7181,7 +7181,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDPLATFORM_setfxlevel` | Matching | 99.36% | 624 |
+| `SNDPLATFORM_setfxlevel(int, int)` | Matching | 99.36% | 624 |
 
 ### `_UnknownLib/func_003C2A50`
 
@@ -7669,7 +7669,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MIXI_mixscaled` | Matching | 100.00% | 136 |
+| `MIXI_mixscaled(int, float *, float *, float)` | Matching | 100.00% | 136 |
 
 ### `_UnknownLib/func_003CBC00`
 
@@ -7749,7 +7749,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDDRV_getmastervoice` | Matching | 100.00% | 56 |
+| `SNDDRV_getmastervoice(int)` | Matching | 100.00% | 56 |
 
 ### `_UnknownLib/func_003CE118`
 
@@ -7757,7 +7757,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDDRV_getsamplechan` | Matching | 96.88% | 128 |
+| `SNDDRV_getsamplechan(int)` | Matching | 96.88% | 128 |
 
 ### `_UnknownLib/func_003CE1A8`
 
@@ -7781,7 +7781,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `lpcsynthesis` | Matching | 99.58% | 944 |
+| `Snd::lpcsynthesis(int, float const *, float *, float *)` | Matching | 99.58% | 944 |
 
 ### `_UnknownLib/func_003CEE08`
 
@@ -22586,13 +22586,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PRINT_movedevice(PRINTDEVICE, int)` | Matching | 100.00% | 48 |
 | `PRINT_movechannel(PRINTCHANNEL, int)` | Matching | 100.00% | 184 |
 | `PRINT_init` | Matching | 100.00% | 256 |
-| `PRINT_restore` | Matching | 100.00% | 24 |
+| `PRINT_restore()` | Matching | 100.00% | 24 |
 | `PRINT_vstring` | Matching | 100.00% | 184 |
 | `PRINT_string(const char*, ...)` | Matching | 100.00% | 80 |
-| `PRINT_getdevicestate` | Matching | 100.00% | 80 |
+| `PRINT_getdevicestate(PRINTDEVICE)` | Matching | 100.00% | 80 |
 | `PRINT_todevice(PRINTDEVICE, PRINTCHANNEL, const char*)` | Matching | 96.88% | 128 |
 | `PRINT_setdevicestate` | Matching | 96.43% | 112 |
-| `PRINT_setdevicename` | Matching | 96.43% | 112 |
+| `PRINT_setdevicename(PRINTDEVICE, const char*, void (*)(PRINTCHANNEL, const char*))` | Matching | 96.43% | 112 |
 | `PRINT_setchannelname(PRINTCHANNEL, const char*)` | Matching | 95.45% | 88 |
 | `PRINT_setchannelstate` | Matching | 95.00% | 80 |
 | `PRINT_getchannelstate(PRINTCHANNEL)` | Matching | 95.00% | 80 |
@@ -24481,9 +24481,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDLINKI_push` | Matching | 100.00% | 48 |
-| `SNDLINKI_pushtail` | Matching | 100.00% | 48 |
-| `SNDLINKI_pop` | Matching | 100.00% | 56 |
+| `SNDLINKI_push(SNDLINKLIST*, SNDLINKNODE*)` | Matching | 100.00% | 48 |
+| `SNDLINKI_pushtail(SNDLINKLIST*, SNDLINKNODE*)` | Matching | 100.00% | 48 |
+| `SNDLINKI_pop(SNDLINKLIST*)` | Matching | 100.00% | 56 |
 
 ### `snd/cmn/slowpass`
 
@@ -24595,7 +24595,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDPKTPLAYI_voicetopackethandle` | Matching | 100.00% | 152 |
+| `SNDPKTPLAYI_voicetopackethandle(int)` | Matching | 100.00% | 152 |
 
 ### `snd/cmn/spktplay`
 
@@ -25020,8 +25020,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `CODASetNew` | Matching | 75.00% | 16 |
-| `CODASetDelete` | Matching | 75.00% | 16 |
+| `Snd::CODASetNew(void *(*)(unsigned int, char const *))` | Matching | 75.00% | 16 |
+| `Snd::CODASetDelete(void (*)(void *))` | Matching | 75.00% | 16 |
 
 ### `snd/extern/coda/cmn/eaxadecf`
 
@@ -25068,8 +25068,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_ft16` | Matching | 100.00% | 248 |
-| `SFILTER_ft16init` | Matching | 83.33% | 24 |
+| `SFILTER_ft16(void *, int, void *, void *, int)` | Matching | 100.00% | 248 |
+| `SFILTER_ft16init(FT16STATE*)` | Matching | 83.33% | 24 |
 
 ### `snd/mix/sfhpffir8`
 
@@ -25113,9 +25113,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_createLPFRC` | Matching | 100.00% | 48 |
-| `SFILTER_modifyLPFRC` | Matching | 100.00% | 96 |
-| `SFILTER_lpfRC` | Matching | 97.83% | 184 |
+| `SFILTER_createLPFRC(LPFRCSTATE*)` | Matching | 100.00% | 48 |
+| `SFILTER_modifyLPFRC(LPFRCSTATE*, int*)` | Matching | 100.00% | 96 |
+| `SFILTER_lpfRC(void *, int, void *, void *, int)` | Matching | 97.83% | 184 |
 
 ### `snd/mix/sfrsf`
 
@@ -25123,9 +25123,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_rsfsetpitch` | Matching | 100.00% | 8 |
-| `SFILTER_rsfinit` | Matching | 95.00% | 80 |
-| `SFILTER_rsf` | Partial | 77.16% | 1512 |
+| `SFILTER_rsfsetpitch(RSFSTATE*, int)` | Matching | 100.00% | 8 |
+| `SFILTER_rsfinit(RSFSTATE*, int, int)` | Matching | 95.00% | 80 |
+| `SFILTER_rsf(void *, int, void *, void *, int)` | Partial | 83.99% | 1512 |
 
 ### `snd/mix/sinit16`
 
@@ -25157,23 +25157,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MIXI_interpolateto0` | Matching | 100.00% | 552 |
+| `MIXI_interpolateto0(float *, float *)` | Matching | 100.00% | 552 |
 | `SNDMIX_setmasterlowpass` | Matching | 100.00% | 8 |
 | `MIX_reset` | Matching | 100.00% | 32 |
 | `MIX_play` | Matching | 100.00% | 144 |
 | `MIX_stop` | Matching | 100.00% | 248 |
 | `SNDMIX_setdrygain` | Matching | 100.00% | 56 |
-| `MIX_setfxsendlevel` | Matching | 100.00% | 56 |
+| `MIX_setfxsendlevel(int, int, float)` | Matching | 100.00% | 56 |
 | `MIX_audioslice` | Matching | 100.00% | 920 |
 | `MIX_create` | Matching | 99.85% | 792 |
 | `MIXI_interpolatemix` | Matching | 99.38% | 640 |
 | `MIX_playinit` | Matching | 99.32% | 584 |
-| `SNDMIXI_volramp` | Matching | 99.24% | 528 |
+| `SNDMIXI_volramp(SNDMIXVOICE*)` | Matching | 99.24% | 528 |
 | `MIX_destroy` | Matching | 98.53% | 272 |
 | `MIX_audio` | Matching | 97.96% | 216 |
-| `MIXI_stop` | Matching | 92.14% | 56 |
-| `SNDI_New` | Matching | 87.50% | 32 |
-| `SNDI_Delete` | Matching | 87.50% | 32 |
+| `MIXI_stop(int)` | Matching | 92.14% | 56 |
+| `SNDI_New(unsigned int, const char*)` | Matching | 87.50% | 32 |
+| `SNDI_Delete(void*)` | Matching | 87.50% | 32 |
 | `MIX_setresamplequality` | Matching | 72.50% | 16 |
 
 ### `snd/mix/smixfram`
@@ -25222,15 +25222,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `applyaction` | Matching | 100.00% | 360 |
-| `stretch` | Matching | 100.00% | 320 |
-| `SFILTER_timestretch` | Matching | 100.00% | 216 |
-| `SFILTER_timestretchinit` | Matching | 100.00% | 168 |
-| `determineaction` | Matching | 98.86% | 352 |
-| `crossfade` | Matching | 98.44% | 256 |
-| `transferframes` | Matching | 97.73% | 176 |
-| `SFILTER_timestretchsetratio` | Matching | 97.37% | 152 |
-| `stretchframesneeded` | Partial | 86.32% | 304 |
+| `applyaction(TIMESTRETCHSTATE*, float**, int)` | Matching | 100.00% | 360 |
+| `stretch(void *, int, float *, float *)` | Matching | 100.00% | 320 |
+| `SFILTER_timestretch(void *, int, void *, void *, int)` | Matching | 100.00% | 216 |
+| `SFILTER_timestretchinit(TIMESTRETCHSTATE*, unsigned char*, int)` | Matching | 100.00% | 168 |
+| `determineaction(int, float, unsigned char**, float*)` | Matching | 98.86% | 352 |
+| `crossfade(float *, float *, float *, int, int)` | Matching | 98.44% | 256 |
+| `transferframes(TIMESTRETCHSTATE*, int*, float**)` | Matching | 97.73% | 176 |
+| `SFILTER_timestretchsetratio(TIMESTRETCHSTATE*, int)` | Matching | 97.37% | 152 |
+| `stretchframesneeded(void*, int)` | Partial | 86.32% | 304 |
 
 ### `snd/mix/supf`
 
@@ -25238,9 +25238,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackfgetframe` | Matching | 100.00% | 8 |
-| `SFILTER_unpackf` | Matching | 98.00% | 200 |
-| `SFILTER_unpackfinit` | Matching | 93.75% | 64 |
+| `SFILTER_unpackfgetframe(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpackf(void *, int, void *, void *, int)` | Matching | 98.00% | 200 |
+| `SFILTER_unpackfinit(void*, UNPACKINITPARAMS*)` | Matching | 93.75% | 64 |
 
 ### `snd/mix/suplf`
 
@@ -25248,9 +25248,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpacklfgetframe` | Matching | 100.00% | 8 |
-| `SFILTER_unpacklf` | Matching | 100.00% | 184 |
-| `SFILTER_unpacklfinit` | Matching | 100.00% | 64 |
+| `SFILTER_unpacklfgetframe(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpacklf(void *, int, void *, void *, int)` | Matching | 100.00% | 184 |
+| `SFILTER_unpacklfinit(void*, UNPACKINITPARAMS*)` | Matching | 100.00% | 64 |
 
 ### `snd/mix/supmutf`
 
@@ -25258,10 +25258,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackgetframemtf` | Matching | 100.00% | 8 |
-| `SFILTER_unpackmtfrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackmtfinit` | Matching | 98.39% | 248 |
-| `SFILTER_unpackmtf` | Matching | 97.37% | 152 |
+| `SFILTER_unpackgetframemtf(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpackmtfrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackmtfinit(void*, UNPACKINITPARAMS*)` | Matching | 98.39% | 248 |
+| `SFILTER_unpackmtf(void *, int, void *, void *, int)` | Matching | 97.37% | 152 |
 
 ### `snd/mix/supmutlf`
 
@@ -25269,10 +25269,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackgetframemtlf` | Matching | 100.00% | 8 |
-| `SFILTER_unpackmtlf` | Matching | 100.00% | 208 |
-| `SFILTER_unpackmtlfrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackmtlfinit` | Matching | 98.15% | 216 |
+| `SFILTER_unpackgetframemtlf(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpackmtlf(void *, int, void *, void *, int)` | Matching | 100.00% | 208 |
+| `SFILTER_unpackmtlfrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackmtlfinit(void*, UNPACKINITPARAMS*)` | Matching | 98.15% | 216 |
 
 ### `snd/mix/supmutpf`
 
@@ -25280,9 +25280,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackmtpf` | Matching | 100.00% | 584 |
-| `SFILTER_unpackmtpfrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackmtpfinit` | Matching | 97.37% | 152 |
+| `SFILTER_unpackmtpf(void *, int, void *, void *, int)` | Matching | 100.00% | 584 |
+| `SFILTER_unpackmtpfrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackmtpfinit(void*, UNPACKINITPARAMS*)` | Matching | 97.37% | 152 |
 
 ### `snd/mix/suppf`
 
@@ -25290,8 +25290,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackpf` | Matching | 100.00% | 288 |
-| `SFILTER_unpackpfinit` | Matching | 96.67% | 120 |
+| `SFILTER_unpackpf(void *, int, void *, void *, int)` | Matching | 100.00% | 288 |
+| `SFILTER_unpackpfinit(void*, UNPACKINITPARAMS*)` | Matching | 96.67% | 120 |
 
 ### `snd/mix/supxaf`
 
@@ -25299,10 +25299,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackxaf` | Matching | 100.00% | 160 |
-| `SFILTER_unpackgetframexaf` | Matching | 100.00% | 8 |
-| `SFILTER_unpackxafrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackxafinit` | Matching | 100.00% | 144 |
+| `SFILTER_unpackxaf(void *, int, void *, void *, int)` | Matching | 100.00% | 160 |
+| `SFILTER_unpackgetframexaf(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpackxafrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackxafinit(void*, UNPACKINITPARAMS*)` | Matching | 100.00% | 144 |
 
 ### `snd/mix/supxalf`
 
@@ -25310,10 +25310,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackgetframexalf` | Matching | 100.00% | 8 |
-| `SFILTER_unpackxalfrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackxalfinit` | Matching | 100.00% | 216 |
-| `SFILTER_unpackxalf` | Matching | 99.40% | 672 |
+| `SFILTER_unpackgetframexalf(void*)` | Matching | 100.00% | 8 |
+| `SFILTER_unpackxalfrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackxalfinit(void*, UNPACKINITPARAMS*)` | Matching | 100.00% | 216 |
+| `SFILTER_unpackxalf(void *, int, void *, void *, int)` | Matching | 99.40% | 672 |
 
 ### `snd/mix/supxapf`
 
@@ -25321,9 +25321,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SFILTER_unpackxapf` | Matching | 100.00% | 392 |
-| `SFILTER_unpackxapfrestore` | Matching | 100.00% | 40 |
-| `SFILTER_unpackxapfinit` | Matching | 97.37% | 152 |
+| `SFILTER_unpackxapf(void *, int, void *, void *, int)` | Matching | 100.00% | 392 |
+| `SFILTER_unpackxapfrestore(void*)` | Matching | 100.00% | 40 |
+| `SFILTER_unpackxapfinit(void*, UNPACKINITPARAMS*)` | Matching | 97.37% | 152 |
 
 ### `sound/asyncsys`
 

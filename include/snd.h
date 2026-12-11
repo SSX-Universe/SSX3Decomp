@@ -149,6 +149,7 @@ struct SNDSTREAMREQUEST {
 };
 
 #include "sndsysopts.h"
+#include "sndfilter.h"
 #include "sifrpc.h"
 
 #ifdef __cplusplus
@@ -253,7 +254,6 @@ int SNDautovol(int handle, int fadeTime, int volume);
 // Sets a playing sound's volume; returns the voice, 0 if the volume was already set, or negative once the
 // sound has finished.
 int SNDvol(int handle, int volume);
-void SNDPLATFORM_setfxlevel(int voice, int unknown); // SNDvol calls it for channels with CHANPUB::Unknown62 above 0
 int SNDpitchmult(int handle, int pitch); // returns the voice, 0 if the pitch is unchanged, or negative if it isn't playing
 int SNDstop(int handle); // stops a bank sound; returns its voice, or negative if it isn't playing
 // Start a bank sound and a MIDI sequence with the given options; each returns a handle.
@@ -304,11 +304,8 @@ void SNDCTRL_filteradd(int voice, SNDSTREAMENTRY* entry);
 int SNDPKTPLAY_destroy(int channel);
 // Starts a packet player and returns its voice handle (the argument types aren't confirmed).
 int SNDPKTPLAY_start(int channel, void* format, void* attributes, void* opts);
-// Doubly linked list helpers (names unknown): push node onto the front, and unlink it.
-void SNDLINKI_push(void* list, void* node);
+// Doubly linked list helpers (see SNDLINKI_push below).
 void SNDLINKI_init(void* list); // empties a list
-void SNDLINKI_pushtail(void* list, void* node);
-void* SNDLINKI_pop(void* list); // takes the list's first node, or 0
 void SNDLINKI_remove(void* list, void* node);
 int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int flags); // queues a file (SNDSTRM_queuefile passes flags 0)
 int SNDSTRM_queuefile(int handle, int priority, const char* name, int offset); // queues a file
@@ -382,8 +379,30 @@ void SNDDRV_initpacketbuffer(int rate);                      // lays out the IOP
 void SNDDRV_initfx(int bus);
 void SNDDRV_setfxpair(int a, int b);
 void SNDI_defaultspeakers(); // sets up the default speaker layouts
-#include "sndmixconfig.h"
+// The software mixer's public API (plain names in the PSP map).
 void MIX_create(struct MIXCONFIG* params);
+void MIX_destroy(void);
+void MIX_reset(void);
+void MIX_setresamplequality(int quality);
+void MIX_playinit(int voice, int samplerep, int playtype, void* psample, void* ploopstart, void* ptsdata, int numchan,
+                  int totalframes, int sustainstart, int sustainend, void* pcoeftable, void* ploopstate, int platformver,
+                  int requester);
+void MIX_play(int voice);
+void MIX_audioslice(float** poutput, int frames);
+void MIX_audio(void** poutputpassed, int frames);
+void MIXI_interpolatemix(float* psrc, float* pdst, float gain, float gaintarget);
+void MIXI_initunpack16(void);
+void MIXI_initunpackxa(void);
+void MIXI_initunpackmt(void);
+void SNDMIX_setmasterlowpass(float leakage);
+void SNDMIX_setdrygain(int voice, int channel, float gain);
+// Links a node into a filter chain by its priority.
+void SFILTER_add(SFILTERNODE** phead, SFILTERNODE* psfn);
+void SFILTER_remove(SFILTERNODE** phead, SFILTERNODE* psfn);
+// Converts 16-bit samples to floats (VU0 code; no PSP counterpart, and its unit is still C).
+void MIXI_convert16tofloat(int frames, short* psrc, float* pdst);
+// Copies size bytes (hand-written assembly, so C linkage; unnamed).
+void func_003C51E8(void* dest, const void* source, int size);
 void SNDDRV_iopcall(int function, void* data, int size); // an RPC call to snddrv
 void SNDDRV_freegroupvoice(void* voice);
 void SNDDRV_sifcmdhandler(void* packet, void* data); // the SIF command handler
@@ -759,6 +778,46 @@ extern "C" int func_003C5AB8(void);
 extern "C" int func_003C5BF0(void);
 
 // The library's internal (...I_) functions are C++-mangled on the PS2, so they're declared outside extern "C".
+
+// The sound library's doubly linked lists (PSP names). Mangled in the PSP map.
+struct SNDLINKNODE {
+    /* 0x0 */ SNDLINKNODE* pnext;
+    /* 0x4 */ SNDLINKNODE* pprev;
+};
+struct SNDLINKLIST {
+    /* 0x0 */ SNDLINKNODE* phead;
+    /* 0x4 */ SNDLINKNODE* ptail;
+    /* 0x8 */ int items;
+};
+void SNDLINKI_push(SNDLINKLIST* plist, SNDLINKNODE* pnode);     // onto the front
+void SNDLINKI_pushtail(SNDLINKLIST* plist, SNDLINKNODE* pnode); // onto the back
+SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST* plist);                 // the first node, or 0
+
+// SNDvol calls it for channels with CHANPUB::Unknown62 above 0 (PSP: SNDPLATFORM_setfxlevel(int, int)).
+int SNDPLATFORM_setfxlevel(int voice, int bus); // 0
+
+// The software mixer's internals (C++: mangled in the PSP map, or PS2-only with no plain-name evidence).
+int SNDDRV_getmastervoice(int voice);
+int SNDDRV_getsamplechan(int voice);
+int SNDPKTPLAYI_voicetopackethandle(int voice);
+void MIXI_mixscaled(int frames, float* psrc, float* pdst, float gain);
+void MIX_setfxsendlevel(int voice, int bus, float gain);
+void SFILTER_unpackfinit(void* pupsin, UNPACKINITPARAMS* pupip);
+void SFILTER_unpacklfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackxafinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackxapfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackmtfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackmtlfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_unpackmtpfinit(void* pstate, UNPACKINITPARAMS* pupip);
+void SFILTER_ft16init(FT16STATE* ps);
+int SFILTER_createLPFRC(LPFRCSTATE* pls);
+void SFILTER_modifyLPFRC(LPFRCSTATE* pls, int* pparams);
+void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor);
+void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method);
+void SFILTER_timestretchsetratio(TIMESTRETCHSTATE* ptss, int timemult);
+int SFILTER_timestretchinit(TIMESTRETCHSTATE* ptss, unsigned char* psideband, int voice);
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
 int SNDSYSI_init(void* heap, int size, int flags);
 // The stream table, indexed by handle (PSP name; declared without a size so it's reached by address).

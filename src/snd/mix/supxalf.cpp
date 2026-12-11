@@ -1,10 +1,12 @@
 #include "common.h"
-#include "sndfilter.h"
+#include "snd.h"
+#include "sndblkdecf.h"
+#include <string.h>
 
 /* The EA-XA looped decoder filter's state (PSP names). Size 0x54. */
 typedef struct UNPACKXALFSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ CEAXABLKDecf* pDecoder;
+    /* 0x1C */ Snd::CEAXABLKDecf* pDecoder;
     /* 0x20 */ int curframe;
     /* 0x24 */ int loopstart;
     /* 0x28 */ int loopend;
@@ -20,16 +22,18 @@ typedef struct UNPACKXALFSTATE {
     /* 0x50 */ float sustainstarts2;
 } UNPACKXALFSTATE;
 
-INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalf);
+INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Decodes frames of a looped EA-XA ADPCM sample: codec versions below 3 refeed 28-frame blocks around the sustain
 // loop, restoring the decoder history; later versions refeed the loop data.
-int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float* pdstp)
+int SFILTER_unpackxalf(void* pstate, int framestoup, void* psrcp, void* pdstpv, int requester)
 {
+    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
+    float* pdstp = (float*)pdstpv;
     int retVal = 0;
     int framesdecoded;
     float* ptmpdst = pdstp;
-    XAFSTATE xas;
+    Snd::XAFSTATE xas;
     struct {
         int Unknown0[2];
         float tmpbuf[30];
@@ -41,11 +45,11 @@ int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float
         if (pups->feddatabeforess == 0) {
             k = pups->sustainstart / 0x1C;
             k = k * 0x1C;
-            Feed__Q23Snd12CEAXABLKDecfPvii(pups->pDecoder, pups->psample, k * 4, k);
+            pups->pDecoder->Feed(pups->psample, k * 4, k);
             pups->feddatabeforess = 1;
         }
         while (framestoup != 0) {
-            framesdecoded = Decode__Q23Snd12CEAXABLKDecfPPfi(pups->pDecoder, &ptmpdst, framestoup);
+            framesdecoded = pups->pDecoder->Decode(&ptmpdst, framestoup);
             ptmpdst += framesdecoded;
             retVal += framesdecoded;
             pups->curframe += framesdecoded;
@@ -56,13 +60,13 @@ int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float
                 tmpframecnt = pups->sustainstart % 0x1C;
                 pups->curframe = pups->sustainstart - tmpframecnt;
                 framestoend = pups->sustainend - pups->curframe + 1;
-                Feed__Q23Snd12CEAXABLKDecfPvii(pups->pDecoder, pups->psample + (pups->curframe / 0x1C) * 15,
+                pups->pDecoder->Feed(pups->psample + (pups->curframe / 0x1C) * 15,
                                                framestoend * 4, framestoend);
                 if (pups->startblockmet == 0) {
-                    xas = GetState__Q23Snd12CEAXABLKDecf(pups->pDecoder);
+                    xas = pups->pDecoder->GetState();
                     pups->sustainstarts1 = xas.sample1;
                     pups->sustainstarts2 = xas.sample2;
-                    framesdecoded = Decode__Q23Snd12CEAXABLKDecfPPfi(pups->pDecoder, &ptmpdst, framestoup);
+                    framesdecoded = pups->pDecoder->Decode(&ptmpdst, framestoup);
                     ptmpdst += framesdecoded;
                     pups->curframe += framesdecoded;
                     pups->startblockmet = 1;
@@ -71,9 +75,9 @@ int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float
                 } else {
                     xas.sample1 = pups->sustainstarts1;
                     xas.sample2 = pups->sustainstarts2;
-                    SetState__Q23Snd12CEAXABLKDecfPQ23Snd8XAFSTATE(pups->pDecoder, &xas);
+                    pups->pDecoder->SetState(&xas);
                     ptmpbuf = scratch.tmpbuf;
-                    framesdecoded = Decode__Q23Snd12CEAXABLKDecfPPfi(pups->pDecoder, &ptmpbuf, tmpframecnt);
+                    framesdecoded = pups->pDecoder->Decode(&ptmpbuf, tmpframecnt);
                     pups->curframe += framesdecoded;
                 }
             } else {
@@ -83,7 +87,7 @@ int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float
         return retVal;
     }
     while (framestoup > 0) {
-        framesdecoded = Decode__Q23Snd12CEAXABLKDecfPPfi(pups->pDecoder, &ptmpdst, framestoup);
+        framesdecoded = pups->pDecoder->Decode(&ptmpdst, framestoup);
         ptmpdst += framesdecoded;
         framestoup -= framesdecoded;
         pups->curframe += framesdecoded;
@@ -91,14 +95,14 @@ int SFILTER_unpackxalf(UNPACKXALFSTATE* pups, int framestoup, void* psrcp, float
         if (framesdecoded < framestoup) {
             int framestoend = pups->loopend - pups->loopstart + 1;
             pups->curframe = pups->loopstart;
-            Feed__Q23Snd12CEAXABLKDecfPvii(pups->pDecoder, pups->ploop, framestoend * 4, framestoend);
+            pups->pDecoder->Feed(pups->ploop, framestoend * 4, framestoend);
         }
     }
     return retVal;
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackgetframexalf);
+INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackgetframexalf__FPv);
 #ifdef SKIP_ASM
 int SFILTER_unpackgetframexalf(void* pstate)
 {
@@ -106,38 +110,40 @@ int SFILTER_unpackgetframexalf(void* pstate)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalfrestore);
+INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalfrestore__FPv);
 #ifdef SKIP_ASM
-void SFILTER_unpackxalfrestore(UNPACKXALFSTATE* pups)
+void SFILTER_unpackxalfrestore(void* pstate)
 {
+    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
     if (pups->pDecoder != 0) {
-        __dl__Q23Snd12CEAXABLKDecfPv(pups->pDecoder);
+        delete pups->pDecoder;
     }
 }
 #endif
 
-INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalfinit);
+INCLUDE_ASM("snd/mix/supxalf", SFILTER_unpackxalfinit__FPvP16UNPACKINITPARAMS);
 #ifdef SKIP_ASM
-void SFILTER_unpackxalfinit(UNPACKXALFSTATE* pups, UNPACKINITPARAMS* pupip)
+void SFILTER_unpackxalfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    pups->sfn.filterfn = (SFILTERFN)SFILTER_unpackxalf;
-    pups->sfn.restorefn = (SFILTERRESTOREFN)SFILTER_unpackxalfrestore;
-    pups->ploop = pupip->ploopstart;
+    UNPACKXALFSTATE* pups = (UNPACKXALFSTATE*)pstate;
+    pups->sfn.filterfn = SFILTER_unpackxalf;
+    pups->sfn.restorefn = SFILTER_unpackxalfrestore;
+    pups->ploop = (unsigned char*)pupip->ploopstart;
     pups->curframe = 0;
     pups->platformver = pupip->platformver;
     pups->loopstart = pupip->sustainstart;
     pups->loopend = pupip->sustainend;
-    pups->pDecoder = __Q23Snd12CEAXABLKDecf(__nw__Q23Snd12CEAXABLKDecfUi(0xA8));
+    pups->pDecoder = new Snd::CEAXABLKDecf;
     pupip->unpackgetframe = SFILTER_unpackgetframexalf;
     if (pups->platformver < 3) {
-        pups->psample = pupip->psample;
+        pups->psample = (unsigned char*)pupip->psample;
         pups->totalframes = pupip->totalframes;
         pups->startblockmet = 0;
         pups->feddatabeforess = 0;
         pups->sustainstart = pupip->sustainstart;
         pups->sustainend = pupip->sustainend;
     } else {
-        Feed__Q23Snd12CEAXABLKDecfPvii(pups->pDecoder, pupip->psample, pups->loopstart * 4, pups->loopstart);
+        pups->pDecoder->Feed(pupip->psample, pups->loopstart * 4, pups->loopstart);
     }
 }
 #endif

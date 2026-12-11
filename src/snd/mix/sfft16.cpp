@@ -1,13 +1,16 @@
 #include "common.h"
 #include "sndfilter.h"
 
-INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16);
+INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16__FPviT0T0i);
 #ifdef SKIP_ASM
 // Converts a mixer output from floats to 16-bit samples (SFILTER_ft16 in DevvyDont's decomp; name kept func_): pulls the
 // frames from the input node first (passing on a result of 0 or less), then one hand-written VU0 + MMI block clamps the
 // floats to -32768..32767 and packs them, 16 per pass (ppach and the trapping addi have no gcc pattern). Returns n.
-int SFILTER_ft16(FT16STATE* ps, int n, float* src, short* dst)
+int SFILTER_ft16(void* pstate, int n, void* psrc, void* pdst, int requester)
 {
+    FT16STATE* ps = (FT16STATE*)pstate;
+    float* src = (float*)psrc;
+    short* dst = (short*)pdst;
     if (ps->sfn.pfnnext) {
         int framesIn = ps->sfn.pfnnext->filterfn(ps->sfn.pfnnext, n, (float*)dst, src, ps->sfn.requester);
         if (framesIn <= 0) {
@@ -103,11 +106,11 @@ int SFILTER_ft16(FT16STATE* ps, int n, float* src, short* dst)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16init);
+INCLUDE_ASM("snd/mix/sfft16", SFILTER_ft16init__FP9FT16STATE);
 #ifdef SKIP_ASM
 void SFILTER_ft16init(FT16STATE* ps)
 {
     ps->sfn.restorefn = 0;
-    ps->sfn.filterfn = (SFILTERFN)SFILTER_ft16;
+    ps->sfn.filterfn = SFILTER_ft16;
 }
 #endif

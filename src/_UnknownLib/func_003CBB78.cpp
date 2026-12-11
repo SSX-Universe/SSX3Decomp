@@ -1,6 +1,6 @@
 #include "common.h"
 
-INCLUDE_ASM("_UnknownLib/func_003CBB78", MIXI_mixscaled);
+INCLUDE_ASM("_UnknownLib/func_003CBB78", MIXI_mixscaled__FiPfT1f);
 #ifdef SKIP_ASM
 // Adds a block of float samples, scaled, into another: dst[k] += src[k] * scale, 16 floats per pass on VU0 (MIXI_mixScaled
 // in DevvyDont's decomp; name kept func_; the mixer installs it as its mix function). Retail is a hand-written loop (trapping

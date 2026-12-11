@@ -1,5 +1,7 @@
 #include "common.h"
-#include "sndfilter.h"
+#include "snd.h"
+#include "sndblkdecf.h"
+#include <string.h>
 
 /* The 16-bit PCM packet filter's state (PSP names). Size 0x34. */
 typedef struct UNPACKPFSTATE {
@@ -14,26 +16,26 @@ typedef struct UNPACKPFSTATE {
     /* 0x32 */ char pad[2];
 } UNPACKPFSTATE;
 
-void* memset(void* dest, int value, unsigned int size);
-
-INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpf);
+INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Converts 16-bit PCM from the packet player to floats. First reports the frames played since the last call, then
 // fills the output a packet at a time. Without a packet the rest is zero-filled once anything played. Returns the
 // frames produced since the report.
-int SFILTER_unpackpf(UNPACKPFSTATE* pups, int framestoup, float* psrcp, float* pdst)
+int SFILTER_unpackpf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
 {
+    UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;
+    float* pdst = (float*)pdstv;
     int totalframes;
     int continuation;
     int maxframes;
     if (pups->prevframesunpacked != 0) {
-        SNDPKTPLAYI_freeframes__Fiii(pups->packetinstancehandle, pups->samplechan, pups->prevframesunpacked);
+        SNDPKTPLAYI_freeframes(pups->packetinstancehandle, pups->samplechan, pups->prevframesunpacked);
         pups->prevframesunpacked = 0;
     }
     while (framestoup > 0) {
         if (pups->curframe >= pups->totalframes) {
-            pups->psample = SNDPKTPLAYI_get__FiiPiT2(pups->packetinstancehandle, pups->samplechan, &totalframes,
-                                                     &continuation);
+            pups->psample = (short*)SNDPKTPLAYI_get(pups->packetinstancehandle, pups->samplechan, &totalframes,
+                                                    &continuation);
             if (pups->psample == 0) {
                 if (pups->prevframesunpacked != 0) {
                     memset(pdst, 0, framestoup * 4);
@@ -59,11 +61,12 @@ int SFILTER_unpackpf(UNPACKPFSTATE* pups, int framestoup, float* psrcp, float* p
 }
 #endif
 
-INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpfinit);
+INCLUDE_ASM("snd/mix/suppf", SFILTER_unpackpfinit__FPvP16UNPACKINITPARAMS);
 #ifdef SKIP_ASM
-void SFILTER_unpackpfinit(UNPACKPFSTATE* pups, UNPACKINITPARAMS* pupip)
+void SFILTER_unpackpfinit(void* pstate, UNPACKINITPARAMS* pupip)
 {
-    pups->sfn.filterfn = (SFILTERFN)SFILTER_unpackpf;
+    UNPACKPFSTATE* pups = (UNPACKPFSTATE*)pstate;
+    pups->sfn.filterfn = SFILTER_unpackpf;
     pups->packetinstancehandle = SNDPKTPLAYI_voicetopackethandle(SNDDRV_getmastervoice(pupip->voice));
     pups->samplechan = SNDDRV_getsamplechan(pupip->voice);
     pups->totalframes = -1;

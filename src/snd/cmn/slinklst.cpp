@@ -1,18 +1,8 @@
 #include "common.h"
+#include "snd.h"
 
-/* An intrusive doubly linked list of the sound library (PSP names). */
-typedef struct SNDLINKNODE {
-    /* 0x0 */ struct SNDLINKNODE* pnext;
-    /* 0x4 */ struct SNDLINKNODE* pprev;
-} SNDLINKNODE;
 
-typedef struct SNDLINKLIST {
-    /* 0x0 */ SNDLINKNODE* phead;
-    /* 0x4 */ SNDLINKNODE* ptail;
-    /* 0x8 */ int items;
-} SNDLINKLIST;
-
-INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_push);
+INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_push__FP11SNDLINKLISTP11SNDLINKNODE);
 #ifdef SKIP_ASM
 // Puts a node at the front of a list.
 void SNDLINKI_push(SNDLINKLIST* plist, SNDLINKNODE* pnode)
@@ -29,7 +19,7 @@ void SNDLINKI_push(SNDLINKLIST* plist, SNDLINKNODE* pnode)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_pushtail);
+INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_pushtail__FP11SNDLINKLISTP11SNDLINKNODE);
 #ifdef SKIP_ASM
 // Appends a node to a list.
 void SNDLINKI_pushtail(SNDLINKLIST* plist, SNDLINKNODE* pnode)
@@ -46,7 +36,7 @@ void SNDLINKI_pushtail(SNDLINKLIST* plist, SNDLINKNODE* pnode)
 }
 #endif
 
-INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_pop);
+INCLUDE_ASM("snd/cmn/slinklst", SNDLINKI_pop__FP11SNDLINKLIST);
 #ifdef SKIP_ASM
 // Takes the first node off a list; null when it is empty.
 SNDLINKNODE* SNDLINKI_pop(SNDLINKLIST* plist)

@@ -43,18 +43,18 @@ void PRINT_movechannel(PRINTCHANNEL channel, int state);
 int PRINT_getchannelstate(PRINTCHANNEL channel);
 void PRINT_setchannelname(PRINTCHANNEL channel, const char* name);
 void PRINT_todevice(PRINTDEVICE device, PRINTCHANNEL channel, const char* string);
+void PRINT_restore();
+int PRINT_getdevicestate(PRINTDEVICE device);
+void PRINT_setdevicename(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text));
 // printf to print channel 2.
 void PRINT_string(const char* format, ...);
 
 extern "C" {
 void PRINT_init();
-void PRINT_restore();
 void PRINT_vstring(PRINTCHANNEL channel, const char* format, va_list args);
 // printf to one of the print channels.
 void PRINT_string(int channel, const char* format, ...);
 void PRINT_setdevicestate(PRINTDEVICE device, int state);
-int PRINT_getdevicestate(PRINTDEVICE device);
-void PRINT_setdevicename(PRINTDEVICE device, const char* name, void (*func)(PRINTCHANNEL channel, const char* text));
 void PRINT_setchannelstate(PRINTCHANNEL channel, int state);
 // printf to print channel 2.
 void DEBUG_trace(const char* format, ...);

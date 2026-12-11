@@ -1462,7 +1462,7 @@ segments:
       - [0x2c3438, cpp, _UnknownLib/func_003C2438]  # needs to be sorted
       - [0x2c3440, cpp, _UnknownLib/func_003C2440]  # needs to be sorted
       - [0x2c35e0, cpp, _UnknownLib/func_003C25E0]  # needs to be sorted
-      - [0x2c37e0, c, _UnknownLib/func_003C27E0]  # needs to be sorted
+      - [0x2c37e0, cpp, _UnknownLib/func_003C27E0]  # needs to be sorted
       - [0x2c3a50, c, _UnknownLib/func_003C2A50]  # needs to be sorted
       - [0x2c3ec8, c, _UnknownLib/func_003C2EC8]  # needs to be sorted
       - [0x2c4010, cpp, _UnknownLib/func_003C3010]  # needs to be sorted
@@ -1509,7 +1509,7 @@ segments:
       - [0x2c7158, cpp, snd/cmn/srender]
       - [0x2c7240, c, _UnknownLib/func_003C6240]  # needs to be sorted
       - [0x2c7278, c, _UnknownLib/func_003C6278]  # needs to be sorted
-      - [0x2c7288, c, snd/cmn/slinklst]
+      - [0x2c7288, cpp, snd/cmn/slinklst]
       - [0x2c7320, c, _UnknownLib/func_003C6320]  # needs to be sorted
       - [0x2c7380, c, _UnknownLib/func_003C6380]  # needs to be sorted
       - [0x2c74a8, c, _UnknownLib/func_003C64A8]  # needs to be sorted
@@ -1521,13 +1521,13 @@ segments:
       - [0x2c82f8, cpp, snd/cmn/sgetdata]
       - [0x2c8388, cpp, snd/cmn/sgettag]
       - [0x2c8480, c, _UnknownLib/func_003C7480]  # needs to be sorted
-      - [0x2c8600, c, snd/mix/smixer]
+      - [0x2c8600, cpp, snd/mix/smixer]
       - [0x2c9a40, c, snd/mix/smixfram]
-      - [0x2c9a88, c, snd/mix/smixptch]
-      - [0x2c9b40, c, snd/mix/smixtmul]
+      - [0x2c9a88, cpp, snd/mix/smixptch]
+      - [0x2c9b40, cpp, snd/mix/smixtmul]
       - [0x2c9b80, c, _UnknownLib/func_003C8B80]  # needs to be sorted
       - [0x2c9c30, c, snd/mix/smixhip]
-      - [0x2c9d00, c, snd/mix/smixlowp]
+      - [0x2c9d00, cpp, snd/mix/smixlowp]
       - [0x2c9e28, c, _UnknownLib/func_003C8E28]  # needs to be sorted
       - [0x2c9ec0, c, _UnknownLib/func_003C8EC0]  # needs to be sorted
       - [0x2c9f48, c, snd/mix/sfilter]
@@ -1535,29 +1535,29 @@ segments:
       - [0x2ca040, c, _UnknownLib/func_003C9040]  # needs to be sorted
       - [0x2ca0c0, c, _UnknownLib/func_003C90C0]  # needs to be sorted
       - [0x2ca188, c, _UnknownLib/func_003C9188]  # needs to be sorted
-      - [0x2ca268, c, snd/mix/sinit16]
-      - [0x2ca2b0, c, snd/mix/sinitxa]
-      - [0x2ca2f8, c, snd/mix/sinitut]
-      - [0x2ca358, c, snd/mix/supmutf]
-      - [0x2ca518, c, snd/mix/supmutlf]
-      - [0x2ca6f0, c, snd/mix/supmutpf]
-      - [0x2ca9f8, c, snd/mix/supf]
-      - [0x2cab08, c, snd/mix/suplf]
-      - [0x2cac08, c, snd/mix/suppf]
+      - [0x2ca268, cpp, snd/mix/sinit16]
+      - [0x2ca2b0, cpp, snd/mix/sinitxa]
+      - [0x2ca2f8, cpp, snd/mix/sinitut]
+      - [0x2ca358, cpp, snd/mix/supmutf]
+      - [0x2ca518, cpp, snd/mix/supmutlf]
+      - [0x2ca6f0, cpp, snd/mix/supmutpf]
+      - [0x2ca9f8, cpp, snd/mix/supf]
+      - [0x2cab08, cpp, snd/mix/suplf]
+      - [0x2cac08, cpp, snd/mix/suppf]
       - [0x2cada0, c, _UnknownLib/func_003C9DA0]  # needs to be sorted
       - [0x2cae50, c, _UnknownLib/func_003C9E50]  # needs to be sorted
-      - [0x2caf58, c, snd/mix/supxaf]
-      - [0x2cb0b8, c, snd/mix/supxalf]
-      - [0x2cb460, c, snd/mix/supxapf]
-      - [0x2cb6a8, c, snd/mix/sfft16]
-      - [0x2cb7b8, c, snd/mix/sflpf]
+      - [0x2caf58, cpp, snd/mix/supxaf]
+      - [0x2cb0b8, cpp, snd/mix/supxalf]
+      - [0x2cb460, cpp, snd/mix/supxapf]
+      - [0x2cb6a8, cpp, snd/mix/sfft16]
+      - [0x2cb7b8, cpp, snd/mix/sflpf]
       - [0x2cb900, c, snd/mix/sfhpffir8]
-      - [0x2cba28, c, snd/mix/stretch]
+      - [0x2cba28, cpp, snd/mix/stretch]
       - [0x2cc328, c, _UnknownLib/func_003CB328]  # needs to be sorted
       - [0x2cc4a8, c, _UnknownLib/func_003CB4A8]  # needs to be sorted
       - [0x2cc528, c, _UnknownLib/func_003CB528]  # needs to be sorted
-      - [0x2cc538, c, snd/mix/sfrsf]
-      - [0x2ccb78, c, _UnknownLib/func_003CBB78]  # needs to be sorted
+      - [0x2cc538, cpp, snd/mix/sfrsf]
+      - [0x2ccb78, cpp, _UnknownLib/func_003CBB78]  # needs to be sorted
       - [0x2ccc00, c, _UnknownLib/func_003CBC00]  # needs to be sorted
       - [0x2ccc10, c, _UnknownLib/func_003CBC10]  # needs to be sorted
       - [0x2ccc20, c, _UnknownLib/func_003CBC20]  # needs to be sorted
@@ -1567,17 +1567,17 @@ segments:
       - [0x2cd630, c, _UnknownLib/func_003CC630]  # needs to be sorted
       - [0x2cd848, c, _UnknownLib/func_003CC848]  # needs to be sorted
       - [0x2cd878, c, _UnknownLib/func_003CC878]  # needs to be sorted
-      - [0x2cd918, c, snd/extern/coda/cmn/coda]
+      - [0x2cd918, cpp, snd/extern/coda/cmn/coda]
       - [0x2cd938, cpp, snd/extern/coda/cmn/eaxadecf]
       - [0x2ce1a8, cpp, snd/extern/coda/cmn/mtdecf]
-      - [0x2cf0e0, c, _UnknownLib/func_003CE0E0]  # needs to be sorted
-      - [0x2cf118, c, _UnknownLib/func_003CE118]  # needs to be sorted
+      - [0x2cf0e0, cpp, _UnknownLib/func_003CE0E0]  # needs to be sorted
+      - [0x2cf118, cpp, _UnknownLib/func_003CE118]  # needs to be sorted
       - [0x2cf198, cpp, _UnknownLib/SNDPLATFORM_packetoverhead]  # needs to be sorted
       - [0x2cf1a0, cpp, _UnknownLib/SNDPLATFORM_packetplaycreate]  # needs to be sorted
       - [0x2cf1a8, c, _UnknownLib/func_003CE1A8]  # needs to be sorted
       - [0x2cf1b0, c, _UnknownLib/func_003CE1B0]  # needs to be sorted
-      - [0x2cf378, c, snd/cmn/spktctoh]
-      - [0x2cf410, c, _UnknownLib/func_003CE410]  # needs to be sorted
+      - [0x2cf378, cpp, snd/cmn/spktctoh]
+      - [0x2cf410, cpp, _UnknownLib/func_003CE410]  # needs to be sorted
       - [0x2cf7c0, c, snd/mix/sfir]
       - [0x2cfb90, c, snd/mix/sfir8]
       - [0x2cfe08, c, _UnknownLib/func_003CEE08]  # needs to be sorted

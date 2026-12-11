@@ -1,6 +1,7 @@
 #include "common.h"
+#include "snd.h"
 
-INCLUDE_ASM("snd/cmn/spktctoh", SNDPKTPLAYI_voicetopackethandle);
+INCLUDE_ASM("snd/cmn/spktctoh", SNDPKTPLAYI_voicetopackethandle__Fi);
 #ifdef SKIP_ASM
 /* Only what this function uses is declared (see src/snd/cmn/spktplay.cpp for the packet player's own view). */
 typedef struct {
@@ -12,22 +13,15 @@ typedef struct {
     tPacketChan* ppc[1]; /* the packet player slots, sndgs's maxstreams of them */
 } tPacketState;
 
-typedef struct {
-    char Unknown00[0x46];
-    unsigned char maxstreams;
-} tSndGlobals;
-
-extern tSndGlobals sndgs;
 extern tPacketState sndpps;
-int SNDVOICEI_get__Fi(int handle);
 
 /* Returns the packet player slot whose voice is the given one (name from the PSP map), -1 if none. */
 int SNDPKTPLAYI_voicetopackethandle(int key)
 {
     int i;
-    for (i = 0; i < sndgs.maxstreams; i++) {
+    for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         tPacketChan* chan = sndpps.ppc[i];
-        if (chan != 0 && SNDVOICEI_get__Fi(chan->shandle) == key) {
+        if (chan != 0 && SNDVOICEI_get(chan->shandle) == key) {
             return i;
         }
     }

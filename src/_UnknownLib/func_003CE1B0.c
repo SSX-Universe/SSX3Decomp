@@ -39,7 +39,7 @@ extern tSndGlobals sndgs;
 
 int SNDPLATFORM_setpitch__Fi(int key);
 void SNDPLATFORM_set3dpos__Fi(int key);
-void SNDPLATFORM_setfxlevel(int key, int level);
+void SNDPLATFORM_setfxlevel__Fii(int key, int level);
 int SNDPLATFORM_timemult__Fii(int key, int timemult);
 void SNDDRV_setcliplevel(int key, int value);
 void SNDPLATFORM_lowpass__Fii(int key, int cutoff);
@@ -66,7 +66,7 @@ int SNDPLATFORM_packetplay__FiiiiiiP15SNDSAMPLEFORMATP13SNDSAMPLEATTR(int chan, 
             }
             SNDPLATFORM_setpitch__Fi(channel->Unknown04[0]);
             SNDPLATFORM_set3dpos__Fi(channel->Unknown04[0]);
-            SNDPLATFORM_setfxlevel(channel->Unknown04[0], 0);
+            SNDPLATFORM_setfxlevel__Fii(channel->Unknown04[0], 0);
             SNDPLATFORM_timemult__Fii(channel->Unknown04[0], timemult);
             SNDDRV_setcliplevel(channel->Unknown04[0], pad2);
             SNDPLATFORM_lowpass__Fii(channel->Unknown04[0], lowpasscutoff);

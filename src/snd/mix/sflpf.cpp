@@ -1,10 +1,13 @@
 #include "common.h"
 #include "sndfilter.h"
 
-INCLUDE_ASM("snd/mix/sflpf", SFILTER_lpfRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_lpfRC__FPviT0T0i);
 #ifdef SKIP_ASM
-int SFILTER_lpfRC(LPFRCSTATE* node, int count, float* input, float* output)
+int SFILTER_lpfRC(void* pstate, int count, void* inputv, void* outputv, int requester)
 {
+    LPFRCSTATE* node = (LPFRCSTATE*)pstate;
+    float* input = (float*)inputv;
+    float* output = (float*)outputv;
     int i;
     LPFRC* filter;
     if (node->sfn.pfnnext) {
@@ -23,12 +26,12 @@ int SFILTER_lpfRC(LPFRCSTATE* node, int count, float* input, float* output)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sflpf", SFILTER_createLPFRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_createLPFRC__FP10LPFRCSTATE);
 #ifdef SKIP_ASM
 int SFILTER_createLPFRC(LPFRCSTATE* pls)
 {
     pls->sfn.pfnnext = 0;
-    pls->sfn.filterfn = (SFILTERFN)SFILTER_lpfRC;
+    pls->sfn.filterfn = SFILTER_lpfRC;
     pls->sfn.pfnnext2 = 0;
     pls->sfn.pfnprev1 = 0;
     pls->sfn.pfnprev2 = 0;
@@ -39,7 +42,7 @@ int SFILTER_createLPFRC(LPFRCSTATE* pls)
 }
 #endif
 
-INCLUDE_ASM("snd/mix/sflpf", SFILTER_modifyLPFRC);
+INCLUDE_ASM("snd/mix/sflpf", SFILTER_modifyLPFRC__FP10LPFRCSTATEPi);
 #ifdef SKIP_ASM
 void SFILTER_modifyLPFRC(LPFRCSTATE* pls, int* pparams)
 {
