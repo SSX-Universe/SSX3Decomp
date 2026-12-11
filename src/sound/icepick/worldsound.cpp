@@ -228,13 +228,15 @@ INCLUDE_ASM("sound/icepick/worldsound", AddInstanceToGrid__11cWorldSoundP14tInst
 #ifdef SKIP_ASM
 void cWorldSound::AddInstanceToGrid(tInstanceAudio* audio)
 {
-    if (audio && audio->Instance && audio->Unknown10->NumVolumes) {
-        t3Vector min;
-        t3Vector max;
-        CalcInstAudioBoundingBox(audio, min, max);
-        audio->Unknown08 = 5;
-        cAudioInterface::getGame()->getNash()->addnode(nash::kNodeType2, audio, tBoundBox(min, max));
+    if (audio == 0 || audio->Instance == 0 || audio->Unknown10->NumVolumes == 0) {
+        return;
     }
+    t3Vector min;
+    t3Vector max;
+    CalcInstAudioBoundingBox(audio, min, max);
+    cBXNash* bxNash = cAudioInterface::getGame()->getNash();
+    audio->Unknown08 = 5;
+    bxNash->addnode(nash::kNodeType2, audio, tBoundBox(min, max));
 }
 #endif
 
