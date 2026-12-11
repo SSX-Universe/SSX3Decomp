@@ -176,6 +176,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintscore` | 24 | 0 | 0 | 24 |
 | `inline/ovstatepause_2215F0` | 24 | 0 | 0 | 24 |
 | `intersect/tree` | 24 | 0 | 0 | 24 |
+| `lib/usbkbd/usbkbd` | 24 | 0 | 0 | 24 |
 | `render/graphicsman` | 24 | 0 | 0 | 24 |
 | `ui/uistatestack` | 24 | 0 | 0 | 24 |
 | `ai/aistate` | 23 | 0 | 0 | 23 |
@@ -246,6 +247,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintoption` | 17 | 0 | 0 | 17 |
 | `decoder/cmn/rcmpbase` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
+| `lib/path/pathinit` | 15 | 2 | 0 | 17 |
 | `main/crowdman2d` | 16 | 1 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
 | `mem/memalloc` | 17 | 0 | 0 | 17 |
@@ -280,6 +282,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `decoder/ps2/rcmp_ps2_sony_codec` | 11 | 4 | 0 | 15 |
 | `dirtysock/rpc-e` | 13 | 2 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
+| `lib/path/pathvol` | 15 | 0 | 0 | 15 |
 | `render/bxps2ds` | 14 | 1 | 0 | 15 |
 | `snd/cmn/spktplay` | 14 | 1 | 0 | 15 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
@@ -336,6 +339,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rollermodifier_361C78` | 12 | 0 | 0 | 12 |
 | `inline/uiscreen_3A5B98` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 12 | 0 | 0 | 12 |
+| `lib/path/pathnode` | 10 | 2 | 0 | 12 |
+| `lib/path/pathserv` | 12 | 0 | 0 | 12 |
 | `luno/lunovar` | 12 | 0 | 0 | 12 |
 | `main/aivisualeffectsmenu` | 12 | 0 | 0 | 12 |
 | `object/flexbridgenode` | 11 | 1 | 0 | 12 |
@@ -349,6 +354,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/ssxstatsman` | 12 | 0 | 0 | 12 |
 | `bx/ioploader` | 11 | 0 | 0 | 11 |
 | `dirtysock/lobbyutf8` | 11 | 0 | 0 | 11 |
+| `dirtysock/protoaries-e` | 11 | 0 | 0 | 11 |
 | `fe/feridermanager` | 11 | 0 | 0 | 11 |
 | `fe/festateeventselect` | 11 | 0 | 0 | 11 |
 | `fe/ovstatemission` | 11 | 0 | 0 | 11 |
@@ -356,6 +362,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/festatenetmainmenu_1DF5C8` | 11 | 0 | 0 | 11 |
 | `inline/loadscreens_243AB8` | 11 | 0 | 0 | 11 |
 | `inline/wscriptprocess_30D390` | 11 | 0 | 0 | 11 |
+| `lib/ioprpc/ioprpc` | 11 | 0 | 0 | 11 |
+| `lib/path/pathevent` | 11 | 0 | 0 | 11 |
 | `main/inputsync` | 10 | 1 | 0 | 11 |
 | `netgame/netgameutil` | 11 | 0 | 0 | 11 |
 | `online/dnasman` | 11 | 0 | 0 | 11 |
@@ -375,7 +383,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/race/directionchasealgo` | 10 | 0 | 0 | 10 |
 | `camera/trigger/cameratriggervolumes` | 9 | 1 | 0 | 10 |
 | `checksum/checksumcrc32` | 10 | 0 | 0 | 10 |
-| `dirtysock/protoaries-e` | 10 | 0 | 0 | 10 |
 | `inline/commchannel_267D88` | 10 | 0 | 0 | 10 |
 | `inline/debugfe_1DBAB8` | 10 | 0 | 0 | 10 |
 | `inline/ps2lightman_394C68` | 10 | 0 | 0 | 10 |
@@ -468,6 +475,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobjrider_284AE8` | 7 | 0 | 0 | 7 |
 | `inline/uiprogress_3A60E0` | 7 | 0 | 0 | 7 |
 | `inline/wscriptcache_3ADC50` | 7 | 0 | 0 | 7 |
+| `lib/path/pathaction` | 6 | 1 | 0 | 7 |
+| `lib/path/pathdebug` | 7 | 0 | 0 | 7 |
 | `main/occlude` | 6 | 1 | 0 | 7 |
 | `mem/memclass` | 7 | 0 | 0 | 7 |
 | `mem/memstd` | 7 | 0 | 0 | 7 |
@@ -499,6 +508,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `input/ps2pad` | 6 | 0 | 0 | 6 |
 | `intersect/bxtree` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 5 | 1 | 0 | 6 |
+| `lib/path/pathcontrol` | 6 | 0 | 0 | 6 |
 | `luno/lunovm` | 3 | 3 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
 | `object/conveyornode` | 6 | 0 | 0 | 6 |
@@ -619,6 +629,8 @@ Only files with at least one Matching or Partial function are listed here; files
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `bx/vu0state` | 3 | 0 | 0 | 3 |
 | `camera/camerastatics` | 3 | 0 | 0 | 3 |
+| `dirtysock/dirtylibps2` | 3 | 0 | 0 | 3 |
+| `dirtysock/lobbycheat` | 3 | 0 | 0 | 3 |
 | `dirtysock/netconn` | 3 | 0 | 0 | 3 |
 | `fe/festatelegal` | 3 | 0 | 0 | 3 |
 | `inline/animsequencer_144670` | 3 | 0 | 0 | 3 |
@@ -679,7 +691,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/all_in_one_be` | 1 | 1 | 0 | 2 |
 | `be/all_in_one_be_stubs` | 2 | 0 | 0 | 2 |
 | `bx/dynamicmem_tail2` | 2 | 0 | 0 | 2 |
-| `dirtysock/dirtylibps2` | 2 | 0 | 0 | 2 |
+| `dirtysock/lobbylib` | 2 | 0 | 0 | 2 |
 | `fe/all_in_one_fe2_stubs` | 2 | 0 | 0 | 2 |
 | `fe/all_in_one_fe_stubs` | 2 | 0 | 0 | 2 |
 | `fe/fe` | 2 | 0 | 0 | 2 |
@@ -1223,93 +1235,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003CFB38` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB68` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003CFB98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003CFC30` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003D0B18` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0B78` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0C20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0C78` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0CA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0CC8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0D70` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D0ED0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1038` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D11B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1470` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D15C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1608` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1658` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1690` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D16C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D16D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D16E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D16E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D16F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1940` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1A88` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1BA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1D28` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1E80` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D1F80` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2068` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2138` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D21C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2218` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2290` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2350` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003D25F0` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003D2A68` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2C20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2DF8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2FA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2FC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D2FE0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3010` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3018` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3030` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3058` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D30A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3140` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D31E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D32A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D32B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3658` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003D37A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3900` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3C90` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D3D20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4050` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D41A8` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003D4898` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4900` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4950` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D49D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4A50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4B00` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4BB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4C40` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D4F10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5128` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5290` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5330` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D53B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5450` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D54C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D54E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5508` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5698` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5800` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5968` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5A98` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5CC0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D5EE8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D6108` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D61E8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D62C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D6318` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D6360` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D6378` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D63F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003D6448` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DB9D8` | 0 | 1 | 0 | 1 |
 | `_UnknownLib/func_003DBAA8` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003DBB68` | 0 | 1 | 0 | 1 |
@@ -1344,49 +1269,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003E4968` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6690` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003EF088` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003EF090` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003EF210` | 0 | 1 | 0 | 1 |
-| `_UnknownLib/func_003EFC68` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003EFCD8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003EFD30` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F43D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F5D88` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F5DA8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F5E90` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F5F08` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F5F88` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6040` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F60B8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6138` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F61C8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F61D0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F62F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6348` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6358` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F63E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F63F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F64E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6520` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6538` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F65A0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F65F8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6670` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6700` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F67E0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6838` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F68F0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6960` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6A40` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6AB0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6AB8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6AF0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6B20` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6B50` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6B80` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6BA0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6C10` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_003F6C40` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E0B0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E0C0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_0042E200` | 1 | 0 | 0 | 1 |
@@ -1408,6 +1290,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `av/ps2/ps2audioplayer` | 1 | 0 | 0 | 1 |
 | `bx/dynamicmem_tail` | 0 | 1 | 0 | 1 |
 | `bx/meminfoman` | 1 | 0 | 0 | 1 |
+| `dirtysock/lobbysort` | 0 | 1 | 0 | 1 |
 | `fe/all_in_one_fe` | 1 | 0 | 0 | 1 |
 | `inline/aifwddiff_340970` | 1 | 0 | 0 | 1 |
 | `inline/airmotion_140EE0` | 1 | 0 | 0 | 1 |
@@ -5227,702 +5110,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `SNDI_primelength` | Matching | 100.00% | 152 |
 
-### `_UnknownLib/func_003CFC30`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_serviceaction` | Partial | 95.78% | 3816 |
-
-### `_UnknownLib/func_003D0B18`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_addaction` | Matching | 95.83% | 96 |
-
-### `_UnknownLib/func_003D0B78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_conditiondone` | Matching | 97.62% | 168 |
-
-### `_UnknownLib/func_003D0C20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_skiptoendwhile` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/func_003D0C78`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_skipnextaction` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003D0CA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_trackstatus` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_003D0CC8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_trackstatus` | Matching | 97.62% | 168 |
-
-### `_UnknownLib/func_003D0D70`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_control` | Matching | 98.75% | 352 |
-
-### `_UnknownLib/func_003D0ED0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_branchto` | Matching | 98.89% | 360 |
-
-### `_UnknownLib/func_003D1038`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_pause` | Matching | 99.74% | 384 |
-
-### `_UnknownLib/func_003D11B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_status` | Matching | 100.00% | 696 |
-
-### `_UnknownLib/func_003D1470`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_stop` | Matching | 98.60% | 344 |
-
-### `_UnknownLib/func_003D15C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_latency` | Matching | 100.00% | 64 |
-
-### `_UnknownLib/func_003D1608`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_error` | Matching | 95.00% | 80 |
-
-### `_UnknownLib/func_003D1658`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_printf` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003D1690`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_debugprintf` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003D16C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D16C8()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003D16D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_getdebugchannels` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003D16E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D16E0` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003D16E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D16E8()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003D16F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_event` | Matching | 99.86% | 592 |
-
-### `_UnknownLib/func_003D1940`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_clearallevents` | Matching | 99.88% | 328 |
-
-### `_UnknownLib/func_003D1A88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_numevents` | Matching | 100.00% | 288 |
-
-### `_UnknownLib/func_003D1BA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_releaseevent` | Matching | 98.96% | 384 |
-
-### `_UnknownLib/func_003D1D28`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_serviceevent` | Matching | 98.84% | 344 |
-
-### `_UnknownLib/func_003D1E80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_serviceeventqueue` | Matching | 100.00% | 256 |
-
-### `_UnknownLib/func_003D1F80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_addevent` | Matching | 100.00% | 232 |
-
-### `_UnknownLib/func_003D2068`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_copyevent` | Matching | 98.08% | 208 |
-
-### `_UnknownLib/func_003D2138`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_eventqueuedaction` | Matching | 100.00% | 136 |
-
-### `_UnknownLib/func_003D21C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_seteventfilter` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003D2218`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_clearalleventfilters` | Matching | 96.67% | 120 |
-
-### `_UnknownLib/func_003D2290`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_init` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003D2350`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_addmapfile` | Partial | 96.51% | 672 |
-
-### `_UnknownLib/func_003D25F0`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_createstream` | Partial | 87.85% | 1144 |
-
-### `_UnknownLib/func_003D2A68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_destroy` | Matching | 99.09% | 440 |
-
-### `_UnknownLib/func_003D2C20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_bytesperms` | Matching | 99.15% | 472 |
-
-### `_UnknownLib/func_003D2DF8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_loadsubbank` | Matching | 99.06% | 424 |
-
-### `_UnknownLib/func_003D2FA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D2FA0` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003D2FC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_getdebugchannels` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003D2FE0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_shutdown` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003D3010`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_003D3010()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003D3018`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_setcallbacks` | Matching | 83.33% | 24 |
-
-### `_UnknownLib/func_003D3030`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_getplayer` | Matching | 100.00% | 40 |
-
-### `_UnknownLib/func_003D3058`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_streammemsize` | Matching | 95.00% | 80 |
-
-### `_UnknownLib/func_003D30A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_setstreamparms` | Matching | 100.00% | 152 |
-
-### `_UnknownLib/func_003D3140`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_unloadsubbank` | Matching | 97.62% | 168 |
-
-### `_UnknownLib/func_003D31E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_setprojectparms` | Matching | 97.92% | 192 |
-
-### `_UnknownLib/func_003D32A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_version` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003D32B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_beatinfo` | Matching | 99.57% | 928 |
-
-### `_UnknownLib/func_003D3658`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_calcwaitbeat` | Partial | 96.65% | 328 |
-
-### `_UnknownLib/func_003D37A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_nextnode` | Matching | 98.86% | 352 |
-
-### `_UnknownLib/func_003D3900`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_enternode` | Matching | 100.00% | 912 |
-
-### `_UnknownLib/func_003D3C90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_routenode` | Matching | 100.00% | 144 |
-
-### `_UnknownLib/func_003D3D20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_seeknextnode` | Matching | 100.00% | 816 |
-
-### `_UnknownLib/func_003D4050`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_nodeevent` | Matching | 98.84% | 344 |
-
-### `_UnknownLib/func_003D41A8`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_queuenode` | Partial | 92.86% | 1776 |
-
-### `_UnknownLib/func_003D4898`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_sampleoffset` | Matching | 96.15% | 104 |
-
-### `_UnknownLib/func_003D4900`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_timeremaining` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003D4950`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_queuedrequests` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003D49D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_pickclosestbranch` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003D4A50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_gettrackdata` | Matching | 100.00% | 176 |
-
-### `_UnknownLib/func_003D4B00`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_getmastertrack` | Matching | 97.73% | 176 |
-
-### `_UnknownLib/func_003D4BB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_switchvoice` | Matching | 100.00% | 144 |
-
-### `_UnknownLib/func_003D4C40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_sortprojects` | Matching | 99.94% | 720 |
-
-### `_UnknownLib/func_003D4F10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_serviceproject` | Matching | 99.25% | 536 |
-
-### `_UnknownLib/func_003D5128`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_service` | Matching | 98.89% | 360 |
-
-### `_UnknownLib/func_003D5290`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_gettrackptr` | Matching | 100.00% | 160 |
-
-### `_UnknownLib/func_003D5330`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_numtracks` | Matching | 96.76% | 136 |
-
-### `_UnknownLib/func_003D53B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_findplayinghandle` | Matching | 97.37% | 152 |
-
-### `_UnknownLib/func_003D5450`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_switchproject` | Matching | 96.67% | 120 |
-
-### `_UnknownLib/func_003D54C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_servicetask` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003D54E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_servicetimer` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003D5508`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_volume` | Matching | 99.80% | 400 |
-
-### `_UnknownLib/func_003D5698`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_fade` | Matching | 99.78% | 360 |
-
-### `_UnknownLib/func_003D5800`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_sfxfade` | Matching | 99.78% | 360 |
-
-### `_UnknownLib/func_003D5968`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_finishfades` | Matching | 98.68% | 304 |
-
-### `_UnknownLib/func_003D5A98`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_setfadevolume` | Matching | 99.28% | 552 |
-
-### `_UnknownLib/func_003D5CC0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_setsfxfadevolume` | Matching | 100.00% | 552 |
-
-### `_UnknownLib/func_003D5EE8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_setdrylevelfadevolume` | Matching | 100.00% | 544 |
-
-### `_UnknownLib/func_003D6108`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_setfadetime` | Matching | 98.21% | 224 |
-
-### `_UnknownLib/func_003D61E8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATH_setfadetype` | Matching | 98.21% | 224 |
-
-### `_UnknownLib/func_003D62C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_volume` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003D6318`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_fade` | Matching | 100.00% | 72 |
-
-### `_UnknownLib/func_003D6360`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_setsfxfade` | Matching | 83.33% | 24 |
-
-### `_UnknownLib/func_003D6378`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_customvolumefade` | Matching | 96.88% | 128 |
-
-### `_UnknownLib/func_003D63F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_customsfxfade` | Matching | 95.00% | 80 |
-
-### `_UnknownLib/func_003D6448`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PATHI_customdrylevelfade` | Matching | 95.00% | 80 |
-
 ### `_UnknownLib/func_003DB9D8`
 
 0 matching, 1 partial, 0 not started (1 total)
@@ -6194,350 +5381,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `TIMER_setvideomode` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_003EF088`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyTime` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003EF090`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyZone` | Matching | 99.97% | 384 |
-
-### `_UnknownLib/func_003EF210`
-
-0 matching, 1 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyMSort` | Partial | 80.08% | 1008 |
-
-### `_UnknownLib/func_003EFC68`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyUtilParseHex` | Matching | 100.00% | 112 |
-
-### `_UnknownLib/func_003EFCD8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyUtilParseHexRange` | Matching | 100.00% | 88 |
-
-### `_UnknownLib/func_003EFD30`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `LobbyUtilHashMemory` | Matching | 98.30% | 240 |
-
-### `_UnknownLib/func_003F43D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `NetPrintfCode` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003F5D88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `ProtoAriesTick` | Matching | 87.50% | 32 |
-
-### `_UnknownLib/func_003F5DA8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdLoadModule` | Matching | 98.28% | 232 |
-
-### `_UnknownLib/func_003F5E90`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdUnloadModule` | Matching | 96.67% | 120 |
-
-### `_UnknownLib/func_003F5F08`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdUpdateInfo` | Matching | 96.56% | 128 |
-
-### `_UnknownLib/func_003F5F88`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdCheckConnections` | Matching | 100.00% | 184 |
-
-### `_UnknownLib/func_003F6040`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdNextSlot` | Matching | 96.67% | 120 |
-
-### `_UnknownLib/func_003F60B8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdRequestRead` | Matching | 100.00% | 128 |
-
-### `_UnknownLib/func_003F6138`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdSyncRead` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003F61C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdNullCallback` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_003F61D0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdInit` | Matching | 98.51% | 296 |
-
-### `_UnknownLib/func_003F62F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdShutdown` | Matching | 100.00% | 80 |
-
-### `_UnknownLib/func_003F6348`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdGetState` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003F6358`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdConfigure` | Matching | 97.06% | 136 |
-
-### `_UnknownLib/func_003F63E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdSetUserData` | Matching | 75.00% | 16 |
-
-### `_UnknownLib/func_003F63F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdUpdate` | Matching | 100.00% | 240 |
-
-### `_UnknownLib/func_003F64E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdFetch` | Matching | 93.75% | 64 |
-
-### `_UnknownLib/func_003F6520`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdIsConnected` | Matching | 100.00% | 24 |
-
-### `_UnknownLib/func_003F6538`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdPoll` | Matching | 100.00% | 104 |
-
-### `_UnknownLib/func_003F65A0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdShiftEntry` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/func_003F65F8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdKeyToAscii` | Matching | 100.00% | 120 |
-
-### `_UnknownLib/func_003F6670`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdConvertRaw` | Matching | 97.22% | 144 |
-
-### `_UnknownLib/func_003F6700`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdModifierState` | Matching | 98.21% | 224 |
-
-### `_UnknownLib/func_003F67E0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdLockState` | Matching | 95.45% | 88 |
-
-### `_UnknownLib/func_003F6838`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdIsKeyDown` | Matching | 100.00% | 184 |
-
-### `_UnknownLib/func_003F68F0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `UsbKbdGetKeyText` | Matching | 96.32% | 112 |
-
-### `_UnknownLib/func_003F6960`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcCall` | Matching | 98.20% | 224 |
-
-### `_UnknownLib/func_003F6A40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcInit` | Matching | 96.36% | 112 |
-
-### `_UnknownLib/func_003F6AB0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcShutdown` | Matching | 99.50% | 8 |
-
-### `_UnknownLib/func_003F6AB8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipStart` | Matching | 100.00% | 56 |
-
-### `_UnknownLib/func_003F6AF0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipStop` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003F6B20`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipStartSession` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003F6B50`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipStopSession` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003F6B80`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipIsActive` | Matching | 100.00% | 32 |
-
-### `_UnknownLib/func_003F6BA0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipGetLevel` | Matching | 96.43% | 112 |
-
-### `_UnknownLib/func_003F6C10`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcVoipSetLevel` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/func_003F6C40`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `IopRpcGetStatus` | Matching | 74.75% | 16 |
 
 ### `_UnknownLib/func_0042E0B0`
 
@@ -9827,11 +8670,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtylibps2`
 
-2 matching, 0 partial, 0 not started (2 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `NetCompare` | Matching | 100.00% | 128 |
+| `NetPrintfCode` | Matching | 93.75% | 64 |
 | `NetTick` | Matching | 87.50% | 32 |
 
 ### `dirtysock/displist`
@@ -9902,6 +8746,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_LobbyApiPrintfCode` | Matching | 96.43% | 112 |
 | `LobbyApiRoomEntry` | Matching | 92.14% | 56 |
 
+### `dirtysock/lobbycheat`
+
+3 matching, 0 partial, 0 not started (3 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `_CheatParseHex` | Matching | 100.00% | 112 |
+| `_CheatParseRange` | Matching | 100.00% | 88 |
+| `CheatCalcResponse` | Matching | 98.30% | 240 |
+
 ### `dirtysock/lobbyhasher`
 
 18 matching, 0 partial, 0 not started (18 total)
@@ -9926,6 +8780,23 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `HashStrHash` | Matching | 96.43% | 112 |
 | `HashNumReplace` | Matching | 96.15% | 104 |
 | `HasherEnumInit` | Matching | 75.00% | 16 |
+
+### `dirtysock/lobbylib`
+
+2 matching, 0 partial, 0 not started (2 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `LobbyTime` | Matching | 100.00% | 8 |
+| `LobbyZone` | Matching | 99.97% | 384 |
+
+### `dirtysock/lobbysort`
+
+0 matching, 1 partial, 0 not started (1 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `LobbyMSort` | Partial | 80.08% | 1008 |
 
 ### `dirtysock/lobbyutf8`
 
@@ -9973,7 +8844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/protoaries-e`
 
-10 matching, 0 partial, 0 not started (10 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9987,6 +8858,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `ProtoAriesCreate` | Matching | 98.75% | 320 |
 | `ProtoAriesUnlisten` | Matching | 97.22% | 144 |
 | `ProtoAriesRecvCB` | Matching | 87.50% | 32 |
+| `ProtoAriesTick` | Matching | 87.50% | 32 |
 
 ### `dirtysock/protoname-e`
 
@@ -17377,6 +16249,167 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSphTree::Transform(t4Matrix const &, float)` | Matching | 96.15% | 104 |
 | `cWorldSphTree::~cWorldSphTree(void)` | Matching | 95.00% | 88 |
 
+### `lib/ioprpc/ioprpc`
+
+11 matching, 0 partial, 0 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `IopRpcVoipStart` | Matching | 100.00% | 56 |
+| `IopRpcVoipStop` | Matching | 100.00% | 48 |
+| `IopRpcVoipStartSession` | Matching | 100.00% | 48 |
+| `IopRpcVoipStopSession` | Matching | 100.00% | 48 |
+| `IopRpcVoipIsActive` | Matching | 100.00% | 32 |
+| `IopRpcVoipSetLevel` | Matching | 100.00% | 48 |
+| `IopRpcShutdown` | Matching | 99.50% | 8 |
+| `IopRpcCall` | Matching | 98.20% | 224 |
+| `IopRpcVoipGetLevel` | Matching | 96.43% | 112 |
+| `IopRpcInit` | Matching | 96.36% | 112 |
+| `IopRpcGetStatus` | Matching | 74.75% | 16 |
+
+### `lib/path/pathaction`
+
+6 matching, 1 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATHI_conditiondone(PATHACTION *, int, PATHACTION *)` | Matching | 97.62% | 168 |
+| `PATHI_trackstatus(PATHTRACK*)` | Matching | 97.62% | 168 |
+| `PATHI_addaction(PATHEVENT*, PATHACTION*)` | Matching | 95.83% | 96 |
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 95.81% | 3816 |
+| `PATHI_skiptoendwhile(PATHACTION *, PATHACTION *)` | Matching | 95.45% | 88 |
+| `PATHI_skipnextaction(PATHACTION *, PATHACTION *)` | Matching | 90.00% | 40 |
+| `PATH_trackstatus(unsigned int)` | Matching | 90.00% | 40 |
+
+### `lib/path/pathcontrol`
+
+6 matching, 0 partial, 0 not started (6 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATH_status(int, PATHSTATUS*)` | Matching | 100.00% | 696 |
+| `PATH_latency(int, int)` | Matching | 100.00% | 64 |
+| `PATH_pause(int, unsigned char)` | Matching | 99.74% | 384 |
+| `PATH_branchto(int, int)` | Matching | 98.89% | 360 |
+| `PATH_control(int, unsigned int)` | Matching | 98.75% | 352 |
+| `PATH_stop(int)` | Matching | 98.60% | 344 |
+
+### `lib/path/pathdebug`
+
+7 matching, 0 partial, 0 not started (7 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATHI_printf(char*, ...)` | Matching | 100.00% | 56 |
+| `PATHI_debugprintf(char*, ...)` | Matching | 100.00% | 56 |
+| `func_003D16C8()` | Matching | 100.00% | 8 |
+| `func_003D16E0(int)` | Matching | 100.00% | 8 |
+| `func_003D16E8()` | Matching | 100.00% | 8 |
+| `PATHI_error(const char*, ...)` | Matching | 95.00% | 80 |
+| `PATHI_getdebugchannels()` | Matching | 75.00% | 16 |
+
+### `lib/path/pathevent`
+
+11 matching, 0 partial, 0 not started (11 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATH_numevents(unsigned int)` | Matching | 100.00% | 288 |
+| `PATHI_serviceeventqueue()` | Matching | 100.00% | 256 |
+| `PATHI_addevent(unsigned int, PATHEVENT*)` | Matching | 100.00% | 232 |
+| `PATHI_eventqueuedaction(PATHEVENT*, int)` | Matching | 100.00% | 136 |
+| `PATHI_seteventfilter(PATHEVENT*, int)` | Matching | 100.00% | 88 |
+| `PATH_clearallevents(int)` | Matching | 99.88% | 328 |
+| `PATH_event(int, unsigned int)` | Matching | 99.86% | 592 |
+| `PATHI_releaseevent(int, PATHEVENTRESULT)` | Matching | 98.96% | 384 |
+| `PATHI_serviceevent(int)` | Matching | 98.84% | 344 |
+| `PATHI_copyevent(PATHEVENT*)` | Matching | 98.08% | 208 |
+| `PATHI_clearalleventfilters()` | Matching | 96.67% | 120 |
+
+### `lib/path/pathinit`
+
+15 matching, 2 partial, 0 not started (17 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATH_shutdown()` | Matching | 100.00% | 48 |
+| `func_003D3010()` | Matching | 100.00% | 8 |
+| `PATH_getplayer(int)` | Matching | 100.00% | 40 |
+| `PATH_setstreamparms(int, int, int)` | Matching | 100.00% | 152 |
+| `PATH_bytesperms(int, int)` | Matching | 99.15% | 472 |
+| `PATH_destroy(int)` | Matching | 99.09% | 440 |
+| `PATH_loadsubbank(int, int, int)` | Matching | 99.06% | 424 |
+| `PATHI_init()` | Matching | 97.92% | 192 |
+| `PATH_setprojectparms(unsigned int, int, int)` | Matching | 97.92% | 192 |
+| `PATH_unloadsubbank(int, int)` | Matching | 97.62% | 168 |
+| `PATH_addmapfile(char*)` | Partial | 96.51% | 672 |
+| `PATH_streammemsize(int, int)` | Matching | 95.00% | 80 |
+| `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Partial | 92.91% | 1144 |
+| `func_003D2FA0()` | Matching | 87.50% | 32 |
+| `PATH_getdebugchannels()` | Matching | 87.50% | 32 |
+| `PATH_setcallbacks(int, int)` | Matching | 83.33% | 24 |
+| `PATH_version()` | Matching | 75.00% | 16 |
+
+### `lib/path/pathnode`
+
+10 matching, 2 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATHI_enternode(int, int, int)` | Matching | 100.00% | 912 |
+| `PATHI_routenode(int, int)` | Matching | 100.00% | 144 |
+| `PATHI_seeknextnode(int)` | Matching | 100.00% | 816 |
+| `PATHI_timeremaining(int, int*)` | Matching | 100.00% | 80 |
+| `PATHI_pickclosestbranch(int, int, PATHFINDBRANCH*)` | Matching | 100.00% | 128 |
+| `PATHI_beatinfo(PATHTRACK*, PATHBEATINFO*)` | Matching | 99.57% | 928 |
+| `PATHI_nextnode(int, int)` | Matching | 98.86% | 352 |
+| `PATHI_nodeevent(int)` | Matching | 98.84% | 344 |
+| `PATHI_queuedrequests(PATHTRACK*)` | Matching | 96.88% | 128 |
+| `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.65% | 328 |
+| `PATHI_sampleoffset(int)` | Matching | 96.15% | 104 |
+| `PATHI_queuenode(PATHTRACK*)` | Partial | 92.99% | 1776 |
+
+### `lib/path/pathserv`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATHI_gettrackdata(unsigned int)` | Matching | 100.00% | 176 |
+| `PATHI_switchvoice(unsigned int)` | Matching | 100.00% | 144 |
+| `PATHI_gettrackptr(unsigned int)` | Matching | 100.00% | 160 |
+| `PATHI_sortprojects()` | Matching | 99.94% | 720 |
+| `PATHI_serviceproject()` | Matching | 99.25% | 536 |
+| `PATHI_service(unsigned char)` | Matching | 98.89% | 360 |
+| `PATHI_getmastertrack()` | Matching | 97.73% | 176 |
+| `PATHI_findplayinghandle(int, int)` | Matching | 97.37% | 152 |
+| `PATH_numtracks(unsigned int)` | Matching | 96.76% | 136 |
+| `PATHI_switchproject(int)` | Matching | 96.67% | 120 |
+| `PATHI_servicetask()` | Matching | 87.50% | 32 |
+| `PATHI_servicetimer()` | Matching | 87.50% | 32 |
+
+### `lib/path/pathvol`
+
+15 matching, 0 partial, 0 not started (15 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `PATHI_setsfxfadevolume(PATHTRACK*)` | Matching | 100.00% | 552 |
+| `PATHI_setdrylevelfadevolume(PATHTRACK*)` | Matching | 100.00% | 544 |
+| `PATHI_volume(PATHTRACK*, signed char)` | Matching | 100.00% | 80 |
+| `PATHI_fade(PATHTRACK*, int, int, int)` | Matching | 100.00% | 72 |
+| `PATH_volume(int, signed char)` | Matching | 99.80% | 400 |
+| `PATH_fade(int, int, int)` | Matching | 99.78% | 360 |
+| `PATH_sfxfade(int, int, int)` | Matching | 99.78% | 360 |
+| `PATHI_setfadevolume(PATHTRACK*)` | Matching | 99.28% | 552 |
+| `PATHI_finishfades(unsigned int)` | Matching | 98.68% | 304 |
+| `PATH_setfadetime(unsigned int, int)` | Matching | 98.21% | 224 |
+| `PATH_setfadetype(unsigned int, int)` | Matching | 98.21% | 224 |
+| `PATHI_customvolumefade(PATHTRACK*, int, int)` | Matching | 96.88% | 128 |
+| `PATHI_customsfxfade(PATHTRACK*, int, int)` | Matching | 95.00% | 80 |
+| `PATHI_customdrylevelfade(PATHTRACK*, int, int)` | Matching | 95.00% | 80 |
+| `PATHI_setsfxfade(PATHTRACK*, int, int, int)` | Matching | 83.33% | 24 |
+
 ### `lib/spch/spchbank`
 
 15 matching, 1 partial, 0 not started (16 total)
@@ -17541,6 +16574,37 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_GetSampleSizeData` | Matching | 100.00% | 320 |
 | `iSPCH_InitSampleRequest` | Matching | 100.00% | 40 |
 | `SPCHEXT_gettick` | Matching | 92.86% | 56 |
+
+### `lib/usbkbd/usbkbd`
+
+24 matching, 0 partial, 0 not started (24 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `UsbKbdCheckConnections` | Matching | 100.00% | 184 |
+| `UsbKbdRequestRead` | Matching | 100.00% | 128 |
+| `UsbKbdNullCallback` | Matching | 100.00% | 8 |
+| `UsbKbdShutdown` | Matching | 100.00% | 80 |
+| `UsbKbdUpdate` | Matching | 100.00% | 240 |
+| `UsbKbdIsConnected` | Matching | 100.00% | 24 |
+| `UsbKbdPoll` | Matching | 100.00% | 104 |
+| `UsbKbdKeyToAscii` | Matching | 100.00% | 120 |
+| `UsbKbdIsKeyDown` | Matching | 100.00% | 184 |
+| `UsbKbdInit` | Matching | 98.51% | 296 |
+| `UsbKbdLoadModule` | Matching | 98.28% | 232 |
+| `UsbKbdModifierState` | Matching | 98.21% | 224 |
+| `UsbKbdSyncRead` | Matching | 97.22% | 144 |
+| `UsbKbdConvertRaw` | Matching | 97.22% | 144 |
+| `UsbKbdConfigure` | Matching | 97.06% | 136 |
+| `UsbKbdUnloadModule` | Matching | 96.67% | 120 |
+| `UsbKbdNextSlot` | Matching | 96.67% | 120 |
+| `UsbKbdUpdateInfo` | Matching | 96.56% | 128 |
+| `UsbKbdGetKeyText` | Matching | 96.32% | 112 |
+| `UsbKbdShiftEntry` | Matching | 95.45% | 88 |
+| `UsbKbdLockState` | Matching | 95.45% | 88 |
+| `UsbKbdFetch` | Matching | 93.75% | 64 |
+| `UsbKbdGetState` | Matching | 75.00% | 16 |
+| `UsbKbdSetUserData` | Matching | 75.00% | 16 |
 
 ### `luno/lunofunc`
 
