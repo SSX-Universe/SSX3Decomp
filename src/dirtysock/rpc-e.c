@@ -576,7 +576,6 @@ INCLUDE_ASM("dirtysock/rpc-e", RpcStartEE);
 // Starts the EE side: lays out the areas in the state block (uncached where the IOP writes), mirrors them in an
 // IOP heap block, tells the module, then makes the semaphore, thread and vertical blank handler. Returns 0, or
 // -1 to -5 for the step that failed.
-// 94.9%: register choice and store order, see docs/problematic_functions.md.
 int RpcStartEE(void)
 {
     RpcStateT* pState = &_Rpc_State;
@@ -586,6 +585,7 @@ int RpcStartEE(void)
     struct ThreadParam Thread;
     unsigned int uId;
     unsigned int uBase;
+    int iSize;
 
     if (!RpcLoaded()) {
         return -1;
@@ -605,38 +605,39 @@ int RpcStartEE(void)
     pState->pTagEnd = (int*)pState->aWait;
     pState->pWait = pState->aWait;
     pState->pWaitEnd = (RpcWaitT*)pState->pad4D40;
-    pState->uIOPBase = (unsigned int)sceSifAllocIopHeap(
-        (pState->pTableEnd - pState->pTable) * sizeof(RpcEntryT) + 0x40 +
-        (pState->pSentEnd - pState->pSent) * sizeof(RpcQueueT) +
-        (pState->pDoneEnd - pState->pDone) * sizeof(RpcReplyT) + (pState->pEEDataEnd - pState->pEEData) +
-        (pState->pTagEnd - pState->pTag) * sizeof(int));
+    iSize = 0x40;
+    iSize += (pState->pTableEnd - pState->pTable) * sizeof(RpcEntryT);
+    iSize += (pState->pSentEnd - pState->pSent) * sizeof(RpcQueueT);
+    iSize += (pState->pDoneEnd - pState->pDone) * sizeof(RpcReplyT);
+    iSize += pState->pEEDataEnd - pState->pEEData;
+    iSize += (pState->pTagEnd - pState->pTag) * sizeof(int);
+    pState->uIOPBase = (unsigned int)sceSifAllocIopHeap(iSize);
     if (pState->uIOPBase == 0) {
         return -2;
     }
 
     uBase = (pState->uIOPBase & 0x0FFFFFFF) | 0xA0000000;
-    pState->uIOPTable = uBase + 0x40;
-    pState->uIOPSent = pState->uIOPTable + (pState->pTableEnd - pState->pTable) * sizeof(RpcEntryT);
-    pState->uIOPDone = pState->uIOPSent + (pState->pSentEnd - pState->pSent) * sizeof(RpcQueueT);
-    pState->uIOPData = pState->uIOPDone + (pState->pDoneEnd - pState->pDone) * sizeof(RpcReplyT);
     pState->uIOPBase = uBase;
-
     Setup.iVersion = pState->iVersion;
     Setup.iLimit = pState->iLimit;
-    Setup.Table.uIOP = pState->uIOPTable;
-    Setup.Table.uIOPEnd = pState->uIOPSent;
+    Setup.Table.uIOP = uBase + 0x40;
+    Setup.Table.uIOPEnd = Setup.Table.uIOP + (pState->pTableEnd - pState->pTable) * sizeof(RpcEntryT);
     Setup.Table.pEE = pState->pTable;
-    Setup.Sent.uIOP = pState->uIOPSent;
-    Setup.Sent.uIOPEnd = pState->uIOPDone;
+    Setup.Sent.uIOP = Setup.Table.uIOPEnd;
+    Setup.Sent.uIOPEnd = Setup.Sent.uIOP + (pState->pSentEnd - pState->pSent) * sizeof(RpcQueueT);
     Setup.Sent.pEE = pState->pSent;
-    Setup.Done.uIOP = pState->uIOPDone;
-    Setup.Done.uIOPEnd = pState->uIOPData;
+    Setup.Done.uIOP = Setup.Sent.uIOPEnd;
+    Setup.Done.uIOPEnd = Setup.Done.uIOP + (pState->pDoneEnd - pState->pDone) * sizeof(RpcReplyT);
     Setup.Done.pEE = pState->pDone;
-    Setup.Data.uIOP = pState->uIOPData;
-    Setup.Data.uIOPEnd = pState->uIOPData + (pState->pEEDataEnd - pState->pEEData);
+    Setup.Data.uIOP = Setup.Done.uIOPEnd;
+    Setup.Data.uIOPEnd = Setup.Data.uIOP + (pState->pEEDataEnd - pState->pEEData);
     Setup.Data.pEE = pState->pEEData;
     Setup.uIOPTag = Setup.Data.uIOPEnd;
     Setup.uIOPTagEnd = Setup.uIOPTag + (pState->pTagEnd - pState->pTag) * sizeof(int);
+    pState->uIOPTable = Setup.Table.uIOP;
+    pState->uIOPSent = Setup.Sent.uIOP;
+    pState->uIOPDone = Setup.Done.uIOP;
+    pState->uIOPData = Setup.Data.uIOP;
 
     FlushCache(0);
     Dma.pSrc = &Setup;
