@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in effectmodifier.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00360C78.
+// follow inline/particle_360C78.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "effectmodifier.h"

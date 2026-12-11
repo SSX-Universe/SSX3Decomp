@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in objnode.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_0035FE10.
+// follow object/uvscrollmodifier.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "objnode.h"

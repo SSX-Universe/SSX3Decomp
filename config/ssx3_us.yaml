@@ -702,8 +702,7 @@ segments:
       - [0x256280, cpp, object/movenode]
       - [0x258038, cpp, object/parentmodifier]
       - [0x2588a8, cpp, object/particlenode]
-      - [0x259468, cpp, _Unknown/func_00358468]  # needs to be sorted
-      - [0x2594b8, cpp, _Unknown/func_003584B8]  # needs to be sorted
+      - [0x259468, cpp, object/physicsmodifier]
       - [0x2594f0, cpp, object/railmannode]
       - [0x259c80, cpp, object/animcombo]
       - [0x25a228, cpp, object/animdelta]
@@ -712,17 +711,14 @@ segments:
       - [0x25dfe8, cpp, object/rollermodifier]
       - [0x2600b8, cpp, object/texflipmodifier]
       - [0x2606e8, cpp, object/uvscrollmodifier]
-      - [0x260dd0, cpp, _Unknown/func_0035FDD0]  # needs to be sorted
-      - [0x260e10, cpp, _Unknown/func_0035FE10]  # needs to be sorted
       - [0x261700, cpp, inline/objnode_360700]
       - [0x2618e8, cpp, inline/instancenode_3608E8]
       - [0x261af0, cpp, inline/boostnode_360AF0]
       - [0x261b00, cpp, inline/transformmodifier_360B00]
-      - [0x261c08, cpp, object/physicsmodifier]
-      - [0x261c78, cpp, _Unknown/func_00360C78]  # needs to be sorted
+      - [0x261c08, cpp, inline/physicsmodifier_360C08]
+      - [0x261c78, cpp, inline/particle_360C78]
       - [0x261c98, cpp, inline/effectmodifier_360C98]
       - [0x261d40, cpp, inline/railmodifier_360D40]
-      - [0x261d90, cpp, _Unknown/func_00360D90]  # needs to be sorted
       - [0x261d98, cpp, inline/frame_360D98]
       - [0x261da0, cpp, inline/movenode_360DA0]
       - [0x262060, cpp, inline/animnode_361060]
@@ -745,13 +741,11 @@ segments:
       - [0x262aa8, cpp, inline/avasplinemodifier_361AA8]
       - [0x262b18, cpp, inline/splinemodifier_361B18]
       - [0x262c78, cpp, inline/rollermodifier_361C78]
-      - [0x262d48, cpp, _Unknown/func_00361D48]  # needs to be sorted
       - [0x262d50, cpp, inline/particlenode_361D50]
       - [0x262d78, cpp, inline/railmannode_361D78]
       - [0x262d88, cpp, inline/animcombo_361D88]
-      - [0x262d90, cpp, _Unknown/func_00361D90]  # needs to be sorted
       - [0x262de0, cpp, inline/animdelta_361DE0]
-      - [0x262e10, cpp, _Unknown/func_00361E10]  # needs to be sorted
+      - [0x262e10, cpp, object/uvscrollmodifier_tail]
       - [0x262e30, cpp, render/bxps2intc]
       - [0x2633d8, cpp, render/bxps2ds]
       - [0x265360, cpp, render/bxps2deferman]
@@ -775,61 +769,33 @@ segments:
       - [0x28fe78, cpp, render/plants]
       - [0x290300, cpp, render/ps2scratchpad]
       - [0x2907f8, cpp, render/visualeffectstest]
-      - [0x290820, cpp, _Unknown/func_0038F820]  # needs to be sorted
-      - [0x290930, cpp, _Unknown/func_0038F930]  # needs to be sorted
-      - [0x2909c0, cpp, _Unknown/func_0038F9C0]  # needs to be sorted
-      - [0x290c48, cpp, _Unknown/func_0038FC48]  # needs to be sorted
-      - [0x290ed0, cpp, _Unknown/func_0038FED0]  # needs to be sorted
-      - [0x291198, cpp, _Unknown/func_00390198]  # needs to be sorted
-      - [0x291458, cpp, _Unknown/func_00390458]  # needs to be sorted
-      - [0x2914a0, cpp, _Unknown/func_003904A0]  # needs to be sorted
-      - [0x2915e8, cpp, _Unknown/func_003905E8]  # needs to be sorted
+      - [0x290820, cpp, render/ps2screentint]
       - [0x291c20, cpp, render/renderToggles]
       - [0x291c60, cpp, render/screentint]
       - [0x2922a8, cpp, render/vu0patch]
       - [0x292508, cpp, render/font]
       - [0x293d18, cpp, render/playerlights]
-      - [0x293df0, cpp, _Unknown/func_00392DF0]  # needs to be sorted
-      - [0x293e60, cpp, render/vifpacket]
-      - [0x294008, cpp, _Unknown/func_00393008]  # needs to be sorted
-      - [0x294048, cpp, _Unknown/func_00393048]  # needs to be sorted
-      - [0x294fa8, cpp, _Unknown/func_00393FA8]  # needs to be sorted
-      - [0x294fb0, cpp, _Unknown/func_00393FB0]  # needs to be sorted
-      - [0x294fb8, cpp, inline/graphicsman_393FB8]
+      - [0x293df0, cpp, render/vifpacket]
+      - [0x294fa8, cpp, inline/graphicsman_393FB8]
       - [0x295b38, cpp, inline/garbageman_394B38]
-      - [0x295b68, cpp, _Unknown/func_00394B68]  # needs to be sorted
+      - [0x295b68, cpp, inline/flagnode_394B68]
       - [0x295b70, cpp, inline/bezierman_394B78]
       - [0x295bc0, cpp, inline/ps2bezierman_394BC0]
       - [0x295c40, cpp, inline/lightman_394C40]
       - [0x295c68, cpp, inline/ps2lightman_394C68]
       - [0x295d50, cpp, inline/ps2defermanager_395000]
-      - [0x2960c0, cpp, _Unknown/func_003950C0]  # needs to be sorted
-      - [0x296268, cpp, _Unknown/func_00395268]  # needs to be sorted
-      - [0x296288, cpp, _Unknown/cPS2GraphicsMan_395288]
+      - [0x2960c0, cpp, inline/ps2graphicsman_3950C0]
       - [0x297108, cpp, inline/ps2gridmesh_396108]
-      - [0x297128, cpp, _Unknown/func_00396128]  # needs to be sorted
-      - [0x297160, cpp, _Unknown/func_00396160]  # needs to be sorted
-      - [0x297190, cpp, _Unknown/func_00396190]  # needs to be sorted
-      - [0x297198, cpp, _Unknown/func_00396198]  # needs to be sorted
-      - [0x2971a0, cpp, _Unknown/func_003961A0]  # needs to be sorted
       - [0x2971a8, cpp, inline/rendertoggles_3961D8]
       - [0x2974c8, cpp, inline/plants_3964F8]
-      - [0x2975b8, cpp, _Unknown/func_003965B8]  # needs to be sorted
       - [0x2975c0, cpp, inline/particle_3965C0]
-      - [0x297720, cpp, _Unknown/func_00396720]  # needs to be sorted
-      - [0x297770, cpp, _Unknown/func_00396770]  # needs to be sorted
-      - [0x2977d8, cpp, _Unknown/func_003967D8]  # needs to be sorted
       - [0x297820, cpp, inline/tube_396838]
-      - [0x2978e8, cpp, _Unknown/func_003968E8]  # needs to be sorted
-      - [0x297918, cpp, _Unknown/func_00396918]  # needs to be sorted
-      - [0x297920, cpp, _Unknown/func_00396920]  # needs to be sorted
+      - [0x2978e8, cpp, inline/avalanche_3968E8]
       - [0x297928, cpp, inline/detailsystem_396960]
       - [0x297a00, cpp, inline/visualeffectstest_396A00]
-      - [0x297b40, cpp, _Unknown/func_00396B40]  # needs to be sorted
-      - [0x297c30, cpp, _Unknown/func_00396C30]  # needs to be sorted
+      - [0x297b40, cpp, inline/ps2graphicsman_396B40]
       - [0x297d30, cpp, inline/screentint_396D60]
-      - [0x2980f8, cpp, _Unknown/func_003970F8]  # needs to be sorted
-      - [0x298118, cpp, _Unknown/func_00397118]  # needs to be sorted
+      - [0x2980f8, cpp, render/vifpacket_tail]
       - [0x298138, cpp, ui/uianimation]
       - [0x298718, cpp, ui/uidef]
       - [0x298ad8, cpp, ui/uiengine]
@@ -1481,10 +1447,7 @@ segments:
       - [0x34c430, .data, render/dmautil]
       - [0x34c440, .data, render/ps2graphicsman]
       - [0x34c9d0, .data, render/ps2bezierman]
-      - [0x34c9e0, .data, _Unknown/func_0038F820]
-      - [0x34cde0, .data, _Unknown/func_0038F930]
-      - [0x34cfe0, .data, _Unknown/func_0038F9C0]
-      - [0x34d0e0, .data, _Unknown/func_0038FC48]
+      - [0x34c9e0, .data, render/ps2screentint]
       - [0x34d1e0, .data, world/worldcache]
       - [0x34d208, data]
       - [0x34d3d0, .data, shape/cmn/shpdepth]
@@ -2118,7 +2081,7 @@ segments:
       - [0x3a1700, lit4, _Unknown/cRollerModifier_Collision]
       - [0x3a1708, lit4]
       - [0x3a1718, lit4, _Unknown/cRollerModifier_collide]
-      - [0x3a1728, lit4, _Unknown/func_0035FE10]
+      - [0x3a1728, lit4, object/uvscrollmodifier]
       - [0x3a1848, lit4, render/bxps2deferman]
       - [0x3a1858, lit4]
       - [0x3a1880, lit4, render/particle]
@@ -2130,7 +2093,7 @@ segments:
       - [0x3a1a20, lit4, render/ps2bezierman]
       - [0x3a1a40, lit4, _Unknown/func_0038DC70]
       - [0x3a1a48, lit4, render/screentint]
-      - [0x3a1a60, lit4, _Unknown/func_00393048]
+      - [0x3a1a60, lit4, render/vifpacket]
       - [0x3a1b90, lit4, _Unknown/func_003948D0]
       - [0x3a1b98, lit4, _Unknown/func_00394AD8]
       - [0x3a1ba8, lit4, _Unknown/func_00398998]

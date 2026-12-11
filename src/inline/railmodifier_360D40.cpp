@@ -10,3 +10,10 @@ INCLUDE_ASM("inline/railmodifier_360D40", _$_9cRailLink);
 #ifdef SKIP_ASM
 // The out-of-line copy of the inline in object/railmodifier.h (#pragma implementation).
 #endif
+
+#include "object/railmodifier.h"
+
+INCLUDE_ASM("inline/railmodifier_360D40", writeToReplayFrame__9cRailLinkP14cBxReplayFrame);
+#ifdef SKIP_ASM
+void cRailLink::writeToReplayFrame(cBxReplayFrame* data) {}
+#endif

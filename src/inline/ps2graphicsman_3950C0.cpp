@@ -1,17 +1,64 @@
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "ps2graphicsman.h"
+#endif
+#include "render/ps2graphicsman.h"
+
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", __as__Q215cPS2GraphicsMan14sViewportStackRCQ215cPS2GraphicsMan14sViewportStack);
+#ifdef SKIP_ASM
+// The compiler-generated assignment, out of line: every member in order.
+cPS2GraphicsMan::sViewportStack& cPS2GraphicsMan::sViewportStack::operator=(const sViewportStack& other)
+{
+    Window.X = other.Window.X;
+    Window.Y = other.Window.Y;
+    Window.W = other.Window.W;
+    Window.H = other.Window.H;
+    NearZ = other.NearZ;
+    FarZ = other.FarZ;
+    FOV = other.FOV;
+    Unknown01C = other.Unknown01C;
+    Unknown020 = other.Unknown020;
+    Unknown024 = other.Unknown024;
+    Unknown028 = other.Unknown028;
+    Unknown02C = other.Unknown02C;
+    Unknown030 = other.Unknown030;
+    Unknown040 = other.Unknown040;
+    Unknown050 = other.Unknown050;
+    Unknown060 = other.Unknown060;
+    Unknown0A0 = other.Unknown0A0;
+    Unknown0E0 = other.Unknown0E0;
+    Unknown120 = other.Unknown120;
+    Unknown160 = other.Unknown160;
+    Unknown170 = other.Unknown170;
+    Unknown180 = other.Unknown180;
+    Unknown1C0 = other.Unknown1C0;
+    Unknown200 = other.Unknown200;
+    Unknown210 = other.Unknown210;
+    Scissor = other.Scissor;
+    ScissorIndex = other.ScissorIndex;
+    return *this;
+}
+#endif
+
+// cPS2GraphicsMan's implicit destructor (the class declares none; it only calls cGraphicsMan's). GCC emits it
+// with the class's vtable, so this unit compiles render/ps2graphicsman.h as its implementation to compare it.
+#include "render/ps2graphicsman.h"
+
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", _$_15cPS2GraphicsMan);
+
 #include "render/ps2graphicsman.h"
 #include "render/irradiance.h"
 #include "util/menu.h"
 #include "eamath.h"
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", __15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", __15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cPS2GraphicsMan::cPS2GraphicsMan()
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumDisplayModes__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetNumDisplayModes__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetNumDisplayModes()
@@ -20,7 +67,7 @@ int cPS2GraphicsMan::GetNumDisplayModes()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDTV__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetDTV__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 bool cPS2GraphicsMan::GetDTV() const
 {
@@ -28,7 +75,7 @@ bool cPS2GraphicsMan::GetDTV() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDisplayMode__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetDisplayMode__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetDisplayMode()
@@ -37,7 +84,7 @@ int cPS2GraphicsMan::GetDisplayMode()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetScreenWidth__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetScreenWidth__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetScreenWidth()
@@ -46,7 +93,7 @@ unsigned int cPS2GraphicsMan::GetScreenWidth()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetScreenHeight__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetScreenHeight__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetScreenHeight()
@@ -55,7 +102,7 @@ unsigned int cPS2GraphicsMan::GetScreenHeight()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetViewportWindow__15cPS2GraphicsManRC5tRectb);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetViewportWindow__15cPS2GraphicsManRC5tRectb);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetViewportWindow(const tRect& rect, bool flag)
 {
@@ -63,7 +110,7 @@ void cPS2GraphicsMan::SetViewportWindow(const tRect& rect, bool flag)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetTVDisplayFormat__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetTVDisplayFormat__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 const tTVDisplayFormat& cPS2GraphicsMan::GetTVDisplayFormat()
@@ -72,7 +119,7 @@ const tTVDisplayFormat& cPS2GraphicsMan::GetTVDisplayFormat()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNetMatrix__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetNetMatrix__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 t4Matrix cPS2GraphicsMan::GetNetMatrix()
 {
@@ -81,7 +128,7 @@ t4Matrix cPS2GraphicsMan::GetNetMatrix()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetGuardBandMatrix__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetGuardBandMatrix__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 const t4Matrix& cPS2GraphicsMan::GetGuardBandMatrix()
 {
@@ -89,7 +136,7 @@ const t4Matrix& cPS2GraphicsMan::GetGuardBandMatrix()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", ClearProjTextures__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", ClearProjTextures__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::ClearProjTextures()
@@ -98,7 +145,7 @@ void cPS2GraphicsMan::ClearProjTextures()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumProjTextures__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetNumProjTextures__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetNumProjTextures() const
 {
@@ -106,7 +153,7 @@ int cPS2GraphicsMan::GetNumProjTextures() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetProjTexInfo__C15cPS2GraphicsManUi);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetProjTexInfo__C15cPS2GraphicsManUi);
 #ifdef SKIP_ASM
 const tShdwRend& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
 {
@@ -114,7 +161,7 @@ const tShdwRend& cPS2GraphicsMan::GetProjTexInfo(unsigned int index) const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetVifCodeState__15cPS2GraphicsMan12VifCodeState);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetVifCodeState__15cPS2GraphicsMan12VifCodeState);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetVifCodeState(VifCodeState state)
 {
@@ -122,7 +169,7 @@ void cPS2GraphicsMan::SetVifCodeState(VifCodeState state)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetVUCodeInitType__15cPS2GraphicsMan14VUCodeInitType);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetVUCodeInitType__15cPS2GraphicsMan14VUCodeInitType);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType type)
 {
@@ -130,7 +177,7 @@ void cPS2GraphicsMan::SetVUCodeInitType(VUCodeInitType type)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetFixAlpha__15cPS2GraphicsManiUi);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetFixAlpha__15cPS2GraphicsManiUi);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetFixAlpha(int alpha, unsigned int context)
 {
@@ -140,7 +187,7 @@ void cPS2GraphicsMan::SetFixAlpha(int alpha, unsigned int context)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetIrradiance__15cPS2GraphicsManRC11cIrradiancei);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetIrradiance__15cPS2GraphicsManRC11cIrradiancei);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetIrradiance(const cIrradiance& irradiance, int unknown)
 {
@@ -148,7 +195,7 @@ void cPS2GraphicsMan::SetIrradiance(const cIrradiance& irradiance, int unknown)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetIrradiance__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetIrradiance__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cIrradiance& cPS2GraphicsMan::GetIrradiance()
 {
@@ -156,7 +203,7 @@ cIrradiance& cPS2GraphicsMan::GetIrradiance()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", InitCharModelPart__15cPS2GraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", InitCharModelPart__15cPS2GraphicsManP15tMdfModelHeaderiP17tMdfBlendedMatrixPC8t4Matrix);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table,
                                         const t4Matrix* matrices)
@@ -164,7 +211,7 @@ void cPS2GraphicsMan::InitCharModelPart(tMdfModelHeader* header, int part, tMdfB
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", getCurrentFrameCount__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", getCurrentFrameCount__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::getCurrentFrameCount()
@@ -173,7 +220,7 @@ int cPS2GraphicsMan::getCurrentFrameCount()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentFrameBufferPage__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentFrameBufferPage__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentFrameBufferPage() const
 {
@@ -181,7 +228,7 @@ int cPS2GraphicsMan::GetCurrentFrameBufferPage() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentZBufferPage__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentZBufferPage__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentZBufferPage() const
 {
@@ -189,7 +236,7 @@ int cPS2GraphicsMan::GetCurrentZBufferPage() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentFBFormat__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentFBFormat__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentFBFormat() const
 {
@@ -197,7 +244,7 @@ int cPS2GraphicsMan::GetCurrentFBFormat() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentZBFormat__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentZBFormat__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentZBFormat() const
 {
@@ -205,7 +252,7 @@ int cPS2GraphicsMan::GetCurrentZBFormat() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetTextureMan__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetTextureMan__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cPS2TexMan* cPS2GraphicsMan::GetTextureMan()
 {
@@ -213,7 +260,7 @@ cPS2TexMan* cPS2GraphicsMan::GetTextureMan()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetMinFlipWait__15cPS2GraphicsMani);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetMinFlipWait__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetMinFlipWait(int wait)
 {
@@ -221,7 +268,7 @@ void cPS2GraphicsMan::SetMinFlipWait(int wait)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDisplayBufferAddress__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetDisplayBufferAddress__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetDisplayBufferAddress()
 {
@@ -229,7 +276,7 @@ int cPS2GraphicsMan::GetDisplayBufferAddress()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFrameBufferHeight__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFrameBufferHeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetFrameBufferHeight()
 {
@@ -237,7 +284,7 @@ int cPS2GraphicsMan::GetFrameBufferHeight()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFrameBufferWidth__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFrameBufferWidth__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetFrameBufferWidth()
 {
@@ -245,7 +292,7 @@ int cPS2GraphicsMan::GetFrameBufferWidth()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetPSMFormat__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetPSMFormat__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetPSMFormat()
 {
@@ -253,7 +300,7 @@ int cPS2GraphicsMan::GetPSMFormat()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", EnableFilter__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", EnableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::EnableFilter()
 {
@@ -261,7 +308,7 @@ void cPS2GraphicsMan::EnableFilter()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", DisableFilter__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", DisableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::DisableFilter()
 {
@@ -269,7 +316,7 @@ void cPS2GraphicsMan::DisableFilter()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetFilterBrightness__15cPS2GraphicsManf);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetFilterBrightness__15cPS2GraphicsManf);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 {
@@ -282,7 +329,7 @@ void cPS2GraphicsMan::SetFilterBrightness(float brightness)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetFilterBrightness__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFilterBrightness__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 float cPS2GraphicsMan::GetFilterBrightness()
 {
@@ -290,7 +337,7 @@ float cPS2GraphicsMan::GetFilterBrightness()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", AddDMAToWorldNoVif__15cPS2GraphicsManPUlT1b);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", AddDMAToWorldNoVif__15cPS2GraphicsManPUlT1b);
 #ifdef SKIP_ASM
 // The body of AddDMAToWorld without the VifPtr step (DevvyDont's cPS2GraphicsMan_AddDMAToWorld, structure only):
 // queues the packet from start to end with the current draw state, unless the defer manager already holds 0xA28.
@@ -314,7 +361,7 @@ void cPS2GraphicsMan::AddDMAToWorldNoVif(unsigned long* start, unsigned long* en
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetDeferMan__C15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetDeferMan__C15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cPS2DeferManager* cPS2GraphicsMan::GetDeferMan() const
 {
@@ -322,7 +369,7 @@ cPS2DeferManager* cPS2GraphicsMan::GetDeferMan() const
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GS_Revision__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GS_Revision__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The GS chip's revision (GS_CSR bits 16-23).
 int cPS2GraphicsMan::GS_Revision()
@@ -331,7 +378,7 @@ int cPS2GraphicsMan::GS_Revision()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GS_ID__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GS_ID__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The GS chip's ID (GS_CSR bits 24-31).
 int cPS2GraphicsMan::GS_ID()
@@ -340,7 +387,7 @@ int cPS2GraphicsMan::GS_ID()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", updateNetMat__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", updateNetMat__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::updateNetMat()
 {
@@ -350,7 +397,7 @@ void cPS2GraphicsMan::updateNetMat()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetNumPathEvents__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetNumPathEvents__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetNumPathEvents()
 {
@@ -358,7 +405,7 @@ int cPS2GraphicsMan::GetNumPathEvents()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetShinyBoarder__15cPS2GraphicsManb);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetShinyBoarder__15cPS2GraphicsManb);
 
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetShinyBoarder(bool shiny)
@@ -367,7 +414,7 @@ void cPS2GraphicsMan::SetShinyBoarder(bool shiny)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PushView__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", PushView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::PushView()
 {
@@ -377,7 +424,7 @@ void cPS2GraphicsMan::PushView()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PopView__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", PopView__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::PopView()
@@ -388,7 +435,7 @@ void cPS2GraphicsMan::PopView()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManfffRC8t4Vector);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetView__15cPS2GraphicsManfffRC8t4Vector);
 #ifdef SKIP_ASM
 // A view looking from position with the three angles (rotations about x, z and y, in that order; the world is
 // turned so that z is up).
@@ -430,7 +477,7 @@ void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, const t4
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetView__15cPS2GraphicsManRC8t4Matrix);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetView__15cPS2GraphicsManRC8t4Matrix);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetView(const t4Matrix& view)
 {
@@ -439,7 +486,7 @@ void cPS2GraphicsMan::SetView(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetView__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetView__15cPS2GraphicsMan);
 
 #ifdef SKIP_ASM
 const t4Matrix& cPS2GraphicsMan::GetView()
@@ -448,7 +495,7 @@ const t4Matrix& cPS2GraphicsMan::GetView()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", AppendView__15cPS2GraphicsManRC8t4Matrix);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", AppendView__15cPS2GraphicsManRC8t4Matrix);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::AppendView(const t4Matrix& view)
 {
@@ -457,7 +504,7 @@ void cPS2GraphicsMan::AppendView(const t4Matrix& view)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IdentityView__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", IdentityView__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::IdentityView()
 {
@@ -466,7 +513,7 @@ void cPS2GraphicsMan::IdentityView()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", TranslateView__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", TranslateView__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::TranslateView(const t4Vector& translation)
 {
@@ -475,7 +522,7 @@ void cPS2GraphicsMan::TranslateView(const t4Vector& translation)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", RotateView__15cPS2GraphicsManfRC8t4Vector);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", RotateView__15cPS2GraphicsManfRC8t4Vector);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 {
@@ -484,7 +531,7 @@ void cPS2GraphicsMan::RotateView(float angle, const t4Vector& axis)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", CalcSortZ__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 // The integer depth-sort key of a point: rebuilds the matrices first when they are stale, then on VU0 transforms the
 // point by the 0x58A0 matrix, scales its w by the vector at 0x5920 (w), clamps it to 0..its x and converts it
@@ -534,7 +581,7 @@ int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderReady__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", IsRenderReady__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 bool cPS2GraphicsMan::IsRenderReady()
 {
@@ -542,7 +589,7 @@ bool cPS2GraphicsMan::IsRenderReady()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", IsRenderIdle__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", IsRenderIdle__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 bool cPS2GraphicsMan::IsRenderIdle()
 {
@@ -550,14 +597,14 @@ bool cPS2GraphicsMan::IsRenderIdle()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", SetLightMats__15cPS2GraphicsManRC10tLightMats);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetLightMats__15cPS2GraphicsManRC10tLightMats);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetLightMats(const tLightMats& mats)
 {
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", projOutCode__15cPS2GraphicsManRC8t4Vector);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", projOutCode__15cPS2GraphicsManRC8t4Vector);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::projOutCode(const t4Vector& pos)
 {
@@ -588,7 +635,7 @@ int cPS2GraphicsMan::projOutCode(const t4Vector& pos)
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", GetCurrentField__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentField__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // The GS control and status register (GS_CSR). Bit 13 is FIELD.
 int cPS2GraphicsMan::GetCurrentField()
@@ -597,7 +644,7 @@ int cPS2GraphicsMan::GetCurrentField()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", WaitVSync__15cPS2GraphicsMan);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", WaitVSync__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 // Waits for the next vertical sync and returns the field being displayed (GS_CSR bit 13).
 int cPS2GraphicsMan::WaitVSync()
@@ -616,7 +663,7 @@ int cPS2GraphicsMan::WaitVSync()
 }
 #endif
 
-INCLUDE_ASM("_Unknown/cPS2GraphicsMan_395288", PageFlip__15cPS2GraphicsManb);
+INCLUDE_ASM("inline/ps2graphicsman_3950C0", PageFlip__15cPS2GraphicsManb);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::PageFlip(bool flag)
 {

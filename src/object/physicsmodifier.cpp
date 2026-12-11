@@ -1,41 +1,22 @@
 #include "common.h"
-#ifdef SKIP_ASM
-#pragma implementation "physicsmodifier.h"
-#endif
 #include "object/physicsmodifier.h"
+#include "bx/replayframe.h"
 
-INCLUDE_ASM("object/physicsmodifier", __16cPhysicsModifier);
+INCLUDE_ASM("object/physicsmodifier", __16cPhysicsModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-// Emitted by #pragma implementation: cPhysicsModifier::cPhysicsModifier() (inline in the header).
-#endif
-
-INCLUDE_ASM("object/physicsmodifier", _$_16cPhysicsModifier);
-#ifdef SKIP_ASM
-// Emitted by #pragma implementation: cPhysicsModifier::~cPhysicsModifier() (inline in the header).
-#endif
-
-INCLUDE_ASM("object/physicsmodifier", update__16cPhysicsModifier);
-#ifdef SKIP_ASM
-void cPhysicsModifier::update() {}
-#endif
-
-INCLUDE_ASM("object/physicsmodifier", signal__16cPhysicsModifierif);
-#ifdef SKIP_ASM
-void cPhysicsModifier::signal(int signal, float value) {}
-#endif
-
-INCLUDE_ASM("object/physicsmodifier", isActive__C16cPhysicsModifier);
-#ifdef SKIP_ASM
-bool cPhysicsModifier::isActive() const
+cPhysicsModifier::cPhysicsModifier(cBxReplayFrame* frame)
 {
-    return Active;
+    frame->read(reinterpret_cast<char*>(&Active), sizeof(Active));
 }
 #endif
 
-INCLUDE_ASM("object/physicsmodifier", getPhysicsType__C16cPhysicsModifier);
+#include "object/physicsmodifier.h"
+#include "bx/replayframe.h"
+
+INCLUDE_ASM("object/physicsmodifier", writeToReplayFrame__16cPhysicsModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-int cPhysicsModifier::getPhysicsType() const
+void cPhysicsModifier::writeToReplayFrame(cBxReplayFrame* frame)
 {
-    return 0;
+    frame->write(reinterpret_cast<const char*>(&Active), sizeof(Active));
 }
 #endif

@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in particlenode.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00361D48.
+// follow inline/rollermodifier_361C78.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "particlenode.h"

@@ -64,7 +64,7 @@ cGraphicsMan* cGraphicsMan::construct()
 
 INCLUDE_ASM("render/ps2graphicsman", Init__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-extern t4Vector gLightSetup[3]; // light set-up values Init fills (no source name; _Unknown/func_00393048)
+extern t4Vector gLightSetup[3]; // light set-up values Init fills (no source name; render/vifpacket)
 extern t4Vector gLightDirs[4];
 extern t4Vector gLightAmbient;
 
@@ -3048,7 +3048,7 @@ struct tRenderModelScratch {
 
 // Irradiance of an instance (render/irradiance; no header declares it).
 cIrradiance* getInstanceLights(tInstanceRecord* instance);
-// The texture-space projection of reflections (defined in _Unknown/func_00393048).
+// The texture-space projection of reflections (defined in render/vifpacket).
 extern t4Matrix gModelViewMatrix;
 
 // The byte hash of the defer manager's tables, as bxps2ds.cpp's deferTexHash (its helpers are file-local there).

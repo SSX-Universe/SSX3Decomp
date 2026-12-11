@@ -39,3 +39,12 @@ INCLUDE_ASM("inline/plants_3964F8", BranchFrequency2__7cPlants);
 INCLUDE_ASM("inline/plants_3964F8", SwayDirection__7cPlants);
 
 INCLUDE_ASM("inline/plants_3964F8", BranchDirection__7cPlants);
+
+INCLUDE_ASM("inline/plants_3964F8", func_003965B8__Fi);
+#ifdef SKIP_ASM
+// Returns its argument.
+int func_003965B8(int a)
+{
+    return a;
+}
+#endif

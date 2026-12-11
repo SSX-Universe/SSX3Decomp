@@ -29,3 +29,12 @@ INCLUDE_ASM("inline/rollermodifier_361C78", getRootTransform__15cRollerModifier)
 INCLUDE_ASM("inline/rollermodifier_361C78", getRootTransform__15cRollerModifierP15tInstanceRecord);
 
 INCLUDE_ASM("inline/rollermodifier_361C78", getTransformType__C15cRollerModifier);
+
+INCLUDE_ASM("inline/rollermodifier_361C78", func_00361D48__FPc);
+#ifdef SKIP_ASM
+// Returns the word at +0x10 of its argument (a member getter; the class is not known).
+int func_00361D48(char* self)
+{
+    return *reinterpret_cast<int*>(self + 0x10);
+}
+#endif

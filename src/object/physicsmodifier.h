@@ -11,10 +11,10 @@
 // The base of an object's physics modifiers. Size 0x8. Only what decompiled code uses is declared.
 class cPhysicsModifier {
 public:
-    // Inlined into derived constructors; the out-of-line copy is in object/physicsmodifier.
+    // Inlined into derived constructors; the out-of-line copy is in inline/physicsmodifier_360C08.
     cPhysicsModifier() { Active = true; }
     cPhysicsModifier(class cBxReplayFrame* frame); // restores Active from a replay
-    virtual ~cPhysicsModifier() {} // out-of-line copy in object/physicsmodifier
+    virtual ~cPhysicsModifier() {} // out-of-line copy in inline/physicsmodifier_360C08
     // Slots 2-4, in the PSP declaration order.
     virtual void update();
     virtual void signal(int signal, float value);

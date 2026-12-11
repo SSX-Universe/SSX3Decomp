@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in frame.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow _Unknown/func_00360D90.
+// follow inline/railmodifier_360D40.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "frame.h"

@@ -7,6 +7,24 @@
 #include "render/ps2graphicsman.h"
 #include "render/graphicsman.h"
 
+#include "render/graphicsman.h"
+
+INCLUDE_ASM("inline/graphicsman_393FB8", SetDTV__12cGraphicsManb);
+#ifdef SKIP_ASM
+void cGraphicsMan::SetDTV(bool dtv) {}
+#endif
+
+#include "render/graphicsman.h"
+
+INCLUDE_ASM("inline/graphicsman_393FB8", GetDTV__C12cGraphicsMan);
+#ifdef SKIP_ASM
+// The base graphics manager has no DTV mode (PSP name).
+bool cGraphicsMan::GetDTV() const
+{
+    return false;
+}
+#endif
+
 INCLUDE_ASM("inline/graphicsman_393FB8", SetScreenOffset__12cGraphicsManii);
 #ifdef SKIP_ASM
 void cGraphicsMan::SetScreenOffset(int x, int y)

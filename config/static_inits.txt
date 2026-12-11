@@ -28,9 +28,9 @@ _Unknown/func_003AD290 func_003AD290__Fii - -
 be/all_in_one_be func_0015B028 - -
 animation/cfmsavcurves func_00315A20__Fii - -
 _Unknown/func_003A3F48 func_003A3F48__Fii - -
-_Unknown/func_0035FE10 func_0035FE10__Fii - -
+object/uvscrollmodifier func_0035FE10__Fii - -
 ai/all_in_one_ai func_0013FB20 - -
-_Unknown/func_00393048 func_00393048__Fii - -
+render/vifpacket func_00393048__Fii - -
 util/all_in_one_util func_002D2988__Fii - -
 bx/dynamicmem_tail func_00320550__Fii - -
 ai/all_in_one_ai_stubs func_0013FB20 func_001448B8 -
