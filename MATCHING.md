@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,839 | 98.44% |
-| Partial | 218 | 1.55% |
+| Matching | 13,845 | 98.48% |
+| Partial | 212 | 1.51% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,758,284 of 3,135,756 bytes (87.96%).
+Code matched: 2,762,036 of 3,135,756 bytes (88.08%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -112,7 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 40 | 0 | 0 | 40 |
-| `lib/spch/spchpick` | 36 | 4 | 0 | 40 |
+| `lib/spch/spchpick` | 37 | 3 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
@@ -288,11 +288,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bx` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
 | `decoder/ps2/rcmp_ps2_sony_codec` | 11 | 4 | 0 | 15 |
-| `dirtysock/rpc-e` | 13 | 2 | 0 | 15 |
+| `dirtysock/rpc-e` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `lib/path/pathvol` | 15 | 0 | 0 | 15 |
 | `render/bxps2ds` | 14 | 1 | 0 | 15 |
-| `snd/cmn/spktplay` | 14 | 1 | 0 | 15 |
+| `snd/cmn/spktplay` | 15 | 0 | 0 | 15 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
 | `worldpainter/quadtree` | 15 | 0 | 0 | 15 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
@@ -381,7 +381,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
 | `sharedfileio/llsharedfileio` | 11 | 0 | 0 | 11 |
 | `sound/audiointerface` | 11 | 0 | 0 | 11 |
-| `sound/icepick/worldsound` | 10 | 1 | 0 | 11 |
+| `sound/icepick/worldsound` | 11 | 0 | 0 | 11 |
 | `ui/uipair` | 11 | 0 | 0 | 11 |
 | `util/consoleconfig` | 11 | 0 | 0 | 11 |
 | `visualfx/snowfall` | 11 | 0 | 0 | 11 |
@@ -436,7 +436,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/ps2/filedev` | 9 | 0 | 0 | 9 |
 | `render/ps2screentint` | 7 | 2 | 0 | 9 |
 | `snd/extern/coda/cmn/eaxadecf` | 9 | 0 | 0 | 9 |
-| `snd/mix/stretch` | 8 | 1 | 0 | 9 |
+| `snd/mix/stretch` | 9 | 0 | 0 | 9 |
 | `visualfx/boltonfx` | 9 | 0 | 0 | 9 |
 | `visualfx/transitions` | 9 | 0 | 0 | 9 |
 | `world/ps2chunkresolve` | 8 | 1 | 0 | 9 |
@@ -4450,7 +4450,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/rpc-e`
 
-13 matching, 2 partial, 0 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4458,17 +4458,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RpcCall` | Matching | 100.00% | 48 |
 | `RpcSync` | Matching | 100.00% | 128 |
 | `RpcPeek` | Matching | 100.00% | 160 |
+| `_RpcCall` | Matching | 99.99% | 1360 |
 | `RpcDone` | Matching | 99.98% | 496 |
 | `RpcStopEE` | Matching | 99.97% | 120 |
+| `RpcStartEE` | Matching | 99.92% | 1016 |
 | `_RpcThread` | Matching | 99.83% | 48 |
 | `RpcAliveEE` | Matching | 99.50% | 8 |
 | `RpcBind` | Matching | 98.08% | 208 |
 | `RpcLoaded` | Matching | 97.92% | 192 |
 | `RpcElapsed` | Matching | 97.37% | 152 |
-| `RpcStartEE` | Partial | 94.89% | 1016 |
 | `_RpcVertical` | Matching | 92.86% | 56 |
 | `RpcBuffer` | Matching | 87.50% | 32 |
-| `_RpcCall` | Partial | 84.99% | 1360 |
 
 ### `dirtysock/tags`
 
@@ -12467,7 +12467,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-36 matching, 4 partial, 0 not started (40 total)
+37 matching, 3 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12490,10 +12490,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
 | `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
 | `iSPCH_TestMatchParms` | Matching | 99.28% | 560 |
+| `iSPCH_ChooseSentenceIteratively` | Matching | 99.19% | 504 |
 | `iSPCH_PlayChosen` | Matching | 99.10% | 760 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
 | `iSPCH_MakeSampleRequests` | Partial | 98.75% | 528 |
-| `iSPCH_ChooseSentenceIteratively` | Partial | 98.25% | 504 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
 | `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
 | `iSPCH_CheckTemplateSample` | Matching | 97.92% | 192 |
@@ -17542,7 +17542,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/spktplay`
 
-14 matching, 1 partial, 0 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17552,6 +17552,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPKTPLAY_purge` | Matching | 100.00% | 8 |
 | `SNDPKTPLAYI_get(int, int, int *, int *)` | Matching | 100.00% | 560 |
 | `SNDPKTPLAYI_flushcallbackdata()` | Matching | 100.00% | 184 |
+| `SNDPKTPLAY_create` | Matching | 99.88% | 320 |
 | `SNDPKTPLAYI_gethighchannel(int, int)` | Matching | 99.58% | 96 |
 | `SNDPKTPLAY_start` | Matching | 99.53% | 856 |
 | `SNDPKTPLAY_submit` | Matching | 98.91% | 368 |
@@ -17559,7 +17560,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPKTPLAYI_freeframes(int, int, int)` | Matching | 96.43% | 112 |
 | `SNDPKTPLAY_destroy` | Matching | 93.75% | 64 |
 | `SNDPKTPLAY_framesoutstanding` | Matching | 90.00% | 40 |
-| `SNDPKTPLAY_create` | Partial | 88.03% | 320 |
 | `SNDPKTPLAYI_overhead(int)` | Matching | 75.00% | 16 |
 
 ### `snd/cmn/splysdef`
@@ -18340,11 +18340,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/mix/stretch`
 
-8 matching, 1 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `applyaction(TIMESTRETCHSTATE*, float**, int)` | Matching | 100.00% | 360 |
+| `stretchframesneeded(void*, int)` | Matching | 100.00% | 304 |
 | `stretch(void *, int, float *, float *)` | Matching | 100.00% | 320 |
 | `SFILTER_timestretch(void *, int, void *, void *, int)` | Matching | 100.00% | 216 |
 | `SFILTER_timestretchinit(TIMESTRETCHSTATE*, unsigned char*, int)` | Matching | 100.00% | 168 |
@@ -18352,7 +18353,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `crossfade(float *, float *, float *, int, int)` | Matching | 98.44% | 256 |
 | `transferframes(TIMESTRETCHSTATE*, int*, float**)` | Matching | 97.73% | 176 |
 | `SFILTER_timestretchsetratio(TIMESTRETCHSTATE*, int)` | Matching | 97.37% | 152 |
-| `stretchframesneeded(void*, int)` | Partial | 86.32% | 304 |
 
 ### `snd/mix/supf`
 
@@ -18808,7 +18808,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/icepick/worldsound`
 
-10 matching, 1 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18817,12 +18817,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldSound::CalcAudioVolumeBox(tAudioVolume *, t3Vector &, t3Vector &)` | Matching | 99.59% | 984 |
 | `cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio *, t3Vector &, t3Vector &)` | Matching | 99.30% | 584 |
 | `cWorldSound::RemoveInstanceFromGrid(tInstanceAudio *)` | Matching | 99.11% | 448 |
+| `cWorldSound::AddInstanceToGrid(tInstanceAudio *)` | Matching | 98.39% | 248 |
 | `cWorldSound::DesolveAudioFile(char *)` | Matching | 96.43% | 112 |
 | `cWorldSound::CreateAudioGrid(char *, tInstanceAudio *, int)` | Matching | 96.15% | 104 |
 | `cWorldSound::cWorldSound(bool)` | Matching | 93.75% | 64 |
 | `cWorldSound::~cWorldSound(void)` | Matching | 90.00% | 40 |
 | `cWorldSound::InitWorldAudioFile(char *, tResourceID)` | Matching | 90.00% | 40 |
-| `cWorldSound::AddInstanceToGrid(tInstanceAudio *)` | Partial | 88.47% | 248 |
 
 ### `sound/icepick/worldtrigger`
 
