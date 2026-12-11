@@ -515,3 +515,5 @@ void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
 }
 #endif
 
+INCLUDE_RODATA("ai/riderhandler", InvalidStateName);
+

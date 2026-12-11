@@ -336,6 +336,8 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
 }
 #endif
 
+INCLUDE_RODATA("be/beintbolt", D_0045A408);
+
 INCLUDE_RODATA("be/beintbolt", D_0045A418);
 
 INCLUDE_RODATA("be/beintbolt", D_0045A440);

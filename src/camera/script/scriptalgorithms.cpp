@@ -416,3 +416,8 @@ tPose cScriptRelativeAlgorithm::getPose()
     return tPose(matrix);
 }
 #endif
+
+INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$22cScriptManualAlgorithm);
+
+INCLUDE_RODATA("camera/script/scriptalgorithms", _vt$16cScriptAlgorithm);
+

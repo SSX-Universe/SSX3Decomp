@@ -253,6 +253,8 @@ int cBERewardInterface::getNumUnownedBolts(int profile, int character) const
 }
 #endif
 
+INCLUDE_RODATA("be/beintreward", D_0045A938);
+
 INCLUDE_ASM("be/beintreward", getRandomLockedRewardIndex__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getRandomLockedRewardIndex(int profile, int character, int kind) const
@@ -1502,6 +1504,8 @@ void cBERewardInterface::awardUser(int aiIndex, int award) const
 }
 #endif
 
+INCLUDE_RODATA("be/beintreward", D_0045AA28);
+
 INCLUDE_ASM("be/beintreward", awardUser__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 void cBERewardInterface::awardUser(int profile, int character, int award) const
@@ -1712,3 +1716,8 @@ cBERewardDB* cBERewardInterface::getDB()
     return &cBELibrary::rewardDB;
 }
 #endif
+
+INCLUDE_RODATA("be/beintreward", D_0045AAC0);
+
+INCLUDE_RODATA("be/beintreward", gMedalsInfo);
+

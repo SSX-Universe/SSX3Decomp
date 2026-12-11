@@ -924,6 +924,17 @@ tAnimProbVariant cAIAnimEventMap::AnimProbVar[] = {
     { kGAD_FE_CHARSEL_NATE, 100, 0x80 },
 };
 
+// The sequencers' names (four are this unit's .rodata, two are small data strings).
+extern char D_0048A4F0[];
+extern char D_004A3E00[];
+extern char D_004A3E08[];
+extern char D_0048A500[];
+extern char D_0048A510[];
+extern char D_0048A520[];
+const char* kRiderSequencerNames[kSEQR_Num] = {
+    D_0048A4F0, D_004A3E00, D_004A3E08, D_0048A500, D_0048A510, D_0048A520,
+};
+
 INCLUDE_ASM("animation/rideranimbase", getAnimPlayAttr__15cAIAnimEventMap9tAIAnimID);
 #ifdef SKIP_ASM
 tAIAnimPlayAttr* cAIAnimEventMap::getAnimPlayAttr(tAIAnimID anim)
@@ -1450,4 +1461,12 @@ tAIAnimID cRiderAnimBase::playBlendIn(cAnimSequencer* sequencer, cAnimSequence* 
     return play(anim, false, -1.0f);
 }
 #endif
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A4F0);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A500);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A510);
+
+INCLUDE_RODATA("animation/rideranimbase", D_0048A520);
 

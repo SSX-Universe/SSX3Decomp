@@ -53,6 +53,13 @@ static inline bool func_unknownParticleInRange(const t4Vector& pos)
 }
 
 // .data
+#ifndef SKIP_ASM
+// GetScriptSectionMode's sModes (eSectionManMode values; main/sectionman.h is included further down), which the
+// C++ build defines inside that inline.
+int D_00445E40[8] = {2, 3, 4, 5, 1, 1, 1, 0};
+#endif
+// Not referenced by any code (purpose unknown).
+int D_00445E60[4] = {0x3C, 0x3D, 0x3E, 0};
 unsigned int D_00445E70[10] = {0x1, 0x1, 0x1, 0x2, 0x2, 0x2, 0x2, 0x2, 0x1, 0x1};
 unsigned int D_00445E98[14] = {0x1, 0x1, 0x1, 0x2, 0x2, 0x2, 0x2, 0x2, 0x1, 0x1, 0x2, 0x2, 0x2, 0x1};
 unsigned int D_00445ED0[10] = {0x1, 0x2, 0x2, 0x2, 0x2, 0x2, 0x2, 0x1, 0x2, 0x2};
@@ -988,9 +995,9 @@ static inline eSectionManMode GetScriptSectionMode(unsigned int mode)
 {
     eSectionManMode result = kSMMode_None;
     if (mode < 8) {
-        static const eSectionManMode sModes[] = {kSMMode_None, kSMMode_Freeride, kSMMode_Race, kSMMode_SlopeStype,
-                                                 kSMMode_BigAir, kSMMode_HalfPipe, kSMMode_TimeChallenge,
-                                                 kSMMode_Default};
+        // Script modes 0-3 are race, slopestyle, big air and half-pipe, 4-6 freeride, 7 none.
+        static eSectionManMode sModes[] = {kSMMode_Race, kSMMode_SlopeStype, kSMMode_BigAir, kSMMode_HalfPipe,
+                                           kSMMode_Freeride, kSMMode_Freeride, kSMMode_Freeride, kSMMode_None};
         result = sModes[mode];
     }
     return result;

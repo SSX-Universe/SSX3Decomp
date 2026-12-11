@@ -3254,3 +3254,11 @@ void cFEStateRewardsRoom::setRewardsWidgetText(int rewardType, cUIThing* widget)
 }
 #endif
 
+INCLUDE_RODATA("fe/festaterewards", D_00467738);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467748);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467758);
+
+INCLUDE_RODATA("fe/festaterewards", D_00467768);
+

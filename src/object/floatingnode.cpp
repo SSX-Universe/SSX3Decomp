@@ -75,6 +75,8 @@ void cFloatingNode::initInfo()
 }
 #endif
 
+INCLUDE_RODATA("object/floatingnode", D_0048E880);
+
 INCLUDE_RODATA("object/floatingnode", D_0048E890);
 
 INCLUDE_ASM("object/floatingnode", purgeInfo__13cFloatingNode);

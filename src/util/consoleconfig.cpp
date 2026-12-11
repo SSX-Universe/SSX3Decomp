@@ -274,3 +274,5 @@ cPS2ConsoleConfig::cPS2ConsoleConfig()
 }
 #endif
 
+INCLUDE_RODATA("util/consoleconfig", D_004865A0);
+

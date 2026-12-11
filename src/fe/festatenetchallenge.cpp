@@ -71,7 +71,6 @@ extern const char* kpNetAdaptorName;
 extern const char D_004A19F8[]; // "%s%s"
 extern char D_004A1B18[]; // "R"
 extern char D_004A1B20[]; // "L"
-extern const char* kOnlineRiderWidgetPrefixes[]; // the riders' widget name prefixes
 // Widget names whose first character is overwritten with the stat's digit.
 extern char D_00441340[]; // "0LeftValue"
 extern char D_00441350[]; // "0RightValue"
@@ -163,6 +162,37 @@ char D_004A1B60[] = "ps2X";
 char D_004A1B68[] = "slider1";
 char D_004A1B70[] = "slider2";
 #endif
+
+// This unit's .data (split_data had named the piece after fe/festatenetconfig, but only this unit reads it).
+// The challenge popup's per-event tables.
+tChallengeEventOptions kChallengeEventOptions_Default = { 1, 1, 0, 0 };
+tChallengeEventOptions kChallengeEventOptions1 = { 0, 0, 1, 1 };
+tChallengeEventOptions kChallengeEventOptions2 = { 0, 0, 1, 0 };
+tChallengeEventOptions kChallengeEventOptions3 = { 0, 0, 1, 0 };
+tChallengeEventOptions kChallengeEventOptions4 = { 0, 0, 0, 0 };
+tChallengeEventOptions kChallengeEventOptions5 = { 0, 0, 0, 0 };
+// The riders' widget name prefixes (the strings are .sdata of several front-end units and .rodata).
+extern char D_004637C0[]; extern char D_004637D0[]; extern char D_004637E0[]; extern char D_004637F0[];
+extern char D_004A1620[]; extern char D_004A1628[]; extern char D_004A1638[]; extern char D_004A1640[];
+extern char D_004A1650[]; extern char D_004A1660[]; extern char D_004A1980[]; extern char D_004A1988[];
+extern char D_004A1990[]; extern char D_004A1998[]; extern char D_004A1A98[]; extern char D_004A1AA0[];
+extern char D_004A1AA8[]; extern char D_004A1AB0[]; extern char D_004A1AB8[]; extern char D_004A1AC0[];
+extern char D_004A1AC8[]; extern char D_004A1AD0[]; extern char D_004A1AD8[]; extern char D_004A1AE0[];
+extern char D_004A1AE8[]; extern char D_004A1AF0[]; extern char D_004A1AF8[]; extern char D_004A1B00[];
+extern char D_004A1B08[]; extern char D_004A1B10[];
+const char* kOnlineRiderWidgetPrefixes[30] = {
+    D_004A1620, D_004A1628, D_004A1980, D_004A1638, D_004A1640,
+    D_004A1988, D_004A1650, D_004A1990, D_004A1660, D_004A1998,
+    D_004A1A98, D_004A1AA0, D_004637C0, D_004A1AA8, D_004A1AB0,
+    D_004637D0, D_004A1AB8, D_004A1AC0, D_004A1AC8, D_004A1AD0,
+    D_004A1AD8, D_004A1AE0, D_004A1AE8, D_004637E0, D_004A1AF0,
+    D_004A1AF8, D_004A1B00, D_004A1B08, D_004A1B10, D_004637F0,
+};
+// Widget names whose first character is overwritten with the stat's digit.
+char D_00441340[16] = "0LeftValue";
+char D_00441350[16] = "0RightValue";
+char D_00441360[24] = "0LeftAttribute";
+char D_00441378[24] = "0RightAttribute";
 
 INCLUDE_ASM("fe/festatenetchallenge", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM

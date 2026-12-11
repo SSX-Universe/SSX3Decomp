@@ -2266,6 +2266,26 @@ void cBuyPopupInfo::initBuySong(const char* name, int cost, int cash)
 }
 #endif
 
+INCLUDE_RODATA("fe/fepopup", D_004661B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004661C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004661E0);
+
+INCLUDE_RODATA("fe/fepopup", D_004661F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00466210);
+
+INCLUDE_RODATA("fe/fepopup", D_00466228);
+
+INCLUDE_RODATA("fe/fepopup", D_00466240);
+
+INCLUDE_RODATA("fe/fepopup", D_00466258);
+
+INCLUDE_RODATA("fe/fepopup", D_00466270);
+
+INCLUDE_RODATA("fe/fepopup", D_00466288);
+
 INCLUDE_ASM("fe/fepopup", initBuyReward__13cBuyPopupInfoiPCcii);
 #ifdef SKIP_ASM
 // Offers a reward for sale; the item type names its kind (3 to 8).
@@ -2456,3 +2476,26 @@ void cUIStateBuyPopup::initBuyAttributes(int unknown, int cost, int cash)
     mInfo.mItemType.eType = 3;
 }
 #endif
+
+INCLUDE_RODATA("fe/fepopup", D_004662B8);
+
+INCLUDE_RODATA("fe/fepopup", D_004662C8);
+
+INCLUDE_RODATA("fe/fepopup", D_004662D8);
+
+INCLUDE_RODATA("fe/fepopup", D_004662E8);
+
+INCLUDE_RODATA("fe/fepopup", D_004662F8);
+
+INCLUDE_RODATA("fe/fepopup", D_00466308);
+
+INCLUDE_RODATA("fe/fepopup", D_00466318);
+
+INCLUDE_RODATA("fe/fepopup", D_00466328);
+
+INCLUDE_RODATA("fe/fepopup", D_00466338);
+
+INCLUDE_RODATA("fe/fepopup", D_00466350);
+
+INCLUDE_RODATA("fe/fepopup", D_00466368);
+
