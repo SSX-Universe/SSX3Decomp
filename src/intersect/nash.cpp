@@ -142,8 +142,9 @@ INCLUDE_ASM("intersect/nash", findkey__Q24nash4NashRQ24nash7CellKeyRC9tBoundBox)
 #ifdef SKIP_ASM
 // Starts at the cell around the box's centre whose level matches the box's largest side (at least level 11), then
 // moves up a level until the cell holds the box.
-// Rounds down to an int (EA::Math::fFloor in the PSP build): the conversion and its float copy stay in the FPU.
-static inline int fFloor(float f)
+// Rounds down to an int (the PSP build calls EA::Math::fFloor here; this int form is file-local): the conversion and
+// its float copy stay in the FPU.
+static inline int floorToInt(float f)
 {
     float t;
     int n;
@@ -171,9 +172,9 @@ void nash::Nash::findkey(CellKey& key, const tBoundBox& box)
         key.level = 11;
     }
     float cell = ipow2f(key.level);
-    key.x = fFloor(centre.x / cell);
-    key.y = fFloor(centre.y / cell);
-    key.z = fFloor(centre.z / cell);
+    key.x = floorToInt(centre.x / cell);
+    key.y = floorToInt(centre.y / cell);
+    key.z = floorToInt(centre.z / cell);
     while (!key.isboxinside(box)) {
         key = key.parent();
     }
