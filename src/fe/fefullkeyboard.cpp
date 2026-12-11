@@ -45,6 +45,76 @@ char D_004A1CD0[] = "regular";
 char D_004A1CD8[] = "compact";
 #endif
 
+#ifndef SKIP_ASM
+// Icon and background widget names that nothing in retail refers to. The July 17 prototype has these strings
+// next to the keyboard's and a .data table of 64 pointers to them (0x0044CF00 there); retail dropped the table
+// but kept its strings. At the final cleanup they must stay defined (no C++ body emits them).
+char D_004A1CE0[] = "ic_0_0";
+char D_004A1CE8[] = "ic_0_1";
+char D_004A1CF0[] = "ic_0_2";
+char D_004A1CF8[] = "ic_0_3";
+char D_004A1D00[] = "ic_0_4";
+char D_004A1D08[] = "ic_0_5";
+char D_004A1D10[] = "ic_0_6";
+char D_004A1D18[] = "ic_0_7";
+char D_004A1D20[] = "ic_1_0";
+char D_004A1D28[] = "ic_1_1";
+char D_004A1D30[] = "ic_1_2";
+char D_004A1D38[] = "ic_1_3";
+char D_004A1D40[] = "ic_1_4";
+char D_004A1D48[] = "ic_1_5";
+char D_004A1D50[] = "ic_1_6";
+char D_004A1D58[] = "ic_1_7";
+char D_004A1D60[] = "ic_2_0";
+char D_004A1D68[] = "ic_2_1";
+char D_004A1D70[] = "ic_2_2";
+char D_004A1D78[] = "ic_2_3";
+char D_004A1D80[] = "ic_2_4";
+char D_004A1D88[] = "ic_2_5";
+char D_004A1D90[] = "ic_2_6";
+char D_004A1D98[] = "ic_2_7";
+char D_004A1DA0[] = "ic_3_0";
+char D_004A1DA8[] = "ic_3_1";
+char D_004A1DB0[] = "ic_3_2";
+char D_004A1DB8[] = "ic_3_3";
+char D_004A1DC0[] = "ic_3_4";
+char D_004A1DC8[] = "ic_3_5";
+char D_004A1DD0[] = "ic_3_6";
+char D_004A1DD8[] = "ic_3_7";
+char D_004A1DE0[] = "bg_0_0";
+char D_004A1DE8[] = "bg_0_1";
+char D_004A1DF0[] = "bg_0_2";
+char D_004A1DF8[] = "bg_0_3";
+char D_004A1E00[] = "bg_0_4";
+char D_004A1E08[] = "bg_0_5";
+char D_004A1E10[] = "bg_0_6";
+char D_004A1E18[] = "bg_0_7";
+char D_004A1E20[] = "bg_1_0";
+char D_004A1E28[] = "bg_1_1";
+char D_004A1E30[] = "bg_1_2";
+char D_004A1E38[] = "bg_1_3";
+char D_004A1E40[] = "bg_1_4";
+char D_004A1E48[] = "bg_1_5";
+char D_004A1E50[] = "bg_1_6";
+char D_004A1E58[] = "bg_1_7";
+char D_004A1E60[] = "bg_2_0";
+char D_004A1E68[] = "bg_2_1";
+char D_004A1E70[] = "bg_2_2";
+char D_004A1E78[] = "bg_2_3";
+char D_004A1E80[] = "bg_2_4";
+char D_004A1E88[] = "bg_2_5";
+char D_004A1E90[] = "bg_2_6";
+char D_004A1E98[] = "bg_2_7";
+char D_004A1EA0[] = "bg_3_0";
+char D_004A1EA8[] = "bg_3_1";
+char D_004A1EB0[] = "bg_3_2";
+char D_004A1EB8[] = "bg_3_3";
+char D_004A1EC0[] = "bg_3_4";
+char D_004A1EC8[] = "bg_3_5";
+char D_004A1ED0[] = "bg_3_6";
+char D_004A1ED8[] = "bg_3_7";
+#endif
+
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
 

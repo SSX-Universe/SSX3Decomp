@@ -1796,7 +1796,6 @@ segments:
       - [0x3a2c00, .sdata, fe/festatenetmainmenu]
       - [0x3a2c38, .sdata, fe/fepopup]
       - [0x3a2c80, .sdata, fe/fefullkeyboard]
-      - [0x3a2ce0, sdata]
       - [0x3a2ee0, .sdata, fe/festaterewards]
       - [0x3a3028, sdata]
       - [0x3a3030, .sdata, fe/fememcard]
