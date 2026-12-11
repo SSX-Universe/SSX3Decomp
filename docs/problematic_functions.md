@@ -989,6 +989,7 @@ matches in getEquippedBolts. Tried: if/else for the pointer, the pointer inline 
 2026-12-06: `career->findSlot(bolt->BoltID)` (as a local or in the condition) gives the same code. Retail keeps the
 index and the slot pointer in one register (v0), which stops the post-reload jump pass from hoisting the null
 assignment; ours has them in v1 and a3, so it is hoisted. Register allocation, not source shape.
+2026-12-12 (manager, DevvyDont structure): the sound-handle array as an `int*` local (taken between the NIS flag stores, after initAlways, or just before the loop), the slot lookup as a static inline with a `short` index and an early `return 0`, and `Unknown2 & 0x10` in place of isEquipped: all 92.79% or lower (91.24%).
 
 ## sound/ssxAudio: `LoadMixes__9cSSXAudio` (96.68%)
 Same instructions, stack slots and constants. Retail spills the hoisted `&mAudioMixes[0].musicLevel` to
