@@ -2,6 +2,7 @@
 #include "string.h"
 #include "eekernel.h"
 #include "dirtysock/protoaries.h"
+#include "dirtysock.h"
 
 // The connection address block shared with the IOP (0x20 bytes, 64-byte aligned): a sockaddr for the peer
 // and, after the 'stat' call, the local one at 0x10.
@@ -291,5 +292,13 @@ int ProtoAriesRecv(ProtoAriesRefT* ref, int* kind, int* tag, char* buf, int size
         }
     }
     return len;
+}
+#endif
+
+INCLUDE_ASM("dirtysock/protoaries-e", ProtoAriesTick);
+#ifdef SKIP_ASM
+int ProtoAriesTick(ProtoAriesRefT* ref)
+{
+    return RpcElapsed();
 }
 #endif

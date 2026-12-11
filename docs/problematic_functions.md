@@ -1231,7 +1231,7 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
 - **Differs:** register allocation of the addresses computed before the persona loop. Retail keeps
   `&Unknown48` in fp and spills the SPAM buffer's address to the stack; ours keeps the buffer's address in fp
   and spills `&Unknown48`, which shifts the three stack slots after it. Retail also sets up
-  LobbyUtilHashMemory's length argument before its text argument, and uses v0 where ours uses v1 for the 1 stored in
+  CheatCalcResponse's length argument before its text argument, and uses v0 where ours uses v1 for the 1 stored in
   Unknown18.
 - **Tried:** the strlen result in a local, a 3-byte and a 16-byte SPAM buffer.
 
@@ -1497,7 +1497,7 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | _UnknownLib/func_003E4648 | `func_003E4648` | 88.80% | equivalent | Retail keeps a -1 in a fourth saved register across both signed divisions by 0x800 and orders the head and destination stores differently. |
 | _UnknownLib/func_003D2350 | `func_003D2350` | 96.51% | equivalent | EA path library. Register choice only (the slot search counters, the table pointer chain and the clear loop) and one add folded into the 0x48 pointer. |
 | _UnknownLib/func_003C1638 | `func_003C1638` | 98.76% | equivalent | Only the registers of the SPDIF block differ. A pointer assigned there and never read would match (DevvyDont marks that FAKEMATCH); it was left out. |
-| _UnknownLib/func_003EF210 | `func_003EF210` | 80.08% | equivalent | DirtySock merge sort. Retail keeps the run-length array pointer on the stack where ours gives it a saved register, which shifts the frame and registers throughout. First pass. Burnout 3 names it LobbyMSort (lobbysort.o, 0x3EC bytes). 2026-12-11 (h2): freeing on `count >= 0x200` / `size > 0x400` instead of the pointer compares (77-78%), runs and element declared first or last (80.08%, no change). |
+| dirtysock/lobbysort | `LobbyMSort` | 80.08% | equivalent | DirtySock merge sort. Retail keeps the run-length array pointer on the stack where ours gives it a saved register, which shifts the frame and registers throughout. First pass. Burnout 3 names it LobbyMSort (lobbysort.o, 0x3EC bytes). 2026-12-11 (h2): freeing on `count >= 0x200` / `size > 0x400` instead of the pointer compares (77-78%), runs and element declared first or last (80.08%, no change). |
 ## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (96.84%)
 
 - **What it is:** ported from the PS2 asm with the PSP's structure: find the part's chunk, read the position and

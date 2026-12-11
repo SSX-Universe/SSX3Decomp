@@ -100,7 +100,6 @@ void* HashStrDel(void* hasher, const char* name);
 
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
-int ProtoAriesTick(ProtoAriesRefT* ref); // the connection's millisecond tick
 extern BuddyProdT D_004512D8[];         // the product names
 extern int _BuddyApi_SlotTags[];                // the tag of each request slot: 'addu', 'delu', 'send'
 extern const char* _BuddyApi_strShow[];        // the SHOW text of each presence state

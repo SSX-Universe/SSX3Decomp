@@ -1,7 +1,8 @@
+// DirtySock's lobbysort object (Burnout 3 PS2 debug symbols: LobbyMSort).
 #include "common.h"
 #include "string.h"
 
-INCLUDE_ASM("_UnknownLib/func_003EF210", LobbyMSort);
+INCLUDE_ASM("dirtysock/lobbysort", LobbyMSort);
 #ifdef SKIP_ASM
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free

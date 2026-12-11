@@ -34,3 +34,11 @@ int NetCompare(const void* a, const void* b, int len)
     return 0;
 }
 #endif
+
+INCLUDE_ASM("dirtysock/dirtylibps2", NetPrintfCode);
+#ifdef SKIP_ASM
+int NetPrintfCode(const char* format, ...)
+{
+    return 1;
+}
+#endif

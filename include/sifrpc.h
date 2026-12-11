@@ -24,6 +24,9 @@ struct sceSifClientData {
 // Unnamed in the symbol map; by their use the SDK's sceSifInitRpc(mode) and sceSifBindRpc(client, id, mode).
 void func_00426408(int mode);
 int func_00426B48(struct sceSifClientData* client, unsigned int id, unsigned int mode);
+int sceSifCallRpc(struct sceSifClientData* client, unsigned int number, unsigned int mode, void* send, int sendSize,
+                  void* receive, int receiveSize, void (*endFunction)(void*), void* endParameter);
+int sceSifCheckStatRpc(struct sceSifClientData* client); // nonzero while a call is running
 
 // Reboots the IOP with an image, and waits until it is back.
 int sceSifRebootIop(const char* image);

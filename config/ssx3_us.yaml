@@ -1499,13 +1499,10 @@ segments:
       - [0x2ebe68, c, dirtysock/tags]
       - [0x2ef028, c, dirtysock/displist]
       - [0x2ef778, c, dirtysock/lobbyhasher]
-      - [0x2f0088, c, _UnknownLib/func_003EF088]  # needs to be sorted
-      - [0x2f0090, c, _UnknownLib/func_003EF090]  # needs to be sorted
-      - [0x2f0210, c, _UnknownLib/func_003EF210]  # needs to be sorted
+      - [0x2f0088, c, dirtysock/lobbylib]
+      - [0x2f0210, c, dirtysock/lobbysort]
       - [0x2f0600, c, dirtysock/lobbyutf8]
-      - [0x2f0c68, c, _UnknownLib/func_003EFC68]  # needs to be sorted
-      - [0x2f0cd8, c, _UnknownLib/func_003EFCD8]  # needs to be sorted
-      - [0x2f0d30, c, _UnknownLib/func_003EFD30]  # needs to be sorted
+      - [0x2f0c68, c, dirtysock/lobbycheat]
       - [0x2f0e20, c, dirtysock/buddyapi]
       - [0x2f3220, c, dirtysock/cryptmd5]
       - [0x2f43b0, c, dirtysock/cryptssc2]
@@ -1513,45 +1510,10 @@ segments:
       - [0x2f4b18, c, dirtysock/netconnps2]
       - [0x2f5210, c, dirtysock/netconn]
       - [0x2f5330, c, dirtysock/dirtylibps2]
-      - [0x2f53d0, c, _UnknownLib/func_003F43D0]  # needs to be sorted
       - [0x2f5410, c, dirtysock/rpc-e]
       - [0x2f6478, c, dirtysock/protoaries-e]
-      - [0x2f6d88, c, _UnknownLib/func_003F5D88]  # needs to be sorted
-      - [0x2f6da8, c, _UnknownLib/func_003F5DA8]  # needs to be sorted
-      - [0x2f6e90, c, _UnknownLib/func_003F5E90]  # needs to be sorted
-      - [0x2f6f08, c, _UnknownLib/func_003F5F08]  # needs to be sorted
-      - [0x2f6f88, c, _UnknownLib/func_003F5F88]  # needs to be sorted
-      - [0x2f7040, c, _UnknownLib/func_003F6040]  # needs to be sorted
-      - [0x2f70b8, c, _UnknownLib/func_003F60B8]  # needs to be sorted
-      - [0x2f7138, c, _UnknownLib/func_003F6138]  # needs to be sorted
-      - [0x2f71c8, c, _UnknownLib/func_003F61C8]  # needs to be sorted
-      - [0x2f71d0, c, _UnknownLib/func_003F61D0]  # needs to be sorted
-      - [0x2f72f8, c, _UnknownLib/func_003F62F8]  # needs to be sorted
-      - [0x2f7348, c, _UnknownLib/func_003F6348]  # needs to be sorted
-      - [0x2f7358, c, _UnknownLib/func_003F6358]  # needs to be sorted
-      - [0x2f73e0, c, _UnknownLib/func_003F63E0]  # needs to be sorted
-      - [0x2f73f0, c, _UnknownLib/func_003F63F0]  # needs to be sorted
-      - [0x2f74e0, c, _UnknownLib/func_003F64E0]  # needs to be sorted
-      - [0x2f7520, c, _UnknownLib/func_003F6520]  # needs to be sorted
-      - [0x2f7538, c, _UnknownLib/func_003F6538]  # needs to be sorted
-      - [0x2f75a0, c, _UnknownLib/func_003F65A0]  # needs to be sorted
-      - [0x2f75f8, c, _UnknownLib/func_003F65F8]  # needs to be sorted
-      - [0x2f7670, c, _UnknownLib/func_003F6670]  # needs to be sorted
-      - [0x2f7700, c, _UnknownLib/func_003F6700]  # needs to be sorted
-      - [0x2f77e0, c, _UnknownLib/func_003F67E0]  # needs to be sorted
-      - [0x2f7838, c, _UnknownLib/func_003F6838]  # needs to be sorted
-      - [0x2f78f0, c, _UnknownLib/func_003F68F0]  # needs to be sorted
-      - [0x2f7960, c, _UnknownLib/func_003F6960]  # needs to be sorted
-      - [0x2f7a40, c, _UnknownLib/func_003F6A40]  # needs to be sorted
-      - [0x2f7ab0, c, _UnknownLib/func_003F6AB0]  # needs to be sorted
-      - [0x2f7ab8, c, _UnknownLib/func_003F6AB8]  # needs to be sorted
-      - [0x2f7af0, c, _UnknownLib/func_003F6AF0]  # needs to be sorted
-      - [0x2f7b20, c, _UnknownLib/func_003F6B20]  # needs to be sorted
-      - [0x2f7b50, c, _UnknownLib/func_003F6B50]  # needs to be sorted
-      - [0x2f7b80, c, _UnknownLib/func_003F6B80]  # needs to be sorted
-      - [0x2f7ba0, c, _UnknownLib/func_003F6BA0]  # needs to be sorted
-      - [0x2f7c10, c, _UnknownLib/func_003F6C10]  # needs to be sorted
-      - [0x2f7c40, c, _UnknownLib/func_003F6C40]  # needs to be sorted
+      - [0x2f6da8, c, lib/usbkbd/usbkbd]
+      - [0x2f7960, c, lib/ioprpc/ioprpc]
       - [0x2f7c50, c, sharedlogin/sharedlogin]
       - [0x2f9258, c, sharedlogin/llsharedlogin]
       - [0x2f9550, c, sharedfileio/sharedfileio]

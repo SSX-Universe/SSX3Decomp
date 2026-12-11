@@ -63,7 +63,7 @@ HostentT* ProtoNameAsync(const char* name, int timeout);
 
 // Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
 // login reply's CPAT field (0x3EFD30; the real name isn't known).
-int LobbyUtilHashMemory(const char* text, int len, char* out, int max);
+int CheatCalcResponse(const char* text, int len, char* out, int max);
 
 }
 

@@ -27,11 +27,21 @@ false. Those functions are the memory library's address check (`MEMSYS_validaddr
 - lobbytagfield: `_ParseNumber`, `_EncodeBinary7`, `_DecodeBinary7` (0x3EAE68, 0x3EB190 don't match).
 - displist: SSX 3 has one function (0x3EE480, 0xD0) where Burnout 3 has `DispListDelByIndex` and
   `DispListDel`.
-- Not placed at all: lobbyapi, buddyapi, hlbudapi, lobbycommon, lobbylib, lobbynames, lobbysort, dirtyaddr,
+- Not placed at all: lobbyapi, buddyapi, hlbudapi, lobbycommon, lobbynames, dirtyaddr,
   and the object listed as `/68`. These need more than sizes (strings, call patterns).
 
 A newer DirtySDK (Dead Space 2's 8.5.1.7) renamed some functions (e.g. `_TagFieldSetupAppend`), so the
 Burnout 3 names are the ones to use for SSX 3.
+
+**Placed (2026-12-11, splits):** three more objects, each by size, order and behaviour (Burnout 3's csv lines):
+- `dirtysock/lobbylib` 0x3EF088: LobbyTime (8 bytes, returns 0) and LobbyZone (the console's time zone from the RTC),
+  lines 8177 and 8179.
+- `dirtysock/lobbysort` 0x3EF210: LobbyMSort, 0x3F0 bytes (Burnout 3: 0x3EC), line 8202.
+- `dirtysock/lobbycheat` 0x3EFC68: `_CheatParseHex` (0x70, same size), `_CheatParseRange` (0x58, same size) and
+  `CheatCalcResponse` (0xF0; Burnout 3 0x100), lines 8118-8121. They parse "lo:hi" hex ranges and MD5 the memory
+  they name for the lobby server's check (LobbyMan's CPAT reply), unlike the withdrawn size-only match above.
+  Also confirmed there: NetPrintfCode is dirtylibps2.o's last function (line 7981) and ProtoAriesTick protoaries-e.o's
+  (line 8038).
 
 ## The game's LobbyMan / BuddyMan callbacks (from the July 17 prototype)
 

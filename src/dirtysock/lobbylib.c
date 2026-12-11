@@ -1,7 +1,16 @@
+// DirtySock's lobbylib object (Burnout 3 PS2 debug symbols: LobbyTime, LobbyZone).
 #include "common.h"
 #include "libscf.h"
 
-INCLUDE_ASM("_UnknownLib/func_003EF090", LobbyZone);
+INCLUDE_ASM("dirtysock/lobbylib", LobbyTime);
+#ifdef SKIP_ASM
+int LobbyTime(void)
+{
+    return 0;
+}
+#endif
+
+INCLUDE_ASM("dirtysock/lobbylib", LobbyZone);
 #ifdef SKIP_ASM
 extern int D_004A4A94; // the cached offset, -1 until first asked for
 

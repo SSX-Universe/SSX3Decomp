@@ -26,6 +26,8 @@ int ProtoAriesSend(ProtoAriesRefT* ref, int kind, int tag, const char* data, int
 int ProtoAriesPeek(ProtoAriesRefT* ref, int* kind, int* tag, char** data);
 // Takes the next packet, copying at most size bytes of it to buf; returns its payload size or -1.
 int ProtoAriesRecv(ProtoAriesRefT* ref, int* kind, int* tag, char* buf, int size);
+// The connection's millisecond tick (RpcElapsed).
+int ProtoAriesTick(ProtoAriesRefT* ref);
 
 #ifdef __cplusplus
 }

@@ -1113,7 +1113,7 @@ inline void LobbyMan::onauthentication(LobbyApiMsgT* msg)
             char text[256];
             TagFieldGetString(field, text, 256, "");
             int length = strlen(text);
-            LobbyUtilHashMemory(text, length, Unknown1C, 0x21);
+            CheatCalcResponse(text, length, Unknown1C, 0x21);
             Unknown18 = 1;
         } else {
             Unknown18 = 0;
