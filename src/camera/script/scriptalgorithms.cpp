@@ -438,3 +438,84 @@ void clampTo3000(float* value)
     *value = bracket(-3000.0f, *value, 3000.0f);
 }
 #endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", wrapRadians__FPf);
+#ifdef SKIP_ASM
+// Wraps an angle in radians into a turn centred on 0 (unnamed).
+void wrapRadians(float* angle)
+{
+    *angle = minradian(*angle);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", wrapClampRadians__FPf);
+#ifdef SKIP_ASM
+// Wraps an angle into a turn centred on 0, then clamps it to a quarter turn either way (unnamed).
+void wrapClampRadians(float* angle)
+{
+    *angle = minradian(*angle);
+    *angle = bracket(-1.5707964f, *angle, 1.5707964f);
+}
+#endif
+
+void wrapRadians(float* angle);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", wrapDegrees__FPf);
+#ifdef SKIP_ASM
+// Wraps an angle in degrees into a turn centred on 0, through wrapRadians in radians (unnamed).
+void wrapDegrees(float* angle)
+{
+    float radians = deg2rad(*angle);
+    wrapRadians(&radians);
+    *angle = radians * 57.295776f; // 180 / pi
+}
+#endif
+
+void wrapClampRadians(float* angle);
+
+INCLUDE_ASM("camera/script/scriptalgorithms", wrapClampDegrees__FPf);
+#ifdef SKIP_ASM
+// Wraps an angle in degrees and clamps it to a quarter turn either way, through wrapClampRadians in radians (unnamed).
+void wrapClampDegrees(float* angle)
+{
+    float radians = deg2rad(*angle);
+    wrapClampRadians(&radians);
+    *angle = radians * 57.295776f; // 180 / pi
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo180__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to -180.0f..180.0f (unnamed).
+void clampTo180(float* value)
+{
+    *value = bracket(-180.0f, *value, 180.0f);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo0To10__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to 0.0f..10.0f (unnamed).
+void clampTo0To10(float* value)
+{
+    *value = bracket(0.0f, *value, 10.0f);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo0To30__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to 0.0f..30.0f (unnamed).
+void clampTo0To30(float* value)
+{
+    *value = bracket(0.0f, *value, 30.0f);
+}
+#endif
+
+INCLUDE_ASM("camera/script/scriptalgorithms", clampTo10000__FPf);
+#ifdef SKIP_ASM
+// Clamps the float to -10000.0f..10000.0f (unnamed).
+void clampTo10000(float* value)
+{
+    *value = bracket(-10000.0f, *value, 10000.0f);
+}
+#endif

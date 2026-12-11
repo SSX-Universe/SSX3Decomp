@@ -153,3 +153,12 @@ INCLUDE_ASM("inline/festaterewards_1DF9D8", _$_18cFEStateTrophyRoom);
 INCLUDE_ASM("inline/festaterewards_1DF9D8", __19cFEStateRewardsRoom);
 
 INCLUDE_ASM("inline/festaterewards_1DF9D8", _$_19cFEStateRewardsRoom);
+
+INCLUDE_ASM("inline/festaterewards_1DF9D8", func_001E02C8__FPc);
+#ifdef SKIP_ASM
+// Returns the word at +0x4c of its argument (a member getter; the class is not known).
+int func_001E02C8(char* self)
+{
+    return *reinterpret_cast<int*>(self + 0x4c);
+}
+#endif

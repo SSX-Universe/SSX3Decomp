@@ -162,3 +162,17 @@ void sprintf(unsigned short* dest, const char* format, ...)
     USTR_vsprintf(dest, wideFormat, args);
 }
 #endif
+
+INCLUDE_ASM("util/bxustr", strToLower__FPc);
+#ifdef SKIP_ASM
+// Makes the string's ASCII letters lower case.
+void strToLower(char* string)
+{
+    while (*string) {
+        if (*string >= 'A' && *string <= 'Z') {
+            *string += 'a' - 'A';
+        }
+        string++;
+    }
+}
+#endif

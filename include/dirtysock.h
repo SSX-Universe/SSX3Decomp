@@ -21,6 +21,10 @@ void IopRpcShutdown(); // clears the flag IopRpcInit sets; initOnline calls it w
 void IopRpcVoipStop(); // network/gamecomm's voipStop calls it
 void IopRpcVoipStartSession(); // starts the VoIP session (IOP RPC command 4); voipStartSession calls it
 void IopRpcVoipStopSession(); // stops the VoIP session (IOP RPC command 5); voipStopSession calls it
+void IopRpcVoipStart(unsigned int address, int port, int port2); // connects the voice module to a peer
+int IopRpcVoipIsActive();
+void IopRpcVoipGetLevel(int* first, int* second);
+void IopRpcVoipSetLevel(int level, int unknown); // sets the voice level
 int IopRpcGetStatus();  // the VoIP state bits (voipGetStatus passes them on; IopRpcVoipIsActive tests bit 0)
 // The game's memory hooks for DirtySock (defined in online/lobbyman, called from the C library).
 void* LobbyAlloc(int size); // allocates a "Lobby" block

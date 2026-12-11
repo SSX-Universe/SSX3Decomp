@@ -4,6 +4,7 @@
 #include "dirtysock.h"
 #include "realmem.h"
 #include <stdio.h>
+#include "bx/memman.h"
 
 INCLUDE_ASM("network/dsockchannel", __13cDSockChannel);
 #ifdef SKIP_ASM
@@ -188,5 +189,21 @@ INCLUDE_ASM("network/dsockchannel", getLatency__C13cDSockChannel);
 float cDSockChannel::getLatency() const
 {
     return mLatency;
+}
+#endif
+
+INCLUDE_ASM("network/dsockchannel", RpcAlloc);
+#ifdef SKIP_ASM
+void* RpcAlloc(int size)
+{
+    return new ("RpcAlloc", 0x20000000, 0) char[size];
+}
+#endif
+
+INCLUDE_ASM("network/dsockchannel", NetFree);
+#ifdef SKIP_ASM
+void NetFree(void* ptr)
+{
+    delete[] (char*)ptr;
 }
 #endif

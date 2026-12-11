@@ -77,3 +77,13 @@ INCLUDE_ASM("inline/gamestate_243C80", __14cGFPodiumState);
 INCLUDE_ASM("inline/gamestate_243C80", _$_19cGFReplayStartState);
 
 INCLUDE_ASM("inline/gamestate_243C80", __19cGFReplayStartState);
+
+INCLUDE_ASM("inline/gamestate_243C80", func_00244230__Fv);
+#ifdef SKIP_ASM
+void func_00244230() {}
+#endif
+
+INCLUDE_ASM("inline/gamestate_243C80", func_00244238__Fv);
+#ifdef SKIP_ASM
+void func_00244238() {}
+#endif

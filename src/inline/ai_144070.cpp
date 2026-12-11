@@ -5,6 +5,11 @@
 #endif
 #include "ai/ai.h"
 
+INCLUDE_ASM("inline/ai_144070", OnLoseState__15cAIStateHandlerR3cAI);
+#ifdef SKIP_ASM
+void cAIStateHandler::OnLoseState(cAI& ai) {}
+#endif
+
 INCLUDE_ASM("inline/ai_144070", getDangerMan__C3cAI);
 
 INCLUDE_ASM("inline/ai_144070", getNumRiders__C3cAI);

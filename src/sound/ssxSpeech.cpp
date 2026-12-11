@@ -2406,3 +2406,12 @@ void cSSXAudio::StartDJIntro()
 }
 #endif
 
+INCLUDE_ASM("sound/ssxSpeech", StopTrackStartSpeech__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::StopTrackStartSpeech()
+{
+    if (GetMusicSys()->MUSIC_GetState() == 0x191) {
+        SPEECH_Purge(GetSpeechSys(), 0);
+    }
+}
+#endif

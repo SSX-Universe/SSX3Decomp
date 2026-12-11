@@ -8,6 +8,14 @@
 char D_004A2E38[] = "%s LOW";
 #endif
 
+INCLUDE_ASM("mem/memclass", func_002516F0);
+#ifdef SKIP_ASM
+void func_002516F0(void)
+{
+    MEM_fill(memclass, 0, sizeof(memclass));
+}
+#endif
+
 INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
