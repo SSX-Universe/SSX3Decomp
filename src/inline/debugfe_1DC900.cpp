@@ -16,3 +16,30 @@ INCLUDE_ASM("inline/debugfe_1DC900", purge__10cAppModule);
 INCLUDE_ASM("inline/debugfe_1DC900", gainFocus__10cAppModule);
 
 INCLUDE_ASM("inline/debugfe_1DC900", _$_12cDebugScreen);
+
+INCLUDE_ASM("inline/debugfe_1DC900", func_001DC970__FPc);
+#ifdef SKIP_ASM
+// Returns the word at +0x18 of its argument (a member getter; the class is not known).
+int func_001DC970(char* self)
+{
+    return *reinterpret_cast<int*>(self + 0x18);
+}
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DC900", func_001DC978__FPc);
+#ifdef SKIP_ASM
+// Returns the word at +0x20 of its argument (a member getter; the class is not known).
+int func_001DC978(char* self)
+{
+    return *reinterpret_cast<int*>(self + 0x20);
+}
+#endif
+
+INCLUDE_ASM("inline/debugfe_1DC900", func_001DC980__FPc);
+#ifdef SKIP_ASM
+// Copies the word at +0x10 to +0x14.
+void func_001DC980(char* self)
+{
+    *reinterpret_cast<int*>(self + 0x14) = *reinterpret_cast<int*>(self + 0x10);
+}
+#endif

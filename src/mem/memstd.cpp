@@ -1,5 +1,14 @@
 #include "common.h"
 #include "realmem.h"
+#include "bx/memman.h"
+
+INCLUDE_ASM("mem/memstd", MEM_blocksize__FPCv);
+#ifdef SKIP_ASM
+unsigned int MEM_blocksize(const void* ptr)
+{
+    return cMemMan::blockSize(ptr);
+}
+#endif
 
 INCLUDE_ASM("mem/memstd", MEM_size);
 #ifdef SKIP_ASM
@@ -58,5 +67,16 @@ int func_00252688(void* data, const char* text)
         reinterpret_cast<MEMINFO*>(reinterpret_cast<char*>(block) + reinterpret_cast<int*>(block)[-3])->Text = text;
     }
     return stored;
+}
+#endif
+
+INCLUDE_ASM("mem/memstd", MEM_resize__FPvUi);
+#ifdef SKIP_ASM
+void* MEM_resize(void* ptr, unsigned int size)
+{
+    MUTEX_lock(&cMemMan::m_mutex);
+    void* result = resizeBlock(ptr, size);
+    MUTEX_unlock(&cMemMan::m_mutex);
+    return result;
 }
 #endif

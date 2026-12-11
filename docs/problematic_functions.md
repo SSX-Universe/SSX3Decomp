@@ -1371,7 +1371,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   (74%). Retail has no entry test (a do-while shape), copies the base into v1, and stores the final 0 into
   `D_004A2760` from `v0` (the loop's exit test, known 0). Same behaviour.
 - Tried: pointer loop with an end local (74%), index loop (82.72%), do-while storing the exit test (76.61%).
-| fe/hudriderpart | `renderProgress__13cHUDRiderPartP6cRider` | 97.06% | equivalent | cHUDRadar::renderTracker (DevvyDont). Same reads, vertices, calls and stores. Only the loop optimizer differs in the two marker loops: retail keeps the layer mask (-0x3E1) in a saved register and rebuilds the rider-table address each pass; ours hoists the table address instead. |
+| fe/hudradar | `renderProgress__13cHUDRiderPartP6cRider` | 97.06% | equivalent | cHUDRadar::renderTracker (DevvyDont). Same reads, vertices, calls and stores. Only the loop optimizer differs in the two marker loops: retail keeps the layer mask (-0x3E1) in a saved register and rebuilds the rider-table address each pass; ours hoists the table address instead. |
 | _Unknown/func_0021FD38 | `renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef` | 98.38% | equivalent | PSP name (inlined there). Same calls, frame, slots, constants and statics (one, border and iconSize, each with its guard). Left: at the end, retail reloads cGraphicsMan::TheGraphicsMan after the font scale stores (ours loads it before them), and the text x loads at.x and centre.x into the opposite registers. Tried: the layer bump before the scale, in the call or as layer + 2 (95.95%), the scale before the colour (87.51%), x/y locals, a font local (95.63%), the text height after getMissionIdx (86.85%), at + centre as a vector (95.90%), the operands swapped. |
 
 ## `ai/motion/railslidemotion` — `cRailslideMotion::step` (99.65%)
@@ -1404,7 +1404,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   cBEProfileLib[10]) makes this function MATCH, but every user then compiles differently (with `operator[]` or with
   a conversion to cBEProfileLib*: beintreward, beintstat, beintscore, beintplayer, beintsavefile and belibrary drop),
   and the users index it as a plain [3][10] array in retail. How retail gets both isn't known.
-## `fe/hudriderpart` — `renderProgress__13cHUDRiderPartP6cRider`
+## `fe/hudradar` — `renderProgress__13cHUDRiderPartP6cRider`
 
 - DevvyDont's cHUDRadar::renderTracker (src/fe/ovstatetrophy.cpp), ported into tUnknownHUDRiderPart. The PSP build has
   no radar code to compare.

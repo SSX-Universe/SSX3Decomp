@@ -145,6 +145,7 @@ public:
 template <class TCallback>
 class DeletePersonaMenu : public cMenu {
 public:
+    DeletePersonaMenu(const TCallback& callback);
     virtual tMIR onCommand(cMenuItem* item, int command);
     void setpersonas(LobbyMan* lobby); // July 17 name; refreshes the items from the lobby personas
 

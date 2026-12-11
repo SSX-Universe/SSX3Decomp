@@ -1397,3 +1397,21 @@ void cSSXAudio::NextMapSong()
 }
 #endif
 
+INCLUDE_ASM("sound/ssxMusic", StopMusic__9cSSXAudio);
+#ifdef SKIP_ASM
+void cSSXAudio::StopMusic()
+{
+    GetMusicSys()->MUSIC_Stop();
+}
+#endif
+
+INCLUDE_ASM("sound/ssxMusic", RestartFrontEndMusic__9cSSXAudio);
+#ifdef SKIP_ASM
+// Starts the character select music again and puts back the music state (unnamed).
+void cSSXAudio::RestartFrontEndMusic()
+{
+    GetMusicSys()->unknownSlot2("charsel", 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
+    GetMusicSys()->SetStreamVolume(301);
+    GetMusicSys()->unknownSlot4(Unknown6290);
+}
+#endif

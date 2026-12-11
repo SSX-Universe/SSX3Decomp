@@ -122,6 +122,14 @@ char D_004A1070[] = "%d";
 char D_004A1078[] = "cHUDFX";
 #endif
 
+INCLUDE_ASM("ai/ridermetrix", getGrabTrickName__Fi);
+#ifdef SKIP_ASM
+const char* getGrabTrickName(int grab)
+{
+    return gStrTrickNameGrab[grab];
+}
+#endif
+
 INCLUDE_ASM("ai/ridermetrix", gGenTrickName__FPcPC13tTrickNameDefi);
 #ifdef SKIP_ASM
 // Appends a string to the name being built (the terminator is written once, at the end).
