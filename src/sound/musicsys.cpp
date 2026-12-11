@@ -3,6 +3,7 @@
 #include "path.h"
 #include "asyncfile.h"
 #include "sound/musicsys.h"
+#include "sound/pathxsnd.h"
 #include "sound/ssxaudio.h"
 #include "sound/soundsys.h"
 #include "sound/streamsys.h"
@@ -296,7 +297,7 @@ int cMusicStream::GetHandle()
     if (index < 0) {
         return -1;
     }
-    return *getMusicStreamSlot(index);
+    return getMusicStreamSlot(index)->Handle;
 }
 #endif
 

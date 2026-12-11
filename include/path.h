@@ -80,7 +80,7 @@ void PATH_sfxfade(int tracks, int target, int milliseconds);
 void PATH_setfadetime(unsigned int tracks, int value);
 void PATH_setfadetype(unsigned int tracks, int value);
 
-// The game's side (src/_Unknown/func_002AE*: the platform glue that NFL Street 2 has as pathsnd/pathreal5).
+// The game's side (sound/soundsys: the platform glue that NFL Street 2 has as pathsnd/pathreal5).
 unsigned int PATH_milliseconds(void);
 
 #endif // PATH_H

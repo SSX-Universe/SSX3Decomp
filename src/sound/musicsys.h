@@ -15,9 +15,9 @@ class cMonitor;
 class cMonitorInstance;
 class cMusicSys;
 
-// Returns the entry of gMusicStreamSlots for a PATH_getplayer result (_Unknown/getMusicStreamSlot).
-int* getMusicStreamSlot(int index);
-extern int* gMusicStreamSlots[];
+struct tPathPlayer;
+// Returns the gMusicStreamSlots entry for a PATH_getplayer result (sound/soundsys; sound/pathxsnd.h has the type).
+tPathPlayer* getMusicStreamSlot(int index);
 
 // Removes an owner's music bank (unnamed; _Unknown/pathxSND_unloadbank). It is a C function: a .c unit calls it too.
 extern "C" {

@@ -9,6 +9,7 @@
 extern "C" {
 #endif
 
+int printf(const char* format, ...); // newlib (0x4175C8: vfprintf to _impure_ptr->_stdout)
 int sprintf(char* str, const char* format, ...);
 int sscanf(const char* str, const char* format, ...);
 int vsprintf(char* str, const char* format, va_list args);

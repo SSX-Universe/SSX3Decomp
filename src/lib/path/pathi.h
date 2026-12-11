@@ -94,7 +94,7 @@ void PATHI_customvolumefade(PATHTRACK* track, int target, int time);
 void PATHI_customsfxfade(PATHTRACK* track, int target, int time);
 void PATHI_customdrylevelfade(PATHTRACK* track, int target, int time);
 
-// The game glue (src/_Unknown/func_002AE*), C++ like the library.
+// The game glue (sound/soundsys), C++ like the library.
 int PATHI_memsize(int requests, int priority);
 int PATHI_createplayer(char* name, SNDPLAYOPTS* opts, int count, int maxchunks, char* mem, int size);
 void PATHI_serviceplayers(int reset);
