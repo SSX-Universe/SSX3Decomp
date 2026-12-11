@@ -233,6 +233,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateprofile` | 18 | 0 | 0 | 18 |
 | `inline/festateoptions_1DDEE8` | 18 | 0 | 0 | 18 |
 | `inline/movenode_360DA0` | 18 | 0 | 0 | 18 |
+| `inline/movieplayer_42E278` | 18 | 0 | 0 | 18 |
 | `inline/uiicon_3A4DF0` | 18 | 0 | 0 | 18 |
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
@@ -336,6 +337,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/effectmodifier_360C98` | 12 | 0 | 0 | 12 |
 | `inline/festatenetcreate_1E0CA0` | 12 | 0 | 0 | 12 |
 | `inline/festatenetmainmenu_1E0E98` | 12 | 0 | 0 | 12 |
+| `inline/ps2sonycodec_42E020` | 12 | 0 | 0 | 12 |
 | `inline/rollermodifier_361C78` | 12 | 0 | 0 | 12 |
 | `inline/uiscreen_3A5B98` | 12 | 0 | 0 | 12 |
 | `intersect/worldsphere` | 12 | 0 | 0 | 12 |
@@ -1016,29 +1018,15 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_Unknown/tParticleEmitter_ctor` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackat` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/FILE_loadpackatz` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/GetCodecIData` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetFirstFrame` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/GetFrame` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/HasCodec` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/IsAudioFinished` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/IsTimeForDecode` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/Pause` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetoverhead` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/SNDPLATFORM_packetplaycreate` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/UnPause` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/Update` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/___Q24RCMP11Ps2AvPlayer` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/___Q24RCMP11RCMP_SYSTEM` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/___Q24RCMP5CODEC` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003ADDC0` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003ADE08` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003ADE58` | 1 | 0 | 0 | 1 |
@@ -1269,22 +1257,6 @@ Only files with at least one Matching or Partial function are listed here; files
 | `_UnknownLib/func_003E4968` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6428` | 1 | 0 | 0 | 1 |
 | `_UnknownLib/func_003E6690` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E0B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E0C0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E200` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E2B0` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E308` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E310` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E318` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E320` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E328` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E350` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E378` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E3A8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E3D8` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E418` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E458` | 1 | 0 | 0 | 1 |
-| `_UnknownLib/func_0042E4C8` | 1 | 0 | 0 | 1 |
 | `ai/all_in_one_ai_stubs` | 1 | 0 | 0 | 1 |
 | `ai/control/bumpcontrol` | 1 | 0 | 0 | 1 |
 | `av/ps2/ps2audioplayer` | 1 | 0 | 0 | 1 |
@@ -3358,14 +3330,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `FILE_loadpackatz` | Matching | 98.86% | 352 |
 
-### `_UnknownLib/GetCodecIData`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::GetCodecIData` | Matching | 100.00% | 8 |
-
 ### `_UnknownLib/GetFirstFrame`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3382,14 +3346,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::Ps2AvPlayer::GetFrame(float)` | Matching | 95.00% | 80 |
 
-### `_UnknownLib/HasCodec`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::HasCodec` | Matching | 75.00% | 16 |
-
 ### `_UnknownLib/IsAudioFinished`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3405,78 +3361,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `RCMP::Ps2AvPlayer::IsTimeForDecode` | Matching | 98.21% | 224 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL_CreateFrame`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 0.00% | 144 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___dl`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 0.00% | 40 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, void *)` | Matching | 0.00% | 8 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E150`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___nw_0042E1C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int)` | Matching | 0.00% | 64 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vd`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 0.00% | 40 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, void *)` | Matching | 0.00% | 8 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E120`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
-
-### `_UnknownLib/PS2_SONY_CODEC_INTERNAL___vn_0042E180`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int)` | Matching | 0.00% | 64 |
 
 ### `_UnknownLib/Pause`
 
@@ -3510,14 +3394,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `RCMP::Ps2AvPlayer::UnPause` | Matching | 87.50% | 32 |
 
-### `_UnknownLib/Update`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::AV_MS_TIMER::Update` | Matching | 94.12% | 136 |
-
 ### `_UnknownLib/___Q24RCMP11Ps2AvPlayer`
 
 1 matching, 0 partial, 0 not started (1 total)
@@ -3525,22 +3401,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `RCMP::Ps2AvPlayer::~Ps2AvPlayer(void)` | Matching | 98.81% | 336 |
-
-### `_UnknownLib/___Q24RCMP11RCMP_SYSTEM`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::RCMP_SYSTEM::~RCMP_SYSTEM(void)` | Matching | 100.00% | 48 |
-
-### `_UnknownLib/___Q24RCMP5CODEC`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::CODEC::~CODEC(void)` | Matching | 0.00% | 56 |
 
 ### `_UnknownLib/func_003ADDC0`
 
@@ -5381,134 +5241,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `TIMER_setvideomode` | Matching | 100.00% | 96 |
-
-### `_UnknownLib/func_0042E0B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0042E0B0()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E0C0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0042E0C0()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E200`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `PS2_SONY_CODEC_INTERNAL type_info function` | Matching | 0.00% | 120 |
-
-### `_UnknownLib/func_0042E2B0`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::CODEC type_info function` | Matching | 0.00% | 64 |
-
-### `_UnknownLib/func_0042E308`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0042E308()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E310`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new [](unsigned int, void *)` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E318`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `func_0042E318()` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E320`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new(unsigned int, void *)` | Matching | 100.00% | 8 |
-
-### `_UnknownLib/func_0042E328`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator delete [](void *)` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_0042E350`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator delete(void *)` | Matching | 90.00% | 40 |
-
-### `_UnknownLib/func_0042E378`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new [](unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
-
-### `_UnknownLib/func_0042E3A8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new(unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
-
-### `_UnknownLib/func_0042E3D8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new [](unsigned int)` | Matching | 93.12% | 64 |
-
-### `_UnknownLib/func_0042E418`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER::operator new(unsigned int)` | Matching | 93.12% | 64 |
-
-### `_UnknownLib/func_0042E458`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::DECODER type_info function` | Matching | 0.00% | 64 |
-
-### `_UnknownLib/func_0042E4C8`
-
-1 matching, 0 partial, 0 not started (1 total)
-
-| Function | Status | Match % | Size |
-|---|---|---|---|
-| `RCMP::RCMP_SYSTEM type_info function` | Matching | 0.00% | 64 |
 
 ### `ai/ai`
 
@@ -13883,6 +13615,31 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMoveNode::fadeEffectModifier` | Matching | 0.00% | 40 |
 | `cObjectNode::~cObjectNode(void)` | Matching | 0.00% | 40 |
 
+### `inline/movieplayer_42E278`
+
+18 matching, 0 partial, 0 not started (18 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `RCMP::DECODER::GetCodecIData` | Matching | 100.00% | 8 |
+| `func_0042E308()` | Matching | 100.00% | 8 |
+| `RCMP::DECODER::operator new [](unsigned int, void *)` | Matching | 100.00% | 8 |
+| `func_0042E318()` | Matching | 100.00% | 8 |
+| `RCMP::DECODER::operator new(unsigned int, void *)` | Matching | 100.00% | 8 |
+| `RCMP::RCMP_SYSTEM::~RCMP_SYSTEM(void)` | Matching | 100.00% | 48 |
+| `RCMP::AV_MS_TIMER::Update` | Matching | 94.12% | 136 |
+| `RCMP::DECODER::operator new [](unsigned int)` | Matching | 93.12% | 64 |
+| `RCMP::DECODER::operator new(unsigned int)` | Matching | 93.12% | 64 |
+| `RCMP::DECODER::operator new [](unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
+| `RCMP::DECODER::operator new(unsigned int, char const *, int, int, int)` | Matching | 91.67% | 48 |
+| `RCMP::DECODER::operator delete [](void *)` | Matching | 90.00% | 40 |
+| `RCMP::DECODER::operator delete(void *)` | Matching | 90.00% | 40 |
+| `RCMP::DECODER::HasCodec` | Matching | 75.00% | 16 |
+| `RCMP::CODEC::~CODEC(void)` | Matching | 0.00% | 56 |
+| `RCMP::CODEC type_info function` | Matching | 0.00% | 64 |
+| `RCMP::DECODER type_info function` | Matching | 0.00% | 64 |
+| `RCMP::RCMP_SYSTEM type_info function` | Matching | 0.00% | 64 |
+
 ### `inline/musicsys_2BAC30`
 
 14 matching, 0 partial, 0 not started (14 total)
@@ -14299,6 +14056,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPS2ExecutionMan::~cPS2ExecutionMan(void)` | Matching | 0.00% | 48 |
 | `cPS2ExecutionMan::getCurrentThreadId` | Matching | 0.00% | 32 |
+
+### `inline/ps2sonycodec_42E020`
+
+12 matching, 0 partial, 0 not started (12 total)
+
+| Function | Status | Match % | Size |
+|---|---|---|---|
+| `func_0042E0B0()` | Matching | 100.00% | 8 |
+| `func_0042E0C0()` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::CreateFrame(unsigned int, unsigned int)` | Matching | 0.00% | 144 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, void *)` | Matching | 0.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, void *)` | Matching | 0.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete [](void *)` | Matching | 0.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator delete(void *)` | Matching | 0.00% | 40 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int, char const *, int, int, int)` | Matching | 0.00% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::operator new [](unsigned int)` | Matching | 0.00% | 64 |
+| `PS2_SONY_CODEC_INTERNAL::operator new(unsigned int)` | Matching | 0.00% | 64 |
+| `PS2_SONY_CODEC_INTERNAL type_info function` | Matching | 0.00% | 120 |
 
 ### `inline/punchfx_2F7BA0`
 
