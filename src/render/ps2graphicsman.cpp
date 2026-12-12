@@ -2808,13 +2808,51 @@ unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 
 INCLUDE_ASM("render/ps2graphicsman", ComputeNetMatrix__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
+// t4Matrix's product (b * a, as t4Matrix::operator*) as a free function returning a local, the way DevvyDont's
+// //100% bodies form it; the member operator* forms the addresses in another order. Also used by the snow boxes.
+static inline t4Matrix t4MatrixProduct(const t4Matrix& a, const t4Matrix& b)
+{
+    t4Matrix d;
+    asm volatile("lqc2 $vf4, 0x0(%1)\n"
+                 "lqc2 $vf5, 0x10(%1)\n"
+                 "lqc2 $vf6, 0x20(%1)\n"
+                 "lqc2 $vf7, 0x30(%1)\n"
+                 "lqc2 $vf8, 0x0(%2)\n"
+                 "lqc2 $vf9, 0x10(%2)\n"
+                 "lqc2 $vf10, 0x20(%2)\n"
+                 "lqc2 $vf11, 0x30(%2)\n"
+                 "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                 "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                 "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                 "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                 "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                 "sqc2 $vf12, 0x0(%0)\n"
+                 "sqc2 $vf13, 0x10(%0)\n"
+                 "sqc2 $vf14, 0x20(%0)\n"
+                 "sqc2 $vf15, 0x30(%0)"
+                 :
+                 : "r"(&d), "r"(&a), "r"(&b)
+                 : "memory");
+    return d;
+}
+
 // Rebuilds the clip transform (Unknown6B30) and the view products Unknown5800 and Unknown58A0 from the current
 // view, then hands the matrices to the defer manager.
 void cPS2GraphicsMan::ComputeNetMatrix()
 {
     Unknown6B90 = 1;
-    const t4Matrix& other = Unknown6AF0;
-    Unknown6B30 = *CurrentView * other;
+    Unknown6B30 = t4MatrixProduct(Unknown6AF0, *CurrentView);
     Unknown5780 = *CurrentView;
     Unknown5800 = Unknown5780 * Unknown57C0;
     Unknown58A0 = Unknown5780 * Unknown5860;
@@ -3718,44 +3756,6 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 #ifdef SKIP_ASM
-// The box-to-screen product as DevvyDont's //100% body writes it: a free function of (view, box) whose result is a
-// local returned by value (t4Matrix::operator* is a member, which forms the addresses in another order).
-static inline t4Matrix snowBoxMatrix(const t4Matrix& a, const t4Matrix& b)
-{
-    t4Matrix d;
-    asm volatile("lqc2 $vf4, 0x0(%1)\n"
-                 "lqc2 $vf5, 0x10(%1)\n"
-                 "lqc2 $vf6, 0x20(%1)\n"
-                 "lqc2 $vf7, 0x30(%1)\n"
-                 "lqc2 $vf8, 0x0(%2)\n"
-                 "lqc2 $vf9, 0x10(%2)\n"
-                 "lqc2 $vf10, 0x20(%2)\n"
-                 "lqc2 $vf11, 0x30(%2)\n"
-                 "vmulax.xyzw ACC, $vf4, $vf8x\n"
-                 "vmadday.xyzw ACC, $vf5, $vf8y\n"
-                 "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
-                 "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
-                 "vmulax.xyzw ACC, $vf4, $vf9x\n"
-                 "vmadday.xyzw ACC, $vf5, $vf9y\n"
-                 "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
-                 "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
-                 "vmulax.xyzw ACC, $vf4, $vf10x\n"
-                 "vmadday.xyzw ACC, $vf5, $vf10y\n"
-                 "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
-                 "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
-                 "vmulax.xyzw ACC, $vf4, $vf11x\n"
-                 "vmadday.xyzw ACC, $vf5, $vf11y\n"
-                 "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
-                 "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
-                 "sqc2 $vf12, 0x0(%0)\n"
-                 "sqc2 $vf13, 0x10(%0)\n"
-                 "sqc2 $vf14, 0x20(%0)\n"
-                 "sqc2 $vf15, 0x30(%0)"
-                 :
-                 : "r"(&d), "r"(&a), "r"(&b)
-                 : "memory");
-    return d;
-}
 
 // Queues a VU1 job for one snow box's flakes: the box-to-screen matrix, two constant vectors and the box's first
 // five quadwords, then the particle microprogram, drawn with alpha sort mode 2.
@@ -3767,7 +3767,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     if (Unknown6B90 == 0) {
         ComputeNetMatrix();
     }
-    t4Matrix matrix = snowBoxMatrix(Unknown5860, data.mSnowBoxToWorldMatrix);
+    t4Matrix matrix = t4MatrixProduct(Unknown5860, data.mSnowBoxToWorldMatrix);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     q[0] = 0x1000000D;
@@ -3807,7 +3807,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     if (Unknown6B90 == 0) {
         ComputeNetMatrix();
     }
-    t4Matrix matrix = snowBoxMatrix(Unknown5860, data.mSnowBoxToWorldMatrix);
+    t4Matrix matrix = t4MatrixProduct(Unknown5860, data.mSnowBoxToWorldMatrix);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     q[0] = 0x1000000D;
