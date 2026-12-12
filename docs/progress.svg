@@ -29,11 +29,11 @@
   <rect x="609.8" y="146" width="6.1" height="18" class="partial"/>
   <text x="24" y="178" class="detail">13,911 of 14,059 functions matched · 146 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">96.57%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">96.58%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="206" width="571.7" height="18" rx="4" class="done"/>
   <rect x="595.7" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">347,908 of 360,277 bytes of game data in C++ (.data, .rodata, .sdata; SDK/libc data and compiler literal pools left out)</text>
+  <text x="24" y="238" class="detail">347,952 of 360,277 bytes of game data in C++ (.data, .rodata, .sdata; SDK/libc data and compiler literal pools left out)</text>
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>
   <text x="24" y="304" class="label">Function names</text>
