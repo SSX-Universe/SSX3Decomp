@@ -2709,7 +2709,15 @@ INCLUDE_ASM("fe/festaterewards", updateMedalsList__16cFEStatePeakRoomi);
 // Shows one row for each of the trophy event's medals: a cross, or the medal won and a check mark.
 void cFEStatePeakRoom::updateMedalsList(int trophy)
 {
-    int numMedals = getNumMedals(mPeakNum, trophy);
+    int numMedals;
+    cBERewardInterface* reward;
+    cUIIcon** icons = mpMedals;
+    cUIIcon** backgrounds = mpMedalsBackground;
+    cUIText** texts = mpMedalsText;
+    cUIThing** textBackgrounds = mpMedalsTextBackground;
+    cUIIcon** checkMarks = mpMedalsCheckMark;
+    cUIIcon** crossMarks = mpMedalsCrossMark;
+    numMedals = getNumMedals(mPeakNum, trophy);
     for (int i = 0; i < 5; i++) {
         mpMedals[i]->setVisible(false);
         mpMedalsBackground[i]->setVisible(false);
@@ -2718,20 +2726,20 @@ void cFEStatePeakRoom::updateMedalsList(int trophy)
         mpMedalsCheckMark[i]->setVisible(false);
         mpMedalsCrossMark[i]->setVisible(false);
     }
-    cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
+    reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
     for (int j = 0; j < numMedals; j++) {
         int medal = getChallengeMedal(mUserNum, mCharID, mPeakNum, trophy, j);
-        setChallengeName(mpMedalsText[j], mPeakNum, trophy, j);
-        mpMedalsText[j]->setVisible(true);
-        mpMedalsTextBackground[j]->setVisible(true);
-        mpMedalsBackground[j]->setVisible(true);
+        setChallengeName(texts[j], mPeakNum, trophy, j);
+        texts[j]->setVisible(true);
+        textBackgrounds[j]->setVisible(true);
+        backgrounds[j]->setVisible(true);
         if (medal != -1) {
             const tMedalInfo* info = reward->getMedal(trophy, medal);
-            mpMedals[j]->setElement(getEngine()->getElement(GetHashValue32(info->mpIconName)));
-            mpMedals[j]->setVisible(true);
-            mpMedalsCheckMark[j]->setVisible(true);
+            icons[j]->setElement(getEngine()->getElement(GetHashValue32(info->mpIconName)));
+            icons[j]->setVisible(true);
+            checkMarks[j]->setVisible(true);
         } else {
-            mpMedalsCrossMark[j]->setVisible(true);
+            crossMarks[j]->setVisible(true);
         }
     }
 }

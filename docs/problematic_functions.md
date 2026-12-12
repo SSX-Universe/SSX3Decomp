@@ -657,9 +657,8 @@ loads it first, so the copy and the qmtc2 use other registers (v1/a0 for v0/v1).
 init, a const local, a separate assignment (worse), `info.Inorm * -1.0f` and the PSP's unary minus (same).
 include/vector.h was on hold (bulletin 103/106), so a clobber on the binary operator- wasn't tried.
 
-## fe/festaterewards: three partials
+## fe/festaterewards: updateMarkers
 
-- `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's 2026-12-10 (agent-1): DevvyDont's array pointer locals for the second loop 99.95% (with or without a function-scope i); a function-scope i alone 99.98%.
 - `updateMarkers__20cFEStateMountainRoom` (91.34%, equivalent): six marker counters live on the stack with their
   strength-reduced offsets. 2026-12-10 (agent-1): each marker written as DevvyDont does, `if (level < 4)
   setElement(done) else setElement(not done)` then `markers[count++]->setVisible(true)`, in place of one ternary
@@ -671,8 +670,6 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
   2026-12-12 (manager, 5 tries): race markers through `this->` (91.34%), the increment as its own statement
   (91.26%), `*(mpRaceMarkers + numRace)` for the race case only (83.78%, but 1092 bytes against 1088), the same
   for all six arrays (59.36%) or all but the increments (62.32%). 2026-12-12 (w2, DevvyDont //100% body): retail recomputes `this + 0x58` (mpRaceMarkers) in the race arm and merges its done/not-done stores like the other five arms; ours hoists that address out of the loops into a stack slot (an eighth loop invariant), leaves the race arm unmerged and is 36 bytes bigger. Tried: an element-first store helper like DevvyDont's setMarkerElem (91.34, no change), an int level (89.48), the event enum names, a const event (91.34), a raceMarkers local per trophy (85.08, 1092 bytes), a ternary element (72.48).
-- `updateMedalsList__16cFEStatePeakRoomi` (99.98%, equivalent): two strength-reduced pointers use each other's
-  stack spill slot. Tried: shared or separate loop counters and locals declared in other places. 2026-12-11 (w2): a text local for setChallengeName + setVisible (94.58), unsigned j (99.33), a background local (93.72), a function-scope j (99.98), pointer arithmetic for the background (97.31), a do/while (94.46), static_cast<cUIThing*> on the background in either loop (99.98), the medal test inverted (76.74). No gain.
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
 
 ## bx/ps2main: cPS2ExecutionMan thread flags (MATCH, only with `volatile`)
