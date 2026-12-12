@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,911 | 98.95% |
-| Partial | 146 | 1.04% |
+| Matching | 13,912 | 98.95% |
+| Partial | 145 | 1.03% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,843,956 of 3,135,756 bytes (90.69%).
+Code matched: 2,844,700 of 3,135,756 bytes (90.72%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -102,7 +102,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `network/gamecomm` | 45 | 0 | 0 | 45 |
 | `online/sharedloginman` | 45 | 0 | 0 | 45 |
 | `fe/festatecharsetup` | 44 | 0 | 0 | 44 |
-| `sound/speechsys` | 43 | 1 | 0 | 44 |
+| `sound/speechsys` | 44 | 0 | 0 | 44 |
 | `inline/loadscreens_245228` | 42 | 0 | 0 | 42 |
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `be/beintnewrace` | 41 | 0 | 0 | 41 |
@@ -14321,7 +14321,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailManNode::unloadSection(unsigned int)` | Matching | 99.91% | 128 |
 | `cRailManNode::disableRail(int)` | Matching | 99.25% | 536 |
 | `cRailManNode::enableRail(int)` | Matching | 99.00% | 400 |
-| `cRailManNode::addRail(tResourceID, int)` | Matching | 98.30% | 264 |
+| `cRailManNode::addRail(tResourceID, int)` | Matching | 98.45% | 264 |
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 98.20% | 224 |
 | `cRailManNode::~cRailManNode(void)` | Matching | 97.34% | 152 |
 | `cRailManNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
@@ -19100,7 +19100,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/speechsys`
 
-43 matching, 1 partial, 0 not started (44 total)
+44 matching, 0 partial, 0 not started (44 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19121,12 +19121,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::~cSpeechInstance(void)` | Matching | 99.96% | 336 |
 | `cSpeechInstance::IsReady` | Matching | 99.92% | 144 |
 | `cSpeechSys::cSpeechSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.84% | 752 |
+| `cSpeechInstance::FindBank(int)` | Matching | 99.77% | 744 |
 | `cSpeechSys::SPEECH_SampleChangeCallback(cMonitorInstance *)` | Matching | 99.70% | 224 |
 | `cSpeechSys::SPEECH_StreamEndCallback(cMonitorInstance *)` | Matching | 99.70% | 224 |
 | `cSpeechSys::~cSpeechSys(void)` | Matching | 99.69% | 400 |
 | `cSpeechInstance::LoadSlot(int, char *, int, int)` | Matching | 99.48% | 840 |
 | `cSpeechInstance::LoadConfig(int, int, int)` | Matching | 99.45% | 520 |
-| `cSpeechInstance::FindBank(int)` | Partial | 99.12% | 744 |
 | `GetLanguageFromName(const char*)` | Matching | 98.61% | 288 |
 | `LoadSpeechBank(const char*, int, void*)` | Matching | 98.23% | 248 |
 | `cSpeechSys::SPEECH_Init` | Matching | 97.92% | 192 |
