@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,876 | 98.70% |
-| Partial | 181 | 1.29% |
+| Matching | 13,881 | 98.73% |
+| Partial | 176 | 1.25% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,787,580 of 3,135,756 bytes (88.90%).
+Code matched: 2,792,148 of 3,135,756 bytes (89.04%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -112,7 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 40 | 0 | 0 | 40 |
-| `lib/spch/spchpick` | 37 | 3 | 0 | 40 |
+| `lib/spch/spchpick` | 38 | 2 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
@@ -127,7 +127,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintbolt` | 36 | 0 | 0 | 36 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
-| `sound/crowdsys` | 35 | 1 | 0 | 36 |
+| `sound/crowdsys` | 36 | 0 | 0 | 36 |
 | `be/bedbbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/lobbyapi` | 35 | 0 | 0 | 35 |
@@ -260,7 +260,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
 | `mem/memalloc` | 17 | 0 | 0 | 17 |
 | `online/voipman` | 17 | 0 | 0 | 17 |
-| `realcore/file/cmn/locatbig` | 16 | 1 | 0 | 17 |
+| `realcore/file/cmn/locatbig` | 17 | 0 | 0 | 17 |
 | `scripter/scriptobjcammgr` | 17 | 0 | 0 | 17 |
 | `ui/uiengine` | 17 | 0 | 0 | 17 |
 | `ui/uistate` | 17 | 0 | 0 | 17 |
@@ -329,7 +329,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 13 | 0 | 0 | 13 |
 | `object/railmodifier` | 11 | 2 | 0 | 13 |
 | `render/ps2lightman` | 13 | 0 | 0 | 13 |
-| `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
+| `snd/cmn/smidi` | 12 | 1 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/worldlightman` | 13 | 0 | 0 | 13 |
@@ -416,7 +416,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/railslidemotion` | 7 | 2 | 0 | 9 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
-| `dirtysock/dirtyelf` | 8 | 1 | 0 | 9 |
+| `dirtysock/dirtyelf` | 9 | 0 | 0 | 9 |
 | `dirtysock/netconnps2` | 9 | 0 | 0 | 9 |
 | `fe/festatecharselect` | 9 | 0 | 0 | 9 |
 | `fe/festatecredits` | 9 | 0 | 0 | 9 |
@@ -4210,14 +4210,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/dirtyelf`
 
-8 matching, 1 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `_DirtyElfValidateHeader` | Matching | 100.00% | 24 |
 | `_DirtyElfGetSectionByName` | Matching | 100.00% | 168 |
 | `_DirtyElfGetSectionOffset` | Matching | 100.00% | 64 |
-| `_DirtyElfRelocateSection` | Partial | 99.01% | 608 |
+| `_DirtyElfRelocateSection` | Matching | 99.34% | 608 |
 | `DirtyElfParse` | Matching | 98.03% | 264 |
 | `DirtyElfGetSymbolAddrByName` | Matching | 97.83% | 184 |
 | `DirtyElfGetSymbolAddrByIndex` | Matching | 96.67% | 120 |
@@ -12467,7 +12467,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-37 matching, 3 partial, 0 not started (40 total)
+38 matching, 2 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12491,9 +12491,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
 | `iSPCH_TestMatchParms` | Matching | 99.28% | 560 |
 | `iSPCH_ChooseSentenceIteratively` | Matching | 99.19% | 504 |
+| `iSPCH_MakeSampleRequests` | Matching | 99.14% | 528 |
 | `iSPCH_PlayChosen` | Matching | 99.10% | 760 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
-| `iSPCH_MakeSampleRequests` | Partial | 98.75% | 528 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
 | `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
 | `iSPCH_CheckTemplateSample` | Matching | 97.92% | 192 |
@@ -15029,7 +15029,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/locatbig`
 
-16 matching, 1 partial, 0 not started (17 total)
+17 matching, 0 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15044,7 +15044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BIG_locate` | Matching | 100.00% | 48 |
 | `BIG_locatez` | Matching | 100.00% | 48 |
 | `BIG_locatemany` | Matching | 100.00% | 144 |
-| `BIG_locateentryz` | Partial | 99.14% | 1400 |
+| `BIG_locateentryz` | Matching | 99.71% | 1400 |
 | `BIG_debuginfo(const void*, int*, unsigned int*)` | Matching | 98.68% | 304 |
 | `BIG_count` | Matching | 97.22% | 144 |
 | `BIG_name` | Matching | 95.45% | 88 |
@@ -17458,16 +17458,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-11 matching, 2 partial, 0 not started (13 total)
+12 matching, 1 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDI_midiparsenoteoff(int, int, int)` | Matching | 100.00% | 160 |
 | `SNDI_midiparsecontrol(int, SNDMIDICHAN*, int, int)` | Matching | 100.00% | 488 |
+| `SNDI_midiprocesstick(int)` | Matching | 100.00% | 520 |
 | `SNDI_midiserver()` | Matching | 100.00% | 288 |
 | `SNDmidiinit` | Matching | 100.00% | 168 |
 | `SNDmidirestore` | Matching | 99.38% | 64 |
-| `SNDI_midiprocesstick(int)` | Partial | 98.65% | 520 |
 | `SNDI_midiupdatefade(int)` | Matching | 98.44% | 256 |
 | `SNDI_midiparsepitchbend(int, SNDMIDICHAN*, int, int)` | Matching | 98.28% | 232 |
 | `SNDseqstop` | Matching | 98.21% | 224 |
@@ -18739,7 +18739,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/crowdsys`
 
-35 matching, 1 partial, 0 not started (36 total)
+36 matching, 0 partial, 0 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18758,13 +18758,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tCrowdInstance::UpdateSwell(cBankMonitorInstance *, float)` | Matching | 99.98% | 240 |
 | `tCrowdInstance::StopSwell` | Matching | 99.96% | 104 |
 | `tCrowdInstance::Update` | Matching | 99.84% | 3664 |
+| `tCrowdInstance::AddSound(cSndPlayOpts &, int)` | Matching | 99.69% | 1512 |
 | `cCrowdSys::CROWD_ReadSection(FileParser &)` | Matching | 99.19% | 640 |
 | `cCrowdSys::~cCrowdSys(void)` | Matching | 99.11% | 456 |
 | `cCrowdSys::CROWD_Init(char const *, char const *, int, int)` | Matching | 99.02% | 448 |
 | `tCrowdInstance::PlayTrick(int)` | Matching | 98.99% | 424 |
 | `tCrowdInstance::PlayFall(int)` | Matching | 98.99% | 424 |
 | `tCrowdInstance::StopSlot(int, float)` | Matching | 98.72% | 320 |
-| `tCrowdInstance::AddSound(cSndPlayOpts &, int)` | Partial | 98.69% | 1512 |
 | `cCrowdSys::CROWD_Free` | Matching | 98.48% | 264 |
 | `cCrowdSys::CROWD_Play(int)` | Matching | 97.50% | 160 |
 | `cCrowdSys::CROWD_StopAll` | Matching | 96.81% | 144 |
