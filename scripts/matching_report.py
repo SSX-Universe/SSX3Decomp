@@ -590,7 +590,18 @@ def write_graphic(final, snapshot_date):
             unit_done[r[0]] &= r[4] == "Matching"
         lits = [r for r in inv if r["cls"] == "literal"]
         lit_total = sum(r["size"] for r in lits)
+        # A vtable is compiler output from its class declaration (emitted where the class's #pragma implementation
+        # is): it counts once the C++ build emits it with retail's bytes and relocations (scripts/vtable_check.py),
+        # whatever the state of the constructors that store it.
+        try:
+            import vtable_check
+            same_vtables = vtable_check.identical_vtables()
+        except Exception as e:  # no objdiff objects yet
+            print("vtable check unavailable:", e)
+            same_vtables = None
         def lit_is_done(r):
+            if same_vtables is not None and r["name"].startswith(("_vt$", "_vt.")):
+                return r["name"] in same_vtables
             readers = r["funcs"] & func_names  # rodata tables that point at it aren't readers
             if readers:
                 return readers <= matched
@@ -604,6 +615,8 @@ def write_graphic(final, snapshot_date):
                     elif r["cls"] == "literal" and not lit_is_done(r):
                         rd = sorted(r["funcs"] & func_names)
                         why = ("literal read by " + ",".join(f for f in rd if f not in matched)) if rd else "literal, data-only, owner not fully matched"
+                        if same_vtables is not None and r["name"].startswith(("_vt$", "_vt.")):
+                            why = "vtable differs from the C++ build's (or isn't emitted)"
                     else:
                         continue
                     out.write(f"{r['addr']:08X}\t{r['size']}\t{r['sec']}\t{r['owner'] or r['unit'] or '?'}\t{r['name']}\t{why}\n")
