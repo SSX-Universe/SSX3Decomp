@@ -357,8 +357,9 @@ void cGroundMotion::step()
                       cosine);
     float leanForce = (snowForce <? surfData->Gravity * 2.0f) / cosine; // g++ <? / >? in place of fMin/fMax in this function: closer to retail
     t4Vector leanDir = GroundNormal * cosine + DigDir * sine;
+    snowForce -= leanForce;
     t4Vector gravity(0.0f, 0.0f, -surfData->Gravity, 0.0f);
-    t4Vector accel = GroundNormal * (snowForce - leanForce) + leanDir * leanForce + SlipDir * (slipForce + boostForce) +
+    t4Vector accel = GroundNormal * snowForce + leanDir * leanForce + SlipDir * (slipForce + boostForce) +
                      DigDir * digForce + gravity;
     if (!mAllowNaturalAir) {
         accel += GroundNormal * -1000.0f;
@@ -427,16 +428,17 @@ void cGroundMotion::step()
         float flare = surfData->TurnKickFlare;
         // cps2kph in the PSP build.
         float kickAngle = deg2rad(cfmGraphEval(kMaxTurnKickAngle, relSpeed * 0.036f));
-        float kick = (flare * ((1.0f - lean * lean) * 0.4f) + 1.1f) * lean * kickAngle / (Crouch.Value * 0.9955681f + 1.0f);
+        float kick = (flare * ((1.0f - lean * lean) * 0.4f) + 1.1f) * lean * kickAngle;
+        kick /= Crouch.Value * 0.9955681f + 1.0f;
         kick *= cfmGraphEval(kKickAngleSpeed, relSpeed * 0.036f);
         angle += kick;
         if (relVel * SlipDir < 0.0f) {
             angle = -angle;
         }
-        t4Vector side = GroundNormal % t4Vector::ZAxis;
         float rate = (surfData->TurnHeadAdjustRate * (relSpeed * 1e-06f) * relSpeed * dt <? 1.0f);
-        float sideLen = ~side;
         t4Vector downhill;
+        t4Vector side = GroundNormal % t4Vector::ZAxis;
+        float sideLen = ~side;
         if (sideLen > 0.001f) {
             side /= sideLen;
             downhill = GroundNormal % side;
@@ -510,14 +512,11 @@ void cGroundMotion::step()
     }
 
     // Slow riders facing forward turn with the lean.
-    float frontDot;
-    if (relSpeed > 0.0f) {
-        frontDot = relVel * getFront() / relSpeed;
-    } else {
-        frontDot = 0.0f;
-    }
+    float frontDot = 0.0f < relSpeed ? relVel * getFront() / relSpeed : 0.0f;
+    frontDot = frontDot - 0.1f >? 0.0f;
     // cps2kph in the PSP build.
-    turn -= EA::Math::fMax(frontDot - 0.1f, 0.0f) * Lean.Value * cfmGraphEval(kLowSpeedRotation, relSpeed * 0.036f);
+    float lowSpeedTurn = cfmGraphEval(kLowSpeedRotation, relSpeed * 0.036f);
+    turn -= frontDot * Lean.Value * lowSpeedTurn;
     if (turn != 0.0f) {
         rotateOrientation(GroundNormal, turn);
     }
@@ -562,8 +561,8 @@ void cGroundMotion::step()
             float sine = ~axis;
             if (sine > 0.001f) {
                 axis /= sine;
-                rotateOrientation(axis,
-                                  -EA::Math::fASin((sine <? 1.0f)) * (1.0f / 60.0f) * surfData->TurnAdjustRate);
+                float tilt = -EA::Math::fASin((sine <? 1.0f)) * (1.0f / 60.0f) * surfData->TurnAdjustRate;
+                rotateOrientation(axis, tilt);
             }
         }
         tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
@@ -585,17 +584,17 @@ void cGroundMotion::step()
             BoardAlign.RateSlide(0.0f, dt * 3.0f);
         }
         // The board chatters with speed, lean and braking.
-        float chatter = ~relVel * 0.00036f;
         float shake = EA::Math::fAbs(lean) + EA::Math::fAbs(Brake.Value) + 0.1f;
+        float chatter = ~relVel * 0.00036f;
         if (chatter > 1.0f) {
             chatter = 1.0f;
         }
-        chatter *= shake;
-        ChatterTime += chatter * 2.65f;
+        float amount = chatter * shake;
+        ChatterTime += amount * 2.65f;
         if (ChatterTime >= deg2rad(360.0f)) {
             ChatterTime -= deg2rad(360.0f);
         }
-        ChatterMag = chatter * (EA::Math::fCos(ChatterTime) * 7.5f);
+        ChatterMag = amount * (EA::Math::fCos(ChatterTime) * 7.5f);
     }
     updateOrientationImplicit();
 }
