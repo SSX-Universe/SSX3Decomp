@@ -521,7 +521,7 @@ void cOVStateHUD1P::onUpdate()
     int mode = cBENewRaceInterface::newRace.cGameMode;
     int heatScores = false;
     if (gameModeMan->iHeatNum == 2) {
-        heatScores = static_cast<unsigned int>(mode - 1) <= static_cast<unsigned int>(gameModeMan->iHeatNum);
+        heatScores = static_cast<unsigned int>(gameModeMan->iHeatNum) >= static_cast<unsigned int>(mode - 1);
     }
     if (gameModeMan->bHasPointTarget) {
         mRenderFlags |= 0x22;
