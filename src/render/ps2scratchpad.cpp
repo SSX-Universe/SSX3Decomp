@@ -195,3 +195,8 @@ void waitToScratchpad()
     }
 }
 #endif
+
+#ifdef SKIP_ASM
+// .sdata at this point of the file in retail (the linked build takes it from the asm piece).
+tScratchpadRing* SPRMan = &gScratchpadRing;
+#endif

@@ -33,6 +33,7 @@ struct tScratchpadRing {
 
 // The ring texture uploads are built in (unnamed gp data at 0x004A4474).
 extern tScratchpadRing* SPRMan;
+extern tScratchpadRing gScratchpadRing; // render/vifpacket
 
 // Waits for the toSPR DMA channel (unnamed).
 void waitToScratchpad();

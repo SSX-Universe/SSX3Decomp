@@ -1391,3 +1391,11 @@ float cComputer::setupWarp()
 }
 #endif
 
+
+#ifdef SKIP_ASM
+// .data at this point of the file in retail (the linked build takes it from the asm piece).
+// The cruise logic setCruiseLogic picks by id.
+tCruiseLogic cComputer::mCruiseLogic[] = {
+    &cComputer::jumpSetupCruise, &cComputer::followPathCruise, &cComputer::avoidTargetCruise, &cComputer::attackTargetCruise,
+};
+#endif

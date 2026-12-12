@@ -1,5 +1,6 @@
 #include "common.h"
 #include "sharedlogin.h"
+#include "checksumtype.h"
 
 // The CRC32 checksum's state (one per program).
 typedef struct ChecksumCRC32DataT {
@@ -11,7 +12,7 @@ typedef struct ChecksumCRC32DataT {
 } ChecksumCRC32DataT;
 
 ChecksumCRC32DataT _ChecksumCRC32_Data = { 0, 4, 0, 0xFFFFFFFF, 0 };
-extern const char _ChecksumCRC32_Type[]; // the checksum type's description (ChecksumCRC32QueryType)
+extern const ChecksumTypeT _ChecksumCRC32_Type; // the checksum type's description (ChecksumCRC32QueryType)
 extern unsigned int gChecksumCRC32; // the final checksum _ChecksumCRC32_Stop hands out (unnamed small global)
 
 unsigned int _ChecksumCRC32_Calculate(unsigned int value);
@@ -162,4 +163,12 @@ const void* ChecksumCRC32QueryType(void)
 {
     return &_ChecksumCRC32_Type;
 }
+#endif
+
+#ifdef SKIP_ASM
+// .rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const ChecksumTypeT _ChecksumCRC32_Type = {
+    _ChecksumCRC32_Init, _ChecksumCRC32_Shutdown, _ChecksumCRC32_IsInitialized, _ChecksumCRC32_Start,
+    _ChecksumCRC32_CalculateBuffer, (int (*)(void*))_ChecksumCRC32_Stop, _ChecksumCRC32_GetSize,
+};
 #endif

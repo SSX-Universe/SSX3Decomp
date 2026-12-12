@@ -20897,8 +20897,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cFXLoader::cFXLoader(bool)` | Matching | 99.98% | 464 |
 | `cFXLoader::~cFXLoader(void)` | Matching | 99.97% | 160 |
-| `cFXLoader::cFXLoader(bool)` | Matching | 99.90% | 464 |
 
 ### `visualfx/lensfx`
 

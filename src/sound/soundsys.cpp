@@ -332,6 +332,7 @@ int PATHI_memsize(int requests, int priority)
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+SNDSERVERCLIENT gSndServerClient = 0;
 void* gpSndAbortHook = 0;
 void* gpSndHook1 = 0;
 void* gpSndHook2 = 0;

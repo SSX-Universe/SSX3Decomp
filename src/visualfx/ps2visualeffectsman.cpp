@@ -145,3 +145,8 @@ void cPS2VisualEffectsMan::render()
     m_PathArrow->render();
 }
 #endif
+
+#ifdef SKIP_ASM
+// Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).
+int kVisualEffectsViewStates[2] = {6, 7};
+#endif

@@ -274,6 +274,12 @@ cGame::cGame()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int cPauseState::Flags = 0;
+int cPauseState::StackIdx = 0;
+#endif
+
 INCLUDE_ASM("main/game", load__5cGame);
 #ifdef SKIP_ASM
 // Loads a race: creates the game's managers, loads the track, the AI and the in-game UI, restores a saved

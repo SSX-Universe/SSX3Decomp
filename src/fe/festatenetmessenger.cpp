@@ -1568,3 +1568,11 @@ INCLUDE_RODATA("fe/festatenetmessenger", D_00461A18);
 
 INCLUDE_RODATA("fe/festatenetmessenger", D_00461A28);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpLevelElite = "Elite";
+const char* kpLevelAdvanced = "Advanced";
+const char* kpLevelIntermediate = "Intermediate";
+const char* kpLevelBeginner = "Beginner";
+int gFEPath = 0;
+#endif

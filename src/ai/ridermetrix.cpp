@@ -1877,7 +1877,7 @@ float cRiderMetrix::evAutoResetSurface()
 }
 #endif
 
-INCLUDE_RODATA("ai/ridermetrix", kWrongWaySecs);
+INCLUDE_RODATA("ai/ridermetrix", D_00457888);
 
 INCLUDE_ASM("ai/ridermetrix", evDangerLevelChange__12cRiderMetrixi);
 #ifdef SKIP_ASM

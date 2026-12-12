@@ -257,6 +257,7 @@ void cBoardSparkFX::render()
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int gFXRandSeed = 0x47CCB19;
 int cPowerUpFXToggles::m_UberStateTest = 0;
 int cPowerUpFXToggles::m_SuperUberStateTest = 0;
 #endif

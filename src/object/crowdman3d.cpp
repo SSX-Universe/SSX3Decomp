@@ -430,3 +430,7 @@ INCLUDE_RODATA("object/crowdman3d", D_0048E758);
 
 INCLUDE_RODATA("object/crowdman3d", D_0048E768);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cCrowdMan3d* TheCrowdMan3d = 0;
+#endif

@@ -49,6 +49,11 @@ INTERIOR = {
     "gNumSampleRequests": "gChosenKey", "gSampleRequests": "gChosenKey", "gPlayInfo": "gChosenKey", "gSentenceChoice": "gChosenKey",
 }
 LOCAL_INITIALISERS = {"D_004973B0"}  # sharedfileio's punctuation[33] in SFIOStringToShiftJIS / SFIOShiftJISToString
+# function-local statics: GetScriptSectionMode's sModes (wscript/wscriptfunc), cFELoadHintState::onCreateScreen's
+# hintIndex (fe/feloadhintstate.h)
+LOCAL_INITIALISERS |= {"D_00445E40", "gLoadHintIndex"}
+# the pooled "" string literal (the zero bytes the code passes as an empty string)
+EMPTY_STRINGS = {"D_004A1408", "D_004A29E8", "D_004A35A8", "D_004A4A90", "D_0048DCD4"}
 
 
 TEXT_LO, TEXT_HI = 0x100000, 0x43CE00
@@ -236,7 +241,7 @@ def inventory():
         # a pointer-to-member constant {0, -1, function}; the asm can split its last byte into a label of its own
         ptmf = (r["size"] in (7, 8) and raw[:4] == b"\0\0\xff\xff") or (
             r["size"] == 1 and image[a - DELTA - 7:a - DELTA - 3] == b"\0\0\xff\xff")
-        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None or (bool(UNNAMED.match(n)) and vtable_shaped(raw)) or n in LOCAL_INITIALISERS
+        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None or (bool(UNNAMED.match(n)) and vtable_shaped(raw)) or n in LOCAL_INITIALISERS or n in EMPTY_STRINGS
         if a in libset or n in LIBC_DATA or (r["lib"] and not r["units"] and r["kind"] == "none"):
             cls = "lib"
         elif compiler or unnamed and (n.startswith("jtbl_") or string or ptmf or
@@ -283,6 +288,16 @@ def inventory():
         if r["owner"] and r["cls"] == "variable":
             cx = cxx_name(r["name"])
             r["defined"] = cx in defs.get(r["owner"], ()) or r["name"] in defs.get(r["owner"], ())
+    # A variable defined in exactly one unit belongs to that unit, whatever its neighbours suggest.
+    where = defaultdict(set)
+    for u, d in defs.items():
+        for n in d:
+            where[n].add(u)
+    for r in rows:
+        if r["cls"] == "variable" and not r["defined"]:
+            units = where.get(cxx_name(r["name"]), set()) | where.get(r["name"], set())
+            if len(units) == 1:
+                r["owner"], r["defined"] = next(iter(units)), True
     by_name = {r["name"]: r for r in rows}
     for r in rows:
         parent = by_name.get(INTERIOR.get(r["name"], ""))

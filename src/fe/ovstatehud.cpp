@@ -3215,3 +3215,11 @@ INCLUDE_RODATA("fe/ovstatehud", D_0046ED68);
 
 INCLUDE_RODATA("fe/ovstatehud", D_0046ED78);
 
+
+#ifdef SKIP_ASM
+// Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).
+// The combo meter's icon spacing. kComboCountScale {2.0f, 2.4f} and kComboCountOffset {0.0f, -1.0f} sit beside them
+// in retail's .sdata as plain data; t2Vector has a constructor here, so their definitions wait for its original form.
+extern const float kComboIconGap = -4.0f;
+extern const float kComboSingleIconGap = -16.0f;
+#endif

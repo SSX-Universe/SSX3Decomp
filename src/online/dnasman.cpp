@@ -264,3 +264,8 @@ void tDNASAuth::updateAuth()
     }
 }
 #endif
+
+#ifdef SKIP_ASM
+// Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).
+char kDNASAuthDecodeKey[4] = { (char)0xAB, 0x48, (char)0x89, 0x23 };
+#endif
