@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,885 | 98.76% |
-| Partial | 172 | 1.22% |
+| Matching | 13,886 | 98.77% |
+| Partial | 171 | 1.22% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,804,460 of 3,135,756 bytes (89.43%).
+Code matched: 2,805,996 of 3,135,756 bytes (89.48%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -266,7 +266,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 0 | 17 |
 | `ui/uitext` | 17 | 0 | 0 | 17 |
 | `ui/uitextscroll` | 17 | 0 | 0 | 17 |
-| `ai/ridercollide` | 12 | 4 | 0 | 16 |
+| `ai/ridercollide` | 13 | 3 | 0 | 16 |
 | `be/bedbreward` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `camera/trigger/cameratriggeractions` | 16 | 0 | 0 | 16 |
@@ -1763,15 +1763,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-12 matching, 4 partial, 0 not started (16 total)
+13 matching, 3 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRider::checkObjectCollisions(t4Vector const *)` | Matching | 99.99% | 1056 |
+| `cRider::checkRailBodyCollisions` | Matching | 99.99% | 1536 |
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Matching | 99.98% | 1304 |
 | `cRider::checkOpponentCollisions` | Matching | 99.98% | 1512 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
-| `cRider::checkRailBodyCollisions` | Partial | 99.82% | 1536 |
 | `cRider::checkRailBoardCollisions` | Matching | 99.75% | 1840 |
 | `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Matching | 99.56% | 912 |
@@ -14039,9 +14039,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cInstanceMan::getInstanceRecord(tResourceID)` | Matching | 100.00% | 112 |
+| `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.48% | 944 |
 | `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
 | `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Partial | 99.38% | 1096 |
-| `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.15% | 944 |
 | `cDeadFadeNode::render` | Matching | 99.07% | 440 |
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
 | `cInstanceNode::expire(bool)` | Matching | 97.22% | 144 |
