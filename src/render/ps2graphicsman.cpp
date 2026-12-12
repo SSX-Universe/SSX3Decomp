@@ -3120,7 +3120,7 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 93.15%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
+// 93.36%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
@@ -3256,8 +3256,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             if (context->m_sFlags & 8) {
                 matFlags |= 0x40000;
             }
-            m_pCurrentDrawState->m_textureState.m_texid[0] = material->m_sTexture;
-            m_pCurrentDrawState->m_textureState.m_texid[1] = material->Unknown02[0];
+            SetTexture(material->m_sTexture, 0);
+            SetTexture(material->Unknown02[0], 1);
             const t4Matrix* matrix2 = animMats2;
             int packetFlags = flags;
             tDeferStateSlot* slot = 0;
