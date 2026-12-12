@@ -46,9 +46,9 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
         int bits;
         float value;
     } inverseLength;
-    asm("lqc2 $vf2, 0x0(%1)\n"
-        "lqc2 $vf3, 0x0(%2)\n"
-        "lqc2 $vf4, 0x0(%3)\n"
+    asm("lqc2 $vf2, 0x0(%2)\n"
+        "lqc2 $vf3, 0x0(%3)\n"
+        "lqc2 $vf4, 0x0(%4)\n"
         "vsub.xyzw $vf5, $vf2, $vf3\n"
         "vsub.xyzw $vf6, $vf3, $vf4\n"
         "vopmula.xyz ACC, $vf5, $vf6\n"
@@ -65,25 +65,24 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
         "vaddw.x $vf10, $vf0, $vf0w\n"
         "vmulq.xyzw $vf10, $vf10, Q\n"
         "qmfc2.ni %0, $vf10\n"
-        "sqc2 $vf5, 0x0(%4)"
-        : "=r"(inverseLength.bits)
-        : "r"(a), "r"(b), "r"(c), "r"(out)
+        "sqc2 $vf5, %1"
+        : "=r"(inverseLength.bits), "=m"(*out)
+        : "r"(a), "r"(b), "r"(c)
         : "memory");
     return inverseLength.value;
 }
 
 // Builds a cell's triangle normal on first use (1.0e10 = not built); 1.0e11 marks a degenerate triangle.
-static inline t4Vector& CellTriNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
+static inline void CellTriNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
 {
     if (n.x == 1.0e10f) {
         if (10.0f < TriangleNormal(&n, a, b, c)) {
             n.x = 1.0e11f;
         }
     }
-    return n;
 }
 
-// 97.51%: see docs/problematic_functions.md.
+// 98.45%: see docs/problematic_functions.md.
 // Intersects the test with a patch's cached triangles, trying the hint's cell first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
 bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
@@ -128,10 +127,10 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
             SetCellBounds(cachedCell, v00, v10, v01, v11);
         }
         if (hint->mFirstTri) {
-            t4Vector& norm0 = CellTriNormal(cachedCell->mNorm0, v11, v10, v01);
-            if (norm0.x != 1.0e11f) {
-                if ((!useRejectNormal || norm0 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v11, *v10, *v01, norm0, point, normal, dist)) {
+            CellTriNormal(cachedCell->mNorm0, v11, v10, v01);
+            if (cachedCell->mNorm0.x != 1.0e11f) {
+                if ((!useRejectNormal || cachedCell->mNorm0 * rejectNormal <= 0.8f) &&
+                    IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, point, normal, dist)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
@@ -143,10 +142,10 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 }
             }
         } else {
-            t4Vector& norm1 = CellTriNormal(cachedCell->mNorm1, v01, v10, v00);
-            if (norm1.x != 1.0e11f) {
-                if ((!useRejectNormal || norm1 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v01, *v10, *v00, norm1, point, normal, dist)) {
+            CellTriNormal(cachedCell->mNorm1, v01, v10, v00);
+            if (cachedCell->mNorm1.x != 1.0e11f) {
+                if ((!useRejectNormal || cachedCell->mNorm1 * rejectNormal <= 0.8f) &&
+                    IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, point, normal, dist)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
@@ -170,10 +169,10 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 SetCellBounds(cell, v00, v10, v01, v11);
             }
             if (IsInBox(cell->mMin, cell->mMax)) {
-                t4Vector& norm0 = CellTriNormal(cell->mNorm0, v11, v10, v01);
-                if (norm0.x != 1.0e11f) {
-                    if ((!useRejectNormal || norm0 * rejectNormal <= 0.8f) &&
-                        IsTriInt(*v11, *v10, *v01, norm0, point, normal, dist)) {
+                CellTriNormal(cell->mNorm0, v11, v10, v01);
+                if (cell->mNorm0.x != 1.0e11f) {
+                    if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
+                        IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, dist)) {
                         float u = i * uvScale + uvOffset;
                         float v = j * uvScale + uvOffset;
                         if (mPrecision == kIntPrecision_High) {
@@ -191,10 +190,10 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                         return true;
                     }
                 }
-                t4Vector& norm1 = CellTriNormal(cell->mNorm1, v01, v10, v00);
-                if (norm1.x != 1.0e11f) {
-                    if ((!useRejectNormal || norm1 * rejectNormal <= 0.8f) &&
-                        IsTriInt(*v01, *v10, *v00, norm1, point, normal, dist)) {
+                CellTriNormal(cell->mNorm1, v01, v10, v00);
+                if (cell->mNorm1.x != 1.0e11f) {
+                    if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
+                        IsTriInt(*v01, *v10, *v00, cell->mNorm1, point, normal, dist)) {
                         float u = i * uvScale + uvOffset;
                         float v = j * uvScale + uvOffset;
                         if (mPrecision == kIntPrecision_High) {
