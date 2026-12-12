@@ -16098,7 +16098,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `buildSinTable(float*)` | Matching | 96.39% | 112 |
 | `func_00393008(const char*, ...)` | Matching | 93.75% | 64 |
 | `tVifPacket::openUnpack(int, int, int, int)` | Matching | 92.86% | 56 |
-| `func_00393048(int, int)` | Partial | 59.95% | 3936 |
+| `func_00393048(int, int)` | Partial | 61.87% | 3936 |
 
 ### `render/vifpacket_tail`
 
