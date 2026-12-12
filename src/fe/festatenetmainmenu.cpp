@@ -1669,8 +1669,7 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                 }
             }
         }
-        cFEStateNet::onWidgetEvent(widget, event);
-        return;
+        break;
     case cUIState::kONLOSEFOCUS:
         if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
             if (Unknown6E0 == 0) {
