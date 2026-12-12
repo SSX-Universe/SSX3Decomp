@@ -1385,3 +1385,23 @@ conditions, an inline helper; never do{}while(0)) still matched; each % below is
 - Partials kept as they were (a structured form dropped them): snd/cmn/sst `SNDSTRMI_create` (break then test the
   slot: 94.7% to 87.0%), snd/ps2/snddrv `SNDPLATFORM_memalloc` (`if (length < size) return 0` 79.3%, a fits flag 77.0%;
   the same shape as SNDMEMI_allocz).
+## Gotos kept in the goto clean-up (opus-hard-2, 2026-12-12)
+
+No structured form keeps these functions' match (or percentage), so their gotos stay:
+- input/inputparse `parseTerm__15cInputMapParser` (MATCH): the unary plus jumps back to the token switch. A
+  `for (;;)` or `while (true)` around the switch with `continue` gives 99.71%: GCC aligns the loop head with a nop
+  that retail does not have. Skipping leading pluses in a `while` before the switch gives 96.22%.
+- main/memcard `UpdateReadingCard__17cMCOverlayManager` (MATCH): with no card and no poll for one, the goto skips the
+  invalid-card test. A flag (95.48%), the load tail repeated in the branch (96.97%), the `& 1` test as
+  `!(state & 8) && (state & 1)` (96.94%), one combined outer condition (95.99%) and a `loadNow` flag (96.35%) all
+  lose it.
+- mem/memcontain `MEM_findcontaining` (MATCH): the block walk is a goto loop, and the empty `do {} while (0)` before
+  its label gives retail's loop-label alignment. `while (block != 0)`, a `for` over the blocks and `for (;;)` with
+  an `if (block == 0) break;` all give 93.24% (no alignment nop).
+- shape/cmn/shpsubs `SHAPE_findblock69` (MATCH): m2c's goto form. A `while` walk with an early return (53.04%) or a
+  `break` (37.50%), a file-static walk helper (45.19%), retail's shape of a separate first test and a bottom-tested
+  `do`/`while` (67.88%), and that with a separate next-block temporary (52.12%) do not match.
+- util/huffread `HUFF_decompress__FPUcT0` (99.49%): EA's decoder enters the quick-decode `do`/`while` in the middle.
+  The four jumps back to it from the 16-bit decoder are now `continue`s of the outer loop (still 99.49%); turning
+  the entry jump into a rotated `for (;;)` with a `break` gives 95.71%, so that one goto stays.
+

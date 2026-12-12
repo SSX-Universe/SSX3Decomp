@@ -535,6 +535,25 @@ void cBEBoltDB::purge()
 
 INCLUDE_ASM("be/bedbbolt", getBoltIndex__9cBEBoltDBP9tCharBolt);
 #ifdef SKIP_ASM
+// The index in [start, end) of the table entry that bolt is a copy of, or -1 (structural helper, no PSP counterpart).
+static inline int findBoltCopy(const tCharBolt* bolts, const tCharBolt* bolt, int start, int end)
+{
+    int i = start;
+    if (i < end) {
+        const tCharBolt* other = &bolts[start];
+        do {
+            if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
+                other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
+                other->Unknown2C == bolt->Unknown2C) {
+                return i;
+            }
+            i++;
+            other++;
+        } while (i < end);
+    }
+    return -1;
+}
+
 // The index of a bolt, which may be a copy of a table entry.
 int cBEBoltDB::getBoltIndex(tCharBolt* bolt)
 {
@@ -542,24 +561,8 @@ int cBEBoltDB::getBoltIndex(tCharBolt* bolt)
     int index = bolt - bolts;
     if (index < 0 || index >= mTotalNumCharBolts) {
         int start = Unknown0A4[bolt->CharID];
-        int end = start + mNumCharBolts[bolt->CharID];
-        int i = start;
-        if (i < end) {
-            tCharBolt* other = &bolts[start];
-            do {
-                if (other->BoltID == bolt->BoltID && other->Unknown01 == bolt->Unknown01 &&
-                    other->Unknown28 == bolt->Unknown28 && other->Unknown18[0] == bolt->Unknown18[0] &&
-                    other->Unknown2C == bolt->Unknown2C) {
-                    index = i;
-                    goto done;
-                }
-                i++;
-                other++;
-            } while (i < end);
-        }
-        index = -1;
+        index = findBoltCopy(bolts, bolt, start, start + mNumCharBolts[bolt->CharID]);
     }
-done:
     return index;
 }
 #endif

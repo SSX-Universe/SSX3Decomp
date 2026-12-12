@@ -253,98 +253,148 @@ void* cDynamicMemMan::dlmalloc(unsigned int bytes)
         if (av->max_fast == 0) { // not initialised yet
             malloc_consolidate(av);
         }
-        goto use_top;
-    }
-
-    if (nb <= av->max_fast) {
-        fb = &av->fastbins[(nb >> 3) - 2];
-        if ((victim = *fb) != 0) {
-            *fb = victim->fd;
-            return reinterpret_cast<char*>(victim) + 8;
-        }
-    }
-
-    if (nb < 256) { // in_smallbin_range(nb)
-        idx = nb >> 3;
-        bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[idx << 1]) - 8);
-        if ((victim = bin->bk) != bin) {
-            bck = victim->bk;
-            reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb)->size |= PREV_INUSE;
-            bin->bk = bck;
-            bck->fd = bin;
-            return reinterpret_cast<char*>(victim) + 8;
-        }
     } else {
-        idx = largebin_index(nb);
-        if (av->max_fast & FASTCHUNKS_BIT) {
-            malloc_consolidate(av);
+        if (nb <= av->max_fast) {
+            fb = &av->fastbins[(nb >> 3) - 2];
+            if ((victim = *fb) != 0) {
+                *fb = victim->fd;
+                return reinterpret_cast<char*>(victim) + 8;
+            }
         }
-    }
+
+        if (nb < 256) { // in_smallbin_range(nb)
+            idx = nb >> 3;
+            bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[idx << 1]) - 8);
+            if ((victim = bin->bk) != bin) {
+                bck = victim->bk;
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb)->size |= PREV_INUSE;
+                bin->bk = bck;
+                bck->fd = bin;
+                return reinterpret_cast<char*>(victim) + 8;
+            }
+        } else {
+            idx = largebin_index(nb);
+            if (av->max_fast & FASTCHUNKS_BIT) {
+                malloc_consolidate(av);
+            }
+        }
 
 #define UNSORTED reinterpret_cast<malloc_chunk*>(&av->bins[0]) // unsorted_chunks(av), bin 1
-    while ((victim = UNSORTED->bk) != UNSORTED) {
-        bck = victim->bk;
-        size = victim->size & ~SIZE_BITS;
+        while ((victim = UNSORTED->bk) != UNSORTED) {
+            bck = victim->bk;
+            size = victim->size & ~SIZE_BITS;
 
-        if (nb < 256 && bck == UNSORTED && victim == av->last_remainder && size > nb + 16) {
-            remainderSize = size - nb;
-            remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb);
-            UNSORTED->bk = UNSORTED->fd = remainder;
-            av->last_remainder = remainder;
-            remainder->bk = remainder->fd = UNSORTED;
-            victim->size = nb | PREV_INUSE;
-            remainder->size = remainderSize | PREV_INUSE;
-            reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->prev_size = remainderSize;
-            return reinterpret_cast<char*>(victim) + 8;
-        }
+            if (nb < 256 && bck == UNSORTED && victim == av->last_remainder && size > nb + 16) {
+                remainderSize = size - nb;
+                remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb);
+                UNSORTED->bk = UNSORTED->fd = remainder;
+                av->last_remainder = remainder;
+                remainder->bk = remainder->fd = UNSORTED;
+                victim->size = nb | PREV_INUSE;
+                remainder->size = remainderSize | PREV_INUSE;
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->prev_size = remainderSize;
+                return reinterpret_cast<char*>(victim) + 8;
+            }
 
-        UNSORTED->bk = bck;
-        bck->fd = UNSORTED;
+            UNSORTED->bk = bck;
+            bck->fd = UNSORTED;
 
-        if (size == nb) {
-            reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + size)->size |= PREV_INUSE;
-            return reinterpret_cast<char*>(victim) + 8;
-        }
+            if (size == nb) {
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + size)->size |= PREV_INUSE;
+                return reinterpret_cast<char*>(victim) + 8;
+            }
 
-        if (size < 256) {
-            victimIndex = size >> 3;
-            bck = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[victimIndex << 1]) - 8);
-            fwd = bck->fd;
-        } else {
-            victimIndex = largebin_index(size);
-            bck = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[victimIndex << 1]) - 8);
-            fwd = bck->fd;
-            if (fwd != bck) {
-                if (size < bck->bk->size) {
-                    fwd = bck;
-                    bck = bck->bk;
-                } else if (size >= 256) { // FIRST_SORTED_BIN_SIZE
-                    size |= PREV_INUSE;
-                    while (size < fwd->size) {
-                        fwd = fwd->fd;
+            if (size < 256) {
+                victimIndex = size >> 3;
+                bck = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[victimIndex << 1]) - 8);
+                fwd = bck->fd;
+            } else {
+                victimIndex = largebin_index(size);
+                bck = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[victimIndex << 1]) - 8);
+                fwd = bck->fd;
+                if (fwd != bck) {
+                    if (size < bck->bk->size) {
+                        fwd = bck;
+                        bck = bck->bk;
+                    } else if (size >= 256) { // FIRST_SORTED_BIN_SIZE
+                        size |= PREV_INUSE;
+                        while (size < fwd->size) {
+                            fwd = fwd->fd;
+                        }
+                        bck = fwd->bk;
                     }
-                    bck = fwd->bk;
+                }
+            }
+
+            av->binmap[victimIndex >> 5] |= 1 << (victimIndex & 31); // mark_bin
+            victim->bk = bck;
+            victim->fd = fwd;
+            fwd->bk = victim;
+            bck->fd = victim;
+        }
+
+        if (!(nb < 256)) {
+            bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[idx << 1]) - 8);
+            for (victim = bin->bk; victim != bin; victim = victim->bk) {
+                size = victim->size & ~SIZE_BITS;
+                if (size >= nb) {
+                    remainderSize = size - nb;
+                    fwd = victim->fd;
+                    bck = victim->bk;
+                    fwd->bk = bck;
+                    bck->fd = fwd;
+                    if (remainderSize < 16) {
+                        reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + size)->size |= PREV_INUSE;
+                        return reinterpret_cast<char*>(victim) + 8;
+                    } else {
+                        remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb);
+                        UNSORTED->bk = UNSORTED->fd = remainder;
+                        remainder->bk = remainder->fd = UNSORTED;
+                        victim->size = nb | PREV_INUSE;
+                        remainder->size = remainderSize | PREV_INUSE;
+                        reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->prev_size =
+                            remainderSize;
+                        return reinterpret_cast<char*>(victim) + 8;
+                    }
                 }
             }
         }
 
-        av->binmap[victimIndex >> 5] |= 1 << (victimIndex & 31); // mark_bin
-        victim->bk = bck;
-        victim->fd = fwd;
-        fwd->bk = victim;
-        bck->fd = victim;
-    }
-
-    if (!(nb < 256)) {
+        // Search the bins above idx for the smallest non-empty one, using the binmap.
+        ++idx;
         bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[idx << 1]) - 8);
-        for (victim = bin->bk; victim != bin; victim = victim->bk) {
-            size = victim->size & ~SIZE_BITS;
-            if (size >= nb) {
+        block = static_cast<unsigned int>(idx) >> 5; // idx2block
+        map = av->binmap[block];
+        bit = 1 << (idx & 31);
+
+        for (;;) {
+            if (bit > map || bit == 0) {
+                while (++block < 3 && (map = av->binmap[block]) == 0) { // BINMAPSIZE
+                }
+                if (block >= 3) {
+                    break; // to the top chunk
+                }
+                bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[(block << 5) << 1]) - 8);
+                bit = 1;
+            }
+
+            while ((bit & map) == 0) {
+                bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(bin) + 8); // next_bin
+                bit <<= 1;
+            }
+
+            victim = bin->bk;
+            if (victim == bin) {
+                // A stale binmap bit: clear it and move on.
+                av->binmap[block] = map &= ~bit;
+                bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(bin) + 8);
+                bit <<= 1;
+            } else {
+                size = victim->size & ~SIZE_BITS;
                 remainderSize = size - nb;
-                fwd = victim->fd;
                 bck = victim->bk;
-                fwd->bk = bck;
-                bck->fd = fwd;
+                bin->bk = bck;
+                bck->fd = bin;
                 if (remainderSize < 16) {
                     reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + size)->size |= PREV_INUSE;
                     return reinterpret_cast<char*>(victim) + 8;
@@ -352,6 +402,9 @@ void* cDynamicMemMan::dlmalloc(unsigned int bytes)
                     remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb);
                     UNSORTED->bk = UNSORTED->fd = remainder;
                     remainder->bk = remainder->fd = UNSORTED;
+                    if (nb < 256) {
+                        av->last_remainder = remainder;
+                    }
                     victim->size = nb | PREV_INUSE;
                     remainder->size = remainderSize | PREV_INUSE;
                     reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->prev_size =
@@ -361,63 +414,9 @@ void* cDynamicMemMan::dlmalloc(unsigned int bytes)
             }
         }
     }
-
-    // Search the bins above idx for the smallest non-empty one, using the binmap.
-    ++idx;
-    bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[idx << 1]) - 8);
-    block = static_cast<unsigned int>(idx) >> 5; // idx2block
-    map = av->binmap[block];
-    bit = 1 << (idx & 31);
-
-    for (;;) {
-        if (bit > map || bit == 0) {
-            do {
-                if (++block >= 3) { // BINMAPSIZE
-                    goto use_top;
-                }
-            } while ((map = av->binmap[block]) == 0);
-            bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(&av->bins[(block << 5) << 1]) - 8);
-            bit = 1;
-        }
-
-        while ((bit & map) == 0) {
-            bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(bin) + 8); // next_bin
-            bit <<= 1;
-        }
-
-        victim = bin->bk;
-        if (victim == bin) {
-            // A stale binmap bit: clear it and move on.
-            av->binmap[block] = map &= ~bit;
-            bin = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(bin) + 8);
-            bit <<= 1;
-        } else {
-            size = victim->size & ~SIZE_BITS;
-            remainderSize = size - nb;
-            bck = victim->bk;
-            bin->bk = bck;
-            bck->fd = bin;
-            if (remainderSize < 16) {
-                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + size)->size |= PREV_INUSE;
-                return reinterpret_cast<char*>(victim) + 8;
-            } else {
-                remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(victim) + nb);
-                UNSORTED->bk = UNSORTED->fd = remainder;
-                remainder->bk = remainder->fd = UNSORTED;
-                if (nb < 256) {
-                    av->last_remainder = remainder;
-                }
-                victim->size = nb | PREV_INUSE;
-                remainder->size = remainderSize | PREV_INUSE;
-                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->prev_size =
-                    remainderSize;
-                return reinterpret_cast<char*>(victim) + 8;
-            }
-        }
-    }
 #undef UNSORTED
 
-use_top:
+    // use_top
     victim = av->top;
     size = victim->size & ~SIZE_BITS;
     if (size >= nb + 16) {
@@ -607,95 +606,90 @@ void* cDynamicMemMan::dlrealloc(void* oldmem, unsigned int bytes)
         return dlmalloc(bytes);
     }
 
-    // checked_request2size(bytes, nb)
-    if (bytes >= static_cast<unsigned int>(-32)) {
-        goto fail;
-    }
-    nb = (bytes + 4 + 15 < 16) ? 16 : (bytes + 4 + 15) & ~15u;
+    if (bytes < static_cast<unsigned int>(-32)) { // checked_request2size
+        nb = (bytes + 4 + 15 < 16) ? 16 : (bytes + 4 + 15) & ~15u;
 
-    oldp = reinterpret_cast<malloc_chunk*>(static_cast<char*>(oldmem) - 8);
-    oldsize = oldp->size & ~SIZE_BITS;
+        oldp = reinterpret_cast<malloc_chunk*>(static_cast<char*>(oldmem) - 8);
+        oldsize = oldp->size & ~SIZE_BITS;
 
-    if (oldp->size & IS_MMAPPED) {
         // No mmap in this build: a mapped chunk means the header was overwritten.
-        goto fail;
-    }
-
-    if (oldsize >= nb) {
-        newp = oldp;
-        newsize = oldsize;
-    } else {
-        next = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(oldp) + oldsize);
-        if (next == av->top && (newsize = oldsize + (next->size & ~SIZE_BITS)) >= nb + 16) {
-            oldp->size = (oldp->size & PREV_INUSE) | nb;
-            av->top = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(oldp) + nb);
-            av->top->size = (newsize - nb) | PREV_INUSE;
-            return oldmem;
-        } else if (next != av->top
-                   && !(reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(next) + (next->size & ~PREV_INUSE))->size
-                        & PREV_INUSE)
-                   && (newsize = oldsize + (next->size & ~SIZE_BITS)) >= nb) {
-            newp = oldp;
-            fwd = next->fd;
-            bck = next->bk;
-            fwd->bk = bck;
-            bck->fd = fwd;
-        } else {
-            newmem = dlmalloc(nb - 15);
-            if (newmem == 0) {
-                return 0;
-            }
-            newp = reinterpret_cast<malloc_chunk*>(static_cast<char*>(newmem) - 8);
-            newsize = newp->size & ~SIZE_BITS;
-
-            if (newp == next) {
-                newsize += oldsize;
+        if (!(oldp->size & IS_MMAPPED)) {
+            if (oldsize >= nb) {
                 newp = oldp;
+                newsize = oldsize;
             } else {
-                copysize = oldsize - 4;
-                s = static_cast<unsigned int*>(oldmem);
-                d = static_cast<unsigned int*>(newmem);
-                ncopies = copysize / 4;
-                if (ncopies > 9) {
-                    MEM_copy(d, s, copysize);
+                next = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(oldp) + oldsize);
+                if (next == av->top && (newsize = oldsize + (next->size & ~SIZE_BITS)) >= nb + 16) {
+                    oldp->size = (oldp->size & PREV_INUSE) | nb;
+                    av->top = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(oldp) + nb);
+                    av->top->size = (newsize - nb) | PREV_INUSE;
+                    return oldmem;
+                } else if (next != av->top
+                           && !(reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(next) + (next->size & ~PREV_INUSE))->size
+                                & PREV_INUSE)
+                           && (newsize = oldsize + (next->size & ~SIZE_BITS)) >= nb) {
+                    newp = oldp;
+                    fwd = next->fd;
+                    bck = next->bk;
+                    fwd->bk = bck;
+                    bck->fd = fwd;
                 } else {
-                    d[0] = s[0];
-                    d[1] = s[1];
-                    d[2] = s[2];
-                    if (ncopies > 4) {
-                        d[3] = s[3];
-                        d[4] = s[4];
-                        if (ncopies > 6) {
-                            d[5] = s[5];
-                            d[6] = s[6];
-                            if (ncopies > 8) {
-                                d[7] = s[7];
-                                d[8] = s[8];
+                    newmem = dlmalloc(nb - 15);
+                    if (newmem == 0) {
+                        return 0;
+                    }
+                    newp = reinterpret_cast<malloc_chunk*>(static_cast<char*>(newmem) - 8);
+                    newsize = newp->size & ~SIZE_BITS;
+
+                    if (newp == next) {
+                        newsize += oldsize;
+                        newp = oldp;
+                    } else {
+                        copysize = oldsize - 4;
+                        s = static_cast<unsigned int*>(oldmem);
+                        d = static_cast<unsigned int*>(newmem);
+                        ncopies = copysize / 4;
+                        if (ncopies > 9) {
+                            MEM_copy(d, s, copysize);
+                        } else {
+                            d[0] = s[0];
+                            d[1] = s[1];
+                            d[2] = s[2];
+                            if (ncopies > 4) {
+                                d[3] = s[3];
+                                d[4] = s[4];
+                                if (ncopies > 6) {
+                                    d[5] = s[5];
+                                    d[6] = s[6];
+                                    if (ncopies > 8) {
+                                        d[7] = s[7];
+                                        d[8] = s[8];
+                                    }
+                                }
                             }
                         }
+                        dlfree(oldmem);
+                        return reinterpret_cast<char*>(newp) + 8;
                     }
                 }
-                dlfree(oldmem);
-                return reinterpret_cast<char*>(newp) + 8;
             }
+
+            remainderSize = newsize - nb;
+            if (remainderSize < 16) { // MINSIZE
+                newp->size = (newp->size & PREV_INUSE) | newsize;
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(newp) + newsize)->size |= PREV_INUSE;
+            } else {
+                remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(newp) + nb);
+                newp->size = (newp->size & PREV_INUSE) | nb;
+                remainder->size = remainderSize | PREV_INUSE;
+                reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->size |= PREV_INUSE;
+                dlfree(reinterpret_cast<char*>(remainder) + 8);
+            }
+            return reinterpret_cast<char*>(newp) + 8;
         }
     }
 
-    remainderSize = newsize - nb;
-    if (remainderSize < 16) { // MINSIZE
-        newp->size = (newp->size & PREV_INUSE) | newsize;
-        reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(newp) + newsize)->size |= PREV_INUSE;
-    } else {
-        remainder = reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(newp) + nb);
-        newp->size = (newp->size & PREV_INUSE) | nb;
-        remainder->size = remainderSize | PREV_INUSE;
-        reinterpret_cast<malloc_chunk*>(reinterpret_cast<char*>(remainder) + remainderSize)->size |= PREV_INUSE;
-        dlfree(reinterpret_cast<char*>(remainder) + 8);
-    }
-    return reinterpret_cast<char*>(newp) + 8;
-
-fail: // MALLOC_FAILURE_ACTION
-    errno = ENOMEM;
+    errno = ENOMEM; // MALLOC_FAILURE_ACTION
     return 0;
 }
 #endif

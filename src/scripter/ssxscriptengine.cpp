@@ -1387,6 +1387,20 @@ void cSSXScriptEngine::DeInit()
 
 INCLUDE_ASM("scripter/ssxscriptengine", Update__16cSSXScriptEngine);
 #ifdef SKIP_ASM
+// Skips the NIS when any player presses skip (structural helper, no PSP counterpart).
+static inline void skipIfPressed(cSSXScriptEngine* engine, tNISList* list)
+{
+    cAI* ai = SSXApp->Game->AI;
+    int numPlayers = ai->NumberOfPlayersAllocated;
+    for (int player = 0; player < numPlayers; player++) {
+        cInput* input = ai->Players[player]->Input;
+        if (input->Pad->getNumButtons() != 0 && engine->mNumFramesNoSkip == 0 && input->getState(kIS_NISSkip)) {
+            list->DoSkip();
+            return;
+        }
+    }
+}
+
 // Updates the NIS and idle lists, the script engine, the video and the script objects. While a NIS list plays,
 // any player's NIS skip button skips (if allowed), and the HUD's load indicator shows while the next script
 // loads.
@@ -1407,17 +1421,8 @@ void cSSXScriptEngine::Update()
     if (mPlayingNISList != keNISList_Num) {
         tNISList* list = &mpNISLists[mPlayingNISList];
         if (list->IsSkipAllowed()) {
-            cAI* ai = SSXApp->Game->AI;
-            int numPlayers = ai->NumberOfPlayersAllocated;
-            for (int player = 0; player < numPlayers; player++) {
-                cInput* input = ai->Players[player]->Input;
-                if (input->Pad->getNumButtons() != 0 && mNumFramesNoSkip == 0 && input->getState(kIS_NISSkip)) {
-                    list->DoSkip();
-                    goto skipped;
-                }
-            }
+            skipIfPressed(this, list);
         }
-    skipped:
         if (list->GetState() != 3) {
             ClearNISPlayListState();
         }

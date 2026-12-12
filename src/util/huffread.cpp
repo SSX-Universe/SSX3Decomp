@@ -377,7 +377,7 @@ int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 
                     if (code!=clue && bitsleft>=0) {
                         *qd++ = code;
-                        goto nextloop;
+                        continue; /* back to the quick decoder */
                     }
 
                     if (bitsleft<0) {
@@ -388,7 +388,7 @@ int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 
                     if (code!=clue) {
                         *qd++ = code;
-                        goto nextloop;
+                        continue; /* back to the quick decoder */
                     }
 
                     /* handle clue */
@@ -408,7 +408,7 @@ int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
                             } while (d<dest);
 
                             qd = d;
-                            goto nextloop;
+                            continue; /* back to the quick decoder */
                         }
                     }
 
@@ -423,7 +423,7 @@ int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
                         code = (unsigned char)t;
                     }
                     *qd++ = code;
-                    goto nextloop;
+                    continue; /* back to the quick decoder */
                 }
 
             }

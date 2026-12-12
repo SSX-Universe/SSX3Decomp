@@ -1658,16 +1658,16 @@ void cScriptPlayerMain::UpdateFrame()
         mNumSteps = 0;
         mNumPaused = 0;
         if (IsPlaying()) {
+            bool playing;
             do {
                 DoUpdateFrame();
                 steps--;
-                if (!IsPlaying()) {
-                    goto stopped;
-                }
-            } while (steps != 0);
-            mNumPaused = numPaused;
+                playing = IsPlaying();
+            } while (playing && steps != 0);
+            if (playing) {
+                mNumPaused = numPaused;
+            }
         }
-    stopped:
         if (!IsPaused()) {
             Pause();
         }

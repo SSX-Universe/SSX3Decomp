@@ -1048,10 +1048,8 @@ void cPS2MemCard::Update()
             return;
         }
         if (gLastMcSyncResult == -1) {
-            goto changed;
-        }
-        if (gLastMcSyncResult == -2) {
-        changed:
+            Devices[Unknown0010].Changed = one;
+        } else if (gLastMcSyncResult == -2) {
             Devices[Unknown0010].Changed = one;
         }
         int result = gLastMcSyncResult;
@@ -1206,13 +1204,14 @@ void cPS2MemCard::Update()
             return;
         }
     }
-        goto next;
+        // fall through: the next file
     case 15:
     case 16:
-    next:
         while (++Unknown0028 < MaxFiles) {
             if (HasFileName(Unknown0028)) {
-                goto found;
+                sprintf(Unknown0079, "/%s/%s", Files[Unknown0028].Name, "icon.sys");
+                SetState(8);
+                return;
             }
         }
     case 7:
@@ -1375,10 +1374,6 @@ void cPS2MemCard::Update()
         State = 0;
         Unknown0018 = -1;
         break;
-    found:
-        sprintf(Unknown0079, "/%s/%s", Files[Unknown0028].Name, "icon.sys");
-        SetState(8);
-        return;
     case 52:
     case 53:
         return;

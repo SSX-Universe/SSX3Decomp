@@ -484,21 +484,19 @@ bool cBECharProfileDB::updateMedalStats(eBELocationID location, eBEGameEvent eve
             entry->hasPlayed = 1;
             if (static_cast<unsigned int>(medal) < 2)
                 entry->iNumGoldOrPlat++;
-            if (entry->BestMedal != -1) {
-                if (medal >= entry->BestMedal)
-                    goto fail;
-            } else {
-                int peak = cBELibrary::locationDB[location].segmentID;
-                if (event == kGAMEEVENT_RACE)
-                    UnknownBA0[peak].raceCount++;
-                else if (static_cast<unsigned int>(event - 1) < 3)
-                    UnknownBA0[peak].scoreCount++;
+            if (entry->BestMedal == -1 || medal < entry->BestMedal) {
+                if (entry->BestMedal == -1) {
+                    int peak = cBELibrary::locationDB[location].segmentID;
+                    if (event == kGAMEEVENT_RACE)
+                        UnknownBA0[peak].raceCount++;
+                    else if (static_cast<unsigned int>(event - 1) < 3)
+                        UnknownBA0[peak].scoreCount++;
+                }
+                entry->BestMedal = medal;
+                return true;
             }
-            entry->BestMedal = medal;
-            return true;
         }
     }
-fail:
     return false;
 }
 #endif
