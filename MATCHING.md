@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,922 | 99.03% |
-| Partial | 135 | 0.96% |
+| Matching | 13,924 | 99.04% |
+| Partial | 133 | 0.95% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,851,852 of 3,135,756 bytes (90.95%).
+Code matched: 2,853,244 of 3,135,756 bytes (90.99%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -221,7 +221,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bxps2memcard_2D37D8` | 19 | 0 | 0 | 19 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `scripter/scriptdbobject` | 19 | 0 | 0 | 19 |
-| `snd/cmn/sst` | 16 | 3 | 0 | 19 |
+| `snd/cmn/sst` | 18 | 1 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `util/gamelink_real` | 19 | 0 | 0 | 19 |
 | `visualfx/attachedemitterfx` | 19 | 0 | 0 | 19 |
@@ -17675,14 +17675,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sst`
 
-16 matching, 3 partial, 0 not started (19 total)
+18 matching, 1 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SNDSTRMI_removerequest` | Matching | 100.00% | 104 |
 | `SNDSTRMI_releasecallback` | Matching | 100.00% | 56 |
 | `SNDSTRMI_framescallback` | Matching | 100.00% | 192 |
+| `SNDSTRMI_parseheader` | Matching | 100.00% | 728 |
 | `SNDSTRMI_parsechunk` | Matching | 100.00% | 120 |
+| `SNDSTRMI_create` | Matching | 100.00% | 664 |
 | `SNDSTRMI_queue` | Matching | 100.00% | 304 |
 | `SNDSTRM_create` | Matching | 100.00% | 32 |
 | `SNDSTRM_purge` | Matching | 100.00% | 376 |
@@ -17693,9 +17695,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSTRMI_isheld` | Matching | 98.21% | 224 |
 | `SNDSTRMI_startstream` | Matching | 97.22% | 144 |
 | `SNDSTRMI_calcdatarate` | Matching | 97.22% | 144 |
-| `SNDSTRMI_parseheader` | Partial | 96.37% | 728 |
 | `SNDSTRMI_destroyall` | Matching | 95.83% | 96 |
-| `SNDSTRMI_create` | Partial | 94.70% | 664 |
 | `SNDSTRMI_numcreated` | Matching | 93.12% | 64 |
 | `SNDSTRM_queuefile` | Matching | 87.50% | 32 |
 

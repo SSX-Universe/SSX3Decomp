@@ -149,10 +149,10 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
     int j;
 
     SNDSTREAMREQUEST* current = stream->Unknown134;
-    if (current) {
-        stream->Unknown134 = current->next;
-    } else {
+    if (!current) {
         stream->Unknown134 = stream->Unknown11C;
+    } else {
+        stream->Unknown134 = current->next;
     }
     request = stream->Unknown134;
     SNDI_patchtohdr(0, reinterpret_cast<TAGGEDPATCH*>(static_cast<char*>(chunk) + 8), &stream->newsf,
@@ -368,7 +368,6 @@ int SNDSTRMI_numcreated()
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 #ifdef SKIP_ASM
-// 94.7%: see docs/problematic_functions.md.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6)
 {
     SNDSTREAMCHANNEL* stream;
@@ -377,9 +376,7 @@ int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer,
     int packetSize;
     SNDSTREAMREQUEST* node;
     char* packetMemory;
-    char* mem;
 
-    mem = static_cast<char*>(buffer);
     for (i = 0; i < sndgs.sso.set.maxstreams; i++) {
         if (!sndss[i]) {
             goto found;
@@ -390,16 +387,16 @@ found:
 
     // The buffer holds the stream, its request nodes, the packet player's memory and the realcore stream's.
     handle = i;
-    stream = reinterpret_cast<SNDSTREAMCHANNEL*>(mem);
+    stream = static_cast<SNDSTREAMCHANNEL*>(buffer);
     memset(stream, 0, sizeof(SNDSTREAMCHANNEL));
-    mem += sizeof(SNDSTREAMCHANNEL);
-    node = reinterpret_cast<SNDSTREAMREQUEST*>(mem);
-    mem += requests * sizeof(SNDSTREAMREQUEST);
+    buffer = stream + 1;
+    node = static_cast<SNDSTREAMREQUEST*>(buffer);
+    buffer = static_cast<char*>(buffer) + requests * sizeof(SNDSTREAMREQUEST);
     size -= sizeof(SNDSTREAMCHANNEL);
     size -= requests * sizeof(SNDSTREAMREQUEST);
     packetSize = SNDPKTPLAY_overhead(priority);
-    packetMemory = mem;
-    mem += packetSize;
+    packetMemory = static_cast<char*>(buffer);
+    buffer = static_cast<char*>(buffer) + packetSize;
     size -= packetSize;
     SNDLINKI_init((SNDLINKLIST*)&stream->Unknown11C);
     SNDLINKI_init((SNDLINKLIST*)stream->Unknown128);
@@ -416,7 +413,7 @@ found:
         stream->streamhandle = arg5;
         stream->fromtap = 1;
     } else {
-        int realStream = STREAM_create(requests + 2, 1, 1, mem, size);
+        int realStream = STREAM_create(requests + 2, 1, 1, buffer, size);
         if (!realStream) {
             SNDPKTPLAY_destroy(stream->packetinstancehandle);
             return -9;

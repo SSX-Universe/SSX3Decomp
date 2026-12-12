@@ -8,6 +8,7 @@ SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
 {
     SNDSTREAMCHANNEL* stream;
     SNDSTREAMREQUEST* request;
+    SNDLINKNODE* node;
 
     if (handle < 0) {
         return 0;
@@ -16,11 +17,13 @@ SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
     if (stream == 0) {
         return 0;
     }
-    for (request = stream->Unknown11C; request != 0; request = request->next) {
+    // The requests are walked as plain list nodes: a request's own next pointer is volatile.
+    for (node = reinterpret_cast<SNDLINKNODE*>(stream->Unknown11C); node != 0; node = node->pnext) {
+        request = reinterpret_cast<SNDSTREAMREQUEST*>(node);
         if (request->handle == handle) {
             break;
         }
     }
-    return request;
+    return reinterpret_cast<SNDSTREAMREQUEST*>(node);
 }
 #endif

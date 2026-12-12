@@ -129,11 +129,11 @@ struct SNDSTREAMCHANNEL {
 
 // A queued stream request (no known name); a stream's requests form a list. Only the fields decompiled code uses.
 struct SNDSTREAMREQUEST {
-    /* 0x0 */ SNDSTREAMREQUEST* next;
+    /* 0x0 */ SNDSTREAMREQUEST* volatile next; // volatile like the fields below: SNDSTRMI_parseheader's read of it stays out of a delay slot
     /* 0x4 */ char Unknown04[0x4];
     /* 0x8 */ int streamrequestid; // the realcore stream request
     /* 0xC */ volatile int handle;
-    /* 0x10 */ unsigned int avgdatarate; // the data rate
+    /* 0x10 */ volatile unsigned int avgdatarate; // the data rate
     /* 0x14 */ volatile unsigned int currentframe; // samples played
     /* 0x18 */ volatile unsigned int totalframes; // samples in the request
     /* 0x1C */ volatile unsigned int outstandingframes; // samples buffered
