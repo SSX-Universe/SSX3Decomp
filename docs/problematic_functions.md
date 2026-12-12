@@ -673,14 +673,6 @@ handler and the main thread share them, so this is probably what the original di
 `init` fill a delay slot that retail leaves empty (91.67% and 97.99%), and the load thread `loadThread`
 uses `beqzl` (88.97%).
 
-## visualfx/splashfx: `update__5tDropf` (99.46%) and `update__8tCrystalf` (99.45%)
-2026-12-12 (w7, DevvyDont //100% shape): both differ only in the zero-length branch of the inlined t2Vector::operator!, where retail keeps x in a register but reloads y from mVelocity+4. Tried on tDrop: the length taken before the size growth, compared against it or a maxSpeed local, `!mVelocity * max` or `max * !mVelocity` (99.46%; `!v * DropMaxVelocity()` 98.87%), DevvyDont's ternary normalise in place through a reference or directly (98.72%). A different operator! in eamath.h (shared) was not tried.
-One instruction each: in the length-zero path of the second `t2Vector::operator!` (the velocity clamp), retail
-reloads y through the vector's address; ours still has it in a register. Tried: other else-branch forms (index
-off &x, a source pointer, swapped stores, *(&y)), assigning a t2Vector, copying first, spelling out the length,
-a named unit vector, vector * float. `component()` stands for the PSP's reference-returning t2vect::x()/y(); it
-is what makes retail's reloads of the random state.
-
 ## visualfx/splashfx: `update__14cSplashManager` (97.15%)
 What differs: `this` and the loop's byte offset swap s0/s1, the 0.036f load comes after the 59.999996f one at a
 different point, and the AddDrop argument set-up is ordered differently (4 bytes shorter). `randomBelow` is

@@ -164,17 +164,16 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
 // t2vect::operator~ in the PSP build: the vector's length.
 inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
 
-inline t2Vector t2Vector::operator!() const return result
+// The unit vector, or the vector itself when its length is 0 (t2vect::operator! in the PSP build). Returning
+// constructed vectors keeps x in a register and reloads y for the zero case, as retail does.
+inline t2Vector t2Vector::operator!() const
 {
     float length = ~*this;
     if (length != 0.0f) {
         float inv = 1.0f / length;
-        result.x = x * inv;
-        result.y = y * inv;
-    } else {
-        result.x = x;
-        result.y = y;
+        return t2Vector(x * inv, y * inv);
     }
+    return t2Vector(x, y);
 }
 
 // t3Vector operators that need the math helpers (t3vect in the PSP build).

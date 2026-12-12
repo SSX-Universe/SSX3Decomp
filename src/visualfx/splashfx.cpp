@@ -48,7 +48,6 @@ static inline float& component(float& value) { return value; }
 
 INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 #ifdef SKIP_ASM
-// 99.46%, see docs/problematic_functions.md.
 // Ages the drop, jiggles and grows it, pushes it from the screen point when the camera moves fast enough (speed
 // in km/h), moves it, and kills it once it is old or off the screen.
 void tDrop::update(float speed)
@@ -146,7 +145,6 @@ void tCrystal::init(t2Vector position, int index)
 
 INCLUDE_ASM("visualfx/splashfx", update__8tCrystalf);
 #ifdef SKIP_ASM
-// 99.45%, see docs/problematic_functions.md.
 // Like tDrop::update, but a crystal drifts by a small movement that is picked again now and then.
 void tCrystal::update(float speed)
 {
