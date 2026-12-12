@@ -133,7 +133,6 @@ void cBoardSparkFX::reset()
 }
 #endif
 
-// 99.63%, see docs/problematic_functions.md.
 INCLUDE_ASM("visualfx/boardsparkfx", update__13cBoardSparkFX);
 #ifdef SKIP_ASM
 void cBoardSparkFX::update()
@@ -181,11 +180,9 @@ void cBoardSparkFX::update()
             colour.w = 1.0f;
         }
         t4Vector along = Transform.getXAxis() * speed * 0.25f;
-        t4Vector base = Velocity * 1.2f + along;
-        float chance = speed / 1666.6667f * 0.1f;
-        t4Vector velocity = base - along * FXRand(2.0f);
-        float limit = chance < intensity ? chance : intensity;
-        bool enabled = FXRand(1.0f) < limit;
+        t4Vector velocity = Velocity * 1.2f + along - along * FXRand(2.0f);
+        float chance = speed / 1666.6667f * 0.1f < intensity ? speed / 1666.6667f * 0.1f : intensity;
+        bool enabled = FXRand(1.0f) < chance;
         mEmitter->update(&position, &velocity, &colour, enabled, 0.016666668f);
     } else {
         mEmitter->update(&position, 0, 0, false, 0.016666668f);
@@ -217,16 +214,14 @@ void cBoardSparkFX::update()
         }
     }
 
-    if (mRenderSparkFlash) {
-        if (0.7f < FXRand(1.0f)) {
-            for (int i = 0; i < 3; i++) {
-                mFlashSizes[i] = FXRand(20.0f, 30.0f);
-                t4Vector jitter(FXRand(-4.0f, 4.0f), FXRand(-4.0f, 4.0f), FXRand(-4.0f, 4.0f), 0.0f);
-                mFlashPositions[i] = mFlashBasePosition + jitter;
-            }
-        } else {
-            mRenderSparkFlash = 0;
+    if (mRenderSparkFlash && 0.7f < FXRand(1.0f)) {
+        for (int i = 0; i < 3; i++) {
+            mFlashSizes[i] = FXRand(20.0f, 30.0f);
+            mFlashPositions[i] =
+                mFlashBasePosition + t4Vector(FXRand(-4.0f, 4.0f), FXRand(-4.0f, 4.0f), FXRand(-4.0f, 4.0f), 0.0f);
         }
+    } else {
+        mRenderSparkFlash = 0;
     }
 }
 #endif
