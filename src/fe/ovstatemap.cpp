@@ -1431,6 +1431,10 @@ void cUITemplate_MAP::setShowInfo(bool show)
 
 INCLUDE_ASM("fe/ovstatemap", setupPeakInfo__15cUITemplate_MAP);
 #ifdef SKIP_ASM
+// Structural helper (no PSP counterpart): whether a game event is the given one; the reference parameter gives
+// retail's copy of the event before each test in setupPeakInfo.
+static inline int isGameEventKind(int gameEvent, const int& kind) { return gameEvent == kind; }
+
 // Fills the peak list's info panel: the trophy checks and locks of each peak, then either the selected peak's
 // goals or, for the mountain entry, the whole game's progress.
 void cUITemplate_MAP::setupPeakInfo()
@@ -1609,21 +1613,8 @@ void cUITemplate_MAP::setupPeakInfo()
             }
             for (int i = 0; i < raceCount; i++) {
                 tMapLocation location = kPeakRaceLocations[peak][i];
-                bool counted = false;
-                bool skip = location.gameEvent == 4;
-                if (!skip) {
-                    skip = location.gameEvent == 6;
-                    if (!skip) {
-                        skip = location.gameEvent == 7;
-                        if (!skip) {
-                            skip = location.gameEvent == 8;
-                            if (!skip) {
-                                counted = true;
-                            }
-                        }
-                    }
-                }
-                if (counted) {
+                if (!isGameEventKind(location.gameEvent, 4) && !isGameEventKind(location.gameEvent, 6) &&
+                    !isGameEventKind(location.gameEvent, 7) && !isGameEventKind(location.gameEvent, 8)) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
                     if (medal == kMEDAL_PLATINUM || medal == kMEDAL_GOLD) {
                         golds++;
@@ -1632,21 +1623,8 @@ void cUITemplate_MAP::setupPeakInfo()
             }
             for (int i = 0; i < 5; i++) {
                 tMapLocation location = kPeakFreestyleLocations[peak][i];
-                bool counted = false;
-                bool skip = location.gameEvent == 5;
-                if (!skip) {
-                    skip = location.gameEvent == 9;
-                    if (!skip) {
-                        skip = location.gameEvent == 10;
-                        if (!skip) {
-                            skip = location.gameEvent == 11;
-                            if (!skip) {
-                                counted = true;
-                            }
-                        }
-                    }
-                }
-                if (counted) {
+                if (!isGameEventKind(location.gameEvent, 5) && !isGameEventKind(location.gameEvent, 9) &&
+                    !isGameEventKind(location.gameEvent, 10) && !isGameEventKind(location.gameEvent, 11)) {
                     int medal = rewards->getTrackMedal(0, character, location.gameEvent, location.location);
                     if (medal == kMEDAL_PLATINUM || medal == kMEDAL_GOLD) {
                         golds++;
