@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,871 | 98.66% |
-| Partial | 186 | 1.32% |
+| Matching | 13,876 | 98.70% |
+| Partial | 181 | 1.29% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,782,284 of 3,135,756 bytes (88.73%).
+Code matched: 2,787,580 of 3,135,756 bytes (88.90%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -34,7 +34,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/ps2graphicsman` | 125 | 9 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 121 | 4 | 0 | 125 |
-| `main/memcard` | 118 | 2 | 0 | 120 |
+| `main/memcard` | 119 | 1 | 0 | 120 |
 | `fe/festaterewards` | 117 | 2 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
@@ -72,7 +72,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetmessenger` | 58 | 0 | 0 | 58 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `inline/uisound_1E1048` | 55 | 0 | 0 | 55 |
-| `replay/replay` | 54 | 1 | 0 | 55 |
+| `replay/replay` | 55 | 0 | 0 | 55 |
 | `camera/trigger/triggeralgorithms` | 54 | 0 | 0 | 54 |
 | `fe/feinput` | 54 | 0 | 0 | 54 |
 | `inline/screentint_396D60` | 54 | 0 | 0 | 54 |
@@ -107,7 +107,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/pathsys` | 42 | 0 | 0 | 42 |
 | `be/beintnewrace` | 41 | 0 | 0 | 41 |
 | `inline/lobbyman_268890` | 41 | 0 | 0 | 41 |
-| `tagfile/tagfile` | 39 | 2 | 0 | 41 |
+| `tagfile/tagfile` | 40 | 1 | 0 | 41 |
 | `visualfx/avalanche` | 39 | 2 | 0 | 41 |
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
@@ -332,7 +332,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/smidi` | 11 | 2 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
-| `visualfx/worldlightman` | 12 | 1 | 0 | 13 |
+| `visualfx/worldlightman` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 11 | 1 | 0 | 12 |
 | `ai/player` | 11 | 1 | 0 | 12 |
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
@@ -591,7 +591,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/angerfx` | 5 | 0 | 0 | 5 |
 | `visualfx/attachedemittertypes0` | 5 | 0 | 0 | 5 |
 | `visualfx/attachedemittertypes10` | 5 | 0 | 0 | 5 |
-| `visualfx/boardsparkfx` | 4 | 1 | 0 | 5 |
+| `visualfx/boardsparkfx` | 5 | 0 | 0 | 5 |
 | `visualfx/fog` | 5 | 0 | 0 | 5 |
 | `visualfx/playerindicatorfx` | 5 | 0 | 0 | 5 |
 | `visualfx/ps2visualeffectsman` | 5 | 0 | 0 | 5 |
@@ -13021,7 +13021,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/memcard`
 
-118 matching, 2 partial, 0 not started (120 total)
+119 matching, 1 partial, 0 not started (120 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13074,6 +13074,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::getFileName(tMCFileType, unsigned short *, int)` | Matching | 100.00% | 128 |
 | `cMCOverlayManager::getExpansionSlot` | Matching | 100.00% | 8 |
 | `cMCOverlayManager::GetTitleString(int, unsigned short *)` | Matching | 99.99% | 312 |
+| `cMCOverlayManager::cMCOverlayManager(void)` | Matching | 99.99% | 576 |
 | `cMCOverlayManager::SettingsWriteStart` | Matching | 99.98% | 224 |
 | `cMCOverlayManager::setTitleString(int)` | Matching | 99.98% | 392 |
 | `cMCOverlayManager::RetryCardOp` | Matching | 99.98% | 192 |
@@ -13127,7 +13128,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMCOverlayManager::UpdateLoadFileNotFound` | Matching | 92.86% | 56 |
 | `cMCOverlayManager::SetAction(tMCOverlayManagerAction)` | Matching | 92.79% | 56 |
 | `cMCOverlayManager::~cMCOverlayManager(void)` | Matching | 92.79% | 56 |
-| `cMCOverlayManager::cMCOverlayManager(void)` | Partial | 92.60% | 576 |
 | `cMCOverlayManager::readClose` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::ManagerLoseState` | Matching | 91.67% | 48 |
 | `cMCOverlayManager::isLoadCardStatusErrorUnacknowledged` | Matching | 91.67% | 48 |
@@ -16222,7 +16222,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `replay/replay`
 
-54 matching, 1 partial, 0 not started (55 total)
+55 matching, 0 partial, 0 not started (55 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16261,7 +16261,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cReplay::updateCameraSelect` | Matching | 99.96% | 272 |
 | `cReplay::setupGameCamerasOnExitInstantReplay` | Matching | 99.93% | 56 |
 | `cReplay::cancelMarkInstantReplay` | Matching | 99.92% | 48 |
-| `cReplay::reset` | Partial | 99.12% | 512 |
+| `cReplay::reset` | Matching | 99.21% | 512 |
 | `cReplay::stepFrame(bool)` | Matching | 98.77% | 328 |
 | `cReplay::~cReplay(void)` | Matching | 98.39% | 248 |
 | `cReplay::startReplay(cReplayFrame *, bool, bool)` | Matching | 98.21% | 224 |
@@ -19612,7 +19612,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `tagfile/tagfile`
 
-39 matching, 2 partial, 0 not started (41 total)
+40 matching, 1 partial, 0 not started (41 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19628,6 +19628,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `_TagFileParseInit` | Matching | 99.93% | 56 |
 | `_TagFileEncrypt` | Matching | 99.92% | 152 |
 | `_TagFileDecrypt` | Matching | 99.92% | 152 |
+| `TagFileProcess` | Matching | 99.92% | 904 |
 | `TagFileCreateStart` | Matching | 99.92% | 48 |
 | `TagFileDeleteStart` | Matching | 99.92% | 48 |
 | `TagFileInit` | Matching | 99.91% | 376 |
@@ -19637,7 +19638,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFileAlloc` | Matching | 98.33% | 240 |
 | `_TagFileValidateData` | Matching | 98.31% | 248 |
 | `TagFileReopenStart` | Matching | 98.13% | 216 |
-| `TagFileProcess` | Partial | 97.71% | 904 |
 | `_TagFileWriteData` | Matching | 97.61% | 176 |
 | `TagFileGetNumber` | Matching | 97.60% | 168 |
 | `TagFileGetTagSize` | Matching | 97.37% | 152 |
@@ -20726,12 +20726,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardsparkfx`
 
-4 matching, 1 partial, 0 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBoardSparkFX::update` | Matching | 99.93% | 2224 |
 | `cBoardSparkFX::cBoardSparkFX(int)` | Matching | 99.85% | 1368 |
-| `cBoardSparkFX::update` | Partial | 99.63% | 2224 |
 | `cBoardSparkFX::render` | Matching | 99.07% | 608 |
 | `cBoardSparkFX::reset` | Matching | 98.79% | 336 |
 | `cBoardSparkFX::~cBoardSparkFX(void)` | Matching | 98.55% | 400 |
@@ -21194,7 +21194,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/worldlightman`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21202,7 +21202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldLightMan::CalcLightDist(t4Vector const *, tLightRecord const *, float *, float *, float *)` | Matching | 100.00% | 208 |
 | `cWorldLightMan::cWorldLightMan(cBXNash *)` | Matching | 99.95% | 176 |
 | `cWorldLightMan::getRealTimeLights(tInstanceRecord *, bool)` | Matching | 99.71% | 1432 |
-| `cWorldLightMan::GetIntensity(t4Vector const &, tLightRecord const &)` | Partial | 99.48% | 1080 |
+| `cWorldLightMan::GetIntensity(t4Vector const &, tLightRecord const &)` | Matching | 99.53% | 1080 |
 | `cWorldLightMan::IntersectLights(t4Vector const &, cOverlapList *, tLightRecord **, int)` | Matching | 99.12% | 456 |
 | `cWorldLightMan::initLightCache` | Matching | 98.43% | 280 |
 | `cWorldLightMan::evictHashTableEntry(int)` | Matching | 97.50% | 160 |
