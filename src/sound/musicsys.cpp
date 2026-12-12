@@ -1377,3 +1377,9 @@ unsigned long cMusicSys::MUSIC_IsCurrentSongActive()
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 const char* kpTriggerInfoFilename = "data/config/watrig.adl";
 #endif
+
+#ifdef SKIP_ASM
+// Defined at the end of the file, after the functions that read it: defined above them, GCC sees the
+// initialiser and compiles them differently (the linked build takes the data from the asm piece).
+const char* kpMusicConfigFilename = "data/config/music.inf";
+#endif

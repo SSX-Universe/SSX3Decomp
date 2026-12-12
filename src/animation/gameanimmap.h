@@ -39,7 +39,7 @@ char* func_003150B8(char* buffer, ...);
 class cGameAnimMap {
 public:
     // The slot names, in slot order (PSP name; the PSP table is longer).
-    static const char* GameAnimNames[kGAD_Num];
+    static const char* const GameAnimNames[kGAD_Num];
     cGameAnimMap();
     ~cGameAnimMap();
     // Hashes the slot names, sorts the slots by hash and unmaps every slot.

@@ -6387,3 +6387,9 @@ int cHeightFog::m_Enable = 0;
 float cHeightFog::m_StartHeight = -50000.0f;
 float cHeightFog::m_Thickness = 100.0f;
 #endif
+
+#ifdef SKIP_ASM
+// Defined at the end of the file, after the functions that read it: defined above them, GCC sees the
+// initialiser and compiles them differently (the linked build takes the data from the asm piece).
+tBoardTrailPair kNoTrailPair[] = {{-1, -1}};
+#endif
