@@ -234,7 +234,7 @@ RCMP::Ps2AvPlayer::~Ps2AvPlayer()
 #include "stream.h"
 
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
-extern char D_00495210[]; // the empty allocation name
+extern const char D_00495210[]; // the empty allocation name
 void GetChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK** chunk);
 void ReleaseChunkCallback(RCMP::DECODER* decoder, RCMP::STREAMER* streamer, RCMP::CHUNK* chunk);
 int func_003AEEF8(void* audio); // releases the audio stream hold

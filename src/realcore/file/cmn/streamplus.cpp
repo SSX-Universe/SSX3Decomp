@@ -3,7 +3,7 @@
 #include "stream.h"
 #include "synctask.h"
 
-extern char D_00495210[]; // the empty allocation name
+extern const char D_00495210[]; // the empty allocation name
 
 inline void* operator new(unsigned int, void* ptr) { return ptr; }
 

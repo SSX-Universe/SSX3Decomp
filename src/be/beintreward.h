@@ -56,7 +56,7 @@ extern int gNextEarningsLimit;
 extern int gNextCollectiblesLimit[3];
 extern int gNextBigChallengesLimit[3];
 // [peak][eBEMedalID] big challenge counts needed for each medal.
-extern int gBigChallengesMedalLevel[][4];
+extern const int gBigChallengesMedalLevel[][4];
 
 // The reward queries and purchases. Only the members used by decompiled code are declared.
 class cBERewardInterface : public cBEInterface {

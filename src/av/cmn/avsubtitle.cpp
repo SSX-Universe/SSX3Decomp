@@ -735,6 +735,6 @@ INCLUDE_RODATA("av/cmn/avsubtitle", D_004953D8);
 
 INCLUDE_RODATA("av/cmn/avsubtitle", D_004953E8);
 #ifdef SKIP_ASM
-char D_004953E8[] = "";
+const char D_004953E8[] = "";
 #endif
 

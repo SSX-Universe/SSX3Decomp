@@ -5,7 +5,7 @@
 
 #include "movie/movieplayer.h"
 
-extern char D_004953E8[]; // the codec's allocation name (empty)
+extern const char D_004953E8[]; // the codec's allocation name (empty)
 
 // EA's intrusive doubly linked list (PSP DWARF names). The PS2 code poisons the links: 3 when a node is made, 0xB
 // when it is taken out of a list and 7 when it is destroyed.

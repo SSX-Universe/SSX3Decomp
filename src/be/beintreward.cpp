@@ -17,9 +17,9 @@
 
 #ifdef SKIP_ASM
 // The medal target tables (see docs/unnamed_symbols.md).
-extern int gCollectiblesMedalLevel[][4];
-extern int gBigChallengesMedalLevel[][4];
-extern int gEarningsMedalLevel[];
+extern const int gCollectiblesMedalLevel[][4];
+extern const int gBigChallengesMedalLevel[][4];
+extern const int gEarningsMedalLevel[];
 
 // [peak][trophy] the events that count towards a trophy (mGameEvent and mLocationID).
 extern const tEventLocationInfo gMedalsInfo[3][4][5];
@@ -926,7 +926,7 @@ void cBERewardInterface::setPlayList(int profile, int character, unsigned long s
 INCLUDE_ASM("be/beintreward", getCollectibleMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern int gCollectiblesMedalLevel[][4];
+extern const int gCollectiblesMedalLevel[][4];
 
 int cBERewardInterface::getCollectibleMedalTarget(int location, eBEMedalID medal)
 {
@@ -937,7 +937,7 @@ int cBERewardInterface::getCollectibleMedalTarget(int location, eBEMedalID medal
 INCLUDE_ASM("be/beintreward", getChallengesMedalTarget__18cBERewardInterfacei10eBEMedalID);
 #ifdef SKIP_ASM
 // Per location, the target for each medal (see docs/unnamed_symbols.md).
-extern int gBigChallengesMedalLevel[][4];
+extern const int gBigChallengesMedalLevel[][4];
 
 int cBERewardInterface::getChallengesMedalTarget(int location, eBEMedalID medal)
 {
@@ -947,7 +947,7 @@ int cBERewardInterface::getChallengesMedalTarget(int location, eBEMedalID medal)
 
 INCLUDE_ASM("be/beintreward", getEarningsTarget__18cBERewardInterfacei);
 #ifdef SKIP_ASM
-extern int gEarningsMedalLevel[];
+extern const int gEarningsMedalLevel[];
 
 int cBERewardInterface::getEarningsTarget(int level)
 {
