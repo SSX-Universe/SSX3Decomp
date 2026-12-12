@@ -1,5 +1,5 @@
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "world/world.h"
 #include "main/game.h"
 #include "main/ssxapp.h"

@@ -4,7 +4,7 @@
 // config/static_inits.txt). The deferred inline copies follow in the inline/ units, then the initialiser's $I/$D
 // stubs (util/all_in_one_util_stubs).
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
 #include "worldpainter/worldpainterquery.h"
 

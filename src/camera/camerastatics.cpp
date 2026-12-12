@@ -3,7 +3,7 @@
 // their own initialiser on the PS2). Neither the PSP nor July 17 names its file; probably a camera file whose code
 // is compiled out in retail.
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
 
 INCLUDE_ASM("camera/camerastatics", func_00179758__FPCce);

@@ -3,7 +3,7 @@
 // config/static_inits.txt). The deferred inline copies follow in the inline/ units from 0x267D88, then the
 // initialiser's $I stub (network/all_in_one_network_stubs).
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
 
 #ifdef SKIP_ASM

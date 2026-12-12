@@ -1,5 +1,5 @@
-#ifndef CFM_SAV_SURFACE_H
-#define CFM_SAV_SURFACE_H
+#ifndef CMSURFACE_H
+#define CMSURFACE_H
 
 // Tuning constants (confman, namespace cfm_sav), named from the SSX 3 GameCube build's confman headers; the
 // PS2 values are the same. Only the constants the decompiled code uses are listed. They fold into each

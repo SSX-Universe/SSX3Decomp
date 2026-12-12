@@ -3,7 +3,7 @@
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "eamath.h"
-#include "cfm_sav_camera.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/race/idlechasealgo", __19cIdleChaseAlgorithm);
 #ifdef SKIP_ASM

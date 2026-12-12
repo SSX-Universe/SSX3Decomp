@@ -12,7 +12,7 @@
 #include "ai/airpredictor.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
-#include "cfm_sav_physics.h"
+#include "confman/cmphysics.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 #ifdef SKIP_ASM

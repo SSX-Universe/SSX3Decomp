@@ -25,7 +25,7 @@
 #include "camera/camera.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"

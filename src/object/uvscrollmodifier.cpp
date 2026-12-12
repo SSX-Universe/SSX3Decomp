@@ -192,8 +192,8 @@ const char* func_0035FDD0(const char* format, ...)
 }
 #endif
 
-#include "cfm_def.h"
-#include "cfm_sav.h"
+#include "confman/cfm_def.h"
+#include "confman/cfm_sav.h"
 #include "vector.h"
 #include "argb.h"
 #include "object/objnode.h"

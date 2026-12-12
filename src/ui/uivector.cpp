@@ -328,7 +328,7 @@ const char* func_003A3F08(const char* format, ...)
 }
 #endif
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "ui/uisound.h"
 #include "vector.h"
 

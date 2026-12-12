@@ -1,6 +1,6 @@
 // descriptive file name: a unit with only cfm_sav tuning data (the physics and surface slip-friction curves, cfm_sav's colours) and its static initialiser; no PSP or prototype name, it sits between animation/gameanimmap and bx/bigfile
 #include "common.h"
-#include "cfm_sav_curves.h"
+#include "confman/cfm_sav_curves.h"
 
 INCLUDE_ASM("animation/cfmsavcurves", func_00315A20__Fii);
 #ifdef SKIP_ASM
@@ -21,7 +21,7 @@ t2Vector cfm_sav::Physics_Turn_kLowSpeedRotation[4] = { t2Vector(0.0f, 0.0f), t2
 t2Vector cfm_sav::Physics_Turn_kSteerTuneMaxAttribEffect[4] = { t2Vector(0.0f, 0.951111f), t2Vector(45.6113f, 0.952905f), t2Vector(100.227f, 0.950553f), t2Vector(120.0f, 0.903347f) }; // Physics::Turn::kSteerTuneMaxAttribEffect
 t2Vector cfm_sav::Physics_Turn_kSteerTuneMinAttribEffect[4] = { t2Vector(0.0f, 0.80397f), t2Vector(40.0975f, 0.764116f), t2Vector(90.9056f, 0.765603f), t2Vector(120.0f, 0.700026f) }; // Physics::Turn::kSteerTuneMinAttribEffect
 
-#include "cfm_sav_render.h"
+#include "confman/cfm_sav_render.h"
 
 // The surface slip-friction curves (PSP <Surface>::cfm_def Surface_Physics_<X>_<X>SlipFriction data; the PSP has 19,
 // Glass reusing Ice's, so the names are not assigned here).
@@ -44,7 +44,7 @@ t2Vector cfm_sav::Surface_Physics_Water_WaterSlipFriction[4] = { t2Vector(0.0f, 
 t2Vector cfm_sav::Surface_Physics_WipeoutRock_WipeoutRockSlipFriction[4] = { t2Vector(0.0f, 0.004f), t2Vector(40.0f, 0.017f), t2Vector(80.0f, 0.04f), t2Vector(120.0f, 0.07f) };
 t2Vector cfm_sav::Surface_Physics_Wood_WoodSlipFriction[4] = { t2Vector(0.0f, 0.0f), t2Vector(67.0f, 0.14641f), t2Vector(101.0f, 0.413075f), t2Vector(120.0f, 0.900004f) };
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #endif
 
 // The $I stub of func_00315A20's unit: it runs the construction half of that unit's static initialiser.

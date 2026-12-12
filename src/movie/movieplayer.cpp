@@ -4,7 +4,7 @@
 #include "render/graphicsman.h"
 #include "synctask.h"
 #include "thread.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.

@@ -11,7 +11,7 @@
 static tAnimID kAnimIDInvalid(-1, -1);
 #endif
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 #include "scripter/ssxscriptengine.h"
 #include "bx/hashname.h"

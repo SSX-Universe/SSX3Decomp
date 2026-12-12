@@ -14,7 +14,7 @@
 #include "ai/ai.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("replay/replaysaveload", initSave__7cReplay);

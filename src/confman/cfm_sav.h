@@ -3,7 +3,7 @@
 
 #include "common.h"
 #include "argb.h"
-#include "cfm_sav_render.h"
+#include "confman/cfm_sav_render.h"
 
 // The tunable colours that every unit including this header gets its own copy of (file statics, set up by
 // the unit's static initialiser). Names and order from the PSP debug build (cfm_sav::*); the original

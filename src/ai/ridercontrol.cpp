@@ -21,7 +21,7 @@
 #include "bx/bxutil.h"
 #include "intersect/intersectinfo.h"
 #include "wscript/wscriptman.h"
-#include "cfm_sav_physics.h"
+#include "confman/cmphysics.h"
 
 INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
 #ifdef SKIP_ASM

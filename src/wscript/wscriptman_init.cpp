@@ -13,7 +13,7 @@ INCLUDE_ASM("wscript/wscriptman_init", func_0030C8D8__Fii);
 // The static initialiser of the unit around wscriptman (DevvyDont body): cfm_sav.h's colours, kAnimIDInvalid,
 // worldpainterquery.h's statics and two colours of its own. Its symbol gets this name through
 // config/static_inits.txt.
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "animation/animsequencer.h"
 static tAnimID kAnimIDInvalid(-1, -1);
 #include "worldpainter/worldpainterquery.h"

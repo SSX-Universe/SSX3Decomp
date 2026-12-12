@@ -7,8 +7,8 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "animation/animmodel.h"
-#include "cfm_sav.h"
-#include "cfm_sav_camera.h"
+#include "confman/cfm_sav.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/race/allspinchasealgo", __20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM

@@ -4,7 +4,7 @@
 // (named through config/static_inits.txt); the inline copies follow, then fe/all_in_one_fe2_stubs.
 #include "common.h"
 #include "bx/bxlist.h"
-#include "cfm_def.h"
+#include "confman/cfm_def.h"
 
 INCLUDE_ASM("fe/all_in_one_fe2", func_00212680__FPCce);
 #ifdef SKIP_ASM
@@ -81,7 +81,7 @@ INCLUDE_ASM("fe/all_in_one_fe2", func_002127E8__Fii);
 #include "fe/textpictline.h"
 #include "fe/radarriderinfo.h"
 #include "fe/messagerecord.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 
 tMessageRecord gCareerMessageRecords[256] = {
     {0, 1, 0, 3, GetHashValue32("kT_MSGSubjectBCReminder"), GetHashValue32("kT_MSGREMBC1Mac1")},

@@ -5,7 +5,7 @@
 #include "render/graphicsman.h"
 #include "visualfx/fogparticleman.h"
 #include "render/ps2scratchpad.h"
-#include "cfm_sav_renderfx.h"
+#include "confman/cmrender.h"
 
 INCLUDE_ASM("visualfx/fog", __15cFogParticleMan);
 #ifdef SKIP_ASM

@@ -3,7 +3,7 @@
 #include "luno/lunotable.h"
 #include "luno/lunofunc.h"
 #include "replay/frameptr.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 
 INCLUDE_ASM("luno/lunovar", _$_Q24luno8cLunoVar);
 #ifdef SKIP_ASM

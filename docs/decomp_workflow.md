@@ -412,13 +412,13 @@ example, when you replace a stub header they included).
   units whose only statics are cfm_sav.h's), and an `_Unknown` initialiser's `$I` stub sitting in another
   `_Unknown` file until the split.
   Units without a line build exactly as before, and the linked ELF never changes. Shared file statics (such as
-  `include/cfm_sav.h`'s colours) are defined only under `SKIP_ASM`.
+  `src/confman/cfm_sav.h`'s colours) are defined only under `SKIP_ASM`.
   Every unit that includes such a header has its own copy of each static, at its own address, but a name can
   have only one address in symbol_addrs.txt. So scripts/match_rules.py pairs each file static (a mangled
   `_N<file>$name`) with the retail address it meets as `%hi/%lo(D_XXXXXXXX)` in the same function. Retail
   rows where splat left that address raw (`lui rd, 0xNN`, `0xNNNN(reg)`, `op rd, rs, 0xNNNN`) are accepted
   when the value is that address. A different address still fails. The rule covers only these file statics.
-  Two headers hold such statics: `include/cfm_sav.h` the colours (cfm_sav::*), and
+  Two headers hold such statics: `src/confman/cfm_sav.h` the colours (cfm_sav::*), and
   `worldpainter/worldpainterquery.h` kNullNameField and the kWPR_* region types. A unit's initialiser sets
   them up in the order the unit includes the two headers (most units retail colours first, some region types
   first, some have only the colours), so match that order with the unit's includes.

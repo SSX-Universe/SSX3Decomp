@@ -2,7 +2,7 @@
 // header statics, and its $I stub, right before visualfx/angerfx. No PSP __sti__ or July 17 name exists for it, so
 // the name is descriptive (marked; all_in_one_util2): probably a util file whose code is compiled out in retail.
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "animation/animsequencer.h"
 
 INCLUDE_ASM("util/all_in_one_util2", func_002D4080__FPCce);

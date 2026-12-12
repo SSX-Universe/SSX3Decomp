@@ -31,7 +31,7 @@
 #include "ai/rider.h"
 #include "visualfx/renderstateman.h"
 #include "worldpainter/worldpainterquery.h"
-#include "cfm_sav_audio.h"
+#include "confman/cmaudio.h"
 
 // The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
 extern float gSFXScaling;

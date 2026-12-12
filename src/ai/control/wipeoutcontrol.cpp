@@ -17,7 +17,7 @@
 #include "ai/computer.h"
 #include "path/pathsys.h"
 #include "camera/camera.h"
-#include "cfm_sav_physics.h"
+#include "confman/cmphysics.h"
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
 #ifdef SKIP_ASM

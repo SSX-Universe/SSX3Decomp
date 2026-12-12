@@ -97,7 +97,7 @@ INCLUDE_ASM("intersect/intersect_init", helpX__Q34nash5privyt11QueryHelper3Z14Sp
 template class nash::privy::QueryHelper<SplineCallback, SplineCallback, tBoundBox>;
 #endif
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "vector.h"
 
 #ifdef SKIP_ASM

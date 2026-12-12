@@ -11,7 +11,7 @@
 #include "camera/camera.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
-#include "cfm_sav_camera.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/race/lazychasealgo", __19cLazyChaseAlgorithm);
 #ifdef SKIP_ASM

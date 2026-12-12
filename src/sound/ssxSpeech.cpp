@@ -23,7 +23,7 @@
 #include "be/beintoption.h"
 #include "be/beintplayer.h"
 #include <stdio.h>
-#include "cfm_sav_audio.h"
+#include "confman/cmaudio.h"
 
 // How close a camera must be for the rider speech events (small data; unnamed).
 extern float gSpeechRepeatDelay;

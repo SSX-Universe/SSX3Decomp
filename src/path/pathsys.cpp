@@ -14,7 +14,7 @@
 
 #include "argb.h"
 #include "worldpainter/worldpainterlayer.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 
 #ifdef SKIP_ASM
 // The path editor's colours (PSP names; the PSP's kPEEventColors has 21 entries, the PS2's 3).

@@ -1,8 +1,8 @@
 #include "common.h"
-#include "cfm_sav_curves.h"
+#include "confman/cfm_sav_curves.h"
 #include "util/surfprop.h"
 #include "realmem.h"
-#include "cfm_sav_surface.h"
+#include "confman/cmsurface.h"
 
 extern char D_004D5120[];
 extern char D_004D5140[];

@@ -2,8 +2,8 @@
 #include "ai/rider.h"
 #include "camera/cameratarget.h"
 #include "camera/cameraalgorithms.h"
-#include "cfm_sav.h"
-#include "cfm_sav_camera.h"
+#include "confman/cfm_sav.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/race/directionchasealgo", update__24cDirectionChaseAlgorithm);
 #ifdef SKIP_ASM

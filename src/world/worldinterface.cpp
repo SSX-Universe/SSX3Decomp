@@ -62,7 +62,7 @@ const char* func_003AD250(const char* format, ...)
 }
 #endif
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
 #ifdef SKIP_ASM

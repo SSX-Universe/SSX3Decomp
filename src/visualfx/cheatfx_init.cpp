@@ -1,11 +1,11 @@
 #include "common.h"
-#include "cfm_def.h"
+#include "confman/cfm_def.h"
 
 INCLUDE_ASM("visualfx/cheatfx_init", func_002F6B88__Fii);
 #ifdef SKIP_ASM
 // The visual effects' static initialiser and destroyer (DevvyDont: visualfx/worldlightman.cpp), written as the
 // unit's objects in retail order. Its symbol gets this name through config/static_inits.txt.
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "visualfx/angerfx.h"
 
 #include "animation/animsequencer.h"

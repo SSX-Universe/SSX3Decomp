@@ -7,7 +7,7 @@
 #include "intersect/nash.h"
 #include "intersect/nashquery.h"
 #include "sound/icepick/worldsound.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 #include "debug.h"
 

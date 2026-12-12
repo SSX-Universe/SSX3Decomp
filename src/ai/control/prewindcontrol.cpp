@@ -2,7 +2,7 @@
 #include "eamath.h"
 #include "ai/control/prewindcontrol.h"
 #include "sound/ssxaudio.h"
-#include "cfm_sav_physics.h"
+#include "confman/cmphysics.h"
 
 // The prewind clips setupPrewind picks from (PSP names and shape, tAIAnimID[9][5]): a row for the centred stick
 // and one for each of eight directions, a clip per rail slide mode in each row.

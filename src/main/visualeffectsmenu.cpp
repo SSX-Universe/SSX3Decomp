@@ -18,7 +18,7 @@
 #include "render/powerupfxtoggles.h"
 #include "visualfx/splashfx.h"
 #include "visualfx/avalanche.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
 #ifndef SKIP_ASM

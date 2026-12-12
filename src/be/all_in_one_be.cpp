@@ -4,7 +4,7 @@
 // config/static_inits.txt). The deferred inline copies follow in the inline/ units, then the initialiser's $I/$D
 // stubs (be/all_in_one_be_stubs).
 #include "common.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "animation/animsequencer.h"
 #include "be/beintnewrace.h"
 #include "be/bedbbolt.h"

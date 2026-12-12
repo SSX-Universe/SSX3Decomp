@@ -6,7 +6,7 @@
 #include "common.h"
 #include "util/mergesort.h"
 #include "object/instancenode.h"
-#include "cfm_def.h"
+#include "confman/cfm_def.h"
 
 INCLUDE_ASM("ai/all_in_one_ai", func_0013F8B8__FPCce);
 #ifdef SKIP_ASM
@@ -35,7 +35,7 @@ INCLUDE_ASM("ai/all_in_one_ai", func_0013FB20);
 // objects are defined here in retail order: cfm_sav.h's colours, kRiderBoxOffset, kAnimIDInvalid,
 // worldpainterquery.h's statics, the speed thresholds, the terminal velocity table, the cfm tuning curves and the
 // spin control angles. Its symbol gets this name through config/static_inits.txt.
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "ai/focusbox.h"
 #include "animation/animsequencer.h"
 #include "path/pathsys.h"

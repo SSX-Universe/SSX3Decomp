@@ -10,7 +10,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "replay/replay.h"
-#include "cfm_sav_camera.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM

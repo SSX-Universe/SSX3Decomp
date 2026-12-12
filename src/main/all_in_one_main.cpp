@@ -5,7 +5,7 @@
 // the initialiser's $I/$D stubs (main/all_in_one_main_stubs).
 #include "common.h"
 #include "bx/bxlist.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
 
 #ifdef SKIP_ASM

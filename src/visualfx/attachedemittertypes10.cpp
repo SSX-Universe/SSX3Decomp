@@ -2,8 +2,8 @@
 #include "common.h"
 #include "visualfx/attachedemitterfx.h"
 #include "object/particlenode.h"
-#include "cfm_sav.h"
-#include "cfm_sav_renderfx.h"
+#include "confman/cfm_sav.h"
+#include "confman/cmrender.h"
 
 INCLUDE_ASM("visualfx/attachedemittertypes10", fillEmitterTypes10To19__Fv);
 #ifdef SKIP_ASM

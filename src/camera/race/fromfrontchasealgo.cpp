@@ -2,7 +2,7 @@
 #include "camera/race/fromfrontchasealgo.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
-#include "cfm_sav_camera.h"
+#include "confman/cmcamera.h"
 
 INCLUDE_ASM("camera/race/fromfrontchasealgo", __24cDEFAULT_2ChaseAlgorithm);
 #ifdef SKIP_ASM

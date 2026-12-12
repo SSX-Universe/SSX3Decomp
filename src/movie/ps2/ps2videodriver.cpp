@@ -6,7 +6,7 @@
 #include "movie/ps2/ps2videodriver.h"
 #include "render/graphicsman.h"
 #include "util/menu.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "render/ps2graphicsman.h"
 
 

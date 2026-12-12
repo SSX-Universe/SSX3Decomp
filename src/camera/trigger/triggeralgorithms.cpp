@@ -24,7 +24,7 @@
 #include "intersect/nashquery.h"
 #include "worldpainter/worldpainterlayer.h"
 
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 
 #ifdef SKIP_ASM
 // The unit's own file static: a region type with every bit set (layer 0xFF, id 0xFFFFFF), the same as

@@ -1,6 +1,6 @@
 #include "common.h"
-#include "cfm_sav_curves.h"
-#include "cfm_def.h"
+#include "confman/cfm_sav_curves.h"
+#include "confman/cfm_def.h"
 #include "replay/frameptr.h"
 #include "ai/motion/groundmotion.h"
 #include "eamath.h"

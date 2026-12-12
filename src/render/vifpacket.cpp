@@ -110,8 +110,8 @@ const char* func_00393008(const char* format, ...)
 }
 #endif
 
-#include "cfm_def.h"
-#include "cfm_sav.h"
+#include "confman/cfm_def.h"
+#include "confman/cfm_sav.h"
 #include "render/graphicsman.h"
 #include "render/irradiance.h"
 #include "render/plants.h"

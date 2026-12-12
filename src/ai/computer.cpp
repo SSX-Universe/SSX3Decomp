@@ -33,7 +33,7 @@
 #include "ai/control/railslidecontrol.h"
 #include "ai/control/prewindcontrol.h"
 #include "ai/control/spincontrol.h"
-#include "cfm_sav_ai.h"
+#include "confman/cmai.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 #ifdef SKIP_ASM

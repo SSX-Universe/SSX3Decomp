@@ -1,7 +1,7 @@
 #include "common.h"
 #include "main/aivisualeffectsmenu.h"
 #include "visualfx/avalanche.h"
-#include "cfm_sav.h"
+#include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterquery.h"
 
 #ifdef SKIP_ASM

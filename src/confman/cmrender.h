@@ -1,9 +1,9 @@
-#ifndef CFM_SAV_RENDERFX_H
-#define CFM_SAV_RENDERFX_H
+#ifndef CMRENDER_H
+#define CMRENDER_H
 
 // Tuning constants (confman, namespace cfm_sav), named from the SSX 3 GameCube build's confman headers; the
 // PS2 values are the same. Only the constants the decompiled code uses are listed. They fold into each
-// unit's .lit4 like plain literals.
+// unit's .lit4 like plain literals. The Render_* colours (file statics) are in cfm_sav_render.h.
 namespace cfm_sav {
     const float Render_AttachedFX_02BOEHandFire_Render_AttachedFX_02BOEHandFire_Life = 0.16501001f;
     const float Render_AttachedFX_03BOEHandFlare_Render_AttachedFX_03BOEHandFlare_Size = 55.55201f;
