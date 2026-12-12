@@ -8,6 +8,7 @@
 #include "main/game.h"
 #include "animation/animmodel.h"
 #include "cfm_sav.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/race/allspinchasealgo", __20cSPOKEChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -37,8 +38,8 @@ INCLUDE_ASM("camera/race/allspinchasealgo", getRaceCamFinalPhaseData__20cSPOKECh
 #ifdef SKIP_ASM
 void cSPOKEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
-    data->PitchBlendingMaxAngleDown = 6.6548877f;
-    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
     data->PitchBlendingSmoothnessDown = 0.84256876f;
     data->PitchBlendingSmoothnessUp = 0.9264263f;
     data->DoPitchBlending = true;
@@ -91,7 +92,7 @@ INCLUDE_ASM("camera/race/allspinchasealgo", update__20cSPOKEChaseAlgorithm);
 void cSPOKEChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     View = EA::Math::kPi / 4.0f;
     float keep = (1.0f - rampStep(150.0f, 1500.0f, ~(CamTargetPos - Position))) * 0.988f;
     if (Target->getRider()->getMotionState() == MS_Handplant) {
@@ -146,8 +147,8 @@ INCLUDE_ASM("camera/race/allspinchasealgo", getRaceCamFinalPhaseData__24cSUPERPI
 #ifdef SKIP_ASM
 void cSUPERPIPEChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
-    data->PitchBlendingMaxAngleDown = 6.6548877f;
-    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
     data->PitchBlendingSmoothnessDown = 0.84256876f;
     data->PitchBlendingSmoothnessUp = 0.9264263f;
     data->DoPitchBlending = true;
@@ -181,7 +182,7 @@ INCLUDE_ASM("camera/race/allspinchasealgo", update__24cSUPERPIPEChaseAlgorithm);
 void cSUPERPIPEChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     View = 0.7853982f;
     Position = getIdealPosition();
     CamTargetPos = getIdealTargetPos();
@@ -258,7 +259,7 @@ INCLUDE_ASM("camera/race/allspinchasealgo", update__26cPOST_RACE_1ChaseAlgorithm
 void cPOST_RACE_1ChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     AgeInFrames++;
     AgeInFrames %= 1100;
     float phase = minradian(AgeInFrames * (1.0f / 1100.0f) * (2.0f * EA::Math::kPi));

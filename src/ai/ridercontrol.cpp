@@ -21,6 +21,7 @@
 #include "bx/bxutil.h"
 #include "intersect/intersectinfo.h"
 #include "wscript/wscriptman.h"
+#include "cfm_sav_physics.h"
 
 INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
 #ifdef SKIP_ASM
@@ -31,10 +32,10 @@ void cRider::setupLean(float lean)
     if (speedScale < 1.0f) {
         lean *= speedScale;
     }
-    float speed = bracket(0.1f, 12.002403f * EA::Math::fAbs(lean - Lean.Value), 14.001209f);
+    float speed = bracket(0.1f, cfm_sav::Physics_Lean_kLeanAvgRate * EA::Math::fAbs(lean - Lean.Value), cfm_sav::Physics_Lean_kLeanMaxRate);
     float rate = speed;
     if (SurfaceType == eST_Snow_Powder || SurfaceType == eST_Snow_DeepPowder || SurfaceType == eST_Impassable) {
-        rate *= 0.756134f;
+        rate *= cfm_sav::Physics_Lean_kLeanRatePowderDamp;
     }
     Lean.RateSlide(lean, rate * (1.0f / 60.0f));
 }
@@ -120,14 +121,14 @@ void cRider::setupBoostWarp(bool unknown1, bool unknown2)
 INCLUDE_ASM("ai/ridercontrol", applyJumpPop__6cRiderf);
 #ifdef SKIP_ASM
 // Jump tuning (PSP names; the PSP keeps them as globals, the PS2 folds them into literals).
-static const float kMinPopStrength = 13.003312f;      // kph
-static const float kMaxPopStrength = 25.502912f;      // kph
-static const float kMaxPopStrengthSpeed = 34.99851f;  // kph
-static const float kNaturalAirPopStrength = 0.00588234f; // kph
-static const float kMissedHalfPipePeakPenalty = 0.799975574f;
-static const float kMaxHopPenaltyTime = 1.3501327f;   // seconds
-static const float kMinHopPenaltyTime = 0.538887262f; // seconds
-static const float kHopPenalty = 0.693988264f;
+static const float kMinPopStrength = cfm_sav::Physics_Jump_kMinPopStrength;      // kph
+static const float kMaxPopStrength = cfm_sav::Physics_Jump_kMaxPopStrength;      // kph
+static const float kMaxPopStrengthSpeed = cfm_sav::Physics_Jump_kMaxPopStrengthSpeed;  // kph
+static const float kNaturalAirPopStrength = cfm_sav::Physics_Jump_kNaturalAirPopStrength; // kph
+static const float kMissedHalfPipePeakPenalty = cfm_sav::Physics_Jump_kMissedHalfPipePeakPenalty;
+static const float kMaxHopPenaltyTime = cfm_sav::Physics_Jump_kMaxHopPenaltyTime;   // seconds
+static const float kMinHopPenaltyTime = cfm_sav::Physics_Jump_kMinHopPenaltyTime; // seconds
+static const float kHopPenalty = cfm_sav::Physics_Jump_kHopPenalty;
 static const float kUpdateTime = 1.0f / 60.0f; // seconds per AI tick
 
 void cRider::applyJumpPop(float scale)

@@ -33,6 +33,7 @@
 #include "ai/control/railslidecontrol.h"
 #include "ai/control/prewindcontrol.h"
 #include "ai/control/spincontrol.h"
+#include "cfm_sav_ai.h"
 
 INCLUDE_ASM("ai/computer", __9cComputerib);
 #ifdef SKIP_ASM
@@ -758,35 +759,35 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
     switch (level) {
     case 1:
         mRiderDifficulty = 100.0f;
-        mTrickDifficulty = 86.9153976f;
+        mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider1TrickLevel;
         LoCheckOffset = -49670.1406f;
         HiCheckOffset = 47500.0f;
         mGlueStrengthLevel = 0;
         break;
     case 2:
-        mRiderDifficulty = 80.3891449f;
-        mTrickDifficulty = 79.5998383f;
+        mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider2RidingLevel;
+        mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider2TrickLevel;
         LoCheckOffset = -70000.0f;
         HiCheckOffset = 45000.0f;
         mGlueStrengthLevel = 1;
         break;
     case 3:
-        mRiderDifficulty = 51.007576f;
-        mTrickDifficulty = 68.9012375f;
+        mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider3RidingLevel;
+        mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider3TrickLevel;
         LoCheckOffset = -81571.1797f;
         HiCheckOffset = 40000.0f;
         mGlueStrengthLevel = 1;
         break;
     case 4:
-        mRiderDifficulty = 46.6018982f;
-        mTrickDifficulty = 56.8430748f;
+        mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider4RidingLevel;
+        mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider4TrickLevel;
         LoCheckOffset = -80321.1797f;
         HiCheckOffset = 37500.0f;
         mGlueStrengthLevel = 1;
         break;
     case 5:
-        mRiderDifficulty = 14.000701f;
-        mTrickDifficulty = 42.4410439f;
+        mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider5RidingLevel;
+        mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider5TrickLevel;
         LoCheckOffset = -92500.0f;
         HiCheckOffset = 32500.0f;
         mGlueStrengthLevel = 1;
@@ -796,27 +797,27 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
         switch (level) {
         case 1:
             mRiderDifficulty = 100.0f;
-            mTrickDifficulty = 83.8930817f;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider1TrickLevelEasy;
             HiCheckOffset = 45000.0f;
             break;
         case 2:
-            mRiderDifficulty = 55.8049736f;
-            mTrickDifficulty = 64.6436768f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider2RidingLevelEasy;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider2TrickLevelEasy;
             HiCheckOffset = 42500.0f;
             break;
         case 3:
-            mRiderDifficulty = 40.2501869f;
-            mTrickDifficulty = 60.0044975f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider3RidingLevelEasy;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider3TrickLevelEasy;
             HiCheckOffset = 37500.0f;
             break;
         case 4:
-            mRiderDifficulty = 15.5423021f;
-            mTrickDifficulty = 52.0049553f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider4RidingLevelEasy;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider4TrickLevelEasy;
             HiCheckOffset = 32500.0f;
             break;
         case 5:
-            mRiderDifficulty = 7.95483208f;
-            mTrickDifficulty = 35.0202637f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider5RidingLevelEasy;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillEasy_kRider5TrickLevelEasy;
             HiCheckOffset = 30000.0f;
             break;
         }
@@ -828,23 +829,23 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
             HiCheckOffset = 50000.0f;
             break;
         case 2:
-            mRiderDifficulty = 84.9981003f;
-            mTrickDifficulty = 82.6824875f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider2RidingLevelHard;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider2TrickLevelHard;
             HiCheckOffset = 47500.0f;
             break;
         case 3:
-            mRiderDifficulty = 74.9987259f;
-            mTrickDifficulty = 70.8223801f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider3RidingLevelHard;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider3TrickLevelHard;
             HiCheckOffset = 40000.0f;
             break;
         case 4:
-            mRiderDifficulty = 54.9958344f;
-            mTrickDifficulty = 59.9440651f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider4RidingLevelHard;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider4TrickLevelHard;
             HiCheckOffset = 37500.0f;
             break;
         case 5:
-            mRiderDifficulty = 29.9814339f;
-            mTrickDifficulty = 46.9987717f;
+            mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider5RidingLevelHard;
+            mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkillHard_kRider5TrickLevelHard;
             HiCheckOffset = 32500.0f;
             break;
         }

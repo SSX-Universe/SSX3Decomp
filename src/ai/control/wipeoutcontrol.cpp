@@ -17,6 +17,7 @@
 #include "ai/computer.h"
 #include "path/pathsys.h"
 #include "camera/camera.h"
+#include "cfm_sav_physics.h"
 
 INCLUDE_ASM("ai/control/wipeoutcontrol", gainFocus__15cWipeoutControl13eControlState);
 #ifdef SKIP_ASM
@@ -57,13 +58,13 @@ void cWipeoutControl::update(const tWipeoutCmd& cmd)
     if (canRecover()) {
         RecoverPercent = rateslide(RecoverPercent, 0.0f, 0.0041698627f);
         if (cmd.Recover) {
-            float rate = 17.002617f;
+            float rate = cfm_sav::Physics_Collision_kWipeoutRecoverRate;
             switch (mWipeoutRecoveryMode) {
             case 0:
-                rate = 8.001495f;
+                rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateSlower;
                 break;
             case 2:
-                rate = 34.002766f;
+                rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateFaster;
                 break;
             }
             RecoverPercent += rate * (1.0f / 60.0f);

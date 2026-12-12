@@ -10,6 +10,7 @@
 #include "main/ssxapp.h"
 #include "main/game.h"
 #include "replay/replay.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/cameraalgorithms", __21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
@@ -225,7 +226,7 @@ extern float sManualCamDistance;
 void cManualChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     cInput* input = SSXApp->getInput(SSXApp->getGame()->getReplay()->PadNum);
     float forward = input->getValue(kIS_ChaseManualCamHeading);
     float side = input->getValue(kIS_ChaseManualCamPitch);
@@ -304,7 +305,7 @@ INCLUDE_ASM("camera/cameraalgorithms", update__21cMatrixChaseAlgorithm);
 void cMatrixChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     float epsilon = 0.001f;
     t4Vector front;
     if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
@@ -321,10 +322,10 @@ void cMatrixChaseAlgorithm::update()
     side /= ~side;
     LastAngle += 0.06135241f;
     LastAngle = minradian(LastAngle);
-    float radius = 216.23183f;
+    float radius = cfm_sav::Camera_Chase_Matrix_kHorizontalOffset_MATRIX;
     CamTargetPos = Target->getPosition() + t4Vector::ZAxis * 0.0f;
     Position = CamTargetPos + front * (EA::Math::fCos(LastAngle) * radius) + side * (EA::Math::fSin(LastAngle) * radius) +
-               t4Vector::ZAxis * -0.5597707f;
+               t4Vector::ZAxis * cfm_sav::Camera_Chase_Matrix_kVerticalPositionOffset_MATRIX;
 }
 #endif
 
@@ -379,7 +380,7 @@ INCLUDE_ASM("camera/cameraalgorithms", update__23cRelativeChaseAlgorithm);
 void cRelativeChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     float epsilon = 0.001f;
     t4Vector front;
     if (EA::Math::fAbs(setup.TVel.x) > epsilon || EA::Math::fAbs(setup.TVel.y) > epsilon) {
@@ -401,7 +402,7 @@ void cRelativeChaseAlgorithm::update()
     LastCamTargetPos = CamTargetPos;
     float radius = 385.9184f;
     Position = CamTargetPos + front * (EA::Math::fCos(Angle) * radius) + side * (EA::Math::fSin(Angle) * radius) +
-               t4Vector::ZAxis * 53.241573f;
+               t4Vector::ZAxis * cfm_sav::Camera_Chase_Relative_kVerticalPositionOffset_RELATIVE;
     if (Initialized) {
         t4Vector look = CamTargetPos - Position;
         t4Vector smoothed = LastLook * 0.97f + look * (1.0f - 0.97f);

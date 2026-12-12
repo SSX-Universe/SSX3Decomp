@@ -11,6 +11,7 @@
 #include "camera/camera.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/race/lazychasealgo", __19cLazyChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -49,17 +50,17 @@ INCLUDE_ASM("camera/race/lazychasealgo", update__19cLazyChaseAlgorithm);
 void cLazyChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
-    CamTargetPos = setup.TPos + t4Vector::ZAxis * 2.3602667f;
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
+    CamTargetPos = setup.TPos + t4Vector::ZAxis * cfm_sav::Camera_Chase_Lazy_Lazy_kLazyTargetRise_LAZY;
     t4Vector offset = CamTargetPos - Position;
     float distance = ~offset;
     if (distance > 0.0f) {
-        float nearDistance = 188.07303f;
-        offset *= 180.19183f / distance;
+        float nearDistance = cfm_sav::Camera_Chase_Lazy_Lazy_kLazynessMinDist_LAZY;
+        offset *= cfm_sav::Camera_Chase_Lazy_Lazy_kLazyIdealDist_LAZY / distance;
         t4Vector eye = CamTargetPos - offset;
         float blend;
         if (distance >= nearDistance) {
-            if (distance <= 775.458f) {
+            if (distance <= cfm_sav::Camera_Chase_Lazy_Lazy_kLazynessMaxDist_LAZY) {
                 blend = (distance - nearDistance) / 587.385f;
             } else {
                 blend = 1.0f;
@@ -67,7 +68,7 @@ void cLazyChaseAlgorithm::update()
         } else {
             blend = 0.0f;
         }
-        float keep = (1.0f - blend) * 0.9916904f + blend * 0.8601375f;
+        float keep = (1.0f - blend) * cfm_sav::Camera_Chase_Lazy_Lazy_kLazynessMax_LAZY + blend * cfm_sav::Camera_Chase_Lazy_Lazy_kLazynessMin_LAZY;
         Position = Position * keep + eye * (1.0f - keep);
     }
 }

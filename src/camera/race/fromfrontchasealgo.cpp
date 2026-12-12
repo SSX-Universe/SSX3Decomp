@@ -2,6 +2,7 @@
 #include "camera/race/fromfrontchasealgo.h"
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/race/fromfrontchasealgo", __24cDEFAULT_2ChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -30,8 +31,8 @@ INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAU
 #ifdef SKIP_ASM
 void cDEFAULT_2ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
-    data->PitchBlendingMaxAngleDown = 6.6548877f;
-    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
     data->PitchBlendingSmoothnessDown = 0.84256876f;
     data->PitchBlendingSmoothnessUp = 0.9264263f;
     data->DoPitchBlending = true;
@@ -44,19 +45,19 @@ void cDEFAULT_2ChaseAlgorithm::update()
 {
     cChaseSetup setup;
     float viewSmoothness = 0.98f;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     setupHandplantBlend(setup);
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, 222.84578f, 5.9163952f, 76.68663f, 5.25f, 1.7668397f, 0.92397803f, 0.907415f);
-    updateDropWithSpeed(setup, 5.748742f, 27.034973f, 8.82035f, 7.998478f, 0.97839177f);
-    updateFOVWithSpeed(setup, 0.0f, 0.9651794f, 1.0f, 0.95f);
-    updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, viewSmoothness, 0.96f, 0.45526078f);
-    updateCamTargetLate(setup, 57.041004f, 1.5521312f, 10.378138f, 10.0664825f, 0.9241908f);
-    updateAirCam(setup, 1.840967f, 2.494721f, 0.09493582f, 0.854659f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_DEFAULT_2_Pullback_kStoppedDistance_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_Pullback_kDistPerSpeed_DEFAULT_2, 76.68663f, 5.25f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, cfm_sav::Camera_Chase_DEFAULT_2_Drop_kDropPerSpeed_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_Drop_kDefaultSpeedDropRise_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_Drop_kBoostDrop_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_Drop_kCrouchDrop_DEFAULT_2, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
+    updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_DEFAULT_2_FOV_kDefaultViewScalar_DEFAULT_2, 1.0f, 0.95f);
+    updateHandplant(setup, cfm_sav::Camera_Chase_Common_Handplant_kSplineTangent_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSplineOffset_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSpeedToSpline_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kExitHandplantDelay_COMMON, 0.0f, viewSmoothness, 0.96f, cfm_sav::Camera_Chase_Common_Handplant_kHandplantZScale_COMMON);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_DEFAULT_2_TargetHeight_kTargetUpDefault_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_TargetHeight_kTargetUp_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_TargetHeight_kTargetCrouchCorrection_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_TargetHeight_kTargetBoostUp_DEFAULT_2, 0.9241908f);
+    updateAirCam(setup, cfm_sav::Camera_Chase_DEFAULT_2_Air_kFullScalar_DEFAULT_2, cfm_sav::Camera_Chase_Common_Air_kBlendTime_COMMON, cfm_sav::Camera_Chase_DEFAULT_2_Air_kAmplitudeScalar_DEFAULT_2, cfm_sav::Camera_Chase_DEFAULT_2_Air_kAirExitSmoothness_DEFAULT_2);
     updateHalfPipeCam(setup, 1.5269116f);
-    updateRailCam(setup, 120.85977f, 0.9706982f);
+    updateRailCam(setup, cfm_sav::Camera_Chase_DEFAULT_2_Rail_kRailRise_DEFAULT_2, cfm_sav::Camera_Chase_Common_Rail_kRailSmoothness_COMMON);
     updateViewCam(setup, 600.0f, 300.0f, 100.0f, viewSmoothness);
     updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
 }
@@ -101,8 +102,8 @@ INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAU
 #ifdef SKIP_ASM
 void cDEFAULT_3ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
-    data->PitchBlendingMaxAngleDown = 6.6548877f;
-    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
     data->PitchBlendingSmoothnessDown = 0.84256876f;
     data->PitchBlendingSmoothnessUp = 0.9264263f;
     data->DoPitchBlending = true;
@@ -115,19 +116,19 @@ void cDEFAULT_3ChaseAlgorithm::update()
 {
     cChaseSetup setup;
     float viewSmoothness = 0.98f;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     setupHandplantBlend(setup);
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, 300.92493f, 11.549837f, 76.68663f, 10.755208f, 1.7668397f, 0.92397803f, 0.907415f);
-    updateDropWithSpeed(setup, 11.678784f, 31.225603f, 11.392387f, 9.33469f, 0.97839177f);
-    updateFOVWithSpeed(setup, 0.0f, 0.9599078f, 1.0f, 0.95f);
-    updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, viewSmoothness, 0.96f, 0.45526078f);
-    updateCamTargetLate(setup, 31.102573f, 0.37469128f, 12.332657f, 10.589058f, 0.9241908f);
-    updateAirCam(setup, 1.8110173f, 2.494721f, 0.1364145f, 0.8536683f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_DEFAULT_3_Pullback_kStoppedDistance_DEFAULT_3, 11.549837f, 76.68663f, cfm_sav::Camera_Chase_DEFAULT_3_Pullback_kBoostDist_DEFAULT_3, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, cfm_sav::Camera_Chase_DEFAULT_3_Drop_kDropPerSpeed_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_Drop_kDefaultSpeedDropRise_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_Drop_kBoostDrop_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_Drop_kCrouchDrop_DEFAULT_3, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
+    updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_DEFAULT_3_FOV_kDefaultViewScalar_DEFAULT_3, 1.0f, 0.95f);
+    updateHandplant(setup, cfm_sav::Camera_Chase_Common_Handplant_kSplineTangent_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSplineOffset_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSpeedToSpline_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kExitHandplantDelay_COMMON, 0.0f, viewSmoothness, 0.96f, cfm_sav::Camera_Chase_Common_Handplant_kHandplantZScale_COMMON);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_DEFAULT_3_TargetHeight_kTargetUpDefault_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_TargetHeight_kTargetUp_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_TargetHeight_kTargetCrouchCorrection_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_TargetHeight_kTargetBoostUp_DEFAULT_3, 0.9241908f);
+    updateAirCam(setup, cfm_sav::Camera_Chase_DEFAULT_3_Air_kFullScalar_DEFAULT_3, cfm_sav::Camera_Chase_Common_Air_kBlendTime_COMMON, cfm_sav::Camera_Chase_DEFAULT_3_Air_kAmplitudeScalar_DEFAULT_3, cfm_sav::Camera_Chase_DEFAULT_3_Air_kAirExitSmoothness_DEFAULT_3);
     updateHalfPipeCam(setup, 1.5269116f);
-    updateRailCam(setup, 146.389f, 0.9706982f);
+    updateRailCam(setup, cfm_sav::Camera_Chase_DEFAULT_3_Rail_kRailRise_DEFAULT_3, cfm_sav::Camera_Chase_Common_Rail_kRailSmoothness_COMMON);
     updateViewCam(setup, 600.0f, 300.0f, 100.0f, viewSmoothness);
     updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
 }
@@ -172,8 +173,8 @@ INCLUDE_ASM("camera/race/fromfrontchasealgo", getRaceCamFinalPhaseData__24cDEFAU
 #ifdef SKIP_ASM
 void cDEFAULT_4ChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
-    data->PitchBlendingMaxAngleDown = 6.6548877f;
-    data->PitchBlendingMaxAngleUp = 16.140757f;
+    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
     data->PitchBlendingSmoothnessDown = 0.84256876f;
     data->PitchBlendingSmoothnessUp = 0.9264263f;
     data->DoPitchBlending = true;
@@ -186,19 +187,19 @@ void cDEFAULT_4ChaseAlgorithm::update()
 {
     cChaseSetup setup;
     float viewSmoothness = 0.98f;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     setupHandplantBlend(setup);
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, 505.79816f, 11.549837f, 76.68663f, 11.381945f, 1.7668397f, 0.92397803f, 0.907415f);
-    updateDropWithSpeed(setup, 13.021197f, 98.84776f, 12.293619f, 13.058301f, 0.97839177f);
-    updateFOVWithSpeed(setup, 0.0f, 0.965348f, 1.0f, 0.95f);
-    updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, viewSmoothness, 0.96f, 0.45526078f);
-    updateCamTargetLate(setup, 50.02703f, 2.5781052f, 13.977444f, 10.748768f, 0.9241908f);
-    updateAirCam(setup, 1.8786271f, 2.494721f, 0.10213389f, 0.85999113f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_DEFAULT_4_Pullback_kStoppedDistance_DEFAULT_4, 11.549837f, 76.68663f, cfm_sav::Camera_Chase_DEFAULT_4_Pullback_kBoostDist_DEFAULT_4, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, cfm_sav::Camera_Chase_DEFAULT_4_Drop_kDropPerSpeed_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_Drop_kDefaultSpeedDropRise_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_Drop_kBoostDrop_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_Drop_kCrouchDrop_DEFAULT_4, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
+    updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_DEFAULT_4_FOV_kDefaultViewScalar_DEFAULT_4, 1.0f, 0.95f);
+    updateHandplant(setup, cfm_sav::Camera_Chase_Common_Handplant_kSplineTangent_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSplineOffset_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kSpeedToSpline_COMMON, cfm_sav::Camera_Chase_Common_Handplant_kExitHandplantDelay_COMMON, 0.0f, viewSmoothness, 0.96f, cfm_sav::Camera_Chase_Common_Handplant_kHandplantZScale_COMMON);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_DEFAULT_4_TargetHeight_kTargetUpDefault_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_TargetHeight_kTargetUp_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_TargetHeight_kTargetCrouchCorrection_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_TargetHeight_kTargetBoostUp_DEFAULT_4, 0.9241908f);
+    updateAirCam(setup, 1.8786271f, cfm_sav::Camera_Chase_Common_Air_kBlendTime_COMMON, cfm_sav::Camera_Chase_DEFAULT_4_Air_kAmplitudeScalar_DEFAULT_4, cfm_sav::Camera_Chase_DEFAULT_4_Air_kAirExitSmoothness_DEFAULT_4);
     updateHalfPipeCam(setup, 1.5269116f);
-    updateRailCam(setup, 167.94658f, 0.9706982f);
+    updateRailCam(setup, cfm_sav::Camera_Chase_DEFAULT_4_Rail_kRailRise_DEFAULT_4, cfm_sav::Camera_Chase_Common_Rail_kRailSmoothness_COMMON);
     updateViewCam(setup, 600.0f, 300.0f, 100.0f, viewSmoothness);
     updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
 }

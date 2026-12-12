@@ -3,6 +3,7 @@
 #include "camera/cameratarget.h"
 #include "ai/rider.h"
 #include "eamath.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/race/idlechasealgo", __19cIdleChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -42,8 +43,8 @@ INCLUDE_ASM("camera/race/idlechasealgo", update__19cIdleChaseAlgorithm);
 void cIdleChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
-    CamTargetPos = Target->getPosition() + t4Vector::ZAxis * 13.495581f;
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
+    CamTargetPos = Target->getPosition() + t4Vector::ZAxis * cfm_sav::Camera_Chase_Idle_Idle_kIdleTargetHeight_IDLE;
     t4Vector offset = CamTargetPos - Position;
     float distance = ~offset;
     if (distance > 0.0f) {
@@ -57,7 +58,7 @@ INCLUDE_ASM("camera/race/idlechasealgo", snap__19cIdleChaseAlgorithmi);
 void cIdleChaseAlgorithm::snap(int viewIndex)
 {
     if (viewIndex == Target->getRider()->getAIIndex()) {
-        Position = Target->getPosition() + t4Vector::ZAxis * 100.05f + t4Vector::XAxis;
+        Position = Target->getPosition() + t4Vector::ZAxis * cfm_sav::Camera_Chase_Idle_Idle_kIdleHeight_IDLE + t4Vector::XAxis;
         cLookAtChaseAlgorithm::snap(viewIndex);
         setupInitialCamDir(559.744f, 300.0f);
         update();

@@ -3,6 +3,7 @@
 #include "visualfx/attachedemitterfx.h"
 #include "object/particlenode.h"
 #include "cfm_sav.h"
+#include "cfm_sav_renderfx.h"
 
 INCLUDE_ASM("visualfx/attachedemittertypes0", fillEmitterTypes0To9__Fv);
 #ifdef SKIP_ASM
@@ -152,7 +153,7 @@ void fillEmitterTypes0To9()
     types[2].Particle.Duration = -1.0f;
     types[2].Particle.Damp = 1.0f;
     types[2].Particle.Size = 30.0f;
-    types[2].Particle.Life = 0.16501f;
+    types[2].Particle.Life = cfm_sav::Render_AttachedFX_02BOEHandFire_Render_AttachedFX_02BOEHandFire_Life;
     types[2].Particle.SizeR = 0.0f;
     types[2].Particle.LifeR = 0.0f;
     types[2].Particle.BlurStep = 0.0f;
@@ -219,7 +220,7 @@ void fillEmitterTypes0To9()
     types[3].Particle.NumBlur = 0;
     types[3].Particle.Duration = -1.0f;
     types[3].Particle.Damp = 1.0f;
-    types[3].Particle.Size = 55.55201f;
+    types[3].Particle.Size = cfm_sav::Render_AttachedFX_03BOEHandFlare_Render_AttachedFX_03BOEHandFlare_Size;
     types[3].Particle.Life = 0.1f;
     types[3].Particle.SizeR = 0.0f;
     types[3].Particle.LifeR = 0.0f;
@@ -385,13 +386,13 @@ void fillEmitterTypes0To9()
     types[5].Particle.ForceY = 0.0f;
     types[5].Particle.ForceZ = 500.0f;
     types[5].Particle.StartColA = 0.999f;
-    types[5].Particle.StartColR = 0.3995f;
+    types[5].Particle.StartColR = cfm_sav::Render_AttachedFX_05BOEBoardSmoke_Render_AttachedFX_05BOEBoardSmoke_StartColR;
     types[5].Particle.StartColG = 0.4f;
     types[5].Particle.StartColB = 0.4f;
     types[5].Particle.EndColA = 0.0f;
-    types[5].Particle.EndColR = 0.09875f;
+    types[5].Particle.EndColR = cfm_sav::Render_AttachedFX_05BOEBoardSmoke_Render_AttachedFX_05BOEBoardSmoke_EndColR;
     types[5].Particle.EndColG = 0.115f;
-    types[5].Particle.EndColB = 0.1075f;
+    types[5].Particle.EndColB = cfm_sav::Render_AttachedFX_05BOEBoardSmoke_Render_AttachedFX_05BOEBoardSmoke_EndColB;
     types[5].Particle.R0A = 0.0f;
     types[5].Particle.R0R = 0.0f;
     types[5].Particle.R0G = 0.0f;
@@ -477,7 +478,7 @@ void fillEmitterTypes0To9()
     types[6].NormalScale = 0.0f;
     types[6].NormalSpeedScale = 0.0f;
     types[6].OffsetX = -21.5f;
-    types[6].OffsetY = -13.75f;
+    types[6].OffsetY = cfm_sav::Render_AttachedFX_06BoltOnEmitter_Render_AttachedFX_06BoltOnEmitter_RotatedOffsetY;
     types[6].OffsetZ = -21.5f;
     types[6].DirX = -372.75f;
     types[6].DirY = 0.0f;

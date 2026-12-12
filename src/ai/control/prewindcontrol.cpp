@@ -2,6 +2,7 @@
 #include "eamath.h"
 #include "ai/control/prewindcontrol.h"
 #include "sound/ssxaudio.h"
+#include "cfm_sav_physics.h"
 
 // The prewind clips setupPrewind picks from (PSP names and shape, tAIAnimID[9][5]): a row for the centred stick
 // and one for each of eight directions, a clip per rail slide mode in each row.
@@ -104,7 +105,7 @@ void cPrewindControl::update(const tPrewindCmd& cmd)
         RiderAnim->play(kAID_ChangeFakie, false, -1.0f);
         return;
     }
-    float rate = RailslideMode == kRSM_None ? 5.00002718f : 5.00009012f;
+    float rate = RailslideMode == kRSM_None ? cfm_sav::Physics_Jump_kPrewindRate : cfm_sav::Physics_Jump_kPrewindRateRail;
     float spin = cmd.getPrewindSpin();
     float flip = cmd.getPrewindFlip();
     if (spin < -0.2f) {

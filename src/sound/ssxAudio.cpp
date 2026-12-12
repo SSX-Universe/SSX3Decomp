@@ -31,6 +31,7 @@
 #include "ai/rider.h"
 #include "visualfx/renderstateman.h"
 #include "worldpainter/worldpainterquery.h"
+#include "cfm_sav_audio.h"
 
 // The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
 extern float gSFXScaling;
@@ -259,7 +260,7 @@ int cSSXAudio::PlayPositional(int stream, const char* name, int offset, t4Vector
     GetStreamSys()->OPTS_Open();
     if (radius <= 0.0f) {
         if (pan) {
-            GetStreamSys()->OPTS_Radius(29.997713f, -1.0f);
+            GetStreamSys()->OPTS_Radius(cfm_sav::Audio_Speech_kCharSpeechRadius, -1.0f);
         } else {
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
         }

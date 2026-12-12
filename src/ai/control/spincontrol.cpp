@@ -12,6 +12,7 @@
 #include "ai/airpredictor.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "cfm_sav_physics.h"
 
 INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 #ifdef SKIP_ASM
@@ -31,8 +32,8 @@ void cSpinControl::gainFocus(eControlState prev)
     AirAdjFlip = 0.0f;
     TotalSpinAng = 0.0f;
     TotalFlipAng = 0.0f;
-    MaxSpinAngVel = 4.4996614f;
-    MaxFlipAngVel = 4.4996614f;
+    MaxSpinAngVel = cfm_sav::Physics_Air_kMaxLateSpinAngVel;
+    MaxFlipAngVel = cfm_sav::Physics_Air_kMaxLateSpinAngVel;
     FlipAxisWeight = 0.0f;
     IsPartialLateSpin = false;
     SpinAngVel = 0.0f;
@@ -48,10 +49,10 @@ void cSpinControl::gainFocus(eControlState prev)
         float absFlip = EA::Math::fAbs(PrewindFlip.Value);
         float prewind = absFlip < absSpin ? absSpin : absFlip;
         if (PrewindSpin.Value != 0.0f) {
-            SpinAngVel = MaxSpinAngVel = EA::Math::fMax(prewind * 7.0003848f, 4.4996614f);
+            SpinAngVel = MaxSpinAngVel = EA::Math::fMax(prewind * cfm_sav::Physics_Air_kMaxSpinAngVel, cfm_sav::Physics_Air_kMaxLateSpinAngVel);
         }
         if (PrewindFlip.Value != 0.0f) {
-            FlipAngVel = MaxFlipAngVel = EA::Math::fMax(prewind * 7.0003848f, 4.4996614f) * (2.0f / 3.0f);
+            FlipAngVel = MaxFlipAngVel = EA::Math::fMax(prewind * cfm_sav::Physics_Air_kMaxSpinAngVel, cfm_sav::Physics_Air_kMaxLateSpinAngVel) * (2.0f / 3.0f);
         }
         FlipAxisWeight = calcFlipAxisWeight();
         initDesSpin(PrewindFlip.Value, PrewindSpin.Value);
@@ -72,7 +73,7 @@ void cSpinControl::gainFocus(eControlState prev)
 static inline float spinSettleRate(float dist, float base)
 {
     float t = dist * 0.15915492177009583f;
-    float rate = t * 4.999992370605469f + (1.0f - t) * 7.500268936157227f;
+    float rate = t * cfm_sav::Physics_Air_kMinOutOf360SpinAngVel + (1.0f - t) * cfm_sav::Physics_Air_kMinOutOf0SpinAngVel;
     return rate >? base;
 }
 
@@ -228,8 +229,8 @@ void cSpinControl::update(const tSpinCmd& cmd)
             initDesSpin(flip, spin);
             TotalSpinAng = 0.0f;
             TotalFlipAng = 0.0f;
-            MaxSpinAngVel = 4.499661445617676f;
-            SpinAngVel = 4.499661445617676f;
+            MaxSpinAngVel = cfm_sav::Physics_Air_kMaxLateSpinAngVel;
+            SpinAngVel = cfm_sav::Physics_Air_kMaxLateSpinAngVel;
             MaxFlipAngVel = 2.99977445602417f;
             FlipAngVel = 2.99977445602417f;
             SpinState = kSS_Into;
@@ -305,7 +306,7 @@ void cSpinControl::update(const tSpinCmd& cmd)
                         }
                         des = next;
                         if (EA::Math::fAbs(DesSpin) > kSpinNoDecayThresh) {
-                            MaxSpinAngVel = MaxSpinAngVel * 0.7999517321586609f >? 2.9995594024658203f;
+                            MaxSpinAngVel = MaxSpinAngVel * cfm_sav::Physics_Air_kSpinAngVelDecay >? cfm_sav::Physics_Air_kMinSpinAngVel;
                         }
                     }
                 }
@@ -324,7 +325,7 @@ void cSpinControl::update(const tSpinCmd& cmd)
                         }
                         des = next;
                         if (EA::Math::fAbs(DesFlip) > kFlipNoDecayThresh) {
-                            MaxFlipAngVel = MaxFlipAngVel * 0.6399227976799011f >? 2.9995594024658203f;
+                            MaxFlipAngVel = MaxFlipAngVel * 0.6399227976799011f >? cfm_sav::Physics_Air_kMinSpinAngVel;
                         }
                     }
                 }
@@ -371,7 +372,7 @@ void cSpinControl::update(const tSpinCmd& cmd)
     if (DesSpin == CurSpin) {
         SpinAngVel = 0.0f;
     } else if (spin * DesSpin < 0.0f) {
-        SpinAngVel = MaxSpinAngVel <? invSpinAttrib * 2.000131845474243f;
+        SpinAngVel = MaxSpinAngVel <? invSpinAttrib * cfm_sav::Physics_Air_kStallSpinAngVel;
     } else {
         if (spin != 0.0f) {
             SpinAngVel = MaxSpinAngVel;
@@ -386,14 +387,14 @@ void cSpinControl::update(const tSpinCmd& cmd)
         }
         SpinAngVel *= spinAttrib;
         if (TrickBoostSec > 0.0f) {
-            SpinAngVel *= 1.9997502565383911f;
+            SpinAngVel *= cfm_sav::Physics_Air_kTrickBoostFactor;
         }
     }
 
     if (DesFlip == CurFlip) {
         FlipAngVel = 0.0f;
     } else if (flip * DesFlip < 0.0f) {
-        FlipAngVel = MaxFlipAngVel <? invSpinAttrib * 2.000131845474243f;
+        FlipAngVel = MaxFlipAngVel <? invSpinAttrib * cfm_sav::Physics_Air_kStallSpinAngVel;
     } else {
         if (flip != 0.0f) {
             FlipAngVel = MaxFlipAngVel;
@@ -408,7 +409,7 @@ void cSpinControl::update(const tSpinCmd& cmd)
         }
         FlipAngVel *= spinAttrib;
         if (TrickBoostSec > 0.0f) {
-            FlipAngVel *= 1.9997502565383911f;
+            FlipAngVel *= cfm_sav::Physics_Air_kTrickBoostFactor;
         }
     }
 
@@ -666,7 +667,7 @@ void cSpinControl::loseFocus(eControlState next)
     cRider* rider = this;
     applyFlipSpinAngle(rider->Orientation);
     updateOrientationImplicit();
-    SpinAngVel *= 0.750038f;
+    SpinAngVel *= cfm_sav::Physics_Air_kLandSpinoutScale;
     if (SpinAngVel > deg2rad(270.0f)) {
         SpinAngVel = deg2rad(450.0f);
     } else if (SpinAngVel > deg2rad(180.0f)) {

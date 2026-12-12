@@ -3,6 +3,7 @@
 #include "visualfx/attachedemitterfx.h"
 #include "object/particlenode.h"
 #include "cfm_sav.h"
+#include "cfm_sav_renderfx.h"
 
 INCLUDE_ASM("visualfx/attachedemittertypes10", fillEmitterTypes10To19__Fv);
 #ifdef SKIP_ASM
@@ -57,7 +58,7 @@ void fillEmitterTypes10To19()
     types[10].Particle.R0G = 0.0f;
     types[10].Particle.R0B = 0.0f;
     types[10].Particle.R1A = 0.0f;
-    types[10].Particle.R1R = 0.3515f;
+    types[10].Particle.R1R = cfm_sav::Render_AttachedFX_10BoltOnEmitter_Render_AttachedFX_10BoltOnEmitter_R1R;
     types[10].Particle.R1G = 0.0f;
     types[10].Particle.R1B = 0.0f;
     types[10].Particle.BlendMode = 0;
@@ -112,10 +113,10 @@ void fillEmitterTypes10To19()
     types[11].Particle.ForceX = 0.0f;
     types[11].Particle.ForceY = 0.0f;
     types[11].Particle.ForceZ = 10.0f;
-    types[11].Particle.StartColA = 0.56375f;
-    types[11].Particle.StartColR = 0.76525f;
-    types[11].Particle.StartColG = 0.75725f;
-    types[11].Particle.StartColB = 0.7755f;
+    types[11].Particle.StartColA = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_StartColA;
+    types[11].Particle.StartColR = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_StartColR;
+    types[11].Particle.StartColG = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_StartColG;
+    types[11].Particle.StartColB = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_StartColB;
     types[11].Particle.EndColA = 0.0f;
     types[11].Particle.EndColR = 1.0f;
     types[11].Particle.EndColG = 1.0f;
@@ -125,9 +126,9 @@ void fillEmitterTypes10To19()
     types[11].Particle.R0G = 0.02975f;
     types[11].Particle.R0B = 0.0f;
     types[11].Particle.R1A = 0.0f;
-    types[11].Particle.R1R = 0.4395f;
-    types[11].Particle.R1G = 0.43625f;
-    types[11].Particle.R1B = 0.4485f;
+    types[11].Particle.R1R = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_R1R;
+    types[11].Particle.R1G = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_R1G;
+    types[11].Particle.R1B = cfm_sav::Render_AttachedFX_11BoltOnEmitter_Render_AttachedFX_11BoltOnEmitter_R1B;
     types[11].Particle.BlendMode = 1;
     types[11].Particle.SizeFinal = 70.0f;
     types[11].Particle.TextureId = 5;
@@ -153,7 +154,7 @@ void fillEmitterTypes10To19()
     types[12].Particle.Damp = 1.0f;
     types[12].Particle.Size = 1e-05f;
     types[12].Particle.Life = 0.01f;
-    types[12].Particle.SizeR = 10.112f;
+    types[12].Particle.SizeR = cfm_sav::Render_AttachedFX_12BoltOnEmitter_Render_AttachedFX_12BoltOnEmitter_SizeR;
     types[12].Particle.LifeR = 0.0f;
     types[12].Particle.BlurStep = 0.001f;
     types[12].Particle.OffX = 0.0f;
@@ -182,8 +183,8 @@ void fillEmitterTypes10To19()
     types[12].Particle.ForceZ = 0.0f;
     types[12].Particle.StartColA = 1.0f;
     types[12].Particle.StartColR = 1.0f;
-    types[12].Particle.StartColG = 0.37575f;
-    types[12].Particle.StartColB = 0.21975f;
+    types[12].Particle.StartColG = cfm_sav::Render_AttachedFX_12BoltOnEmitter_Render_AttachedFX_12BoltOnEmitter_StartColG;
+    types[12].Particle.StartColB = cfm_sav::Render_AttachedFX_12BoltOnEmitter_Render_AttachedFX_12BoltOnEmitter_StartColB;
     types[12].Particle.EndColA = 0.0f;
     types[12].Particle.EndColR = 1.0f;
     types[12].Particle.EndColG = 0.97275f;
@@ -248,14 +249,14 @@ void fillEmitterTypes10To19()
     types[13].Particle.ForceX = 0.0f;
     types[13].Particle.ForceY = 0.0f;
     types[13].Particle.ForceZ = 10.0f;
-    types[13].Particle.StartColA = 0.5755f;
-    types[13].Particle.StartColR = 0.66125f;
-    types[13].Particle.StartColG = 0.6485f;
-    types[13].Particle.StartColB = 0.66825f;
+    types[13].Particle.StartColA = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_StartColA;
+    types[13].Particle.StartColR = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_StartColR;
+    types[13].Particle.StartColG = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_StartColG;
+    types[13].Particle.StartColB = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_StartColB;
     types[13].Particle.EndColA = 0.0f;
     types[13].Particle.EndColR = 0.2725f;
     types[13].Particle.EndColG = 0.2725f;
-    types[13].Particle.EndColB = 0.28475f;
+    types[13].Particle.EndColB = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_EndColB;
     types[13].Particle.R0A = 0.0f;
     types[13].Particle.R0R = 0.02975f;
     types[13].Particle.R0G = 0.02975f;
@@ -263,7 +264,7 @@ void fillEmitterTypes10To19()
     types[13].Particle.R1A = 0.0f;
     types[13].Particle.R1R = 0.24525f;
     types[13].Particle.R1G = 0.24525f;
-    types[13].Particle.R1B = 0.26675f;
+    types[13].Particle.R1B = cfm_sav::Render_AttachedFX_13BoltOnEmitter_Render_AttachedFX_13BoltOnEmitter_R1B;
     types[13].Particle.BlendMode = 1;
     types[13].Particle.SizeFinal = 200.0f;
     types[13].Particle.TextureId = 5;
@@ -287,7 +288,7 @@ void fillEmitterTypes10To19()
     types[14].Particle.NumBlur = 0;
     types[14].Particle.Duration = -1.0f;
     types[14].Particle.Damp = 1.0f;
-    types[14].Particle.Size = 3.52001f;
+    types[14].Particle.Size = cfm_sav::Render_AttachedFX_14BoltOnEmitter_Render_AttachedFX_14BoltOnEmitter_Size;
     types[14].Particle.Life = 1.2f;
     types[14].Particle.SizeR = 2.24f;
     types[14].Particle.LifeR = 2.3f;
@@ -317,8 +318,8 @@ void fillEmitterTypes10To19()
     types[14].Particle.ForceY = 0.0f;
     types[14].Particle.ForceZ = 10.0f;
     types[14].Particle.StartColA = 0.33f;
-    types[14].Particle.StartColR = 0.36125f;
-    types[14].Particle.StartColG = 0.3485f;
+    types[14].Particle.StartColR = cfm_sav::Render_AttachedFX_14BoltOnEmitter_Render_AttachedFX_14BoltOnEmitter_StartColR;
+    types[14].Particle.StartColG = cfm_sav::Render_AttachedFX_14BoltOnEmitter_Render_AttachedFX_14BoltOnEmitter_StartColG;
     types[14].Particle.StartColB = 0.391f;
     types[14].Particle.EndColA = 0.0f;
     types[14].Particle.EndColR = 0.0f;
@@ -331,7 +332,7 @@ void fillEmitterTypes10To19()
     types[14].Particle.R1A = 0.0f;
     types[14].Particle.R1R = 0.44525f;
     types[14].Particle.R1G = 0.44525f;
-    types[14].Particle.R1B = 0.4665f;
+    types[14].Particle.R1B = cfm_sav::Render_AttachedFX_14BoltOnEmitter_Render_AttachedFX_14BoltOnEmitter_R1B;
     types[14].Particle.BlendMode = 1;
     types[14].Particle.SizeFinal = 300.0f;
     types[14].Particle.TextureId = 5;
@@ -491,9 +492,9 @@ void fillEmitterTypes10To19()
     types[17].Particle.NumBlur = 0;
     types[17].Particle.Duration = -1.0f;
     types[17].Particle.Damp = 1.0f;
-    types[17].Particle.Size = 19.39201f;
+    types[17].Particle.Size = cfm_sav::Render_AttachedFX_17BoltOnEmitter_Render_AttachedFX_17BoltOnEmitter_Size;
     types[17].Particle.Life = 0.1f;
-    types[17].Particle.SizeR = 36.416f;
+    types[17].Particle.SizeR = cfm_sav::Render_AttachedFX_17BoltOnEmitter_Render_AttachedFX_17BoltOnEmitter_SizeR;
     types[17].Particle.LifeR = 0.09f;
     types[17].Particle.BlurStep = 0.0f;
     types[17].Particle.OffX = 0.0f;
@@ -520,7 +521,7 @@ void fillEmitterTypes10To19()
     types[17].Particle.ForceX = 0.0f;
     types[17].Particle.ForceY = 0.0f;
     types[17].Particle.ForceZ = 0.0f;
-    types[17].Particle.StartColA = 0.4605f;
+    types[17].Particle.StartColA = cfm_sav::Render_AttachedFX_17BoltOnEmitter_Render_AttachedFX_17BoltOnEmitter_StartColA;
     types[17].Particle.StartColR = 0.0f;
     types[17].Particle.StartColG = 0.0f;
     types[17].Particle.StartColB = 0.0f;
@@ -545,7 +546,7 @@ void fillEmitterTypes10To19()
     types[17].NormalScale = 0.0f;
     types[17].NormalSpeedScale = 0.0f;
     types[17].OffsetX = 36.0f;
-    types[17].OffsetY = -15.25f;
+    types[17].OffsetY = cfm_sav::Render_AttachedFX_17BoltOnEmitter_Render_AttachedFX_17BoltOnEmitter_RotatedOffsetY;
     types[17].OffsetZ = -12.0f;
     types[17].DirX = 0.0f;
     types[17].DirY = 0.0f;
@@ -553,16 +554,16 @@ void fillEmitterTypes10To19()
     types[17].MinSpeed = 0.0f;
     types[17].MaxSpeed = 140.0f;
     types[17].Chance = 1.0f;
-    types[17].Pulse = 0.7425f;
+    types[17].Pulse = cfm_sav::Render_AttachedFX_17BoltOnEmitter_Render_AttachedFX_17BoltOnEmitter_NoiseChance;
     types[17].PulseRate = 4.25f;
     types[18].Particle.NumParticles = 3;
     types[18].Particle.NumBlur = 0;
     types[18].Particle.Duration = -1.0f;
     types[18].Particle.Damp = 1.0f;
-    types[18].Particle.Size = 16.25601f;
-    types[18].Particle.Life = 0.27251f;
-    types[18].Particle.SizeR = 11.968f;
-    types[18].Particle.LifeR = 0.13625f;
+    types[18].Particle.Size = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_Size;
+    types[18].Particle.Life = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_Life;
+    types[18].Particle.SizeR = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_SizeR;
+    types[18].Particle.LifeR = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_LifeR;
     types[18].Particle.BlurStep = 0.0f;
     types[18].Particle.OffX = 0.0f;
     types[18].Particle.OffY = 0.0f;
@@ -576,7 +577,7 @@ void fillEmitterTypes10To19()
     types[18].Particle.VelX = 0.0f;
     types[18].Particle.VelY = 0.0f;
     types[18].Particle.VelZ = 0.0f;
-    types[18].Particle.R0VX = 177.5f;
+    types[18].Particle.R0VX = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_R0VX;
     types[18].Particle.R0VY = 0.0f;
     types[18].Particle.R0VZ = 0.0f;
     types[18].Particle.R1VX = 0.0f;
@@ -589,19 +590,19 @@ void fillEmitterTypes10To19()
     types[18].Particle.ForceY = 0.0f;
     types[18].Particle.ForceZ = -240.0f;
     types[18].Particle.StartColA = 1.0f;
-    types[18].Particle.StartColR = 0.90275f;
+    types[18].Particle.StartColR = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_StartColR;
     types[18].Particle.StartColG = 0.545f;
     types[18].Particle.StartColB = 0.0f;
     types[18].Particle.EndColA = 0.0f;
-    types[18].Particle.EndColR = 0.16975f;
+    types[18].Particle.EndColR = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_EndColR;
     types[18].Particle.EndColG = 0.00875f;
     types[18].Particle.EndColB = 0.0f;
     types[18].Particle.R0A = 0.0f;
     types[18].Particle.R0R = 0.0f;
     types[18].Particle.R0G = 0.0f;
-    types[18].Particle.R0B = 0.1665f;
+    types[18].Particle.R0B = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_R0B;
     types[18].Particle.R1A = 0.0f;
-    types[18].Particle.R1R = 0.2425f;
+    types[18].Particle.R1R = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_R1R;
     types[18].Particle.R1G = 0.0f;
     types[18].Particle.R1B = 0.0f;
     types[18].Particle.BlendMode = 0;
@@ -612,7 +613,7 @@ void fillEmitterTypes10To19()
     types[18].VelScale = 1.5f;
     types[18].NormalScale = 0.0f;
     types[18].NormalSpeedScale = 0.0f;
-    types[18].OffsetX = 15.25f;
+    types[18].OffsetX = cfm_sav::Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_RotatedOffsetX;
     types[18].OffsetY = -9.25f;
     types[18].OffsetZ = 0.0f;
     types[18].DirX = 0.0f;
@@ -689,7 +690,7 @@ void fillEmitterTypes10To19()
     types[19].MinSpeed = 0.0f;
     types[19].MaxSpeed = 140.0f;
     types[19].Chance = 1.0f;
-    types[19].Pulse = 0.47275f;
+    types[19].Pulse = cfm_sav::Render_AttachedFX_19BoltOnEmitter_Render_AttachedFX_19BoltOnEmitter_NoiseChance;
     types[19].PulseRate = 0.2f;
 }
 #endif

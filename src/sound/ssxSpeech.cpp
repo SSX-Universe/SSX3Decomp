@@ -23,6 +23,7 @@
 #include "be/beintoption.h"
 #include "be/beintplayer.h"
 #include <stdio.h>
+#include "cfm_sav_audio.h"
 
 // How close a camera must be for the rider speech events (small data; unnamed).
 extern float gSpeechRepeatDelay;
@@ -295,7 +296,7 @@ void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
         GetStreamSys()->OPTS_Viewport(GetClosestCamera(rider));
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Character, rider->getIdentity()));
         if (rider->isLocalHuman()) {
-            GetStreamSys()->OPTS_Radius(29.997713f, -1.0f);
+            GetStreamSys()->OPTS_Radius(cfm_sav::Audio_Speech_kCharSpeechRadius, -1.0f);
         } else {
             GetStreamSys()->OPTS_Radius(100.0f, -1.0f);
         }
@@ -320,7 +321,7 @@ void cSSXAudio::BigAirSpeech(cRider* rider)
         if (finished) {
             return;
         }
-        if (rider->AirPredictor->TotalAirTime < 4.000256f) {
+        if (rider->AirPredictor->TotalAirTime < cfm_sav::Audio_Speech_kBigAirMinFlightTime) {
             return;
         }
         bool other = false;

@@ -11,6 +11,7 @@
 #include "camera/camera.h"
 #include "main/game.h"
 #include "main/ssxapp.h"
+#include "cfm_sav_camera.h"
 
 INCLUDE_ASM("camera/race/lookbackchasealgo", __23cLookBackChaseAlgorithm);
 #ifdef SKIP_ASM
@@ -49,19 +50,19 @@ INCLUDE_ASM("camera/race/lookbackchasealgo", update__23cLookBackChaseAlgorithm);
 void cLookBackChaseAlgorithm::update()
 {
     cChaseSetup setup;
-    setupChaseData(setup, 0.27136135f, 0.9f, 0.29420722f, 0.851393f, 0.85f, 0.97f, 0.1f, 0.6f);
+    setupChaseData(setup, cfm_sav::Camera_Chase_Common_Setup_knormalVelMinSmoothness_COMMON, 0.9f, cfm_sav::Camera_Chase_Common_Setup_knormalVelStartSlope_COMMON, cfm_sav::Camera_Chase_Common_Setup_knormalVelEndSlope_COMMON, 0.85f, 0.97f, 0.1f, 0.6f);
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, 193.19983f, 0.0f, 76.68663f, 0.0f, 1.7668397f, 0.92397803f, 0.907415f);
-    updateDropWithSpeed(setup, 0.0f, 1.2432045f, 0.0f, 0.0f, 0.97839177f);
-    updateFOVWithSpeed(setup, 0.0f, 0.9927758f, 1.0f, 0.95f);
-    updateCamTargetLate(setup, 0.72122616f, 0.0108226f, 0.22186217f, 0.54256654f, 0.9241908f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_LookBack_Pullback_kStoppedDistance_LOOKBACK, 0.0f, 76.68663f, 0.0f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateDropWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_LookBack_Drop_kDefaultSpeedDropRise_LOOKBACK, 0.0f, 0.0f, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
+    updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_LookBack_FOV_kDefaultViewScalar_LOOKBACK, 1.0f, 0.95f);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUpDefault_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUp_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetCrouchCorrection_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetBoostUp_LOOKBACK, 0.9241908f);
     updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
-    updateLateralShift(setup, 0.13458502f, 1.766399f);
+    updateLateralShift(setup, cfm_sav::Camera_Chase_LookBack_LateralShift_kLateralShift_LOOKBACK, cfm_sav::Camera_Chase_LookBack_LateralShift_kLateralShiftTarget_LOOKBACK);
     t4Vector look = CamTargetPos - Position;
     float length = ~look;
-    look *= (length + 294.93588f) / length;
+    look *= (length + cfm_sav::Camera_Chase_LookBack_LookBack_kLookBackDistance) / length;
     t4Vector eye = Position + look;
     t4Vector toTarget = Target->getPosition() - eye;
     t4Vector targetPos = look * ((toTarget * look) / (look * look)) + eye;

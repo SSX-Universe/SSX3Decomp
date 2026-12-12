@@ -1,0 +1,35 @@
+#ifndef CFM_SAV_PHYSICS_H
+#define CFM_SAV_PHYSICS_H
+
+// Tuning constants (confman, namespace cfm_sav), named from the SSX 3 GameCube build's confman headers; the
+// PS2 values are the same. Only the constants the decompiled code uses are listed. They fold into each
+// unit's .lit4 like plain literals.
+namespace cfm_sav {
+    const float Physics_Air_kLandSpinoutScale = 0.75003803f;
+    const float Physics_Air_kMaxLateSpinAngVel = 4.4996614f;
+    const float Physics_Air_kMaxSpinAngVel = 7.0003848f;
+    const float Physics_Air_kMinOutOf0SpinAngVel = 7.5002689f;
+    const float Physics_Air_kMinOutOf360SpinAngVel = 4.9999924f;
+    const float Physics_Air_kMinSpinAngVel = 2.9995594f;
+    const float Physics_Air_kSpinAngVelDecay = 0.79995173f;
+    const float Physics_Air_kStallSpinAngVel = 2.0001318f;
+    const float Physics_Air_kTrickBoostFactor = 1.9997503f;
+    const float Physics_Collision_kWipeoutRecoverRate = 17.002617f;
+    const float Physics_Collision_kWipeoutRecoverRateFaster = 34.002766f;
+    const float Physics_Collision_kWipeoutRecoverRateSlower = 8.0014954f;
+    const float Physics_Jump_kHopPenalty = 0.69398826f;
+    const float Physics_Jump_kMaxHopPenaltyTime = 1.3501327f;
+    const float Physics_Jump_kMaxPopStrength = 25.502913f;
+    const float Physics_Jump_kMaxPopStrengthSpeed = 34.998508f;
+    const float Physics_Jump_kMinHopPenaltyTime = 0.53888726f;
+    const float Physics_Jump_kMinPopStrength = 13.003312f;
+    const float Physics_Jump_kMissedHalfPipePeakPenalty = 0.79997557f;
+    const float Physics_Jump_kNaturalAirPopStrength = 0.00588234f;
+    const float Physics_Jump_kPrewindRate = 5.0000272f;
+    const float Physics_Jump_kPrewindRateRail = 5.0000901f;
+    const float Physics_Lean_kLeanAvgRate = 12.002403f;
+    const float Physics_Lean_kLeanMaxRate = 14.001209f;
+    const float Physics_Lean_kLeanRatePowderDamp = 0.75613397f;
+}
+
+#endif

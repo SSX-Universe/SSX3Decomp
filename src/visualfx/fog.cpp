@@ -5,6 +5,7 @@
 #include "render/graphicsman.h"
 #include "visualfx/fogparticleman.h"
 #include "render/ps2scratchpad.h"
+#include "cfm_sav_renderfx.h"
 
 INCLUDE_ASM("visualfx/fog", __15cFogParticleMan);
 #ifdef SKIP_ASM
@@ -123,7 +124,7 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
                         float nearFade;
                         if (fd <= 500.0f) {
                             nearFade = 0.0f;
-                        } else if (fd < 2499.66748046875f) {
+                        } else if (fd < cfm_sav::Render_Fog_kFogFadeOutDistBegin) {
                             nearFade = (fd - 500.0f) * 0.00050008314f;
                         } else {
                             nearFade = 1.0f;
