@@ -3,6 +3,19 @@
 #include "render/graphicsman.h"
 #include "eamath.h"
 
+// .sdata: the sway tunables (PSP names and order)
+float cPlants::m_SwayAmplitude = 0.035f;
+float cPlants::m_SwayOffset = 0.0f;
+float cPlants::m_BranchAmplitude = 0.1f;
+float cPlants::m_RotationAmplitude = 0.12f;
+float cPlants::m_PositionScale = 50.0f;
+int cPlants::m_SwayFrequency = 10;
+float cPlants::m_RotationFrequency = 2.8f;
+float cPlants::m_BranchFrequency = 12.0f;
+float cPlants::m_BranchFrequency2 = 5.0f;
+float cPlants::m_SwayDirection = 0.0f;
+float cPlants::m_BranchDirection = 0.0f;
+
 INCLUDE_ASM("render/plants", update__7cPlants);
 #ifdef SKIP_ASM
 // Turns the matrix by angle about axis, after its own transform (no PS2 source name).
