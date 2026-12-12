@@ -625,7 +625,7 @@ int pathxSND_getposition(int index, int* elapsed, int* remaining)
     } else {
         status = SNDSTRM_status(slot->Handle, &info);
         slot->PositionTotal = 0;
-        if (info.Unknown0 >= slot->NumRequests) {
+        if (info.outstandingrequests >= slot->NumRequests) {
             slot->Busy = 0;
         }
         for (int j = 0; j < slot->NumRequests; j++) {
@@ -722,7 +722,7 @@ void PATHI_serviceplayers(int reset)
             } else {
                 status = SNDSTRM_status(slot->Handle, &info);
                 slot->PositionTotal = 0;
-                if (info.Unknown0 >= slot->NumRequests) {
+                if (info.outstandingrequests >= slot->NumRequests) {
                     slot->Busy = 0;
                 }
                 for (int j = 0; j < slot->NumRequests; j++) {

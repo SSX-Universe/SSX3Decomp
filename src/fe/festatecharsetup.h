@@ -59,7 +59,7 @@ public:
     void updateCharacter3DPos();
     void updateWidget();
 
-    /* 0x48 */ int Unknown048;
+    /* 0x48 */ int mbIsFirst;
     /* 0x4C */ int Unknown04C;
 };
 

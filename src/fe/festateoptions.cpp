@@ -425,7 +425,7 @@ void cFEStateOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
                 break;
             }
             if (getEngine()->mpCustomInterface) {
-                static_cast<cFECustom*>(getEngine()->mpCustomInterface)->Unknown0C = 0x18;
+                static_cast<cFECustom*>(getEngine()->mpCustomInterface)->mProfileLaunchScreen = 0x18;
             }
         }
         {

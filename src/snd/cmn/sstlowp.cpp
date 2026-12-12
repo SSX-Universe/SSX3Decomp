@@ -11,7 +11,7 @@ int SNDSTRM_lowpass(int handle, int value)
         return -8;
     }
     stream->Unknown100 = value;
-    SNDCTRL_lowpass(stream->Unknown04, value);
+    SNDCTRL_lowpass(stream->shandle, value);
     return 0;
 }
 #endif

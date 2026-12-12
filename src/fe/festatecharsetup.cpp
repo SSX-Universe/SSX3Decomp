@@ -185,7 +185,7 @@ void cFEStateCharSelect::onWidgetEvent(cUIThing* widget, unsigned int event)
         getEngine()->getStateStack()->push(load);
         cFECustom* custom = static_cast<cFECustom*>(getEngine()->getCustomInterface());
         if (custom) {
-            custom->Unknown0C = 9;
+            custom->mProfileLaunchScreen = 9;
         }
         SSXApp->m_pAptFE->mRiders.getHuman(mUserNum)->setVisible(false);
         mbDraw3D = false;
@@ -603,7 +603,7 @@ void cFEStateCharSetup::updateWidget()
     apt->mCamera.lookAt(eye, target);
     apt->mCamera.View = deg2rad(25.0f);
     show3DCharacter(1);
-    Unknown048 = 1;
+    mbIsFirst = 1;
     updateCharacter3DPos();
 }
 #endif
@@ -631,14 +631,14 @@ void cFEStateCharSetup::updateCharacter3DPos()
         rider->setPose(pose);
         pose.P = t4Vector(0.0f, 10000.0f, 0.0f, 1.0f);
         rider->setBoardPose(pose);
-        if (Unknown048) {
+        if (mbIsFirst) {
             cRiderAnim* anim = rider->mpRiderAnim;
             if (anim) {
                 anim->reset();
                 anim->play(static_cast<tAIAnimID>(0x1B3), false, -1.0f);
             }
             rider->mAnimateBoard = false;
-            Unknown048 = 0;
+            mbIsFirst = 0;
             rider->speak();
         }
         rider->setVisible(true);
@@ -657,7 +657,7 @@ void cFEStateCharSetup::show3DCharacter(int state)
         }
         Unknown04C = state;
         if (!state) {
-            Unknown048 = 1;
+            mbIsFirst = 1;
         }
     }
 }

@@ -290,12 +290,12 @@ struct tBECharacterDB {
     /* 0x40 */ int iWeight;
     /* 0x44 */ int bIsGoofyFoot;
     /* 0x48 */ int fScale; // in hundredths
-    /* 0x4C */ char Unknown4C[16];
+    /* 0x4C */ char cBloodType[16];
     /* 0x5C */ int bIsFemale;
-    /* 0x60 */ int Unknown60;
-    /* 0x64 */ char Unknown64[16];
-    /* 0x74 */ char Unknown74[16];
-    /* 0x84 */ int Unknown84;
+    /* 0x60 */ int iAge;
+    /* 0x64 */ char cHeight[16];
+    /* 0x74 */ char cNationality[16];
+    /* 0x84 */ int iVoiceID;
 };
 
 // A mission's progress in a profile. On the PS2 a mission's record is just these flags (the PSP's
@@ -620,7 +620,7 @@ struct tRivalPair {
 extern tRivalPair D_004406F8[10];
 // The platinum thresholds, four bytes per location (see getPlatinumGoal; PSP's tBEPlatinumDB is six bytes).
 struct tBEPlatinumDB {
-    /* 0x00 */ short Unknown00;
+    /* 0x00 */ short locationID;
     /* 0x02 */ short Value;
 };
 

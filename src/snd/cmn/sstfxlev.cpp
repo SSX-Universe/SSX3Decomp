@@ -11,7 +11,7 @@ int SNDSTRM_fxlevel(int handle, int index, int value)
         return -8;
     }
     stream->Unknown0F1 = value;
-    SNDfxlevel(stream->Unknown04, index, value);
+    SNDfxlevel(stream->shandle, index, value);
     return 0;
 }
 #endif

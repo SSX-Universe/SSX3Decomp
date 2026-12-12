@@ -141,9 +141,9 @@ INCLUDE_ASM("decoder/cmn/rcmpbase", __Q24RCMP5CHUNK);
 #ifdef SKIP_ASM
 RCMP::CHUNK::CHUNK()
 {
-    Unknown4 = 0;
-    Unknown8 = 0;
-    Unknown0 = 0;
+    m_DataToDecode = 0;
+    m_DataToDecodeSize = 0;
+    m_UserChunkData = 0;
 }
 #endif
 

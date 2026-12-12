@@ -196,7 +196,7 @@ bool cStreamInstance::IsBufferFilled(int count)
 {
     SNDSTREAMSTATUS status;
     GetStatus(&status);
-    return status.Unknown8 >= count;
+    return status.timebuffered >= count;
 }
 #endif
 
@@ -236,7 +236,7 @@ int cStreamInstance::GetCurrActiveSampleHandle()
 {
     SNDSTREAMSTATUS status;
     GetStatus(&status);
-    if (status.Unknown0) {
+    if (status.outstandingrequests) {
         return status.CurrentRequest;
     }
     return -1;
@@ -331,7 +331,7 @@ int cStreamInstance::Requests()
 {
     SNDSTREAMSTATUS status;
     GetStatus(&status);
-    return status.Unknown0;
+    return status.outstandingrequests;
 }
 #endif
 

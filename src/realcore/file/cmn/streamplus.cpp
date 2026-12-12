@@ -37,15 +37,15 @@ void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
                 RCMP::CHUNK* chunk = new (RCMP::rcmp_sys.Alloc(D_00495210, sizeof(RCMP::CHUNK), 0, 0,
                                                                RCMP::rcmp_sys.Unknown8)) RCMP::CHUNK();
                 *out = chunk;
-                chunk->Unknown0 = reinterpret_cast<int>(block);
+                chunk->m_UserChunkData = reinterpret_cast<int>(block);
                 if (kind == 2) {
                     unsigned int size = ReadLittleEndian32(block + 4);
-                    chunk->Unknown4 = reinterpret_cast<int>(block);
-                    chunk->Unknown8 = size;
+                    chunk->m_DataToDecode = reinterpret_cast<int>(block);
+                    chunk->m_DataToDecodeSize = size;
                 } else {
                     unsigned int size = ReadLittleEndian32(block + 4);
-                    chunk->Unknown4 = reinterpret_cast<int>(block + 8);
-                    chunk->Unknown8 = size;
+                    chunk->m_DataToDecode = reinterpret_cast<int>(block + 8);
+                    chunk->m_DataToDecodeSize = size;
                 }
                 if (decoder->m_codec != 0) {
                     return;
@@ -91,7 +91,7 @@ INCLUDE_ASM("realcore/file/cmn/streamplus", ReleaseChunk__FPvPQ24RCMP5CHUNK);
 // library memory callbacks (the first member of the streamer is the stream handle).
 void ReleaseChunk(void* streamer, RCMP::CHUNK* chunk)
 {
-    STREAM_release(*reinterpret_cast<int*>(reinterpret_cast<char*>(streamer) + 0x30), reinterpret_cast<void*>(chunk->Unknown0));
+    STREAM_release(*reinterpret_cast<int*>(reinterpret_cast<char*>(streamer) + 0x30), reinterpret_cast<void*>(chunk->m_UserChunkData));
     if (chunk) {
         RCMP::rcmp_sys.Free(chunk);
     }

@@ -10,7 +10,7 @@ int SNDSTRM_modifyhold(int request, int arg)
     SNDSYS_entercritical();
     SNDSTREAMREQUEST* ptr = SNDSTRMI_getrequestptr(request);
     if (ptr != 0) {
-        ptr->Unknown20 = static_cast<short>(arg);
+        ptr->holdtime = static_cast<short>(arg);
         result = 0;
     }
     SNDSYS_leavecritical();

@@ -10,7 +10,7 @@ int SNDSTRM_getprogvol(int handle)
     if (stream == 0) {
         return -8;
     }
-    int volume = SNDCTRL_getprogvol(stream->Unknown04);
+    int volume = SNDCTRL_getprogvol(stream->shandle);
     if (volume < 0) {
         volume = stream->Unknown0EC;
     }

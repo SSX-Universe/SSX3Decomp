@@ -19,19 +19,19 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
     }
     request = SNDSTRMI_getrequestptr(handle);
     if (request != 0) {
-        if (request->Unknown24 == 0) {
+        if (request->continuation == 0) {
             status->state = 0;
         } else {
             if (stream->Unknown11C == request) {
                 status->state = 2;
-                rate = stream->Unknown014.samplerate;
+                rate = stream->cursf.samplerate;
             } else {
                 status->state = 1;
-                rate = stream->Unknown018.samplerate;
+                rate = stream->newsf.samplerate;
             }
-            status->currenttime = iSNDdivu64(iSNDmulu64(request->Unknown14, 1000), rate);
-            status->timetoend = iSNDdivu64(iSNDmulu64(request->Unknown18 - request->Unknown14, 1000), rate);
-            status->timebuffered = request->Unknown1C * 1000 / rate;
+            status->currenttime = iSNDdivu64(iSNDmulu64(request->currentframe, 1000), rate);
+            status->timetoend = iSNDdivu64(iSNDmulu64(request->totalframes - request->currentframe, 1000), rate);
+            status->timebuffered = request->outstandingframes * 1000 / rate;
         }
     } else {
         status->state = 3;

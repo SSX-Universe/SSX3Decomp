@@ -42,18 +42,18 @@ INCLUDE_ASM("visualfx/crowdrender2d", loadCrowdTextures__FP14cCrowdRender2D);
 // Loads the shape file and adds a texture for every shape of every set.
 void loadCrowdTextures(cCrowdRender2D* crowd)
 {
-    crowd->Unknown00 = FILE_load(D_004875C0, 0x5000000);
+    crowd->m_pShpFile = FILE_load(D_004875C0, 0x5000000);
     for (int i = 0; i < 1; i++) {
-        for (int j = 0; j < gCrowdTexSets[i].Unknown04; j++) {
-            gCrowdTexSets[i].Unknown58[j] = SHAPE_locate(crowd->Unknown00, gCrowdTexSets[i].Unknown08[j]);
-            gCrowdTexSets[i].Unknown98[j] = GrMan->AddTexture(
-                gCrowdTexSets[i].Unknown58[j], gCrowdTexSets[i].Unknown08[j], GM_TEXTYPE_DYNAMIC, false, -1);
+        for (int j = 0; j < gCrowdTexSets[i].iNumFrame; j++) {
+            gCrowdTexSets[i].pShpFrames[j] = SHAPE_locate(crowd->m_pShpFile, gCrowdTexSets[i].sFrames[j]);
+            gCrowdTexSets[i].iTexID[j] = GrMan->AddTexture(
+                gCrowdTexSets[i].pShpFrames[j], gCrowdTexSets[i].sFrames[j], GM_TEXTYPE_DYNAMIC, false, -1);
         }
     }
-    SHAPE* shape = gCrowdTexSets[0].Unknown58[0];
-    crowd->Unknown04 = shape->width;
-    crowd->Unknown08 = shape->height;
-    crowd->Unknown0C = *reinterpret_cast<unsigned char*>(shape);
+    SHAPE* shape = gCrowdTexSets[0].pShpFrames[0];
+    crowd->m_iWidth = shape->width;
+    crowd->m_iHeight = shape->height;
+    crowd->m_uiType = *reinterpret_cast<unsigned char*>(shape);
 }
 #endif
 
@@ -62,11 +62,11 @@ INCLUDE_ASM("visualfx/crowdrender2d", purgeCrowdTextures__FP14cCrowdRender2D);
 void purgeCrowdTextures(cCrowdRender2D* crowd)
 {
     for (int i = 0; i < 1; i++) {
-        for (int j = 0; j < gCrowdTexSets[i].Unknown04; j++) {
-            GrMan->RemoveTexture(gCrowdTexSets[i].Unknown98[j]);
+        for (int j = 0; j < gCrowdTexSets[i].iNumFrame; j++) {
+            GrMan->RemoveTexture(gCrowdTexSets[i].iTexID[j]);
         }
     }
-    MEM_free(crowd->Unknown00);
+    MEM_free(crowd->m_pShpFile);
 }
 #endif
 
@@ -88,13 +88,13 @@ void* initCrowdAnim(void* memory, void* data)
 {
     cCrowdAnim2D* anim = static_cast<cCrowdAnim2D*>(memory);
     anim->Data = data;
-    anim->Unknown08 = 4;
-    anim->Unknown04 = 0;
-    anim->Unknown0C = 0;
-    anim->Unknown10 = gCrowdTexSets[0].Unknown98[0];
-    anim->Unknown00 = 0;
-    anim->Unknown18 = cAppMan::TheAppMan->Tick;
-    anim->Unknown14 = 3;
+    anim->m_CurrentPlayType = 4;
+    anim->m_CurrentAnimation = 0;
+    anim->m_iCurrentFrame = 0;
+    anim->m_iCurrentFrameTexID = gCrowdTexSets[0].iTexID[0];
+    anim->m_TargetState = 0;
+    anim->m_iLastTick = cAppMan::TheAppMan->Tick;
+    anim->m_iUpdateTick = 3;
     return memory;
 }
 #endif
@@ -161,62 +161,62 @@ void updateCrowdAnim(void* object)
 {
     cCrowdAnim2D* anim = static_cast<cCrowdAnim2D*>(object);
     int tick = cAppMan::TheAppMan->Tick;
-    if (tick - anim->Unknown18 < anim->Unknown14) {
+    if (tick - anim->m_iLastTick < anim->m_iUpdateTick) {
         return;
     }
-    anim->Unknown18 = tick;
-    tCrowdAnimStep* row = &gCrowdAnimSteps[gCrowdStateFirstStep[anim->Unknown00]];
+    anim->m_iLastTick = tick;
+    tCrowdAnimStep* row = &gCrowdAnimSteps[gCrowdStateFirstStep[anim->m_TargetState]];
     // Retail adds the offset first, as integer arithmetic does.
     tCrowdAnimStep* step = reinterpret_cast<tCrowdAnimStep*>(
-        anim->Unknown04 * sizeof(tCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
-    if (step->Set == anim->Unknown04) {
-        anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, gCrowdTexSets[step->Set].Unknown04,
-                                        reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+        anim->m_CurrentAnimation * sizeof(tCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
+    if (step->Set == anim->m_CurrentAnimation) {
+        anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[step->Set].iNumFrame,
+                                        reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
     } else {
         switch (step->When) {
         case 0:
-            if (anim->Unknown08 == kAT_Fwd) {
-                anim->Unknown08 = kAT_Bck;
+            if (anim->m_CurrentPlayType == kAT_Fwd) {
+                anim->m_CurrentPlayType = kAT_Bck;
             }
-            if (anim->Unknown0C == 0) {
-                anim->Unknown04 = step->Set;
-                anim->Unknown08 = step->PlayType;
-                if (anim->Unknown08 == kAT_Bck) {
-                    anim->Unknown0C = gCrowdTexSets[anim->Unknown04].Unknown04 - 1;
+            if (anim->m_iCurrentFrame == 0) {
+                anim->m_CurrentAnimation = step->Set;
+                anim->m_CurrentPlayType = step->PlayType;
+                if (anim->m_CurrentPlayType == kAT_Bck) {
+                    anim->m_iCurrentFrame = gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1;
                 } else {
-                    anim->Unknown0C = 0;
+                    anim->m_iCurrentFrame = 0;
                 }
             } else {
-                anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, gCrowdTexSets[anim->Unknown04].Unknown04,
-                                                reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+                                                reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             }
             break;
         case 1:
-            if (anim->Unknown08 == kAT_Bck) {
-                anim->Unknown08 = kAT_Fwd;
+            if (anim->m_CurrentPlayType == kAT_Bck) {
+                anim->m_CurrentPlayType = kAT_Fwd;
             }
-            if (anim->Unknown0C == gCrowdTexSets[anim->Unknown04].Unknown04 - 1) {
-                anim->Unknown04 = step->Set;
-                anim->Unknown08 = step->PlayType;
-                if (anim->Unknown08 == kAT_Bck) {
-                    anim->Unknown0C = gCrowdTexSets[anim->Unknown04].Unknown04 - 1;
+            if (anim->m_iCurrentFrame == gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1) {
+                anim->m_CurrentAnimation = step->Set;
+                anim->m_CurrentPlayType = step->PlayType;
+                if (anim->m_CurrentPlayType == kAT_Bck) {
+                    anim->m_iCurrentFrame = gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1;
                 } else {
-                    anim->Unknown0C = 0;
+                    anim->m_iCurrentFrame = 0;
                 }
             } else {
-                anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, gCrowdTexSets[anim->Unknown04].Unknown04,
-                                                reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+                                                reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             }
             break;
         case 2:
-            anim->Unknown04 = step->Set;
-            anim->Unknown08 = step->PlayType;
-            anim->Unknown0C = nextAnimFrame(anim, anim->Unknown0C, gCrowdTexSets[anim->Unknown04].Unknown04,
-                                            reinterpret_cast<eAnimPlayType*>(&anim->Unknown08));
+            anim->m_CurrentAnimation = step->Set;
+            anim->m_CurrentPlayType = step->PlayType;
+            anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+                                            reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             break;
         }
     }
-    anim->Unknown10 = gCrowdTexSets[anim->Unknown04].Unknown98[anim->Unknown0C];
+    anim->m_iCurrentFrameTexID = gCrowdTexSets[anim->m_CurrentAnimation].iTexID[anim->m_iCurrentFrame];
 }
 #endif
 

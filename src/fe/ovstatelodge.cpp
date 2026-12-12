@@ -215,7 +215,7 @@ void cFEStateLodge::onWidgetEvent(cUIThing* widget, unsigned int event)
             mPathToSaveProfile = action;
             getEngine()->getStateStack()->pushPopup(popup);
         } else if (action == 8) {
-            static_cast<cFECustom*>(getEngine()->getCustomInterface())->Unknown0C = 0x27;
+            static_cast<cFECustom*>(getEngine()->getCustomInterface())->mProfileLaunchScreen = 0x27;
             cFEStateProfileLoad* load = new ("cFEStateProfileLoad", 0, 0)
                 cFEStateProfileLoad(getEngine(), 3, 1 << mCurrentCtrl);
             getEngine()->getStateStack()->push(load);

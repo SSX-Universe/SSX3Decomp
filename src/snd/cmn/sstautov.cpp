@@ -11,7 +11,7 @@ int SNDSTRM_autovol(int handle, int fadeTime, int volume)
         return -8;
     }
     stream->Unknown0EC = volume;
-    SNDautovol(stream->Unknown04, fadeTime / 10, volume);
+    SNDautovol(stream->shandle, fadeTime / 10, volume);
     return 0;
 }
 #endif

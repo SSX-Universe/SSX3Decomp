@@ -11,7 +11,7 @@ int SNDSTRM_drylevel(int handle, int value)
         return -8;
     }
     stream->Unknown0F0 = value;
-    SNDCTRL_drylevel(stream->Unknown04, value);
+    SNDCTRL_drylevel(stream->shandle, value);
     return 0;
 }
 #endif

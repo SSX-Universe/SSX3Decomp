@@ -366,17 +366,17 @@ struct HANDLE_def {
 // The file system's state, gFileDevice (PSP name). The PSP build keeps the same layout at 0x00257B48.
 // Used by filesys.cpp, reserveop and reservehandle.
 struct FILE_FILEDEVICE {
-    /* 0x00 */ int Unknown00;   // operation slots (FILESYS_initadr's ops)
-    /* 0x04 */ int Unknown04;   // open-file slots (FILESYS_initadr's handles)
-    /* 0x08 */ int Unknown08;   // set to 0xFF at init
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ volatile int Unknown10; // volatile: iFILESYS_CommandCompleteCallback updates it while the caller polls
-    /* 0x14 */ MUTEX Unknown14; // the file system lock
-    /* 0x24 */ FILEOPERATION_def* Unknown24; // the operation being run
-    /* 0x28 */ FILEOPERATION_def* Unknown28; // Unknown00 operations, then Unknown04 handles
-    /* 0x2C */ char* Unknown2C;  // Unknown04 0x110-byte HANDLE_defs
-    /* 0x30 */ FILEOPERATION_def* Unknown30; // queued operations, by priority
-    /* 0x34 */ FILEBIG_def* Unknown34;    // the added big files (D_00519AE4)
+    /* 0x00 */ int maxfileops;   // operation slots (FILESYS_initadr's ops)
+    /* 0x04 */ int maxopen;   // open-file slots (FILESYS_initadr's handles)
+    /* 0x08 */ int minpriority;   // set to 0xFF at init
+    /* 0x0C */ int numopsqueued;
+    /* 0x10 */ volatile int waitlevel; // volatile: iFILESYS_CommandCompleteCallback updates it while the caller polls
+    /* 0x14 */ MUTEX mutex; // the file system lock
+    /* 0x24 */ FILEOPERATION_def* exec; // the operation being run
+    /* 0x28 */ FILEOPERATION_def* oplist; // maxfileops operations, then maxopen handles
+    /* 0x2C */ char* handlelist;  // maxopen 0x110-byte HANDLE_defs
+    /* 0x30 */ FILEOPERATION_def* opqhead; // queued operations, by priority
+    /* 0x34 */ FILEBIG_def* bigfilelist;    // the added big files (D_00519AE4)
 };
 extern FILE_FILEDEVICE gFileDevice;
 
@@ -384,7 +384,7 @@ extern FILE_FILEDEVICE gFileDevice;
 static inline int OPVALID(int op)
 {
     int valid = 0;
-    if (op != 0 && (op & 0xFFFFF) == (gFileDevice.Unknown28[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
+    if (op != 0 && (op & 0xFFFFF) == (gFileDevice.oplist[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
         valid = 1;
     }
     return valid;

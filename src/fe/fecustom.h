@@ -23,7 +23,7 @@ public:
     virtual cUIState* getPrevState(cUIState* state, int id);
 
     /* 0x8 */ unsigned char mCtrlMask[2];
-    /* 0xC */ int Unknown0C; // set to 0x27 before the lodge loads a profile
+    /* 0xC */ int mProfileLaunchScreen; // set to 0x27 before the lodge loads a profile
     // Allocation size is 0x14. The cFEStateTransition the constructor creates (descriptive name).
     /* 0x10 */ cUIState* mpTransition;
 };

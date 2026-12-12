@@ -3154,7 +3154,7 @@ cFEStateRewardsRoom::cFEStateRewardsRoom(cUIEngine* engine, char userNum, int ar
     mHashName = 46;
     mUserNum = userNum;
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
-    Unknown04C = arg;
+    mInStore = arg;
     mCharID = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))
                   ->getPlayerCharID(mUserNum);
 }

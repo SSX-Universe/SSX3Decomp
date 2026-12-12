@@ -11,7 +11,7 @@ int SNDSTRM_timemult(int handle, int value)
         return -8;
     }
     stream->Unknown0FA = value;
-    SNDCTRL_timemult(stream->Unknown04, value);
+    SNDCTRL_timemult(stream->shandle, value);
     return 0;
 }
 #endif

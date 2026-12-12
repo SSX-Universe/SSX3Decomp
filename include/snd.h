@@ -34,9 +34,9 @@ struct SNDREQUESTSTATUS {
 
 // A stream's status, filled by SNDSTRM_status (no known name). Size 0x10.
 struct SNDSTREAMSTATUS {
-    /* 0x0 */ int Unknown0; // zero while there is no current request
+    /* 0x0 */ int outstandingrequests; // zero while there is no current request
     /* 0x4 */ int CurrentRequest;
-    /* 0x8 */ int Unknown8;
+    /* 0x8 */ int timebuffered;
     /* 0xC */ int Unknown0C;
 };
 
@@ -95,17 +95,17 @@ struct SNDSTREAMCHANNEL {
     // The voice handle and the fields after it are volatile: a read of one can't go into a delay slot and nothing
     // after it can be moved above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8`
     // bad-handle test. The realcore stream handle is not (as in DevvyDont's decomp): SNDSTRM_destroy loads it late.
-    /* 0x00 */ int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
-    /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
-    /* 0x08 */ volatile int Unknown08; // the packet player handle (SNDSTRM_destroy passes it to SNDPKTPLAY_destroy)
-    /* 0x0C */ volatile int Unknown0C; // the request counter SNDSTRMI_queue builds request handles from
-    /* 0x10 */ volatile signed char Unknown10; // 1 once the packet player runs; 2 when it must restart with a new format
-    /* 0x11 */ volatile char Unknown11; // nonzero when SNDSTRM_destroy leaves the realcore stream alone
+    /* 0x00 */ int streamhandle; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
+    /* 0x04 */ volatile int shandle; // the voice handle SNDpitchmult takes
+    /* 0x08 */ volatile int packetinstancehandle; // the packet player handle (SNDSTRM_destroy passes it to SNDPKTPLAY_destroy)
+    /* 0x0C */ volatile int lastsndrequesthandle; // the request counter SNDSTRMI_queue builds request handles from
+    /* 0x10 */ volatile signed char state; // 1 once the packet player runs; 2 when it must restart with a new format
+    /* 0x11 */ volatile char fromtap; // nonzero when SNDSTRM_destroy leaves the realcore stream alone
     /* 0x12 */ char Unknown12[0x2];
-    /* 0x14 */ SNDSAMPLEFORMAT Unknown014; // the format of the playing request
-    /* 0x18 */ SNDSAMPLEFORMAT Unknown018; // the format of the queued requests
-    /* 0x1C */ SNDSAMPLEATTR Unknown01C;   // the playing request's attributes
-    /* 0x84 */ SNDSAMPLEATTR Unknown084;   // the queued requests' attributes
+    /* 0x14 */ SNDSAMPLEFORMAT cursf; // the format of the playing request
+    /* 0x18 */ SNDSAMPLEFORMAT newsf; // the format of the queued requests
+    /* 0x1C */ SNDSAMPLEATTR cursa;   // the playing request's attributes
+    /* 0x84 */ SNDSAMPLEATTR newsa;   // the queued requests' attributes
     /* 0xEC */ signed char Unknown0EC;   // the volume SNDSTRM_vol / SNDSTRM_autovol last set
     /* 0xED */ char Unknown0ED[0x3];
     /* 0xF0 */ unsigned char Unknown0F0; // the value SNDSTRM_drylevel last set
@@ -131,14 +131,14 @@ struct SNDSTREAMCHANNEL {
 struct SNDSTREAMREQUEST {
     /* 0x0 */ SNDSTREAMREQUEST* next;
     /* 0x4 */ char Unknown04[0x4];
-    /* 0x8 */ int Unknown08; // the realcore stream request
+    /* 0x8 */ int streamrequestid; // the realcore stream request
     /* 0xC */ volatile int handle;
-    /* 0x10 */ unsigned int Unknown10; // the data rate
-    /* 0x14 */ volatile unsigned int Unknown14; // samples played
-    /* 0x18 */ volatile unsigned int Unknown18; // samples in the request
-    /* 0x1C */ volatile unsigned int Unknown1C; // samples buffered
-    /* 0x20 */ volatile int Unknown20; // the milliseconds to buffer before it plays; negative holds it (SNDSTRM_modifyhold sets it)
-    /* 0x24 */ unsigned char Unknown24; // zero until the request has started
+    /* 0x10 */ unsigned int avgdatarate; // the data rate
+    /* 0x14 */ volatile unsigned int currentframe; // samples played
+    /* 0x18 */ volatile unsigned int totalframes; // samples in the request
+    /* 0x1C */ volatile unsigned int outstandingframes; // samples buffered
+    /* 0x20 */ volatile int holdtime; // the milliseconds to buffer before it plays; negative holds it (SNDSTRM_modifyhold sets it)
+    /* 0x24 */ unsigned char continuation; // zero until the request has started
     /* 0x25 */ unsigned char Unknown25[0x3]; // nonzero first byte: the data's words are byte-swapped
 };
 
@@ -628,7 +628,7 @@ struct SNDVOICETABLE {
 };
 // One voice's speaker gains and sample address in SndDrvPs2 (0x20 bytes, from 0xE98; names unknown).
 struct SNDDRVVOICE {
-    /* 0x00 */ float Unknown00[6]; // a gain per output channel (SNDPLATFORM_set3dpos)
+    /* 0x00 */ float balances[6]; // a gain per output channel (SNDPLATFORM_set3dpos)
     /* 0x18 */ int Unknown18;      // the sample's sound memory address (SNDPLATFORM_playtimbre)
     /* 0x1C */ short Unknown1C;    // the last direction of a 2-speaker panned channel
     /* 0x1E */ short Unknown1E;

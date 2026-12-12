@@ -395,12 +395,12 @@ cUIState* cFECustom::getNextState(cUIState* state, int id)
         case 31:
             return new ("cFEStateOptionsController", 0, 0) cFEStateOptionsController(mpEngine);
         case 32:
-            Unknown0C = 24;
+            mProfileLaunchScreen = 24;
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
         case 36:
             return new ("cFEOptionsCredits", 0, 0) cFEOptionsCredits(mpEngine);
         case 34:
-            Unknown0C = 34;
+            mProfileLaunchScreen = 34;
             return new ("cFEStateOptionsDeviceSelect", 0, 0) cFEStateOptionsDeviceSelect(mpEngine, 2, true, false);
         }
         break;
@@ -597,11 +597,11 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         }
     }
     case 35:
-        if (Unknown0C == 0x18) {
+        if (mProfileLaunchScreen == 0x18) {
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
-        } else if (Unknown0C == 9) {
+        } else if (mProfileLaunchScreen == 9) {
             return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, state->mUserNum);
-        } else if (Unknown0C == 0x27) {
+        } else if (mProfileLaunchScreen == 0x27) {
             return new ("cFEStateLodge", 0, 0) cFEStateLodge(mpEngine);
         }
         break;
@@ -617,7 +617,7 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
     case 33:
         switch (id) {
         case 0:
-            if (Unknown0C == 0x22) {
+            if (mProfileLaunchScreen == 0x22) {
                 return new ("cFEStateOptions", 0, 0) cFEStateOptions(mpEngine, false);
             }
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);

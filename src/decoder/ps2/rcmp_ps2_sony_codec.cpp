@@ -106,12 +106,12 @@ void FeedMpegData(void* codec, void* mpeg, void*)
     void* data = 0;
     RCMP::CHUNK* chunk = self->mDecoder->GetChunk();
     if (chunk != 0) {
-        data = reinterpret_cast<void*>(chunk->Unknown4);
+        data = reinterpret_cast<void*>(chunk->m_DataToDecode);
     }
     int total;
     int i;
     if (data != 0) {
-        i = chunk->Unknown8;
+        i = chunk->m_DataToDecodeSize;
         total = (i + 7) & ~0xF;
         i -= 8;
         MEM_copy(self->mChunkBufferUncached, data, i);
@@ -167,7 +167,7 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
         mChunkBuffer = 0;
     }
     Unknown04 = 1;
-    int data = chunk->Unknown4;
+    int data = chunk->m_DataToDecode;
     ld = &base;
     Initialize_Buffer(data);
     Get_Hdr();

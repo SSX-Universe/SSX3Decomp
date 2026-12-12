@@ -16,13 +16,13 @@ enum eAnimPlayType {
 // The 0x20-byte object initCrowdAnim builds (DevvyDont calls it cCrowdAnim2D; no PSP counterpart). The field
 // meanings are not known yet.
 struct cCrowdAnim2D {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Unknown08; // 4 when built
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10; // copied from the first texture set's Unknown98[0]
-    /* 0x14 */ int Unknown14; // 3 when built
-    /* 0x18 */ int Unknown18; // TheAppMan->Tick when built
+    /* 0x00 */ int m_TargetState;
+    /* 0x04 */ int m_CurrentAnimation;
+    /* 0x08 */ int m_CurrentPlayType; // 4 when built
+    /* 0x0C */ int m_iCurrentFrame;
+    /* 0x10 */ int m_iCurrentFrameTexID; // copied from the first texture set's iTexID[0]
+    /* 0x14 */ int m_iUpdateTick; // 3 when built
+    /* 0x18 */ int m_iLastTick; // TheAppMan->Tick when built
     /* 0x1C */ void* Data;
 };
 
@@ -30,19 +30,19 @@ struct cCrowdAnim2D {
 struct cCrowdRender2D {
     cCrowdRender2D();  // loads the textures
     ~cCrowdRender2D(); // purges them
-    /* 0x0 */ char* Unknown00; // the loaded shape file
-    /* 0x4 */ int Unknown04;   // width of the first shape
-    /* 0x8 */ int Unknown08;   // height of the first shape
-    /* 0xC */ int Unknown0C; // the first byte of the shape's header
+    /* 0x0 */ char* m_pShpFile; // the loaded shape file
+    /* 0x4 */ int m_iWidth;   // width of the first shape
+    /* 0x8 */ int m_iHeight;   // height of the first shape
+    /* 0xC */ int m_uiType; // the first byte of the shape's header
 };
 
 // One set of crowd textures (name unknown). Size 0xD8.
 struct tCrowdAnim {
-    /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04;          // number of shapes in the set
-    /* 0x08 */ char Unknown08[16][5];  // their names in the shape file
-    /* 0x58 */ SHAPE* Unknown58[16];   // the located shapes
-    /* 0x98 */ int Unknown98[16];      // their texture IDs in the graphics manager
+    /* 0x00 */ int animID;
+    /* 0x04 */ int iNumFrame;          // number of shapes in the set
+    /* 0x08 */ char sFrames[16][5];  // their names in the shape file
+    /* 0x58 */ SHAPE* pShpFrames[16];   // the located shapes
+    /* 0x98 */ int iTexID[16];      // their texture IDs in the graphics manager
 };
 
 // The texture sets in .data (one).

@@ -63,15 +63,15 @@ struct SNDSYSVEC {
 // The output capabilities block (SNDSYSCAP in the PSP build, 0x1C there). The PS2 one is 0x20 bytes; only the fields
 // SNDPLATFORM_outputcaps fills in are named, by offset.
 struct SNDSYSCAP {
-    /* 0x00 */ unsigned short Unknown00;
-    /* 0x02 */ unsigned short Unknown02;
-    /* 0x04 */ unsigned char Unknown04;
-    /* 0x05 */ unsigned char Unknown05;
-    /* 0x06 */ unsigned char Unknown06;
-    /* 0x07 */ unsigned char Unknown07;
-    /* 0x08 */ unsigned char Unknown08;
+    /* 0x00 */ unsigned short outputratemin;
+    /* 0x02 */ unsigned short outputratemax;
+    /* 0x04 */ unsigned char outputchannelsmin;
+    /* 0x05 */ unsigned char outputchannelsmax;
+    /* 0x06 */ unsigned char voicesmaincpumax;
+    /* 0x07 */ unsigned char voicesiopcpumax;
+    /* 0x08 */ unsigned char voicesspumax;
     /* 0x09 */ char Unknown09[3];
-    /* 0x0C */ unsigned char Unknown0C;
+    /* 0x0C */ unsigned char numrendermodes;
     /* 0x0D */ char Unknown0D[6];
     /* 0x13 */ unsigned char Unknown13;
     /* 0x14 */ unsigned short Unknown14;

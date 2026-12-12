@@ -107,7 +107,7 @@ public:
     void setRewardsWidgetText(int rewardType, cUIThing* widget);
 
     /* 0x048 */ int mCharID;
-    /* 0x04C */ int Unknown04C;
+    /* 0x04C */ int mInStore;
 };
 
 // The trophy room screen of the rewards menus, derived from cFEState in the PSP build too.

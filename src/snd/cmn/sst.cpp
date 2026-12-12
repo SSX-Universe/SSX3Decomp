@@ -9,14 +9,14 @@ void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream)
 {
     unsigned int i;
 
-    stream->Unknown04 =
-        SNDPKTPLAY_start(stream->Unknown08, &stream->Unknown014, &stream->Unknown01C, &stream->Unknown0EC);
+    stream->shandle =
+        SNDPKTPLAY_start(stream->packetinstancehandle, &stream->cursf, &stream->cursa, &stream->Unknown0EC);
     for (i = 0; i < 1; i++) {
         if (stream->Unknown104[i].Unknown10 != 0) {
-            SNDCTRL_filteradd(stream->Unknown04, &stream->Unknown104[i]);
+            SNDCTRL_filteradd(stream->shandle, &stream->Unknown104[i]);
         }
     }
-    stream->Unknown10 = 1;
+    stream->state = 1;
 }
 #endif
 
@@ -96,7 +96,7 @@ void SNDSTRMI_releasecallback(void* frames)
     void* chunk = static_cast<void**>(frames)[-1];
 
     // const_cast: retail reads the handle without volatile here (it fills the delay slot).
-    STREAM_release(const_cast<int&>(sndss[*static_cast<unsigned char*>(chunk)]->Unknown00), chunk);
+    STREAM_release(const_cast<int&>(sndss[*static_cast<unsigned char*>(chunk)]->streamhandle), chunk);
 }
 #endif
 
@@ -117,13 +117,13 @@ void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata)
             SNDSTRMI_removerequest(request->handle);
             return;
         }
-        if (request->Unknown1C < frames) {
-            extra = frames - request->Unknown1C;
+        if (request->outstandingframes < frames) {
+            extra = frames - request->outstandingframes;
             frames -= extra;
         }
-        request->Unknown14 += frames;
-        request->Unknown1C -= frames;
-        if (request->Unknown14 >= request->Unknown18) {
+        request->currentframe += frames;
+        request->outstandingframes -= frames;
+        if (request->currentframe >= request->totalframes) {
             SNDSTRMI_removerequest(request->handle);
         }
         if (extra) {
@@ -155,37 +155,37 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
         stream->Unknown134 = stream->Unknown11C;
     }
     request = stream->Unknown134;
-    SNDI_patchtohdr(0, reinterpret_cast<TAGGEDPATCH*>(static_cast<char*>(chunk) + 8), &stream->Unknown018,
-                    &stream->Unknown084, &desc, request->Unknown25);
-    request->Unknown18 = desc.totalframes;
-    request->Unknown24 = 0;
-    while (stream->Unknown084.puserdata[i] != 0) {
+    SNDI_patchtohdr(0, reinterpret_cast<TAGGEDPATCH*>(static_cast<char*>(chunk) + 8), &stream->newsf,
+                    &stream->newsa, &desc, request->Unknown25);
+    request->totalframes = desc.totalframes;
+    request->continuation = 0;
+    while (stream->newsa.puserdata[i] != 0) {
         info.type = 3;
-        info.pdata = stream->Unknown084.puserdata[i];
-        info.size = stream->Unknown084.userdatasize[i];
+        info.pdata = stream->newsa.puserdata[i];
+        info.size = stream->newsa.userdatasize[i];
         info.sndstrmrequest = request->handle;
-        stream->Unknown084.puserdata[i] = 0;
-        stream->Unknown084.userdatasize[i++] = 0;
+        stream->newsa.puserdata[i] = 0;
+        stream->newsa.userdatasize[i++] = 0;
         for (j = 0; j < sndgs.numuserdataclients; j++) {
             sndgs.userdataclient[j](&info);
         }
     }
-    STREAM_release(const_cast<int&>(stream->Unknown00), chunk);
-    request->Unknown10 = SNDSTRMI_calcdatarate(&stream->Unknown018);
-    if (memcmp(&stream->Unknown014, &stream->Unknown018, sizeof(SNDSAMPLEFORMAT)) != 0
-        || memcmp(&stream->Unknown01C, &stream->Unknown084, sizeof(SNDSAMPLEATTR)) != 0
-        || stream->Unknown084.ptsdata[0]) {
-        if (stream->Unknown014.samplerate) {
-            stream->Unknown10 = 2;
+    STREAM_release(const_cast<int&>(stream->streamhandle), chunk);
+    request->avgdatarate = SNDSTRMI_calcdatarate(&stream->newsf);
+    if (memcmp(&stream->cursf, &stream->newsf, sizeof(SNDSAMPLEFORMAT)) != 0
+        || memcmp(&stream->cursa, &stream->newsa, sizeof(SNDSAMPLEATTR)) != 0
+        || stream->newsa.ptsdata[0]) {
+        if (stream->cursf.samplerate) {
+            stream->state = 2;
             return 0;
         }
-        stream->Unknown014 = stream->Unknown018;
-        stream->Unknown01C = stream->Unknown084;
-        stream->Unknown084.ptsdata[0] = 0;
+        stream->cursf = stream->newsf;
+        stream->cursa = stream->newsa;
+        stream->newsa.ptsdata[0] = 0;
     }
-    if (stream->Unknown10 != 1) {
+    if (stream->state != 1) {
         SNDSTRMI_startstream(stream);
-        stream->Unknown10 = 1;
+        stream->state = 1;
     }
     return 0;
 }
@@ -212,7 +212,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     } else {
         packet.numframes = words[2];
     }
-    int channels = stream->Unknown014.channels;
+    int channels = stream->cursf.channels;
     int* offsets = &words[3];
     char* samples = reinterpret_cast<char*>(&offsets[channels]);
     for (int i = 0; i < channels; i++) {
@@ -231,16 +231,16 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         packet.psamples[i] = samples + offset;
     }
     if (!packet.numframes) {
-        STREAM_release(const_cast<int&>(stream->Unknown00), chunk);
+        STREAM_release(const_cast<int&>(stream->streamhandle), chunk);
         return;
     }
     // The word before the samples points at their chunk, whose first word becomes the request's handle.
     static_cast<void**>(packet.psamples[0])[-1] = chunk;
     words[0] = request->handle;
-    request->Unknown1C += packet.numframes;
-    packet.continuation = request->Unknown24;
-    SNDPKTPLAY_submit(stream->Unknown08, &packet);
-    request->Unknown24 = 1;
+    request->outstandingframes += packet.numframes;
+    packet.continuation = request->continuation;
+    SNDPKTPLAY_submit(stream->packetinstancehandle, &packet);
+    request->continuation = 1;
 }
 #endif
 
@@ -258,7 +258,7 @@ int SNDSTRMI_parsechunk(int handle, void* chunk)
         return 0;
     } else {
         // const_cast: retail reads the handle without volatile here (it fills the delay slot).
-        STREAM_release(const_cast<int&>(stream->Unknown00), chunk);
+        STREAM_release(const_cast<int&>(stream->streamhandle), chunk);
     }
     return 1;
 }
@@ -273,33 +273,33 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
     if (!request) {
         return 0;
     }
-    if (!request->Unknown10) {
+    if (!request->avgdatarate) {
         return 0;
     }
-    if (request->Unknown20 < 0) {
+    if (request->holdtime < 0) {
         return 1;
     }
-    if (!request->Unknown20) {
+    if (!request->holdtime) {
         return 0;
     }
     // const_cast (here and below): retail reads the handle without volatile (it fills the delay slot).
-    unsigned int bytes = STREAM_gettable(const_cast<int&>(stream->Unknown00));
+    unsigned int bytes = STREAM_gettable(const_cast<int&>(stream->streamhandle));
     if (bytes > 4000000) {
         bytes = 4000000;
     }
     // Retail puts the "buffered enough" exit before the stream state tests.
-    if (bytes * 1000 / request->Unknown10 >= static_cast<unsigned int>(request->Unknown20)) {
+    if (bytes * 1000 / request->avgdatarate >= static_cast<unsigned int>(request->holdtime)) {
     ready:
-        request->Unknown20 = 0;
+        request->holdtime = 0;
         return 0;
     }
-    if (STREAM_state(const_cast<int&>(stream->Unknown00)) == 2) {
+    if (STREAM_state(const_cast<int&>(stream->streamhandle)) == 2) {
         goto ready;
     }
     if (stream->Unknown130 > 0) {
         return 1;
     }
-    if (STREAM_state(const_cast<int&>(stream->Unknown00)) == 0) {
+    if (STREAM_state(const_cast<int&>(stream->streamhandle)) == 0) {
         goto ready;
     }
     return 1;
@@ -317,20 +317,20 @@ void SNDSTRMI_service()
         if (!stream || !stream->Unknown124) {
             continue;
         }
-        if (stream->Unknown10 == 2) {
-            if (SNDPKTPLAY_framesoutstanding(stream->Unknown08) > 0) {
+        if (stream->state == 2) {
+            if (SNDPKTPLAY_framesoutstanding(stream->packetinstancehandle) > 0) {
                 continue;
             }
-            stream->Unknown014 = stream->Unknown018;
-            stream->Unknown01C = stream->Unknown084;
-            stream->Unknown084.ptsdata[0] = 0;
-            SNDPKTPLAY_stop(stream->Unknown08);
+            stream->cursf = stream->newsf;
+            stream->cursa = stream->newsa;
+            stream->newsa.ptsdata[0] = 0;
+            SNDPKTPLAY_stop(stream->packetinstancehandle);
             SNDSTRMI_startstream(stream);
         }
         if (!SNDSTRMI_isheld(stream)) {
             int space;
-            if (stream->Unknown10 == 1) {
-                space = SNDPKTPLAY_submitspace(stream->Unknown08);
+            if (stream->state == 1) {
+                space = SNDPKTPLAY_submitspace(stream->packetinstancehandle);
                 if (space <= 0) {
                     continue;
                 }
@@ -340,7 +340,7 @@ void SNDSTRMI_service()
             int more = 0;
             do {
                 space--;
-                void* chunk = STREAM_get(const_cast<int&>(stream->Unknown00));
+                void* chunk = STREAM_get(const_cast<int&>(stream->streamhandle));
                 if (chunk) {
                     more = SNDSTRMI_parsechunk(i, chunk);
                 }
@@ -407,26 +407,26 @@ found:
     for (i = 0; i < requests; i++) {
         SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)&node[i]);
     }
-    stream->Unknown08 = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
+    stream->packetinstancehandle = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
                                           reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_framescallback)), stream, packetMemory,
                                           SNDPKTPLAY_overhead(priority));
-    if (stream->Unknown08 < 0) {
-        return stream->Unknown08;
+    if (stream->packetinstancehandle < 0) {
+        return stream->packetinstancehandle;
     }
     if (arg6) {
-        stream->Unknown00 = arg5;
-        stream->Unknown11 = 1;
+        stream->streamhandle = arg5;
+        stream->fromtap = 1;
     } else {
         int realStream = STREAM_create(requests + 2, 1, 1, mem, size);
         if (!realStream) {
-            SNDPKTPLAY_destroy(stream->Unknown08);
+            SNDPKTPLAY_destroy(stream->packetinstancehandle);
             return -9;
         }
-        stream->Unknown00 = realStream;
-        stream->Unknown11 = 0;
+        stream->streamhandle = realStream;
+        stream->fromtap = 0;
     }
-    stream->Unknown0C = 0;
-    stream->Unknown04 = -1;
+    stream->lastsndrequesthandle = 0;
+    stream->shandle = -1;
     // The stream's settings from 0xEC on have SNDPLAYOPTS' layout.
     *reinterpret_cast<SNDPLAYOPTS*>(&stream->Unknown0EC) = *opts;
     if (!SNDSTRMI_numcreated()) {
@@ -435,9 +435,9 @@ found:
     }
     sndss[handle] = stream;
     if (!arg6) {
-        SNDSTRM_setgreedylevel(handle, STREAM_buffersize(stream->Unknown00) / 3);
+        SNDSTRM_setgreedylevel(handle, STREAM_buffersize(stream->streamhandle) / 3);
     }
-    stream->Unknown084.ptsdata[0] = 0;
+    stream->newsa.ptsdata[0] = 0;
     SNDSTRM_purge(handle);
     return handle;
 }
@@ -456,9 +456,9 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
         return -13;
     }
     if (flags == 0) {
-        offset = STREAM_queuefile(const_cast<int&>(stream->Unknown00), name, offset, 0x6C454353); // up to the "SCEl" chunk
+        offset = STREAM_queuefile(const_cast<int&>(stream->streamhandle), name, offset, 0x6C454353); // up to the "SCEl" chunk
     } else if (flags == 1) {
-        offset = STREAM_queuemem(const_cast<int&>(stream->Unknown00), const_cast<char*>(name), 0, 0x6C454353);
+        offset = STREAM_queuemem(const_cast<int&>(stream->streamhandle), const_cast<char*>(name), 0, 0x6C454353);
     }
     if (!offset) {
         return -1;
@@ -467,13 +467,13 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
     SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)SNDLINKI_pop((SNDLINKLIST*)stream->Unknown128);
     memset(request, 0, sizeof(SNDSTREAMREQUEST));
     SNDLINKI_pushtail((SNDLINKLIST*)&stream->Unknown11C, (SNDLINKNODE*)request);
-    request->Unknown08 = offset;
-    stream->Unknown0C += 0x100;
-    if (stream->Unknown0C < 0) {
-        stream->Unknown0C = 0;
+    request->streamrequestid = offset;
+    stream->lastsndrequesthandle += 0x100;
+    if (stream->lastsndrequesthandle < 0) {
+        stream->lastsndrequesthandle = 0;
     }
-    request->handle = stream->Unknown0C | handle;
-    request->Unknown20 = priority;
+    request->handle = stream->lastsndrequesthandle | handle;
+    request->holdtime = priority;
     int result = request->handle;
     SNDSYS_leavecritical();
     return result;
@@ -502,9 +502,9 @@ int SNDSTRM_destroy(int handle)
         iSNDserverremoveclient(SNDSTRMI_service);
         sndgs.streamrestore = 0;
     }
-    SNDPKTPLAY_destroy(stream->Unknown08);
-    int realStream = stream->Unknown00;
-    signed char keepStream = static_cast<unsigned char>(stream->Unknown11);
+    SNDPKTPLAY_destroy(stream->packetinstancehandle);
+    int realStream = stream->streamhandle;
+    signed char keepStream = static_cast<unsigned char>(stream->fromtap);
     sndss[handle] = 0;
     if (keepStream == 0) {
         STREAM_destroy(realStream);
@@ -532,16 +532,16 @@ int SNDSTRM_purge(int handle)
         SNDSYS_leavecritical();
         return -8;
     }
-    if (stream->Unknown04 >= 0) {
-        SNDPKTPLAY_stop(stream->Unknown08);
+    if (stream->shandle >= 0) {
+        SNDPKTPLAY_stop(stream->packetinstancehandle);
     }
-    stream->Unknown04 = -1;
-    if (!stream->Unknown11) {
-        STREAM_kill(const_cast<int&>(stream->Unknown00));
+    stream->shandle = -1;
+    if (!stream->fromtap) {
+        STREAM_kill(const_cast<int&>(stream->streamhandle));
     }
-    if (stream->Unknown084.ptsdata[0]) {
-        for (int i = 0; i < stream->Unknown018.channels; i++) {
-            SNDMEMI_free(stream->Unknown084.ptsdata[i]);
+    if (stream->newsa.ptsdata[0]) {
+        for (int i = 0; i < stream->newsf.channels; i++) {
+            SNDMEMI_free(stream->newsa.ptsdata[i]);
         }
     }
     do {
@@ -551,12 +551,12 @@ int SNDSTRM_purge(int handle)
         }
         SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)request);
     } while (1);
-    stream->Unknown10 = 0;
+    stream->state = 0;
     stream->Unknown134 = 0;
-    memset(&stream->Unknown014, 0, 4);
-    memset(&stream->Unknown018, 0, 4);
-    memset(&stream->Unknown01C, 0, sizeof(SNDSAMPLEATTR));
-    memset(&stream->Unknown084, 0, sizeof(SNDSAMPLEATTR));
+    memset(&stream->cursf, 0, 4);
+    memset(&stream->newsf, 0, 4);
+    memset(&stream->cursa, 0, sizeof(SNDSAMPLEATTR));
+    memset(&stream->newsa, 0, sizeof(SNDSAMPLEATTR));
     SNDSYS_leavecritical();
     return 0;
 }

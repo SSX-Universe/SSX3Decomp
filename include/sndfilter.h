@@ -111,7 +111,7 @@ typedef struct CLIPSTATE {
 // The low-pass FIR filter's state (MOH European Assault symbols name the type LPFSTATE).
 typedef struct LPFSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ char Unknown1C[4];
+    /* 0x1C */ char fir[4];
     /* 0x20 */ char Fir[0xF8];     // the FIR filter (SNDI_fir8)
     /* 0x118 */ float Cutoff;      // 2 * frequency / rate
 } LPFSTATE;
@@ -119,7 +119,7 @@ typedef struct LPFSTATE {
 // The band-pass FIR filter's state (MOH European Assault symbols name the type BPFSTATE).
 typedef struct BPFSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ char Unknown1C[4];
+    /* 0x1C */ char fir[4];
     /* 0x20 */ char Fir[0xF4];     // the FIR filter (SNDI_fir8)
     /* 0x114 */ float Low;         // the band edges, over the rate
     /* 0x118 */ float High;
@@ -135,24 +135,24 @@ typedef struct MIXERSTATE {
 // The two-pole resonator's state (layout as nflstreet2 src/engine/sfreson.c RESONSTATE; names kept Unknown).
 typedef struct RESONSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ int Unknown1C;   // the rate
-    /* 0x20 */ float Unknown20; // the frequency
-    /* 0x24 */ float Unknown24; // the bandwidth
-    /* 0x28 */ float Unknown28;
-    /* 0x2C */ float Unknown2C;
-    /* 0x30 */ float Unknown30; // the gain
-    /* 0x34 */ float Unknown34;
-    /* 0x38 */ float Unknown38; // the last output
-    /* 0x3C */ float Unknown3C; // the one before it
+    /* 0x1C */ int samplerate;   // the rate
+    /* 0x20 */ float resonfreq; // the frequency
+    /* 0x24 */ float bw; // the bandwidth
+    /* 0x28 */ float r;
+    /* 0x2C */ float costheta;
+    /* 0x30 */ float a0; // the gain
+    /* 0x34 */ float xn;
+    /* 0x38 */ float ynminus1; // the last output
+    /* 0x3C */ float ynminus2; // the one before it
 } RESONSTATE;
 
 // The splitter node's state (MOH European Assault symbols name the type SPLITSTATE).
 typedef struct SPLITSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ void* Unknown1C;  // the copy buffer
-    /* 0x20 */ int Unknown20;    // its capacity in floats
-    /* 0x24 */ short Unknown24;  // set when the next call must pull fresh input
-    /* 0x26 */ short Unknown26;  // set while the copy buffer is empty
+    /* 0x1C */ void* pdatabuf;  // the copy buffer
+    /* 0x20 */ int sizebuf;    // its capacity in floats
+    /* 0x24 */ short mustempty;  // set when the next call must pull fresh input
+    /* 0x26 */ short isempty;  // set while the copy buffer is empty
 } SPLITSTATE;
 
 // The source node: it hands out data from memory (size 0x20).

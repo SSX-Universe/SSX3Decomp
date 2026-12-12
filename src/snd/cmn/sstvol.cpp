@@ -11,7 +11,7 @@ int SNDSTRM_vol(int handle, int volume)
         return -8;
     }
     stream->Unknown0EC = volume;
-    SNDvol(stream->Unknown04, volume);
+    SNDvol(stream->shandle, volume);
     return 0;
 }
 #endif

@@ -54,9 +54,9 @@ struct DECODER;
 // One of the movie stream's chunks (PSP DWARF name; fields not known yet).
 struct CHUNK {
     CHUNK();
-    /* 0x0 */ int Unknown0;
-    /* 0x4 */ int Unknown4;
-    /* 0x8 */ int Unknown8;
+    /* 0x0 */ int m_UserChunkData;
+    /* 0x4 */ int m_DataToDecode;
+    /* 0x8 */ int m_DataToDecodeSize;
 };
 struct STREAMER;
 

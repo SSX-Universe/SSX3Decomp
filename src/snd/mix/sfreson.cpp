@@ -11,16 +11,16 @@ void resonx87(RESONSTATE* self, int count, void* pin, void* pout)
 {
     const float* in = (const float*)pin;
     float* out = (float*)pout;
-    if (self->Unknown24 < (float)self->Unknown1C * 2.0f / 3.14159274f && self->Unknown20 > 0.0f
-        && self->Unknown20 < (float)(self->Unknown1C >> 1)) {
+    if (self->bw < (float)self->samplerate * 2.0f / 3.14159274f && self->resonfreq > 0.0f
+        && self->resonfreq < (float)(self->samplerate >> 1)) {
         if (count > 0) {
             do {
                 count--;
-                out[0] = self->Unknown30 * (in[0] + 1e-20f)
-                    + (self->Unknown28 + self->Unknown28) * self->Unknown2C * self->Unknown38
-                    - self->Unknown28 * self->Unknown28 * self->Unknown3C;
-                self->Unknown3C = self->Unknown38;
-                self->Unknown38 = out[0];
+                out[0] = self->a0 * (in[0] + 1e-20f)
+                    + (self->r + self->r) * self->costheta * self->ynminus1
+                    - self->r * self->r * self->ynminus2;
+                self->ynminus2 = self->ynminus1;
+                self->ynminus1 = out[0];
                 in++;
                 out++;
             } while (count != 0);
@@ -67,9 +67,9 @@ int SFILTER_createRESON(RESONSTATE* object)
     object->sfn.pfnprev2 = 0;
     object->sfn.clean = 0;
     object->sfn.restorefn = 0;
-    object->Unknown34 = 0.0f;
-    object->Unknown38 = 0.0f;
-    object->Unknown3C = 0.0f;
+    object->xn = 0.0f;
+    object->ynminus1 = 0.0f;
+    object->ynminus2 = 0.0f;
     return 0;
 }
 #endif
@@ -94,14 +94,14 @@ void SFILTER_modifyRESON(RESONSTATE* self, int* pparams)
     float k2;
     float m;
     float series;
-    self->Unknown1C = b;
-    self->Unknown20 = a;
-    self->Unknown24 = c;
-    self->Unknown28 = 1.0f - c * 3.14159274f / b;
-    k2 = self->Unknown28 * self->Unknown28;
-    m = (self->Unknown28 + self->Unknown28) / (k2 + 1.0f) * SNDI_cos(a * 6.28318548f / b);
-    self->Unknown2C = m;
+    self->samplerate = b;
+    self->resonfreq = a;
+    self->bw = c;
+    self->r = 1.0f - c * 3.14159274f / b;
+    k2 = self->r * self->r;
+    m = (self->r + self->r) / (k2 + 1.0f) * SNDI_cos(a * 6.28318548f / b);
+    self->costheta = m;
     series = SNDI_rootof1plusx(-m * m);
-    self->Unknown30 = (1.0f - k2) * gain * series;
+    self->a0 = (1.0f - k2) * gain * series;
 }
 #endif

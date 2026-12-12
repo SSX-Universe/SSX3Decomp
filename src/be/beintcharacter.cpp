@@ -135,7 +135,7 @@ INCLUDE_ASM("be/beintcharacter", getBloodType__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 const char* cBECharacterInterface::getBloodType(int rider)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown4C;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cBloodType;
 }
 #endif
 
@@ -151,7 +151,7 @@ INCLUDE_ASM("be/beintcharacter", getAge__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 int cBECharacterInterface::getAge(int rider)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown60;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].iAge;
 }
 #endif
 
@@ -159,7 +159,7 @@ INCLUDE_ASM("be/beintcharacter", getHeight__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 const char* cBECharacterInterface::getHeight(int rider)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown64;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cHeight;
 }
 #endif
 
@@ -167,7 +167,7 @@ INCLUDE_ASM("be/beintcharacter", getNationality__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 const char* cBECharacterInterface::getNationality(int rider)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown74;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cNationality;
 }
 #endif
 
@@ -175,6 +175,6 @@ INCLUDE_ASM("be/beintcharacter", getVoiceID__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 int cBECharacterInterface::getVoiceID(int rider)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].Unknown84;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].iVoiceID;
 }
 #endif

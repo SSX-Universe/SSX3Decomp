@@ -11,7 +11,7 @@ int SNDSTRM_setgreedylevel(int handle, int value)
     if (stream == 0) {
         return -8;
     }
-    STREAM_setgreedylevel(stream->Unknown00, value);
+    STREAM_setgreedylevel(stream->streamhandle, value);
     return 0;
 }
 #endif

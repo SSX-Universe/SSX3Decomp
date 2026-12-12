@@ -425,15 +425,15 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 int SNDPLATFORM_outputcaps()
 {
     SNDSYSCAP* cap = reinterpret_cast<SNDSYSCAP*>(sndgs.sso.cap);
-    cap->Unknown0C = 0;
-    cap->Unknown00 = 24000;
-    cap->Unknown06 = 0x20;
-    cap->Unknown02 = 48000;
-    cap->Unknown07 = 0x10;
-    cap->Unknown05 = 5;
-    cap->Unknown04 = 1;
+    cap->numrendermodes = 0;
+    cap->outputratemin = 24000;
+    cap->voicesmaincpumax = 0x20;
+    cap->outputratemax = 48000;
+    cap->voicesiopcpumax = 0x10;
+    cap->outputchannelsmax = 5;
+    cap->outputchannelsmin = 1;
     sndgs.sso.set.outputspdifmode = 1;
-    cap->Unknown08 = 0x30;
+    cap->voicesspumax = 0x30;
     cap->Unknown14 = 40;
     cap->Unknown13 = 6;
     sndgs.sso.set.useeax = 0;
@@ -523,10 +523,10 @@ int SNDPLATFORM_outputset()
         set.dtsquality = 100;
     }
     SNDSYSCAP* cap = reinterpret_cast<SNDSYSCAP*>(sndgs.sso.cap);
-    if (set.outputchannels < cap->Unknown04) {
-        set.outputchannels = cap->Unknown04;
-    } else if (cap->Unknown05 < set.outputchannels) {
-        set.outputchannels = cap->Unknown05;
+    if (set.outputchannels < cap->outputchannelsmin) {
+        set.outputchannels = cap->outputchannelsmin;
+    } else if (cap->outputchannelsmax < set.outputchannels) {
+        set.outputchannels = cap->outputchannelsmax;
     }
     if (set.outputchannels == 5) {
         set.outputlfe = 1;
@@ -535,14 +535,14 @@ int SNDPLATFORM_outputset()
     }
     SNDGLOBALSTATE* state = &sndgs;
     cap = reinterpret_cast<SNDSYSCAP*>(state->sso.cap);
-    if (cap->Unknown06 < set.voicesmaincpu) {
-        set.voicesmaincpu = cap->Unknown06;
+    if (cap->voicesmaincpumax < set.voicesmaincpu) {
+        set.voicesmaincpu = cap->voicesmaincpumax;
     }
-    if (set.voicesiopcpu > cap->Unknown07) {
-        set.voicesiopcpu = cap->Unknown07;
+    if (set.voicesiopcpu > cap->voicesiopcpumax) {
+        set.voicesiopcpu = cap->voicesiopcpumax;
     }
-    if (cap->Unknown08 < set.voicesspu) {
-        set.voicesspu = cap->Unknown08;
+    if (cap->voicesspumax < set.voicesspu) {
+        set.voicesspu = cap->voicesspumax;
     }
     if (set.maxstreams > 0x20) {
         set.maxstreams = 0x20;
@@ -1181,28 +1181,28 @@ void SNDPLATFORM_setvol(int key)
         for (i = 0; i < ch->numchan; i++) {
             if (sndgs.sso.set.outputspdifmode != 2) {
                 SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
-                    (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[1] * ch->finalvol * 127.0f);
+                    (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
                 SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
-                    (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[0] * ch->finalvol * 127.0f);
+                    (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[0] * ch->finalvol * 127.0f);
             } else {
                 if (sndgs.sso.set.outputchannels == 4) {
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[3] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[3] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[0] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[0] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown6 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[2] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[2] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown7 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[1] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
                 } else {
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[4] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[4] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[1] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown6 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[3] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[3] * ch->finalvol * 127.0f);
                     SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown7 =
-                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[2] * ch->finalvol * 127.0f);
+                        (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[2] * ch->finalvol * 127.0f);
                 }
             }
         }
@@ -1212,7 +1212,7 @@ void SNDPLATFORM_setvol(int key)
         for (i = 0; i < ch->numchan; i++) {
             for (j = 0; j < outputCount; j++) {
                 SndDrvPs2.Unknown0CB0->Unknown1A0[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown6[j] =
-                    (signed char)(sc * SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown00[j] * 127.0f);
+                    (signed char)(sc * SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[j] * 127.0f);
             }
         }
     } else {
@@ -1221,7 +1221,7 @@ void SNDPLATFORM_setvol(int key)
         for (i = 0; i < ch->numchan; i++) {
             for (j = 0; j < outputCount; j++) {
                 SNDMIX_setdrygain(ch->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), j,
-                                  sc * D_0050BB98[ch->voices[i]].Unknown00[j]);
+                                  sc * D_0050BB98[ch->voices[i]].balances[j]);
             }
         }
     }
@@ -1584,12 +1584,12 @@ void SNDPLATFORM_set3dpos(int key)
     if (sndgs.sso.set.outputchannels == 1) {
         for (i = 0; i < ch->numchan; i++) {
             int voice = ch->voices[i];
-            D_0050BB98[voice].Unknown00[1] = 0.7071068f;
-            D_0050BB98[voice].Unknown00[0] = 0.7071068f;
+            D_0050BB98[voice].balances[1] = 0.7071068f;
+            D_0050BB98[voice].balances[0] = 0.7071068f;
         }
         if (ch->numchan == 6) {
-            SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[5]].Unknown00[0] = 0.0f;
-            SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[5]].Unknown00[1] = 0.0f;
+            SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[5]].balances[0] = 0.0f;
+            SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[5]].balances[1] = 0.0f;
         }
         SNDPLATFORM_setvol(key);
         return;
@@ -1597,20 +1597,20 @@ void SNDPLATFORM_set3dpos(int key)
 
     if (ch->numchan == 1) {
         if (sndgs.sso.set.outputlfe) {
-            gains->Unknown00[sndgs.sso.set.outputchannels] = 0.0f;
+            gains->balances[sndgs.sso.set.outputchannels] = 0.0f;
         }
         if (ch->rendermode & 0x40) {
-            SNDDRV_azimuthgains(ch->azimuth, gains->Unknown00);
-            SNDDRV_mirrorgains(ch->azimuth, &gains->Unknown00[1], &gains->Unknown00[0], gains->Unknown1C, gains->Unknown1E);
-            gains->Unknown1C = (int)(gains->Unknown00[1] * 32767.0f);
-            gains->Unknown1E = (int)(gains->Unknown00[0] * 32767.0f);
+            SNDDRV_azimuthgains(ch->azimuth, gains->balances);
+            SNDDRV_mirrorgains(ch->azimuth, &gains->balances[1], &gains->balances[0], gains->Unknown1C, gains->Unknown1E);
+            gains->Unknown1C = (int)(gains->balances[1] * 32767.0f);
+            gains->Unknown1E = (int)(gains->balances[0] * 32767.0f);
         } else {
-            SNDI_aztospkrvol(ch->azimuth, gains->Unknown00);
+            SNDI_aztospkrvol(ch->azimuth, gains->balances);
         }
         if (sndgs.sso.set.outputchannels == 5 && (ch->rendermode & 8)) {
             SNDI_aztospkrvol((unsigned short)(ch->azimuth - 0x8000), rear);
-            gains->Unknown00[4] = rear[2];
-            gains->Unknown00[1] = rear[3];
+            gains->balances[4] = rear[2];
+            gains->balances[1] = rear[3];
         }
     } else {
         int layout = 0;
@@ -1632,30 +1632,30 @@ void SNDPLATFORM_set3dpos(int key)
         for (i = 0; i < ch->numchan; i++) {
             if (i == 5 && sndgs.sso.set.outputlfe) {
                 for (j = 0; j < sndgs.sso.set.outputchannels; j++) {
-                    D_0050BB98[ch->voices[i]].Unknown00[j] = 0.0f;
+                    D_0050BB98[ch->voices[i]].balances[j] = 0.0f;
                 }
-                D_0050BB98[ch->voices[i]].Unknown00[j] = 1.0f;
+                D_0050BB98[ch->voices[i]].balances[j] = 1.0f;
             } else if (ch->rendermode & 0x40) {
                 SNDDRV_azimuthgains((unsigned short)(ch->azimuthOffsets[i] + D_0050AB20[layout][i].azimuth),
-                                    D_0050BB98[ch->voices[i]].Unknown00);
+                                    D_0050BB98[ch->voices[i]].balances);
             } else {
                 SNDI_aztospkrvol(ch->azimuthOffsets[i] + (short)D_0050AB20[layout][i].azimuth,
-                                 D_0050BB98[ch->voices[i]].Unknown00);
+                                 D_0050BB98[ch->voices[i]].balances);
                 if (ch->numchan >= 5 && i == 1 && sndgs.sso.set.outputchannels == 5 && (ch->rendermode & 8)) {
                     SNDI_aztospkrvol(0x8000, rear);
-                    D_0050BB98[ch->voices[1]].Unknown00[4] = rear[2];
-                    D_0050BB98[ch->voices[1]].Unknown00[1] = rear[3];
+                    D_0050BB98[ch->voices[1]].balances[4] = rear[2];
+                    D_0050BB98[ch->voices[1]].balances[1] = rear[3];
                 }
             }
             if (sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) {
                 float level = D_0050AB20[layout][i].level;
                 for (j = 0; j < sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe; j++) {
-                    D_0050BB98[ch->voices[i]].Unknown00[j] = D_0050BB98[ch->voices[i]].Unknown00[j] * level / 32767.0f;
+                    D_0050BB98[ch->voices[i]].balances[j] = D_0050BB98[ch->voices[i]].balances[j] * level / 32767.0f;
                 }
             }
             if ((ch->rendermode & 0x40) &&
                 (unsigned int)(ch->azimuthOffsets[i] + (short)D_0050AB20[layout][i].azimuth - 0x4001) < 0x7FFF) {
-                D_0050BB98[ch->voices[i]].Unknown00[0] = -D_0050BB98[ch->voices[i]].Unknown00[0];
+                D_0050BB98[ch->voices[i]].balances[0] = -D_0050BB98[ch->voices[i]].balances[0];
             }
         }
     }

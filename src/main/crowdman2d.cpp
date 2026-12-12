@@ -22,7 +22,7 @@ cCrowdMan2d::cCrowdMan2d()
     TheCrowdMan2d = this;
     mRender = new (D_0047B320, 0x20000000, 0) cCrowdRender2D;
     mAnim = static_cast<cCrowdAnim2D*>(newCrowdAnim(mRender));
-    int texture = mAnim->Unknown10;
+    int texture = mAnim->m_iCurrentFrameTexID;
     gCrowdMaterial.m_sTexture = texture;
     gCrowdMaterial.Unknown02[0] = -1;
     gCrowdMaterial.Unknown02[1] = -1;
@@ -100,7 +100,7 @@ INCLUDE_ASM("main/crowdman2d", update__11cCrowdMan2d);
 void cCrowdMan2d::update()
 {
     updateCrowdAnim(mAnim);
-    int texture = mAnim->Unknown10;
+    int texture = mAnim->m_iCurrentFrameTexID;
     gCrowdMaterial.m_sTexture = texture;
     for (int i = 0; i < 40; i++) {
         if (mFlashes[i].Life > 0) {
@@ -122,7 +122,7 @@ void cCrowdMan2d::updateLevel()
     if (level != mLevel) {
         int intensity = level > 0 ? level : 1;
         mLevel = level;
-        mAnim->Unknown00 = intensity;
+        mAnim->m_TargetState = intensity;
     }
     int step = mLevel * 10 + 4;
     for (int i = 0; i < 128; i++) {
