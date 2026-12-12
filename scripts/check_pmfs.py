@@ -85,7 +85,9 @@ def wrong_pmfs(left, right, obj, retail):
         r_delta, r_index, r_word = struct.unpack_from("<hhI", retail, off)
         nonvirtual = r_index == -1 and TEXT_LO <= r_word < TEXT_HI and r_word % 4 == 0
         virtual = 0 < r_index < 0x400 and r_word < 0x10000
-        if not nonvirtual and not virtual:
+        # A this-adjustment is a small offset; a short string such as "hud" read as a pmf has a large one
+        # (0x7568) and looked like virtual slot 100.
+        if (not nonvirtual and not virtual) or not -0x1000 <= r_delta <= 0x1000:
             continue                                         # not a pmf
         sec, add = mb.group(1), int(mb.group(2) or "0", 16)
         mine = obj.data.get(sec, b"")
