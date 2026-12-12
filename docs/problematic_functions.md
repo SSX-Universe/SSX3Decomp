@@ -955,26 +955,10 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   Inorm*into into a named vector (kept here).
 
 
-| ai/control/boardpresscontrol | `checkForWipeout__18cBoardPressControlRC14tBoardPressCmd` | 94.66% | equivalent | Retail loads the 1/31 literal again for getBoardPivot (a second .lit4 entry); ours reuses the register from getBoardPress, which shifts float and argument register allocation through the middle of the function (the rider pointer is a3, not a1). Tried: `>?`/if/`0.0f >?` floors, a rider local, explicit BoardPress/BoardPivot maths instead of the inlines, a BalanceSec local, if-forms of the min clamps, and statement orders (see below) |
 | util/gamelink_real | `gameLinkCreateThread__FPFPv_vPvi` | 95.74% | equivalent | Same calls, stores and results. Retail does not thread the failed stack allocation past the final `if (!thread->Stack)` (it branches to the reload at 0x88) and keeps the reloaded Stack in a0, so the inlined free re-tests a0 without a load; ours jumps straight to the `if (thread)` test and reloads Stack into a0 there. Tried: an inline destroy helper (second half of gameLinkDestroyThread, and all of it), a single `return thread` with `thread = 0`, and the test inverted (`if (thread->Stack) return thread;`). |
 | sound/midisys | `MIDI_Play__9cCrowdSys` | 98.43% | equivalent | First written 2026-12-10 from the DevvyDont body (cMidiSys_PlayMidi): same calls, stores and loop. Left: retail computes the MIDIBANKS entry address (inst*8 + Unknown10) again for the data read inside the radius test, keeping only Unknown10 in a register (a3); ours reuses the entry address from the bank read, which frees a register and shifts the allocation (1124 bytes against 1136). Tried: the data read straight into the SNDMIDI_play call (93.44%), offset-first address order, an int-array view (90.04%), a typed 8-byte entry, the handle declared after the bank (95.12%), the radius and bank tests split. 2026-12-12 (manager, 7 tries): retail recomputes the bank entry address inside the if and reloads the play-options pointer after BANK_Handle. An entry struct indexed or through a pointer helper (96.53%), an int array (90.04%), no data local (93.44%), handle declared after bank (95.12%), nested ifs (96.53%), data read after SNDSYS_entercritical (93.44%). 2026-12-12 (opus-hard-1): 98.43% with BANK_Used/BANK_Handle going through the PSP accessors cBankInstance::GetStatus()/Handle() (as DevvyDont's inline helpers do); registers only now. DevvyDont's BANK_Used returns bool, but the PSP DWARF has int, so not tried. |
 | render/ps2graphicsman | `__12cPS2GridMeshiiP15cPS2GraphicsMani` | 80.18% | equivalent | Same stores and calls. Retail stores the members in the order m_iStripLen, m_pGfxMan, Scale, PackScale, m_iWidth, m_iHeight, m_iNumStrip, and stores Unknown1AC[1] and Unknown1B4[0] as soon as it computes them, then reloads Unknown1B4[0] for the first BuildPacket call (4 bytes longer). Ours keeps them in registers and stores them after Unknown1B4[1]/mbOK. Tried: an initializer list (72.70%), several assignment orders (72.55-72.70%), SetScale (58.16%), an else branch instead of the early return, a local mem pointer (best, 80.18%), Unknown1B4[0] from Unknown1AC[1] |
 
-
-## ai/control/boardpresscontrol: checkForWipeout__18cBoardPressControlRC14tBoardPressCmd (94.66%)
-
-- **Best:** 94.66% (`scripts/check_func.py ai/control/boardpresscontrol checkForWipeout__18cBoardPressControlRC14tBoardPressCmd`);
-  same behaviour.
-- **Differs:** retail has two .lit4 entries for 1/31 (gp-0x7628 for getBoardPress, gp-0x7624 for getBoardPivot)
-  and loads the second inside the BalanceSec > 1 branch. Ours loads 1/31 once and keeps it in a register for the
-  pivot, so the float and argument registers are allocated differently from there on: the rider pointer ends up in
-  a3 instead of a1, and the second graph pointer in a0 instead of v1. Retail also floors the press with max.s.
-- **Tried:** `press >? 0.0f` (max.s, but BalanceSec is then loaded earlier: 90.71%), `0.0f >? press` (90.71%),
-  `if (press < 0.0f) press = 0.0f` (best, 94.66%), a `cRider* rider = this` local (86.53-88.13%), a ternary for the
-  kPM_Tail negation (88.26%), explicit `cmd.BoardPress/BoardPivot * (1.0f / 31.0f)` instead of the inlines (no
-  change), a BalanceSec local (91.10%), if-forms of the two min clamps (91.23-92.38%), `0.5f < stick` (no change),
-  and computing the pivot before the stick local (no change). Computing ~Velocity before copying Pos into the
-  tCollideInfo is retail's order (86.10% -> 90.71%).
 
 ## fe/feridermanager: render__15cFERiderManager (95.68%)
 

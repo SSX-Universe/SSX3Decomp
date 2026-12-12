@@ -456,19 +456,15 @@ bool cBoardPressControl::checkForWipeout(const tBoardPressCmd& cmd)
     }
     float press = cmd.getBoardPress();
     if (PressMode == kPM_Tail) {
-        press = -press;
-    }
-    if (press < 0.0f) {
-        press = 0.0f;
+        press = -press >? 0.0f;
+    } else {
+        press = press >? 0.0f;
     }
     if (BalanceSec <= 1.0f) {
         press = press <? BalanceSec * 0.5f + 0.5f;
     } else {
         float pivot = EA::Math::fAbs(cmd.getBoardPivot());
-        float stick = press;
-        if (press <= pivot) {
-            stick = pivot;
-        }
+        float stick = press <= pivot ? pivot : press;
         press = 0.0f;
         if (stick > 0.5f) {
             press = 1.0f;
