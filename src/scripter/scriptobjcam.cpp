@@ -133,15 +133,13 @@ void cScriptObjCamera::OnEndObjectUse(int playerId)
 
 INCLUDE_ASM("scripter/scriptobjcam", CalculateBaseTransform__16cScriptObjCameraP19cScriptEntityCamera);
 #ifdef SKIP_ASM
-// 99.30%: the matrix pointers are in different saved registers, see docs/problematic_functions.md.
 // Places the camera's base transform from its entity's header. The manual, target and subject cameras take their
 // own offset and rotation, then the anchor they are attached to; the algorithmic camera takes only its rotation.
 // Any other entity type keeps the identity.
 void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
 {
     cScriptPlayerEntity* entity = camera->mpEntity;
-    t4Matrix& base = mBaseTransform;
-    base.setIdentity();
+    mBaseTransform.setIdentity();
     mBaseRotX = 0.0f;
     mBaseRotY = 0.0f;
     mBaseRotZ = 0.0f;
@@ -160,11 +158,11 @@ void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
         t4Vector anchor;
         float roll, pitch, yaw;
         ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
-        base.translate(anchor);
-        base.rotate(t4Vector::ZAxis, -yaw);
-        base.rotate(t4Vector::YAxis, pitch);
-        base.rotate(t4Vector::XAxis, roll);
-        base *= local;
+        mBaseTransform.translate(anchor);
+        mBaseTransform.rotate(t4Vector::ZAxis, -yaw);
+        mBaseTransform.rotate(t4Vector::YAxis, pitch);
+        mBaseTransform.rotate(t4Vector::XAxis, roll);
+        mBaseTransform *= local;
         mBaseRotX += roll;
         mBaseRotY += pitch;
         mBaseRotZ += yaw;
@@ -184,11 +182,11 @@ void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
         t4Vector anchor;
         float roll, pitch, yaw;
         ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
-        base.translate(anchor);
-        base.rotate(t4Vector::ZAxis, -yaw);
-        base.rotate(t4Vector::YAxis, pitch);
-        base.rotate(t4Vector::XAxis, roll);
-        base *= local;
+        mBaseTransform.translate(anchor);
+        mBaseTransform.rotate(t4Vector::ZAxis, -yaw);
+        mBaseTransform.rotate(t4Vector::YAxis, pitch);
+        mBaseTransform.rotate(t4Vector::XAxis, roll);
+        mBaseTransform *= local;
         mBaseRotX += roll;
         mBaseRotY += pitch;
         mBaseRotZ += yaw;
@@ -208,11 +206,11 @@ void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
         t4Vector anchor;
         float roll, pitch, yaw;
         ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
-        base.translate(anchor);
-        base.rotate(t4Vector::ZAxis, -yaw);
-        base.rotate(t4Vector::YAxis, pitch);
-        base.rotate(t4Vector::XAxis, roll);
-        base *= local;
+        mBaseTransform.translate(anchor);
+        mBaseTransform.rotate(t4Vector::ZAxis, -yaw);
+        mBaseTransform.rotate(t4Vector::YAxis, pitch);
+        mBaseTransform.rotate(t4Vector::XAxis, roll);
+        mBaseTransform *= local;
         mBaseRotX += roll;
         mBaseRotY += pitch;
         mBaseRotZ += yaw;
@@ -223,9 +221,9 @@ void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
         mBaseRotX = deg2rad(header->baseRotX);
         mBaseRotY = deg2rad(header->baseRotY);
         mBaseRotZ = deg2rad(header->baseRotZ);
-        base.rotate(t4Vector::ZAxis, -mBaseRotZ);
-        base.rotate(t4Vector::YAxis, mBaseRotY);
-        base.rotate(t4Vector::XAxis, mBaseRotX);
+        mBaseTransform.rotate(t4Vector::ZAxis, -mBaseRotZ);
+        mBaseTransform.rotate(t4Vector::YAxis, mBaseRotY);
+        mBaseTransform.rotate(t4Vector::XAxis, mBaseRotX);
         break;
     }
     }

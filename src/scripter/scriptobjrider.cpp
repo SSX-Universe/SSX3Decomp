@@ -21,14 +21,12 @@ cScriptObjRider::cScriptObjRider()
 
 INCLUDE_ASM("scripter/scriptobjrider", OnStartObjectUse__15cScriptObjRideri);
 #ifdef SKIP_ASM
-// 99.37%: the matrix pointers are in different saved registers, see docs/problematic_functions.md.
 // Places the rider's base transform: the actor's own offset and rotation, then the anchor it is attached to.
 void cScriptObjRider::OnStartObjectUse(int playerId)
 {
     cScriptObject::OnStartObjectUse(playerId);
     cScriptPlayerEntity* entity = mpEntity;
-    t4Matrix& base = mBaseTransform;
-    base.setIdentity();
+    mBaseTransform.setIdentity();
     mBaseRotX = 0.0f;
     mBaseRotY = 0.0f;
     mBaseRotZ = 0.0f;
@@ -49,11 +47,11 @@ void cScriptObjRider::OnStartObjectUse(int playerId)
     t4Vector anchor;
     float roll, pitch, yaw;
     ScriptEngine->GetAnchorOrientation(header->anchorPos, entity->GetOwner(), anchor, roll, pitch, yaw);
-    base.translate(anchor);
-    base.rotate(t4Vector::ZAxis, -yaw);
-    base.rotate(t4Vector::YAxis, pitch);
-    base.rotate(t4Vector::XAxis, roll);
-    base *= local;
+    mBaseTransform.translate(anchor);
+    mBaseTransform.rotate(t4Vector::ZAxis, -yaw);
+    mBaseTransform.rotate(t4Vector::YAxis, pitch);
+    mBaseTransform.rotate(t4Vector::XAxis, roll);
+    mBaseTransform *= local;
     mBaseRotX += roll;
     mBaseRotY += pitch;
     mBaseRotZ += yaw;
