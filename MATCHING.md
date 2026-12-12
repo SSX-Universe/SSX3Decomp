@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,900 | 98.87% |
-| Partial | 157 | 1.12% |
+| Matching | 13,902 | 98.88% |
+| Partial | 155 | 1.10% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,820,228 of 3,135,756 bytes (89.94%).
+Code matched: 2,822,132 of 3,135,756 bytes (90.00%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -266,7 +266,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 0 | 17 |
 | `ui/uitext` | 17 | 0 | 0 | 17 |
 | `ui/uitextscroll` | 17 | 0 | 0 | 17 |
-| `ai/ridercollide` | 13 | 3 | 0 | 16 |
+| `ai/ridercollide` | 14 | 2 | 0 | 16 |
 | `be/bedbreward` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `camera/trigger/cameratriggeractions` | 16 | 0 | 0 | 16 |
@@ -413,7 +413,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/asyncsys` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/focusbox` | 9 | 0 | 0 | 9 |
-| `ai/motion/railslidemotion` | 7 | 2 | 0 | 9 |
+| `ai/motion/railslidemotion` | 8 | 1 | 0 | 9 |
 | `be/beintaggression` | 9 | 0 | 0 | 9 |
 | `be/bestate` | 9 | 0 | 0 | 9 |
 | `dirtysock/dirtyelf` | 9 | 0 | 0 | 9 |
@@ -1534,16 +1534,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/railslidemotion`
 
-7 matching, 2 partial, 0 not started (9 total)
+8 matching, 1 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRailslideMotion::getRailUpNorm(t4Vector const &)` | Matching | 99.99% | 552 |
+| `cRailslideMotion::checkTerrainCollisions` | Matching | 99.98% | 1120 |
 | `cRailslideMotion::gainFocus(eMotionState)` | Matching | 99.97% | 160 |
 | `cRailslideMotion::setCrookedAngle(t4Vector const &)` | Matching | 99.94% | 360 |
 | `cRailslideMotion::step` | Partial | 99.65% | 3672 |
 | `cRailslideMotion::resolve` | Matching | 98.85% | 408 |
-| `cRailslideMotion::checkTerrainCollisions` | Partial | 98.51% | 1120 |
 | `cRailslideMotion::loseFocus(eMotionState)` | Matching | 93.69% | 64 |
 | `cRailslideMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cRailslideMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -1763,7 +1763,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-13 matching, 3 partial, 0 not started (16 total)
+14 matching, 2 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1771,13 +1771,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkRailBodyCollisions` | Matching | 99.99% | 1536 |
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Matching | 99.98% | 1304 |
 | `cRider::checkOpponentCollisions` | Matching | 99.98% | 1512 |
+| `cRider::checkHandplantCollisions(bool)` | Matching | 99.97% | 784 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
 | `cRider::checkRailBoardCollisions` | Matching | 99.75% | 1840 |
 | `cRider::objectIntersect(cWorldIntersectType &, tIntersectInfo &)` | Matching | 99.69% | 1320 |
 | `cRider::isRailBoardIntersect(t4Vector const &, t4Vector const &)` | Matching | 99.56% | 912 |
 | `cRider::doBump(tCollideInfo const &, bool)` | Matching | 99.47% | 816 |
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
-| `cRider::checkHandplantCollisions(bool)` | Partial | 97.51% | 784 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
 | `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
 | `cRider::reactToCollision(tCollideInfo const &, eSurfaceType)` | Partial | 94.08% | 1952 |
