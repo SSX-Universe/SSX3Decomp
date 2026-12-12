@@ -16881,7 +16881,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SHAPE_getpixeladr` | Matching | 99.23% | 520 |
 | `SHAPEI_pixeloffset` | Matching | 97.37% | 152 |
 | `SHAPEI_pixeloffset8` | Partial | 88.38% | 136 |
-| `SHAPEI_pixeloffset16` | Partial | 73.18% | 136 |
+| `SHAPEI_pixeloffset16` | Partial | 87.35% | 136 |
 
 ### `shape/cmn/shpisclut`
 

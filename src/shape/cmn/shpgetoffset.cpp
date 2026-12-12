@@ -178,24 +178,25 @@ int SHAPEI_pixeloffset8(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset16);
 #ifdef SKIP_ASM
-// 73.18%: same operations; retail keeps x in a3 (copied from a0) and loads the pieces in another order; see docs/problematic_functions.md.
+// 87.35%: same operations; the page row and the in-page offset sit in each other's registers (t2/t3); see
+// docs/problematic_functions.md.
 int SHAPEI_pixeloffset16(int x, int y, int width)
 {
     int pageY = y >> 6;
     int pageX = x >> 6;
     int pagesPerRow = width >> 7;
-    int inPage = (x & 0x30) / 2 + (y & 7);
     int lx = (x & 8) << 1;
-    int a = (y & 0x38) + (x & 7);
-    int b;
+    int lo = (y & 0x38) + (x & 7);
+    int inPage = (x & 0x30) / 2 + (y & 7);
     if (pageX < pagesPerRow) {
-        a += pageX << 6;
-        b = (pageY << 6) + inPage;
+        x = (pageX << 6) + lo;
+        y = (pageY << 6) + inPage;
     } else {
-        a += (pageX - pagesPerRow) << 6;
-        b = (pageY << 6) + (inPage + 0x20);
+        x = ((pageX - pagesPerRow) << 6) + lo;
+        int row = inPage + 0x20;
+        y = row + (pageY << 6);
     }
-    return (((b * width) / 2 + a) << 5) | lx;
+    return (((y * width) / 2 + x) << 5) | lx;
 }
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset32);
