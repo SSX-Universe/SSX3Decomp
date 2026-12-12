@@ -564,7 +564,7 @@ static inline int SampleOffset(int index) // descriptive
     return offset;
 }
 
-// 93.69%: same behaviour, see docs/problematic_functions.md.
+// 96.56%: same behaviour, see docs/problematic_functions.md.
 // Queues the next piece of a track's current node on its stream, timed against the leading track when it follows
 // one. Returns the stream request, 0 when there is no node, or -9999 when it is too early.
 int PATHI_queuenode(PATHTRACK* self)
@@ -648,14 +648,15 @@ int PATHI_queuenode(PATHTRACK* self)
                         if (other.mBeatDuration / 2 >= wait) {
                             wait += other.mBeatDuration;
                         }
+                        self->Unknown48 = wait + milliseconds;
                     } else {
                         LeadTiming(lead, &other);
                         wait = other.mBeatRemaining;
                         if ((int)self->length / 2 >= wait) {
                             wait += other.mBeatDuration;
                         }
+                        self->Unknown48 = wait + milliseconds;
                     }
-                    self->Unknown48 = milliseconds + wait;
                 } else {
                     unsigned int mode = self->next->mLinkAndSync & 0x300;
                     if (mode == 0x100 || mode == 0x300) {
@@ -701,8 +702,8 @@ int PATHI_queuenode(PATHTRACK* self)
 
         if (self->request >= 0) {
             PathChunk* record = &self->chunkList[self->chunk];
-            record->Unknown0C = self->request;
             node = PathNode(self->node);
+            record->Unknown0C = self->request;
             record->Unknown00 = self->node;
             record->Unknown04 = pfstate->Unknown50[node->mSample - 1].mDuration;
             record->Unknown08 = part;
