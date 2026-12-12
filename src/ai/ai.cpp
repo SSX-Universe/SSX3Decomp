@@ -32,6 +32,8 @@
 #include "main/inputsync.h"
 #include "input/input.h"
 #include "input/padcache.h"
+#include "confman/cfm_sav_curves.h"
+#include "confman/cfm_def.h"
 
 INCLUDE_ASM("ai/ai", __3cAI);
 #ifdef SKIP_ASM
@@ -1507,5 +1509,11 @@ const tHoldBonusDB kLongRailBonusDB[] = {{10000.0f, 1000.0f}, {12000.0f, 3000.0f
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+// The board-press balance curves: the confman default (Def) and the live tuned copy, as in groundmotion.
+const t2Vector* kBPEasyBalanceRateDef = cfm_def::Physics_BoardPress_kBPEasyBalanceRate_data;
+const t2Vector* kBPEasyBalanceRate = cfm_sav::Physics_BoardPress_kBPEasyBalanceRate;
+const t2Vector* kBPHardBalanceRateDef = cfm_def::Physics_BoardPress_kBPHardBalanceRate_data;
+const t2Vector* kBPHardBalanceRate = cfm_sav::Physics_BoardPress_kBPHardBalanceRate;
 unsigned int kInAirSphereMask = 3;
+const t2Vector* kPowderTiltBwdDef = cfm_def::Physics_Cruise_kPowderTiltBwd_data;
 #endif

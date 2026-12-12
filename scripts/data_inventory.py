@@ -38,24 +38,30 @@ UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
 
 # toolchain libc tables the game reads through macros (isdigit and the rest read _ctype_): libc data, not the game's
 LIBC_DATA = {"_ctype_"}
+# initialisers of function-local arrays the heuristics can't tell from a shared table (each copied onto the stack by
+# its functions: compiler output that comes with them)
+LOCAL_INITIALISERS = {"D_004973B0"}  # sharedfileio's punctuation[33] in SFIOStringToShiftJIS / SFIOShiftJISToString
 
 
 TEXT_LO, TEXT_HI = 0x100000, 0x43CE00
 
 
 def vtable_shaped(raw):
-    """A GCC 2.95 vtable that has no _vt$ name yet: a first entry with no function, then {short delta, short index,
-    function} entries whose functions are all code addresses (a pure virtual slot points at __pure_virtual)."""
-    # the first entry is empty, or for a secondary vtable (a class with several bases) holds only the base's offset
-    if len(raw) < 24 or len(raw) % 8 or any(raw[2:8]):
+    """A GCC 2.95 vtable that has no _vt$ name yet: a first entry with no function (for a secondary vtable, a class
+    with several bases, only the base's offset), then {short delta, short index, function} entries whose functions are
+    code addresses (a pure virtual slot points at __pure_virtual). The vtable ends at the first entry with no code
+    address; anything after it in the label (padding, the next unlabelled object) is left as it is."""
+    raw = raw + b"\0" * (-len(raw) % 8)
+    if len(raw) < 16 or any(raw[2:8]):
         return False
-    fns = [int.from_bytes(raw[i + 4:i + 8], "little") for i in range(8, len(raw), 8)]
-    while fns and fns[-1] == 0 and not any(raw[len(raw) - 8:]):  # alignment padding after the last entry
-        fns.pop(); raw = raw[:-8]
-    heads = [int.from_bytes(raw[i:i + 4], "little") for i in range(8, len(raw), 8)]
-    # a pointer-to-member array has the same shape, but its entries' index halfword is -1 (vtable entries: 0)
-    return len(fns) >= 2 and all(TEXT_LO <= f < TEXT_HI for f in fns) and all(h >> 16 == 0 for h in heads)
-
+    fns = 0
+    for i in range(8, len(raw), 8):
+        head = int.from_bytes(raw[i:i + 4], "little")
+        fn = int.from_bytes(raw[i + 4:i + 8], "little")
+        if not (TEXT_LO <= fn < TEXT_HI) or head >> 16:
+            break  # pointer-to-member arrays have index -1 in the high halfword; vtable entries 0
+        fns += 1
+    return fns >= 1
 
 def sections():
     return [(s + DELTA, s + n + DELTA, name) for (s, n), name in zip(mr.DATA_FIGURE_SECTIONS, (".data", ".rodata", ".sdata"))]
@@ -184,6 +190,8 @@ def inventory():
         if f.parent == asm / "data" or "data" in f.relative_to(asm).parts[:1]:
             continue
         rel = f.relative_to(asm)
+        if f.stem in by_name:  # an INCLUDE_RODATA piece (a data label's own file), not a function
+            continue
         lib = rel.parts[0] in ("sce", "libc", "libgcc") or (len(rel.parts) == 1 and rel.name not in mr.EA_ASM_UNITS)
         unit = str(rel.parent.relative_to("nonmatchings")) if rel.parts[0] == "nonmatchings" else ("lib" if lib else str(rel))
         for line in f.read_text(errors="ignore").splitlines():
@@ -215,8 +223,10 @@ def inventory():
         raw = image[a - DELTA:a - DELTA + r["size"]]
         unnamed = bool(UNNAMED.match(n))
         string = r["size"] > 0 and b"\0" in raw and all(32 <= c < 127 or c in (9, 10, 13) for c in raw[:raw.index(b"\0")]) and raw.index(b"\0") > 0
-        ptmf = r["size"] == 8 and raw[:4] == b"\0\0\xff\xff"
-        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None or vtable_shaped(raw)
+        # a pointer-to-member constant {0, -1, function}; the asm can split its last byte into a label of its own
+        ptmf = (r["size"] in (7, 8) and raw[:4] == b"\0\0\xff\xff") or (
+            r["size"] == 1 and image[a - DELTA - 7:a - DELTA - 3] == b"\0\0\xff\xff")
+        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None or (bool(UNNAMED.match(n)) and vtable_shaped(raw)) or n in LOCAL_INITIALISERS
         if a in libset or n in LIBC_DATA or (r["lib"] and not r["units"] and r["kind"] == "none"):
             cls = "lib"
         elif compiler or unnamed and (n.startswith("jtbl_") or string or ptmf or

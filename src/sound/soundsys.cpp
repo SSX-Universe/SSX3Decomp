@@ -1012,3 +1012,10 @@ int pathxSND_stop(int index)
     return 0;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+void* (*gpSndAllocHook)(const char* name, int size, int flags) = 0;
+void (*gpSndFreeHook)(void* block) = 0;
+int (*gpSndUpdateHook)() = 0;
+#endif

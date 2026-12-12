@@ -566,8 +566,16 @@ void cSpringRailNode::updateMats()
 INCLUDE_RODATA("object/flexrailnode", D_0048E7C8);
 
 INCLUDE_RODATA("object/flexrailnode", D_0048E7D8);
+#ifdef SKIP_ASM
+// Read by cFlexRailNode::splineIntersect and cRailModifier::splineIntersect.
+const float D_0048E7D8[6] = {0.0f, 0.0f, 0.0f, 0.25f, 0.25f, 0.0f};
+#endif
 
 INCLUDE_RODATA("object/flexrailnode", D_0048E7F0);
+#ifdef SKIP_ASM
+// Read by cFlexRailNode::splineIntersect and cRailModifier::splineIntersect.
+const float D_0048E7F0[6] = {0.75f, 0.75f, 1.0f, 1.0f, 1.0f, 0.0f};
+#endif
 
 INCLUDE_RODATA("object/flexrailnode", D_0048E808);
 

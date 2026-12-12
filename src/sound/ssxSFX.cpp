@@ -2615,6 +2615,10 @@ void cSSXAudio::SetBigChallengeStarting()
 #endif
 
 INCLUDE_RODATA("sound/ssxSFX", D_00482DA0);
+#ifdef SKIP_ASM
+// Read by WipeoutSlideStart, WipeoutTumbleStart and WipeoutHit.
+const float D_00482DA0[10] = {100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f, 127.0f, 127.0f, 127.0f, 127.0f, 127.0f};
+#endif
 
 INCLUDE_RODATA("sound/ssxSFX", D_00482DC8);
 

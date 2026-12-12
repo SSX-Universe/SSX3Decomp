@@ -56,6 +56,9 @@ extern int gMessageCenterSeriesMode;
 extern int gMessageCenterOpen;
 extern int gMessageCategoriesInit; // set once initMessageCategories has run
 extern int gLastMessageUpdateTick; // the tick of the last postDueCategoryMessages(1)
+// The button icon names (nothing in the game reads them).
+extern const char* kpCrossButtonIcon;
+extern const char* kSquareButtonIcon;
 void initMessageCategories();
 void postDueCategoryMessages(int unknown);
 void postRaceRankMessage(int location, int rank);

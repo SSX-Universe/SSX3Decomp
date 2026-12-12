@@ -7,8 +7,8 @@ typedef struct {
     char Unknown00[0x60];
 } tMD5Context;
 
-extern unsigned int D_004A17B4; // the lowest address a range may start at
-extern unsigned int D_004A17B8; // the address a range must end below
+extern unsigned int _MemPoolBase; // gp+0x19A8: the lowest address a range may start at
+extern unsigned int _MemPoolSize; // gp+0x19AC: the address a range must end below
 
 void CryptMD5Init(tMD5Context* context);
 void CryptMD5Update(tMD5Context* context, const void* buffer, int length);
@@ -75,7 +75,7 @@ void CheatCalcResponse(char* rangeText, int textLength, void* digest, int digest
             if (lo == 0 || hi == 0) {
                 break;
             }
-            if (lo >= D_004A17B4 && hi < D_004A17B8 && lo < hi) {
+            if (lo >= _MemPoolBase && hi < _MemPoolSize && lo < hi) {
                 CryptMD5Update(&context, (void*)lo, hi - lo);
             }
         } while (rangeText != 0);
@@ -83,4 +83,10 @@ void CheatCalcResponse(char* rangeText, int textLength, void* digest, int digest
     CryptMD5Update(&context, text, textLength);
     CryptMD5Final(&context, digest, digestLength);
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int _MemPoolBase = 0x100000;
+unsigned int _MemPoolSize = 0x2000000;
 #endif

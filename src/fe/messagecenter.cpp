@@ -32,6 +32,11 @@
 // This unit's .sdata: the message centre's state words (no source names) and a texture name nothing reads.
 char D_004A20B0[] = "ps2tri";
 char* D_004A20B8 = D_004A20B0;
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpCrossButtonIcon = "ps2x";
+const char* kSquareButtonIcon = "ps2sq";
+#endif
 int gLastMessageUpdateTick = 0;
 int gMessageCenterOpen = 0;
 int gMessageCenterSeriesMode = 0;

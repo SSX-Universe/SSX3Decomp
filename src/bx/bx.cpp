@@ -26,11 +26,16 @@ unsigned int bxGetOutputChannels()
 unsigned int OutputChannelMask = 1;
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int newmbdefault = 0;
+#endif
+
 INCLUDE_ASM("bx/bx", __builtin_new);
 #ifdef SKIP_ASM
 void* operator new(unsigned int size)
 {
-    return operator new(size, "default", D_004A3E84, 0);
+    return operator new(size, "default", newmbdefault, 0);
 }
 #endif
 
@@ -38,7 +43,7 @@ INCLUDE_ASM("bx/bx", __builtin_vec_new);
 #ifdef SKIP_ASM
 void* operator new[](unsigned int size)
 {
-    return operator new(size, D_004A3E88, D_004A3E84, 0);
+    return operator new(size, D_004A3E88, newmbdefault, 0);
 }
 #endif
 

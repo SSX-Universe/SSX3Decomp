@@ -421,3 +421,9 @@ unsigned char servicetype = 32;
 unsigned int milliseconds = 0;
 int debugchannels = 256;
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+void (*songprogress)(int, int) = 0;
+void (*eventrelease)(int, int) = 0;
+#endif
