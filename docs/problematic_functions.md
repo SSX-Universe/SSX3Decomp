@@ -1208,6 +1208,7 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   first and the identity shortcut is the else branch; the tex key is written to memory as two halfwords.
 - **Left:** register allocation and spill slots (frame 0x290 against ours), the deferred-slot path's stack layout.
 - **2026-12-12 (w2, read against retail):** the context flag is the PSP's `short m_sFlags` at +2 (retail `lhu 2` / `andi 8`, not the int at 0 with 0x80000; added to tMeshContextRecord's union), and the defer key is built as in cPS2DeferManager's addPacket, a tTexKeyPair set() then copied into the cTexKey (90.48% -> 92.41% alone; 93.15% with opus-hard-2's VifPtr step).
+- **2026-12-12 (w2, load/store/call screen after the merge):** no missing behaviour left. Calls match; the remaining count differences are halfword signedness (retail `lhu` for the draw state's texture ids and `lh` for the material's, ours the other way), one more mpDeferMan reload in retail, gp-relative names, and the reflect matrix's offset row written through the view pointer (`view + 0x70` = `reflect + 0x30`) after a stack temporary for `world * view`.
 
 ## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (88.70%)
 
