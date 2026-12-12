@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,903 | 98.89% |
-| Partial | 154 | 1.10% |
+| Matching | 13,904 | 98.90% |
+| Partial | 153 | 1.09% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,824,084 of 3,135,756 bytes (90.06%).
+Code matched: 2,828,868 of 3,135,756 bytes (90.21%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -68,7 +68,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/ps2/snddrv` | 59 | 3 | 0 | 62 |
 | `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
-| `fe/ovstatemap` | 56 | 3 | 0 | 59 |
+| `fe/ovstatemap` | 57 | 2 | 0 | 59 |
 | `fe/festatenetmessenger` | 58 | 0 | 0 | 58 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `inline/uisound_1E1048` | 55 | 0 | 0 | 55 |
@@ -5202,7 +5202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::removeItem(int)` | Matching | 97.92% | 192 |
 | `cFEStateCharEquip::updatePolyBar` | Matching | 97.80% | 184 |
 | `cFEStateCharEquip::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 97.65% | 376 |
-| `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Partial | 97.53% | 912 |
+| `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Partial | 97.60% | 912 |
 | `cFEStateCharEquip::openBuyPopup(tEquipItem *)` | Matching | 97.11% | 152 |
 | `cFEStateCharEquip::drawEquipRows` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::drawBuyRows` | Matching | 96.88% | 128 |
@@ -5887,13 +5887,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::onGainTransition(bool)` | Matching | 95.45% | 88 |
 | `cFEStateStats::onGainTransition(bool)` | Matching | 95.45% | 88 |
 | `cFEStateNetQuickMessages::fillMessages` | Matching | 95.00% | 80 |
+| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 94.76% | 1792 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *, cUIState *)` | Matching | 94.44% | 72 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 94.44% | 72 |
 | `cFEStateNetQuickPlayPopup::onUpdate` | Matching | 94.44% | 72 |
 | `cFEStateNetQuickPlayPopup::onPopupEvent(cUIState *, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateStats::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 93.75% | 64 |
 | `cFEStateNetNews::cFEStateNetNews(void)` | Matching | 93.75% | 64 |
-| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 92.24% | 1792 |
 | `cFEStateOnlineMainMenu::func_001C0218(cUIState *, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateOnlineAgreement::onNetEvent(int, void *)` | Matching | 87.50% | 32 |
 | `cFEStateNetSSXWorld::onUpdate` | Matching | 87.50% | 32 |
@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 83.67% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 84.17% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
@@ -6566,7 +6566,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-56 matching, 3 partial, 0 not started (59 total)
+57 matching, 2 partial, 0 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6592,6 +6592,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onCreateScreen(cUIScreen *, cUIState *)` | Matching | 99.54% | 720 |
 | `cUITemplate_MAP::setupMenuFocus(eMapState)` | Matching | 99.51% | 2288 |
 | `cOVState_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.36% | 720 |
+| `cUITemplate_MAP::setupPeakInfo` | Matching | 99.34% | 4784 |
 | `cOVState_MAP::setupPlayerIndicator` | Matching | 99.32% | 712 |
 | `cUITemplate_MAP::setupPeakGoals` | Matching | 99.23% | 5624 |
 | `cUITemplate_MAP::setupLocationInfo` | Matching | 99.22% | 4008 |
@@ -6612,7 +6613,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.37% | 3728 |
 | `cOVState_TRANSPORT::onCreateScreen` | Matching | 96.88% | 128 |
 | `cUITemplate_MAP::getMedalStr(int)` | Matching | 96.57% | 168 |
-| `cUITemplate_MAP::setupPeakInfo` | Partial | 96.54% | 4784 |
 | `cOVState_MAP::setupScreenExit` | Matching | 96.43% | 112 |
 | `cOVState_MAP::onInputAlways(cUIInput *)` | Matching | 96.43% | 112 |
 | `cOVState_MAP::onGainFocus(cUIState *)` | Matching | 96.33% | 120 |
@@ -15826,7 +15826,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::QueueSparkles(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
 | `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Partial | 98.61% | 944 |
-| `cPS2BezierMan::DrawPatches` | Partial | 96.42% | 4640 |
+| `cPS2BezierMan::DrawPatches` | Partial | 97.18% | 4640 |
 | `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
 | `cBezierMan::construct` | Matching | 92.86% | 56 |
 | `vuRandom(float*)` | Matching | 90.00% | 40 |
@@ -16044,7 +16044,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle4Tile(int, int, unsigned char *, unsigned char *)` | Matching | 99.38% | 648 |
 | `cPS2TexMan::Swizzle8Tile(int, int, unsigned char *, unsigned char *)` | Matching | 99.38% | 648 |
 | `cPS2TexMan::Swizzle8Block(unsigned char *, unsigned char *)` | Matching | 97.22% | 144 |
-| `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Partial | 94.88% | 272 |
+| `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Partial | 95.03% | 272 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 94.11% | 72 |
 | `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 74.68% | 1592 |
 
