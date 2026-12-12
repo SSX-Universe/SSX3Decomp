@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,893 | 98.82% |
-| Partial | 164 | 1.17% |
+| Matching | 13,896 | 98.84% |
+| Partial | 161 | 1.15% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,809,900 of 3,135,756 bytes (89.61%).
+Code matched: 2,813,052 of 3,135,756 bytes (89.71%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -121,7 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamestate_243C80` | 38 | 0 | 0 | 38 |
 | `main/game` | 38 | 0 | 0 | 38 |
 | `main/gamemodehandler` | 38 | 0 | 0 | 38 |
-| `object/instancenode` | 36 | 2 | 0 | 38 |
+| `object/instancenode` | 37 | 1 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
 | `be/beintbolt` | 36 | 0 | 0 | 36 |
@@ -209,7 +209,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/hlafile` | 20 | 0 | 0 | 20 |
 | `replay/playbackman` | 20 | 0 | 0 | 20 |
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
-| `visualfx/splashfx` | 17 | 3 | 0 | 20 |
+| `visualfx/splashfx` | 19 | 1 | 0 | 20 |
 | `worldpainter/worldpainterman` | 20 | 0 | 0 | 20 |
 | `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
 | `ai/control/spincontrol` | 19 | 0 | 0 | 19 |
@@ -14025,7 +14025,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-36 matching, 2 partial, 0 not started (38 total)
+37 matching, 1 partial, 0 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14039,9 +14039,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::~cInstanceMan(void)` | Matching | 100.00% | 80 |
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cInstanceMan::getInstanceRecord(tResourceID)` | Matching | 100.00% | 112 |
+| `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Matching | 99.96% | 1096 |
 | `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.48% | 944 |
 | `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
-| `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Partial | 99.38% | 1096 |
 | `cDeadFadeNode::render` | Matching | 99.07% | 440 |
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
 | `cInstanceNode::expire(bool)` | Matching | 97.22% | 144 |
@@ -21093,7 +21093,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/splashfx`
 
-17 matching, 3 partial, 0 not started (20 total)
+19 matching, 1 partial, 0 not started (20 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21105,9 +21105,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSplashManager::AddCrystal(t2Vector const &, int)` | Matching | 99.91% | 360 |
 | `cSplashManager::ReportImpactLocal(float, t4Vector const &)` | Matching | 99.90% | 208 |
 | `cSplashManager::AddSplashes` | Matching | 99.89% | 440 |
+| `tCrystal::update(float)` | Matching | 99.87% | 1000 |
 | `tCrystal::init(t2Vector, int)` | Matching | 99.87% | 704 |
-| `tDrop::update(float)` | Partial | 99.46% | 1056 |
-| `tCrystal::update(float)` | Partial | 99.45% | 1000 |
+| `tDrop::update(float)` | Matching | 99.86% | 1056 |
 | `tDrop::init(t2Vector, t2Vector const &)` | Matching | 99.25% | 632 |
 | `tCrystal::render(t2Vector &)` | Matching | 98.55% | 312 |
 | `tDrop::render(t2Vector &)` | Matching | 98.51% | 304 |
