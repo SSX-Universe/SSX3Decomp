@@ -1015,7 +1015,8 @@ struct __attribute__((aligned(16))) t4Matrix {
 
     // VU0 matrix product, rows of this times other (t4mat::operator*(const t4mat&) const in the PSP build):
     // row i of the result is this[i].x * other[0] + this[i].y * other[1] + this[i].z * other[2] +
-    // this[i].w * other[3].
+    // this[i].w * other[3]. noreorder around the last store: retail keeps it out of a following branch's delay
+    // slot (cDeadFadeNode's constructor).
     t4Matrix operator*(const t4Matrix& other) const
     {
         t4Matrix result;
@@ -1046,7 +1047,10 @@ struct __attribute__((aligned(16))) t4Matrix {
                      "sqc2 $vf12, 0x0(%0)\n"
                      "sqc2 $vf13, 0x10(%0)\n"
                      "sqc2 $vf14, 0x20(%0)\n"
-                     "sqc2 $vf15, 0x30(%0)"
+                     ".set push\n"
+                     ".set noreorder\n"
+                     "sqc2 $vf15, 0x30(%0)\n"
+                     ".set pop"
                      :
                      : "r"(&result), "r"(&other), "r"(this)
                      : "memory");
