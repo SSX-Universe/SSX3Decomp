@@ -154,6 +154,8 @@ def defined_names():
             if any(stack):
                 continue
             line = re.sub(r"\s*__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)", "", line)
+            if re.match(r"extern\s+const\b[^;]*=", line):  # extern const T x[] = {...}: a definition with external linkage
+                line = line[len("extern"):].lstrip()
             m = decl.match(line) or fnptr.match(line)
             if m:
                 defs[unit].add(m.group(1))
