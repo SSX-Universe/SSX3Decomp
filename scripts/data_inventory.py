@@ -36,6 +36,10 @@ STORES = {"sb", "sh", "sw", "sd", "sq", "swc1", "sdc1", "swl", "swr", "sdl", "sd
 UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
 
 
+# toolchain libc tables the game reads through macros (isdigit and the rest read _ctype_): libc data, not the game's
+LIBC_DATA = {"_ctype_"}
+
+
 def sections():
     return [(s + DELTA, s + n + DELTA, name) for (s, n), name in zip(mr.DATA_FIGURE_SECTIONS, (".data", ".rodata", ".sdata"))]
 
@@ -135,8 +139,8 @@ def inventory():
         i = bisect.bisect_right(starts, a) - 1
         lo, hi, obj = rngs[i] if i >= 0 and rngs[i][0] <= a < rngs[i][1] else (a, a + 4, "?")
         nxt = addrs[k + 1] if k + 1 < len(addrs) else hi
-        size = min(nxt, hi) - a
-        sec = next(n for l, h, n in secs if l <= a < h)
+        sec, sec_end = next((n, h) for l, h, n in secs if l <= a < h)
+        size = min(nxt, hi, sec_end) - a  # the figure's section range ends a label too
         kind, unit = owner_of(obj)
         rows.append(dict(addr=a, size=size, name=labs[a], sec=sec, kind=kind, unit=unit))
     # references from every function's asm
@@ -189,7 +193,7 @@ def inventory():
         string = r["size"] > 0 and b"\0" in raw and all(32 <= c < 127 or c in (9, 10, 13) for c in raw[:raw.index(b"\0")]) and raw.index(b"\0") > 0
         ptmf = r["size"] == 8 and raw[:4] == b"\0\0\xff\xff"
         compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None
-        if a in libset or (r["lib"] and not r["units"] and r["kind"] == "none"):
+        if a in libset or n in LIBC_DATA or (r["lib"] and not r["units"] and r["kind"] == "none"):
             cls = "lib"
         elif compiler or unnamed and (n.startswith("jtbl_") or string or ptmf or
                           (not r["stored"] and len(r["units"]) <= 1 and

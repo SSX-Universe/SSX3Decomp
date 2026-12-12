@@ -596,6 +596,17 @@ def write_graphic(final, snapshot_date):
                 return readers <= matched
             return bool(r["owner"]) and r["owner"] in unit_done and unit_done[r["owner"]]
         lit_done = sum(r["size"] for r in lits if lit_is_done(r))
+        if os.environ.get("DATA_MISSING_OUT"):  # list of what the Data bar still lacks, for reviewing the figure
+            with open(os.environ["DATA_MISSING_OUT"], "w") as out:
+                for r in inv:
+                    if r["cls"] == "variable" and not r["defined"]:
+                        why = "variable not defined"
+                    elif r["cls"] == "literal" and not lit_is_done(r):
+                        rd = sorted(r["funcs"] & func_names)
+                        why = ("literal read by " + ",".join(f for f in rd if f not in matched)) if rd else "literal, data-only, owner not fully matched"
+                    else:
+                        continue
+                    out.write(f"{r['addr']:08X}\t{r['size']}\t{r['sec']}\t{r['owner'] or r['unit'] or '?'}\t{r['name']}\t{why}\n")
         data_done, data_total = vars_done + lit_done, vars_total + lit_total
         data_detail = (f"{vars_done:,} of {vars_total:,} bytes of variables defined · {lit_done:,} of {lit_total:,} "
                        f"bytes of literals with their code matched (SDK data left out)")
