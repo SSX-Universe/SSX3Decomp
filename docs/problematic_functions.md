@@ -1155,6 +1155,7 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - 2026-12-12 (w7): the bitfield screen's or-count delta and the retail-only float stores are the same colour stores through other base registers (a static initialiser); no bitfields and no missing stores.
 ## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (97.27%)
 - 2026-12-12 (opus-hard-2, structdiff: retail reloads mFlipQuat[3] in the negated arm): a `flip = bone->mFlipQuat` pointer local for the four flip lookups, 96.84% -> 97.27% (8 bytes short). No change: a `const t4Vector&` to pose.Q, `*rotation`, the four components in float locals first.
+- 2026-12-12 (opus-hard-1, pointer-local screen): ours keeps bone+0x18 (the flip local) for flip[0..2] where retail reads 0x18-0x1A(bone) directly (both read each byte twice). Reading bone->mFlipQuat/mFlipOffsetScale directly: 96.84% (one saved register fewer, frame 0x100); FlipQuatComponent(*rotation, ...) with and without the flip local: 96.84% / 97.27%.
 
 - **What it is:** ported from the PS2 asm with the PSP's structure: find the part's chunk, read the position and
   rotation channels with getFramePartData, mirror them for a flipped frame, and put a root part into the frame's
