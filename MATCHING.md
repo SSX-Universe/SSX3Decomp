@@ -18183,8 +18183,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFILTER_rsfsetpitch(RSFSTATE*, int)` | Matching | 100.00% | 8 |
+| `SFILTER_rsf(void *, int, void *, void *, int)` | Partial | 96.04% | 1512 |
 | `SFILTER_rsfinit(RSFSTATE*, int, int)` | Matching | 95.00% | 80 |
-| `SFILTER_rsf(void *, int, void *, void *, int)` | Partial | 83.99% | 1512 |
 
 ### `snd/mix/sfsplit`
 
