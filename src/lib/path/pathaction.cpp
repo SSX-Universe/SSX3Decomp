@@ -21,6 +21,14 @@ struct PATHACTION {
         // 26: done
         unsigned int Control; // descriptive (NFL Street 2: mControl)
         struct {
+            unsigned int : 16;
+            unsigned int Test : 4;
+            unsigned int Block : 2;
+            unsigned int Negate : 1;
+            unsigned int Compare : 3;
+            unsigned int Done : 1;
+        } ControlBits;
+        struct {
             signed char Unknown08;
             unsigned char Operation; // descriptive
             unsigned char Unknown0A;
@@ -323,9 +331,11 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         action->Control |= 0x4000000;
                     }
                 } else if (data == 6) {
-                    action->Control = (action->Control & 0xFFF0FFFF) | 0x20000 | 0x400000 | 0x4000000;
+                    action->ControlBits.Test = 2;
+                    action->ControlBits.Negate = 1;
+                    action->ControlBits.Done = 1;
+                    action->OperandHalves.Low = (short)track->Node;
                     action->OperandHalves.High = 0;
-                    action->OperandHalves.Low = track->Node;
                     break;
                 }
                 if (data == state) {
