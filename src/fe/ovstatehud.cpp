@@ -139,26 +139,40 @@ void makeTextPictLine(tTextPictLine* line, const unsigned short* text, cFont* fo
 
 INCLUDE_ASM("fe/ovstatehud", drawTextPictLine__FP13tTextPictLineG8t2VectorRC8t2VectorRC5tARGBii);
 #ifdef SKIP_ASM
+// A picture's texture id, read whole through a call (DevvyDont's texOf), not narrowed to the halfword it is stored in.
+static inline int pictTexture(const tHUDPictureDB* pict)
+{
+    return pict->texID;
+}
+
 void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, const tARGB& colour, int alignX,
                       int alignY)
 {
     if (line->numElems) {
+        float alpha = colour.A;
         tARGB saved = line->pFont->ShadowColor;
         tARGB shadow = saved;
-        shadow.A = shadow.A * colour.A;
-        t2Vector fontScale(line->fontScaleBase.x * scale.x, line->fontScaleBase.y * scale.y);
+        t2Vector fontScale;
+        float scaleX = scale.x;
+        fontScale.x = line->fontScaleBase.x * scaleX;
+        fontScale.y = line->fontScaleBase.y * scale.y;
+        shadow.A *= alpha;
         line->pFont->setScale(fontScale);
         line->pFont->Color = colour;
         line->pFont->ShadowColor = shadow;
         if (alignX == 0) {
-            pos.x -= scale.x * line->width * 0.5f;
+            float axisScale = scale.x;
+            pos.x -= line->width * axisScale * 0.5f;
         } else if (alignX > 0) {
-            pos.x -= scale.x * line->width;
+            float axisScale = scale.x;
+            pos.x -= line->width * axisScale;
         }
         if (alignY == 0) {
-            pos.y -= scale.y * line->height * 0.5f;
+            float axisScale = scale.y;
+            pos.y -= line->height * axisScale * 0.5f;
         } else if (alignY > 0) {
-            pos.y -= scale.y * line->height;
+            float axisScale = scale.y;
+            pos.y -= line->height * axisScale;
         }
         float fontY = line->fontOffsetY * scale.y;
         float midY = pos.y + line->height * scale.y * 0.5f;
@@ -175,7 +189,8 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
             if ((i ^ 1) & 1) {
                 if (*elem->text) {
                     line->pFont->text(pos.x, pos.y + fontY, elem->text);
-                    pos.x += scale.x * elem->width;
+                    float advanceScale = scale.x;
+                    pos.x += elem->width * advanceScale;
                 }
             } else {
                 const tHUDPictureDB* pict = elem->pict;
@@ -194,7 +209,7 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                 verts[1].p = t4Vector(pos.x + size.x, top, 0.0f, 1.0f);
                 verts[2].p = t4Vector(pos.x, bottom, 0.0f, 1.0f);
                 verts[3].p = t4Vector(pos.x + size.x, bottom, 0.0f, 1.0f);
-                cGraphicsMan::TheGraphicsMan->CurrentDrawState()->m_textureState.m_texid[0] = pict->texID;
+                cGraphicsMan::TheGraphicsMan->SetTexture(pictTexture(pict), 0);
                 cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
                 pos.x += size.x;
             }
