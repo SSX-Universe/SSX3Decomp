@@ -578,9 +578,9 @@ bool cRider::checkRailBodyCollisions()
             return false;
         }
     }
-    t4Vector delta = info.Ipos - pose.P;
-    float along = bracket(-50.0f, axis * delta, 50.0f);
-    if (~(pose.P + along * axis - info.Ipos) > 50.0f) {
+    float along = bracket(-50.0f, axis * (info.Ipos - pose.P), 50.0f);
+    t4Vector delta = pose.P + axis * along - info.Ipos;
+    if (~delta > 50.0f) {
         return false;
     }
     tIntersectInfo landInfo;
@@ -619,7 +619,8 @@ bool cRider::checkRailBodyCollisions()
     }
 
     t4Vector oldVelocity = Velocity;
-    Velocity += push * ((push * (info.Ivel - Velocity) >? 0.0f) + kph2cps(2.0f));
+    float boost = (push * (info.Ivel - Velocity) >? 0.0f) + kph2cps(2.0f);
+    Velocity += push * boost;
     t4Vector force = (oldVelocity - Velocity) * static_cast<float>(SSXApp->getTimerHz());
     if (info.Inst && info.Inst->m_pActiveNode) {
         info.Inst->m_pActiveNode->applyForce(info, force);

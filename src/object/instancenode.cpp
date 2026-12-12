@@ -170,13 +170,15 @@ void cInstanceNode::buildMeshMat(const tInstanceRecord* instance, int mesh, t4Ma
         scale.z = s;
         scale.w = 1.0f;
         transform = *meshes[mesh].m_MeshMatrix.m_pMatrix;
-        t4Vector scaledOffset;
-        t4Vector offset = transform.getOffset();
-        scaledOffset.x = offset.x * scale.x;
-        scaledOffset.y = offset.y * scale.y;
-        scaledOffset.z = offset.z * scale.z;
-        scaledOffset.w = offset.w * scale.w;
-        transform.setOffset(scaledOffset);
+        {
+            t4Vector scaledOffset;
+            t4Vector offset = transform.getOffset();
+            scaledOffset.x = offset.x * scale.x;
+            scaledOffset.y = offset.y * scale.y;
+            scaledOffset.z = offset.z * scale.z;
+            scaledOffset.w = offset.w * scale.w;
+            transform.setOffset(scaledOffset);
+        }
         for (mesh = meshes[mesh].m_iParentID; mesh != -1; mesh = meshes[mesh].m_iParentID) {
             const t4Matrix& local = *meshes[mesh].m_MeshMatrix.m_pMatrix;
             t4Matrix scaled;
