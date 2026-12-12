@@ -5,20 +5,27 @@ agree with retail, but whose registers, instruction order or stack slots don't. 
 the Fable compiler-dump studies of 2026-12-12 and 2026-12-13. Every lever here matched at least one real function;
 the function is named so you can look at the change on main.
 
-Status: living document. Version 1, 2026-12-13. New lessons from the running Fable agents are added as they report.
+Status: living document. Version 2, 2026-12-13 (adds Fable D and E's lessons and the manager's levers of the day).
 
 ## 1. How to work a stuck partial
 
 1. Read the function's row in `docs/problematic_functions.md` first, and don't repeat what's listed.
-2. Classify the diff before editing anything (section 2). Most wasted attempts come from treating a code-shape
+2. Check the PSP debug build. 59 of the 138 partials of 2026-12-13 exist by name in it, and it's unoptimised: one
+   stack slot per local and statements in source order. Run `scripts/psp_disasm.py "<Class::method(args)>"` and
+   compare its locals and statement order with our source. A local or temporary the PSP has and we don't is the
+   section 3.5 case. (Not in it: the SNDSTRM*/SNDDRV*/SHAPE sound-library functions and sphTreeRLE.)
+3. Classify the diff before editing anything (section 2). Most wasted attempts come from treating a code-shape
    problem as a register problem, or the reverse.
-3. Count first. Compare loads, stores, calls and branches with retail. If any count differs, it's behaviour or
+4. Count first. Compare loads, stores, calls and branches with retail. If any count differs, it's behaviour or
    shape (a missing store, an extra read, a merged arm), not allocation. Fix that before anything else.
-4. For a pure register or order difference, dump the compiler's decisions (section 6) and find WHICH value took
+5. For a pure register or order difference, dump the compiler's decisions (section 6) and find WHICH value took
    the register retail uses, and why. Pick the lever for that cause. Random edits rarely work: an automated search
    of about 460 random variants per function on 52 near-matches found 1 match. The dump-guided approach matched about
-   one function in two.
-5. Stop after 20-30 real attempts and write what you tried in the row. Name the cause if you found it.
+   one function in two on 2026-12-12 and 3 in 9 on 2026-12-13.
+6. For a small leaf function where only declaration, statement or operand order is in doubt, search the orders with
+   `scripts/permute_func.py` (thousands of forms per minute). It found SHAPEI_pixeloffset8 in 47 s over 8,900 orders,
+   but only once the search space included the right named local: an earlier 630-form search without it failed.
+7. Stop after 20-30 real attempts and write what you tried in the row. Name the cause if you found it.
 
 A blind rewrite from the asm alone (2026-12-12, three functions) landed on the same code and the same scores as the
 existing bodies. For functions above about 97%, the shape is usually right and the gap is a compiler tie; don't
@@ -41,6 +48,13 @@ start over.
 | Stack slots rotated, code otherwise identical | spill-slot order from GCSE hashing | 3.8 |
 | Operands of an add in the other order | pointer + int, or an inline accessor | 4.3 |
 | A store in the `bnez` delay slot in ours, after the loop in retail | the assignment belongs after the loop | 5.4 |
+| A copy (`daddu a3, v0`) at a join in retail that ours doesn't have | gcse copy propagation removed it | 3.9 |
+| A near-tie swap in a call-free loop (e.g. t9/s0) | an insn that exists only before reload, like a parameter copy | 3.10 |
+| One constant in two registers in retail, one register in ours | loop.c merged two hoisted constants | 4.4 |
+| A copy among the loop preheader's hoisted insns | the loop body held an invariant equal to that value | 4.4 |
+| `cvt.w.s` uses a different FP scratch register | reload picks it by what's live at the conversion | 4.6 |
+| Block-local temps go v1,v0,v1,a0 in retail and v0,v1,v0,v1 in ours | a value written in both arms of an if/else | 5.5 |
+| A field updated with adds in ours, a kept pre-add value in retail | a saved copy of the old value | 5.6 |
 
 ## 3. Register allocation
 
@@ -67,6 +81,9 @@ global-alloc for the rest. Most register swaps come from one of the rules below.
   comes out FIRST (manager, 2026-12-13).
 
 ### 3.3 Levers that change a priority without changing the code
+- **Constant pseudos have doubled live length.** In local-alloc's `update_equiv_regs`, every pseudo with a
+  `REG_EQUIV` note (a constant or literal load) gets its live length doubled, halving its global priority; the
+  `-dl` dump shows, e.g., "4 times across 32 insns" for 16 real insns.
 - **Repeated constant sets double the live length.** Each set of a pseudo to the same constant as the previous set
   doubles its live length (halves its priority). Splitting `case 0: case 4: x = -1;` into two arms, each with its own
   `x = -1; break;`, lowers x's priority. Cross-jumping merges the duplicate blocks after allocation, so the final
@@ -96,7 +113,17 @@ If both of two values sit one register higher in retail (ft1/ft2 where ours has 
 occupies the lower register: a higher-priority pseudo that conflicts with both, a lower-priority one that prefers it,
 or a block-local value overlapping both. If none of ours can play that role, retail's source has one more variable
 that's coalesced away in the final code. Look for a PSP accessor, a getter returning a reference, or a temporary the
-PSP code has. (Open case: cLookAtChaseAlgorithm::updateDropWithSpeed.)
+PSP code has (`scripts/psp_disasm.py` shows its locals).
+
+The usual mechanism is global-alloc's `regs_someone_prefers`: in pass 0 a pseudo skips every register preferred by a
+lower-priority pseudo that conflicts with it, unless it prefers that register itself. So retail has a pseudo that's
+allocated after the affected ones, is live with them, prefers the skipped register and has no hard conflict with it.
+Preferences come from `set_preference` (a destination and its first operand, when one side is a hard register or a
+locally allocated pseudo) and spread through `expand_preferences` when one dies in the insn that sets the other and
+they don't conflict. Read the `N preferences:` lines (`scripts/rtl_alloc.py`). A fix gives a longer-lived,
+lower-priority pseudo a surviving preference for the skipped register. (Open cases: updateDropWithSpeed, where every
+float pseudo that conflicts with both is live into a block whose temps already sit in ft0, so its preference is
+pruned; and cMagnetModifier::intersect, with a0 unused, which may instead be a preheader-local value.)
 
 ### 3.6 A constant in a callee-saved register
 A constant held in an s or fs register although it never crosses a call is a reused user variable: one initialised to
@@ -119,6 +146,24 @@ and DevvyDont's FocusCallback::operator().
 - Moving a `t2Vector` local's declaration into an inner block doesn't move its slot relative to an inlined callee's
   frame, which is allocated at its first use.
 
+### 3.9 Copies at a join and gcse copy propagation
+A copy `b = a` across a join survives only if `a` or `b` is set again later in the same block. Otherwise gcse
+replaces the later uses ("COPY-PROP: Replacing reg 119 in insn 129 with reg 120" in the `-dG` dump) and cse2 deletes
+the copy. In retail's asm: a value computed into v0, copied at a join, and v0 reused later in that block for another
+value of the same variable. Fix: one variable holds both values. **Matched _TagFileAddTagToMap** (an `offset`
+variable holds the new entry's address, then the data end). A second pointer local, an inline helper,
+`entry += numTags` or recomputing the address were all copy-propagated away.
+
+### 3.10 Insns that exist only before reload
+A parameter copied into a local (`unsigned char* block = src;`, then walk `block`) adds one insn in block 0 that's gone
+by the final code but lengthens live ranges at allocation time. That's enough to flip a near-tie: in Swizzle4Block,
+dst "used 5 times across 52 insns" (priority 1923) against the `i + 1` PRE temp's 4 across 43 (1860). Compute both
+priorities first; if they're within a few percent, look for such an insn. **Matched cPS2TexMan::Swizzle4Block.**
+840 forms of declaration order, index expressions and `n++` placement didn't.
+
+PRE temporaries: `i + 1`, `j + 1` and `src + 0x40` at the ends of nested loops become gcse temps ("PRE/HOIST: end of
+bb 1, insn 278, copying expression 33 to reg 172"), numbered in hash-bucket order (3.8).
+
 ## 4. Scheduling and instruction order
 
 ### 4.1 sched1 ranks
@@ -134,6 +179,8 @@ that local-alloc already used.
   renderUberChar 93.39% → 94.03%.
 - The same for reads: a `const T&` local bound to `ptr[variable]` keeps later reads through it behind earlier stack
   stores; a `const T*` local lets sched1 hoist them. **Matched cOVStateHUD1P::renderFinishMessage.**
+- In C: sched1 hoists a fixed-address global load over struct-member stores, but not over a store through
+  `*(int*)&p->field`. **Used in _TagFileAddTagToMap** (judge case by case whether the cast is plausible source).
 
 ### 4.3 Inline accessors load early
 In `a + f(b)`, an inline by-value accessor is expanded before operand 0, so b loads first while the add keeps its
@@ -147,6 +194,26 @@ loop passes count (the second, after strength reduction, is 1-3 insns smaller). 
 s-register is rematerialised by reload, and the block's local-alloc changes. Read the `-dL` dump ("Loop from A to B:
 N real insns", "moved to"). Fix: get both passes to at least 65 with insns that survive (real loads and address
 arithmetic; dead copies don't count). **Matched cFERider::updateModelsLoad.**
+
+Two more loop.c behaviours:
+- **combine_movables** merges two hoisted equal constants when the first scanned is as wide or wider, each is set once,
+  and the later one isn't live outside the loop. The `.loop` dump shows it as "Insn 159: regno 153 ... move-insn
+  matches 150". If retail keeps the two constants in separate registers, its source must make one unmergeable: live
+  outside the loop, wider than SImode, or scanned before the other. `char` locals are SImode pseudos, so a char local
+  doesn't keep a QImode constant apart. (Open: TagFieldSetString, where any other constant in the store gives
+  retail's exact layout.)
+- **load_mems** hoists a load out of a loop only if no store in the loop can alias it. A const-qualified path is
+  hoisted ("Hoisted regno 226 r/o" for `descs[pool].NumBlocks`); a non-const member read next to a `char**` store
+  isn't. A copy sitting among the preheader's hoisted insns in retail means the loop body held an invariant equal to
+  that value. (Open: cBlockMan::init, where retail's stride is such a copy of the block size.)
+
+### 4.6 The float-to-int conversion register
+`cvt.w.s`'s FP scratch is still `(clobber (scratch:SF))` in the `-dl` dump, so reload picks it. `order_regs_for_reload`
+skips registers that are fixed or live before or after the insn, then prefers ones holding no live pseudo, lowest
+number first, in sched1 order. `(int)a` with one other float live gets f2, with none f1. So when retail uses `$f4`,
+f0, f1 and f3 each hold a live value at the conversion in retail's source, or the conversion isn't a plain cast.
+No compiler flag explains it (-g variants, -O1/-O3/-Os, no scheduling, no gcse, -mfp32 and SN 1.14 were all tried).
+(Open: MIX_setlowpass, iSNDcalcvol and six conversions in SNDI_precalcaztospkrvol; solving one may solve all.)
 
 ### 4.5 Small order levers (cOVStateHUD1P::onUpdate)
 - `x += cond` versus `if (cond) x++` flips the `addu` operand order.
@@ -179,7 +246,17 @@ order. **PATHI_serviceaction 95.81% → 96.43%.**
 ### 5.4 Stores around loops
 A store that retail does once after a loop, but ours puts in the `bnez` delay slot, belongs after the loop in source.
 
-### 5.5 Arguments passed by value
+### 5.5 A value written in both arms
+When retail's block-local temps alternate v1,v0,v1,a0 where ours go v0,v1,v0,v1, a value we hold in a variable
+across an if/else join is really written in both arms: each arm stores the result, cross-jumping merges the tails and
+reorg lifts the shared load into the delay slot. **SNDSTRMI_parsedata 95.33% → 98.86%** (manager).
+
+### 5.6 A kept pre-add value
+`x += 4; x += 0xC; p = base + x; x += 0x800` on a ushort field matched only as
+`ushort t = x; x += 0xC; p = base + x; x = t + 0x80C`: retail kept the pre-add value in a register and didn't re-mask.
+**Matched SNDDRV_initpacketbuffer** (manager).
+
+### 5.7 Arguments passed by value
 A 16-byte tARGB passed by value is passed by pointer and copied by the callee at entry; an 8-byte t2Vector with
 constructors is passed as a pointer to a caller-made temporary. Every caller copying the same arguments just before a
 call means the callee takes them by value. Lead: cOVStateHUD1P::renderGlow (byte-identical in a scratch build with a
@@ -190,7 +267,8 @@ by-value signature; needs a header and symbol change).
 | Tool | Use |
 |---|---|
 | `scripts/check_func.py <unit> <sym>` | the only proof of a MATCH; `--unit` scores the whole unit |
-| `scripts/permute_func.py` | compiles hundreds of variants of one function per run (~150/s) and ranks them; for small leaf functions where only statement, declaration or operand order is in doubt |
+| `scripts/permute_func.py` | compiles hundreds of variants of one function per run (~150/s) and ranks them; for small leaf functions where only statement, declaration or operand order is in doubt. It compares gp-relative operands as text, so a target with resolved gp offsets never reaches diff 0; if every variant, including the current body, scores far off, the compare isn't working, not the source. Cut preludes at the first `INCLUDE_ASM`: VU0 inline asm in a prelude fails in plain `as` |
+| `scripts/psp_disasm.py "<Class::method(args)>"` | the PSP debug build's unoptimised code for a function: one stack slot per local, statements in source order |
 | `scripts/rtl_dump.sh <file> "-dS -dl -dg"` | writes GCC's per-pass RTL dumps for one unit to `rtl_dumps/` |
 | `scripts/rtl_alloc.py <file> <function>` | each pseudo's refs, live length, priority, calls crossed and final register, plus global-alloc's preferences (sections 3.1-3.5) |
 | `scripts/rtl_block.py <dump> <function> --block N` / `--regs P...` | one basic block in compact RTL, or every block's insns marked where given pseudos appear (sections 3.2, 3.4, 4) |
@@ -208,9 +286,19 @@ by-value signature; needs a header and symbol change).
 - Rewriting inline accessors (setShadowOffset, setColor, SetDrawLayer) as direct member access didn't move
   renderBigRadio's instruction count (8 variants).
 - A union for t2vect doesn't change rule 4.2 (identical score on renderMissionIndicator).
-- updateDropWithSpeed: hoisting each constant into a local, a zero local, a TargetSpeed local, moving fastSpeed
-  earlier, `float factor = 0.0f` without an else, an if-form clamp, rampStep inline and nested ternaries: all 98.20%
-  or worse.
+- updateDropWithSpeed (about 50 forms over two days): hoisting each constant into a local, a zero local, a TargetSpeed
+  local, moving fastSpeed earlier, `float factor = 0.0f` without an else, if-form and `x < 0 ? 0 : x` clamps, a
+  two-evaluation clamp, rampStep inline or with early returns, nested ternaries, a `range` local, the max term in its
+  own local first, a sqrt local: all 98.20% or worse. The PSP getters on cChaseSetup wouldn't change the RTL. Retail
+  has a real else arm in the ramp; its `= 0` only sits in a delay slot. `kph2cps(60) - kph2cps(30)` folds to the
+  `kph2cps(30)` literal, which is why retail divides by the `lo` register.
+- cMagnetModifier::intersect (about 16 loop forms): `!=`, unsigned or short `i`, do/while, counting down, an early
+  return, walking `info++`, all worse; the PSP `t3Vector(BoundBox.MinPoint)` temporaries score the same.
+- EA::Math::fATan: 1,152 declaration and assignment orders of the first branch compile to the same code; the
+  scheduler orders those loads by critical path. Lead: write the kASinCoeff1 read before the first `if`.
+- TagFieldSetString: char locals (merged by cse), a for-init or function-scope local (wrong register, loaded before
+  the guard), a duplicated escape arm (wrong layout).
+- cBlockMan::init: stride locals (propagated away); `Groups[pool].Size` as the stride (86.3%, not hoistable).
 
 ## 8. Not allowed, however well it matches
 
@@ -235,7 +323,9 @@ submission.
 | cFERider::updateModelsLoad | 98.47% → MATCH | loop hoisting threshold (4.4) |
 | cOVStateHUD1P::renderFinishMessage | 95.50% → MATCH | const reference local (4.2) |
 | cOVStateHUD1P::onUpdate | 98.23% → 99.70% | reused zero variable and small order levers (3.6, 4.5) |
-| cOVStateHUD1P::renderUberChar | 93.39% → 94.03% | reference stores (4.2); by-value lead (5.5) |
-| SHAPEI_pixeloffset8 | 88.4% → MATCH | all locals declared first, then assigned (3.1) |
-| _TagFileAddTagToMap | 91.3% → MATCH | one variable reused to block GCSE copy propagation (lesson pending) |
-| cPS2TexMan::Swizzle4Block | 95.0% → MATCH | a local copy of src lengthens dst's live range (3.1, lesson pending) |
+| cOVStateHUD1P::renderUberChar | 93.39% → 94.03% | reference stores (4.2); by-value lead (5.7) |
+| SHAPEI_pixeloffset8 | 88.4% → MATCH | all locals declared first, then assigned; found with permute_func (3.1; section 1 step 6) |
+| _TagFileAddTagToMap | 91.3% → matched in test, not landed (cast store judged a matching trick) | one variable for two values keeps the copy (3.9); cast store (4.2) |
+| cPS2TexMan::Swizzle4Block | 95.0% → MATCH | a local copy of src, an insn only before reload (3.10) |
+| SNDDRV_initpacketbuffer | → MATCH | a kept pre-add value (5.6), manager |
+| SNDSTRMI_parsedata | 95.33% → 98.86% | a value written in both arms (5.5), manager |

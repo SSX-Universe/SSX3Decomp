@@ -14,13 +14,13 @@ unsigned int kSwizzleBlockOrderB[32] = {0x0, 0x1, 0x4, 0x5, 0x10, 0x11, 0x14, 0x
 unsigned int kSwizzleColumnOrderB[32] = {0x0, 0x1, 0x4, 0x5, 0x10, 0x11, 0x14, 0x15, 0x2, 0x3, 0x6, 0x7, 0x12, 0x13, 0x16, 0x17, 0x8, 0x9, 0xC, 0xD, 0x18, 0x19, 0x1C, 0x1D, 0xA, 0xB, 0xE, 0xF, 0x1A, 0x1B, 0x1E, 0x1F};
 INCLUDE_ASM("render/ps2screentint", Swizzle4Block__10cPS2TexManPUcT1);
 #ifdef SKIP_ASM
-// 95.03%: dst and the outer counter in swapped registers (docs/problematic_functions.md).
 // Swizzles four 64-byte blocks of 4-bit texels through the kSwizzle4Order nibble order (the odd blocks use its
 // second half), two nibbles per output byte (unnamed).
 int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
 {
     unsigned int n = 0;
     unsigned int i;
+    unsigned char* block = src;
     for (i = 0; i < 4; i++) {
         unsigned int k = (i & 1) << 7;
         unsigned int j;
@@ -31,18 +31,18 @@ int cPS2TexMan::Swizzle4Block(unsigned char* src, unsigned char* dst)
                 unsigned int index = *order++;
                 int loShift = (index & 1) * 4;
                 unsigned int byte = index >> 1;
-                unsigned char* loSrc = &src[byte];
+                unsigned char* loSrc = &block[byte];
                 index = *order++;
                 k += 2;
                 int hiShift = (index & 1) * 4;
                 byte = index >> 1;
                 int lo = (*loSrc & (0xF << loShift)) >> loShift;
-                unsigned char hi = (src[byte] & (0xF << hiShift)) >> hiShift;
+                unsigned char hi = (block[byte] & (0xF << hiShift)) >> hiShift;
                 dst[n] = lo | ((hi * 0x10) & ~0xF);
                 n++;
             }
         }
-        src += 0x40;
+        block += 0x40;
     }
     return 0;
 }

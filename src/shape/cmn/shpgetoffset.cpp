@@ -163,17 +163,24 @@ int SHAPEI_pixeloffset4(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset8);
 #ifdef SKIP_ASM
-// 88.38%: same operations, the allocator keeps y in a4 instead of a3 and the swizzle column term in a4 instead of a1;
-// see docs/problematic_functions.md.
 int SHAPEI_pixeloffset8(int x, int y, int width)
 {
-    int lo = ((x & 0x70) >> 1) + ((x & 7) ^ ((y & 2) << 1) ^ (y & 4));
-    int lx = ((x & 8) << 1) + ((y & 2) << 2);
-    y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
-    x = (x >> 7) << 6;
-    x += lo;
-    width = (y * width / 2 + x) << 5;
-    return width + lx;
+    int bit;
+    int pagex;
+    int pagey;
+    int newx;
+    int newy;
+    int lx;
+
+    bit = y & 2;
+    pagex = x >> 7;
+    pagey = y >> 6;
+    newx = ((x & 0x70) >> 1) + ((x & 7) ^ (bit << 1) ^ (y & 4));
+    newy = ((y & 0x3C) >> 1) + (y & 1);
+    y = (pagey << 5) + newy;
+    lx = ((x & 8) << 1) + (bit << 2);
+    x = (pagex << 6) + newx;
+    return ((y * width / 2 + x) << 5) + lx;
 }
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset16);

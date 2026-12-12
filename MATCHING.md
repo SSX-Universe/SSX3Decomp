@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,920 | 99.01% |
-| Partial | 137 | 0.97% |
+| Matching | 13,922 | 99.03% |
+| Partial | 135 | 0.96% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,851,444 of 3,135,756 bytes (90.93%).
+Code matched: 2,851,852 of 3,135,756 bytes (90.95%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -434,7 +434,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
 | `realcore/file/ps2/filedev` | 9 | 0 | 0 | 9 |
-| `render/ps2screentint` | 7 | 2 | 0 | 9 |
+| `render/ps2screentint` | 8 | 1 | 0 | 9 |
 | `snd/extern/coda/cmn/eaxadecf` | 9 | 0 | 0 | 9 |
 | `snd/mix/stretch` | 9 | 0 | 0 | 9 |
 | `visualfx/boltonfx` | 9 | 0 | 0 | 9 |
@@ -501,7 +501,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjevent` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjrider` | 7 | 0 | 0 | 7 |
-| `shape/cmn/shpgetoffset` | 5 | 2 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 6 | 1 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `sound/controller` | 7 | 0 | 0 | 7 |
 | `av/ps2/ps2audioplayer` | 6 | 0 | 0 | 6 |
@@ -16034,7 +16034,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2screentint`
 
-7 matching, 2 partial, 0 not started (9 total)
+8 matching, 1 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16043,8 +16043,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 99.95% | 328 |
 | `cPS2TexMan::Swizzle4Tile(int, int, unsigned char *, unsigned char *)` | Matching | 99.38% | 648 |
 | `cPS2TexMan::Swizzle8Tile(int, int, unsigned char *, unsigned char *)` | Matching | 99.38% | 648 |
+| `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Matching | 98.53% | 272 |
 | `cPS2TexMan::Swizzle8Block(unsigned char *, unsigned char *)` | Matching | 97.22% | 144 |
-| `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Partial | 95.03% | 272 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 94.11% | 72 |
 | `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 74.68% | 1592 |
 
@@ -16871,7 +16871,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-5 matching, 2 partial, 0 not started (7 total)
+6 matching, 1 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -16880,7 +16880,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SHAPEI_pixeloffset32` | Matching | 100.00% | 16 |
 | `SHAPE_getpixeladr` | Matching | 99.23% | 520 |
 | `SHAPEI_pixeloffset` | Matching | 97.37% | 152 |
-| `SHAPEI_pixeloffset8` | Partial | 88.38% | 136 |
+| `SHAPEI_pixeloffset8` | Matching | 97.06% | 136 |
 | `SHAPEI_pixeloffset16` | Partial | 87.35% | 136 |
 
 ### `shape/cmn/shpisclut`
