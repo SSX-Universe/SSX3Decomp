@@ -101,11 +101,19 @@ int SHAPE_size(const SHAPE* shape)
 
 INCLUDE_ASM("shape/cmn/shpsize", func_003B3CCC);
 #ifdef SKIP_ASM
-// Never called: an out-of-line copy of INLINESHAPE_count (see docs/unnamed_symbols.md). Retail's is a hand-scheduled
-// three-instruction accessor with the jr delay slot left as a nop; the load is an inline asm statement (the result is
-// left in v0) and the compiler's own return supplies the jr and the nop.
-int func_003B3CCC(const void* file)
-{
-    __asm__ volatile("lw         $2, 8($4)");
-}
+// Never called: an out-of-line copy of INLINESHAPE_count (see docs/unnamed_symbols.md). Hand-written in the original:
+// the load comes before the jr and the delay slot is left as a nop, where GCC puts the load in the delay slot. It is
+// defined here as top-level assembly like SHAPE_pointer (shpsubs.cpp); the C declaration is in shape.h.
+__asm__(".text\n"
+        ".align 2\n"
+        ".globl func_003B3CCC\n"
+        ".ent func_003B3CCC\n"
+        "func_003B3CCC:\n"
+        ".set push\n"
+        ".set noreorder\n"
+        "lw $2, 0x8($4)\n"
+        "jr $31\n"
+        "nop\n"
+        ".set pop\n"
+        ".end func_003B3CCC\n");
 #endif
