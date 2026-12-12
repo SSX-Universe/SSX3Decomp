@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,883 | 98.75% |
-| Partial | 174 | 1.24% |
+| Matching | 13,885 | 98.76% |
+| Partial | 172 | 1.22% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,793,724 of 3,135,756 bytes (89.09%).
+Code matched: 2,804,460 of 3,135,756 bytes (89.43%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -407,7 +407,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
 | `realcore/std/cmn/ustrcore` | 10 | 0 | 0 | 10 |
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
-| `scripter/scriptobjcam` | 9 | 1 | 0 | 10 |
+| `scripter/scriptobjcam` | 10 | 0 | 0 | 10 |
 | `scripter/videngine` | 10 | 0 | 0 | 10 |
 | `snd/mix/sfxrevc` | 9 | 1 | 0 | 10 |
 | `sound/asyncsys` | 10 | 0 | 0 | 10 |
@@ -500,7 +500,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/spring` | 7 | 0 | 0 | 7 |
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjevent` | 7 | 0 | 0 | 7 |
-| `scripter/scriptobjrider` | 6 | 1 | 0 | 7 |
+| `scripter/scriptobjrider` | 7 | 0 | 0 | 7 |
 | `shape/cmn/shpgetoffset` | 5 | 2 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `sound/controller` | 7 | 0 | 0 | 7 |
@@ -16505,15 +16505,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjcam`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptObjCamera::SetCameraManager(cScriptObjCameraManager *)` | Matching | 100.00% | 8 |
 | `cScriptObjCamera::SetCameraEntity(cScriptEntityCamera *)` | Matching | 100.00% | 256 |
 | `cScriptObjCamera::SetCameraWeight(float)` | Matching | 100.00% | 8 |
+| `cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera *)` | Matching | 100.00% | 8184 |
 | `cScriptObjCamera::OnStartObjectUse(int)` | Matching | 99.94% | 136 |
-| `cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera *)` | Partial | 99.35% | 8184 |
 | `cScriptObjCamera::cScriptObjCamera(int)` | Matching | 97.37% | 152 |
 | `cScriptObjCamera::OnEndObjectUse(int)` | Matching | 97.34% | 152 |
 | `cScriptObjCamera::IsInUseByPlayer(int)` | Matching | 95.83% | 96 |
@@ -16571,15 +16571,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `scripter/scriptobjrider`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cScriptObjRider::OnEndObjectUse(int)` | Matching | 100.00% | 104 |
 | `cScriptObjRider::IsMatchingEntity(cScriptPlayerEntity *, int)` | Matching | 100.00% | 200 |
 | `cScriptObjRider::ScriptAnimIDToGameAnimInfo(int, int &, int &)` | Matching | 100.00% | 40 |
+| `cScriptObjRider::OnStartObjectUse(int)` | Matching | 99.99% | 2552 |
 | `cScriptObjRider::IsSuitableRole(cRider *, int, cScriptPlayerMain *)` | Matching | 99.95% | 88 |
-| `cScriptObjRider::OnStartObjectUse(int)` | Partial | 99.42% | 2552 |
 | `cScriptObjRider::cScriptObjRider(void)` | Matching | 97.22% | 144 |
 | `cScriptObjRider::ScriptSoundIDToGameSoundInfo(int, int &, int &)` | Matching | 83.33% | 24 |
 
