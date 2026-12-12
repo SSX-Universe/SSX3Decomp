@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,868 | 98.64% |
-| Partial | 189 | 1.34% |
+| Matching | 13,871 | 98.66% |
+| Partial | 186 | 1.32% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,781,732 of 3,135,756 bytes (88.71%).
+Code matched: 2,782,284 of 3,135,756 bytes (88.73%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -287,7 +287,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 15 | 0 | 0 | 15 |
 | `bx/bx` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
-| `decoder/ps2/rcmp_ps2_sony_codec` | 12 | 3 | 0 | 15 |
+| `decoder/ps2/rcmp_ps2_sony_codec` | 15 | 0 | 0 | 15 |
 | `dirtysock/rpc-e` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `lib/path/pathvol` | 15 | 0 | 0 | 15 |
@@ -4109,25 +4109,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `decoder/ps2/rcmp_ps2_sony_codec`
 
-12 matching, 3 partial, 0 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL(void)` | Matching | 100.00% | 88 |
 | `MpegCallback(void *, void *, void *)` | Matching | 100.00% | 48 |
 | `PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER *, RCMP::CHUNK *)` | Matching | 100.00% | 840 |
 | `PS2_SONY_CODEC_INTERNAL::GetCurrentFrameNumber` | Matching | 100.00% | 8 |
 | `PS2_SONY_CODEC_INTERNAL::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
 | `Error(char*)` | Matching | 100.00% | 8 |
+| `PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL(void)` | Matching | 98.91% | 368 |
 | `FeedMpegData(void *, void *, void *)` | Matching | 98.57% | 280 |
 | `RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
 | `PS2_SONY_CODEC_INTERNAL::DecodeFrame` | Matching | 97.37% | 152 |
 | `AllocFrame(PS2_SONY_CODEC_INTERNAL*)` | Matching | 96.43% | 112 |
 | `DestroyFrame(void*, int)` | Matching | 96.15% | 104 |
+| `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Matching | 95.83% | 96 |
 | `RCMP::PS2_SONY_CODEC_create(void)` | Matching | 94.44% | 72 |
-| `PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL(void)` | Partial | 94.17% | 368 |
 | `PS2_SONY_CODEC_INTERNAL::GetFrameRate` | Matching | 75.00% | 16 |
-| `PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME *)` | Partial | 71.83% | 96 |
-| `PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL(void)` | Partial | 56.50% | 88 |
 
 ### `decoder/ps2/rcmp_ps2_sony_codec_chunk_types`
 
