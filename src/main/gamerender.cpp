@@ -501,10 +501,11 @@ static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view,
 {
     t4Matrix inverse(view);
     reinterpret_cast<t4mat*>(&inverse)->invert();
-    t4Vector x = inverse.getXAxis();
-    t4Vector y = inverse.getYAxis();
-    t4Vector z = inverse.getZAxis();
-    t4Vector offset = inverse.getOffset();
+    // The rows of the inverse, read in place.
+    const t4Vector& x = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[0]);
+    const t4Vector& y = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[1]);
+    const t4Vector& z = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[2]);
+    const t4Vector& offset = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[3]);
     t4Vector corner;
     corner = nearPlane * (offset - z + x + y);
     corner.w = 1.0f;
