@@ -1858,8 +1858,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderHandler::addLandingSpray(t4Vector const &, t4Vector const &, int, float)` | Matching | 100.00% | 32 |
 | `cRiderHandler::resetRiderFX` | Matching | 99.98% | 184 |
 | `cRiderHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.59% | 1000 |
+| `cRiderHandler::cRiderHandler(int)` | Partial | 99.51% | 5600 |
 | `cRiderHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 728 |
-| `cRiderHandler::cRiderHandler(int)` | Partial | 98.47% | 5600 |
 | `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
 | `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
 
@@ -3213,7 +3213,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `func_00320550(int, int)` | Partial | 71.17% | 976 |
+| `func_00320550(int, int)` | Partial | 80.66% | 976 |
 
 ### `bx/dynamicmem_tail2`
 
