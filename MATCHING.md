@@ -15850,7 +15850,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.23% | 1592 |
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 75.56% | 1168 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 77.70% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -15966,19 +15966,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `purgeGarbageNodes(tGarbageNode*)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::RenderFullScreenEffects(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::IsZFormatCompatible(int, int)` | Matching | 95.42% | 96 |
+| `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 95.25% | 1680 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::IsFrameReady` | Matching | 95.00% | 80 |
-| `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 94.65% | 1680 |
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::ProjectToClip(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
 | `cPS2GridMesh::PackUv(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 93.15% | 8520 |
 | `cGraphicsMan::construct` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `GSInterruptHandler(int, void *, void *)` | Matching | 92.86% | 56 |
 | `DMAInterruptHandler(int, void *, void *)` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 91.21% | 8520 |
 | `cPS2GraphicsMan::PlatformUploadTextures` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
