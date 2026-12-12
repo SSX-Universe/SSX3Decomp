@@ -865,15 +865,6 @@ different order. Tried: the status in a local or read directly (no change).
   sp+0x30/0x70/0xD0) are allocated to different registers (t4/a6 instead of a6/a5). Tried: local `xform` pointer, the scaled
   offset declared before/after the copy (the order in the file fixes the stack layout).
   2026-12-10 (w5): the mesh as an index into the hierarchy (not a pointer) gives 96.61%.
-## fe/debugfe: `update__16cDebugMenuScreen` (99.44%)
-Same instructions and control flow, same frame; only register choices differ in two cases. Playlist (case 11): retail
-keeps `this + 0x8000` in s0 across the bxAudio() calls (and the first call's count in s1); ours recomputes the base
-into a1 after each call. Network (case 12): retail holds the interface in a2 and builds `&networkOpt` after the first
-store; ours uses a1 and hoists the address. Tried: a `count` local (helped: 96.6% to 96.7%), the up/down skips as
-`(x +/- n + 15) % 15` (retail's folded 26/27/29), `bool` locals for the mNetConnState tests (retail tests them with
-`xori`), numAI read before getMaxAIRiders, and a peeled `for` for the event retry (all needed for 98.9%).
-2026-12-11 (w2): 98.90 -> 99.44% (right size) with SetActivePlayList called inside each of the key==3 / key==2 arms of case 11 (retail keeps this+0x8C34 in s0 across the bxAudio calls). Left: case 12's networkOpt address is built after the getInterface call and the cCommSystem pointer is reloaded in update's delay slot. Tried: an if-assigned netGame bool (99.42), an unsigned range loop test, a tBENetworkDB& local, a comm local in the loop (99.44 each).
-
 ## shape/cmn/shpgetoffset: swizzle offset code (partials)
 - SHAPEI_pixeloffset8 (76.62%): the 8-bit offset. Same operations; what is left is register choice (retail copies both arguments with daddu first and keeps the terms in a3/a4). 2026-12-06: computing `lx` and `lo` first, then folding the block terms back into `y` and `x` and the product into `width`, moved it from 57% to 76.62%; SHAPEI_pixeloffset4 next to it matched by writing `lo` before `lx`.
   2026-12-12 (opus-hard-2, at 88.38%): 14 more forms, none better: x folded into one statement (57.29%), lx before lo

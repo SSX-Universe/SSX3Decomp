@@ -569,6 +569,22 @@ INCLUDE_RODATA("fe/debugfe", D_0045CE60);
 
 INCLUDE_ASM("fe/debugfe", update__16cDebugMenuScreen);
 #ifdef SKIP_ASM
+// The network mode tests as DevvyDont's //100% body writes them.
+static inline bool debugNetOn(int mode)
+{
+    return mode != 0 && mode < 3;
+}
+
+static inline bool debugCommIdle(cCommSystem* comm)
+{
+    return comm->mNetConnState == 1;
+}
+
+static inline bool debugCommBusy(cCommSystem* comm)
+{
+    return comm->mNetConnState == 3 || comm->mNetConnState == 4;
+}
+
 // Starts the race (or the real front end) on advance, moves the selection up and down (skipping the network lines
 // while there is no connection), and changes the selected setting with left and right.
 void cDebugMenuScreen::update()
@@ -913,16 +929,14 @@ void cDebugMenuScreen::update()
             }
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
-            cBENetworkInterface::networkOpt.bIsNetworkGame = Unknown8C44 != 0 && Unknown8C44 < 3;
+            cBENetworkInterface::networkOpt.bIsNetworkGame = debugNetOn(Unknown8C44);
             cBENetworkInterface::networkOpt.bIsHost = Unknown8C44 == 1;
             network->submit();
             if (Unknown8C44 != 0) {
                 if (Unknown8C44 != 3) {
-                    bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
-                    if (idle) {
+                    if (debugCommIdle(cCommSystem::mCommSystem)) {
                         cCommSystem::mCommSystem->netConnConnect(0);
-                        while (cCommSystem::mCommSystem->mNetConnState == 3 ||
-                               cCommSystem::mCommSystem->mNetConnState == 4) {
+                        while (debugCommBusy(cCommSystem::mCommSystem)) {
                             cCommSystem::mCommSystem->update();
                             SYNCTASK_run(0);
                             THREAD_yieldticks(1);
@@ -930,8 +944,7 @@ void cDebugMenuScreen::update()
                     }
                 }
             } else {
-                bool idle = cCommSystem::mCommSystem->mNetConnState == 1;
-                if (!idle) {
+                if (!debugCommIdle(cCommSystem::mCommSystem)) {
                     cCommSystem::mCommSystem->netConnDisconnect();
                 }
             }
