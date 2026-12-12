@@ -1795,10 +1795,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkForFinishLine` | Matching | 100.00% | 56 |
 | `cRider::verifyRailslideModeDEBUG` | Matching | 100.00% | 8 |
 | `cRider::doChangeFakie` | Matching | 99.98% | 496 |
+| `cRider::isChangeFakieAir` | Matching | 99.98% | 944 |
 | `cRider::doRailslideModeOrientation` | Matching | 99.98% | 744 |
 | `cRider::setupBoostWarp(bool, bool)` | Matching | 99.97% | 360 |
 | `cRider::applyJumpPop(float)` | Matching | 99.96% | 2600 |
-| `cRider::isChangeFakieAir` | Matching | 99.94% | 944 |
 | `cRider::setupCrouchBrake(float, float)` | Matching | 99.92% | 424 |
 | `cRider::checkForPunch(bool, bool)` | Matching | 99.71% | 1408 |
 | `cRider::checkForProximityAction` | Matching | 99.54% | 984 |
@@ -15504,8 +15504,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2DeferManager::SetupDrawState(cDrawStateList const *, int, unsigned long **)` | Matching | 100.00% | 1072 |
 | `cPS2DeferManager::RadixSortSlots` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::Clear` | Matching | 99.99% | 288 |
+| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.75% | 1936 |
 | `cPS2DeferManager::SortPackets` | Matching | 99.74% | 1704 |
-| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.73% | 1936 |
 | `cPS2DeferManager::Init` | Matching | 99.48% | 784 |
 | `cGSPacket::closeList(unsigned long *&, int)` | Matching | 99.14% | 464 |
 | `cGSPacket::setAlpha(int, int, int)` | Matching | 98.78% | 328 |
