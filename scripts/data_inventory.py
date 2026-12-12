@@ -40,6 +40,23 @@ UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
 LIBC_DATA = {"_ctype_"}
 
 
+TEXT_LO, TEXT_HI = 0x100000, 0x43CE00
+
+
+def vtable_shaped(raw):
+    """A GCC 2.95 vtable that has no _vt$ name yet: a first entry with no function, then {short delta, short index,
+    function} entries whose functions are all code addresses (a pure virtual slot points at __pure_virtual)."""
+    # the first entry is empty, or for a secondary vtable (a class with several bases) holds only the base's offset
+    if len(raw) < 24 or len(raw) % 8 or any(raw[2:8]):
+        return False
+    fns = [int.from_bytes(raw[i + 4:i + 8], "little") for i in range(8, len(raw), 8)]
+    while fns and fns[-1] == 0 and not any(raw[len(raw) - 8:]):  # alignment padding after the last entry
+        fns.pop(); raw = raw[:-8]
+    heads = [int.from_bytes(raw[i:i + 4], "little") for i in range(8, len(raw), 8)]
+    # a pointer-to-member array has the same shape, but its entries' index halfword is -1 (vtable entries: 0)
+    return len(fns) >= 2 and all(TEXT_LO <= f < TEXT_HI for f in fns) and all(h >> 16 == 0 for h in heads)
+
+
 def sections():
     return [(s + DELTA, s + n + DELTA, name) for (s, n), name in zip(mr.DATA_FIGURE_SECTIONS, (".data", ".rodata", ".sdata"))]
 
@@ -192,7 +209,7 @@ def inventory():
         unnamed = bool(UNNAMED.match(n))
         string = r["size"] > 0 and b"\0" in raw and all(32 <= c < 127 or c in (9, 10, 13) for c in raw[:raw.index(b"\0")]) and raw.index(b"\0") > 0
         ptmf = r["size"] == 8 and raw[:4] == b"\0\0\xff\xff"
-        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None
+        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None or vtable_shaped(raw)
         if a in libset or n in LIBC_DATA or (r["lib"] and not r["units"] and r["kind"] == "none"):
             cls = "lib"
         elif compiler or unnamed and (n.startswith("jtbl_") or string or ptmf or

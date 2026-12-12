@@ -123,3 +123,10 @@ void iSPCH_InitInGame(void) {
     }
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gCallbacks[] = {0, 0, 0};
+int D_0044FF9C[] = {0};
+int D_0044FFA0[] = {0, 0};
+#endif

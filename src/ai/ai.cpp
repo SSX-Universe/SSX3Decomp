@@ -1476,6 +1476,9 @@ INCLUDE_RODATA("ai/ai", D_00459DA8);
 INCLUDE_RODATA("ai/ai", D_00459DB8);
 
 INCLUDE_RODATA("ai/ai", ControlStateNames);
+#ifdef SKIP_ASM
+const char* ControlStateNames[] = {"Cruise", "BoardPress", "Prewind", "Bump", "NaturalAir", "Spin", "Gate", "Railslide", "Wipeout", "Reset", "FinishLine", "Handplant", "UberGrind", "Void"};
+#endif
 
 INCLUDE_RODATA("ai/ai", kBigAirBonusDB);
 

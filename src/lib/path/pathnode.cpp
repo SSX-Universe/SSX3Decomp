@@ -816,3 +816,7 @@ INCLUDE_RODATA("lib/path/pathnode", D_00495B98);
 
 INCLUDE_RODATA("lib/path/pathnode", jtbl_00495BA0);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int D_0044F79C = 0;
+#endif

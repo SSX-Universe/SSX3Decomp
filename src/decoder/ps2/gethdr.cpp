@@ -720,3 +720,8 @@ INCLUDE_RODATA("decoder/ps2/gethdr", D_00495658);
 
 INCLUDE_RODATA("decoder/ps2/gethdr", D_00495688);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int D_0044C3C8 = 0;
+int D_0044C3CC = 0;
+#endif

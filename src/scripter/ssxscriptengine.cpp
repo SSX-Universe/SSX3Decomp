@@ -2161,6 +2161,9 @@ INCLUDE_RODATA("scripter/ssxscriptengine", D_00481AA8);
 INCLUDE_RODATA("scripter/ssxscriptengine", D_00481AB8);
 
 INCLUDE_RODATA("scripter/ssxscriptengine", kCharacterMappingTable);
+#ifdef SKIP_ASM
+const int kCharacterMappingTable[] = {1, 2, 4, 8, 16, 32, 64, 128, 256, 512};
+#endif
 
 INCLUDE_RODATA("scripter/ssxscriptengine", D_00481BD8);
 

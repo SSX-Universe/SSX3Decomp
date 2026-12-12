@@ -1,6 +1,7 @@
 // Descriptive file name (marked): the $I stub of fe/all_in_one_fe2's static initialiser, after the second fe unity
 // unit's inline copies, and calcChecksum, emitted after it.
 #include "common.h"
+#include "fe/ovstatemap.h"
 
 // Unnamed (src/fe/all_in_one_fe2): its second argument is compared with 0xFFFF, the first is a flag.
 void func_002127E8(int unknown1, int unknown2);
@@ -88,8 +89,17 @@ INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781A8);
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004781C0);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakRaceLocations);
+#ifdef SKIP_ASM
+const tMapLocation kPeakRaceLocations[3][4] = {{{0, 0, 0, false, true, "", "kT_HELPARA1", "ara1path"}, {1, 0, 0, false, true, "", "kT_HELPBRA2Blah", "bra0path"}, {14, 5, 4, false, false, "", "", "abc1path"}, {14, 5, 6, true, false, "", "", "peak1racepath"}}, {{2, 0, 0, false, true, "", "kT_HELPCRA3", "cra3path"}, {3, 0, 0, false, true, "", "kT_HELPDRA4", "dra4path"}, {15, 5, 4, false, false, "", "", "dbc2path"}, {15, 5, 7, true, false, "", "", "peak2racepath"}}, {{4, 0, 0, false, true, "", "kT_HELPERA5", "era5path"}, {16, 5, 4, false, false, "", "", "ebc3path"}, {16, 5, 8, true, false, "", "", "peak3racepath"}, {23, 7, 14, true, false, "DONOTUSE", "DONOTUSE", ""}}};
+#endif
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakFreestyleLocations);
+#ifdef SKIP_ASM
+const tMapLocation kPeakFreestyleLocations[3][5] = {{{5, 1, 1, false, true, "", "kT_HELPASS1", "ass1path"}, {8, 2, 3, false, true, "", "kT_HELPABA1", "aba1path"}, {11, 3, 2, false, true, "", "kT_HELPBHP1", "bhp1path"}, {14, 6, 5, false, false, "Happiness Jam", "", "abc1path"}, {14, 6, 9, true, false, "", "", "peak1fspath"}}, {{6, 1, 1, false, true, "", "kT_HELPDSS2", "dss2path"}, {9, 2, 3, false, true, "", "kT_HELPCBA2", "cba2path"}, {12, 3, 2, false, true, "", "kT_HELPCHP2", "chp2path"}, {15, 6, 5, false, false, "Ruthless Jam", "", "dbc2path"}, {15, 6, 10, true, false, "", "", "peak2fspath"}}, {{7, 1, 1, false, true, "", "kT_HELPESS3", "ess3path"}, {10, 2, 3, false, true, "", "kT_HELPEBA3", "eba3path"}, {13, 3, 2, false, true, "", "kT_HELPEHP3", "ehp3path"}, {16, 6, 5, false, false, "Throne Jam", "", "ebc3path"}, {16, 6, 11, true, false, "", "", "peak3fspath"}}};
+#endif
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", kPeakFreerideLocations);
+#ifdef SKIP_ASM
+const tMapLocation kPeakFreerideLocations[3][8] = {{{14, 4, 12, false, true, "", "kT_HELPABC1", "abc1path"}, {17, 4, 12, true, false, "Green Station", "", ""}, {5, 4, 12, false, true, "", "kT_HELPASS1", "ass1path"}, {0, 4, 12, false, true, "", "kT_HELPARA1", "ara1path"}, {8, 4, 12, false, true, "", "kT_HELPABA1", "aba1path"}, {18, 4, 12, true, false, "Blue Station", "", ""}, {1, 4, 12, false, true, "", "kT_HELPBRA2Blah", "bra0path"}, {11, 4, 12, false, true, "", "kT_HELPBHP1", "bhp1path"}}, {{19, 4, 12, true, false, "Yellow Station", "", ""}, {2, 4, 12, false, true, "", "kT_HELPCRA3", "cra3path"}, {9, 4, 12, false, true, "", "kT_HELPCBA2", "cba2path"}, {12, 4, 12, false, true, "", "kT_HELPCHP2", "chp2path"}, {15, 4, 12, false, true, "", "kT_HELPDBC2", "dbc2path"}, {20, 4, 12, true, false, "Red Station", "", ""}, {6, 4, 12, false, true, "", "kT_HELPDSS2", "dss2path"}, {3, 4, 12, false, true, "", "kT_HELPDRA4", "dra4path"}}, {{16, 4, 12, false, true, "", "kT_HELPEBC3", "ebc3path"}, {21, 4, 12, true, false, "Black Station", "", ""}, {4, 4, 12, false, true, "", "kT_HELPERA5", "era5path"}, {10, 4, 12, false, true, "", "kT_HELPEBA3", "eba3path"}, {13, 4, 12, false, true, "", "kT_HELPEHP3", "ehp3path"}, {7, 4, 12, false, true, "", "kT_HELPESS3", "ess3path"}, {23, 7, 14, true, true, "DONOTUSE", "DONOTUSE", ""}, {23, 7, 14, true, true, "DONOTUSE", "DONOTUSE", ""}}};
+#endif
 

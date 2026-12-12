@@ -32,6 +32,7 @@
 #include "visualfx/renderstateman.h"
 #include "worldpainter/worldpainterquery.h"
 #include "confman/cmaudio.h"
+#include "scripter/ssxscriptengine.h"
 
 // The tuning scales the volume controls and the character channels are multiplied by (all 1.0; unnamed).
 extern float gSFXScaling;
@@ -1005,6 +1006,9 @@ INCLUDE_RODATA("sound/ssxAudio", _vt$22cScriptAnimBankManager);
 INCLUDE_RODATA("sound/ssxAudio", D_004825F8);
 
 INCLUDE_RODATA("sound/ssxAudio", kRoleToFilterEnumMappingTable);
+#ifdef SKIP_ASM
+const int kRoleToFilterEnumMappingTable[22] = {-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 0, 0, 0, 0, 0, 0};
+#endif
 
 INCLUDE_RODATA("sound/ssxAudio", D_00482660);
 

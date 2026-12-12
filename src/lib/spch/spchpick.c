@@ -1710,3 +1710,9 @@ int gGameNum = 0;
 int gDataRate = 0;
 int gPreLoadTicks = 0;
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gWeightScale[] = {1, 4, 16, 64, 256, 1024, 4096, 16384};
+int gChosenKey[] = {0, 0, 0};
+#endif

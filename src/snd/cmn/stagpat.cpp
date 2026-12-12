@@ -229,3 +229,8 @@ stop:
     return result;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned char freekey = 0;
+#endif

@@ -13,6 +13,7 @@
 #include "be/beintreward.h"
 #include "be/berules.h"
 #include "worldpainter/worldpainterquery.h"
+#include "be/beintbagt.h"
 
 INCLUDE_ASM("be/all_in_one_be", func_0015AFE8__FPCce);
 #ifdef SKIP_ASM
@@ -89,6 +90,9 @@ INCLUDE_RODATA("be/all_in_one_be", kGrabDB);
 INCLUDE_RODATA("be/all_in_one_be", gCollectiblesMedalLevel);
 
 INCLUDE_RODATA("be/all_in_one_be", gBigChallengesMedalLevel);
+#ifdef SKIP_ASM
+int gBigChallengesMedalLevel[][4] = {{40, 32, 22, 12}, {27, 24, 18, 12}, {21, 18, 16, 12}};
+#endif
 
 INCLUDE_RODATA("be/all_in_one_be", gEarningsMedalLevel);
 

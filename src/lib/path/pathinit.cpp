@@ -648,3 +648,7 @@ void* PATH_version(void)
 
 INCLUDE_RODATA("lib/path/pathinit", D_00495B90);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+char pathlibauthor[] = "AUTHOR:  Bjaques, Thursday 06:18PM Sep 04, 2003, V4.04.10";
+#endif

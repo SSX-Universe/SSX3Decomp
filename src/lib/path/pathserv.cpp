@@ -409,3 +409,15 @@ void PATHI_servicetimer(void)
     PATHI_service(0x42);
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+PATHPROJECT* pfstate = 0;
+unsigned char inited = 0;
+unsigned char paused = 0;
+unsigned char volscale = 100;
+unsigned int pflock = 0;
+unsigned char servicetype = 32;
+unsigned int milliseconds = 0;
+int debugchannels = 256;
+#endif

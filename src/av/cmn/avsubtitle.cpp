@@ -4,6 +4,7 @@
 #include "ctype.h"
 #include "stdlib.h"
 #include "string.h"
+#include "movie/ps2sonycodec.h"
 
 inline void* operator new(unsigned int, void* where) { return where; }
 
@@ -733,4 +734,7 @@ INCLUDE_RODATA("av/cmn/avsubtitle", D_004953C0);
 INCLUDE_RODATA("av/cmn/avsubtitle", D_004953D8);
 
 INCLUDE_RODATA("av/cmn/avsubtitle", D_004953E8);
+#ifdef SKIP_ASM
+char D_004953E8[] = "";
+#endif
 
