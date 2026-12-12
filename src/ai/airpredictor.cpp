@@ -13,7 +13,7 @@ INCLUDE_ASM("ai/airpredictor", __13cAirPredictor);
 #ifdef SKIP_ASM
 cAirPredictor::cAirPredictor()
 {
-    GuessLandPatchRID.m_ID = 0xFFFFFFFF;
+    GuessLandPatchRID = tResourceID::Invalid();
     reset();
 }
 #endif
@@ -38,7 +38,7 @@ void cAirPredictor::reset()
     GuessLandNormal = t4Vector::ZAxis;
     GuessLandVelocity = t4Vector::Zero;
     GuessLandSurface = -1;
-    GuessLandPatchRID.m_ID = 0xFFFFFFFF; // invalid; tResourceID::Invalid() shares the -1 above and differs
+    GuessLandPatchRID = tResourceID::Invalid(); // invalid; tResourceID::Invalid() shares the -1 above and differs
     GuessLandPatchUV = t2Vector::Zero;
 }
 #endif
@@ -47,7 +47,6 @@ INCLUDE_ASM("ai/airpredictor", simStep__13cAirPredictor);
 #ifdef SKIP_ASM
 // Flies on for up to 270000 / TerminalVel ticks, or until the flight turns well away from the way it started,
 // then casts a line back along that stretch. A hit that faces the flight is the predicted landing.
-// 99.50%, see docs/problematic_functions.md.
 void cAirPredictor::simStep()
 {
     t4Vector startPos = CurSimPos;
@@ -79,9 +78,9 @@ void cAirPredictor::simStep()
     cWorldLine line(lineStart, lineEnd, 1.0f, kIntPrecision_Med);
     float depth;
     if (SimState == 0) {
-        depth = SSXApp->Game->getNash()->terrainIntersect(line, info, 0);
+        depth = SSXApp->getGame()->getNash()->terrainIntersect(line, info, 0);
     } else {
-        depth = SSXApp->Game->getNash()->staticObjectIntersect(line, info, false);
+        depth = SSXApp->getGame()->getNash()->staticObjectIntersect(line, info, false);
     }
     if (depth >= 0.0f) {
         if (extension * info.Inorm < 0.0f) {
@@ -98,13 +97,13 @@ void cAirPredictor::simStep()
                 GuessLandSurface = info.Stype;
             }
             if (info.Patch && SimState == 1) {
-                SurfaceFlags = info.Patch->m_sSurfaceFlags;
+                SurfaceFlags = info.getPatchFlags();
                 GuessLandPatchRID = info.Patch->m_RID;
                 GuessLandPatchUV.x = info.u;
                 GuessLandPatchUV.y = info.v;
             } else {
                 SurfaceFlags = -1;
-                GuessLandPatchRID.m_ID = 0xFFFFFFFF;
+                GuessLandPatchRID = tResourceID::Invalid();
             }
         }
     }

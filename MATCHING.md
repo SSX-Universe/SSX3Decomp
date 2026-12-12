@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,925 | 99.05% |
-| Partial | 132 | 0.94% |
+| Matching | 13,926 | 99.05% |
+| Partial | 131 | 0.93% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,853,980 of 3,135,756 bytes (91.01%).
+Code matched: 2,854,932 of 3,135,756 bytes (91.04%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -333,7 +333,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/worldlightman` | 13 | 0 | 0 | 13 |
-| `ai/airpredictor` | 11 | 1 | 0 | 12 |
+| `ai/airpredictor` | 12 | 0 | 0 | 12 |
 | `ai/player` | 11 | 1 | 0 | 12 |
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
@@ -1112,7 +1112,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/airpredictor`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1121,8 +1121,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAirPredictor::land(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 8 |
 | `func_00113A98()` | Matching | 100.00% | 8 |
 | `cAirPredictor::simOneTick(t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 99.94% | 248 |
+| `cAirPredictor::simStep` | Matching | 99.55% | 952 |
 | `cAirPredictor::updateFlightPath(float, t4Vector &, t4Vector &)` | Matching | 99.51% | 848 |
-| `cAirPredictor::simStep` | Partial | 99.50% | 952 |
 | `cAirPredictor::startLaunchIntoAir(t4Vector const &, t4Vector const &, float)` | Matching | 95.83% | 96 |
 | `cAirPredictor::cAirPredictor(void)` | Matching | 92.86% | 56 |
 | `cAirPredictor::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |

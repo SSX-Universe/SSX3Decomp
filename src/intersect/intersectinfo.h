@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "vector.h"
+#include "world/worldcache.h"
 
 struct bxSphereTree;
 struct tInstanceRecord;
@@ -40,6 +41,9 @@ struct tIntersectInfo {
     tIntersectInfo()
     {
     }
+
+    // The surface flags of the patch that was hit (PSP name; the PSP asserts Patch first).
+    short getPatchFlags() { return Patch->m_sSurfaceFlags; }
 
     // Whether a patch with these surface flags resets the rider (PSP name; flag 2).
     static bool isPatchResetSurface(short flags) { return (flags & 2) > 0; }

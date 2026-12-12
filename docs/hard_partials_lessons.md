@@ -143,6 +143,14 @@ and DevvyDont's FocusCallback::operator().
 - So slot rotations in otherwise identical code mean the insn count before GCSE, or a base pseudo number, differs; the
   statement shapes are fine. A fix needs a few surviving insns added or removed once per function, which is hard
   without changing the final code. (Open: cOverlapList gettyped/getpatchesandinstances, renderBigRadio.)
+- The same hash order decides ties between two PRE temporaries that get registers (equal refs and live length):
+  the lower hash gets the lower pseudo number and the earlier register. cAirPredictor::simStep (s5/s6 swapped, n = 147)
+  matched at n = 154 once it used the PSP's inline accessors (`tResourceID::Invalid()` +4, `getPatchFlags()` +3). To
+  find the n that is needed, compute the hashes for each S and look for retail's order; then look in the PSP debug
+  call list for inline accessors the source doesn't use yet. Accessors that return a plain member of `this` add nothing.
+- Short-loop nops: our assembler (mips-linux-gnu-as -march=5900) sometimes adds two nops before the backward branch of
+  a long loop (cBELibrary::readFromData, 20 insns). The compiler output is identical to retail's; whether the nops
+  appear depends on how much the file has emitted before the loop. This is a toolchain artefact, not a source problem.
 - Moving a `t2Vector` local's declaration into an inner block doesn't move its slot relative to an inlined callee's
   frame, which is allocated at its first use.
 
