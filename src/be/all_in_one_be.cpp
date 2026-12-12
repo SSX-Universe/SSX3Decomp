@@ -88,6 +88,9 @@ INCLUDE_RODATA("be/all_in_one_be", _vt$12cBEInterface);
 INCLUDE_RODATA("be/all_in_one_be", kGrabDB);
 
 INCLUDE_RODATA("be/all_in_one_be", gCollectiblesMedalLevel);
+#ifdef SKIP_ASM
+int gCollectiblesMedalLevel[][4] = {{155, 100, 70, 40}, {148, 100, 80, 60}, {122, 90, 80, 70}};
+#endif
 
 INCLUDE_RODATA("be/all_in_one_be", gBigChallengesMedalLevel);
 #ifdef SKIP_ASM
@@ -95,6 +98,9 @@ int gBigChallengesMedalLevel[][4] = {{40, 32, 22, 12}, {27, 24, 18, 12}, {21, 18
 #endif
 
 INCLUDE_RODATA("be/all_in_one_be", gEarningsMedalLevel);
+#ifdef SKIP_ASM
+int gEarningsMedalLevel[] = {0x186A0, 0x3D090, 0xF4240, 0};
+#endif
 
 INCLUDE_RODATA("be/all_in_one_be", D_0045B058);
 

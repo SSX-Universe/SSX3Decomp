@@ -5,6 +5,7 @@
 #include "asyncfile.h"
 #include "snd.h"
 #include "realmem.h"
+#include "sound/bankmanager.h"
 
 INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
@@ -303,4 +304,10 @@ void* func_0028B0F0(cAsyncSys* sys, int size)
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 cAsyncSys* gpAsyncSys = 0;
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cBankManager* gpBankManager = 0;
+int gLongJumpPredicted = 0;
 #endif

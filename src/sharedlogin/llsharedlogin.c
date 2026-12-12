@@ -1,5 +1,6 @@
 #include "common.h"
 #include "string.h"
+#include "sharedfileio.h"
 
 // The memory card's icon.sys layout.
 typedef struct LLSIconSysT {
@@ -66,4 +67,10 @@ int LLSLoginSystemDataSetup(const void* icon)
     data.unk3CC = 0x22;
     return SLoginConvertTagFileError(TagFileSetSystemData(&data));
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+SFIOStateT* _SFIOState = 0;
+SFIOCallbacksT* _SFIOCallbacks = 0;
 #endif

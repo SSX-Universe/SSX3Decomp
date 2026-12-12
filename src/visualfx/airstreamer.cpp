@@ -8,6 +8,7 @@
 #include "render/powerupfxtoggles.h"
 #include "render/graphicsman.h"
 #include "visualfx/visualeffectsman.h"
+#include "visualfx/aivisualeffectsman.h"
 
 INCLUDE_ASM("visualfx/airstreamer", __14cAirStreamerFXi);
 #ifdef SKIP_ASM
@@ -185,6 +186,15 @@ cVisualEffectsMan* visualEffectsMan()
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float kIrradianceBlend = 0.5f;
+#endif
 float kTrickBoostStreamerColour = 0.5f;
 cVisualEffectsMan* gVisualEffectsMan = 0;
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cAIVisualEffectsMan* gAIVisualEffectsMan = 0;
 #endif

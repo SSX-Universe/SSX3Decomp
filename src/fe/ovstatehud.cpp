@@ -230,6 +230,10 @@ cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine),
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpUberSuperLetters = "UBERSUPER";
+#endif
 const char* kpUberHelpLines[2] = {"UBER TRICK = @l1 + @square", "UBER TRICK = @r1 + @square"};
 const char* kpRecoverHelpLine = "RECOVER = @square";
 const char* kpMinuteSeparator = ":";

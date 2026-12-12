@@ -35,6 +35,7 @@
 #include "render/ps2scratchpad.h"
 #include "render/particle.h"
 #include "visualfx/snowfall.h"
+#include "render/heightfog.h"
 
 #ifdef SKIP_ASM
 #endif
@@ -6378,4 +6379,11 @@ INCLUDE_RODATA("render/ps2graphicsman", jtbl_00492E50);
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 int gTrailUseAltProgram = 0;
 int gWakeUseAltProgram = 0;
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cHeightFog::m_Enable = 0;
+float cHeightFog::m_StartHeight = -50000.0f;
+float cHeightFog::m_Thickness = 100.0f;
 #endif

@@ -1250,6 +1250,9 @@ INCLUDE_RODATA("bx/dynamicmem", _vt$7cAppMan);
 INCLUDE_RODATA("bx/dynamicmem", _vt$13cExecutionMan);
 
 INCLUDE_RODATA("bx/dynamicmem", InitSeed);
+#ifdef SKIP_ASM
+const unsigned int InitSeed[6] = {0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64};
+#endif
 
 INCLUDE_RODATA("bx/dynamicmem", D_0048DCD4);
 

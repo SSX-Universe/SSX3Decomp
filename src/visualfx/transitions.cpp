@@ -203,6 +203,11 @@ void cCircle_TObj::Draw(float alpha)
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float gBoardTrailTime = 0.0f;
+float kBoardTrailRate = 5.0f;
+#endif
 float gUStart = 0.0f;
 float gUEnd = 1.0f;
 float gUWidth = 1.0f;

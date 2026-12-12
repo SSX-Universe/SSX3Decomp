@@ -1490,3 +1490,7 @@ INCLUDE_RODATA("ai/ai", kLongPlantBonusDB);
 
 INCLUDE_RODATA("ai/ai", kLongRailBonusDB);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int kInAirSphereMask = 3;
+#endif

@@ -119,10 +119,14 @@ def defined_names():
     """Names defined (not extern) at file scope where the SKIP_ASM build sees them, per source file."""
     defs = defaultdict(set)
     decl = re.compile(r"^(?!extern\b|typedef\b|#|//|\s)[^;(){}=]*?\b([A-Za-z_][\w:]*)\s*(?:\[[^\]]*\]\s*)*(?:=|;)")
+    # function pointers and arrays of them: void (*name[64])(void) = ...;
+    fnptr = re.compile(r"^(?!extern\b|typedef\b|#|//|\s)[^;{}=]*?\(\s*\*\s*([A-Za-z_][\w:]*)\s*(?:\[[^\]]*\]\s*)*\)\s*\([^;{}]*\)\s*(?:=|;)")
     for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "src").rglob("*.c")):
         stack = []  # True where this nesting hides the code from the SKIP_ASM build
         unit = str(f.relative_to(ROOT / "src")).rsplit(".", 1)[0]
-        for line in f.read_text(errors="ignore").splitlines():
+        text = f.read_text(errors="ignore")
+        namespaces = re.findall(r"^namespace\s+(\w+)\s*\{", text, re.M)
+        for line in text.splitlines():
             s = line.strip()
             if s.startswith("#if"):
                 stack.append(bool(re.match(r"#ifndef\s+SKIP_ASM\b", s)) or bool(re.match(r"#if\s+0\b", s)))
@@ -135,9 +139,12 @@ def defined_names():
                 continue
             if any(stack):
                 continue
-            m = decl.match(line)
+            line = re.sub(r"\s*__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)", "", line)
+            m = decl.match(line) or fnptr.match(line)
             if m:
                 defs[unit].add(m.group(1))
+                for ns in namespaces:  # a definition inside namespace Snd { } is Snd::name
+                    defs[unit].add(f"{ns}::{m.group(1)}")
     return defs
 
 

@@ -2981,3 +2981,7 @@ INCLUDE_RODATA("sound/ssxSFX", D_00482E28);
 
 INCLUDE_RODATA("sound/ssxSFX", D_00482E40);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float gSpeechRepeatDelay = 30.0f;
+#endif

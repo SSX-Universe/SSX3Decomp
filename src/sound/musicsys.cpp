@@ -1373,3 +1373,7 @@ unsigned long cMusicSys::MUSIC_IsCurrentSongActive()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpTriggerInfoFilename = "data/config/watrig.adl";
+#endif
