@@ -6,7 +6,6 @@ signed char snddefaultenvelope[8] = { -1, -1, -1, 127, 127, 0, 0, 0 };
 
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
-// 97.51%, see docs/problematic_functions.md.
 // Unpacks the next timbre's tags into patch; returns whether another one follows.
 int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
 {
@@ -157,22 +156,22 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     patch->plfopitch = static_cast<signed char*>(ptr[32]) + val[32];
     patch->lfopitchlength = val[33];
     patch->lfopitchdepth = val[34];
-    patch->platformver = platval[0];
-    patch->samplerep = platval[32];
+    patch->lfopitchrand = val[35];
+    patch->masterranddetune = val[36];
     patch->panmult = val[37];
+    patch->platformver = platval[0];
+    patch->numchan = platval[2];
+    patch->samplerep = platval[32];
     patch->samplerate = platval[4];
     patch->totalframes = platval[5];
     patch->sustainstart = platval[6];
     patch->sustainend = platval[7];
-    patch->lfopitchrand = val[35];
-    patch->masterranddetune = val[36];
     patch->rendermode = platval[12];
     patch->paudioramaddr = static_cast<int*>(platptr[10]);
     patch->sampleoffset[0] = platval[8];
     azimuth[0] = platval[28];
     patch->sampleoffset[1] = platval[9];
     azimuth[1] = platval[29];
-    patch->numchan = platval[2];
     patch->sampleoffset[2] = platval[20];
     azimuth[2] = platval[30];
     patch->sampleoffset[3] = platval[21];
