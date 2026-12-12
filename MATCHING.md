@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,898 | 98.85% |
-| Partial | 159 | 1.13% |
+| Matching | 13,900 | 98.87% |
+| Partial | 157 | 1.12% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,818,596 of 3,135,756 bytes (89.89%).
+Code matched: 2,820,228 of 3,135,756 bytes (89.94%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -123,7 +123,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/gamemodehandler` | 38 | 0 | 0 | 38 |
 | `object/instancenode` | 37 | 1 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
-| `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
+| `realcore/file/ps2/filesys` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 36 | 0 | 0 | 36 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
@@ -638,7 +638,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `path/aipath` | 4 | 0 | 0 | 4 |
 | `realcore/codec/cmn/unpack` | 4 | 0 | 0 | 4 |
 | `realcore/file/cmn/loadpack` | 4 | 0 | 0 | 4 |
-| `realcore/file/cmn/streamplus` | 3 | 1 | 0 | 4 |
+| `realcore/file/cmn/streamplus` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/mutex2` | 4 | 0 | 0 | 4 |
 | `realcore/system/cmn/realexit` | 4 | 0 | 0 | 4 |
 | `render/screentint` | 4 | 0 | 0 | 4 |
@@ -15096,13 +15096,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/streamplus`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `ReleaseChunk(void*, RCMP::CHUNK*)` | Matching | 100.00% | 64 |
 | `ReleaseChunkCallback(RCMP::DECODER*, RCMP::STREAMER*, RCMP::CHUNK*)` | Matching | 100.00% | 32 |
-| `GetChunk(void*, RCMP::DECODER*, RCMP::CHUNK**)` | Partial | 92.53% | 488 |
+| `GetChunk(void*, RCMP::DECODER*, RCMP::CHUNK**)` | Matching | 99.18% | 488 |
 | `GetChunkCallback(RCMP::DECODER*, RCMP::STREAMER*, RCMP::CHUNK**)` | Matching | 90.00% | 40 |
 
 ### `realcore/file/cmn/syncfile`
@@ -15165,7 +15165,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/filesys`
 
-36 matching, 1 partial, 0 not started (37 total)
+37 matching, 0 partial, 0 not started (37 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15185,6 +15185,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FILESYS_addbig` | Matching | 99.88% | 320 |
 | `reserveop()` | Matching | 99.81% | 320 |
 | `FILESYS_close` | Matching | 99.76% | 168 |
+| `iFILESYS_ExecCommand` | Matching | 99.58% | 1144 |
 | `FILESYS_callbackop` | Matching | 99.50% | 80 |
 | `FILESYS_cancelop` | Matching | 99.44% | 144 |
 | `FILESYS_opstatus` | Matching | 99.38% | 128 |
@@ -15193,7 +15194,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iFILE_addbigreadcallback` | Matching | 98.65% | 296 |
 | `FILESYS_initadr` | Matching | 98.53% | 272 |
 | `FILESYS_completeop` | Matching | 98.51% | 296 |
-| `iFILESYS_ExecCommand` | Partial | 98.31% | 1144 |
 | `FILESYS_read` | Matching | 98.15% | 216 |
 | `FILESYS_init` | Matching | 97.73% | 176 |
 | `reservehandle()` | Matching | 97.71% | 192 |
