@@ -12428,10 +12428,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_GetFilterLength` | Matching | 100.00% | 128 |
 | `iSPCH_GetDatID` | Matching | 100.00% | 136 |
 | `iSPCH_SearchEventDat` | Matching | 100.00% | 64 |
+| `iSPCH_ChooseEventSearch` | Matching | 99.99% | 752 |
 | `iSPCH_InitEventQueue` | Matching | 99.96% | 200 |
-| `iSPCH_ChooseEventSearch` | Matching | 99.94% | 752 |
 | `SPCH_PlaySpeech` | Matching | 99.88% | 96 |
-| `iSPCH_ClearOldEvents` | Matching | 98.80% | 368 |
+| `iSPCH_ClearOldEvents` | Matching | 98.91% | 368 |
 | `iSPCH_ChooseEvent` | Matching | 98.78% | 328 |
 | `SPCH_Choose` | Matching | 98.75% | 320 |
 | `iSPCH_FindEvent` | Matching | 98.00% | 200 |
@@ -12490,9 +12490,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SPCH_SetPreLoadTicks` | Matching | 99.50% | 8 |
 | `iSPCH_SentenceMakeChoice` | Matching | 99.36% | 632 |
 | `iSPCH_TestMatchParms` | Matching | 99.28% | 560 |
+| `iSPCH_PlayChosen` | Matching | 99.21% | 760 |
 | `iSPCH_ChooseSentenceIteratively` | Matching | 99.19% | 504 |
 | `iSPCH_MakeSampleRequests` | Matching | 99.14% | 528 |
-| `iSPCH_PlayChosen` | Matching | 99.10% | 760 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
 | `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |

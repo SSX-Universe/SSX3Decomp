@@ -40,6 +40,14 @@ UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
 LIBC_DATA = {"_ctype_"}
 # initialisers of function-local arrays the heuristics can't tell from a shared table (each copied onto the stack by
 # its functions: compiler output that comes with them)
+# Labels inside a larger variable (code reads a field through its own address): defined when the variable is.
+INTERIOR = {
+    "gEventSearch": "gVoxEvents", "gEventChoice": "gVoxEvents",  # gVoxEvents.voices[0].sound and .data
+    "gPlayChosen": "gVoxInGame",  # gVoxInGame[0].value
+    "D_0044FF9C": "gCallbacks", "D_0044FFA0": "gCallbacks", "D_0044FFB0": "gSPCH_ExtVecs",  # [3], [4]; [2]
+    # the UnkState block at gChosenKey (spchpriv.h): entries[0] and entries[0].c, records[0].w4 and .data
+    "gNumSampleRequests": "gChosenKey", "gSampleRequests": "gChosenKey", "gPlayInfo": "gChosenKey", "gSentenceChoice": "gChosenKey",
+}
 LOCAL_INITIALISERS = {"D_004973B0"}  # sharedfileio's punctuation[33] in SFIOStringToShiftJIS / SFIOShiftJISToString
 
 
@@ -273,6 +281,11 @@ def inventory():
         if r["owner"] and r["cls"] == "variable":
             cx = cxx_name(r["name"])
             r["defined"] = cx in defs.get(r["owner"], ()) or r["name"] in defs.get(r["owner"], ())
+    by_name = {r["name"]: r for r in rows}
+    for r in rows:
+        parent = by_name.get(INTERIOR.get(r["name"], ""))
+        if parent:
+            r["owner"], r["defined"] = parent["owner"], parent["defined"]
     return rows
 
 

@@ -1182,17 +1182,15 @@ int iSPCH_OneChosen(int a) {
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
 
-/* gEventChoice is gVoxEvents.voices[0].data: one 0x60-byte voice per index. */
+/* A voice's data words (gVoxEvents.voices[i].data, read past its 20 words). */
 typedef struct {
     int words[24];
 } UnkVoiceData;
 
-extern UnkVoiceData gEventChoice[];
-
 int iSPCH_ChooseSentence(int* data);
 
 int iSPCH_ChooseSingleSentence(unsigned int index) {
-    UnkVoiceData* v = &gEventChoice[index];
+    UnkVoiceData* v = (UnkVoiceData*)gVoxEvents.voices[index].data;
     int result = iSPCH_ChooseSentence(v->words);
 
     if (result == 0 && gCallbacks[4] != 0) {
@@ -1705,22 +1703,10 @@ int iSPCH_CheckFrequency(UnkLevel* p) {
 #endif
 
 #ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-#ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-int gClearCycle = 1;
-#endif
-int gGameNum = 0;
-int gDataRate = 0;
-int gPreLoadTicks = 0;
-#endif
-
-#ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-#ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-int gFilterSetting[] = {0, 0, 0, 0, 0, 0, 0, 0, 32, 126, 504, 2016, 8064, 32256, 0x1F800, 0x7E000};
-#endif
+// .data at this point of the file in retail (the linked build takes it from the asm piece).
+// The largest weight each range of iSPCH_DecodeWeight's encoding holds; nothing reads it.
+int gWeightRangeLimit[] = {32, 126, 504, 2016, 8064, 32256, 0x1F800, 0x7E000};
 int gWeightScale[] = {1, 4, 16, 64, 256, 1024, 4096, 16384};
-int gChosenKey[] = {0, 0, 0};
+// The whole UnkState block (STATE in spchpriv.h), kept an int array as the code reads it.
+int gChosenKey[sizeof(UnkState) / sizeof(int)] = {0};
 #endif

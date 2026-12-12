@@ -679,6 +679,6 @@ INCLUDE_RODATA("world/chunkresolve", _vt$13cChunkResolve);
 
 INCLUDE_RODATA("world/chunkresolve", D_00495210);
 #ifdef SKIP_ASM
-const char D_00495210[] = "";
+extern const char D_00495210[] = "";
 #endif
 

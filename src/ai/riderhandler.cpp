@@ -518,6 +518,6 @@ void cRiderHandler::readFromReplayFrame(cReplayFramePtr* frame)
 INCLUDE_RODATA("ai/riderhandler", InvalidStateName);
 #ifdef SKIP_ASM
 // What _getControlStateName and _getMotionStateName return for a state with no name.
-const char InvalidStateName[] = " -- Invalid -- ";
+extern const char InvalidStateName[] = " -- Invalid -- ";
 #endif
 

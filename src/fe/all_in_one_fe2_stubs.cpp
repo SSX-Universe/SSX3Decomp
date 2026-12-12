@@ -70,19 +70,19 @@ INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478078);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780B0);
 #ifdef SKIP_ASM
-const int D_004780B0[kATTRIB_NUM] = {1, 3, 0, 4, 6, 5, 2};
+extern const int D_004780B0[kATTRIB_NUM] = {1, 3, 0, 4, 6, 5, 2};
 #endif
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780D0);
 #ifdef SKIP_ASM
-const int D_004780D0[8] = {14, 0, 1, 15, 2, 3, 16, 4};
+extern const int D_004780D0[8] = {14, 0, 1, 15, 2, 3, 16, 4};
 #endif
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_004780F0);
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478110);
 #ifdef SKIP_ASM
-const int D_00478110[12] = {14, 5, 8, 11, 15, 6, 9, 12, 16, 7, 10, 13};
+extern const int D_00478110[12] = {14, 5, 8, 11, 15, 6, 9, 12, 16, 7, 10, 13};
 #endif
 
 INCLUDE_RODATA("fe/all_in_one_fe2_stubs", D_00478140);
