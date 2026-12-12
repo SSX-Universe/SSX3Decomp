@@ -60,5 +60,7 @@ public:
 
 // The collision sphere mask for a rider on the ground (PSP name).
 extern unsigned int kOnGroundSphereMask;
+// The collision sphere mask for a rider in the air (3, in ai.sdata; name from the symbol list).
+extern unsigned int kInAirSphereMask;
 
 #endif /* INTERSECT_RIDERSPHERETREE_H */

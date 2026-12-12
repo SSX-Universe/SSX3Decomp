@@ -5,6 +5,7 @@
 // PS2 values are the same. Only the constants the decompiled code uses are listed. They fold into each
 // unit's .lit4 like plain literals.
 namespace cfm_sav {
+    const float AI_Attribute_Landing_kLND_StabilityHi = 1.299991f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider1TrickLevelEasy = 83.893082f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider2RidingLevelEasy = 55.804974f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider2TrickLevelEasy = 64.643677f;

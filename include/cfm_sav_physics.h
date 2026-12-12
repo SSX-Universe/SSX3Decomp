@@ -5,9 +5,11 @@
 // PS2 values are the same. Only the constants the decompiled code uses are listed. They fold into each
 // unit's .lit4 like plain literals.
 namespace cfm_sav {
+    const float Physics_Air_kHardLandingKPH = 80.0f;
     const float Physics_Air_kLandSpinoutScale = 0.75003803f;
     const float Physics_Air_kMaxLateSpinAngVel = 4.4996614f;
     const float Physics_Air_kMaxSpinAngVel = 7.0003848f;
+    const float Physics_Air_kMinLandStability = 0.69996232f;
     const float Physics_Air_kMinOutOf0SpinAngVel = 7.5002689f;
     const float Physics_Air_kMinOutOf360SpinAngVel = 4.9999924f;
     const float Physics_Air_kMinSpinAngVel = 2.9995594f;

@@ -8,6 +8,8 @@
 #include "intersect/intersectinfo.h"
 #include "intersect/overlaplist.h"
 #include "intersect/riderspheretree.h"
+#include "cfm_sav_ai.h"
+#include "cfm_sav_physics.h"
 #include "intersect/worldrider.h"
 #include "intersect/worldinttypes.h"
 #include "main/game.h"
@@ -94,7 +96,6 @@ void cAirMotion::step()
 
 INCLUDE_ASM("ai/motion/airmotion", resolve__10cAirMotion);
 #ifdef SKIP_ASM
-// 82.02%, see docs/problematic_functions.md.
 // Lands the rider when the board has gone into the ground: picks the landing or wipeout, then checks the
 // collisions of the new position.
 void cAirMotion::resolve()
@@ -114,7 +115,8 @@ void cAirMotion::resolve()
             AirPredictor->land(Orientation.P, Velocity);
             const tSurfData* surface = SSXApp->getGame()->getSurfPropCache()->getSurfData(
                 static_cast<eSurfaceType>(info.Stype));
-            if (surface->IsResetSurface || (info.Patch && (info.Patch->m_sSurfaceFlags & 2))) {
+            if (surface->IsResetSurface ||
+                (info.Patch && tIntersectInfo::isPatchResetSurface(info.Patch->m_sSurfaceFlags))) {
                 checkForReset(false, eAR_ResetSurface);
                 return;
             }
@@ -134,7 +136,7 @@ void cAirMotion::resolve()
                 PatchRID = tInvalidResourceID();
             }
             t4Vector bounce = GroundNormal * -closing;
-            bounce = bounce * surface->LandingHardness;
+            bounce *= surface->LandingHardness;
             Velocity += bounce;
             float into = -(Velocity * GroundNormal);
             if (into > surface->MaxLandingPenetrationVel) {
@@ -146,49 +148,48 @@ void cAirMotion::resolve()
                     node->applyForce(info, bounce * -1.0f * static_cast<float>(SSXApp->TimerHz));
                 }
             }
+            SlipDir = !(getFront() - GroundNormal * (getFront() * GroundNormal));
+            DigDir = GroundNormal % SlipDir;
+            SurfaceType = static_cast<eSurfaceType>(info.Stype);
+            SurfacePos = info.Ipos;
+            SnowOffset = (Orientation.P - info.Ipos) * GroundNormal;
 
             tAIAnimID anim = kAID_Invalid;
-            cAnimSequence* sequence;
-            bool flat = false;
             if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber) {
-                sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-                if (!sequence->EventFlags.isSet(2)) {
+                if (!RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2)) {
                     anim = kAID_WH_NB_LandOnFace2FwdFaceDown;
                 }
             } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_UberGrind) {
-                sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-                if (!sequence->EventFlags.isSet(3)) {
+                if (!RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(3)) {
                     anim = kAID_WH_NB_LandOnFace2FwdFaceDown;
                 }
             } else {
+                int flat = 0;
                 if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak) {
-                    sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-                    flat = !sequence->EventFlags.isSet(2);
+                    flat = RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2) == 0;
                 } else if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab) {
-                    sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-                    if (!sequence->EventFlags.isSet(2)) {
-                        sequence = RiderAnim->getCurrentAnimSequence(kSEQR_Body);
-                        flat = sequence->EventFlags.isSet(0);
+                    if (!RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(2)) {
+                        flat = RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0) != 0;
                     }
                 }
-                if (zAxis(Transform) * GroundNormal < 0.0f) {
-                    flat = true;
+                if (getUp() * GroundNormal < 0.0f) {
+                    flat = 1;
                 }
                 if (flat) {
-                    float side = *reinterpret_cast<t4Vector*>(Transform.Unknown00[0]) * GroundNormal;
-                    float front = *reinterpret_cast<t4Vector*>(Transform.Unknown00[1]) * GroundNormal;
-                    float up = zAxis(Transform) * GroundNormal;
-                    if (EA::Math::fAbs(side) < EA::Math::fAbs(front) && EA::Math::fAbs(up) < EA::Math::fAbs(front)) {
+                    float side = getSide() * GroundNormal;
+                    float front = getFront() * GroundNormal;
+                    float up = getUp() * GroundNormal;
+                    if (EA::Math::fAbs(front) > EA::Math::fAbs(side) && EA::Math::fAbs(front) > EA::Math::fAbs(up)) {
                         if (front < 0.0f) {
                             anim = kAID_WH_LandOnFace2FwdFaceDown;
                         } else {
                             anim = kAID_WH_LandOnBack2FwdFaceUp;
                         }
-                    } else if (EA::Math::fAbs(side) < EA::Math::fAbs(up) && EA::Math::fAbs(front) < EA::Math::fAbs(up)) {
+                    } else if (EA::Math::fAbs(up) > EA::Math::fAbs(side) && EA::Math::fAbs(up) > EA::Math::fAbs(front)) {
                         anim = kAID_WH_LandOnHead2RollFwd;
                         if (!(up < 0.0f)) {
                             unsigned int r;
-                            if (~Velocity > 2222.2222f) {
+                            if (~Velocity > kph2cps(cfm_sav::Physics_Air_kHardLandingKPH)) {
                                 r = _AIrand() & 3;
                             } else {
                                 r = _AIrand() & 1;
@@ -204,12 +205,12 @@ void cAirMotion::resolve()
                         anim = kAID_WH_LandOnLeft2RollLeft;
                     }
                 } else if (PressMode == 0) {
-                    float slip = zAxis(Transform) * SlipDir;
+                    float slip = getUp() * SlipDir;
                     float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getLandingAttrib(AIIndex, mForcedAttribLevel);
-                    float scale = attrib * 0.2999910116f + 1.0f;
-                    if (scale * 0.6999623179f < slip) {
+                    float scale = attrib * (cfm_sav::AI_Attribute_Landing_kLND_StabilityHi - 1.0f) + 1.0f;
+                    if (scale * cfm_sav::Physics_Air_kMinLandStability < slip) {
                         anim = kAID_WH_LandTiltFwd2FwdFaceDown;
-                    } else if (slip < scale * -0.6999623179f) {
+                    } else if (slip < scale * -cfm_sav::Physics_Air_kMinLandStability) {
                         anim = kAID_WH_LandTiltBwd2BwdFaceDown;
                     }
                 }
@@ -249,22 +250,22 @@ void cAirMotion::resolve()
                         }
                     }
                 }
-                float keep = 1.0f;
-                float along = EA::Math::fAbs(*reinterpret_cast<t4Vector*>(Transform.Unknown00[1]) * !Velocity);
-                if (keep <= along) {
-                    keep = along < keep ? along : keep;
-                }
-                Velocity *= keep;
+                // Always 1: the clamp's bounds are equal.
+                Velocity *= bracket(1.0f, EA::Math::fAbs(getFront() * !Velocity), 1.0f);
                 cWScriptMan::TheWScriptMan->eventLand();
             }
         }
     }
     updateBoundBox(0);
     t4Vector normal;
-    SphereTree->sphMask = 0x16;
+    SphereTree->sphMask = kInAirSphereMask;
     bool hit = checkTerrainCollisions(normal);
     SphereTree->sphMask = 0xFFFFFFFF;
-    checkObjectCollisions(hit ? &normal : 0);
+    if (hit) {
+        checkObjectCollisions(&normal);
+    } else {
+        checkObjectCollisions(0);
+    }
     checkOpponentCollisions();
 }
 #endif
