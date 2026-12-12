@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,902 | 98.88% |
-| Partial | 155 | 1.10% |
+| Matching | 13,903 | 98.89% |
+| Partial | 154 | 1.10% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,822,132 of 3,135,756 bytes (90.00%).
+Code matched: 2,824,084 of 3,135,756 bytes (90.06%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -266,7 +266,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uistate` | 17 | 0 | 0 | 17 |
 | `ui/uitext` | 17 | 0 | 0 | 17 |
 | `ui/uitextscroll` | 17 | 0 | 0 | 17 |
-| `ai/ridercollide` | 14 | 2 | 0 | 16 |
+| `ai/ridercollide` | 15 | 1 | 0 | 16 |
 | `be/bedbreward` | 16 | 0 | 0 | 16 |
 | `camera/cameracontroller` | 16 | 0 | 0 | 16 |
 | `camera/trigger/cameratriggeractions` | 16 | 0 | 0 | 16 |
@@ -1763,7 +1763,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ridercollide`
 
-14 matching, 2 partial, 0 not started (16 total)
+15 matching, 1 partial, 0 not started (16 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1771,6 +1771,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkRailBodyCollisions` | Matching | 99.99% | 1536 |
 | `cRider::doOpponentCollision(cRider *, float, t4Vector &, bool)` | Matching | 99.98% | 1304 |
 | `cRider::checkOpponentCollisions` | Matching | 99.98% | 1512 |
+| `cRider::reactToCollision(tCollideInfo const &, eSurfaceType)` | Matching | 99.98% | 1952 |
 | `cRider::checkHandplantCollisions(bool)` | Matching | 99.97% | 784 |
 | `cRider::turnFromCollision(tIntersectInfo const &)` | Matching | 99.96% | 632 |
 | `cRider::checkRailBoardCollisions` | Matching | 99.75% | 1840 |
@@ -1780,7 +1781,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::isRailLandSuccess(tIntersectInfo &)` | Matching | 99.15% | 480 |
 | `cRider::moveFromCollision(t4Vector const &)` | Matching | 96.67% | 120 |
 | `cRider::isIntersecting(tInstanceRecord *) const` | Matching | 95.45% | 88 |
-| `cRider::reactToCollision(tCollideInfo const &, eSurfaceType)` | Partial | 94.08% | 1952 |
 | `cRider::doObjectCollision(tInstanceRecord *, tCollideInfo const &, tIntersectInfo const &, float)` | Partial | 90.26% | 1504 |
 | `cRider::updateCollideInfo` | Matching | 87.50% | 32 |
 
