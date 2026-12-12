@@ -2260,9 +2260,10 @@ INCLUDE_ASM("worldpainter/worldpainterquery", func_002C0B70);
 // config/static_inits.txt (scripts/rename_static_init.py).
 #endif
 
-INCLUDE_ASM("worldpainter/worldpainterquery", func_002C1458__Fv);
+INCLUDE_ASM("worldpainter/worldpainterquery", debugBlend__13tWPInGameData);
 #ifdef SKIP_ASM
-void func_002C1458() {}
+// Empty (PSP name; retail's tWPInGameData vtable uses it).
+void tWPInGameData::debugBlend() {}
 #endif
 
 INCLUDE_ASM("worldpainter/worldpainterquery", _$_18tWorldPainterQuery);

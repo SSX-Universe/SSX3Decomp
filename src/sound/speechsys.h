@@ -160,10 +160,10 @@ public:
     // July 17 emits out of line (8-byte stubs); cSpeechInstance::FindBank calls slot 2 with (int, char*) and
     // slot 3 with (int, int, int), which fixes which is which.
     // Plays a speech stream (cSSXAudio::PlayPositional fills it).
-    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side) = 0;
+    virtual int PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side) = 0;
     virtual int GetSpeechVolumeIdentifier(int channel, char* name);                 // retail stub: -1
     virtual float* UpdateSpeechVolume(int channel, int identifier, int unknown2); // the volume control, or 0
-    virtual void unknownSlot4() = 0;
+    virtual void UpdateQueuedSpeech() = 0;
 };
 
 // The speech system (cSSXAudio + 0x5560): the global the speech code reaches it through ($gp + 0x6C4; unnamed).

@@ -432,7 +432,7 @@ void cFEMemCard::setSoundMode(unsigned int mode)
         cAudioInterface::bxAudio()->SetUseDJSpeech(useDJSpeech);
         cAudioInterface::bxAudio()->SetArcadeSFX(arcade);
         cAudioInterface::bxAudio()->FrontEndLoad();
-        cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(unknown);
+        cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_EventIfChanged(unknown);
     }
 }
 #endif

@@ -2400,7 +2400,7 @@ void cSSXAudio::CountdownGateDrop()
         SFX_End();
     }
     if (Unknown627C) {
-        GetMusicSys()->unknownSlot4(0);
+        GetMusicSys()->MUSIC_EventIfChanged(0);
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (!PlayHistoryExists(0, 0)) {
@@ -2426,9 +2426,9 @@ void cSSXAudio::CountdownGateDrop()
     if (!Unknown627C) {
         if (!ReplayMode()) {
             Unknown627C = 1;
-            GetMusicSys()->unknownSlot4(37);
+            GetMusicSys()->MUSIC_EventIfChanged(37);
         } else if (Unknown6298) {
-            GetMusicSys()->unknownSlot4(37);
+            GetMusicSys()->MUSIC_EventIfChanged(37);
         }
     }
     PlayHistoryUpdateTime(0, GetStreamSys()->mCounter + 50, 0);
@@ -2634,7 +2634,7 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     EndUberSpin(0);
     if (GetMusicSys()->MUSIC_IsTransitioning()) {
         if (IsMusicModeOn()) {
-            GetMusicSys()->unknownSlot3(8);
+            GetMusicSys()->MUSIC_Event(8);
         }
         GetMusicSys()->MUSIC_ClearBeatMonitor();
     }
@@ -2675,7 +2675,7 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
         break;
     }
     if (GetMusicSys()->MUSIC_StartLoopBank()) {
-        GetMusicSys()->unknownSlot4(event);
+        GetMusicSys()->MUSIC_EventIfChanged(event);
         mInBigChallenge = 1;
     }
     GetMusicSys()->MUSIC_ClearBeatMonitor();
@@ -2688,7 +2688,7 @@ INCLUDE_ASM("sound/ssxSFX", BigChallengeComplete__9cSSXAudio);
 void cSSXAudio::BigChallengeComplete()
 {
     if (mInBigChallenge) {
-        GetMusicSys()->unknownSlot4(0x27);
+        GetMusicSys()->MUSIC_EventIfChanged(0x27);
         mCurBigChallengeType = 0;
         mInBigChallenge = 0;
     }
@@ -2713,7 +2713,7 @@ void cSSXAudio::BigChallengeFailed(bool cancelled)
     WipeoutSlideEnd(cAudioInterface::getAI()->getRider(0));
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
     EndUberSpin(0);
-    GetMusicSys()->unknownSlot4(0x27);
+    GetMusicSys()->MUSIC_EventIfChanged(0x27);
     mCurBigChallengeType = 0;
     mInBigChallenge = 0;
 }
@@ -2919,48 +2919,48 @@ void cSSXAudio::OpenSpeechLanguage(int restart)
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", GetSpeechVolumeIdentifier__FP9cSSXAudioiPc);
+INCLUDE_ASM("sound/ssxSFX", GetSpeechVolumeIdentifier__9cSSXAudioiPc);
 #ifdef SKIP_ASM
-// cSSXAudio's slot of the speech system GetSpeechVolumeIdentifier (unnamed): speech instance 0 is classed by its
+// cSSXAudio's override of the speech system's GetSpeechVolumeIdentifier: speech instance 0 is classed by its
 // file name: "DJ_" is the DJ control in game (2) and 11 in the front end, "PA_" the PA (3), "Arcade" 10, anything else
 // the character (4). Other instances give -1.
-int GetSpeechVolumeIdentifier(cSSXAudio* audio, int channel, char* name)
+int cSSXAudio::GetSpeechVolumeIdentifier(int channel, char* name)
 {
     if (channel == 0) {
         if (name[0] == 'D' && name[1] == 'J' && name[2] == '_') {
             if (cAudioInterface::isInGame()) {
-                audio->Unknown5738 = 2;
+                Unknown5738 = 2;
             } else {
-                audio->Unknown5738 = 11;
+                Unknown5738 = 11;
             }
         } else if (name[0] == 'P' && name[1] == 'A' && name[2] == '_') {
-            audio->Unknown5738 = 3;
+            Unknown5738 = 3;
         } else if (name[0] == 'A' && name[1] == 'r' && name[2] == 'c' && name[3] == 'a' && name[4] == 'd' &&
                    name[5] == 'e') {
-            audio->Unknown5738 = 10;
+            Unknown5738 = 10;
         } else {
-            audio->Unknown5738 = 4;
+            Unknown5738 = 4;
         }
-        return audio->Unknown5738;
+        return Unknown5738;
     }
     return -1;
 }
 #endif
 
-INCLUDE_ASM("sound/ssxSFX", SpeechVolumeCallback__FP9cSSXAudioi14eVolumeControli);
+INCLUDE_ASM("sound/ssxSFX", UpdateSpeechVolume__9cSSXAudioiii);
 #ifdef SKIP_ASM
-// The applied volume of a control (unnamed): only when the first flag is clear; control 2 ducks the music first,
-// control 11 has its own value.
-float* SpeechVolumeCallback(cSSXAudio* audio, int skip, eVolumeControl control, int channel)
+// cSSXAudio's override of the speech system's UpdateSpeechVolume: the applied volume of the control the
+// identifier names, for speech instance 0 only; control 2 ducks the music first, control 11 has its own value.
+float* cSSXAudio::UpdateSpeechVolume(int channel, int identifier, int unknown2)
 {
-    if (!skip) {
-        if (control == 2) {
-            audio->DuckToStream(0, cfm_sav::Audio_Speech_kDJDuckMusicTime, cfm_sav::Audio_Speech_kDJDuckMusicLevel);
+    if (!channel) {
+        if (identifier == 2) {
+            DuckToStream(0, cfm_sav::Audio_Speech_kDJDuckMusicTime, cfm_sav::Audio_Speech_kDJDuckMusicLevel);
         }
-        if (control == 11) {
-            return &audio->Unknown5730;
+        if (identifier == 11) {
+            return &Unknown5730;
         }
-        return audio->GetCurrAppliedVolumePtr(control, channel);
+        return GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(identifier), unknown2);
     }
     return 0;
 }

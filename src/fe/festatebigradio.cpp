@@ -705,7 +705,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         reward->setOwnedSongList(mUserNum, mCharID, mOwnedSong);
         cAudioInterface::bxAudio()->SetPlaylist(mPlaylist);
         if (mInStore) {
-            cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot3(10);
+            cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_Event(10);
         }
         if (SSXApp->InGame()) {
             getEngine()->getStateStack()->pop(1);

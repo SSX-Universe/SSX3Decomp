@@ -39,7 +39,7 @@ public:
     virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity) = 0;
     virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags) = 0;
     virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position, const t3Vector& direction,
-                            float innerAngle, float outerAngle, int flags, float radius);
+                            float innerAngle, float outerAngle, int flags, float radius) = 0;
     virtual void LoadLight(int light, int channel);
     virtual void SetChannel(int light, int channel);
     virtual void ClearChannel(int channel);

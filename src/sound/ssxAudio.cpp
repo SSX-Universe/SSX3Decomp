@@ -475,7 +475,7 @@ void cSSXAudio::FrontEndLoad()
         }
     }
     DuckToStream(3, 0.5f, 1.0f);
-    GetMusicSys()->unknownSlot2(D_004A3598, 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
+    GetMusicSys()->MUSIC_Play(D_004A3598, 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
     GetMusicSys()->SetStreamVolume(301);
     Unknown6290 = 10;
     Unknown6090 = Unknown608C;
@@ -487,7 +487,7 @@ INCLUDE_ASM("sound/ssxAudio", FrontEndFadeSong__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::FrontEndFadeSong()
 {
-    GetMusicSys()->unknownSlot4(1);
+    GetMusicSys()->MUSIC_EventIfChanged(1);
 }
 #endif
 
@@ -769,14 +769,14 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (static_cast<unsigned int>(race->getGameMode() - 2) < 2 && heat < nextHeat) {
             if (IsMusicModeOn()) {
-                GetMusicSys()->unknownSlot4(0x24);
+                GetMusicSys()->MUSIC_EventIfChanged(0x24);
                 plainFinish = false;
                 Unknown627C = 0;
             }
         }
         if (plainFinish) {
             if (IsMusicModeOn()) {
-                GetMusicSys()->unknownSlot4(10);
+                GetMusicSys()->MUSIC_EventIfChanged(10);
             }
         }
         race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -864,7 +864,7 @@ void cSSXAudio::StartChallengeMusic()
     if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
         cMusicSys* music = GetMusicSys();
         if (Unknown418) {
-            music->unknownSlot4(0);
+            music->MUSIC_EventIfChanged(0);
         } else {
             PickRandomSong();
             StartEventMusic(0, 0, -1, 0);
@@ -2022,7 +2022,7 @@ void cSSXAudio::ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data)
                     StartEventMusic(0, 0, 2, 0);
                 }
             } else if (event != 33) {
-                GetMusicSys()->unknownSlot4(event);
+                GetMusicSys()->MUSIC_EventIfChanged(event);
             }
         }
     }

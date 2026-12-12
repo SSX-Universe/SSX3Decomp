@@ -945,7 +945,7 @@ void tNISList::RemoveFromHead(int count)
                         musicEvent = video->musicEventSkip;
                     }
                     if (musicEvent >= 0) {
-                        cAudioInterface::bxAudio()->GetMusicSys()->unknownSlot4(musicEvent);
+                        cAudioInterface::bxAudio()->GetMusicSys()->MUSIC_EventIfChanged(musicEvent);
                     }
                 }
                 mpNISEngine->ResetVideoEngine();

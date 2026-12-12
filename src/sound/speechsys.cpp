@@ -146,7 +146,7 @@ void cSpeechInstance::Update(int index)
 {
     if (IsReady()) {
         if (Unknown900) {
-            gpSpeechSys->unknownSlot4();
+            gpSpeechSys->UpdateQueuedSpeech();
             if (SPCH_Choose(index))
                 Unknown900 = 0;
         } else {
@@ -359,7 +359,7 @@ int cSpeechInstance::FindBank(int unknown)
         if (gpSpeechSys->STREAM_Requests(mStream)) {
             int handle;
             if (gpSpeechSys->STREAM_Playing(mStream)) {
-                handle = gpSpeechSys->unknownSlot1(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
                                                   -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
                                                   Unknown8FC);
                 if (handle >= 0) {
@@ -370,7 +370,7 @@ int cSpeechInstance::FindBank(int unknown)
                 }
                 return handle;
             } else {
-                handle = gpSpeechSys->unknownSlot1(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+                handle = gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
                                                   -1, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8,
                                                   Unknown8FC);
                 if (handle >= 0) {
@@ -386,7 +386,7 @@ int cSpeechInstance::FindBank(int unknown)
         if (volume) {
             gpSpeechSys->STREAM_SetVolControl(mStream, volume);
         }
-        return gpSpeechSys->unknownSlot1(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
+        return gpSpeechSys->PlayPositional(mStream, path, request->sampleOffset, reinterpret_cast<t4Vector*>(Unknown8CC),
                                         Unknown8C8, reinterpret_cast<void*>(Unknown8D0), Unknown8F4, Unknown8F8, Unknown8FC);
     }
     return -1;

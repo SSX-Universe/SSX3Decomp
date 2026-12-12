@@ -3659,12 +3659,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_00164868()` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::calcPose` | Matching | 100.00% | 1040 |
 | `cLookAtChaseAlgorithm::getPose` | Matching | 100.00% | 24 |
-| `cBasicCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::update` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::snap(int)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::snapCurrent` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::update` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::getTargetPos` | Matching | 100.00% | 24 |
-| `cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
-| `cBasicCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData *)` | Matching | 100.00% | 8 |
+| `cCameraAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::updateAlgorithm(bool)` | Matching | 100.00% | 40 |
 | `cCameraAlgorithm::notifyMoveZ(bool)` | Matching | 100.00% | 8 |
 | `cCameraAlgorithm::shouldSnapOnUpdate` | Matching | 100.00% | 8 |
@@ -7597,8 +7597,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cPS2ChunkResolve::resolveMeshContext(tMeshContextRecord *, tModelRecord *)` | Matching | 100.00% | 8 |
 | `cChunkResolve::~cChunkResolve(void)` | Matching | 0.00% | 48 |
+| `cChunkResolve::resolveMeshContext(tMeshContextRecord *, tModelRecord *)` | Matching | 0.00% | 8 |
 
 ### `inline/commchannel_267D88`
 
@@ -8543,7 +8543,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryBase::getIconsFileName` | Matching | 0.00% | 8 |
 | `cFEStateRewardGalleryBase::isIconsLoaded` | Matching | 0.00% | 16 |
 | `cFEStateRewardGalleryCheatChars::getIconID(int)` | Matching | 0.00% | 8 |
-| `cFEStateRewardGalleryConceptArts::getTextureElement(int)` | Matching | 0.00% | 8 |
+| `cFEStateRewardGalleryBase::getTextureElement(int)` | Matching | 0.00% | 8 |
 | `cFEStateRewardGalleryBase::isRewardsLoaded` | Matching | 0.00% | 16 |
 | `cFEStateRewardGalleryBase::allocRewards` | Matching | 0.00% | 8 |
 | `cFEStateRewardGalleryBase::purgeRewards` | Matching | 0.00% | 8 |
@@ -18981,7 +18981,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicStream::SetLowpass(int)` | Matching | 96.88% | 128 |
 | `cMusicSys::MUSIC_BeatMonitorCallback(cController &, cMonitorInstance *)` | Matching | 96.88% | 128 |
 | `cMusicStream::FadeOut(float)` | Matching | 96.43% | 112 |
-| `cMusicSys::func_002B3BC0(int)` | Matching | 96.15% | 104 |
+| `cMusicSys::MUSIC_EventIfChanged(int)` | Matching | 96.15% | 104 |
 | `cMusicSys::MUSIC_SelectSong(int)` | Matching | 96.15% | 104 |
 | `cMusicStream::GetTimeToNextBeat` | Matching | 95.83% | 96 |
 | `cMusicSys::MUSIC_StartBeatMonitor` | Matching | 95.58% | 104 |
@@ -19280,7 +19280,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::ReleaseMusicZone(cRider *)` | Matching | 97.92% | 192 |
 | `cSSXAudio::GetSongGroup` | Matching | 97.92% | 192 |
 | `cSSXAudio::EnterMap` | Matching | 97.92% | 192 |
-| `cSSXAudio::func_0028F3C8(int)` | Matching | 97.68% | 176 |
+| `cSSXAudio::MUSIC_EventIfChanged(int)` | Matching | 97.68% | 176 |
 | `cSSXAudio::MUSIC_Event(int)` | Matching | 97.45% | 160 |
 | `cSSXAudio::RestartFrontEndMusic` | Matching | 97.38% | 168 |
 | `cSSXAudio::MusicRequestCallback(cMonitorInstance *)` | Matching | 96.67% | 120 |
@@ -19389,7 +19389,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 98.80% | 336 |
 | `cSSXAudio::BigChallengeBegin(unsigned int)` | Matching | 98.79% | 512 |
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
-| `GetSpeechVolumeIdentifier(cSSXAudio*, int, char*)` | Matching | 98.61% | 288 |
+| `cSSXAudio::GetSpeechVolumeIdentifier(int, char *)` | Matching | 98.61% | 288 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |
 | `cSSXAudio::Lift(cRider *)` | Partial | 98.57% | 1288 |
 | `cSSXAudio::Wipeout(cRider *, float)` | Matching | 98.56% | 280 |
@@ -19407,7 +19407,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::TurboOff(cRider *)` | Matching | 97.22% | 144 |
 | `cSSXAudio::ResetAttachedSounds` | Matching | 97.06% | 136 |
 | `cSSXAudio::KnockdownSFX(cRider *)` | Matching | 97.06% | 136 |
-| `SpeechVolumeCallback(cSSXAudio*, int, eVolumeControl, int)` | Matching | 97.00% | 136 |
+| `cSSXAudio::UpdateSpeechVolume(int, int, int)` | Matching | 97.00% | 136 |
 | `cSSXAudio::GetGruntVol(cRider *)` | Matching | 96.88% | 128 |
 | `cSSXAudio::BeginAllRiderSound` | Matching | 96.67% | 120 |
 | `cSSXAudio::ResumeSFX` | Matching | 96.12% | 104 |
@@ -21593,7 +21593,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWorldPainterQuery::lookupRegion(cWorldPainterLayer *, float, float)` | Matching | 100.00% | 72 |
 | `tWPInGameData::blend(int &, int const &, float)` | Matching | 100.00% | 80 |
 | `tWPInGameData::blend(float &, float const &, float)` | Matching | 100.00% | 64 |
-| `func_002C1458()` | Matching | 100.00% | 8 |
+| `tWPInGameData::debugBlend` | Matching | 100.00% | 8 |
 | `tWPInGameData_MusicTrigger::Type` | Matching | 100.00% | 8 |
 | `tWPInGameData_MusicTrigger::Value` | Matching | 100.00% | 8 |
 | `tWPInGameData_Mix::MixPreset` | Matching | 100.00% | 8 |

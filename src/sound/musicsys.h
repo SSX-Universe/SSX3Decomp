@@ -141,11 +141,7 @@ public:
     void ClearSongPlaying(); // clears Unknown418 (what IsSongPlaying returns)
 
     void MUSIC_Pause(); // descriptive name
-    // The body of vtable slot 2 (unknownSlot2): starts a song under its own play-options level with the volume control.
-    void MUSIC_Play(const char* name, int bank, float* volControl, int load); // descriptive name
     void MUSIC_Start(const char* name, int bank, int load); // descriptive name
-    void MUSIC_Event(int value);
-    int func_002B3BC0(int value); // calls unknownSlot3 when the value changes
     void SetControl(int unused); // callers pass 0x7F
     void MUSIC_Stop(); // descriptive name
     void SetLatency(int value);
@@ -194,12 +190,12 @@ public:
     int MUSIC_IsFileLoaded(int force); // 1 when forced or the file load has finished
     int MUSIC_GetFileIndex();
 
-    // The slots at vtable +0x8 and +0x18 that cMusicSys calls on itself; their names aren't known. Slot 1 is pure in
-    // retail (_vt$9cMusicSys, 0x4838F8); slots 2-4 are MUSIC_Play, MUSIC_Event and func_002B3BC0.
+    // Slot 1 is pure in retail (_vt$9cMusicSys, 0x4838F8); cSSXAudio's is MusicBeatCallback.
     virtual int unknownSlot1(cController& controller) = 0;
-    virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
-    virtual void unknownSlot3(int value);
-    virtual int unknownSlot4(int value);
+    // Starts a song under its own play-options level with the volume control (descriptive name).
+    virtual void MUSIC_Play(const char* name, int bank, float* volControl, int load);
+    virtual void MUSIC_Event(int value);
+    virtual int MUSIC_EventIfChanged(int value); // descriptive name: calls MUSIC_Event when the value changes
 
     // virtual base pointer (cStreamSys) at 0x000
     /* 0x004 */ cSongConfiguration* mSongConfigurations[64];

@@ -1413,23 +1413,23 @@ INCLUDE_ASM("camera/race/racealgorithms", _$_16cCameraAlgorithm);
 // The out-of-line copy of the inline in camera/cameraalgorithms.h (#pragma implementation).
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", snap__21cBasicCameraAlgorithmi);
+INCLUDE_ASM("camera/race/racealgorithms", snap__16cCameraAlgorithmi);
 #ifdef SKIP_ASM
-void cBasicCameraAlgorithm::snap(int viewIndex)
+void cCameraAlgorithm::snap(int viewIndex)
 {
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__21cBasicCameraAlgorithm);
+INCLUDE_ASM("camera/race/racealgorithms", snapCurrent__16cCameraAlgorithm);
 #ifdef SKIP_ASM
-void cBasicCameraAlgorithm::snapCurrent()
+void cCameraAlgorithm::snapCurrent()
 {
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", update__21cBasicCameraAlgorithm);
+INCLUDE_ASM("camera/race/racealgorithms", update__16cCameraAlgorithm);
 #ifdef SKIP_ASM
-void cBasicCameraAlgorithm::update()
+void cCameraAlgorithm::update()
 {
 }
 #endif
@@ -1450,16 +1450,16 @@ t4Vector cCameraAlgorithm::getTargetPos()
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", getRaceCamFinalPhaseData__21cBasicCameraAlgorithmP22cRaceCamFinalPhaseData);
+INCLUDE_ASM("camera/race/racealgorithms", getRaceCamFinalPhaseData__16cCameraAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cBasicCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cCameraAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 {
 }
 #endif
 
-INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__21cBasicCameraAlgorithmb);
+INCLUDE_ASM("camera/race/racealgorithms", doRaceCamFinalPhase__16cCameraAlgorithmb);
 #ifdef SKIP_ASM
-void cBasicCameraAlgorithm::doRaceCamFinalPhase(bool finalPhase)
+void cCameraAlgorithm::doRaceCamFinalPhase(bool finalPhase)
 {
 }
 #endif

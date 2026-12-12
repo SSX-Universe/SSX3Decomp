@@ -415,12 +415,12 @@ public:
     virtual void DrawFrame() = 0; // slot 20 (PSP name)
     virtual void PushViewport() = 0; // slot 21 (PSP name)
     virtual void PopViewport() = 0;
-    virtual void SetViewportWindow(float x, float y, float w, float h, bool flag); // slot 23 (PSP name and order)
+    virtual void SetViewportWindow(float x, float y, float w, float h, bool flag) = 0; // slot 23 (PSP name and order)
     // slots 24 and 25 (PSP names, from the calls in cAvalanche::render)
-    virtual void SetViewportWindow(const tRect& rect, bool flag);
+    virtual void SetViewportWindow(const tRect& rect, bool flag) = 0;
     virtual void SetViewportPerspective(float fov, float nearPlane, float farPlane) = 0;
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
-                                         float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
+                                         float farZ, bool unknown1, bool unknown2) = 0; // slot 26 (PSP name)
     virtual void SetViewportZBias(float bias, const t4Vector& pos) = 0; // slot 27 (PSP name and signature)
     virtual tRect GetViewportWindow() = 0; // slot 28 (PSP name, from cSplashManager::render)
     virtual float GetViewportFOV() = 0; // slot 29 (PSP name and order; returns the FOV cRider::updateLOD uses)
@@ -428,32 +428,32 @@ public:
     virtual void GetViewportPerspective(float& fov, float& zNear, float& zFar) = 0;
     virtual void PushView() = 0; // slot 31 (PSP name)
     virtual void PopView() = 0;
-    virtual void SetView(float fov, float nearPlane, float farPlane, const t4Vector& position);
-    virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
+    virtual void SetView(float fov, float nearPlane, float farPlane, const t4Vector& position) = 0;
+    virtual void SetView(const t4Matrix& view) = 0; // slot 34 (PSP name)
     virtual const t4Matrix& GetView() = 0; // slot 35: the view matrix (cLensFxMan::ProcessLens)
     virtual void AppendView(const t4Matrix& view) = 0;
     virtual void IdentityView() = 0; // slot 37 (PSP name, from the PSP call in cTransitionMan::render)
     virtual void TranslateView(const t4Vector& translation) = 0;
     virtual void RotateView(float angle, const t4Vector& axis) = 0;
-    virtual void SetTVDisplayFormat(GMDisplayFormat format); // slot 40 (PSP name): cVidEngine restores its saved one
-    virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 41 (PSP name)
+    virtual void SetTVDisplayFormat(GMDisplayFormat format) = 0; // slot 40 (PSP name): cVidEngine restores its saved one
+    virtual void SetTVDisplayFormat(const tTVDisplayFormat& format) = 0; // slot 41 (PSP name)
     virtual const tTVDisplayFormat& GetTVDisplayFormat() = 0; // slot 42 (PSP name)
     virtual t4Matrix GetNetMatrix() = 0; // slot 43 (PSP name)
     // Slots 44-61 follow the PSP cGraphicsMan declaration order (anchored by AddTexture, RemoveTexture and the
     // screen grab slots); the PS2 overrides' code agrees with each name.
     virtual void InitTextures(int memType) = 0;      // slot 44 (PSP name)
     virtual void SetTextureMemType(int memType) = 0; // slot 45 (PSP name)
-    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
+    virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index) = 0; // slot 46 (PSP name)
     // slot 47 (PSP name and signature): makes a texture from raw pixels and a palette. The formats are
     // eGMTexelFormat and eGMClutFormat values.
     virtual int AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int unknown, int texelFormat, int clutFormat, const char* clut,
-                           eGMTexLockType lockType, bool flag, int index);
+                           eGMTexLockType lockType, bool flag, int index) = 0;
     // slot 48 (PSP name, by its order and arguments): replaces a texture with a shape
-    virtual void SetNewTextureData(int textureId, const SHAPE* shape, bool copy);
+    virtual void SetNewTextureData(int textureId, const SHAPE* shape, bool copy) = 0;
     // slot 49 (PSP name): replaces a texture's pixels. The formats are eGMTexelFormat and eGMClutFormat values.
     virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
-                                   unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
+                                   unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy) = 0;
     virtual void RemoveTexture(int textureId) = 0;
     virtual bool IsValidTexture(int textureId) = 0;                               // slot 51 (PSP name)
     virtual int AddLockedFrameTexture(int width, int height, int texelFormat) = 0; // slot 52 (PSP name)
@@ -493,7 +493,7 @@ public:
     // bool) where the PS2 calls this slot; the PSP method order RenderTriStrip, RenderEyeTriStrip, RenderLineStrip x2,
     // RenderSplineFast fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tBxVertex has the
     // tBxVertex layout.
-    virtual void RenderLineStrip(int numVertices, const struct tBxVertex* vertices, int unknown);
+    virtual void RenderLineStrip(int numVertices, const struct tBxVertex* vertices, int unknown) = 0;
     virtual void RenderLineStrip(int numVertices, char* vertices, float width) {} // slot 74 (PSP name and signature)
     // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
@@ -502,22 +502,22 @@ public:
     // slot 78 (PSP name, from the PSP's slot order DeleteGridMesh, DrawSprite, DrawRotatedSprite): the PS2 call
     // in cBoardSparkFX::render draws one sprite at a position, with a size, a UV range and a colour.
     virtual void DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0, const t2Vector& uv1,
-                            const tARGB& colour);
+                            const tARGB& colour) = 0;
     // slot 79: draws a rotated textured quad, count times (PSP signature)
     virtual void DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
-                                   const t2Vector& uv1, const tARGB& colour, float rotation, int count);
+                                   const t2Vector& uv1, const tARGB& colour, float rotation, int count) = 0;
     // slot 80 (PSP name): draws str with font at a screen position
     virtual void DrawString3D(cFont& font, float x, float y, const char* str, float scaleX, float scaleY,
-                              float uScale, float vScale, const tARGB& colour, float z);
+                              float uScale, float vScale, const tARGB& colour, float z) = 0;
     // slot 81: the same for a UTF-16 string (cFont::text's overload calls it)
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
-                              float uScale, float vScale, const tARGB& colour, float z);
+                              float uScale, float vScale, const tARGB& colour, float z) = 0;
     // slot 82 (PSP name, from the PSP call in cStaticEmitter::render)
     virtual void RenderParticleEmitter(const tParticleEmitter& emitter) = 0;
     // slot 83: the same for a cDynamicEmitter (PSP name and call)
-    virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
+    virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter) = 0;
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
-    virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
+    virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter) = 0;
     // slots 85 and 86 (PSP names, cPSPGraphicsMan; PSP method order): cSnowBox::render's two box types
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data) = 0;
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data) = 0;
@@ -540,13 +540,13 @@ public:
     // slot 95 (PSP name and signature): draws an instance's model.
     virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                              const t4Matrix& transform, float alpha, const t4Matrix* animMats,
-                             const t4Matrix* animMats2, int flags);
+                             const t4Matrix* animMats2, int flags) = 0;
     // slot 96 (PSP name and signature): draws an instance's model with no material block.
     virtual void RenderModel(const tInstanceRecord* instance, const t4Matrix* animMats, const t4Matrix* textureMat,
                              int flags);
     // slot 97 (PSP name and signature): the corners, UVs and colours of one quad of an instance's mesh.
     virtual void GetMeshQuad(const tInstanceRecord* instance, int quad, t3Vector* verts, t2Vector* uvs,
-                             tARGB* colours);
+                             tARGB* colours) = 0;
     virtual void SetShinyBoarder(bool shiny) {}
     // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
     virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown) = 0;

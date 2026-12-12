@@ -356,7 +356,6 @@ public:
     virtual const char* getRewardName(const void* reward);
     virtual const char* getIconsFileName();
     virtual int getIconID(int index);
-    virtual const cTextureElement* getTextureElement(int index);
     virtual void allocRewards();
     virtual void purgeRewards();
 
@@ -461,7 +460,8 @@ inline int cFEStateRewardGalleryCheatChars::getIconID(int index) {
     return -1;
 }
 
-inline const cTextureElement* cFEStateRewardGalleryConceptArts::getTextureElement(int index)
+// The default: no texture (retail's concept art, poster, trading card, toy and video pages all use it).
+inline const cTextureElement* cFEStateRewardGalleryBase::getTextureElement(int index)
 {
     return 0;
 }

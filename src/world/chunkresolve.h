@@ -373,7 +373,7 @@ public:
     virtual bool resolveModel(tModelRecord* model);
     virtual bool resolveModelHeirarchy(tModelRecord* model);
     virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);
-    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
+    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model) { return true; }
     virtual bool resolveMaterial(tMaterialRecord* material);
     virtual bool resolveMaterialBlocks(int count, tMaterialBlockRecord* blocks);
     virtual bool resolveAnimation(tAnimRecord* anim, void* base);
@@ -403,7 +403,6 @@ public:
     virtual void init(nash::Nash* nash);
     virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
     virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
-    virtual bool resolveMeshContext(tMeshContextRecord* context, tModelRecord* model);
     virtual bool resolveModel(tModelRecord* model);
     bool relocateModel(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();

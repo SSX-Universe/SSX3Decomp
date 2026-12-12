@@ -22,7 +22,7 @@ INCLUDE_ASM("inline/festaterewards_1DF9D8", isIconsLoaded__25cFEStateRewardGalle
 
 INCLUDE_ASM("inline/festaterewards_1DF9D8", getIconID__31cFEStateRewardGalleryCheatCharsi);
 
-INCLUDE_ASM("inline/festaterewards_1DF9D8", getTextureElement__32cFEStateRewardGalleryConceptArtsi);
+INCLUDE_ASM("inline/festaterewards_1DF9D8", getTextureElement__25cFEStateRewardGalleryBasei);
 
 INCLUDE_ASM("inline/festaterewards_1DF9D8", isRewardsLoaded__25cFEStateRewardGalleryBase);
 

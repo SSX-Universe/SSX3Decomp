@@ -10,10 +10,7 @@ INCLUDE_ASM("inline/chunkresolve_3ADC18", _$_13cChunkResolve);
 
 #include "world/chunkresolve.h"
 
-INCLUDE_ASM("inline/chunkresolve_3ADC18", resolveMeshContext__16cPS2ChunkResolveP18tMeshContextRecordP12tModelRecord);
+INCLUDE_ASM("inline/chunkresolve_3ADC18", resolveMeshContext__13cChunkResolveP18tMeshContextRecordP12tModelRecord);
 #ifdef SKIP_ASM
-bool cPS2ChunkResolve::resolveMeshContext(tMeshContextRecord* context, tModelRecord* model)
-{
-    return true;
-}
+// The out-of-line copy of the chunkresolve.h inline (cPS2ChunkResolve inherits it).
 #endif

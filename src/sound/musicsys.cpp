@@ -720,13 +720,13 @@ void cMusicSys::MUSIC_Event(int value)
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", func_002B3BC0__9cMusicSysi);
+INCLUDE_ASM("sound/musicsys", MUSIC_EventIfChanged__9cMusicSysi);
 #ifdef SKIP_ASM
-int cMusicSys::func_002B3BC0(int value)
+int cMusicSys::MUSIC_EventIfChanged(int value)
 {
     int changed = 0;
     if (Unknown418 && value != Unknown41C) {
-        unknownSlot3(value);
+        MUSIC_Event(value);
         Unknown41C = value;
         changed = 1;
     }
@@ -1245,7 +1245,7 @@ void MUSIC_PlayPreview(void* music, int song)
 {
     cMusicSys* sys = static_cast<cMusicSys*>(music);
     if (sys->mSongConfigurations[song]->mPreview >= 0) {
-        sys->unknownSlot3(sys->mSongConfigurations[song]->mPreview);
+        sys->MUSIC_Event(sys->mSongConfigurations[song]->mPreview);
     }
 }
 #endif

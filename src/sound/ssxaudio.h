@@ -158,18 +158,19 @@ class cSSXAudio : public cController {
 public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
     ~cSSXAudio();
-    // cSpeechSys's two pure slots, which cSSXAudio fills (its constructor sets the speech vtable at 0x571C).
-    virtual int unknownSlot1(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
-    // The body of that slot (in _vt$9cSSXAudio$10cSpeechSys): starts the stream and its monitor instance with
-    // the given position, radius and two-player pan; returns the stream handle (negative when it fails).
-    int PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
-    virtual void unknownSlot4();
-    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688: the bodies are MusicBeatCallback,
-    // MUSIC_Play, MUSIC_Event and func_0028F3C8). With -fno-rtti these give cSSXAudio its own cMusicSys vtable.
+    // cSpeechSys's four slots, all overridden (_vt$9cSSXAudio$10cSpeechSys; the constructor sets it at 0x571C).
+    // PlayPositional starts the stream and its monitor instance with the given position, radius and two-player
+    // pan; returns the stream handle (negative when it fails).
+    virtual int PlayPositional(int stream, const char* name, int offset, t4Vector* position, int priority, void* ptr, float radius, int pan, int side);
+    virtual int GetSpeechVolumeIdentifier(int channel, char* name);
+    virtual float* UpdateSpeechVolume(int channel, int identifier, int unknown2);
+    virtual void UpdateQueuedSpeech(); // runs one queued speech event
+    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688). Slot 1's body is
+    // MusicBeatCallback (see docs/problematic_functions.md: the callback's argument types disagree).
     virtual int unknownSlot1(cController& controller);
-    virtual void unknownSlot2(const char* name, int unknown1, float* volume, int unknown2);
-    virtual void unknownSlot3(int value);
-    virtual int unknownSlot4(int value);
+    virtual void MUSIC_Play(const char* name, int bank, float* volControl, int load);
+    virtual void MUSIC_Event(int value);
+    virtual int MUSIC_EventIfChanged(int value); // descriptive name
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
     void WorldSound(struct tInstanceRecord* inst, int soundId); // PSP names
@@ -328,8 +329,6 @@ public:
     void PlayPeakSong(int index);
     void ExitMusicZone(int code, cRider* rider);
     bool ReleaseMusicZone(cRider* rider);
-    void MUSIC_Event(int value);
-    int func_0028F3C8(int value);
     void StopMapMusic();
     void SetMapLocation(int location);
     void EnterMap();
@@ -689,7 +688,6 @@ public:
     void PlayPAMedals();
     int GetRiderRelationship(cRider* rider, cRider* other);
     int OnInSeqKeyEvent(int event);
-    void UpdateQueuedSpeech(); // runs one queued speech event
     void LoadGruntBank(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
     void PlayBumpGrunt(cRider* rider, int local);
     void PlayGrunt(cRider* rider, int unknown1, int unknown2);
@@ -703,7 +701,6 @@ public:
     int MusicTransitionCallback(class cMonitorInstance* instance);
     void UpdateMusicFadeIn();
     int ResetMusicLevel(class cRider* rider);
-    void MUSIC_Play(const char* name, int bank, float* volControl, int load); // overrides cMusicSys slot 2
     int MusicRequestCallback(class cMonitorInstance* instance); // sound/ssxMusic
     int DJIntroCallback(class cMonitorInstance* instance); // sound/ssxMusic
     int IsSpeechPlaying(int arg);

@@ -138,7 +138,7 @@ public:
     virtual tPose getPose() = 0;
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
-    virtual void update() = 0;
+    virtual void update(); // empty; cChaseAlgorithm makes it pure again
     virtual t4Vector getTargetPos(); // slot 6
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data); // slot 7
     virtual void doRaceCamFinalPhase(bool finalPhase);                   // slot 8
@@ -331,11 +331,6 @@ public:
     cBasicCameraAlgorithm();
     virtual ~cBasicCameraAlgorithm() {} // inline: the cManual/cEditor destructors expand it
     virtual tPose getPose();
-    virtual void snap(int viewIndex);
-    virtual void snapCurrent();
-    virtual void update();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
-    virtual void doRaceCamFinalPhase(bool finalPhase);
     t4Vector getPosition();
     void setPosition(const t4Vector& position);
     void setPitch(float pitch);
@@ -370,6 +365,7 @@ class cRiderCameraTarget;
 class cChaseAlgorithm : public cCameraAlgorithm {
 public:
     cChaseAlgorithm();
+    virtual void update() = 0; // pure again here (retail's cLookAtChaseAlgorithm vtable)
     virtual t4Vector getTargetPos();
     virtual void setTarget(cRiderCameraTarget* target); // slot 12
     /* 0x14 */ char Unknown14[0xC];
