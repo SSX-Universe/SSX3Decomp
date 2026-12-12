@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,892 | 98.81% |
-| Partial | 165 | 1.17% |
+| Matching | 13,893 | 98.82% |
+| Partial | 164 | 1.17% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,808,716 of 3,135,756 bytes (89.57%).
+Code matched: 2,809,900 of 3,135,756 bytes (89.61%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -583,7 +583,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/slinklst` | 5 | 0 | 0 | 5 |
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
-| `sound/banksys` | 4 | 1 | 0 | 5 |
+| `sound/banksys` | 5 | 0 | 0 | 5 |
 | `sound/midisys` | 4 | 1 | 0 | 5 |
 | `ui/textureelement` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
@@ -18713,15 +18713,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/banksys`
 
-4 matching, 1 partial, 0 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `cBankSys::SFX_End` | Matching | 99.61% | 1184 |
 | `cBankSys::Play2DCallbackWithPitchMult(cMonitorInstance *)` | Matching | 99.52% | 864 |
 | `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 99.50% | 832 |
 | `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.93% | 416 |
 | `cBankSys::~cBankSys(void)` | Matching | 98.82% | 376 |
-| `cBankSys::SFX_End` | Partial | 92.72% | 1184 |
 
 ### `sound/controller`
 
@@ -18894,7 +18894,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.89% | 408 |
 | `cCrowdSys::MIDI_Open(int, char *)` | Matching | 99.35% | 616 |
 | `cMidiSys::~cMidiSys(void)` | Matching | 98.82% | 376 |
-| `cCrowdSys::MIDI_Play` | Partial | 96.53% | 1136 |
+| `cCrowdSys::MIDI_Play` | Partial | 98.43% | 1136 |
 
 ### `sound/monitor`
 
