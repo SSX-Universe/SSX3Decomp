@@ -1261,10 +1261,10 @@ void cOVStateHUD1P::onRender2D()
     if (mRenderFlags & 0x20000) {
         tRect box;
         renderMultiText(Unknown428, defs, kHUD_Message, mMessage, 0, &box);
-        box.H += 10.0f;
+        box.X -= 5.0f;
         box.W += 10.0f;
         box.Y -= 5.0f;
-        box.X -= 5.0f;
+        box.H += 10.0f;
         tARGB colour = kMessageBkgdColour;
         t2Vector pos(box.X, box.Y);
         t2Vector size(box.W, box.H);
@@ -1441,11 +1441,12 @@ void cOVStateHUD1P::onRender2D()
                         t2Vector pop;
                         if (frame > 0.0f) {
                             scaleMul = &pop;
-                            pop.x = popScale(frame, 0.2f);
-                            pop.y = pop.x;
+                            float s = popScale(frame, 0.2f);
+                            pop = t2Vector(s, s);
                         }
+                        // The goal turns the success colour once the challenge is beaten.
                         tARGB colour = kPtChallengeSuccessColour;
-                        renderText(mpHUDFont, defs, 23, goal, i, scaleMul, 0, &colour);
+                        renderText(mpHUDFont, defs, 23, goal, i, scaleMul, 0, info->beatPointChallenge ? &colour : 0);
                     }
                     if ((flags & 0x8000001) == 0x8000001) {
                         cAI* ai = SSXApp->getGame()->getAI();

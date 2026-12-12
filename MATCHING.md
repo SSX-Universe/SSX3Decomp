@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 83.80% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 84.63% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
