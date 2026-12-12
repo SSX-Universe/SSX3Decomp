@@ -194,6 +194,10 @@ UNIT_CFLAGS = {
                "src/decoder/ps2/rcmp_ps2_sony_codec.cpp": " -fno-force-addr",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
+               # GetChunk: same inlined little-endian read (lbu 0x4(s0) direct, the rest through a kept block+4 pointer)
+               "src/realcore/file/cmn/streamplus.cpp": " -fno-force-addr",
+               # iFILESYS_ExecCommand: retail reloads handle->name (its +0x10 address) for the second strchr
+               "src/realcore/file/ps2/filesys.cpp": " -fno-force-addr",
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
                "src/realcore/codec/cmn/unpack.cpp": " -fno-force-addr",
                # The RCMP movie library was built with RTTI, unlike the game code: word 1 of its retail vtables
