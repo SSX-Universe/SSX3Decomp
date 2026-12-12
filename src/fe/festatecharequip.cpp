@@ -133,7 +133,7 @@ int cFEStateCharEquip::compareItems(const void* first, const void* second)
 
 INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
 #ifdef SKIP_ASM
-// 97.57%: same behaviour; two runs of member stores are scheduled in another order. See docs/problematic_functions.md.
+// 97.60%: same behaviour; three zero member stores are scheduled in another order. See docs/problematic_functions.md.
 cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch) : cFEState(engine)
 {
     mCharPos.x = -105.0f;
@@ -170,13 +170,13 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mpPointsBarValue = 0;
     mpPointsCost = 0;
     mBoardRotation = 0;
-    mOldPreviewTexture = -1;
-    mCameraState = 1;
     Unknown95C = -1;
     mFileSlot = -1;
     mIconTexture = -1;
     mPreviewSlot = -1;
     mPreviewTexture = -1;
+    mOldPreviewTexture = -1;
+    mCameraState = 1;
     MEM_fill(mFolderStack, gRootBoltFolder, 0x50);
     mCurrentStackPos = 0;
     for (int i = 0; i < 6; i++) {
