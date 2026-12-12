@@ -8,6 +8,9 @@
 #include "worldpainter/worldpainterman.h"
 #include "eamath.h"
 
+// .sdata
+void* gTransitionObjPool = 0;
+
 // Sets up the screen UVs the transitions draw with.
 void FigureOutTransitionUVs();
 

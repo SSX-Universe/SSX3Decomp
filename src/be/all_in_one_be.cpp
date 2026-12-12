@@ -14,6 +14,11 @@
 #include "be/berules.h"
 #include "worldpainter/worldpainterquery.h"
 
+#ifndef SKIP_ASM
+// .sdata: a word whose address only func_0015B028 (a static initialiser, still asm) takes.
+unsigned int D_004A1278 = 0x0;
+#endif
+
 INCLUDE_ASM("be/all_in_one_be", func_0015AFE8__FPCce);
 #ifdef SKIP_ASM
 // A variadic stub (retail has its debug printing compiled out) that returns its format string.

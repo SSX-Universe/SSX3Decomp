@@ -19,6 +19,10 @@ static tWorldPainterRegionType UnknownInvalidRegionType(-1, 0xFFFFFF);
 
 #include "confman/cfm_sav.h"
 
+// .sdata
+unsigned int* gameanimcmphack = 0;
+cGameAnimMap* cGameAnimMap::TheGameAnimMap = 0;
+
 // The game animation names that GameAnimNames points at.
 INCLUDE_RODATA("animation/gameanimmap", D_0048A5E0);
 INCLUDE_RODATA("animation/gameanimmap", D_0048A5F0);

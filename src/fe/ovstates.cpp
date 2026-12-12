@@ -52,6 +52,10 @@
 #include <stdio.h>
 #include <string.h>
 
+// .sdata
+int cOVStateManager::mMiscData = 0;
+bool cOVStateManager::mShowPeakPassOverlay = 0;
+
 // The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
 extern const char* kOverlayOptionLabelNames[];
 // Declared with 2 entries although up to 5 may be indexed (only [0] is read in retail): an object of 8 bytes or
