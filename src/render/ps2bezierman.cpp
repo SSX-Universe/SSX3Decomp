@@ -181,14 +181,8 @@ void cPS2BezierMan::AddPatch(tPatchRecord* patch, const unsigned char* lod, cons
 
 INCLUDE_ASM("render/ps2bezierman", DrawPatches__13cPS2BezierMan);
 #ifdef SKIP_ASM
-// The angle in [0, 2 pi) of x radians, as DrawPatches wraps it.
-static inline float DrawPatches_wrap(float x)
-{
-    float turns = x * 0.15915494f;
-    turns -= static_cast<int>(turns);
-    x = turns * 6.2831855f;
-    return x;
-}
+// The fractional part of x (DrawPatches wraps its angles to [0, 2 pi) with it).
+static inline float DrawPatches_frac(float x) { return x - static_cast<int>(x); }
 
 // The byte hash of a key that the defer manager's tables use.
 static inline unsigned char DrawPatches_hash(int key)
@@ -245,8 +239,10 @@ void cPS2BezierMan::DrawPatches()
     camera.transposeInverse();
     t4Vector position = camera.getOffset();
 
-    float angleA = DrawPatches_wrap(position.y * kBezierDepthBias);
-    float angleB = DrawPatches_wrap(position.x * kBezierDepthBias);
+    float angleA = position.y * kBezierDepthBias;
+    float angleB = position.x * kBezierDepthBias;
+    angleA = DrawPatches_frac(angleA * 0.15915494f) * 6.2831855f;
+    angleB = DrawPatches_frac(angleB * 0.15915494f) * 6.2831855f;
     float sinA, cosA, sinB, cosB;
     EA::Math::fSinCos(angleA, sinA, cosA);
     EA::Math::fSinCos(angleB, sinB, cosB);
@@ -257,9 +253,12 @@ void cPS2BezierMan::DrawPatches()
         Unknown360 = rotation * gPatchBaseMatrix;
     }
 
-    float spinX = DrawPatches_wrap(position.y * cDetailSystem::m_SpinScale);
-    float spinY = DrawPatches_wrap(position.x * cDetailSystem::m_SpinScale);
-    float spinZ = DrawPatches_wrap(position.z * cDetailSystem::m_SpinScale);
+    float spinX = position.y * cDetailSystem::m_SpinScale;
+    float spinY = position.x * cDetailSystem::m_SpinScale;
+    float spinZ = position.z * cDetailSystem::m_SpinScale;
+    spinX = DrawPatches_frac(spinX * 0.15915494f) * 6.2831855f;
+    spinY = DrawPatches_frac(spinY * 0.15915494f) * 6.2831855f;
+    spinZ = DrawPatches_frac(spinZ * 0.15915494f) * 6.2831855f;
     float sinX, cosX, sinY, cosY, sinZ, cosZ;
     EA::Math::fSinCos(spinX, sinX, cosX);
     EA::Math::fSinCos(spinY, sinY, cosY);
