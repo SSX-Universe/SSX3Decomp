@@ -3120,7 +3120,7 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 91.21%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
+// 93.15%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
@@ -3253,7 +3253,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             const tMeshContextRecord* context = mesh->m_pContexts[j].m_pContext;
             const tMaterialRecord* material = materialIds[context->m_sMaterialIndex].m_pMaterial;
             int matFlags = material->Unknown0C;
-            if (context->m_iFlags & 0x80000) {
+            if (context->m_sFlags & 8) {
                 matFlags |= 0x40000;
             }
             m_pCurrentDrawState->m_textureState.m_texid[0] = material->m_sTexture;
@@ -3416,9 +3416,10 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             if (alpha == 1.0f) {
                 if (slot != 0) {
                     cPS2DeferManager* deferMan = mpDeferMan;
+                    tTexKeyPair pair;
+                    pair.set(m_pCurrentDrawState->m_textureState.m_texid[0], m_pCurrentDrawState->m_textureState.m_texid[1]);
                     cTexKey key;
-                    reinterpret_cast<tTexKeyPair*>(&key)->Ids.U = m_pCurrentDrawState->m_textureState.m_texid[0];
-                    reinterpret_cast<tTexKeyPair*>(&key)->Ids.V = m_pCurrentDrawState->m_textureState.m_texid[1];
+                    key.Value = pair.Value;
                     slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
                     int unknown = deferMan->Unknown69CC0;

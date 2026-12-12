@@ -182,8 +182,11 @@ struct tSphTreeList {
 // One draw context of a mesh (PSP names). Only the members used by decompiled code are declared.
 struct tMeshContextRecord {
     union {
-        /* 0x0 */ short m_sMaterialIndex;
-        /* 0x0 */ int m_iFlags; // bits 17-18 ask for the extra packets (cPS2ChunkResolve)
+        struct {
+            /* 0x0 */ short m_sMaterialIndex;
+            /* 0x2 */ short m_sFlags; // PSP name; bit 3 asks for the extra texture state (RenderModel)
+        };
+        /* 0x0 */ int m_iFlags; // both shorts as one word: bits 17-18 (m_sFlags 1-2) ask for the extra packets (cPS2ChunkResolve)
     };
     /* 0x4 */ int m_iPacketData; // an offset into the model's DMA chains
 };
