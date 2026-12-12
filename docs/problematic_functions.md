@@ -801,7 +801,8 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   arms (no change). Retail does not cross-jump the lose-focus event_hl/course_hl tails, while ours does. DevvyDont
   keeps them apart only with fake vtable classes whose setVisible returns different types (not used).
 
-## ai/riderhandler: `__13cRiderHandleri` (97.89%)
+## ai/riderhandler: `__13cRiderHandleri` (99.51%)
+- 2026-12-12 (opus-hard-2): two stores were missing. cRailslideMotionState::SplineID is a tInvalidResourceID (retail stores -1 when the member is built, then again in the ctor body), and cGateControl has the PSP ctor `GateState = kGS_GateRock` (0x0040E69C): 98.47% -> 99.51%, the store counts now agree.
 
 - **Best:** 97.89% (`scripts/check_func.py ai/riderhandler __13cRiderHandleri`).
 - **Matches:** frame (0x1270), every base ctor call, the cRailslideMotion inline body, and the hand-written tail

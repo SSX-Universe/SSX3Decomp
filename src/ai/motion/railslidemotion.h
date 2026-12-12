@@ -19,7 +19,7 @@ struct cRailslideMotionState {
     /* 0x18 */ float RailOffCenter;
     /* 0x1C */ float CrookedSlideAngle;
     /* 0x20 */ bool ForceNaturalAir;
-    /* 0x24 */ tResourceID SplineID;
+    /* 0x24 */ tInvalidResourceID SplineID; // starts invalid (retail stores -1 before the ctor body sets it again)
     /* 0x30 */ t4Vector PrevPos;
     /* 0x40 */ float StuckSec;
 };

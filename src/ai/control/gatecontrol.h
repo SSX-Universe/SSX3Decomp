@@ -40,6 +40,8 @@ public:
 // virtually; its pointer to the shared cRider comes after its own state (0x14). Size 0x20 on the PS2 (without cRider).
 class cGateControl : public cGateControlState, virtual public cRider {
 public:
+    // PSP ctor body (0x0040E69C); retail inlines it into the cRiderHandler ctor.
+    cGateControl() { GateState = kGS_GateRock; }
     void gainFocus(eControlState prev);
     void update(const tGateCmd& cmd);
     void doGateRock(const tGateCmd& cmd);
