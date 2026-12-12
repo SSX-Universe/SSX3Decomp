@@ -114,59 +114,59 @@ public:
     static void DeleteInstance(cMemCard* pMemCard);
 
     virtual ~cMemCard() {}
-    virtual void Init();
-    virtual void Update();
-    virtual int GetDevice();
-    virtual void CheckDevice(int device);
+    virtual void Init() = 0;
+    virtual void Update() = 0;
+    virtual int GetDevice() = 0;
+    virtual void CheckDevice(int device) = 0;
     virtual void GetDir(const char* dir);
     virtual void GetDir(const unsigned short* dir);
-    virtual void Format();
-    virtual bool DidFormatFail();
-    virtual void DeleteFileSlot(int slot);
-    virtual bool IsBusy();
-    virtual void CleanUp();
-    virtual int GetNumFiles();
-    virtual void GetTitleString(int slot, unsigned short* title);
-    virtual void GetFileDate(int slot, unsigned short* date);
-    virtual void GetFileTime(int slot, unsigned short* time);
-    virtual int GetLastSavedFile();
-    virtual int GetDataSize();
-    virtual void SetDataSize(int size);
-    virtual int GetFreeSpace();
-    virtual int GetTotalSpace();
+    virtual void Format() = 0;
+    virtual bool DidFormatFail() = 0;
+    virtual void DeleteFileSlot(int slot) = 0;
+    virtual bool IsBusy() = 0;
+    virtual void CleanUp() = 0;
+    virtual int GetNumFiles() = 0;
+    virtual void GetTitleString(int slot, unsigned short* title) = 0;
+    virtual void GetFileDate(int slot, unsigned short* date) = 0;
+    virtual void GetFileTime(int slot, unsigned short* time) = 0;
+    virtual int GetLastSavedFile() = 0;
+    virtual int GetDataSize() = 0;
+    virtual void SetDataSize(int size) = 0;
+    virtual int GetFreeSpace() = 0;
+    virtual int GetTotalSpace() = 0;
     virtual int SpaceRequired(int);
     virtual int SpaceRequired();
-    virtual int GetBlockSize();
-    virtual int GetFreeDirEntries();
+    virtual int GetBlockSize() = 0;
+    virtual int GetFreeDirEntries() = 0;
     virtual bool IsDeviceChanged(int device) { return true; } // the device parameter is from PS2 code
     virtual void ClearDeviceChanges(int device) {} // the device parameter is from PS2 code
     virtual void SetAllDevicesChanged() {}
-    virtual void StartFileSlotRead(int slot, char* data, int size);
-    virtual void ReadData(char* data, int size);
-    virtual int IsReadWaiting();
-    virtual void SetReadClose();
-    virtual void SetReadFailed();
+    virtual void StartFileSlotRead(int slot, char* data, int size) = 0;
+    virtual void ReadData(char* data, int size) = 0;
+    virtual int IsReadWaiting() = 0;
+    virtual void SetReadClose() = 0;
+    virtual void SetReadFailed() = 0;
     virtual void CreateFileSlot(const char* name);
     virtual void CreateFileSlot(const unsigned short* name);
     virtual void StartFileSlotWrite(const char* name, char* data, int size);
     virtual void StartFileSlotWrite(const unsigned short* name, char* data, int size);
     virtual void StartFileSlotWrite(int slot, char* data, int size);
-    virtual void SetFileSlotInfo(const char* name, int unknown);
-    virtual void SetBrokenFile(int slot);
-    virtual void WriteData(char* data, int size);
-    virtual int IsWriteWaiting();
-    virtual void SetWriteClose();
-    virtual void SetWriteFailed();
+    virtual void SetFileSlotInfo(const char* name, int unknown) = 0;
+    virtual void SetBrokenFile(int slot) = 0;
+    virtual void WriteData(char* data, int size) = 0;
+    virtual int IsWriteWaiting() = 0;
+    virtual void SetWriteClose() = 0;
+    virtual void SetWriteFailed() = 0;
     virtual void SetTitleString(const unsigned short* title);
     virtual void SetTitleString(int);
-    virtual void ClearCardChanged();
+    virtual void ClearCardChanged() = 0;
     virtual bool IsInvalid(int device);
     virtual bool IsInvalid();
     virtual bool IsDamaged(int device);
     virtual bool IsDamaged();
     virtual bool IsAvailable(int device);
     virtual bool IsAvailable();
-    virtual bool IsUsable(int device); // descriptive name: not invalid or damaged, formatted and available (no PSP name)
+    virtual bool IsUsable(int device) = 0; // descriptive name: not invalid or damaged, formatted and available (no PSP name)
     virtual bool IsFormatted();
     virtual bool IsFormatted(int device);
     virtual bool IsEncodingCorrect(int device);
@@ -175,19 +175,19 @@ public:
     virtual bool IsWrongDevice(int device);
     virtual bool IsRemovable(int device);
     virtual bool IsRemovable();
-    virtual bool CardChanged();
-    virtual void GetStatus(unsigned short* text); // the status line for the current device
-    virtual bool IsFileSlotBroken(int slot);
-    virtual bool IsFileSlotDisabled(int slot);
-    virtual bool HasFileName(int slot);
-    virtual int GetMaxFiles();
-    virtual int GetMaxDevices();
-    virtual void GetDeviceName(int device, unsigned short* name, int size);
-    virtual void GetDeviceNameRaw(int device, unsigned short* name, int size);
-    virtual bool HasCustomDeviceName();
-    virtual bool DidErrorOccur();
+    virtual bool CardChanged() = 0;
+    virtual void GetStatus(unsigned short* text) = 0; // the status line for the current device
+    virtual bool IsFileSlotBroken(int slot) = 0;
+    virtual bool IsFileSlotDisabled(int slot) = 0;
+    virtual bool HasFileName(int slot) = 0;
+    virtual int GetMaxFiles() = 0;
+    virtual int GetMaxDevices() = 0;
+    virtual void GetDeviceName(int device, unsigned short* name, int size) = 0;
+    virtual void GetDeviceNameRaw(int device, unsigned short* name, int size) = 0;
+    virtual bool HasCustomDeviceName() = 0;
+    virtual bool DidErrorOccur() = 0;
     virtual bool FileExistsError() { return false; }
-    virtual bool unknownSlot75(); // cFEMemCard::displayFileOK needs it true; no PSP name
+    virtual int func_002D39B0() = 0; // slot 75 (unnamed; cPS2MemCard's returns Unknown003C): cFEMemCard::displayFileOK needs it set
 };
 
 // The memory card overlay. Size 0x74C, with the vtable pointer at the end (0x748). Most PS2 offsets differ

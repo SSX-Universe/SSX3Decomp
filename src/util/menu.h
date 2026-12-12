@@ -87,8 +87,8 @@ public:
     virtual ~cMenuItem();
     virtual tMIR input();
     virtual int canHaveFocus();
-    virtual tRect preRender();
-    virtual void render(const tRect& rect);
+    virtual tRect preRender() = 0;
+    virtual void render(const tRect& rect) = 0;
     virtual void gainFocus(tMIGainFocus from);
     virtual void loseFocus();
     virtual void zeroValue() {}

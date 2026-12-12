@@ -3,6 +3,7 @@
 #pragma implementation "splashfx.h"
 #endif
 #include "visualfx/splashfx.h"
+#include "visualfx/transitionman.h"
 
 INCLUDE_ASM("inline/splashfx_2F7F90", _$_14cSplashToggles);
 #ifdef SKIP_ASM
@@ -55,12 +56,13 @@ int func_002F7FE8(char* self)
 }
 #endif
 
-INCLUDE_ASM("inline/splashfx_2F7F90", func_002F7FF0__FPc);
+INCLUDE_ASM("inline/splashfx_2F7F90", GetViewIndex__14cTransitionMan);
 #ifdef SKIP_ASM
-// Returns the word at +0x74 of its argument (a member getter; the class is not known).
-int func_002F7FF0(char* self)
+// cTransitionMan's view index (slot 9 of its cScriptObjTransition vtable). Retail places it among this unit's
+// getters, before inline/transitionman_2F8000; it may be an inline copy from transitionman.h (final inline pass).
+int cTransitionMan::GetViewIndex()
 {
-    return *reinterpret_cast<int*>(self + 0x74);
+    return mViewIndex;
 }
 #endif
 

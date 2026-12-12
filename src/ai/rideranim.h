@@ -1192,10 +1192,10 @@ public:
     /* 0x58 */ // vtable pointer (0x0048D7D8)
     virtual ~cRiderAnimBase();
     // Advances one playing sequence by time (the PSP name and signature; cRiderAnim overrides it).
-    virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time) = 0;
     // Reacts to a sequence that has reached its end (the PSP name; cRiderAnim overrides it).
-    virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
+    virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence) = 0;
+    virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const = 0;
     float getAIAnimDuration(tAIAnimID anim) const;
     float getAIAnimEventTime(tAIAnimID anim, int tag) const;
     void changeHeadingOffset(float heading);

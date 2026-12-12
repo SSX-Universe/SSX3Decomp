@@ -212,7 +212,7 @@ public:
     struct tBxVertex* BeginMenuVertices(int numVertices);
     // Draws numVertices menu vertices (0x30 bytes each) as a triangle strip, at most 0x48 to a packet; the packets
     // overlap by two vertices. Unnamed.
-    void DrawMenuStrip(int numVertices, const struct tBxVertex* vertices);
+    void DrawMenuStrip(int numVertices, const struct tBxVertex* vertices, int unknown);
     // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
     // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
     bool ClipLineSegment(struct tBxVertex* vertices, t4Vector* points, int* codes);

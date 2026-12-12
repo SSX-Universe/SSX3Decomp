@@ -74,7 +74,7 @@ public:
     virtual ~cLensFxMan();
     virtual void beginDrawFrame(); // PSP name, as are the next two (PSP order)
     virtual void endDrawFrame();
-    virtual bool sampleZBuffer(cLightHalo& halo, float& depth); // the signature of cPS2LensFxMan's
+    virtual bool sampleZBuffer(cLightHalo& halo, float& depth) = 0; // the signature of cPS2LensFxMan's
     static void _drawFrameCallBack(void* data); // the draw frame callback the constructor registers
     void SampleLens();                  // reads back the Z samples the halos asked for
     void render(int view);

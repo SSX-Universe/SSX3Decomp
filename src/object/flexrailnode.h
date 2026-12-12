@@ -174,7 +174,7 @@ public:
     virtual void updateNodes();
     virtual void updateMats();
     virtual int getMesh(int index);
-    virtual void updateBoundBox();
+    virtual void updateBoundBox() = 0;
     void applyForce(const tIntersectInfo& info, const t4Vector& force); // PSP vtable slot (empty on the PS2)
     void updateIntersectInfo(tIntersectInfo& info); // PSP vtable slot (empty on the PS2)
     // PSP name and signature (the same arguments as cRailModifier::splineIntersect).

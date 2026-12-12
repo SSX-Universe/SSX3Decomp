@@ -183,7 +183,7 @@ void cAngerFX::render()
     makebxvert(verts[1], low + side, colour, 1.0f, 1.0f);
     makebxvert(verts[2], high - side, colour, 0.0f, 0.0f);
     makebxvert(verts[3], high + side, colour, 1.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
 #endif

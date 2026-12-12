@@ -29,19 +29,19 @@
   <rect x="610.1" y="146" width="5.9" height="18" class="partial"/>
   <text x="24" y="178" class="detail">13,918 of 14,059 functions matched · 139 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">90.20%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">92.99%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="206" width="534.0" height="18" rx="4" class="done"/>
-  <rect x="558.0" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">90,599 of 90,619 bytes of variables defined · 231,089 of 266,001 bytes of literals with their code matched (SDK data left out)</text>
+  <rect x="24" y="206" width="550.5" height="18" rx="4" class="done"/>
+  <rect x="574.5" y="206" width="0.0" height="18" class="partial"/>
+  <text x="24" y="238" class="detail">90,599 of 90,619 bytes of variables defined · 241,005 of 266,001 bytes of literals with their code matched (SDK data left out)</text>
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>
   <text x="24" y="304" class="label">Function names</text>
-  <text x="616" y="304" class="pct" text-anchor="end">97.67%</text>
+  <text x="616" y="304" class="pct" text-anchor="end">97.68%</text>
   <rect x="24" y="314" width="592" height="18" rx="4" class="track"/>
-  <rect x="24" y="314" width="493.3" height="18" rx="4" class="done"/>
-  <rect x="517.3" y="314" width="84.9" height="18" class="created"/>
-  <text x="24" y="346" class="detail">13,732 of 14,059 functions named · 11,716 original (green) · 2,016 created (blue)</text>
+  <rect x="24" y="314" width="493.4" height="18" rx="4" class="done"/>
+  <rect x="517.4" y="314" width="84.9" height="18" class="created"/>
+  <text x="24" y="346" class="detail">13,733 of 14,059 functions named · 11,717 original (green) · 2,016 created (blue)</text>
   <text x="24" y="364" class="label">Variable names</text>
   <text x="616" y="364" class="pct" text-anchor="end">99.39%</text>
   <rect x="24" y="374" width="592" height="18" rx="4" class="track"/>

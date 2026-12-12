@@ -249,7 +249,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
             at.y -= height;
         }
         {
@@ -266,7 +266,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].v = texture->mBottom;
             for (int i = 0; i < bar->numMidSegments; i++) {
                 setQuadPos(vertices, at.x, at.y - height, at.x + size.x, at.y);
-                cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+                cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
                 at.y -= height;
             }
         }
@@ -282,7 +282,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, at.y - scale.y * 31.0f, at.x + size.x, at.y);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     } else {
         float bottom = at.y + size.y;
@@ -313,7 +313,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
             bottom = y;
             if (clipped) {
                 return;
@@ -341,7 +341,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
                     y = top;
                 }
                 setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
-                cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+                cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
                 bottom = y;
                 if (last) {
                     return;
@@ -368,7 +368,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     vertices[3].u = texture->mRight;
     vertices[3].v = texture->mBottom;
             setQuadPos(vertices, at.x, y, at.x + size.x, bottom);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     }
 }
@@ -442,7 +442,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         vertices[1].p = t4Vector(iconPos.x + tmp.x, iconPos.y, 0.0f, 1.0f);
         vertices[2].p = t4Vector(iconPos.x, iconPos.y + tmp.y, 0.0f, 1.0f);
         vertices[3].p = t4Vector(iconPos.x + tmp.x, iconPos.y + tmp.y, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
     }
     float gap = tmp.x + scale.x * 3.0f;
     at.x += gap;
@@ -464,7 +464,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
         vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
         vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         at.x += capWidth;
     }
     if (bar->numMidSegments > 0) {
@@ -483,7 +483,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         vertices[1].p = t4Vector(at.x + midWidth, at.y, 0.0f, 1.0f);
         vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
         vertices[3].p = t4Vector(at.x + midWidth, at.y + size.y, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         at.x += midWidth;
     }
     {
@@ -501,7 +501,7 @@ void cOVStateHUD1P::renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* ba
         vertices[1].p = t4Vector(at.x + capWidth, at.y, 0.0f, 1.0f);
         vertices[2].p = t4Vector(at.x, at.y + size.y, 0.0f, 1.0f);
         vertices[3].p = t4Vector(at.x + capWidth, at.y + size.y, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         at.x += capWidth;
     }
     if (fill <= 0.0f) {
@@ -719,7 +719,7 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
         verts[5].p = t4Vector(pos.x + width, pos.y + height - 36.0f, 0.0f, 1.0f);
         verts[6].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
         verts[7].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(8, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(8, verts, 0);
     } else {
         tBxVertex verts[4];
         for (int i = 0; i < 4; i++) {
@@ -742,7 +742,7 @@ void cOVStateHUD1P::renderGlowStrip(const tARGB& colour, t2Vector& pos, float wi
         verts[1].p = t4Vector(pos.x + width, pos.y, 0.0f, 1.0f);
         verts[2].p = t4Vector(pos.x, pos.y + height, 0.0f, 1.0f);
         verts[3].p = t4Vector(pos.x + width, pos.y + height, 0.0f, 1.0f);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
 }
 #endif
@@ -1164,7 +1164,7 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
         verts[3].u = texture->mRight;
         verts[3].v = texture->mBottom;
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         corner.x = x1;
     }
     }

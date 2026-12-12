@@ -290,7 +290,7 @@ void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const
                 verts[j].v = component(uvs[index].y);
             }
             triangles += 3;
-            UnknownVirtual71(3, verts, 0);
+            DrawMenuStrip(3, verts, 0);
         }
     } else {
         for (int i = 0; i < numTriangles; i++) {
@@ -306,7 +306,7 @@ void cGraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, const
                 verts[j].v = 0.0f;
             }
             triangles += 3;
-            UnknownVirtual71(3, verts, 0);
+            DrawMenuStrip(3, verts, 0);
         }
     }
 }

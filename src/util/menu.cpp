@@ -492,7 +492,7 @@ void drawRect(tBxVertex* vertices, const tRect& rect, const tRect& uv)
     vertices[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
     vertices[3].u = uv.X + uv.W;
     vertices[3].v = uv.Y + uv.H;
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
 }
 #endif
 
@@ -599,7 +599,7 @@ void cMenu::renderUpArrow(const tRect& rect)
     vertices[4].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f, 0.0f, 1.0f);
     vertices[5].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + rect.H - 4.0f - 3.0f, 0.0f, 1.0f);
 
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(6, vertices, 0);
 }
 #endif
 
@@ -629,7 +629,7 @@ void cMenu::renderDownArrow(const tRect& rect)
     vertices[4].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f, 0.0f, 1.0f);
     vertices[5].p = t4Vector(rect.X + rect.W - 6.0f, rect.Y + 3.0f + 3.0f, 0.0f, 1.0f);
 
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(6, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(6, vertices, 0);
 }
 #endif
 
@@ -2137,7 +2137,7 @@ void cTextMenuItem::render(const tRect& rect)
         vertices[3].p = position;
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
     }
     Menu->getMenuSys()->getFont()->clearShadowOffset();
 }
@@ -2307,7 +2307,7 @@ void cColorMenuItem::render(const tRect& rect)
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
 
     float marker = bar.X + bar.W * (*Color)[Adjust];
     vertices[0].r = static_cast<int>(colour.R * 128.0f);
@@ -2334,7 +2334,7 @@ void cColorMenuItem::render(const tRect& rect)
     position.z = 0.0f;
     position.w = 1.0f;
     vertices[2].p = position;
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(3, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(3, vertices, 0);
 }
 #endif
 
@@ -2628,7 +2628,7 @@ void cRGBTitleMenuItem::render(const tRect& rect)
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
 }
 #endif
 

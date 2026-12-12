@@ -76,7 +76,7 @@ public:
     virtual void setDisplayMode(char mode);
     virtual void setLanguage(char language);
     virtual unsigned short* getStringByHash(unsigned int hash);
-    virtual unsigned short* getStringByIndex(unsigned int index);
+    // getStringByIndex is cFELocale's own virtual: retail's vtable here ends with getStringByHash.
     void setTextNumCharFlag(bool flag); // PSP name
 
     /* 0x0 */ char mDisplayMode;

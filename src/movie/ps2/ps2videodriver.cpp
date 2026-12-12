@@ -183,7 +183,7 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
             vertices[2].p = t4Vector(left, top + height, Unknown48, 1.0f);
             vertices[3].p = t4Vector(right, top + height, Unknown48, 1.0f);
             offset += height;
-            m_pGrMan->UnknownVirtual71(4, vertices, 0);
+            m_pGrMan->DrawMenuStrip(4, vertices, 0);
             tile++;
         }
         left += width;

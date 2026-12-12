@@ -124,7 +124,7 @@ void tModifierBlock::postUpdate()
         cRailLink* next;
         for (cRailLink* link = Rail.Next; link; link = next) {
             next = link->Next;
-            link->update();
+            static_cast<cRailModifier*>(link)->update();
         }
     }
     if (RootTransform) {

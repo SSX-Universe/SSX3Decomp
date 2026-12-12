@@ -91,6 +91,12 @@ public:
     // Slots 5 and 6, from the PSP order; cScriptPlayerEntity::SetupPlay calls slot 6.
     virtual bool OnInSeqLoop(cScriptPlayerMain* pPlayer);
     virtual cInSeqCommEntity* OnInSeqRequestEntityCommInterface(cScriptPlayerEntity* pEntity, int type);
+    // Slots 7-11 (PSP names, in the order of cBXScriptEngine's retail vtable).
+    virtual void OnInSeqRemoteDisconnect();
+    virtual void OnInSeqRemoteMessageSend(const char* message, int size);
+    virtual void OnInSeqRemoteScriptPlayerReady(cScriptPlayerMain* pPlayer);
+    virtual void OnInSeqRemoteScriptPlayerDiscard(cScriptPlayerMain* pPlayer);
+    virtual bool IsInSeqReadyForRemotePlayCommands(int&);
 };
 
 // The script engine: the script database (cScriptDatabaseObject, vtable at 0x2A8) and the sequencer's

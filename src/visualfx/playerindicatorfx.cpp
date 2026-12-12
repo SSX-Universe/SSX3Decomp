@@ -128,7 +128,7 @@ void cPlayerIndicatorFX::render()
     makebxvert(verts[5], mid + side, CurColor, 1.0f, 1.0f);
     makebxvert(verts[6], tip - side, faded, 0.0f, 0.0f);
     makebxvert(verts[7], tip + side, faded, 1.0f, 0.0f);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(8, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(8, verts, 0);
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
 #endif

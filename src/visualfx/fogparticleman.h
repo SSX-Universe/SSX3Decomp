@@ -21,8 +21,8 @@ public:
     cFogParticleMan();
     virtual ~cFogParticleMan() {} // out-of-line copy in inline/fogparticleman_2F7F30
     // Slot 2 (PSP name, from cPSPFogParticleMan's override).
-    virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes);
-    virtual void platformrender(); // slot 3 (PSP name)
+    virtual void addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes) = 0;
+    virtual void platformrender() = 0; // slot 3 (PSP name)
     void render(); // PSP name
     // Orders two sort keys by depth, farthest first (PSP name; qsort's compare function).
     static int _FogSortFuc(const void* a, const void* b);

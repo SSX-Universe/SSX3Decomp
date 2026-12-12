@@ -103,13 +103,13 @@ public:
     virtual const float& SnowFluffColourB();
     virtual const int& Level();
     virtual const float& PointRate();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame) const;
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* frame) const = 0;
+    virtual void readFromReplayFrame(cReplayFramePtr* frame) = 0;
     // blend() calls debugBlend() (slot 67) before and after it moves the values towards data by t squared.
-    virtual void blend(const tWPData* data, float t);
+    virtual void blend(const tWPData* data, float t) = 0;
     virtual void debugBlend();
-    virtual bool isEqual(const tWPData* data);
-    virtual void setDefaults();
+    virtual bool isEqual(const tWPData* data) = 0;
+    virtual void setDefaults() = 0;
 
     // Unnamed (see docs/unnamed_symbols.md): move a value towards a target by a blend factor.
     void blend(int& value, const int& target, float blend);
@@ -122,6 +122,8 @@ public:
 // The world painter's answer for one position. Size 0x8.
 struct tWorldPainterQuery {
     virtual ~tWorldPainterQuery() {}
+    // Slot 2: pure here; cWorldPainterQuery answers it.
+    virtual tWPInGameData* queryPosition(float x, float y, float travelDistance) = 0;
 
     void writeToReplayFrame(cReplayFramePtr* frame) const { m_data->writeToReplayFrame(frame); }
     void readFromReplayFrame(cReplayFramePtr* frame) { m_data->readFromReplayFrame(frame); }

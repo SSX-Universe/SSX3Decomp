@@ -301,7 +301,7 @@ void cUIListBox::render2D(float x, float y)
             vertices[2].p[1] += mSize.y;
             vertices[3].p[0] += mSize.x;
             vertices[3].p[1] += mSize.y;
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(
                 4, reinterpret_cast<const tBxVertex*>(vertices), 0);
         }
     }

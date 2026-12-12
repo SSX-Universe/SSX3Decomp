@@ -13,7 +13,7 @@ public:
     // False when the box around the tree's bounding sphere lies wholly to one side of the box lo to hi.
     bool IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) const;
     void Transform(const t4Matrix& matrix, float scale);
-    ~cWorldSphTree();
+    virtual ~cWorldSphTree(); // the last slot (cWorldIntersectType's destructor isn't virtual)
     // Goes back to the tree the shape was built from.
     void UnTransform();
     int IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* ti, int num) const;

@@ -348,8 +348,8 @@ void cSpeedBoostFX::render()
             v += vStep;
         }
         if (numVerts >= 4) {
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(numVerts, left, 0);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(numVerts, right, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(numVerts, left, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(numVerts, right, 0);
         }
     }
 

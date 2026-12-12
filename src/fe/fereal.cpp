@@ -853,7 +853,7 @@ bool cRealFE::render()
         position.z = height;
         vertices[3].p = position;
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, vertices, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         cGraphicsMan::TheGraphicsMan->PopViewport();
         cGraphicsMan::TheGraphicsMan->PopView();
         cGraphicsMan::TheGraphicsMan->PopDrawState();

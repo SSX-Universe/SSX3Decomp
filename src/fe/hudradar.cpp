@@ -263,7 +263,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         verts[3].p = corner;
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
         cGraphicsMan::TheGraphicsMan->SetTexture(arrowTexture->mSourceShape, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
 
     // The bar, cut short where the window runs past the start or the finish.
@@ -306,7 +306,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     verts[3].p = corner;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(barTexture->mSourceShape, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
     // The part done, as an untextured red strip.
     float doneY = nearY + (farY - nearY) * done;
@@ -337,7 +337,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     }
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     for (int i = 0; i < 4; i++) {
         verts[i].r = 0x80;
         verts[i].g = 0x80;
@@ -421,7 +421,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         verts[3].p = corner;
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
 
     // The course markers in the window.
@@ -493,7 +493,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
             verts[3].p = corner;
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
@@ -606,7 +606,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     verts[3].p = corner;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(lineTexture->mSourceShape, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
     // The riders in the window: the viewer, humans and AI riders.
     float topFade = top + 60.0f;
@@ -713,7 +713,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         }
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
         cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
 
     // The course markers in the window, as the half of the icon facing away from the line.
@@ -822,7 +822,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             }
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
-            cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();

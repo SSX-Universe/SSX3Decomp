@@ -1055,7 +1055,7 @@ void cGFNextHeatState::update()
             if (ScriptEngine->IsActiveNISInTransition()) {
                 break;
             }
-            if (transitions->unknownSlot8() || transitions->IsTransitionActive()) {
+            if (transitions->IsTransitionPending() || transitions->IsTransitionActive()) {
                 break;
             }
             ScriptEngine->EndTransportSequence();
@@ -1383,7 +1383,7 @@ void cGFSectionLoadState::update()
             break;
         }
         cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(0);
-        if (transitions->unknownSlot8() || transitions->IsTransitionActive()) {
+        if (transitions->IsTransitionPending() || transitions->IsTransitionActive()) {
             break;
         }
         if (ScriptEngine->IsActiveNISInTransition()) {

@@ -484,7 +484,7 @@ void cBackgroundMan::renderImage()
         verts[3].v = 1.0f;
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
         cGraphicsMan::TheGraphicsMan->SetTexture(mpiImageTID[miActiveImage], 0);
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         cGraphicsMan::TheGraphicsMan->PopDrawState();
         cGraphicsMan::TheGraphicsMan->PopView();
         cGraphicsMan::TheGraphicsMan->PopViewport();

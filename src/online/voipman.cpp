@@ -241,8 +241,6 @@ INCLUDE_RODATA("online/voipman", _vt$12cGameConnMan);
 
 INCLUDE_RODATA("online/voipman", _vt$8cConnMan);
 
-INCLUDE_RODATA("online/voipman", D_004810C8);
-
 INCLUDE_RODATA("online/voipman", _vt$11cChallenger);
 
 INCLUDE_RODATA("online/voipman", _vt$Q26online14tUserInfoEvent);

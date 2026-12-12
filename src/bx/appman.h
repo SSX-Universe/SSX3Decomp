@@ -14,21 +14,21 @@ class cExecutionMan {
 public:
     cExecutionMan();
     virtual ~cExecutionMan() {}
-    virtual void init(int hz); // PSP: cAppMan::run passes its TimerHz
-    virtual void purge();
+    virtual void init(int hz) = 0; // PSP: cAppMan::run passes its TimerHz
+    virtual void purge() = 0;
     // Slots 4-14 of the retail vtable (0x0048DC30). PSP names; the PS2 build has fewer slots than the PSP
     // build. cPS2ExecutionMan's overrides confirm them.
-    virtual void wait();
-    virtual void wakeup();
-    virtual unsigned int getCurrentThreadId();
-    virtual void setTimerHz(int hz);
-    virtual int getTimerHz();
-    virtual void load(cAppModule* module);
-    virtual bool isLoadDone();
+    virtual void wait() = 0;
+    virtual void wakeup() = 0;
+    virtual unsigned int getCurrentThreadId() = 0;
+    virtual void setTimerHz(int hz) = 0;
+    virtual int getTimerHz() = 0;
+    virtual void load(cAppModule* module) = 0;
+    virtual bool isLoadDone() = 0;
     virtual void prepause() {} // inline in appman.h (PSP)
     virtual void postpause() {}
-    virtual void halt(); // PSP name (cPSPExecutionMan::halt overrides it, ssxa map)
-    virtual void signalHalt();
+    virtual void halt() = 0; // PSP name (cPSPExecutionMan::halt overrides it, ssxa map)
+    virtual void signalHalt() = 0;
     void checkHalt(bool signal);
     static cExecutionMan* getTheExecutionMan();
     void halt(void (*callback)(void* data), void* data); // PSP name (ssxa map)

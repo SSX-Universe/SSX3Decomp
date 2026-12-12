@@ -44,7 +44,6 @@ public:
     cRailLink() {}
     virtual ~cRailLink() { unlink(); }
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void update();
     void add(cRailLink* link);
     void unlink();
     void append(cRailLink* link);
@@ -73,7 +72,7 @@ public:
     // PSP name and signature (the same arguments as cFlexRailNode::splineIntersect).
     void splineIntersect(const t4Vector& minPos, const t4Vector& maxPos, const t4Vector& point, unsigned int flags,
                          bool& hit, float& dist, tIntersectInfo* info);
-    void update();
+    virtual void update(); // slot 3: new in this class (cRailLink has only the destructor and writeToReplayFrame)
     void updateBoundBox();
     void buildXform();
     void getInvMat(t4Matrix& mat);

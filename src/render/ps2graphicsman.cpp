@@ -1368,14 +1368,14 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertex);
+INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
 extern char D_12B0[];
 extern char D_12B8[];
 extern int gMenuMicroProgram;
 
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
-void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices)
+void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, int unknown)
 {
     unsigned int microAddr;
     if (gMenuMicroProgram) {

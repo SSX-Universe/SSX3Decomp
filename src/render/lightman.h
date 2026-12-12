@@ -28,16 +28,16 @@ class cLightMan {
 public:
     cLightMan();
     virtual ~cLightMan();
-    virtual cLightInst* GetLightObj(int index);
-    virtual void Init(int numLights);
-    virtual void Purge();
-    virtual void CreateLights(tLightRecord* lights, int first, int count);
-    virtual void ResetDynamicLights();
-    virtual int GetDynamicLight();
-    virtual void SetAmbient(const tARGB& colour);
+    virtual cLightInst* GetLightObj(int index) = 0;
+    virtual void Init(int numLights) = 0;
+    virtual void Purge() = 0;
+    virtual void CreateLights(tLightRecord* lights, int first, int count) = 0;
+    virtual void ResetDynamicLights() = 0;
+    virtual int GetDynamicLight() = 0;
+    virtual void SetAmbient(const tARGB& colour) = 0;
     virtual void CreateAmbient(int index, const tARGB& colour, float intensity);
-    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity);
-    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags);
+    virtual void CreateDirectional(int index, const tARGB& colour, const t3Vector& direction, float intensity) = 0;
+    virtual void CreatePoint(int index, const tARGB& colour, const t3Vector& position, float radius, int flags) = 0;
     virtual void CreateSpot(int index, const tARGB& colour, const t3Vector& position, const t3Vector& direction,
                             float innerAngle, float outerAngle, int flags, float radius);
     virtual void LoadLight(int light, int channel);

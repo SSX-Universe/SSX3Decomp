@@ -5,6 +5,6 @@
 #endif
 #include "scripter/scriptobjrider.h"
 
-INCLUDE_ASM("inline/scriptobjrider_284878", OnInSeqKeyEvent__15cScriptObjRiderP19cScriptPlayerEntityifi);
+INCLUDE_ASM("inline/scriptobjrider_284878", OnInSeqKeyEvent__13cScriptEntityP19cScriptPlayerEntityifi);
 
-INCLUDE_ASM("inline/scriptobjrider_284878", OnInSeqUpdate__15cScriptObjRiderP19cScriptPlayerEntityiffi);
+INCLUDE_ASM("inline/scriptobjrider_284878", OnInSeqUpdate__13cScriptEntityP19cScriptPlayerEntityiffi);

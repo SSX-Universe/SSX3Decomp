@@ -14,8 +14,6 @@ class cRider;
 // A rider driven by scripts. PSP debug layout; only what decompiled code uses is declared.
 class cScriptObjRider : public cScriptEntity, public cScriptObject {
 public:
-    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key); // empty in retail
-    virtual void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame); // empty in retail
     // The anim or sound at a script index, and the number of the bank it comes from (PSP names).
     void ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& bankNum);
     void ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum);
@@ -46,13 +44,15 @@ public:
 };
 
 
-// Out-of-line copies in inline/scriptobjrider_284878 (#pragma implementation).
+// cScriptEntity's two empty sequencer callbacks (PSP names: cScriptEntity::). Their bodies sit in this header: the
+// out-of-line copies are in inline/scriptobjrider_284878 (#pragma implementation), next to cScriptObjRider's code
+// in the PSP build as well.
 
-inline void cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+inline void cScriptEntity::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
 {
 }
 
-inline void cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame)
+inline void cScriptEntity::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame)
 {
 }
 

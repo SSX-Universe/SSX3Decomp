@@ -122,7 +122,7 @@ public:
     virtual int func_002D39B0() { return Unknown003C; } // unnamed
 
     void StartGetSaveDir(); // descriptive name
-    void RequestDeleteSlot(int slot); // descriptive name
+    virtual void RequestDeleteSlot(int slot); // descriptive name; slot 77
     void StartDeleteLookup(); // descriptive name
     void StartFormat(); // descriptive name
     int StartGetInfo(); // descriptive name

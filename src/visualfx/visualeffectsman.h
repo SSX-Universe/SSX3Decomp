@@ -31,8 +31,8 @@ public:
     static cVisualEffectsMan* construct(); // the platform's manager
     virtual ~cVisualEffectsMan();
     // Called by cVisualEffectsObjNode's update and render.
-    virtual void update();
-    virtual void render();
+    virtual void update() = 0;
+    virtual void render() = 0;
     // Copies the render state settings into the effect statics and the graphics manager.
     void commonUpdate(eRenderStateQueryId id);
 

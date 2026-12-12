@@ -27,7 +27,7 @@ public:
     virtual void Update(t3Vector* verts, tARGB* colours); // descriptive name
     virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
     virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
-    void SetScale(float scale);
+    virtual void SetScale(float scale);
     // Unnamed; see docs/unnamed_symbols.md.
     void Update(t3Vector* verts, tARGB* colours, t2Vector* uvs); // updates all three
     void PackVertex(short* verts, int index, const t3Vector& pos); // packs a vertex to 16-bit fixed point

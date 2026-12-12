@@ -1359,7 +1359,7 @@ void cFEMemCard::onUpdate()
         }
     }
     displayStatus();
-    if (mStatusPopup == 0 && manager->mpMemCard->unknownSlot75()) {
+    if (mStatusPopup == 0 && manager->mpMemCard->func_002D39B0()) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("onmenu")));
         int slot = mSlot;
         if (menu) {
@@ -1606,7 +1606,7 @@ bool cFEMemCard::displayFileOK()
         if (!reading) {
             bool done = manager->GetState() == kMCOverlay_Done;
             if (!done) {
-                if (manager->mpMemCard->unknownSlot75()) {
+                if (manager->mpMemCard->func_002D39B0()) {
                     result = yes;
                 }
             }

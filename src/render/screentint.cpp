@@ -201,7 +201,7 @@ void cScreenTint::render()
                 verts[i].a = alpha;
                 verts[i].one = 1.0f;
             }
-            graphics->UnknownVirtual71(4, verts, 0);
+            graphics->DrawMenuStrip(4, verts, 0);
         }
         graphics->PopView();
         graphics->PopViewport();

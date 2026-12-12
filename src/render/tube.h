@@ -40,7 +40,7 @@ public:
     virtual ~cSimpleTube();
     virtual void render(); // PSP name
     static void updateColours();
-    void setPosition(int index, t4Vector& position) { m_positions[index] = position; }
+    virtual void setPosition(int index, t4Vector& position) { m_positions[index] = position; }
 
     static tBxVertex m_vertices[262];
     static int m_initialized;

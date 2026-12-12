@@ -15,11 +15,14 @@ from elftools.elf.relocation import RelocationSection
 ROOT = Path(__file__).resolve().parent.parent
 
 # retail names a few runtime functions with placeholders; the C++ build calls them by their real names
-ALIASES = {"func_00411530": "__pure_virtual"}
+ALIASES = {"func_00411530": "__pure_virtual",
+           # the second out-of-line copy of cOpaqueVirtual's inline destructor (inline/menu_2D39F8)
+           "func_002D3FD8": "_$_14cOpaqueVirtual"}
 
 
-def _vtables(obj_dir):
-    """name -> (bytes, {offset: (type, target)}) for every vtable a directory's objects define."""
+def _vtables(obj_dir, to_section_end=False):
+    """name -> (bytes, {offset: (type, target)}, label size) for every vtable a directory's objects define. With
+    to_section_end the bytes run on past the label (retail labels can split a vtable or run over what follows it)."""
     out = {}
     for path in sorted((ROOT / obj_dir).glob("*.o")):
         with open(path, "rb") as f:
@@ -48,6 +51,9 @@ def _vtables(obj_dir):
                 sec = elf.get_section(s["st_shndx"])
                 start, size = s["st_value"], s["st_size"]
                 raw = sec.data()
+                label_size = size
+                if to_section_end:
+                    size = len(raw) - start
                 data = bytearray(raw[start:start + size])
                 rel = {}
                 for rsec in relocs.get(s["st_shndx"], ()):
@@ -63,28 +69,33 @@ def _vtables(obj_dir):
                         rel[off - start] = (r["r_info_type"], ALIASES.get(name, name), None)
                         data[off - start:off - start + 4] = bytes(4)  # the relocated word: compared by target
                 if s.name not in out or s["st_info"]["bind"] == "STB_GLOBAL":
-                    out[s.name] = (bytes(data), rel)
+                    out[s.name] = (bytes(data), rel, label_size)
     return out
 
 
 def identical_vtables():
     """The names of the vtables the C++ build emits with retail's bytes and relocations."""
-    current, target = _vtables("obj/current"), _vtables("obj/target")
+    current, target = _vtables("obj/current"), _vtables("obj/target", to_section_end=True)
     same = set()
-    for name, (data, rel) in current.items():
+    for name, (data, rel, _) in current.items():
         if name not in target:
             continue
-        tdata, trel = target[name]
-        if tdata[:len(data)] != data or any(tdata[len(data):]):  # retail's label may run over trailing padding
+        tdata, trel, tsize = target[name]
+        n = len(data)
+        # retail's bytes over the C++ vtable's length; past it, retail's label may hold padding or the data that
+        # follows (strings, the next label's start), but no further function slots
+        # an unlabelled vtable may follow inside retail's label: it starts with the zero header and a zero delta
+        next_vtable = tdata[n:n + 12] == bytes(12) and n + 12 in trel
+        if tdata[:n] != data or (not next_vtable and any(n <= o < tsize for o in trel)):
             continue
-        if {o: (t, n) for o, (t, n, _) in rel.items()} != {o: (t, n) for o, (t, n, _) in trel.items()}:
+        if {o: (t, f) for o, (t, f, _) in rel.items()} != {o: (t, f) for o, (t, f, _) in trel.items() if o < n}:
             continue
         same.add(name)
     return same
 
 
 if __name__ == "__main__":
-    cur, tgt = _vtables("obj/current"), _vtables("obj/target")
+    cur, tgt = _vtables("obj/current"), _vtables("obj/target", to_section_end=True)
     same = identical_vtables()
     print(f"{len(tgt)} retail vtables, {len(cur)} emitted by the C++ build, {len(same)} identical")
     if "--list" in sys.argv:

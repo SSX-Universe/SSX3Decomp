@@ -392,57 +392,57 @@ public:
     // Retail vtable 0x00493950 (0x00493260 is cPS2GraphicsMan's). Only the slots decompiled code calls are named; the others hold their place.
     cGraphicsMan(); // PSP name
     virtual ~cGraphicsMan();
-    virtual void Init();
-    virtual void Purge();
-    virtual bool SetDisplayMode(int mode); // slot 4 (PSP name, PSP order: Init, Purge, SetDisplayMode)
-    virtual void UnknownVirtual05();
-    virtual void UnknownVirtual06();
-    virtual void UnknownVirtual07();
+    virtual void Init() = 0;
+    virtual void Purge() = 0;
+    virtual bool SetDisplayMode(int mode) = 0; // slot 4 (PSP name, PSP order: Init, Purge, SetDisplayMode)
+    // slots 5-7 (names from retail's cPS2GraphicsMan): the current display mode, a mode's name, the mode count
+    virtual int GetDisplayMode() = 0;
+    virtual const char* GetDisplayModeName(int mode) = 0;
+    virtual int GetNumDisplayModes() = 0;
     virtual void SetDTV(bool dtv); // slot 8 (PSP name)
     virtual bool GetDTV() const; // slot 9 (PSP name and order)
-    virtual unsigned int GetScreenWidth();  // slot 10 (PSP name)
-    virtual unsigned int GetScreenHeight(); // slot 11 (PSP name)
+    virtual unsigned int GetScreenWidth() = 0;  // slot 10 (PSP name)
+    virtual unsigned int GetScreenHeight() = 0; // slot 11 (PSP name)
     virtual void SetScreenOffset(int x, int y); // slot 12 (retail vtable entry and PSP name)
     virtual int GetScreenXOffset();             // slot 13 (retail vtable entry and PSP name)
     virtual int GetScreenYOffset();             // slot 14 (retail vtable entry and PSP name)
-    virtual void SetScreenClearColour(const tRGB& colour);
+    virtual void SetScreenClearColour(const tRGB& colour) = 0;
     virtual void SetAIUpdatesPerRender(int updates); // slot 16 (July 17 and PSP name; empty on the PS2)
     virtual bool IsRenderReady(); // slot 17
     virtual bool IsRenderIdle(); // slot 18: the video driver waits until it returns true
     // Sends a draw state to the GS whatever was sent last (PSP name).
-    void ForceActiveDrawState(const sDrawState& state);
     virtual void FlushRenderer(); // slot 19 (PSP name, from cGame::updateStreamLoading)
-    virtual void DrawFrame(); // slot 20 (PSP name)
-    virtual void PushViewport(); // slot 21 (PSP name)
-    virtual void PopViewport();
+    virtual void DrawFrame() = 0; // slot 20 (PSP name)
+    virtual void PushViewport() = 0; // slot 21 (PSP name)
+    virtual void PopViewport() = 0;
     virtual void SetViewportWindow(float x, float y, float w, float h, bool flag); // slot 23 (PSP name and order)
     // slots 24 and 25 (PSP names, from the calls in cAvalanche::render)
     virtual void SetViewportWindow(const tRect& rect, bool flag);
-    virtual void SetViewportPerspective(float fov, float nearPlane, float farPlane);
+    virtual void SetViewportPerspective(float fov, float nearPlane, float farPlane) = 0;
     virtual void SetViewportOrthographic(float left, float top, float right, float bottom, float nearZ,
                                          float farZ, bool unknown1, bool unknown2); // slot 26 (PSP name)
-    virtual void SetViewportZBias(float bias, const t4Vector& pos); // slot 27 (PSP name and signature)
-    virtual tRect GetViewportWindow(); // slot 28 (PSP name, from cSplashManager::render)
-    virtual float GetViewportFOV(); // slot 29 (PSP name and order; returns the FOV cRider::updateLOD uses)
+    virtual void SetViewportZBias(float bias, const t4Vector& pos) = 0; // slot 27 (PSP name and signature)
+    virtual tRect GetViewportWindow() = 0; // slot 28 (PSP name, from cSplashManager::render)
+    virtual float GetViewportFOV() = 0; // slot 29 (PSP name and order; returns the FOV cRider::updateLOD uses)
     // slot 30: writes the viewport's field of view and near and far planes (cLensFxMan::ProcessLens)
-    virtual void UnknownVirtual30(float* fov, float* zNear, float* zFar);
-    virtual void PushView(); // slot 31 (PSP name)
-    virtual void PopView();
+    virtual void GetViewportPerspective(float& fov, float& zNear, float& zFar) = 0;
+    virtual void PushView() = 0; // slot 31 (PSP name)
+    virtual void PopView() = 0;
     virtual void SetView(float fov, float nearPlane, float farPlane, const t4Vector& position);
     virtual void SetView(const t4Matrix& view); // slot 34 (PSP name)
-    virtual const t4Matrix& GetView(); // slot 35: the view matrix (cLensFxMan::ProcessLens)
-    virtual void AppendView(const t4Matrix& view);
-    virtual void IdentityView(); // slot 37 (PSP name, from the PSP call in cTransitionMan::render)
-    virtual void TranslateView(const t4Vector& translation);
-    virtual void RotateView(float angle, const t4Vector& axis);
+    virtual const t4Matrix& GetView() = 0; // slot 35: the view matrix (cLensFxMan::ProcessLens)
+    virtual void AppendView(const t4Matrix& view) = 0;
+    virtual void IdentityView() = 0; // slot 37 (PSP name, from the PSP call in cTransitionMan::render)
+    virtual void TranslateView(const t4Vector& translation) = 0;
+    virtual void RotateView(float angle, const t4Vector& axis) = 0;
     virtual void SetTVDisplayFormat(GMDisplayFormat format); // slot 40 (PSP name): cVidEngine restores its saved one
     virtual void SetTVDisplayFormat(const tTVDisplayFormat& format); // slot 41 (PSP name)
-    virtual const tTVDisplayFormat& GetTVDisplayFormat(); // slot 42 (PSP name)
-    virtual t4Matrix GetNetMatrix(); // slot 43 (PSP name)
+    virtual const tTVDisplayFormat& GetTVDisplayFormat() = 0; // slot 42 (PSP name)
+    virtual t4Matrix GetNetMatrix() = 0; // slot 43 (PSP name)
     // Slots 44-61 follow the PSP cGraphicsMan declaration order (anchored by AddTexture, RemoveTexture and the
     // screen grab slots); the PS2 overrides' code agrees with each name.
-    virtual void InitTextures(int memType);      // slot 44 (PSP name)
-    virtual void SetTextureMemType(int memType); // slot 45 (PSP name)
+    virtual void InitTextures(int memType) = 0;      // slot 44 (PSP name)
+    virtual void SetTextureMemType(int memType) = 0; // slot 45 (PSP name)
     virtual int AddTexture(const SHAPE* shape, const char* name, eGMTexLockType lockType, bool flag, int index); // slot 46 (PSP name)
     // slot 47 (PSP name and signature): makes a texture from raw pixels and a palette. The formats are
     // eGMTexelFormat and eGMClutFormat values.
@@ -454,14 +454,14 @@ public:
     // slot 49 (PSP name): replaces a texture's pixels. The formats are eGMTexelFormat and eGMClutFormat values.
     virtual void SetNewTextureData(int textureId, const char* data, unsigned int width, unsigned int height,
                                    unsigned int depth, int texelFormat, int clutFormat, const char* clut, bool copy);
-    virtual void RemoveTexture(int textureId);
-    virtual bool IsValidTexture(int textureId);                               // slot 51 (PSP name)
-    virtual int AddLockedFrameTexture(int width, int height, int texelFormat); // slot 52 (PSP name)
-    virtual bool LockFrameToTexture(int textureId, bool flag); // slot 53 (PSP name and order)
-    virtual bool RestoreFrameLock(); // slot 54 (PSP name and order)
-    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour); // slot 55 (PSP name and order)
-    virtual unsigned int GetTextureWidth(int textureId);  // slot 56 (PSP name)
-    virtual unsigned int GetTextureHeight(int textureId); // slot 57 (PSP name)
+    virtual void RemoveTexture(int textureId) = 0;
+    virtual bool IsValidTexture(int textureId) = 0;                               // slot 51 (PSP name)
+    virtual int AddLockedFrameTexture(int width, int height, int texelFormat) = 0; // slot 52 (PSP name)
+    virtual bool LockFrameToTexture(int textureId, bool flag) = 0; // slot 53 (PSP name and order)
+    virtual bool RestoreFrameLock() = 0; // slot 54 (PSP name and order)
+    virtual void ShadowClearLockTexture(int textureId, const tARGB& colour) = 0; // slot 55 (PSP name and order)
+    virtual unsigned int GetTextureWidth(int textureId) = 0;  // slot 56 (PSP name)
+    virtual unsigned int GetTextureHeight(int textureId) = 0; // slot 57 (PSP name)
     virtual tARGB GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter); // slot 58 (vtable 0x00493950)
     virtual void CreateScreenGrabTexture(tScreenGrabHandle& handle, unsigned int width,
                                          unsigned int height); // slot 59 (PSP name)
@@ -469,7 +469,7 @@ public:
     // slot 61 (PSP name, from the PSP call in cTransitionMan::render)
     virtual void TakeScreenGrab(const tScreenGrabHandle& handle) {}
     virtual void SetActiveDrawState(const sDrawState& state) {} // slot 62 (PSP name)
-    virtual void UnknownVirtual63();
+    virtual void ForceActiveDrawState(const sDrawState& state); // slot 63: sends a draw state to the GS
     // slot 64 (PSP name): the draw state last sent to the GS
     virtual const sDrawState* ActiveDrawState() const { return &m_activeDrawState; }
     virtual void SetActiveTexture(int textureId, unsigned int stage) {} // slot 65 (PSP name and order)
@@ -477,12 +477,12 @@ public:
     // slot 67 (PSP name): adds one projected texture's position, two matrices and values.
     virtual void AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1, const t4Matrix& matrix2,
                                       float value, int textureId) {}
-    virtual void UnknownVirtual68();
+    virtual void SetLightMats(const struct tLightMats& mats) = 0; // slot 68 (name from cPS2GraphicsMan)
     // slot 69: PSP name, placed by its use (cFERider::render passes a lighting set).
-    virtual void SetIrradiance(const cIrradiance& irradiance, int unknown);
-    virtual cIrradiance& GetIrradiance();
-    // slot 71: draws a list of the menu system's vertices as a strip (name unknown).
-    virtual void UnknownVirtual71(int numVertices, const struct tBxVertex* vertices, int unknown);
+    virtual void SetIrradiance(const cIrradiance& irradiance, int unknown) = 0;
+    virtual cIrradiance& GetIrradiance() = 0;
+    // slot 71 (name from cPS2GraphicsMan): draws a list of the menu system's vertices as a strip.
+    virtual void DrawMenuStrip(int numVertices, const struct tBxVertex* vertices, int unknown) = 0;
     // slot 72 (PSP name and signature): the PSP cUIVector::render2D calls cGraphicsMan::RenderIndexedTriList(int, int,
     // const unsigned char*, const t3Vector*, const t2Vector*, const tARGB*, const t3Vector&) where the PS2 one calls
     // this slot with the same seven arguments.
@@ -497,7 +497,7 @@ public:
     virtual void RenderLineStrip(int numVertices, char* vertices, float width) {} // slot 74 (PSP name and signature)
     // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
     virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
-    virtual cGridMesh* CreateGridMesh(int width, int height, int flags); // slot 76 (PSP name and signature)
+    virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0; // slot 76 (PSP name and signature)
     virtual void DeleteGridMesh(cGridMesh* mesh);
     // slot 78 (PSP name, from the PSP's slot order DeleteGridMesh, DrawSprite, DrawRotatedSprite): the PS2 call
     // in cBoardSparkFX::render draws one sprite at a position, with a size, a UV range and a colour.
@@ -513,15 +513,15 @@ public:
     virtual void DrawString3D(cFont& font, float x, float y, const unsigned short* str, float scaleX, float scaleY,
                               float uScale, float vScale, const tARGB& colour, float z);
     // slot 82 (PSP name, from the PSP call in cStaticEmitter::render)
-    virtual void RenderParticleEmitter(const tParticleEmitter& emitter);
+    virtual void RenderParticleEmitter(const tParticleEmitter& emitter) = 0;
     // slot 83: the same for a cDynamicEmitter (PSP name and call)
     virtual void RenderDynamicParticleEmitter(const cDynamicEmitter* emitter);
     // slot 84 (PSP name, cPSPGraphicsMan): from the PSP call in cDynamicColourEmitter::render
     virtual void RenderDynamicParticleEmitter(const cDynamicColourEmitter* emitter);
     // slots 85 and 86 (PSP names, cPSPGraphicsMan; PSP method order): cSnowBox::render's two box types
-    virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
-    virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
-    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail); // PSP name and signature (the PS2 symbol DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi)
+    virtual void RenderSnowBoxFlakes(const tSnowBoxData& data) = 0;
+    virtual void RenderSnowBoxFluffs(const tSnowBoxData& data) = 0;
+    virtual void DrawSphere(const t4Vector& center, float radius, const tARGB& colour, int detail) = 0; // PSP name and signature (the PS2 symbol DrawSphere__15cPS2GraphicsManRC8t4VectorfRC5tARGBi)
     // slots 88 and 89 (PSP names and signatures; empty in the base class on the PS2)
     virtual void RenderBoardTrail(const t3Vector& offset, tColourUVVertex* verts, unsigned short* strip1, int count1,
                                   unsigned short* strip2, int count2, unsigned short* strip3, int count3) {}
@@ -532,10 +532,10 @@ public:
                                  float taperStart, float taperStep) {}
     // slots 91 and 92 (PSP names and order, after RenderBoardWakeWithOffset): nonzero when a point is outside the
     // view, and a point's screen position (cSunHalo::Process).
-    virtual int GetOutCode(const t4Vector& pos);
-    virtual t4Vector GetScreenCoord(const t4Vector& pos);
+    virtual int GetOutCode(const t4Vector& pos) = 0;
+    virtual t4Vector GetScreenCoord(const t4Vector& pos) = 0;
     // slot 93 (PSP name): how a box under a transform is clipped; 1 means it is entirely outside the view.
-    virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform);
+    virtual int ClipBoundBox(const t4Vector& min, const t4Vector& max, const t4Matrix& transform) = 0;
     virtual void DeformMeshMatrix(t4Matrix& matrix);
     // slot 95 (PSP name and signature): draws an instance's model.
     virtual void RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
@@ -549,11 +549,11 @@ public:
                              tARGB* colours);
     virtual void SetShinyBoarder(bool shiny) {}
     // slot 99 (PSP name, called by cAnimModel::render; the PS2 passes no matrix list)
-    virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown);
+    virtual void DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag, int unknown) = 0;
     // slot 100 (PSP name, next after DrawCharModel as on the PSP; cAnimModel::rendershadow).
     virtual void DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade) {}
     // slot 101 (PSP name and signature, next after DrawCharShadowModel as on the PSP; cRider::RenderShadow)
-    virtual void SetShadowCharMatrices(const t4Matrix& uvProjMat, const t4Vector& uvScale, const t4Vector& uvTrans);
+    virtual void SetShadowCharMatrices(const t4Matrix& uvProjMat, const t4Vector& uvScale, const t4Vector& uvTrans) = 0;
     virtual void SectionLoaded(unsigned int section) {} // cWorldView::update: a section has loaded
     // slots 103-108 (PSP names and signatures, in the PSP order between SectionLoaded and ResolveCharModel)
     virtual void InitGlobalBuffer(tGlobalBuffer* buffer, const tResourceID* id) {}
@@ -576,11 +576,11 @@ public:
     virtual void UpdateFullScreenEffects(int view) {}
     virtual void RenderFullScreenEffects(int view) {}
     // slot 117: sets the function called with data as a frame is drawn; 0, 0 removes it (cLensFxMan)
-    virtual void SetLensFXCallBack(void (*callback)(void* data), void* data);
-    virtual void update();
+    virtual void SetLensFXCallBack(void (*callback)(void* data), void* data) = 0;
+    virtual void update() = 0;
     virtual void loadexecpurge() {}
-    virtual void PlatformPurgeTextures(); // slot 120 (PSP name, the last two cGraphicsMan virtuals)
-    virtual void PlatformUploadTextures(); // slot 121 (PSP name): what UploadTextures calls
+    virtual void PlatformPurgeTextures() = 0; // slot 120 (PSP name, the last two cGraphicsMan virtuals)
+    virtual void PlatformUploadTextures() = 0; // slot 121 (PSP name): what UploadTextures calls
 
     // Light falloff helpers (PSP names; inlined into cWorldLightMan::GetIntensity on the PS2).
     // Descriptive name (the companion of the PSP's getIntensityInv): the falloff at a distance.

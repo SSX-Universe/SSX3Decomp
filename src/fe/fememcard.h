@@ -45,9 +45,8 @@ public:
     virtual void onMenuGainFocus(cUIGroup* group);
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
 
-    // Slots 25-47 of the retail vtable (0x46C980). Slots whose signature isn't needed yet are placeholders;
-    // the comment gives the retail function where it has a name.
-    virtual bool allowPauseMenu();
+    // Slots 26-47 of the retail vtable (0x46C980); slot 25 is cOVState::allowPauseMenu. Slots whose signature
+    // isn't needed yet are placeholders; the comment gives the retail function where it has a name.
     virtual void displayStatus(); // slot 26
     virtual void updateChecking(); // slot 27
     virtual void updateSaving();

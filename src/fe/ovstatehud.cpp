@@ -211,7 +211,7 @@ void drawTextPictLine(tTextPictLine* line, t2Vector pos, const t2Vector& scale, 
                 verts[2].p = t4Vector(pos.x, bottom, 0.0f, 1.0f);
                 verts[3].p = t4Vector(pos.x + size.x, bottom, 0.0f, 1.0f);
                 cGraphicsMan::TheGraphicsMan->SetTexture(pictTexture(pict), 0);
-                cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+                cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
                 pos.x += size.x;
             }
         }
@@ -2462,7 +2462,7 @@ void cOVStateHUD1P::renderBitmap(cTextureElement* texture, const t2Vector& pos, 
     verts[1].p = t4Vector(x1, pos.y, 0.0f, 1.0f);
     verts[2].p = t4Vector(pos.x, y1, 0.0f, 1.0f);
     verts[3].p = t4Vector(x1, y1, 0.0f, 1.0f);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 
@@ -2486,7 +2486,7 @@ void cOVStateHUD1P::renderQuad(const t2Vector& pos, const t2Vector& size, const 
     verts[2].p = t4Vector(pos.x, y1, 0.0f, 1.0f);
     verts[3].p = t4Vector(x1, y1, 0.0f, 1.0f);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, verts, 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 }
 #endif
 

@@ -7814,7 +7814,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cEffectLink::~cEffectLink(void)` | Matching | 0.00% | 80 |
-| `cEffectModifier::getType` | Matching | 0.00% | 8 |
+| `cEffectLink::getType` | Matching | 0.00% | 8 |
 | `cEffectLink::fadeEffect` | Matching | 0.00% | 8 |
 | `cEffectLink::writeToReplayFrame(cBxReplayFrame *)` | Matching | 0.00% | 8 |
 | `cEffectModifier::update` | Matching | 0.00% | 8 |
@@ -10609,8 +10609,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `cScriptObjRider::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 0.00% | 8 |
-| `cScriptObjRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 0.00% | 8 |
+| `cScriptEntity::OnInSeqKeyEvent(cScriptPlayerEntity *, int, float, int)` | Matching | 0.00% | 8 |
+| `cScriptEntity::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 0.00% | 8 |
 
 ### `inline/scriptobjrider_284AE8`
 
@@ -10812,7 +10812,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002F7FD8(char*)` | Matching | 100.00% | 8 |
 | `func_002F7FE0(char*)` | Matching | 100.00% | 8 |
 | `func_002F7FE8(char*)` | Matching | 100.00% | 8 |
-| `func_002F7FF0(char*)` | Matching | 100.00% | 8 |
+| `cTransitionMan::GetViewIndex` | Matching | 100.00% | 8 |
 | `func_002F7FF8(char*)` | Matching | 100.00% | 8 |
 | `cSplashToggles::~cSplashToggles(void)` | Matching | 0.00% | 48 |
 
@@ -14557,6 +14557,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::removeMessage(cPrivateMessage const *)` | Matching | 100.00% | 168 |
 | `BuddyMan::removeMessage(int)` | Matching | 100.00% | 136 |
 | `BuddyMan::getMessage(int)` | Matching | 100.00% | 48 |
+| `cConnMan::cConnMan(void)` | Matching | 100.00% | 24 |
+| `cConnMan::~cConnMan(void)` | Matching | 100.00% | 48 |
 | `cGameConnMan::cGameConnMan(void)` | Matching | 100.00% | 24 |
 | `cGameConnMan::~cGameConnMan(void)` | Matching | 100.00% | 48 |
 | `BuddyMan::addRosterEntry(char const *, int, int *, tBuddy *)` | Matching | 99.99% | 424 |
@@ -14604,7 +14606,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `LobbyMan::construct` | Matching | 99.21% | 56 |
 | `cGameConnMan::update` | Matching | 99.20% | 832 |
 | `BuddyMan::addToRoster(char const *, int, int *)` | Matching | 99.17% | 480 |
-| `cConnMan::~cConnMan(void)` | Matching | 99.17% | 48 |
 | `LobbyMan::hostChallenge(char const *)` | Matching | 99.12% | 136 |
 | `LobbyMan::joinChallenge(char const *)` | Matching | 99.12% | 136 |
 | `LobbyMan::selectPersona(char const *)` | Matching | 99.09% | 352 |
@@ -14624,7 +14625,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `BuddyMan::removeChallenger(char const *)` | Matching | 98.51% | 272 |
 | `startLobbyRace(void*, int, int)` | Matching | 98.38% | 256 |
 | `LobbyMan::requestRankList(int, int, int)` | Matching | 98.36% | 368 |
-| `cConnMan::cConnMan(void)` | Matching | 98.33% | 24 |
 | `LobbyMan::onaccountcreated(LobbyApiMsgT *)` | Matching | 98.32% | 488 |
 | `LobbyMan::onchallengestatus(LobbyApiMsgT *)` | Matching | 98.29% | 424 |
 | `LobbyMan::leaveRoom` | Matching | 98.26% | 344 |
@@ -15905,7 +15905,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::~cLineBuilder(void)` | Matching | 99.99% | 384 |
 | `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Matching | 99.99% | 672 |
 | `cPS2GraphicsMan::DrawRotatedSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &, float, int)` | Matching | 99.99% | 1640 |
-| `cPS2GraphicsMan::DrawMenuStrip(int, tBxVertex const *)` | Matching | 99.99% | 880 |
+| `cPS2GraphicsMan::DrawMenuStrip(int, tBxVertex const *, int)` | Matching | 99.99% | 880 |
 | `cPS2GraphicsMan::EndMenuVertices` | Matching | 99.99% | 272 |
 | `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Matching | 99.98% | 992 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |

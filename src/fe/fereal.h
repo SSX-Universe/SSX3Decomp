@@ -13,7 +13,7 @@
 class cUIEngine;
 
 // A 0xC-byte connection manager embedded in cRealFE; its real class name is not known. Its constructor
-// clears 0x0 and sets a vtable (D_004810C8) at 0x8.
+// clears 0x0 and sets a vtable (_vt$8cConnMan) at 0x8.
 struct cConnMan {
     cConnMan();
     void update(); // unnamed (see docs/unnamed_symbols.md): cRealFE::update calls it

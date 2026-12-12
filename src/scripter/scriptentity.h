@@ -168,6 +168,9 @@ public:
     void PauseEntityScript();
     void OnInSeqLock(cScriptPlayerEntity* pEntity, int type);
     void OnInSeqRelease(cScriptPlayerEntity* pEntity, int type);
+    // Empty; their bodies are in scripter/scriptobjrider.h.
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float time, float deltaTime, int frame);
     void ResumeEntityScript();
     // The next vtable slot; the body is out of line.
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);

@@ -129,7 +129,7 @@ void cTrickBoostFX::render()
     }
     // tBxVertex has the layout of tBxVertex.
     for (int i = 0; i < 4; i++) {
-        cGraphicsMan::TheGraphicsMan->UnknownVirtual71(counts[i], reinterpret_cast<const tBxVertex*>(vertices[i]), 0);
+        cGraphicsMan::TheGraphicsMan->DrawMenuStrip(counts[i], reinterpret_cast<const tBxVertex*>(vertices[i]), 0);
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }

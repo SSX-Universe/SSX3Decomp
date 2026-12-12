@@ -366,10 +366,10 @@ public:
     float calcMaxLightDistance(float threshold, tLightRecord* light);
 
     virtual ~cChunkResolve() {}
-    virtual void init(nash::Nash* nash);
+    virtual void init(nash::Nash* nash) = 0;
     // Resolves one loaded resource's data in place; returns the data to cache.
-    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
-    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
+    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data) = 0;
+    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data) = 0;
     virtual bool resolveModel(tModelRecord* model);
     virtual bool resolveModelHeirarchy(tModelRecord* model);
     virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);

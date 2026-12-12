@@ -1608,6 +1608,6 @@ void drawSplash(void*, int texture)
     verts[3].u = 1.0f;
     verts[3].v = 1.0f;
     cGraphicsMan::TheGraphicsMan->SetTexture(texture, 0);
-    cGraphicsMan::TheGraphicsMan->UnknownVirtual71(4, reinterpret_cast<const tBxVertex*>(verts), 0);
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, reinterpret_cast<const tBxVertex*>(verts), 0);
 }
 #endif

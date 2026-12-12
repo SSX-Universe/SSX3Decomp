@@ -91,8 +91,8 @@ public:
 class cDebugScreen {
 public:
     virtual ~cDebugScreen() {} // out-of-line copy in inline/debugfe_1DC900 (#pragma implementation)
-    virtual void update();
-    virtual void draw();
+    virtual void update() = 0;
+    virtual void draw() = 0;
 };
 
 // The debug menu's main page. Only the members used by decompiled code are declared.

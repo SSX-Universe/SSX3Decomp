@@ -15,8 +15,8 @@ public:
     virtual void ResumeObjScript();
     virtual void OnStartObjectUse(int playerId);
     virtual void OnEndObjectUse(int playerId);
-    virtual int GetNumScriptEntities();
-    virtual cScriptEntity* GetScriptEntity(int index);
+    virtual int GetNumScriptEntities() = 0;
+    virtual cScriptEntity* GetScriptEntity(int index) = 0;
     void InitScriptObject();
     void DeInitScriptObject();
     // Out-of-line copies in inline/scriptobj_2847C8, in this order (PSP names, not const there).

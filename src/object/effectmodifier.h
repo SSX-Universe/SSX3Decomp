@@ -15,7 +15,7 @@ class cEffectLink {
 public:
     cEffectLink() {}
     virtual ~cEffectLink() { unlink(); }
-    virtual int getType();
+    virtual int getType() { return 1; } // PSP: cEffectLink::getType; cEffectModifier inherits it
     virtual void fadeEffect() {}
     virtual void writeToReplayFrame(cBxReplayFrame* data) {}
     cEffectLink* getNext() const { return Next; }
@@ -38,7 +38,6 @@ public:
     cEffectModifier(tInstanceRecord* instance);
     cEffectModifier(cBxReplayFrame* data);
     ~cEffectModifier();
-    int getType() { return 1; }
     virtual void update() {}
     virtual void render() {}
     virtual void signal(int signal, float value) {}

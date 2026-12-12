@@ -62,7 +62,8 @@ public:
                          float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
     void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage);
     float GetTransitionTimeLeft();
-    bool IsTransitionPending();
+    virtual bool IsTransitionPending();
+    virtual int GetViewIndex(); // out of line with inline/splashfx_2F7F90's getters (see there)
     bool IsTransitionActive() { return mbPlayingTransition; }
     eTransitionInitiator GetTransitionInitiator() { return mCurrentInitiator; }
 

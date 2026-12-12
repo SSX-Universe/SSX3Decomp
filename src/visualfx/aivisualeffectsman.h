@@ -14,8 +14,8 @@ public:
     cAIVisualEffectsMan();
     static cAIVisualEffectsMan* construct();
     virtual ~cAIVisualEffectsMan() {} // out-of-line copy in inline/aivisualeffectsman_2F8340
-    virtual void update();
-    virtual void render();
+    virtual void update() = 0;
+    virtual void render() = 0;
 
     /* 0x0 */ cAvalanche* m_Avalanche;
     // vtable pointer at 0x4

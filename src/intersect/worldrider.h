@@ -9,7 +9,8 @@
 class cWorldRider : public cWorldIntersectType {
 public:
     cWorldRider(cRiderSphereTree* tree, bool isLow);
-    ~cWorldRider();
+    // The last slot: cWorldIntersectType has no virtual destructor, so this one is new here.
+    virtual ~cWorldRider();
     // Goes back to the rider tree the shape was built from (PSP name).
     void UnTransform();
     void Transform(const t4Matrix& matrix, float scale);

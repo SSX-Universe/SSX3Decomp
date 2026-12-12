@@ -135,10 +135,10 @@ public:
     float getDefaultView();
     eCamAlgoType getType() const { return AlgorithmType; }
     virtual ~cCameraAlgorithm() {}
-    virtual tPose getPose();
+    virtual tPose getPose() = 0;
     virtual void snap(int viewIndex);
     virtual void snapCurrent();
-    virtual void update();
+    virtual void update() = 0;
     virtual t4Vector getTargetPos(); // slot 6
     virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data); // slot 7
     virtual void doRaceCamFinalPhase(bool finalPhase);                   // slot 8

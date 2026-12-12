@@ -261,7 +261,7 @@ void cLensFxMan::ProcessLens(int view)
     cGraphicsMan* graphics = GrMan;
     mViewInfo.mViewRect = graphics->GetViewportWindow();
     mViewInfo.mViewMat = graphics->GetView();
-    graphics->UnknownVirtual30(&mViewInfo.mFOV, &mViewInfo.mZNear, &mViewInfo.mZFar);
+    graphics->GetViewportPerspective(mViewInfo.mFOV, mViewInfo.mZNear, mViewInfo.mZFar);
     mSunHalo[buffer][view].Process(mViewInfo, view);
     for (int i = 0; i < mNumHalo[buffer][view]; i++) {
         mLightHalo[buffer][view][i].Process(mViewInfo);

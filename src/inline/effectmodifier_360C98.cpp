@@ -9,7 +9,7 @@
 
 INCLUDE_ASM("inline/effectmodifier_360C98", _$_11cEffectLink);
 
-INCLUDE_ASM("inline/effectmodifier_360C98", getType__15cEffectModifier);
+INCLUDE_ASM("inline/effectmodifier_360C98", getType__11cEffectLink);
 
 INCLUDE_ASM("inline/effectmodifier_360C98", fadeEffect__11cEffectLink);
 

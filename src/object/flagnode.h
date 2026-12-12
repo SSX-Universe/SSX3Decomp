@@ -41,7 +41,7 @@ public:
     // Slot 6 draws with the first material of a block; slot 7 with a texture (both PSP Render, unknown signatures).
     virtual void Render(const t4Matrix* instanceMatrix, const tMaterialBlockRecord* materials, t4Matrix* textureMatrix);
     virtual void Render(const t4Matrix* instanceMatrix, int texture, t4Matrix* textureMatrix);
-    void SetScale(float scale); // PSP name; empty in retail
+    virtual void SetScale(float scale); // PSP name; empty in retail (slot 8)
 };
 
 // What a script asks for to make a flag (PSP layout).
