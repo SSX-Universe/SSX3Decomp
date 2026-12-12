@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,882 | 98.74% |
-| Partial | 175 | 1.24% |
+| Matching | 13,883 | 98.75% |
+| Partial | 174 | 1.24% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,792,948 of 3,135,756 bytes (89.07%).
+Code matched: 2,793,724 of 3,135,756 bytes (89.09%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -93,7 +93,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rendertoggles_3961D8` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
 | `fe/festatecharequip` | 44 | 3 | 0 | 47 |
-| `render/particle` | 46 | 1 | 0 | 47 |
+| `render/particle` | 47 | 0 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
 | `dirtysock/tags` | 44 | 1 | 0 | 45 |
@@ -15731,7 +15731,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/particle`
 
-46 matching, 1 partial, 0 not started (47 total)
+47 matching, 0 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15754,6 +15754,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStaticEmitter::update(float)` | Matching | 99.97% | 256 |
 | `cDynamicColourEmitter::reset` | Matching | 99.76% | 136 |
 | `tParticleEmitter::setEternal` | Matching | 99.75% | 16 |
+| `cBaseClass_DynamicEmitter::setupEmitter(tParticleData const *, float)` | Matching | 99.48% | 776 |
 | `tParticleEmitter::setVelocity(t4Vector const &, float)` | Matching | 99.14% | 464 |
 | `cBaseClass_DynamicEmitter::updateBASE(t4Vector const *, t4Vector const *, bool, float)` | Matching | 99.02% | 408 |
 | `cDynamicEmitter::render(eGMDrawLayer)` | Matching | 98.71% | 312 |
@@ -15764,7 +15765,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tParticleEmitter::setColour(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 97.92% | 192 |
 | `tParticleEmitter::setPlane(t4Vector const &, t4Vector const &, t4Vector const &)` | Matching | 97.73% | 176 |
 | `cBaseClass_DynamicEmitter::cBaseClass_DynamicEmitter(void)` | Matching | 97.62% | 168 |
-| `cBaseClass_DynamicEmitter::setupEmitter(tParticleData const *, float)` | Partial | 97.53% | 776 |
 | `cBaseClass_DynamicEmitter::Allocate` | Matching | 96.84% | 152 |
 | `cStaticEmitter::readFromReplayFrame(cBxReplayFrame *)` | Matching | 96.15% | 104 |
 | `cBaseClass_DynamicEmitter::reset` | Matching | 96.15% | 104 |
@@ -15917,6 +15917,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 99.96% | 4168 |
 | `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType, bool, int)` | Matching | 99.93% | 568 |
 | `cPS2GraphicsMan::ClipLineSegment(tBxVertex *, t4Vector *, int *)` | Matching | 99.92% | 5000 |
+| `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 99.89% | 3896 |
 | `cPS2GraphicsMan::DrawSphere(t4Vector const &, float, tARGB const &, int)` | Matching | 99.86% | 1104 |
 | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | Matching | 99.85% | 520 |
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, char const *, float, float, float, float, tARGB const &, float)` | Matching | 99.80% | 2080 |
@@ -15960,7 +15961,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLineBuilder::BeginStrip(tBxVertex const &, t4Vector const &)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::GetViewportWindow` | Matching | 96.88% | 128 |
 | `cPS2GraphicsMan::RemoveScreenGrabTexture(tScreenGrabHandle &)` | Matching | 96.15% | 104 |
-| `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 95.56% | 3896 |
 | `cPS2GraphicsMan::OnGSInterrupt` | Matching | 95.45% | 88 |
 | `cPS2GridMesh::~cPS2GridMesh(void)` | Matching | 95.45% | 88 |
 | `purgeGarbageNodes(tGarbageNode*)` | Matching | 95.45% | 88 |
