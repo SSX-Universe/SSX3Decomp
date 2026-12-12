@@ -16,9 +16,23 @@ namespace cfm_sav {
     const float Physics_Air_kSpinAngVelDecay = 0.79995173f;
     const float Physics_Air_kStallSpinAngVel = 2.0001318f;
     const float Physics_Air_kTrickBoostFactor = 1.9997503f;
+    const float Physics_BoostWarp_kAndrewMurphyBoostFactor = 0.1699713f;
+    const float Physics_BoostWarp_kBoostWarpDig = 4.0086374f;
+    const float Physics_BoostWarp_kBoostWarpWallSpeed = 1052.7748f;
+    const float Physics_BoostWarp_kGetGoingBoostScalar = 1.0004451f;
+    const float Physics_BoostWarp_kSlowBoostScalar = 0.49999511f;
+    const float Physics_BoostWarp_kTucBoost = 56.412979f;
+    const float Physics_Collision_kColBumpThresh = 39.995327f;
+    const float Physics_Collision_kColFallThresh = 599.974f;
     const float Physics_Collision_kWipeoutRecoverRate = 17.002617f;
     const float Physics_Collision_kWipeoutRecoverRateFaster = 34.002766f;
     const float Physics_Collision_kWipeoutRecoverRateSlower = 8.0014954f;
+    const float Physics_Cruise_kBrakePower = 3.0004208f;
+    const float Physics_Cruise_kFakieFrictionScalar = 1.1147289f;
+    const float Physics_Cruise_kImpassableFriction = 34.841446f;
+    const float Physics_Cruise_kSlidingFriction = 999.96002f;
+    const float Physics_Cruise_kUphillFriction = 0.5999583f;
+    const float Physics_Handplant_kHPTimeToEasy = 0.50133842f;
     const float Physics_Jump_kHopPenalty = 0.69398826f;
     const float Physics_Jump_kMaxHopPenaltyTime = 1.3501327f;
     const float Physics_Jump_kMaxPopStrength = 25.502913f;
@@ -32,6 +46,7 @@ namespace cfm_sav {
     const float Physics_Lean_kLeanAvgRate = 12.002403f;
     const float Physics_Lean_kLeanMaxRate = 14.001209f;
     const float Physics_Lean_kLeanRatePowderDamp = 0.75613397f;
+    const float Physics_Turn_kCrouchTurnRadius = 0.9955681f;
 }
 
 #endif

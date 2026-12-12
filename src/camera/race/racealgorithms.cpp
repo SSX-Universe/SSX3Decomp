@@ -29,6 +29,7 @@
 #include "worldpainter/worldpainterquery.h"
 #include "camera/camera.h"
 #include "camera/cameracontroller.h"
+#include "confman/cmcamera.h"
 
 #ifdef SKIP_ASM
 // The world-to-camera axis swap that camera/camera's updateCamMat functions start from (unnamed; see
@@ -98,9 +99,9 @@ cLookAtChaseAlgorithm::cLookAtChaseAlgorithm()
     LastHalfPipeMove = t4Vector::Zero;
     LastHalfPipeDistCorrection = t4Vector::Zero;
     View = EA::Math::kPi / 4.0f;
-    TurningPIDFilter.setDerrivativeFactor(0.0012785085f);
-    TurningPIDFilter.setErrorHistoryFactor(0.0f);
-    TurningPIDFilter.setProportionFactor(0.011394524f);
+    TurningPIDFilter.setDerrivativeFactor(cfm_sav::Camera_Chase_Common_Direction_kTurningDerrivativeFactor_COMMON);
+    TurningPIDFilter.setErrorHistoryFactor(cfm_sav::Camera_Chase_Common_Direction_kTurningErrorHistoryFactor_COMMON);
+    TurningPIDFilter.setProportionFactor(cfm_sav::Camera_Chase_Common_Direction_kTurningProportionFactor_COMMON);
 }
 #endif
 
@@ -329,12 +330,12 @@ void cLookAtChaseAlgorithm::setupCamDirection(cChaseSetup& setup)
         }
         LastDirectionVel = velocity;
         float angle = angleInRadians(LastCamDir, LastDirectionVel);
-        angle -= 0.19082478f;
+        angle -= cfm_sav::Camera_Chase_Common_Direction_kTurningDeadZone_COMMON;
         angle = angle >? 0.0f; // g++ max/min: retail's max.s and min.s
         float turn = TurningPIDFilter.update(angle) * 2.521413f;
         turn = turn <? 1.0f;
         turn = turn >? 0.0f;
-        float blend = (1.0f - turn) * 0.039464056f + 0.9555266f;
+        float blend = (1.0f - turn) * 0.039464056f + cfm_sav::Camera_Chase_Common_Direction_kMinDirSmooth_COMMON;
         if (Target->getRider()->isOnHalfPipeCourse()) {
             blend = EA::Math::fSqrt(EA::Math::fSqrt(blend));
         }
@@ -584,32 +585,32 @@ void cLookAtChaseAlgorithm::updateAirCam(const cChaseSetup& setup, float fullSca
             if (0.0f < amp) {
                 FullAirTargetSpline.initAsNatural(13);
                 FullAirTargetSpline.addPoint(0.0f, 0.0f);
-                FullAirTargetSpline.addPoint(0.33f, amp * -121.13467f);
-                FullAirTargetSpline.addPoint(0.66f, amp * -217.74011f);
-                FullAirTargetSpline.addPoint(0.99888545f, amp * -254.97467f);
-                FullAirTargetSpline.addPoint(1.33f, amp * -250.59221f);
-                FullAirTargetSpline.addPoint(1.66f, amp * -193.38156f);
-                FullAirTargetSpline.addPoint(2.0f, amp * -63.029514f);
-                FullAirTargetSpline.addPoint(2.33f, amp * 110.80419f);
-                FullAirTargetSpline.addPoint(2.66f, amp * 307.4677f);
-                FullAirTargetSpline.addPoint(3.0f, amp * 496.44952f);
-                FullAirTargetSpline.addPoint(3.33f, amp * 689.6501f);
-                FullAirTargetSpline.addPoint(3.66f, amp * 820.5334f);
-                FullAirTargetSpline.addPoint(4.0f, amp * 849.3922f);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X1, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y1);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X2, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y2);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X3, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y3);
+                FullAirTargetSpline.addPoint(1.33f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y4);
+                FullAirTargetSpline.addPoint(1.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y5);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X6, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y6);
+                FullAirTargetSpline.addPoint(2.33f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y7);
+                FullAirTargetSpline.addPoint(2.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y8);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X9, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y9);
+                FullAirTargetSpline.addPoint(cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X10, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y10);
+                FullAirTargetSpline.addPoint(3.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y11);
+                FullAirTargetSpline.addPoint(4.0f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y12);
                 FullAirPositionSpline.initAsNatural(13);
                 FullAirPositionSpline.addPoint(0.0f, 0.0f);
-                FullAirPositionSpline.addPoint(0.33f, amp * -22.06366f);
-                FullAirPositionSpline.addPoint(0.66f, amp * -34.630375f);
-                FullAirPositionSpline.addPoint(1.0f, amp * 13.823331f);
-                FullAirPositionSpline.addPoint(1.3290001f, amp * 92.12851f);
-                FullAirPositionSpline.addPoint(1.6595f, amp * 213.19124f);
-                FullAirPositionSpline.addPoint(2.0000672f, amp * 383.46198f);
-                FullAirPositionSpline.addPoint(2.3337116f, amp * 624.283f);
-                FullAirPositionSpline.addPoint(2.6603856f, amp * 813.0821f);
-                FullAirPositionSpline.addPoint(3.0f, amp * 977.6587f);
-                FullAirPositionSpline.addPoint(3.33f, amp * 1070.9467f);
-                FullAirPositionSpline.addPoint(3.6596754f, amp * 1104.7699f);
-                FullAirPositionSpline.addPoint(4.0f, amp * 1131.4308f);
+                FullAirPositionSpline.addPoint(0.33f, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y1);
+                FullAirPositionSpline.addPoint(0.66f, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y2);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X3, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y3);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X4, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y4);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X5, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y5);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X6, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y6);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X7, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y7);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X8, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y8);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X9, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y9);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X10, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y10);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X11, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y11);
+                FullAirPositionSpline.addPoint(cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X12, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y12);
                 AirCamMaxTime = 4.0f;
                 ApplyingFullAirFunc = true;
                 AirSplineScalar = 1.0f;
@@ -640,32 +641,32 @@ void cLookAtChaseAlgorithm::updateAirCam(const cChaseSetup& setup, float fullSca
             if (0.0f < amp) {
                 AirTargetSpline.initAsNatural(13);
                 AirTargetSpline.addPoint(0.0f, 0.0f);
-                AirTargetSpline.addPoint(airTime * 0.33f, amp * -121.13467f);
-                AirTargetSpline.addPoint(airTime * 0.66f, amp * -217.74011f);
-                AirTargetSpline.addPoint(airTime * 0.99888545f, amp * -254.97467f);
-                AirTargetSpline.addPoint(airTime * 1.33f, amp * -250.59221f);
-                AirTargetSpline.addPoint(airTime * 1.66f, amp * -193.38156f);
-                AirTargetSpline.addPoint(airTime * 2.0f, amp * -63.029514f);
-                AirTargetSpline.addPoint(airTime * 2.33f, amp * 110.80419f);
-                AirTargetSpline.addPoint(airTime * 2.66f, amp * 307.4677f);
-                AirTargetSpline.addPoint(airTime * 3.0f, amp * 496.44952f);
-                AirTargetSpline.addPoint(airTime * 3.33f, amp * 689.6501f);
-                AirTargetSpline.addPoint(airTime * 3.66f, amp * 820.5334f);
-                AirTargetSpline.addPoint(airTime * 4.0f, amp * 849.3922f);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X1, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y1);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X2, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y2);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X3, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y3);
+                AirTargetSpline.addPoint(airTime * 1.33f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y4);
+                AirTargetSpline.addPoint(airTime * 1.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y5);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X6, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y6);
+                AirTargetSpline.addPoint(airTime * 2.33f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y7);
+                AirTargetSpline.addPoint(airTime * 2.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y8);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X9, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y9);
+                AirTargetSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_X10, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y10);
+                AirTargetSpline.addPoint(airTime * 3.66f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y11);
+                AirTargetSpline.addPoint(airTime * 4.0f, amp * cfm_sav::Camera_Chase_Air_AirTarget_airTarget_Y12);
                 AirPositionSpline.initAsNatural(13);
                 AirPositionSpline.addPoint(0.0f, 0.0f);
-                AirPositionSpline.addPoint(airTime * 0.33f, amp * -22.06366f);
-                AirPositionSpline.addPoint(airTime * 0.66f, amp * -34.630375f);
-                AirPositionSpline.addPoint(airTime * 1.0f, amp * 13.823331f);
-                AirPositionSpline.addPoint(airTime * 1.3290001f, amp * 92.12851f);
-                AirPositionSpline.addPoint(airTime * 1.6595f, amp * 213.19124f);
-                AirPositionSpline.addPoint(airTime * 2.0000672f, amp * 383.46198f);
-                AirPositionSpline.addPoint(airTime * 2.3337116f, amp * 624.283f);
-                AirPositionSpline.addPoint(airTime * 2.6603856f, amp * 813.0821f);
-                AirPositionSpline.addPoint(airTime * 3.0f, amp * 977.6587f);
-                AirPositionSpline.addPoint(airTime * 3.33f, amp * 1070.9467f);
-                AirPositionSpline.addPoint(airTime * 3.6596754f, amp * 1104.7699f);
-                AirPositionSpline.addPoint(airTime * 4.0f, amp * 1131.4308f);
+                AirPositionSpline.addPoint(airTime * 0.33f, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y1);
+                AirPositionSpline.addPoint(airTime * 0.66f, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y2);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X3, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y3);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X4, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y4);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X5, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y5);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X6, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y6);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X7, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y7);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X8, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y8);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X9, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y9);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X10, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y10);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X11, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y11);
+                AirPositionSpline.addPoint(airTime * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_X12, amp * cfm_sav::Camera_Chase_Air_AirPosition_airPosition_Y12);
                 ApplyingAirFunc = true;
                 AirSplineScalar = 1.0f;
                 AirTimeScalar = 1.0f;
@@ -913,13 +914,13 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
                 HalfPipeRotatorAngle = angleInRadians(HalfPipeInboundLook, HalfPipeExitLook);
                 HalfPipeAngleSpline.initAsClamped(9, 0.0f, 0.0f);
                 HalfPipeAngleSpline.addPoint(0.0f, 0.0f);
-                HalfPipeAngleSpline.addPoint(0.125f, 0.06397259f);
-                HalfPipeAngleSpline.addPoint(0.25f, 0.3078525f);
-                HalfPipeAngleSpline.addPoint(0.375f, 0.5528385f);
-                HalfPipeAngleSpline.addPoint(0.5f, 0.6577425f);
-                HalfPipeAngleSpline.addPoint(0.625f, 0.7288736f);
-                HalfPipeAngleSpline.addPoint(0.75f, 0.82708687f);
-                HalfPipeAngleSpline.addPoint(0.875f, 0.94143844f);
+                HalfPipeAngleSpline.addPoint(0.125f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y1);
+                HalfPipeAngleSpline.addPoint(0.25f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y2);
+                HalfPipeAngleSpline.addPoint(0.375f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y3);
+                HalfPipeAngleSpline.addPoint(0.5f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y4);
+                HalfPipeAngleSpline.addPoint(0.625f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y5);
+                HalfPipeAngleSpline.addPoint(0.75f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y6);
+                HalfPipeAngleSpline.addPoint(0.875f, cfm_sav::Camera_Chase_Air_Halfpipe_kHalfPipe_Y7);
                 HalfPipeAngleSpline.addPoint(1.0f, 1.0f);
                 HalfPipeCamInitialized = true;
             }

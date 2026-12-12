@@ -24,6 +24,7 @@
 #include "sound/monitor.h"
 #include "ai/riderstates.h"
 #include "ai/airpredictor.h"
+#include "confman/cmaudio.h"
 
 // Unnamed small data (gp+0x530 and gp+0x534).
 extern int gLongJumpActive;
@@ -218,7 +219,7 @@ have:
     Unknown60A0 = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
     gLongJumpActive = gLongJumpPredicted;
     gLongJumpPredicted = 0;
-    if (3.9994986f < airTime) {
+    if (cfm_sav::Audio_Music_kMinFlightTime < airTime) {
         int duck = GetMusicSys()->MUSIC_GetDuckToLoops();
         if (duck == 1 && !IsBigAirEvent() && !IsSuperpipeEvent()) {
             if (!GetMusicZone()) {
@@ -1010,7 +1011,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
         GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MusicRequestCallback));
         GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(DJIntroCallback));
         GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(TryStartRandomSong));
-        StopTone(5.029984f); // retail 0x40A0F5A1; no natural expression found
+        StopTone(cfm_sav::Audio_SFX_kTrackBankFadeTime); // retail 0x40A0F5A1; no natural expression found
         WipeoutSlideEnd(cAudioInterface::getAI()->Riders[0]);
         WipeoutTumbleEnd(cAudioInterface::getAI()->Riders[0]);
         EndUberSpin(0);

@@ -669,13 +669,13 @@ void cOVStateManager::triggerFinishOverlay()
     eBEGameMode mode = race->getGameMode();
     eBEGamePath path = race->getGamePath();
     if (mode == 0 || path == 2) {
-        triggerOverlay(static_cast<tOVStateEnum>(0xC));
+        triggerOverlay(kOVSTATE_Unknown473E00);
     } else if ((mode >= 1 && mode <= 3) || mode == 6) {
-        triggerOverlay(static_cast<tOVStateEnum>(0xD));
+        triggerOverlay(kOVSTATE_Unknown473D28);
     } else if (mode == 4) {
         setStatus(kOVSTATUS_EXIT);
     } else {
-        triggerOverlay(static_cast<tOVStateEnum>(0xC));
+        triggerOverlay(kOVSTATE_Unknown473E00);
     }
 }
 #endif
@@ -715,7 +715,7 @@ void cOVStateManager::gotoNextOverlay()
             SSXApp->Game->setState(0xD, 0, true);
             break;
         case 4:
-            triggerOverlay(static_cast<tOVStateEnum>(0x23));
+            triggerOverlay(kOVSTATE_Unknown473C50);
             break;
         case 6:
             SSXApp->Game->getReplay()->stopAutoReplay();

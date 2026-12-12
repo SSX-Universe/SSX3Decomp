@@ -1624,7 +1624,7 @@ void cBERewardInterface::awardUser(int profile, int character, int award) const
     }
     if (bolt[0] != -1) {
         cBEBoltInterface* items = static_cast<cBEBoltInterface*>(
-            cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
+            cBE::getBE()->getInterface(kInt_Unknown9));
         awards.setAward(award, 9, bolt[0]);
         items->buyBolt(profile, character, bolt[0], 0);
     }

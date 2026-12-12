@@ -726,7 +726,7 @@ void cRealFE::load()
 {
     cAppMan::TheAppMan->LoadTimer.startload(3.5f);
     cAppMan::TheAppMan->LoadTimer.setnextpercent(20.0f);
-    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)));
+    cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     bolts->loadBoltDB();
     bolts->restoreEquippedSlots();
     SSXApp->FELocale->loadFE();

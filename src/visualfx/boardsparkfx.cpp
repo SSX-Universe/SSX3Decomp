@@ -12,6 +12,7 @@
 #include "visualfx/splashfx.h"
 #include "render/powerupfxtoggles.h"
 #include "animation/animmodel.h"
+#include "confman/cmrender.h"
 
 INCLUDE_ASM("visualfx/boardsparkfx", __13cBoardSparkFXi);
 #ifdef SKIP_ASM
@@ -64,7 +65,7 @@ cBoardSparkFX::cBoardSparkFX() : mSetupEmitters(1)
     mEmitterData->StartColG = 1.0f;
     mEmitterData->StartColB = 1.0f;
     mEmitterData->EndColA = 0.0f;
-    mEmitterData->EndColR = 0.2156f;
+    mEmitterData->EndColR = cfm_sav::Render_DynamicSpray_GrindParticlesFX_Render_DynamicSpray_GrindParticlesFX_EndColR;
     mEmitterData->EndColG = 0.18f;
     mEmitterData->EndColB = 0.137f;
     mEmitterData->R0A = 0.0f;
@@ -171,7 +172,7 @@ void cBoardSparkFX::update()
         t4Vector colour;
         float intensity = 0.6f;
         if (SurfaceType == 9) {
-            colour = t4Vector(0.2156f, 0.18f, 0.137f, 1.0f);
+            colour = t4Vector(cfm_sav::Render_DynamicSpray_GrindParticlesFX_Render_DynamicSpray_GrindParticlesFX_EndColR, 0.18f, 0.137f, 1.0f);
             intensity = 0.1f;
         } else {
             tARGB ground = cRenderStateMan::m_state[getAIIndex()].m_colour;

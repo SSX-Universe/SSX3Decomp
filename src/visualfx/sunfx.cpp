@@ -3,6 +3,7 @@
 #include "visualfx/lensfx.h"
 #include "visualfx/renderstateman.h"
 #include "render/graphicsman.h"
+#include "confman/cmrender.h"
 
 // The flare colours (PSP names; set up by the static initialiser func_002F6B88).
 extern tARGB kLens0Colour;
@@ -40,8 +41,8 @@ void cSunHalo::InitLens()
     mNumLens++;
 
     mSunLens[1].mType = 3;
-    mSunLens[1].mPosition = 0.5954133f;
-    mSunLens[1].mScale = 0.03453768f;
+    mSunLens[1].mPosition = cfm_sav::Render_Halo_SUN_LENS1_kLens1Position;
+    mSunLens[1].mScale = cfm_sav::Render_Halo_SUN_LENS1_kLens1Scale;
     mSunLens[1].mColor = kLens1Colour;
     mNumLens++;
 
@@ -52,8 +53,8 @@ void cSunHalo::InitLens()
     mNumLens++;
 
     mSunLens[3].mType = 2;
-    mSunLens[3].mPosition = 0.2f;
-    mSunLens[3].mScale = 0.02507705f;
+    mSunLens[3].mPosition = cfm_sav::Render_Halo_SUN_LENS3_kLens3Position;
+    mSunLens[3].mScale = cfm_sav::Render_Halo_SUN_LENS3_kLens3Scale;
     mSunLens[3].mColor = kLens3Colour;
     mNumLens++;
 
@@ -64,26 +65,26 @@ void cSunHalo::InitLens()
     mNumLens++;
 
     mSunLens[5].mType = 0;
-    mSunLens[5].mPosition = -0.5141516f;
-    mSunLens[5].mScale = 0.06998096f;
+    mSunLens[5].mPosition = cfm_sav::Render_Halo_SUN_LENS5_kLens5Position;
+    mSunLens[5].mScale = cfm_sav::Render_Halo_SUN_LENS5_kLens5Scale;
     mSunLens[5].mColor = kLens5Colour;
     mNumLens++;
 
     mSunLens[6].mType = 1;
-    mSunLens[6].mPosition = -0.40145567f;
-    mSunLens[6].mScale = 0.03011895f;
+    mSunLens[6].mPosition = cfm_sav::Render_Halo_SUN_LENS6_kLens6Position;
+    mSunLens[6].mScale = cfm_sav::Render_Halo_SUN_LENS6_kLens6Scale;
     mSunLens[6].mColor = kLens6Colour;
     mNumLens++;
 
     mSunLens[7].mType = 3;
-    mSunLens[7].mPosition = -0.61608493f;
-    mSunLens[7].mScale = 0.04f;
+    mSunLens[7].mPosition = cfm_sav::Render_Halo_SUN_LENS7_kLens7Position;
+    mSunLens[7].mScale = cfm_sav::Render_Halo_SUN_LENS7_kLens7Scale;
     mSunLens[7].mColor = kLens7Colour;
     mNumLens++;
 
     mSunLens[8].mType = 1;
-    mSunLens[8].mPosition = -1.0f;
-    mSunLens[8].mScale = 0.02068922f;
+    mSunLens[8].mPosition = cfm_sav::Render_Halo_SUN_LENS8_kLens8Position;
+    mSunLens[8].mScale = cfm_sav::Render_Halo_SUN_LENS8_kLens8Scale;
     mSunLens[8].mColor = kLens8Colour;
     mNumLens++;
 }

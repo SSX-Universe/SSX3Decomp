@@ -26,6 +26,7 @@
 #include "ai/airpredictor.h"
 #include "sound/ssxaudio.h"
 #include "filesys.h"
+#include "confman/cmaudio.h"
 
 // The numbered audio curves TABLE_Scale(int, float) picks from (PSP: AudioTable[4]). This unit's .data.
 AudioTable gAudioTables[4] = {
@@ -2533,7 +2534,7 @@ void cSSXAudio::PlayIconSound(eIconType type, cRider* rider, float multiplier)
 INCLUDE_ASM("sound/ssxSFX", UpdateTrackBanks__9cSSXAudio);
 #ifdef SKIP_ASM
 // PSP name (a tweakable there). Retail 0x40A0F5A1; no natural expression found.
-static const float kTrackBankFadeTime = 5.029984f;
+static const float kTrackBankFadeTime = cfm_sav::Audio_SFX_kTrackBankFadeTime;
 
 // When the first rider moves onto a patch of another section: starts the tone in the first 22 sections, and
 // otherwise fades out the tone and the sounds of the two attached banks.
@@ -2950,7 +2951,7 @@ float* SpeechVolumeCallback(cSSXAudio* audio, int skip, eVolumeControl control, 
 {
     if (!skip) {
         if (control == 2) {
-            audio->DuckToStream(0, 0.99990249f, 0.64999938f);
+            audio->DuckToStream(0, cfm_sav::Audio_Speech_kDJDuckMusicTime, cfm_sav::Audio_Speech_kDJDuckMusicLevel);
         }
         if (control == 11) {
             return &audio->Unknown5730;

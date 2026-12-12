@@ -29,6 +29,7 @@ extern float kHighSpeedCollideThresh; // high-speed collision speed threshold (u
 #include "ai/control/railslidecontrol.h"
 #include "ai/motion/railslidemotion.h"
 #include "bx/appman.h"
+#include "confman/cmphysics.h"
 
 INCLUDE_ASM("ai/ridercollide", objectIntersect__6cRiderR19cWorldIntersectTypeR14tIntersectInfo);
 #ifdef SKIP_ASM
@@ -237,7 +238,7 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         vibrationBump(closing);
         if (RiderAnim->getCurrentAnimID(kSEQR_Body) != kAID_IntoAir ||
             RiderAnim->getCurrentAnimFramePercent(kSEQR_Body) > 0.2f) {
-            SurfaceType = static_cast<eSurfaceType>(0);
+            SurfaceType = eST_Default;
             flagEventLand(false, kRSM_None, kPM_None, info, awaySpeed);
             RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, false);
             setControlState(CS_Void);
@@ -749,7 +750,7 @@ void cRider::checkOpponentCollisions()
         cBEStatInterface* stats = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
         float striking = stats->getStrikingAttrib(AIIndex, mForcedAttribLevel);
         float speed = ~Velocity;
-        float strength = (striking * 3.0001144f + 1.0f) * (PunchStrength + 0.5f) * 599.974f;
+        float strength = (striking * 3.0001144f + 1.0f) * (PunchStrength + 0.5f) * cfm_sav::Physics_Collision_kColFallThresh;
         if (0.001f < speed) {
             direction = direction * 0.5f + Velocity * (0.5f / speed);
         }
@@ -788,7 +789,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
     if (getControlState() == 9) {
         return;
     }
-    if (absImpulse < 39.99532699584961f) {
+    if (absImpulse < cfm_sav::Physics_Collision_kColBumpThresh) {
         return;
     }
     tCollideInfo collide;
@@ -797,9 +798,9 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
     collide.Reflect = direction;
     collide.Vel = clamped;
     if ((reinterpret_cast<int&>(cBERules::mRules.MyRules) >> 5) & 1) { // NoKnockdowns (bit 5); retail tests the rule word with sra/andi
-        absImpulse = 599.9739990234375f;
+        absImpulse = cfm_sav::Physics_Collision_kColFallThresh;
     }
-    if (absImpulse > 599.9739990234375f) {
+    if (absImpulse > cfm_sav::Physics_Collision_kColFallThresh) {
         float dx = RiderRoot.getXAxis() * direction;
         float dy = RiderRoot.getYAxis() * direction;
         float dz = RiderRoot.getZAxis() * direction;
@@ -833,7 +834,7 @@ void cRider::doOpponentCollision(cRider* opponent, float impulse, t4Vector& dire
         } else {
             anim = kAID_WH_GrndFromLeft2RollRight;
         }
-        flagEventWipeout(anim, isPunch, static_cast<eSurfaceType>(0), collide);
+        flagEventWipeout(anim, isPunch, eST_Default, collide);
         if (isPunch) {
             flagEventPunchKnockdown(opponent);
         } else {

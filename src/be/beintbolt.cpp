@@ -437,7 +437,7 @@ bool cBEBoltInterface::getBoltModelName(int profile, int character, tCharBolt* b
     }
     cBEBoltDB* db = &gBoltDB;
     cBEProfileLib* career = static_cast<cBEBoltInterface*>(
-                                cBE::getBE()->getInterface(static_cast<eBE_Interface>(9)))
+                                cBE::getBE()->getInterface(kInt_Unknown9))
                                 ->getCareer(profile, character);
     strcpy(path, bolt->Unknown2C);
     char* mark = strchr(path, '$');

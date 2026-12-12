@@ -11,6 +11,7 @@
 #include "eekernel.h"
 #include "render/bxps2tex.h"
 #include "visualfx/transitionman.h"
+#include "confman/cmrender.h"
 
 INCLUDE_ASM("render/irradiance", Clear__11cIrradiance);
 #ifdef SKIP_ASM
@@ -306,7 +307,7 @@ void cIrradiance::AddSunTerm(const t4Vector* pos, float scale)
     t4Matrix basis = frame * axisSwap;
     t3Matrix rotation = basis.as3Matrix();
     lobe.Rotate(rotation, 3, 3);
-    AddScaledSun(lobe, scale * 0.75000656f);
+    AddScaledSun(lobe, scale * cfm_sav::Render_Irradiance_kRimScale);
 }
 #endif
 

@@ -850,7 +850,7 @@ bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* input)
     }
     if (static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getIsNetworkGame() &&
         cGameComm::mGameComm && cGameComm::mGameComm->mConnected && input->isLShift1()) {
-        cOVStateManager::triggerOverlay(static_cast<tOVStateEnum>(0x28));
+        cOVStateManager::triggerOverlay(kOVSTATE_Unknown473248);
     }
     return false;
 }

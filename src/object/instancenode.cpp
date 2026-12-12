@@ -295,7 +295,7 @@ INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP15tInstanceRecordP17tMakeD
 // Takes over a dying instance: keeps the old node's mesh matrices (or builds them from the instance's model) so
 // the instance can fade and sink from where it was, then deletes the old node.
 cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadFadeData* data, cInstanceNode* oldNode)
-    : cInstanceNode(id, static_cast<tObjNodeType>(0x16), instance)
+    : cInstanceNode(id, ATYPE_DEADFADE, instance)
 {
     Data = *reinterpret_cast<tMakeDeadData*>(data); // the first 0xC bytes of the fade data
     FadeRate = cObjectInterface::getUpdateTime() / data->FadeTime;

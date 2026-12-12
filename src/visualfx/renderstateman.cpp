@@ -14,6 +14,7 @@
 #include "render/graphicsman.h"
 #include "worldpainter/worldpainterman.h"
 #include "worldpainter/worldpainterquery.h"
+#include "confman/cmrender.h"
 
 // The world painter region types each render state queries (unnamed retail globals).
 extern tWorldPainterRegionType D_004A5560;
@@ -231,7 +232,7 @@ float cRenderStateMan::calculateIrradianceBlend(const tARGB& colour)
 {
     const float threshold0 = 0.1f;
     const float threshold1 = 0.45f;
-    const float exponent = 0.600117564f;
+    const float exponent = cfm_sav::Render_VisualFX_RenderState_IrradianceIntensityPower;
     float intensity = colour.getIntensity();
     float lo, hi;
     if (threshold1 <= threshold0) {

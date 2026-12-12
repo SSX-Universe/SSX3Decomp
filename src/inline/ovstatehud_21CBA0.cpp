@@ -34,6 +34,7 @@
 #include "be/beintnewrace.h"
 #include "be/beintplayer.h"
 #include "main/gamemodeman.h"
+#include "confman/cmfe.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -558,7 +559,7 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     if (frame >= 0.0f) {
         if (rider->RaceRanking == 0) {
             grow = cSinCosTable::gSinCosTable[static_cast<int>(frame * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] *
-                   0.19963631f *
+                   cfm_sav::FE_HUD_Rank_kRankChangeScaleChangeMax *
                        (1.0f - frame * frame) +
                    grow;
         } else {
@@ -608,10 +609,10 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[kHUD_Rank].layer - 1);
         glowPos = at;
         glowSize = digitSize;
-        renderGlow(colour, glowPos, glowSize, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+        renderGlow(colour, glowPos, glowSize, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
         glowPos = suffixAt;
         glowSize2 = suffixSize;
-        renderGlow(colour, glowPos, glowSize2, info->rankGlowFrame, 1.8101751f, 1.8101751f, 0.5f, 1.0f);
+        renderGlow(colour, glowPos, glowSize2, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
     }
 }
 #endif
@@ -807,8 +808,8 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
             glowPos = at;
             glowSize = size;
-            renderGlow(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, 0.26035488f,
-                          0.49998537f);
+            renderGlow(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
+                          cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
         }
     }
 }
@@ -911,8 +912,8 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
         }
         at.x += size.x * 0.5f;
         at.y += size.y;
-        elemScale.x *= 1.9075785f;
-        elemScale.y *= 1.9075785f;
+        elemScale.x *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
+        elemScale.y *= cfm_sav::FE_HUD_Finish_kFinishResultsMsgScaleMult;
         mpHUDFont->setScale(elemScale);
         textColour = kFinishResultsMsgColour;
         mpHUDFont->Color = textColour;
@@ -942,8 +943,8 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     t2Vector one(1.0f, 1.0f);
     float grow = 1.0f;
     cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-    if (alpha < 0.4399542809f) {
-        grow = getConfirmScaleMult(alpha * 2.272963524f, 0.1999619901f);
+    if (alpha < cfm_sav::FE_HUD_Collectibles_kGetCollectibleAnimDuration) {
+        grow = getConfirmScaleMult(alpha * 2.272963524f, cfm_sav::FE_HUD_Collectibles_kGetCollectibleScaleMultChangeMax);
     }
     t2Vector at;
     t2Vector pos;
@@ -962,7 +963,7 @@ void cOVStateHUD1P::renderSectionStatus(float alpha, const tHUDDef* defs, cRider
     renderBitmap(mpGenTexElem[5], at, size, one, colour);
     at.x += size.x;
     at.y += (size.y - mpHUDFont->getMaxCharHeight() * scale.y) * 0.5f;
-    if (alpha > 0.4399542809f) {
+    if (alpha > cfm_sav::FE_HUD_Collectibles_kGetCollectibleAnimDuration) {
         defs[57].getColour(colour);
     } else {
         colour = kGetCollectibleCountChangeColour;
@@ -1017,7 +1018,7 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     int idx = mission->getMissionIdx(mLastMissionID);
     colour = kMissionIDColour;
     mpHUDFont->setColor(colour);
-    mpHUDFont->setScale(0.7761135697f, 0.7761135697f);
+    mpHUDFont->setScale(cfm_sav::FE_HUD_Mission_kMissionIDScale, cfm_sav::FE_HUD_Mission_kMissionIDScale);
     layer += 2;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
     mpHUDFont->centertextf(at.x + centre.x, at.y + centre.y - textHeight, D_004A2138, idx + 1);
@@ -1061,17 +1062,17 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* defs, cRider* rider, int flags)
     sprintf(text, D_004A2138, static_cast<int>(speed + 0.5f));
     // A wider number gets a smaller grow.
     if (strlen(text) >= 3) {
-        float grow = 1.121412039f;
+        float grow = cfm_sav::FE_HUD_Speed_kSpeedScaleFontThreeDigit;
         scale.x *= grow;
         scale.y *= grow;
     } else {
-        float grow = 1.362367511f;
+        float grow = cfm_sav::FE_HUD_Speed_kSpeedScaleFontOneTwoDigit;
         scale.x *= grow;
         scale.y *= grow;
     }
     mpHUDFont->setScale(scale);
     at.x += size.x * 0.5f;
-    at.y -= mpHUDFont->getMaxCharHeight() * scale.y * 0.5f + 14.00328732f;
+    at.y -= mpHUDFont->getMaxCharHeight() * scale.y * 0.5f + cfm_sav::FE_HUD_Speed_kSpeedDigitsOffsetY;
     mpHUDFont->centertext(at.x, at.y, text);
     mpHUDFont->setScale(t2Vector(1.0f, 1.0f));
 }
@@ -1155,11 +1156,11 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
 
     t2Vector noShadow(0.0f, 0.0f);
     mpHUDFont->setScale(scale);
-    Unknown428->setScale(scale * 0.7500171661f);
+    Unknown428->setScale(scale * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult);
     mpHUDFont->setShadowOffset(noShadow);
     Unknown428->setShadowOffset(noShadow);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer + 2);
-    box.y += 14.00235653f;
+    box.y += cfm_sav::FE_HUD_BigRadio_kBigRadioBkgdMarginHeight;
     for (int i = 0; i < mBigRadioTextLinesNum; i++) {
         cFont* font = Unknown428;
         if (i > mBigRadioTextLineSongIndexMax) {

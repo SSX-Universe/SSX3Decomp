@@ -42,6 +42,7 @@
 #include "replay/replay.h"
 #include <stdio.h>
 #include "main/bxloadindicator.h"
+#include "confman/cmfe.h"
 
 INCLUDE_ASM("fe/ovstatehud", splitTextPictLine__FP13tTextPictLine);
 #ifdef SKIP_ASM
@@ -576,12 +577,12 @@ void cOVStateHUD1P::onUpdate()
             float height = 0.0f;
             D_00477120.getScale(scale);
             mpHUDFont->setScale(scale);
-            small.x = scale.x * 0.7500171661f;
-            small.y = scale.y * 0.7500171661f;
+            small.x = scale.x * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
+            small.y = scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             Unknown428->setScale(small);
             mpHUDFont->setShadowOffset(zero);
             Unknown428->setShadowOffset(zero);
-            float lineHeight = Unknown428->getMaxCharHeight() * scale.y * 0.7500171661f;
+            float lineHeight = Unknown428->getMaxCharHeight() * scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             cSSXAudio* audio = cAudioInterface::bxAudio();
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, kpBigRadioFirstLine);
             mBigRadioText[mBigRadioTextLinesNum].width =
@@ -589,7 +590,7 @@ void cOVStateHUD1P::onUpdate()
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
                 width = mBigRadioText[mBigRadioTextLinesNum].width;
             }
-            height = 20.99884033f;
+            height = cfm_sav::FE_HUD_BigRadio_kBigRadioTextHeaderHeight;
             mBigRadioText[mBigRadioTextLinesNum].height = height;
             mBigRadioTextLinesNum++;
             const char* title = audio->GetMusicSys()->GetSongName(-1);
@@ -605,8 +606,8 @@ void cOVStateHUD1P::onUpdate()
                 height += mBigRadioText[mBigRadioTextLinesNum].height;
                 mBigRadioTextLineSongIndexMax = mBigRadioTextLinesNum++;
             } while (title);
-            height += 2.999871016f;
-            mBigRadioText[mBigRadioTextLineSongIndexMax].height += 2.999871016f;
+            height += cfm_sav::FE_HUD_BigRadio_kBigRadioTextBreakLineHeight;
+            mBigRadioText[mBigRadioTextLineSongIndexMax].height += cfm_sav::FE_HUD_BigRadio_kBigRadioTextBreakLineHeight;
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongArtist(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
                 Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
@@ -828,8 +829,8 @@ void cOVStateHUD1P::onUpdate()
             info.renderFilterMask = ~0x100000;
             continue;
         }
-        if (newPlayer->hasVisitedPeakWC(info.rider, static_cast<eBEPeakID>(1)) ||
-            newPlayer->hasVisitedPeakWC(info.rider, static_cast<eBEPeakID>(2))) {
+        if (newPlayer->hasVisitedPeakWC(info.rider, kPEAK_2) ||
+            newPlayer->hasVisitedPeakWC(info.rider, kPEAK_3)) {
             info.renderFilterMask |= 0x1000000;
         }
         cRiderMetrix* metrix = rider->getMetrix();
@@ -903,7 +904,7 @@ void cOVStateHUD1P::onUpdate()
                     info.uberGlowFrame = 1.0f;
                 } else {
                     updateAnimPlayCycle(info.uberGlowFrame,
-                                        0.03333333507f / ((1.0f - percent) * 0.9104143977f + 0.0299725607f), 2.0f);
+                                        0.03333333507f / ((1.0f - percent) * 0.9104143977f + cfm_sav::FE_HUD_Boost_kUberGlowCycleMin), 2.0f);
                 }
                 if (!metrix->hasActiveHUDfx(kHFX_TrickName) && !metrix->hasActiveHUDfx(kHFX_EarnWipeoutRecover) &&
                     !metrix->hasActiveHUDfx(kHFX_WipeoutRecover)) {
@@ -1330,13 +1331,13 @@ void cOVStateHUD1P::onRender2D()
                     } else if (t < 0.45003298f) {
                         tARGB from = kBoostBarLowColour;
                         tARGB to = kBoostBarMidColour;
-                        blendColour(colour, from, to, ((t - 0.40003768f) + 0.049995296f) * 10.000941f);
+                        blendColour(colour, from, to, ((t - cfm_sav::FE_HUD_Boost_kBoostBarLowThreshold) + 0.049995296f) * 10.000941f);
                     } else if (t <= 0.74995935f) {
                         colour = kBoostBarMidColour;
                     } else if (t < 0.84994996f) {
                         tARGB from = kBoostBarMidColour;
                         tARGB to = kBoostBarHighColour;
-                        blendColour(colour, from, to, ((t - 0.79995465f) + 0.049995296f) * 10.000941f);
+                        blendColour(colour, from, to, ((t - cfm_sav::FE_HUD_Boost_kBoostBarMidThreshold) + 0.049995296f) * 10.000941f);
                     } else {
                         colour = kBoostBarHighColour;
                     }
@@ -1370,7 +1371,7 @@ void cOVStateHUD1P::onRender2D()
                         def->getColour(colour);
                         mpHUDFont->Color = colour;
                         mpHUDFont->setScale(scale);
-                        float x = pos.x + scale.x * 66.997185f;
+                        float x = pos.x + scale.x * cfm_sav::FE_HUD_SlopeStyle_kSSPlayerRankScoreOffsetX;
                         float y = pos.y;
                         for (int k = 0; k < 3; k++) {
                             cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
@@ -1390,7 +1391,7 @@ void cOVStateHUD1P::onRender2D()
                                 float width = mpHUDFont->textExtent(mpHUDFont->Scale.x, mpHUDFont->Scale.y, name, 0,
                                                                     false);
                                 mpHUDFont->setScale(half);
-                                mpHUDFont->text(pos.x + 1.0f + width, pos.y + 1.5995806f, places[k]);
+                                mpHUDFont->text(pos.x + 1.0f + width, pos.y + cfm_sav::FE_HUD_SlopeStyle_kSSPlayerRankOrdinalOffsetY, places[k]);
                             } else {
                                 cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
                                 mpHUDFont->setScale(scale);
@@ -1542,8 +1543,8 @@ void cOVStateHUD1P::onRender2D()
                         }
                         at.x += size.x * 0.5f;
                         at.y += size.y;
-                        scale.x *= 1.0001246f;
-                        scale.y *= 1.0001246f;
+                        scale.x *= cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgScaleMult;
+                        scale.y *= cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgScaleMult;
                         renderTime(time / 3600, time % 3600 / 60, time % 3600 % 60, 0, sign, at, scale, colour, 0, -1,
                                    0);
                     }
@@ -1578,8 +1579,8 @@ void cOVStateHUD1P::onRender2D()
                     renderBitmap(mpGenTexElem[6], at, size, one, elemColour);
                     at.x += size.x * 0.5f;
                     at.y += size.y;
-                    scale.x *= 1.0001246f;
-                    scale.y *= 1.0001246f;
+                    scale.x *= cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgScaleMult;
+                    scale.y *= cfm_sav::FE_HUD_GeneralStatus_kRiderStatusValueMsgScaleMult;
                     int points = fx->DisplayInt;
                     tARGB colour = kOppPointDiffAheadColour;
                     char buf[16];
@@ -1656,7 +1657,7 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_EarnRepeatPoints:
                 if (flags & 0x4000000) {
                     if (!(flags & 0x200)) {
-                        bool settled = t >= 0.20715196f;
+                        bool settled = t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd;
                         bool repeat = fx->ID == kHFX_EarnRepeatPoints;
                         mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
                         int elem = kHUD_EarnPts;
@@ -2031,7 +2032,7 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_EarnTrickPointCash:
                 if (flags & 0x4000000) {
                     if (flags & 0x200) {
-                        bool settled = t >= 0.20715196f;
+                        bool settled = t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd;
                         mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
                         if (settled) {
                             renderText(mpHUDFont, defs, kHUD_PotentialPts, 56, t, getDollarString(fx->DisplayInt), i,
@@ -2056,17 +2057,17 @@ void cOVStateHUD1P::onRender2D()
         }
         if (wipeFrame >= 0.0f) {
             float grow = 1.0f;
-            if (wipeFrame < 0.30002192f) {
+            if (wipeFrame < cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverSuccessMeterScaleMultEndFrame) {
                 float u = wipeFrame * 3.3330898f;
                 grow = cSinCosTable::gSinCosTable[static_cast<int>(u * 12.566371f * (256.0f / EA::Math::kPi)) & 0x1FF] *
-                           0.15003453f * (1.0f - u * u) +
+                           cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverSuccessMeterScaleMultChangeMax * (1.0f - u * u) +
                        1.0f;
             }
             float alpha = 1.0f;
-            if (wipeFrame > 0.50003684f) {
+            if (wipeFrame > cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverSuccessMeterFadeOutEndFrame) {
                 alpha = 0.0f;
-            } else if (wipeFrame > 0.29996312f) {
-                alpha = 1.0f - (wipeFrame - 0.29996312f) * 4.9981575f;
+            } else if (wipeFrame > cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverSuccessMeterFadeOutStartFrame) {
+                alpha = 1.0f - (wipeFrame - cfm_sav::FE_HUD_WipeoutMeter_kWipeoutRecoverSuccessMeterFadeOutStartFrame) * 4.9981575f;
             }
             t2Vector scale(grow, grow);
             renderWipeoutMeter(defs, wipeoutBar, wipeFill, i, !recovered && (flags & 0x1000000), scale, alpha);
@@ -2095,8 +2096,8 @@ void cOVStateHUD1P::onRender2D()
             calcElemPos(at, pos, size, one, def->pivotX, def->pivotY, i);
             cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
             renderBitmap(Unknown538, at, size, one, colour);
-            at.x -= 17.000978f;
-            at.y -= 17.000978f;
+            at.x -= cfm_sav::FE_HUD_Boost_kUberBoostGlobeGlowSizeOffset;
+            at.y -= cfm_sav::FE_HUD_Boost_kUberBoostGlobeGlowSizeOffset;
             size.x += 34.001957f;
             size.y += 34.001957f;
             if (info->uberGlowFrame >= 0.0f) {
@@ -2104,7 +2105,7 @@ void cOVStateHUD1P::onRender2D()
                 t2Vector glowPos = at;
                 t2Vector glowSize = size;
                 tARGB glowColour = info->uberGlowColour;
-                renderGlow(glowColour, glowPos, glowSize, info->uberGlowFrame, 1.0f, 1.0f, 0.26035488f, 0.49998537f);
+                renderGlow(glowColour, glowPos, glowSize, info->uberGlowFrame, 1.0f, 1.0f, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
             }
             if (noGlow) {
                 defs[4].getColour(colour);
@@ -2119,8 +2120,8 @@ void cOVStateHUD1P::onRender2D()
                 cGraphicsMan::TheGraphicsMan->SetDrawLayer(glowLayer);
                 t2Vector glowPos = rectPos;
                 tARGB glowColour = info->uberGlowColour;
-                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, 1.5807327f, 1.0296714f, 0.26035488f,
-                           0.49998537f);
+                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, cfm_sav::FE_HUD_Boost_kBoostBarUberCoilScaleX, cfm_sav::FE_HUD_Boost_kBoostBarUberCoilScaleY, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
+                           cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
             }
             int set;
             if (noGlow) {
@@ -2137,8 +2138,8 @@ void cOVStateHUD1P::onRender2D()
                 cGraphicsMan::TheGraphicsMan->SetDrawLayer(glowLayer);
                 t2Vector glowPos = rectPos;
                 tARGB glowColour = info->uberGlowColour;
-                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, 3.8958261f, 1.1872449f, 0.26035488f,
-                           0.49998537f);
+                renderGlow(glowColour, glowPos, rectSize, info->uberGlowFrame, cfm_sav::FE_HUD_Boost_kBoostBarUberStemScaleX, cfm_sav::FE_HUD_Boost_kBoostBarUberStemScaleY, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
+                           cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
             }
             if (letter < 9) {
                 mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));

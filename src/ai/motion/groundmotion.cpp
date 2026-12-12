@@ -19,6 +19,7 @@
 #include "object/instancenode.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "confman/cmphysics.h"
 
 // The ground tuning curves, by speed in km/h (PSP names; the PS2 keeps them in .sdata in this order).
 extern const t2Vector* kPowderTiltBwd;
@@ -113,7 +114,7 @@ float cGroundMotion::getBoostForce(const tSurfData* surfData)
     float courseScale = 1.0f;
     bool offCourse = !isOnRaceCourse();
     if (offCourse) {
-        courseScale = 0.4999951f;
+        courseScale = cfm_sav::Physics_BoostWarp_kSlowBoostScalar;
     }
     if (Brake.Value != 0.0f || PostFinishSec >= 0.0f) {
         return 0.0f;
@@ -134,14 +135,14 @@ float cGroundMotion::getBoostForce(const tSurfData* surfData)
     if (pathFactor <= 0.0f && offCourse) {
         scale = 0.0f;
     }
-    float boost = BoostWarp * 0.1699713f;
+    float boost = BoostWarp * cfm_sav::Physics_BoostWarp_kAndrewMurphyBoostFactor;
     if (SpeedBoostSec > 0.0f) {
         boost = EA::Math::fMax(pathFactor * 5.5f, boost);
     }
     if (boost > 0.0f) {
         float edge = 0.07999998f - EA::Math::fAbs(Lean.Value);
         if (edge > 0.0f) {
-            force += boost * edge * (SlipDir.z >= 0.0f ? SlipDir.z * 1052.7748f + 2350.0f : 2350.0f);
+            force += boost * edge * (SlipDir.z >= 0.0f ? SlipDir.z * cfm_sav::Physics_BoostWarp_kBoostWarpWallSpeed + 2350.0f : 2350.0f);
         }
     }
     float speedDiff = surfData->AutoBoostSpeed * courseScale * 27.777779f - ~Velocity; // kph2cps in the PSP build
@@ -154,9 +155,9 @@ float cGroundMotion::getBoostForce(const tSurfData* surfData)
         if (isOnHalfPipeCourse()) {
             accel *= EA::Math::fAbs(GroundNormal.z);
         }
-        force += EA::Math::fMax(pathFactor, getGoing * 1.0004451f) * accel;
+        force += EA::Math::fMax(pathFactor, getGoing * cfm_sav::Physics_BoostWarp_kGetGoingBoostScalar) * accel;
     }
-    return scale * (surfData->AutoBoostFactor * force * courseScale + Crouch.Value * 56.41298f);
+    return scale * (surfData->AutoBoostFactor * force * courseScale + Crouch.Value * cfm_sav::Physics_BoostWarp_kTucBoost);
 }
 #endif
 
@@ -184,23 +185,23 @@ float cGroundMotion::getSlipForce(const tSurfData* surfData, float slipSpeed, fl
     float fast = bracket(0.0f, EA::Math::fAbs(slipSpeed) / 1666.6667f, 1.0f);
     friction *= one * (accelScale * (1.0f - fast) + one * fast);
     float flat = rampStep(0.1f, 0.2f, GroundNormal.z);
-    float brakeFriction = flat * (brake * 3.0004208f) * brake * brakeScale;
-    float brakeDrag = flat * (brake * 999.96f);
+    float brakeFriction = flat * (brake * cfm_sav::Physics_Cruise_kBrakePower) * brake * brakeScale;
+    float brakeDrag = flat * (brake * cfm_sav::Physics_Cruise_kSlidingFriction);
     float powder = 1.0f;
     if (SurfaceType == 2 || SurfaceType == 3 || SurfaceType == 13) {
         powder = 0.5f - SnowOffset / PowderDepth3G;
     }
     float rising = 1.0f;
     if (Velocity.z - GroundVelocity.z > 0.0f) {
-        rising = 0.5999583f;
+        rising = cfm_sav::Physics_Cruise_kUphillFriction;
     }
     float fakie = 1.0f;
     if (IsRidingFakie != IsGoofyStance && BoostWarp == 0.0f) { // PSP getFakie()
-        fakie = 1.1147289f;
+        fakie = cfm_sav::Physics_Cruise_kFakieFrictionScalar;
     }
     float climb = 1.0f;
     if (slipSpeed > 0.0f && Velocity.z - GroundVelocity.z > 0.0f && SurfaceType == 13) {
-        climb = 34.841446f;
+        climb = cfm_sav::Physics_Cruise_kImpassableFriction;
     }
     return (-slipSpeed * powder * (friction + brakeFriction) * rising * fakie - brakeDrag) * climb;
 }
@@ -227,7 +228,7 @@ float cGroundMotion::getDigForce(const tSurfData* surfData, float edge, float sp
     // Boost weakens the push. Retail loads the 1.0f before the test.
     float one = 1.0f;
     if (BoostWarp > 0.0f) {
-        edge *= one / (BoostWarp * 4.0086374f + one);
+        edge *= one / (BoostWarp * cfm_sav::Physics_BoostWarp_kBoostWarpDig + one);
     }
     return edge;
 }
@@ -252,7 +253,7 @@ bool cGroundMotion::setupGroundVectors(tIntersectInfo& info, float& depth)
         GroundVelocity = t4Vector::Zero;
         SlipDir = !(getFront() - (getFront() * GroundNormal) * GroundNormal);
         DigDir = GroundNormal % SlipDir;
-        SurfaceType = static_cast<eSurfaceType>(0);
+        SurfaceType = eST_Default;
         depth = 0.0f;
         return false;
     }
@@ -300,7 +301,7 @@ bool cGroundMotion::setupGroundVectors(tIntersectInfo& info, float& depth)
     }
     SurfaceType = static_cast<eSurfaceType>(info.Stype);
     if (SurfaceType == eST_Undefined) {
-        SurfaceType = static_cast<eSurfaceType>(0);
+        SurfaceType = eST_Default;
     }
     GroundNormal = info.Inorm;
     SurfacePos = info.Ipos;
@@ -429,7 +430,7 @@ void cGroundMotion::step()
         // cps2kph in the PSP build.
         float kickAngle = deg2rad(cfmGraphEval(kMaxTurnKickAngle, relSpeed * 0.036f));
         float kick = (flare * ((1.0f - lean * lean) * 0.4f) + 1.1f) * lean * kickAngle;
-        kick /= Crouch.Value * 0.9955681f + 1.0f;
+        kick /= Crouch.Value * cfm_sav::Physics_Turn_kCrouchTurnRadius + 1.0f;
         kick *= cfmGraphEval(kKickAngleSpeed, relSpeed * 0.036f);
         angle += kick;
         if (relVel * SlipDir < 0.0f) {

@@ -12,6 +12,7 @@
 #include "visualfx/dynamicsprayfx.h"
 #include "visualfx/renderstateman.h"
 #include "visualfx/splashfx.h"
+#include "confman/cmrender.h"
 
 #ifdef SKIP_ASM
 // x clamped to [lo, hi]. The limits are arguments: retail loads hi before the test, which an inline <? alone
@@ -530,11 +531,11 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[7].Unknown[3] = 0.0f;
     Profiles[8].Data.NumParticles = 1;
     Profiles[8].Data.NumBlur = 0;
-    Profiles[8].Data.Duration = -1.0f;
-    Profiles[8].Data.Damp = 1.75001f;
-    Profiles[8].Data.Size = 40.0f;
-    Profiles[8].Data.Life = 0.8f;
-    Profiles[8].Data.SizeR = 10.0f;
+    Profiles[8].Data.Duration = cfm_sav::Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Duration;
+    Profiles[8].Data.Damp = cfm_sav::Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Damp;
+    Profiles[8].Data.Size = cfm_sav::Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Size;
+    Profiles[8].Data.Life = cfm_sav::Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Life;
+    Profiles[8].Data.SizeR = cfm_sav::Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_SizeR;
     Profiles[8].Data.LifeR = 0.0f;
     Profiles[8].Data.BlurStep = 0.0f;
     Profiles[8].Data.OffX = 0.0f;
@@ -636,10 +637,10 @@ cDynamicSprayFX::cDynamicSprayFX()
     Profiles[9].Data.R1G = 0.0f;
     Profiles[9].Data.R1B = 0.0f;
     Profiles[9].Data.BlendMode = 1;
-    Profiles[9].Data.SizeFinal = 51.22f;
+    Profiles[9].Data.SizeFinal = cfm_sav::Render_DynamicSpray_BodySnow_Render_DynamicSpray_BodySnow_SizeFinal;
     Profiles[9].Data.TextureId = 5;
     Profiles[9].Data.NumFlipTextures = 1;
-    Profiles[9].Data.FlipTextureRate = 20.0f;
+    Profiles[9].Data.FlipTextureRate = cfm_sav::Render_DynamicSpray_BodySnow_Render_DynamicSpray_BodySnow_FlipTextureRate;
     Profiles[9].Unknown[0] = 0.8f;
     Profiles[9].Unknown[1] = 0.0f;
     Profiles[9].Unknown[2] = 0.0f;

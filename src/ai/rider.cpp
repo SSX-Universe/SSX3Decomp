@@ -59,6 +59,7 @@
 #include "intersect/worldinttypes.h"
 #include "sound/bankmanager.h"
 #include "world/worldcache.h"
+#include "confman/cmai.h"
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -712,7 +713,7 @@ void cRider::loadRider()
         AnimModel->setScale(scale, scale);
         mBoarderShadow->InitBones(HeadSkelIndex, LHandSkelIndex, RHandSkelIndex, LeftLeg.FootSkelIndex,
                                   RightLeg.FootSkelIndex, HipSkelIndex);
-        RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
+        RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
         RiderAnim->setupAnimation(false);
         // Pose the rider in the identity root pose to take the feet relative to the board and the look
         // references, riding forwards and then (turned round and flipped) fakie.
@@ -733,7 +734,7 @@ void cRider::loadRider()
             RiderAnim->reset();
             RiderAnim->setHeadingOffset(3.14159265f);
             RiderAnim->setIsFlipped(true);
-            RiderAnim->play(static_cast<tAIAnimID>(5), false, -1.0f);
+            RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
             RiderAnim->setupAnimation(false);
             AnimModel->transform(poses);
             HeadRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[HeadSkelIndex]);
@@ -1032,7 +1033,7 @@ void cRider::putAtDropOffBC()
     position.z = start->Pos.z;
     position.w = 1.0f;
     position += direction * getStartGateHorizOffset();
-    putAt(position, direction, 2999.94263f, kAID_AirCycle);
+    putAt(position, direction, cfm_sav::AI_PathFollowing_kFirstTimeWCDropHeight, kAID_AirCycle);
 }
 #endif
 
@@ -1436,7 +1437,7 @@ void cRider::updateBoost()
             break;
         case 2:
             if (getControlState() != CS_Gate) {
-                BoostPowerBar = rateslide(BoostPowerBar, step * 0.023986111f);
+                BoostPowerBar = rateslide(BoostPowerBar, step * cfm_sav::AI_BoostPowerBar_kBoostPowerBarDecayLeaky);
             }
             break;
         }
@@ -2693,7 +2694,7 @@ t4Vector cRider::GetNISEndPosition()
     }
     case 4:
         start = gPaths.getStartpoint(kPATH_START_Session, AIIndex);
-        lift = 2999.9426f;
+        lift = cfm_sav::AI_PathFollowing_kFirstTimeWCDropHeight;
         position = t4Vector(start->Pos, 1.0f);
         break;
     }

@@ -6,6 +6,7 @@
 // unit's .lit4 like plain literals.
 namespace cfm_sav {
     const float AI_Attribute_Landing_kLND_StabilityHi = 1.299991f;
+    const float AI_BoostPowerBar_kBoostPowerBarDecayLeaky = 0.02398611f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider1TrickLevelEasy = 83.893082f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider2RidingLevelEasy = 55.804974f;
     const float AI_DifficultyTuner_EditRiderSkillEasy_kRider2TrickLevelEasy = 64.643677f;
@@ -32,6 +33,7 @@ namespace cfm_sav {
     const float AI_DifficultyTuner_EditRiderSkill_kRider4TrickLevel = 56.843075f;
     const float AI_DifficultyTuner_EditRiderSkill_kRider5RidingLevel = 14.000701f;
     const float AI_DifficultyTuner_EditRiderSkill_kRider5TrickLevel = 42.441044f;
+    const float AI_PathFollowing_kFirstTimeWCDropHeight = 2999.9426f;
 }
 
 #endif

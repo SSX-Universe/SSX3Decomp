@@ -14,6 +14,7 @@
 #include "main/gamemodeman.h"
 #include "ai/rider.h"
 #include "be/berules.h"
+#include "confman/cmfe.h"
 
 // The radar's state (unnamed small data).
 extern tRadarCourse* gpRadarCourse;     // the loaded course header; set while the rider table below is in use
@@ -281,22 +282,22 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     verts[2].v = barTexture->mBottom;
     verts[3].u = barTexture->mRight;
     verts[3].v = barTexture->mBottom;
-    corner.x = Unknown10 - 5.4995322f;
+    corner.x = Unknown10 - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[0].p = corner;
-    corner.x = Unknown10 + 5.4995322f;
+    corner.x = Unknown10 + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[1].p = corner;
-    corner.x = Unknown10 - 5.4995322f;
+    corner.x = Unknown10 - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = farY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[2].p = corner;
-    corner.x = Unknown10 + 5.4995322f;
+    corner.x = Unknown10 + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = farY;
     corner.z = 0.0f;
     corner.w = 1.0f;

@@ -48,7 +48,29 @@ namespace cfm_sav {
     const float Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_SizeR = 11.968f;
     const float Render_AttachedFX_18BoltOnEmitter_Render_AttachedFX_18BoltOnEmitter_StartColR = 0.90275002f;
     const float Render_AttachedFX_19BoltOnEmitter_Render_AttachedFX_19BoltOnEmitter_NoiseChance = 0.47275001f;
+    const float Render_DynamicSpray_BodySnow_Render_DynamicSpray_BodySnow_FlipTextureRate = 20.0f;
+    const float Render_DynamicSpray_BodySnow_Render_DynamicSpray_BodySnow_SizeFinal = 51.220001f;
+    const float Render_DynamicSpray_GrindParticlesFX_Render_DynamicSpray_GrindParticlesFX_EndColR = 0.2156f;
+    const float Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Damp = 1.75001f;
+    const float Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Duration = -1.0f;
+    const float Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Life = 0.80000001f;
+    const float Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_Size = 40.0f;
+    const float Render_DynamicSpray_Kicker_Render_DynamicSpray_Kicker_SizeR = 10.0f;
     const float Render_Fog_kFogFadeOutDistBegin = 2499.6675f;
+    const float Render_Halo_SUN_LENS1_kLens1Position = 0.59541333f;
+    const float Render_Halo_SUN_LENS1_kLens1Scale = 0.03453768f;
+    const float Render_Halo_SUN_LENS3_kLens3Position = 0.2f;
+    const float Render_Halo_SUN_LENS3_kLens3Scale = 0.025077051f;
+    const float Render_Halo_SUN_LENS5_kLens5Position = -0.51415157f;
+    const float Render_Halo_SUN_LENS5_kLens5Scale = 0.069980957f;
+    const float Render_Halo_SUN_LENS6_kLens6Position = -0.40145567f;
+    const float Render_Halo_SUN_LENS6_kLens6Scale = 0.03011895f;
+    const float Render_Halo_SUN_LENS7_kLens7Position = -0.61608493f;
+    const float Render_Halo_SUN_LENS7_kLens7Scale = 0.039999999f;
+    const float Render_Halo_SUN_LENS8_kLens8Position = -1.0f;
+    const float Render_Halo_SUN_LENS8_kLens8Scale = 0.020689219f;
+    const float Render_Irradiance_kRimScale = 0.75000656f;
+    const float Render_VisualFX_RenderState_IrradianceIntensityPower = 0.60011756f;
 }
 
 #endif

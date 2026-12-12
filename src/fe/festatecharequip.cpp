@@ -27,6 +27,7 @@
 #include "ui/uiicon.h"
 #include "shape.h"
 #include "eamath.h"
+#include "confman/cmfe.h"
 
 // getDollarString's result (see docs/unnamed_symbols.md).
 extern char gDollarString[];
@@ -139,8 +140,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mCharPos.x = -105.0f;
     mCharPos.y = -100.0f;
     mCharPos.z = -80.0f;
-    mBoardPos.x = 265.75f;
-    mBoardPos.y = -1073.5f;
+    mBoardPos.x = cfm_sav::FE_EquipScreen_kBoardFarPosition_X;
+    mBoardPos.y = cfm_sav::FE_EquipScreen_kBoardFarPosition_Y;
     mBoardPos.z = -232.0f;
     mCharPos.w = 1.0f;
     mBoardPos.w = 1.0f;
@@ -1425,7 +1426,7 @@ void cFEStateCharEquip::update3DPositions()
         int state = mCameraState;
         if (state == 1) {
             mCharPos = t4Vector(-105.0f, height + -100.0f, pan + -80.0f, 1.0f);
-            mBoardPos = t4Vector(265.75f, -1073.5f, -232.0f, 1.0f);
+            mBoardPos = t4Vector(cfm_sav::FE_EquipScreen_kBoardFarPosition_X, cfm_sav::FE_EquipScreen_kBoardFarPosition_Y, -232.0f, 1.0f);
         } else if (state == 2) {
             mCharPos = t4Vector(-250.0f, -650.0f, -215.0f, 1.0f);
             mBoardPos = t4Vector(-100.0f, 45.0f, 15.0f, 1.0f);
@@ -1441,7 +1442,7 @@ void cFEStateCharEquip::update3DPositions()
             }
         } else if (state == 4) {
             t4Vector charTarget(-105.0f, height + -100.0f, pan + -80.0f, 1.0f);
-            t4Vector boardTarget(265.75f, -1073.5f, -232.0f, 1.0f);
+            t4Vector boardTarget(cfm_sav::FE_EquipScreen_kBoardFarPosition_X, cfm_sav::FE_EquipScreen_kBoardFarPosition_Y, -232.0f, 1.0f);
             t4Vector charStep = charTarget - mCharPos;
             t4Vector boardStep = boardTarget - mBoardPos;
             mCharPos += charStep * 0.2f;

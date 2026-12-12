@@ -10,6 +10,7 @@
 #include "animation/animsequencer.h"
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
+#include "confman/cmphysics.h"
 
 INCLUDE_ASM("ai/control/handplantcontrol", gainFocus__17cHandplantControl13eControlState);
 #ifdef SKIP_ASM
@@ -100,7 +101,7 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
             } else if (0.0f < tilt) {
                 tilt = 1.0f;
             } else {
-                if (0.5013384223f < EnterSec || HandplantTilt.Value != 0.0f) {
+                if (cfm_sav::Physics_Handplant_kHPTimeToEasy < EnterSec || HandplantTilt.Value != 0.0f) {
                     tilt = 1.0f;
                     if (HandplantTilt.Value < 0.0f) {
                         tilt = -1.0f;
