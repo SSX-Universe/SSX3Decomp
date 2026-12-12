@@ -3711,7 +3711,45 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12tSnowBoxData);
 #ifdef SKIP_ASM
-// 99.85%: registers. See docs/problematic_functions.md.
+// The box-to-screen product as DevvyDont's //100% body writes it: a free function of (view, box) whose result is a
+// local returned by value (t4Matrix::operator* is a member, which forms the addresses in another order).
+static inline t4Matrix snowBoxMatrix(const t4Matrix& a, const t4Matrix& b)
+{
+    t4Matrix d;
+    asm volatile("lqc2 $vf4, 0x0(%1)\n"
+                 "lqc2 $vf5, 0x10(%1)\n"
+                 "lqc2 $vf6, 0x20(%1)\n"
+                 "lqc2 $vf7, 0x30(%1)\n"
+                 "lqc2 $vf8, 0x0(%2)\n"
+                 "lqc2 $vf9, 0x10(%2)\n"
+                 "lqc2 $vf10, 0x20(%2)\n"
+                 "lqc2 $vf11, 0x30(%2)\n"
+                 "vmulax.xyzw ACC, $vf4, $vf8x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf8y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf8z\n"
+                 "vmaddw.xyzw $vf12, $vf7, $vf8w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf9x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf9y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf9z\n"
+                 "vmaddw.xyzw $vf13, $vf7, $vf9w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf10x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf10y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf10z\n"
+                 "vmaddw.xyzw $vf14, $vf7, $vf10w\n"
+                 "vmulax.xyzw ACC, $vf4, $vf11x\n"
+                 "vmadday.xyzw ACC, $vf5, $vf11y\n"
+                 "vmaddaz.xyzw ACC, $vf6, $vf11z\n"
+                 "vmaddw.xyzw $vf15, $vf7, $vf11w\n"
+                 "sqc2 $vf12, 0x0(%0)\n"
+                 "sqc2 $vf13, 0x10(%0)\n"
+                 "sqc2 $vf14, 0x20(%0)\n"
+                 "sqc2 $vf15, 0x30(%0)"
+                 :
+                 : "r"(&d), "r"(&a), "r"(&b)
+                 : "memory");
+    return d;
+}
+
 // Queues a VU1 job for one snow box's flakes: the box-to-screen matrix, two constant vectors and the box's first
 // five quadwords, then the particle microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
@@ -3722,8 +3760,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     if (Unknown6B90 == 0) {
         ComputeNetMatrix();
     }
-    const t4Matrix& view = Unknown5860;
-    t4Matrix matrix = data.mSnowBoxToWorldMatrix * view;
+    t4Matrix matrix = snowBoxMatrix(Unknown5860, data.mSnowBoxToWorldMatrix);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     q[0] = 0x1000000D;
@@ -3752,7 +3789,7 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFluffs__15cPS2GraphicsManRC12t
 #ifdef SKIP_ASM
 extern char D_408[]; // VU1 micro address 0x81: the snow fluff microprogram (relocated in retail)
 
-// 99.86%: the same code as RenderSnowBoxFlakes with the fluff microprogram, and the same differences. See docs/problematic_functions.md.
+// The same code as RenderSnowBoxFlakes with the fluff microprogram.
 // Queues a VU1 job for one snow box's fluffs: the box-to-screen matrix, two constant vectors and the box's first
 // five quadwords, then the fluff microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
@@ -3763,8 +3800,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     if (Unknown6B90 == 0) {
         ComputeNetMatrix();
     }
-    const t4Matrix& view = Unknown5860;
-    t4Matrix matrix = data.mSnowBoxToWorldMatrix * view;
+    t4Matrix matrix = snowBoxMatrix(Unknown5860, data.mSnowBoxToWorldMatrix);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     q[0] = 0x1000000D;

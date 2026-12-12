@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,862 | 98.60% |
-| Partial | 195 | 1.39% |
+| Matching | 13,864 | 98.61% |
+| Partial | 193 | 1.37% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,777,852 of 3,135,756 bytes (88.59%).
+Code matched: 2,779,836 of 3,135,756 bytes (88.65%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 172 | 1 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
-| `render/ps2graphicsman` | 123 | 11 | 0 | 134 |
+| `render/ps2graphicsman` | 125 | 9 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 121 | 4 | 0 | 125 |
 | `main/memcard` | 118 | 2 | 0 | 120 |
@@ -15854,7 +15854,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-123 matching, 11 partial, 0 not started (134 total)
+125 matching, 9 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15900,12 +15900,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tTenVectors::tTenVectors(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, unsigned short const *, float, float, float, float, tARGB const &, float)` | Matching | 100.00% | 2104 |
 | `cPS2GraphicsMan::TakeScreenGrab(tScreenGrabHandle const &)` | Matching | 99.99% | 1016 |
+| `cPS2GraphicsMan::RenderSnowBoxFluffs(tSnowBoxData const &)` | Matching | 99.99% | 992 |
 | `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicEmitter const *)` | Matching | 99.99% | 1344 |
 | `cLineBuilder::~cLineBuilder(void)` | Matching | 99.99% | 384 |
 | `cPS2GridMesh::Render(t4Matrix const *, int, t4Matrix *)` | Matching | 99.99% | 672 |
 | `cPS2GraphicsMan::DrawRotatedSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &, float, int)` | Matching | 99.99% | 1640 |
 | `cPS2GraphicsMan::DrawMenuStrip(int, tBxVertex const *)` | Matching | 99.99% | 880 |
 | `cPS2GraphicsMan::EndMenuVertices` | Matching | 99.99% | 272 |
+| `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Matching | 99.98% | 992 |
 | `cPS2GraphicsMan::SetViewportZBias(float, t4Vector const &)` | Matching | 99.98% | 480 |
 | `cPS2GraphicsMan::GetMeshQuad(tInstanceRecord const *, int, t3Vector *, t2Vector *, tARGB *)` | Matching | 99.98% | 408 |
 | `cPS2GraphicsMan::RunDmaKickThread` | Matching | 99.98% | 912 |
@@ -15915,9 +15917,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 99.96% | 4168 |
 | `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType, bool, int)` | Matching | 99.93% | 568 |
 | `cPS2GraphicsMan::ClipLineSegment(tBxVertex *, t4Vector *, int *)` | Matching | 99.92% | 5000 |
-| `cPS2GraphicsMan::RenderSnowBoxFluffs(tSnowBoxData const &)` | Partial | 99.86% | 992 |
 | `cPS2GraphicsMan::DrawSphere(t4Vector const &, float, tARGB const &, int)` | Matching | 99.86% | 1104 |
-| `cPS2GraphicsMan::RenderSnowBoxFlakes(tSnowBoxData const &)` | Partial | 99.85% | 992 |
 | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | Matching | 99.85% | 520 |
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, char const *, float, float, float, float, tARGB const &, float)` | Matching | 99.80% | 2080 |
 | `cPS2GraphicsMan::RenderDynamicParticleEmitter(cDynamicColourEmitter const *)` | Matching | 99.74% | 1584 |
