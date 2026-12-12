@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,919 | 99.00% |
-| Partial | 138 | 0.98% |
+| Matching | 13,920 | 99.01% |
+| Partial | 137 | 0.97% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,850,604 of 3,135,756 bytes (90.91%).
+Code matched: 2,851,444 of 3,135,756 bytes (90.93%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -65,7 +65,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
 | `fe/festateoptions` | 63 | 0 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
-| `snd/ps2/snddrv` | 59 | 3 | 0 | 62 |
+| `snd/ps2/snddrv` | 60 | 2 | 0 | 62 |
 | `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
 | `fe/ovstatemap` | 57 | 2 | 0 | 59 |
@@ -17689,12 +17689,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSTRM_destroy` | Matching | 99.75% | 160 |
 | `SNDSTRMI_service` | Matching | 99.30% | 568 |
 | `SNDSTRMI_getstreamptr(int)` | Matching | 99.29% | 56 |
+| `SNDSTRMI_parsedata` | Partial | 98.86% | 472 |
 | `SNDSTRMI_isheld` | Matching | 98.21% | 224 |
 | `SNDSTRMI_startstream` | Matching | 97.22% | 144 |
 | `SNDSTRMI_calcdatarate` | Matching | 97.22% | 144 |
 | `SNDSTRMI_parseheader` | Partial | 96.37% | 728 |
 | `SNDSTRMI_destroyall` | Matching | 95.83% | 96 |
-| `SNDSTRMI_parsedata` | Partial | 95.33% | 472 |
 | `SNDSTRMI_create` | Partial | 94.70% | 664 |
 | `SNDSTRMI_numcreated` | Matching | 93.12% | 64 |
 | `SNDSTRM_queuefile` | Matching | 87.50% | 32 |
@@ -18491,7 +18491,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/ps2/snddrv`
 
-59 matching, 3 partial, 0 not started (62 total)
+60 matching, 2 partial, 0 not started (62 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18528,6 +18528,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPLATFORM_outputlatency` | Matching | 100.00% | 8 |
 | `SNDPLATFORM_init()` | Matching | 99.75% | 1768 |
 | `SNDPLATFORM_outputset()` | Matching | 99.61% | 1136 |
+| `SNDDRV_initpacketbuffer` | Matching | 99.52% | 840 |
 | `SNDDRV_freeendedvoices` | Matching | 99.46% | 736 |
 | `SNDPLATFORM_setfxlevel(int, int)` | Matching | 99.36% | 624 |
 | `SNDDRV_setupiopfx` | Matching | 99.32% | 176 |
@@ -18537,7 +18538,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDPLATFORM_stop(int)` | Matching | 99.04% | 416 |
 | `SNDPLATFORM_outputcaps()` | Matching | 99.02% | 408 |
 | `SNDDRV_startnexttransfer` | Matching | 98.92% | 408 |
-| `SNDDRV_initpacketbuffer` | Partial | 98.76% | 840 |
 | `SNDDRV_queuetransfer` | Matching | 98.61% | 288 |
 | `SNDDRV_queuedownload` | Matching | 98.53% | 272 |
 | `SNDPLATFORM_memfree` | Matching | 98.15% | 216 |

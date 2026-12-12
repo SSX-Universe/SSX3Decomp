@@ -198,10 +198,10 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     SNDSTREAMREQUEST* request = stream->Unknown134;
     SNDPACKET packet;
     int* words = static_cast<int*>(chunk);
+    int result;
 
     if (request->Unknown25[0]) {
         int value = words[2];
-        int result;
         char* out = reinterpret_cast<char*>(&result);
         char* in = reinterpret_cast<char*>(&value);
         out[0] = in[3];
@@ -216,19 +216,18 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     int* offsets = &words[3];
     char* samples = reinterpret_cast<char*>(&offsets[channels]);
     for (int i = 0; i < channels; i++) {
-        int offset = offsets[i];
         if (request->Unknown25[0]) {
-            int value = offset;
-            int result;
+            int value = offsets[i];
             char* out = reinterpret_cast<char*>(&result);
             char* in = reinterpret_cast<char*>(&value);
             out[0] = in[3];
             out[1] = in[2];
             out[2] = in[1];
             out[3] = in[0];
-            offset = result;
+            packet.psamples[i] = samples + result;
+        } else {
+            packet.psamples[i] = samples + offsets[i];
         }
-        packet.psamples[i] = samples + offset;
     }
     if (!packet.numframes) {
         STREAM_release(const_cast<int&>(stream->streamhandle), chunk);

@@ -664,7 +664,6 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_initpacketbuffer);
 #ifdef SKIP_ASM
 extern char snddrvcmdbuffer[]; // the packet buffer
 
-// 98.76%: same behaviour, see docs/problematic_functions.md.
 // Lays out the buffer of tagged blocks the sound thread sends the IOP each frame. The rate is not used: the frame
 // length comes from sso.set.outputrate.
 void SNDDRV_initpacketbuffer(int rate)
@@ -718,9 +717,11 @@ void SNDDRV_initpacketbuffer(int rate)
     if (sndgs.sso.set.outputspdifmode & 2) {
         *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 4;
         SndDrvPs2.Unknown1AB2 += 4;
+        // The DTS block is a 0xC-byte header and 0x800 bytes of output.
+        unsigned short dtsBlock = SndDrvPs2.Unknown1AB2;
         SndDrvPs2.Unknown1AB2 += 0xC;
         SndDrvPs2.Unknown1AF4 = SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2;
-        SndDrvPs2.Unknown1AB2 += 0x800;
+        SndDrvPs2.Unknown1AB2 = dtsBlock + 0x80C;
     }
     *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 5;
     SndDrvPs2.Unknown1AB2 += 4;
