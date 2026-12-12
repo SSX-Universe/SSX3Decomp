@@ -310,7 +310,8 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[1] = 0;
     p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
     p[3] = 0xE;
-    p[4] = static_cast<unsigned int>(Unknown5A84) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
+    int restorePage = Unknown5A84;
+    p[4] = static_cast<unsigned int>(restorePage) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
     p[5] = 0x4C; // FRAME_1
     // The restored XYOFFSET is the plain centring offset (retail reloads 0x1000 here; full now holds the Y offset).
     int centreX = ((0x1000 - GetScreenWidth()) >> 1) << 4;

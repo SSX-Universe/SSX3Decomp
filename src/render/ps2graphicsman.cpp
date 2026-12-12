@@ -1464,8 +1464,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     unsigned long* start = VifPtr;
     unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
     if (CurrentDrawState()->m_textureState.m_texid[0] >= 0) {
-        int odd = numTriangles & 1;
-        int qwords = numTriangles * 9 / 2 + odd;
+        int qwords = numTriangles * 9 / 2 + (numTriangles & 1);
         packet[0] = (qwords + 4) | 0x10000000;
         packet[1] = 0;
         packet[2] = 0;
@@ -1494,7 +1493,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
                         static_cast<unsigned long>(static_cast<int>(screen.z)) << 32;
             packet += 3;
         }
-        if (odd) {
+        if (numTriangles & 1) {
             packet[0] = 0;
             packet += 1;
         }
