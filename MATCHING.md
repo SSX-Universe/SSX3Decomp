@@ -2007,8 +2007,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::enablePart(int, int)` | Matching | 97.50% | 160 |
+| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 97.27% | 1496 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
-| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 96.84% | 1496 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
@@ -12256,8 +12256,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `PATHI_conditiondone(PATHACTION *, int, PATHACTION *)` | Matching | 97.62% | 168 |
 | `PATHI_trackstatus(PATHTRACK*)` | Matching | 97.62% | 168 |
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 96.43% | 3816 |
 | `PATHI_addaction(PATHEVENT*, PATHACTION*)` | Matching | 95.83% | 96 |
-| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 95.81% | 3816 |
 | `PATHI_skiptoendwhile(PATHACTION *, PATHACTION *)` | Matching | 95.45% | 88 |
 | `PATHI_skipnextaction(PATHACTION *, PATHACTION *)` | Matching | 90.00% | 40 |
 | `PATH_trackstatus(unsigned int)` | Matching | 90.00% | 40 |
