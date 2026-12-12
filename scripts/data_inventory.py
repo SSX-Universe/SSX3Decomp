@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Inventory of the initialised game data (.data, .rodata, .sdata): every label, what it is, who owns it, and
+whether its C/C++ definition exists yet.
+
+Classes:
+  lib      data only the prebuilt Sony SDK / libc / libgcc code uses, DWARF frames, newlib data (never game C++)
+  literal  data the compiler makes from function bodies: string constants, jump tables, GCC 2.95 pointer-to-member
+           constants ({0, -1, pfn}), vtables and type info, and other unnamed data nothing stores to and only one unit's code reads, up to
+           16 bytes in .data/.rodata, or any size when one function alone reads it (a local array's initialiser or a
+           function-local static: both come back with the function). Larger unnamed blocks that several functions
+           read are file-level tables. Literals come back by
+           themselves when the functions are compiled, so they are not data work.
+  variable everything else: a real global, file static or class static (named or not).
+
+A variable is defined when the C/C++ build (SKIP_ASM) sees a definition of it: its
+owner's source defines it outside any #ifndef SKIP_ASM block (a C/C++ data piece alone isn't enough: INCLUDE_RODATA
+asm and asm-only blocks sit in C/C++ objects too). Definitions written only for the asm-linked build
+(#ifndef SKIP_ASM) don't count: they are not source.
+
+    python3 scripts/data_inventory.py            summary
+    python3 scripts/data_inventory.py --list     one line per variable still without a definition
+    python3 scripts/data_inventory.py --all      one line per label
+Needs a linked build (out/SLUS_207.72.elf and .map) and asm/ from configure.py.
+"""
+import re, subprocess, sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import matching_report as mr  # noqa: E402
+
+DELTA = 0xFF000
+STORES = {"sb", "sh", "sw", "sd", "sq", "swc1", "sdc1", "swl", "swr", "sdl", "sdr", "usw", "ush", "usd"}
+UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
+
+
+def sections():
+    return [(s + DELTA, s + n + DELTA, name) for (s, n), name in zip(mr.DATA_FIGURE_SECTIONS, (".data", ".rodata", ".sdata"))]
+
+
+def elf_labels(secs):
+    out = subprocess.run(["mips-linux-gnu-nm", "-n", str(ROOT / "out" / "SLUS_207.72.elf")], capture_output=True, text=True).stdout
+    labs = {}
+    for line in out.splitlines():
+        p = line.split()
+        if len(p) != 3:
+            continue
+        a = int(p[0], 16)
+        if any(lo <= a < hi for lo, hi, _ in secs) and not p[2].startswith((".", "$L", "__gnu_compiled", "gcc2_compiled")):
+            labs.setdefault(a, p[2])  # first name at an address
+    return labs
+
+
+def map_owners():
+    """address ranges -> input object, from the linker map's .data/.rodata/.sdata input sections."""
+    rngs = []
+    for line in (ROOT / "out" / "SLUS_207.72.map").read_text(errors="ignore").splitlines():
+        m = re.match(r"\s*\.(?:s?data|rodata)\S*\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+)", line)
+        if m and int(m.group(2), 16):
+            rngs.append((int(m.group(1), 16), int(m.group(1), 16) + int(m.group(2), 16), m.group(3)))
+    rngs.sort()
+    return rngs
+
+
+def owner_of(obj):
+    """('cpp' | 'asm' | 'none', unit) for a map input object path."""
+    o = obj.replace("\\", "/")
+    m = re.search(r"obj/src/(.+)\.c(?:pp)?\.o$", o) or re.search(r"/src/(.+)\.c(?:pp)?\.o$", o)
+    if m:
+        return "cpp", m.group(1)
+    m = re.search(r"asm/data/(.+)\.(?:s?data|rodata)\.s\.o$", o)
+    if m:
+        u = m.group(1)
+        return ("none", "") if re.fullmatch(r"[0-9A-F]+", u) else ("asm", u)
+    return "other", o
+
+
+def cxx_name(sym):
+    """GCC 2.95 static member symbol -> C++ spelling (best effort); plain names unchanged."""
+    m = re.match(r"_(\d+)(\w+?)\$(\w+)$", sym)
+    if m and len(m.group(2)) == int(m.group(1)):
+        return f"{m.group(2)}::{m.group(3)}"
+    m = re.match(r"_Q(\d)((?:\d+\w+?)+)\$(\w+)$", sym)
+    if m:
+        parts, s = [], m.group(2)
+        while s:
+            n = re.match(r"(\d+)", s)
+            k = int(n.group(1))
+            parts.append(s[len(n.group(1)):len(n.group(1)) + k])
+            s = s[len(n.group(1)) + k:]
+        return "::".join(parts) + "::" + m.group(3)
+    return sym
+
+
+def defined_names():
+    """Names defined (not extern) at file scope where the SKIP_ASM build sees them, per source file."""
+    defs = defaultdict(set)
+    decl = re.compile(r"^(?!extern\b|typedef\b|#|//|\s)[^;(){}=]*?\b([A-Za-z_][\w:]*)\s*(?:\[[^\]]*\]\s*)*(?:=|;)")
+    for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "src").rglob("*.c")):
+        stack = []  # True where this nesting hides the code from the SKIP_ASM build
+        unit = str(f.relative_to(ROOT / "src")).rsplit(".", 1)[0]
+        for line in f.read_text(errors="ignore").splitlines():
+            s = line.strip()
+            if s.startswith("#if"):
+                stack.append(bool(re.match(r"#ifndef\s+SKIP_ASM\b", s)) or bool(re.match(r"#if\s+0\b", s)))
+                continue
+            if s.startswith("#else") and stack:
+                stack[-1] = not stack[-1] if re.match(r"#else", s) else stack[-1]
+                continue
+            if s.startswith("#endif") and stack:
+                stack.pop()
+                continue
+            if any(stack):
+                continue
+            m = decl.match(line)
+            if m:
+                defs[unit].add(m.group(1))
+    return defs
+
+
+def inventory():
+    secs = sections()
+    labs = elf_labels(secs)
+    image = (ROOT / "disc" / "SLUS_207.72").read_bytes()
+    addrs = sorted(labs)
+    rngs = map_owners()
+    # label sizes: up to the next label or the end of its input section piece
+    piece_end = {}
+    import bisect
+    starts = [r[0] for r in rngs]
+    rows = []
+    for k, a in enumerate(addrs):
+        i = bisect.bisect_right(starts, a) - 1
+        lo, hi, obj = rngs[i] if i >= 0 and rngs[i][0] <= a < rngs[i][1] else (a, a + 4, "?")
+        nxt = addrs[k + 1] if k + 1 < len(addrs) else hi
+        size = min(nxt, hi) - a
+        sec = next(n for l, h, n in secs if l <= a < h)
+        kind, unit = owner_of(obj)
+        rows.append(dict(addr=a, size=size, name=labs[a], sec=sec, kind=kind, unit=unit))
+    # references from every function's asm
+    by_name = {r["name"]: r for r in rows}
+    tok = re.compile(r"[A-Za-z_$.][\w$.]*")
+    for r in rows:
+        r.update(units=set(), funcs=set(), stored=False, lib=False)
+    asm = ROOT / "asm"
+    for f in asm.rglob("*.s"):
+        if f.parent == asm / "data" or "data" in f.relative_to(asm).parts[:1]:
+            continue
+        rel = f.relative_to(asm)
+        lib = rel.parts[0] in ("sce", "libc", "libgcc") or (len(rel.parts) == 1 and rel.name not in mr.EA_ASM_UNITS)
+        unit = str(rel.parent.relative_to("nonmatchings")) if rel.parts[0] == "nonmatchings" else ("lib" if lib else str(rel))
+        for line in f.read_text(errors="ignore").splitlines():
+            if "*/" not in line or "label" in line:
+                continue
+            body = line.split("*/")[-1]
+            names = [t for t in tok.findall(body) if t in by_name]
+            if not names:
+                continue
+            op = body.split()[0] if body.split() else ""
+            for n in names:
+                r = by_name[n]
+                if lib:
+                    r["lib"] = True
+                else:
+                    r["units"].add(unit)
+                    r["funcs"].add(f.stem)
+                if op in STORES:
+                    r["stored"] = True
+    # data pieces that only prebuilt code uses (matching_report's rules) stay out
+    libset = {a for a, s, l, f, k in mr.prebuilt_only_data_bytes(detail=True) if k == "lib"}
+    defs = defined_names()
+    for r in rows:
+        a, n = r["addr"], r["name"]
+        raw = image[a - DELTA:a - DELTA + r["size"]]
+        unnamed = bool(UNNAMED.match(n))
+        string = r["size"] > 0 and b"\0" in raw and all(32 <= c < 127 or c in (9, 10, 13) for c in raw[:raw.index(b"\0")]) and raw.index(b"\0") > 0
+        ptmf = r["size"] == 8 and raw[:4] == b"\0\0\xff\xff"
+        compiler = n.startswith(("_vt$", "_vt.", "__ti", "__vt_")) or re.match(r"__tf\w", n) is not None
+        if a in libset or (r["lib"] and not r["units"] and r["kind"] == "none"):
+            cls = "lib"
+        elif compiler or unnamed and (n.startswith("jtbl_") or string or ptmf or
+                          (not r["stored"] and len(r["units"]) <= 1 and
+                           (r["sec"] == ".sdata" or r["size"] <= 16 or len(r["funcs"]) <= 1))):
+            cls = "literal"
+        else:
+            cls = "variable"
+        r["cls"] = cls
+        owner = r["unit"] if r["kind"] in ("cpp", "asm") else (next(iter(r["units"])) if len(r["units"]) == 1 else "")
+        r["owner"] = owner
+        cx = cxx_name(n)
+        r["defined"] = any(cx in d or n in d for u, d in defs.items() if (not owner or u == owner))
+    return rows
+
+
+def main():
+    rows = inventory()
+    tot = defaultdict(int)
+    for r in rows:
+        tot[(r["cls"], r["defined"] if r["cls"] == "variable" else None)] += r["size"]
+    var = sum(v for (c, d), v in tot.items() if c == "variable")
+    done = tot[("variable", True)]
+    print(f"variables {var} bytes, defined {done} ({100 * done / max(var, 1):.2f}%); literals {tot[('literal', None)]}; lib {tot[('lib', None)]}")
+    if "--list" in sys.argv or "--all" in sys.argv:
+        for r in rows:
+            if "--all" in sys.argv or (r["cls"] == "variable" and not r["defined"]):
+                print(f"{r['addr']:08X} {r['size']:6d} {r['sec']:7s} {r['cls']:8s} {'def' if r['defined'] else '-':3s} "
+                      f"{r['kind']:4s} {r['owner'] or '?':40s} {r['name']}  refs:{','.join(sorted(r['units']))[:80]}")
+
+
+if __name__ == "__main__":
+    main()
