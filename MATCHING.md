@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,896 | 98.84% |
-| Partial | 161 | 1.15% |
+| Matching | 13,898 | 98.85% |
+| Partial | 159 | 1.13% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,813,052 of 3,135,756 bytes (89.71%).
+Code matched: 2,818,596 of 3,135,756 bytes (89.89%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -76,7 +76,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/triggeralgorithms` | 54 | 0 | 0 | 54 |
 | `fe/feinput` | 54 | 0 | 0 | 54 |
 | `inline/screentint_396D60` | 54 | 0 | 0 | 54 |
-| `fe/debugfe` | 52 | 1 | 0 | 53 |
+| `fe/debugfe` | 53 | 0 | 0 | 53 |
 | `inline/uistate_3A57B8` | 53 | 0 | 0 | 53 |
 | `sharedlogin/sharedlogin` | 52 | 0 | 0 | 52 |
 | `be/beintmission` | 50 | 0 | 0 | 50 |
@@ -156,7 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uimenu_3A4FE0` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 28 | 1 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
-| `fe/ovstatehud` | 25 | 3 | 0 | 28 |
+| `fe/ovstatehud` | 26 | 2 | 0 | 28 |
 | `inline/ai_144070` | 28 | 0 | 0 | 28 |
 | `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
@@ -4562,7 +4562,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/debugfe`
 
-52 matching, 1 partial, 0 not started (53 total)
+53 matching, 0 partial, 0 not started (53 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4583,6 +4583,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDebugLobbyScreen::declineChallenge` | Matching | 99.96% | 104 |
 | `cDebugLobbyScreen::acceptChallenge` | Matching | 99.96% | 96 |
 | `cHeartBeat::update` | Matching | 99.95% | 560 |
+| `cDebugMenuScreen::update` | Matching | 99.93% | 4376 |
 | `dispatchLobbyEvent(LobbyMan*, online::Event*)` | Matching | 99.93% | 56 |
 | `cDebugLobbyScreen::login(char const *, char const *)` | Matching | 99.93% | 168 |
 | `cDebugLobbyScreen::update` | Matching | 99.92% | 104 |
@@ -4597,7 +4598,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBackgroundMan::renderImage` | Matching | 99.53% | 944 |
 | `cDebugLobbyScreen::draw` | Matching | 99.45% | 3336 |
 | `cDebugMenuScreen::getMaxAIRiders(eBEGamePath, eBEGameMode, eBEGameEvent)` | Matching | 99.44% | 72 |
-| `cDebugMenuScreen::update` | Partial | 99.44% | 4376 |
 | `cDebugMenuScreen::connectNetworkGame` | Matching | 99.44% | 272 |
 | `cDebugMenuScreen::cDebugMenuScreen(void)` | Matching | 99.43% | 816 |
 | `cHeartBeat::draw(int)` | Matching | 99.39% | 696 |
@@ -6371,12 +6371,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `pickRandomMessage(tMessageCategory*, int)` | Matching | 98.75% | 320 |
 | `postPeakTrophyMessages(int)` | Matching | 98.75% | 320 |
 | `cOVState_ViewPopup::showNextMessage` | Matching | 98.72% | 312 |
+| `initMessageCategories()` | Partial | 98.68% | 352 |
 | `postAggressionMessage(int, int)` | Matching | 98.67% | 304 |
 | `cOVState_MESSAGECENTER::updateArrows` | Matching | 98.41% | 256 |
 | `postPeakCompleteMessage(int)` | Matching | 98.32% | 240 |
 | `getMessagePosition(int)` | Matching | 98.20% | 224 |
 | `remCategoryMessages(int)` | Matching | 97.92% | 192 |
-| `initMessageCategories()` | Partial | 97.90% | 352 |
 | `getRandomVariant(int)` | Matching | 97.83% | 184 |
 | `getNumMessageSlots(int, bool)` | Matching | 97.62% | 168 |
 | `cOVState_MESSAGECENTER::onGainFocus(cUIState *)` | Matching | 97.37% | 152 |
@@ -6474,7 +6474,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-25 matching, 3 partial, 0 not started (28 total)
+26 matching, 2 partial, 0 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6484,6 +6484,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Hide(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 40 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, char const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, unsigned short const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
+| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Matching | 99.99% | 1168 |
 | `cBXLoadIndicator::Render` | Matching | 99.93% | 1248 |
 | `cOVStateHUD1P::onCreateScreen` | Matching | 99.87% | 3680 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, tRect *)` | Matching | 99.48% | 784 |
@@ -6498,7 +6499,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderTime(int, int, int, int, int, cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, tARGB const *)` | Matching | 98.96% | 384 |
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
 | `cOVStateHUD1P::onUpdate` | Partial | 98.01% | 6336 |
-| `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Partial | 97.69% | 1168 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
