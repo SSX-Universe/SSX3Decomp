@@ -1919,7 +1919,8 @@ segments:
       - [0x3a4a08, sdata]
       - [0x3a4a30, .sdata, visualfx/avalanche]
       - [0x3a4af8, sdata]
-      - [0x3a4b08, sdata, visualfx/lensfx]
+      - [0x3a4b08, .sdata, visualfx/lensfx]
+      - [0x3a4b1c, sdata]  # gTransitionObjPool: its owner isn't known
       - [0x3a4b20, .sdata, visualfx/transitions]
       - [0x3a4b48, .sdata, visualfx/ps2lensfx]
       - [0x3a4b58, sdata]
@@ -1949,7 +1950,7 @@ segments:
       - [0x3a5020, .sdata, object/objnode]
       - [0x3a5028, sdata]
       - [0x3a5030, .sdata, object/particlenode]
-      - [0x3a5040, sdata, object/railmannode]
+      - [0x3a5040, .sdata, object/railmannode]
       - [0x3a5058, .sdata, render/bxps2ds]
       - [0x3a5060, .sdata, render/bxps2tex]
       - [0x3a51a0, .sdata, render/graphicsman]
@@ -1958,7 +1959,7 @@ segments:
       - [0x3a5240, sdata]
       - [0x3a5248, .sdata, render/bxshadow]
       - [0x3a5368, sdata, render/ps2graphicsman]
-      - [0x3a53c0, sdata, render/irradiance]
+      - [0x3a53c0, .sdata, render/irradiance]
       - [0x3a53c8, sdata]
       - [0x3a5448, .sdata, render/plants]
       - [0x3a5474, sdata]  # SPRMan and cVisualEffectsTest's statics: other units' .sdata

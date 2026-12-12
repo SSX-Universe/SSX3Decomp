@@ -13,6 +13,13 @@
 #include "visualfx/transitionman.h"
 #include "confman/cmrender.h"
 
+#ifndef SKIP_ASM
+// .sdata: a -0.0f literal the asm reaches by name (the C++ bodies emit their own).
+unsigned int D_004A43C0 = 0x80000000;
+#endif
+// .sdata
+int cIrradianceDataBase::mDefaultId = 0;
+
 INCLUDE_ASM("render/irradiance", Clear__11cIrradiance);
 #ifdef SKIP_ASM
 void cIrradiance::Clear()
