@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,891 | 98.81% |
-| Partial | 166 | 1.18% |
+| Matching | 13,892 | 98.81% |
+| Partial | 165 | 1.17% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,808,140 of 3,135,756 bytes (89.55%).
+Code matched: 2,808,716 of 3,135,756 bytes (89.57%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -129,7 +129,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
 | `sound/crowdsys` | 36 | 0 | 0 | 36 |
 | `be/bedbbolt` | 34 | 1 | 0 | 35 |
-| `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
+| `camera/cameraalgorithms` | 35 | 0 | 0 | 35 |
 | `dirtysock/lobbyapi` | 35 | 0 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
 | `inline/beintnetwork_15C250` | 35 | 0 | 0 | 35 |
@@ -3438,7 +3438,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/cameraalgorithms`
 
-34 matching, 1 partial, 0 not started (35 total)
+35 matching, 0 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3463,8 +3463,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMatrixChaseAlgorithm::update` | Matching | 99.93% | 776 |
 | `cCameraJitterer::cCameraJitterer(void)` | Matching | 99.86% | 56 |
 | `cBasicCameraAlgorithm::getPose` | Matching | 99.53% | 848 |
+| `cSplineCamAlgorithm::update` | Matching | 99.30% | 576 |
 | `cManualCameraAlgorithm::update` | Matching | 99.30% | 608 |
-| `cSplineCamAlgorithm::update` | Partial | 99.19% | 576 |
 | `cManualChaseAlgorithm::update` | Matching | 99.10% | 544 |
 | `cCameraJitterer::updatePositionalJitter(float)` | Matching | 98.47% | 264 |
 | `cCameraJitterer::updateRollJitter(float)` | Matching | 98.37% | 248 |
