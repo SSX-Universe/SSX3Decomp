@@ -237,10 +237,7 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
     psps->Unknown24 = -1;
     psps->Unknown28 = -1;
     track = PATHI_gettrackptr(trackhandle);
-    if (track == 0) {
-        goto done;
-    }
-    if (PATHI_switchvoice(trackhandle & 0xFF000000) != 0) {
+    if (track != 0 && PATHI_switchvoice(trackhandle & 0xFF000000) != 0) {
         ret = pathxSND_status(track->Sound, &off, &len, 0);
         if (ret >= 0) {
             psps->Unknown18 = len;

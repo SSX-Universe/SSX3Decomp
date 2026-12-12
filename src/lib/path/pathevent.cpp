@@ -77,6 +77,30 @@ static __inline__ unsigned int UnkHas(unsigned int a, unsigned int b) { return a
 
 INCLUDE_ASM("lib/path/pathevent", PATH_event__FiUi);
 #ifdef SKIP_ASM
+// Queues a copied event on every loaded project whose class and group bits include top. Returns -13 at the first full
+// queue (the projects before it keep the event), -8 when no project matched, else 0.
+static inline int PATHI_queueevent(PATHEVENT* event, unsigned int top)
+{
+    int err = -8;
+    for (int k = 0; k < 4; k++) {
+        int n;
+        if (pfstates[k].map == 0)
+            continue;
+        if ((pfstates[k].handle & top) != top)
+            continue;
+        n = pfstates[k].numevents;
+        if (n >= 16) {
+            return -13;
+        }
+        err = 0;
+        event->createdat = event->actionstartedat = PATH_milliseconds();
+        pfstates[k].events[n] = event;
+        n++;
+        pfstates[k].numevents = n;
+    }
+    return err;
+}
+
 // Posts event eventID (bits 8-11: the group; low byte: the event) to the projects tracks selects: the event is copied
 // into the pool of the first matching project and queued on every project of the same class and group. Returns 0, -8
 // when nothing was queued, -13 for a bad event or a full queue, -18 when the library is not ready.
@@ -96,7 +120,6 @@ int PATH_event(int tracks, unsigned int eventID)
         PathMapHeader* map;
         PATHEVENT* event;
         unsigned int top;
-        int k, err;
         if (pfstates[i].map == 0)
             continue;
         handle = pfstates[i].handle;
@@ -116,29 +139,10 @@ int PATH_event(int tracks, unsigned int eventID)
         event = (PATHEVENT*)((char*)map + pfstate->eventoffsets[prog] * 4);
         if (event->Unknown0C.word & 0x20000000)
             continue;
-        err = -8;
         event = PATHI_copyevent(event);
         top = pfstates[i].handle;
         top &= 0xFF000000;
-        for (k = 0; k < 4; k++) {
-            int n;
-            if (pfstates[k].map == 0)
-                continue;
-            if ((pfstates[k].handle & top) != top)
-                continue;
-            n = pfstates[k].numevents;
-            if (n >= 16) {
-                result = -13;
-                goto next;
-            }
-            err = 0;
-            event->createdat = event->actionstartedat = PATH_milliseconds();
-            pfstates[k].events[n] = event;
-            n++;
-            pfstates[k].numevents = n;
-        }
-        result = err;
-    next:;
+        result = PATHI_queueevent(event, top);
     }
     pflock = 0;
     pfstate = 0;

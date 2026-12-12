@@ -153,11 +153,8 @@ int cSSXAudio::MusicBeatCallback(cMonitorInstance* cue)
     int beats = song->mBeatsPerPhrase;
     if (cue->mData2 >= beats) {
         cue->mData2 = 0;
-        if (beats <= 0) {
-            goto end;
-        }
     }
-    {
+    if (cue->mData2 < beats) {
         float volume = asyncLevel;
         int beat = cue->mData2;
         while (beat < 0) {
@@ -171,7 +168,6 @@ int cSSXAudio::MusicBeatCallback(cMonitorInstance* cue)
         (*beatIndex)++;
         cue->mCountReset = beatLength;
     }
-end:
     return 0;
 }
 #endif

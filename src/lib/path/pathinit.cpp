@@ -475,16 +475,9 @@ int PATH_loadsubbank(int trackhandle, int index, int handle)
     PathSubBankTable* table;
     PathSubBankInfo* entry;
 
-    if (inited != 0) {
-        if (pflock != 0) {
-            return -18;
-        }
-        if (PATHI_switchproject(-1) != 0) {
-            goto ok;
-        }
+    if (inited == 0 || pflock != 0 || PATHI_switchproject(-1) == 0) {
+        return -18;
     }
-    return -18;
-ok:
     track = PATHI_gettrackptr(trackhandle);
     if (track != 0) {
         table = (PathSubBankTable*)PATHI_gettrackdata(trackhandle);

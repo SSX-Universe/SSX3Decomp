@@ -1369,3 +1369,24 @@ No structured form keeps these functions' match (or percentage), so their gotos 
   The four jumps back to it from the 16-bit decoder are now `continue`s of the outer loop (still 99.49%); turning
   the entry jump into a rotated `for (;;)` with a `break` gives 95.71%, so that one goto stays.
 
+## goto kept: w7 goto clean-up (2026-12-12)
+
+The gotos still in src/ai/focusbox, src/lib/path and src/sound. Every structured form tried lost the match (or, for the
+partial UpdateMusic, its percentage). The others in these files are converted.
+
+- **ai/focusbox `update__9cFocusMan`** (MATCH; the goto is in the inlined focusVisitCell): `goto found` out of the
+  box loop. Tried `break`, the found block inside the loop with `return`, a `for` with a test after it, a `while (!near)`
+  loop, and an inline helper returning whether any box is near. Best 93.58%.
+- **lib/path/pathcontrol `PATH_status__FiP10PATHSTATUS`** (MATCH): the `goto done` out of the request loop. Tried
+  `break` with an `i >= NumRequests` / `i == NumRequests` test on the debug print, repeating the unlock-and-return, and
+  an inline helper for the loop. Best 96.55%. The other goto, on a null track, is now a combined condition.
+- **lib/path/pathinit `PATH_destroy__Fi`** (MATCH): `goto done` out of both loops, which keeps the project index. Tried
+  `break` plus a `j < 24` test, a closed flag tested in the outer loop (two placements), the flag in the loop
+  condition, and an inline helper taking the index by reference. Best 79.60%.
+- **sound/soundsys `PATHI_serviceplayers__Fi`** (MATCH): `goto done` when a bank request has no time left. Tried an
+  ended flag, an inline helper with the times by reference and by pointer, the slot stores repeated in an else, and the
+  epilogue repeated before `continue`. Best 97.73%. (The same goto in pathxSND_getposition is converted: the slot
+  stores repeated in an else.)
+- **sound/ssxMusic `UpdateMusic__9cSSXAudio`** (98.80% partial): the two `goto have` after the air time is picked. Tried
+  if/else chains with the 0.0f in each else, 0.0f set first, `!= MS_Air` first, an `air` bool, and an inline helper
+  (two shapes). Best 98.20%.

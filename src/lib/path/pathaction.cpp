@@ -702,16 +702,13 @@ int PATHI_trackstatus(PATHTRACK* track)
             } else {
                 track->State = 3;
             }
-            goto done;
-        }
-        if (track->Node >= 0) {
+        } else if (track->Node >= 0) {
             track->State = 7;
             if (PATHI_beatinfo(track, &info) >= 0 &&
                 (unsigned int)(track->Latency + pfstate->Unknown00C) >= (unsigned int)info.Remaining) {
                 track->State = 5;
             }
         }
-    done:
         state = track->State;
     }
     return state;

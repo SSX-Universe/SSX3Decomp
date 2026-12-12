@@ -607,15 +607,20 @@ int pathxSND_getposition(int index, int* elapsed, int* remaining)
                 if (*remaining < 0) {
                     *remaining = 0;
                     slot->Requests->Handle = -1;
-                    goto done;
+                } else {
+                    *remaining *= 10;
+                    *elapsed = (int)((float)(unsigned int)patch.Samples / (float)format.samplerate * 1000.0f) - *remaining;
+                    slot->Requests->Position = *remaining;
+                    slot->PositionTotal = slot->Requests->Length;
+                    slot->Volume = SNDCTRL_getprogvol(slot->Requests->Handle);
+                    slot->CurrentRequest = slot->Requests->Handle;
                 }
-                *remaining *= 10;
-                *elapsed = (int)((float)(unsigned int)patch.Samples / (float)format.samplerate * 1000.0f) - *remaining;
+            } else {
+                slot->Requests->Position = *remaining;
+                slot->PositionTotal = slot->Requests->Length;
+                slot->Volume = SNDCTRL_getprogvol(slot->Requests->Handle);
+                slot->CurrentRequest = slot->Requests->Handle;
             }
-            slot->Requests->Position = *remaining;
-            slot->PositionTotal = slot->Requests->Length;
-            slot->Volume = SNDCTRL_getprogvol(slot->Requests->Handle);
-            slot->CurrentRequest = slot->Requests->Handle;
         }
     } else {
         status = SNDSTRM_status(slot->Handle, &info);
@@ -660,7 +665,6 @@ int pathxSND_getposition(int index, int* elapsed, int* remaining)
         }
         slot->Volume = SNDSTRM_getprogvol(slot->Handle);
     }
-done:
     slot->Elapsed = reinterpret_cast<int>(elapsed);
     slot->Remaining = reinterpret_cast<int>(remaining);
     slot->Status = status;
