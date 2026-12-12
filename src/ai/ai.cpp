@@ -535,8 +535,8 @@ void cAI::InitPlayers()
         }
     }
     race->submit();
-    NumberOfPlayersAllocated = numPlayers;
     NumberOfRidersAllocated = riderIndex;
+    NumberOfPlayersAllocated = numPlayers;
 }
 #endif
 

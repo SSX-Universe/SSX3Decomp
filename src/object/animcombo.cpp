@@ -9,7 +9,7 @@
 
 INCLUDE_ASM("object/animcombo", __14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData);
 #ifdef SKIP_ASM
-// 90.11%: only the order of the tick rate load differs (see docs/problematic_functions.md).
+// 91.46%: only the order of the tick rate load differs (see docs/problematic_functions.md).
 cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAnimComboData* data)
     : cAnimObjectNode(id, ATYPE_ANIMCOMBO, instance,
                       reinterpret_cast<const tMakeAnimObjectData*>(data))
@@ -20,7 +20,7 @@ cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAni
     float& toTime = ToTime2;
     toTime = data->ToTime2 < 0.0f ? model->m_fAnimTime : data->ToTime2 * (1.0f / 30.0f);
 
-    AnimSpeed2 = ticks2secs(data->Speed2 * (1.0f / 30.0f));
+    AnimSpeed2 = data->Speed2 * (1.0f / 30.0f) / static_cast<float>(cAppMan::getAppMan()->getTimerHz());
     Stop = data->Stop != 0;
     StopInPlace = data->Stop < 0;
     ComboXform = new ("ComboXform", 0x20000000, 0) t4Matrix[NumAnimMeshes];
