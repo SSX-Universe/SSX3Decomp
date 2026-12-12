@@ -604,8 +604,8 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         p[0] = call; // DMA call
         p[1] = 0;
         p[2] = 0x10000001;
-        const int* programs = kBezierVUProgramsByLevel[level];
         p[3] = 0;
+        const int* programs = kBezierVUProgramsByLevel[level];
         int extra = entry->Flag;
         p[4] = 0;
         p[5] = (unsigned long)(programs[(extra + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
