@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,917 | 98.99% |
-| Partial | 140 | 1.00% |
+| Matching | 13,918 | 99.00% |
+| Partial | 139 | 0.99% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,848,388 of 3,135,756 bytes (90.84%).
+Code matched: 2,849,236 of 3,135,756 bytes (90.86%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -140,7 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 33 | 1 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
-| `inline/ovstatehud_21CBA0` | 31 | 3 | 0 | 34 |
+| `inline/ovstatehud_21CBA0` | 32 | 2 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/script/scriptalgorithms` | 33 | 0 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 0 | 33 |
@@ -1795,10 +1795,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkForFinishLine` | Matching | 100.00% | 56 |
 | `cRider::verifyRailslideModeDEBUG` | Matching | 100.00% | 8 |
 | `cRider::doChangeFakie` | Matching | 99.98% | 496 |
-| `cRider::isChangeFakieAir` | Matching | 99.98% | 944 |
 | `cRider::doRailslideModeOrientation` | Matching | 99.98% | 744 |
 | `cRider::setupBoostWarp(bool, bool)` | Matching | 99.97% | 360 |
 | `cRider::applyJumpPop(float)` | Matching | 99.96% | 2600 |
+| `cRider::isChangeFakieAir` | Matching | 99.94% | 944 |
 | `cRider::setupCrouchBrake(float, float)` | Matching | 99.92% | 424 |
 | `cRider::checkForPunch(bool, bool)` | Matching | 99.71% | 1408 |
 | `cRider::checkForProximityAction` | Matching | 99.54% | 984 |
@@ -9654,7 +9654,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ovstatehud_21CBA0`
 
-31 matching, 3 partial, 0 not started (34 total)
+32 matching, 2 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9677,12 +9677,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderSectionStatus(float, cOVStateHUD1P::tHUDDef const *, cRider *, int)` | Matching | 99.53% | 904 |
 | `cOVStateHUD1P::renderGlowStrip(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
 | `cOVStateHUD1P::renderMissionIndicator(cOVStateHUD1P::tHUDDef const *)` | Matching | 99.44% | 904 |
+| `cOVStateHUD1P::renderFinishMessage(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, bool)` | Matching | 99.42% | 848 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
 | `cOVStateHUD1P::cOVStateHUD1P(void)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::~cOVStateHUD1P(void)` | Matching | 97.06% | 136 |
-| `cOVStateHUD1P::renderFinishMessage(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, bool)` | Partial | 95.50% | 848 |
-| `cOVStateHUD1P::renderUberChar(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, int, t2Vector &, t2Vector const &, int, int)` | Partial | 93.39% | 1520 |
+| `cOVStateHUD1P::renderUberChar(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, int, t2Vector &, t2Vector const &, int, int)` | Partial | 94.03% | 1520 |
 | `cOVStateHUD1P::calcElemPosY(float, float, float, int)` | Matching | 92.86% | 56 |
 | `cUIIcon::tAttrIcon::tAttrIcon(void)` | Matching | 83.33% | 24 |
 | `cOVState_HEAT_STANDINGS::cOVState_HEAT_STANDINGS(cUIEngine *, tOVStateEnum)` | Matching | 0.00% | 104 |
@@ -14321,7 +14321,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailManNode::unloadSection(unsigned int)` | Matching | 99.91% | 128 |
 | `cRailManNode::disableRail(int)` | Matching | 99.25% | 536 |
 | `cRailManNode::enableRail(int)` | Matching | 99.00% | 400 |
-| `cRailManNode::addRail(tResourceID, int)` | Matching | 98.45% | 264 |
+| `cRailManNode::addRail(tResourceID, int)` | Matching | 98.30% | 264 |
 | `cRailManNode::cRailManNode(int, cBxReplayFrame *)` | Matching | 98.20% | 224 |
 | `cRailManNode::~cRailManNode(void)` | Matching | 97.34% | 152 |
 | `cRailManNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 95.00% | 80 |
@@ -15504,8 +15504,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2DeferManager::SetupDrawState(cDrawStateList const *, int, unsigned long **)` | Matching | 100.00% | 1072 |
 | `cPS2DeferManager::RadixSortSlots` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::Clear` | Matching | 99.99% | 288 |
-| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.75% | 1936 |
 | `cPS2DeferManager::SortPackets` | Matching | 99.74% | 1704 |
+| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.73% | 1936 |
 | `cPS2DeferManager::Init` | Matching | 99.48% | 784 |
 | `cGSPacket::closeList(unsigned long *&, int)` | Matching | 99.14% | 464 |
 | `cGSPacket::setAlpha(int, int, int)` | Matching | 98.78% | 328 |
@@ -15548,20 +15548,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tTexMemMan::allocBlock(int, int, int, int, bool)` | Matching | 100.00% | 248 |
 | `tTexMemMan::findBlock(int)` | Matching | 100.00% | 88 |
 | `tTexMemMan::freeTexture(int)` | Matching | 100.00% | 96 |
-| `cPS2TexMan::UploadMipLevels(tPS2TexInfo *)` | Matching | 100.00% | 336 |
 | `cPS2TexMan::SetTextureMemType(int)` | Matching | 100.00% | 8 |
 | `cPS2TexMan::InitTextureMemory(int, int)` | Matching | 100.00% | 32 |
 | `cPS2TexMan::func_003673D0` | Matching | 100.00% | 8 |
 | `cPS2TexMan::RemoveTexture(int)` | Matching | 100.00% | 272 |
-| `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 100.00% | 80 |
 | `cPS2TexMan::AddClearPacket(int, tARGB const &, unsigned long *&)` | Matching | 100.00% | 544 |
 | `cPS2TexMan::appendUploadPacket(unsigned long *&)` | Matching | 100.00% | 56 |
 | `cPS2TexMan::SetTextureFunction(int, int)` | Matching | 100.00% | 72 |
 | `cPS2TexMan::EnsureResident(int, int, int, unsigned long *&, char *&)` | Matching | 99.98% | 784 |
 | `cPS2TexMan::AddUploadPacket(int, unsigned long *&, unsigned long *&)` | Matching | 99.96% | 896 |
 | `resetTextureUsage()` | Matching | 99.95% | 256 |
+| `cPS2TexMan::UploadMipLevels(tPS2TexInfo *)` | Matching | 99.88% | 336 |
 | `cPS2TexMan::AddBindPacket(int, int, unsigned long *&)` | Matching | 99.87% | 1832 |
 | `cPS2TexMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, eGMTexelFormat, eGMClutFormat, char const *, eGMTexLockType, bool, int)` | Partial | 99.81% | 1824 |
+| `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 99.50% | 80 |
 | `tTexMemMan::addFreeBlock(int)` | Matching | 99.00% | 400 |
 | `cPS2TexMan::AddClutUploadPacket(int, unsigned long *&, unsigned long *&)` | Matching | 98.91% | 368 |
 | `cPS2TexMan::AddFrameTargetPacket(int, unsigned long *&)` | Matching | 98.86% | 352 |
@@ -20275,11 +20275,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `gameLinkFree(void*)` | Matching | 100.00% | 32 |
 | `gameLinkMemcpy(void*, const void*, int)` | Matching | 100.00% | 40 |
 | `gameLinkRealloc(void*, const char*, int, int)` | Matching | 100.00% | 144 |
-| `gameLinkCreateMutex()` | Matching | 100.00% | 64 |
 | `istrFree(void*)` | Matching | 100.00% | 32 |
 | `istrMemcpy(void*, const void*, int)` | Matching | 100.00% | 40 |
 | `istrRealloc(void*, const char*, int, int)` | Matching | 100.00% | 144 |
 | `istrFillFuncs(tIstrFuncs*)` | Matching | 100.00% | 160 |
+| `gameLinkCreateMutex()` | Matching | 99.38% | 64 |
 | `GameLinkSetFuncs(tGameLinkFuncs*)` | Matching | 98.84% | 344 |
 | `gameLinkCreateThread(void (*)(void*), void*, int)` | Matching | 97.96% | 216 |
 | `gameLinkDestroyThread(void**)` | Matching | 95.83% | 96 |
