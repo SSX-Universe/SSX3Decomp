@@ -366,7 +366,7 @@ int SNDSTRMI_numcreated()
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_create);
 #ifdef SKIP_ASM
-// 91.45%: see docs/problematic_functions.md.
+// 94.7%: see docs/problematic_functions.md.
 int SNDSTRMI_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, int size, int arg5, int arg6)
 {
     SNDSTREAMCHANNEL* stream;
@@ -487,7 +487,6 @@ int SNDSTRM_create(SNDPLAYOPTS* opts, int requests, int priority, void* buffer, 
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRM_destroy);
 #ifdef SKIP_ASM
-// 94.75%, see docs/problematic_functions.md: retail loads the stream handle one slot later.
 int SNDSTRM_destroy(int handle)
 {
     SNDSTREAMCHANNEL* stream = SNDSTRMI_getstreamptr(handle);

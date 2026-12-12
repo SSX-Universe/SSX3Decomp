@@ -92,9 +92,10 @@ struct SNDSTREAMENTRY {
 
 // A stream (no known name; the PSP build's layout differs). Only the fields decompiled code uses.
 struct SNDSTREAMCHANNEL {
-    // Both handles are volatile: a read of one can't go into a delay slot and nothing after it can be moved
-    // above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8` bad-handle test.
-    /* 0x00 */ volatile int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
+    // The voice handle and the fields after it are volatile: a read of one can't go into a delay slot and nothing
+    // after it can be moved above it, which is what gives the stream setters their `beql v0, zero` / `li v0, -8`
+    // bad-handle test. The realcore stream handle is not (as in DevvyDont's decomp): SNDSTRM_destroy loads it late.
+    /* 0x00 */ int Unknown00; // the realcore stream handle (SNDSTRM_setgreedylevel passes it to STREAM_setgreedylevel)
     /* 0x04 */ volatile int Unknown04; // the voice handle SNDpitchmult takes
     /* 0x08 */ volatile int Unknown08; // the packet player handle (SNDSTRM_destroy passes it to SNDPKTPLAY_destroy)
     /* 0x0C */ volatile int Unknown0C; // the request counter SNDSTRMI_queue builds request handles from
