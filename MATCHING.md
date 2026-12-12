@@ -15560,7 +15560,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `resetTextureUsage()` | Matching | 99.95% | 256 |
 | `cPS2TexMan::UploadMipLevels(tPS2TexInfo *)` | Matching | 99.88% | 336 |
 | `cPS2TexMan::AddBindPacket(int, int, unsigned long *&)` | Matching | 99.87% | 1832 |
-| `cPS2TexMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, eGMTexelFormat, eGMClutFormat, char const *, eGMTexLockType, bool, int)` | Partial | 99.52% | 1824 |
+| `cPS2TexMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, eGMTexelFormat, eGMClutFormat, char const *, eGMTexLockType, bool, int)` | Partial | 99.81% | 1824 |
 | `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 99.50% | 80 |
 | `tTexMemMan::addFreeBlock(int)` | Matching | 99.00% | 400 |
 | `cPS2TexMan::AddClutUploadPacket(int, unsigned long *&, unsigned long *&)` | Matching | 98.91% | 368 |

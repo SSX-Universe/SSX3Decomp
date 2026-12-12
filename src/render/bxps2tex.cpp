@@ -732,9 +732,62 @@ INCLUDE_RODATA("render/bxps2tex", D_00492068);
 
 INCLUDE_RODATA("render/bxps2tex", D_00492078);
 
-// 99.52%, see docs/problematic_functions.md.
+// 99.81%, see docs/problematic_functions.md.
 INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi);
 #ifdef SKIP_ASM
+// Bits per texel of a GS pixel format (0 for an unknown one).
+static inline int psmDepth(int psm)
+{
+    switch (psm) {
+    case 0:
+    case 1:
+    case 0x30:
+    case 0x31:
+        return 32;
+    case 2:
+    case 0xA:
+    case 0x32:
+    case 0x3A:
+        return 16;
+    case 0x13:
+    case 0x1B:
+        return 8;
+    case 0x14:
+    case 0x24:
+    case 0x2C:
+        return 4;
+    }
+    return 0;
+}
+
+// Bytes per clut entry for a clut format (0 when there is no clut).
+static inline int clutEntrySize(int format)
+{
+    switch (format) {
+    case 0:
+        return 0;
+    case 1:
+        return 4;
+    case 2:
+        return 2;
+    }
+    return 0;
+}
+
+// TEX0's CPSM for a clut format: PSMCT32 or PSMCT16.
+static inline int clutPsm(int format)
+{
+    switch (format) {
+    case 0:
+        return 0;
+    case 1:
+        return 0;
+    case 2:
+        return 2;
+    }
+    return 0;
+}
+
 int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
                            unsigned int lastLevel, eGMTexelFormat texelFormat, eGMClutFormat clutFormat,
                            const char* clut, eGMTexLockType lock, bool copy, int index)
@@ -776,33 +829,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         psm = 0; // PSMCT32
         break;
     }
-    int depth;
-    switch (psm) {
-    case 0:
-    case 1:
-    case 0x30:
-    case 0x31:
-        depth = 32;
-        break;
-    case 2:
-    case 0xA:
-    case 0x32:
-    case 0x3A:
-        depth = 16;
-        break;
-    case 0x13:
-    case 0x1B:
-        depth = 8;
-        break;
-    case 0x14:
-    case 0x24:
-    case 0x2C:
-        depth = 4;
-        break;
-    default:
-        depth = 0;
-        break;
-    }
+    int depth = psmDepth(psm);
     info->mClutBits = depth;
     if (depth <= 0)
         return -1;
@@ -833,21 +860,9 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
         info->Unknown14 = texLevelSize(width, height, depth);
     }
 
-    if (clut) {
-        int entrySize;
-        switch (clutFormat) {
-        case 0:
-        default:
-            entrySize = 0;
-            break;
-        case 1:
-            entrySize = 4;
-            break;
-        case 2:
-            entrySize = 2;
-            break;
-        }
-        if (entrySize) {
+    int entrySize;
+    if (clut && (entrySize = clutEntrySize(clutFormat)) != 0) {
+        {
             int entries = info->Unknown0C == 11 || info->Unknown0C == 12 ? 0x10 : 0x100;
             if (info->Unknown00) {
                 info->mClut = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
@@ -855,8 +870,6 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
             } else {
                 info->mClut = const_cast<char*>(clut);
             }
-        } else {
-            info->mClut = 0;
         }
     } else {
         info->mClut = 0;
@@ -877,19 +890,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     unsigned long* tex0 = reinterpret_cast<unsigned long*>(&info->mTex0);
     int tw = INLINE_intlog2(width - 1);
     int th = INLINE_intlog2(height - 1);
-    int cpsm;
-    switch (clutFormat) {
-    case 0:
-    default:
-        cpsm = 0;
-        break;
-    case 1:
-        cpsm = 0; // PSMCT32
-        break;
-    case 2:
-        cpsm = 2; // PSMCT16
-        break;
-    }
+    int cpsm = clutPsm(clutFormat);
     *tex0 =
         (static_cast<unsigned long>((width + 63) >> 6) << 14) | (static_cast<long>(psm) << 20) |
         (static_cast<long>(tw + 1) << 26) | (static_cast<long>(th + 1) << 30) | 0x400000000 |
