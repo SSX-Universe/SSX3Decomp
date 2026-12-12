@@ -1526,10 +1526,11 @@ void cUITemplate_MAP::setupPeakInfo()
         }
 
         int raceCount = 4;
-        int completed = 0;
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_InfoLabelTitle")));
+        int completed = 0;
         unsigned short string[200];
-        sprintf(string, SSXApp->getFELocale()->getString("kT_CMNPeakNumGoals"), peak + 1);
+        unsigned short* format = SSXApp->getFELocale()->getString("kT_CMNPeakNumGoals");
+        sprintf(string, format, peak + 1);
         text->setUnicodeString(string);
         if (peak == kPEAK_3) {
             raceCount = 3;
@@ -1550,44 +1551,45 @@ void cUITemplate_MAP::setupPeakInfo()
             mpState->hideObjSafe("SP_Racecheck");
         }
 
-        completed = 0;
+        int completedFreestyle = 0;
         for (int i = 0; i < 5; i++) {
             tMapLocation location = kPeakFreestyleLocations[peak][i];
             if (rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1) {
-                completed++;
+                completedFreestyle++;
             }
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_FreestyleGoal")));
-        sprintf(goal, "%d / 5", completed);
+        sprintf(goal, "%d / 5", completedFreestyle);
         text->setAsciiString(goal);
-        if (completed >= 5) {
+        if (completedFreestyle >= 5) {
             mpState->showObjSafe("SP_Freestylecheck");
         } else {
             mpState->hideObjSafe("SP_Freestylecheck");
         }
 
         // Free ride: the peak's challenges and collectibles.
-        completed = 0;
+        int freeride = 0;
         if (missions->getNumberCompletedMissionsOnPeak(peak) >= rewards->getChallengesMedalTarget(peak, kMEDAL_BRONZE)) {
-            completed++;
+            freeride++;
         }
         if (missions->getCurrentCollectForPeak(0, peak) >= rewards->getCollectibleMedalTarget(peak, kMEDAL_BRONZE)) {
-            completed++;
+            freeride++;
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_FreerideGoal")));
-        sprintf(goal, "%d / 2", completed);
+        sprintf(goal, "%d / 2", freeride);
         text->setAsciiString(goal);
-        if (completed >= 2) {
+        if (freeride >= 2) {
             mpState->showObjSafe("SP_Freeridecheck");
         } else {
             mpState->hideObjSafe("SP_Freeridecheck");
         }
 
-        completed = econ->getTotalMoneyEarned(0) > static_cast<unsigned int>(rewards->getEarningsTarget(peak));
+        unsigned int earned = econ->getTotalMoneyEarned(0);
+        int earnings = static_cast<unsigned int>(rewards->getEarningsTarget(peak)) < earned;
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_EarningsGoal")));
-        sprintf(goal, "%d / 1", completed);
+        sprintf(goal, "%d / 1", earnings);
         text->setAsciiString(goal);
-        if (completed >= 1) {
+        if (earnings > 0) {
             mpState->showObjSafe("SP_Earningscheck");
         } else {
             mpState->hideObjSafe("SP_Earningscheck");
