@@ -12159,7 +12159,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
 | `cWorldIntersectType::IsMeshInt(tPolyModelMesh *, bool, tIntersectInfo *, int)` | Matching | 99.99% | 1040 |
-| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, t2Vector &, tIntHint *)` | Partial | 97.51% | 2584 |
+| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, t2Vector &, tIntHint *)` | Partial | 98.45% | 2584 |
 
 ### `intersect/worldline`
 
@@ -12347,8 +12347,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATHI_nodeevent(int)` | Matching | 98.84% | 344 |
 | `PATHI_queuedrequests(PATHTRACK*)` | Matching | 96.88% | 128 |
 | `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.65% | 328 |
+| `PATHI_queuenode(PATHTRACK*)` | Partial | 96.56% | 1776 |
 | `PATHI_sampleoffset(int)` | Matching | 96.15% | 104 |
-| `PATHI_queuenode(PATHTRACK*)` | Partial | 93.69% | 1776 |
 
 ### `lib/path/pathserv`
 
@@ -12852,7 +12852,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FrustumIntersector::AddAllPatchesCrossing(CellClipT *, int)` | Matching | 97.50% | 160 |
 | `cGame::renderLightHalos(FrustumIntersector const &, int)` | Matching | 97.50% | 160 |
 | `cGame::renderFogVolumes(FrustumIntersector const &)` | Matching | 97.06% | 136 |
-| `cGame::render` | Partial | 94.42% | 4208 |
+| `cGame::render` | Partial | 95.23% | 4208 |
 | `cGame::renderVideo` | Partial | 90.89% | 1208 |
 
 ### `main/gamestate`
