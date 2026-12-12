@@ -61,6 +61,7 @@ def sections(path):
 GP = 0x004A30F0
 RETAIL_GP = re.compile(r"(-?0x[0-9a-fA-F]+)\(gp\)")
 OWN_LIT4 = re.compile(r"\[\.lit4\](?:\+(0x[0-9a-fA-F]+))?\(gp\)")
+IMMEDIATE = re.compile(r"0x[0-9a-fA-F]+|[0-9]+")
 
 
 def wrong_floats(left, right, secs, retail):
@@ -79,7 +80,7 @@ def wrong_floats(left, right, secs, retail):
         want, have = retail[addr - FILE_DELTA:addr - FILE_DELTA + 4], lit4[off:off + 4]
         if want != have:
             fw, fh = struct.unpack("<f", want)[0], struct.unpack("<f", have)[0]
-            problems.append(f"retail 0x{addr:08X} is {fw:g} (0x{want[::-1].hex().upper()}), the C++ has {fh:g}")
+            problems.append(f"retail 0x{addr:08X} is {fw:.9g} (0x{want[::-1].hex().upper()}), the C++ has {fh:.9g} (0x{have[::-1].hex().upper()})")
     if problems:
         return problems
     # The rows only line up where the loads are scheduled the same way, so a partial with reordered loads can
@@ -100,8 +101,25 @@ def wrong_floats(left, right, secs, retail):
     def own_value(m):
         off = int(m.group(1) or "0", 16)
         return lit4[off:off + 4] if off + 4 <= len(lit4) else None
-    want = loaded(match_rules.rows(left), RETAIL_GP, retail_value)
-    have = loaded(match_rules.rows(right), OWN_LIT4, own_value)
+    # Floats whose low half is zero (20.0, 0.5, -1.0...) never reach .lit4: GCC builds them in a register with
+    # `lui at, 0x41a0` (an `ori` adds a low half) and moves them over with mtc1. Count those too (found by w7,
+    # 2026-12-12: `dt * 21.0f` for retail's 20.0f in cGroundMotion::step went unflagged).
+    def immediates(rows):
+        values, regs = collections.Counter(), {}
+        for text, _ in rows:
+            op, _, args = text.strip().partition(" ")
+            a = [x.strip() for x in args.split(",")]
+            if op == "lui" and len(a) == 2 and IMMEDIATE.fullmatch(a[1]):
+                regs[a[0]] = int(a[1], 0) << 16
+            elif op == "ori" and len(a) == 3 and a[0] == a[1] and a[0] in regs and IMMEDIATE.fullmatch(a[2]):
+                regs[a[0]] |= int(a[2], 0)
+            elif op == "mtc1" and len(a) == 2 and a[0] in regs:
+                values[struct.pack("<I", regs.pop(a[0]))] += 1
+            elif a and a[0] in regs:
+                del regs[a[0]]                     # the register was overwritten before any mtc1
+        return values
+    want = loaded(match_rules.rows(left), RETAIL_GP, retail_value) + immediates(match_rules.rows(left))
+    have = loaded(match_rules.rows(right), OWN_LIT4, own_value) + immediates(match_rules.rows(right))
     for v in sorted(set(have) - set(want)):
         fh = struct.unpack("<f", v)[0]
         problems.append(f"the C++ loads {fh:g} (0x{v[::-1].hex().upper()}), which retail never loads here")
