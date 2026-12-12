@@ -318,11 +318,12 @@ void cFEStateMemCard::updateDone()
 
 INCLUDE_ASM("fe/festatememcard", onPopupEvent__15cFEStateMemCardP8cUIStateUi);
 #ifdef SKIP_ASM
-// 99.84%, see docs/problematic_functions.md.
+// The popup type local is reused for the retry flag's 1, as in DevvyDont's body.
 void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
 {
     cFEMemCard::onPopupEvent(popup, event);
-    if (mPopupType == 0x15) {
+    int type = mPopupType;
+    if (type == 0x15) {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         manager->selectDevice(0);
         manager->setSelectedDevice();
@@ -336,7 +337,7 @@ void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
         }
         exitScreen();
     } else {
-        if (mPopupType == 0xA && event == 0xF) {
+        if (type == 0xA && event == 0xF) {
             exitScreen();
             return;
         }
@@ -349,7 +350,8 @@ void cFEStateMemCard::onPopupEvent(cUIState* popup, unsigned int event)
                 SSXApp->getMCManager()->update();
                 terminateFreeSpaceCheck();
             } else {
-                mIsRetryPressed = true;
+                type = 1;
+                mIsRetryPressed = type;
             }
         }
     }
