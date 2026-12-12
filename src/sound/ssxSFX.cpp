@@ -2620,8 +2620,6 @@ INCLUDE_RODATA("sound/ssxSFX", D_00482DC8);
 
 INCLUDE_ASM("sound/ssxSFX", BigChallengeBegin__9cSSXAudioUi);
 #ifdef SKIP_ASM
-// 98.40%: registers only; retail keeps the music system in s1 and the event in s2, this build the reverse
-// (see docs/problematic_functions.md).
 // Starts a big challenge: ends the first rider's wipeout and uber sounds, and switches the music to the
 // challenge's song (or, while the radio is in mode 1 to 3, restarts the radio).
 void cSSXAudio::BigChallengeBegin(unsigned int missionId)
@@ -2656,6 +2654,9 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     mCurBigChallengeType =
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->getAudioType(missionId);
     switch (mCurBigChallengeType) {
+    case 0:
+        event = -1;
+        break;
     case 1:
         event = 0x21;
         break;
@@ -2665,7 +2666,6 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     case 3:
         event = 0x26;
         break;
-    case 0:
     case 4:
         event = -1;
         break;

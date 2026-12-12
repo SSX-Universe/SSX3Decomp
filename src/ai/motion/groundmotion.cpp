@@ -437,6 +437,8 @@ void cGroundMotion::step()
             angle = -angle;
         }
         float rate = (surfData->TurnHeadAdjustRate * (relSpeed * 1e-06f) * relSpeed * dt <? 1.0f);
+        // kph2cps(20) in the PSP build.
+        float fullHeadSpeed = 20.0f * 27.777779f;
         t4Vector downhill;
         t4Vector side = GroundNormal % t4Vector::ZAxis;
         float sideLen = ~side;
@@ -447,9 +449,8 @@ void cGroundMotion::step()
             downhill = getFront();
         }
         float across = EA::Math::fAbs(relVel * downhill) / relSpeed;
-        // kph2cps(20) in the PSP build.
         float headMult = (surfData->BackTurnHeadMult +
-                                            ((relSpeed / (20.0f * 27.777779f) <? 1.0f) *
+                                            ((relSpeed / fullHeadSpeed <? 1.0f) *
                                                                (0.5f - across) * (surfData->SlopeFactorHeadMult * 2.0f) >? 0.0f) <? 1.0f);
         if (angle <= 0.0f ? headMult <= -lean * 0.9f : headMult <= lean * 0.9f) {
             if (angle <= 0.0f) {
@@ -470,6 +471,7 @@ void cGroundMotion::step()
     // A spinning board turns back to face along its slide.
     if (SpinAngVel != 0.0f) {
         float maxSpin = deg2rad(470.0f);
+        float snapAngle = deg2rad(15.0f);
         t4Vector flat = relVel - GroundNormal * (relVel * GroundNormal);
         float angle;
         if (IsRidingFakie) {
@@ -498,7 +500,7 @@ void cGroundMotion::step()
             }
             SpinAngVel = slowed;
         }
-        if (EA::Math::fAbs(delta) < deg2rad(15.0f)) {
+        if (EA::Math::fAbs(delta) < snapAngle) {
             SpinAngVel = 0.0f;
         } else {
             float spinTurn = -dt * bracket(-maxSpin, delta * (maxSpin / deg2rad(45.0f)), maxSpin);
