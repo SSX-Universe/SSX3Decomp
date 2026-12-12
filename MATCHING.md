@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,890 | 98.80% |
-| Partial | 167 | 1.19% |
+| Matching | 13,891 | 98.81% |
+| Partial | 166 | 1.18% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,807,836 of 3,135,756 bytes (89.54%).
+Code matched: 2,808,140 of 3,135,756 bytes (89.55%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -402,7 +402,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/intersect_init` | 10 | 0 | 0 | 10 |
 | `intersect/worldrider` | 10 | 0 | 0 | 10 |
 | `intersect/worldsphtree` | 10 | 0 | 0 | 10 |
-| `object/animcombo` | 9 | 1 | 0 | 10 |
+| `object/animcombo` | 10 | 0 | 0 | 10 |
 | `object/animobject` | 10 | 0 | 0 | 10 |
 | `realcore/file/cmn/syncfile` | 10 | 0 | 0 | 10 |
 | `realcore/std/cmn/ustrcore` | 10 | 0 | 0 | 10 |
@@ -13685,7 +13685,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/animcombo`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -13694,11 +13694,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimComboNode::updateIntersectInfo(tIntersectInfo &)` | Matching | 100.00% | 64 |
 | `cAnimComboNode::loseFocus` | Matching | 100.00% | 40 |
 | `cAnimComboNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 80 |
+| `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Matching | 99.95% | 304 |
 | `cAnimComboNode::cacheFrame` | Matching | 98.28% | 232 |
 | `cAnimComboNode::updateNode` | Matching | 98.13% | 216 |
 | `cAnimComboNode::setComboXform` | Matching | 97.37% | 152 |
 | `cAnimComboNode::signal(int, float)` | Matching | 95.83% | 96 |
-| `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 91.46% | 304 |
 
 ### `object/animdelta`
 
