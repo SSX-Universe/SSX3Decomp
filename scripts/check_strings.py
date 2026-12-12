@@ -15,7 +15,7 @@ It also checks member-function pointer constants (check_pmfs.py).
 Run after `python3 configure.py -c -o && ninja` (it reads obj/current). Prints one line per wrong literal
 and exits non-zero if there is any.
 """
-import glob, json, os, re, struct, subprocess, sys, tempfile
+import collections, glob, json, os, re, struct, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import match_rules
@@ -80,6 +80,31 @@ def wrong_floats(left, right, secs, retail):
         if want != have:
             fw, fh = struct.unpack("<f", want)[0], struct.unpack("<f", have)[0]
             problems.append(f"retail 0x{addr:08X} is {fw:g} (0x{want[::-1].hex().upper()}), the C++ has {fh:g}")
+    if problems:
+        return problems
+    # The rows only line up where the loads are scheduled the same way, so a partial with reordered loads can
+    # hide a wrong constant (cRider::reactToCollision, 2026-12-12). Also compare the values each side loads,
+    # in any order: a constant the C++ loads that retail never does is wrong.
+    def loaded(rows, pattern, value_at):
+        values = collections.Counter()
+        for text, _ in rows:
+            m = pattern.search(text) if text.lstrip().startswith("lwc1") else None
+            if m:
+                v = value_at(m)
+                if v is not None:
+                    values[v] += 1
+        return values
+    def retail_value(m):
+        at = GP + int(m.group(1), 16) - FILE_DELTA
+        return retail[at:at + 4] if 0 <= at and at + 4 <= len(retail) else None
+    def own_value(m):
+        off = int(m.group(1) or "0", 16)
+        return lit4[off:off + 4] if off + 4 <= len(lit4) else None
+    want = loaded(match_rules.rows(left), RETAIL_GP, retail_value)
+    have = loaded(match_rules.rows(right), OWN_LIT4, own_value)
+    for v in sorted(set(have) - set(want)):
+        fh = struct.unpack("<f", v)[0]
+        problems.append(f"the C++ loads {fh:g} (0x{v[::-1].hex().upper()}), which retail never loads here")
     return problems
 
 
