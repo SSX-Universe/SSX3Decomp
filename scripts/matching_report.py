@@ -602,6 +602,8 @@ def write_graphic(final, snapshot_date):
         def lit_is_done(r):
             if same_vtables is not None and r["name"].startswith(("_vt$", "_vt.")):
                 return r["name"] in same_vtables
+            if r.get("defined"):  # a table the C++ defines under its placeholder name (D_0045B058 and the like)
+                return True
             readers = r["funcs"] & func_names  # rodata tables that point at it aren't readers
             if readers:
                 return readers <= matched
