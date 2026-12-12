@@ -52,7 +52,7 @@ const t4Vector t4Vector::XAxis(1.0f, 0.0f, 0.0f, 0.0f);
 const t4Vector t4Vector::YAxis(0.0f, 1.0f, 0.0f, 0.0f);
 const t4Vector t4Vector::ZAxis(0.0f, 0.0f, 1.0f, 0.0f);
 // t3Matrix has no constructor, so this one is static data here (retail stores it at start-up).
-const t3Matrix t3Matrix::Identity = { { { 1.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f }, { 0.0f, 0.0f, 1.0f } } };
+const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);
 const t4Matrix t4Matrix::Zero(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
