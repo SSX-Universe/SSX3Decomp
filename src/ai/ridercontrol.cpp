@@ -23,6 +23,15 @@
 #include "wscript/wscriptman.h"
 #include "confman/cmphysics.h"
 
+#ifndef SKIP_ASM
+// .sdata: isChangeFakieAir's -0.0f, which the asm reaches by name (the C++ body emits its own literal), and
+// three unreferenced words after it.
+float D_004A0EA8 = -0.0f;
+int D_004A0EAC = 0;
+int D_004A0EB0 = 0x20;
+int D_004A0EB4 = 0;
+#endif
+
 INCLUDE_ASM("ai/ridercontrol", setupLean__6cRiderf);
 #ifdef SKIP_ASM
 // Slides the lean towards the new value; below full speed the lean is scaled down.

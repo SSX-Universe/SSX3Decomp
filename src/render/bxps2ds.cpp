@@ -7,6 +7,11 @@
 #include "realmem.h"
 #include "eekernel.h"
 
+#ifndef SKIP_ASM
+// .sdata: BuildChain's two-entry table, which the asm reaches by name (the C++ body builds its own).
+int D_004A4058[2] = {6, 9};
+#endif
+
 
 INCLUDE_ASM("render/bxps2ds", setScissor__9cGSPacketiiii);
 #ifdef SKIP_ASM

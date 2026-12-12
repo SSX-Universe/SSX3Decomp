@@ -12,6 +12,13 @@
 #include "replay/replay.h"
 #include "confman/cmcamera.h"
 
+// .sdata
+float sManualCamHeading = 0.0f;
+float sManualCamPitch = 0.0f;
+float sManualCamDistance = 220.0f;
+int splineReady = 0;           // racealgorithms' air spline, built once
+int halfpipeSplineReady = 0;   // and its halfpipe spline
+
 INCLUDE_ASM("camera/cameraalgorithms", __21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
 cBasicCameraAlgorithm::cBasicCameraAlgorithm()
@@ -219,9 +226,6 @@ void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* dat
 INCLUDE_ASM("camera/cameraalgorithms", update__21cManualChaseAlgorithm);
 #ifdef SKIP_ASM
 // The free camera's heading, pitch and distance, kept between updates (see docs/unnamed_symbols.md).
-extern float sManualCamHeading;
-extern float sManualCamPitch;
-extern float sManualCamDistance;
 
 void cManualChaseAlgorithm::update()
 {
