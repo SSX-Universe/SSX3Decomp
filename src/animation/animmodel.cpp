@@ -553,7 +553,7 @@ static inline float FlipQuatComponent(const t4Vector& v, const unsigned char& in
 
 INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFramei);
 #ifdef SKIP_ASM
-// 96.84%: same code; retail keeps &pose.Q in a saved register for the first mirrored component and the
+// 97.27%: same code; retail keeps &pose.Q in a saved register for the first mirrored component and the
 // int registers differ (see docs/problematic_functions.md).
 // Finds the part in the frame's animation, reads its root position and rotation channels, mirrors them for a
 // flipped frame and, for a part with no parent, places them in the frame's orientation offset.
@@ -600,8 +600,9 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
         tQuaternion* rotation = static_cast<tQuaternion*>(&pose.Q);
         DecodeQuat(rotation, rot);
         if (frame.IsFlipped) {
-            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, bone->mFlipQuat[3]), FlipQuatComponent(pose.Q, bone->mFlipQuat[0]),
-                                 FlipQuatComponent(pose.Q, bone->mFlipQuat[1]), FlipQuatComponent(pose.Q, bone->mFlipQuat[2]));
+            const unsigned char* flip = bone->mFlipQuat;
+            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, flip[3]), FlipQuatComponent(pose.Q, flip[0]),
+                                 FlipQuatComponent(pose.Q, flip[1]), FlipQuatComponent(pose.Q, flip[2]));
         }
         if (bone->mParentPartId == -1) {
             pose.Q = static_cast<const tquat&>(frame.OrientationOffset.Q) * pose.Q;
