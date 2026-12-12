@@ -129,14 +129,15 @@ int cBankMonitorInstance::Dist2Vol(int Vol, float Dist, float Vanish)
 
 INCLUDE_ASM("sound/bankmonitor", Doppler__20cBankMonitorInstanceff);
 #ifdef SKIP_ASM
-// Pitch multiplier for a sound moving at delta / time, clamped to +-894.08.
+// Pitch multiplier for a sound moving at delta / time, clamped to +-20 mph (894.08 cm/s).
 float cBankMonitorInstance::Doppler(float delta, float time)
 {
     float speed = delta / time;
-    if (speed < -894.08f) {
-        speed = -894.08f;
-    } else if (894.08f < speed) {
-        speed = 894.08f;
+    const float kMaxSpeed = 20.0f * 44.704f; // 20 mph in cm/s
+    if (speed < -kMaxSpeed) {
+        speed = -kMaxSpeed;
+    } else if (kMaxSpeed < speed) {
+        speed = kMaxSpeed;
     }
     return (speed + 8000.0f) * (1.0f / 8000.0f);
 }

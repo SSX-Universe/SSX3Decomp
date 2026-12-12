@@ -1515,7 +1515,7 @@ float cRiderMetrix::evGrabHold(eTrickNameGrab grab)
 {
     cBEBAGTInterface* bagt = static_cast<cBEBAGTInterface*>(cBE::getBE()->getInterface(kInt_BAGT));
     float power = bagt->getGrabPoints(grab) * (1.0f / 10000.0f);
-    float powerPerTick = bagt->getGrabPointsPerSec(grab) * (1.0f / 60.0f / 10000.0f);
+    float powerPerTick = bagt->getGrabPointsPerSec(grab) * ((1.0f / 60.0f) * (1.0f / 10000.0f));
     CurTrickPower += power;
     CurGrabPowerPerTick = powerPerTick;
     if (CurGrabHoldSec < 0.0f)
@@ -1565,7 +1565,8 @@ INCLUDE_ASM("ai/ridermetrix", evSpin__12cRiderMetrixf);
 // A full half turn is worth 500 points; the power for the previous angle is replaced by the new one.
 float cRiderMetrix::evSpin(float angle)
 {
-    const float powerPerRadian = 500.0f / 10000.0f / EA::Math::kPi;
+    // 500 / 10000 / pi, one ulp under the float quotient.
+    const float powerPerRadian = 0.0159154925f;
     CurTrickPower -= EA::Math::fAbs(CurTrickSpinAng) * powerPerRadian;
     CurTrickSpinAng = angle;
     CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
@@ -1579,7 +1580,8 @@ INCLUDE_ASM("ai/ridermetrix", evFlip__12cRiderMetrixf);
 // A full half turn is worth 900 points; the power for the previous angle is replaced by the new one.
 float cRiderMetrix::evFlip(float angle)
 {
-    const float powerPerRadian = 900.0f / 10000.0f / EA::Math::kPi;
+    // 900 / 10000 / pi, three ulps under the float quotient.
+    const float powerPerRadian = 0.0286478847f;
     CurTrickPower -= EA::Math::fAbs(CurTrickFlipAng) * powerPerRadian;
     CurTrickFlipAng = angle;
     CurTrickPower += EA::Math::fAbs(angle) * powerPerRadian;
@@ -1716,7 +1718,7 @@ INCLUDE_ASM("ai/ridermetrix", evHandplantStart__12cRiderMetrix19eTrickNameHandpl
 #ifdef SKIP_ASM
 float cRiderMetrix::evHandplantStart(eTrickNameHandplant handplant)
 {
-    CurTrickPower += 0.05f;
+    CurTrickPower += 0.049999997f; // retail 0x3D4CCCCC, one ulp under 0.05f
     CurTrickHandplant = handplant;
     CurTrickAirSec = -1.0f;
     CurTrickHandplantHoldSec = 0.0f;
