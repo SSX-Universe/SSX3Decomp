@@ -331,12 +331,10 @@ int GetLanguageFromName(const char* name)
 
 INCLUDE_ASM("sound/speechsys", FindBank__15cSpeechInstancei);
 #ifdef SKIP_ASM
-// Equivalent, 99.12%: same code and size; retail holds the speech pointer in t0 and loads request->sampleOffset
-// earlier for the three unknownSlot1 calls, registers and load order only.
 int cSpeechInstance::FindBank(int unknown)
 {
-    int bank = -1;
     const SPCHType_SampleRequestData* request = reinterpret_cast<const SPCHType_SampleRequestData*>(unknown);
+    int bank = -1;
     if (mBanks[request->bankNum]->IsBank(request->bankNum)) {
         bank = request->bankNum;
     } else {
