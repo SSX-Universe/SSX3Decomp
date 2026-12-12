@@ -700,6 +700,7 @@ pointer local, (list + view)->clearFlags()) keeps the whole address instead (98.
   (97.66%).
 
 2026-12-12 (w7, DevvyDont //100% shape): DevvyDont builds the list address as `idx * 4 + this + 0x14`. Using `view` for callback.list, as it does, lets GCC keep the whole address and loses (98.66%); so do the callback declared first, `ActiveTriggerList + view` and a list pointer local (98.66%). The box built from two getPosition() references stays 99.49%.
+- 2026-12-12 (w7, reload lever), no gain: retail keeps `ViewIndex * 4` in s0 across clearFlags and re-adds `this + 0x14` (reloaded from the stack) for the callback list, where ours reloads ViewIndex. Indexing the list with the `view` local (plain, `ActiveTriggerList + view`, with the rider stored first, or with getNash after the callback) CSEs the whole address instead: 98.66% each.
 
 ## ai/airpredictor: simStep__13cAirPredictor (99.50%)
 The only code difference: retail keeps the address of the line's first endpoint (sp+0x40) in s5 and of the
