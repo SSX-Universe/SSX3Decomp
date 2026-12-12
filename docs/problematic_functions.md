@@ -1290,20 +1290,3 @@ partial UpdateMusic, its percentage). The others in these files are converted.
 - **sound/ssxMusic `UpdateMusic__9cSSXAudio`** (98.80% partial): the two `goto have` after the air time is picked. Tried
   if/else chains with the 0.0f in each else, 0.0f set first, `!= MS_Air` first, an `air` bool, and an inline helper
   (two shapes). Best 98.20%.
-
-## Vtable slots still differing from retail (scripts/vtable_check.py)
-
-Two slots keep `_vt$12cGraphicsMan`, `_vt$9cSSXAudio$9cMusicSys` (and `_vt$9cSSXAudio`, whose cMusicSys
-part it shares) from being emitted identically. Both need one name for a base slot and its override.
-
-- **cGraphicsMan slot 75.** Retail's base vtable points at `RenderSpline__12cGraphicsManRC8t4MatrixRC5tARGBi`
-  (the PSP name for that body), while `cPS2GraphicsMan` fills the same slot with `RenderSplineFast` (also a PSP
-  name: `cPSPGraphicsMan::RenderSplineFast`). In C++ an override has the base's name, so one of the two names is
-  wrong for the PS2. The headers keep the base slot as `RenderSplineFast` and the base body as non-virtual
-  `RenderSpline`. Decide which name the slot gets, then make the base body that virtual.
-- **cMusicSys slot 1.** Pure in cMusicSys; cSSXAudio's body is `MusicBeatCallback__9cSSXAudioP16cMonitorInstance`
-  (descriptive), which reads its argument as a `cMonitorInstance*`. The cMusicSys side (`unknownSlot1(cController&)`)
-  is called from `cMusicSys::MUSIC_BeatCallback(cController&, cMonitorInstance*)` with the controller in `$a1`, and
-  the `MUSIC_CALLBACK` member-pointer casts type both callbacks as `(cController&, cMonitorInstance*)`. The callback
-  argument types need sorting out (likely the first argument is the monitor instance) before the slot can be named
-  `MusicBeatCallback` on both sides.

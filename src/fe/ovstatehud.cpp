@@ -1170,9 +1170,12 @@ extern char D_004A22C0[]; // "+%s"
 extern char D_004A22C8[]; // "Combo"
 extern char D_004A22D8[]; // "X%s"
 extern char D_004A22E0[]; // "BIG AIR"
-// Small .sdata constants: the combo count's scale (2.0, 2.4), its offset (0, -1) and the combo icons' gaps.
-extern const t2Vector kComboCountScale;
-extern const t2Vector kComboCountOffset;
+// Small .sdata constants: the combo count's scale (2.0, 2.4), its offset (0, -1) and the combo icons' gaps. They are
+// single floats (4-byte aligned between the format strings; a struct would be aligned to 8).
+extern const float kComboCountScaleX;
+extern const float kComboCountScaleY;
+extern const float kComboCountOffsetX;
+extern const float kComboCountOffsetY;
 extern const float kComboIconGap;
 extern const float kComboSingleIconGap;
 // The HUD colours (runtime-initialised tARGB globals in .bss, not yet named).
@@ -1787,7 +1790,7 @@ void cOVStateHUD1P::onRender2D()
                         grow = popScale(u, 0.2f);
                     }
                     t2Vector scale(grow, grow);
-                    t2Vector countScale(kComboCountScale.x * grow, kComboCountScale.y * grow);
+                    t2Vector countScale(kComboCountScaleX * grow, kComboCountScaleY * grow);
                     int reflect = i | 2;
                     tRect rect;
                     t2Vector offset;
@@ -1795,7 +1798,8 @@ void cOVStateHUD1P::onRender2D()
                     if (data >= 2) {
                         char count[16];
                         sprintf(count, D_004A22B0, data);
-                        offset = kComboCountOffset;
+                        offset.x = kComboCountOffsetX;
+                        offset.y = kComboCountOffsetY;
                         renderText(mpHUDFont, defs, 13, count, reflect, &countScale, &offset,
                                    colourPtr, &rect, 1, 0);
                         alignX = -1;
@@ -3218,8 +3222,11 @@ INCLUDE_RODATA("fe/ovstatehud", D_0046ED78);
 
 #ifdef SKIP_ASM
 // Defined at the end of the file, after the functions that read it (the linked build takes it from the asm piece).
-// The combo meter's icon spacing. kComboCountScale {2.0f, 2.4f} and kComboCountOffset {0.0f, -1.0f} sit beside them
-// in retail's .sdata as plain data; t2Vector has a constructor here, so their definitions wait for its original form.
+// The combo count's scale and offset and the combo meter's icon spacing, in retail's .sdata order.
+extern const float kComboCountScaleX = 2.0f;
+extern const float kComboCountScaleY = 2.4f;
+extern const float kComboCountOffsetX = 0.0f;
+extern const float kComboCountOffsetY = -1.0f;
 extern const float kComboIconGap = -4.0f;
 extern const float kComboSingleIconGap = -16.0f;
 #endif

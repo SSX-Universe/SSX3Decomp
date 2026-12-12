@@ -24,7 +24,7 @@ extern const char* kpMusicConfigFilename; // "data/config/music.inf", the song l
 // The monitor callbacks are cController members; cMusicSys sits at 0x118 in cController, and the retail
 // member-pointer constants have that delta.
 #define MUSIC_CALLBACK(method) \
-    static_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
+    reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cMusicSys::method)
 
 INCLUDE_ASM("sound/musicsys", CreateMusicStream__FP11SNDPLAYOPTSiiPci);
 #ifdef SKIP_ASM
@@ -1061,11 +1061,11 @@ void cMusicSys::MUSIC_StopBeatMonitor()
 }
 #endif
 
-INCLUDE_ASM("sound/musicsys", MUSIC_BeatCallback__9cMusicSysR11cControllerP16cMonitorInstance);
+INCLUDE_ASM("sound/musicsys", MUSIC_BeatCallback__9cMusicSysP16cMonitorInstance);
 #ifdef SKIP_ASM
-int cMusicSys::MUSIC_BeatCallback(cController& controller, cMonitorInstance* instance)
+int cMusicSys::MUSIC_BeatCallback(cMonitorInstance* instance)
 {
-    return unknownSlot1(controller);
+    return MusicBeatCallback(instance);
 }
 #endif
 

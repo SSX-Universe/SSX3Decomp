@@ -76,7 +76,7 @@ void cSpline::draw(const tARGB& colour)
     graphics->SetBlendMode(1);
     for (int i = 0; i < numSegments; i++) {
         if (segment->isVisible()) {
-            graphics->RenderSplineFast(segment->mBasisMat, colour, 10);
+            graphics->RenderSpline(segment->mBasisMat, colour, 10);
         }
         segment = segment->getNextSegment();
     }

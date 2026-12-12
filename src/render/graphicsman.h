@@ -254,9 +254,6 @@ public:
     void AddBlendedMatrix(tMdfBlendedMatrix& matrix);
     void UploadTextures();
     void PurgeTextures();
-    // Unnamed (devvy: RenderSpline): draws the cubic with the matrix as a strip of up to 20 points of the colour
-    // (retail has no overrun check).
-    void RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count);
     void SetNumViews(int numViews);
     int GetNumViews() const;
     void SetViewIndex(int viewIndex);
@@ -491,12 +488,13 @@ public:
                                       const t3Vector& offset);
     // slot 73: PSP name (the PSP tActiveAvalanche::render calls cPSPGraphicsMan::RenderLineStrip(int, const tBxVertex*,
     // bool) where the PS2 calls this slot; the PSP method order RenderTriStrip, RenderEyeTriStrip, RenderLineStrip x2,
-    // RenderSplineFast fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tBxVertex has the
+    // RenderSpline fits slots 71-75). The PSP takes a const tBxVertex* and a bool; tBxVertex has the
     // tBxVertex layout.
     virtual void RenderLineStrip(int numVertices, const struct tBxVertex* vertices, int unknown) = 0;
     virtual void RenderLineStrip(int numVertices, char* vertices, float width) {} // slot 74 (PSP name and signature)
-    // slot 75 (the PSP's RenderSplineFast): draws a cubic segment as lines.
-    virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
+    // slot 75 (PSP name and slot): draws the cubic with the matrix as a strip of up to 20 points of the colour
+    // (retail has no overrun check). cPS2GraphicsMan overrides it.
+    virtual void RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count);
     virtual cGridMesh* CreateGridMesh(int width, int height, int flags) = 0; // slot 76 (PSP name and signature)
     virtual void DeleteGridMesh(cGridMesh* mesh);
     // slot 78 (PSP name, from the PSP's slot order DeleteGridMesh, DrawSprite, DrawRotatedSprite): the PS2 call

@@ -165,9 +165,8 @@ public:
     virtual int GetSpeechVolumeIdentifier(int channel, char* name);
     virtual float* UpdateSpeechVolume(int channel, int identifier, int unknown2);
     virtual void UpdateQueuedSpeech(); // runs one queued speech event
-    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688). Slot 1's body is
-    // MusicBeatCallback (see docs/problematic_functions.md: the callback's argument types disagree).
-    virtual int unknownSlot1(cController& controller);
+    // cMusicSys's four slots, all overridden (_vt$9cSSXAudio$9cMusicSys, 0x483688).
+    virtual int MusicBeatCallback(class cMonitorInstance* cue);
     virtual void MUSIC_Play(const char* name, int bank, float* volControl, int load);
     virtual void MUSIC_Event(int value);
     virtual int MUSIC_EventIfChanged(int value); // descriptive name
@@ -259,7 +258,6 @@ public:
     void BigChallengeComplete(); // PSP name
     void CountdownGateDrop(); // PSP name (by order); cGFGateState::update calls it when the start gate opens
     // The body of cMusicSys slot 1 for cSSXAudio: plays one beat of a loop (SetMusicMode, in sound/ssxMusic).
-    int MusicBeatCallback(class cMonitorInstance* cue);
     void func_0028C8C0(int value); // sets the member at 0x6250
     void SetMusicMode(int mode); // sets the radio mode (the value at 0x608C); see docs/unnamed_symbols.md
     void SetPlaylist(unsigned long playlist); // takes the request line playlist (one bit per song)

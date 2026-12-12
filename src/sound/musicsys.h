@@ -173,7 +173,9 @@ public:
     void MUSIC_SelectSong(int count); // descriptive name
     void MUSIC_NextSong(int a, int b); // descriptive name
     void MUSIC_Update();
-    int MUSIC_BeatCallback(cController& controller, cMonitorInstance* instance); // monitor callback
+    // Monitor callback. On the PS2 the monitor passes only the instance (cMonitorInstance::Update; the PSP's callback
+    // type also has a cController&); it goes on to slot 1.
+    int MUSIC_BeatCallback(cMonitorInstance* instance);
     int MUSIC_StartLoopBank();
     void MUSIC_RequestLoopBank();
     int MUSIC_IsTransitioning(); // descriptive name
@@ -190,8 +192,8 @@ public:
     int MUSIC_IsFileLoaded(int force); // 1 when forced or the file load has finished
     int MUSIC_GetFileIndex();
 
-    // Slot 1 is pure in retail (_vt$9cMusicSys, 0x4838F8); cSSXAudio's is MusicBeatCallback.
-    virtual int unknownSlot1(cController& controller) = 0;
+    // Slot 1 is pure in retail (_vt$9cMusicSys, 0x4838F8); cSSXAudio fills it (descriptive name).
+    virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
     // Starts a song under its own play-options level with the volume control (descriptive name).
     virtual void MUSIC_Play(const char* name, int bank, float* volControl, int load);
     virtual void MUSIC_Event(int value);

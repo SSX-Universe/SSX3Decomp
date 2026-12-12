@@ -3946,12 +3946,12 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
 }
 #endif
 
-INCLUDE_ASM("render/ps2graphicsman", RenderSplineFast__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
+INCLUDE_ASM("render/ps2graphicsman", RenderSpline__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
 #ifdef SKIP_ASM
 extern char D_3BF0[]; // VU1 micro address 0x7DE: the spline microprogram (absolute in retail, no relocation)
 
 // Sends one VU1 spline job: a 0xB0 byte packet (GIF tag with the colour, the matrix, the count) and an MSCAL.
-void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colour, int count)
+void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count)
 {
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;

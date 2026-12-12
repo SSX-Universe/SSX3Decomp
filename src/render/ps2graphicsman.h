@@ -264,7 +264,7 @@ public:
     virtual void RenderSnowBoxFlakes(const tSnowBoxData& data);
     virtual void RenderSnowBoxFluffs(const tSnowBoxData& data);
     virtual void DrawFrame();
-    virtual void RenderSplineFast(const t4Matrix& coefficients, const tARGB& colour, int steps);
+    virtual void RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count); // the PSP has RenderSplineFast here
     virtual void RenderIndexedTriList(int numTriangles, int numVertices, const unsigned char* triangles,
                                       const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
                                       const t3Vector& offset);

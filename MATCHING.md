@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-12.
+Snapshot as of 2026-12-13.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 84.17% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 83.80% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
@@ -15933,7 +15933,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::ComputeNetMatrix` | Matching | 99.38% | 640 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Matching | 99.35% | 648 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
-| `cPS2GraphicsMan::RenderSplineFast(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
+| `cPS2GraphicsMan::RenderSpline(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
 | `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 99.27% | 552 |
 | `cPS2GraphicsMan::RestoreFrameLock` | Matching | 99.22% | 536 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
@@ -18951,7 +18951,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::MUSIC_GetActiveMap` | Matching | 100.00% | 8 |
 | `cMusicSys::MUSIC_SetActiveMap(unsigned long)` | Matching | 100.00% | 128 |
 | `cMusicSys::MUSIC_NextSong(int, int)` | Matching | 100.00% | 208 |
-| `cMusicSys::MUSIC_BeatCallback(cController &, cMonitorInstance *)` | Matching | 100.00% | 40 |
+| `cMusicSys::MUSIC_BeatCallback(cMonitorInstance *)` | Matching | 100.00% | 40 |
 | `cMusicSys::MUSIC_RequestLoopBank` | Matching | 100.00% | 24 |
 | `cMusicSys::MUSIC_GetSongSEDValue` | Matching | 100.00% | 24 |
 | `cMusicSys::MUSIC_GetTimeToNextBeat` | Matching | 100.00% | 88 |
