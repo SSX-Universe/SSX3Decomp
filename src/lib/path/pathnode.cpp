@@ -558,12 +558,13 @@ static inline int SampleOffset(int index) // descriptive
     }
     node = PathNode(index);
     if (node->mSample > 0) {
-        offset = pfstate->Unknown50[node->mSample - 1].mByteOffset;
+        int sample = node->mSample - 1;
+        offset = pfstate->Unknown50[sample].mByteOffset;
     }
     return offset;
 }
 
-// 92.86%: same behaviour, see docs/problematic_functions.md.
+// 93.69%: same behaviour, see docs/problematic_functions.md.
 // Queues the next piece of a track's current node on its stream, timed against the leading track when it follows
 // one. Returns the stream request, 0 when there is no node, or -9999 when it is too early.
 int PATHI_queuenode(PATHTRACK* self)
