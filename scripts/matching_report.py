@@ -577,11 +577,32 @@ def write_graphic(final, snapshot_date):
 
     try:  # real variables with a C/C++ definition, over all real variables (scripts/data_inventory.py)
         import data_inventory
-        rows = [r for r in data_inventory.inventory() if r["cls"] == "variable"]
-        data_done, data_total = sum(r["size"] for r in rows if r["defined"]), sum(r["size"] for r in rows)
+        inv = data_inventory.inventory()
+        rows = [r for r in inv if r["cls"] == "variable"]
+        vars_done, vars_total = sum(r["size"] for r in rows if r["defined"]), sum(r["size"] for r in rows)
+        # Compiler literals (strings, float constants, jump tables, vtables) aren't written as definitions: the
+        # compiler emits them with the code that uses them. One counts as done once every function that reads it
+        # matches; one only data reads (a vtable, a string in a table) once its owner unit's functions all match.
+        matched = {r[1] for r in final if r[4] == "Matching"}
+        func_names = {r[1] for r in final}
+        unit_done = defaultdict(lambda: True)
+        for r in final:
+            unit_done[r[0]] &= r[4] == "Matching"
+        lits = [r for r in inv if r["cls"] == "literal"]
+        lit_total = sum(r["size"] for r in lits)
+        def lit_is_done(r):
+            readers = r["funcs"] & func_names  # rodata tables that point at it aren't readers
+            if readers:
+                return readers <= matched
+            return bool(r["owner"]) and r["owner"] in unit_done and unit_done[r["owner"]]
+        lit_done = sum(r["size"] for r in lits if lit_is_done(r))
+        data_done, data_total = vars_done + lit_done, vars_total + lit_total
+        data_detail = (f"{vars_done:,} of {vars_total:,} bytes of variables defined · {lit_done:,} of {lit_total:,} "
+                       f"bytes of literals with their code matched (SDK data left out)")
     except Exception as e:  # no linked build yet
         print("data inventory unavailable:", e)
         data_done, data_total = data_progress()
+        data_detail = f"{data_done:,} of {data_total:,} bytes of game data"
     funcs_named, funcs_created, funcs_total, vars_named, vars_created, vars_total = name_progress(final)
     files_total, files_original, files_created = files_progress()
     width, bar_x, bar_w = 640, 24, 592
@@ -616,7 +637,7 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(76, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(136, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(196, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of game variables defined in C++ (compiler literals, vtables and SDK data left out)")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(76, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(136, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(196, "Data", data_done, 0, data_total, data_detail)}
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>{bar(304, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(364, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}{bar(424, "Files", files_original, files_created, files_total, f"{files_total:,} files used · {files_original:,} original (green) · {files_created:,} created (blue)", "created", False)}
 </svg>
