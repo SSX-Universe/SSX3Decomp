@@ -51,7 +51,7 @@ INCLUDE_ASM("visualfx/ps2lensfx", sampleZBuffer__13cPS2LensFxManR10cLightHaloRf)
 // Reads the z buffer under the halo's sample rectangle back from the GS (a local-to-host transfer through VIF1)
 // and sets depth to how much of the halo is visible: the share of its box's samples no further than the halo,
 // or when part of the box is off screen, how far that share is above a half (0 at worst).
-// 96.87%: registers and the order of the packet stores only. See docs/problematic_functions.md.
+// 99.75%: only the samples and visible float registers swap. See docs/problematic_functions.md.
 bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
 {
     tRect& sampleRect = halo.mZSRect;
@@ -77,7 +77,7 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
                      static_cast<unsigned long>(static_cast<unsigned int>(mode->Unknown98)) << 24 |
                      static_cast<unsigned long>(static_cast<unsigned int>(mode->Unknown98)) << 56;
     Unknown64C0[3] = 0x50; // BITBLTBUF
-    Unknown64C0[4] = sampleX | sampleY << 16;
+    Unknown64C0[4] = sampleX | static_cast<unsigned long>(sampleY) << 16;
     Unknown64C0[5] = 0x51; // TRXPOS
     Unknown64C0[6] = sampleW | static_cast<unsigned long>(sampleH) << 32;
     Unknown64C0[7] = 0x52; // TRXREG
@@ -138,7 +138,7 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
         result = visible / samples;
     } else {
         float half = area * 0.5f;
-        result = EA::Math::fMax((visible - half) / half, 0.0f);
+        result = (visible - half) / half >? 0.0f;
     }
     depth = result;
     return true;
