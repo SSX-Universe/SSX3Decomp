@@ -3054,14 +3054,9 @@ void cMCOverlayManager::GatherDeviceInfo(int device)
 
 INCLUDE_ASM("main/memcard", __17cMCOverlayManager);
 #ifdef SKIP_ASM
-// 92.60%: same stores and calls; retail keeps the device pointer and the loop count in two more saved registers
-// (docs/problematic_functions.md).
 cMCOverlayManager::cMCOverlayManager()
+    : mFileType(kMCFileType_Settings), mSave(false), mDelete(false), mFormatPressedBuffered(false)
 {
-    mSave = false;
-    mDelete = false;
-    mFormatPressedBuffered = false;
-    mFileType = kMCFileType_Settings;
     SetAction(kMCOVAction_DeviceSelect);
     mState = kMCOverlay_Idle;
     mFileCursor = 0;
@@ -3091,8 +3086,7 @@ cMCOverlayManager::cMCOverlayManager()
     mShowCardChangeNotify = true;
     mFlash = 1.0f;
     mFlashStep = 0.01667f;
-    sdevice* device = mDevices;
-    MEM_fill(device, 0, sizeof(sdevice));
+    MEM_fill(mDevices, 0, sizeof(mDevices));
     mLastMountedDevice = -1;
     mSelectedDevice = 0;
     mCurrCheckDevice = 0;
@@ -3104,8 +3098,6 @@ cMCOverlayManager::cMCOverlayManager()
     mCheckAllowed = false;
     mCheckCard = false;
     mSaveInProgress = false;
-    callbackReadUpdate = Callbackpdate;
-    callbackDeleteFailed = CallbackTrue;
     mCurrDeleteFile = 0;
     callbackWriteStart = CallbackMemcard;
     callbackWriteUpdate = Callbackpdate;
@@ -3114,11 +3106,13 @@ cMCOverlayManager::cMCOverlayManager()
     callbackConfirmSaveFailed = CallbackMemcard;
     callbackLoadStart = CallbackMemcard;
     callbackReadStart = CallbackMemcard;
+    callbackReadUpdate = Callbackpdate;
     callbackReadEnd = CallbackFalse;
     callbackConfirmLoadFailed = CallbackMemcard;
     callbackReadSuccess = CallbackMemcard;
     callbackReadFailed = CallbackMemcard;
     callbackDeleteDone = CallbackTrue;
+    callbackDeleteFailed = CallbackTrue;
     callbackFileNotFound = CallbackMemcard;
     callbackConfirmNoCards = CallbackMemcard;
     callbackFileCorrupt = CallbackMemcard;
@@ -3133,8 +3127,6 @@ cMCOverlayManager::cMCOverlayManager()
     callbackIsSavePressed = CallbackFalse;
     callbackIsDeletePressed = CallbackFalse;
     callbackIsCancelPressed = CallbackFalse;
-    callbackSysRecheckFile = CallbackMemcard;
-    callbackAcknowledgeCardStatusChange = CallbackFalse;
     callbackIsOverwritePressed = CallbackFalse;
     callbackIsDeviceSelected = CallbackFalse;
     callbackIsLoadPressed = CallbackFalse;
@@ -3150,9 +3142,10 @@ cMCOverlayManager::cMCOverlayManager()
     callbackFileExists = CallbackMemcard;
     callbackLoadReady = CallbackMemcard;
     callbackCardChanged = CallbackMemcard;
+    callbackSysRecheckFile = CallbackMemcard;
+    callbackAcknowledgeCardStatusChange = CallbackFalse;
     for (int i = 0; i < 1; i++) {
-        MEM_fill(device, 0, sizeof(sdevice));
-        device++;
+        MEM_fill(&mDevices[i], 0, sizeof(mDevices[i]));
     }
 }
 #endif

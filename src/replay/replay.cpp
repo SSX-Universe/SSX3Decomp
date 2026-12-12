@@ -153,15 +153,18 @@ void cReplay::init()
 
 INCLUDE_ASM("replay/replay", reset__7cReplay);
 #ifdef SKIP_ASM
-// 99.12% (two loop set-up instructions swapped): see docs/problematic_functions.md.
-// Clears the recording and gets ready for a new race. One player keeps one highlight of each kind and no
-// chapters; with more, three of each.
+// Clears the recording and gets ready for a new race. One player keeps three highlights and three
+// chapters; with more, one highlight and no chapters.
 void cReplay::reset()
 {
     if (!isActive()) {
         return;
     }
     frameSync();
+    int i = 0;
+    cReplayFrameList* frameList = &FrameList;
+    cReplayFrameList* freeList = &FreeFrameList;
+    int none = -1;
     SaveState = kReplayInit;
     setReplayState(kPreRace);
     EndReplay = false;
@@ -201,22 +204,27 @@ void cReplay::reset()
     WriteSaveSize = 0;
     WriteRemaining = 0;
     WriteFrameCount = 0;
-    int i;
-    for (i = 0; i < 2; i++) {
-        if (InputCache[i]) {
-            InputCache[i]->reset();
+    // retail expands cReplayHighlight::reset() here, with Frame cleared first
+    cReplayHighlight* highlight = Highlight;
+    char* stats = reinterpret_cast<char*>(&Highlight[0].Stats);
+    cReplayCache** cache = InputCache;
+    do {
+        if (*cache) {
+            (*cache)->reset();
         }
-        // retail expands cReplayHighlight::reset() here, with Frame cleared first
-        cReplayHighlight& highlight = Highlight[i];
-        highlight.Frame = 0;
-        highlight.PlayerId = -1;
-        MEM_fill(&highlight.Stats, 0, sizeof(highlight.Stats));
-        highlight.PlayerId = i;
-    }
-    FrameList.reset();
-    FreeFrameList.reset();
+        highlight->Frame = 0;
+        highlight->PlayerId = none;
+        MEM_fill(stats, 0, sizeof(highlight->Stats));
+        stats += sizeof(cReplayHighlight);
+        cache++;
+        highlight->PlayerId = i;
+        i++;
+        highlight++;
+    } while (i < 2);
+    frameList->reset();
+    freeList->reset();
     for (i = 0; i < MaxFrames; i++) {
-        FreeFrameList.addFrame(&Frames[i]);
+        freeList->addFrame(&Frames[i]);
     }
     // single player keeps three highlights and three chapters
     int markCount = 3;

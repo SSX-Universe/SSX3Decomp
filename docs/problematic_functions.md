@@ -376,15 +376,6 @@ Same size and behaviour. Retail loads TheAppMan (for the inline ticks2secs) befo
 loads the 1/30 constant first, which also swaps two FPU registers. Tried: ticks2secs with a local argument, a
 local timer rate (int or float) inside or outside the helper, a cAppMan pointer local (91.4%), writing the
 division out (91.4%), a reference to AnimSpeed2, and moving the Stop assignments (worse).
-## replay/replay: reset__7cReplay (99.12%)
-
-Only the order of two loop set-up instructions differs: retail sets up the highlight pointer (this + 0x494)
-before the pointer to its Stats (this + 0x498), ours the other way round. Tried: a reference or pointer local,
-Highlight[i] throughout, static inline helpers (with and without the player id), and swapping the Frame and
-PlayerId stores. The three highlights/chapters need the `markCount` local, and the two loops share `i`.
-Also tried (2026-12-09, agent-1): PlayerId = -1 before Frame = 0 (98.98%), MEM_fill before the -1 store (93.22%),
-MEM_fill(&Highlight[i].Stats) or a tRiderStats& local (99.12%), sizeof(tRiderStats) with Highlight[i].PlayerId = i
-(91.13%), and the InputCache reset after the highlight (87.89%) or just before PlayerId = i (89.39%).
 ## cSSXScriptEngine::GetAnchorOrientation (scripter/ssxscriptengine) - 99.85%
 
 `GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24`. 2026-12-10 (was 97.27%): anchor 25
@@ -424,14 +415,6 @@ the register numbers shift. Behaviour matches.
 Matches, but only with the new cPadCache pointer declared `cPadCache* volatile`: retail keeps it in a stack slot
 across the `init()` call. The original source probably did something natural that spills it (took its address,
 passed it by reference); a later pass should look for that form.
-
-## main/memcard: `__17cMCOverlayManager` (92.60%)
-
-The cMCOverlayManager constructor. Same stores (every field and callback slot, mSaveInProgress) and calls (SetAction,
-three MEM_fills); retail keeps &mDevices[0] in s0, a copy in s3 and a separate count in s4 for the one-device fill
-loop (stack frame 0x60), ours one register fewer (0x50). Tried: indexing mDevices[i] (87.08%), one shared device
-pointer (92.60%), two pointers (87.08%).
-
 
 ## fe/festatenetcreate: functions left in asm
 - Partials: `isFormComplete` (93.85%) and `validateFields` (chains of conditions; see their section below).
@@ -536,6 +519,7 @@ Same instructions; retail copies the state argument into a2 in the second instru
 ## wscript/wscriptfunc: script functions (partials)
 
 - `IsGamePathFunc__FiPQ24luno9cLunoCArg`, `IsGameModeFunc__FiPQ24luno9cLunoCArg`, `IsGameEventFunc__FiPQ24luno9cLunoCArg` (99.34% each): only the registers holding `numArgs` and the result pointer are swapped (retail s1 = numArgs, ours s1 = result). Tried: the helper returning bool and int, a result local, a bool local, returning the cLunoVar through a local, and passing the argument through a local. 2026-12-06: `return func(...)` directly, an implicit `return result;` and a named cLunoVar local: no change or 76%.
+  2026-12-12 (DevvyDont's //100% form, extern "C" with an explicit result pointer and an `int*` field pointer, is not portable as is): the data block named directly (99.24%), the helper's argument through an unsigned local, a copy of numArgs, an explicit Type/castInt store (76%), `if (...) return 1; return 0` (86%), and the statics or the data block declared in another order (89-92%): no gain.
 ## render/ps2graphicsman: 11 tasks not attempted yet (blocked on conventions or types)
 
 Left over from the ps2graphicsman groups (#3149-#3179); none has C++ yet. What each one needs:
@@ -1057,7 +1041,6 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   loop are needed for the other loops to match.
 
 | tagfile/tagfile | `_TagFileAddTagToMap` | 91.3% | equivalent | Same stores and result. Retail copies the entry pointer with a daddu and reloads _TagFileData after storing the value at +0xC; ours keeps it in a register. Tried: a pointer-typed value field (no change). 2026-12-06: the reload position is an alias rule: GCC 2.95 lets a struct-member store through a pointer skip a fixed-address scalar like `_TagFileData`, so retail's store at +0xC is not a member store. With `memcpy(&entry->unk0C, value, 4)` or a cast (`*(int*)&entry->unk0C`) the reload moves after the store as in retail, but the registers shift (67.8%). The `daddu a3, v0` copy at the join stays unexplained: a second variable copied after the `if` is removed by copy propagation; also tried an index variable and reassigning `entry` inside the `if` (78.8%) |
-| tagfile/tagfile | `TagFileProcess` | 97.7% | equivalent | Same state machine, calls and results. Retail loads `*state` again for the `!= 2` test after the `== 0` test; ours keeps the first load. Tried: an if chain for the open step's error (89.5%; the switch fixed the layout), store order of the reset. 2026-12-06: the real difference is the scheduler: ours moves the first `*state` load above `error = v0` (so the load lands in v1 and the second load is dropped), retail keeps source order (load in v0). An empty `do {} while (0);` between the call and the test (a compiled-out assert would look like this) pins the order and gives 99.48%, but its loop note aligns the next label and adds one nop retail does not have, so it is not the answer and was not kept. Also tried: nested ifs, comma expression, `state[0]`, a switch on `*state`, the loop around the call alone (same nop), around the size check and call (97.1%), around both checks (97.6%), around everything (96.1%), and the rest of the function in `do { ... break; } while (0)` (loop pass hoists constants, frame grows) 2026-12-12 (manager, DevvyDont structure): the state test nested (`if (*state == 0) { if (unk74 != 0) return 8; }`) and direct `return _TagFileConvertSFIOError(error)` for the two early exits: no change (97.71%). Retail: `lw v0,(state); bnezl v0, next; lw v1,(state)`, a second load of *state in the branch-likely slot. |
 | dirtysock/dirtyelf | `_DirtyElfRelocateSection` | 99.01% | equivalent | Only two things differ: the register holding imports->base in the import-slot remap, and the order of two argument moves before DirtyElfGetSymbolAddrByIndex. Tried a pointer or offset local, unsigned compares, indexed table access and reversed operands. |
 | dirtysock/lobbyapi | `LobbyApiUpdate` | 99.38% | equivalent | Same instructions as retail (6300 bytes plus the trailing alignment nop). The only rows check_func flags are relocations: the string literals (our `[.sdata]+N` at the same addresses as retail's D_004A48xx, based at 0x4A4870) and two `lui s5, 0x4a` that retail leaves raw (a %hi shared by two paths) against our `%hi([.sdata])`. match_rules only pairs a raw lui with a named symbol, as for fe/ovstatenewrecord onGainTransition (#5189). DevvyDont port, first try |
 | snd/cmn/ssysinit | `SNDSYSI_init__FPvii` | 97.4% | equivalent | Same install check, heap set-up, getopts/setopts, chan and banklist allocation, platform init with its failure path and srcchancfg3d table. Only the li 0x7F for Unknown175 is scheduled before the Unknown330 store instead of after it. Tried: every order of the four stores after SNDSYS_leavecritical, unsigned or volatile field types, a void* Unknown330, a local SNDGLOBALSTATE pointer (91.1%) |
@@ -1449,3 +1432,5 @@ draw-state masks (depth mask, depth test, alpha test, alpha ref, alpha sort ref)
 `started` in a6, saved round the DrawSprite call (frame 0xF0); ours hoists the default draw state address and -0xd
 instead and keeps `started` in s3 (frame 0xC0). The same pattern as cGame::renderVideo. Tried: `bool started` (no
 change).
+2026-12-12 (DevvyDont's //100% form): its body writes the same draw-state fields as our setters, in the same order. Ported its forms (a `self` copy, a list pointer for the life test, the depth-mask bit as `(*p & ~m) | m`): 75.22% each. Same code inside the loop; retail hoists the five lui/ori masks (~0x1FFFFC00, ~0xFF000, ~0x300000, ~0x1800000, ~0x400000) out of the loop into s3-s7, so the started flag goes to a caller-saved register saved around DrawSprite. Ours hoists -0xD and the default state's %hi instead. Not a source-form difference so far.
+

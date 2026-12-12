@@ -828,13 +828,10 @@ int TagFileGetStorageMediaInfo(TagFileT* file)
 
 INCLUDE_ASM("tagfile/tagfile", TagFileProcess);
 #ifdef SKIP_ASM
-// 97.7%: retail reloads *state after the first test, see docs/problematic_functions.md
 int TagFileProcess(int* state, unsigned int* size)
 {
-    unsigned int fileID;
-    char* area;
-    int step;
     int error;
+    unsigned int fileID;
 
     if (!TagFileIsInitialized()) {
         return 2;
@@ -846,14 +843,16 @@ int TagFileProcess(int* state, unsigned int* size)
         return 4;
     }
     error = SFIOProcess(state, size);
-    if (*state == 0 && _TagFileData->unk74 != 0) {
-        return 8;
+    if (state[0] == 0) {
+        if (_TagFileData->unk74 != 0) {
+            return 8;
+        }
     }
-    if (*state != 2) {
-        goto convert;
+    if (state[0] != 2) {
+        return _TagFileConvertSFIOError(error);
     }
     if (error != 0 && _TagFileData->unk74 != 4 && _TagFileData->unk74 != 5) {
-        goto convert;
+        return _TagFileConvertSFIOError(error);
     }
     if (_TagFileData->unk74 == 1 && error == 0) {
         _TagFileData->unkA8 = 1;
@@ -861,65 +860,62 @@ int TagFileProcess(int* state, unsigned int* size)
     if (_TagFileData->unk74 != 1 && _TagFileData->unk74 != 4) {
         _TagFileData->unkA8 = 0;
     }
-
     if (_TagFileData->unk74 == 6) {
         if (_TagFileData->unk78 == 5) {
             *state = 1;
             return _TagFileWriteData();
         }
         if (_TagFileData->unk78 == 6) {
-            _TagFileDestroyTag((TagFileTagT*)_TagFileGetReservedArea((char*)_TagFileData->unk7C, 0));
+            char* area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+            int cryptError;
+            _TagFileDestroyTag((TagFileTagT*)area);
             if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2) != *size) {
                 return 110;
             }
             *size = _TagFileData->tagSize;
-            {
-                int cryptError = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
-                if (cryptError != 0) {
-                    return _TagFileConvertCryptError(cryptError);
-                }
+            cryptError = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+            if (cryptError != 0) {
+                return _TagFileConvertCryptError(cryptError);
             }
             if (error == 0) {
                 _TagFileCalculateFileID((TagFileQuadT*)&_TagFileData->fileID);
             }
         }
     }
-
     if (_TagFileData->unk74 == 8) {
         if (_TagFileData->unk78 == 5) {
             *state = 1;
             return _TagFileReadData();
         }
         if (_TagFileData->unk78 == 10) {
-            area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
-            if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1) != *size) {
-                error = 110;
-            } else {
+            char* area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+            int readError;
+            if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1) == *size) {
                 *size = _TagFileData->tagSize;
-                error = _TagFileValidateData();
+                readError = _TagFileValidateData();
+            } else {
+                readError = 110;
             }
             _TagFileDestroyTag((TagFileTagT*)area);
-            return error;
+            return readError;
         }
     }
-
-    if ((unsigned int)(_TagFileData->unk74 - 4) < 2) {
-        step = _TagFileData->unk78;
-        if (step == 4) {
+    if (_TagFileData->unk74 == 4 || _TagFileData->unk74 == 5) {
+        if (_TagFileData->unk78 == 4) {
             if (error != 0) {
                 _TagFileData->unkA8 = 0;
-                goto convert;
+                return _TagFileConvertSFIOError(error);
             }
             SFIOGetStorageMediaInfo((SFIOFileT*)_TagFileData);
             *state = 1;
             return _TagFileParseInit();
         }
-        if (step == 9) {
+        if (_TagFileData->unk78 == 9) {
             if (error != 0) {
                 _TagFileData->unkA8 = 0;
-                goto convert;
+                return _TagFileConvertSFIOError(error);
             }
-            if (_TagFileData->unkA8 != 0) {
+            if ((unsigned char)_TagFileData->unkA8 != 0) {
                 _TagFileData->unkA8 = 0;
                 *state = 2;
                 return 0;
@@ -928,46 +924,32 @@ int TagFileProcess(int* state, unsigned int* size)
             *state = 1;
             return _TagFileParseTag();
         }
-        if (step == 7) {
-            switch (error) {
-            case 0:
-                if (_TagFileData->numTags != _TagFileData->maxTags) {
-                    goto skip;
-                }
-            case 10:
-                break;
-            default:
+        if (_TagFileData->unk78 == 7) {
+            if (error != 0 && error != 10) {
                 _TagFileData->unkA8 = 0;
-                goto convert;
+                return _TagFileConvertSFIOError(error);
             }
-            *state = 2;
-            _TagFileDestroyTag((TagFileTagT*)_TagFileData->buffer);
-            _TagFileCalculateFileID((TagFileQuadT*)&fileID);
-            if (_TagFileData->unk74 == 5) {
-                if (memcmp(&fileID, &_TagFileData->fileID, 4) != 0) {
-                    return 9;
+            if (error == 10 || _TagFileData->numTags == _TagFileData->maxTags) {
+                *state = 2;
+                _TagFileDestroyTag((TagFileTagT*)_TagFileData->buffer);
+                _TagFileCalculateFileID((TagFileQuadT*)&fileID);
+                if (_TagFileData->unk74 == 5) {
+                    return memcmp(&fileID, &_TagFileData->fileID, 4) != 0 ? 9 : 0;
                 }
+                _TagFileData->fileID = fileID;
                 return 0;
             }
-            _TagFileData->fileID = fileID;
-            return 0;
-
-        skip:
             *state = 1;
             return _TagFileSkipData();
         }
-        if (error != 0) {
-            goto convert;
+        if (error == 0) {
+            *state = 1;
+            return _TagFileParseTag();
         }
-        *state = 1;
-        return _TagFileParseTag();
-    }
-    if (*state == 2) {
+    } else if (*state == 2) {
         _TagFileData->unk74 = 0;
         _TagFileData->unk78 = 0;
     }
-
-convert:
     return _TagFileConvertSFIOError(error);
 }
 #endif
