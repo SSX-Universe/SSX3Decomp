@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,924 | 99.04% |
-| Partial | 133 | 0.95% |
+| Matching | 13,925 | 99.05% |
+| Partial | 132 | 0.94% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,853,244 of 3,135,756 bytes (90.99%).
+Code matched: 2,853,980 of 3,135,756 bytes (91.01%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -126,7 +126,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/ps2/filesys` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 36 | 0 | 0 | 36 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
-| `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
+| `realcore/file/cmn/stream` | 36 | 0 | 0 | 36 |
 | `sound/crowdsys` | 36 | 0 | 0 | 36 |
 | `be/bedbbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 35 | 0 | 0 | 35 |
@@ -15053,7 +15053,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/cmn/stream`
 
-35 matching, 1 partial, 0 not started (36 total)
+36 matching, 0 partial, 0 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15065,6 +15065,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `filterchunk(STREAMHEADERtag*, STREAMCHUNKHDR*)` | Matching | 100.00% | 72 |
 | `parsechunks(STREAMHEADERtag*)` | Matching | 100.00% | 520 |
 | `startnextrequest(STREAMHEADERtag*, int)` | Matching | 100.00% | 352 |
+| `restartstream(STREAMHEADERtag*, int)` | Matching | 100.00% | 736 |
 | `STREAM_overhead` | Matching | 100.00% | 40 |
 | `STREAM_create` | Matching | 100.00% | 624 |
 | `STREAM_destroy` | Matching | 100.00% | 176 |
@@ -15086,7 +15087,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `readcallback(int, int, void*)` | Matching | 98.44% | 256 |
 | `STREAM_setfilter` | Matching | 98.21% | 224 |
 | `STREAM_taprequestid` | Matching | 98.00% | 200 |
-| `restartstream(STREAMHEADERtag*, int)` | Partial | 97.80% | 736 |
 | `queuerequest(STREAMHEADERtag*, REQUESTSTRUCTtag*)` | Matching | 96.67% | 120 |
 | `STREAM_setgreedylevel` | Matching | 96.43% | 112 |
 | `closecallback(int, int, void*)` | Matching | 95.45% | 88 |

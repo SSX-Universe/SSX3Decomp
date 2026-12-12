@@ -391,22 +391,20 @@ INCLUDE_ASM("realcore/file/cmn/stream", restartstream__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
 // Reclaims the released chunks and the requests behind them, then reads the next block. When too little is left at
 // the end of the buffer, the unparsed bytes move back to its start. With no room the stream stops (state 2).
-// 97.80%: same behaviour, registers differ (docs/problematic_functions.md).
 void restartstream(STREAMHEADERtag* stream, int priority)
 {
     REQUESTSTRUCTtag* req;
     REQUESTSTRUCTtag* next;
-    char* datastart;
-    char* dataend;
     int space;
     int partial;
+    STREAMCHUNKHDR* chunk;
 
     while (stream->datastart != stream->datatail) {
-        STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart);
+        chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart);
         if (chunk->type == -1) {
             stream->datastart = stream->bufferstart;
         } else if (chunk->type == -2) {
-            stream->datastart = reinterpret_cast<char*>(chunk) + chunk->size;
+            stream->datastart += chunk->size;
         } else {
             break;
         }
@@ -425,18 +423,16 @@ void restartstream(STREAMHEADERtag* stream, int priority)
     if (stream->datastart > stream->dataend) {
         space = stream->datastart - stream->dataend - 0x41;
     } else {
-        datastart = stream->datastart;
-        dataend = stream->dataend;
         space = stream->bufferend - stream->dataend - 0x40;
         if (space < stream->readblocksize) {
-            partial = dataend - stream->datatail;
+            partial = stream->dataend - stream->datatail;
             if (stream->curreq->Unknown10 == 1) {
-                if (datastart - stream->bufferstart < partial + 1) {
+                if (stream->datastart - stream->bufferstart < partial + 1) {
                     stream->state = 2;
                     return;
                 }
             } else {
-                if (datastart - stream->bufferstart - 0x40 < partial + 1) {
+                if (stream->datastart - stream->bufferstart - 0x40 < partial + 1) {
                     stream->state = 2;
                     return;
                 }
@@ -447,13 +443,11 @@ void restartstream(STREAMHEADERtag* stream, int priority)
                 stream->bufferstart = stream->actualbufferstart + 0x40 - partial % 0x40;
             }
             MEM_copy(stream->bufferstart, stream->datatail, partial);
-            {
-                STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
-                chunk->type = -1;
-                chunk->size = 8;
-            }
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+            chunk->type = -1;
+            chunk->size = 8;
             stream->datatail = stream->bufferstart;
-            stream->dataend = stream->bufferstart + partial;
+            stream->dataend = stream->datatail + partial;
             if (reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart)->type == -1) {
                 stream->datastart = stream->bufferstart;
                 space = stream->bufferend - stream->dataend - 0x40;
