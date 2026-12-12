@@ -12,6 +12,13 @@ struct tHoldBonusDB {
     /* 0x4 */ float points;
 };
 
+// The bonus levels for holding each kind of trick (defined in ai/ai).
+extern const tHoldBonusDB kBigAirBonusDB[];
+extern const tHoldBonusDB kLongGrabBonusDB[];
+extern const tHoldBonusDB kLongPressBonusDB[];
+extern const tHoldBonusDB kLongPlantBonusDB[];
+extern const tHoldBonusDB kLongRailBonusDB[];
+
 #include "realmem.h"
 #include "be/be.h"
 #include "be/beintnewrace.h"

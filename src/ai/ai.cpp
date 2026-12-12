@@ -1481,14 +1481,29 @@ const char* ControlStateNames[] = {"Cruise", "BoardPress", "Prewind", "Bump", "N
 #endif
 
 INCLUDE_RODATA("ai/ai", kBigAirBonusDB);
+#ifdef SKIP_ASM
+const tHoldBonusDB kBigAirBonusDB[] = {{6.0f, 5000.0f}, {8.0f, 5000.0f}, {10.0f, 10000.0f}, {-1.0f, 0.0f}};
+#endif
 
 INCLUDE_RODATA("ai/ai", kLongGrabBonusDB);
+#ifdef SKIP_ASM
+const tHoldBonusDB kLongGrabBonusDB[] = {{3.0f, 4000.0f}, {6.0f, 2000.0f}, {9.0f, 1000.0f}, {-1.0f, 0.0f}};
+#endif
 
 INCLUDE_RODATA("ai/ai", kLongPressBonusDB);
+#ifdef SKIP_ASM
+const tHoldBonusDB kLongPressBonusDB[] = {{5.0f, 1000.0f}, {10.0f, 2000.0f}, {15.0f, 4000.0f}, {20.0f, 4000.0f}, {25.0f, 4000.0f}, {30.0f, 4000.0f}, {35.0f, 4000.0f}, {40.0f, 4000.0f}, {45.0f, 4000.0f}, {50.0f, 4000.0f}, {55.0f, 4000.0f}, {60.0f, 4000.0f}, {65.0f, 4000.0f}, {70.0f, 4000.0f}, {75.0f, 4000.0f}, {80.0f, 4000.0f}, {85.0f, 4000.0f}, {90.0f, 4000.0f}, {95.0f, 4000.0f}, {100.0f, 4000.0f}, {105.0f, 4000.0f}, {110.0f, 4000.0f}, {115.0f, 4000.0f}, {120.0f, 4000.0f}, {-1.0f, 0.0f}};
+#endif
 
 INCLUDE_RODATA("ai/ai", kLongPlantBonusDB);
+#ifdef SKIP_ASM
+const tHoldBonusDB kLongPlantBonusDB[] = {{2.0f, 2000.0f}, {3.0f, 2000.0f}, {4.0f, 2000.0f}, {5.0f, 2000.0f}, {6.0f, 2000.0f}, {7.0f, 2000.0f}, {8.0f, 2000.0f}, {9.0f, 2000.0f}, {10.0f, 2000.0f}, {11.0f, 2000.0f}, {12.0f, 2000.0f}, {-1.0f, 0.0f}};
+#endif
 
 INCLUDE_RODATA("ai/ai", kLongRailBonusDB);
+#ifdef SKIP_ASM
+const tHoldBonusDB kLongRailBonusDB[] = {{10000.0f, 1000.0f}, {12000.0f, 3000.0f}, {14000.0f, 5000.0f}, {16000.0f, 7000.0f}, {18000.0f, 9000.0f}, {20000.0f, 12000.0f}, {22000.0f, 16000.0f}, {24000.0f, 20000.0f}, {26000.0f, 30000.0f}, {28000.0f, 40000.0f}, {30000.0f, 50000.0f}, {-1.0f, 0.0f}};
+#endif
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).

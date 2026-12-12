@@ -762,13 +762,6 @@ int cRiderMetrix::addHUDfx(eHUDFXID id, int value, float decay, int data)
 
 INCLUDE_ASM("ai/ridermetrix", update__12cRiderMetrix);
 #ifdef SKIP_ASM
-// The bonus levels for holding each kind of trick.
-extern const tHoldBonusDB kBigAirBonusDB[];
-extern const tHoldBonusDB kLongGrabBonusDB[];
-extern const tHoldBonusDB kLongPressBonusDB[];
-extern const tHoldBonusDB kLongPlantBonusDB[];
-extern const tHoldBonusDB kLongRailBonusDB[];
-
 // Runs the combo timer, scores the held parts of the trick and keeps the speed statistics, once a tick.
 void cRiderMetrix::update()
 {

@@ -214,6 +214,6 @@ void cHandplantControl::readFromReplayFrame(cReplayFramePtr* frame)
 
 INCLUDE_RODATA("ai/control/handplantcontrol", D_00459FC8);
 #ifdef SKIP_ASM
-const tHandplantAnim D_00459FC8[][2] = {{{kAID_Invalid, false}, {kAID_Invalid, false}}, {{kAID_TailPivotR, false}, {kAID_TailOutof, false}}, {{kAID_HPTS_Into, false}, {kAID_TailLand, false}}, {{kAID_HPTS_Balance, true}, {kAID_TailOllie, true}}, {{kAID_HPTS_TransReflect, false}, {kAID_TailBalance, false}}, {{kAID_HPTS_ExitBalanceThrough, true}, {kAID_TailPivotL, true}}, {{kAID_HPTS_TransReflect, false}, {kAID_TailBalance, false}}};
+const tHandplantAnim D_00459FC8[][2] = {{{kAID_Invalid, false}, {kAID_Invalid, false}}, {{kAID_HPHS_Into, false}, {kAID_HPTS_Into, false}}, {{kAID_HPHS_Balance, false}, {kAID_HPTS_Balance, false}}, {{kAID_HPHS_TransReflect, true}, {kAID_HPTS_TransReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}, {{kAID_HPHS_ExitBalanceReflect, true}, {kAID_HPTS_ExitBalanceReflect, true}}, {{kAID_HPHS_ExitBalanceThrough, false}, {kAID_HPTS_ExitBalanceThrough, false}}};
 #endif
 
