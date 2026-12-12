@@ -452,8 +452,6 @@ INCLUDE_RODATA("fe/festatenetchallenge", D_00463260);
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi);
 #ifdef SKIP_ASM
-// 99.09%: in the ListBoxCPURiders case retail stores gNumAIRidersToPreselect before loading submit's vtable slot (see
-// docs/problematic_functions.md).
 void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (widget) {
@@ -528,7 +526,8 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
                 newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
-                gNumAIRidersToPreselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
+                int* preselect = &gNumAIRidersToPreselect;
+                *preselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
                 newRace->submit();
             }
             break;

@@ -214,13 +214,6 @@ Returns (640 - mvCurSize.x) / 2 - mvPosTitle.x unless mbCenterText, else 0. Reta
 computation to a shared `return 0`; the closest so far keeps the result in a local initialised to 0. A plain
 if/return was 52%.
 
-## fe/ovstateprofile: displayOn__16cOVState_PROFILE (98.60%)
-
-Same instructions and branch layout as retail. Only the order of two loop-invariant setups differs: retail sets `&mTitle` (s6) in the delay slot after `GetHashValue32("Memory card text")` and the slot counter (s3 = 0) in the delay slot after `getObjectByHashName`; ours does it the other way round. Tried: the slot as `i - 1` (92%), as a separate counter declared in or before the `for`, as the loop variable with `slot + 1` (97.5%), a do/while, a local `title` pointer, `&mTitle[0]`, and moving `firstEmpty` and the buffers. The best is `for (int i = 1, slot = 0; i < 7; i++, slot++)`.
-## fe/festateprofile: displayOn__19cFEStateProfileLoad (99.36%)
-
-The same leftover as `cOVState_PROFILE::displayOn` (fe/ovstateprofile, 98.60%), whose loop has the same shape: retail sets `&mTitle` (s6) before the slot counter (s4 = 0) in the delay slot of the first `getObjectByHashName`, and ours sets them the other way round. Everything else matches. Tried: the counter order in the `for`, and moving `firstEmpty`, `name` and the string buffer. A fix for one should fix both.
-
 ## Function boundaries added from DevvyDont's split (review later)
 
 Not unmatched functions: splat had merged these into the function before them (or left them as local labels),
@@ -502,13 +495,6 @@ copies of header inlines (the cCameraAlgorithm set matches in slot order).
 
 - `Update__12cPS2GridMeshP8t3Vector` (99.73%), `Update__12cPS2GridMeshP8t2Vector` (99.72%): same instructions; only the walking pointers into the two source rows are bumped in the other order at the end of the inner loop (retail bumps the first row's pointer first). Tried: operand order of both indexes, references taken before the calls, `k++` between the calls, `k = i * 2` in the body (91-95%), `k += 2` in the for header, a separate `i` declaration and a while loop (62-82%). The width is the unsigned short at 0x190, and the second row's start has to be computed once before the inner loop (`nextRow`); with `row + m_iWidth + i` at the use it drops to about 63%. 2026-12-06: twelve more forms (`i + row`, `(strip + 1) * width`, row pointers, explicit `row++`/`nextRow++` in either order, `k++` in the calls, `i * 2`): none better than 99.73%.
 
-## render/ps2graphicsman: `getPointLightDir__FRC8t3VectorR8t4VectorPC12tLightRecordPfT3` (99.4%) 2026-12-06: pos.z in a local, `dz = light.z; dz -= pos.z` (96.39%), the squared range in a local before or after distSq, and the test reversed: all 99.39%.
-
-Only the z difference differs: retail loads pos.z before the light's z (registers swapped), while the
-getSpotLightDir sibling loads them the other way, as ours does. Tried a t3Vector difference (56%), `-pos.z + light.z` (80%)
-and four statement orders for the rest.
-
-
 ## fe/festatenetaccount: `checkConnection__11cFEStateNetP8cUIState` (94.42%) 2026-12-06: a `result` local copied from state at the top and returned (83.44%, 94.42% with an early `return 0`), and `state = 0; return state` (83.44%) don't move retail's early copy of state into a2.
 
 Same instructions; retail copies the state argument into a2 in the second instruction, ours after the saves. Tried: a result local, nested ifs, a local hash name and returning 0 or clearing the argument.
@@ -561,17 +547,7 @@ The same last-call pattern as setRankedSettings above: before `setCurrentEntryBy
 ListBoxCPURiders branch retail loads the count (`lbu a1`) before the list argument and puts `daddu a0` in the delay
 slot; ours the reverse. Tried the call through `this->Unknown6E0`, an assignment expression, int and unsigned char
 locals, a cast, the store after the call and the widget cast in place of the local. Possibly D_004A4E8C is really an
-unsigned char (all four declarations say int). 2026-12-12 (manager): tested and ruled out: retail stores it with `sw` (onWidgetEvent) and loads it with `lw` (onCreateScreen's setNumberAI), so it is an int; as unsigned char setRankedSettings stays 94.50% and onCreateScreen stops matching. 2026-12-12 (w2): the count through an unsigned char inline (`numAIRidersEntry()`) and the call through an inline taking `(cUIListBox*, unsigned char)`: both 97.83% here, setRankedSettings 94.50%.
-## fe/festatenetchallenge: `onWidgetEvent__22cFEStateChallengePopupP8cUIThingUi` (99.09%)
-
-Event 9 on the CPU-riders list box: retail stores the entry into D_004A4E8C and then loads newRace's vtable for
-submit(); ours loads the vtable first (v0/v1 swapped). Tried an int local for the count, submit through a
-cBEInterface cast and through a second local.
-## fe/festatenetchallenge: `onPlayerOptionsPopupEvent__16cFEStateChatRoomP8cUIStateUi` (98.77%)
-
-Retail stores the message data before its element type. Tried the orders of setPopupType, setReceivePrevCommand,
-setPopupMessage and the miMiscData store.
-
+unsigned char (all four declarations say int). 2026-12-12 (manager): tested and ruled out: retail stores it with `sw` (onWidgetEvent) and loads it with `lw` (onCreateScreen's setNumberAI), so it is an int; as unsigned char setRankedSettings stays 94.50% and onCreateScreen stops matching. 2026-12-12 (w2): the count through an unsigned char inline (`numAIRidersEntry()`) and the call through an inline taking `(cUIListBox*, unsigned char)`: both 97.83% here, setRankedSettings 94.50%. The count read through a `const int*` to it (what matched onWidgetEvent's store): no change in either.
 ## fe/festatenetchallenge: `fillPlayerRow__16cFEStateChatRoomib` (87.79%)
 
 In the loop that clears the six entries retail builds sprintf's arguments in another order and ends with `bnezl`; the
@@ -623,17 +599,6 @@ their vectors with the "o" (offsettable memory) constraint, so a global's addres
 ## sound/ssxMusic: one partial and one operator match
 - `ResetMusicLevel__9cSSXAudioP6cRider` (84.29%, different behaviour fixed 2026-12-08): retail clears Unknown628C on both paths: the store follows the branch label, with 0 in a0 from the delay slot, and v0 is 1 or the level's own 0. The old 76.79% form cleared it only for a non-zero level and is kept commented out in the source. The correct form `bool restart = level != 0; Unknown628C = 0; return restart;` gives `sltu` and `sw zero` (63.93%). Tried: if/else bool and int results, a merged zero local, `restart - restart`. Round 3: `int restart = level; if (level != 0) { restart = 1; level = 0; } Unknown628C = level; return restart;` (the same stores and result) gets retail's copy of the level, the beqz and `v0 = 1` (84.29%); only the stored 0 is still the level's register instead of retail's own zero register set in the delay slot. Also tried a separate count variable (same 84.29%), `= false`, and return 1/0 with the store on both paths (52.50%).
 - `UpdateMusicFadeIn__9cSSXAudio`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp (fMin and fMax leave other registers).
-## fe/ferider: `__8cFERider` (99.56%)
-
-The cFERider constructor. Same instructions; retail loads the -1 for the texture refs (`li a0,-1`) before taking
-the address of mTextureRefs[0], ours after. Tried: an indexed loop with and without a tTextureRef::clear()
-inline, a do-while, an end-pointer loop and a shared -1 local for the first two members.
-
-2026-12-06, ten more forms: every indexed form (plain, a per-iteration `ref` pointer or reference, a `name` local,
-do-while, a `none = -1` local before the pointer) gets the -1 first but swaps v0/v1 between the pointer and the
-count-down counter (99.06%); every walking-pointer form (comma for-init, `while (--i >= 0)`) keeps retail's registers
-and loads the -1 after the pointer (99.56%). The three loads land in fixed slots; which register the second and third
-get follows their order.
 ## visualfx/lensfx: `__10cLensFxMan` (89.6%)
 
 The halo and sun-halo constructor loops, the callback registration and the flags match. The difference is the loop
@@ -882,7 +847,6 @@ different order. Tried: the status in a local or read directly (no change).
 | visualfx/dynamicsprayfx | `updateRockSpray__15cDynamicSprayFX` | 99.49% | equivalent | Only the 1.0 of the three clamps: retail keeps it in its own temporary (ft3) and the `across` value in ft4; ours folds it into the saved 1.0 (fs0) one register lower. The chance is `braking < clamp(carve) ? clamp(carve) : braking` with the clamp evaluated twice, as retail does (a single local gives 83%, `>?` 79%). Tried: if/else, ternary and minf forms of the `across` cap (99.26-99.49%). DevvyDont's body only matches with a fake `if (self)` branch. 2026-12-12 (w7, DevvyDont //100% shape): a dt local for the speed factor and the update, the side flip through a `* -1` temporary, carve before brake, the two conditions nested, nested with the dt local (all 99.49%); the dot the other way (99.44%); a carving local clamped once (83.49%). |
 | visualfx/dynamicsprayfx | `updateChunkySpray__15cDynamicSprayFX` | 97.73% | equivalent | All 25 float constants and the carve/brake and off paths match apart from two register swaps (s6/s7 for `&position` and the 0xE8 stride; fv0/fv1 for B8 and 1250.0). The gap is the landing loop: retail counts it up (`slti s7, 2`) and hoists 2.52 and 1.0 into fs9/fs0, so its two `<= 1.0` clamps compare against fs0 and preset a fresh 1.0 (`bc1tl`); ours turns the loop into a down-counter, leaves 2.52 in the loop and shares one unhoisted 1.0 between the clamps and the second jitter. Tried: preset, if/else and ternary clamps, do-while, unsigned, `<= 1`, `!= 2` and short counters, one function-scope `i` for both loops, `cps2kph(70)` for 2.52, and removing the jitter, scale or velocity block (the loop stays reversed every time). In the brake branch `FXRand(1.0f) * 200.0f` (not `FXRand(200.0f)`) keeps 200.0 out of a saved register, as retail does. |
 | visualfx/renderstateman | `update__15cRenderStateMan19eRenderStateQueryIdfff` | 91.82% | equivalent | Same logic and calls; the differences are register allocation and frame size (ours saves s6/s7, frame 0x360 vs 0x330), the early `id >= eRSCamera0` return (retail beqzl), the in-tunnel blend (retail keeps &m_inTunnel in a0 and picks between x*0.9 and x*0.9+0.1), the patch-resource inline (retail `andi 0xFF` on the RID, ours lbu) and the air-predictor bracket (retail max.s/min.s). Tried: reference/pointer/temporary forms of the tunnel blend (all 89.15% or worse), holding m_state[id] in a reference 2026-12-10 (w6): the first air bracket as `(total * 0.5f >? 2.0f) <? total` and a local copy of rider->PatchRID gave 91.82% (the max.s and the andi on the section now match). |
-| fe/ovstatelodge | `setupRidersBest__19cFEStateCareerStats` | 98.50% | equivalent | Every instruction matches; the only difference is the gp-relative load of the 0.01f constant (retail `-0x5548(gp)` = 0x0049DBA8, ours `[.lit4]+0x4(gp)`), value identical (0x3C23D70A). The constant sits in a separate _Unknown lit4 unit. |
 ## ai/rider: `OnEndObjectUse__6cRideri` (92.79%)
 Same behaviour; only the illegal-bolt loop differs. Retail computes the profile slot pointer
 (`index >= 0 ? &Unknown290[index] : 0`) in v0 with a `b` over the null arm, and fills the two `continue` branches
@@ -1082,6 +1046,7 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
 | snd/cmn/slib | `iSNDcalcvol__Fi` | 99.81% | equivalent | Two instructions: retail converts the volume table index through ft2 (`cvt.w.s`/`mfc1`), ours through fv1. Tried: an index or scaled local, operand order, a table pointer local, explicit pointer arithmetic |
 | visualfx/ps2lensfx | `sampleZBuffer__13cPS2LensFxManR10cLightHaloRf` | 96.87% | equivalent | Same GS readback (FINISH packet, BITBLTBUF/TRXPOS/TRXREG/TRXDIR local-to-host packet, the D1/D2/VIF1/GS_CSR waits, the VIF1 receive into Unknown6510) and the same counting loop and result. The packet setup at the top differs in registers and store order (retail writes the TRXDIR address word 0x53 right after BITBLTBUF data). Tried: the TRXDIR line at every position in the packet block (93.65-96.87%), the display mode indexed in place instead of through a pointer (88.11%). The inner-loop sample pointer as `&Unknown6510[(y * W + x) * 3]` (a per-row pointer gives 87.90%), a single `depth = result` at the end and EA::Math::fMax for the clamp are needed. |
 | render/ps2graphicsman | `DrawSprite__15cPS2GraphicsManRC8t4VectorRC8t2VectorN22RC5tARGB` | 99.34% | equivalent | Same packet and calls. Float register allocation differs; the rest is the reloc-only %lo(D_30000060) uncached-address artefact and register choices inside the AddDMAToWorld inline. Tried: reordering the statements in the inline (worse for every user of it). |
+| render/ps2graphicsman | `UpdateViewMatrices__15cPS2GraphicsMan` | 99.24% | equivalent | Same instructions; two adjacent addiu are swapped. |
 | render/bxps2ds | `closeList__9cGSPacketRPUli` | 95.22% | equivalent | Same stores in the same order. Retail uses one more register (it keeps `this` in t1, ours in t0) and 4 more bytes. Tried: the DMA call tag in a local before or between the writes, the static buffer's address in a local, the GIF tag constant in a local (worse). |
 | render/ps2graphicsman | `Update__12cPS2GridMeshP8t3VectorP5tARGBP8t2Vector` | 92.54% | equivalent | The third Update overload (positions, colours, UVs), with the same size as retail. Left: one more 4-byte stack slot shifts the later spill offsets; retail loads m_iWidth before storing the bumped row offset at the end of each inner loop (bnez with the store in the delay slot, ours bnezl) and has a nop before each inner loop. Tried: the second fill through Unknown1A0, buffer ^ 1, !buffer, a new or top-level zero variable, an inline fill method taking the buffer (81.93-92.54%) |
 | render/ps2graphicsman | `BeginMenuVertices__15cPS2GraphicsMani` | 82.73% | equivalent | Same size, calls and packet words (GIF/VIF tags written through `Unknown5A2C`, reloaded per store as retail does). Only the instruction scheduling of the 64-bit tag arithmetic and the order of the constant ORs differ. Tried: named temporaries for the GIF tag and the word count (no change). |
