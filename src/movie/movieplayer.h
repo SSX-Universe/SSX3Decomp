@@ -247,7 +247,7 @@ struct tMoviePlayOptions {
 // The memory hooks the movie library allocates through. The PSP build has no name for the global.
 struct tRealMemFuncs {
     /* 0x0 */ void* (*Alloc)(const char* name, int size, int align, int offset, int flags);
-    /* 0x4 */ void (*Free)(void* ptr);
+    /* 0x4 */ bool (*Free)(void* ptr); // bool in On Tour's DWARF (RCMP_SYSTEM::FreeMemFunc)
     /* 0x8 */ int Unknown8; // set to 0x400
 };
 

@@ -503,7 +503,13 @@ public:
     tBEProfileSlot* getSlots() { return Unknown290; }
     int getNumSlots() { return Unknown28C; }
     // getSlot for an ID that may have no slot (no source name).
-    tBEProfileSlot* findSlot(int id) { return Unknown288[id] >= 0 ? &Unknown290[Unknown288[id]] : 0; }
+    tBEProfileSlot* findSlot(int id)
+    {
+        short index = Unknown288[id];
+        if (index >= 0)
+            return &Unknown290[index];
+        return 0;
+    }
     /* 0xAC4 */ int mMoney;
     /* 0xAC8 */ unsigned int mTotalMoneyEarned;
     /* 0xACC */ unsigned int mVisitLocFlags; // a bit per eBELocationID (PSP name, cBECharProfileDB)

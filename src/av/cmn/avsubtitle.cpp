@@ -36,8 +36,6 @@ RCMP::AV_SUBTITLE_ARRAY::AV_SUBTITLE_ARRAY()
 
 INCLUDE_ASM("av/cmn/avsubtitle", _$_Q24RCMP17AV_SUBTITLE_ARRAY);
 #ifdef SKIP_ASM
-// 96.90%: same code; the first free call keeps the rcmp_sys address in v0 where retail uses v1
-// (docs/problematic_functions.md).
 // Deletes the entries (freed through the movie library's free function) and clears the count.
 RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY()
 {

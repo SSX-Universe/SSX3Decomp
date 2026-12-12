@@ -154,7 +154,6 @@ extern int progressive_frame __attribute__((section(".data")));
 
 INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", Init__23PS2_SONY_CODEC_INTERNALPQ24RCMP7DECODERPQ24RCMP5CHUNK);
 #ifdef SKIP_ASM
-// 99.90%: two registers swapped (see docs/problematic_functions.md).
 // Reads the stream headers from the first chunk, sizes and allocates the frames and buffers and sets the MPEG
 // decoder up. Returns 2 (usable).
 int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)

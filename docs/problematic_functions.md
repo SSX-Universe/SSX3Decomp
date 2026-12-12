@@ -74,8 +74,6 @@ Add new entries at the bottom of the table, and put details in a section below i
 | ui/uilistbox | `render2D__10cUIListBoxff` | 94.20% | equivalent | Same calls, stores and stack layout. The loops count with `unsigned int` (the PSP uses sltiu), which gives retail's unsigned pointer compare, and store the position through `*reinterpret_cast<t4Vector*>(vertices[i].p)`, so the position pointer starts at +0x20 as in retail (an inline accessor kept the offset as a displacement; 93.17% to 94.20%). Still different: retail ends each loop against the vertex pointer plus 0xF0/0xC0 (ours a constant stack address), sets a2 = vertices (and a1/a3) before the outline/fill branch, and reloads TheGraphicsMan after the draw-layer store where ours reuses it. The vertex type is local because retail runs no constructor loop (tBxVertex's t4Vector would). Tried: pointer loops (88.04%), a vertex pointer or reference in the body (90.33%), a walked pointer (90.63%), a separate position pointer (93.35%), a `v = vertices` pointer for both branches (88.81%), scoping and placement of the rect and vertex array. |
 | ui/uiicon | `render2D__7cUIIconff` | 99.79% | equivalent | Same calls, stores and stack layout; 4 bytes short. Only the colour loop differs: retail walks a pointer at `&vertices[i].Position` (offsets -0x18..+0x8) with a separate counter running 3 down to 0, ours walks the vertex pointer (offsets 0..+0x28). Tried: `int`, `unsigned int`, `unsigned char`, `short` and `char` counters, a do/while, a `tUnknownMenuVertex&`, a `t4Vector*` to Position for the z store, a cast z store, Uv.z in a second loop (94.91-98.36%), and a count-down `for (i = 3; i >= 0; i--)` (99.84%, retail counter but walks backwards). The corner transform must be a call-shaped x/y-only inline (RotateXY); writing it out gives 84%. |
 | scripter/scriptobjevent | `OnInSeqKeyEvent__15cScriptObjEventP19cScriptPlayerEntityifi` | 99.82% | equivalent | The PSP statements plus the PS2-only music and speech event loops; same instructions. Left: in those two loops retail keeps the counter in s1 and the constants (0xFF, then 1) in s0, ours the other way round. Tried (7): a non-const kNoScriptHashID (97.30%: retail keeps it in s5 across the world-script loop, so it is read as const), a local copy of it (99.32%), one shared loop counter, the event ID without a local, the counter set before bxAudio(), and event pointers for the music and speech loops (best) |
-| decoder/ps2/rcmp_ps2_sony_codec | `PS2_SONY_CODEC_INTERNAL::Init` | 99.90% | equivalent | Only the first free call differs: retail keeps the address of rcmp_sys in v1 and the function in v0, ours the other way round. Statement order and an inline helper do not change it. 2026-12-12 (manager, 8 tries): `(*rcmp_sys.Free)(p)`, a buffer local, a `tRealMemFuncs*` local, `!= 0`, the decoder store last, a chained zero store (all 99.90%), the frees before the stores (96.27%). Same v0/v1 swap as the AV_SUBTITLE_ARRAY destructor; the second free here already matches. |
-| av/cmn/avsubtitle | `RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY` | 96.90% | equivalent | Same code. The first free call keeps the rcmp_sys address in v0 where retail uses v1. 2026-12-12 (manager): a `tRealMemFuncs*` local and a function-pointer local in AV_SUBTITLE::operator delete[] (no change); clearing mSubTitle outside the if (92.14%). |
 
 <!--
 Template for the details section of an entry:
@@ -269,7 +267,6 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | fe/feboltfilemanager | `loadNextSlot__18cFEBoltFileManageri` | 92.57% | equivalent | Same loops. 2026-12-09: walking each group with a slot pointer (`file = mSlots[g]; for (i = 0; i < 256; i++, file++)`) gives retail's hoisted 0x12000 stride and per-search constant 3 (79.25% -> 92.43%); keeping the parameter as the original group with a separate bestGroup result gives 92.57%. Left: register allocation (bestUsed and the outer index swap a5/a6), and retail copies the group argument before the first multiply. Tried with the pointer form: the four declaration orders of original/best/bestUsed/file (92.35-92.43%), an `original` copy. Worse: the two searches as one inlined helper (62-64%), a per-group slots local (88.75%). Before: a bestGroup local, reassigning the parameter, `continue`, direct indexing |
 | fe/feboltfilemanager | `compareModelFiles__FPCvT0` | 88.94% | equivalent | Retail loads the manager pointer after both index multiplies and uses other registers. Tried: key locals in either order, pointer arithmetic, a slots pointer, a static inline accessor |
 | fe/feboltfilemanager | `compareTextureFiles__FPCvT0` | 88.94% | equivalent | As compareModelFiles (type 0xB) |
-| be/bedbbolt | `equipFlaggedBolts__9cBEBoltDB` | 98.86% | equivalent | One nop short: retail keeps each looked-up slot in a0 and the record count in a2; ours uses v0/a1 and a0. One loop counter `i` for both loops (DevvyDont) gave 98.60% to 98.86%. Tried (40): pointer and index loops, reused and separate slot locals (one slot local for all three: 94.96%), inline accessors and helpers, findSlot as if/else, an index local and a short index (DevvyDont getEntry_14AFB0) |
 | be/bedbbolt | `compactTables__9cBEBoltDB` | 99.42% | equivalent | Ported from DevvyDont draft. Retail reads the flags word for the first loop and copies it (`lw v0; daddu a0, v0`) before testing bit 7; ours loads it straight into a0. That one copy shifts the rest by 4 bytes (loop alignment nop) and two spill slots (0x3C/0x40) swap. The kept test needs a signed 1-bit bitfield (lbu, dsrl 7), and the four 0x100-0x800 tests need the inline helper (fold merges them into 0xF00 otherwise). Tried: test-then-copy, flags declared outside the loop, numRecords declared first/late, unsigned and wider bitfield types |
 | network/gamecomm | `updateMessageDisplay__9cGameComm` | 97.90% | equivalent | Same instructions and branches; retail keeps this in s3 and the hud state in s2, ours the reverse. Tried: a cUIStateStack* local, declaring the hud/text locals in other places, one chained expression for the hud lookup, !ui |
 | network/gamecomm | `__9cGameCommii` | 97.38% | equivalent | Same instructions; GCC hoists two more constant stores to the front of the member initialisation than retail does: ours stores `mOverlayTimeout` (0x64) and 0x9C first, retail keeps them where the source has them (after 0x2C and after 0x90) and hoists only 0x68, 0xAC, 0x0. Moving those two statements, a separate statement order and a read-queue pointer loop were tried. |
@@ -798,14 +795,6 @@ intersect/worldsphtree and object/movenode, so it stays volatile. Statement orde
   the second ones here), so the four destructors there now MATCH: _$_16cCameraAlgorithm (was func_00167DE8),
   _$_22cManualCameraAlgorithm, _$_22cEditorCameraAlgorithm and _$_15cChaseAlgorithm. ~cBasicCameraAlgorithm is
   an inline {} (retail expands it in the cManual and cEditor destructors).
-
-## be/beintbolt: `buyBolt__16cBEBoltInterfaceiiii` (98.8%)
-Retail keeps the bolt that getBolt returns in s0, ours in v0. Tried: reusing the loop's pointer, a new local,
-the table in a local first. 2026-12-06: no database local, the getBolt call inside the reduceMoney argument (92.79%), a price local, and the test inverted (90.48%): retail still reuses the database pointer's s0 for the bolt.
-2026-12-10 (agent-1): db declared at its first use after the loop, reusing the loop pointer or a new local: 98.80%; DevvyDont's if-form price (`v = price; if (v > 0) v *= 10`) in place of the getUnknown0E ternary: 98.80%.
-2026-12-12 (manager, 11 tries): a result local, a ternary return, `paid` declared at the top, getBoltAt on a db local,
-the bolt reused through a db local, a price local inside the if: all 98.80%; `pay == 1` (97.31%), an indexed loop
-(87.93%), getBoltIndex plus an open-coded `index < 0 ? 0 : &mpCharBolts[index]` (94.42%) or if (96.88%).
 
 ## main/inputsync: preupdate__10cInputSync (94.01%)
 ## main/inputsync: preupdate__10cInputSync (96.83%)
@@ -1464,13 +1453,6 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   morphOffset local used for both morph pointers, the bone mask bit tested with `== 0` (no sign extension).
 - **Tried:** a ternary for the morph pointer, a pointer walk for the morph blend, the priority declared apart,
   the level count as a loop variable.
-
-## be/bedbbolt: `equipFlaggedBolts__9cBEBoltDB` (98.86%)
-
-Only the register of the owner slot and of slot 4: retail puts each findSlot result in a0, ours in v0 and a1 (the
-career pointer, dead by then). The inner findSlot (the paired bolt) matches. Tried (2026-12-12, opus-hard-2): one
-`slot` local reused for both (94.96%, one instruction more) or for either one (98.86% / 94.96%), findSlot calls with
-no locals (98.86%), the findSlot ternary written out as an if with a null-initialised local (91.31%).
 
 ## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (75.22%)
 

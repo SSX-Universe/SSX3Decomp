@@ -311,7 +311,6 @@ int cBEBoltInterface::getEquippedBoltTotal(int profile, int character)
 
 INCLUDE_ASM("be/beintbolt", buyBolt__16cBEBoltInterfaceiiii);
 #ifdef SKIP_ASM
-// 98.8%, see docs/problematic_functions.md.
 // Marks a bolt-on (and those it comes with) owned; takes its price when pay is set. Returns the money left.
 int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
 {
@@ -328,11 +327,12 @@ int cBEBoltInterface::buyBolt(int profile, int character, int boltID, int pay)
         }
     }
     db = cBEBoltInterface::getBoltDB();
-    tCharBolt* paid = db->getBolt(character, boltID);
+    bolt = db->getBoltAt(db->getBoltIndex(character, boltID));
     if (pay) {
-        return econ->reduceMoney(profile, static_cast<eBECharacters>(character), paid->getUnknown0E());
+        return econ->reduceMoney(profile, static_cast<eBECharacters>(character), bolt->getUnknown0E());
+    } else {
+        return econ->getMoney(profile, static_cast<eBECharacters>(character));
     }
-    return econ->getMoney(profile, static_cast<eBECharacters>(character));
 }
 #endif
 

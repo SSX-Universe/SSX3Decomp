@@ -478,15 +478,15 @@ void cBEBoltDB::equipFlaggedBolts()
                 }
             }
             for (i = 0; i < numRecords; i++, records++) {
-                tBEProfileSlot* owner = career.findSlot(records->Unknown04);
-                if (owner->Unknown2 & 4) {
+                slot = career.findSlot(records->Unknown04);
+                if (slot->Unknown2 & 4) {
                     if (records->Unknown06 >= 0) {
                         career.findSlot(records->Unknown06)->Unknown2 |= 0x10;
                     }
                 }
             }
-            tBEProfileSlot* fixed = career.findSlot(4);
-            fixed->Unknown2 |= 0x10;
+            slot = career.findSlot(4);
+            slot->Unknown2 |= 0x10;
         }
     }
     compactTables();

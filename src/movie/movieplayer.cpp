@@ -245,7 +245,8 @@ INCLUDE_ASM("movie/movieplayer", SetSSXREALDefaults__12cMoviePlayer);
 void cMoviePlayer::SetSSXREALDefaults()
 {
     RCMP::rcmp_sys.Alloc = SSXAllocMemFunc;
-    RCMP::rcmp_sys.Free = SSXFreeMemFunc;
+    // The hook returns bool (On Tour's DWARF); this build's callback returns what MEM_free leaves in v0.
+    RCMP::rcmp_sys.Free = reinterpret_cast<bool (*)(void*)>(SSXFreeMemFunc);
     RCMP::rcmp_sys.Unknown8 = 0x400;
 }
 #endif
