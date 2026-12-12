@@ -46,8 +46,6 @@ void DestroyFrame(void* frame, int flags)
 
 INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", __23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
-// 56.50%: same behaviour, see docs/problematic_functions.md. Retail keeps every store of the inlined list
-// constructors, including the poison values and the second self-link; ours drops the dead ones.
 // Starts with both frame lists empty and neither buffer allocated.
 PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL()
 {
@@ -58,7 +56,6 @@ PS2_SONY_CODEC_INTERNAL::PS2_SONY_CODEC_INTERNAL()
 
 INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", _$_23PS2_SONY_CODEC_INTERNAL);
 #ifdef SKIP_ASM
-// 94.17%: same behaviour (see docs/problematic_functions.md).
 // Frees its buffers and destroys every frame in its two lists (the frames' nodes sit at 0x8).
 PS2_SONY_CODEC_INTERNAL::~PS2_SONY_CODEC_INTERNAL()
 {
@@ -289,27 +286,16 @@ RCMP::Ps2SonyFrame* AllocFrame(PS2_SONY_CODEC_INTERNAL* self)
 
 INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", ReleaseFrame__23PS2_SONY_CODEC_INTERNALPQ24RCMP5FRAME);
 #ifdef SKIP_ASM
-// 71.83%: same behaviour (see docs/problematic_functions.md).
 // Drops a reference to a frame; when none are left the frame leaves its list (DLNode::Remove, inlined) and goes on the
 // tail of the free list (DLList::AddTail, inlined). PSP: PspSonyCodec::ReleaseFrame.
 void PS2_SONY_CODEC_INTERNAL::ReleaseFrame(RCMP::FRAME* frame)
 {
     RCMP::Ps2SonyFrame* f = reinterpret_cast<RCMP::Ps2SonyFrame*>(frame);
-    f->mReferenceCount--;
-    if (f->mReferenceCount <= 0) {
-        RCON::DLNode* node = &f->mNode;
-        node->Prev->Next = node->Next;
-        node->Next->Prev = node->Prev;
-        node->Next = reinterpret_cast<RCON::DLNode*>(0xB);
-        node->Prev = reinterpret_cast<RCON::DLNode*>(0xB);
-
-        RCON::DLNode* tail = mFreeFrames.mHead.Prev;
-        RCON::DLNode* added = f ? &f->mNode : 0;
-        tail->Next = added;
-        mFreeFrames.mHead.Prev = added;
-        added->Next = &mFreeFrames.mHead;
-        added->Prev = tail;
+    if (--f->mReferenceCount > 0) {
+        return;
     }
+    f->mNode.Remove();
+    mFreeFrames.AddTail(f ? &f->mNode : 0);
 }
 #endif
 

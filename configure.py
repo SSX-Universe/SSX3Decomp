@@ -189,6 +189,9 @@ UNIT_CFLAGS = {
                # the RCMP movie library's decoder (rcmpbase, the PS2 Sony codec and its MPEG-2 header reader): -G0 like
                # the rest of the 0x3AE000-0x3D5FFF library range
                "src/decoder/": " -G0",
+               # the PS2 Sony codec: built without -fforce-addr, as its constructor and destructor only match that way
+               # (the inlined list constructors keep every store, the Prev links written through a kept head pointer).
+               "src/decoder/ps2/rcmp_ps2_sony_codec.cpp": " -fno-force-addr",
                "src/dirtysock/dirtydnas.c": " -G0", "src/dirtysock/dirtyelf.c": " -G0",
                "src/realcore/file/cmn/locatbig.cpp": " -fno-force-addr",
                # unpacksizez: same inlined getm read (lbu 0x2(a2) direct, the rest through a kept src+2 pointer)
