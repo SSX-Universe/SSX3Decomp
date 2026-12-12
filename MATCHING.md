@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,861 | 98.59% |
-| Partial | 196 | 1.39% |
+| Matching | 13,862 | 98.60% |
+| Partial | 195 | 1.39% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,775,188 of 3,135,756 bytes (88.50%).
+Code matched: 2,777,852 of 3,135,756 bytes (88.59%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -63,7 +63,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintplayer` | 66 | 0 | 0 | 66 |
 | `fe/festatenetconfig` | 65 | 1 | 0 | 66 |
 | `inline/fepopup_1DD920` | 64 | 0 | 0 | 64 |
-| `fe/festateoptions` | 62 | 1 | 0 | 63 |
+| `fe/festateoptions` | 63 | 0 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
 | `snd/ps2/snddrv` | 59 | 3 | 0 | 62 |
 | `ai/ai` | 59 | 1 | 0 | 60 |
@@ -5970,7 +5970,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festateoptions`
 
-62 matching, 1 partial, 0 not started (63 total)
+63 matching, 0 partial, 0 not started (63 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5978,12 +5978,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOptionsController::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 208 |
 | `cFEStateOptionsSaveLoad::cFEStateOptionsSaveLoad(cUIEngine *)` | Matching | 100.00% | 64 |
 | `cFEStateProfileSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 352 |
+| `CheatToggle(const char*)` | Matching | 100.00% | 2664 |
 | `cFEStateOptionsSound::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 1176 |
 | `cFEStateOptionsGame::updateWidget` | Matching | 99.99% | 1272 |
 | `cFEStateOptionsHUD::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.98% | 184 |
 | `cFEStateOptionsSound::cFEStateOptionsSound(cUIEngine *)` | Matching | 99.94% | 64 |
 | `cFEStateOptionsHUD::cFEStateOptionsHUD(cUIEngine *)` | Matching | 99.94% | 64 |
-| `CheatToggle(const char*)` | Partial | 99.94% | 2664 |
 | `cFEStateOptionsController::vibratePad(char, float, float)` | Matching | 99.90% | 312 |
 | `cFEStateOptionsHUD::updateWidget` | Matching | 99.83% | 480 |
 | `cFEStateOptionsSaveLoad::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.82% | 488 |

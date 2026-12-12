@@ -122,10 +122,17 @@ char D_004A15C8[] = "3lb";
 
 INCLUDE_ASM("fe/festateoptions", CheatToggle__FPCc);
 #ifdef SKIP_ASM
+// A library item's type (1-3 are the board groups the graphicdelight code unlocks).
+static inline int boltType(const tCharBolt* item)
+{
+    return item->Unknown02[0];
+}
+
 // Applies the typed cheat code (case-insensitive, matched by hash); returns 1 when it is one.
 // The codes are only in the source as their hashes; the text in each comment was recovered by hashing the published
 // SSX 3 cheat codes. No published code matches 0x82DE683; "akwgonc" collides with it, so it unlocks the peak 2 pass too.
-// 99.94%: two saved registers are swapped, see docs/problematic_functions.md.
+// The graphicdelight test reads the type through boltType() (DevvyDont's form): an inline call keeps retail's three
+// compares, where a plain || folds into a range test.
 int CheatToggle(const char* code)
 {
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
@@ -310,19 +317,10 @@ int CheatToggle(const char* code)
                 int count = db->getNumCharBolts(character);
                 cBEProfileLib* career = bolt->getCareer(profile, character);
                 for (int i = 0; i < count; i++, item++) {
-                    // The three identical branches are what retail's compare chain needs.
-                    int parent;
-                    if (item->Unknown02[0] == 1) {
-                        parent = gEquipCameraFolder;
-                    } else if (item->Unknown02[0] == 2) {
-                        parent = gEquipCameraFolder;
-                    } else if (item->Unknown02[0] == 3) {
-                        parent = gEquipCameraFolder;
-                    } else {
-                        continue;
-                    }
-                    if (db->hasParentBolt(item, parent)) {
-                        career->setBoltOwned(item->BoltID, true);
+                    if (boltType(item) == 1 || boltType(item) == 2 || boltType(item) == 3) {
+                        if (db->hasParentBolt(item, gEquipCameraFolder)) {
+                            career->setBoltOwned(item->BoltID, true);
+                        }
                     }
                 }
             }
