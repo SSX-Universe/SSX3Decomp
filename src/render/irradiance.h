@@ -43,6 +43,12 @@ cIrradiance operator*(const cIrradiance& irradiance, float scale); // PSP name
 // The loaded lighting sets, looked up by name. Size 0x10 (PSP names).
 class cIrradianceDataBase {
 public:
+    // PSP DWARF: an inline constructor; the render statics' initialiser clears both words.
+    cIrradianceDataBase()
+    {
+        mNumItem = 0;
+        mData = 0;
+    }
     void Load();
     void Purge(); // PSP name
     int GetIDByName(const char* name);

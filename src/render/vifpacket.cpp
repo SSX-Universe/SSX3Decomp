@@ -273,7 +273,7 @@ tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);
 
 INCLUDE_ASM("render/vifpacket", func_00393048__Fii);
 #ifdef SKIP_ASM
-// 59.95%: same objects, values and calls in retail order; the scheduling differs (retail spills the VU program
+// 61.87%: same objects, values and calls in retail order; the scheduling differs (retail spills the VU program
 // addresses early and keeps a 0x120 frame), see docs/problematic_functions.md.
 // The render statics' initialiser (PSP: __sti__all_in_one_render_cpp), which GCC builds from the statics above and
 // the colours of cfm_sav.h. Its symbol gets this name through config/static_inits.txt
