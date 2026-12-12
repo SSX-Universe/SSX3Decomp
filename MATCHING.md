@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,916 | 98.98% |
-| Partial | 141 | 1.00% |
+| Matching | 13,917 | 98.99% |
+| Partial | 140 | 1.00% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,847,788 of 3,135,756 bytes (90.82%).
+Code matched: 2,848,388 of 3,135,756 bytes (90.84%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -136,7 +136,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `snd/ps2/dtsencoder` | 35 | 0 | 0 | 35 |
 | `camera/trigger/cameratriggerman` | 33 | 1 | 0 | 34 |
-| `fe/ferider` | 33 | 1 | 0 | 34 |
+| `fe/ferider` | 34 | 0 | 0 | 34 |
 | `fe/festatebigradio` | 33 | 1 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
@@ -5036,7 +5036,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ferider`
 
-33 matching, 1 partial, 0 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5058,6 +5058,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::compileModel` | Matching | 99.97% | 264 |
 | `cFERider::loadTextures(cBEProfileLib *, int, int)` | Matching | 99.97% | 376 |
 | `cFERider::releaseTextures(cBEProfileLib *)` | Matching | 99.97% | 360 |
+| `cFERider::updateModelsLoad` | Matching | 99.97% | 600 |
 | `cFERider::addTextureFile(void *, bool)` | Matching | 99.76% | 368 |
 | `cFERider::loadModels(cBEProfileLib *, tBEProfileSlot *, bool, int)` | Matching | 99.16% | 512 |
 | `cFERider::updateTexturesLoad` | Matching | 99.02% | 424 |
@@ -5065,7 +5066,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFERider::render` | Matching | 98.76% | 688 |
 | `cFERider::updateModelPose` | Matching | 98.57% | 280 |
 | `cFERider::cancelAllFiles` | Matching | 98.50% | 280 |
-| `cFERider::updateModelsLoad` | Partial | 98.47% | 600 |
 | `cFERider::updateAnimModelParts` | Matching | 98.39% | 248 |
 | `cFERider::purge` | Matching | 98.00% | 200 |
 | `cFERider::getTextureID(char const *)` | Matching | 97.22% | 144 |
@@ -6487,6 +6487,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Matching | 99.99% | 1168 |
 | `cBXLoadIndicator::Render` | Matching | 99.93% | 1248 |
 | `cOVStateHUD1P::onCreateScreen` | Matching | 99.87% | 3680 |
+| `cOVStateHUD1P::onUpdate` | Partial | 99.70% | 6336 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, tRect *)` | Matching | 99.48% | 784 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, unsigned short const *, int, tRect *)` | Matching | 99.48% | 784 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.47% | 760 |
@@ -6498,7 +6499,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderBitmap(cTextureElement *, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.04% | 424 |
 | `cOVStateHUD1P::renderTime(int, int, int, int, int, cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, tARGB const *)` | Matching | 98.96% | 384 |
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
-| `cOVStateHUD1P::onUpdate` | Partial | 98.23% | 6336 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
