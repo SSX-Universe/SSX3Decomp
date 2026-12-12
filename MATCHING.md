@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,905 | 98.90% |
-| Partial | 152 | 1.08% |
+| Matching | 13,906 | 98.91% |
+| Partial | 151 | 1.07% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,830,372 of 3,135,756 bytes (90.26%).
+Code matched: 2,831,444 of 3,135,756 bytes (90.30%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -211,7 +211,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/dynamicsprayfx` | 18 | 2 | 0 | 20 |
 | `visualfx/splashfx` | 19 | 1 | 0 | 20 |
 | `worldpainter/worldpainterman` | 20 | 0 | 0 | 20 |
-| `ai/control/boardpresscontrol` | 18 | 1 | 0 | 19 |
+| `ai/control/boardpresscontrol` | 19 | 0 | 0 | 19 |
 | `ai/control/spincontrol` | 19 | 0 | 0 | 19 |
 | `ai/riderevent` | 19 | 0 | 0 | 19 |
 | `camera/race/racecontroller` | 19 | 0 | 0 | 19 |
@@ -1250,7 +1250,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/boardpresscontrol`
 
-18 matching, 1 partial, 0 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1259,6 +1259,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::blendOutOfPivot` | Matching | 100.00% | 368 |
 | `cBoardPressControl::update(tBoardPressCmd const &)` | Matching | 99.99% | 536 |
 | `cBoardPressControl::handleIntoState(tBoardPressCmd const &)` | Matching | 99.97% | 440 |
+| `cBoardPressControl::checkForWipeout(tBoardPressCmd const &)` | Matching | 99.97% | 1072 |
 | `cBoardPressControl::checkForPivot(tBoardPressCmd const &)` | Matching | 99.60% | 1272 |
 | `cBoardPressControl::checkAirMotion` | Matching | 99.25% | 560 |
 | `cBoardPressControl::handleExitState(tBoardPressCmd const &)` | Matching | 99.12% | 464 |
@@ -1268,7 +1269,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardPressControl::handleBalanceState(tBoardPressCmd const &)` | Matching | 98.32% | 240 |
 | `cBoardPressControl::autoCompletePivot` | Matching | 96.78% | 128 |
 | `cBoardPressControl::forceExit` | Matching | 95.83% | 96 |
-| `cBoardPressControl::checkForWipeout(tBoardPressCmd const &)` | Partial | 94.66% | 1072 |
 | `cBoardPressControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cBoardPressControl::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cBoardPressControl::loseFocus(eControlState)` | Matching | 91.50% | 48 |
