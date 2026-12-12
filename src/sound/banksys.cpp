@@ -73,7 +73,6 @@ INCLUDE_ASM("sound/banksys", SFX_End__8cBankSys);
 // Plays the current play-options level's patch from its bank and closes the level (the PSP's cBankSys::SFX_End; see
 // docs/unnamed_symbols.md): scales the volume, starts the sound, and unless it failed with close-on-end set, gives it
 // a bank monitor and posts its echoes (Play2DCallback). Returns the sound handle, or -1.
-// 92.72%, see docs/problematic_functions.md.
 int cBankSys::SFX_End()
 {
     cBankSys* sys = this; // the PSP SFX_End is a cBankSys method: everything goes through its virtual base pointer

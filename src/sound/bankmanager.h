@@ -32,6 +32,9 @@ public:
     void UnshareBank();
     void ShareBank(cBankInstance* other);
     void OnBeginAsyncLoad();
+    // PSP DWARF inlines (On Tour's cBankInstance::GetStatus / Handle).
+    int GetStatus() { return mBankStatus; }
+    int Handle() { return mBankHandle; }
     void SyncLoad(char* pFilename, int memflags);
     int OnAsyncMainMemSize();
     void OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, char* pFilename, void* pBuffer, int size);
@@ -70,7 +73,7 @@ public:
     void BANK_AsyncLoad(int Bank, char* pFilename, int memflags);
     // PSP names; inline in July 17 too.
     eBankStatus BANK_Status(int Bank) { return (eBankStatus)mBank[Bank].mBankStatus; }
-    int BANK_Used(int Bank) { return mBank[Bank].mBankStatus == USED; }
+    int BANK_Used(int Bank) { return mBank[Bank].GetStatus() == USED; }
     int BANK_Loading(int Bank) { return mBank[Bank].mBankStatus == LOADING; }
     // Whether a sound from the loaded bank is still playing.
     int BANK_InUse(int Bank)
@@ -87,7 +90,7 @@ public:
     int BANK_Handle(int Bank)
     {
         if (BANK_Used(Bank)) {
-            return mBank[Bank].mBankHandle;
+            return mBank[Bank].Handle();
         }
         return -1;
     }
