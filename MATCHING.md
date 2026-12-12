@@ -5876,6 +5876,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineMainMenu::onLogoutPopupEvent(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
 | `cFEStateNetQuickPlayPopup::showOptions(bool)` | Matching | 97.14% | 168 |
 | `cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine *, cUIState *)` | Matching | 96.88% | 128 |
+| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 96.58% | 1792 |
 | `cFEStateNetSSXWorld::onCreateScreen` | Matching | 96.53% | 128 |
 | `cFEStateNetSSXWorld::onWidgetCreate(cUIThing *)` | Matching | 96.50% | 160 |
 | `cFEStateOnlineMainMenu::onNetEvent(int, void *)` | Matching | 96.33% | 120 |
@@ -5887,7 +5888,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetQuickMessages::onGainTransition(bool)` | Matching | 95.45% | 88 |
 | `cFEStateStats::onGainTransition(bool)` | Matching | 95.45% | 88 |
 | `cFEStateNetQuickMessages::fillMessages` | Matching | 95.00% | 80 |
-| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 94.76% | 1792 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine *, cUIState *)` | Matching | 94.44% | 72 |
 | `cFEStateOnlineAgreement::cFEStateOnlineAgreement(void)` | Matching | 94.44% | 72 |
 | `cFEStateNetQuickPlayPopup::onUpdate` | Matching | 94.44% | 72 |
