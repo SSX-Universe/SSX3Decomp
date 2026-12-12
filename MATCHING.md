@@ -1513,7 +1513,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::cGroundMotion(int)` | Matching | 99.88% | 344 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
-| `cGroundMotion::step` | Partial | 97.33% | 6496 |
+| `cGroundMotion::step` | Partial | 97.62% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -20950,7 +20950,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2LensFxMan::~cPS2LensFxMan(void)` | Matching | 100.00% | 40 |
-| `cPS2LensFxMan::sampleZBuffer(cLightHalo &, float &)` | Partial | 96.87% | 1368 |
+| `cPS2LensFxMan::sampleZBuffer(cLightHalo &, float &)` | Partial | 99.75% | 1368 |
 | `cLensFxMan::construct` | Matching | 92.86% | 56 |
 | `cPS2LensFxMan::cPS2LensFxMan(void)` | Matching | 92.86% | 56 |
 
