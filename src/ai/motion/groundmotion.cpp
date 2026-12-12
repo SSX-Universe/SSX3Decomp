@@ -401,8 +401,12 @@ void cGroundMotion::step()
     relVel = Velocity - GroundVelocity;
 
     // The knees soak up the change in height.
-    float knee = (KneeOffset.Value + (height - Orientation.P * DampGroundNormal) * 10.0f) * (1.0f - dt * 20.0f);
-    knee = bracket((1.0f - Crouch.Value) * -20.0f, knee, Crouch.Value * 10.0f);
+    float heightAfter = Orientation.P * DampGroundNormal;
+    float kneeLow = (1.0f - Crouch.Value) * -20.0f;
+    float kneeHigh = Crouch.Value * 10.0f;
+    float knee = KneeOffset.Value + (height - heightAfter) * 10.0f;
+    knee *= 1.0f - dt * 20.0f;
+    knee = bracket(kneeLow, knee, kneeHigh);
     // No PSP names for these PS2 animation categories and the animation.
     if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Land ||
         RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_BoardPress ||

@@ -655,7 +655,9 @@ Same behaviour and frame. Only the registers differ in the no-hit branch: retail
 right after loading the rider pointer, before the GroundNormal/GroundVelocity stores, so the copies there use
 a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse (96.92%).
 
-## ai/motion/groundmotion: step__13cGroundMotion (96.49%)
+## ai/motion/groundmotion: step__13cGroundMotion (97.62%)
+
+2026-12-12 (w7): 97.33% -> 97.62% with the knee block in DevvyDont's shape (heightAfter, the clamp bounds and the soak in their own statements, `knee *= 1 - dt * 20` separate). About 150 rows still differ (float registers in the speed-factor and turn blocks).
 
 96.49% (94.87% before) with the g++ `<?` / `>?` operators for nine of the ten EA::Math::fMin/fMax calls (item 200;
 the `frontDot - 0.1f` one stays fMax: 96.01% with `>?`). About 186 rows still differ: float registers, the
