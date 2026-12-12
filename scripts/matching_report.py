@@ -245,13 +245,23 @@ def write_markdown(final, snapshot_date, kept=()):
 
 
 DATA_START, DATA_END = 0x33DE00, 0x3A5C00  # file offsets of .data, .rodata, .lit4 and .sdata
+# The sections the Data figure counts (file offset, size, from the retail ELF's section table). Left out: .lit4
+# and .gcc_except_table, which the compiler generates from the functions' code (they come with code matching,
+# not as data a source file defines), and the alignment padding between sections, which the linker adds.
+DATA_FIGURE_SECTIONS = ((0x33DE00, 0x19A0C),   # .data
+                 (0x357900, 0x44718),   # .rodata
+                 (0x3A1E80, 0x3D74))    # .sdata
 C_DATA_TYPES = {"c", "cpp", ".data", ".rodata", ".sdata", ".lit4", ".sbss", ".bss"}
 
 
+# newlib's own data (impure.o's struct _reent and _impure_ptr, mallocr.o's bin table __malloc_av_), by address. Only
+# libc uses it, but a comment in include/stdio.h names _impure_ptr and a stray word in lobbyman's data looks like a
+# pointer into the bins, which the reference scan would take for game uses.
+LIBC_DATA = ((0x00454658, 0x004550F0),)
 EA_ASM_UNITS = {"2C61E8.s", "2E7574.s"}  # EA's own asm text segments; they become code, so their data counts
 
 
-def prebuilt_only_data_bytes():
+def prebuilt_only_data_bytes(detail=False):
     """Bytes of not-yet-split data (asm/data) used only by prebuilt code that stays asm: the Sony SDK, the
     toolchain's libc and libgcc (asm/sce, asm/libc, asm/libgcc and the unnamed asm/<offset>.s text segments, except
     EA's own asm). That data never moves into C/C++, so it is left out of the data progress total.
@@ -266,7 +276,7 @@ def prebuilt_only_data_bytes():
     # Only the unnamed pieces the yaml has now: splat doesn't delete the files of pieces that were renamed, split
     # or moved into C, and a stale file's labels overlap the current ones (that made the total negative).
     current = {f"{int(m.group(1), 16):X}.{m.group(2)}.s" for m in re.finditer(
-        r"- \[(0x[0-9A-Fa-f]+), (data|sdata|rodata|lit4)\]", (ROOT / "config" / "ssx3_us.yaml").read_text())}
+        r"- \[(0x[0-9A-Fa-f]+), (data|sdata|rodata)\]", (ROOT / "config" / "ssx3_us.yaml").read_text())}
     data_files = [f for f in sorted((asm_dir / "data").glob("*.s")) if f.name in current]
     for f in data_files:
         cur, pending, top = None, False, 0
@@ -355,12 +365,37 @@ def prebuilt_only_data_bytes():
             if j in candidates and j not in lib:
                 lib.add(j)
                 stack.append(j)
+    # Two more kinds of data never become game C/C++: DWARF exception frames (a CIE and its FDEs; EA's path and
+    # speech libraries and some SDK objects were built with exceptions, and the compiler emits them with the
+    # functions), and unreferenced data inside the prebuilt code's data (version stamps, padding): an unreferenced
+    # label whose nearest referenced labels in its piece (one, at the piece's edge) are prebuilt-only counts as prebuilt.
+    image = (ROOT / "disc" / "SLUS_207.72").read_bytes() if (ROOT / "disc" / "SLUS_207.72").exists() else b""
+    cie = bytes.fromhex("100000000000000001000178")
+    for i, lab in enumerate(labels):
+        if any(lo <= lab[0] < hi for lo, hi in LIBC_DATA):
+            lib.add(i)
+    for i, lab in enumerate(labels):
+        off = lab[0] - 0xFF000
+        if not refs[i] and image[off:off + len(cie)] == cie:
+            lib.add(i)
+    for i, lab in enumerate(labels):
+        if refs[i] or i in lib:
+            continue
+        prev = next((j for j in range(i - 1, -1, -1) if labels[j][3] == lab[3] and refs[j]), None)
+        nxt = next((j for j in range(i + 1, len(labels)) if labels[j][3] == lab[3] and refs[j]), None)
+        near = [j for j in (prev, nxt) if j is not None]  # at a piece's edge, the one referenced neighbour decides
+        if near and all(j in lib for j in near):
+            lib.add(i)
+    if detail:  # (address, size, label, file, 'lib' | 'game' | 'none') for every label of the unnamed pieces
+        return [(lab[0], lab[1], lab[2], lab[3].name, "lib" if i in lib else ("game" if "game" in refs[i] else "none"))
+                for i, lab in enumerate(labels)]
     return sum(labels[i][1] for i in lib)
 
 
 def data_progress():
     """(bytes of initialised data owned by C/C++ segments, initialised data bytes that will be C/C++) from the yaml.
-    The total leaves out the data that only the prebuilt Sony SDK, libc and libgcc asm uses."""
+    Counts .data, .rodata and .sdata (DATA_FIGURE_SECTIONS); the total leaves out the data that only the prebuilt Sony
+    SDK, libc and libgcc asm uses."""
     import re
     entries = []
     for line in (ROOT / "config" / "ssx3_us.yaml").read_text().splitlines():
@@ -370,9 +405,11 @@ def data_progress():
     entries.sort()
     done = 0
     for (off, typ), (next_off, _) in zip(entries, entries[1:] + [(DATA_END, None)]):
-        if DATA_START <= off < DATA_END and typ in C_DATA_TYPES:
-            done += min(next_off, DATA_END) - off
-    return done, DATA_END - DATA_START - prebuilt_only_data_bytes()
+        if typ not in C_DATA_TYPES:
+            continue
+        for start, size in DATA_FIGURE_SECTIONS:  # only the part inside a counted section
+            done += max(0, min(next_off, start + size) - max(off, start))
+    return done, sum(size for _, size in DATA_FIGURE_SECTIONS) - prebuilt_only_data_bytes()
 
 PREBUILT_DIRS = ("sce/", "libc/", "libgcc/")
 UNPLACED_DIRS = ("_Unknown/", "_UnknownLib/")
@@ -573,7 +610,7 @@ def write_graphic(final, snapshot_date):
   </style>
   <rect width="{width}" height="{height}" rx="10" class="bg"/>
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
-  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(76, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(136, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(196, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of initialised game data in C++ (Sony SDK and libc/libgcc data left out)")}
+  <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated {snapshot_date}</text>{bar(76, "Total matching", matched_bytes, partial_bytes, total_bytes, f"{matched_bytes:,} of {total_bytes:,} bytes of code matched")}{bar(136, "Functions", matching, partial, total, f"{matching:,} of {total:,} functions matched · {partial:,} partial")}{bar(196, "Data", data_done, 0, data_total, f"{data_done:,} of {data_total:,} bytes of game data in C++ (.data, .rodata, .sdata; SDK/libc data and compiler literal pools left out)")}
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>{bar(304, "Function names", funcs_named - funcs_created, funcs_created, funcs_total, f"{funcs_named:,} of {funcs_total:,} functions named · {funcs_named - funcs_created:,} original (green) · {funcs_created:,} created (blue)", "created", True)}{bar(364, "Variable names", vars_named - vars_created, vars_created, vars_total, f"{vars_named:,} of {vars_total:,} variables named · {vars_named - vars_created:,} original (green) · {vars_created:,} created (blue)", "created", True)}{bar(424, "Files", files_original, files_created, files_total, f"{files_total:,} files used · {files_original:,} original (green) · {files_created:,} created (blue)", "created", False)}
 </svg>
