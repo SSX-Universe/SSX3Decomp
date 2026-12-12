@@ -9,9 +9,22 @@ void SFILTER_rsfsetpitch(RSFSTATE* prss, int incrementor)
 }
 #endif
 
+// The source had nothing: clears the history and passes its result on.
+static inline int SFILTER_rsfsilent(RSFSTATE* self, int n)
+{
+    if (!self->firstdone) {
+        self->firstdone = 1;
+    }
+    *(int*)&self->history[3] = 0;
+    *(int*)&self->history[0] = 0;
+    *(int*)&self->history[1] = 0;
+    *(int*)&self->history[2] = 0;
+    return n;
+}
+
 INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf__FPviT0T0i);
 #ifdef SKIP_ASM
-// 83.99%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
+// 96.04%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
 // Produces count samples into out, resampling the source linearly (four vectors a pass with VU0) when the step
 // is not 1.0. work is scratch for the input. Returns count, or what the source returned when it had nothing.
 int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
@@ -38,7 +51,7 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
             n = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, need, work, out, self->sfn.requester);
         }
         if (n <= 0) {
-            goto silent;
+            return SFILTER_rsfsilent(self, n);
         }
         if (!self->firstdone) {
             self->firstdone = 1;
@@ -70,7 +83,7 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
     if (need > 0 && self->sfn.pfnnext) {
         n = self->sfn.pfnnext->filterfn(self->sfn.pfnnext, need, out, work, self->sfn.requester);
         if (n <= 0) {
-            goto silent;
+            return SFILTER_rsfsilent(self, n);
         }
     }
     if (self->firstdone) {
@@ -248,16 +261,6 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
     self->history[3] = last[3];
     self->acc16_16 &= 0xFFFF;
     return count;
-
-silent:
-    if (!self->firstdone) {
-        self->firstdone = 1;
-    }
-    *(int*)&self->history[3] = 0;
-    *(int*)&self->history[0] = 0;
-    *(int*)&self->history[1] = 0;
-    *(int*)&self->history[2] = 0;
-    return n;
 }
 #endif
 

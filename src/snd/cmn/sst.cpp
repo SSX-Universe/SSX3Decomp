@@ -108,27 +108,30 @@ void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata)
     unsigned int extra = 0;
     int count = 0;
 
-    // A goto loop: a for or do loop is rotated, and retail keeps the give-up test at the top.
-next:
-    count++;
-    SNDSTREAMREQUEST* request = stream->Unknown11C;
-    if (count > 200) {
-        SNDSTRMI_removerequest(request->handle);
-        return;
-    }
-    if (request->Unknown1C < frames) {
-        extra = frames - request->Unknown1C;
-        frames -= extra;
-    }
-    request->Unknown14 += frames;
-    request->Unknown1C -= frames;
-    if (request->Unknown14 >= request->Unknown18) {
-        SNDSTRMI_removerequest(request->handle);
-    }
-    if (extra) {
-        frames = extra;
-        extra = 0;
-        goto next;
+    // An endless loop with the exit at the end: a while or do loop is rotated, and retail keeps the give-up test at
+    // the top.
+    for (;;) {
+        count++;
+        SNDSTREAMREQUEST* request = stream->Unknown11C;
+        if (count > 200) {
+            SNDSTRMI_removerequest(request->handle);
+            return;
+        }
+        if (request->Unknown1C < frames) {
+            extra = frames - request->Unknown1C;
+            frames -= extra;
+        }
+        request->Unknown14 += frames;
+        request->Unknown1C -= frames;
+        if (request->Unknown14 >= request->Unknown18) {
+            SNDSTRMI_removerequest(request->handle);
+        }
+        if (extra) {
+            frames = extra;
+            extra = 0;
+            continue;
+        }
+        break;
     }
 }
 #endif

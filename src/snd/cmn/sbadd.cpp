@@ -42,7 +42,9 @@ int SNDbankadd(int* pHandle, void* pData)
     if (hdr->iopcpusize != 0) {
         bank->Unknown04 = SNDPLATFORM_memalloc(0x100, hdr->iopcpusize + 0x40);
         if (bank->Unknown04 == 0) {
-            goto fail;
+            bank->phdr = 0;
+            bank->locked = 0;
+            return -6;
         }
         for (i = 0; i < hdr->iopcpusize; i += 0x1000) {
             size = hdr->iopcpusize - i;
@@ -64,7 +66,6 @@ int SNDbankadd(int* pHandle, void* pData)
     if (hdr->spusize != 0) {
         bank->Unknown08 = SNDPLATFORM_memalloc(8, hdr->spusize + 0x30);
         if (bank->Unknown08 == 0) {
-        fail:
             bank->phdr = 0;
             bank->locked = 0;
             return -6;

@@ -1304,7 +1304,7 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | snd/mix/sfrsf | `SFILTER_rsf` | 77.16% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. 2026-12-11 (h2): retail passes the asm operands in t9, fp, v0 and v1 and spills every value that lives across the asm, so its clobbers likely leave no saved register free. Adding $2, $3 or $25 to the clobbers fails to compile (no register for the operands); "$30"/"$fp" and "$31" are accepted but change nothing. |
 | lib/path/pathnode | `PATHI_queuenode__FP9PATHTRACK` | 92.99% | equivalent | EA path library. Remaining: a few saved-register swaps (the branch value and the node offset), two stack slots swapped, and the two lead-timing arms laid out slightly differently. |
 | av/cmn/avsubtitle | `Init__Q24RCMP17AV_SUBTITLE_ARRAYPvUi` | 86.10% | equivalent | RCMP subtitle text parser. Ours has a 0x10 larger frame and a different stack layout: retail places the column map (13 ints) at 0x118, after every block's at/left/value slots (0x80 on), ours places it right after the lengths at 0x80 with the block locals after it, so every stack offset and the induction registers differ. 2026-12-11 (h2, 82.33% to 84.76%): the column map set with 13 plain stores as retail does (a loop stays a loop; an initialiser list copies from .rodata, 79%). |
-| snd/mix/sfrsf | `SFILTER_rsf__FPviT0T0i` | 83.99% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. 2026-12-11 (h2): retail passes the asm operands in t9, fp, v0 and v1 and spills every value that lives across the asm, so its clobbers likely leave no saved register free. Adding $2, $3 or $25 to the clobbers fails to compile (no register for the operands); "$30"/"$fp" and "$31" are accepted but change nothing. |
+| snd/mix/sfrsf | `SFILTER_rsf__FPviT0T0i` | 96.04% | equivalent | EA sound library resampler with a hand-written MMI/VU0 loop. Retail keeps every argument on the stack (frame 0xE0, two copies of the object pointer) where ours keeps the object in fp, so the code around the loop differs. 2026-12-11 (h2): retail passes the asm operands in t9, fp, v0 and v1 and spills every value that lives across the asm, so its clobbers likely leave no saved register free. Adding $2, $3 or $25 to the clobbers fails to compile (no register for the operands); "$30"/"$fp" and "$31" are accepted but change nothing. 2026-12-12 (opus-hard-1, goto clean-up): 96.04% with the silent exit as an inline helper returned from both places (was a goto; a duplicated block gives the same). Left: argument spills and the history clear order. |
 | lib/path/pathnode | `PATHI_queuenode` | 92.86% | equivalent | EA path library. Remaining: a few saved-register swaps (the branch value and the node offset), two stack slots swapped, and the two lead-timing arms laid out slightly differently. |
 ## util/all_in_one_util: func_002D2988__Fii (76.61%)
 
@@ -1374,3 +1374,30 @@ instead and keeps `started` in s3 (frame 0xC0). The same pattern as cGame::rende
 change).
 2026-12-12 (DevvyDont's //100% form): its body writes the same draw-state fields as our setters, in the same order. Ported its forms (a `self` copy, a list pointer for the life test, the depth-mask bit as `(*p & ~m) | m`): 75.22% each. Same code inside the loop; retail hoists the five lui/ori masks (~0x1FFFFC00, ~0xFF000, ~0x300000, ~0x1800000, ~0x400000) out of the loop into s3-s7, so the started flag goes to a caller-saved register saved around DrawSprite. Ours hoists -0xD and the default state's %hi instead. Not a source-form difference so far.
 
+## goto kept: snd and realcore stream (opus-hard-1, goto clean-up 2026-12-12)
+
+Matched functions keep their goto where no structured form (early return, break/continue, a flag, nested or combined
+conditions, an inline helper; never do{}while(0)) still matched; each % below is the best structured attempt.
+- snd/cmn/smemman `SNDMEMI_allocz` (MATCH with goto): retail jumps from the gap loop straight to the found block,
+  past the above-the-last-allocation block. Tried: early returns with the found block in an inline helper (74.8%),
+  break then retest the loop bound (88.6%) or the size (88.7%), a fits flag (89.9%), the end case moved into a
+  `for (;;)` (75.1%), the whole search as an inline helper returning a bool (35.3%).
+- snd/cmn/spktplay `SNDPKTPLAY_create` (MATCH with goto): break then test the slot (74.1%), handle set before the
+  break (69.8%), handle = -1 sentinel (61.5%), the set-up as an inline helper returned from the loop (60.7%).
+- snd/cmn/spktplay `SNDPKTPLAY_submit` (MATCH with goto): `return -13` (98.2%: jr ra where retail branches to the
+  shared return), break then if/else (79.0%), a full flag (74.5%), the test in the loop condition (79.0%).
+- snd/cmn/srender `SNDI_validrendermode` (MATCH with goto): `for` with `(*index)++` and continue (97.2%, the first
+  test's branch is inverted: retail jumps forward on a kind match), the same with `if (result != 0) {} else continue`
+  (97.2%), an else-if chain (81.9%), the result preset (69.6%), nested conditions (81.4%), `(*index)++; continue` in
+  the while (80.1%).
+- snd/cmn/sst `SNDSTRMI_isheld` (MATCH with goto, the `ready` exit): the ready block repeated (87.1%), one combined
+  condition (87.1%), nested ifs falling into it (87.1%), the same with a combined first test (87.1%), a ready flag
+  (71.7%), an inline is-buffered helper (70.3%).
+- snd/cmn/stagpat `SNDBANKI_findfreekey` (MATCH with goto): `for (;;)` with a search loop and bound test (22.5%), a used
+  flag in a do loop (38.2%), an inline key-used helper in the do condition (38.3%).
+- snd/cmn/stagpat `SNDBANKI_playpatch` (MATCH with goto, the `stop` exit): break then skip the compaction on a
+  negative result (98.7%: one extra `bltz` after the loop, retail jumps straight to the stop loop), a failed flag
+  (94.7%), an inline stop helper with early returns (17.1%).
+- Partials kept as they were (a structured form dropped them): snd/cmn/sst `SNDSTRMI_create` (break then test the
+  slot: 94.7% to 87.0%), snd/ps2/snddrv `SNDPLATFORM_memalloc` (`if (length < size) return 0` 79.3%, a fits flag 77.0%;
+  the same shape as SNDMEMI_allocz).

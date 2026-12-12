@@ -428,46 +428,44 @@ void restartstream(STREAMHEADERtag* stream, int priority)
         datastart = stream->datastart;
         dataend = stream->dataend;
         space = stream->bufferend - stream->dataend - 0x40;
-        if (space >= stream->readblocksize) {
-            goto read;
-        }
-        partial = dataend - stream->datatail;
-        if (stream->curreq->Unknown10 == 1) {
-            if (datastart - stream->bufferstart < partial + 1) {
-                stream->state = 2;
-                return;
+        if (space < stream->readblocksize) {
+            partial = dataend - stream->datatail;
+            if (stream->curreq->Unknown10 == 1) {
+                if (datastart - stream->bufferstart < partial + 1) {
+                    stream->state = 2;
+                    return;
+                }
+            } else {
+                if (datastart - stream->bufferstart - 0x40 < partial + 1) {
+                    stream->state = 2;
+                    return;
+                }
             }
-        } else {
-            if (datastart - stream->bufferstart - 0x40 < partial + 1) {
-                stream->state = 2;
-                return;
+            if (partial % 0x40 == 0 || stream->curreq->Unknown10 == 1) {
+                stream->bufferstart = stream->actualbufferstart;
+            } else {
+                stream->bufferstart = stream->actualbufferstart + 0x40 - partial % 0x40;
             }
-        }
-        if (partial % 0x40 == 0 || stream->curreq->Unknown10 == 1) {
-            stream->bufferstart = stream->actualbufferstart;
-        } else {
-            stream->bufferstart = stream->actualbufferstart + 0x40 - partial % 0x40;
-        }
-        MEM_copy(stream->bufferstart, stream->datatail, partial);
-        {
-            STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
-            chunk->type = -1;
-            chunk->size = 8;
-        }
-        stream->datatail = stream->bufferstart;
-        stream->dataend = stream->bufferstart + partial;
-        if (reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart)->type == -1) {
-            stream->datastart = stream->bufferstart;
-            space = stream->bufferend - stream->dataend - 0x40;
-        } else {
-            space = stream->datastart - stream->dataend - 1;
+            MEM_copy(stream->bufferstart, stream->datatail, partial);
+            {
+                STREAMCHUNKHDR* chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+                chunk->type = -1;
+                chunk->size = 8;
+            }
+            stream->datatail = stream->bufferstart;
+            stream->dataend = stream->bufferstart + partial;
+            if (reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart)->type == -1) {
+                stream->datastart = stream->bufferstart;
+                space = stream->bufferend - stream->dataend - 0x40;
+            } else {
+                space = stream->datastart - stream->dataend - 1;
+            }
         }
     }
     if (space < stream->readblocksize) {
         stream->state = 2;
         return;
     }
-read:
     req = stream->curreq;
     if (req->Unknown10 == 1) {
         if (req->Unknown118 < stream->foffset + space) {
