@@ -273,7 +273,7 @@ doesn't compare .lit4 constants, so any rewrite must be checked against the reta
 | network/gamecomm | `updateMessageDisplay__9cGameComm` | 97.90% | equivalent | Same instructions and branches; retail keeps this in s3 and the hud state in s2, ours the reverse. Tried: a cUIStateStack* local, declaring the hud/text locals in other places, one chained expression for the hud lookup, !ui |
 | network/gamecomm | `__9cGameCommii` | 97.38% | equivalent | Same instructions; GCC hoists two more constant stores to the front of the member initialisation than retail does: ours stores `mOverlayTimeout` (0x64) and 0x9C first, retail keeps them where the source has them (after 0x2C and after 0x90) and hoists only 0x68, 0xAC, 0x0. Moving those two statements, a separate statement order and a read-queue pointer loop were tried. |
 | render/bxps2tex | `AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelFormat13eGMClutFormatT114eGMTexLockTypebi` | 99.81% | equivalent | Same logic, size and instruction order (1824 bytes). 2026-12-10, from the DevvyDont body: the header stores in its order (mBlock[1] last), the 256-byte minimum as an if on the level size, and TEX0 written as one expression (CLD bit from `depth <= 8`) through a pointer taken before the log2s. Remaining: retail packs its spill slots at 0x4-0x1F of a 0xE0 frame where ours uses 0x8 and 0x40-0x4B of a 0xF0 frame, and this/lastLevel/clutFormat sit in s6/s5/s4 where ours uses s5/s4/s6. Tried: a clut entry-size helper with one combined clut test (97.48%), the CLD bit as `depth < 9`, flags locals in the lock branches. 2026-12-12 (w2): 99.52% -> 99.81% with the bit depth, clut entry size and CPSM read through small inline helpers that return from a switch (DevvyDont's psmBpp/clutEntryBytes/clutPsm), and the clut test as `clut && (entrySize = ...) != 0`. Left: stack layout only (frame 0xF0 vs 0xE0): retail puts three loop-invariant ints (the TEX0 pieces hoisted out of the mip loop) at sp+4/8/C next to id, ours after the 64-bit ones at sp+0x40-0x48. Tried on top: DevvyDont's argument-to-local copies (99.80), an int mip count (local 99.81, typed int 98.71), TEX0/TEX1 with unsigned long casts on every field, the locked/window blocks in its store order through a flags pointer, `(unsigned)(format - 11) <= 1` for the clut entries (99.81 each), and earlier the PSMT8H write as an explicit 64-bit mask (94.89). |
-| world/ps2chunkresolve | `resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer 2026-12-12 (w7): int block, chain[2] stored before chain[1], count | 0x30000000 (99.15%); chain->Word[1] + m_iPacketData (99.08%); the add in place on chain->Word[1] (98.51%); count read first or block taken from last (97.03%); block = m_iPacketData then += Word[1], or the reverse (93.3%); an unsigned long block (94.28%); the two halves of the tag or-ed the other way (95.40%). |
+| world/ps2chunkresolve | `resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif` | 99.15% | equivalent | In the branch for a chain that ends after one pair, the block address is built in the other register (retail a0, ours v1), which also swaps the registers of the packed tag stores. Tried: int, unsigned and pointer locals, either operand order, a two-step add, reusing the address pointer 2026-12-12 (w7): int block, chain[2] stored before chain[1], count | 0x30000000 (99.15%); chain->Word[1] + m_iPacketData (99.08%); the add in place on chain->Word[1] (98.51%); count read first or block taken from last (97.03%); block = m_iPacketData then += Word[1], or the reverse (93.3%); an unsigned long block (94.28%); the two halves of the tag or-ed the other way (95.40%). 2026-12-12 (w7, DevvyDont //100% shape): the 0x60000000 store first with `(0x30000000 | count) | (block << 32)` (95.40%, 16 bytes shorter, also with long casts or an int block); 0x60000000 first with our operand order, an int block, a long shift (99.15%); the last qword as `block + (count - 1)` (96.87%). |
 
 ## cBoostModifier::applyBoost (object/boostmodifier, 97.31%)
 `applyBoost__14cBoostModifierP6cBeing`, same behaviour: only the stack slots of the three vector temporaries
@@ -822,6 +822,9 @@ pointer local, (list + view)->clearFlags()) keeps the whole address instead (98.
   view*4 it kept in s0 and adds the spilled this again ((view*4 + this) + 0x14). Also tried: `ActiveTriggerList +
   view`, clearFlags through rider.ViewIndex, list after rider, no view local (98.12%), nash fetched inside the call
   (97.66%).
+
+2026-12-12 (w7, DevvyDont //100% shape): DevvyDont builds the list address as `idx * 4 + this + 0x14`. Using `view` for callback.list, as it does, lets GCC keep the whole address and loses (98.66%); so do the callback declared first, `ActiveTriggerList + view` and a list pointer local (98.66%). The box built from two getPosition() references stays 99.49%.
+
 ## ai/airpredictor: simStep__13cAirPredictor (99.50%)
 The only code difference: retail keeps the address of the line's first endpoint (sp+0x40) in s5 and of the
 second (sp+0x30) in s6; ours swaps the two registers (the stack slots and all values agree). Tried: other
@@ -858,25 +861,6 @@ Same calls, tests and stores as retail (cFEStateOptionsDeviceSelect::onWidgetEve
 Retail keeps 1 and 6 in s-registers across the switch and stores mState/mIsProcessing/mIsSavePressed in a
 different order. Tried: the status in a local or read directly (no change).
 
-## camera/cameraalgorithms: `update__19cSplineCamAlgorithm` (99.19%)
-2026-12-12 (w7): 99.19% with `step` computed before `time`: that gives the first block retail's float registers (the 1/60
-constant in ft1). Only the focus temporaries' stack slots are left. Tried with step first: a block from `last` or `step` to
-the end of the if (98.98%). Tried before it: a const or plain dt local, time in two statements, a TotalTime local
-(98.94%), `focus +=` (97.19%), `CamTargetPos +=` (95.83%). Earlier notes:
-98.94% with the g++ `<?` operator for both time clamps (93.87% with EA::Math::fMin) and the lead written factor first,
-`LeadDistance * Target->getFront()`, as the PSP build calls operator*(float, const t4vect&); that loads LeadDistance before
-the getFront call, as retail does (97.28% with the factor last). Left: the first block's float registers (retail
-LastEvaluatedTime fv1, TotalTime ft0, the 1/60 constant ft1) and the stack slots of the focus temporaries: retail puts
-getPosition's result at sp+0x20, focus at sp+0x10 and the final sum at sp+0x0, ours each 0x10 higher (0x30, 0x20, 0x30).
-Tried (2026-12-09, agent-1, with the factor-first lead): `HeightOffset * t4Vector::ZAxis` too (98.94%), `TotalTime <?` first
-(98.94%), the PSP's named `t4Vector diff = point - last;` (98.77%) or a const reference to it (98.77%), the PSP's `delta`
-local (98.77%), one CamTargetPos expression (98.74%), and a scope block ending before focus: from `diff` on (98.98%,
-the middle Position temporary then matches, the focus ones don't), from `point` (98.84%, focus and getPosition land in
-retail's slots but the frame is 0x10 short), from `step`, `last` or `time` (98.74 to 98.84%). Also tried earlier with
-`<?`: a separate time statement, a TotalTime local, a HeightOffset local (95.53%), the ZAxis product as a local (87.35%).
-Notes from the fMin version: its first float loads are ordered LastEvaluatedTime, TotalTime, then Speed after the Position
-copy. Tried: a `delta` local and a `result` local (the frame then grows by 0x10: 93.7%), moving the Position copy before the
-Speed load, a local for the advanced time (that one helped: 86% to 94%).
 ## object/railmodifier: cRailModifier partials (0x0035B708 ctor, 0x0035C0E8 buildXform)
 - `__13cRailModifierRC12tAddRailDataP15tInstanceRecord` (99.47%): the box comes from a file-local inline returning a 2026-12-12 (w7, DevvyDont //100% shape): the box helper filled by components (97.00%), returning tBoundBox(min, max) directly (97.61%), BoundBox = tBoundBox(...) inline (97.61%), a named box local (96.21%) or copied from the helper (97.39%), the expand written out with a margin local (99.47%), an m_pActiveNode local (99.47%).
   named tBoundBox (as DevvyDont), which gives retail's second copy. Left: the two box slots are the other way round

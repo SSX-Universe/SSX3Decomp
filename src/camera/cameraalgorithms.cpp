@@ -491,23 +491,23 @@ void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
 
 INCLUDE_ASM("camera/cameraalgorithms", update__19cSplineCamAlgorithm);
 #ifdef SKIP_ASM
-// 99.19%: stack layout of the vector temporaries (see docs/problematic_functions.md).
 void cSplineCamAlgorithm::update()
 {
-    float step = Speed * (1.0f / 60.0f);
     float time = (LastEvaluatedTime + 1.0f / 60.0f) <? TotalTime;
-    t4Vector last = Position;
-    t4Vector point(XOfT.evaluate(time), YOfT.evaluate(time), ZOfT.evaluate(time), 1.0f);
-    float distance = ~(point - last);
-    if (distance > 0.0f) {
-        float speed = distance / step;
-        float evaluated = LastEvaluatedTime;
-        evaluated = (evaluated + (time - evaluated) / speed) <? TotalTime;
-        LastEvaluatedTime = evaluated;
-        Position = t4Vector(XOfT.evaluate(evaluated), YOfT.evaluate(evaluated), ZOfT.evaluate(evaluated), 1.0f);
+    float step = Speed * (1.0f / 60.0f);
+    {
+        t4Vector last = Position;
+        t4Vector point(XOfT.evaluate(time), YOfT.evaluate(time), ZOfT.evaluate(time), 1.0f);
+        t4Vector delta = point - last;
+        float distance = ~delta;
+        if (0.0f < distance) {
+            float evaluated = LastEvaluatedTime;
+            evaluated = (evaluated + (time - evaluated) / (distance / step)) <? TotalTime;
+            LastEvaluatedTime = evaluated;
+            Position = t4Vector(XOfT.evaluate(evaluated), YOfT.evaluate(evaluated), ZOfT.evaluate(evaluated), 1.0f);
+        }
     }
-    t4Vector focus = Target->getPosition() + t4Vector::ZAxis * HeightOffset;
-    CamTargetPos = focus + LeadDistance * Target->getFront(); // PSP: operator*(float, const t4vect&)
+    CamTargetPos = Target->getPosition() + HeightOffset * t4Vector::ZAxis + LeadDistance * Target->getFront();
 }
 #endif
 
