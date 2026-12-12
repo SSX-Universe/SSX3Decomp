@@ -3348,7 +3348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `raiseMainThreadPriority()` | Matching | 99.88% | 32 |
 | `clearDiscTrayOpened()` | Matching | 99.50% | 8 |
 | `cPS2ExecutionMan::init(int)` | Matching | 99.24% | 584 |
-| `systemInit()` | Matching | 99.08% | 464 |
+| `systemInit()` | Matching | 98.99% | 464 |
 | `cPS2ExecutionMan::purge` | Matching | 97.83% | 184 |
 | `cPS2ExecutionMan::loadThread(void *)` | Matching | 96.67% | 120 |
 | `cPS2ExecutionMan::_timerFunction(void *)` | Matching | 95.45% | 88 |
@@ -6696,7 +6696,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_PAUSE_OPTIONS::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 99.67% | 120 |
 | `cOVTemplate_PauseMenu::setPDAIconColor(int, bool)` | Matching | 99.66% | 232 |
 | `cOVState_PAUSE_ONLINE_ERROR::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.58% | 192 |
-| `cOVTemplate_PauseMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.38% | 1192 |
+| `cOVTemplate_PauseMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.41% | 1192 |
 | `cOVTemplate_PauseMenu::onCreateScreen` | Matching | 99.26% | 736 |
 | `cOVTemplate_PauseMenu::onUpdate` | Matching | 98.83% | 448 |
 | `cOVState_PAUSE_ONLINE_ERROR::onCreateScreen` | Matching | 98.61% | 1008 |
@@ -6704,8 +6704,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_PAUSE_ONLINE_ERROR::setCancelHighLight(bool)` | Matching | 98.29% | 304 |
 | `cOVState_PAUSE_OPTIONS::onPreRender2D` | Matching | 98.06% | 312 |
 | `cOVState_PAUSE_ONLINE_ERROR::doContinueCancel(cUIThing *, unsigned int)` | Matching | 97.81% | 192 |
-| `cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool)` | Matching | 97.68% | 224 |
-| `cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool)` | Matching | 97.60% | 200 |
+| `cOVState_PAUSE_ONLINE_ERROR::enableCancelButton(bool)` | Matching | 97.80% | 200 |
+| `cOVState_PAUSE_ONLINE_ERROR::setContinueOptionVisible(bool)` | Matching | 97.77% | 224 |
 | `cOVState_PAUSE_ONLINE::onCreateScreen` | Matching | 97.20% | 160 |
 | `cOVState_PAUSE_ONLINE_ERROR::displayPingReceived` | Matching | 97.00% | 160 |
 | `cOVState_PAUSE_ONLINE_ERROR::displayPingTimedOut` | Matching | 96.84% | 152 |
@@ -15666,13 +15666,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cGraphicsMan::SetTextureRefs(int, tTextureRef const *)` | Matching | 100.00% | 56 |
-| `cGraphicsMan::GetTextureID(char *)` | Matching | 100.00% | 456 |
 | `cGraphicsMan::InitTextureFiles(int, char const **)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::update` | Matching | 100.00% | 8 |
 | `cGraphicsMan::UploadTextures` | Matching | 100.00% | 40 |
 | `cGraphicsMan::PurgeTextures` | Matching | 100.00% | 40 |
 | `cGraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 100.00% | 16 |
 | `cGraphicsMan::FlushRenderer` | Matching | 99.94% | 136 |
+| `cGraphicsMan::GetTextureID(char *)` | Matching | 99.91% | 456 |
 | `cGarbageMan::Update` | Matching | 99.90% | 168 |
 | `cGraphicsMan::cGraphicsMan(void)` | Matching | 99.59% | 992 |
 | `cGraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Matching | 99.47% | 760 |
@@ -18720,8 +18720,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBankSys::SFX_End` | Matching | 99.61% | 1184 |
 | `cBankSys::Play2DCallbackWithPitchMult(cMonitorInstance *)` | Matching | 99.52% | 864 |
 | `cBankSys::Play2DCallback(cMonitorInstance *)` | Matching | 99.50% | 832 |
-| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.93% | 416 |
 | `cBankSys::~cBankSys(void)` | Matching | 98.82% | 376 |
+| `cBankSys::cBankSys(int, int, eSOUNDDEF_MODE)` | Matching | 98.74% | 416 |
 
 ### `sound/controller`
 
@@ -19250,7 +19250,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cSSXAudio::SetMusicMode(int)` | Matching | 100.00% | 856 |
 | `cSSXAudio::func_0028C8C0(int)` | Matching | 100.00% | 8 |
-| `cSSXAudio::PlayPeakTransition` | Matching | 100.00% | 176 |
 | `cSSXAudio::PlayPeakSong(int)` | Matching | 100.00% | 144 |
 | `cSSXAudio::ExitMusicZone(int, cRider *)` | Matching | 100.00% | 152 |
 | `cSSXAudio::GetMusicZone` | Matching | 100.00% | 8 |
@@ -19258,21 +19257,22 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::TryStartRandomSong` | Matching | 100.00% | 32 |
 | `cSSXAudio::DJIntroCallback(cMonitorInstance *)` | Matching | 100.00% | 832 |
 | `cSSXAudio::func_0028E888` | Matching | 100.00% | 56 |
-| `cSSXAudio::SetFrontEndMusicState(int)` | Matching | 100.00% | 192 |
 | `cSSXAudio::ExitMap(bool)` | Matching | 100.00% | 136 |
 | `cSSXAudio::MusicDeInit` | Matching | 100.00% | 56 |
 | `cSSXAudio::ReactToWPMusicEvent(cRider *, tWPInGameData *)` | Matching | 99.87% | 1384 |
+| `cSSXAudio::SetFrontEndMusicState(int)` | Matching | 99.79% | 192 |
+| `cSSXAudio::PlayPeakTransition` | Matching | 99.77% | 176 |
 | `cSSXAudio::MUSIC_Play(char const *, int, float *, int)` | Matching | 99.74% | 168 |
 | `cSSXAudio::ReplayMusicStart` | Matching | 99.69% | 192 |
-| `cSSXAudio::StartEventMusic(int, int, int, int)` | Matching | 99.68% | 1264 |
 | `cSSXAudio::MusicBeatCallback(cMonitorInstance *)` | Matching | 99.65% | 1168 |
-| `cSSXAudio::UpdateMusicRequest` | Matching | 99.62% | 1040 |
 | `cSSXAudio::StartRandomSong(int)` | Matching | 99.52% | 336 |
 | `cSSXAudio::StartLoadScreenLoop` | Matching | 99.51% | 816 |
-| `cSSXAudio::OnScriptMusicEvent(int, int)` | Matching | 99.42% | 1744 |
+| `cSSXAudio::StartEventMusic(int, int, int, int)` | Matching | 99.49% | 1264 |
 | `cSSXAudio::NextMapSong` | Matching | 99.42% | 344 |
-| `cSSXAudio::PlayPodiumTheme` | Matching | 99.03% | 416 |
+| `cSSXAudio::OnScriptMusicEvent(int, int)` | Matching | 99.40% | 1744 |
+| `cSSXAudio::UpdateMusicRequest` | Matching | 99.38% | 1040 |
 | `cSSXAudio::SetPlaylist(unsigned long)` | Matching | 98.86% | 352 |
+| `cSSXAudio::PlayPodiumTheme` | Matching | 98.84% | 416 |
 | `cSSXAudio::UpdateMusic` | Partial | 98.80% | 1152 |
 | `cSSXAudio::PickRandomSong` | Matching | 98.57% | 280 |
 | `cSSXAudio::EnterMusicZone(int, cRider *)` | Matching | 98.53% | 272 |
@@ -21275,7 +21275,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cStreamMan::processChunk(int &, char *&)` | Matching | 99.53% | 864 |
 | `cStreamMan::update` | Matching | 98.95% | 384 |
 | `cStreamMan::cancelStreamRequest(unsigned int)` | Matching | 94.44% | 72 |
-| `cStreamMan::init(char const *, cWorldCache *)` | Matching | 93.75% | 64 |
+| `cStreamMan::init(char const *, cWorldCache *)` | Matching | 92.50% | 64 |
 | `cStreamMan::decompressChunk(char *, int, char const *)` | Matching | 87.50% | 32 |
 
 ### `world/world`
