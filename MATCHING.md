@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,907 | 98.92% |
-| Partial | 150 | 1.07% |
+| Matching | 13,908 | 98.93% |
+| Partial | 149 | 1.06% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,832,988 of 3,135,756 bytes (90.34%).
+Code matched: 2,834,092 of 3,135,756 bytes (90.38%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -54,7 +54,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/messagecenter` | 83 | 1 | 0 | 84 |
 | `main/gamestate` | 82 | 1 | 0 | 83 |
 | `main/visualeffectsmenu` | 80 | 0 | 0 | 80 |
-| `fe/festatenetchallenge` | 76 | 3 | 0 | 79 |
+| `fe/festatenetchallenge` | 77 | 2 | 0 | 79 |
 | `ai/ridermetrix` | 77 | 0 | 0 | 77 |
 | `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
 | `inline/festaterewards_1DF9D8` | 73 | 0 | 0 | 73 |
@@ -5489,7 +5489,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetchallenge`
 
-76 matching, 3 partial, 0 not started (79 total)
+77 matching, 2 partial, 0 not started (79 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5503,6 +5503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChatRoom::onGainTransition(bool)` | Matching | 99.97% | 152 |
 | `cFEStateOnlineCharacterSelect::onGainTransition(bool)` | Matching | 99.97% | 144 |
 | `cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine *, cUIState *)` | Matching | 99.96% | 184 |
+| `cFEStateChallengePopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.89% | 1104 |
 | `cFEStateChatRoom::updatePlayerList` | Matching | 99.83% | 304 |
 | `cFEStateChatRoom::addChatMessage(tChatMessage *)` | Matching | 99.81% | 208 |
 | `cFEStateChatRoom::onKeyboardDone` | Matching | 99.80% | 184 |
@@ -5524,7 +5525,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChallengePopup::showChallengeOptions` | Matching | 99.25% | 160 |
 | `cFEStateChatRoom::showPlayerInfo(int)` | Matching | 99.22% | 1312 |
 | `cFEStateChallengeReceivedPopup::onCreateScreen` | Matching | 99.16% | 592 |
-| `cFEStateChallengePopup::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.09% | 1104 |
 | `cFEStateChatRoom::fillPlayerRow(int, bool)` | Matching | 99.09% | 600 |
 | `cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.03% | 600 |
 | `cFEStateChatRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 98.99% | 568 |
@@ -6498,7 +6498,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderBitmap(cTextureElement *, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.04% | 424 |
 | `cOVStateHUD1P::renderTime(int, int, int, int, int, cOVStateHUD1P::tHUDDef const *, int, int, t2Vector const *, t2Vector const *, tARGB const *)` | Matching | 98.96% | 384 |
 | `cOVStateHUD1P::renderQuad(t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 98.91% | 376 |
-| `cOVStateHUD1P::onUpdate` | Partial | 98.01% | 6336 |
+| `cOVStateHUD1P::onUpdate` | Partial | 98.23% | 6336 |
 | `cOVStateHUD1P::cOVStateHUD1P(cUIEngine *, int)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::calcElemPos(t2Vector &, t2Vector const &, t2Vector const &, t2Vector const &, int, int, int)` | Matching | 97.37% | 152 |
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
@@ -6609,8 +6609,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::isMapEventLocked(eBEGameEvent, eBEPeakID)` | Matching | 98.26% | 232 |
 | `cOVState_MAP::hideIndicators` | Matching | 97.83% | 184 |
 | `cUITemplate_MAP::onInputAlways(cUIInput *)` | Matching | 97.70% | 184 |
+| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.65% | 3728 |
 | `cUITemplate_MAP::onWidgetCreate(cUIThing *)` | Matching | 97.47% | 160 |
-| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 97.37% | 3728 |
 | `cOVState_TRANSPORT::onCreateScreen` | Matching | 96.88% | 128 |
 | `cUITemplate_MAP::getMedalStr(int)` | Matching | 96.57% | 168 |
 | `cOVState_MAP::setupScreenExit` | Matching | 96.43% | 112 |
