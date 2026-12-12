@@ -9,6 +9,14 @@
 #include "libpad.h"
 #include "string.h"
 
+#ifndef SKIP_ASM
+// .sdata: the small literals and file data the asm functions reach by name (strings, words; the C++ bodies
+// emit their own). Each object is at most 8 bytes, like everything GCC puts in .sdata.
+char D_004A3FB0[] = "PS2Pad";
+unsigned int D_004A3FB8 = 0xFFFF0100;
+unsigned int D_004A3FBC = 0xFFFF;
+#endif
+
 INCLUDE_ASM("input/ps2pad", __13cPS2PadDeviceii);
 #ifdef SKIP_ASM
 cPS2PadDevice::cPS2PadDevice(int port, int slot)

@@ -11,6 +11,12 @@
 #include <string.h>
 #include <stdio.h>
 
+#ifndef SKIP_ASM
+// .sdata: the small literals and file data the asm functions reach by name (strings, words; the C++ bodies
+// emit their own). Each object is at most 8 bytes, like everything GCC puts in .sdata.
+char D_004A3898[] = "mutex";
+#endif
+
 INCLUDE_ASM("util/gamelink_real", gameLinkGetTick__Fv);
 #ifdef SKIP_ASM
 int gameLinkGetTick()

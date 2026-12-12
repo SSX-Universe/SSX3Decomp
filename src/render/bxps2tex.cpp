@@ -6,6 +6,89 @@
 #include "eamath.h"
 #include "render/ps2scratchpad.h"
 
+#ifndef SKIP_ASM
+// .sdata: the small literals and file data the asm functions reach by name (strings, words; the C++ bodies
+// emit their own). Each object is at most 8 bytes, like everything GCC puts in .sdata.
+char D_004A4060[] = "TempTex";
+char D_004A4068[] = "LockTex";
+unsigned int D_004A4070 = 0x2;
+unsigned int D_004A4074 = 0x0;
+unsigned int D_004A4078 = 0x0;
+unsigned int D_004A407C = 0x2;
+unsigned int D_004A4080 = 0x2;
+unsigned int D_004A4084 = 0x0;
+unsigned int D_004A4088 = 0x1;
+unsigned int D_004A408C = 0x20;
+unsigned int D_004A4090 = 0x0;
+unsigned int D_004A4094 = 0x2;
+unsigned int D_004A4098 = 0x20;
+unsigned int D_004A409C = 0x0;
+unsigned int D_004A40A0 = 0x3;
+unsigned int D_004A40A4 = 0x20;
+unsigned int D_004A40A8 = 0x0;
+unsigned int D_004A40AC = 0x8;
+unsigned int D_004A40B0 = 0x20;
+unsigned int D_004A40B4 = 0x0;
+unsigned int D_004A40B8 = 0x1;
+unsigned int D_004A40BC = 0x20;
+unsigned int D_004A40C0 = 0x0;
+unsigned int D_004A40C4 = 0x2;
+unsigned int D_004A40C8 = 0x17;
+unsigned int D_004A40CC = 0x1;
+unsigned int D_004A40D0 = 0x1;
+unsigned int D_004A40D4 = 0x16;
+unsigned int D_004A40D8 = 0x1;
+unsigned int D_004A40DC = 0x2;
+unsigned int D_004A40E0 = 0x14;
+unsigned int D_004A40E4 = 0x1;
+unsigned int D_004A40E8 = 0x8;
+unsigned int D_004A40EC = 0xC;
+unsigned int D_004A40F0 = 0x1;
+unsigned int D_004A40F4 = 0x5;
+unsigned int D_004A40F8 = 0x2;
+unsigned int D_004A40FC = 0x1;
+unsigned int D_004A4100 = 0x1;
+unsigned int D_004A4104 = 0x20;
+unsigned int D_004A4108 = 0x0;
+unsigned int D_004A410C = 0x2;
+unsigned int D_004A4110 = 0x0;
+unsigned int D_004A4114 = 0x1;
+unsigned int D_004A4118 = 0x13;
+unsigned int D_004A411C = 0xA;
+unsigned int D_004A4120 = 0x2;
+unsigned int D_004A4124 = 0x5;
+unsigned int D_004A4128 = 0x5;
+unsigned int D_004A412C = 0x2;
+unsigned int D_004A4130 = 0x4;
+unsigned int D_004A4134 = 0x6;
+unsigned int D_004A4138 = 0x0;
+unsigned int D_004A413C = 0x2;
+unsigned int D_004A4140 = 0xA;
+unsigned int D_004A4144 = 0x0;
+unsigned int D_004A4148 = 0x8;
+unsigned int D_004A414C = 0xC;
+unsigned int D_004A4150 = 0x0;
+unsigned int D_004A4154 = 0x5;
+unsigned int D_004A4158 = 0x0;
+unsigned int D_004A415C = 0x2;
+unsigned int D_004A4160 = 0x3;
+unsigned int D_004A4164 = 0x20;
+unsigned int D_004A4168 = 0x0;
+unsigned int D_004A416C = 0x2;
+unsigned int D_004A4170 = 0x20;
+unsigned int D_004A4174 = 0x0;
+unsigned int D_004A4178 = 0x1E;
+unsigned int D_004A417C = 0x0;
+unsigned int D_004A4180 = 0x3;
+unsigned int D_004A4184 = 0x5;
+unsigned int D_004A4188 = 0x20;
+unsigned int D_004A418C = 0x0;
+unsigned int D_004A4190 = 0x1;
+unsigned int D_004A4194 = 0x20;
+unsigned int D_004A4198 = 0x0;
+unsigned int D_004A419C = 0x0;
+#endif
+
 // A texture memory DMA packet (0x22 quadwords).
 
 // The bytes a width x height texture level of the given depth takes in GS memory: at least one page, rounded up

@@ -25,6 +25,19 @@
 #include "ai/player.h"
 #include "bx/memman.h"
 
+#ifndef SKIP_ASM
+// .sdata: the small literals and file data the asm functions reach by name (strings, words; the C++ bodies
+// emit their own). Each object is at most 8 bytes, like everything GCC puts in .sdata.
+char D_004A3BE8[] = "Counter";
+char D_004A3BF0[] = "Boost";
+char D_004A3BF8[] = "Object";
+unsigned int D_004A3C00 = 0x1;
+unsigned int D_004A3C04 = 0x1;
+char D_004A3C08[] = "Flag";
+unsigned int D_004A3C10 = 0x1;
+unsigned int D_004A3C14 = 0x0;
+#endif
+
 // The script functions that give a moving instance a particle effect, a position, a parent or child, a spline,
 // a texture scroll or flip, or a boost (PSP names and file order: they follow AddRollerFunc). The PSP build stubs
 // out MakeParticleFunc and AddParticleFunc.
