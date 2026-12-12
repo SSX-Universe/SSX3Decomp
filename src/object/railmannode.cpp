@@ -7,16 +7,6 @@
 #include "object/spline3d.h"
 #include "intersect/bxnash.h"
 
-// .sdata
-cRailManNode* cRailManNode::ActiveNode = 0;
-#ifndef SKIP_ASM
-// The literals and file data the asm functions reach by name (the C++ bodies emit their own).
-unsigned int D_004A4044 = 0x0;
-char D_004A4048[] = "RailMan";
-unsigned int D_004A4050 = 0x0;
-unsigned int D_004A4054 = 0x0;
-#endif
-
 INCLUDE_ASM("object/railmannode", __12cRailManNodei);
 #ifdef SKIP_ASM
 cRailManNode::cRailManNode(const int id) : cSortObjNode(id, ATYPE_RAILMAN)

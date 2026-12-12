@@ -4,15 +4,6 @@
 #include "world/chunkresolve.h"
 #include "eamath.h"
 
-#ifndef SKIP_ASM
-// .sdata: the literals and file data the asm functions reach by name (the C++ bodies emit their own).
-char D_004A3B08[] = "neck";
-unsigned int D_004A3B10 = 0x2;
-unsigned int D_004A3B14 = 0x1;
-#endif
-// .sdata
-int cLensFxMan::mbDrawSun = 1;
-
 // Set while the lens effect manager exists (small data, unnamed).
 
 // The world radius of a halo of the given type (bits 4-6 of its flags). Out of line in the PSP build, where it

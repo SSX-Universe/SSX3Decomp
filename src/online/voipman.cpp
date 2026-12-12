@@ -7,15 +7,6 @@
 #include "dirtysock.h"
 #include "bx/bxlist.h"
 
-// .sdata
-int gVoipLevel = 75;
-#ifndef SKIP_ASM
-// Three zero words after it that nothing in the asm names.
-unsigned int D_004A33FC = 0x0;
-unsigned int D_004A3400 = 0x0;
-unsigned int D_004A3404 = 0x0;
-#endif
-
 INCLUDE_ASM("online/voipman", createVoipMan__Fv);
 #ifdef SKIP_ASM
 void createVoipMan()

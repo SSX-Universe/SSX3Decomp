@@ -6,20 +6,6 @@
 #include "bx/bxutil.h"
 #include "util/menu.h"
 
-#ifndef SKIP_ASM
-// .sdata: a literal the asm reaches by name (the C++ bodies emit their own).
-char D_004A3B20[] = "SnowBox";
-#endif
-// .sdata
-float gBoardTrailTime = 0.0f;   // boardtrailfx.h
-float kBoardTrailRate = 5.0f;
-float gUStart = 0.0f;
-float gUEnd = 1.0f;
-float gUWidth = 1.0f;
-float gVStart = 0.0f;
-float gVEnd = 1.0f;
-float gVHeight = 1.0f;
-
 INCLUDE_ASM("visualfx/transitions", FigureOutTransitionUVs__Fv);
 #ifdef SKIP_ASM
 // The transition texture's vertical UV range from the TV display format: its start, its end (start + scale) and

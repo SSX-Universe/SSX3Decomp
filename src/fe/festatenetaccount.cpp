@@ -37,11 +37,6 @@
 #include "sound/audiointerface.h"
 #include "sound/ssxaudio.h"
 
-#ifndef SKIP_ASM
-// .sdata: a literal the asm reaches by name (the C++ bodies emit their own).
-char D_004A1A78[] = "Blank";
-#endif
-
 extern int gFEPath;
 extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
