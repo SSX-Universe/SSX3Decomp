@@ -565,7 +565,9 @@ void cOVStateHUD1P::onUpdate()
     }
 
     if (mRenderFlags & 0x10000) {
-        if (mBigRadioAnimFrame < 0.0f) {
+        float frame = mBigRadioAnimFrame;
+        float lineHeight = 0.0f;
+        if (frame < 0.0f) {
             mBigRadioAnimFrame = 0.0f;
             mBigRadioBkgdAnimFrame = 0.0f;
             mBigRadioTextAnimFrame = 0.0f;
@@ -582,7 +584,7 @@ void cOVStateHUD1P::onUpdate()
             Unknown428->setScale(small);
             mpHUDFont->setShadowOffset(zero);
             Unknown428->setShadowOffset(zero);
-            float lineHeight = Unknown428->getMaxCharHeight() * scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
+            lineHeight = Unknown428->getMaxCharHeight() * scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             cSSXAudio* audio = cAudioInterface::bxAudio();
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, kpBigRadioFirstLine);
             mBigRadioText[mBigRadioTextLinesNum].width =
@@ -590,8 +592,7 @@ void cOVStateHUD1P::onUpdate()
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
                 width = mBigRadioText[mBigRadioTextLinesNum].width;
             }
-            height = cfm_sav::FE_HUD_BigRadio_kBigRadioTextHeaderHeight;
-            mBigRadioText[mBigRadioTextLinesNum].height = height;
+            height = mBigRadioText[mBigRadioTextLinesNum].height = cfm_sav::FE_HUD_BigRadio_kBigRadioTextHeaderHeight;
             mBigRadioTextLinesNum++;
             const char* title = audio->GetMusicSys()->GetSongName(-1);
             do {
@@ -604,8 +605,9 @@ void cOVStateHUD1P::onUpdate()
                 }
                 mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
                 height += mBigRadioText[mBigRadioTextLinesNum].height;
-                mBigRadioTextLineSongIndexMax = mBigRadioTextLinesNum++;
+                mBigRadioTextLinesNum++;
             } while (title);
+            mBigRadioTextLineSongIndexMax = mBigRadioTextLinesNum - 1;
             height += cfm_sav::FE_HUD_BigRadio_kBigRadioTextBreakLineHeight;
             mBigRadioText[mBigRadioTextLineSongIndexMax].height += cfm_sav::FE_HUD_BigRadio_kBigRadioTextBreakLineHeight;
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongArtist(-1));
@@ -615,7 +617,8 @@ void cOVStateHUD1P::onUpdate()
                 width = mBigRadioText[mBigRadioTextLinesNum].width;
             }
             mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
-            height += mBigRadioText[mBigRadioTextLinesNum++].height;
+            height += mBigRadioText[mBigRadioTextLinesNum].height;
+            mBigRadioTextLinesNum++;
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongAlbum(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
                 Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
@@ -624,17 +627,16 @@ void cOVStateHUD1P::onUpdate()
             }
             mBigRadioText[mBigRadioTextLinesNum].height = lineHeight;
             height += mBigRadioText[mBigRadioTextLinesNum++].height;
-            t2Vector one(1.0f, 1.0f);
-            small.y = 2.0f;
             small.x = 2.0f;
+            small.y = 2.0f;
             mBigRadioBkgdSize.x = width + 40.0f;
             mBigRadioBkgdSize.y = height + 28.00471306f;
-            mpHUDFont->setScale(one);
-            Unknown428->setScale(one);
+            mpHUDFont->setScale(t2Vector(1.0f, 1.0f));
+            Unknown428->setScale(t2Vector(1.0f, 1.0f));
             mpHUDFont->setShadowOffset(small);
             Unknown428->setShadowOffset(small);
         } else {
-            float frame = mBigRadioAnimFrame += 0.01666666754f;
+            frame = mBigRadioAnimFrame += 0.01666666754f;
             if (frame < 0.400000006f) {
                 mBigRadioTextAnimFrame = 0.0f;
                 mBigRadioBkgdAnimFrame = frame * 2.5f;
@@ -740,8 +742,8 @@ void cOVStateHUD1P::onUpdate()
                 ticks = static_cast<unsigned int>(SSXApp->getGameManager()->uiTimeLimit * 0.01666666754f) * 60 - ticks;
             }
         } else {
-            ticks = wscript->MissionTicks;
             countDown = wscript->MissionTicksDir < 0;
+            ticks = wscript->MissionTicks;
             mRenderFlags |= 8;
         }
         if (ticks <= 0) {
@@ -755,7 +757,9 @@ void cOVStateHUD1P::onUpdate()
             if (!(mRenderFlags & 8)) {
                 mTimeSecFrac = 0;
                 if (countDown) {
-                    whole += ticks - whole * 60 > 0;
+                    if (ticks - whole * 60 > 0) {
+                        whole++;
+                    }
                 }
             } else {
                 mTimeSecFrac = static_cast<int>((secs - whole) * 100.0f);

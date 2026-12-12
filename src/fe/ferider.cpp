@@ -825,8 +825,8 @@ INCLUDE_ASM("fe/ferider", updateModelsLoad__8cFERider);
 #ifdef SKIP_ASM
 // Once every equipped item's model file has loaded, adds the model part each item names from its file and
 // releases the files (unnamed: no PSP method fits). True when all were in.
-// 98.47%: getBolt's index * 0x38 + base loads the table pointer after the multiply where retail loads it before
-// (see docs/problematic_functions.md).
+// The inner loop takes its slot from the index and the model pointer into a local: with fewer than 65 insns in
+// that loop, loop.c hoists getBoltAt's `li 56` out of it and the bolt index lands in v1 instead of a0.
 bool cFERider::updateModelsLoad()
 {
     if (mDoneLoadingModels) {
@@ -855,19 +855,21 @@ bool cFERider::updateModelsLoad()
                 if (data) {
                     archive.attachConstArchive(data);
                 }
-                for (int j = i; j < count; j++, slot++) {
-                    if (gpBoltFileIndexManager->getIndexB(mProfileIndex, slot->Unknown0) == file) {
+                for (int j = i; j < count; j++) {
+                    tBEProfileSlot* other = &career->Unknown290[j];
+                    if (gpBoltFileIndexManager->getIndexB(mProfileIndex, other->Unknown0) == file) {
                         if (data) {
-                            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCharID, slot->Unknown0);
+                            tCharBolt* bolt = cBEBoltInterface::getBoltDB()->getBolt(mCharID, other->Unknown0);
                             if (bolt->Unknown18[0]) {
                                 tMdfModelHeader* part = archive.getModelPart(bolt->Unknown18[0]);
                                 if (part) {
-                                    mpAnimModel->addModelPartLOD(0, part, bolt->Unknown01);
+                                    cAnimModel* model = mpAnimModel;
+                                    model->addModelPartLOD(0, part, bolt->Unknown01);
                                 }
                             }
                         }
                         files->releaseFile(mCharID, file);
-                        gpBoltFileIndexManager->setIndexB(mProfileIndex, slot->Unknown0, -1);
+                        gpBoltFileIndexManager->setIndexB(mProfileIndex, other->Unknown0, -1);
                     }
                 }
             }
