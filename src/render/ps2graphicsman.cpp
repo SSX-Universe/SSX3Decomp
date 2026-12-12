@@ -1013,6 +1013,7 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
     p += 12;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
 }
 #endif
 
@@ -1107,6 +1108,7 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
     }
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
 }
 #endif
 
@@ -1434,6 +1436,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices)
     }
     VifPtr = reinterpret_cast<unsigned long*>(ring->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
 }
@@ -1525,6 +1528,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     }
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
 }
 #endif
 
@@ -1972,6 +1976,7 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
     }
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, true);
+    VifPtr += 2;
     m_pCurrentDrawState->clearUnknown0Bits6();
     m_pCurrentDrawState->clearUnknownC();
 }
@@ -2701,6 +2706,7 @@ bool cPS2GraphicsMan::RestoreFrameLock()
     p += 14;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, true);
+    VifPtr += 2;
     return false;
 }
 #endif
@@ -3115,7 +3121,7 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 90.48%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
+// 91.21%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
@@ -3437,8 +3443,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                                                                                 reinterpret_cast<unsigned int>(end));
                     VifPtr = end + 2;
                 } else {
-                    VifPtr = end;
                     AddDMAToWorld(start, end, false);
+                    VifPtr = end + 2;
                 }
             } else {
                 PushDrawState();
@@ -3447,8 +3453,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 m_pCurrentDrawState->alphaSortRef(key);
                 m_pCurrentDrawState->blendMode(3);
                 m_pCurrentDrawState->blendMode(3, 1);
-                VifPtr = end;
                 AddDMAToWorld(start, end, false);
+                VifPtr = end + 2;
                 PopDrawState();
                 PushDrawState();
                 m_pCurrentDrawState->depthTestMode(1);
@@ -3456,8 +3462,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 m_pCurrentDrawState->alphaTestRef(0x14);
                 m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(static_cast<int>(alpha * 128.0f)), 0);
                 m_pCurrentDrawState->blendMode(0xB);
-                VifPtr = end;
                 AddDMAToWorld(start, end, true);
+                VifPtr = end + 2;
                 PopDrawState();
             }
         }
@@ -3545,6 +3551,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
         ComputeNetMatrix();
     }
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     PopDrawState();
 }
 #endif
@@ -3646,6 +3653,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
         q += 2;
         VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
         AddDMAToWorld(start, VifPtr, false);
+        VifPtr += 2;
     }
     CurrentDrawState()->clearUnknown0Bits6();
     CurrentDrawState()->clearUnknownC();
@@ -3748,6 +3756,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
         q += 2;
         VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
         AddDMAToWorld(start, VifPtr, false);
+        VifPtr += 2;
     }
     CurrentDrawState()->clearUnknown0Bits6();
     CurrentDrawState()->clearUnknownC();
@@ -3786,6 +3795,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     SetAlphaSort(0, 0);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
@@ -3826,6 +3836,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     SetAlphaSort(0, 0);
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
@@ -3963,6 +3974,7 @@ void cPS2GraphicsMan::RenderSplineFast(const t4Matrix& matrix, const tARGB& colo
     p += 22;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
 }
 #endif
 
@@ -5806,6 +5818,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     }
 
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     CurrentDrawState()->clearUnknown0Bits6();
     CurrentDrawState()->clearUnknownC();
     SetDefaultDrawState();
@@ -5992,6 +6005,7 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
         SendWakeRibbon(verts, currentLine, maxLines, numLines, i, i + 1, taperStart, taperStep);
     }
     AddDMAToWorld(start, VifPtr, false);
+    VifPtr += 2;
     CurrentDrawState()->Unknown0[0] &= ~0x3C0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetDefaultDrawState();

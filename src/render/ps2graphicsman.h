@@ -272,7 +272,8 @@ public:
     virtual void RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines, int numLines,
                                  float taperStart, float taperStep);
     // July 17 prototype inline: queues the packet from start to end with the current draw state and scissor.
-    // Retail skips it when the queue is full (the prototype asserts) and then steps past a quadword.
+    // Retail skips it when the queue is full (the prototype asserts). The caller steps VifPtr past a quadword
+    // (the July 17 out-of-line copy has no step).
     void AddDMAToWorld(unsigned long* start, unsigned long* end, bool flag)
     {
         cPS2DeferManager* deferMan = mpDeferMan;
@@ -289,7 +290,6 @@ public:
             packet->Unknown1C = unknown;
             packet->Flag = flag;
         }
-        VifPtr += 2;
     }
     // Unnamed: fits the window to the screen and stores it in Scissor.
     void SetScissorFromWindow(float x, float y, float w, float h);
