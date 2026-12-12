@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,887 | 98.78% |
-| Partial | 170 | 1.21% |
+| Matching | 13,890 | 98.80% |
+| Partial | 167 | 1.19% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,806,156 of 3,135,756 bytes (89.49%).
+Code matched: 2,807,836 of 3,135,756 bytes (89.54%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,11 +31,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 172 | 1 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
-| `render/ps2graphicsman` | 125 | 9 | 0 | 134 |
+| `render/ps2graphicsman` | 126 | 8 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 121 | 4 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
-| `fe/festaterewards` | 117 | 2 | 0 | 119 |
+| `fe/festaterewards` | 118 | 1 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
 | `camera/race/racealgorithms` | 111 | 2 | 0 | 113 |
@@ -186,7 +186,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/aistate` | 23 | 0 | 0 | 23 |
 | `bx/ps2main` | 23 | 0 | 0 | 23 |
 | `fe/fereal` | 23 | 0 | 0 | 23 |
-| `fe/festatememcard` | 22 | 1 | 0 | 23 |
+| `fe/festatememcard` | 23 | 0 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `inline/uitextscroll_3A62A0` | 23 | 0 | 0 | 23 |
 | `main/gamerender` | 21 | 2 | 0 | 23 |
@@ -5347,19 +5347,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatememcard`
 
-22 matching, 1 partial, 0 not started (23 total)
+23 matching, 0 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateMemCard::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 8 |
 | `cFEStateMemCard::onInputBegin(cUIInput *)` | Matching | 100.00% | 8 |
+| `cFEStateMemCard::onPopupEvent(cUIState *, unsigned int)` | Matching | 99.97% | 296 |
 | `cFEStateMemCard::updateDone` | Matching | 99.95% | 152 |
 | `cFEStateMemCard::showNoCardAtStart` | Matching | 99.93% | 480 |
 | `cFEStateMemCard::callbackConfirmNoFreeBlocks` | Matching | 99.93% | 392 |
 | `cFEStateMemCard::callbackLoadReady` | Matching | 99.91% | 440 |
 | `cFEStateMemCard::updateFreeSpaceCheckState` | Matching | 99.91% | 472 |
 | `cFEStateMemCard::callbackFileNotFound` | Matching | 99.86% | 56 |
-| `cFEStateMemCard::onPopupEvent(cUIState *, unsigned int)` | Partial | 99.84% | 296 |
 | `cFEStateMemCard::callbackSysRecheckFile` | Matching | 99.81% | 64 |
 | `cFEStateMemCard::startSettingsRead` | Matching | 99.74% | 280 |
 | `cFEStateMemCard::startProfileRead` | Matching | 98.58% | 368 |
@@ -6078,7 +6078,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-117 matching, 2 partial, 0 not started (119 total)
+118 matching, 1 partial, 0 not started (119 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6102,13 +6102,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateVideoPlayer::Stop` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::onUpdate` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::showPassFront` | Matching | 100.00% | 96 |
+| `cFEStatePeakRoom::updateMedalsList(int)` | Matching | 100.00% | 744 |
 | `cFEStateTrophyRoom::updateStats(int)` | Matching | 100.00% | 136 |
 | `cFEStateRewardsRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 192 |
 | `setChallengeName(cUIText*, int, int, int)` | Matching | 99.99% | 648 |
 | `cFEStateTrophyRoom::loadTextures` | Matching | 99.98% | 264 |
 | `cFEStateRewardGalleryBase::updateIconsLoad` | Matching | 99.98% | 232 |
 | `cFEStateRewardGalleryBase::allocIcons(tShapeFile *)` | Matching | 99.98% | 200 |
-| `cFEStatePeakRoom::updateMedalsList(int)` | Partial | 99.98% | 744 |
 | `cFEStateMountainRoom::onInputBegin(cUIInput *)` | Matching | 99.97% | 160 |
 | `cFEStateRewardGalleryBase::onInputBegin(cUIInput *)` | Matching | 99.97% | 1456 |
 | `cFEStateTrophyRoom::purgeTextures` | Matching | 99.95% | 168 |
@@ -15825,7 +15825,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::BuildVifCache(int, int)` | Matching | 99.34% | 640 |
 | `cPS2BezierMan::QueueSparkles(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
-| `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Partial | 98.25% | 944 |
+| `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Partial | 98.61% | 944 |
 | `cPS2BezierMan::DrawPatches` | Partial | 96.42% | 4640 |
 | `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
 | `cBezierMan::construct` | Matching | 92.86% | 56 |
@@ -15854,7 +15854,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-125 matching, 9 partial, 0 not started (134 total)
+126 matching, 8 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15930,11 +15930,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex **, int, int, int, int, int, float, float)` | Matching | 99.59% | 1040 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
 | `cPS2GraphicsMan::ApplyDisplayMode(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Partial | 99.45% | 1024 |
+| `cPS2GraphicsMan::ComputeNetMatrix` | Matching | 99.38% | 640 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Matching | 99.35% | 648 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
 | `cPS2GraphicsMan::RenderSplineFast(t4Matrix const &, tARGB const &, int)` | Matching | 99.28% | 608 |
 | `cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex **, int, int, int, int, float, float)` | Matching | 99.27% | 552 |
-| `cPS2GraphicsMan::ComputeNetMatrix` | Partial | 99.24% | 640 |
 | `cPS2GraphicsMan::RestoreFrameLock` | Matching | 99.22% | 536 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Matching | 98.98% | 392 |
