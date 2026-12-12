@@ -1222,6 +1222,12 @@ int cOVState_BASSSP_QUAL_FINISHOV::handleEvent(int event, void* data)
 
 INCLUDE_ASM("fe/ovstateeventresults", onCreateScreen__30cOVState_PEAKCHALLENGE_RESULTS);
 #ifdef SKIP_ASM
+// A rider's finishing place; going through a call keeps the four place tests apart.
+static inline int finishPlace(int rider)
+{
+    return cGameModeMan::iRanking[rider];
+}
+
 // The peak challenge results: the target and the rider's time or score, the verdict text and the option buttons.
 void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
 {
@@ -1281,16 +1287,8 @@ void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
     }
 
     cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
-    int medal = cGameModeMan::iRanking[human];
-    // Medals 0-3 are wins. Separate tests keep retail's ==0/==1/==2/!=3 branch chain (an || folds into a range test).
-    if (medal == 0)
-        goto won;
-    if (medal == 1)
-        goto won;
-    if (medal == 2)
-        goto won;
-    if (medal == 3) {
-    won:
+    // Places 0-3 are wins.
+    if (finishPlace(human) == 0 || finishPlace(human) == 1 || finishPlace(human) == 2 || finishPlace(human) == 3) {
         help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
     } else if (static_cast<unsigned int>(event - 6) < 3) {
         help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
