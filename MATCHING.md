@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,881 | 98.73% |
-| Partial | 176 | 1.25% |
+| Matching | 13,882 | 98.74% |
+| Partial | 175 | 1.24% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,792,148 of 3,135,756 bytes (89.04%).
+Code matched: 2,792,948 of 3,135,756 bytes (89.07%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -66,7 +66,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festateoptions` | 63 | 0 | 0 | 63 |
 | `object/movenode` | 63 | 0 | 0 | 63 |
 | `snd/ps2/snddrv` | 59 | 3 | 0 | 62 |
-| `ai/ai` | 59 | 1 | 0 | 60 |
+| `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
 | `fe/ovstatemap` | 56 | 3 | 0 | 59 |
 | `fe/festatenetmessenger` | 58 | 0 | 0 | 58 |
@@ -1031,7 +1031,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/ai`
 
-59 matching, 1 partial, 0 not started (60 total)
+60 matching, 0 partial, 0 not started (60 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1069,6 +1069,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::update` | Matching | 99.75% | 1648 |
 | `cAI::initMissionRiders` | Matching | 99.70% | 544 |
 | `cAI::render` | Matching | 99.69% | 1304 |
+| `cAI::InitPlayers` | Matching | 99.42% | 800 |
 | `cAI::applyPlayerRulesCustom(cPlayer *, int)` | Matching | 99.21% | 512 |
 | `cAI::readFromReplayFrame(cReplayFramePtr *)` | Matching | 98.94% | 376 |
 | `cAI::writeToReplayFrame(cReplayFramePtr *)` | Matching | 98.84% | 344 |
@@ -1087,7 +1088,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAI::restart(tAIState)` | Matching | 95.83% | 96 |
 | `cAI::isRaceFinished` | Matching | 95.83% | 96 |
 | `cAI::isRiderStillNeeded(int)` | Matching | 94.95% | 80 |
-| `cAI::InitPlayers` | Partial | 94.14% | 800 |
 | `cAI::removeInjectedFile(unsigned int)` | Matching | 93.69% | 64 |
 | `cAI::initFreeride` | Matching | 92.86% | 56 |
 | `cAI::cleanupActors` | Matching | 91.67% | 48 |
@@ -13698,7 +13698,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimComboNode::updateNode` | Matching | 98.13% | 216 |
 | `cAnimComboNode::setComboXform` | Matching | 97.37% | 152 |
 | `cAnimComboNode::signal(int, float)` | Matching | 95.83% | 96 |
-| `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 90.24% | 304 |
+| `cAnimComboNode::cAnimComboNode(int, tInstanceRecord *, tMakeAnimComboData const *)` | Partial | 91.46% | 304 |
 
 ### `object/animdelta`
 
