@@ -567,6 +567,17 @@ void cBaseClass_DynamicEmitter::reset()
 
 INCLUDE_ASM("render/particle", setupEmitter__25cBaseClass_DynamicEmitterPC13tParticleDataf);
 #ifdef SKIP_ASM
+// EA::Math::fCeil with the truncation's asm written in place (DevvyDont's CeilF form).
+static inline float emitterCeil(float x)
+{
+    float t;
+    asm("cvt.w.s %0, %1\n\tcvt.s.w %0, %0" : "=f"(t) : "f"(x));
+    if (t < x) {
+        t += 1.0f;
+    }
+    return t;
+}
+
 // One sub-emitter is restarted each 60th of a second, so there is one for each frame a particle batch lives.
 void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float time)
 {
@@ -587,8 +598,9 @@ void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float ti
     if (!(life >= 0.0f)) {
         life = data->Life + data->LifeR * 0.5f;
     }
-    if (m_numSubEmitters != static_cast<int>(EA::Math::fCeil(life * 60.0f))) {
-        m_numSubEmitters = static_cast<int>(EA::Math::fCeil(life * 60.0f));
+    float frames = life * 60.0f;
+    if (m_numSubEmitters != static_cast<int>(emitterCeil(frames))) {
+        m_numSubEmitters = static_cast<int>(emitterCeil(frames));
         resized = true;
     }
     m_currPosition = t4Vector::Zero;
