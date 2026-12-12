@@ -372,13 +372,6 @@ separate locals gave 85.81%.
 round. Same instructions otherwise. Tried: ternary or if/else for the texture ID, a reference to the table entry,
 other loop counter types and increment forms, a map pointer local, a second graphics manager local, and the
 global in place of the local.
-## object/animcombo: `__14cAnimComboNodeiP15tInstanceRecordPC18tMakeAnimComboData` (91.46%)
-2026-12-12 (w7, DevvyDont //100% shape): 90.24% -> 91.46% with AnimSpeed2 written out as `data->Speed2 * (1.0f / 30.0f) / static_cast<float>(cAppMan::getAppMan()->getTimerHz())` instead of through ticks2secs. Left: retail loads TheAppMan and the hz before the 1/30 constant, so fv1/ft0 swap. Tried: an int hz local (91.46%; at the top of the body 72.59%), an app pointer local, a float hz local, (1/30) * Speed2, a frameTime const, a C cast (all 91.46%), a speed local (90.24%). Earlier notes:
-
-Same size and behaviour. Retail loads TheAppMan (for the inline ticks2secs) before the AnimSpeed2 operands; ours
-loads the 1/30 constant first, which also swaps two FPU registers. Tried: ticks2secs with a local argument, a
-local timer rate (int or float) inside or outside the helper, a cAppMan pointer local (91.4%), writing the
-division out (91.4%), a reference to AnimSpeed2, and moving the Stop assignments (worse).
 ## cSSXScriptEngine::GetAnchorOrientation (scripter/ssxscriptengine) - 99.85%
 
 `GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24`. 2026-12-10 (was 97.27%): anchor 25
