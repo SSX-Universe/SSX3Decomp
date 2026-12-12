@@ -177,8 +177,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         cIrradiance light = LightIrradiance(id);
         cIrradiance shadow = ShadowIrradiance(id);
         float lit = calculateIrradianceBlend(m_state[id].m_lightMapColour) * AmbientLightIntensityOffset(id);
-        cIrradiance target = light * lit + shadow * (1.0f - lit);
-        m_state[id].m_irradiance = target * kIrradianceBlend + m_state[id].m_irradiance * (1.0f - kIrradianceBlend);
+        m_state[id].m_irradiance = (light * lit + shadow * (1.0f - lit)) * kIrradianceBlend +
+                                   m_state[id].m_irradiance * (1.0f - kIrradianceBlend);
     }
 }
 #endif
