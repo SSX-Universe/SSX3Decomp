@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,912 | 98.95% |
-| Partial | 145 | 1.03% |
+| Matching | 13,916 | 98.98% |
+| Partial | 141 | 1.00% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,844,700 of 3,135,756 bytes (90.72%).
+Code matched: 2,847,788 of 3,135,756 bytes (90.82%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -92,7 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `inline/rendertoggles_3961D8` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
-| `fe/festatecharequip` | 44 | 3 | 0 | 47 |
+| `fe/festatecharequip` | 45 | 2 | 0 | 47 |
 | `render/particle` | 47 | 0 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
@@ -140,7 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 33 | 1 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
-| `inline/ovstatehud_21CBA0` | 30 | 4 | 0 | 34 |
+| `inline/ovstatehud_21CBA0` | 31 | 3 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/script/scriptalgorithms` | 33 | 0 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 0 | 33 |
@@ -255,7 +255,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `decoder/cmn/rcmpbase` | 17 | 0 | 0 | 17 |
 | `inline/particle_3965C0` | 17 | 0 | 0 | 17 |
 | `inline/splinemodifier_361B18` | 17 | 0 | 0 | 17 |
-| `lib/path/pathinit` | 15 | 2 | 0 | 17 |
+| `lib/path/pathinit` | 16 | 1 | 0 | 17 |
 | `main/crowdman2d` | 16 | 1 | 0 | 17 |
 | `main/ssxapp` | 17 | 0 | 0 | 17 |
 | `mem/memalloc` | 17 | 0 | 0 | 17 |
@@ -584,7 +584,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/smemman` | 5 | 0 | 0 | 5 |
 | `snd/cmn/ssysinit` | 5 | 0 | 0 | 5 |
 | `sound/banksys` | 5 | 0 | 0 | 5 |
-| `sound/midisys` | 4 | 1 | 0 | 5 |
+| `sound/midisys` | 5 | 0 | 0 | 5 |
 | `ui/textureelement` | 5 | 0 | 0 | 5 |
 | `ui/uiprogress` | 5 | 0 | 0 | 5 |
 | `ui/uiscrollbar` | 5 | 0 | 0 | 5 |
@@ -5158,7 +5158,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-44 matching, 3 partial, 0 not started (47 total)
+45 matching, 2 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5188,6 +5188,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::onInputBegin(cUIInput *)` | Matching | 99.18% | 496 |
 | `cFEStateCharEquip::buildItemList(int)` | Partial | 98.98% | 728 |
 | `cFEStateCharEquip::updateEquipInfo` | Matching | 98.91% | 368 |
+| `cFEStateCharEquip::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.82% | 376 |
 | `cFEStateCharEquip::drawBuyRow(int)` | Matching | 98.75% | 320 |
 | `cFEStateCharEquip::updatePolyEquipPreviewBar(int)` | Matching | 98.71% | 312 |
 | `cFEStateCharEquip::startLargePreviewLoad(bool)` | Matching | 98.68% | 336 |
@@ -5201,7 +5202,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::initStorePreview` | Matching | 97.96% | 200 |
 | `cFEStateCharEquip::removeItem(int)` | Matching | 97.92% | 192 |
 | `cFEStateCharEquip::updatePolyBar` | Matching | 97.80% | 184 |
-| `cFEStateCharEquip::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Partial | 97.65% | 376 |
 | `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Partial | 97.60% | 912 |
 | `cFEStateCharEquip::openBuyPopup(tEquipItem *)` | Matching | 97.11% | 152 |
 | `cFEStateCharEquip::drawEquipRows` | Matching | 96.88% | 128 |
@@ -9654,7 +9654,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ovstatehud_21CBA0`
 
-30 matching, 4 partial, 0 not started (34 total)
+31 matching, 3 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9676,9 +9676,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderSpeed(cOVStateHUD1P::tHUDDef const *, cRider *, int)` | Matching | 99.54% | 992 |
 | `cOVStateHUD1P::renderSectionStatus(float, cOVStateHUD1P::tHUDDef const *, cRider *, int)` | Matching | 99.53% | 904 |
 | `cOVStateHUD1P::renderGlowStrip(tARGB const &, t2Vector &, float, float, float, float, float, float)` | Matching | 99.51% | 840 |
+| `cOVStateHUD1P::renderMissionIndicator(cOVStateHUD1P::tHUDDef const *)` | Matching | 99.44% | 904 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(cUIEngine *, tOVStateEnum)` | Matching | 99.23% | 104 |
 | `cOVStateHiScoreList::cOVStateHiScoreList(void)` | Matching | 99.17% | 96 |
-| `cOVStateHUD1P::renderMissionIndicator(cOVStateHUD1P::tHUDDef const *)` | Partial | 98.38% | 904 |
 | `cOVStateHUD1P::cOVStateHUD1P(void)` | Matching | 97.50% | 160 |
 | `cOVStateHUD1P::~cOVStateHUD1P(void)` | Matching | 97.06% | 136 |
 | `cOVStateHUD1P::renderFinishMessage(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, bool)` | Partial | 95.50% | 848 |
@@ -12309,7 +12309,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/path/pathinit`
 
-15 matching, 2 partial, 0 not started (17 total)
+16 matching, 1 partial, 0 not started (17 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12317,10 +12317,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_003D3010()` | Matching | 100.00% | 8 |
 | `PATH_getplayer(int)` | Matching | 100.00% | 40 |
 | `PATH_setstreamparms(int, int, int)` | Matching | 100.00% | 152 |
+| `PATH_addmapfile(char*)` | Matching | 99.40% | 672 |
 | `PATH_bytesperms(int, int)` | Matching | 99.15% | 472 |
 | `PATH_destroy(int)` | Matching | 99.09% | 440 |
 | `PATH_loadsubbank(int, int, int)` | Matching | 99.06% | 424 |
-| `PATH_addmapfile(char*)` | Partial | 98.66% | 672 |
 | `PATHI_init()` | Matching | 97.92% | 192 |
 | `PATH_setprojectparms(unsigned int, int, int)` | Matching | 97.92% | 192 |
 | `PATH_unloadsubbank(int, int)` | Matching | 97.62% | 168 |
@@ -18886,15 +18886,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/midisys`
 
-4 matching, 1 partial, 0 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cCrowdSys::EchoCallback(tEchoMonitor *)` | Matching | 99.94% | 248 |
 | `cMidiSys::cMidiSys(int, int, eSOUNDDEF_MODE)` | Matching | 99.89% | 408 |
+| `cCrowdSys::MIDI_Play` | Matching | 99.60% | 1136 |
 | `cCrowdSys::MIDI_Open(int, char *)` | Matching | 99.35% | 616 |
 | `cMidiSys::~cMidiSys(void)` | Matching | 98.82% | 376 |
-| `cCrowdSys::MIDI_Play` | Partial | 98.43% | 1136 |
 
 ### `sound/monitor`
 
