@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,906 | 98.91% |
-| Partial | 151 | 1.07% |
+| Matching | 13,907 | 98.92% |
+| Partial | 150 | 1.07% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,831,444 of 3,135,756 bytes (90.30%).
+Code matched: 2,832,988 of 3,135,756 bytes (90.34%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -1005,7 +1005,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/cmn/sstvol` | 1 | 0 | 0 | 1 |
 | `snd/cmn/stimemul` | 1 | 0 | 0 | 1 |
 | `snd/cmn/stimerem` | 1 | 0 | 0 | 1 |
-| `snd/cmn/stpparse` | 0 | 1 | 0 | 1 |
+| `snd/cmn/stpparse` | 1 | 0 | 0 | 1 |
 | `snd/cmn/svol` | 1 | 0 | 0 | 1 |
 | `snd/extern/coda/ps2/lpcsynthesis` | 1 | 0 | 0 | 1 |
 | `snd/mix/sfir` | 1 | 0 | 0 | 1 |
@@ -17966,11 +17966,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/stpparse`
 
-0 matching, 1 partial, 0 not started (1 total)
+1 matching, 0 partial, 0 not started (1 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDI_parsetimbre(void**, SNDIPATCHHEADER*)` | Partial | 97.51% | 1544 |
+| `SNDI_parsetimbre(void**, SNDIPATCHHEADER*)` | Matching | 99.74% | 1544 |
 
 ### `snd/cmn/susercb`
 
