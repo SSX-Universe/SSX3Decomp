@@ -985,6 +985,10 @@ extern const tARGB kMissionIDColour;
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderMissionIndicator__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDef);
 #ifdef SKIP_ASM
+// A component read by value (the const t2vect::x() and y() of the PSP build; no PS2 source name). GCC expands the
+// inline call before the other operand, so this component is loaded first.
+static inline float vecX(const t2Vector& v) { return v.x; }
+static inline float vecY(const t2Vector& v) { return v.y; }
 void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
 {
     static t2Vector one(1.0f, 1.0f);
@@ -1018,10 +1022,19 @@ void cOVStateHUD1P::renderMissionIndicator(const tHUDDef* defs)
     int idx = mission->getMissionIdx(mLastMissionID);
     colour = kMissionIDColour;
     mpHUDFont->setColor(colour);
-    mpHUDFont->setScale(cfm_sav::FE_HUD_Mission_kMissionIDScale, cfm_sav::FE_HUD_Mission_kMissionIDScale);
+    {
+        // setScale(kMissionIDScale, kMissionIDScale) written through references, as in cHUDRadar: the stores in
+        // retail are not struct stores (the PSP setScale goes through t2vect::x() and y()), so the graphics manager
+        // is loaded after them.
+        cFont* font = mpHUDFont;
+        float& scaleX = font->Scale.x;
+        float& scaleY = font->Scale.y;
+        scaleX = font->BaseScale.x * cfm_sav::FE_HUD_Mission_kMissionIDScale;
+        scaleY = font->BaseScale.y * cfm_sav::FE_HUD_Mission_kMissionIDScale;
+    }
     layer += 2;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(layer);
-    mpHUDFont->centertextf(at.x + centre.x, at.y + centre.y - textHeight, D_004A2138, idx + 1);
+    mpHUDFont->centertextf(at.x + vecX(centre), at.y + vecY(centre) - textHeight, D_004A2138, idx + 1);
     mpHUDFont->setScale(1.0f, 1.0f);
 }
 #endif

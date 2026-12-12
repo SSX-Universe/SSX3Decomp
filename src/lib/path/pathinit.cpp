@@ -161,7 +161,6 @@ int PATHI_init(void)
 
 INCLUDE_ASM("lib/path/pathinit", PATH_addmapfile__FPc);
 #ifdef SKIP_ASM
-// 98.66%: same behaviour, see docs/problematic_functions.md.
 // Gives a path data file a free project slot and finds its tables. Returns the file's project number, -1 when there
 // is no free slot or the file is not a path file, or -18 while another slot is selected.
 int PATH_addmapfile(char* pmap)
@@ -194,6 +193,8 @@ int PATH_addmapfile(char* pmap)
         PATHPROJECT* state;
         PathMapHeader* data;
         char* node;
+        char* events;
+        char* event;
         short* offsets;
 
         memset(&pfstates[slot], 0, sizeof(PATHPROJECT));
@@ -207,13 +208,16 @@ int PATH_addmapfile(char* pmap)
         state->Unknown3C = (char*)(offsets + data->numnodes);
         // The events start after the last node (0x10 bytes and a word per branch, bits 12-16 of its word 1).
         node = (char*)data + offsets[data->numnodes - 1] * 4;
-        state->eventoffsets = (short*)((int)(node + ((*(unsigned int*)(node + 4) >> 10) & 0x7C) + 0x13) & ~3);
-        state->Unknown44 = (char*)(((int)(state->eventoffsets + data->numevents) + 3) & ~3);
+        events = node + ((*(unsigned int*)(node + 4) >> 10) & 0x7C);
+        events = (char*)((int)(events + 0x13) & ~3);
+        state->eventoffsets = (short*)events;
+        state->Unknown44 = (char*)(((int)((short*)events + data->numevents) + 3) & ~3);
         // The next table starts after the last event (0x10 bytes and 0x10 per action).
-        node = (char*)data + state->eventoffsets[data->numevents - 1] * 4;
-        node += 0x10 + ((*(unsigned short*)(node + 0xE) & 0x3F) << 4);
-        state->Unknown48 = (int*)(((int)node + 3) & ~3);
-        state->trackoffsets = (int*)data + state->Unknown48[data->Unknown10];
+        event = (char*)data + ((short*)events)[data->numevents - 1] * 4;
+        event += 0x10 + ((*(unsigned short*)(event + 0xE) & 0x3F) << 4);
+        event = (char*)(((int)event + 3) & ~3);
+        state->Unknown48 = (int*)event;
+        state->trackoffsets = (int*)data + ((int*)event)[data->Unknown10];
         state->Unknown50 = (char*)(state->trackoffsets + data->numtracks + 1);
         state->Unknown54 = (char*)((int*)data + state->trackoffsets[data->numtracks]);
         for (int j = 0; j < 16; j++) {

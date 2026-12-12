@@ -639,7 +639,7 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
                 break;
             }
             if (mRowWidth[selected - mpMenu->mScrollItemOffset] + mScrollValue <= gMaxRowWidth)
-                return cUIThing::kDODEFAULT;
+                break;
         }
         return 0x110;
     }

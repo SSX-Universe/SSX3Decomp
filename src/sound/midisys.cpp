@@ -43,17 +43,16 @@ INCLUDE_ASM("sound/midisys", MIDI_Play__9cCrowdSys);
 // The current level's 8-byte MIDIBANKS entry (cMidiSys::Unknown10, filled by MIDI_Open): the bank, then the data.
 static inline int& midiBank(cCrowdSys* sys, int inst)
 {
-    return *reinterpret_cast<int*>(sys->Unknown10 + inst * 8);
+    return *reinterpret_cast<int*>(inst * 8 + reinterpret_cast<int>(sys->Unknown10));
 }
 static inline char*& midiData(cCrowdSys* sys, int inst)
 {
-    return *reinterpret_cast<char**>(sys->Unknown10 + inst * 8 + 4);
+    return *reinterpret_cast<char**>(inst * 8 + reinterpret_cast<int>(sys->Unknown10) + 4);
 }
 
 // Plays the MIDI sequence of the current play-options level (cMidiSys_PlayMidi in the DevvyDont decomp; name kept
 // func_): scales its volume, starts it when its bank is loaded and it has no radius, gives it a MIDI monitor, posts
 // its echoes (EchoCallback) and closes the level. Returns the sound handle, or -1.
-// 98.43%, see docs/problematic_functions.md.
 int cCrowdSys::MIDI_Play()
 {
     int baseVol = OPTS_GetVol();
