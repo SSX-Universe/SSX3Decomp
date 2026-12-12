@@ -641,7 +641,7 @@ bool cRider::checkHandplantCollisions(bool unknown)
 {
     RiderHandler->setCheatInput(2);
     if (getMotionState() == MS_Air) {
-        if (Velocity.z < -555.55554f) {
+        if (Velocity.z < kph2cps(-20.0f)) {
             return false;
         }
         if (RiderRoot.getZAxis().z < 0.0f) {
@@ -668,14 +668,18 @@ bool cRider::checkHandplantCollisions(bool unknown)
     if (EA::Math::fAbs(info.Inorm.z) > 0.9f) {
         return false;
     }
-    if (~(info.Ipos - point) > 300.0f) {
+    t4Vector toHit = info.Ipos - point;
+    if (~toHit > 300.0f) {
         return false;
     }
-    if (Velocity * (info.Ipos - Orientation.P) < 0.0f) {
+    toHit = info.Ipos - Orientation.P;
+    if (Velocity * toHit < 0.0f) {
         return false;
     }
 
-    float enterSec = bracket(0.5f, 1388.8889f / (speed >? 277.77777f), 1.5f) * 0.5f;
+    speed = speed >? 277.77777f;
+    float speedRatio = bracket(0.5f, 1388.8889f / speed, 1.5f);
+    float enterSec = speedRatio * 0.5f;
     if (info.Inorm * Velocity < 0.0f) {
         info.Inorm *= -1.0f;
     }

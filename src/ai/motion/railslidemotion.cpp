@@ -318,7 +318,6 @@ void cRailslideMotion::resolve()
 
 INCLUDE_ASM("ai/motion/railslidemotion", checkTerrainCollisions__16cRailslideMotion);
 #ifdef SKIP_ASM
-// 98.51%, see docs/problematic_functions.md.
 // Pushes the rider on the rail out of terrain it runs into, sliding along the ground rather than off it, and bounces
 // its velocity off the terrain. A rider held in place for half a second is sent along its front at 40 km/h.
 void cRailslideMotion::checkTerrainCollisions()
@@ -355,9 +354,8 @@ void cRailslideMotion::checkTerrainCollisions()
             if (into < -0.999f) {
                 Velocity = front * stuckSpeed;
             } else {
-                t4Vector normal = info.Inorm * into;
-                t4Vector dir = !(front - normal);
-                Velocity = dir * stuckSpeed;
+                t4Vector dir = front - info.Inorm * into;
+                Velocity = !dir * stuckSpeed;
             }
         }
     }
@@ -366,8 +364,7 @@ void cRailslideMotion::checkTerrainCollisions()
         return;
     }
     t4Vector direct = !Velocity;
-    float half = speed * 0.5f;
-    float bounce = half < 27.777779f ? 27.777779f : half; // kph2cps(1) in the PSP build
+    float bounce = speed * 0.5f < 27.777779f ? 27.777779f : speed * 0.5f; // kph2cps(1) in the PSP build
     Velocity += info.Inorm * (speed + bounce);
     tCollideInfo collide;
     collide.Pos = info.Ipos;
