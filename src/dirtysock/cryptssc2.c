@@ -154,3 +154,7 @@ int CryptSSC2StringDecrypt(char* pDst, int iDstLen, const char* pSrc, const char
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int _CryptSSC2_bKeyed = 0;
+#endif

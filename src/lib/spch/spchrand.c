@@ -33,6 +33,12 @@ unsigned int iSPCH_EACrandom(void) {
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int seedX[] = {0xF22D0E56, 0x883126E9, 0xC624DD2F, 0x702C49C, 0x9E353F7D, 0x6FDF3B64};
+unsigned short gRandArray[32][2] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}, {0, 0}};
+#endif
+
 INCLUDE_ASM("lib/spch/spchrand", iSPCH_Rand);
 
 #ifdef SKIP_ASM
@@ -149,4 +155,9 @@ void iSPCH_InitRandom(int seed) {
     gRandArrayIndex = 0;
     seedX[5] = v;
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gRandArrayIndex = 0;
 #endif

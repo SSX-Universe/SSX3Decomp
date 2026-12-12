@@ -218,3 +218,7 @@ void CryptMD5Final(CryptMD5T* pContext, void* pBuffer, int iLength)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* _Crypt_strHex = "0123456789abcdef";
+#endif

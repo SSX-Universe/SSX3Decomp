@@ -1084,3 +1084,10 @@ int SLoginFileSizeExpectedGet(unsigned int* size)
     return 0;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+char _SLoginStaticStarted = 0;
+SLoginDynamicDataT* _SLoginDynamicData = 0;
+char _SLoginFileName[] = "slogin";
+#endif

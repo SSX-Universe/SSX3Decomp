@@ -541,3 +541,8 @@ int llSFIOValidateSystemData(const SFIOSaveInfoT* data)
     return result;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+char _llSFIOWildcard[] = "*";
+#endif

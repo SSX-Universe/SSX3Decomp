@@ -1706,6 +1706,10 @@ int iSPCH_CheckFrequency(UnkLevel* p) {
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gClearCycle = 1;
+#endif
 int gGameNum = 0;
 int gDataRate = 0;
 int gPreLoadTicks = 0;
@@ -1713,6 +1717,10 @@ int gPreLoadTicks = 0;
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gFilterSetting[] = {0, 0, 0, 0, 0, 0, 0, 0, 32, 126, 504, 2016, 8064, 32256, 0x1F800, 0x7E000};
+#endif
 int gWeightScale[] = {1, 4, 16, 64, 256, 1024, 4096, 16384};
 int gChosenKey[] = {0, 0, 0};
 #endif

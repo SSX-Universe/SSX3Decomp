@@ -125,3 +125,11 @@ const void* CryptXORQueryType(void)
     return &D_00497528;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const unsigned char* _CryptXOR_KeyFirst = 0;
+const unsigned char* _CryptXOR_KeyLast = 0;
+const unsigned char* _CryptXOR_KeyCurrent = 0;
+int _CryptXOR_State = 4;
+#endif

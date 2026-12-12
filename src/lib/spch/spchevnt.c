@@ -563,6 +563,12 @@ int SPCH_Play(int a) {
     int result = 0;
 
     if (gSPCHPlayStatus == 0) {
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gLastTick = 0;
+unsigned short gLastSubTick = 0;
+int gAddEventStatus = 0;
+#endif
         gSPCHPlayStatus = 1;
         if (iSPCH_OneChosen(a) != 0 || SPCH_Choose(a) != 0) {
             result = iSPCH_PlayChosen(a);
