@@ -16,17 +16,19 @@
 #include "be/berules.h"
 #include "confman/cmfe.h"
 
-// The radar's state (unnamed small data).
-extern tRadarCourse* gpRadarCourse;     // the loaded course header; set while the rider table below is in use
-extern tRadarPathNode* gpRadarSegments; // the course's path nodes
-extern tRadarMarker* gpRadarMarkers;    // the course's markers
-extern int gHUDTrackerShown;            // the tracker is shown
-extern int gRadarRidersReset;           // the rider table has been reset and not filled in yet
+// The radar's state (.sdata, defined here in address order; the arrays are .bss/.data elsewhere).
+tRadarCourse* gpRadarCourse = 0;         // the loaded course header; set while the rider table below is in use
+tRadarPathNode* gpRadarSegments = 0; // the course's path nodes
+tRadarMarker* gpRadarMarkers = 0;    // the course's markers
+int gHUDTrackerShown = 0;            // the tracker is shown
+int gRadarRidersReset = 1;           // the rider table has been reset and not filled in yet
 extern tRadarRiderInfo gRadarRiderInfo[6];
 extern tHUDIcon gRadarIcons[11];        // the bar, the viewer, AI riders, humans, the arrow, then the markers
-extern cFont* gpHUDPartFont;            // the shared font the part loads
+cFont* gpHUDPartFont = 0;            // the shared font the part loads
 extern float D_004C8CA0[];              // the arrow icon record's height (the icon table at gRadarIcons, entry 4)
 extern char D_004A2690[];               // "%d%%"
+int gHUDRiderPartLoaded = 0;
+int gHUDRiderPartCount = 0;
 
 void updateRadarRider(int index);
 float getRadarRiderLateralPos(int index);
