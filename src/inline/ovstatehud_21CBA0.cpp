@@ -784,8 +784,10 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     defs[element].getPos(pos);
     defs[element].getSize(size, 0);
     calcElemPos(at, pos, size, scale, defs[element].pivotX, defs[element].pivotY, mode);
-    scale.x = scale.x * (1.0f / 18.0f) * size.x;
-    scale.y = scale.y * (1.0f / 18.0f) * size.y;
+    float& sx = scale.x;
+    float& sy = scale.y;
+    sx = sx * (1.0f / 18.0f) * size.x;
+    sy = sy * (1.0f / 18.0f) * size.y;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[element].layer + layer);
     mpHUDFont->Color = colour;
     mpHUDFont->setScale(scale);
@@ -886,17 +888,17 @@ void cOVStateHUD1P::renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info
         texture = mpGenTexElem[2];
         element = kHUD_TimeExpired;
     }
-    const tHUDDef* def = &defs[element];
+    const tHUDDef& def = defs[element];
     scale.x = 1.0f;
     scale.y = 1.0f;
-    def->getPos(hudPos);
-    def->getSize(size, texture);
-    def->getScale(elemScale);
+    def.getPos(hudPos);
+    def.getSize(size, texture);
+    def.getScale(elemScale);
     size.x *= elemScale.x;
     size.y *= elemScale.y;
-    calcElemPos(at, hudPos, size, scale, def->pivotX, def->pivotY, flags);
-    def->getColour(colour);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def->layer);
+    calcElemPos(at, hudPos, size, scale, def.pivotX, def.pivotY, flags);
+    def.getColour(colour);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(def.layer);
     renderBitmap(texture, at, size, scale, colour);
     if (!timeUp) {
         cBE::getBE()->getInterface(kInt_Newrace);
