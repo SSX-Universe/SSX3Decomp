@@ -1684,12 +1684,19 @@ static inline int DrawCharModel_sortKey(cPS2GraphicsMan* gm, t4Vector v)
 }
 
 // The specular blend for context 1 unless cRenderToggles disables it. No PSP counterpart (DevvyDont's inline).
+// Sets a width-bit field at shift in one draw-state word (DevvyDont's SetField form).
+static inline void DrawCharModel_field(int& word, int shift, int width, int value)
+{
+    int mask = ((1 << width) - 1) << shift;
+    word = (word & ~mask) | ((value << shift) & mask);
+}
+
 static inline void DrawCharModel_specular(cPS2GraphicsMan* gm)
 {
     if (cRenderToggles::m_DisableCharacterSpecular == 0) {
-        gm->m_pCurrentDrawState->blendMode(0x11, 1);
+        DrawCharModel_field(gm->m_pCurrentDrawState->Unknown0[1], 7, 5, 0x11);
     } else {
-        gm->m_pCurrentDrawState->blendMode(3, 1);
+        DrawCharModel_field(gm->m_pCurrentDrawState->Unknown0[1], 7, 5, 3);
     }
 }
 
@@ -1719,37 +1726,37 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                           ? 0x400
                           : DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(matrices->Unknown00[3])) + 0x10;
         if (flag) {
-            m_pCurrentDrawState->alphaFix(0, 1);
-            m_pCurrentDrawState->blendMode(7);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, 0);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 7);
             DrawCharModel_specular(this);
-            m_pCurrentDrawState->alphaSortMode(2);
-            m_pCurrentDrawState->alphaSortRef(sortRef);
-            m_pCurrentDrawState->depthTestMode(1);
-            m_pCurrentDrawState->alphaTestMode(0);
-            m_pCurrentDrawState->alphaTestRef(20);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 2);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, sortRef);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 0);
+            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 20);
         }
         for (int i = 0; i < header->Unknown48; i++) {
             SetTextureFunction(material->TextureId, 3);
             SetTexture(material->TextureId, 0);
             if (!flag) {
                 if (material->Flags & 0x8000) {
-                    m_pCurrentDrawState->blendMode(5);
-                    m_pCurrentDrawState->alphaFix(static_cast<unsigned char>(material->Alpha), 1);
-                    m_pCurrentDrawState->blendMode(0xC, 1);
-                    m_pCurrentDrawState->alphaSortMode(2);
-                    m_pCurrentDrawState->alphaSortRef(sortRef);
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(3);
-                    m_pCurrentDrawState->alphaTestRef(92);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 5);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, static_cast<unsigned char>(material->Alpha));
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 7, 5, 0xC);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 2);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, sortRef);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 3);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 92);
                 } else {
-                    m_pCurrentDrawState->blendMode(1);
-                    m_pCurrentDrawState->alphaFix(0, 1);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 1);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, 0);
                     DrawCharModel_specular(this);
-                    m_pCurrentDrawState->alphaSortMode(0);
-                    m_pCurrentDrawState->alphaSortRef(0);
-                    m_pCurrentDrawState->depthTestMode(1);
-                    m_pCurrentDrawState->alphaTestMode(0);
-                    m_pCurrentDrawState->alphaTestRef(20);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 0);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, 0);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 0);
+                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 20);
                 }
             }
             if (material->Flags & 1) {
