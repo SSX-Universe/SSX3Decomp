@@ -15973,7 +15973,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::ProjectToClip(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
 | `cPS2GridMesh::PackUv(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 93.15% | 8520 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 93.36% | 8520 |
 | `cGraphicsMan::construct` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `GSInterruptHandler(int, void *, void *)` | Matching | 92.86% | 56 |
