@@ -196,7 +196,7 @@ void cDEFAULT_4ChaseAlgorithm::update()
     updateFOVWithSpeed(setup, 0.0f, 0.965348f, 1.0f, 0.95f);
     updateHandplant(setup, 348.6411f, 66.33822f, 162.29973f, 2.0036807f, 0.0f, viewSmoothness, 0.96f, 0.45526078f);
     updateCamTargetLate(setup, 50.02703f, 2.5781052f, 13.977444f, 10.748768f, 0.9241908f);
-    updateAirCam(setup, 1.878627f, 2.494721f, 0.10213389f, 0.85999113f);
+    updateAirCam(setup, 1.8786271f, 2.494721f, 0.10213389f, 0.85999113f);
     updateHalfPipeCam(setup, 1.5269116f);
     updateRailCam(setup, 167.94658f, 0.9706982f);
     updateViewCam(setup, 600.0f, 300.0f, 100.0f, viewSmoothness);
