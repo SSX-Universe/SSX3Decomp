@@ -42,6 +42,11 @@ void launchNetGui()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+char* kNetGuiArgv[1] = {"cdrom0:\\SLUS_207.72;1"};
+#endif
+
 INCLUDE_ASM("online/dnasman", runDnasAuth__Fv);
 #ifdef SKIP_ASM
 // Runs the DNAS authentication to the end, stepping it once a tick (the debug menu's network mode 4; unnamed).

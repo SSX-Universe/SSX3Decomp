@@ -169,3 +169,8 @@ bool readKey(void* keyboard, int port, int* vkey, int* asciiKey)
     return false;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cUsbKeyboard* gpUsbKeyboard = 0;
+#endif

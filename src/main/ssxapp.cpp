@@ -153,6 +153,14 @@ cSSXApp::cSSXApp()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cPadCache* PadCache = 0;
+cSSXScriptEngine* ScriptEngine = 0;
+cSSXApp* SSXApp = 0;
+void* G2D = 0;
+#endif
+
 INCLUDE_ASM("main/ssxapp", init__7cSSXAppiPPc);
 #ifdef SKIP_ASM
 // Sets up the application: the core managers, the input pads, the load icon and indicator, then queues the

@@ -152,6 +152,10 @@ void voipSetLevel(void* voip, int level, int unknown)
 {
     if (*static_cast<int*>(voip) != 0)
         IopRpcVoipSetLevel(level, unknown);
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+class cVoipMan* VoipMan = 0;
+#endif
     gVoipLevel = level;
 }
 #endif

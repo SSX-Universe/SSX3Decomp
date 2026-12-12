@@ -176,3 +176,8 @@ void strToLower(char* string)
     }
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned char kSjisTrailRanges[6] = {79, 48, 96, 65, 129, 97};
+#endif

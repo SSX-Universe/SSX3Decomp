@@ -290,3 +290,7 @@ void cCrowdMan2d::readFromReplayFrame(cReplayFramePtr* data)
 
 INCLUDE_RODATA("main/crowdman2d", D_0047B320);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cCrowdMan2d* TheCrowdMan2d = 0;
+#endif

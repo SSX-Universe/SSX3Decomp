@@ -157,6 +157,11 @@ void cOVState_SAVEREPLAY::displayStatus()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+char D_004A2560[] = "";
+#endif
+
 INCLUDE_ASM("fe/ovstatereplay", hideActionButtons__19cOVState_SAVEREPLAYb);
 #ifdef SKIP_ASM
 void cOVState_SAVEREPLAY::hideActionButtons(bool hide)

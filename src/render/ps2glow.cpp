@@ -779,6 +779,10 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gGlowFogTableBuilt[2] = {0, 0};
+#endif
 int cLightGlow::m_Enable = 1;
 int cLightGlow::m_OverrideWP = 0;
 int cLightGlow::m_PS2CaptureSize = 8;

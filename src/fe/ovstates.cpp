@@ -1508,3 +1508,7 @@ void cOVState::onUpdate()
 
 INCLUDE_RODATA("fe/ovstates", D_00471CC8);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kOverlayOptionLabelNames[] = {"kT_CMNContinue", "kT_OVRCMNextHeat", "kT_OVRCMNGoToMap", "kT_OVRCMNNextevnt", "kT_CMNContinue", "kT_BTNRestart", "kT_BTNReplay", "kT_BTNRecords", "kT_BTNQuit", 0};
+#endif

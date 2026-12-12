@@ -856,3 +856,8 @@ void cGame::renderVideo()
     mUpdateTick = 0;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const unsigned char kPatchLODLevels[4] = {4, 4, 6, 8};
+#endif

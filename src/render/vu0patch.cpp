@@ -3,6 +3,8 @@
 #include "eamath.h"
 #include "render/vu0patch.h"
 #include "vector.h"
+#include "render/shellrenderer.h"
+#include "render/snowsurface.h"
 
 INCLUDE_ASM("render/vu0patch", UploadProgramChainA__9tVu0Patch);
 #ifdef SKIP_ASM
@@ -114,4 +116,24 @@ int tVu0Patch::GetVi1()
     asm volatile("cfc2.i %0, $vi1" : "=r"(vi1));
     return vi1;
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cShellRenderer::m_Enable = 0;
+int cShellRenderer::m_ModelTextureId = 16;
+int cShellRenderer::m_ShellTextureId = 7;
+int cShellRenderer::m_NearPlane = 10;
+int cShellRenderer::m_FarPlane = 1000;
+int cShellRenderer::m_DistScale = 10000;
+float cShellRenderer::m_DepthScale = 0.02f;
+float cShellRenderer::m_DepthBrightness = 0.9f;
+int cShellRenderer::m_MaxShells = 16;
+int cSnowSurface::m_Enable = 1;
+int cSnowSurface::m_EnablePatchReflect = 1;
+float cSnowSurface::m_Base = 1.0f;
+float cSnowSurface::m_Bump = 5.3f;
+float cSnowSurface::m_Noise = 9.0f;
+float cSnowSurface::m_MinColourScale = 0.48f;
+float cSnowSurface::m_MaxColourScale = 0.83f;
 #endif
