@@ -126,3 +126,8 @@ void cVisualEffectsMan::commonUpdate(eRenderStateQueryId id)
     gm->m_ScreenTintOffsetB[id] = cRenderStateMan::ScreenTintOffsetB(id);
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cLightGlow::m_Texture = 0;
+#endif

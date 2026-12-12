@@ -924,3 +924,7 @@ INCLUDE_RODATA("render/ps2bezierman", D_00492EC0);
 
 INCLUDE_RODATA("render/ps2bezierman", D_00492ED0);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float kBezierDepthBias = -0.0005f;
+#endif

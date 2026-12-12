@@ -70,6 +70,13 @@ void startLobbyRace(void* connMan, int controllerId, int cancelFlag)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float kLobbyTimeoutBroadband = 60.0f;
+float kLobbyTimeoutDefault = 180.0f;
+float kRaceConnectTimeout = 60.0f;
+#endif
+
 INCLUDE_ASM("online/lobbyman", getLanguageCode__Fv);
 #ifdef SKIP_ASM
 const char* getLanguageCode()
@@ -839,6 +846,12 @@ void LobbyMan::onlobbyconnect(LobbyApiMsgT* msg)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int gLobbyServerAddress = 0xFFFFFFFF;
+LobbyMan* LobbyMan::mLobbyMan = 0;
+#endif
+
 INCLUDE_ASM("online/lobbyman", createAccount__8LobbyManP11tNetAccount);
 #ifdef SKIP_ASM
 // Sends the create-account request ('acct') from the record the create screens filled in, then posts event
@@ -1529,6 +1542,11 @@ void LobbyMan::setRankList(int list)
         }
     }
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gRankListChannelBase = 0;
 #endif
 
 INCLUDE_ASM("online/lobbyman", requestRankList__8LobbyManiii);
@@ -2463,6 +2481,11 @@ void BuddyMan::addMessageSenders()
         }
     }
 }
+#endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+BuddyMan* BuddyMan::mBuddyMan = 0;
 #endif
 
 INCLUDE_ASM("online/lobbyman", connect__8BuddyManPCciT1N21);

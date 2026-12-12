@@ -53,8 +53,11 @@
 #include <string.h>
 
 // .sdata
+tOVManagerStatus cOVStateManager::mStatus = kOVSTATUS_IDLE;
 int cOVStateManager::mMiscData = 0;
 bool cOVStateManager::mShowPeakPassOverlay = 0;
+int cOVStateManager::mIsPauseDialog = 0;
+cPDATemplate* cOVStateManager::mpPDATemplate = 0;
 
 // The overlay menus' option label names, and the labels of a one-option menu (unnamed globals).
 extern const char* kOverlayOptionLabelNames[];

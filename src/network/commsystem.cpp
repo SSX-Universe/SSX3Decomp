@@ -315,3 +315,8 @@ void cCommSystem::netConnLocalAddr(unsigned int* address)
 
 INCLUDE_RODATA("network/commsystem", D_00480350);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cCommSystem* cCommSystem::mCommSystem = 0;
+int cCommSystem::mNumNetConn = 0;
+#endif

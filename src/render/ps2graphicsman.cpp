@@ -2566,6 +2566,11 @@ void cPS2GraphicsMan::SetTextureFilter(int textureId, int mmin, int mmag, int l,
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gMenuMicroProgram = 0;
+#endif
+
 INCLUDE_ASM("render/ps2graphicsman", SetNewTextureData__15cPS2GraphicsManiPC5SHAPEb);
 #ifdef SKIP_ASM
 // Replaces a texture's pixels with a shape's, as AddTexture makes them. A refpacked shape is unpacked into a
@@ -6369,3 +6374,8 @@ INCLUDE_RODATA("render/ps2graphicsman", jtbl_00492E30);
 
 INCLUDE_RODATA("render/ps2graphicsman", jtbl_00492E50);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gTrailUseAltProgram = 0;
+int gWakeUseAltProgram = 0;
+#endif

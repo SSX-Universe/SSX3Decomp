@@ -228,6 +228,14 @@ cOVStateHUD1P::cOVStateHUD1P(cUIEngine* engine, int unknown) : cUIState(engine),
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpUberHelpLines[2] = {"UBER TRICK = @l1 + @square", "UBER TRICK = @r1 + @square"};
+const char* kpRecoverHelpLine = "RECOVER = @square";
+const char* kpMinuteSeparator = ":";
+const char* kpSecondMark = "'";
+#endif
+
 INCLUDE_ASM("fe/ovstatehud", onCreateScreen__13cOVStateHUD1P);
 #ifdef SKIP_ASM
 // HUD element tables (1P at D_00476940 and 2P at D_00477480, 80 tHUDDefs each): element 0 is the boost gauge,
@@ -1122,6 +1130,11 @@ INCLUDE_RODATA("fe/ovstatehud", D_0046EC28);
 INCLUDE_RODATA("fe/ovstatehud", D_0046EC40);
 
 INCLUDE_RODATA("fe/ovstatehud", D_0046EC58);
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* kpBigRadioFirstLine = "EA RADIO BIG";
+#endif
 
 INCLUDE_ASM("fe/ovstatehud", onRender2D__13cOVStateHUD1P);
 #ifdef SKIP_ASM

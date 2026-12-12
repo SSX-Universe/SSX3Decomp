@@ -602,3 +602,8 @@ void cSetupMan::abort(int event)
 INCLUDE_RODATA("online/setupman", D_00480F08);
 
 INCLUDE_RODATA("online/setupman", D_00480F18);
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cSetupMan* cSetupMan::mSetupMan = 0;
+#endif

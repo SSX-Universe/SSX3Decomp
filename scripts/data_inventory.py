@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import matching_report as mr  # noqa: E402
 
 DELTA = 0xFF000
+GP = 0x004A30F0
 STORES = {"sb", "sh", "sw", "sd", "sq", "swc1", "sdc1", "swl", "swr", "sdl", "sdr", "usw", "ush", "usd"}
 UNNAMED = re.compile(r"(?:D|jtbl)_[0-9A-F]{8}$|[$.]L")
 
@@ -141,6 +142,13 @@ def inventory():
     # references from every function's asm
     by_name = {r["name"]: r for r in rows}
     tok = re.compile(r"[A-Za-z_$.][\w$.]*")
+    gprel = re.compile(r"(-?0x[0-9A-Fa-f]+|-?\d+)\(\$gp\)")
+    import bisect as _b
+    label_addrs = [r["addr"] for r in rows]
+
+    def at(addr):  # the label whose bytes hold addr
+        i = _b.bisect_right(label_addrs, addr) - 1
+        return rows[i] if i >= 0 and rows[i]["addr"] <= addr < rows[i]["addr"] + max(rows[i]["size"], 1) else None
     for r in rows:
         r.update(units=set(), funcs=set(), stored=False, lib=False)
     asm = ROOT / "asm"
@@ -154,12 +162,16 @@ def inventory():
             if "*/" not in line or "label" in line:
                 continue
             body = line.split("*/")[-1]
-            names = [t for t in tok.findall(body) if t in by_name]
-            if not names:
+            hits = [by_name[t] for t in tok.findall(body) if t in by_name]
+            g = gprel.search(body)
+            if g:
+                r = at(GP + int(g.group(1), 16 if "x" in g.group(1) else 10))
+                if r:
+                    hits.append(r)
+            if not hits:
                 continue
             op = body.split()[0] if body.split() else ""
-            for n in names:
-                r = by_name[n]
+            for r in hits:
                 if lib:
                     r["lib"] = True
                 else:
@@ -190,6 +202,39 @@ def inventory():
         r["owner"] = owner
         cx = cxx_name(n)
         r["defined"] = any(cx in d or n in d for u, d in defs.items() if (not owner or u == owner))
+    # Class statics belong to the unit holding most of the class's member functions.
+    class_units = defaultdict(lambda: defaultdict(int))
+    for f in (ROOT / "asm" / "nonmatchings").rglob("*.s"):
+        m = re.search(r"__(?:C)?(\d+)([A-Za-z_]\w*)", f.stem)
+        if m and len(m.group(2)) >= int(m.group(1)) and f.parent.name != "inline" and "/inline/" not in str(f):
+            class_units[m.group(2)[:int(m.group(1))]][str(f.parent.relative_to(ROOT / "asm" / "nonmatchings"))] += 1
+    for r in rows:
+        cx = cxx_name(r["name"])
+        if r["cls"] == "variable" and "::" in cx and r["kind"] != "cpp":
+            cls_ = cx.split("::")[-2]
+            if class_units.get(cls_):
+                r["owner"] = max(class_units[cls_].items(), key=lambda kv: kv[1])[0]
+                r["defined"] = cx in defs.get(r["owner"], ())
+    # A piece with no owner yet: a label read by several units belongs to the unit that owns its neighbours (the
+    # nearest labels in the same input piece that one unit alone reads, previous one first: a unit's data is
+    # contiguous).
+    for k, r in enumerate(rows):
+        if r["owner"] or r["cls"] == "lib":
+            continue
+        if len(r["units"]) == 1:
+            r["owner"] = next(iter(r["units"]))
+        for step in (-1, 1):
+            j = k + step
+            while 0 <= j < len(rows) and rows[j]["kind"] == r["kind"] == "none" and rows[j]["sec"] == r["sec"]:
+                if len(rows[j]["units"]) == 1 and abs(rows[j]["addr"] - r["addr"]) < 0x200:
+                    r["owner"] = next(iter(rows[j]["units"]))
+                    break
+                j += step
+            if r["owner"]:
+                break
+        if r["owner"] and r["cls"] == "variable":
+            cx = cxx_name(r["name"])
+            r["defined"] = cx in defs.get(r["owner"], ()) or r["name"] in defs.get(r["owner"], ())
     return rows
 
 

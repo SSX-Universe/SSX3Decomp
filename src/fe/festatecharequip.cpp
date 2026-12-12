@@ -71,6 +71,12 @@ char D_004A1958[] = "%s_%s%s";
 char D_004A1960[] = "preview";
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gRootBoltFolder = -1;
+int gEquipCameraFolder = 3;
+#endif
+
 INCLUDE_ASM("fe/festatecharequip", getDollarString__Fi);
 #ifdef SKIP_ASM
 // The amount with the currency sign and thousands separator of the chosen language: "$ 1,234", "$ 1.234"

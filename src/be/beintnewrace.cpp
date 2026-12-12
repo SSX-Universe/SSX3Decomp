@@ -592,3 +592,10 @@ int func_001458C8(int unused, unsigned int value)
     return 0;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cBENewRaceInterface* cBENewRaceInterface::instance = 0;
+bool cBENewRaceInterface::bIsBamLocation = true;
+int cBENewRaceInterface::mNextLocation = -1;
+#endif

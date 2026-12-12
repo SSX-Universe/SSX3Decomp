@@ -5,6 +5,7 @@
 #include "object/instancenode.h"
 #include "util/objectinterface.h"
 
+int cEffectModifier::EffectCount = 0;
 int cParticleModifier::ParticleCount = 0;
 int cDynamicParticleModifier::DynamicParticleCount = 0;
 int cHaloModifier::HaloCount = 0;

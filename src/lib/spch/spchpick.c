@@ -1703,3 +1703,10 @@ int iSPCH_CheckFrequency(UnkLevel* p) {
     return iSPCH_Rand(100, -1) < p->level;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gGameNum = 0;
+int gDataRate = 0;
+int gPreLoadTicks = 0;
+#endif

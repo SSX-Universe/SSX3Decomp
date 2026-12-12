@@ -608,3 +608,7 @@ bool cBEStatInterface::shouldCelebrateTrick(int rider, int trick) const
 
 INCLUDE_RODATA("be/beintstat", D_0045A2B0);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cBEStatInterface* cBEStatInterface::instance = 0;
+#endif

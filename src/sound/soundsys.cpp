@@ -330,6 +330,13 @@ int PATHI_memsize(int requests, int priority)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+void* gpSndAbortHook = 0;
+void* gpSndHook1 = 0;
+void* gpSndHook2 = 0;
+#endif
+
 INCLUDE_ASM("sound/soundsys", PATHI_createplayer__FPcP11SNDPLAYOPTSiiT0i);
 #ifdef SKIP_ASM
 // Opens a sound player slot in the given memory (a stream, or a bank player when maxChunks is 0): claims a free slot

@@ -758,3 +758,7 @@ void cBXString::trimLeft()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+const char* cBXString::EmptyString = "";
+#endif

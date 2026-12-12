@@ -993,3 +993,12 @@ void cRenderStateMan::setCustomIrradiance(const char* name)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+bool cRenderStateMan::m_doColourReset = true;
+bool cRenderStateMan::m_inNIS = false;
+bool cRenderStateMan::m_indoor = false;
+bool cRenderStateMan::m_hasCustomIrradiance = false;
+float cRenderStateMan::m_farPlane = 30000.0f;
+unsigned int cRenderStateMan::m_sectionId = 0xFFFFFFFF;
+#endif

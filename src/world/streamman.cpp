@@ -42,6 +42,11 @@ cStreamMan::~cStreamMan()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cStreamMan::_NULLCHUNK = -1;
+#endif
+
 INCLUDE_ASM("world/streamman", init__10cStreamManPCcP11cWorldCache);
 #ifdef SKIP_ASM
 bool cStreamMan::init(const char* fileName, cWorldCache* worldCache)

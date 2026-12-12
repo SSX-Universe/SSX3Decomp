@@ -19,6 +19,13 @@
 #include "libcdvd.h"
 #include "sifcmd.h"
 
+#ifdef SKIP_ASM
+// .sdata just before this file's piece in retail: it stays in the asm piece (the piece has to start 8-aligned for
+// the "cd:" literal).
+int gMainThreadId = -1;
+int gDiscTrayOpened = 0;
+int gDiscTrayClearRequest = 1;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3ED8[] = "cd:";

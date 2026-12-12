@@ -1961,3 +1961,7 @@ tMissionMenuQueueEntry* tMissionMenuQueue::getEntry()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cWScriptMan* cWScriptMan::TheWScriptMan = 0;
+#endif

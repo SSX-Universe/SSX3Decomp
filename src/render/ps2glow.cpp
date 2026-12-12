@@ -776,3 +776,36 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     mpTexMan->appendUploadPacket(*chain);
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cLightGlow::m_Enable = 1;
+int cLightGlow::m_OverrideWP = 0;
+int cLightGlow::m_PS2CaptureSize = 8;
+float cLightGlow::m_PS2MinIntensity = 1.0f;
+float cLightGlow::m_PS2ModIntensity = 1.0f;
+float cLightGlow::m_PS2CopyIntensity = 1.0f;
+float cLightGlow::m_PS2FrameSrcScale = 1.0f;
+float cLightGlow::m_PS2FrameDstScale = 1.0f;
+float cLightGlow::m_PS2IntensityTex0 = 0.0f;
+float cLightGlow::m_PS2IntensityTex1 = 0.0f;
+float cLightGlow::m_PS2IntensityTex2 = 0.0f;
+float cLightGlow::m_PS2IntensityTex3 = 0.0f;
+float cLightGlow::m_PS2JitterTex = 2.0f;
+int cLightGlow::m_PS2ShowTextures = 0;
+float cLightGlow::m_Size = 1.0f;
+float cLightGlow::m_Cutoff = 0.0f;
+float cLightGlow::m_ColourPower = 1.0f;
+float cLightGlow::m_ColourScale = 0.0f;
+float cLightGlow::m_ColourAmbient = 0.0f;
+float cLightGlow::m_SizePower = 1.0f;
+float cLightGlow::m_SizeScale = 0.0f;
+float cLightGlow::m_SizeAmbient = 0.0f;
+float cLightGlow::m_FadeRate = 0.0f;
+int cLightGlow::m_ClearAlpha = 255;
+float cLightGlow::m_IntensityR = 0.299f;
+float cLightGlow::m_IntensityG = 0.587f;
+float cLightGlow::m_IntensityB = 0.114f;
+float cLightGlow::m_IntensityA = 0.0f;
+float cLightGlow::m_IntensityScale = 0.3333f;
+#endif

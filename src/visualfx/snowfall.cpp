@@ -374,3 +374,16 @@ void cSnowFall::readFromReplayFrame(cBxReplayFrame*)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cSnowfallToggles::m_EnableTest = 0;
+float cSnowfallToggles::m_TestSnowIntensity = 0.0f;
+float cSnowfallToggles::m_TestWindIntensity = 0.0f;
+float cSnowfallToggles::m_TestFlakeSize = 6.0f;
+float cSnowfallToggles::m_TestWindRotation = 0.0f;
+float cSnowfallToggles::m_TestSnowFlurries = 1.0f;
+float cSnowfallToggles::m_SnowGravityMultiplier = 1.0f;
+float cSnowfallToggles::m_SnowFluffItensity = 0.0f;
+float cSnowfallToggles::m_SnowFluffWindIntensity = 0.0f;
+int cSnowfallToggles::m_TestAdditive = 0;
+#endif

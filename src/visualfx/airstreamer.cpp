@@ -182,3 +182,9 @@ cVisualEffectsMan* visualEffectsMan()
     return gVisualEffectsMan;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+float kTrickBoostStreamerColour = 0.5f;
+cVisualEffectsMan* gVisualEffectsMan = 0;
+#endif

@@ -34,6 +34,12 @@ extern char* kpLoadingScreenAudio;
 #define MUSIC_CALLBACK(method) \
     reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(&cSSXAudio::method)
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece: kpLoadingScreenAudio's
+// string is in asm .rodata, so a live definition would emit a second copy).
+int gLongJumpActive = 0;
+char* kpLoadingScreenAudio = "data/audio/audio.big|data\\audio\\LoadingScreen.bnk";
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3628[] = "pktrans";

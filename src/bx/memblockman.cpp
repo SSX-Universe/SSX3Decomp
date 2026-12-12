@@ -174,3 +174,8 @@ INCLUDE_ASM("bx/memblockman", func_0031A260__Fv);
 #ifdef SKIP_ASM
 void func_0031A260() {}
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+bool cMemBlockMan::m_initialized = false;
+#endif

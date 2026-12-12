@@ -126,6 +126,11 @@ void cWScriptCacheEntry::update()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cWScriptCache* cWScriptCache::mpWScriptCache = 0;
+#endif
+
 INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryRC9cBXString);
 #ifdef SKIP_ASM
 void cWScriptCacheEntry::load(const cBXString& name)

@@ -1470,3 +1470,7 @@ INCLUDE_RODATA("animation/rideranimbase", D_0048A510);
 
 INCLUDE_RODATA("animation/rideranimbase", D_0048A520);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cAIAnimEventMap* cRiderAnimBase::AIAnimEventMap = 0;
+#endif

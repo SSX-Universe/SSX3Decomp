@@ -57,6 +57,11 @@ extern char D_00471410[];
 extern char D_00471438[];
 extern char D_00471448[];
 extern char D_00471478[];
+#ifdef SKIP_ASM
+// .sdata just before this file's piece in retail: it stays in the asm piece, because starting the C++ piece 4 bytes
+// earlier would move the 8-aligned literals below.
+eMapStyle cUITemplate_MAP::mMapStyle = kMAPSTYLE_FE_SELECTPEAKEVENT;
+#endif
 eMapFEStartPoint cUITemplate_MAP::mMapFEStart = kMAPFESTARTPOINT_PEAK;
 eMapState cUITemplate_MAP::mMapState = kMAPSTATE_SELECTPEAK;
 eMapSelectableEvent cUITemplate_MAP::mSelectedEvent = kMAPEVENT_RACE;

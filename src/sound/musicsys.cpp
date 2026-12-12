@@ -454,6 +454,11 @@ void cMusicStream::ApplyDelay(cMusicSys* sys)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cMusicSys* gMusicSys = 0;
+#endif
+
 INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // 99.28%, equivalent: register allocation only (see docs/problematic_functions.md).

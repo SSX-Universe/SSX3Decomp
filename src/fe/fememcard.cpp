@@ -27,6 +27,7 @@
 #include "util/bxustr.h"
 #include "fe/felocale.h"
 
+cFEMemCard* cFEMemCard::mInstance = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A2030[] = "off";

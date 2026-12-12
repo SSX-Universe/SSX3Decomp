@@ -922,3 +922,7 @@ INCLUDE_RODATA("be/beintplayer", D_0045A268);
 
 INCLUDE_RODATA("be/beintplayer", D_0045A280);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cBENewPlayerInterface* cBENewPlayerInterface::instance = 0;
+#endif

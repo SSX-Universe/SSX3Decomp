@@ -85,6 +85,11 @@ void cWorld::update()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cWorld* cWorld::m_pTheWorld = 0;
+#endif
+
 INCLUDE_ASM("world/world", isValidMap__6cWorldPCciPQ26cWorld17tWorldSectionScan);
 #ifdef SKIP_ASM
 // Loads the map's stream data and marks which of the sections exist; true when it is valid and has any of them.

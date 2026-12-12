@@ -113,6 +113,11 @@ void cRailManNode::enableRail(int index)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cRailManNode* cRailManNode::ActiveNode = 0;
+#endif
+
 INCLUDE_ASM("object/railmannode", addRail__12cRailManNodeG11tResourceIDi);
 #ifdef SKIP_ASM
 // Adds a disabled rail to the list, or enables a listed one. The list keeps one slot per disabled rail.

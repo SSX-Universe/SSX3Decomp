@@ -21,6 +21,11 @@ unsigned int bxGetOutputChannels()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+unsigned int OutputChannelMask = 1;
+#endif
+
 INCLUDE_ASM("bx/bx", __builtin_new);
 #ifdef SKIP_ASM
 void* operator new(unsigned int size)

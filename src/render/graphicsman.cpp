@@ -82,6 +82,11 @@ void cGraphicsMan::SetTextureRefs(int count, const tTextureRef* refs)
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cGraphicsMan* cGraphicsMan::TheGraphicsMan = 0;
+#endif
+
 INCLUDE_ASM("render/graphicsman", GetTextureID__12cGraphicsManPc);
 #ifdef SKIP_ASM
 // Looks the first 4 characters of name up in the texture refs; a new name gets a ref, and its texture is added from

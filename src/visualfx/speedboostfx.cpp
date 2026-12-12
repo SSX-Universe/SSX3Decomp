@@ -375,3 +375,19 @@ void cSpeedBoostFX::render()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cPowerUpFXToggles::m_EnableSpeedBoostStreamers = 1;
+int cPowerUpFXToggles::m_EnableSpeedBoostScreenBlur = 1;
+float cPowerUpFXToggles::m_SpeedBoostScreenBlurMaxPercent = 0.6f;
+float cPowerUpFXToggles::m_SpeedBoostScreenBlurIncreaseRate = 0.7f;
+float cPowerUpFXToggles::m_SpeedBoostScreenBlurDecreaseRate = 0.5f;
+float cPowerUpFXToggles::m_SpeedBoostMinSpeed = 75.0f;
+float cPowerUpFXToggles::m_SpeedBoostMaxSpeed = 100.0f;
+int cPowerUpFXToggles::m_MinSpeedBoostTimeBeforeBlur = 1;
+int cPowerUpFXToggles::m_TestTrickBoost = 0;
+int cPowerUpFXToggles::m_EnableSpeedBoostFX = 1;
+int cPowerUpFXToggles::m_TestSpeedBoostRibbon = 0;
+int cPowerUpFXToggles::m_TestRedRibbon = 0;
+int cPowerUpFXToggles::m_TestOrangeRibbon = 0;
+#endif

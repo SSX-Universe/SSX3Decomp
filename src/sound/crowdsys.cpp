@@ -96,6 +96,11 @@ tCrowdInstance::~tCrowdInstance()
 }
 #endif
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cCrowdSys* gpCrowdSys = 0;
+#endif
+
 INCLUDE_ASM("sound/crowdsys", Update__14tCrowdInstance);
 #ifdef SKIP_ASM
 // A vector component by index (no source name); the plain members compile differently here.

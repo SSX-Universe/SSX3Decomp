@@ -594,3 +594,8 @@ void cFlagManager::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_RODATA("object/flagnode", D_0048E850);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int cFlags::m_EnableUpdate = 1;
+int cFlags::m_EnableRender = 1;
+#endif

@@ -179,3 +179,7 @@ void cAdfDataSource::getFramePartData(float* out, const tAnimSourceFrame* frame,
 
 INCLUDE_RODATA("animation/animdatabase", D_00489D50);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cAnimDataBase* cAnimDataBase::TheAnimDataBase = 0;
+#endif

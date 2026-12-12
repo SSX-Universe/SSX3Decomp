@@ -8,6 +8,10 @@
 // The one bank system (set by its constructor).
 extern cBankSys* gBankSys;
 
+#ifdef SKIP_ASM
+// .sdata just before this file's piece in retail: it stays in the asm piece (with it the C++ piece outgrows retail's).
+cBankSys* gBankSys = 0;
+#endif
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3668[] = "mBank";

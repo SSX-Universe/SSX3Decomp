@@ -287,3 +287,7 @@ INCLUDE_RODATA("online/voipman", D_004813A0);
 
 INCLUDE_RODATA("online/voipman", D_004813B0);
 
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gVoipLevel = 75;
+#endif

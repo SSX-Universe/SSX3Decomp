@@ -10,6 +10,10 @@
 #include "asyncfile.h"
 #include "libmc.h"
 
+int gMcInfoType = 0;
+int gMcInfoFree = 0;
+int gLastMcSyncResult = 0;
+int gMcInfoFormat = 0;
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3948[] = "/%s/%s";

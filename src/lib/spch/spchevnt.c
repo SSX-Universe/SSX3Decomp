@@ -788,3 +788,8 @@ int iSPCH_Callback_EventRule(int a) {
     return result;
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+int gSPCHPlayStatus = 0;
+#endif

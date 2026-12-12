@@ -4,6 +4,7 @@
 #include "eamath.h"
 
 // .sdata: the sway tunables (PSP names and order)
+int cPlants::m_Enable = 1;
 float cPlants::m_SwayAmplitude = 0.035f;
 float cPlants::m_SwayOffset = 0.0f;
 float cPlants::m_BranchAmplitude = 0.1f;

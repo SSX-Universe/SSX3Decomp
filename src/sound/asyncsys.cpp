@@ -299,3 +299,8 @@ void* func_0028B0F0(cAsyncSys* sys, int size)
     return sys->ASYNCSYS_OnAsyncMainMemAlloc(sys->mUserHandle.Peek(), size, sys->mMainMemFlags.Peek());
 }
 #endif
+
+#ifdef SKIP_ASM
+// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+cAsyncSys* gpAsyncSys = 0;
+#endif
