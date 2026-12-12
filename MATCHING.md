@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,918 | 99.00% |
-| Partial | 139 | 0.99% |
+| Matching | 13,919 | 99.00% |
+| Partial | 138 | 0.98% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,849,236 of 3,135,756 bytes (90.86%).
+Code matched: 2,850,604 of 3,135,756 bytes (90.91%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 126 | 8 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `sound/ssxSFX` | 122 | 3 | 0 | 125 |
+| `sound/ssxSFX` | 123 | 2 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
 | `fe/festaterewards` | 118 | 1 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
@@ -19298,7 +19298,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-122 matching, 3 partial, 0 not started (125 total)
+123 matching, 2 partial, 0 not started (125 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19348,10 +19348,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::CountdownGateDrop` | Matching | 99.99% | 1272 |
 | `cSSXAudio::CollisionSound(cRider const *, tInstanceRecord *, int)` | Matching | 99.99% | 360 |
 | `cSSXAudio::Land(cRider *, float)` | Matching | 99.99% | 1656 |
+| `cSSXAudio::WipeoutHit(cRider *)` | Matching | 99.99% | 1368 |
 | `cSSXAudio::HardCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 528 |
 | `cSSXAudio::RailCarveProgram(cRider *, int &, int &)` | Matching | 99.98% | 424 |
 | `cSSXAudio::UpdateBoostBar` | Matching | 99.97% | 1440 |
-| `cSSXAudio::WipeoutHit(cRider *)` | Partial | 99.92% | 1368 |
 | `cSSXAudio::TurboDeny(cRider *)` | Matching | 99.92% | 720 |
 | `cSSXAudio::GetAvalancheVolume(tAvalanchePositionalData *)` | Matching | 99.88% | 104 |
 | `cSSXAudio::WipeoutSlideStart(cWipeoutControl *)` | Matching | 99.73% | 1456 |

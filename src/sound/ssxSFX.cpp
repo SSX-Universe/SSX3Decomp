@@ -1358,9 +1358,8 @@ INCLUDE_ASM("sound/ssxSFX", WipeoutHit__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 // A wiping-out rider hit the ground: when the rider is a local human or a camera is in range, a hit sound with
 // the volume from the rider's last landing speed; powder snow has its own sound, anything else one of three
-// random ones.
-// Equivalent, 99.89%: retail keeps bank in s7 and patch in s6, ours the other way round (see
-// docs/problematic_functions.md).
+// random ones. The two powder tests share one body but read the surface in two ways: written on one
+// expression GCC folds them into a range test, which retail doesn't have.
 void cSSXAudio::WipeoutHit(cRider* rider)
 {
     if (rider->isComputer() || !rider->isLocal()) {
@@ -1381,12 +1380,10 @@ void cSSXAudio::WipeoutHit(cRider* rider)
     }
     int bank = 0;
     int patch;
-    if (rider->SurfaceType == eST_Snow_Powder) {
-        patch = 9;
+    eSurfaceType surface = rider->SurfaceType;
+    if (surface == eST_Snow_Powder || rider->SurfaceType == eST_Snow_DeepPowder) {
         bank = 10;
-    } else if (rider->SurfaceType == eST_Snow_DeepPowder) {
         patch = 9;
-        bank = 10;
     } else {
         patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 0x30;
     }
