@@ -715,7 +715,6 @@ int iSPCH_GetDatID(EventSpec* key, int* out);
 int iSPCH_FindEventChannel(EventSpec* key, int* value);
 void iSPCHBank_AddToQueue(VOXBANKHDR* slot, int value);
 
-// 98.75%: same code; registers and two store orders differ; see docs/problematic_functions.md.
 int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
     UnkSpan span;
     UnkPlayInfo info;
@@ -765,7 +764,7 @@ int iSPCH_MakeSampleRequests(VoxSentence* r, EventSpec* key, int first) {
                     info.keyVal = keyVal;
                     info.value = value;
                     info.subId = slot->subId;
-                    ((void (*)(UnkPlayInfo*))gCallbacks[0])(&info);
+                    ((int (*)(UnkPlayInfo*))gCallbacks[0])(&info); /* the play callback returns an int, unused here */
                     iSPCHBank_AddToQueue(slot, sub);
                 }
                 cnt--;

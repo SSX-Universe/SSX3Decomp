@@ -143,8 +143,6 @@ int BIG_version(const void* data)
 
 INCLUDE_ASM("realcore/file/cmn/locatbig", BIG_locateentryz);
 #ifdef SKIP_ASM
-// 99.1%: in the index loop retail computes the name address before copying entry + offsetbytes; see
-// docs/problematic_functions.md
 char* BIG_locateentryz(const void* data, const char* name, int index, int* offset, int* size)
 {
     const unsigned char* entry = (const unsigned char*)data + 16;
@@ -153,7 +151,6 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
     int i = 0;
     int debugsize = BIG_debuginfo(data, 0, 0);
     const unsigned char* end = (const unsigned char*)data + BIG_sizeofheader(data) - debugsize;
-    char* entryname;
 
     switch (BIG_typeofheader(data)) {
     case 2:
@@ -174,7 +171,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
     }
     if (name != 0) {
         while (entry < end) {
-            entryname = (char*)entry + offsetbytes + sizebytes;
+            char* entryname = (char*)entry + offsetbytes + sizebytes;
             if (BIG_stricmp(entryname, name) == 0) {
                 if (offset != 0) {
                     *offset = getm64(entry, offsetbytes);
@@ -188,7 +185,7 @@ char* BIG_locateentryz(const void* data, const char* name, int index, int* offse
         }
     } else {
         while (entry < end) {
-            entryname = (char*)entry + offsetbytes + sizebytes;
+            char* entryname = (char*)entry + offsetbytes + sizebytes;
             if (i == index) {
                 if (offset != 0) {
                     *offset = getm64(entry, offsetbytes);

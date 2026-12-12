@@ -280,11 +280,13 @@ INCLUDE_ASM("sound/crowdsys", AddSound__14tCrowdInstanceR12cSndPlayOptsi);
 int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 {
     int index = -1;
-    if (mNumActive >= 15 || !opts.OPTS_GetPos()) {
+    int active = mNumActive;
+    if (active >= 15 || !opts.OPTS_GetPos()) {
         return -1;
     }
     tCrowdSlot* slot = 0;
-    for (int i = 0; i < 15; i++) {
+    int i;
+    for (i = 0; i < 15; i++) {
         if (!slot && !mSlots[i].mPosition) {
             slot = &mSlots[i];
             index = i;
@@ -293,13 +295,15 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
     mNumActive++;
     slot->mPosition = opts.OPTS_GetPos();
     slot->Unknown4 = opts.OPTS_GetVol();
-    for (int j = 0; j < 3; j++) {
-        if (mEntries[j].Unknown00 == sound) {
-            mEntries[j].mRefCount++;
-            slot->mSound = &mEntries[j];
+    i = 0;
+    do {
+        if (mEntries[i].Unknown00 == sound) {
+            mEntries[i].mRefCount++;
+            slot->mSound = &mEntries[i];
             break;
         }
-    }
+        i++;
+    } while (i < 3);
     if (mNumActive == 1) {
         Unknown000 = opts.OPTS_GetViewport();
         mVolControl = opts.OPTS_GetVolControl();

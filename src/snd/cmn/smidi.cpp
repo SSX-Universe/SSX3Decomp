@@ -207,18 +207,22 @@ INCLUDE_ASM("snd/cmn/smidi", SNDI_midiprocesstick__Fi);
 void SNDI_midiprocesstick(int seqindex)
 {
     SNDSEQINSTANCE* seq = &sndms.ssi[seqindex];
-    int status;
-    int data;
-    int delta;
+    unsigned char delta;
+    unsigned char status;
+    unsigned char data;
+    unsigned char* readpos;
+    int hi;
     int channel;
-    SNDMIDICHAN* smc;
 
-    delta = *seq->psongpos++;
+    readpos = seq->psongpos;
+    readpos++;
+    seq->psongpos = readpos;
     seq->nextevent--;
-    status = *seq->psongpos++;
-    data = *seq->psongpos;
-    seq->psongpos -= 2;
-    if ((status & 0xF0) == 0xF0 && data == 0x2F) {
+    hi = *readpos & 0xF0;
+    seq->psongpos = readpos + 1;
+    data = readpos[1];
+    seq->psongpos = readpos - 1;
+    if (hi == 0xF0 && data == 0x2F) {
         if (SNDI_midiseqover(seqindex)) {
             SNDseqstop(seq->seqhandle);
         }
@@ -227,14 +231,15 @@ void SNDI_midiprocesstick(int seqindex)
     if (seq->nextevent != 0) {
         return;
     }
-    do {
+    for (;;) {
+        SNDMIDICHAN* smc;
         delta = *seq->psongpos++;
         status = *seq->psongpos++;
         data = *seq->psongpos++;
+        hi = status & 0xF0;
         channel = status & 0xF;
-        status &= 0xF0;
         smc = &seq->smc[channel];
-        switch (status) {
+        switch (hi) {
         case 0x90:
             SNDI_midiparsenoteon(seqindex, smc, channel, data);
             break;
@@ -262,7 +267,13 @@ void SNDI_midiprocesstick(int seqindex)
             }
             break;
         }
-    } while (delta == 0 && seq->status == 3);
+        if (delta != 0) {
+            break;
+        }
+        if (seq->status != 3) {
+            break;
+        }
+    }
     seq->nextevent = delta;
 }
 #endif

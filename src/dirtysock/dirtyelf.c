@@ -68,67 +68,58 @@ typedef struct DirtyElfHi16T {
     unsigned int insn;
 } DirtyElfHi16T;
 
-// 99.01%: register allocation differs, see docs/problematic_functions.md
 void _DirtyElfRelocateSection(DirtyElfT* elf, const char* name, const char* relName, const DirtyElfImportsT* imports)
 {
     char symbolName[256];
-    DirtyElfHi16T hi16[32];
-    unsigned int numRels;
+    DirtyElfHi16T hi16[31];
     DirtyElfSectionT* section;
     DirtyElfSectionT* relSection;
-    DirtyElfRelT* rel;
-    unsigned int* data;
-    unsigned int numHi16;
-    unsigned int i;
-    unsigned int j;
-    unsigned int index;
-    unsigned int type;
-    unsigned int insn;
-    int address;
-    unsigned int carry;
 
     section = _DirtyElfGetSectionByName(elf, name);
     relSection = _DirtyElfGetSectionByName(elf, relName);
-    if (section == 0 || relSection == 0) {
-        return;
-    }
-    numHi16 = 0;
-    numRels = relSection->size / sizeof(DirtyElfRelT);
-    rel = (DirtyElfRelT*)(elf->image + relSection->offset);
-    data = (unsigned int*)(elf->image + section->offset);
-    for (i = 0; i < numRels; i++, rel++) {
-        index = rel->offset / 4;
-        type = rel->info & 0xFF;
-        insn = data[index];
-        address = (int)DirtyElfGetSymbolAddrByIndex(elf, rel->info >> 8, symbolName);
-        if ((char*)address >= imports->base && (char*)address < imports->base + imports->size) {
-            address = *(int*)(imports->table + ((char*)address - imports->base));
-        }
-        switch (type) {
-        case 2: // R_MIPS_32
-            insn += address;
-            data[index] = insn;
-            break;
-        case 4: // R_MIPS_26
-            insn += (unsigned int)address >> 2;
-            data[index] = insn;
-            break;
-        case 5: // R_MIPS_HI16
-            if (numHi16 < 31) {
-                hi16[numHi16].index = index;
-                hi16[numHi16].insn = insn;
-                numHi16++;
+    if (section != 0 && relSection != 0) {
+        unsigned int numHi16 = 0;
+        unsigned int numRels = relSection->size >> 3;
+        unsigned int* rel = (unsigned int*)(elf->image + relSection->offset);
+        unsigned int* data = (unsigned int*)(elf->image + section->offset);
+        unsigned int i;
+        for (i = 0; i < numRels; i++, rel += 2) {
+            unsigned int index = rel[0] >> 2;
+            unsigned int type = rel[1] & 0xFF;
+            unsigned int insn = data[index];
+            unsigned int address = (unsigned int)DirtyElfGetSymbolAddrByIndex(elf, rel[1] >> 8, symbolName);
+            if (address >= (unsigned int)imports->base && address < (unsigned int)imports->base + imports->size) {
+                address = *(unsigned int*)(address - (unsigned int)imports->base + (unsigned int)imports->table);
             }
-            break;
-        case 6: // R_MIPS_LO16
-            address += ((unsigned short)hi16[0].insn << 16) + (short)insn;
-            data[index] = (insn & 0xFFFF0000) | (address & 0xFFFF);
-            carry = (address & 0x8000) != 0;
-            for (j = 0; j < numHi16; j++) {
-                data[hi16[j].index] = (hi16[j].insn & 0xFFFF0000) | (((unsigned int)address >> 16) + carry);
+            switch (type) {
+            case 2: // R_MIPS_32
+                insn += address;
+                data[index] = insn;
+                break;
+            case 4: // R_MIPS_26
+                insn += address >> 2;
+                data[index] = insn;
+                break;
+            case 5: // R_MIPS_HI16
+                if (numHi16 < 31) {
+                    hi16[numHi16].index = index;
+                    hi16[numHi16].insn = insn;
+                    numHi16++;
+                }
+                break;
+            case 6: { // R_MIPS_LO16
+                unsigned int j;
+                unsigned int carry;
+                address += ((hi16[0].insn & 0xFFFF) << 16) + (short)insn;
+                data[index] = (insn & 0xFFFF0000) | (address & 0xFFFF);
+                carry = (address & 0x8000) != 0;
+                for (j = 0; j < numHi16; j++) {
+                    data[hi16[j].index] = (hi16[j].insn & 0xFFFF0000) | ((address >> 16) + carry);
+                }
+                numHi16 = 0;
+                break;
             }
-            numHi16 = 0;
-            break;
+            }
         }
     }
 }
