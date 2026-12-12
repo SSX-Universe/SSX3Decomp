@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,909 | 98.93% |
-| Partial | 148 | 1.05% |
+| Matching | 13,911 | 98.95% |
+| Partial | 146 | 1.04% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,836,948 of 3,135,756 bytes (90.47%).
+Code matched: 2,843,956 of 3,135,756 bytes (90.69%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 126 | 8 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `sound/ssxSFX` | 121 | 4 | 0 | 125 |
+| `sound/ssxSFX` | 122 | 3 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
 | `fe/festaterewards` | 118 | 1 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
@@ -311,7 +311,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/beziercache` | 14 | 0 | 0 | 14 |
 | `render/bxps2intc` | 14 | 0 | 0 | 14 |
 | `ui/uimenu` | 14 | 0 | 0 | 14 |
-| `ai/motion/groundmotion` | 12 | 1 | 0 | 13 |
+| `ai/motion/groundmotion` | 13 | 0 | 0 | 13 |
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `bx/bxutil` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
@@ -1499,7 +1499,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/groundmotion`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1510,8 +1510,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::getDigForce(tSurfData const *, float, float, float)` | Matching | 99.97% | 400 |
 | `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
+| `cGroundMotion::step` | Matching | 99.91% | 6496 |
 | `cGroundMotion::cGroundMotion(int)` | Matching | 99.88% | 344 |
-| `cGroundMotion::step` | Partial | 99.87% | 6496 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -15548,20 +15548,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `tTexMemMan::allocBlock(int, int, int, int, bool)` | Matching | 100.00% | 248 |
 | `tTexMemMan::findBlock(int)` | Matching | 100.00% | 88 |
 | `tTexMemMan::freeTexture(int)` | Matching | 100.00% | 96 |
+| `cPS2TexMan::UploadMipLevels(tPS2TexInfo *)` | Matching | 100.00% | 336 |
 | `cPS2TexMan::SetTextureMemType(int)` | Matching | 100.00% | 8 |
 | `cPS2TexMan::InitTextureMemory(int, int)` | Matching | 100.00% | 32 |
 | `cPS2TexMan::func_003673D0` | Matching | 100.00% | 8 |
 | `cPS2TexMan::RemoveTexture(int)` | Matching | 100.00% | 272 |
+| `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 100.00% | 80 |
 | `cPS2TexMan::AddClearPacket(int, tARGB const &, unsigned long *&)` | Matching | 100.00% | 544 |
 | `cPS2TexMan::appendUploadPacket(unsigned long *&)` | Matching | 100.00% | 56 |
 | `cPS2TexMan::SetTextureFunction(int, int)` | Matching | 100.00% | 72 |
 | `cPS2TexMan::EnsureResident(int, int, int, unsigned long *&, char *&)` | Matching | 99.98% | 784 |
 | `cPS2TexMan::AddUploadPacket(int, unsigned long *&, unsigned long *&)` | Matching | 99.96% | 896 |
 | `resetTextureUsage()` | Matching | 99.95% | 256 |
-| `cPS2TexMan::UploadMipLevels(tPS2TexInfo *)` | Matching | 99.88% | 336 |
 | `cPS2TexMan::AddBindPacket(int, int, unsigned long *&)` | Matching | 99.87% | 1832 |
 | `cPS2TexMan::AddTexture(char const *, char const *, unsigned int, unsigned int, unsigned int, eGMTexelFormat, eGMClutFormat, char const *, eGMTexLockType, bool, int)` | Partial | 99.81% | 1824 |
-| `cPS2TexMan::AddLockedFrameTexture(int, int, eGMTexelFormat)` | Matching | 99.50% | 80 |
 | `tTexMemMan::addFreeBlock(int)` | Matching | 99.00% | 400 |
 | `cPS2TexMan::AddClutUploadPacket(int, unsigned long *&, unsigned long *&)` | Matching | 98.91% | 368 |
 | `cPS2TexMan::AddFrameTargetPacket(int, unsigned long *&)` | Matching | 98.86% | 352 |
@@ -19298,7 +19298,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-121 matching, 4 partial, 0 not started (125 total)
+122 matching, 3 partial, 0 not started (125 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19387,13 +19387,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::UpdateTimedEvent` | Matching | 98.82% | 384 |
 | `cSSXAudio::MaxPowerEvent(cRider *)` | Matching | 98.80% | 384 |
 | `cSSXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 98.80% | 336 |
+| `cSSXAudio::BigChallengeBegin(unsigned int)` | Matching | 98.79% | 512 |
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 | `GetSpeechVolumeIdentifier(cSSXAudio*, int, char*)` | Matching | 98.61% | 288 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |
 | `cSSXAudio::Lift(cRider *)` | Partial | 98.57% | 1288 |
 | `cSSXAudio::Wipeout(cRider *, float)` | Matching | 98.56% | 280 |
 | `cSSXAudio::UpdateAttachedSounds` | Matching | 98.53% | 272 |
-| `cSSXAudio::BigChallengeBegin(unsigned int)` | Partial | 98.40% | 512 |
 | `cSSXAudio::HandleChatter(cBankMonitorInstance *, float)` | Matching | 98.26% | 232 |
 | `cSSXAudio::UpdateTrackBanks` | Matching | 98.16% | 224 |
 | `cSSXAudio::GlideProgram(int, cRider *, int &, int &)` | Matching | 97.92% | 192 |
@@ -20275,11 +20275,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `gameLinkFree(void*)` | Matching | 100.00% | 32 |
 | `gameLinkMemcpy(void*, const void*, int)` | Matching | 100.00% | 40 |
 | `gameLinkRealloc(void*, const char*, int, int)` | Matching | 100.00% | 144 |
+| `gameLinkCreateMutex()` | Matching | 100.00% | 64 |
 | `istrFree(void*)` | Matching | 100.00% | 32 |
 | `istrMemcpy(void*, const void*, int)` | Matching | 100.00% | 40 |
 | `istrRealloc(void*, const char*, int, int)` | Matching | 100.00% | 144 |
 | `istrFillFuncs(tIstrFuncs*)` | Matching | 100.00% | 160 |
-| `gameLinkCreateMutex()` | Matching | 99.38% | 64 |
 | `GameLinkSetFuncs(tGameLinkFuncs*)` | Matching | 98.84% | 344 |
 | `gameLinkCreateThread(void (*)(void*), void*, int)` | Matching | 97.96% | 216 |
 | `gameLinkDestroyThread(void**)` | Matching | 95.83% | 96 |
