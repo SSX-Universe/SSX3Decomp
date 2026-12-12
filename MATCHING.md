@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,908 | 98.93% |
-| Partial | 149 | 1.06% |
+| Matching | 13,909 | 98.93% |
+| Partial | 148 | 1.05% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,834,092 of 3,135,756 bytes (90.38%).
+Code matched: 2,836,948 of 3,135,756 bytes (90.47%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -387,7 +387,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/snowfall` | 11 | 0 | 0 | 11 |
 | `world/streamman` | 11 | 0 | 0 | 11 |
 | `ai/control/gatecontrol` | 10 | 0 | 0 | 10 |
-| `ai/motion/airmotion` | 9 | 1 | 0 | 10 |
+| `ai/motion/airmotion` | 10 | 0 | 0 | 10 |
 | `animation/animdatabase` | 10 | 0 | 0 | 10 |
 | `bx/memman` | 10 | 0 | 0 | 10 |
 | `camera/race/directionchasealgo` | 10 | 0 | 0 | 10 |
@@ -1482,12 +1482,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/airmotion`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cAirMotion::loseFocus(eMotionState)` | Matching | 100.00% | 8 |
 | `cAirMotion::intersectBoard(tIntersectInfo &)` | Matching | 99.99% | 328 |
+| `cAirMotion::resolve` | Matching | 99.99% | 2856 |
 | `cAirMotion::chooseFakieLandAnim(float)` | Matching | 99.96% | 112 |
 | `cAirMotion::step` | Matching | 99.95% | 616 |
 | `cAirMotion::gainFocus(eMotionState)` | Matching | 99.93% | 56 |
@@ -1495,7 +1496,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAirMotion::chooseLandAnim(float)` | Matching | 98.16% | 224 |
 | `cAirMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cAirMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
-| `cAirMotion::resolve` | Partial | 82.02% | 2856 |
 
 ### `ai/motion/groundmotion`
 
@@ -1511,9 +1511,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGroundMotion::loseFocus(eMotionState)` | Matching | 99.93% | 120 |
 | `cGroundMotion::gainFocus(eMotionState)` | Matching | 99.92% | 208 |
 | `cGroundMotion::cGroundMotion(int)` | Matching | 99.88% | 344 |
+| `cGroundMotion::step` | Partial | 99.87% | 6496 |
 | `cGroundMotion::getBoostForce(tSurfData const *)` | Matching | 99.50% | 936 |
 | `cGroundMotion::getSlipForce(tSurfData const *, float, float)` | Matching | 99.46% | 824 |
-| `cGroundMotion::step` | Partial | 97.62% | 6496 |
 | `cGroundMotion::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cGroundMotion::readFromReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 
@@ -12320,10 +12320,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATH_bytesperms(int, int)` | Matching | 99.15% | 472 |
 | `PATH_destroy(int)` | Matching | 99.09% | 440 |
 | `PATH_loadsubbank(int, int, int)` | Matching | 99.06% | 424 |
+| `PATH_addmapfile(char*)` | Partial | 98.66% | 672 |
 | `PATHI_init()` | Matching | 97.92% | 192 |
 | `PATH_setprojectparms(unsigned int, int, int)` | Matching | 97.92% | 192 |
 | `PATH_unloadsubbank(int, int)` | Matching | 97.62% | 168 |
-| `PATH_addmapfile(char*)` | Partial | 96.51% | 672 |
 | `PATH_streammemsize(int, int)` | Matching | 95.00% | 80 |
 | `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Partial | 92.91% | 1144 |
 | `func_003D2FA0()` | Matching | 87.50% | 32 |
@@ -12348,7 +12348,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATHI_queuedrequests(PATHTRACK*)` | Matching | 96.88% | 128 |
 | `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.65% | 328 |
 | `PATHI_sampleoffset(int)` | Matching | 96.15% | 104 |
-| `PATHI_queuenode(PATHTRACK*)` | Partial | 93.02% | 1776 |
+| `PATHI_queuenode(PATHTRACK*)` | Partial | 93.69% | 1776 |
 
 ### `lib/path/pathserv`
 
@@ -21054,7 +21054,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::ScreenTintOffsetR(eRenderStateQueryId)` | Matching | 95.79% | 96 |
 | `cRenderStateMan::ScreenTintOffsetG(eRenderStateQueryId)` | Matching | 95.79% | 96 |
 | `cRenderStateMan::ScreenTintOffsetB(eRenderStateQueryId)` | Matching | 95.79% | 96 |
-| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Partial | 91.82% | 1680 |
+| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Partial | 93.33% | 1680 |
 | `cRenderStateMan::LightIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 | `cRenderStateMan::ShadowIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 | `cRenderStateMan::TunnelIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
