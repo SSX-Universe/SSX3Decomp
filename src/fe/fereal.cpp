@@ -583,21 +583,20 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         return new ("cFEStateEventSelect", 0, 0) cFEStateEventSelect(mpEngine, 0);
     case 12:
         return new ("cFEStateCharSelect", 0, 0) cFEStateCharSelect(mpEngine, state->mUserNum);
-    case 8: {
-        int path = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath();
-        if (path >= 3) {
-            goto other;
-        }
-        if (path < 0) {
-            goto other;
-        }
-    }
     case 5:
     case 11:
     case 22:
         return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
+    case 8: {
+        int path = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath();
+        // Paths outside 0-2 fall through to case 35.
+        if (path < 3) {
+            if (path >= 0) {
+                return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
+            }
+        }
+    }
     case 35:
-    other:
         if (Unknown0C == 0x18) {
             return new ("cFEStateOptionsSaveLoad", 0, 0) cFEStateOptionsSaveLoad(mpEngine);
         } else if (Unknown0C == 9) {

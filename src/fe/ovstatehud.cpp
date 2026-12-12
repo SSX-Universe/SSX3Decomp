@@ -1795,25 +1795,20 @@ void cOVStateHUD1P::onRender2D()
                         cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer);
                         renderBitmap(mpGenTexElem[9], at, size, iconScale, iconColour);
                         cGraphicsMan::TheGraphicsMan->SetDrawLayer(def->layer + 1);
-                        cTextureElement* texture;
                         switch (extra) {
                         case 1:
-                            texture = mpGenTexElem[12];
+                            renderBitmap(mpGenTexElem[12], at, size, iconScale, iconColour);
                             break;
                         case 0:
-                            texture = mpGenTexElem[13];
+                            renderBitmap(mpGenTexElem[13], at, size, iconScale, iconColour);
                             break;
                         case 2:
-                            texture = mpGenTexElem[11];
+                            renderBitmap(mpGenTexElem[11], at, size, iconScale, iconColour);
                             break;
                         case 3:
-                            texture = mpGenTexElem[10];
+                            renderBitmap(mpGenTexElem[10], at, size, iconScale, iconColour);
                             break;
-                        default:
-                            goto noIcon;
                         }
-                        renderBitmap(texture, at, size, iconScale, iconColour);
-                    noIcon:;
                     }
                     char buf[32];
                     sprintf(buf, D_004A22C0, str);

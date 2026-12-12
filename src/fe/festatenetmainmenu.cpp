@@ -1669,7 +1669,8 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                 }
             }
         }
-        break;
+        cFEStateNet::onWidgetEvent(widget, event);
+        return;
     case cUIState::kONLOSEFOCUS:
         if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
             if (Unknown6E0 == 0) {
@@ -1700,7 +1701,8 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
             thing = mpScreen->getObjectByHashName(GetHashValue32("course_hl"));
             thing->setVisible(false);
         }
-        break;
+        cFEStateNet::onWidgetEvent(widget, event);
+        return;
     case cUIState::kONMISC:
         if (!mAttrState.mHasPopup) {
             openMessenger();
@@ -1709,11 +1711,8 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT:
         return;
     default:
-        goto other;
+        break;
     }
-    cFEStateNet::onWidgetEvent(widget, event);
-    return;
-other:
     cFEStateNet::onWidgetEvent(widget, event);
 }
 #endif

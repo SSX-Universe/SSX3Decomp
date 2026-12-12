@@ -190,48 +190,42 @@ INCLUDE_ASM("render/graphicsman", isSameBlendedMatrix__FPC17tMdfBlendedMatrixT0i
 bool isSameBlendedMatrix(const tMdfBlendedMatrix* a, const tMdfBlendedMatrix* b, int tolerance0, int tolerance1,
                    int tolerance2)
 {
-    if (a->m_iNumMatrices != b->m_iNumMatrices) {
-        goto fail;
-    }
-    if (componentKey(&a->m_matrixList[0]) != componentKey(&b->m_matrixList[0])) {
-        goto fail;
-    }
-    switch (a->m_iNumMatrices) {
-    case 1:
-        if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight) {
-            return true;
+    if (a->m_iNumMatrices == b->m_iNumMatrices &&
+        componentKey(&a->m_matrixList[0]) == componentKey(&b->m_matrixList[0])) {
+        switch (a->m_iNumMatrices) {
+        case 1:
+            if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight) {
+                return true;
+            }
+            break;
+        case 2:
+            if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight &&
+                componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
+                a->m_matrixList[1].m_iWeight == b->m_matrixList[1].m_iWeight) {
+                return true;
+            }
+            break;
+        case 3:
+            break;
+        default:
+            return false;
         }
-        break;
-    case 2:
-        if (a->m_matrixList[0].m_iWeight == b->m_matrixList[0].m_iWeight &&
-            componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
-            a->m_matrixList[1].m_iWeight == b->m_matrixList[1].m_iWeight) {
-            return true;
-        }
-        break;
-    case 3:
-        break;
-    default:
-        goto fail;
-    }
-    if (componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
-        componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[2])) {
-        if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) > tolerance0 ||
-            AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[1].m_iWeight) > tolerance1 ||
-            AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[2].m_iWeight) > tolerance2) {
-            goto fail;
-        }
-        return true;
-    }
-    if (componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[1]) &&
-        componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[2])) {
-        if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) <= tolerance0 &&
-            AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[1].m_iWeight) <= tolerance1 &&
-            AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[2].m_iWeight) <= tolerance2) {
-            return true;
+        if (componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[1]) &&
+            componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[2])) {
+            if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) <= tolerance0 &&
+                AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[1].m_iWeight) <= tolerance1 &&
+                AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[2].m_iWeight) <= tolerance2) {
+                return true;
+            }
+        } else if (componentKey(&a->m_matrixList[2]) == componentKey(&b->m_matrixList[1]) &&
+                   componentKey(&a->m_matrixList[1]) == componentKey(&b->m_matrixList[2])) {
+            if (AbsInt(a->m_matrixList[0].m_iWeight - b->m_matrixList[0].m_iWeight) <= tolerance0 &&
+                AbsInt(a->m_matrixList[2].m_iWeight - b->m_matrixList[1].m_iWeight) <= tolerance1 &&
+                AbsInt(a->m_matrixList[1].m_iWeight - b->m_matrixList[2].m_iWeight) <= tolerance2) {
+                return true;
+            }
         }
     }
-fail:
     return false;
 }
 #endif

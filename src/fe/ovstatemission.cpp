@@ -188,19 +188,21 @@ void cOVState_BIGCHALLENGE_FAIL::onWidgetEvent(cUIThing* thing, unsigned int eve
                 cOVStateManager::triggerOverlay(kOVSTATE_BIGCHALLENGE_START);
                 break;
             }
-            goto cancel;
+            cWScriptMan::TheWScriptMan->cancelLocalMission();
+            getEngine()->getStateStack()->pop(1);
+            cPauseState::pop();
+            break;
         }
         case cUIState::kONPREV: {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
-        }
-        cancel:
             cWScriptMan::TheWScriptMan->cancelLocalMission();
             getEngine()->getStateStack()->pop(1);
             cPauseState::pop();
             break;
+        }
         }
     }
 }

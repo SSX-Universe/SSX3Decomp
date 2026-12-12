@@ -5373,6 +5373,25 @@ void cPS2GraphicsMan::SetLensFXCallBack(void (*callback)(void* data), void* data
 
 INCLUDE_ASM("render/ps2graphicsman", ResolveCharModel__15cPS2GraphicsManP15tMdfModelHeaderPcPiRiP17tMdfBlendedMatrixPf);
 #ifdef SKIP_ASM
+// Gives the matrix the id of an equal blended matrix in the table, adding it to the table when there is none.
+static inline void resolveBlendedMatrixId(tMdfBlendedMatrix* matrix, tMdfBlendedMatrix* blendedMats, int& numParts)
+{
+    for (int k = 0;; k++) {
+        if (k == numParts) {
+            blendedMats[numParts].m_iNumMatrices = matrix->m_iNumMatrices;
+            blendedMats[numParts].m_matrixList = matrix->m_matrixList;
+            blendedMats[numParts].m_iMatrixId = numParts;
+            matrix->m_iMatrixId = numParts;
+            numParts++;
+            return;
+        }
+        if (isSameBlendedMatrix(matrix, &blendedMats[k], 0, 0, 0)) {
+            matrix->m_iMatrixId = k;
+            return;
+        }
+    }
+}
+
 // Fixes up a loaded character model: turns the header's offsets into pointers into data, resolves the materials'
 // texture names (and their alpha and environment map flags), rebases the bones' parents and the blended matrices'
 // bones by parts' bone offsets, and shares the blended matrices through the list blendedMats (numBlendedMats
@@ -5436,21 +5455,7 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
             matrix->m_matrixList[j].m_iMatrixId += parts[matrix->m_matrixList[j].m_iPartId];
         }
         AddBlendedMatrix(*matrix);
-        for (int k = 0;; k++) {
-            if (k == numParts) {
-                blendedMats[numParts].m_iNumMatrices = matrix->m_iNumMatrices;
-                blendedMats[numParts].m_matrixList = matrix->m_matrixList;
-                blendedMats[numParts].m_iMatrixId = numParts;
-                matrix->m_iMatrixId = numParts;
-                numParts++;
-                goto next;
-            }
-            if (isSameBlendedMatrix(matrix, &blendedMats[k], 0, 0, 0)) {
-                matrix->m_iMatrixId = k;
-                goto next;
-            }
-        }
-    next:;
+        resolveBlendedMatrixId(matrix, blendedMats, numParts);
     }
     for (int i = 0; i < header->Unknown46; i++) {
         tMpfMatrixBlock* refs = &header->Unknown3C[i];
