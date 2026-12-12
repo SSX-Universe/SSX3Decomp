@@ -11,12 +11,12 @@ Snapshot as of 2026-12-12.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,864 | 98.61% |
-| Partial | 193 | 1.37% |
+| Matching | 13,868 | 98.64% |
+| Partial | 189 | 1.34% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,779,836 of 3,135,756 bytes (88.65%).
+Code matched: 2,781,732 of 3,135,756 bytes (88.71%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -124,11 +124,11 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/instancenode` | 36 | 2 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `realcore/file/ps2/filesys` | 36 | 1 | 0 | 37 |
-| `be/beintbolt` | 35 | 1 | 0 | 36 |
+| `be/beintbolt` | 36 | 0 | 0 | 36 |
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 35 | 1 | 0 | 36 |
 | `sound/crowdsys` | 35 | 1 | 0 | 36 |
-| `be/bedbbolt` | 33 | 2 | 0 | 35 |
+| `be/bedbbolt` | 34 | 1 | 0 | 35 |
 | `camera/cameraalgorithms` | 34 | 1 | 0 | 35 |
 | `dirtysock/lobbyapi` | 35 | 0 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -169,7 +169,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/flagnode` | 27 | 0 | 0 | 27 |
 | `ui/uiscreen` | 27 | 0 | 0 | 27 |
 | `wscript/wscriptprocess` | 27 | 0 | 0 | 27 |
-| `av/cmn/avsubtitle` | 24 | 2 | 0 | 26 |
+| `av/cmn/avsubtitle` | 25 | 1 | 0 | 26 |
 | `camera/race/allspinchasealgo` | 26 | 0 | 0 | 26 |
 | `online/setupman` | 26 | 0 | 0 | 26 |
 | `util/objectinterface` | 26 | 0 | 0 | 26 |
@@ -287,7 +287,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `be/beintcharacter` | 15 | 0 | 0 | 15 |
 | `bx/bx` | 15 | 0 | 0 | 15 |
 | `bx/math3d` | 13 | 2 | 0 | 15 |
-| `decoder/ps2/rcmp_ps2_sony_codec` | 11 | 4 | 0 | 15 |
+| `decoder/ps2/rcmp_ps2_sony_codec` | 12 | 3 | 0 | 15 |
 | `dirtysock/rpc-e` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `lib/path/pathvol` | 15 | 0 | 0 | 15 |
@@ -2174,7 +2174,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `av/cmn/avsubtitle`
 
-24 matching, 2 partial, 0 not started (26 total)
+25 matching, 1 partial, 0 not started (26 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2200,8 +2200,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FindFirstCommand(char **, unsigned int *, char **, unsigned int *, unsigned int, unsigned int *)` | Matching | 98.96% | 384 |
 | `RCMP::AV_SUBTITLE_ARRAY::Init(unsigned int, int, int, unsigned int, unsigned int)` | Matching | 98.89% | 360 |
 | `MyStrCmpi(char const *, char const *)` | Matching | 97.73% | 176 |
+| `RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY(void)` | Matching | 97.62% | 168 |
 | `RCMP::AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int)` | Matching | 97.50% | 160 |
-| `RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY(void)` | Partial | 96.90% | 168 |
 | `SkipWhiteSpace(char**, unsigned int*)` | Matching | 96.67% | 120 |
 | `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 86.10% | 2896 |
 
@@ -2281,7 +2281,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbbolt`
 
-33 matching, 2 partial, 0 not started (35 total)
+34 matching, 1 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2303,7 +2303,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBoltDB::compactTables` | Partial | 99.42% | 2248 |
 | `cBEBoltDB::buildLookupTables` | Matching | 99.27% | 584 |
 | `cBEBoltDB::readTables` | Matching | 99.17% | 504 |
-| `cBEBoltDB::equipFlaggedBolts` | Partial | 98.86% | 472 |
+| `cBEBoltDB::equipFlaggedBolts` | Matching | 99.15% | 472 |
 | `cBEBoltDB::purge` | Matching | 98.65% | 296 |
 | `cBEBoltDB::listGroupBolts(int, int, tCharBolt **, int, int)` | Matching | 98.61% | 288 |
 | `cBEBoltDB::getBoltIndex(tCharBolt *)` | Matching | 98.21% | 224 |
@@ -2418,7 +2418,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/beintbolt`
 
-35 matching, 1 partial, 0 not started (36 total)
+36 matching, 0 partial, 0 not started (36 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2439,9 +2439,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBoltInterface::getBoltModelName(int, tCharBolt *, char *)` | Matching | 100.00% | 120 |
 | `cBEBoltInterface::loadBoltDB` | Matching | 100.00% | 32 |
 | `cBEBoltInterface::equipFlaggedBolts` | Matching | 100.00% | 32 |
+| `cBEBoltInterface::buyBolt(int, int, int, int)` | Matching | 99.04% | 416 |
 | `cBEBoltInterface::getEquippedModelNames(int, int, char *)` | Matching | 98.94% | 376 |
 | `cBEBoltInterface::getEquippedTextureNames(int, int, char *)` | Matching | 98.86% | 352 |
-| `cBEBoltInterface::buyBolt(int, int, int, int)` | Partial | 98.80% | 416 |
 | `cBEBoltInterface::getSelectableBolts(int, tCharBolt *)` | Matching | 98.44% | 256 |
 | `cBEBoltInterface::getEquippedBoltTotal(int, int)` | Matching | 98.28% | 232 |
 | `cBEBoltInterface::restoreEquippedSlots` | Matching | 97.50% | 160 |
@@ -4109,15 +4109,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `decoder/ps2/rcmp_ps2_sony_codec`
 
-11 matching, 4 partial, 0 not started (15 total)
+12 matching, 3 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MpegCallback(void *, void *, void *)` | Matching | 100.00% | 48 |
+| `PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER *, RCMP::CHUNK *)` | Matching | 100.00% | 840 |
 | `PS2_SONY_CODEC_INTERNAL::GetCurrentFrameNumber` | Matching | 100.00% | 8 |
 | `PS2_SONY_CODEC_INTERNAL::GetFrame(unsigned int)` | Matching | 100.00% | 128 |
 | `Error(char*)` | Matching | 100.00% | 8 |
-| `PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER *, RCMP::CHUNK *)` | Partial | 99.90% | 840 |
 | `FeedMpegData(void *, void *, void *)` | Matching | 98.57% | 280 |
 | `RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int, unsigned int)` | Matching | 98.28% | 232 |
 | `PS2_SONY_CODEC_INTERNAL::DecodeFrame` | Matching | 97.37% | 152 |
