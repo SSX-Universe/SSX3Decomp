@@ -594,6 +594,12 @@ INCLUDE_RODATA("fe/ovstatemap", D_00470760);
 
 INCLUDE_ASM("fe/ovstatemap", onWidgetEvent__15cUITemplate_MAPP8cUIThingUi);
 #ifdef SKIP_ASM
+// Whether the game mode is free ride.
+static inline bool isFreerideMode(int mode)
+{
+    return mode == kGAMEMODE_FREERIDE;
+}
+
 // Widget events: 5 selects, 6 goes back, 7 toggles the info panel, 1 and 2 highlight and unhighlight. Game state
 // 0xE is the cGFUserSelectState; game mode 4 and event 12 are the free ride the map returns to (raw PS2 values).
 // cBENewRaceInterface::setNextLocationID and cBERules::reset are written out: retail inlines them here although
@@ -729,7 +735,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                         race->setGameMode(static_cast<eBEGameMode>(mSelectedLocation.gameMode));
                         race->setGameEvent(static_cast<eBEGameEvent>(mSelectedLocation.gameEvent));
                         race->submit();
-                    } else if (newRace->getGameMode() != 4) {
+                    } else if (!isFreerideMode(newRace->getGameMode())) {
                         cBENewRaceInterface* race =
                             static_cast<cBENewRaceInterface*>(SSXApp->getBE()->getInterface(kInt_Newrace));
                         cBE::setState(0);
