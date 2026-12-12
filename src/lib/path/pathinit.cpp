@@ -161,7 +161,7 @@ int PATHI_init(void)
 
 INCLUDE_ASM("lib/path/pathinit", PATH_addmapfile__FPc);
 #ifdef SKIP_ASM
-// 96.51%: same behaviour, see docs/problematic_functions.md.
+// 98.66%: same behaviour, see docs/problematic_functions.md.
 // Gives a path data file a free project slot and finds its tables. Returns the file's project number, -1 when there
 // is no free slot or the file is not a path file, or -18 while another slot is selected.
 int PATH_addmapfile(char* pmap)
@@ -211,12 +211,13 @@ int PATH_addmapfile(char* pmap)
         state->Unknown44 = (char*)(((int)(state->eventoffsets + data->numevents) + 3) & ~3);
         // The next table starts after the last event (0x10 bytes and 0x10 per action).
         node = (char*)data + state->eventoffsets[data->numevents - 1] * 4;
-        state->Unknown48 = (int*)(((int)(node + (((*(unsigned short*)(node + 0xE) & 0x3F) << 4) + 0x10)) + 3) & ~3);
+        node += 0x10 + ((*(unsigned short*)(node + 0xE) & 0x3F) << 4);
+        state->Unknown48 = (int*)(((int)node + 3) & ~3);
         state->trackoffsets = (int*)data + state->Unknown48[data->Unknown10];
         state->Unknown50 = (char*)(state->trackoffsets + data->numtracks + 1);
         state->Unknown54 = (char*)((int*)data + state->trackoffsets[data->numtracks]);
-        for (i = 0; i < 16; i++) {
-            state->events[i] = 0;
+        for (int j = 0; j < 16; j++) {
+            state->events[j] = 0;
         }
         pfstate->Unknown0C = 50;
         pfstate->Unknown10 = 10;
