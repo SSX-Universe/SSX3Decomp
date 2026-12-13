@@ -148,9 +148,11 @@ and DevvyDont's FocusCallback::operator().
   matched at n = 154 once it used the PSP's inline accessors (`tResourceID::Invalid()` +4, `getPatchFlags()` +3). To
   find the n that is needed, compute the hashes for each S and look for retail's order; then look in the PSP debug
   call list for inline accessors the source doesn't use yet. Accessors that return a plain member of `this` add nothing.
-- Short-loop nops: our assembler (mips-linux-gnu-as -march=5900) sometimes adds two nops before the backward branch of
-  a long loop (cBELibrary::readFromData, 20 insns). The compiler output is identical to retail's; whether the nops
-  appear depends on how much the file has emitted before the loop. This is a toolchain artefact, not a source problem.
+- Short-loop nops: the EE assembler (inside ee-gcc; it builds obj/current) sometimes adds two or four nops before the
+  backward branch of a long copy loop (cBELibrary::readFromData 20 insns, cRiderHandler's constructor and ~cPlayer 11
+  insns). The compiler output is identical to retail's; whether the nops appear depends on how much the file has
+  emitted before the loop (small test functions placed before readFromData remove them). The function's C++ is right;
+  the difference is in what the unit emits earlier. `nopscan.py`-style check: all `!!` rows are blank-vs-nop.
 - Moving a `t2Vector` local's declaration into an inner block doesn't move its slot relative to an inlined callee's
   frame, which is allocated at its first use.
 
