@@ -153,6 +153,12 @@ and DevvyDont's FocusCallback::operator().
   insns). The compiler output is identical to retail's; whether the nops appear depends on how much the file has
   emitted before the loop (small test functions placed before readFromData remove them). The function's C++ is right;
   the difference is in what the unit emits earlier. `nopscan.py`-style check: all `!!` rows are blank-vs-nop.
+- Ordinary spilled locals (not GCSE temporaries) get their slots in pseudo order, and a block-scope local gets its
+  pseudo where its block is expanded. Declaring some of them at function scope, in a chosen order, changes the slot
+  order without changing the code. cPS2GraphicsMan::DrawCharModel (two slots swapped) matched this way, but only as a
+  combination a random search found: sixteen declarations at the top plus three small statement moves; all sixteen
+  hoisted cleanly scored far worse. Hand-tried single hoists (six forms) had not moved it. For this symptom, run the
+  random permuter instead of trying forms by hand.
 - Moving a `t2Vector` local's declaration into an inner block doesn't move its slot relative to an inlined callee's
   frame, which is allocated at its first use.
 
