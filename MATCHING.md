@@ -11,12 +11,12 @@ Snapshot as of 2026-12-13.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,926 | 99.05% |
-| Partial | 131 | 0.93% |
+| Matching | 13,927 | 99.06% |
+| Partial | 130 | 0.92% |
 | Not started | 2 | 0.01% |
 | **Total** | **14,059** | |
 
-Code matched: 2,854,932 of 3,135,756 bytes (91.04%).
+Code matched: 2,858,828 of 3,135,756 bytes (91.17%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 172 | 1 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
-| `render/ps2graphicsman` | 126 | 8 | 0 | 134 |
+| `render/ps2graphicsman` | 127 | 7 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 123 | 2 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
@@ -15854,7 +15854,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-126 matching, 8 partial, 0 not started (134 total)
+127 matching, 7 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15917,7 +15917,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT *, int)` | Matching | 99.96% | 4168 |
 | `cPS2GraphicsMan::AddTexture(SHAPE const *, char const *, eGMTexLockType, bool, int)` | Matching | 99.93% | 568 |
 | `cPS2GraphicsMan::ClipLineSegment(tBxVertex *, t4Vector *, int *)` | Matching | 99.92% | 5000 |
-| `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Partial | 99.89% | 3896 |
+| `cPS2GraphicsMan::DrawCharModel(tMdfModelHeader const *, char const *, float, bool, int)` | Matching | 99.89% | 3896 |
 | `cPS2GraphicsMan::DrawSphere(t4Vector const &, float, tARGB const &, int)` | Matching | 99.86% | 1104 |
 | `cPS2GraphicsMan::UploadImageRows(int, int, int, int, int, int, int, int)` | Matching | 99.85% | 520 |
 | `cPS2GraphicsMan::DrawString3D(cFont &, float, float, char const *, float, float, float, float, tARGB const &, float)` | Matching | 99.80% | 2080 |

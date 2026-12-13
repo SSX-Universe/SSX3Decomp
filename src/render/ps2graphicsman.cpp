@@ -1715,14 +1715,32 @@ INCLUDE_ASM("render/ps2graphicsman", DrawCharModel__15cPS2GraphicsManPC15tMdfMod
 void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* data, float scale, bool flag,
                                     int unknown)
 {
+    // The function-scope declarations, their order and which loops share them were found by the random permuter
+    // (2026-12-13); retail's spill-slot order depends on them. To be tidied in the cleanup pass.
+    unsigned long* start;
+    unsigned short* first;
+    int k;
+    int numWeights;
+    tMdfKey* key;
+    tMdfTrack* track;
+    int even;
+    unsigned long* end;
+    unsigned int program;
+    tMdfTrack* tracksEnd;
+    float* weights;
+    int weighted;
+    int j;
+    int refIndex;
+    tMpfMatrixBlock* refs;
+    unsigned long* packet;
     if (cRenderToggles::m_DisablePlayerStrips == 0) {
         PushDrawState();
         InitCharMatrices(1.0f);
         if (Unknown6B90 == 0) {
             ComputeNetMatrix();
         }
-        int refIndex = 0;
-        const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(data + header->Unknown20);
+        const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(header->Unknown20 + data);
+        refIndex = 0;
         t4Matrix* matrices = Unknown13E8;
         SetTexture(GetCharSpecID(material->EnvMap), 1);
         m_pCurrentDrawState->clampMode(3, 1);
@@ -1764,11 +1782,12 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 }
             }
             if (material->Flags & 1) {
-                unsigned long* start = VifPtr;
-                unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-                tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
-                tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
-                for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
+                start = VifPtr;
+                packet = reinterpret_cast<unsigned long*>(0x30000000 | reinterpret_cast<unsigned int>(start));
+                tMdfTrack* tracks = material->Tracks;
+                tracksEnd = tracks + material->NumTracks;
+                refs = &header->Unknown3C[refIndex];
+                for (track = tracks; track != tracksEnd; refs++, ++track) {
                     DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                     packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(track->Keys->Unknown0)) << 32 |
                                 0x50000000;
@@ -1776,8 +1795,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     packet += 2;
                 }
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-                cPS2DeferManager* deferMan = mpDeferMan;
                 VifPtr = end;
+                cPS2DeferManager* deferMan = mpDeferMan;
                 sDrawState* drawState = m_pCurrentDrawState;
                 if (deferMan->mNumSubmitDMA < 0xA28) {
                     drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
@@ -1793,12 +1812,12 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 VifPtr += 2;
             } else if (material->Flags & 0x100) {
                 unsigned long* start = VifPtr;
-                unsigned int program = reinterpret_cast<unsigned int>(D_398) >> 3;
                 unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-                int numWeights = header->Unknown50;
-                float* weights = header->Unknown40;
-                int weighted = 0;
-                for (int j = 0; j < numWeights; j++) {
+                program = reinterpret_cast<unsigned int>(D_398) >> 3;
+                numWeights = header->Unknown50;
+                weights = header->Unknown40;
+                weighted = 0;
+                for (j = 0; j < numWeights; j++) {
                     if (weights[j] > 0.01f) {
                         weighted = 1;
                         break;
@@ -1813,9 +1832,9 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                         int numKeys = track->NumKeys;
                         tMdfKey* key = track->Keys;
-                        int even = (numKeys & 1) == 0;
-                        for (int k = 0; k < numKeys; k += 2, key++) {
-                            unsigned short* first = reinterpret_cast<unsigned short*>(key->Unknown4);
+                        even = (numKeys & 1) == 0;
+                        for (k = 0; k < numKeys; k += 2, key++) {
+                            first = reinterpret_cast<unsigned short*>(key->Unknown4);
                             packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
                             packet[1] = 0;
                             packet[2] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(first)) << 32 | 0x50000001;
@@ -1873,7 +1892,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                     tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
-                        tMdfKey* key = track->Keys;
+                        key = track->Keys;
                         tMdfKey* keysEnd = key + track->NumKeys;
                         packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
                         packet[1] = 0;
@@ -1892,8 +1911,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         packet += 4;
                     }
                 }
-                unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
                 cPS2DeferManager* deferMan = mpDeferMan;
+                end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
                 VifPtr = end;
                 sDrawState* drawState = m_pCurrentDrawState;
                 if (deferMan->mNumSubmitDMA < 0xA28) {
