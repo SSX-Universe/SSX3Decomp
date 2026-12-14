@@ -886,6 +886,10 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   retail sets up the `sprintf` call as ext (t1) low half first, then format and "data/", with the folder (a3) in
   the delay slot; ours loads format and "data/" first and puts the ext low half in the delay slot. Tried: string
   literals, locals for the folder, "data/" or the ext (92.85-93.22%), and non-const externs.
+  2026-12-14 (manager, GameCube build): the GC LoadTriggerBank (main.dol 0x8014b49c) has the same logic, switch cases
+  and sprintf arguments in the same order; it clears the bank name with a real `strcpy(name, "")` call where ours
+  stores the empty string's first byte. On the PS2 `strcpy(Unknown5838, D_004A35A8)` gives 81.22% and
+  `strcpy(Unknown5838, "")` 93.10% (4 bytes short), so the current form stays.
 
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 
