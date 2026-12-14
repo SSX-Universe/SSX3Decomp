@@ -11,12 +11,12 @@ Snapshot as of 2026-12-14.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,933 | 99.10% |
-| Partial | 126 | 0.90% |
+| Matching | 13,934 | 99.11% |
+| Partial | 125 | 0.89% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,864,492 of 3,135,756 bytes (91.35%).
+Code matched: 2,864,820 of 3,135,756 bytes (91.36%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -33,7 +33,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 127 | 7 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
-| `sound/ssxSFX` | 123 | 2 | 0 | 125 |
+| `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
 | `fe/festaterewards` | 118 | 1 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
@@ -19300,7 +19300,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/ssxSFX`
 
-123 matching, 2 partial, 0 not started (125 total)
+124 matching, 1 partial, 0 not started (125 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19390,6 +19390,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::MaxPowerEvent(cRider *)` | Matching | 98.80% | 384 |
 | `cSSXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 98.80% | 336 |
 | `cSSXAudio::BigChallengeBegin(unsigned int)` | Matching | 98.79% | 512 |
+| `cSSXAudio::LoadTriggerBank(char *, int &)` | Matching | 98.78% | 328 |
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 | `cSSXAudio::GetSpeechVolumeIdentifier(int, char *)` | Matching | 98.61% | 288 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |
@@ -19418,7 +19419,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::StopTone(float)` | Matching | 95.45% | 88 |
 | `cSSXAudio::StopRiderSound(cRider *)` | Matching | 95.21% | 96 |
 | `cSSXAudio::EndWind` | Matching | 94.77% | 88 |
-| `cSSXAudio::LoadTriggerBank(char *, int &)` | Partial | 93.22% | 328 |
 | `cSSXAudio::BoostBar(cRider *, float, float)` | Matching | 92.86% | 56 |
 | `TABLE_Scale(int, float)` | Matching | 91.67% | 48 |
 | `cSSXAudio::ResetLift` | Matching | 91.67% | 48 |

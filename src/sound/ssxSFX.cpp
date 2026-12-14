@@ -2257,7 +2257,7 @@ extern const char D_004A3590[]; // "data/"
 extern const char D_004A35A8[]; // ""
 extern const char D_00482DC8[]; // "%s%s%s%s"
 
-// 93.22%: same code; the sprintf arguments are set up in a different order (docs/problematic_functions.md).
+// The case order and returns come from the GameCube build, whose copy compiles to identical code from this source with CodeWarrior.
 // Loads the named bank from the world bank folder into bank 3; returns 1 once it is loaded, else -1.
 int cSSXAudio::LoadTriggerBank(char* name, int& bank)
 {
@@ -2276,17 +2276,15 @@ int cSSXAudio::LoadTriggerBank(char* name, int& bank)
     switch (GetStreamSys()->mBank[bank].mBankStatus) {
     case 1:
         return 1;
+    case 2:
+        return -1;
     case 0: {
         char path[200];
         strcpy(Unknown5838, name);
         sprintf(path, D_00482DC8, D_004A3590, Unknown587C, name, D_004A36C8);
         GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
-        break;
-    }
-    case 2:
-        break;
-    default:
         return -1;
+    }
     }
     return -1;
 }

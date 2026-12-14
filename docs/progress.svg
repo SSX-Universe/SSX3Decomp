@@ -17,23 +17,23 @@
   <text x="24" y="34" class="title">SSX 3 decompilation progress</text>
   <text x="24" y="54" class="sub">NTSC-U SLUS_207.72 · matching C++ · updated 2026-12-14</text>
   <text x="24" y="76" class="label">Total matching</text>
-  <text x="616" y="76" class="pct" text-anchor="end">91.35%</text>
+  <text x="616" y="76" class="pct" text-anchor="end">91.36%</text>
   <rect x="24" y="86" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="86" width="540.8" height="18" rx="4" class="done"/>
   <rect x="564.8" y="86" width="51.2" height="18" class="partial"/>
-  <text x="24" y="118" class="detail">2,864,492 of 3,135,756 bytes of code matched</text>
+  <text x="24" y="118" class="detail">2,864,820 of 3,135,756 bytes of code matched</text>
   <text x="24" y="136" class="label">Functions</text>
-  <text x="616" y="136" class="pct" text-anchor="end">99.10%</text>
+  <text x="616" y="136" class="pct" text-anchor="end">99.11%</text>
   <rect x="24" y="146" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="146" width="586.7" height="18" rx="4" class="done"/>
   <rect x="610.7" y="146" width="5.3" height="18" class="partial"/>
-  <text x="24" y="178" class="detail">13,933 of 14,059 functions matched · 126 partial</text>
+  <text x="24" y="178" class="detail">13,934 of 14,059 functions matched · 125 partial</text>
   <text x="24" y="196" class="label">Data</text>
-  <text x="616" y="196" class="pct" text-anchor="end">94.64%</text>
+  <text x="616" y="196" class="pct" text-anchor="end">94.65%</text>
   <rect x="24" y="206" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="206" width="560.3" height="18" rx="4" class="done"/>
   <rect x="584.3" y="206" width="0.0" height="18" class="partial"/>
-  <text x="24" y="238" class="detail">90,615 of 90,619 bytes of variables defined · 246,897 of 266,001 bytes of literals with their code matched (SDK data left out)</text>
+  <text x="24" y="238" class="detail">90,615 of 90,619 bytes of variables defined · 246,937 of 266,001 bytes of literals with their code matched (SDK data left out)</text>
   <line x1="24" y1="254" x2="616" y2="254" class="rule"/>
   <text x="24" y="280" class="section">Accuracy</text>
   <text x="24" y="304" class="label">Function names</text>

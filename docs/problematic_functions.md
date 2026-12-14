@@ -882,14 +882,6 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
   and size; retail keeps the entry's instance, stop flag, mesh and the loop counter in s4, s5, s6, s7, ours in
   s6, s4, s7, s5. Tried: the counter as `for (i = 0; i < count; i++)` (best), counting down (98.62%),
   `while (count-- > 0)`, stepping by 5 over Used(), and the five locals declared before the loop.
-- `LoadTriggerBank__9cSSXAudioPcRi` (sound/ssxSFX, 93.22%, equivalent, first written 2026-12-07): same instructions;
-  retail sets up the `sprintf` call as ext (t1) low half first, then format and "data/", with the folder (a3) in
-  the delay slot; ours loads format and "data/" first and puts the ext low half in the delay slot. Tried: string
-  literals, locals for the folder, "data/" or the ext (92.85-93.22%), and non-const externs.
-  2026-12-14 (manager, GameCube build): the GC LoadTriggerBank (main.dol 0x8014b49c) has the same logic, switch cases
-  and sprintf arguments in the same order; it clears the bank name with a real `strcpy(name, "")` call where ours
-  stores the empty string's first byte. On the PS2 `strcpy(Unknown5838, D_004A35A8)` gives 81.22% and
-  `strcpy(Unknown5838, "")` 93.10% (4 bytes short), so the current form stays.
 
 ## online/lobbyman: BuddyMan::onReceiveMessage (98.52%)
 

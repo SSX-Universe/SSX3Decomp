@@ -438,3 +438,14 @@ submission.
 | cAnimModel::blend | 88.70% → 90.21% | `morphIndex` local + `float invW = 1.0f - w;` outside inner morph loop drops `fs1` hoist (4.4) |
 | cRailModifier::buildXform | 96.61% → MATCH | PSP `animscalemult(local, scale, parent)` overload (fixing reversed multiply), block-scoped `scaledOffset`, `cRailSpaceNode()` default ctor + `cRailSpaceNode* Node` (5.8) |
 | CDVD_readstep | 88.86% → 89.41% | `int remain = entry->Size - offset; int length = remain >= size ? size : remain;` matches `a5`/`a6` and `read->Dest = data` in `beqz` delay slot |
+
+## Using the GameCube build (2026-12-14)
+
+The SSX 3 GameCube executable was built from the same game code with Metrowerks CodeWarrior 2.x at `-O4,p`. CodeWarrior
+follows the source's statement and case order much more literally than GCC, so a function that matches on the GameCube
+shows the original control flow, and that form can then be tried on the PS2. cSSXAudio::LoadTriggerBank was stuck at
+93.22% (sprintf argument setup order). The GameCube copy matched 81/81 only with the second switch written as
+`case 1: return 1; case 2: return -1; case 0: { ...; return -1; }`, and the same form then matched on the PS2.
+Method: write a standalone .cpp with only the structs the function touches (GameCube offsets differ), compile it with
+CodeWarrior, compare against main.dol, then port the control flow back. Only for shared game code: PS2-specific
+code (VIF/DMA, IOP sound, CD) has no GameCube twin.
