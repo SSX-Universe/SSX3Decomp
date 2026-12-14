@@ -46,6 +46,7 @@ start over.
 | One field read twice in retail, once in ours | an aliasing store between the two reads | 5.2 |
 | `and; or C1; or C2; or C3` in retail, one `or` in ours | bitfield stores | 5.3 |
 | Stack slots rotated, code otherwise identical | spill-slot order from GCSE hashing | 3.8 |
+| Retail forms `&local` (`addiu reg, sp, off`) early, ours in the call delay slot | `const T&` bound to a returned temporary | 4.2 |
 | Operands of an add in the other order | pointer + int, or an inline accessor | 4.3 |
 | A store in the `bnez` delay slot in ours, after the loop in retail | the assignment belongs after the loop | 5.4 |
 | A copy (`daddu a3, v0`) at a join in retail that ours doesn't have | gcse copy propagation removed it | 3.9 |
@@ -161,6 +162,11 @@ and DevvyDont's FocusCallback::operator().
   random permuter instead of trying forms by hand.
 - Moving a `t2Vector` local's declaration into an inner block doesn't move its slot relative to an inlined callee's
   frame, which is allocated at its first use.
+- **Scalar locals vs local arrays:** A local array (`int columns[13]`) is 16-byte aligned and placed with address-taken
+  locals before any block locals. If retail places N contiguous ints at a 4-byte-aligned offset AFTER every inner
+  block's address-taken locals, they were N separate scalar `int` variables spilled by reload, not an array.
+  Similarly, declaring two address-taken locals (`at`, `left`) in one order and assigning them in the opposite order
+  matches stack slots while flipping their store order. **RCMP::AV_SUBTITLE_ARRAY::Init 86.10% → 95.31%.**
 
 ### 3.9 Copies at a join and gcse copy propagation
 A copy `b = a` across a join survives only if `a` or `b` is set again later in the same block. Otherwise gcse
@@ -195,6 +201,9 @@ that local-alloc already used.
   renderUberChar 93.39% → 94.03%.
 - The same for reads: a `const T&` local bound to `ptr[variable]` keeps later reads through it behind earlier stack
   stores; a `const T*` local lets sched1 hoist them. **Matched cOVStateHUD1P::renderFinishMessage.**
+- Binding a `const T&` to a returned temporary (`const t2Vector& size = mCrystalList[j].mSize * 0.6f;`) forms `&size`
+  (`addiu a2, sp, 0x10`) at initialisation rather than in the later call's delay slot, which also shifts global-alloc
+  live lengths enough to flip a saved-register swap. **Matched cSplashManager::update (97.15% → MATCH).**
 - In C: sched1 hoists a fixed-address global load over struct-member stores, but not over a store through
   `*(int*)&p->field`. **Used in _TagFileAddTagToMap** (judge case by case whether the cast is plausible source).
 
@@ -216,8 +225,19 @@ Two more loop.c behaviours:
   and the later one isn't live outside the loop. The `.loop` dump shows it as "Insn 159: regno 153 ... move-insn
   matches 150". If retail keeps the two constants in separate registers, its source must make one unmergeable: live
   outside the loop, wider than SImode, or scanned before the other. `char` locals are SImode pseudos, so a char local
-  doesn't keep a QImode constant apart. (Open: TagFieldSetString, where any other constant in the store gives
-  retail's exact layout.)
+  doesn't keep a QImode constant apart. (Open: TagFieldSetString for `SImode 37` vs `QImode 37`, and
+  `cAnimModel::compile` for `DImode -1` (`~0UL`) vs `SImode -1` (`PartMorphIndex = -1`), where retail keeps both
+  hoisted constants in separate preheader registers.)
+- **Loop-depth weight of float constants.** When a float constant like `1.0f` is used inside a deeply nested inner
+  loop (e.g. `(1.0f - w) * out[k] + w * morph[k]` at depth 4), its loop weight is 10x higher and GCC hoists it into
+  a callee-saved FP register (`fs1`). Computing `float invW = 1.0f - w;` right before the inner loop drops `1.0f` to
+  depth 3 so GCC rebuilds `1.0f` inline and eliminates the `fs1` save (**cAnimModel::blend 88.70% → 90.21%**).
+- **Redundant `if (bound)` around a `for (j = 0; j < bound; j++)` loop.** When retail has only ONE `beqz` guard
+  before a loop and computes a loop-invariant expression (`D_0050AB20[layout][i].level`) right after that guard, do
+  not wrap the `for` loop in `if (bound) { float level = ...; for (...) }` — that emits a second `beqz`. Put the
+  invariant expression directly inside the `for` body and let `loop.c` hoist it into the preheader after the single
+  `for` guard. Together with function-scope `int layout = 0;` (matching `daddu a1, zero, zero` in an earlier branch
+  delay slot) and `if (...) layout = K;` instead of `? K : 0`, this took **SNDPLATFORM_set3dpos 21.48% → 90.07%**.
 - **load_mems** hoists a load out of a loop only if no store in the loop can alias it. A const-qualified path is
   hoisted ("Hoisted regno 226 r/o" for `descs[pool].NumBlocks`); a non-const member read next to a `char**` store
   isn't. A copy sitting among the preheader's hoisted insns in retail means the loop body held an invariant equal to
@@ -246,6 +266,13 @@ No compiler flag explains it (-g variants, -O1/-O3/-Os, no scheduling, no gcse, 
   ending `f(a, b); return;` and another reaching the same call after the switch via `break` are two copies to GCC;
   turning the early `call; return;` into `break` makes one shared call. That can change which OTHER arms merge.
   **cFEStateStats::onWidgetEvent 94.76% → 96.58%.**
+- **Per-case identical call tail-merging in a `switch`.** When retail's `switch` has NO `beqz` guard before a call
+  and branches out of the `switch` on `default:` while each case loads a different argument and jumps to one shared
+  call (in a specific case order like `3, 2, 1, 0`), write the call directly inside each `case` in retail's case
+  order rather than `T* p = 0; switch (...) { case ...: p = ...; } if (p) call(p, ...);`. GCC 2.95's `crossjump`
+  merges the identical calls into one shared tail without the `if (p)` check. Reusing an existing `one` vector
+  instead of a duplicate local `t2Vector iconScale(1.0f, 1.0f)` also prevented a stack-frame spill.
+  **cOVStateHUD1P::onRender2D 89.96% → 91.63%.**
 - Duplicate arms that set the same constant cost nothing in the final code (they're merged after allocation), so
   they're a free allocation lever (3.3).
 
@@ -275,8 +302,58 @@ reorg lifts the shared load into the delay slot. **SNDSTRMI_parsedata 95.33% →
 ### 5.7 Arguments passed by value
 A 16-byte tARGB passed by value is passed by pointer and copied by the callee at entry; an 8-byte t2Vector with
 constructors is passed as a pointer to a caller-made temporary. Every caller copying the same arguments just before a
-call means the callee takes them by value. Lead: cOVStateHUD1P::renderGlow (byte-identical in a scratch build with a
-by-value signature; needs a header and symbol change).
+call means the callee takes them by value. **Matched cOVStateHUD1P::renderUberChar (94.03% → MATCH)** once
+`cOVStateHUD1P::renderGlow` took `tARGB` and both `t2Vector`s by value (keeping `renderGlow` and `renderRank` at
+MATCH, and nudging `onRender2D` 84.63% → 84.70%).
+
+### 5.8 Real struct layouts and inline member predicates
+- Replacing parallel placeholder arrays (`D_005367D2[i]` / `D_00536794[i]`) with the real struct array's fields
+  (`gNetConfigList[i].strIsp` / `gNetConfigList[i].strDev`) lets GCC share the element base address and match
+  retail's offset arithmetic. **Matched cFEStateNetConfig::readNetSettings (96.25% → MATCH).**
+- Moving an element check into an inline member predicate (`tCrowd3DInstance::isValid()` returning `~Id.m_ID != 0`)
+  changes how GCC forms the indexed element address when another field of the same element is read right after.
+  **Matched tCrowd3DBlock::removeSection (95.76% → MATCH).**
+- **Default constructors on `new`-allocated POD-like classes and exact PSP overloads.** In `cRailModifier::buildXform`,
+  the parent-chain walk was calling `animscalemult(XForm, parent, scale)` (which returns `scaled * XForm` — reversed!)
+  instead of the PSP overload `animscalemult(const t4Matrix& local, const t4Vector& scale, const t4Matrix& parent)`
+  (which returns `local * scaled`), and `scaledOffset` wasn't block-scoped before the loop so its `0x10(sp)` slot
+  couldn't be reused after the loop. Finally, adding the PSP default constructor `cRailSpaceNode() { type = kSNT_Rail; }`
+  and typing `cRailModifier::Node` as `cRailSpaceNode*` (matching `cFlexRailNode::addSpaceHash`) let
+  `Node = new (...) cRailSpaceNode; Node->Rail = this;` match the final 4 store instructions byte-for-byte.
+  **Matched cRailModifier::buildXform (96.61% → MATCH).**
+
+### 5.9 Narrow integer intermediates and load order
+- Keeping an intermediate in `unsigned short` (`unsigned short azimuth = smc->azimuth10 * 64; azimuth += seq->azimuth;`)
+  preserves retail's 16-bit masking (`andi 0xffff`) instead of widening to `int`.
+  **SNDI_midiparsenoteon 94.54% → 98.93%.**
+- When two independent array loads cross calls and their saved registers are swapped throughout the function, check
+  their source load order (`aa = a[slot]; bb = b[slot];` vs `bb` then `aa`). **iSPCH_AddEvent 95.23% → 97.40%.**
+
+### 5.10 Loop structure and condition polarity
+In C merge/loop code, inverting the `compare` polarity (`<= 0` vs `> 0`), using `for (pass = 0; ...; pass++)` instead
+of `while` with `pass++` inside, precomputing run pointers, and folding `if (left == leftEnd) ... else if (right ==
+rightEnd || compare(...) <= 0)` can change which loop variable spills and match the stack frame and caller-save spills.
+**LobbyMSort 80.08% → 91.06%.**
+
+### 5.11 Dynamic static initialisers (singleton self-registration)
+When a static initialiser (`__sti__*`) stores `&gObj` into a global pointer `gpObj` at run time (where `T* gpObj = &gObj;`
+would be emitted as static data), `gObj`'s class has an inline constructor `T() { gpObj = this; }`. Also check matrix/struct
+constructor store order (column-major vs row-major) when static initialiser stores are only reordered.
+**Matched `bx/dynamicmem_tail` `func_00320550__Fii` (80.66% → MATCH).**
+
+### 5.12 Vector operators, inner scopes, and switch-selected pointers in large HUD/render functions
+In large functions with many `t2Vector`/`tARGB` locals (`cOVStateHUD1P::onRender2D`):
+- Using `t2Vector` operators (`(to - from) * t + from`) instead of component-by-component construction emits retail's
+  intermediate stack temporaries (`swc1` pairs for the difference, product, and sum).
+- Wrapping a sub-section (like the uber globe bitmap+glow) in an inner `{ ... }` block lets later `tARGB`/`tRect`
+  locals reuse its stack slots (`0x50(sp)`/`0x60(sp)`).
+- Replacing an `if/else if` chain (or duplicated `renderBitmap` calls per `case`) with `T* ptr = 0; switch (x) { ... } if (ptr) call(ptr, ...);`
+  removes duplicate call-setup live ranges and can drop the function's stack frame to retail's exact size
+- Avoid caching constant-index array pointers like `const tHUDDef* def = &defs[K];` across function calls when retail
+  accesses `defs[K].field` directly: GCC 2.95 keeps `def` live in a saved register (`s2 = defs + K*sizeof`) across calls,
+  whereas direct `defs[K].` recomputes `addiu reg, defs, K*sizeof` on demand and frees the saved register. Replacing 13
+  such `def` locals plus changing `signed char letter = 0;` to `int letter = 0;` pushed **cOVStateHUD1P::onRender2D
+  84.69% → 93.73%** (frame `-0x480` → retail `-0x470`, 19668 vs 19712 bytes).
 
 ## 6. Tools
 
@@ -310,8 +387,9 @@ by-value signature; needs a header and symbol change).
   `kph2cps(30)` literal, which is why retail divides by the `lo` register.
 - cMagnetModifier::intersect (about 16 loop forms): `!=`, unsigned or short `i`, do/while, counting down, an early
   return, walking `info++`, all worse; the PSP `t3Vector(BoundBox.MinPoint)` temporaries score the same.
-- EA::Math::fATan: 1,152 declaration and assignment orders of the first branch compile to the same code; the
-  scheduler orders those loads by critical path. Lead: write the kASinCoeff1 read before the first `if`.
+- EA::Math::fATan / fASin: 1,152 declaration and assignment orders of the first branch compile to the same code; the
+  scheduler orders those loads by critical path. Hoisting `kASinCoeff1` before the first `if` drops fASin to 92.41%
+  because it removes the reloads in branches 2 and 3.
 - TagFieldSetString: char locals (merged by cse), a for-init or function-scope local (wrong register, loaded before
   the guard), a duplicated escape arm (wrong layout).
 - cBlockMan::init: stride locals (propagated away); `Groups[pool].Size` as the stride (86.3%, not hoistable).
@@ -339,9 +417,24 @@ submission.
 | cFERider::updateModelsLoad | 98.47% → MATCH | loop hoisting threshold (4.4) |
 | cOVStateHUD1P::renderFinishMessage | 95.50% → MATCH | const reference local (4.2) |
 | cOVStateHUD1P::onUpdate | 98.23% → 99.70% | reused zero variable and small order levers (3.6, 4.5) |
-| cOVStateHUD1P::renderUberChar | 93.39% → 94.03% | reference stores (4.2); by-value lead (5.7) |
+| cOVStateHUD1P::renderUberChar | 93.39% → 94.03% → MATCH | reference stores (4.2); by-value `renderGlow` signature (5.7) |
 | SHAPEI_pixeloffset8 | 88.4% → MATCH | all locals declared first, then assigned; found with permute_func (3.1; section 1 step 6) |
 | _TagFileAddTagToMap | 91.3% → matched in test, not landed (cast store judged a matching trick) | one variable for two values keeps the copy (3.9); cast store (4.2) |
 | cPS2TexMan::Swizzle4Block | 95.0% → MATCH | a local copy of src, an insn only before reload (3.10) |
 | SNDDRV_initpacketbuffer | → MATCH | a kept pre-add value (5.6), manager |
 | SNDSTRMI_parsedata | 95.33% → 98.86% | a value written in both arms (5.5), manager |
+| cFEStateNetConfig::readNetSettings | 96.25% → MATCH | real `NetConfigRecT` struct fields in place of parallel arrays (5.8) |
+| tCrowd3DBlock::removeSection | 95.76% → MATCH | inline member predicate `isValid()` on indexed struct element (5.8) |
+| cSplashManager::update | 97.15% → MATCH | `const t2Vector&` bound to returned temporary (4.2) |
+| SNDI_midiparsenoteon | 94.54% → 98.93% | `unsigned short` intermediate preserving 16-bit mask (5.9) |
+| iSPCH_AddEvent | 95.23% → 97.40% | load order of two call-crossing locals (5.9) |
+| LobbyMSort | 80.08% → 91.06% | `<= 0` polarity, `for (pass = 0; ...)` and folded merge test (5.10) |
+| RCMP::AV_SUBTITLE_ARRAY::Init | 86.10% → 95.31% | 13 scalar `int`s instead of array (3.8), shared `index`, offset scan, assign order |
+| cPS2GraphicsMan::DrawScreenTintPass | 74.68% → 77.72% | `x, y, left, u` declared before buffer pages + `u += 32; left += 32` (3.8, 3.9) |
+| bx/dynamicmem_tail `func_00320550__Fii` | 80.66% → MATCH | `tIopLoader() { gpIopLoader = this; }` + column-order `t3Matrix` ctor (5.11) |
+| SNDPLATFORM_set3dpos | 21.48% → 90.07% | function-scope `layout = 0`, no `if` wrapper around `for (j)` loop, `if` instead of `? K : 0` (4.4) |
+| cOVStateHUD1P::onRender2D | 84.69% → 93.73% | `glowing` polarity + inner globe scope, `t2Vector` ops, per-case `renderBitmap` in `case 3/2/1/0:` reusing `one` (`-0x470` frame, 5.1), inline `i \| 2`, direct `defs[K].` instead of `const tHUDDef* def = &defs[K];` (+1.53%), `int letter = 0;`, `buf`/`lines` order, precomputed `mins/secs`, clean `BuildUber` `for` loop (5.12) |
+| cPS2GraphicsMan::WriteFogDraw | 77.70% → 80.71% | walked `int stripX = x; stripX += 32` matching `WriteFogBlend`'s strip loop (3.9) |
+| cAnimModel::blend | 88.70% → 90.21% | `morphIndex` local + `float invW = 1.0f - w;` outside inner morph loop drops `fs1` hoist (4.4) |
+| cRailModifier::buildXform | 96.61% → MATCH | PSP `animscalemult(local, scale, parent)` overload (fixing reversed multiply), block-scoped `scaledOffset`, `cRailSpaceNode()` default ctor + `cRailSpaceNode* Node` (5.8) |
+| CDVD_readstep | 88.86% → 89.41% | `int remain = entry->Size - offset; int length = remain >= size ? size : remain;` matches `a5`/`a6` and `read->Dest = data` in `beqz` delay slot |

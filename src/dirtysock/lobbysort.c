@@ -7,7 +7,7 @@ INCLUDE_ASM("dirtysock/lobbysort", LobbyMSort);
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
 
-// 80.08%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
+// 91.06%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
 // DirtySock's stable sort: a natural merge sort over pointers to the elements, then the elements are moved into
 // place one permutation cycle at a time. Arrays under 512 entries and elements up to 0x400 bytes stay on the stack.
 void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
@@ -51,10 +51,10 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
         run = runs;
         *run = 1;
         while (next != end) {
-            if (compare(ref, *out, next) > 0) {
-                *++run = 1;
-            } else {
+            if (compare(ref, *out, next) <= 0) {
                 (*run)++;
+            } else {
+                *++run = 1;
             }
             *++out = next;
             next += size;
@@ -65,38 +65,37 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
     }
 
     // Merge neighbouring runs until one is left.
-    pass = 0;
-    while (runs[1] != 0) {
-        char** left = order[pass & 1];
+    for (pass = 0; runs[1] != 0; pass++) {
+        char** src = order[pass & 1];
         char** out = order[(pass & 1) ^ 1];
         int* merged = runs;
         int* pair = runs + 2;
         int leftCount = runs[0];
         int rightCount = runs[1];
-        char** right = left + leftCount;
+        char** right = src + leftCount;
         char** rightEnd = right + rightCount;
+        char** left = src;
+        char** leftEnd = right;
 
-        pass++;
         while (leftCount != 0) {
-            char** leftEnd = right;
             int total = leftCount + rightCount;
 
             while (left != leftEnd || right != rightEnd) {
                 if (left == leftEnd) {
                     *out++ = *right++;
-                } else if (right == rightEnd) {
+                } else if (right == rightEnd || compare(ref, *left, *right) <= 0) {
                     *out++ = *left++;
-                } else if (compare(ref, *left, *right) > 0) {
-                    *out++ = *right++;
                 } else {
-                    *out++ = *left++;
+                    *out++ = *right++;
                 }
             }
             *merged++ = total;
-            left = rightEnd;
+            src = rightEnd;
+            left = src;
             leftCount = *pair++;
             rightCount = *pair++;
-            right = left + leftCount;
+            right = src + leftCount;
+            leftEnd = right;
             rightEnd = right + rightCount;
         }
         merged[1] = 0;
@@ -114,10 +113,12 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
 
                 memcpy(element, sorted[i], size);
                 to = i;
-                for (from = (sorted[i] - base) / size; from != i; from = (sorted[from] - base) / size) {
+                from = (sorted[i] - base) / size;
+                while (from != i) {
                     memcpy(sorted[to], sorted[from], size);
                     sorted[to] = 0;
                     to = from;
+                    from = (sorted[from] - base) / size;
                 }
                 memcpy(sorted[to], element, size);
                 sorted[to] = 0;

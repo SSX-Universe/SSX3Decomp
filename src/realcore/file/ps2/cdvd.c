@@ -662,12 +662,10 @@ static inline void NextStep(tCdRead* read, int count)
 int CDVD_readstep(int file, void* data, int offset, int size)
 {
     tCdEntry* entry = (tCdEntry*)(gDiscState.Table + (file - 1) * (cdoptions.NameLength + 0xC));
-    int length = entry->Size - offset;
+    int remain = entry->Size - offset;
+    int length = remain >= size ? size : remain;
     tCdRead* read = &gDiscState.Read;
 
-    if (length >= size) {
-        length = size;
-    }
     read->Head = offset % 0x800;
     read->Dest = data;
     if (read->Head != 0) {

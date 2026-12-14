@@ -1572,7 +1572,7 @@ typedef struct {
 
 extern tSndSource D_0050AB20[][6]; // in sndgs at 0x238
 
-// 21.48%: same behaviour, see docs/problematic_functions.md.
+// 90.07%: same behaviour, see docs/problematic_functions.md.
 // Works out the speaker gains of a channel's voices from its direction, then applies the volume.
 void SNDPLATFORM_set3dpos(int key)
 {
@@ -1581,6 +1581,7 @@ void SNDPLATFORM_set3dpos(int key)
     float rear[8];
     int i;
     int j;
+    int layout = 0;
 
     if (sndgs.sso.set.outputchannels == 1) {
         for (i = 0; i < ch->numchan; i++) {
@@ -1614,19 +1615,23 @@ void SNDPLATFORM_set3dpos(int key)
             gains->balances[1] = rear[3];
         }
     } else {
-        int layout = 0;
-
         if (sndgs.sso.set.outputchannels == 5 && !sndgs.sso.set.outputlfe) {
-            layout = ch->numchan == 6 ? 1 : 0;
+            if (ch->numchan == 6) {
+                layout = 1;
+            }
         } else if (sndgs.sso.set.outputchannels == 4) {
-            layout = (unsigned char)(ch->numchan - 5) <= 1 ? 2 : 0;
+            if (ch->numchan == 5 || ch->numchan == 6) {
+                layout = 2;
+            }
         } else if (sndgs.sso.set.outputchannels == 2) {
             if (ch->rendermode & 0x40) {
-                layout = ch->numchan == 6;
-            } else if ((unsigned char)(ch->numchan - 5) < 2) {
+                if (ch->numchan == 6) {
+                    layout = 1;
+                }
+            } else if (ch->numchan == 5 || ch->numchan == 6) {
                 layout = 3;
-            } else {
-                layout = ch->numchan == 4 ? 5 : 0;
+            } else if (ch->numchan == 4) {
+                layout = 5;
             }
         }
 
@@ -1648,11 +1653,9 @@ void SNDPLATFORM_set3dpos(int key)
                     D_0050BB98[ch->voices[1]].balances[1] = rear[3];
                 }
             }
-            if (sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) {
-                float level = D_0050AB20[layout][i].level;
-                for (j = 0; j < sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe; j++) {
-                    D_0050BB98[ch->voices[i]].balances[j] = D_0050BB98[ch->voices[i]].balances[j] * level / 32767.0f;
-                }
+            for (j = 0; j < sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe; j++) {
+                D_0050BB98[ch->voices[i]].balances[j] =
+                    D_0050BB98[ch->voices[i]].balances[j] * D_0050AB20[layout][i].level / 32767.0f;
             }
             if ((ch->rendermode & 0x40) &&
                 (unsigned int)(ch->azimuthOffsets[i] + (short)D_0050AB20[layout][i].azimuth - 0x4001) < 0x7FFF) {

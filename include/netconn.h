@@ -4,7 +4,11 @@
 // DirtySock network connection library (C).
 // One saved network configuration. Size 0x100; only its size is used by decompiled code.
 typedef struct NetConfigRecT {
-    char Unknown00[0x100];
+    /* 0x000 */ int iIdent;
+    /* 0x004 */ char strDev[62];
+    /* 0x042 */ char strIsp[62];
+    /* 0x080 */ char strLoad[127];
+    /* 0x0FF */ unsigned char uFlags;
 } NetConfigRecT;
 
 #ifdef __cplusplus

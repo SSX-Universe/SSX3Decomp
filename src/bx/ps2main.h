@@ -9,8 +9,13 @@
 // Boot-time system setup (PSP name).
 void systemInit();
 
+struct tIopLoader;
+// The loader systemInit and initOnline use (unnamed gp data).
+extern tIopLoader* gpIopLoader;
+
 // Loads IOP modules from the disc (placeholder name; the PS2 build only).
 struct tIopLoader {
+    tIopLoader() { gpIopLoader = this; }
     // Loads name with args (argLength bytes, NUL-separated); retries on failure when retry is set.
     // Returns the module's result, negative on failure.
     int loadModule(const char* name, int retry, int argLength, const char* args); // descriptive name

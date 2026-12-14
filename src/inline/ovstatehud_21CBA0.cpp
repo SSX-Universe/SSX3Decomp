@@ -547,9 +547,6 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     tARGB totalColour;
     t2Vector totalSize;
     t2Vector suffixAt;
-    t2Vector glowPos;
-    t2Vector glowSize;
-    t2Vector glowSize2;
     scale.x = 1.0f;
     scale.y = 1.0f;
     float grow = 1.0f;
@@ -607,12 +604,8 @@ void cOVStateHUD1P::renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int fla
     renderBitmap(mpNumOrdinal[ordinal], suffixAt, suffixSize, scale, colour);
     if (info->rankGlowFrame >= 0.0f) {
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(defs[kHUD_Rank].layer - 1);
-        glowPos = at;
-        glowSize = digitSize;
-        renderGlow(colour, glowPos, glowSize, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
-        glowPos = suffixAt;
-        glowSize2 = suffixSize;
-        renderGlow(colour, glowPos, glowSize2, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
+        renderGlow(colour, at, digitSize, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
+        renderGlow(colour, suffixAt, suffixSize, info->rankGlowFrame, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, cfm_sav::FE_HUD_Rank_kRankGlowDimScale, 0.5f, 1.0f);
     }
 }
 #endif
@@ -651,16 +644,14 @@ float cOVStateHUD1P::calcElemPosY(float y, float height, float scale, int align)
 }
 #endif
 
-INCLUDE_ASM("inline/ovstatehud_21CBA0", renderGlow__13cOVStateHUD1PRC5tARGBR8t2VectorT2fffff);
+INCLUDE_ASM("inline/ovstatehud_21CBA0", renderGlow__13cOVStateHUD1PG5tARGBG8t2VectorT2fffff);
 #ifdef SKIP_ASM
 // inline: renderUberChar, later in the file, has an inlined copy; renderRank, earlier, calls it.
-inline void cOVStateHUD1P::renderGlow(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+inline void cOVStateHUD1P::renderGlow(tARGB colour, t2Vector pos, t2Vector size, float phase, float sx, float sy,
                                   float alphaMin, float alphaMax)
 {
-    tARGB col = colour;
-    tARGB* c = &col;
     float range = alphaMax - alphaMin;
-    c->A = c->A * (alphaMin + (phase > 1.0f ? range * (2.0f - phase) : range * phase));
+    colour.A = colour.A * (alphaMin + (phase > 1.0f ? range * (2.0f - phase) : range * phase));
     float dw = size.x * (sx - 1.0f);
     float dh = size.y * (sy - 1.0f);
     pos.x -= dw * 0.5f;
@@ -670,15 +661,17 @@ inline void cOVStateHUD1P::renderGlow(const tARGB& colour, t2Vector& pos, t2Vect
     int id = mGlow.mSourceShape;
     sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_pCurrentDrawState;
     ds->m_textureState.m_texid[0] = id;
+    t2Vector* p = &pos;
     if (size.x > 72.0f) {
         float mid = (mGlow.mLeft + mGlow.mRight) * 0.5f;
-        renderGlowStrip(*c, pos, 36.0f, size.y, mGlow.mLeft, mGlow.mTop, mid, mGlow.mBottom);
-        pos.x += 36.0f;
-        renderGlowStrip(*c, pos, size.x - 72.0f, size.y, mid, mGlow.mTop, mid, mGlow.mBottom);
-        pos.x += size.x - 72.0f;
-        renderGlowStrip(*c, pos, 36.0f, size.y, mid, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
+        float edge = 36.0f;
+        renderGlowStrip(colour, *p, edge, size.y, mGlow.mLeft, mGlow.mTop, mid, mGlow.mBottom);
+        p->x += edge;
+        renderGlowStrip(colour, *p, size.x - 72.0f, size.y, mid, mGlow.mTop, mid, mGlow.mBottom);
+        p->x += size.x - 72.0f;
+        renderGlowStrip(colour, *p, edge, size.y, mid, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     } else {
-        renderGlowStrip(*c, pos, size.x, size.y, mGlow.mLeft, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
+        renderGlowStrip(colour, *p, size.x, size.y, mGlow.mLeft, mGlow.mTop, mGlow.mRight, mGlow.mBottom);
     }
 }
 #endif
@@ -764,8 +757,6 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
     t2Vector size;
     t2Vector at;
     tARGB colour;
-    t2Vector glowPos;
-    t2Vector glowSize;
     signed char element;
     if (mode == 0) {
         element = idx * 2 + 30;
@@ -808,9 +799,7 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
         if (kind == 2 && info->uberGlowFrame >= 0.0f) {
             int under = layer - 1;
             cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(bkgd->layer + under);
-            glowPos = at;
-            glowSize = size;
-            renderGlow(info->uberGlowColour, glowPos, glowSize, info->uberGlowFrame, 3.4f, 3.4f, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
+            renderGlow(info->uberGlowColour, at, size, info->uberGlowFrame, 3.4f, 3.4f, cfm_sav::FE_HUD_Boost_kUberGlowAlphaMin,
                           cfm_sav::FE_HUD_Boost_kUberGlowAlphaMax);
         }
     }

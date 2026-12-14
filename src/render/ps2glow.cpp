@@ -292,8 +292,9 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[22] = 0x3F80000080808080;
     p[23] = 1; // RGBAQ
     p += 24;
+    int stripX = x;
     for (int i = 0; i < columns; i++) {
-        int u = (x << 4) + i * 0x200;
+        int u = stripX << 4;
         p[0] = (u + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
         p[1] = 3; // UV
         p[2] = (u + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
@@ -305,6 +306,7 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[7] = 5;
         p += 8;
+        stripX += 32;
     }
     p[0] = 0x10000004;
     p[1] = 0;

@@ -530,7 +530,7 @@ void cFEStateNetConfig::readNetSettings()
             Unknown6D4 = 4;
         }
         for (int i = 0; i < Unknown6D4; i++) {
-            const char* source = D_005367D2[i];
+            const char* source = gNetConfigList[i].strIsp;
             int length;
             float width;
             if (Unknown6D4 >= 2) {
@@ -545,7 +545,7 @@ void cFEStateNetConfig::readNetSettings()
             UIAsciiToUnicode(entry, number);
             Unknown6E8->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
             Unknown6E8->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
-            char* name = D_00536794[i];
+            char* name = gNetConfigList[i].strDev;
             if (strcmp(kpNetAdaptorName, name) == 0) {
                 Unknown6E4->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
             } else {

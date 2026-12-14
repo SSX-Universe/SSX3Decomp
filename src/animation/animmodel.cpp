@@ -601,8 +601,10 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
         DecodeQuat(rotation, rot);
         if (frame.IsFlipped) {
             const unsigned char* flip = bone->mFlipQuat;
-            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, flip[3]), FlipQuatComponent(pose.Q, flip[0]),
-                                 FlipQuatComponent(pose.Q, flip[1]), FlipQuatComponent(pose.Q, flip[2]));
+            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, flip[3]),
+                                 FlipQuatComponent(pose.Q, flip[0]),
+                                 FlipQuatComponent(pose.Q, flip[1]),
+                                 FlipQuatComponent(pose.Q, flip[2]));
         }
         if (bone->mParentPartId == -1) {
             pose.Q = static_cast<const tquat&>(frame.OrientationOffset.Q) * pose.Q;
@@ -676,8 +678,8 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 88.70%: same logic and calls; register allocation differs (retail spills the priority and keeps two loop
-// counters in caller-saved registers around the calls, ours hoists 1.0f into f21; see docs/problematic_functions.md).
+// 90.21%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
+// caller-saved registers around the calls; see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
 // offsets, rotations and morph weights. Bones no frame set go back to their rest pose.
@@ -804,7 +806,8 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                     continue;
                 }
                 int numMorphs = ref->NumMorphTargs;
-                if (numMorphs != 0 && ((levelMask >> (TotalBones + ref->PartMorphIndex)) & 1)) {
+                int morphIndex = ref->PartMorphIndex;
+                if (numMorphs != 0 && ((levelMask >> (TotalBones + morphIndex)) & 1)) {
                     int morphOffset = ref->PartMorphOffset;
                     float* morph;
                     if (w == 1.0f) {
@@ -821,11 +824,12 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                         db->DataSources[sf.AnimID.SourceID]->getFramePartData(morph, &sf, p, 0, numMorphs);
                     }
                     if (w == 1.0f) {
-                        morphSet[ref->PartMorphIndex] = 1;
+                        morphSet[morphIndex] = 1;
                     } else {
                         float* out = &MorphChannels[morphOffset];
+                        float invW = 1.0f - w;
                         for (int k = 0; k < numMorphs; k++) {
-                            out[k] = (1.0f - w) * out[k] + w * morph[k];
+                            out[k] = invW * out[k] + w * morph[k];
                         }
                     }
                 }

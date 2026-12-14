@@ -97,7 +97,8 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
         SNDplaysetdef(&opts);
         opts.vol = smc->vol * (seq->progvol >> 16) >> 7;
         opts.velocity = *seq->psongpos;
-        unsigned short azimuth = smc->azimuth10 * 64 + seq->azimuth;
+        unsigned short azimuth = smc->azimuth10 * 64;
+        azimuth += seq->azimuth;
         opts.azimuth = azimuth;
         opts.pitchmult = seq->pitchmult;
         opts.bend = smc->bend;

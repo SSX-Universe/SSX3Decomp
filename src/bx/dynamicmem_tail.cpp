@@ -11,7 +11,6 @@ INCLUDE_ASM("bx/dynamicmem_tail", func_00320550__Fii);
 // The bx library's statics (DevvyDont: the all-in-one bx unit, __sti__all_in_one_bx_cpp). GCC builds this unit's
 // static initialiser from them, in this order; its symbol gets the name func_00320550__Fii through
 // config/static_inits.txt (the $I and $D stubs are in bx/dynamicmem_tail2).
-// Rough partial: see docs/problematic_functions.md.
 
 int* initBlockManRecord(int* record);
 
@@ -35,9 +34,8 @@ const tRGB tRGB::kBlack(0.0f, 0.0f, 0.0f);
 const tRGB tRGB::kWhite(1.0f, 1.0f, 1.0f);
 const tRGB tRGB::kGray(0.25f, 0.25f, 0.25f);
 
-// The IOP loader object; gpIopLoader points at it.
-extern tIopLoader gIopLoader;
-tIopLoader* gpIopLoader = &gIopLoader;
+// The IOP loader object; its constructor sets gpIopLoader = this.
+tIopLoader gIopLoader;
 
 const t2Vector t2Vector::Zero(0.0f, 0.0f);
 const t2Vector t2Vector::XAxis(1.0f, 0.0f);
@@ -51,7 +49,6 @@ const t4Vector t4Vector::Origin(0.0f, 0.0f, 0.0f, 1.0f);
 const t4Vector t4Vector::XAxis(1.0f, 0.0f, 0.0f, 0.0f);
 const t4Vector t4Vector::YAxis(0.0f, 1.0f, 0.0f, 0.0f);
 const t4Vector t4Vector::ZAxis(0.0f, 0.0f, 1.0f, 0.0f);
-// t3Matrix has no constructor, so this one is static data here (retail stores it at start-up).
 const t3Matrix t3Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 const t4Matrix t4Matrix::Identity(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                   0.0f, 1.0f);

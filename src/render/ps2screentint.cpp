@@ -411,19 +411,20 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &Unknown6CA4[index];
-    int framePage = Unknown5A84;
-    int zPage = Unknown5A80;
+    int x = Unknown59B0[index].X;
+    int y = Unknown59B0[index].Y;
+    int left = x;
+    int u = x;
     int bottom = Unknown59B0[index].H;
     int width = Unknown59B0[index].W;
-    int x = Unknown59B0[index].X;
+    int framePage = Unknown5A84;
+    int zPage = Unknown5A80;
     int fillR = static_cast<int>(tint->FillR * 127.5f);
     int fillG = static_cast<int>(tint->FillG * 127.5f);
     int fillB = static_cast<int>(tint->FillB * 127.5f);
-    int y = Unknown59B0[index].Y;
     int offsetY = (((0x1000 - bottom) / 2) + y) << 4;
     int offsetX = (((0x1000 - width) / 2) + x) << 4;
     int columns = width / 32;
-    int left = x;
     int fill = 0;
     if (fillR > 0 || fillG > 0 || fillB > 0) {
         fill = 1;
@@ -462,19 +463,19 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     p[21] = 1; // RGBAQ
     p += 22;
     for (int i = 0; i < columns; i++) {
-        int u = (x << 4) + i * 0x200;
-        int sx = (left << 4) + i * 0x200;
-        p[0] = (u + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
+        p[0] = ((u << 4) + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
         p[1] = 3; // UV
-        p[2] = (sx + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
+        p[2] = ((left << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = 5; // XYZ2
-        p[4] = (u + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
+        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
         p[5] = 3;
-        p[6] = (sx + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+        p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[7] = 5;
         p += 8;
+        u += 32;
+        left += 32;
     }
     if (fill) {
         p[0] = 0x48;
@@ -485,15 +486,16 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
                | 0x3F80000080000000;
         p[5] = 1; // RGBAQ
         p += 6;
+        int fx = x;
         for (int i = 0; i < columns; i++) {
-            int u = (x << 4) + i * 0x200;
-            p[0] = (u + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
+            p[0] = ((fx << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[1] = 5; // XYZ2
-            p[2] = (u + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+            p[2] = ((fx << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[3] = 5;
             p += 4;
+            fx += 32;
         }
     }
     *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | 0x10000000;

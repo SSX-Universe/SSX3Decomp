@@ -63,10 +63,8 @@ public:
 
 
 
-// The listed settings are 0x100-byte records at 0x00536790; these point at their two strings.
+// The listed settings are 0x100-byte NetConfigRecT records at 0x00536790.
 extern NetConfigRecT gNetConfigList[10];
-extern char D_00536794[10][0x100]; // names
-extern char D_005367D2[10][0x100]; // titles, in UTF-8
 extern int D_004A2EBC; // how many it listed
 
 #endif /* NETWORK_COMMSYSTEM_H */

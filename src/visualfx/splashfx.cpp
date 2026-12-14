@@ -314,7 +314,6 @@ static inline float randomBelow(const int& count)
 
 INCLUDE_ASM("visualfx/splashfx", update__14cSplashManager);
 #ifdef SKIP_ASM
-// 97.15%, see docs/problematic_functions.md.
 // Measures the view camera's speed (km/h), clears the screen when it jumps, adds the queued splashes, and moves
 // the drops and crystals. Now and then one random crystal sheds a drop.
 void cSplashManager::update()
@@ -362,7 +361,7 @@ void cSplashManager::update()
         if (mCrystalList[j].active()) {
             if (spawnIndex == j && mCrystalList[j].mNumSpawned < cSplashToggles::MaxSpawnPerCrystal()) {
                 mCrystalList[j].mNumSpawned++;
-                t2Vector size = mCrystalList[j].mSize * 0.6f;
+                const t2Vector& size = mCrystalList[j].mSize * 0.6f;
                 if (size.x > cSplashToggles::DropMinSize() && size.y > cSplashToggles::DropMinSize()) {
                     AddDrop(mCrystalList[j].mPosition, size);
                 }

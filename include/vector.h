@@ -753,17 +753,17 @@ struct tBoundBox {
 struct t3Matrix {
     static const t3Matrix Identity; // PSP name (t3mat::Identity)
     t3Matrix() {}
-    // The nine elements row by row (PSP constructor).
-    t3Matrix(float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22)
+    // The nine elements column by column, matching t4Matrix's constructor.
+    t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
     {
         m[0][0] = m00;
-        m[0][1] = m01;
-        m[0][2] = m02;
         m[1][0] = m10;
-        m[1][1] = m11;
-        m[1][2] = m12;
         m[2][0] = m20;
+        m[0][1] = m01;
+        m[1][1] = m11;
         m[2][1] = m21;
+        m[0][2] = m02;
+        m[1][2] = m12;
         m[2][2] = m22;
     }
     // A copy of Identity (PSP name).

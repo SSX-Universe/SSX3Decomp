@@ -2,6 +2,9 @@
 // run (after inline/lobbyman_268890): retail emits them among the deferred inline copies. The bodies stay in this
 // unit (see src/inline/README.md).
 #include "common.h"
+#ifdef SKIP_ASM
+#pragma implementation "setupman.h"
+#endif
 #include "online/setupman.h"
 #include "online/lobbyman.h"
 #include "bx/memman.h"
@@ -191,9 +194,6 @@ void cSetupMan::unreadyAcknowledged(int state)
 #endif
 
 // The cSetupMan ready and unready events' clones, with their vtables and destructors.
-#ifdef SKIP_ASM
-#pragma implementation "setupman.h"
-#endif
 
 INCLUDE_ASM("inline/setupman_269008", _$_16tSetupReadyEvent);
 #ifdef SKIP_ASM

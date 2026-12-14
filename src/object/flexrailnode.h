@@ -38,6 +38,11 @@ public:
 // A moving rail's node in the collision octree (PSP layout). Size 0x10.
 class cRailSpaceNode : public cTypedSpaceNode {
 public:
+    cRailSpaceNode()
+    {
+        type = kSNT_Rail;
+    }
+
     /* 0xC */ cRailModifier* Rail;
 };
 

@@ -313,9 +313,8 @@ INCLUDE_ASM("object/crowdman3d", removeSection__13tCrowd3DBlockUi);
 void tCrowd3DBlock::removeSection(unsigned int section)
 {
     for (int i = 0; i < 32; i++) {
-        tResourceID id = Instances[i].Id;
-        if (~id.m_ID != 0 && id.m_Section == section) {
-            remove(id);
+        if (Instances[i].isValid() && Instances[i].Id.m_Section == section) {
+            remove(Instances[i].Id);
         }
     }
 }

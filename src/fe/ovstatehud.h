@@ -223,7 +223,7 @@ public:
     float calcElemPosX(float x, float width, float scale, int align, int flags);
     float calcElemPosY(float y, float height, float scale, int align);
     // Unnamed (see docs/unnamed_symbols.md): draws the glow texture as a pulsing nine-slice halo around a box.
-    void renderGlow(const tARGB& colour, t2Vector& pos, t2Vector& size, float phase, float sx, float sy,
+    void renderGlow(tARGB colour, t2Vector pos, t2Vector size, float phase, float sx, float sy,
                        float alphaMin, float alphaMax);
     // Unnamed: draws one column of the glow (rows of 36 and a stretched middle) at pos.
     void renderGlowStrip(const tARGB& colour, t2Vector& pos, float width, float height, float u0, float v0, float u1,

@@ -140,6 +140,22 @@ void cRailModifier::updateBoundBox()
 }
 #endif
 
+static inline t4Matrix animscalemult(const t4Matrix& local, const t4Vector& scale, const t4Matrix& parent)
+{
+    t4Matrix scaled;
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = parent.getXAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = parent.getYAxis();
+    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = parent.getZAxis();
+    t4Vector scaledOffset;
+    t4Vector offset = parent.getOffset();
+    scaledOffset.x = offset.x * scale.x;
+    scaledOffset.y = offset.y * scale.y;
+    scaledOffset.z = offset.z * scale.z;
+    scaledOffset.w = offset.w * scale.w;
+    scaled.setOffset(scaledOffset);
+    return local * scaled;
+}
+
 INCLUDE_ASM("object/railmodifier", buildXform__13cRailModifier);
 #ifdef SKIP_ASM
 // Builds the inverse of the transform of the instance (or of one of its meshes) and makes the octree node.
@@ -154,25 +170,25 @@ void cRailModifier::buildXform()
         t4Vector scaleVec(scale, scale, scale, 1.0f);
         int mesh = Mesh;
         XForm = *meshes[mesh].m_MeshMatrix.m_pMatrix;
-        t4Vector scaledOffset;
-        t4Vector offset = XForm.getOffset();
-        scaledOffset.x = offset.x * scaleVec.x;
-        scaledOffset.y = offset.y * scaleVec.y;
-        scaledOffset.z = offset.z * scaleVec.z;
-        scaledOffset.w = offset.w * scaleVec.w;
-        XForm.setOffset(scaledOffset);
+        {
+            t4Vector scaledOffset;
+            t4Vector offset = XForm.getOffset();
+            scaledOffset.x = offset.x * scaleVec.x;
+            scaledOffset.y = offset.y * scaleVec.y;
+            scaledOffset.z = offset.z * scaleVec.z;
+            scaledOffset.w = offset.w * scaleVec.w;
+            XForm.setOffset(scaledOffset);
+        }
         int parent = meshes[mesh].m_iParentID;
         while (parent != -1) {
-            XForm = animscalemult(XForm, *meshes[parent].m_MeshMatrix.m_pMatrix, scaleVec);
+            XForm = animscalemult(XForm, scaleVec, *meshes[parent].m_MeshMatrix.m_pMatrix);
             parent = meshes[parent].m_iParentID;
         }
         XForm = XForm * Instance->m_fmTransform;
     }
     XForm.transposeInverse();
-    cRailSpaceNode* node = new ("RailNode", 0x20000000, 0) cRailSpaceNode;
-    node->Rail = this;
-    node->type = kSNT_Rail;
-    Node = node;
+    Node = new ("RailNode", 0x20000000, 0) cRailSpaceNode;
+    Node->Rail = this;
 }
 #endif
 

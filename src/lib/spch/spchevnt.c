@@ -156,8 +156,8 @@ int iSPCH_AddEvent(int* data) {
             }
             linked = (rec->flags >> 5) & 1;
             if (linked) {
-                unsigned int bb = gVoxEvents.b[slot];
                 unsigned int aa = gVoxEvents.a[slot];
+                unsigned int bb = gVoxEvents.b[slot];
                 int good = aa < 16;
                 if (bb >= 16) {
                     good = 0;
