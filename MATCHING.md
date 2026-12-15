@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,953 | 99.25% |
-| Partial | 106 | 0.75% |
+| Matching | 13,956 | 99.27% |
+| Partial | 103 | 0.73% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,897,820 of 3,135,756 bytes (92.41%).
+Code matched: 2,910,964 of 3,135,756 bytes (92.83%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -229,7 +229,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscripttask` | 19 | 0 | 0 | 19 |
 | `ai/control/wipeoutcontrol` | 18 | 0 | 0 | 18 |
 | `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
-| `ai/riderhandler` | 17 | 1 | 0 | 18 |
+| `ai/riderhandler` | 18 | 0 | 0 | 18 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
 | `camera/trigger/cameratriggerlist` | 18 | 0 | 0 | 18 |
@@ -296,7 +296,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
 | `worldpainter/quadtree` | 15 | 0 | 0 | 15 |
 | `be/beintnetwork` | 14 | 0 | 0 | 14 |
-| `be/belibrary` | 13 | 1 | 0 | 14 |
+| `be/belibrary` | 14 | 0 | 0 | 14 |
 | `fe/feasyncfile` | 14 | 0 | 0 | 14 |
 | `fe/felocale` | 14 | 0 | 0 | 14 |
 | `inline/musicsys_2BAC30` | 14 | 0 | 0 | 14 |
@@ -334,7 +334,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/worldlightman` | 13 | 0 | 0 | 13 |
 | `ai/airpredictor` | 12 | 0 | 0 | 12 |
-| `ai/player` | 11 | 1 | 0 | 12 |
+| `ai/player` | 12 | 0 | 0 | 12 |
 | `ai/riderpath` | 12 | 0 | 0 | 12 |
 | `be/be` | 12 | 0 | 0 | 12 |
 | `be/beintsavefile` | 12 | 0 | 0 | 12 |
@@ -1149,8 +1149,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cEndRaceHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
 | `cShutdownHandler::OnUpdate(cAI &)` | Matching | 100.00% | 8 |
 | `cShutdownHandler::OnLoseState(cAI &)` | Matching | 100.00% | 8 |
-| `cAI::forceAIState(tAIState)` | Matching | 97.96% | 216 |
 | `cAI::AIStateUpdate` | Matching | 97.37% | 152 |
+| `cAI::forceAIState(tAIState)` | Matching | 97.22% | 216 |
 | `cRaceHandler::OnUpdate(cAI &)` | Matching | 96.12% | 104 |
 | `cAI::setAIState(tAIState)` | Matching | 92.86% | 56 |
 | `cRaceHandler::OnGainState(cAI &)` | Matching | 89.90% | 40 |
@@ -1212,7 +1212,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::getGateCmd(tGateCmd &)` | Matching | 99.99% | 496 |
 | `cComputer::checkForJumpEvent(float &, bool &, bool &, bool &, bool &, bool &)` | Matching | 99.99% | 408 |
 | `cComputer::getBoardPressCmd(tBoardPressCmd &)` | Matching | 99.99% | 352 |
-| `cComputer::updateRiderDifficulty` | Matching | 99.99% | 592 |
 | `cComputer::getRailslideCmd(tRailslideCmd &)` | Matching | 99.98% | 528 |
 | `cComputer::checkForBlock` | Matching | 99.98% | 480 |
 | `cComputer::checkForSpeedZone(float &, bool &)` | Matching | 99.98% | 224 |
@@ -1225,19 +1224,20 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cComputer::setupCrouch(tCruiseCmd &)` | Matching | 99.95% | 152 |
 | `cComputer::setupRecklessCrouch(tCruiseCmd &)` | Matching | 99.94% | 144 |
 | `cComputer::getRival` | Matching | 99.94% | 64 |
+| `cComputer::updateRiderDifficulty` | Matching | 99.92% | 592 |
 | `cComputer::~cComputer(void)` | Matching | 99.83% | 6080 |
-| `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.70% | 608 |
 | `cComputer::cComputer(int, bool)` | Matching | 99.65% | 520 |
 | `cComputer::scorePath(cAIPath *)` | Matching | 99.62% | 1120 |
 | `cComputer::getSpinCmd(tSpinCmd &)` | Matching | 99.51% | 832 |
+| `cComputer::setIndividualRiderDifficulty(int, eBEDifficultyLevel)` | Matching | 99.50% | 608 |
 | `cComputer::getPrewindCmd(tPrewindCmd &)` | Matching | 99.48% | 776 |
 | `cComputer::chooseRandomUberGrab(float)` | Matching | 99.23% | 520 |
 | `cComputer::getNaturalAirCmd(tNaturalAirCmd &)` | Matching | 99.11% | 448 |
 | `cComputer::chooseRandomGrab(float)` | Matching | 98.75% | 320 |
-| `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.68% | 304 |
+| `cComputer::getControlCmd(tControlCmd &)` | Matching | 98.55% | 304 |
 | `cComputer::setAttributeLevels` | Matching | 98.53% | 272 |
 | `cComputer::setupPrewindState(bool, bool, bool, bool)` | Matching | 98.44% | 256 |
-| `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.62% | 168 |
+| `cComputer::updateRiderPathDifficulty(int, int)` | Matching | 97.38% | 168 |
 | `cComputer::shouldRiderTweak` | Matching | 97.37% | 152 |
 | `cComputer::shouldRiderGrab` | Matching | 97.37% | 152 |
 | `cComputer::readFromReplayFrame(cReplayFramePtr *)` | Matching | 96.67% | 120 |
@@ -1584,7 +1584,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/player`
 
-11 matching, 1 partial, 0 not started (12 total)
+12 matching, 0 partial, 0 not started (12 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1594,7 +1594,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPlayer::vibrationUpdate` | Matching | 99.98% | 176 |
 | `cPlayer::cPlayer(int)` | Matching | 99.92% | 584 |
 | `cPlayer::getControlCmd(tControlCmd &)` | Matching | 99.87% | 3272 |
-| `cPlayer::~cPlayer(void)` | Partial | 99.59% | 6200 |
+| `cPlayer::~cPlayer(void)` | Matching | 99.85% | 6200 |
 | `cPlayer::getGrabHeld` | Matching | 98.84% | 344 |
 | `updateRumble(float*, cPadDevice*, bool)` | Matching | 98.76% | 344 |
 | `cPlayer::writeToReplayFrame(cReplayFramePtr *)` | Matching | 87.50% | 32 |
@@ -1608,7 +1608,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `initTerminalVelocityTable()` | Matching | 100.00% | 312 |
-| `cRider::addRiderMetrix` | Matching | 100.00% | 80 |
 | `cRider::populateMdlLoadList(tCharBolt **, int)` | Matching | 100.00% | 296 |
 | `cRider::initOnce(bool)` | Matching | 100.00% | 104 |
 | `cRider::isLoaded` | Matching | 100.00% | 32 |
@@ -1652,13 +1651,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `setDefaultIrradiance()` | Matching | 99.94% | 64 |
 | `cRider::updateWind` | Matching | 99.93% | 352 |
 | `cRider::cancelRiderTransitions` | Matching | 99.93% | 112 |
-| `cRider::cRider(void)` | Matching | 99.88% | 736 |
 | `cRider::RenderShadow` | Matching | 99.86% | 912 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
 | `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Matching | 99.76% | 1848 |
 | `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Matching | 99.74% | 1592 |
 | `cRider::DoInSeqSoundUpdate(tSSXFrameActor *, float, float, int)` | Matching | 99.69% | 1296 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
+| `cRider::addRiderMetrix` | Matching | 99.50% | 80 |
+| `cRider::cRider(void)` | Matching | 99.44% | 736 |
 | `cRider::populateTexLoadList(tCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
@@ -1682,9 +1682,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateDangerLevel` | Matching | 97.03% | 136 |
 | `cRider::quitEvent` | Matching | 96.67% | 120 |
 | `cRider::isGroundNormalValid(void) const` | Matching | 96.15% | 104 |
-| `cRider::addFocusBox` | Matching | 95.41% | 88 |
 | `cRider::isSafeToDelete` | Matching | 95.41% | 88 |
 | `cRider::getGrabAnimSpeedScale(void) const` | Matching | 95.41% | 88 |
+| `cRider::addFocusBox` | Matching | 94.95% | 88 |
 | `cRider::updateActiveLights` | Matching | 94.95% | 80 |
 | `cRider::getIdentity(void) const` | Matching | 93.75% | 64 |
 | `cRider::getCheatIdentity` | Matching | 93.75% | 64 |
@@ -1803,8 +1803,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::checkForPunch(bool, bool)` | Matching | 99.71% | 1408 |
 | `cRider::checkForProximityAction` | Matching | 99.54% | 984 |
 | `cRider::undoRailslideModeOrientation` | Matching | 99.35% | 632 |
-| `cRider::checkForReaction` | Matching | 99.19% | 496 |
 | `cRider::snapAxisIncrement(float &, float &, float, float)` | Matching | 99.17% | 504 |
+| `cRider::checkForReaction` | Matching | 99.11% | 496 |
 | `cRider::isChangeFakieGround` | Matching | 98.37% | 248 |
 | `cRider::checkForReset(bool, eAutoReset)` | Matching | 97.70% | 176 |
 | `cRider::setupLean(float)` | Matching | 97.70% | 184 |
@@ -1823,11 +1823,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::flagEventTrickBoost(float)` | Matching | 100.00% | 96 |
 | `cRider::flagEventTrickMultiplier(float)` | Matching | 100.00% | 136 |
 | `cRider::flagEventAddPoints(int)` | Matching | 100.00% | 88 |
-| `cRider::flagEventWorld(int, float)` | Matching | 100.00% | 192 |
 | `cRider::flagEventWipeoutRecover(bool)` | Matching | 100.00% | 56 |
 | `cRider::flagEventWipeout(tAIAnimID, bool, eSurfaceType, tCollideInfo const &)` | Matching | 99.99% | 1680 |
 | `cRider::flagEventLand(bool, eRailslideMode, ePressMode, tIntersectInfo const &, float)` | Matching | 99.99% | 544 |
 | `cRider::flagEventPathEvent(tPathEventNode const *, bool, bool)` | Matching | 99.98% | 408 |
+| `cRider::flagEventWorld(int, float)` | Matching | 99.79% | 192 |
 | `cRider::flagEventBoostPowerUp(float, int)` | Matching | 99.00% | 400 |
 | `cRider::flagEventBump(cRider *)` | Matching | 97.92% | 192 |
 | `cRider::flagEventBumpKnockdown(cRider *)` | Matching | 97.92% | 192 |
@@ -1840,26 +1840,26 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/riderhandler`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cRiderHandler::_setMotionState(eMotionState)` | Matching | 100.00% | 64 |
-| `cRiderHandler::loseMotionState(eMotionState)` | Matching | 100.00% | 136 |
-| `cRiderHandler::gainMotionState(eMotionState)` | Matching | 100.00% | 136 |
-| `cRiderHandler::stepMotion` | Matching | 100.00% | 152 |
-| `cRiderHandler::resolveMotion` | Matching | 100.00% | 152 |
 | `cRiderHandler::_setControlState(eControlState)` | Matching | 100.00% | 64 |
-| `cRiderHandler::loseControlState(eControlState)` | Matching | 100.00% | 184 |
-| `cRiderHandler::gainControlState(eControlState)` | Matching | 100.00% | 248 |
-| `cRiderHandler::updateControl(tControlCmd const &)` | Matching | 100.00% | 264 |
-| `cRiderHandler::_getMotionStateName(void) const` | Matching | 100.00% | 48 |
-| `cRiderHandler::_getControlStateName(void) const` | Matching | 100.00% | 48 |
 | `cRiderHandler::addLandingSpray(t4Vector const &, t4Vector const &, int, float)` | Matching | 100.00% | 32 |
 | `cRiderHandler::resetRiderFX` | Matching | 99.98% | 184 |
+| `cRiderHandler::updateControl(tControlCmd const &)` | Matching | 99.85% | 264 |
+| `cRiderHandler::gainControlState(eControlState)` | Matching | 99.84% | 248 |
+| `cRiderHandler::cRiderHandler(int)` | Matching | 99.79% | 5600 |
+| `cRiderHandler::loseControlState(eControlState)` | Matching | 99.78% | 184 |
+| `cRiderHandler::stepMotion` | Matching | 99.74% | 152 |
+| `cRiderHandler::resolveMotion` | Matching | 99.74% | 152 |
+| `cRiderHandler::loseMotionState(eMotionState)` | Matching | 99.71% | 136 |
+| `cRiderHandler::gainMotionState(eMotionState)` | Matching | 99.71% | 136 |
 | `cRiderHandler::readFromReplayFrame(cReplayFramePtr *)` | Matching | 99.59% | 1000 |
-| `cRiderHandler::cRiderHandler(int)` | Partial | 99.51% | 5600 |
 | `cRiderHandler::writeToReplayFrame(cReplayFramePtr *)` | Matching | 99.45% | 728 |
+| `cRiderHandler::_getMotionStateName(void) const` | Matching | 99.17% | 48 |
+| `cRiderHandler::_getControlStateName(void) const` | Matching | 99.17% | 48 |
 | `cRiderHandler::updateRiderFX(bool)` | Matching | 97.70% | 176 |
 | `cRiderHandler::renderRiderFX` | Matching | 97.60% | 168 |
 
@@ -1898,19 +1898,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::evWipeoutRecover(bool)` | Matching | 99.94% | 64 |
 | `cRiderMetrix::evReset(bool)` | Matching | 99.93% | 120 |
 | `cRiderMetrix::evAddCash(eRiderMetrixCashSource, int)` | Matching | 99.88% | 400 |
-| `cRiderMetrix::updateStaticHUD` | Matching | 99.86% | 4120 |
 | `cRiderMetrix::buildTrickName(tTrickNameDef &, bool, bool, int, int)` | Matching | 99.82% | 2272 |
-| `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.72% | 144 |
+| `cRiderMetrix::updateStaticHUD` | Matching | 99.81% | 4120 |
 | `cRiderMetrix::earnNameAndPoints(bool, bool, int, int, bool)` | Matching | 99.70% | 1408 |
 | `gGenTrickName(char*, const tTrickNameDef*, int)` | Matching | 99.67% | 1208 |
 | `cRiderMetrix::update` | Matching | 99.55% | 952 |
+| `cHUDFX::set(eHUDFXID, int, float, int)` | Matching | 99.44% | 144 |
 | `gGenMonsterTrickReqName(char*, int, int)` | Matching | 99.04% | 416 |
 | `cRiderMetrix::addToHistory(tTrickNameDef const *)` | Matching | 98.61% | 288 |
 | `cRiderMetrix::losePoints` | Matching | 98.61% | 288 |
 | `cRiderMetrix::updateBonusLevelAndCalcPoints(int &, float, tHoldBonusDB const *, eHUDFXID)` | Matching | 98.44% | 256 |
 | `cRiderMetrix::evAddPoints(int)` | Matching | 98.42% | 256 |
 | `cRiderMetrix::evCheckpoint(int)` | Matching | 98.26% | 232 |
-| `cRiderMetrix::linkToRider(cRider *)` | Matching | 98.15% | 216 |
+| `cRiderMetrix::linkToRider(cRider *)` | Matching | 97.96% | 216 |
 | `cRiderMetrix::evReleaseGrab(eTrickNameGrab)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::evTakeoff(bool, bool)` | Matching | 97.92% | 192 |
 | `cRiderMetrix::addToComboChain(int)` | Matching | 97.90% | 192 |
@@ -1921,9 +1921,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderMetrix::addHUDfx(eHUDFXID, int, float, int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::evUberGrindEnd(int)` | Matching | 97.50% | 160 |
 | `cRiderMetrix::evPressEnd` | Matching | 97.50% | 160 |
-| `cHUDFX::setAsync(eHUDFXID, int, float, int)` | Matching | 97.25% | 160 |
 | `cRiderMetrix::allocHUDfx(eHUDFXID)` | Matching | 97.22% | 144 |
 | `cRiderMetrix::addGrab(eTrickNameGrab)` | Matching | 97.06% | 136 |
+| `cHUDFX::setAsync(eHUDFXID, int, float, int)` | Matching | 97.00% | 160 |
 | `cRiderMetrix::evCollectMultiplier(float)` | Matching | 96.67% | 120 |
 | `cHUDFX::setAsync(eHUDFXID, char const *, float, int)` | Matching | 96.43% | 112 |
 | `cRiderMetrix::addTrick(tTrickNameDef const *, bool)` | Matching | 96.39% | 112 |
@@ -2606,7 +2606,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBENewRaceInterface::setGameMode(eBEGameMode)` | Matching | 99.49% | 792 |
 | `cBENewRaceInterface::getLocation(void) const` | Matching | 99.38% | 32 |
 | `cBENewRaceInterface::setGameEvent(eBEGameEvent)` | Matching | 98.84% | 344 |
-| `cBENewRaceInterface::getSimThreshold(int, int, int)` | Matching | 98.54% | 296 |
+| `cBENewRaceInterface::getSimThreshold(int, int, int)` | Matching | 98.41% | 296 |
 | `cBENewRaceInterface::submit` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::discard` | Matching | 97.92% | 192 |
 | `cBENewRaceInterface::getPlatinumGoal(eBELocationID, eBEEventGoal) const` | Matching | 97.73% | 176 |
@@ -2943,7 +2943,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/belibrary`
 
-13 matching, 1 partial, 0 not started (14 total)
+14 matching, 0 partial, 0 not started (14 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2953,9 +2953,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBELibrary::getRiderIndex(int)` | Matching | 100.00% | 80 |
 | `func_0014A180()` | Matching | 100.00% | 8 |
 | `cBELibrary::loadData` | Matching | 99.97% | 1216 |
+| `cBELibrary::readFromData(void *)` | Matching | 99.93% | 1344 |
 | `cBELibrary::writeToData(void *)` | Matching | 99.92% | 1112 |
 | `cBELibrary::newProfile(char)` | Matching | 99.86% | 304 |
-| `cBELibrary::readFromData(void *)` | Partial | 99.34% | 1344 |
 | `cBELibrary::cBELibrary(void)` | Matching | 98.78% | 328 |
 | `cBELibrary::~cBELibrary(void)` | Matching | 97.75% | 224 |
 | `cBELibrary::getScoreType(eBELocationID, eBEGameEvent)` | Matching | 96.67% | 120 |
@@ -6586,8 +6586,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onDestroyScreen` | Matching | 99.92% | 96 |
 | `cUITemplate_MAP::setupMapPic` | Matching | 99.90% | 200 |
 | `cUITemplate_MAP::onUpdate` | Matching | 99.79% | 688 |
+| `cUITemplate_MAP::setupMenus` | Partial | 99.71% | 2360 |
 | `cUITemplate_MAP::showEventPath(char *)` | Matching | 99.70% | 3488 |
-| `cUITemplate_MAP::setupMenus` | Partial | 99.66% | 2360 |
 | `cOVState_MAP::setupLocalSessionList` | Matching | 99.57% | 1288 |
 | `cUITemplate_MAP::onCreateScreen(cUIScreen *, cUIState *)` | Matching | 99.54% | 720 |
 | `cUITemplate_MAP::setupMenuFocus(eMapState)` | Matching | 99.51% | 2288 |

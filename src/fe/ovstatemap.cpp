@@ -326,6 +326,7 @@ INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
 #ifdef SKIP_ASM
 // Tags the peak, goal and location menu items with their indices and colours them by what is unlocked, filling in
 // the location items' labels.
+// 99.71% with a different Mountain widget register. See docs/problematic_functions.md.
 void cUITemplate_MAP::setupMenus()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -346,10 +347,10 @@ void cUITemplate_MAP::setupMenus()
         text->setMiscData(0);
         setWidgetUnHiliteColor(text, mbPeakUnlocked[0]);
     }
-    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Mountain")));
-    if (text) {
-        text->setMiscData(3);
-        setWidgetUnHiliteColor(text, false);
+    cUIText* mountain = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Mountain")));
+    if (mountain) {
+        mountain->setMiscData(3);
+        setWidgetUnHiliteColor(mountain, false);
     }
 
     char name[32];
@@ -451,15 +452,15 @@ void cUITemplate_MAP::setupMenus()
         }
     }
 
-    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes"));
-    if (thing) {
-        thing->setMiscData(0);
-        thing->setColour(kMAPCOLOR_REGULAR);
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_Yes")));
+    if (text) {
+        text->setMiscData(0);
+        text->setColour(kMAPCOLOR_REGULAR);
     }
-    thing = mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No"));
-    if (thing) {
-        thing->setMiscData(1);
-        thing->setColour(kMAPCOLOR_REGULAR);
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("ConfirmMenu_No")));
+    if (text) {
+        text->setMiscData(1);
+        text->setColour(kMAPCOLOR_REGULAR);
     }
 }
 #endif

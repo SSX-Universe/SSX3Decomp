@@ -300,6 +300,15 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     built_objects: Set[Path] = set()
     objdiff_units = []  # For objdiff.json
 
+    # The EE assembler pads loops according to their position in the translation unit.
+    # Keep individual retail objects for splat and compare each with its shared C++ object.
+    unity_sources = {}
+    if dual_objects and VERSION == "us":
+        for source in (Path("src/ai/unity_ai.cpp"), Path("src/be/unity_be.cpp")):
+            for member in _INCLUDE_RE.findall(source.read_text()):
+                if member.endswith(".cpp"):
+                    unity_sources[Path("src") / member] = source
+
     def build(
         object_paths: Union[Path, List[Path]],
         src_paths: List[Path],
@@ -404,6 +413,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                     }
                     if has_src:
                         base_path = str(object_path).replace("target", "current")
+                        if src in unity_sources:
+                            base_path = str(Path(base_path).with_name(unity_sources[src].stem + ".o"))
                         unit["base_path"] = base_path
                     objdiff_units.append(unit)
         return object_paths
@@ -523,8 +534,16 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cpp", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry,
                           extra_flags=linked_cflags(entry.src_paths))
-                build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
-                      out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                source = unity_sources.get(Path(entry.src_paths[0]))
+                if source:
+                    current = Path("obj/current") / (source.stem + ".o")
+                    if current not in built_objects:
+                        build(current, [source], cpp_current_rule([source]), extra_flags="-DSKIP_ASM")
+                    # Keep the per-file ninja targets used by scripts/agent_client.py.
+                    ninja.build(str(t[0]).replace("obj/target/", "obj/current/"), "phony", str(current))
+                else:
+                    build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
                     link_copy(entry, t)
             else:

@@ -533,3 +533,18 @@ In cPS2DeferManager::BuildChain, extract the signed texture IDs from the low and
 TexKey.Value in the usage pass and keep the segment end in a long. Together these reproduce the
 three spill offsets. Either change alone left the offsets permuted. Keep the local cTexKey in the
 submission pass, where EnsureResident takes the two halves of the copy.
+
+## Loop padding in the AI and backend unity builds
+
+The EE assembler inserted extra nops before loop branches in three separately compiled files.
+The loops copy virtual tables in cRiderHandler's constructor and cPlayer's destructor and copy
+career data in cBELibrary::readFromData. The assembler's decision depends on earlier code in
+the same translation unit. Compiling the beginning of each retail unity unit in text order
+removed all three differences without changing the functions, flags or matching rules.
+
+For NTSC-U, src/ai/unity_ai.cpp covers cmpturn through player and src/be/unity_be.cpp covers
+beintnewrace through belibrary. These are partial reconstructions of the larger unity units
+described in docs/data_sections.md. The grouping only applies to the C++ comparison build.
+Individual retail objects and unit names stay separate. Use the base_path in objdiff.json for
+the compiled object. The old per-file Ninja targets are aliases for the shared object.
+After extending a group, check every member for changes to inlining, literals and loop padding.
