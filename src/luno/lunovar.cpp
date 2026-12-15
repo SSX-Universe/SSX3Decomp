@@ -55,12 +55,14 @@ void luno::cLunoVar::readFromReplayFrame(cBxReplayFrame* frame, const char* scri
 #endif
 
 #ifdef SKIP_ASM
-const luno::cLunoVar D_004C9098;
+namespace luno {
+const cLunoVar gLunoNil;
+}
 #endif
 
 INCLUDE_ASM("luno/lunovar", func_00225DE8);
 #ifdef SKIP_ASM
-// The static initialiser and destroyer, which GCC builds from cfm_sav.h's colours and D_004C9098. Its
+// The static initialiser and destroyer, which GCC builds from cfm_sav.h's colours and gLunoNil. Its
 // symbol and its two stubs (func_002267F0, func_00226810) get these names through config/static_inits.txt.
 #endif
 
@@ -115,7 +117,7 @@ luno::cLunoVar luno::cLunoVar::operator+(const luno::cLunoVar& other) const
     } else if (Type == kLunoVarInt && other.Type == kLunoVarFloat) {
         return cLunoVar(Int + static_cast<int>(other.Float));
     }
-    return D_004C9098;
+    return gLunoNil;
 }
 #endif
 

@@ -245,8 +245,8 @@ public:
     /* 0x6D8 */ cUIText* Unknown6D8[10]; // "TextPlayer%d"
     /* 0x700 */ cUIText* Unknown700; // "TextCreateRoom"
     /* 0x704 */ cUIText* Unknown704; // "3inroom"
-    /* 0x708 */ cUIListBox* Unknown708[4]; // the channel lists: Beginner, Voice, Advanced, Expert
-    /* 0x718 */ cUIThing* Unknown718[4]; // their pairs
+    /* 0x708 */ cUIListBox* mChannelLists[4]; // descriptive name: Beginner, Voice, Advanced, Expert
+    /* 0x718 */ cUIThing* mChannelPairs[4]; // descriptive name
     /* 0x728 */ cUIThing* Unknown728; // "player up"
     /* 0x72C */ cUIThing* Unknown72C; // "player down"
     /* 0x730 */ cUIThing* Unknown730[4]; // their arrows

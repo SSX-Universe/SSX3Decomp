@@ -54,8 +54,8 @@ void cOverlapList::gettyped(const tBoundBox& box)
     deletecount = nash->getdeletecount();
     OverlapTypedCallback callback(box, typed, numtyped, 512);
     nash->intersect(callback, box);
-    numinstances = 0xFFFFFFFF; // not collected
-    numpatches = 0xFFFFFFFF;
+    numpatches = 0xFFFFFFFF; // not collected
+    numinstances = 0xFFFFFFFF;
 }
 #endif
 

@@ -229,8 +229,7 @@ void cCrowdMan2d::clearSlot(int slot)
 
 INCLUDE_ASM("main/crowdman2d", renderFlashes__11cCrowdMan2d);
 #ifdef SKIP_ASM
-// 75.22%: same calls and draw-state writes; GCC hoists different constants out of the loop, see
-// docs/problematic_functions.md.
+// 93.56%: same draw-state writes with different setup registers (see docs/problematic_functions.md).
 // Draws each live flash as a 100 x 100 white sprite of effect texture 65; the draw state is set up before the first
 // one and popped after the loop.
 void cCrowdMan2d::renderFlashes()

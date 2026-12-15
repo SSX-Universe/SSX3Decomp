@@ -143,7 +143,11 @@ and DevvyDont's FocusCallback::operator().
   Check S against the `-dG` dump before trusting either formula.
 - So slot rotations in otherwise identical code mean the insn count before GCSE, or a base pseudo number, differs; the
   statement shapes are fine. A fix needs a few surviving insns added or removed once per function, which is hard
-  without changing the final code. (Open: cOverlapList gettyped/getpatchesandinstances, renderBigRadio.)
+  without changing the final code. (Open: renderBigRadio.)
+- **cOverlapList::getpatchesandinstances and gettyped matched 2026-12-15.** The PSP callback bodies
+  walk each cell with Cell::getinsidehead (which calls NodeList::gethead) and Node::getnextnode.
+  Restoring those inlines in OverlapPatchesCallback and OverlapTypedCallback fixed the order of the
+  four octant spills. In gettyped, invalidating numpatches before numinstances fixed the final stores.
 - The same hash order decides ties between two PRE temporaries that get registers (equal refs and live length):
   the lower hash gets the lower pseudo number and the earlier register. cAirPredictor::simStep (s5/s6 swapped, n = 147)
   matched at n = 154 once it used the PSP's inline accessors (`tResourceID::Invalid()` +4, `getPatchFlags()` +3). To
@@ -322,6 +326,10 @@ MATCH, and nudging `onRender2D` 84.63% → 84.70%).
   `Node = new (...) cRailSpaceNode; Node->Rail = this;` match the final 4 store instructions byte-for-byte.
   **Matched cRailModifier::buildXform (96.61% → MATCH).**
 
+- **cFEStateRequestLine::updatePlayListCheckMarks matched 2026-12-15.** An inline getCheckMark(row)
+  for the five icon reads keeps the increment below the row test. The first scheduler dump (-dS) shows
+  interblock/speculative motions falling from 4/3 to 0/0, as with the earlier -g experiment.
+
 ### 5.9 Narrow integer intermediates and load order
 - Keeping an intermediate in `unsigned short` (`unsigned short azimuth = smc->azimuth10 * 64; azimuth += seq->azimuth;`)
   preserves retail's 16-bit masking (`andi 0xffff`) instead of widening to `int`.
@@ -449,3 +457,32 @@ shows the original control flow, and that form can then be tried on the PS2. cSS
 Method: write a standalone .cpp with only the structs the function touches (GameCube offsets differ), compile it with
 CodeWarrior, compare against main.dol, then port the control flow back. Only for shared game code: PS2-specific
 code (VIF/DMA, IOP sound, CD) has no GameCube twin.
+
+## Draw-state masks in loops
+
+In sDrawState, name the complemented field mask with a local `int mask` before merging the field.
+In alphaTestMode also name the masked, shifted value before the mask. This changes which constants
+EE GCC moves out of loops. Check the saved registers before the loop and the loads inside it.
+This matched cGame::renderVideo and cHUDRiderPart::renderProgress and improved cCrowdMan2d::renderFlashes
+from 75.22% to 93.56%. Const and unsigned locals produced different code. The PSP setters use mask
+helpers, but field positions differ between platforms. Use the PS2 shifts.
+
+## Luno value cleanup and instruction words
+
+The PSP version of cLunoVar::remove checks for a function after the table case and calls castFunc.
+The function destructor is trivial. Even though the call disappears, spelling out that destructor
+changes register allocation in the inlined assignment. Both cLunoVM::run overloads then match.
+In cLunoTable::set, construct a chained entry from its index and value directly in setNext.
+
+In cLunoVM::execute, the PSP byte loads come from one instruction word. A union of the word, its
+operand bytes, the jump target and the literal types reproduces the PS2 shifts and stack slots.
+Read the C-call argument count from the instruction both for the call and for the subsequent
+subtraction. Keeping it in a separate local made GCC keep numArgs in s8 across the switch.
+
+The GameCube comparison at main.dol 0x800f0cd4 confirmed the same switch cases and inline cleanup
+before integer stores. CodeWarrior calls the comparisons and unary operators out of line, so its stack
+layout does not predict PS2 stack slots.
+
+The PSP map names the nil object luno::gLunoNil. Keep the splat label D_004C9098 until objdiff can
+associate all three HI16 relocations in cLunoVar::operator+ with their shared LO16. The current object
+uses section-relative .bss relocations. At +0xC8 objdiff displays the first colour in .bss instead.

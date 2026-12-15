@@ -5,6 +5,9 @@
 #pragma implementation "event.h"
 #endif
 #include "online/event.h"
+#ifdef SKIP_ASM
+#include "online/eventinline.h"
+#endif
 
 INCLUDE_ASM("inline/event_268790", _$_Q26online14tUserInfoEvent);
 

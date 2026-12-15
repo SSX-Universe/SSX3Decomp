@@ -534,6 +534,7 @@ static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view,
     box.add(corner);
 }
 
+// 95.23%: inverse row storage and corner addressing differ (see docs/problematic_functions.md).
 bool cGame::render()
 {
     if (!cGraphicsMan::TheGraphicsMan->IsRenderReady()) {
@@ -571,9 +572,8 @@ bool cGame::render()
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         cGraphicsMan::TheGraphicsMan->SetTexture(
             cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] =
-            (cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[1] & ~0xF80) | 0x380;
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->Unknown0[0] |= 0x30;
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7, 1);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         tBoundBox box;
@@ -812,7 +812,6 @@ void cGame::renderLightHalos(const FrustumIntersector& frustum, int view)
 INCLUDE_ASM("main/gamerender", renderVideo__5cGame);
 #ifdef SKIP_ASM
 // Draws a frame while the script engine plays a video: only bucket 3 of the world in each view, then the 2D layers.
-// 90.89%: same behaviour; retail holds the pixel test and draw layer masks in saved registers across the view loop.
 void cGame::renderVideo()
 {
     for (unsigned int view = 0; view < ViewMan->getNumView(); view++) {

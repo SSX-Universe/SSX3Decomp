@@ -3,6 +3,7 @@
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "setupman.h"
+#include "online/eventinline.h"
 #endif
 #include "online/setupman.h"
 

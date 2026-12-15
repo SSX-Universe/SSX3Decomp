@@ -98,16 +98,49 @@ struct sDrawState {
     sDrawState() { memset(this, 0, 0x10); }
     static sDrawState s_defaultDrawState;
     int getDrawLayer() const { return static_cast<unsigned int>(Unknown8 & 0x3E0) >> 5; }
-    void setDrawLayer(int layer) { Unknown8 = (Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0); }
+    void setDrawLayer(int layer)
+    {
+        int mask = ~0x3E0;
+        Unknown8 = (Unknown8 & mask) | ((layer << 5) & 0x3E0);
+    }
     // Packed GS settings in the second word (PSP method names).
     int depthTestMode() const { return static_cast<unsigned int>(Unknown0[1] & 0x1800000) >> 23; }
-    void depthTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x1800000) | ((mode << 23) & 0x1800000); }
-    void alphaTestMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x300000) | ((mode << 20) & 0x300000); }
-    void alphaTestRef(int ref) { Unknown0[1] = (Unknown0[1] & ~0xFF000) | ((ref << 12) & 0xFF000); }
-    void depthMaskMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x400000) | ((mode << 22) & 0x400000); }
-    void blendMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x7C) | ((mode << 2) & 0x7C); }
-    void alphaSortMode(int mode) { Unknown0[1] = (Unknown0[1] & ~0x3) | (mode & 0x3); }
-    void alphaSortRef(unsigned int ref) { Unknown8 = (Unknown8 & ~0x1FFFFC00) | ((ref << 10) & 0x1FFFFC00); }
+    void depthTestMode(int mode)
+    {
+        int mask = ~0x1800000;
+        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 23) & 0x1800000);
+    }
+    void alphaTestMode(int mode)
+    {
+        int value = (mode << 20) & 0x300000;
+        int mask = ~0x300000;
+        Unknown0[1] = (Unknown0[1] & mask) | value;
+    }
+    void alphaTestRef(int ref)
+    {
+        int mask = ~0xFF000;
+        Unknown0[1] = (Unknown0[1] & mask) | ((ref << 12) & 0xFF000);
+    }
+    void depthMaskMode(int mode)
+    {
+        int mask = ~0x400000;
+        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 22) & 0x400000);
+    }
+    void blendMode(int mode)
+    {
+        int mask = ~0x7C;
+        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 2) & 0x7C);
+    }
+    void alphaSortMode(int mode)
+    {
+        int mask = ~0x3;
+        Unknown0[1] = (Unknown0[1] & mask) | (mode & 0x3);
+    }
+    void alphaSortRef(unsigned int ref)
+    {
+        int mask = ~0x1FFFFC00;
+        Unknown8 = (Unknown8 & mask) | ((ref << 10) & 0x1FFFFC00);
+    }
     // The first word's bits 2-3.
     void textureClampMode(int mode) { Unknown0[0] = (Unknown0[0] & ~0xC) | ((mode << 2) & 0xC); }
 

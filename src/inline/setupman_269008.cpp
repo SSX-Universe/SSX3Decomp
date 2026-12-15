@@ -197,9 +197,7 @@ void cSetupMan::unreadyAcknowledged(int state)
 
 INCLUDE_ASM("inline/setupman_269008", _$_16tSetupReadyEvent);
 #ifdef SKIP_ASM
-// Partial, same behaviour (see docs/problematic_functions.md): the class declares no destructor, so this is the
-// implicit one, emitted here with the vtable (#pragma implementation above). Retail calls ~Event out of line;
-// ours expands it (the vtable store, then the delete).
+// Implicit destructor emitted with the vtable. Calls the out-of-line online::Event destructor.
 #endif
 
 INCLUDE_ASM("inline/setupman_269008", clone__C16tSetupReadyEvent);
@@ -212,9 +210,7 @@ online::Event* tSetupReadyEvent::clone() const
 
 INCLUDE_ASM("inline/setupman_269008", _$_18tSetupUnreadyEvent);
 #ifdef SKIP_ASM
-// Partial, same behaviour (see docs/problematic_functions.md): the class declares no destructor, so this is the
-// implicit one, emitted here with the vtable (#pragma implementation above). Retail calls ~Event out of line;
-// ours expands it (the vtable store, then the delete).
+// Implicit destructor emitted with the vtable. Calls the out-of-line online::Event destructor.
 #endif
 
 INCLUDE_ASM("inline/setupman_269008", clone__C18tSetupUnreadyEvent);

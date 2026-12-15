@@ -44,6 +44,7 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 | 56 | `func_00371EA0__FPvi` | 0x00371EA0 | render/dmautil | Starts a VIF1 (DMA channel 1) chain transfer from data (scratchpad addresses above 0x70000000 get the SPR bit): flags 1 sets TTE, 2 waits for the end, 4 waits for the channel first. |
 | 57 | `func_00371F98__FPvi` | 0x00371F98 | render/dmautil (caller func_00383808__15cPS2GraphicsManiiiiiiii) | The same for the GIF (DMA channel 2), after setting GIF_MODE to 4. |
 | 58 | `func_00372098__Fi` | 0x00372098 | render/dmautil | Sets (after touching D_PCR, then writing 1 to it) or clears the DMA controller enable bit in D_CTRL. |
+| 61 | `func_002224A0` | 0x002224A0 | `cLunoVM::execute` | Called for a nil function in opcode 27. Returns zero, which the VM ignores. |
 
 ## Data
 
@@ -76,6 +77,13 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 27 | `D_0048DAF8` | 0x0048DAF8 | `md5_finish` | MD5 padding block (0x80 then zeros): `pad`, static in `md5_finish`. Already matched as a local static; it only needs the data split. |
 | 59 | `D_00477F30` | 0x00477F30 | `renderRank__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoi` (fe/ovstatehud) | `cOVStateHUD1P::tHUDDef[9]` in `.data`: the place elements (digits 1-6, ordinal suffix, slash, rider count). |
 | 60 | `D_004A21C8` | 0x004A21C8 | `renderUberChar__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefPQ213cOVStateHUD1P13tHUDRiderInfoiiR8t2VectorRC8t2Vectorii` (fe/ovstatehud) | `const char*` in `.sdata` pointing at "UBERSUPER", the HUD word renderUberChar draws one letter of. |
+| 62 | `D_00479780` | 0x00479780 | Both `cLunoVM::run` overloads | Register allocation tag "LunoVMRegister". |
+| 63 | `D_00479790` | 0x00479790 | `cLunoVM::execute` | Argument stack allocation tag "LunoVMCallParam". |
+| 64 | `D_004797A0` | 0x004797A0 | `cLunoVM::execute` | Opcode 25 allocation tag "cLunoTable". |
+| 65 | `jtbl_004797B0` | 0x004797B0 | `cLunoVM::execute` | Dispatch table for opcode values 0 through 42. |
+| 67 | `D_004C9098` | 0x004C9098 | `luno::gLunoNil` | Shared nil value (PSP map). Splat rename deferred due to the shared LO16 in cLunoVar::operator+ (see hard_partials_lessons.md). |
+| 66 | `D_00479880` | 0x00479880 | `cLunoTable::set` | Hash chain allocation tag "cLunoTableEntry". |
+
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
 
 ## `$gp`-relative globals and constants
@@ -173,7 +181,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 - `0x002A39E0` `cSSXAudio::PlayPAVenueIntro()` (sound/ssxSpeech): called at the end of `cSSXAudio::StartEvent` when the game path is single event or multiplayer; queues speech through the object at 0x5560. The PSP StartEvent has no counterpart call.
 - `0x002A4550` `cSSXAudio::ResetSpeechFlags()` (sound/ssxSpeech): clears the speech words at 0x5740-0x5788.
 - `0x0019FD58` `updateTexturesLoad`, `0x002EC418` `func_002EC418`, `0x002F0548` `func_002F0548`, `0x0038AE60` `func_0038AE60`: were named after PSP-only classes (cPSPGraphicsMan::ResolveCharModel, cPSPLensFxMan, cPSPVisualEffectsMan and cPSPBezierMan constructors). Those classes are the PSP platform layer; the PS2 build's classes are cPS2... (its type names include cPS2GraphicsMan, never cPSP...). The functions may be the PS2 counterparts, but the PS2 class names need their own evidence.
-- `D_004A3EE0` to `D_004A3EEC` (small data): the four polynomial coefficients of EA::Math::fATan (0.1677023, 0.0676585, 0.052005, 0.0549847).
 
 
 - `0x00190A08` `cFEStateRiderBio::setupBioScreen()` and `0x00190CD8` `cFEStateRiderBio::setupCharPics()` (fe/festateriderbio): called at the end of `onCreateScreen` to fill the screen.
@@ -911,3 +918,4 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `D_00450C40` (realcore/file/ps2/filedev .data, -1): the host file descriptor FILEDEV_readexec last read (with hostreadpos); FILEDEV_close resets it.
 - `D_00450C54` (realcore/file/ps2/filedev .data): the word after hostdevice; nothing reads it.
 - `D_00450DF0`, `D_00450DF4` (realcore/system/cmn/timer .data): two zero words after timerlastelapsed; nothing reads them.
+- `D_00497550` (tagfile/tagfile): 12-byte empty tag header. TagFileAlloc and _TagFileDestroyTag copy it to the reserved area before the payload. _TagFileGetReservedArea checks it before a write.

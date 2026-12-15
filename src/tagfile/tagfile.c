@@ -10,11 +10,11 @@ typedef struct TagFileQuadT {
     char bytes[4];
 } TagFileQuadT;
 
-// A tag as stored in the file: id, size and a third field, 12 bytes, unaligned.
+// A tag as stored in the file: id, size and checksum, 12 bytes, unaligned.
 typedef struct TagFileTagT {
     TagFileQuadT id;
     TagFileQuadT size;
-    TagFileQuadT unk08;
+    TagFileQuadT checksum; // descriptive name
 } TagFileTagT;
 
 // An entry of the in-memory tag map.
@@ -22,7 +22,7 @@ typedef struct TagFileMapEntryT {
     int id;
     unsigned int offset; // 0x04: where the tag starts in the data
     unsigned int size; // 0x08
-    int unk0C;
+    int checksum; // 0x0C: descriptive name
 } TagFileMapEntryT;
 
 
@@ -46,10 +46,10 @@ typedef struct TagFileDataT {
     const ChecksumTypeT* checksum; // 0x70
     int unk74;
     int unk78;
-    int unk7C;
+    void* tagData;          // 0x7C: payload buffer (descriptive name)
     void* buffer;           // 0x80
     unsigned int tagSize;   // 0x84: the current tag, as _TagFileWriteData writes it
-    int tagUnk08;           // 0x88
+    int tagChecksum;        // 0x88: descriptive name
     int tagID;              // 0x8C
     int maxTags;            // 0x90
     int numTags;            // 0x94
@@ -71,7 +71,7 @@ void _TagFileCalculateFileID(TagFileQuadT* fileID);
 
 // What _TagFileCalculateChecksum hands back.
 typedef struct TagFileChecksumT {
-    int unk00;
+    int size; // descriptive name, in bytes
     TagFileQuadT* value; // 0x04
 } TagFileChecksumT;
 
@@ -80,10 +80,10 @@ void _TagFileGetAlignementConstraints(int mode, int* alignment, int* unk);
 unsigned int _TagFileCalculatePaddedBufferSize(unsigned int size, int mode);
 int _TagFileDecrypt(void* data, unsigned int size);
 int _TagFileEncrypt(void* data, unsigned int size);
-void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* unk08);
+void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* checksum);
 char* _TagFileGetReservedArea(char* data, unsigned char check);
-void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* unk08);
-unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value);
+void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* checksum);
+unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* checksum);
 
 extern const char D_00497550[12]; // the empty tag _TagFileDestroyTag writes and _TagFileGetReservedArea checks
 
@@ -196,11 +196,11 @@ char* _TagFileGetReservedArea(char* data, unsigned char check)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileCreateTag);
 #ifdef SKIP_ASM
-void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* unk08)
+void _TagFileCreateTag(TagFileTagT* tag, int id, unsigned int size, const int* checksum)
 {
     tag->id = *(TagFileQuadT*)&id;
     tag->size = *(TagFileQuadT*)&size;
-    tag->unk08 = *(const TagFileQuadT*)unk08;
+    tag->checksum = *(const TagFileQuadT*)checksum;
 }
 #endif
 
@@ -214,7 +214,7 @@ void _TagFileDestroyTag(TagFileTagT* tag)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileExtractTag);
 #ifdef SKIP_ASM
-void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* unk08)
+void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* size, TagFileQuadT* checksum)
 {
     if (id != 0) {
         *id = tag->id;
@@ -222,8 +222,8 @@ void _TagFileExtractTag(const TagFileTagT* tag, TagFileQuadT* id, TagFileQuadT* 
     if (size != 0) {
         *size = tag->size;
     }
-    if (unk08 != 0) {
-        *unk08 = tag->unk08;
+    if (checksum != 0) {
+        *checksum = tag->checksum;
     }
 }
 #endif
@@ -251,7 +251,7 @@ TagFileMapEntryT* _TagFileLocateTag(int id, int index)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileUpdateTag);
 #ifdef SKIP_ASM
-void _TagFileUpdateTag(int id, int index, const int* value)
+void _TagFileUpdateTag(int id, int index, const int* checksum)
 {
     TagFileMapEntryT* entry;
     TagFileMapEntryT* end;
@@ -261,7 +261,7 @@ void _TagFileUpdateTag(int id, int index, const int* value)
     for (entry = _TagFileData->tags; entry < end; entry++) {
         if (id == entry->id) {
             if (index == found) {
-                entry->unk0C = *value;
+                entry->checksum = *checksum;
             }
             found++;
         }
@@ -271,8 +271,8 @@ void _TagFileUpdateTag(int id, int index, const int* value)
 
 INCLUDE_ASM("tagfile/tagfile", _TagFileAddTagToMap);
 #ifdef SKIP_ASM
-// 91.3%: retail reloads _TagFileData after the value store, see docs/problematic_functions.md
-unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value)
+// 91.34%: retail reloads _TagFileData after the checksum store, see docs/problematic_functions.md
+unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* checksum)
 {
     TagFileMapEntryT* entry;
     unsigned int length;
@@ -290,7 +290,7 @@ unsigned int _TagFileAddTagToMap(int id, unsigned int size, const int* value)
     if (length == 0) {
         length = 1;
     }
-    entry->unk0C = *value;
+    entry->checksum = *checksum;
     _TagFileData->numTags++;
     _TagFileData->dataEnd = entry->offset + length;
     if (_TagFileData->numTags != _TagFileData->maxTags) {
@@ -447,8 +447,8 @@ int _TagFileSkipData(void)
         return error;
     }
     _TagFileExtractTag((const TagFileTagT*)_TagFileData->buffer, (TagFileQuadT*)&id, (TagFileQuadT*)&size,
-                       (TagFileQuadT*)&_TagFileData->tagUnk08);
-    offset = _TagFileAddTagToMap(id, size, &_TagFileData->tagUnk08);
+                       (TagFileQuadT*)&_TagFileData->tagChecksum);
+    offset = _TagFileAddTagToMap(id, size, &_TagFileData->tagChecksum);
     if (_TagFileData->dataEnd == offset) {
         return 5;
     }
@@ -464,16 +464,16 @@ int _TagFileWriteData(void)
     int error;
 
     _TagFileData->unk78 = 6;
-    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 1);
+    area = _TagFileGetReservedArea((char*)_TagFileData->tagData, 1);
     if (area == 0) {
         return 4;
     }
-    _TagFileCreateTag((TagFileTagT*)area, _TagFileData->tagID, _TagFileData->tagSize, &_TagFileData->tagUnk08);
+    _TagFileCreateTag((TagFileTagT*)area, _TagFileData->tagID, _TagFileData->tagSize, &_TagFileData->tagChecksum);
     error = _TagFileEncrypt(area, 12);
     if (error != 0) {
         return error;
     }
-    error = _TagFileEncrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+    error = _TagFileEncrypt(_TagFileData->tagData, _TagFileData->tagSize);
     if (error != 0) {
         return error;
     }
@@ -489,7 +489,7 @@ int _TagFileReadData(void)
     char* area;
 
     _TagFileData->unk78 = 10;
-    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+    area = _TagFileGetReservedArea((char*)_TagFileData->tagData, 0);
     return _TagFileConvertSFIOError(
         SFIOReadStart((const SFIOFileT*)_TagFileData, area, _TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1)));
 }
@@ -506,31 +506,31 @@ int _TagFileValidateData(void)
     int error;
 
     _TagFileData->unk78 = 10;
-    area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+    area = _TagFileGetReservedArea((char*)_TagFileData->tagData, 0);
     error = _TagFileDecrypt(area, 12);
     if (error != 0) {
         return error;
     }
     _TagFileExtractTag((const TagFileTagT*)area, (TagFileQuadT*)&id, (TagFileQuadT*)&size,
-                       (TagFileQuadT*)&_TagFileData->tagUnk08);
+                       (TagFileQuadT*)&_TagFileData->tagChecksum);
     if (id != _TagFileData->tagID) {
         return 11;
     }
     if (size != _TagFileData->tagSize) {
         return 110;
     }
-    error = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+    error = _TagFileDecrypt(_TagFileData->tagData, _TagFileData->tagSize);
     if (error != 0) {
         return error;
     }
-    error = _TagFileCalculateChecksum((void*)_TagFileData->unk7C, _TagFileData->tagSize, &checksum);
+    error = _TagFileCalculateChecksum(_TagFileData->tagData, _TagFileData->tagSize, &checksum);
     if (error != 0) {
         return error;
     }
-    if (checksum->unk00 != 4) {
+    if (checksum->size != 4) {
         return 11;
     }
-    if (memcmp(checksum->value, &_TagFileData->tagUnk08, 4) != 0) {
+    if (memcmp(checksum->value, &_TagFileData->tagChecksum, 4) != 0) {
         return 10;
     }
     return 0;
@@ -705,20 +705,20 @@ int TagFileWriteStart(TagFileT* file, int id, int index, void* data, unsigned in
     _TagFileData->unk78 = 5;
     *(TagFileT*)_TagFileData = *file;
     _TagFileData->tagSize = size;
-    _TagFileData->unk7C = (int)data;
+    _TagFileData->tagData = data;
     _TagFileData->tagID = id;
     tag = _TagFileLocateTag(id, index);
-    error = _TagFileCalculateChecksum((void*)_TagFileData->unk7C, _TagFileData->tagSize, &checksum);
+    error = _TagFileCalculateChecksum(_TagFileData->tagData, _TagFileData->tagSize, &checksum);
     if (error != 0) {
         return error;
     }
-    *(TagFileQuadT*)&_TagFileData->tagUnk08 = *checksum->value;
+    *(TagFileQuadT*)&_TagFileData->tagChecksum = *checksum->value;
     if (tag == 0) {
         offset = _TagFileData->dataEnd;
-        _TagFileAddTagToMap(id, _TagFileData->tagSize, &_TagFileData->tagUnk08);
+        _TagFileAddTagToMap(id, _TagFileData->tagSize, &_TagFileData->tagChecksum);
     } else {
         offset = tag->offset;
-        _TagFileUpdateTag(id, index, &_TagFileData->tagUnk08);
+        _TagFileUpdateTag(id, index, &_TagFileData->tagChecksum);
     }
     _TagFileCalculateFileID((TagFileQuadT*)&file->fileID);
     return _TagFileConvertSFIOError(SFIOSeekStart((const SFIOFileT*)file, offset, 0));
@@ -735,7 +735,7 @@ int TagFileReadStart(const TagFileT* file, int id, int index, void* data, unsign
     _TagFileData->unk74 = 8;
     _TagFileData->unk78 = 5;
     *(TagFileT*)_TagFileData = *file;
-    _TagFileData->unk7C = (int)data;
+    _TagFileData->tagData = data;
     _TagFileData->tagID = id;
     _TagFileData->tagSize = size;
     tag = _TagFileLocateTag(id, index);
@@ -857,14 +857,14 @@ int TagFileProcess(int* state, unsigned int* size)
             return _TagFileWriteData();
         }
         if (_TagFileData->unk78 == 6) {
-            char* area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+            char* area = _TagFileGetReservedArea((char*)_TagFileData->tagData, 0);
             int cryptError;
             _TagFileDestroyTag((TagFileTagT*)area);
             if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 2) != *size) {
                 return 110;
             }
             *size = _TagFileData->tagSize;
-            cryptError = _TagFileDecrypt((void*)_TagFileData->unk7C, _TagFileData->tagSize);
+            cryptError = _TagFileDecrypt(_TagFileData->tagData, _TagFileData->tagSize);
             if (cryptError != 0) {
                 return _TagFileConvertCryptError(cryptError);
             }
@@ -879,7 +879,7 @@ int TagFileProcess(int* state, unsigned int* size)
             return _TagFileReadData();
         }
         if (_TagFileData->unk78 == 10) {
-            char* area = _TagFileGetReservedArea((char*)_TagFileData->unk7C, 0);
+            char* area = _TagFileGetReservedArea((char*)_TagFileData->tagData, 0);
             int readError;
             if (_TagFileCalculatePaddedBufferSize(_TagFileData->tagSize, 1) == *size) {
                 *size = _TagFileData->tagSize;

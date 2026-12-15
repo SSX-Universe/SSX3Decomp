@@ -50,17 +50,18 @@ until it's placed and doesn't come here.
 
 ## Bodies still in their unit
 
-The bodies normally go in the header. Two units still keep them in the .cpp, because a caller in another
-file only matches while the body can't be seen there:
+The bodies normally go in the header. Some callers only match when the inline body is out of sight. These units keep the definitions separate:
 
 - `wscriptcache_3ADC50`: `cWorld::getMissionScripts` and its siblings in world/world.cpp call the
   `cWScriptCacheEntry` getters (`jal`). With the bodies in world/wscriptcache.h, which world.cpp includes,
   GCC inlines them and 7 functions stop matching.
 - `aifwddiff_340970`: `cAIFwdDiffCache::Init` only matches while the `tAIFwdDiff` constructor is out of
   sight at its `new[]`.
-
-So in the original these bodies lived somewhere the callers didn't include. Move them once that place is
-known.
+- The early online event copies in `event_267E18`, `event_268790` and `setupman_268658` include
+  `online/eventinline.h` so the derived destructors can inline their base destructors. The row and setting
+  events need the definitions before `setupman.h`. In `setupman_269008` the implicit ready and unready
+  destructors call the copy of `online::Event::~Event` at 0x00267E18. Keeping the definition out of
+  this unit reproduces that call. The original header boundary is unknown.
 
 ## Later
 

@@ -61,6 +61,7 @@ public:
     void updatePlayListSongTitles();
     const char* getSongTitle(int song);
     const char* getSongArtist(int song);
+    cUIIcon* getCheckMark(int row) const { return mpCheckMarks[row]; } // descriptive name
     void updatePlayListCheckMarks();
     void updatePlayListArrows();
     void updatePlayListCounter();

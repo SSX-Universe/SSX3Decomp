@@ -176,7 +176,7 @@ int CDVD_hashname(const char* name, int hash)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_scandir);
 #ifdef SKIP_ASM
-// 86.36%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
+// 86.29%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
 // Walks a CD directory (sector and number of sectors), recursing into subdirectories, and appends every file to the
 // raw file list with its full path, sector and size.
 void CDVD_scandir(int sector, int sectors)
@@ -590,6 +590,7 @@ void CDVD_restore(void)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_findfile);
 #ifdef SKIP_ASM
+// 99.75%: same behaviour, see docs/problematic_functions.md.
 // Looks a path up in the disc's hashed file table and gives its 1-based entry number (CDVD_findFileNumber in
 // DevvyDont's decomp). Builds an upper-cased copy of the path with a backslash turned into '/' and exactly
 // one leading '/', hashes it and binary-searches the table. Returns 1 and the number in *index when found, 0 otherwise.
@@ -603,11 +604,12 @@ int CDVD_findfile(const char* path, unsigned int mode, int* index)
     char current;
 
     pathCursor = path;
-    if (*pathCursor++ != '/') {
-        pathCursor = path;
-    }
+    current = *pathCursor++;
     buffer[0] = '/';
     bufferCursor = buffer + 1;
+    if (current != '/') {
+        pathCursor = path;
+    }
     while (*pathCursor != 0) {
         current = *pathCursor;
         if (current == 0x5C) {
@@ -652,11 +654,11 @@ static inline void NextStep(tCdRead* read, int count)
     } else {
         gDiscState.Flags &= ~1;
         read->Chunk = count & ~0x7FF;
-        read->Sectors = read->Chunk >> 11;
+        read->Sectors = read->Chunk / 0x800;
     }
 }
 
-// 88.80%: same behaviour, see docs/problematic_functions.md.
+// 91.33%: same behaviour, see docs/problematic_functions.md.
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)

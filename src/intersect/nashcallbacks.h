@@ -47,7 +47,7 @@ struct OverlapPatchesCallback {
     // Each patch record starts with its nash::Node. The PSP asserts number < maximum.
     void operator()(const nash::Cell& cell) const
     {
-        for (nash::Node* node = cell.nodesinside[1].head; node; node = node->next) { // 1: patches
+        for (nash::Node* node = cell.getinsidehead(nash::kNodeType1); node; node = node->getnextnode()) {
             tPatchRecord* patch = reinterpret_cast<tPatchRecord*>(node);
             if (box.isOverlaping(patch->m_fvMin, patch->m_fvMax)) {
                 patches[number++] = patch;
@@ -73,7 +73,7 @@ struct OverlapTypedCallback {
     // The PSP asserts number < maximum.
     void operator()(const nash::Cell& cell) const
     {
-        for (nash::Node* node = cell.nodesinside[2].head; node; node = node->next) { // 2: typed space nodes
+        for (nash::Node* node = cell.getinsidehead(nash::kNodeType2); node; node = node->getnextnode()) {
             typed[number++] = static_cast<cTypedSpaceNode*>(node);
         }
     }

@@ -3,8 +3,7 @@
 #include "eamath.h"
 #include "animation/animmodel.h"
 
-// The arcsine/arctangent polynomial shared by fASin and fATan, in small data (unnamed; see
-// docs/unnamed_symbols.md).
+// The arcsine/arctangent polynomial shared by fASin and fATan, in small data (descriptive names).
 extern float kASinCoeff1;
 extern float kASinCoeff2;
 extern float kASinCoeff3;

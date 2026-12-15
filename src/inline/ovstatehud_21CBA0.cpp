@@ -806,7 +806,7 @@ void cOVStateHUD1P::renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int
 }
 #endif
 
-// The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, not yet named.
+// The icon colours by count (1 to 5); runtime-initialised tARGB globals in .bss, descriptive names.
 extern const tARGB kTrickColourLevel1;
 extern const tARGB kTrickColourLevel2;
 extern const tARGB kTrickColourLevel3;
@@ -1085,7 +1085,7 @@ void cOVStateHUD1P::renderSpeed(const tHUDDef* defs, cRider* rider, int flags)
 INCLUDE_ASM("inline/ovstatehud_21CBA0", renderBigRadio__13cOVStateHUD1PPCQ213cOVStateHUD1P7tHUDDefb);
 #ifdef SKIP_ASM
 // The big radio text colours: lines past the song lines, the first line and the other song lines (runtime-initialised
-// tARGB globals in .bss, not yet named).
+// tARGB globals in .bss, descriptive names).
 extern const tARGB kBigRadioTextGeneralColour;
 extern const tARGB kBigRadioTextHeaderColour;
 extern const tARGB kBigRadioTextSongColour;
@@ -1093,6 +1093,7 @@ extern const tARGB kBigRadioTextSongColour;
 // Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
 // to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD
 // font, aligned by the element's pivotX.
+// 99.67%: the two loop base addresses are set up in reverse order (see docs/problematic_functions.md).
 void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
 {
     t2Vector one;

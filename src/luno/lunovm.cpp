@@ -270,7 +270,7 @@ void luno::cLunoVM::run(const cLunoFunc& func, const cLunoTable& table, cLunoVar
         reinterpret_cast<const char*>(chunk) + chunk->FunctionOffset);
     Registers = new ("LunoVMRegister", 0x20000000, 0) cLunoVar[functions->NumRegisters];
     Registers[0] = table;
-    Registers[1] = D_004C9098;
+    Registers[1] = gLunoNil;
     execute(func, result);
 }
 #endif
@@ -315,7 +315,7 @@ static inline luno::cLunoVar addInline(const luno::cLunoVar& a, const luno::cLun
     } else if (a.Type == luno::kLunoVarInt && b.Type == luno::kLunoVarFloat) {
         return luno::cLunoVar(a.Int + static_cast<int>(b.Float));
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 
 // The remainder of two ints; nil for any other types. No PSP counterpart (the PSP's cLunoVar has no operator%).
@@ -325,218 +325,235 @@ static inline luno::cLunoVar modulo(const luno::cLunoVar& a, const luno::cLunoVa
         if (a.Type == luno::kLunoVarInt) {
             return luno::cLunoVar(a.Type, a.Int % b.Int);
         }
-        return D_004C9098;
+        return luno::gLunoNil;
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 // The table of C functions a script calls (in the wscript units).
 extern tLunoCFunc gLunoCFuncHooks[114];
 
-// 85.74%: retail keeps each int or float value it assigns (comparison results, loaded words) in its own stack slot
-// (0x30 to 0x6C) and spills code, numOps, args and numArgs, so every case keeps its own remove() before a shared
-// store; ours holds those values in registers, the cases share one tail and the frame is 0xF0, not 0x140.
+// One instruction or literal in a compiled chunk. Jumps use the upper half as a single target.
+union tLunoWord {
+    unsigned int Word;
+    int Int;
+    float Float;
+    struct {
+        unsigned char Opcode, A, B, C;
+    };
+    struct {
+        unsigned short Low, Target;
+    };
+};
+
 // Runs func from its first instruction until a return or the end of the code. Each instruction word holds the op
 // code in its low byte and operands A, B and C in the next three (a jump's target is the high half). The C-call
 // arguments are pushed on a stack of the function's NumArgs entries. Frees that stack and the registers at the end.
 void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& result)
 {
     const char* chunk = reinterpret_cast<const char*>(func.getChunk());
+    const tLunoFunctionArea* entry = reinterpret_cast<const tLunoFunctionArea*>(
+        chunk + func.getChunk()->FunctionOffset);
+    entry += func.FuncNum;
     const unsigned int* code = reinterpret_cast<const unsigned int*>(chunk + sizeof(tChunkHeader));
     int numOps = (func.getChunk()->FunctionOffset - sizeof(tChunkHeader)) / sizeof(int);
     cLunoCArg* args = 0;
     int numArgs = 0;
-    const tLunoFunctionArea* entry = reinterpret_cast<const tLunoFunctionArea*>(
-        chunk + func.getChunk()->FunctionOffset) + func.FuncNum;
     int maxArgs = entry->NumArgs;
     if (maxArgs > 0) {
         args = new ("LunoVMCallParam", 0xA0000000, 0) cLunoCArg[maxArgs];
     }
     int pc = entry->Start;
     while (pc < numOps) {
-        unsigned int op = code[pc++];
-        switch (op & 0xFF) {
+        tLunoWord op;
+        op.Word = code[pc++];
+        switch (op.Opcode) {
         case 32:
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = Registers[(op >> 16) & 0xFF];
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = Registers[op.B];
             numArgs++;
             break;
         case 23: {
-            int value = code[pc++];
-            Registers[(op >> 8) & 0xFF] = *reinterpret_cast<float*>(&value);
+            tLunoWord value;
+            value.Word = code[pc++];
+            Registers[op.A] = value.Float;
             break;
         }
         case 22: {
-            int value = code[pc++];
-            Registers[(op >> 8) & 0xFF] = value;
+            tLunoWord value;
+            value.Word = code[pc++];
+            Registers[op.A] = value.Int;
             break;
         }
         case 1:
-            if (Registers[(op >> 8) & 0xFF].isTrue()) {
-                pc = op >> 16;
+            if (Registers[op.A].isTrue()) {
+                pc = op.Target;
             }
             break;
         case 2:
-            if (Registers[(op >> 8) & 0xFF].isFalse()) {
-                pc = op >> 16;
+            if (Registers[op.A].isFalse()) {
+                pc = op.Target;
             }
             break;
         case 0:
-            pc = op >> 16;
+            pc = op.Target;
             break;
         case 34:
-            Registers[(op >> 8) & 0xFF] = !Registers[(op >> 16) & 0xFF];
+            Registers[op.A] = !Registers[op.B];
             break;
         case 35:
-            Registers[(op >> 8) & 0xFF] = -Registers[(op >> 16) & 0xFF];
+            Registers[op.A] = -Registers[op.B];
             break;
         case 3:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] == Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] == Registers[op.C];
             break;
         case 4:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] != Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] != Registers[op.C];
             break;
         case 5:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] >= Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] >= Registers[op.C];
             break;
         case 6:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] > Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] > Registers[op.C];
             break;
         case 7:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] <= Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] <= Registers[op.C];
             break;
         case 8:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] < Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] < Registers[op.C];
             break;
         case 9:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] || Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] || Registers[op.C];
             break;
         case 10:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] && Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] && Registers[op.C];
             break;
         case 11:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF];
+            Registers[op.A] = Registers[op.B];
             break;
         case 12:
-            Registers[(op >> 8) & 0xFF] = addInline(Registers[(op >> 16) & 0xFF], Registers[op >> 24]);
+            Registers[op.A] = addInline(Registers[op.B], Registers[op.C]);
             break;
         case 13:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] - Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] - Registers[op.C];
             break;
         case 14:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] * Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] * Registers[op.C];
             break;
         case 15:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] / Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] / Registers[op.C];
             break;
         case 17:
-            Registers[(op >> 8) & 0xFF] = modulo(Registers[(op >> 16) & 0xFF], Registers[op >> 24]);
+            Registers[op.A] = modulo(Registers[op.B], Registers[op.C]);
             break;
         case 16:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF] ^ Registers[op >> 24];
+            Registers[op.A] = Registers[op.B] ^ Registers[op.C];
             break;
         case 27:
-            if (Registers[(op >> 16) & 0xFF].Type != kLunoVarNil) {
-                const cLunoVar& arg = Registers[op >> 24];
+            if (!Registers[op.B].isNil()) {
+                const cLunoVar& arg = Registers[op.C];
                 cLunoVM vm;
-                vm.run(Registers[(op >> 16) & 0xFF].asFunc(), *Registers[0].castTable(), arg,
-                       Registers[(op >> 8) & 0xFF]);
+                vm.run(Registers[op.B].asFunc(), *Registers[0].castTable(), arg,
+                       Registers[op.A]);
             } else {
                 func_002224A0();
             }
             break;
         case 33: {
-            int count = op >> 24;
-            Registers[(op >> 8) & 0xFF] = gLunoCFuncHooks[(op >> 16) & 0xFF](count, &args[numArgs - count]);
-            numArgs -= count;
+            Registers[op.A] = gLunoCFuncHooks[op.B](op.C, &args[numArgs - op.C]);
+            numArgs -= op.C;
             break;
         }
         case 18:
-            Registers[(op >> 8) & 0xFF].castTable()->set(Registers[(op >> 16) & 0xFF], Registers[op >> 24]);
+            Registers[op.A].castTable()->set(Registers[op.B], Registers[op.C]);
             break;
         case 28:
-            Registers[(op >> 8) & 0xFF].castTable()->set(Registers[(op >> 16) & 0xFF], Registers[op >> 24]);
-            Registers[(op >> 16) & 0xFF].Index++;
+            Registers[op.A].castTable()->set(Registers[op.B], Registers[op.C]);
+            Registers[op.B].Index++;
             break;
         case 19:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF];
+            Registers[op.A] = Registers[op.B];
             break;
         case 20: {
             unsigned int value = code[pc++];
-            Registers[(op >> 8) & 0xFF] = value;
+            Registers[op.A] = value;
             break;
         }
         case 21: {
-            int value = code[pc++];
-            Registers[(op >> 8) & 0xFF] = value;
+            tLunoWord value;
+            value.Word = code[pc++];
+            Registers[op.A] = value.Int;
             break;
         }
         case 29: {
-            cLunoFunc newFunc;
-            newFunc.init(chunk, code[pc++]);
-            Registers[(op >> 8) & 0xFF] = newFunc;
+            int funcNum = code[pc++];
+            cLunoFunc newFunc(chunk, funcNum);
+            Registers[op.A] = newFunc;
             break;
         }
         case 36: {
             int target = code[pc++];
-            if (Registers[op >> 24] < cLunoVar(0.0f)) {
-                if (Registers[(op >> 8) & 0xFF] >= Registers[(op >> 16) & 0xFF]) {
-                    Registers[(op >> 8) & 0xFF] += Registers[op >> 24];
+            if (Registers[op.C] < cLunoVar(0.0f)) {
+                if (Registers[op.A] >= Registers[op.B]) {
+                    Registers[op.A] += Registers[op.C];
                     pc = target;
                 }
             } else {
-                if (Registers[(op >> 8) & 0xFF] <= Registers[(op >> 16) & 0xFF]) {
-                    Registers[(op >> 8) & 0xFF] += Registers[op >> 24];
+                if (Registers[op.A] <= Registers[op.B]) {
+                    Registers[op.A] += Registers[op.C];
                     pc = target;
                 }
             }
             break;
         }
         case 24:
-            Registers[(op >> 8) & 0xFF] = Registers[(op >> 16) & 0xFF].castTable()->get(Registers[op >> 24]);
+            Registers[op.A] = Registers[op.B].castTable()->get(Registers[op.C]);
             break;
         case 25:
-            Registers[(op >> 8) & 0xFF] = *new ("cLunoTable", 0x20000000, 0) cLunoTable(0x20);
+            Registers[op.A] = *new ("cLunoTable", 0x20000000, 0) cLunoTable(0x20);
             break;
         case 30:
-            Registers[(op >> 8) & 0xFF] = D_004C9098;
+            Registers[op.A] = gLunoNil;
             break;
         case 31:
-            result = Registers[(op >> 8) & 0xFF];
+            result = Registers[op.A];
             pc = numOps;
             break;
         case 37: {
-            int value = code[pc++];
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = value;
+            tLunoWord value;
+            value.Word = code[pc++];
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = value.Int;
             numArgs++;
             break;
         }
         case 38: {
-            int value = code[pc++];
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = *reinterpret_cast<float*>(&value);
+            tLunoWord value;
+            value.Word = code[pc++];
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = value.Float;
             numArgs++;
             break;
         }
         case 39: {
-            int value = code[pc++];
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = value;
+            tLunoWord value;
+            value.Word = code[pc++];
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = value.Int;
             numArgs++;
             break;
         }
         case 40:
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = static_cast<int>((op >> 16) & 0xFF);
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = op.B;
             numArgs++;
             break;
         case 41:
-            args[numArgs].Index = (op >> 8) & 0xFF;
-            args[numArgs].Arg = static_cast<float>((op >> 16) & 0xFF);
+            args[numArgs].Index = op.A;
+            args[numArgs].Arg = static_cast<float>(op.B);
             numArgs++;
             break;
         case 42:
-            result = D_004C9098;
+            result = gLunoNil;
             pc = numOps;
             break;
         }

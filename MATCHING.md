@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-14.
+Snapshot as of 2026-12-16.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-14.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,934 | 99.11% |
-| Partial | 125 | 0.89% |
+| Matching | 13,945 | 99.19% |
+| Partial | 114 | 0.81% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,864,820 of 3,135,756 bytes (91.36%).
+Code matched: 2,887,612 of 3,135,756 bytes (92.09%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -137,7 +137,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/ps2/dtsencoder` | 35 | 0 | 0 | 35 |
 | `camera/trigger/cameratriggerman` | 33 | 1 | 0 | 34 |
 | `fe/ferider` | 34 | 0 | 0 | 34 |
-| `fe/festatebigradio` | 33 | 1 | 0 | 34 |
+| `fe/festatebigradio` | 34 | 0 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `inline/ovstatehud_21CBA0` | 33 | 1 | 0 | 34 |
@@ -189,7 +189,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatememcard` | 23 | 0 | 0 | 23 |
 | `inline/ssxapp_2438F0` | 23 | 0 | 0 | 23 |
 | `inline/uitextscroll_3A62A0` | 23 | 0 | 0 | 23 |
-| `main/gamerender` | 21 | 2 | 0 | 23 |
+| `main/gamerender` | 22 | 1 | 0 | 23 |
 | `realcore/file/cmn/hlsfile` | 23 | 0 | 0 | 23 |
 | `render/irradiance` | 21 | 2 | 0 | 23 |
 | `be/beintbagt` | 22 | 0 | 0 | 22 |
@@ -197,7 +197,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/event_267E18` | 22 | 0 | 0 | 22 |
 | `inline/festatenetconfig_1E0950` | 22 | 0 | 0 | 22 |
 | `inline/ovstates_21C640` | 22 | 0 | 0 | 22 |
-| `inline/setupman_269008` | 20 | 2 | 0 | 22 |
+| `inline/setupman_269008` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 22 | 0 | 0 | 22 |
 | `render/font` | 22 | 0 | 0 | 22 |
 | `render/ps2bezierman` | 19 | 3 | 0 | 22 |
@@ -315,7 +315,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `animation/mdfarchive` | 13 | 0 | 0 | 13 |
 | `bx/bxutil` | 13 | 0 | 0 | 13 |
 | `fe/festatetitle` | 13 | 0 | 0 | 13 |
-| `fe/hudradar` | 12 | 1 | 0 | 13 |
+| `fe/hudradar` | 13 | 0 | 0 | 13 |
 | `fe/ovstateprofile` | 13 | 0 | 0 | 13 |
 | `inline/debugfe_1DCD00` | 13 | 0 | 0 | 13 |
 | `inline/festatenetbase_1DE7B0` | 13 | 0 | 0 | 13 |
@@ -324,7 +324,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/scriptobjcam_284A28` | 13 | 0 | 0 | 13 |
 | `inline/ssxscriptengine_2847E8` | 13 | 0 | 0 | 13 |
 | `intersect/intersect` | 13 | 0 | 0 | 13 |
-| `luno/lunotable` | 12 | 1 | 0 | 13 |
+| `luno/lunotable` | 13 | 0 | 0 | 13 |
 | `network/dsockchannel` | 13 | 0 | 0 | 13 |
 | `object/fencenode` | 13 | 0 | 0 | 13 |
 | `object/railmodifier` | 12 | 1 | 0 | 13 |
@@ -429,7 +429,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uipair_3A5420` | 9 | 0 | 0 | 9 |
 | `intersect/aifwddiff` | 9 | 0 | 0 | 9 |
 | `intersect/intersect_tail` | 9 | 0 | 0 | 9 |
-| `intersect/overlaplist` | 7 | 2 | 0 | 9 |
+| `intersect/overlaplist` | 9 | 0 | 0 | 9 |
 | `intersect/worldline` | 9 | 0 | 0 | 9 |
 | `object/meshanimnode` | 9 | 0 | 0 | 9 |
 | `object/spline3d` | 9 | 0 | 0 | 9 |
@@ -526,7 +526,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `intersect/bxtree` | 6 | 0 | 0 | 6 |
 | `intersect/nash` | 6 | 0 | 0 | 6 |
 | `lib/path/pathcontrol` | 6 | 0 | 0 | 6 |
-| `luno/lunovm` | 3 | 3 | 0 | 6 |
+| `luno/lunovm` | 6 | 0 | 0 | 6 |
 | `object/animteeter` | 6 | 0 | 0 | 6 |
 | `object/conveyornode` | 6 | 0 | 0 | 6 |
 | `realcore/std/cmn/locale` | 6 | 0 | 0 | 6 |
@@ -5104,7 +5104,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatebigradio`
 
-33 matching, 1 partial, 0 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5113,6 +5113,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::onGainTransition(bool)` | Matching | 100.00% | 72 |
 | `cFEStateRequestLine::onPopupEvent(cUIState *, unsigned int)` | Matching | 100.00% | 256 |
 | `cFEStateRequestLine::updatePlayListSongTitles` | Matching | 100.00% | 216 |
+| `cFEStateRequestLine::updatePlayListCheckMarks` | Matching | 100.00% | 280 |
 | `cFEStateRequestLine::updateCash` | Matching | 100.00% | 64 |
 | `cFEStateRequestLine::buySong(int)` | Matching | 100.00% | 176 |
 | `cFEStateRequestLine::getSongTitle(int)` | Matching | 100.00% | 48 |
@@ -5141,7 +5142,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRequestLine::generatePlayList` | Matching | 97.73% | 176 |
 | `cFEStateAudioOptions::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 97.06% | 136 |
 | `cFEStateRequestLine::updatePlayList` | Matching | 93.75% | 64 |
-| `cFEStateRequestLine::updatePlayListCheckMarks` | Partial | 88.76% | 280 |
 
 ### `fe/festatebonusmaterial`
 
@@ -6293,7 +6293,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/hudradar`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6302,12 +6302,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `getRadarRiderLateralPos(int)` | Matching | 99.96% | 216 |
 | `resetRadarRiders()` | Matching | 99.94% | 72 |
 | `cHUDRiderPart::setRect(tRect const &, tRect const &)` | Matching | 99.94% | 264 |
+| `cHUDRiderPart::renderProgress(cRider *)` | Matching | 99.86% | 3488 |
 | `cHUDRiderPart::renderTracker(cRider *, int)` | Matching | 99.78% | 2672 |
 | `cHUDRiderPart::layout(tRect const &, tRect const &)` | Matching | 99.72% | 200 |
 | `cHUDRiderPart::cHUDRiderPart(void)` | Matching | 99.54% | 104 |
 | `cHUDRiderPart::~cHUDRiderPart(void)` | Matching | 99.28% | 72 |
 | `unloadRadarCourse(char*)` | Matching | 99.25% | 16 |
-| `cHUDRiderPart::renderProgress(cRider *)` | Partial | 97.04% | 3488 |
 | `updateRadarRiders()` | Matching | 96.78% | 128 |
 | `loadRadarCourse(char*)` | Matching | 92.64% | 56 |
 
@@ -10651,7 +10651,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/setupman_269008`
 
-20 matching, 2 partial, 0 not started (22 total)
+22 matching, 0 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -10675,8 +10675,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSetupMan::unreadyAcknowledged(int)` | Matching | 97.25% | 176 |
 | `tSetupReadyEvent::clone(void) const` | Matching | 95.42% | 96 |
 | `tSetupUnreadyEvent::clone(void) const` | Matching | 95.42% | 96 |
-| `tSetupReadyEvent::~tSetupReadyEvent(void)` | Partial | 0.00% | 32 |
-| `tSetupUnreadyEvent::~tSetupUnreadyEvent(void)` | Partial | 0.00% | 32 |
+| `tSetupReadyEvent::~tSetupReadyEvent(void)` | Matching | 0.00% | 32 |
+| `tSetupUnreadyEvent::~tSetupUnreadyEvent(void)` | Matching | 0.00% | 32 |
 
 ### `inline/shadow_2F8280`
 
@@ -12067,15 +12067,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/overlaplist`
 
-7 matching, 2 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cOverlapList::getinstances(tBoundBox const &)` | Matching | 100.00% | 2216 |
+| `cOverlapList::gettyped(tBoundBox const &)` | Matching | 100.00% | 2624 |
+| `cOverlapList::getpatchesandinstances(tBoundBox const &)` | Matching | 100.00% | 3880 |
 | `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo &, tIntHint *)` | Matching | 100.00% | 392 |
 | `cOverlapList::staticObjectIntersect(cWorldIntersectType &, tIntersectInfo *, int, bool)` | Matching | 100.00% | 552 |
-| `cOverlapList::getpatchesandinstances(tBoundBox const &)` | Partial | 99.99% | 3880 |
-| `cOverlapList::gettyped(tBoundBox const &)` | Partial | 99.98% | 2624 |
 | `cOverlapList::geteverything(tBoundBox const &)` | Matching | 99.91% | 4416 |
 | `cOverlapList::terrainIntersect(cWorldIntersectType &, tIntersectInfo *, int, tIntHint *)` | Matching | 99.59% | 984 |
 | `OverlapInstancesCallback::operator()(nash::Cell const &) const` | Matching | 99.14% | 464 |
@@ -12600,7 +12600,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `luno/lunotable`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12608,13 +12608,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `luno::cLunoTable::destroyTable` | Matching | 100.00% | 56 |
 | `luno::cLunoTable::emptyTable` | Matching | 100.00% | 256 |
 | `luno::cLunoTable::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 100.00% | 488 |
+| `luno::cLunoTable::set(luno::cLunoVar const &, luno::cLunoVar const &)` | Matching | 99.66% | 1192 |
 | `luno::cLunoTable::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 99.12% | 456 |
-| `luno::cLunoTable::get(unsigned int) const` | Matching | 98.89% | 360 |
-| `luno::cLunoTable::get(luno::cLunoVar const &) const` | Matching | 98.33% | 240 |
+| `luno::cLunoTable::get(unsigned int) const` | Matching | 98.78% | 360 |
+| `luno::cLunoTable::get(luno::cLunoVar const &) const` | Matching | 98.17% | 240 |
 | `luno::cLunoTableData::~cLunoTableData(void)` | Matching | 97.50% | 160 |
 | `luno::cLunoTable::operator=(luno::cLunoTable const &)` | Matching | 96.67% | 120 |
 | `luno::cLunoTable::~cLunoTable(void)` | Matching | 95.83% | 96 |
-| `luno::cLunoTable::set(luno::cLunoVar const &, luno::cLunoVar const &)` | Partial | 94.21% | 1192 |
 | `luno::cLunoTable::cLunoTable(int)` | Matching | 91.67% | 48 |
 | `luno::cLunoTable::cLunoTable(luno::cLunoTable const &)` | Matching | 87.50% | 32 |
 
@@ -12630,25 +12630,25 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_002267F0` | Matching | 100.00% | 32 |
 | `func_00226810` | Matching | 100.00% | 32 |
 | `luno::cLunoVar::readFromReplayFrame(cBxReplayFrame *, char const *)` | Matching | 98.78% | 328 |
-| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.69% | 320 |
+| `luno::cLunoVar::operator+(luno::cLunoVar const &) const` | Matching | 98.50% | 320 |
 | `luno::cLunoVar::writeToReplayFrame(cBxReplayFrame *, char const *) const` | Matching | 97.83% | 184 |
-| `func_00225DE8` | Matching | 97.54% | 2072 |
+| `func_00225DE8` | Matching | 97.51% | 2072 |
 | `luno::cLunoTableEntry::~cLunoTableEntry(void)` | Matching | 96.76% | 136 |
 | `luno::cLunoVar::~cLunoVar(void)` | Matching | 95.45% | 88 |
 | `luno::cLunoFunc::init(char const *, int)` | Matching | 75.00% | 16 |
 
 ### `luno/lunovm`
 
-3 matching, 3 partial, 0 not started (6 total)
+6 matching, 0 partial, 0 not started (6 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002224A0` | Matching | 100.00% | 8 |
 | `luno::cLunoVM::cLunoVM(void)` | Matching | 100.00% | 8 |
 | `func_002224B0()` | Matching | 100.00% | 8 |
-| `luno::cLunoVM::run(luno::cLunoFunc const &, luno::cLunoTable const &, luno::cLunoVar &)` | Partial | 98.94% | 400 |
-| `luno::cLunoVM::run(luno::cLunoFunc const &, luno::cLunoTable const &, luno::cLunoVar const &, luno::cLunoVar &)` | Partial | 98.92% | 392 |
-| `luno::cLunoVM::execute(luno::cLunoFunc const &, luno::cLunoVar &)` | Partial | 85.74% | 9264 |
+| `luno::cLunoVM::execute(luno::cLunoFunc const &, luno::cLunoVar &)` | Matching | 99.92% | 9264 |
+| `luno::cLunoVM::run(luno::cLunoFunc const &, luno::cLunoTable const &, luno::cLunoVar const &, luno::cLunoVar &)` | Matching | 98.98% | 392 |
+| `luno::cLunoVM::run(luno::cLunoFunc const &, luno::cLunoTable const &, luno::cLunoVar &)` | Matching | 98.80% | 400 |
 
 ### `main/aivisualeffectsmenu`
 
@@ -12710,9 +12710,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCrowdMan2d::update` | Matching | 96.15% | 104 |
 | `cCrowdMan2d::~cCrowdMan2d(void)` | Matching | 96.12% | 104 |
 | `cCrowdMan2d::addFlash(t4Vector const &, int)` | Matching | 95.00% | 80 |
+| `cCrowdMan2d::renderFlashes` | Partial | 93.56% | 632 |
 | `cCrowdMan2d::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
 | `cCrowdMan2d::clear` | Matching | 91.67% | 48 |
-| `cCrowdMan2d::renderFlashes` | Partial | 75.22% | 632 |
 
 ### `main/game`
 
@@ -12829,7 +12829,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/gamerender`
 
-21 matching, 2 partial, 0 not started (23 total)
+22 matching, 1 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12843,6 +12843,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `FrustumCallback::operator()(nash::Cell const &, nash::CellKey const &) const` | Matching | 99.99% | 1448 |
 | `cTerrainPatchPass::addPatch(tPatchRecord *, bool)` | Matching | 99.99% | 528 |
 | `cTerrainPatchPass::cTerrainPatchPass(void)` | Matching | 99.98% | 520 |
+| `cGame::renderVideo` | Matching | 99.93% | 1208 |
 | `cGame::renderModels(FrustumIntersector const &)` | Matching | 99.92% | 312 |
 | `FrustumIntersector::FrustumIntersector(nash::Nash *, cOcclusionMan &, tBoundBox const &, cWorld *)` | Matching | 99.27% | 560 |
 | `FrustumIntersector::crossingpatch(tPatchRecord *, unsigned int)` | Matching | 98.78% | 328 |
@@ -12855,7 +12856,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGame::renderLightHalos(FrustumIntersector const &, int)` | Matching | 97.50% | 160 |
 | `cGame::renderFogVolumes(FrustumIntersector const &)` | Matching | 97.06% | 136 |
 | `cGame::render` | Partial | 95.23% | 4208 |
-| `cGame::renderVideo` | Partial | 90.89% | 1208 |
 
 ### `main/gamestate`
 
@@ -15136,7 +15136,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CDVD_restore` | Matching | 100.00% | 88 |
 | `CDVD_init` | Matching | 99.95% | 1136 |
 | `CDVD_recoverread` | Matching | 99.88% | 648 |
-| `CDVD_findfile` | Partial | 99.62% | 320 |
+| `CDVD_findfile` | Partial | 99.75% | 320 |
 | `CDVD_findentry` | Matching | 99.50% | 80 |
 | `CDVD_readerthread` | Matching | 98.92% | 408 |
 | `CDVD_buildfiletable` | Matching | 98.68% | 304 |
@@ -15144,8 +15144,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `CDVD_getentry` | Matching | 96.94% | 144 |
 | `CDVD_hashname` | Matching | 95.83% | 96 |
 | `CDVD_checkread` | Matching | 93.75% | 64 |
+| `CDVD_readstep` | Partial | 91.33% | 656 |
 | `CDVD_alarmsignal` | Matching | 90.00% | 40 |
-| `CDVD_readstep` | Partial | 89.41% | 656 |
 | `CDVD_readcallback` | Matching | 89.00% | 40 |
 | `CDVD_scandir` | Partial | 86.29% | 528 |
 
@@ -19391,10 +19391,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::HandleCarve(cBankMonitorInstance *, float)` | Matching | 98.80% | 336 |
 | `cSSXAudio::BigChallengeBegin(unsigned int)` | Matching | 98.79% | 512 |
 | `cSSXAudio::LoadTriggerBank(char *, int &)` | Matching | 98.78% | 328 |
+| `cSSXAudio::Lift(cRider *)` | Partial | 98.76% | 1288 |
 | `cSSXAudio::LiftWithAirTime(cRider *)` | Matching | 98.72% | 312 |
 | `cSSXAudio::GetSpeechVolumeIdentifier(int, char *)` | Matching | 98.61% | 288 |
 | `cSSXAudio::HandleAIGlide(cBankMonitorInstance *, float)` | Matching | 98.58% | 288 |
-| `cSSXAudio::Lift(cRider *)` | Partial | 98.57% | 1288 |
 | `cSSXAudio::Wipeout(cRider *, float)` | Matching | 98.56% | 280 |
 | `cSSXAudio::UpdateAttachedSounds` | Matching | 98.53% | 272 |
 | `cSSXAudio::HandleChatter(cBankMonitorInstance *, float)` | Matching | 98.26% | 232 |
@@ -21750,115 +21750,115 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RiderSpeedFunc(int, luno::cLunoCArg*)` | Matching | 99.95% | 176 |
 | `IsIconEnabledFunc(int, luno::cLunoCArg*)` | Matching | 99.93% | 336 |
 | `RiderHeightFunc(int, luno::cLunoCArg*)` | Matching | 99.93% | 488 |
-| `ShowInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 424 |
 | `AnimDirFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 408 |
-| `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Matching | 99.92% | 392 |
 | `RiderInVolumeFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 464 |
-| `LightningFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 352 |
-| `DangerEndFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 392 |
-| `SetCurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 344 |
-| `SetGamePathFunc(int, luno::cLunoCArg*)` | Matching | 99.91% | 256 |
 | `CollectCountFunc(int, luno::cLunoCArg*)` | Matching | 99.90% | 288 |
-| `EndProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 264 |
-| `EndTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 264 |
 | `CurrentTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 256 |
 | `GotoTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
 | `AdvanceToTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.89% | 248 |
-| `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.88% | 272 |
-| `UpdateDisplayTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.86% | 968 |
-| `AddParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 1624 |
-| `CameraShakeFunc(int, luno::cLunoCArg*)` | Matching | 99.83% | 904 |
-| `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.80% | 496 |
-| `MakeDeadFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 440 |
+| `UpdateDisplayTrickFunc(int, luno::cLunoCArg*)` | Matching | 99.82% | 968 |
+| `UpdateDisplayHeightFunc(int, luno::cLunoCArg*)` | Matching | 99.82% | 392 |
+| `AddParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.81% | 1624 |
+| `DangerEndFunc(int, luno::cLunoCArg*)` | Matching | 99.81% | 392 |
+| `SetCurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.79% | 344 |
+| `ShowInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.78% | 424 |
 | `FrameUpdateEventFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 448 |
 | `CollectFunc(int, luno::cLunoCArg*)` | Matching | 99.77% | 464 |
+| `SetGamePathFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 256 |
 | `HasActiveObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 400 |
-| `EnableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 99.75% | 408 |
-| `NISFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 432 |
-| `MakeParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 824 |
-| `AddMultiSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 512 |
-| `AddSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.73% | 496 |
-| `CollectInstFunc(int, luno::cLunoCArg*)` | Matching | 99.72% | 464 |
-| `MakeSpringRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 616 |
-| `MakeFloatRailFunc(int, luno::cLunoCArg*)` | Matching | 99.71% | 600 |
-| `AddRailFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 456 |
-| `MakeMeshAnimFunc(int, luno::cLunoCArg*)` | Matching | 99.70% | 608 |
-| `AddRollerFunc(int, luno::cLunoCArg*)` | Matching | 99.69% | 464 |
-| `MovieFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 288 |
-| `MakeFenceFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 424 |
-| `DangerStartFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 432 |
-| `CollectPoolFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 296 |
+| `CameraShakeFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 904 |
+| `EndProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 264 |
+| `EndTaskFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 264 |
+| `LightningFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 352 |
+| `PassthroughGateFunc(int, luno::cLunoCArg*)` | Matching | 99.74% | 272 |
+| `MakeParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.69% | 824 |
+| `MakeDeadFunc(int, luno::cLunoCArg*)` | Matching | 99.68% | 440 |
 | `AIRandomFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 280 |
-| `MakeAnimObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.67% | 528 |
-| `MakeBoostFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 520 |
-| `ProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.66% | 280 |
-| `MakeDeadFadeFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
-| `MakeDebounceFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 504 |
-| `UpdateDisplayPointsFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
-| `UpdateDisplayCountFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
-| `UpdateDisplayTicksFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 272 |
-| `SectionFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 640 |
-| `CameraFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 256 |
+| `EnableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 99.65% | 408 |
+| `MakeSpringRailFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 616 |
+| `MakeFloatRailFunc(int, luno::cLunoCArg*)` | Matching | 99.64% | 600 |
+| `MakeMeshAnimFunc(int, luno::cLunoCArg*)` | Matching | 99.63% | 608 |
+| `CollectInstFunc(int, luno::cLunoCArg*)` | Matching | 99.63% | 464 |
 | `isGamePath(unsigned int)` | Matching | 99.62% | 104 |
 | `isGameMode(unsigned int)` | Matching | 99.62% | 104 |
 | `isGameEvent(unsigned int)` | Matching | 99.62% | 104 |
+| `MakeAnimObjectFunc(int, luno::cLunoCArg*)` | Matching | 99.59% | 528 |
+| `MakeFenceFunc(int, luno::cLunoCArg*)` | Matching | 99.58% | 424 |
+| `MakeBoostFunc(int, luno::cLunoCArg*)` | Matching | 99.58% | 520 |
+| `DangerStartFunc(int, luno::cLunoCArg*)` | Matching | 99.58% | 432 |
+| `AddMultiSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.58% | 512 |
+| `MakeDeadFadeFunc(int, luno::cLunoCArg*)` | Matching | 99.57% | 504 |
+| `MakeDebounceFunc(int, luno::cLunoCArg*)` | Matching | 99.57% | 504 |
+| `AddSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.56% | 496 |
+| `AddRollerFunc(int, luno::cLunoCArg*)` | Matching | 99.56% | 464 |
+| `MovieFunc(int, luno::cLunoCArg*)` | Matching | 99.54% | 288 |
+| `AddRailFunc(int, luno::cLunoCArg*)` | Matching | 99.53% | 456 |
+| `ProcessFunc(int, luno::cLunoCArg*)` | Matching | 99.51% | 280 |
+| `NISFunc(int, luno::cLunoCArg*)` | Matching | 99.51% | 432 |
+| `UpdateDisplayPointsFunc(int, luno::cLunoCArg*)` | Matching | 99.50% | 272 |
+| `UpdateDisplayCountFunc(int, luno::cLunoCArg*)` | Matching | 99.50% | 272 |
+| `UpdateDisplayTicksFunc(int, luno::cLunoCArg*)` | Matching | 99.50% | 272 |
+| `CameraFunc(int, luno::cLunoCArg*)` | Matching | 99.48% | 256 |
+| `RemoveModifierFunc(int, luno::cLunoCArg*)` | Matching | 99.48% | 496 |
+| `CollectPoolFunc(int, luno::cLunoCArg*)` | Matching | 99.47% | 296 |
+| `SectionFunc(int, luno::cLunoCArg*)` | Matching | 99.46% | 640 |
 | `IsGamePathFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `IsGameModeFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
 | `IsGameEventFunc(int, luno::cLunoCArg*)` | Partial | 99.34% | 248 |
-| `AddDynamicParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.29% | 816 |
-| `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 99.28% | 744 |
-| `AddRiderPositionFunc(int, luno::cLunoCArg*)` | Matching | 99.19% | 672 |
+| `AddDynamicParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.25% | 816 |
+| `MiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 99.23% | 744 |
 | `RiderMetricFunc(int, luno::cLunoCArg*)` | Matching | 99.18% | 576 |
 | `RiderActionFunc(int, luno::cLunoCArg*)` | Matching | 99.17% | 568 |
-| `SetAvalancheEmitterDataFunc(int, luno::cLunoCArg*)` | Matching | 99.15% | 624 |
-| `AddChildFunc(int, luno::cLunoCArg*)` | Matching | 99.13% | 624 |
-| `AddParentFunc(int, luno::cLunoCArg*)` | Matching | 99.12% | 616 |
-| `TransportFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
-| `SetupMissionRiderFunc(int, luno::cLunoCArg*)` | Matching | 99.07% | 472 |
-| `HideInstanceFunc(int, luno::cLunoCArg*)` | Matching | 99.05% | 520 |
-| `MakeFlagFunc(int, luno::cLunoCArg*)` | Matching | 99.04% | 600 |
-| `MultiParticleFunc(int, luno::cLunoCArg*)` | Matching | 99.02% | 544 |
+| `AddRiderPositionFunc(int, luno::cLunoCArg*)` | Matching | 99.10% | 672 |
+| `SetAvalancheEmitterDataFunc(int, luno::cLunoCArg*)` | Matching | 99.08% | 624 |
+| `AddParentFunc(int, luno::cLunoCArg*)` | Matching | 99.03% | 616 |
 | `AnimFrameFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
-| `AddAvaSplineFunc(int, luno::cLunoCArg*)` | Matching | 99.00% | 432 |
-| `MakeAnimComboFunc(int, luno::cLunoCArg*)` | Matching | 98.96% | 552 |
-| `MakeFlexBridgeFunc(int, luno::cLunoCArg*)` | Matching | 98.95% | 552 |
-| `MakeAnimTeeterFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 544 |
-| `MakeConveyorFunc(int, luno::cLunoCArg*)` | Matching | 98.93% | 536 |
-| `ExpireFunc(int, luno::cLunoCArg*)` | Matching | 98.92% | 464 |
-| `MakeAnimDeltaFunc(int, luno::cLunoCArg*)` | Matching | 98.91% | 528 |
-| `AddMagnetFunc(int, luno::cLunoCArg*)` | Matching | 98.90% | 488 |
-| `LoseFocusFunc(int, luno::cLunoCArg*)` | Matching | 98.90% | 392 |
-| `AddUVScrollFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 488 |
-| `DisableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 98.89% | 392 |
-| `MakeFloatingFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 520 |
-| `AddHaloFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
-| `Crowd2dFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 488 |
-| `MakeCounterFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 480 |
-| `AddFadeFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 440 |
-| `AddDebounceFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 440 |
-| `AddBoostFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 472 |
-| `MakeObjectFunc(int, luno::cLunoCArg*)` | Matching | 98.84% | 496 |
-| `Crowd3dFunc(int, luno::cLunoCArg*)` | Matching | 98.82% | 432 |
-| `PlayAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.82% | 424 |
-| `AddTexFlipFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 448 |
-| `SetGameModeFunc(int, luno::cLunoCArg*)` | Matching | 98.80% | 456 |
-| `AttachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.78% | 440 |
-| `DetachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.78% | 440 |
+| `HideInstanceFunc(int, luno::cLunoCArg*)` | Matching | 98.98% | 520 |
+| `AddChildFunc(int, luno::cLunoCArg*)` | Matching | 98.97% | 624 |
+| `MakeFlagFunc(int, luno::cLunoCArg*)` | Matching | 98.97% | 600 |
+| `MultiParticleFunc(int, luno::cLunoCArg*)` | Matching | 98.95% | 544 |
+| `TransportFunc(int, luno::cLunoCArg*)` | Matching | 98.94% | 472 |
+| `SetupMissionRiderFunc(int, luno::cLunoCArg*)` | Matching | 98.94% | 472 |
+| `MakeAnimComboFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 552 |
+| `MakeFlexBridgeFunc(int, luno::cLunoCArg*)` | Matching | 98.88% | 552 |
+| `AddAvaSplineFunc(int, luno::cLunoCArg*)` | Matching | 98.86% | 432 |
+| `MakeAnimTeeterFunc(int, luno::cLunoCArg*)` | Matching | 98.85% | 544 |
+| `MakeConveyorFunc(int, luno::cLunoCArg*)` | Matching | 98.85% | 536 |
+| `MakeAnimDeltaFunc(int, luno::cLunoCArg*)` | Matching | 98.83% | 528 |
+| `MakeFloatingFunc(int, luno::cLunoCArg*)` | Matching | 98.81% | 520 |
+| `MakeCounterFunc(int, luno::cLunoCArg*)` | Matching | 98.79% | 480 |
+| `DisableDangerZoneFunc(int, luno::cLunoCArg*)` | Matching | 98.79% | 392 |
 | `CheckGateFunc(int, luno::cLunoCArg*)` | Matching | 98.78% | 440 |
-| `MultiParticleInstFunc(int, luno::cLunoCArg*)` | Matching | 98.76% | 440 |
-| `SignalFunc(int, luno::cLunoCArg*)` | Matching | 98.74% | 424 |
+| `AddFadeFunc(int, luno::cLunoCArg*)` | Matching | 98.77% | 440 |
+| `AddDebounceFunc(int, luno::cLunoCArg*)` | Matching | 98.77% | 440 |
+| `AddUVScrollFunc(int, luno::cLunoCArg*)` | Matching | 98.77% | 488 |
+| `AddHaloFunc(int, luno::cLunoCArg*)` | Matching | 98.76% | 480 |
+| `MakeObjectFunc(int, luno::cLunoCArg*)` | Matching | 98.76% | 496 |
+| `LoseFocusFunc(int, luno::cLunoCArg*)` | Matching | 98.74% | 392 |
+| `AddMagnetFunc(int, luno::cLunoCArg*)` | Matching | 98.74% | 488 |
+| `AddBoostFunc(int, luno::cLunoCArg*)` | Matching | 98.73% | 472 |
+| `ExpireFunc(int, luno::cLunoCArg*)` | Matching | 98.71% | 464 |
+| `PlayAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.68% | 424 |
+| `AddTexFlipFunc(int, luno::cLunoCArg*)` | Matching | 98.67% | 448 |
+| `SetGameModeFunc(int, luno::cLunoCArg*)` | Matching | 98.67% | 456 |
+| `AttachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.65% | 440 |
+| `DetachAudioFunc(int, luno::cLunoCArg*)` | Matching | 98.65% | 440 |
 | `makeDead(tInstanceRecord*, const tMakeDeadData*)` | Matching | 98.64% | 352 |
-| `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.57% | 344 |
-| `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.52% | 336 |
-| `ReplayFunc(int, luno::cLunoCArg*)` | Matching | 98.46% | 280 |
-| `AIEventFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 344 |
-| `EndMissionFunc(int, luno::cLunoCArg*)` | Matching | 98.43% | 272 |
-| `MessageCenterFunc(int, luno::cLunoCArg*)` | Matching | 98.41% | 312 |
-| `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.38% | 264 |
+| `Crowd2dFunc(int, luno::cLunoCArg*)` | Matching | 98.63% | 488 |
+| `SignalFunc(int, luno::cLunoCArg*)` | Matching | 98.59% | 424 |
+| `Crowd3dFunc(int, luno::cLunoCArg*)` | Matching | 98.59% | 432 |
+| `MultiParticleInstFunc(int, luno::cLunoCArg*)` | Matching | 98.58% | 440 |
+| `MissionFunc(int, luno::cLunoCArg*)` | Matching | 98.40% | 336 |
+| `RailFunc(int, luno::cLunoCArg*)` | Matching | 98.34% | 344 |
+| `ReplayFunc(int, luno::cLunoCArg*)` | Matching | 98.31% | 280 |
+| `AIEventFunc(int, luno::cLunoCArg*)` | Matching | 98.31% | 344 |
+| `EndMissionFunc(int, luno::cLunoCArg*)` | Matching | 98.28% | 272 |
+| `TriggerMiniAvalancheFunc(int, luno::cLunoCArg*)` | Matching | 98.23% | 264 |
+| `MessageCenterFunc(int, luno::cLunoCArg*)` | Matching | 98.22% | 312 |
 | `ShowMessageIconFunc(int, luno::cLunoCArg*)` | Matching | 98.14% | 264 |
 | `RiderDistanceFunc(int, luno::cLunoCArg*)` | Matching | 97.85% | 192 |
 | `CurrentRailFunc(int, luno::cLunoCArg*)` | Matching | 97.45% | 160 |
-| `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.36% | 112 |
+| `RiderInTunnelFunc(int, luno::cLunoCArg*)` | Matching | 96.00% | 112 |
 | `CurrentInstanceFunc(int, luno::cLunoCArg*)` | Matching | 95.79% | 96 |
 
 ### `wscript/wscriptman`

@@ -25,6 +25,8 @@ enum NodeType {
 // A node in the octree's lists (PSP layout). Size 0x8.
 class Node {
 public:
+    Node* getnextnode() { return next; } // PSP name
+
     /* 0x0 */ Node* next;
     /* 0x4 */ Node* prev;
 };
@@ -90,6 +92,7 @@ struct CellKey {
 class NodeList {
 public:
     NodeList() : head(0) {}
+    Node* gethead() const { return head; } // PSP name
 
     bool empty() const
     {
@@ -134,6 +137,8 @@ public:
         MEM_fill(children, 0, sizeof(children));
         children[x][y][z] = child;
     }
+
+    Node* getinsidehead(NodeType type) const { return nodesinside[type].gethead(); } // PSP name
 
     void addnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);
     void remnode(NodeType type, Node* node, const CellKey& key, const CellKey& cellKey);

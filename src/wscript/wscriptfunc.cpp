@@ -149,14 +149,14 @@ luno::cLunoVar MakeAnimDeltaFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 2, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("AnimDelta", 0x20000000, 0)
         cAnimDeltaNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -177,14 +177,14 @@ luno::cLunoVar MakeAnimComboFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 3, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("AnimCombo", 0x20000000, 0)
         cAnimComboNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -204,14 +204,14 @@ luno::cLunoVar MakeAnimTeeterFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 4, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("AnimTeeter", 0x20000000, 0)
         cAnimTeeterNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -231,14 +231,14 @@ luno::cLunoVar MakeConveyorFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 15, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Conveyor", 0x20000000, 0)
         cConveyorNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -255,14 +255,14 @@ luno::cLunoVar MakeCounterFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 7, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Counter", 0x20000000, 0)
         cCounterNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -281,14 +281,14 @@ luno::cLunoVar MakeFloatingFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 14, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Floating", 0x20000000, 0)
         cFloatingNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -308,14 +308,14 @@ luno::cLunoVar MakeAnimObjectFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 1, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("AnimObject", 0x20000000, 0)
         cAnimObjectNode(1, ATYPE_ANIMOBJECT, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -334,14 +334,14 @@ luno::cLunoVar MakeBoostFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 8, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Boost", 0x20000000, 0)
         cBoostNode(1, ATYPE_BOOST, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -358,14 +358,14 @@ luno::cLunoVar MakeObjectFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 17, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Object", 0x20000000, 0)
         cObjectNode(1, inst, params->Solid, params->ForceVisible != 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -421,12 +421,12 @@ luno::cLunoVar MakeDeadFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode == 0 || !checkActiveNode(inst->m_pActiveNode, 6, params)) {
         makeDead(inst, params);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -444,14 +444,14 @@ luno::cLunoVar MakeDeadFadeFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 22, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("DeadFade", 0x20000000, 0)
         cDeadFadeNode(1, inst, params, 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -469,14 +469,14 @@ luno::cLunoVar MakeDebounceFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 0, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Debounce", 0x20000000, 0)
         cDebounceNode(1, inst, params, 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -500,14 +500,14 @@ luno::cLunoVar MakeFlagFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 10, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("Flag", 0x20000000, 0)
         cFlagNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -524,12 +524,12 @@ luno::cLunoVar MakeFenceFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 9, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -549,14 +549,14 @@ luno::cLunoVar MakeFlexBridgeFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 5, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("FlexBridge", 0x20000000, 0)
         cFlexBridgeNode(1, inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -577,14 +577,14 @@ luno::cLunoVar MakeMeshAnimFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0 && checkActiveNode(inst->m_pActiveNode, 11, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("MeshAnim", 0x20000000, 0)
         cMeshAnimNode(1, inst, params, cWScriptMan::TheWScriptMan->CollideInfo, 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -605,7 +605,7 @@ luno::cLunoVar AddRollerFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0 && node->isMoveNode()) {
         node->addRoller(*params, cWScriptMan::TheWScriptMan->IntersectInfo, cWScriptMan::TheWScriptMan->CollideInfo);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -634,7 +634,7 @@ luno::cLunoVar MakeParticleFunc(int numArgs, luno::cLunoCArg* args)
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
         delete params;
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     if (inst->m_pActiveNode != 0) {
         int result = checkActiveNode(inst->m_pActiveNode, ATYPE_PARTICLE, params);
@@ -642,14 +642,14 @@ luno::cLunoVar MakeParticleFunc(int numArgs, luno::cLunoCArg* args)
             if (result > 0) {
                 delete params;
             }
-            return D_004C9098;
+            return luno::gLunoNil;
         }
     }
     if (params->LifeR > params->Life) {
         params->LifeR = params->Life;
     }
     new ("ParticleNode", 0x20000000, 0) cParticleNode(1, inst, params, 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -674,7 +674,7 @@ luno::cLunoVar AddRiderPositionFunc(int numArgs, luno::cLunoCArg* args)
                     t4Vector(params->OffsetX, params->OffsetY, params->OffsetZ, 0.0f);
         node->addPosition(position);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -703,7 +703,7 @@ luno::cLunoVar AddParentFunc(int numArgs, luno::cLunoCArg* args)
             }
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -732,7 +732,7 @@ luno::cLunoVar AddChildFunc(int numArgs, luno::cLunoCArg* args)
             }
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -757,7 +757,7 @@ luno::cLunoVar AddSplineFunc(int numArgs, luno::cLunoCArg* args)
             node->addSpline(*params);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -782,7 +782,7 @@ luno::cLunoVar AddMultiSplineFunc(int numArgs, luno::cLunoCArg* args)
             node->addSpline(*params);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -805,7 +805,7 @@ luno::cLunoVar AddUVScrollFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0 && node->isMoveNode()) {
         node->addUVScroll(*params);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -826,7 +826,7 @@ luno::cLunoVar AddTexFlipFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0 && node->isMoveNode()) {
         node->addTexFlip(*params);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -848,7 +848,7 @@ luno::cLunoVar AddBoostFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0 && node->isMoveNode()) {
         node->addBoost(*params);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -885,18 +885,18 @@ luno::cLunoVar AddParticleFunc(int numArgs, luno::cLunoCArg* args)
             t4Vector position = node->getRootTransform()->getOffset();
             if (func_unknownParticleInRange(position)) {
                 node->addParticle(params);
-                return D_004C9098;
+                return luno::gLunoNil;
             }
         }
     } else {
         t4Vector position = inst->m_fmTransform.getOffset();
         if (func_unknownParticleInRange(position)) {
             new ("ParticleNode", 0x20000000, 0) cParticleNode(1, inst, static_cast<tMakeParticleData*>(params), 0);
-            return D_004C9098;
+            return luno::gLunoNil;
         }
     }
     delete params;
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1066,10 +1066,10 @@ luno::cLunoVar AddDynamicParticleFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0 && node->isMoveNode()) {
         // The node keeps the data.
         node->addDynamicParticle(params, params->Mesh, t4Vector(params->OffsetX, params->OffsetY, params->OffsetZ, 1.0f));
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     delete params;
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1091,7 +1091,7 @@ luno::cLunoVar AddRailFunc(int numArgs, luno::cLunoCArg* args)
             node->addRail(*params);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1112,14 +1112,14 @@ luno::cLunoVar MakeFloatRailFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     cInstanceNode* node = inst->m_pActiveNode;
     if (node != 0 && checkActiveNode(node, 0x14, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     new ("FloatRail", 0x20000000, 0) cFloatRailNode(inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1140,15 +1140,15 @@ luno::cLunoVar MakeSpringRailFunc(int numArgs, luno::cLunoCArg* args)
 
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     if (inst == 0) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     cInstanceNode* node = inst->m_pActiveNode;
     if (node != 0 && checkActiveNode(node, 0x15, params)) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     params->TorqueScale *= 0.001f;
     new ("SpringRail", 0x20000000, 0) cSpringRailNode(inst, params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1167,7 +1167,7 @@ luno::cLunoVar AIEventFunc(int numArgs, luno::cLunoCArg* args)
         params->Being = cWScriptMan::TheWScriptMan->Being;
     }
     SSXApp->getGame()->AI->getRider(params->Being)->flagEventWorld(params->EventId, params->Arg);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1187,7 +1187,7 @@ luno::cLunoVar SignalFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0) {
         node->signal(params->Signal, params->Arg);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1207,13 +1207,13 @@ luno::cLunoVar HideInstanceFunc(int numArgs, luno::cLunoCArg* args)
         cInstanceNode* node = inst->m_pActiveNode;
         if (node != 0) {
             if (node->isType(0x10) || node->isType(6)) {
-                return D_004C9098;
+                return luno::gLunoNil;
             }
             delete node;
         }
         new ("Hide", 0x20000000, 0) cHideNode(inst);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1235,7 +1235,7 @@ luno::cLunoVar ShowInstanceFunc(int numArgs, luno::cLunoCArg* args)
             delete node;
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1254,7 +1254,7 @@ luno::cLunoVar PlayAudioFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         worldSound(inst, params->SoundId);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1273,7 +1273,7 @@ luno::cLunoVar AttachAudioFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         attachSound(inst, params->SoundId, params->Mesh);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1292,7 +1292,7 @@ luno::cLunoVar DetachAudioFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         detachSound(inst, params->SoundId, params->Mesh);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1316,7 +1316,7 @@ luno::cLunoVar ExpireFunc(int numArgs, luno::cLunoCArg* args)
             node->expire(true);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1336,7 +1336,7 @@ luno::cLunoVar LoseFocusFunc(int numArgs, luno::cLunoCArg* args)
     if (node != 0) {
         node->loseFocus();
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1361,7 +1361,7 @@ luno::cLunoVar TransportFunc(int numArgs, luno::cLunoCArg* args)
         }
         SSXApp->getGame()->AI->getRider(being)->transport(*transform);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1386,7 +1386,7 @@ luno::cLunoVar SetupMissionRiderFunc(int numArgs, luno::cLunoCArg* args)
         }
         SSXApp->getGame()->AI->getRider(being)->initForMission(*transform);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1408,7 +1408,7 @@ luno::cLunoVar RailFunc(int numArgs, luno::cLunoCArg* args)
             cRailManNode::addRail(params->SplineId, 0);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1439,7 +1439,7 @@ luno::cLunoVar NISFunc(int numArgs, luno::cLunoCArg* args)
         ScriptEngine->PlayNISList(keNISList_Main, true, false);
         break;
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1457,7 +1457,7 @@ luno::cLunoVar CollectPoolFunc(int numArgs, luno::cLunoCArg* args)
     if (params->PoolId != 0xFFFFFFFF) {
         cWScriptMan::TheWScriptMan->collectPool(params->PoolId, params->PoolSize);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1475,7 +1475,7 @@ luno::cLunoVar CollectInstFunc(int numArgs, luno::cLunoCArg* args)
     if (params->PoolId != 0xFFFFFFFF) {
         cWScriptMan::TheWScriptMan->collectInst(params->PoolId, &params->InstId1, 20);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1518,7 +1518,7 @@ luno::cLunoVar MissionFunc(int numArgs, luno::cLunoCArg* args)
     if (params->MissionId != 0xFFFFFFFF) {
         return luno::cLunoVar(cWScriptMan::TheWScriptMan->doMissionCmd(params->MissionId, params->Cmd, -1));
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1540,7 +1540,7 @@ luno::cLunoVar MovieFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         movie(inst, params->Cmd);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1688,7 +1688,7 @@ luno::cLunoVar SetGamePathFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     setGamePath(params->Path);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1714,7 +1714,7 @@ luno::cLunoVar SetGameModeFunc(int numArgs, luno::cLunoCArg* args)
             sectionMan->eventbegin(mode);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1766,7 +1766,7 @@ luno::cLunoVar SectionFunc(int numArgs, luno::cLunoCArg* args)
     if (IsScriptRiderHuman()) {
         sectionCommand(params->Location, params->Cmd, params->Mode);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1802,12 +1802,13 @@ luno::cLunoVar RemoveModifierFunc(int numArgs, luno::cLunoCArg* args)
             }
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptfunc", IsGamePathFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
+// 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGamePathFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tIsGamePathData init = tIsGamePathData(WScriptNullType());
@@ -1823,6 +1824,7 @@ luno::cLunoVar IsGamePathFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", IsGameModeFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
+// 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGameModeFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tIsGameModeData init = tIsGameModeData(WScriptNullType());
@@ -1838,6 +1840,7 @@ luno::cLunoVar IsGameModeFunc(int numArgs, luno::cLunoCArg* args)
 
 INCLUDE_ASM("wscript/wscriptfunc", IsGameEventFunc__FiPQ24luno9cLunoCArg);
 #ifdef SKIP_ASM
+// 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGameEventFunc(int numArgs, luno::cLunoCArg* args)
 {
     static tIsGameEventData init = tIsGameEventData(WScriptNullType());
@@ -1863,7 +1866,7 @@ luno::cLunoVar SetCurrentInstanceFunc(int numArgs, luno::cLunoCArg* args)
 
     cWScriptMan* man = cWScriptMan::TheWScriptMan;
     man->Inst = cWorld::getTheWorld()->getInstanceResource(params->InstId);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1878,7 +1881,7 @@ luno::cLunoVar ProcessFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->doProcessCmd(params->ProcessId, params->Cmd);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1893,7 +1896,7 @@ luno::cLunoVar EndMissionFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->doMissionCmd(params->MissionId, 0, -1);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1908,7 +1911,7 @@ luno::cLunoVar EndProcessFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->doProcessCmd(params->ProcessId, 0);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -1923,7 +1926,7 @@ luno::cLunoVar EndTaskFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->doProcessCmd(params->ProcessId, 2);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2215,7 +2218,7 @@ luno::cLunoVar Crowd3dFunc(int numArgs, luno::cLunoCArg* args)
             TheCrowdMan3d->remove(id);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2246,7 +2249,7 @@ luno::cLunoVar Crowd2dFunc(int numArgs, luno::cLunoCArg* args)
             TheCrowdMan2d->remove(id);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2314,7 +2317,7 @@ luno::cLunoVar RiderInTunnelFunc(int numArgs, luno::cLunoCArg* args)
     if (being != -1) {
         GetRider(being)->InTunnel = true;
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2329,7 +2332,7 @@ luno::cLunoVar UpdateDisplayPointsFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->updateMissionPoints(params->Points, params->Goal);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2344,7 +2347,7 @@ luno::cLunoVar UpdateDisplayCountFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->updateMissionCount(params->Count, params->Max);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2359,7 +2362,7 @@ luno::cLunoVar UpdateDisplayTicksFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cWScriptMan::TheWScriptMan->updateMissionTicks(params->Ticks, params->Dir);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2379,7 +2382,7 @@ luno::cLunoVar UpdateDisplayHeightFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         cWScriptMan::getTheWScriptMan()->updateMissionHeight(being, inst);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2395,7 +2398,7 @@ luno::cLunoVar PassthroughGateFunc(int numArgs, luno::cLunoCArg* args)
 
     int being = cWScriptMan::TheWScriptMan->Being;
     SSXApp->getGameManager()->riderGateHit(being, params->GateId);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2433,7 +2436,7 @@ luno::cLunoVar UpdateDisplayTrickFunc(int numArgs, luno::cLunoCArg* args)
     trick.press = params->Press;
     trick.monster = 0;
     cWScriptMan::TheWScriptMan->updateMissionTrick(trick);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2451,10 +2454,10 @@ luno::cLunoVar AddFadeFunc(int numArgs, luno::cLunoCArg* args)
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
     if (node == 0 || !node->isMoveNode()) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     node->addFade(*params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2469,7 +2472,7 @@ luno::cLunoVar ReplayFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     SSXApp->getGame()->Replay->eventWScript(cWScriptMan::TheWScriptMan->Being, params->Cmd);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2516,10 +2519,10 @@ luno::cLunoVar AddDebounceFunc(int numArgs, luno::cLunoCArg* args)
     tInstanceRecord* inst = GetScriptInstance(params->InstId);
     cMoveNode* node = static_cast<cMoveNode*>(inst->m_pActiveNode);
     if (node == 0 || !node->isMoveNode()) {
-        return D_004C9098;
+        return luno::gLunoNil;
     }
     node->addDebounce(*params);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2534,7 +2537,7 @@ luno::cLunoVar CameraFunc(int numArgs, luno::cLunoCArg* args)
     tCameraData* params = &data;
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2587,7 +2590,7 @@ luno::cLunoVar CameraShakeFunc(int numArgs, luno::cLunoCArg* args)
         inst = GetScriptInstance(params->InstId);
     }
     cameraShake(cWScriptMan::TheWScriptMan->Being, params->Type, inst, params->Scale);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2609,7 +2612,7 @@ luno::cLunoVar AddMagnetFunc(int numArgs, luno::cLunoCArg* args)
             node->addMagnet(*node->getRootTransform(), params->Radius, params->Speed);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2631,7 +2634,7 @@ luno::cLunoVar LightningFunc(int numArgs, luno::cLunoCArg* args)
             cScreenTint::DoLightningFlash(0.0f);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2655,7 +2658,7 @@ luno::cLunoVar AddHaloFunc(int numArgs, luno::cLunoCArg* args)
             node->addHalo(*params);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2699,7 +2702,7 @@ luno::cLunoVar MiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
         life++;
         instIds++;
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2718,7 +2721,7 @@ luno::cLunoVar TriggerMiniAvalancheFunc(int numArgs, luno::cLunoCArg* args)
     if (!cAvalanche::m_badCookie) {
         cAvalanche::triggerAvalanche(id);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2740,7 +2743,7 @@ luno::cLunoVar AddAvaSplineFunc(int numArgs, luno::cLunoCArg* args)
             node->addAvaSpline(inst);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2772,7 +2775,7 @@ luno::cLunoVar SetAvalancheEmitterDataFunc(int numArgs, luno::cLunoCArg* args)
         tInstanceRecord* inst = cWorld::getTheWorld()->getInstanceResource(params->InstId);
         cAvalanche::setAvalancheNodeEmitterData(inst, reinterpret_cast<tParticleData*>(params));
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2834,7 +2837,7 @@ luno::cLunoVar MessageCenterFunc(int numArgs, luno::cLunoCArg* args)
     if (!network->getIsNetworkGame()) {
         addMessage(titleId, msgId);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2856,7 +2859,7 @@ luno::cLunoVar DangerStartFunc(int numArgs, luno::cLunoCArg* args)
         tResourceID id = inst->m_RID;
         SSXApp->getGame()->AI->getDangerMan()->AddDangerElem(id, radius, delay);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2876,7 +2879,7 @@ luno::cLunoVar DangerEndFunc(int numArgs, luno::cLunoCArg* args)
         tResourceID id = inst->m_RID;
         SSXApp->getGame()->AI->getDangerMan()->RemoveDangerElem(id);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2896,7 +2899,7 @@ luno::cLunoVar EnableDangerZoneFunc(int numArgs, luno::cLunoCArg* args)
         int level = params->Level;
         SSXApp->getGame()->AI->getDangerMan()->AddDangerVolume(inst->m_RID, level);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2915,7 +2918,7 @@ luno::cLunoVar DisableDangerZoneFunc(int numArgs, luno::cLunoCArg* args)
     if (inst != 0) {
         SSXApp->getGame()->AI->getDangerMan()->RemoveDangerVolume(inst->m_RID);
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2943,7 +2946,7 @@ luno::cLunoVar MultiParticleFunc(int numArgs, luno::cLunoCArg* args)
     GET_SCRIPT_ARGS(params, &init, types, numArgs, args);
 
     cMultiParticleMan::TheMultiParticleMan->addParticle(params->Id, params, params->MaxInst);
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 
@@ -2967,7 +2970,7 @@ luno::cLunoVar MultiParticleInstFunc(int numArgs, luno::cLunoCArg* args)
             cMultiParticleMan::TheMultiParticleMan->remInst(params->Id, inst->m_RID);
         }
     }
-    return D_004C9098;
+    return luno::gLunoNil;
 }
 #endif
 

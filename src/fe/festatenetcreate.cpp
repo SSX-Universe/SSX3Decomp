@@ -2252,8 +2252,8 @@ cFEStateLobbyMenu::cFEStateLobbyMenu(cUIEngine* engine)
     }
     Unknown704 = 0;
     for (int j = 0; j < 4; j++) {
-        Unknown708[j] = 0;
-        Unknown718[j] = 0;
+        mChannelLists[j] = 0;
+        mChannelPairs[j] = 0;
         Unknown730[j] = 0;
         Unknown740[j] = 0;
         Unknown750[j] = 0;
@@ -2301,20 +2301,20 @@ bool cFEStateLobbyMenu::onGainTransition(bool first)
         Unknown760 = 0;
         fillRoomLists();
         showPlayerListArrows();
-        getSelectedRoom(Unknown718[0]);
+        getSelectedRoom(mChannelPairs[0]);
     } else if (Unknown760) {
         fillRoomLists();
         if (Unknown764 < 4) {
-            cUIListBox* list = Unknown708[Unknown764];
+            cUIListBox* list = mChannelLists[Unknown764];
             if (Unknown768 >= list->mNumEntries) {
                 Unknown768 = list->mNumEntries - 1;
             }
             list->setCurrentEntryByIndex(Unknown768);
         }
         Unknown6D4->setSelectedByIndex(Unknown764);
-        getSelectedRoom(Unknown718[Unknown764]);
+        getSelectedRoom(mChannelPairs[Unknown764]);
         showPlayerListArrows();
-        showHighlight(Unknown718[Unknown764]);
+        showHighlight(mChannelPairs[Unknown764]);
     }
     return false;
 }
@@ -2351,16 +2351,16 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         Unknown700 = static_cast<cUIText*>(widget);
         widget->setMiscData(4);
     } else if (hashName == GetHashValue32("PairBeginner")) {
-        Unknown718[0] = widget;
+        mChannelPairs[0] = widget;
         widget->setMiscData(0);
     } else if (hashName == GetHashValue32("PairVoice")) {
-        Unknown718[1] = widget;
+        mChannelPairs[1] = widget;
         widget->setMiscData(1);
     } else if (hashName == GetHashValue32("PairAdvanced")) {
-        Unknown718[2] = widget;
+        mChannelPairs[2] = widget;
         widget->setMiscData(2);
     } else if (hashName == GetHashValue32("PairExpert")) {
-        Unknown718[3] = widget;
+        mChannelPairs[3] = widget;
         widget->setMiscData(3);
     } else if (hashName == GetHashValue32("ArrowBeginner")) {
         Unknown730[0] = widget;
@@ -2379,16 +2379,16 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
     } else if (hashName == GetHashValue32("player down")) {
         Unknown72C = widget;
     } else if (hashName == GetHashValue32("ListBoxBeginnerChannel")) {
-        Unknown708[0] = static_cast<cUIListBox*>(widget);
+        mChannelLists[0] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxVoiceChannel")) {
-        Unknown708[1] = static_cast<cUIListBox*>(widget);
+        mChannelLists[1] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxAdvancedChannel")) {
-        Unknown708[2] = static_cast<cUIListBox*>(widget);
+        mChannelLists[2] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("ListBoxExpertChannel")) {
-        Unknown708[3] = static_cast<cUIListBox*>(widget);
+        mChannelLists[3] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("LockBeginner")) {
         Unknown740[0] = widget;
@@ -2479,7 +2479,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case cUIState::kONCHANGE:
         for (int i = 0; i < 4; i++) {
-            if (widget == Unknown708[i]) {
+            if (widget == mChannelLists[i]) {
                 Unknown750[i] = static_cast<cUIListBox*>(widget)->mCurrentEntry;
                 Unknown778 = 0;
                 Unknown774 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
@@ -2499,8 +2499,8 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             mpScreen->getEngine()->getStateStack()->pushPopup(popup);
         }
         for (int i = 0; i < 4; i++) {
-            if (widget == Unknown718[i]) {
-                list = Unknown708[i];
+            if (widget == mChannelPairs[i]) {
+                list = mChannelLists[i];
                 break;
             }
         }
@@ -2517,7 +2517,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         int item = Unknown6D4->getSelected()->getMiscData();
         Unknown764 = item;
         if (item < 4) {
-            Unknown768 = Unknown708[item]->mCurrentEntry;
+            Unknown768 = mChannelLists[item]->mCurrentEntry;
         }
         cFEStateNet::onWidgetEvent(widget, event);
         break;
@@ -2633,7 +2633,7 @@ int cFEStateLobbyMenu::onNetEvent(int event, void* data)
     case 0xDF: {
         Unknown764 = Unknown6D4->getSelected()->mMiscData;
         if (Unknown764 < 4) {
-            Unknown76C = Unknown708[Unknown764]->getCurrentAsciiText();
+            Unknown76C = mChannelLists[Unknown764]->getCurrentAsciiText();
         }
         fillRoomLists();
         clampRoomSelection();
@@ -2785,9 +2785,8 @@ int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
     }
     if (event == 0) {
         for (int i = 0; i < 4; i++) {
-            if (pair == Unknown718[i]) {
-                if (Unknown708[i]->mNumEntries) {
-                }
+            if (pair == mChannelPairs[i]) {
+                mChannelLists[i]->getNumEntries();
                 return 0x101;
             }
         }
@@ -2865,7 +2864,7 @@ void cFEStateLobbyMenu::showHighlight(cUIThing* pair)
 {
     hideHighlights();
     for (int i = 0; i < 4; i++) {
-        if (pair == Unknown718[i]) {
+        if (pair == mChannelPairs[i]) {
             Unknown730[i]->setVisible(true);
             break;
         }
@@ -2888,11 +2887,11 @@ INCLUDE_ASM("fe/festatenetcreate", clampRoomSelection__17cFEStateLobbyMenu);
 void cFEStateLobbyMenu::clampRoomSelection()
 {
     for (unsigned int i = 0; i < 4; i++) {
-        if (!(Unknown750[i] < Unknown708[i]->mNumEntries)) {
-            Unknown750[i] = Unknown708[i]->mNumEntries - 1;
+        if (!(Unknown750[i] < mChannelLists[i]->mNumEntries)) {
+            Unknown750[i] = mChannelLists[i]->mNumEntries - 1;
         }
-        if (Unknown708[i]->mNumEntries) {
-            Unknown708[i]->setCurrentEntryByIndex(Unknown750[i]);
+        if (mChannelLists[i]->mNumEntries) {
+            mChannelLists[i]->setCurrentEntryByIndex(Unknown750[i]);
         }
     }
 }
@@ -2909,7 +2908,7 @@ void cFEStateLobbyMenu::fillRoomLists()
     cBXString room;
     int count[4]; // not cleared in retail
     for (int i = 0; i < 4; i++) {
-        Unknown708[i]->deleteAllEntries();
+        mChannelLists[i]->deleteAllEntries();
     }
     for (int i = 0; i < numRooms; i++) {
         // The argument is the room's index; the declared parameter type is a guess.
@@ -2922,19 +2921,19 @@ void cFEStateLobbyMenu::fillRoomLists()
         int type;
         if (strcmp(channel, kpLevelBeginner) == 0) {
             type = 0;
-            list = Unknown708[0];
+            list = mChannelLists[0];
             count[0]++;
         } else if (strcmp(channel, kpLevelIntermediate) == 0) {
             type = 1;
-            list = Unknown708[1];
+            list = mChannelLists[1];
             count[1]++;
         } else if (strcmp(channel, kpLevelAdvanced) == 0) {
             type = 2;
-            list = Unknown708[2];
+            list = mChannelLists[2];
             count[2]++;
         } else if (strcmp(channel, kpLevelElite) == 0) {
             type = 3;
-            list = Unknown708[3];
+            list = mChannelLists[3];
             count[3]++;
         } else {
             continue;
@@ -2948,8 +2947,8 @@ void cFEStateLobbyMenu::fillRoomLists()
     }
     for (int i = 0; i < 4; i++) {
         if (count[i] == 0) {
-            Unknown708[i]->addEntryByStringID(GetHashValue32("kT_231NoAvailableRooms"), reinterpret_cast<void*>(-1));
-            Unknown708[i]->setStatic(true);
+            mChannelLists[i]->addEntryByStringID(GetHashValue32("kT_231NoAvailableRooms"), reinterpret_cast<void*>(-1));
+            mChannelLists[i]->setStatic(true);
         }
     }
     clampRoomSelection();
@@ -2962,9 +2961,9 @@ void cFEStateLobbyMenu::getSelectedRoom(cUIThing* pair)
 {
     int room = -1;
     for (int i = 0; i < 4; i++) {
-        if (pair == Unknown718[i]) {
-            if (Unknown708[i]->mNumEntries) {
-                room = reinterpret_cast<int>(Unknown708[i]->getCurrentEntryData());
+        if (pair == mChannelPairs[i]) {
+            if (mChannelLists[i]->mNumEntries) {
+                room = reinterpret_cast<int>(mChannelLists[i]->getCurrentEntryData());
                 bool locked = LobbyMan::mLobbyMan->isRoomLocked(room);
                 Unknown740[i]->setVisible(locked);
             }

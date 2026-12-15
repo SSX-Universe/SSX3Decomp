@@ -2,8 +2,8 @@
 #define ONLINE_EVENT_H
 
 // The events' destructors are inline (the ones with string members are implicit: their retail copies don't store
-// their own vtable first); retail emits each class's copy in its own unit (#pragma implementation in the _Unknown
-// destructor stubs), next to its clone.
+// their own vtable first). The explicit bodies are in online/eventinline.h. Retail emits each destructor
+// next to its clone.
 #pragma interface
 
 #include "common.h"
@@ -16,7 +16,7 @@ namespace online {
 class Event {
 public:
     Event(int type) : Type(type) {}
-    virtual ~Event() {}
+    virtual ~Event(); // inline body in online/eventinline.h
     virtual Event* clone() const;
 
     /* 0x0 */ int Type; // copied by clone()
@@ -34,7 +34,7 @@ public:
 class ErrorEvent : public Event {
 public:
     ErrorEvent(int error) : Event(0x102), Error(error) {}
-    virtual ~ErrorEvent() {}
+    virtual ~ErrorEvent();
     virtual Event* clone() const;
 
     /* 0x8 */ int Error;
@@ -45,7 +45,7 @@ public:
 class BuddyErrorEvent : public ErrorEvent {
 public:
     BuddyErrorEvent(int error) : ErrorEvent(0) { Type = 0x103; Error = error; }
-    virtual ~BuddyErrorEvent() {}
+    virtual ~BuddyErrorEvent();
     virtual Event* clone() const;
 };
 
@@ -53,7 +53,7 @@ public:
 class NetErrorEvent : public Event {
 public:
     NetErrorEvent(int error) : Event(0x116), Error(error) {}
-    virtual ~NetErrorEvent() {}
+    virtual ~NetErrorEvent();
     virtual Event* clone() const;
 
     /* 0x8 */ int Error;
@@ -63,7 +63,7 @@ public:
 class AcctTooYoungEvent : public ErrorEvent {
 public:
     AcctTooYoungEvent(int value) : ErrorEvent('tooy'), Unknown0C(value) {}
-    virtual ~AcctTooYoungEvent() {}
+    virtual ~AcctTooYoungEvent();
     virtual Event* clone() const;
 
     /* 0xC */ int Unknown0C;

@@ -101,7 +101,7 @@ const luno::cLunoVar& luno::cLunoTable::get(unsigned int index) const
             entry = entry->Next;
         } while (entry);
     }
-    return D_004C9098;
+    return gLunoNil;
 }
 #endif
 
@@ -119,42 +119,37 @@ const luno::cLunoVar& luno::cLunoTable::get(const luno::cLunoVar& index) const
             entry = entry->Next;
         } while (entry);
     }
-    return D_004C9098;
+    return gLunoNil;
 }
 #endif
 
 INCLUDE_ASM("luno/lunotable", set__Q24luno10cLunoTableRCQ24luno8cLunoVarT1);
 #ifdef SKIP_ASM
 // Stores value under index in the key's hash bucket chain; storing nil removes a chained entry.
-// PARTIAL (94.18%): retail needs one fewer saved register (s0-s4); see docs/problematic_functions.md.
 void luno::cLunoTable::set(const luno::cLunoVar& index, const luno::cLunoVar& value)
 {
-    if (index.Type != kLunoVarNil) {
-        cLunoTableEntry* entry = &Data->Entries[static_cast<unsigned int>(index.Int) % Data->Modulus];
-        if (entry->Value.Type == kLunoVarNil) {
-            entry->Index = index;
-            entry->Value = value;
-        } else if (entry->Index == index) {
-            entry->Value = value;
+    if (!index.isNil()) {
+        cLunoTableEntry* entry = &Data->Entries[index.asIndex() % Data->Modulus];
+        if (entry->isNil()) {
+            entry->setIndex(index);
+            entry->setValue(value);
+        } else if (entry->getIndex() == index) {
+            entry->setValue(value);
         } else {
             cLunoTableEntry* prev = entry;
-            while ((entry = prev->Next) != 0) {
-                if (entry->Index == index) {
-                    entry->Value = value;
-                    if (entry->Value.Type == kLunoVarNil) {
-                        prev->Next = entry->Next;
+            while ((entry = prev->getNext()) != 0) {
+                if (entry->getIndex() == index) {
+                    entry->setValue(value);
+                    if (entry->isNil()) {
+                        prev->setNext(entry->getNext());
                         delete entry;
                     }
                     return;
                 }
                 prev = entry;
             }
-            if (value.Type != kLunoVarNil) {
-                entry = new ("cLunoTableEntry", 0x20000000, 0) cLunoTableEntry;
-                entry->Index = index;
-                entry->Value = value;
-                entry->Next = 0;
-                prev->Next = entry;
+            if (!value.isNil()) {
+                prev->setNext(new ("cLunoTableEntry", 0x20000000, 0) cLunoTableEntry(index, value));
             }
         }
     }

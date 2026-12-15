@@ -880,7 +880,7 @@ INCLUDE_ASM("sound/ssxSFX", Lift__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 // A rider left the ground. For the rider being listened to, the takeoff sound for the surface replaces the
 // last one; its volume follows the rider's speed.
-// 98.57%: retail keeps the clamp's second test as a branch where this build uses a conditional move (see
+// 98.76%: retail keeps the clamp's second test as a branch where this build uses a conditional move (see
 // docs/problematic_functions.md).
 void cSSXAudio::Lift(cRider* rider)
 {
@@ -891,7 +891,15 @@ void cSSXAudio::Lift(cRider* rider)
         view = rider->ViewIndex;
     }
     if (GetFocusRider(view) == rider) {
-        int vol = SNDOPTS_MAX(SNDOPTS_MIN((int)(rider->getAudioSpeed_0_to_1() * 127.0f), 127), 64);
+        int vol;
+        if (SNDOPTS_MIN((int)(rider->getAudioSpeed_0_to_1() * 127.0f), 127) < 64) {
+            vol = 64;
+        } else {
+            vol = 127;
+            if ((int)(rider->getAudioSpeed_0_to_1() * 127.0f) < vol) {
+                vol = (int)(rider->getAudioSpeed_0_to_1() * 127.0f);
+            }
+        }
         SNDSYS_entercritical();
         bool over = SNDover(mCharLiftHandle) != 0;
         SNDSYS_leavecritical();

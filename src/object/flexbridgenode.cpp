@@ -68,6 +68,7 @@ INCLUDE_ASM("object/flexbridgenode", setupGrid__15cFlexBridgeNode);
 #ifdef SKIP_ASM
 // Builds a two-row grid across the instance's first quad: each row runs from one corner to the next, with
 // the UVs and colours spread the same way, then pads the bounds and lists two triangles per grid cell.
+// 99.74%: four spill slots are rotated (see docs/problematic_functions.md).
 void cFlexBridgeNode::setupGrid()
 {
     cGraphicsMan* graphicsMan = GrMan;
