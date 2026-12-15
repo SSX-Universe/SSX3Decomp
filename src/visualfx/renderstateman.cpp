@@ -119,7 +119,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         }
     }
     cRider* rider = SSXApp->getGame()->getAI()->getRider(id);
-    m_state[id].m_inTunnel = rider->InTunnel ? m_state[id].m_inTunnel * 0.9f + 0.1f : m_state[id].m_inTunnel * 0.9f;
+    float previous = m_state[id].m_inTunnel * 0.9f;
+    m_state[id].m_inTunnel = rider->isInTunnel() ? previous + 0.1f : previous;
     tPatchRecord* patch;
     tResourceID rid = rider->PatchRID;
     if (rid != tResourceID::Invalid()) {
@@ -142,9 +143,9 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
             float left = rider->AirPredictor->getAirTimeLeft();
             if (landRid != tResourceID::Invalid()) {
                 float fadeTime = (total * 0.5f >? 2.0f) <? total;
+                total -= fadeTime;
                 if (fadeTime < left) {
-                    float flight = total - fadeTime;
-                    blend = bracket(0.0f, (flight - (left - fadeTime)) / flight, 0.1f);
+                    blend = bracket(0.0f, (total - (left - fadeTime)) / total, 0.1f);
                 } else {
                     tPatchRecord* land = cWorld::getTheWorld()->getPatchResource(landRid);
                     calculatePatchColour(land, rider->AirPredictor->GuessLandPatchUV.x,

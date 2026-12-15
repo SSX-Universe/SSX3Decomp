@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,959 | 99.29% |
-| Partial | 100 | 0.71% |
+| Matching | 13,962 | 99.31% |
+| Partial | 97 | 0.69% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,915,476 of 3,135,756 bytes (92.98%).
+Code matched: 2,921,100 of 3,135,756 bytes (93.15%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -56,7 +56,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `main/visualeffectsmenu` | 80 | 0 | 0 | 80 |
 | `fe/festatenetchallenge` | 77 | 2 | 0 | 79 |
 | `ai/ridermetrix` | 77 | 0 | 0 | 77 |
-| `visualfx/renderstateman` | 74 | 1 | 0 | 75 |
+| `visualfx/renderstateman` | 75 | 0 | 0 | 75 |
 | `inline/festaterewards_1DF9D8` | 73 | 0 | 0 | 73 |
 | `inline/menu_2D39F8` | 73 | 0 | 0 | 73 |
 | `fe/fememcard` | 69 | 0 | 0 | 69 |
@@ -468,13 +468,13 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uigroup` | 8 | 0 | 0 | 8 |
 | `visualfx/aivisualeffectsman` | 8 | 0 | 0 | 8 |
 | `visualfx/boardtrailfx` | 8 | 0 | 0 | 8 |
-| `visualfx/boardwakefx` | 7 | 1 | 0 | 8 |
+| `visualfx/boardwakefx` | 8 | 0 | 0 | 8 |
 | `visualfx/crowdrender2d` | 8 | 0 | 0 | 8 |
 | `visualfx/cutscenetransitionman` | 8 | 0 | 0 | 8 |
 | `wscript/wscriptmission` | 8 | 0 | 0 | 8 |
 | `ai/aigroup` | 7 | 0 | 0 | 7 |
 | `ai/cmpturn` | 7 | 0 | 0 | 7 |
-| `ai/control/handplantcontrol` | 6 | 1 | 0 | 7 |
+| `ai/control/handplantcontrol` | 7 | 0 | 0 | 7 |
 | `bx/blockman` | 6 | 1 | 0 | 7 |
 | `decoder/ps2/getbits` | 7 | 0 | 0 | 7 |
 | `fe/ovstatehiscorelist` | 7 | 0 | 0 | 7 |
@@ -1323,12 +1323,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/control/handplantcontrol`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cHandplantControl::init(float, tIntersectInfo const &, bool)` | Matching | 99.97% | 128 |
-| `cHandplantControl::update(tHandplantCmd const &)` | Partial | 98.65% | 1384 |
+| `cHandplantControl::update(tHandplantCmd const &)` | Matching | 99.70% | 1384 |
 | `cHandplantControl::playHandplantAnim(eHandplantMode, cHandplantControlState::eHandplantType)` | Matching | 98.42% | 256 |
 | `cHandplantControl::gainFocus(eControlState)` | Matching | 98.41% | 256 |
 | `cHandplantControl::writeToReplayFrame(cReplayFramePtr *)` | Matching | 92.86% | 56 |
@@ -19265,6 +19265,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::SetFrontEndMusicState(int)` | Matching | 99.79% | 192 |
 | `cSSXAudio::PlayPeakTransition` | Matching | 99.77% | 176 |
 | `cSSXAudio::MUSIC_Play(char const *, int, float *, int)` | Matching | 99.74% | 168 |
+| `cSSXAudio::UpdateMusic` | Partial | 99.70% | 1152 |
 | `cSSXAudio::ReplayMusicStart` | Matching | 99.69% | 192 |
 | `cSSXAudio::MusicBeatCallback(cMonitorInstance *)` | Matching | 99.65% | 1168 |
 | `cSSXAudio::StartRandomSong(int)` | Matching | 99.52% | 336 |
@@ -19275,7 +19276,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::UpdateMusicRequest` | Matching | 99.38% | 1040 |
 | `cSSXAudio::SetPlaylist(unsigned long)` | Matching | 98.86% | 352 |
 | `cSSXAudio::PlayPodiumTheme` | Matching | 98.84% | 416 |
-| `cSSXAudio::UpdateMusic` | Partial | 98.80% | 1152 |
 | `cSSXAudio::PickRandomSong` | Matching | 98.57% | 280 |
 | `cSSXAudio::EnterMusicZone(int, cRider *)` | Matching | 98.53% | 272 |
 | `cSSXAudio::UpdateMusicFadeIn` | Matching | 98.48% | 264 |
@@ -20755,7 +20755,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/boardwakefx`
 
-7 matching, 1 partial, 0 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20763,9 +20763,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoardWakeFX::fillCurrentSeg(t4Vector const &, t4Vector const &, float)` | Matching | 99.99% | 808 |
 | `cBoardWakeFX::reset` | Matching | 99.96% | 400 |
 | `cBoardWakeFX::render` | Matching | 99.95% | 632 |
+| `cBoardWakeFX::update` | Matching | 99.81% | 2560 |
 | `cBoardWakeFX::cBoardWakeFX(int)` | Matching | 99.66% | 536 |
 | `cBoardWakeFX::~cBoardWakeFX(void)` | Matching | 98.52% | 392 |
-| `cBoardWakeFX::update` | Partial | 97.80% | 2560 |
 | `cBoardWakeFX::cWakeParams::Clear` | Matching | 91.67% | 48 |
 
 ### `visualfx/boltonfx`
@@ -20982,7 +20982,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/renderstateman`
 
-74 matching, 1 partial, 0 not started (75 total)
+75 matching, 0 partial, 0 not started (75 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -21046,9 +21046,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::getCustomIrradiance` | Matching | 99.88% | 32 |
 | `cRenderStateMan::calculateIrradianceBlend(tARGB const &)` | Matching | 99.85% | 184 |
 | `cRenderStateMan::setCustomIrradiance(char const *)` | Matching | 99.79% | 56 |
+| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Matching | 99.69% | 1680 |
 | `cRenderStateMan::setInNIS(bool)` | Matching | 99.50% | 16 |
 | `cRenderStateMan::init` | Matching | 98.87% | 392 |
-| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Partial | 97.71% | 1680 |
 | `cRenderStateMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
 | `cRenderStateMan::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
 | `cRenderStateMan::WindIntensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |

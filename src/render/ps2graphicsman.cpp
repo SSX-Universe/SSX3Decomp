@@ -2149,6 +2149,7 @@ bool cPS2GraphicsMan::IsZFormatCompatible(int frameFormat, int zFormat)
 INCLUDE_ASM("render/ps2graphicsman", ApplyDisplayMode__15cPS2GraphicsManUiUiUiUiUiUiUisssb);
 #ifdef SKIP_ASM
 // Ported from DevvyDont's applyDisplayMode.
+// 99.45% with the timer mode registers reversed. See docs/problematic_functions.md.
 bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int displayHeight, unsigned int frameWidth,
                                     unsigned int frameHeight, unsigned int displayFormat, unsigned int frameFormat,
                                     unsigned int zFormat, short resetMode, short interlace, short fieldMode, bool dtv)

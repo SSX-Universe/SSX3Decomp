@@ -60,7 +60,6 @@ void cHandplantControl::init(float enterSec, const tIntersectInfo& info, bool is
 
 INCLUDE_ASM("ai/control/handplantcontrol", update__17cHandplantControlRC13tHandplantCmd);
 #ifdef SKIP_ASM
-// 98.7% (same behaviour): see docs/problematic_functions.md.
 // Enter: once the entry animation ends, balance (holding the handplant) or reflect. Balance: the stick tilts the
 // rider; letting go (or tipping over) picks an exit. Exit: back to the air or the ground when the animation ends.
 void cHandplantControl::update(const tHandplantCmd& cmd)
@@ -110,10 +109,10 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
             }
             // The tilt rate blends from slow to fast as the tilt grows, and both speed up over the first five seconds.
             float t = (EnterSec * 0.1999913156f) <? 1.0f;
-            float fast = t * 5.5f + (1.0f - t) * 1.5f;
             float slow = t * 4.0f + (1.0f - t);
-            float a = fabsf(HandplantTilt.Value);
-            HandplantTilt.RateSlide(tilt, (slow * (1.0f - a) + fast * a) * dt);
+            float fast = t * 5.5f + (1.0f - t) * 1.5f;
+            float a = EA::Math::fAbs(HandplantTilt.Value);
+            HandplantTilt.RateSlide(tilt, (fast * a + slow * (1.0f - a)) * dt);
             return;
         }
         if (IsRailSpline && fabsf(HandplantTilt.Value) < 0.25f) {

@@ -196,6 +196,7 @@ INCLUDE_ASM("sound/ssxMusic", UpdateMusic__9cSSXAudio);
 // replays, above 2 s, the wind volume rises and the music volume falls with the jump's progress; the wind starts on
 // the first such frame (and music event 7 with the overlay). When the long jump ends the wind stops (event 8 when the
 // overlay was armed) and the music volume comes back.
+// 99.70% with predictor and level registers swapped. See docs/problematic_functions.md.
 void cSSXAudio::UpdateMusic()
 {
     if (Unknown6250 > 0) {
@@ -204,11 +205,11 @@ void cSSXAudio::UpdateMusic()
     cRider* rider = GetFocusRider(-1);
     float airTime;
     if (rider->getMotionState() == MS_Air) {
-        if (rider->AirPredictor->isSimDone()) {
+        if (rider->getAirPredictor()->isSimDone()) {
             if (gLongJumpPredicted == 1) {
                 airTime = Unknown6244;
             } else {
-                airTime = rider->AirPredictor->TotalAirTime;
+                airTime = rider->getAirPredictor()->TotalAirTime;
                 Unknown6248 = 0.0f;
                 Unknown6244 = airTime;
             }
@@ -236,14 +237,14 @@ have:
     if (!ReplayMode()) {
         if (2.0f < airTime) {
             gLongJumpPredicted = 1;
-            float cur = rider->AirPredictor->CurAirTime;
+            float cur = rider->getAirPredictor()->CurAirTime;
             if (cur < Unknown6248) {
                 cur = Unknown6248;
             }
             Unknown6248 = cur;
             float end;
             if (gLongJumpActive == 0) {
-                end = (rider->AirPredictor->ApexTime - rider->AirPredictor->CurAirTime) * 0.5f;
+                end = (rider->getAirPredictor()->ApexTime - rider->getAirPredictor()->CurAirTime) * 0.5f;
                 if (end < 0.5f) {
                     end = 0.5f;
                 }
@@ -255,8 +256,7 @@ have:
             float full = 127.0f;
             float inv = 1.0f / 127.0f;
             airTime = (1.0f - airTime * 0.8425197f * 0.5f) * full;
-            airTime = EA::Math::fMin(airTime, full);
-            airTime = EA::Math::fMax(airTime, 20.0f);
+            airTime = (airTime <? full) >? 20.0f;
             float volume = airTime;
             if (cur < end) {
                 float ratio = cur / end;

@@ -81,8 +81,11 @@ INCLUDE_ASM("visualfx/boardwakefx", update__12cBoardWakeFX);
 #define WAKE_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define WAKE_MAX(a, b) ((a) >= (b) ? (a) : (b))
 
-// 97.80%: the same instructions; only registers differ (the board position rows build their addresses as index +
-// base where retail has base + index, and a few float temporaries). See docs/problematic_functions.md.
+static inline const t4Matrix& boneMatrix(cAnimModel* model, int bone)
+{
+    return model->SkelMatrices[bone];
+}
+
 // Ages the wake lines and moves their strips, then works out this frame's spray from the board (its tilt, lean,
 // speed and how hard it digs in) and starts, continues or ends the wake. Speeds are in units per second
 // (60 km/h is 1666.67).
@@ -99,8 +102,8 @@ void cBoardWakeFX::update()
             break;
         }
         float grow =
-            ((1.0f - EA::Math::fMin(line->mAge * 20.0f, 1.0f)) * line->mExtraInitalVelocityFactor + 1.0f) * (1.0f / 60.0f);
-        float fade = EA::Math::fMax(1.0f - line->mAge * (1.0f / 0.3f), 0.0f);
+            ((1.0f - (line->mAge * 20.0f <? 1.0f)) * line->mExtraInitalVelocityFactor + 1.0f) * (1.0f / 60.0f);
+        float fade = (1.0f - line->mAge * (1.0f / 0.3f)) >? 0.0f;
         t4Vector drift = line->mAngleCorrection * fade * (1.0f / 60.0f);
         mWakeVerts[0][index].p += drift;
         for (int j = 1; j < mWakeLineSegs; j++) {
@@ -129,9 +132,9 @@ void cBoardWakeFX::update()
         fakieSign = -1.0f;
     }
     float back = EA::Math::fAbs(TiltBwd.Value) * 118.0f + -40.0f;
-    t4Vector pos = AnimModel->SkelMatrices[BoardChildSkelIndex].getOffset() +
-                   AnimModel->SkelMatrices[BoardChildSkelIndex].getXAxis() * back * fakieSign +
-                   AnimModel->SkelMatrices[BoardChildSkelIndex].getZAxis() * 15.0f * (lean < 0.0f ? -1.0f : 1.0f) *
+    t4Vector pos = boneMatrix(AnimModel, BoardChildSkelIndex).getOffset() +
+                   boneMatrix(AnimModel, BoardChildSkelIndex).getXAxis() * back * fakieSign +
+                   boneMatrix(AnimModel, BoardChildSkelIndex).getZAxis() * 15.0f * (lean < 0.0f ? -1.0f : 1.0f) *
                        fakieSign;
     t4Vector direction = !Velocity;
     float turn = EA::Math::fAbs(DigDir * direction) * 0.8f + leanAmount * 0.5f;

@@ -138,6 +138,10 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 101 | `D_0045A628` | 0x0045A628 | `cBEBoltDB::compactTables` | "Game Bolts" allocation label for the compacted tables. |
 | 102 | `D_004A3570` | 0x004A3570 | `cMusicSys::cMusicSys` | "GLOBAL" section of music.inf. |
 | 103 | `D_004A35A8` | 0x004A35A8 | `cMusicSys::cMusicSys` | Empty string used to initialise display names, artists and albums. |
+| 104 | `D_00478078` | 0x00478078 | `cOVStateHUD1P::onUpdate` | Per-event HUD display flags indexed by cGameEvent. |
+| 105 | `D_00477120` | 0x00477120 | `cOVStateHUD1P::onUpdate` | 1P HUD definition 56 for the large radio text. |
+| 106 | `D_00476BEC` | 0x00476BEC | `cOVStateHUD1P::onUpdate` | 1P HUD definition 19 for slopestyle places. |
+| 107 | `D_004A2138` | 0x004A2138 | `cOVStateHUD1P::onUpdate` | Shared "%d" score format string. |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

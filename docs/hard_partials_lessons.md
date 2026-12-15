@@ -602,3 +602,37 @@ local box followed by an explicit copy gets the slots right, but expand(100.0f) 
 materialises the margin address and moves two stores. Constructing the margin with
 (100, 100, 100, 0) and applying it to the two corners matches the stores and both VU
 operations. Check the next use of a temporary's stack slot when the copy itself looks right.
+
+## Scheduling in cSSXAudio::UpdateMusic
+
+The first volume clamp feeds a branch on the current air time. Writing the bounds as
+`(airTime <? full) >? 20.0f` lets GCC put max.s in the branch delay slot. The fMin and
+fMax inlines issue the same operations through assembly constraints and put max.s earlier.
+Switching just this clamp raised the score from 98.80% to 99.70%. Changing the two inner
+level clamps alone left the original score unchanged.
+
+## Handplant balance interpolation
+
+In cHandplantControl::update, compute slow before fast and use EA::Math::fAbs for the
+absolute tilt. Add the fast contribution first in the final blend. The fAbs inline emits
+abs.s before the Terminus store and leaves the slow and fast rates in the correct registers.
+Keeping fabsf while permuting the arithmetic had stalled at 98.65%. Here the assembly
+constraint helped, while in UpdateMusic the native min and max operators matched.
+
+## Reading the board matrix in cBoardWakeFX::update
+
+The wake growth and fade clamps both need the native min and max operators. Together
+they recovered the entire line update loop. For the spray position, a file-local inline
+taking the animation model and bone index returns the matrix by const reference. Each
+row access then adds base + scaled index in retail order. Reversing the operands of
+ordinary pointer addition left GCC generating scaled index + base. A single cached
+matrix pointer also lost the separate loads used by the three rows.
+
+## Tunnel and landing fades in cRenderStateMan::update
+
+Compute the decayed tunnel value once and use rider->isInTunnel() to choose whether to
+add 0.1. Together these recover the address register and the move on the false path.
+For the air-time blend, subtract fadeTime from total before the comparison. The original
+total is dead once fadeTime is computed. Reusing total recovers the float registers and
+moving the subtraction outside the branch puts it into the bc1f delay slot. The other
+path still uses left and fadeTime to interpolate the landing colour.
