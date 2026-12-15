@@ -132,6 +132,12 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 95 | `D_00460060` | 0x00460060 | `cFEStateMainMenu::onWidgetEvent` | "2quick play" |
 | 96 | `D_00460040` | 0x00460040 | `cFEStateMainMenu::onWidgetEvent` | "3multi play" |
 | 97 | `D_004A17E8` | 0x004A17E8 | `cFEStateMainMenu::onWidgetEvent` | "4online" |
+| 98 | `D_00515D1C` | 0x00515D1C | `MIX_setlowpass`, `MIX_sethighpass` | Voice array pointer `sndmix.smv` at 0x00515B40 + 0x1DC, with a 0x60-byte stride. See SNDMIXSTATE in sndfilter.h. |
+| 99 | `D_2270` | 0x2270 | `cPS2ChunkResolve::resolveInstanceChain` | First block pair VU1 entry point. MSCAL immediate is 0x44E. |
+| 100 | `D_22C8` | 0x22C8 | `cPS2ChunkResolve::resolveInstanceChain` | Subsequent block pair VU1 entry point. MSCAL immediate is 0x459. |
+| 101 | `D_0045A628` | 0x0045A628 | `cBEBoltDB::compactTables` | "Game Bolts" allocation label for the compacted tables. |
+| 102 | `D_004A3570` | 0x004A3570 | `cMusicSys::cMusicSys` | "GLOBAL" section of music.inf. |
+| 103 | `D_004A35A8` | 0x004A35A8 | `cMusicSys::cMusicSys` | Empty string used to initialise display names, artists and albums. |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

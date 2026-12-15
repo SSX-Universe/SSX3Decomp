@@ -548,3 +548,57 @@ described in docs/data_sections.md. The grouping only applies to the C++ compari
 Individual retail objects and unit names stay separate. Use the base_path in objdiff.json for
 the compiled object. The old per-file Ninja targets are aliases for the shared object.
 After extending a group, check every member for changes to inlining, literals and loop padding.
+
+Check the nop positions relative to each function symbol. A zero instruction word in the
+middle of a copy loop changes its branch distance. The one trailing alignment word below
+falls after the constructor returns. The numbers are for commit 5d20de08d.
+
+| Function | Retail bytes | C++ bytes | Retail nops | C++ nops |
+| --- | ---: | ---: | ---: | ---: |
+| cBELibrary::readFromData | 1344 | 1344 | 8 | 8 |
+| cRiderHandler::cRiderHandler | 5600 | 5596 | 6 | 5 |
+| cPlayer::~cPlayer | 6200 | 6200 | 0 | 0 |
+
+All internal nop offsets agree. Only the constructor has a retail nop at offset 5596.
+After configuring with `python3 configure.py -a`, repeat the individual checks in the venv.
+
+```sh
+python3 scripts/check_func.py be/belibrary readFromData__10cBELibraryPv
+python3 scripts/check_func.py ai/riderhandler __13cRiderHandleri
+python3 scripts/check_func.py ai/player '_$_7cPlayer'
+```
+
+Use the original file order supported by the text map and unity initialisers. Adding dummy
+functions also shifts loop positions and tells us nothing about the original source. The
+full link checks the retained assembly, so run the C++ comparisons separately.
+
+## Temporary scope in cSunHalo::Process
+
+Declare camPos before the block, assign the negated view offset inside it, then copy camPos
+into the transform result. Copy the result back before leaving the block. The compiler can
+then reuse the result slot at sp+0x10 for sunPos. Declaring the result before the negation
+instead changes where GCC puts the intermediate vectors. This matched in d019ea488.
+
+## Reusing the sample count in cPS2LensFxMan::sampleZBuffer
+
+The clipped halo path replaces the sample count in f3 with half the box area. Both paths
+use f3 as their divisor. Assigning `samples = area * 0.5f` in the clipped path instead of
+declaring a separate half-area local matched the loop accumulators and the final division.
+Look for a register that changes meaning where two paths compute the same kind of result.
+
+## Flag copies and spill order in cBEBoltDB::compactTables
+
+Test bit 7 directly on bolt->Unknown34, find the career slot, then read the flags into a local
+for the four category tests. GCC keeps the loaded word and emits the expected copy before the
+bit test. Moving the local just before findSlot loses the copy. Keeping the player index in
+the for-loop declaration then puts the table size at sp+0x3C and the next player at sp+0x40.
+Explicit byte-count locals moved those spills elsewhere.
+
+## Box copies in cRailModifier's constructor
+
+Retail builds the instance box at sp+0, copies it to sp+0x20 and the member, then reuses
+sp+0x20 for the expansion vector. A helper returning a named box reverses the slots. A
+local box followed by an explicit copy gets the slots right, but expand(100.0f) still
+materialises the margin address and moves two stores. Constructing the margin with
+(100, 100, 100, 0) and applying it to the two corners matches the stores and both VU
+operations. Check the next use of a temporary's stack slot when the copy itself looks right.

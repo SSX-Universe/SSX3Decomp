@@ -59,12 +59,6 @@ void cRailLink::unlink()
 
 INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-static inline tBoundBox func_unknownInstanceBox(const tInstanceRecord* instance)
-{
-    tBoundBox box(instance->m_fvMin, instance->m_fvMax);
-    return box;
-}
-
 // Attaches the rail to the instance and takes its spline's segments out of the collision tree.
 cRailModifier::cRailModifier(const tAddRailData& data, tInstanceRecord* instance)
 {
@@ -74,8 +68,11 @@ cRailModifier::cRailModifier(const tAddRailData& data, tInstanceRecord* instance
     SplineId = data.SplineId;
     Mesh = data.Mesh;
     if (!Instance->m_pActiveNode->hasBoundBox()) {
-        BoundBox = func_unknownInstanceBox(Instance);
-        BoundBox.expand(100.0f);
+        tBoundBox box(Instance->m_fvMin, Instance->m_fvMax);
+        BoundBox = tBoundBox(box);
+        t4Vector margin(100.0f, 100.0f, 100.0f, 0.0f);
+        BoundBox.MinPoint -= margin;
+        BoundBox.MaxPoint += margin;
     }
     buildXform();
     updateBoundBox();

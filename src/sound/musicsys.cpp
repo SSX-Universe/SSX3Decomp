@@ -461,7 +461,7 @@ cMusicSys* gMusicSys = 0;
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 99.28%, equivalent: register allocation only (see docs/problematic_functions.md).
+// 99.29% with xori/bnez for the front-end flag. See docs/problematic_functions.md.
 // Reads the song list from data/config/music.inf: the GLOBAL section's BASEPATH, then one cSongConfiguration per
 // other section (up to 64), with its display title, artist and album, front-end flag and categories.
 // An inline test keeps the constructor from holding the constant 1 in a saved register.

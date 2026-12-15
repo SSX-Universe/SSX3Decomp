@@ -154,6 +154,7 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolveItemMotion__14cWipeoutMotion);
 // (Descriptive name. The PSP moved this code into cYardsaleItem::resolveMotion(cAnimModel*) in ai/yardsale.cpp.)
 // Collides the loose board with the terrain: pushes it out, then either bounces it (spinning it at random when it
 // has nearly stopped turning) or stops it where it lies.
+// 98.85% due to reuse of the force vector address. See docs/problematic_functions.md.
 void cWipeoutMotion::resolveItemMotion()
 {
     if (!UseBoardOrientation) {

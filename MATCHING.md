@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,956 | 99.27% |
-| Partial | 103 | 0.73% |
+| Matching | 13,959 | 99.29% |
+| Partial | 100 | 0.71% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,910,964 of 3,135,756 bytes (92.83%).
+Code matched: 2,915,476 of 3,135,756 bytes (92.98%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -128,7 +128,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/avalanche_2F7C38` | 36 | 0 | 0 | 36 |
 | `realcore/file/cmn/stream` | 36 | 0 | 0 | 36 |
 | `sound/crowdsys` | 36 | 0 | 0 | 36 |
-| `be/bedbbolt` | 34 | 1 | 0 | 35 |
+| `be/bedbbolt` | 35 | 0 | 0 | 35 |
 | `camera/cameraalgorithms` | 35 | 0 | 0 | 35 |
 | `dirtysock/lobbyapi` | 35 | 0 | 0 | 35 |
 | `fe/festateruleselect` | 35 | 0 | 0 | 35 |
@@ -327,7 +327,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `luno/lunotable` | 13 | 0 | 0 | 13 |
 | `network/dsockchannel` | 13 | 0 | 0 | 13 |
 | `object/fencenode` | 13 | 0 | 0 | 13 |
-| `object/railmodifier` | 12 | 1 | 0 | 13 |
+| `object/railmodifier` | 13 | 0 | 0 | 13 |
 | `render/ps2lightman` | 13 | 0 | 0 | 13 |
 | `snd/cmn/smidi` | 13 | 0 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
@@ -657,7 +657,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ui/uislider` | 4 | 0 | 0 | 4 |
 | `util/localefile` | 4 | 0 | 0 | 4 |
 | `visualfx/cheatfx_init` | 4 | 0 | 0 | 4 |
-| `visualfx/ps2lensfx` | 3 | 1 | 0 | 4 |
+| `visualfx/ps2lensfx` | 4 | 0 | 0 | 4 |
 | `worldpainter/worldpainterlayer` | 4 | 0 | 0 | 4 |
 | `bx/vu0state` | 3 | 0 | 0 | 3 |
 | `camera/camerastatics` | 3 | 0 | 0 | 3 |
@@ -2001,7 +2001,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::~cAnimModel(void)` | Matching | 99.99% | 768 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
 | `cAnimModel::rendershadow(int, tARGB const &, tARGB const &)` | Matching | 99.83% | 768 |
-| `cAnimModel::compile(bool)` | Partial | 99.60% | 3600 |
+| `cAnimModel::compile(bool)` | Partial | 99.62% | 3600 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
@@ -2281,7 +2281,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/bedbbolt`
 
-34 matching, 1 partial, 0 not started (35 total)
+35 matching, 0 partial, 0 not started (35 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -2300,7 +2300,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBEBoltDB::getTableCRecords(int)` | Matching | 100.00% | 48 |
 | `cBEBoltDB::getNumTableDRecords(int)` | Matching | 100.00% | 16 |
 | `cBEBoltDB::getTableDRecords(int)` | Matching | 100.00% | 48 |
-| `cBEBoltDB::compactTables` | Partial | 99.42% | 2248 |
+| `cBEBoltDB::compactTables` | Matching | 99.80% | 2248 |
 | `cBEBoltDB::buildLookupTables` | Matching | 99.27% | 584 |
 | `cBEBoltDB::readTables` | Matching | 99.17% | 504 |
 | `cBEBoltDB::equipFlaggedBolts` | Matching | 99.15% | 472 |
@@ -14330,7 +14330,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/railmodifier`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14342,7 +14342,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRailModifier::render` | Matching | 100.00% | 8 |
 | `cRailModifier::~cRailModifier(void)` | Matching | 99.99% | 720 |
 | `cRailModifier::splineIntersect(t4Vector const &, t4Vector const &, t4Vector const &, unsigned int, bool &, float &, tIntersectInfo *)` | Matching | 99.96% | 2376 |
-| `cRailModifier::cRailModifier(tAddRailData const &, tInstanceRecord *)` | Partial | 99.47% | 896 |
+| `cRailModifier::cRailModifier(tAddRailData const &, tInstanceRecord *)` | Matching | 99.55% | 896 |
 | `cRailModifier::cRailModifier(cBxReplayFrame *)` | Matching | 99.46% | 744 |
 | `cRailModifier::getInvMat(t4Matrix &)` | Matching | 98.39% | 248 |
 | `cRailLink::append(cRailLink *)` | Matching | 93.75% | 64 |
@@ -20947,12 +20947,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/ps2lensfx`
 
-3 matching, 1 partial, 0 not started (4 total)
+4 matching, 0 partial, 0 not started (4 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2LensFxMan::~cPS2LensFxMan(void)` | Matching | 100.00% | 40 |
-| `cPS2LensFxMan::sampleZBuffer(cLightHalo &, float &)` | Partial | 99.75% | 1368 |
+| `cPS2LensFxMan::sampleZBuffer(cLightHalo &, float &)` | Matching | 100.00% | 1368 |
 | `cLensFxMan::construct` | Matching | 92.86% | 56 |
 | `cPS2LensFxMan::cPS2LensFxMan(void)` | Matching | 92.86% | 56 |
 

@@ -74,6 +74,7 @@ INCLUDE_ASM("ai/motion/railslidemotion", step__16cRailslideMotion);
 // Moves the rider one frame along the rail under the board: holds it on the rail, pulls or pushes it sideways by
 // the lean input, leans it into the rail pose and aligns it. With no board contact the rider is pushed away from
 // the rail instead.
+// 99.65% with an extra stack copy of the contact point. See docs/problematic_functions.md.
 void cRailslideMotion::step()
 {
     if (getControlState() == CS_UberGrind) {

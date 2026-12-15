@@ -51,7 +51,6 @@ INCLUDE_ASM("visualfx/ps2lensfx", sampleZBuffer__13cPS2LensFxManR10cLightHaloRf)
 // Reads the z buffer under the halo's sample rectangle back from the GS (a local-to-host transfer through VIF1)
 // and sets depth to how much of the halo is visible: the share of its box's samples no further than the halo,
 // or when part of the box is off screen, how far that share is above a half (0 at worst).
-// 99.75%: only the samples and visible float registers swap. See docs/problematic_functions.md.
 bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
 {
     tRect& sampleRect = halo.mZSRect;
@@ -137,8 +136,8 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     if (samples == area) {
         result = visible / samples;
     } else {
-        float half = area * 0.5f;
-        result = (visible - half) / half >? 0.0f;
+        samples = area * 0.5f;
+        result = (visible - samples) / samples >? 0.0f;
     }
     depth = result;
     return true;

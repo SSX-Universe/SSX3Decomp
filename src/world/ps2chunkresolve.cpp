@@ -249,6 +249,7 @@ tDmaTagVif* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelReco
 INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif);
 #ifdef SKIP_ASM
 // The instance's version of the chain: the second block of each pair is in the packet data of the instance.
+// 99.15% with a register swap in the extra REF tag. See docs/problematic_functions.md.
 tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model,
                                                 tDmaTagVif* chain)
 {

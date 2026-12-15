@@ -318,11 +318,10 @@ void cBEBoltDB::compactTables()
     int numOut;
     int j;
     int charID;
-    int player;
     for (i = 0; i < mTotalNumCharBolts; i++) {
         mpCharBolts[i].Unknown34 &= ~0x80;
     }
-    for (player = 0; player < 2; player++) {
+    for (int player = 0; player < 2; player++) {
         int id = players->getPlayerCheatCharID(player);
         if (!(id >= 10 && id < 30)) {
             id = players->getPlayerCharID(player);
@@ -333,11 +332,11 @@ void cBEBoltDB::compactTables()
             cBEProfileLib& career = cBELibrary::getCareer(player, id);
             int j;
             for (j = 0; j < n; j++, bolt++) {
-                int flags = bolt->Unknown34;
-                if (flags & 0x80) {
+                if (bolt->Unknown34 & 0x80) {
                     continue;
                 }
                 tBEProfileSlot* slot = career.findSlot(bolt->BoltID);
+                int flags = bolt->Unknown34;
                 if (hasFlag(flags, 0x100) || hasFlag(flags, 0x200) || hasFlag(flags, 0x400) || hasFlag(flags, 0x800)) {
                     if (!(slot->Unknown2 & 0x10)) {
                         if (slot->Unknown2 & 2) {

@@ -51,9 +51,10 @@ void cBlockMan::init(int numPools, const tBlockPoolDesc* descs, int alignment)
         Groups[pool].MemBlock = blocks;
         Groups[pool].MemBlockSize = poolSize;
         for (int j = 0; j < descs[pool].NumBlocks - 1; j++) {
-            *reinterpret_cast<char**>(blocks + j * blockSize) = blocks + (j + 1) * blockSize;
+            reinterpret_cast<tMemBlock*>(blocks + j * blockSize)->Next =
+                reinterpret_cast<tMemBlock*>(blocks + (j + 1) * blockSize);
         }
-        *reinterpret_cast<char**>(blocks + blockSize * (descs[pool].NumBlocks - 1)) = 0;
+        reinterpret_cast<tMemBlock*>(blocks + blockSize * (descs[pool].NumBlocks - 1))->Next = 0;
         blocks += poolSize;
     }
 }
