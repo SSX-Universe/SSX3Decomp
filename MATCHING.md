@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,945 | 99.19% |
-| Partial | 114 | 0.81% |
+| Matching | 13,946 | 99.20% |
+| Partial | 113 | 0.80% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,887,612 of 3,135,756 bytes (92.09%).
+Code matched: 2,888,068 of 3,135,756 bytes (92.10%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -329,7 +329,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `object/fencenode` | 13 | 0 | 0 | 13 |
 | `object/railmodifier` | 12 | 1 | 0 | 13 |
 | `render/ps2lightman` | 13 | 0 | 0 | 13 |
-| `snd/cmn/smidi` | 12 | 1 | 0 | 13 |
+| `snd/cmn/smidi` | 13 | 0 | 0 | 13 |
 | `util/huffwrite` | 13 | 0 | 0 | 13 |
 | `visualfx/cheatfx` | 13 | 0 | 0 | 13 |
 | `visualfx/worldlightman` | 13 | 0 | 0 | 13 |
@@ -17460,7 +17460,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/smidi`
 
-12 matching, 1 partial, 0 not started (13 total)
+13 matching, 0 partial, 0 not started (13 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17470,7 +17470,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDI_midiserver()` | Matching | 100.00% | 288 |
 | `SNDmidiinit` | Matching | 100.00% | 168 |
 | `SNDmidirestore` | Matching | 99.38% | 64 |
-| `SNDI_midiparsenoteon(int, SNDMIDICHAN*, int, int)` | Partial | 98.93% | 456 |
+| `SNDI_midiparsenoteon(int, SNDMIDICHAN*, int, int)` | Matching | 99.12% | 456 |
 | `SNDI_midiupdatefade(int)` | Matching | 98.44% | 256 |
 | `SNDI_midiparsepitchbend(int, SNDMIDICHAN*, int, int)` | Matching | 98.28% | 232 |
 | `SNDseqstop` | Matching | 98.21% | 224 |

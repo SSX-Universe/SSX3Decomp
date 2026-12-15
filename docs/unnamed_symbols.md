@@ -102,6 +102,15 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 39 | `func_0028C8C0__9cSSXAudioi` | 0x0028C8C0 | `cGFGateState::update` | Stores its argument at cSSXAudio+0x6250 (called with 120). |
 | 42 | `+0x9D8($gp)` | 0x004A3AC8 | `calculate__14tAvalancheNodeP10tAvalanche` (visualfx/avalanche) | `D_004A3AC8`, int 2: the physics sub-steps per history frame. The PSP build has a function-local static there, set once to `(int)(60.0f / <float global>)`; the PS2 folds it to a constant. |
 | 43 | `+0x9DC($gp)` | 0x004A3ACC | `calculate__14tAvalancheNodeP10tAvalanche` (visualfx/avalanche) | `D_004A3ACC`, int 0: when set, a node that hits a static object bounces off it (velocity, position and spin). A bool read with lbu in the PSP build. |
+| 68 | `+0x2648($gp)` | 0x004A5738 | `IsGamePathFunc` | Static tIsGamePathData defaults. First word -1, WScriptNullType at +4. |
+| 69 | `+0x2650($gp)` | 0x004A5740 | `IsGamePathFunc` | Static initialization guard for the defaults. |
+| 70 | `+0xBE0($gp)` | 0x004A3CD0 | `IsGamePathFunc` | Single entry argument type array (kLunoVarInt). |
+| 71 | `+0x2658($gp)` | 0x004A5748 | `IsGameModeFunc` | Static tIsGameModeData defaults. First word -1, WScriptNullType at +4. |
+| 72 | `+0x2660($gp)` | 0x004A5750 | `IsGameModeFunc` | Static initialization guard for the defaults. |
+| 73 | `+0xBE8($gp)` | 0x004A3CD8 | `IsGameModeFunc` | Single entry argument type array (kLunoVarInt). |
+| 74 | `+0x2668($gp)` | 0x004A5758 | `IsGameEventFunc` | Static tIsGameEventData defaults. First word -1, WScriptNullType at +4. |
+| 75 | `+0x2670($gp)` | 0x004A5760 | `IsGameEventFunc` | Static initialization guard for the defaults. |
+| 76 | `+0xBF0($gp)` | 0x004A3CE0 | `IsGameEventFunc` | Single entry argument type array (kLunoVarInt). |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

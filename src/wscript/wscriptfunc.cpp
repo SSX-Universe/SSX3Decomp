@@ -1811,7 +1811,7 @@ INCLUDE_ASM("wscript/wscriptfunc", IsGamePathFunc__FiPQ24luno9cLunoCArg);
 // 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGamePathFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tIsGamePathData init = tIsGamePathData(WScriptNullType());
+    static tIsGamePathData init = tIsGamePathData(-1, WScriptNullType());
     static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tIsGamePathData data;
     tIsGamePathData* params = &data;
@@ -1827,7 +1827,7 @@ INCLUDE_ASM("wscript/wscriptfunc", IsGameModeFunc__FiPQ24luno9cLunoCArg);
 // 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGameModeFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tIsGameModeData init = tIsGameModeData(WScriptNullType());
+    static tIsGameModeData init = tIsGameModeData(-1, WScriptNullType());
     static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tIsGameModeData data;
     tIsGameModeData* params = &data;
@@ -1843,7 +1843,7 @@ INCLUDE_ASM("wscript/wscriptfunc", IsGameEventFunc__FiPQ24luno9cLunoCArg);
 // 99.34%: numArgs and the return pointer use swapped registers (see docs/problematic_functions.md).
 luno::cLunoVar IsGameEventFunc(int numArgs, luno::cLunoCArg* args)
 {
-    static tIsGameEventData init = tIsGameEventData(WScriptNullType());
+    static tIsGameEventData init = tIsGameEventData(-1, WScriptNullType());
     static const luno::eLunoVarType types[] = {luno::kLunoVarInt};
     tIsGameEventData data;
     tIsGameEventData* params = &data;

@@ -422,9 +422,9 @@ struct tSectionData {
 // IsGamePathFunc's arguments (PSP layout). Size 0x8.
 struct tIsGamePathData {
     tIsGamePathData() {}
-    tIsGamePathData(const WScriptNullType& null)
+    tIsGamePathData(int value, const WScriptNullType& null)
     {
-        Path = -1;
+        Path = value;
         Null = null;
     }
 
@@ -435,9 +435,9 @@ struct tIsGamePathData {
 // IsGameModeFunc's arguments (PSP layout). Size 0x8.
 struct tIsGameModeData {
     tIsGameModeData() {}
-    tIsGameModeData(const WScriptNullType& null)
+    tIsGameModeData(int value, const WScriptNullType& null)
     {
-        Mode = -1;
+        Mode = value;
         Null = null;
     }
 
@@ -448,9 +448,9 @@ struct tIsGameModeData {
 // IsGameEventFunc's arguments (PSP layout). Size 0x8.
 struct tIsGameEventData {
     tIsGameEventData() {}
-    tIsGameEventData(const WScriptNullType& null)
+    tIsGameEventData(int value, const WScriptNullType& null)
     {
-        Event = -1;
+        Event = value;
         Null = null;
     }
 

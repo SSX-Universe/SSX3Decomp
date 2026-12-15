@@ -1077,6 +1077,7 @@ int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, in
 
 INCLUDE_ASM("fe/festatecharequip", buildItemList__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
+// 98.98%: two saved register pairs differ (see docs/problematic_functions.md).
 int cFEStateCharEquip::buildItemList(int folder)
 {
     tCharBolt* list[525];
@@ -1096,8 +1097,7 @@ int cFEStateCharEquip::buildItemList(int folder)
                 if (!(bolt->Unknown34 & 0x20))
                     continue;
             }
-            int slot = profile->Unknown288[bolt->BoltID];
-            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
+            tBEProfileSlot* entry = profile->findSlot(bolt->BoltID);
             if ((bolt->Unknown34 & 0x20) && !isFolderSoldOut(db, profile, bolt->BoltID)) {
                 mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;
@@ -1116,8 +1116,7 @@ int cFEStateCharEquip::buildItemList(int folder)
                 if (!(bolt->Unknown34 & 0x20))
                     continue;
             }
-            int slot = profile->Unknown288[bolt->BoltID];
-            tBEProfileSlot* entry = slot >= 0 ? &profile->Unknown290[slot] : 0;
+            tBEProfileSlot* entry = profile->findSlot(bolt->BoltID);
             if (!(bolt->Unknown34 & 0x20) ? (entry->Unknown2 & 2) : hasOwnedItems(db, profile, bolt->BoltID)) {
                 mItems[mNumItems] = reinterpret_cast<tEquipItem*>(bolt);
                 mNumItems++;

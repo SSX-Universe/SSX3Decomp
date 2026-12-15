@@ -193,6 +193,7 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
+// 98.86%: first sample pointer and frame mask registers differ (see docs/problematic_functions.md).
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
 {
     SNDSTREAMREQUEST* request = stream->Unknown134;

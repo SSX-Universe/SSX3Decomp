@@ -486,3 +486,9 @@ layout does not predict PS2 stack slots.
 The PSP map names the nil object luno::gLunoNil. Keep the splat label D_004C9098 until objdiff can
 associate all three HI16 relocations in cLunoVar::operator+ with their shared LO16. The current object
 uses section-relative .bss relocations. At +0xC8 objdiff displays the first colour in .bss instead.
+
+## MIDI note bitfields
+
+In SNDI_midiparsenoteon, read smc->bend into a signed char between scaling the channel azimuth
+and adding the sequence azimuth. This matches the width of SNDPLAYOPTS::bend and schedules the
+7-bit mask before the 16-bit mask. An int local at the same point left those instructions reversed.

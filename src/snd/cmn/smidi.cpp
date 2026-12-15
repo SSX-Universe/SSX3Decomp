@@ -98,10 +98,11 @@ void SNDI_midiparsenoteon(int seqindex, SNDMIDICHAN* smc, int channel, int key)
         opts.vol = smc->vol * (seq->progvol >> 16) >> 7;
         opts.velocity = *seq->psongpos;
         unsigned short azimuth = smc->azimuth10 * 64;
+        signed char bend = smc->bend;
         azimuth += seq->azimuth;
         opts.azimuth = azimuth;
         opts.pitchmult = seq->pitchmult;
-        opts.bend = smc->bend;
+        opts.bend = bend;
         if (channel == 9 && seq->drumbhandle >= 0) {
             opts.keynum = 60;
             bank = seq->drumbhandle;
