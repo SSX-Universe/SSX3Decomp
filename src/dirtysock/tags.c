@@ -694,7 +694,7 @@ int TagFieldSetToken(char* record, int reclen, char* name, int value)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetString);
 #ifdef SKIP_ASM
-// 96.1%: same behaviour, see docs/problematic_functions.md.
+// 96.14%: GCC shares the percent constant (see docs/problematic_functions.md).
 // Sets a field to a text value: quoted when it has a space, with control and special characters as "%xx".
 // A null value deletes the field.
 int TagFieldSetString(char* record, int reclen, const char* name, const char* value)

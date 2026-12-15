@@ -122,6 +122,16 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 85 | `-0x6920` through `-0x6908($gp)` | 0x0049C7D0-0x0049C7E8 | `updateHalfPipeCam` | 1/60, 2.3, 0.8, 0.2, 40000, 0.001 and pi/2. |
 | 86 | `-0x6904` through `-0x68EC($gp)` | 0x0049C7EC-0x0049C804 | `updateHalfPipeCam` | Spline ordinates kHalfPipe_Y1 through Y7. |
 | 87 | `-0x68E8` through `-0x68D8($gp)` | 0x0049C808-0x0049C818 | `updateHalfPipeCam` | 1/60, 0.3, 1/60, 1/60 and 0.6. |
+| 88 | `jtbl_004600B0` | 0x004600B0 | `cFEStateMainMenu::onWidgetEvent` | Widget action switch table |
+| 89 | `D_00460080` | 0x00460080 | `cFEStateMainMenu::onWidgetEvent` | "cFEPopupSelectMultiplayerMode" |
+| 90 | `D_004A17E0` | 0x004A17E0 | `cFEStateMainMenu::onWidgetEvent` | "hl" |
+| 91 | `D_004600A0` | 0x004600A0 | `cFEStateMainMenu::onWidgetEvent` | "3 help multi" |
+| 92 | `D_004A1458` | 0x004A1458 | `cFEStateMainMenu::onWidgetEvent` | "btext5" |
+| 93 | `D_004A1460` | 0x004A1460 | `cFEStateMainMenu::onWidgetEvent` | "ps2sq" |
+| 94 | `D_0045D698` | 0x0045D698 | `cFEStateMainMenu::onWidgetEvent` | "FEOptions" |
+| 95 | `D_00460060` | 0x00460060 | `cFEStateMainMenu::onWidgetEvent` | "2quick play" |
+| 96 | `D_00460040` | 0x00460040 | `cFEStateMainMenu::onWidgetEvent` | "3multi play" |
+| 97 | `D_004A17E8` | 0x004A17E8 | `cFEStateMainMenu::onWidgetEvent` | "4online" |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

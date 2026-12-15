@@ -143,21 +143,21 @@ void cMagnetModifier::updateRootTransform()
 INCLUDE_ASM("object/parentmodifier", intersect__15cMagnetModifierR19cWorldIntersectTypeP14tIntersectInfoii);
 #ifdef SKIP_ASM
 // Hits against the magnet's bounding box, reported as hits on its instance.
-int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+// 97.43%: loop registers differ (see docs/problematic_functions.md).
+int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int maxHits, int flags)
 {
     int count = 0;
     if (flags & 1) {
-        t3Vector min;
-        t3Vector max;
-        count = type.IsBoxInt(min = BoundBox.MinPoint, max = BoundBox.MaxPoint, info, mesh);
+        count = type.IsBoxInt(t3Vector(BoundBox.MinPoint), t3Vector(BoundBox.MaxPoint), info, maxHits);
         for (int i = 0; i < count; i++) {
-            info[i].Init();
-            info[i].HitType = 1;
-            info[i].Inst = Instance;
-            info[i].Mesh = 0;
-            info[i].SphTree = 0;
-            info[i].Ivel = t4Vector::Zero;
-            info[i].Iangvel = t4Vector::Zero;
+            tIntersectInfo& hit = info[i];
+            hit.Init();
+            hit.HitType = 1;
+            hit.Inst = Instance;
+            hit.Mesh = 0;
+            hit.SphTree = 0;
+            hit.Ivel = t4Vector::Zero;
+            hit.Iangvel = t4Vector::Zero;
         }
     }
     return count;

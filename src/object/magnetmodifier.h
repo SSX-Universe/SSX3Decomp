@@ -36,7 +36,7 @@ public:
     virtual int getTransformType() const;
     virtual bool runCollide(int index);
     virtual void update();
-    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
+    virtual int intersect(cWorldIntersectType& type, tIntersectInfo* info, int maxHits, int flags);
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
 
     /* 0x60 */ t4Matrix Transform;
