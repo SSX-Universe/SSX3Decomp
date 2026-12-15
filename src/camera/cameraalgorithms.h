@@ -419,6 +419,13 @@ public:
 // What a chase camera needs to know about its rider for one update. At least 0x70 bytes; PSP names, the PS2 bools are
 // 4 bytes. Only the members used by decompiled code are declared.
 struct cChaseSetup {
+    const t4Vector& getTPos() const { return TPos; }
+    const t4Vector& getTVel() const { return TVel; }
+    const float& getTargetSpeed() const { return TargetSpeed; }
+    const bool& getAirborne() const { return Airborne; }
+    const float& getCrouch() const { return Crouch; }
+    const float& getBoost() const { return Boost; }
+
     /* 0x00 */ t4Vector SavedPos;
     /* 0x10 */ t4Vector TPos;
     /* 0x20 */ t4Vector TVel;

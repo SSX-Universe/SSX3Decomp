@@ -909,13 +909,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
 
     if (lock == GM_TEXTYPE_LOCKED) {
         int block = mTexMem.allocBlock(info->Unknown14, id, -1, -1, true);
-        tTexBlock* entry = &mTexMem.mBlocks[block];
+        tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mFlags |= 2;
         info->Unknown28[0] = entry->mFlags >> 8;
         info->mBlock[0] = block;
     } else if (lock == GM_TEXTYPE_WINDOW) {
         int block = mTexMem.allocBlock(info->Unknown14 + 0x2000, id, -1, -1, true);
-        tTexBlock* entry = &mTexMem.mBlocks[block];
+        tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mFlags |= 0x22;
         int tbp = entry->mFlags >> 8;
         info->mBlock[0] = block;

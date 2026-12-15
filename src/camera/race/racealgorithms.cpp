@@ -401,33 +401,19 @@ void cLookAtChaseAlgorithm::updateLateralShift(const cChaseSetup& setup, float s
 INCLUDE_ASM("camera/race/racealgorithms", updateDropWithSpeed__21cLookAtChaseAlgorithmRC11cChaseSetupfffff);
 #ifdef SKIP_ASM
 // Lowers the camera with speed, offset by crouching or boost, smoothed.
-// 98.20%: float register choice only (docs/problematic_functions.md).
 void cLookAtChaseAlgorithm::updateDropWithSpeed(const cChaseSetup& setup, float speedDrop, float baseRise,
                                                 float boostDrop, float crouchDrop, float smoothness)
 {
     float slowSpeed = kph2cps(50.0f);
-    float overSpeed = setup.TargetSpeed - slowSpeed;
+    float overSpeed = setup.getTargetSpeed() - slowSpeed;
     overSpeed = 0.0f <= overSpeed ? overSpeed : 0.0f;
-    float factor;
-    float fastSpeed = kph2cps(30.0f);
-    if (fastSpeed <= setup.TargetSpeed) {
-        if (setup.TargetSpeed <= kph2cps(60.0f)) {
-            factor = (setup.TargetSpeed - fastSpeed) / fastSpeed;
-        } else {
-            factor = 1.0f;
-        }
-    } else {
-        factor = 0.0f;
-    }
-    float curve = factor * factor;
-    if (setup.Airborne) {
-        crouchDrop = LastCrouchFactor;
-    } else {
-        crouchDrop = curve * crouchDrop * (setup.Crouch - 0.5f);
-    }
-    LastCrouchFactor = crouchDrop;
-    float drop = speedDrop * (overSpeed * 0.0001f) * EA::Math::fSqrt(overSpeed) - baseRise
-        + (crouchDrop >? boostDrop * EA::Math::fSqrt(setup.Boost)); // g++ max operator: 96.2%, fMax 91.2%
+    float factor = rampStep(kph2cps(30.0f), kph2cps(60.0f), setup.getTargetSpeed());
+    factor *= factor;
+    float crouch = setup.getAirborne() ? LastCrouchFactor : factor * crouchDrop * (setup.getCrouch() - 0.5f);
+    LastCrouchFactor = crouch;
+    float boost = boostDrop * EA::Math::fSqrt(setup.getBoost());
+    float lift = crouch >? boost;
+    float drop = speedDrop * (overSpeed * 0.0001f) * EA::Math::fSqrt(overSpeed) - baseRise + lift;
     LastDrop = smoothness * LastDrop + (1.0f - smoothness) * drop;
     const t4Vector& zAxis = t4Vector::ZAxis;
     Position -= LastDrop * zAxis;
@@ -857,16 +843,11 @@ INCLUDE_ASM("camera/race/racealgorithms", updateHalfPipeCam__21cLookAtChaseAlgor
 // Set while the half pipe camera's swing evaluates its curve (unnamed debug global; see func_001635F8 above).
 extern int halfpipeSplineReady;
 
-// The part of v along onto (t4vect::projectedOnto in the PSP build, inlined here).
-static inline t4Vector projectedOnto(const t4Vector& v, const t4Vector& onto)
-{
-    return ((v * onto) / (onto * onto)) * onto;
-}
-
 // Swings the eye around the rider through a half pipe air, then blends it back to the chase pose over blendOutTime
 // seconds. Once the target's air predictor is done it mirrors the inbound look about the half pipe's normal, bends
 // it toward the wall and builds the swing's ease curve; during the air the inbound look turns toward the exit look
 // along that curve. Afterwards the eye is kept at least 60% of its starting distance from the target.
+// 99.67%: rotator stores and angle registers differ (see docs/problematic_functions.md).
 void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float blendOutTime)
 {
     halfpipeSplineReady = 0;
@@ -886,19 +867,19 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
                 const t4Vector& normal = Target->getHalfPipeNormal();
                 t4Vector side = t4Vector::ZAxis % normal;
                 side.normalizeInPlace();
-                if (side * setup.TVel < 0.0f) {
+                if (side * setup.getTVel() < 0.0f) {
                     side *= -1.0f;
                 }
-                side *= dist / ~side; // makeLength in the PSP build
-                HalfPipeExitLook = HalfPipeInboundLook - 2.0f * projectedOnto(HalfPipeInboundLook, normal);
+                side.makeLength(dist);
+                HalfPipeExitLook = HalfPipeInboundLook - 2.0f * HalfPipeInboundLook.projectedOnto(normal);
                 HalfPipeExitLook.z = -HalfPipeExitLook.z;
                 if (HalfPipeExitLook * HalfPipeExitLook <= 0.0f) {
                     HalfPipeExitLook = side;
                 }
                 HalfPipeExitLook *= 0.8f;
                 HalfPipeExitLook += 0.2f * side;
-                HalfPipeExitLook *= dist / ~HalfPipeExitLook; // makeLength in the PSP build
-                HalfPipeFullOut = projectedOnto(HalfPipeExitLook, normal);
+                HalfPipeExitLook.makeLength(dist);
+                HalfPipeFullOut = HalfPipeExitLook.projectedOnto(normal);
                 t4Vector lateral = HalfPipeExitLook - HalfPipeFullOut;
                 if (lateral * lateral < 40000.0f) {
                     lateral.z = 0.0f;
@@ -943,7 +924,7 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
             }
             float blend = (HalfPipeTimeInAir / (HalfPipeTimeToLand * 0.3f)) <? 1.0f >? 0.0f;
             blend = smoothStep_0_to_1(blend);
-            CamTargetPos = (1.0f - blend) * CamTargetPos + blend * setup.TPos;
+            CamTargetPos = (1.0f - blend) * CamTargetPos + blend * setup.getTPos();
             Position = CamTargetPos - HalfPipeNewLook + HalfPipeOut;
         }
     } else if (0.0f < HalfPipeBlendOutTimeLeft) {
@@ -952,8 +933,8 @@ void cLookAtChaseAlgorithm::updateHalfPipeCam(const cChaseSetup& setup, float bl
         HalfPipeBlendOutTimeLeft = timeLeft;
         fraction = smoothStep_0_to_1(fraction);
         t4Vector oldTarget = CamTargetPos;
-        CamTargetPos = (1.0f - fraction) * CamTargetPos + fraction * setup.TPos;
-        Position = (1.0f - fraction) * Position + fraction * (setup.TPos - HalfPipeNewLook + HalfPipeOut);
+        CamTargetPos = (1.0f - fraction) * CamTargetPos + fraction * setup.getTPos();
+        Position = (1.0f - fraction) * Position + fraction * (setup.getTPos() - HalfPipeNewLook + HalfPipeOut);
         HalfPipeBlendOutLastLook = CamTargetPos - Position;
         HalfPipeBlendOutLastTargetDelta = CamTargetPos - oldTarget;
         HalfPipeCrossBlendFullTime = HalfPipeCrossBlendTime = HalfPipeBlendOutTimeLeft;

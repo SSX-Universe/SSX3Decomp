@@ -85,6 +85,10 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 77 | `D_004A4058` | 0x004A4058 | `cPS2DeferManager::BuildChain` | Local layer boundaries {6, 9} for fog and postprocessing. |
 | 78 | `D_67CAC` | offset 0x67CAC | `cPS2DeferManager::BuildChain` | Offset of SortSlots[0].Head in the defer manager. |
 | 79 | `D_30000050`, `D_300000A0` | packet +0x50, +0xA0 | `cPS2BezierMan::DrawSpecularPass` | Immediate offsets of the matrix and packet end from the mapped packet pointer. |
+| 80 | `jtbl_00492090` | 0x00492090 | `cPS2TexMan::AddTexture` | Texel format to GS pixel storage mode. |
+| 81 | `jtbl_004920D0` | 0x004920D0 | `cPS2TexMan::AddTexture` | Pixel storage mode to bit depth. |
+| 82 | `jtbl_004921C0` | 0x004921C0 | `cPS2TexMan::AddTexture` | Palette entry size switch. |
+| 83 | `jtbl_00492240` | 0x00492240 | `cPS2TexMan::AddTexture` | Palette storage mode switch. |
 | 66 | `D_00479880` | 0x00479880 | `cLunoTable::set` | Hash chain allocation tag "cLunoTableEntry". |
 
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
@@ -114,6 +118,10 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 74 | `+0x2668($gp)` | 0x004A5758 | `IsGameEventFunc` | Static tIsGameEventData defaults. First word -1, WScriptNullType at +4. |
 | 75 | `+0x2670($gp)` | 0x004A5760 | `IsGameEventFunc` | Static initialization guard for the defaults. |
 | 76 | `+0xBF0($gp)` | 0x004A3CE0 | `IsGameEventFunc` | Single entry argument type array (kLunoVarInt). |
+| 84 | `-0x6AC0` through `-0x6AB4($gp)` | 0x0049C630-0x0049C63C | `updateDropWithSpeed` | 50, 30 and 60 km/h in cm/s, then the 0.0001 speed scale. |
+| 85 | `-0x6920` through `-0x6908($gp)` | 0x0049C7D0-0x0049C7E8 | `updateHalfPipeCam` | 1/60, 2.3, 0.8, 0.2, 40000, 0.001 and pi/2. |
+| 86 | `-0x6904` through `-0x68EC($gp)` | 0x0049C7EC-0x0049C804 | `updateHalfPipeCam` | Spline ordinates kHalfPipe_Y1 through Y7. |
+| 87 | `-0x68E8` through `-0x68D8($gp)` | 0x0049C808-0x0049C818 | `updateHalfPipeCam` | 1/60, 0.3, 1/60, 1/60 and 0.6. |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,947 | 99.20% |
-| Partial | 112 | 0.80% |
+| Matching | 13,948 | 99.21% |
+| Partial | 111 | 0.79% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,890,004 of 3,135,756 bytes (92.16%).
+Code matched: 2,890,324 of 3,135,756 bytes (92.17%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -38,7 +38,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festaterewards` | 118 | 1 | 0 | 119 |
 | `inline/graphicsman_393FB8` | 117 | 0 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
-| `camera/race/racealgorithms` | 111 | 2 | 0 | 113 |
+| `camera/race/racealgorithms` | 112 | 1 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
 | `ai/rider` | 103 | 3 | 0 | 106 |
 | `inline/game_244240` | 104 | 0 | 0 | 104 |
@@ -3646,7 +3646,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/race/racealgorithms`
 
-111 matching, 2 partial, 0 not started (113 total)
+112 matching, 1 partial, 0 not started (113 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3721,10 +3721,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Matching | 98.91% | 368 |
 | `cLookAtChaseAlgorithm::updateHandplant(cChaseSetup const &, float, float, float, float, float, float, float, float)` | Matching | 98.90% | 368 |
 | `cLookAtChaseAlgorithm::setupHalfPipeCam(cChaseSetup &)` | Matching | 98.84% | 352 |
+| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Matching | 98.70% | 320 |
 | `cLookAtChaseAlgorithm::cLookAtChaseAlgorithm(void)` | Matching | 98.34% | 320 |
 | `cLookAtChaseAlgorithm::setupInitialCamDir(float, float)` | Matching | 98.33% | 240 |
 | `cLookAtChaseAlgorithm::updateCamTargetLate(cChaseSetup const &, float, float, float, float, float)` | Matching | 98.24% | 232 |
-| `cLookAtChaseAlgorithm::updateDropWithSpeed(cChaseSetup const &, float, float, float, float, float)` | Partial | 98.20% | 320 |
 | `func_001673F8` | Matching | 97.93% | 2448 |
 | `cLookAtChaseAlgorithm::updateAlgorithm(bool)` | Matching | 96.67% | 120 |
 | `cLookAtChaseAlgorithm::doRaceCamFinalPhase(bool)` | Matching | 96.67% | 120 |

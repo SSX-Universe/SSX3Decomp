@@ -122,9 +122,11 @@ allocated after the affected ones, is live with them, prefers the skipped regist
 Preferences come from `set_preference` (a destination and its first operand, when one side is a hard register or a
 locally allocated pseudo) and spread through `expand_preferences` when one dies in the insn that sets the other and
 they don't conflict. Read the `N preferences:` lines (`scripts/rtl_alloc.py`). A fix gives a longer-lived,
-lower-priority pseudo a surviving preference for the skipped register. (Open cases: updateDropWithSpeed, where every
-float pseudo that conflicts with both is live into a block whose temps already sit in ft0, so its preference is
-pruned; and cMagnetModifier::intersect, with a0 unused, which may instead be a preheader-local value.)
+lower-priority pseudo a surviving preference for the skipped register. In updateDropWithSpeed, the PSP build keeps the
+crouch result at sp+0x4C separately from the input parameter. With the cChaseSetup getters and rampStep,
+using a separate crouch local followed by boost and lift locals matched retail. Assigning the same
+expression to the crouchDrop parameter instead left the constants one register low.
+In cMagnetModifier::intersect the unused a0 may instead be a preheader-local value.
 
 ### 3.6 A constant in a callee-saved register
 A constant held in an s or fs register although it never crosses a call is a reused user variable: one initialised to
@@ -390,7 +392,7 @@ In large functions with many `t2Vector`/`tARGB` locals (`cOVStateHUD1P::onRender
 - updateDropWithSpeed (about 50 forms over two days): hoisting each constant into a local, a zero local, a TargetSpeed
   local, moving fastSpeed earlier, `float factor = 0.0f` without an else, if-form and `x < 0 ? 0 : x` clamps, a
   two-evaluation clamp, rampStep inline or with early returns, nested ternaries, a `range` local, the max term in its
-  own local first, a sqrt local: all 98.20% or worse. The PSP getters on cChaseSetup wouldn't change the RTL. Retail
+  own local first, a sqrt local: all 98.20% or worse. The eventual match is in section 3.5. Retail
   has a real else arm in the ramp; its `= 0` only sits in a delay slot. `kph2cps(60) - kph2cps(30)` folds to the
   `kph2cps(30)` literal, which is why retail divides by the `lo` register.
 - cMagnetModifier::intersect (about 16 loop forms): `!=`, unsigned or short `i`, do/while, counting down, an early
