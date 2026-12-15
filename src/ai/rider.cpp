@@ -1201,7 +1201,6 @@ INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 // Two-bone leg IK: blends the foot toward target, bends the knee so the thigh and calf span the hip to foot
 // distance, turns the thigh so the leg reaches the foot, then rebuilds the calf pose. The PSP build's asserts
 // on the quaternions' w are compiled out.
-// 99.67%: same behaviour; only stack slots of the temporaries differ. See docs/problematic_functions.md.
 void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
 {
     tPose* foot = &AnimModel->getSkelPose()[leg.FootSkelIndex];
@@ -1222,19 +1221,17 @@ void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
     float kneeAngle = EA::Math::fASin(bracket(-1.0f, cosKnee, 1.0f)) - EA::Math::kPi / 2.0f;
     tPose knee;
     knee.P = t4Vector(thighLength, 0.0f, 0.0f, 1.0f);
-    tquat bend;
-    bend.setAxisAngle(t4Vector::ZAxis, kneeAngle);
-    knee.Q = bend;
+    static_cast<tquat&>(knee.Q).setrotation(t4Vector::ZAxis, kneeAngle);
     // The calf's end in the bent knee's frame.
     tPose kneeWorld = *thigh * knee;
-    t4Vector kneeFoot = kneeWorld.xform(t4Vector(calfLength, 0.0f, 0.0f, 1.0f));
-    t4Vector axis = !(kneeFoot - thigh->P) % !toFoot;
+    t4Vector toKneeFoot = kneeWorld.xform(t4Vector(calfLength, 0.0f, 0.0f, 1.0f)) - thigh->P;
+    t4Vector axis = !toKneeFoot % !toFoot;
     float sine = ~axis;
     if (sine > 0.00001f) {
         axis /= sine;
         tquat turn;
-        turn.setAxisAngle(axis, EA::Math::fASin(sine));
-        thigh->Q = tquat(turn) * thigh->Q; // the copy reproduces retail's (it builds turn, then copies it)
+        turn.setrotation(axis, EA::Math::fASin(sine));
+        thigh->Q = turn * thigh->Q;
     }
     *calf = *thigh * knee;
 }

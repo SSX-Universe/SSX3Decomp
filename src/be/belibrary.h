@@ -684,6 +684,11 @@ struct tBESimDB {
     /* 0x0E */ short TimeLimit; // seconds
 };
 
+// One player's profile row (10 characters on PS2); static destruction runs as 3 rows of 10 in be/all_in_one_be.
+struct tBEProfileRow {
+    cBEProfileLib charProfile[10];
+};
+
 class cBELibrary {
 public:
     cBELibrary();
@@ -694,10 +699,10 @@ public:
     static tBEHighScore highScores[26][5];
     static tBENetworkDB networkDB;
     ~cBELibrary();
-    // [profile][character] on the PS2 (cBEProfileLib[4] in the PSP). Sized: GCC adds the indices in retail order.
-    static cBEProfileLib profileLib[3][10];
+    // [profile].charProfile[character] on the PS2 (cBEProfileLib[4] in the PSP).
+    static tBEProfileRow profileLib[3];
     void newProfile(char profile);
-    static cBEProfileLib& getCareer(int profile, int character) { return profileLib[profile][character]; }
+    static cBEProfileLib& getCareer(int profile, int character) { return profileLib[profile].charProfile[character]; }
     static int getCharacterID(int rider);
     static int getCheatCharacterID(int rider);
     static int getProfileIndex(int rider);

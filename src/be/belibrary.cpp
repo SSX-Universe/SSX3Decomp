@@ -441,7 +441,7 @@ void cBELibrary::newProfile(char profile)
     char format[64];
     strcpy(format, SSXApp->FELocale->getString("kT_MEMPlayerName"));
     sprintf(player->strUserName, format, profile + 1);
-    profileLib[profile][0].initAll(1);
+    profileLib[profile].charProfile[0].initAll(1);
     cBENewPlayerInterface::getThis()->discard();
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();
@@ -497,7 +497,7 @@ void cBELibrary::loadData()
 
     memset(&cBELibrary::optionDB, 0, sizeof(cBELibrary::optionDB));
     for (int profile = 0; profile < 3; profile++) {
-        profileLib[profile][0].initAll(1);
+        profileLib[profile].charProfile[0].initAll(1);
     }
 
     // From 35 on, the entries are listed in the order retail stores them.
@@ -735,14 +735,14 @@ void cBELibrary::writeToData(void* data)
     memcpy(out, playerDB, 6 * sizeof(cBEPlayerDB));
     out += 6 * sizeof(cBEPlayerDB);
     idx = playerDB[0].cCharacterID;
-    memcpy(out, &profileLib[0][idx], sizeof(cBEProfileLib));
+    memcpy(out, &profileLib[0].charProfile[idx], sizeof(cBEProfileLib));
     out += sizeof(cBEProfileLib);
     idx = playerDB[1].cCharacterID;
     if (idx >= 0) {
-        memcpy(out, &profileLib[1][idx], sizeof(cBEProfileLib));
+        memcpy(out, &profileLib[1].charProfile[idx], sizeof(cBEProfileLib));
         out += sizeof(cBEProfileLib);
     }
-    memcpy(out, profileLib[2], sizeof(profileLib[2]));
+    memcpy(out, profileLib[2].charProfile, sizeof(profileLib[2]));
     out += sizeof(profileLib[2]);
     memcpy(out, &cBERules::mRules, sizeof(cBERules::mRules));
 }
@@ -764,14 +764,14 @@ void cBELibrary::readFromData(void* data)
     cBENewPlayerInterface::getThis()->discard();
     in += 6 * sizeof(cBEPlayerDB);
     idx = playerDB[0].cCharacterID;
-    memcpy(&profileLib[0][idx], in, sizeof(cBEProfileLib));
+    memcpy(&profileLib[0].charProfile[idx], in, sizeof(cBEProfileLib));
     in += sizeof(cBEProfileLib);
     idx = playerDB[1].cCharacterID;
     if (idx >= 0) {
-        memcpy(&profileLib[1][idx], in, sizeof(cBEProfileLib));
+        memcpy(&profileLib[1].charProfile[idx], in, sizeof(cBEProfileLib));
         in += sizeof(cBEProfileLib);
     }
-    memcpy(profileLib[2], in, sizeof(profileLib[2]));
+    memcpy(profileLib[2].charProfile, in, sizeof(profileLib[2]));
     in += sizeof(profileLib[2]);
     memcpy(&cBERules::mRules, in, sizeof(cBERules::mRules));
     beInterface = cBEBAGTInterface::getThis();

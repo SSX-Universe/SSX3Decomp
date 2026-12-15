@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,949 | 99.22% |
-| Partial | 110 | 0.78% |
+| Matching | 13,953 | 99.25% |
+| Partial | 106 | 0.75% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,891,236 of 3,135,756 bytes (92.20%).
+Code matched: 2,897,820 of 3,135,756 bytes (92.41%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
 | `camera/race/racealgorithms` | 112 | 1 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
-| `ai/rider` | 103 | 3 | 0 | 106 |
+| `ai/rider` | 104 | 2 | 0 | 106 |
 | `inline/game_244240` | 104 | 0 | 0 | 104 |
 | `sound/ssxSpeech` | 103 | 0 | 0 | 103 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -121,7 +121,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/gamestate_243C80` | 38 | 0 | 0 | 38 |
 | `main/game` | 38 | 0 | 0 | 38 |
 | `main/gamemodehandler` | 38 | 0 | 0 | 38 |
-| `object/instancenode` | 37 | 1 | 0 | 38 |
+| `object/instancenode` | 38 | 0 | 0 | 38 |
 | `fe/ovstates` | 37 | 0 | 0 | 37 |
 | `realcore/file/ps2/filesys` | 37 | 0 | 0 | 37 |
 | `be/beintbolt` | 36 | 0 | 0 | 36 |
@@ -245,7 +245,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `realcore/file/ps2/cdvd` | 15 | 3 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 18 | 0 | 0 | 18 |
-| `ui/uilistbox` | 17 | 1 | 0 | 18 |
+| `ui/uilistbox` | 18 | 0 | 0 | 18 |
 | `ui/uithing` | 18 | 0 | 0 | 18 |
 | `util/comm/commendian` | 18 | 0 | 0 | 18 |
 | `visualfx/transitionman` | 18 | 0 | 0 | 18 |
@@ -725,7 +725,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/staticmotion` | 2 | 0 | 0 | 2 |
 | `animation/cfmsavcurves` | 2 | 0 | 0 | 2 |
 | `animation/dcmpmain` | 2 | 0 | 0 | 2 |
-| `be/all_in_one_be` | 1 | 1 | 0 | 2 |
+| `be/all_in_one_be` | 2 | 0 | 0 | 2 |
 | `be/all_in_one_be_stubs` | 2 | 0 | 0 | 2 |
 | `bx/dynamicmem_tail2` | 2 | 0 | 0 | 2 |
 | `dirtysock/lobbylib` | 2 | 0 | 0 | 2 |
@@ -1603,7 +1603,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-103 matching, 3 partial, 0 not started (106 total)
+104 matching, 2 partial, 0 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1656,9 +1656,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::RenderShadow` | Matching | 99.86% | 912 |
 | `cRider::updateBoundBox(t4Vector *)` | Matching | 99.84% | 2576 |
 | `cRider::putAt(t4Vector const &, t4Vector const &, float, tAIAnimID)` | Matching | 99.76% | 1848 |
+| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Matching | 99.74% | 1592 |
 | `cRider::DoInSeqSoundUpdate(tSSXFrameActor *, float, float, int)` | Matching | 99.69% | 1296 |
 | `cRider::updateSplit4` | Matching | 99.68% | 1256 |
-| `cRider::doLegIK(cRider::tLegInfo &, tPose const &, float)` | Partial | 99.67% | 1592 |
 | `cRider::populateTexLoadList(tCharBolt **, int)` | Matching | 99.33% | 600 |
 | `cRider::GetNISEndPosition` | Matching | 99.29% | 648 |
 | `cRider::getMissionInt(eMissionQuery) const` | Matching | 99.24% | 576 |
@@ -2007,14 +2007,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::enablePart(int, int)` | Matching | 97.50% | 160 |
-| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 97.27% | 1496 |
+| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 97.14% | 1496 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 96.16% | 3696 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
 | `cAnimModel::addAnimMinPart(int)` | Matching | 92.86% | 56 |
 | `cAnimModel::setScale(float, float)` | Matching | 91.67% | 48 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 90.21% | 3696 |
 | `cAnimModel::addTextureFile(void const *)` | Matching | 87.50% | 32 |
 
 ### `animation/animsequencer`
@@ -2203,7 +2203,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY(void)` | Matching | 97.62% | 168 |
 | `RCMP::AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int)` | Matching | 97.50% | 160 |
 | `SkipWhiteSpace(char**, unsigned int*)` | Matching | 96.67% | 120 |
-| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 95.31% | 2896 |
+| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.02% | 2896 |
 
 ### `av/ps2/ps2audioplayer`
 
@@ -2244,12 +2244,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `be/all_in_one_be`
 
-1 matching, 1 partial, 0 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_0015B028` | Matching | 98.04% | 2776 |
 | `func_0015AFE8(const char*, ...)` | Matching | 93.75% | 64 |
-| `func_0015B028` | Partial | 50.02% | 2776 |
 
 ### `be/all_in_one_be_stubs`
 
@@ -14027,7 +14027,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `object/instancenode`
 
-37 matching, 1 partial, 0 not started (38 total)
+38 matching, 0 partial, 0 not started (38 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -14035,6 +14035,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceNode::~cInstanceNode(void)` | Matching | 100.00% | 136 |
 | `cInstanceNode::setActiveNode(tInstanceRecord *)` | Matching | 100.00% | 8 |
 | `cInstanceNode::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 72 |
+| `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Matching | 100.00% | 944 |
 | `cInstanceNode::getBoundBoxInfo(tBoundBox &, float &) const` | Matching | 100.00% | 296 |
 | `cInstanceNode::hasAnimationChannels(tInstanceRecord const *)` | Matching | 100.00% | 64 |
 | `cDeadFadeNode::update` | Matching | 100.00% | 88 |
@@ -14042,7 +14043,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInstanceMan::freeInstance(tInstanceRecord *)` | Matching | 100.00% | 16 |
 | `cInstanceMan::getInstanceRecord(tResourceID)` | Matching | 100.00% | 112 |
 | `cDeadFadeNode::cDeadFadeNode(int, tInstanceRecord *, tMakeDeadFadeData *, cInstanceNode *)` | Matching | 99.96% | 1096 |
-| `cInstanceNode::buildMeshMat(tInstanceRecord const *, int, t4Matrix &)` | Partial | 99.48% | 944 |
 | `cInstanceNode::makeAnimMats(t4Matrix const *, t4Matrix *)` | Matching | 99.46% | 744 |
 | `cDeadFadeNode::render` | Matching | 99.07% | 440 |
 | `cInstanceMan::cInstanceMan(int, int)` | Matching | 98.17% | 240 |
@@ -15969,13 +15969,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderFullScreenEffects(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::IsZFormatCompatible(int, int)` | Matching | 95.42% | 96 |
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 95.25% | 1680 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.24% | 8520 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::IsFrameReady` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::ProjectToClip(t4Vector const &)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
 | `cPS2GridMesh::PackUv(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 93.36% | 8520 |
 | `cGraphicsMan::construct` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
 | `GSInterruptHandler(int, void *, void *)` | Matching | 92.86% | 56 |
@@ -19766,7 +19766,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ui/uilistbox`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -19780,13 +19780,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUIListBox::getCurrentEntryData(void) const` | Matching | 100.00% | 48 |
 | `cUIListBox::getEntryByData(void *, unsigned char *)` | Matching | 100.00% | 64 |
 | `cUIListBox::setEntryDataByIndex(unsigned char, void *)` | Matching | 100.00% | 40 |
+| `cUIListBox::render2D(float, float)` | Matching | 99.98% | 1272 |
 | `cUIListBox::onInput(cUIInput const *)` | Matching | 99.61% | 1040 |
 | `cUIListBox::addEntryByStringID(unsigned int, void *)` | Matching | 98.48% | 264 |
 | `cUIListBox::setUIData(tUIBaseObject *)` | Matching | 98.42% | 256 |
 | `cUIListBox::setEntryByAsciiString(unsigned char, char const *, void *)` | Matching | 98.19% | 232 |
 | `cUIListBox::cUIListBox(cUIScreen *, cUIThing *)` | Matching | 97.83% | 184 |
 | `cUIListBox::setCallbackListBox(unsigned char)` | Matching | 95.00% | 80 |
-| `cUIListBox::render2D(float, float)` | Partial | 94.20% | 1272 |
 | `cUIListBox::setCurrentEntryByIndex(unsigned char)` | Matching | 87.50% | 32 |
 
 ### `ui/uimenu`
@@ -20068,7 +20068,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D2948(const char*, ...)` | Matching | 93.75% | 64 |
-| `func_002D2988(int, int)` | Partial | 46.14% | 3584 |
+| `func_002D2988(int, int)` | Partial | 76.61% | 3584 |
 
 ### `util/all_in_one_util2`
 
@@ -21048,6 +21048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::setCustomIrradiance(char const *)` | Matching | 99.79% | 56 |
 | `cRenderStateMan::setInNIS(bool)` | Matching | 99.50% | 16 |
 | `cRenderStateMan::init` | Matching | 98.87% | 392 |
+| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Partial | 97.71% | 1680 |
 | `cRenderStateMan::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
 | `cRenderStateMan::readFromReplayFrame(cReplayFramePtr *)` | Matching | 97.22% | 144 |
 | `cRenderStateMan::WindIntensity(eRenderStateQueryId)` | Matching | 96.15% | 104 |
@@ -21056,7 +21057,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRenderStateMan::ScreenTintOffsetR(eRenderStateQueryId)` | Matching | 95.79% | 96 |
 | `cRenderStateMan::ScreenTintOffsetG(eRenderStateQueryId)` | Matching | 95.79% | 96 |
 | `cRenderStateMan::ScreenTintOffsetB(eRenderStateQueryId)` | Matching | 95.79% | 96 |
-| `cRenderStateMan::update(eRenderStateQueryId, float, float, float)` | Partial | 93.33% | 1680 |
 | `cRenderStateMan::LightIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 | `cRenderStateMan::ShadowIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |
 | `cRenderStateMan::TunnelIrradiance(eRenderStateQueryId)` | Matching | 90.00% | 40 |

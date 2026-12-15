@@ -41,7 +41,7 @@ int cBEAggressionInterface::getState(int attacker, int victim)
     if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
         return kAGG_RIVAL;
     }
-    return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggState;
+    return cBELibrary::profileLib[profile].charProfile[victimCharacter].mAggression[attackerCharacter].aggState;
 }
 #endif
 
@@ -56,7 +56,7 @@ int cBEAggressionInterface::getAggression(int attacker, int victim)
     if (cBENewRaceInterface::getThis()->getRival() == attackerCharacter) {
         return kAGG_HARD;
     }
-    return cBELibrary::profileLib[profile][victimCharacter].mAggression[attackerCharacter].aggLevel;
+    return cBELibrary::profileLib[profile].charProfile[victimCharacter].mAggression[attackerCharacter].aggLevel;
 }
 #endif
 
@@ -69,10 +69,10 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
     int profile = cBELibrary::getProfileIndex(attacker);
     int character = cBELibrary::getCharacterID(attacker);
     int other = cBELibrary::getCharacterID(victim);
-    int level = cBELibrary::profileLib[profile][character].mAggression[other].aggLevel;
-    int tick = cBELibrary::profileLib[profile][character].mAggression[other].tick;
+    int level = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggLevel;
+    int tick = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].tick;
     int points = 0;
-    int state = cBELibrary::profileLib[profile][character].mAggression[other].aggState;
+    int state = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggState;
     switch (behavior) {
     case kAGG_MILDCONTACT:
         points = 1;
@@ -128,9 +128,9 @@ void cBEAggressionInterface::applyAggression(int attacker, int victim, eBEAggBeh
             break;
         }
     }
-    cBELibrary::profileLib[profile][character].mAggression[other].tick = tick;
-    cBELibrary::profileLib[profile][character].mAggression[other].aggLevel = result;
-    cBELibrary::profileLib[profile][character].mAggression[other].aggState = state;
+    cBELibrary::profileLib[profile].charProfile[character].mAggression[other].tick = tick;
+    cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggLevel = result;
+    cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggState = state;
 }
 #endif
 
@@ -144,8 +144,8 @@ void cBEAggressionInterface::regressAggression()
         int profile = cBELibrary::getProfileIndex(rider);
         for (int other = 0; other < 10; other++) {
             int character = cBELibrary::getCharacterID(rider);
-            int tick = cBELibrary::profileLib[profile][character].mAggression[other].tick - 3;
-            int state = cBELibrary::profileLib[profile][character].mAggression[other].aggState;
+            int tick = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].tick - 3;
+            int state = cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggState;
             if (tick < 0) {
                 tick = 0;
             }
@@ -186,9 +186,9 @@ void cBEAggressionInterface::regressAggression()
                 }
                 break;
             }
-            cBELibrary::profileLib[profile][character].mAggression[other].aggState = state;
-            cBELibrary::profileLib[profile][character].mAggression[other].tick = tick;
-            cBELibrary::profileLib[profile][character].mAggression[other].aggLevel = level;
+            cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggState = state;
+            cBELibrary::profileLib[profile].charProfile[character].mAggression[other].tick = tick;
+            cBELibrary::profileLib[profile].charProfile[character].mAggression[other].aggLevel = level;
         }
     }
 }
@@ -205,7 +205,7 @@ void cBEAggressionInterface::writeToReplayFrame(cReplayFramePtr* frame)
         int profile = cBELibrary::getProfileIndex(rider);
         for (int other = 0; other < 10; other++) {
             int character = cBELibrary::getCharacterID(rider);
-            frame->write(reinterpret_cast<const char*>(&cBELibrary::profileLib[profile][character].mAggression[other]),
+            frame->write(reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
                          sizeof(tBERelationDB));
         }
     }
@@ -223,7 +223,7 @@ void cBEAggressionInterface::readFromReplayFrame(cReplayFramePtr* frame)
         int profile = cBELibrary::getProfileIndex(rider);
         for (int other = 0; other < 10; other++) {
             int character = cBELibrary::getCharacterID(rider);
-            frame->read(reinterpret_cast<char*>(&cBELibrary::profileLib[profile][character].mAggression[other]),
+            frame->read(reinterpret_cast<char*>(&cBELibrary::profileLib[profile].charProfile[character].mAggression[other]),
                         sizeof(tBERelationDB));
         }
     }

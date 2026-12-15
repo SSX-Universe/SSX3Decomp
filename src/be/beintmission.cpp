@@ -86,7 +86,7 @@ int cBEMissionInterface::getCurrentCollectForMnt(int rider, unsigned int kind) c
     int character = cBELibrary::getCharacterID(rider);
     int total = 0;
     for (int i = 0; i < 17; i++) {
-        total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+        total += cBELibrary::profileLib[profile].charProfile[character].mCollectibles[i][kind].cTotalCollected;
     }
     return total;
 }
@@ -99,7 +99,7 @@ int cBEMissionInterface::getCurrentCollectByType(int rider, unsigned int kind) c
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return cBELibrary::profileLib[profile][character]
+    return cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][kind].cTotalCollected;
 }
 #endif
@@ -113,7 +113,7 @@ int cBEMissionInterface::getCurrentCollectForSection(int rider, eBELocationID lo
     int character = cBELibrary::getCharacterID(rider);
     int total = 0;
     for (int kind = 0; kind < 1; kind++) {
-        total += cBELibrary::profileLib[profile][character].mCollectibles[location][kind].cTotalCollected;
+        total += cBELibrary::profileLib[profile].charProfile[character].mCollectibles[location][kind].cTotalCollected;
     }
     return total;
 }
@@ -130,7 +130,7 @@ int cBEMissionInterface::getCurrentCollectForPeak(int aiIndex, eBEPeakID peak) c
     for (int kind = 0; kind < 1; kind++) {
         for (int i = 0; i < 22; i++) {
             if (cBELibrary::locationDB[i].segmentID == peak) {
-                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+                total += cBELibrary::profileLib[profile].charProfile[character].mCollectibles[i][kind].cTotalCollected;
             }
         }
     }
@@ -146,7 +146,7 @@ int cBEMissionInterface::getCollectiblesForPeak(int profile, eBECharacters chara
     for (int kind = 0; kind < 1; kind++) {
         for (int i = 0; i < 22; i++) {
             if (cBELibrary::locationDB[i].segmentID == peak) {
-                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].cTotalCollected;
+                total += cBELibrary::profileLib[profile].charProfile[character].mCollectibles[i][kind].cTotalCollected;
             }
         }
     }
@@ -166,7 +166,7 @@ int cBEMissionInterface::getCurrentCollectForPeakByChar(int profile, eBECharacte
     for (int kind = 0; kind < 1; kind++) {
         for (int i = 0; i < 22; i++) {
             if (cBELibrary::locationDB[i].segmentID == peak) {
-                total += cBELibrary::profileLib[profile][character].mCollectibles[i][kind].countSet();
+                total += cBELibrary::profileLib[profile].charProfile[character].mCollectibles[i][kind].countSet();
             }
         }
     }
@@ -181,7 +181,7 @@ unsigned int* cBEMissionInterface::getCollectBits(int rider, unsigned int poolId
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return cBELibrary::profileLib[profile][character]
+    return cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits;
 }
 #endif
@@ -193,7 +193,7 @@ bool cBEMissionInterface::isBitSet(int rider, int bit, unsigned int poolId) cons
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return cBELibrary::profileLib[profile][character]
+    return cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].isSet(bit);
 }
 #endif
@@ -204,19 +204,19 @@ void cBEMissionInterface::setBits(int rider, unsigned int poolId, const unsigned
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    memcpy(cBELibrary::profileLib[profile][character]
+    memcpy(cBELibrary::profileLib[profile].charProfile[character]
                .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits,
         bits, 8);
     // Written out: through an inline method the element's address is hoisted out of the loop.
     int count = 0;
     for (int i = 0; i < 64; i++) {
-        if ((cBELibrary::profileLib[profile][character]
+        if ((cBELibrary::profileLib[profile].charProfile[character]
                     .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits[i / 32]
                 & (1 << i)) != 0) {
             count++;
         }
     }
-    cBELibrary::profileLib[profile][character]
+    cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].cTotalCollected = count;
 }
 #endif
@@ -227,18 +227,18 @@ void cBEMissionInterface::setBit(int rider, int bit, unsigned int poolId)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    cBELibrary::profileLib[profile][character]
+    cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].set(bit);
     // Written out: through an inline method the element's address is hoisted out of the loop.
     int count = 0;
     for (int i = 0; i < 64; i++) {
-        if ((cBELibrary::profileLib[profile][character]
+        if ((cBELibrary::profileLib[profile].charProfile[character]
                     .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].uiCollectedBits[i / 32]
                 & (1 << i)) != 0) {
             count++;
         }
     }
-    cBELibrary::profileLib[profile][character]
+    cBELibrary::profileLib[profile].charProfile[character]
         .mCollectibles[cBELibrary::raceDB.iLocationIdx][poolId].cTotalCollected = count;
 }
 #endif
@@ -276,7 +276,7 @@ INCLUDE_ASM("be/beintmission", isMissionCompleted__C19cBEMissionInterfaceUi);
 bool cBEMissionInterface::isMissionCompleted(unsigned int missionID) const
 {
     int idx = getMissionIdx(missionID);
-    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted;
+    return cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted;
 }
 #endif
 
@@ -285,7 +285,7 @@ INCLUDE_ASM("be/beintmission", isMissionReady__C19cBEMissionInterfaceUi);
 bool cBEMissionInterface::isMissionReady(unsigned int missionID) const
 {
     int idx = getMissionIdx(missionID);
-    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady;
+    return cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady;
 }
 #endif
 
@@ -294,7 +294,7 @@ INCLUDE_ASM("be/beintmission", isMissionLocked__C19cBEMissionInterfaceUi);
 bool cBEMissionInterface::isMissionLocked(unsigned int missionID) const
 {
     int idx = getMissionIdx(missionID);
-    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked;
+    return cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked;
 }
 #endif
 
@@ -303,7 +303,7 @@ INCLUDE_ASM("be/beintmission", isMissionAvailable__C19cBEMissionInterfaceUi);
 bool cBEMissionInterface::isMissionAvailable(unsigned int missionID) const
 {
     int idx = getMissionIdx(missionID);
-    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable;
+    return cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable;
 }
 #endif
 
@@ -312,7 +312,7 @@ INCLUDE_ASM("be/beintmission", isMissionShowIcon__C19cBEMissionInterfaceUi);
 bool cBEMissionInterface::isMissionShowIcon(unsigned int missionID) const
 {
     int idx = getMissionIdx(missionID);
-    return cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon;
+    return cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon;
 }
 #endif
 
@@ -357,7 +357,7 @@ INCLUDE_ASM("be/beintmission", setIsLocked__19cBEMissionInterfaceUib);
 void cBEMissionInterface::setIsLocked(unsigned int missionID, bool value)
 {
     int idx = getMissionIdx(missionID);
-    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked = value;
+    cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsLocked = value;
 }
 #endif
 
@@ -366,7 +366,7 @@ INCLUDE_ASM("be/beintmission", setIsReady__19cBEMissionInterfaceUib);
 void cBEMissionInterface::setIsReady(unsigned int missionID, bool value)
 {
     int idx = getMissionIdx(missionID);
-    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady = value;
+    cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsReady = value;
 }
 #endif
 
@@ -375,7 +375,7 @@ INCLUDE_ASM("be/beintmission", setIsAvailable__19cBEMissionInterfaceUib);
 void cBEMissionInterface::setIsAvailable(unsigned int missionID, bool value)
 {
     int idx = getMissionIdx(missionID);
-    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable = value;
+    cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsAvailable = value;
 }
 #endif
 
@@ -384,7 +384,7 @@ INCLUDE_ASM("be/beintmission", setIsCompleted__19cBEMissionInterfaceUib);
 void cBEMissionInterface::setIsCompleted(unsigned int missionID, bool value)
 {
     int idx = getMissionIdx(missionID);
-    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted = value;
+    cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsCompleted = value;
 }
 #endif
 
@@ -393,7 +393,7 @@ INCLUDE_ASM("be/beintmission", setIsShowIcon__19cBEMissionInterfaceUib);
 void cBEMissionInterface::setIsShowIcon(unsigned int missionID, bool value)
 {
     int idx = getMissionIdx(missionID);
-    cBELibrary::profileLib[0][cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon = value;
+    cBELibrary::profileLib[0].charProfile[cBELibrary::getCharacterID(0)].mMissions[idx].bIsShowIcon = value;
 }
 #endif
 
@@ -493,7 +493,7 @@ int cBEMissionInterface::getNumberCompletedMissionsOnPeakByChar(int profile, eBE
     int count = 0;
     for (int i = 0; i < 88; i++) {
         if (cBELibrary::locationDB[cBELibrary::missionInfo[i].iLocationID].segmentID == peak) {
-            count += cBELibrary::profileLib[profile][character].mMissions[i].bIsCompleted;
+            count += cBELibrary::profileLib[profile].charProfile[character].mMissions[i].bIsCompleted;
         }
     }
     return count;
@@ -608,10 +608,10 @@ INCLUDE_ASM("be/beintmission", writeToReplayFrame__19cBEMissionInterfaceP15cRepl
 void cBEMissionInterface::writeToReplayFrame(cReplayFramePtr* frame)
 {
     int character = cBELibrary::getCharacterID(0);
-    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0][character].mCollectibles),
-                 sizeof(cBELibrary::profileLib[0][character].mCollectibles));
-    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0][character].mMissions),
-                 sizeof(cBELibrary::profileLib[0][character].mMissions));
+    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0].charProfile[character].mCollectibles),
+                 sizeof(cBELibrary::profileLib[0].charProfile[character].mCollectibles));
+    frame->write(reinterpret_cast<const char*>(cBELibrary::profileLib[0].charProfile[character].mMissions),
+                 sizeof(cBELibrary::profileLib[0].charProfile[character].mMissions));
     frame->write(reinterpret_cast<const char*>(&bIsActive), sizeof(bIsActive));
 }
 #endif
@@ -622,10 +622,10 @@ INCLUDE_ASM("be/beintmission", readFromReplayFrame__19cBEMissionInterfaceP15cRep
 void cBEMissionInterface::readFromReplayFrame(cReplayFramePtr* frame)
 {
     int character = cBELibrary::getCharacterID(0);
-    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0][character].mCollectibles),
-                sizeof(cBELibrary::profileLib[0][character].mCollectibles));
-    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0][character].mMissions),
-                sizeof(cBELibrary::profileLib[0][character].mMissions));
+    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0].charProfile[character].mCollectibles),
+                sizeof(cBELibrary::profileLib[0].charProfile[character].mCollectibles));
+    frame->read(reinterpret_cast<char*>(cBELibrary::profileLib[0].charProfile[character].mMissions),
+                sizeof(cBELibrary::profileLib[0].charProfile[character].mMissions));
     frame->read(reinterpret_cast<char*>(&bIsActive), sizeof(bIsActive));
 }
 #endif

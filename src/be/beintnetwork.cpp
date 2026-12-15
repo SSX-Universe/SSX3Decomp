@@ -64,14 +64,14 @@ void cBENetworkInterface::getSyncData(int player, void* data) const
     sync->rules.Bragging[0] = cBERules::mRules.Bragging[0];
     sync->rules.Bragging[1] = cBERules::mRules.Bragging[1];
     for (int i = 0; i < 525; i++) {
-        sync->slots[i] = cBELibrary::profileLib[player][character].Unknown290[i];
+        sync->slots[i] = cBELibrary::profileLib[player].charProfile[character].Unknown290[i];
     }
     for (int i = 0; i < 26; i++) {
-        sync->mScoreStats[i] = cBELibrary::profileLib[player][character].mScoreStats[i];
+        sync->mScoreStats[i] = cBELibrary::profileLib[player].charProfile[character].mScoreStats[i];
     }
-    sync->statDB = cBELibrary::profileLib[player][character].statDB;
+    sync->statDB = cBELibrary::profileLib[player].charProfile[character].statDB;
     for (int i = 0; i < 85; i++) {
-        sync->bagt.Slots[i] = cBELibrary::profileLib[player][character].UnknownBE6.Slots[i];
+        sync->bagt.Slots[i] = cBELibrary::profileLib[player].charProfile[character].UnknownBE6.Slots[i];
     }
 }
 #endif
@@ -99,17 +99,17 @@ void cBENetworkInterface::setSyncData(int player, void* data)
         cBERules::mRules.MyRules = sync->rules.MyRules;
     }
     cBERules::mRules.Bragging[player] = sync->rules.Bragging[player];
-    cBELibrary::profileLib[player][character].init(character, 1);
-    cBELibrary::profileLib[player][0].initAllAggression();
+    cBELibrary::profileLib[player].charProfile[character].init(character, 1);
+    cBELibrary::profileLib[player].charProfile[0].initAllAggression();
     for (int i = 0; i < 525; i++) {
-        cBELibrary::profileLib[player][character].Unknown290[i] = sync->slots[i];
+        cBELibrary::profileLib[player].charProfile[character].Unknown290[i] = sync->slots[i];
     }
     for (int i = 0; i < 26; i++) {
-        cBELibrary::profileLib[player][character].mScoreStats[i] = sync->mScoreStats[i];
+        cBELibrary::profileLib[player].charProfile[character].mScoreStats[i] = sync->mScoreStats[i];
     }
-    cBELibrary::profileLib[player][character].statDB = sync->statDB;
+    cBELibrary::profileLib[player].charProfile[character].statDB = sync->statDB;
     for (int i = 0; i < 85; i++) {
-        cBELibrary::profileLib[player][character].UnknownBE6.Slots[i] = sync->bagt.Slots[i];
+        cBELibrary::profileLib[player].charProfile[character].UnknownBE6.Slots[i] = sync->bagt.Slots[i];
     }
     cBE::getBE()->getInterface(kInt_BAGT)->discard();
 }
@@ -119,8 +119,8 @@ INCLUDE_ASM("be/beintnetwork", copyProfile__19cBENetworkInterfaceii);
 #ifdef SKIP_ASM
 void cBENetworkInterface::copyProfile(int source, int destination)
 {
-    cBEProfileLib* from = &cBELibrary::profileLib[source][0];
-    cBEProfileLib* to = &cBELibrary::profileLib[destination][0];
+    cBEProfileLib* from = &cBELibrary::profileLib[source].charProfile[0];
+    cBEProfileLib* to = &cBELibrary::profileLib[destination].charProfile[0];
     to->copy(from);
 }
 #endif
@@ -129,7 +129,7 @@ INCLUDE_ASM("be/beintnetwork", preInitBE__19cBENetworkInterface);
 #ifdef SKIP_ASM
 void cBENetworkInterface::preInitBE()
 {
-    cBELibrary::profileLib[2][0].initAll(0);
+    cBELibrary::profileLib[2].charProfile[0].initAll(0);
     if (!networkOpt.bIsHost) {
         cBELibrary::playerDB[1] = cBELibrary::playerDB[0];
         copyProfile(0, 1);
@@ -187,7 +187,7 @@ INCLUDE_ASM("be/beintnetwork", backupCharProfile__19cBENetworkInterfacei);
 // Saves the player's current character record and every player's settings.
 void cBENetworkInterface::backupCharProfile(int player)
 {
-    cBELibrary::profileLib[player][0].backupCharProfile(cBELibrary::playerDB[player].cCharacterID);
+    cBELibrary::profileLib[player].charProfile[0].backupCharProfile(cBELibrary::playerDB[player].cCharacterID);
     for (int i = 0; i < 6; i++) {
         BackupPlayerDB[i] = cBELibrary::playerDB[i];
     }
@@ -200,7 +200,7 @@ INCLUDE_ASM("be/beintnetwork", restoreCharProfile__19cBENetworkInterfacei);
 // drops the edits in the player and BAGT interfaces.
 void cBENetworkInterface::restoreCharProfile(int player)
 {
-    cBELibrary::profileLib[player][0].restoreCharProfile();
+    cBELibrary::profileLib[player].charProfile[0].restoreCharProfile();
     if (!networkOpt.bIsHost) {
         cBELibrary::playerDB[0] = cBELibrary::playerDB[1];
     }

@@ -200,21 +200,6 @@ void cUIListBox::updateLocale()
 
 INCLUDE_ASM("ui/uilistbox", render2D__10cUIListBoxff);
 #ifdef SKIP_ASM
-// tBxVertex with the position as plain floats: the PSP's position is a t4vect, which has no constructor, and retail
-// runs no constructor loop over these arrays. (The real name isn't known.)
-struct tListBoxVertex {
-    /* 0x00 */ float u;
-    /* 0x04 */ float v;
-    /* 0x08 */ float one;
-    /* 0x0C */ float pad;
-    /* 0x10 */ unsigned int r;
-    /* 0x14 */ unsigned int g;
-    /* 0x18 */ unsigned int b;
-    /* 0x1C */ unsigned int a;
-    /* 0x20 */ float p[4] __attribute__((aligned(16)));
-};
-
-// 94.20% (same behaviour): see docs/problematic_functions.md.
 // Draws the current entry (the first one for a callback list box). With the locale's text box flag set it also
 // outlines the box, or fills it when the text is wider than the box.
 void cUIListBox::render2D(float x, float y)
@@ -262,12 +247,12 @@ void cUIListBox::render2D(float x, float y)
     cUILocaleInterface* locale = getScreen()->getEngine()->getLocaleInterface();
     // Bit 2 of mAttrLocale (the PSP's isTextBoxFlag): retail tests it in the word that starts the object.
     if (locale && ((*reinterpret_cast<const int*>(locale) >> 26) & 1)) {
-        tListBoxVertex vertices[5];
         t3Vector corner = mPosition;
         corner.x += x;
         corner.y += y;
         applyPivot(&corner, mSize);
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
+        tBxVertex vertices[5];
         if (!tooWide) {
             for (unsigned int i = 0; i < 5; i++) {
                 vertices[i].one = 1.0f;
@@ -277,14 +262,13 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].r = 255;
                 vertices[i].g = 0;
                 vertices[i].b = 0;
-                *reinterpret_cast<t4Vector*>(vertices[i].p) = t4Vector(corner, 1.0f);
+                vertices[i].p = t4Vector(corner, 1.0f);
             }
-            vertices[1].p[0] += mSize.x;
-            vertices[2].p[0] += mSize.x;
-            vertices[2].p[1] += mSize.y;
-            vertices[3].p[1] += mSize.y;
-            cGraphicsMan::TheGraphicsMan->RenderLineStrip(
-                5, reinterpret_cast<const tBxVertex*>(vertices), 0);
+            vertices[1].p.x += mSize.x;
+            vertices[2].p.x += mSize.x;
+            vertices[2].p.y += mSize.y;
+            vertices[3].p.y += mSize.y;
+            cGraphicsMan::TheGraphicsMan->RenderLineStrip(5, vertices, 0);
         } else {
             cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
             for (unsigned int i = 0; i < 4; i++) {
@@ -295,14 +279,13 @@ void cUIListBox::render2D(float x, float y)
                 vertices[i].r = 128;
                 vertices[i].g = 0;
                 vertices[i].b = 0;
-                *reinterpret_cast<t4Vector*>(vertices[i].p) = t4Vector(corner, 1.0f);
+                vertices[i].p = t4Vector(corner, 1.0f);
             }
-            vertices[1].p[0] += mSize.x;
-            vertices[2].p[1] += mSize.y;
-            vertices[3].p[0] += mSize.x;
-            vertices[3].p[1] += mSize.y;
-            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(
-                4, reinterpret_cast<const tBxVertex*>(vertices), 0);
+            vertices[1].p.x += mSize.x;
+            vertices[2].p.y += mSize.y;
+            vertices[3].p.x += mSize.x;
+            vertices[3].p.y += mSize.y;
+            cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
         }
     }
 }

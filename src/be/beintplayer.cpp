@@ -87,7 +87,7 @@ bool cBENewPlayerInterface::isFirstTimeWC(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit;
+    return cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit;
 }
 #endif
 
@@ -97,7 +97,7 @@ void cBENewPlayerInterface::setIsFirstTimeWC(int rider, bool value)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit = value;
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].bFirstTimeWorldCircuit = value;
 }
 #endif
 
@@ -107,7 +107,7 @@ int cBENewPlayerInterface::isFirstTimeOnTrack(int rider, eBELocationID location)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return !cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].hasVisitedLocation(location);
+    return !cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].hasVisitedLocation(location);
 }
 #endif
 
@@ -117,7 +117,7 @@ void cBENewPlayerInterface::setFirstTimeOnTrack(bool firstTime, int rider, eBELo
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].setLocationVisited(location, !firstTime);
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].setLocationVisited(location, !firstTime);
 }
 #endif
 
@@ -127,7 +127,7 @@ bool cBENewPlayerInterface::hasVisitedPeakWC(int rider, eBEPeakID peak) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].hasVisitedPeak(peak);
+    return cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].hasVisitedPeak(peak);
 }
 #endif
 
@@ -138,7 +138,7 @@ bool cBENewPlayerInterface::hasPlayedEvent(int rider, eBELocationID location, eB
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
     cBECharProfileDB* record =
-        reinterpret_cast<cBECharProfileDB*>(&cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID]);
+        reinterpret_cast<cBECharProfileDB*>(&cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID]);
     return record->getScoreStats(location, gameEvent)->hasPlayed != 0;
 }
 #endif
@@ -150,9 +150,9 @@ bool cBENewPlayerInterface::isPeakLocked(int profile, eBECharacters character, e
 {
     if (peak != kPEAK_1) {
         if (peak == kPEAK_2) {
-            return cBELibrary::profileLib[profile][character].bPeak2Locked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked;
         }
-        return cBELibrary::profileLib[profile][character].bPeak3Locked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked;
     }
     return false;
 }
@@ -175,9 +175,9 @@ void cBENewPlayerInterface::setPeakLocked(int rider, eBEPeakID peak, bool locked
     int player = getPlayerID(rider);
     char character = tempPlayers[player].cCharacterID;
     if (peak == kPEAK_2) {
-        cBELibrary::profileLib[profile][character].bPeak2Locked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked = locked;
     } else {
-        cBELibrary::profileLib[profile][character].bPeak3Locked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked = locked;
     }
 }
 #endif
@@ -191,19 +191,19 @@ bool cBENewPlayerInterface::isRivalChallengePlayed(int rider, eBEPeakID peak, bo
     char character = tempPlayers[player].cCharacterID;
     if (isTime) {
         if (peak == kPEAK_1) {
-            return cBELibrary::profileLib[profile][character].bPeak1RivalTimeChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalTimeChallengePlayed;
         } else if (peak == kPEAK_2) {
-            return cBELibrary::profileLib[profile][character].bPeak2RivalTimeChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalTimeChallengePlayed;
         } else if (peak == kPEAK_3) {
-            return cBELibrary::profileLib[profile][character].bPeak3RivalTimeChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalTimeChallengePlayed;
         }
     } else {
         if (peak == kPEAK_1) {
-            return cBELibrary::profileLib[profile][character].bPeak1RivalPtsChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalPtsChallengePlayed;
         } else if (peak == kPEAK_2) {
-            return cBELibrary::profileLib[profile][character].bPeak2RivalPtsChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalPtsChallengePlayed;
         } else if (peak == kPEAK_3) {
-            return cBELibrary::profileLib[profile][character].bPeak3RivalPtsChallengePlayed;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalPtsChallengePlayed;
         }
     }
     return false;
@@ -219,19 +219,19 @@ void cBENewPlayerInterface::setRivalChallengePlayed(int rider, eBEPeakID peak, b
     char character = tempPlayers[player].cCharacterID;
     if (isTime) {
         if (peak == kPEAK_1) {
-            cBELibrary::profileLib[profile][character].bPeak1RivalTimeChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalTimeChallengePlayed = played;
         } else if (peak == kPEAK_2) {
-            cBELibrary::profileLib[profile][character].bPeak2RivalTimeChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalTimeChallengePlayed = played;
         } else if (peak == kPEAK_3) {
-            cBELibrary::profileLib[profile][character].bPeak3RivalTimeChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalTimeChallengePlayed = played;
         }
     } else {
         if (peak == kPEAK_1) {
-            cBELibrary::profileLib[profile][character].bPeak1RivalPtsChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1RivalPtsChallengePlayed = played;
         } else if (peak == kPEAK_2) {
-            cBELibrary::profileLib[profile][character].bPeak2RivalPtsChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2RivalPtsChallengePlayed = played;
         } else if (peak == kPEAK_3) {
-            cBELibrary::profileLib[profile][character].bPeak3RivalPtsChallengePlayed = played;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3RivalPtsChallengePlayed = played;
         }
     }
 }
@@ -245,20 +245,20 @@ bool cBENewPlayerInterface::isRivalEventLocked(int rider, eBECharacters characte
     if (isTime) {
         switch (peak) {
         case kPEAK_1:
-            return cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1TimeRCLocked;
         case kPEAK_2:
-            return cBELibrary::profileLib[profile][character].bPeak2TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2TimeRCLocked;
         case kPEAK_3:
-            return cBELibrary::profileLib[profile][character].bPeak3TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3TimeRCLocked;
         }
     } else {
         switch (peak) {
         case kPEAK_1:
-            return cBELibrary::profileLib[profile][character].bPeak1FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1FreeRCLocked;
         case kPEAK_2:
-            return cBELibrary::profileLib[profile][character].bPeak2FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2FreeRCLocked;
         case kPEAK_3:
-            return cBELibrary::profileLib[profile][character].bPeak3FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3FreeRCLocked;
         }
     }
     return false;
@@ -277,20 +277,20 @@ bool cBENewPlayerInterface::isRivalEventLocked(int rider)
     if (cBELibrary::raceDB.cGameMode == kGAMEMODE_TIMECHALLENGE) {
         switch (peak) {
         case kPEAK_1:
-            return cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1TimeRCLocked;
         case kPEAK_2:
-            return cBELibrary::profileLib[profile][character].bPeak2TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2TimeRCLocked;
         case kPEAK_3:
-            return cBELibrary::profileLib[profile][character].bPeak3TimeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3TimeRCLocked;
         }
     } else {
         switch (peak) {
         case kPEAK_1:
-            return cBELibrary::profileLib[profile][character].bPeak1FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak1FreeRCLocked;
         case kPEAK_2:
-            return cBELibrary::profileLib[profile][character].bPeak2FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak2FreeRCLocked;
         case kPEAK_3:
-            return cBELibrary::profileLib[profile][character].bPeak3FreeRCLocked;
+            return cBELibrary::profileLib[profile].charProfile[character].bPeak3FreeRCLocked;
         }
     }
     return false;
@@ -306,25 +306,25 @@ void cBENewPlayerInterface::setRivalEventLocked(int rider, eBECharacters charact
     if (isTime) {
         switch (peak) {
         case kPEAK_1:
-            cBELibrary::profileLib[profile][character].bPeak1TimeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1TimeRCLocked = locked;
             break;
         case kPEAK_2:
-            cBELibrary::profileLib[profile][character].bPeak2TimeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2TimeRCLocked = locked;
             break;
         case kPEAK_3:
-            cBELibrary::profileLib[profile][character].bPeak3TimeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3TimeRCLocked = locked;
             break;
         }
     } else {
         switch (peak) {
         case kPEAK_1:
-            cBELibrary::profileLib[profile][character].bPeak1FreeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak1FreeRCLocked = locked;
             break;
         case kPEAK_2:
-            cBELibrary::profileLib[profile][character].bPeak2FreeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2FreeRCLocked = locked;
             break;
         case kPEAK_3:
-            cBELibrary::profileLib[profile][character].bPeak3FreeRCLocked = locked;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3FreeRCLocked = locked;
             break;
         }
     }
@@ -347,17 +347,17 @@ bool cBENewPlayerInterface::isEventLocked(int rider, eBECharacters character, eB
     int profile = cBELibrary::getProfileIndex(rider);
     switch (gameEvent) {
     case kGAMEEVENT_TIME_PEAK1: // time challenge, peak 1
-        return cBELibrary::profileLib[profile][character].bPeak1TCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak1TCLocked;
     case kGAMEEVENT_TIME_PEAK2: // time challenge, peak 2
-        return cBELibrary::profileLib[profile][character].bPeak2TCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak2TCLocked;
     case kGAMEEVENT_TIME_PEAK3: // time challenge, peak 3
-        return cBELibrary::profileLib[profile][character].bPeak3TCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak3TCLocked;
     case kGAMEEVENT_POINTS_PEAK1: // freestyle challenge, peak 1
-        return cBELibrary::profileLib[profile][character].bPeak1FCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak1FCLocked;
     case kGAMEEVENT_POINTS_PEAK2: // freestyle challenge, peak 2
-        return cBELibrary::profileLib[profile][character].bPeak2FCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak2FCLocked;
     case kGAMEEVENT_POINTS_PEAK3: // freestyle challenge, peak 3
-        return cBELibrary::profileLib[profile][character].bPeak3FCLocked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak3FCLocked;
     default:
         return false;
     }
@@ -371,22 +371,22 @@ void cBENewPlayerInterface::setEventLocked(int rider, eBECharacters character, e
     int profile = cBELibrary::getProfileIndex(rider);
     switch (gameEvent) {
     case kGAMEEVENT_TIME_PEAK1: // time challenge, peak 1
-        cBELibrary::profileLib[profile][character].bPeak1TCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak1TCLocked = locked;
         break;
     case kGAMEEVENT_TIME_PEAK2: // time challenge, peak 2
-        cBELibrary::profileLib[profile][character].bPeak2TCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak2TCLocked = locked;
         break;
     case kGAMEEVENT_TIME_PEAK3: // time challenge, peak 3
-        cBELibrary::profileLib[profile][character].bPeak3TCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak3TCLocked = locked;
         break;
     case kGAMEEVENT_POINTS_PEAK1: // freestyle challenge, peak 1
-        cBELibrary::profileLib[profile][character].bPeak1FCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak1FCLocked = locked;
         break;
     case kGAMEEVENT_POINTS_PEAK2: // freestyle challenge, peak 2
-        cBELibrary::profileLib[profile][character].bPeak2FCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak2FCLocked = locked;
         break;
     case kGAMEEVENT_POINTS_PEAK3: // freestyle challenge, peak 3
-        cBELibrary::profileLib[profile][character].bPeak3FCLocked = locked;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak3FCLocked = locked;
         break;
     default:
         break;
@@ -401,7 +401,7 @@ eBELocationID cBENewPlayerInterface::getLastHub(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    return cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].locLastHub;
+    return cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].locLastHub;
 }
 #endif
 
@@ -412,7 +412,7 @@ void cBENewPlayerInterface::setLastHub(int rider, eBELocationID hub)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int player = getPlayerID(rider);
-    cBELibrary::profileLib[profile][tempPlayers[player].cCharacterID].locLastHub = hub;
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[player].cCharacterID].locLastHub = hub;
 }
 #endif
 
@@ -763,7 +763,7 @@ INCLUDE_ASM("be/beintplayer", getMessages__21cBENewPlayerInterfacei);
 #ifdef SKIP_ASM
 tMessageList* cBENewPlayerInterface::getMessages(int rider)
 {
-    return &cBELibrary::profileLib[cBELibrary::getProfileIndex(rider)][tempPlayers[getPlayerID(rider)].cCharacterID].Messages;
+    return &cBELibrary::profileLib[cBELibrary::getProfileIndex(rider)].charProfile[tempPlayers[getPlayerID(rider)].cCharacterID].Messages;
 }
 #endif
 
@@ -772,7 +772,7 @@ INCLUDE_ASM("be/beintplayer", getFlag__21cBENewPlayerInterfaceii);
 bool cBENewPlayerInterface::getFlag(int rider, int flag)
 {
     int profile = cBELibrary::getProfileIndex(rider);
-    return cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].getFlag(flag);
+    return cBELibrary::profileLib[profile].charProfile[tempPlayers[getPlayerID(rider)].cCharacterID].getFlag(flag);
 }
 #endif
 
@@ -781,7 +781,7 @@ INCLUDE_ASM("be/beintplayer", setFlag__21cBENewPlayerInterfaceiib);
 void cBENewPlayerInterface::setFlag(int rider, int flag, bool value)
 {
     int profile = cBELibrary::getProfileIndex(rider);
-    cBELibrary::profileLib[profile][tempPlayers[getPlayerID(rider)].cCharacterID].setFlag(flag, value);
+    cBELibrary::profileLib[profile].charProfile[tempPlayers[getPlayerID(rider)].cCharacterID].setFlag(flag, value);
 }
 #endif
 
@@ -790,7 +790,7 @@ INCLUDE_ASM("be/beintplayer", getNumRaceMedalsOnPeak__C21cBENewPlayerInterfacei9
 unsigned int cBENewPlayerInterface::getNumRaceMedalsOnPeak(int rider, eBEPeakID peak) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
-    return (cBELibrary::profileLib[profile] + tempPlayers[getPlayerID(rider)].cCharacterID)
+    return (cBELibrary::profileLib[profile].charProfile + tempPlayers[getPlayerID(rider)].cCharacterID)
         ->mPeakMainEventMedals[peak].uiNumRaceMedals;
 }
 #endif
@@ -800,7 +800,7 @@ INCLUDE_ASM("be/beintplayer", getNumFreestyleMedalsOnPeak__C21cBENewPlayerInterf
 unsigned int cBENewPlayerInterface::getNumFreestyleMedalsOnPeak(int rider, eBEPeakID peak) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
-    return (cBELibrary::profileLib[profile] + tempPlayers[getPlayerID(rider)].cCharacterID)
+    return (cBELibrary::profileLib[profile].charProfile + tempPlayers[getPlayerID(rider)].cCharacterID)
         ->mPeakMainEventMedals[peak].uiNumFreeStyleMedals;
 }
 #endif
@@ -811,11 +811,11 @@ void cBENewPlayerInterface::setDifficultyLevel(int level, bool race)
 {
     int character = cBELibrary::getCharacterID(0);
     if (race) {
-        cBELibrary::profileLib[0][character].RaceDifficulty = level;
-        cBELibrary::profileLib[0][character].RaceDifference = 0;
+        cBELibrary::profileLib[0].charProfile[character].RaceDifficulty = level;
+        cBELibrary::profileLib[0].charProfile[character].RaceDifference = 0;
     } else {
-        cBELibrary::profileLib[0][character].FreestyleDifficulty = level;
-        cBELibrary::profileLib[0][character].FreestyleDifference = 0;
+        cBELibrary::profileLib[0].charProfile[character].FreestyleDifficulty = level;
+        cBELibrary::profileLib[0].charProfile[character].FreestyleDifference = 0;
     }
 }
 #endif
@@ -826,8 +826,8 @@ int cBENewPlayerInterface::getDifficultyLevel(bool race) const
 {
     int character = cBELibrary::getCharacterID(0);
     if (race)
-        return cBELibrary::profileLib[0][character].RaceDifficulty;
-    return cBELibrary::profileLib[0][character].FreestyleDifficulty;
+        return cBELibrary::profileLib[0].charProfile[character].RaceDifficulty;
+    return cBELibrary::profileLib[0].charProfile[character].FreestyleDifficulty;
 }
 #endif
 
@@ -841,11 +841,11 @@ void cBENewPlayerInterface::raiseDifficulty(int race)
     short difficulty;
     short difference;
     if (race) {
-        difficulty = cBELibrary::profileLib[profile][character].RaceDifficulty;
-        difference = cBELibrary::profileLib[profile][character].RaceDifference;
+        difficulty = cBELibrary::profileLib[profile].charProfile[character].RaceDifficulty;
+        difference = cBELibrary::profileLib[profile].charProfile[character].RaceDifference;
     } else {
-        difficulty = cBELibrary::profileLib[profile][character].FreestyleDifficulty;
-        difference = cBELibrary::profileLib[profile][character].FreestyleDifference;
+        difficulty = cBELibrary::profileLib[profile].charProfile[character].FreestyleDifficulty;
+        difference = cBELibrary::profileLib[profile].charProfile[character].FreestyleDifference;
     }
     difference++;
     if (difference > 1) {
@@ -855,11 +855,11 @@ void cBENewPlayerInterface::raiseDifficulty(int race)
         difference = 0;
     }
     if (race) {
-        cBELibrary::profileLib[profile][character].RaceDifficulty = difficulty;
-        cBELibrary::profileLib[profile][character].RaceDifference = difference;
+        cBELibrary::profileLib[profile].charProfile[character].RaceDifficulty = difficulty;
+        cBELibrary::profileLib[profile].charProfile[character].RaceDifference = difference;
     } else {
-        cBELibrary::profileLib[profile][character].FreestyleDifficulty = difficulty;
-        cBELibrary::profileLib[profile][character].FreestyleDifference = difference;
+        cBELibrary::profileLib[profile].charProfile[character].FreestyleDifficulty = difficulty;
+        cBELibrary::profileLib[profile].charProfile[character].FreestyleDifference = difference;
     }
 }
 #endif
@@ -874,11 +874,11 @@ void cBENewPlayerInterface::lowerDifficulty(int race)
     short difficulty;
     short difference;
     if (race) {
-        difficulty = cBELibrary::profileLib[profile][character].RaceDifficulty;
-        difference = cBELibrary::profileLib[profile][character].RaceDifference;
+        difficulty = cBELibrary::profileLib[profile].charProfile[character].RaceDifficulty;
+        difference = cBELibrary::profileLib[profile].charProfile[character].RaceDifference;
     } else {
-        difficulty = cBELibrary::profileLib[profile][character].FreestyleDifficulty;
-        difference = cBELibrary::profileLib[profile][character].FreestyleDifference;
+        difficulty = cBELibrary::profileLib[profile].charProfile[character].FreestyleDifficulty;
+        difference = cBELibrary::profileLib[profile].charProfile[character].FreestyleDifference;
     }
     difference--;
     if (difference < -1) {
@@ -888,11 +888,11 @@ void cBENewPlayerInterface::lowerDifficulty(int race)
         difference = 0;
     }
     if (race) {
-        cBELibrary::profileLib[profile][character].RaceDifficulty = difficulty;
-        cBELibrary::profileLib[profile][character].RaceDifference = difference;
+        cBELibrary::profileLib[profile].charProfile[character].RaceDifficulty = difficulty;
+        cBELibrary::profileLib[profile].charProfile[character].RaceDifference = difference;
     } else {
-        cBELibrary::profileLib[profile][character].FreestyleDifficulty = difficulty;
-        cBELibrary::profileLib[profile][character].FreestyleDifference = difference;
+        cBELibrary::profileLib[profile].charProfile[character].FreestyleDifficulty = difficulty;
+        cBELibrary::profileLib[profile].charProfile[character].FreestyleDifference = difference;
     }
 }
 #endif
@@ -904,9 +904,9 @@ short getFirstPlayerDifficulty(int unused, int mode)
 {
     int character = cBELibrary::getCharacterID(0);
     if (mode) {
-        return cBELibrary::profileLib[0][character].RaceDifference;
+        return cBELibrary::profileLib[0].charProfile[character].RaceDifference;
     }
-    return cBELibrary::profileLib[0][character].FreestyleDifference;
+    return cBELibrary::profileLib[0].charProfile[character].FreestyleDifference;
 }
 #endif
 

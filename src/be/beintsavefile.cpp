@@ -125,7 +125,7 @@ char* cBESaveInterface::generateSaveProfile(int player)
     cBEInterface* interface;
     strncpy(out, cBELibrary::playerDB[player].strUserName, sizeof(cBELibrary::playerDB[player].strUserName));
     out += sizeof(cBELibrary::playerDB[player].strUserName);
-    memcpy(out, cBELibrary::profileLib[player], sizeof(cBELibrary::profileLib[player]));
+    memcpy(out, cBELibrary::profileLib[player].charProfile, sizeof(cBELibrary::profileLib[player]));
     out += sizeof(cBELibrary::profileLib[player]);
     memcpy(out, &cBELibrary::playerDB[player].cCharacterID, sizeof(cBELibrary::playerDB[player].cCharacterID));
     out += sizeof(cBELibrary::playerDB[player].cCharacterID);
@@ -205,20 +205,20 @@ bool cBESaveInterface::loadSaveProfile(char* data, int player)
     }
     short* tables[10];
     for (int i = 0; i < 10; i++) {
-        tables[i] = cBELibrary::profileLib[player][i].Unknown288;
+        tables[i] = cBELibrary::profileLib[player].charProfile[i].Unknown288;
     }
     char* in = data;
     strncpy(cBELibrary::playerDB[player].strUserName, in, sizeof(cBELibrary::playerDB[player].strUserName));
     in += sizeof(cBELibrary::playerDB[player].strUserName);
-    memcpy(cBELibrary::profileLib[player], in, sizeof(cBELibrary::profileLib[player]));
+    memcpy(cBELibrary::profileLib[player].charProfile, in, sizeof(cBELibrary::profileLib[player]));
     in += sizeof(cBELibrary::profileLib[player]);
     memcpy(&cBELibrary::playerDB[player].cCharacterID, in, sizeof(cBELibrary::playerDB[player].cCharacterID));
     cBENewPlayerInterface::getThis()->discard();
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();
     for (int j = 0; j < 10; j++) {
-        cBELibrary::profileLib[player][j].Unknown288 = tables[j];
-        cBELibrary::profileLib[player][j].restoreEquipped();
+        cBELibrary::profileLib[player].charProfile[j].Unknown288 = tables[j];
+        cBELibrary::profileLib[player].charProfile[j].restoreEquipped();
     }
     return true;
 }

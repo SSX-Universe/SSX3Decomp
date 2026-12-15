@@ -428,7 +428,7 @@ INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDIN
 #ifdef SKIP_ASM
 extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
-// 99.29%: one sprintf argument is set up in a different order, see docs/problematic_functions.md.
+// 98.89%: one sprintf argument is set up in a different order, see docs/problematic_functions.md.
 // Fills the final standings the first time the screen comes up: the track and event title, the results title for
 // the game path, each rider's name with their time or score (DNF for a human who gave up), the help line, the medal
 // and the overlay menu options (only the leave option in a network game).

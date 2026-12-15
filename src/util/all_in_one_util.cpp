@@ -6,7 +6,6 @@
 #include "common.h"
 #include "confman/cfm_sav.h"
 #include "worldpainter/worldpainterlayer.h"
-#include "worldpainter/worldpainterquery.h"
 
 INCLUDE_ASM("util/all_in_one_util", func_002D2948__FPCce);
 #ifdef SKIP_ASM
@@ -70,6 +69,8 @@ tARGB kGraphBackColor(1.0f, 0.6f, 0.6f, 0.9f);
 tARGB kGraphLineColor(1.0f, 0.0f, 0.0f, 0.0f);
 tARGB kGraphCursorColor(1.0f, 0.9f, 0.9f, 0.4f);
 #endif
+
+#include "worldpainter/worldpainterquery.h"
 
 
 INCLUDE_ASM("util/all_in_one_util", func_002D2988__Fii);

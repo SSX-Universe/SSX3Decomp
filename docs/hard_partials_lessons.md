@@ -172,7 +172,7 @@ and DevvyDont's FocusCallback::operator().
   locals before any block locals. If retail places N contiguous ints at a 4-byte-aligned offset AFTER every inner
   block's address-taken locals, they were N separate scalar `int` variables spilled by reload, not an array.
   Similarly, declaring two address-taken locals (`at`, `left`) in one order and assigning them in the opposite order
-  matches stack slots while flipping their store order. **RCMP::AV_SUBTITLE_ARRAY::Init 86.10% → 95.31%.**
+  matches stack slots while flipping their store order. **RCMP::AV_SUBTITLE_ARRAY::Init 86.10% → 96.02%** (moving `int n = count - 1;` after `rcmp_sys.Alloc(...)` also placed `addiu -2` in the `jalr` delay slot, +0.71%).
 
 ### 3.9 Copies at a join and gcse copy propagation
 A copy `b = a` across a join survives only if `a` or `b` is set again later in the same block. Otherwise gcse
@@ -350,6 +350,12 @@ When a static initialiser (`__sti__*`) stores `&gObj` into a global pointer `gpO
 would be emitted as static data), `gObj`'s class has an inline constructor `T() { gpObj = this; }`. Also check matrix/struct
 constructor store order (column-major vs row-major) when static initialiser stores are only reordered.
 **Matched `bx/dynamicmem_tail` `func_00320550__Fii` (80.66% → MATCH).**
+- When a static initialiser (`__sti__*`) constructs objects in a different order from retail, check header `#include`
+  placement for headers that define file-scope statics (like `worldpainter/worldpainterquery.h`). Moving
+  `#include "worldpainter/worldpainterquery.h"` to its exact retail position jumped `util/all_in_one_util`
+  `func_002D2988` from **46.14% → 76.61%** and, paired with `struct tBEProfileRow { cBEProfileLib charProfile[10]; };`
+  (direct `.charProfile[...]` member access in all 13 `be/` users instead of `operator[]`, keeping 0 regressions and
+  reproducing retail's 3×10 nested destructor loop), matched **`be/all_in_one_be` `func_0015B028` (50.02% → MATCH)**.
 
 ### 5.12 Vector operators, inner scopes, and switch-selected pointers in large HUD/render functions
 In large functions with many `t2Vector`/`tARGB` locals (`cOVStateHUD1P::onRender2D`):
@@ -364,6 +370,26 @@ In large functions with many `t2Vector`/`tARGB` locals (`cOVStateHUD1P::onRender
   whereas direct `defs[K].` recomputes `addiu reg, defs, K*sizeof` on demand and frees the saved register. Replacing 13
   such `def` locals plus changing `signed char letter = 0;` to `int letter = 0;` pushed **cOVStateHUD1P::onRender2D
   84.69% → 93.73%** (frame `-0x480` → retail `-0x470`, 19668 vs 19712 bytes).
+
+### 5.13 Empty array-constructor loops deleted before a branch (`tBxVertex[N]`)
+When a local array of a type with an empty default constructor (such as `tBxVertex vertices[5]`, whose `t4Vector` member
+has an empty constructor) is declared **immediately before an `if/else` branch**, GCC 2.95's loop optimizer deletes the
+empty `for (i = N - 1; i != -1; i--)` constructor loop itself, **but leaves its three setup instructions**
+(`addiu a2, sp, offset; addiu a3, zero, -1; addiu a1, zero, N - 1`) dead before the branch. Those dead setup
+instructions also pin the array base pointer in `a2` across both branches, so both branch loops compute their end
+pointer as `a2 + size` instead of a constant `sp + end`. If the array is declared earlier (before a function call) or
+replaced with a plain-float fake struct, those setup instructions either keep the `bne` loop or vanish entirely.
+**Matched `cUIListBox::render2D` (94.20% → MATCH, removing `tListBoxVertex`).**
+
+### 5.14 Branch-scoped locals for stack reuse and `bool` materialisation
+- Declaring stack-allocated structs (`tARGB colour; tARGB lightMapColour;`) inside only the `if`/`else` branches that
+  use them lets a later large local (`cIrradiance light`, 0xA0 bytes) reuse their stack slots at `0x0(sp)`, shrinking
+  the frame to retail's exact size and freeing saved registers.
+- Materialising a float comparison into a `bool` (`bool inTunnel = m_state[id].m_inTunnel > 0.1f; if (inTunnel)`)
+  reproduces retail's `bc1t; li a0, 1; move a0, 0; beqz a0`.
+- Avoiding an intermediate pointer local (`rider->AirPredictor->...` directly) reproduces retail's double load of the
+  pointer across an `if (rider->AirPredictor->isSimDone())` guard.
+**cRenderStateMan::update 93.33% → 97.71%.**
 
 ## 6. Tools
 
@@ -439,15 +465,21 @@ submission.
 | SNDI_midiparsenoteon | 94.54% → 98.93% | `unsigned short` intermediate preserving 16-bit mask (5.9) |
 | iSPCH_AddEvent | 95.23% → 97.40% | load order of two call-crossing locals (5.9) |
 | LobbyMSort | 80.08% → 91.06% | `<= 0` polarity, `for (pass = 0; ...)` and folded merge test (5.10) |
-| RCMP::AV_SUBTITLE_ARRAY::Init | 86.10% → 95.31% | 13 scalar `int`s instead of array (3.8), shared `index`, offset scan, assign order |
+| RCMP::AV_SUBTITLE_ARRAY::Init | 86.10% → 96.02% | 13 scalar `int`s instead of array (3.8), shared `index`, offset scan, assign order, `int n = count - 1;` after `Alloc` |
 | cPS2GraphicsMan::DrawScreenTintPass | 74.68% → 77.72% | `x, y, left, u` declared before buffer pages + `u += 32; left += 32` (3.8, 3.9) |
 | bx/dynamicmem_tail `func_00320550__Fii` | 80.66% → MATCH | `tIopLoader() { gpIopLoader = this; }` + column-order `t3Matrix` ctor (5.11) |
 | SNDPLATFORM_set3dpos | 21.48% → 90.07% | function-scope `layout = 0`, no `if` wrapper around `for (j)` loop, `if` instead of `? K : 0` (4.4) |
 | cOVStateHUD1P::onRender2D | 84.69% → 93.73% | `glowing` polarity + inner globe scope, `t2Vector` ops, per-case `renderBitmap` in `case 3/2/1/0:` reusing `one` (`-0x470` frame, 5.1), inline `i \| 2`, direct `defs[K].` instead of `const tHUDDef* def = &defs[K];` (+1.53%), `int letter = 0;`, `buf`/`lines` order, precomputed `mins/secs`, clean `BuildUber` `for` loop (5.12) |
 | cPS2GraphicsMan::WriteFogDraw | 77.70% → 80.71% | walked `int stripX = x; stripX += 32` matching `WriteFogBlend`'s strip loop (3.9) |
-| cAnimModel::blend | 88.70% → 90.21% | `morphIndex` local + `float invW = 1.0f - w;` outside inner morph loop drops `fs1` hoist (4.4) |
+| cAnimModel::blend | 88.70% → 96.16% | `morphIndex` local + `invW = 1.0f - w` outside morph loop (4.4); direct `levels[l]`/`levels[numLevels]` instead of `tChanMask&` refs + `Weights[f] = 0.0f` after `Total`/`Pending` (+5.33%); `DecodeQuat` `ab = ax * a.y` CSE + `x, y, z, w` store order (+0.62%) |
 | cRailModifier::buildXform | 96.61% → MATCH | PSP `animscalemult(local, scale, parent)` overload (fixing reversed multiply), block-scoped `scaledOffset`, `cRailSpaceNode()` default ctor + `cRailSpaceNode* Node` (5.8) |
 | CDVD_readstep | 88.86% → 89.41% | `int remain = entry->Size - offset; int length = remain >= size ? size : remain;` matches `a5`/`a6` and `read->Dest = data` in `beqz` delay slot |
+| cPS2GraphicsMan::RenderModel | 93.36% → 95.24% | `slot->State.Unknown8` before `key.Value` + `mpDeferMan` reload (+1.07%); fixed transposed `turn` matrix in column-major `t4Matrix(16 floats)` ctor (+0.42%); inline `min`/`max`/`centre` in `toModel` aligning `0x30..0x50(sp)` (+0.39%) |
+| cUIListBox::render2D | 94.20% → MATCH | real `tBxVertex vertices[5]` declared right after `SetDrawLayer` before `if (!tooWide)` (5.13) |
+| cRenderStateMan::update | 93.33% → 97.71% | branch-scoped `colour`/`lightMapColour` (`0x330` frame), `bool inTunnel`, direct `rider->AirPredictor->...` (5.14) |
+| cInstanceNode::buildMeshMat | 99.48% → MATCH | PSP `animscalemult(child, scale, parent)` inline returning `child * scaled` with `scaledOffset` before `offset` + block-scoped first-mesh `scaledOffset` (`0x160` frame, 5.8) |
+| be/all_in_one_be `func_0015B028` | 50.02% → MATCH | `tBEProfileRow profileLib[3]` (`charProfile[10]`, direct member access in 13 `be/` users, 0 regressions) + `#include "worldpainter/worldpainterquery.h"` in retail position (5.11) |
+| util/all_in_one_util `func_002D2988` | 46.14% → 76.61% | `#include "worldpainter/worldpainterquery.h"` moved after curves & menu colours (5.11) |
 
 ## Using the GameCube build (2026-12-14)
 

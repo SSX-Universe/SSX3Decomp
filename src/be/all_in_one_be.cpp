@@ -12,7 +12,6 @@
 #include "be/bedbreward.h"
 #include "be/beintreward.h"
 #include "be/berules.h"
-#include "worldpainter/worldpainterquery.h"
 #include "be/beintbagt.h"
 
 INCLUDE_ASM("be/all_in_one_be", func_0015AFE8__FPCce);
@@ -35,12 +34,13 @@ static tAnimID kAnimIDInvalid(-1, -1);
 // The back end's statics, in retail's order (PSP: __sti__all_in_one_be_cpp builds the same objects).
 cBXString cBENewRaceInterface::commandLineTrack("");
 cBEBoltDB gBoltDB;
-cBEProfileLib cBELibrary::profileLib[3][10];
+tBEProfileRow cBELibrary::profileLib[3];
 cBERewardDB cBELibrary::rewardDB;
 cBEUserAwards cBELibrary::userAwards;
 cBERules gBERules; // PSP name; its constructor resets the rules
 #endif
 
+#include "worldpainter/worldpainterquery.h"
 
 #ifdef SKIP_ASM
 cBEProfileLib cBEProfileLib::BackupCharProfile;

@@ -93,7 +93,7 @@ INCLUDE_ASM("be/beintbolt", getSlotAt__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
 tBEProfileSlot* cBEBoltInterface::getSlotAt(int profile, int character, int index)
 {
-    return cBELibrary::profileLib[profile][character].getSlotAt(index);
+    return cBELibrary::profileLib[profile].charProfile[character].getSlotAt(index);
 }
 #endif
 
@@ -111,8 +111,8 @@ INCLUDE_ASM("be/beintbolt", getSlots__16cBEBoltInterfaceiiPi);
 #ifdef SKIP_ASM
 tBEProfileSlot* cBEBoltInterface::getSlots(int profile, int character, int* count)
 {
-    *count = cBELibrary::profileLib[profile][character].getNumSlots();
-    return cBELibrary::profileLib[profile][character].getSlots();
+    *count = cBELibrary::profileLib[profile].charProfile[character].getNumSlots();
+    return cBELibrary::profileLib[profile].charProfile[character].getSlots();
 }
 #endif
 
@@ -228,8 +228,8 @@ INCLUDE_ASM("be/beintbolt", getSlotsWithFlags__16cBEBoltInterfaceiiiP14tBEProfil
 // Copies the slots with all of mask's flags into list and returns how many.
 int cBEBoltInterface::getSlotsWithFlags(int profile, int character, int mask, tBEProfileSlot* list)
 {
-    int num = cBELibrary::profileLib[profile][character].getNumSlots();
-    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
+    int num = cBELibrary::profileLib[profile].charProfile[character].getNumSlots();
+    tBEProfileSlot* slot = cBELibrary::profileLib[profile].charProfile[character].getSlots();
     int count = 0;
     for (int i = 0; i < num; i++, slot++) {
         if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {
@@ -245,8 +245,8 @@ INCLUDE_ASM("be/beintbolt", getNumSlotsWithFlags__16cBEBoltInterfaceiii);
 #ifdef SKIP_ASM
 int cBEBoltInterface::getNumSlotsWithFlags(int profile, int character, int mask)
 {
-    int num = cBELibrary::profileLib[profile][character].getNumSlots();
-    tBEProfileSlot* slot = cBELibrary::profileLib[profile][character].getSlots();
+    int num = cBELibrary::profileLib[profile].charProfile[character].getNumSlots();
+    tBEProfileSlot* slot = cBELibrary::profileLib[profile].charProfile[character].getSlots();
     int count = 0;
     for (int i = 0; i < num; i++, slot++) {
         if ((static_cast<unsigned short>(slot->Unknown2) & mask) == mask) {

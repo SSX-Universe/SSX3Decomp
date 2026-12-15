@@ -519,7 +519,7 @@ INCLUDE_ASM("be/beintreward", getNumOwnedCheatChars__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getNumOwnedCheatChars(int profile, int character) const
 {
-    return countOwnedRewards(20, cBELibrary::profileLib[profile][character].bCheatChars);
+    return countOwnedRewards(20, cBELibrary::profileLib[profile].charProfile[character].bCheatChars);
 }
 #endif
 
@@ -627,10 +627,10 @@ INCLUDE_ASM("be/beintreward", isPeakLocked__C18cBERewardInterfaceiii);
 bool cBERewardInterface::isPeakLocked(int profile, int character, int peak) const
 {
     if (peak == 1) {
-        return cBELibrary::profileLib[profile][character].bPeak2Locked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked;
     }
     if (peak == 2) {
-        return cBELibrary::profileLib[profile][character].bPeak3Locked;
+        return cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked;
     }
     return false;
 }
@@ -671,7 +671,7 @@ INCLUDE_ASM("be/beintreward", isPosterOwned__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isPosterOwned(int profile, int character, int index) const
 {
-    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bPosters);
+    return isRewardOwned(index, cBELibrary::profileLib[profile].charProfile[character].bPosters);
 }
 #endif
 
@@ -679,7 +679,7 @@ INCLUDE_ASM("be/beintreward", isTradingCardOwned__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isTradingCardOwned(int profile, int character, int index) const
 {
-    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bTradingCards);
+    return isRewardOwned(index, cBELibrary::profileLib[profile].charProfile[character].bTradingCards);
 }
 #endif
 
@@ -687,7 +687,7 @@ INCLUDE_ASM("be/beintreward", isConceptArtOwned__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isConceptArtOwned(int profile, int character, int index) const
 {
-    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bConceptArts);
+    return isRewardOwned(index, cBELibrary::profileLib[profile].charProfile[character].bConceptArts);
 }
 #endif
 
@@ -695,7 +695,7 @@ INCLUDE_ASM("be/beintreward", isToyOwned__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isToyOwned(int profile, int character, int index) const
 {
-    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bToys);
+    return isRewardOwned(index, cBELibrary::profileLib[profile].charProfile[character].bToys);
 }
 #endif
 
@@ -703,7 +703,7 @@ INCLUDE_ASM("be/beintreward", isVideoOwned__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 bool cBERewardInterface::isVideoOwned(int profile, int character, int index) const
 {
-    return isRewardOwned(index, cBELibrary::profileLib[profile][character].bVideos);
+    return isRewardOwned(index, cBELibrary::profileLib[profile].charProfile[character].bVideos);
 }
 #endif
 
@@ -723,7 +723,7 @@ INCLUDE_ASM("be/beintreward", isCheatCharOwned__C18cBERewardInterfaceiii);
 // Cheat character IDs start at 10.
 bool cBERewardInterface::isCheatCharOwned(int profile, int character, int cheatChar) const
 {
-    return isRewardOwned(cheatChar - 10, cBELibrary::profileLib[profile][character].bCheatChars);
+    return isRewardOwned(cheatChar - 10, cBELibrary::profileLib[profile].charProfile[character].bCheatChars);
 }
 #endif
 
@@ -887,7 +887,7 @@ INCLUDE_ASM("be/beintreward", getNumOwnedSongs__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getNumOwnedSongs(int profile, int character) const
 {
-    return countOwnedRewards(64, reinterpret_cast<const char*>(&cBELibrary::profileLib[profile][character].UnknownF70));
+    return countOwnedRewards(64, reinterpret_cast<const char*>(&cBELibrary::profileLib[profile].charProfile[character].UnknownF70));
 }
 #endif
 
@@ -895,7 +895,7 @@ INCLUDE_ASM("be/beintreward", getNumSongsInPlayList__C18cBERewardInterfaceii);
 #ifdef SKIP_ASM
 int cBERewardInterface::getNumSongsInPlayList(int profile, int character) const
 {
-    return countOwnedRewards(64, cBELibrary::profileLib[profile][character].UnknownF78);
+    return countOwnedRewards(64, cBELibrary::profileLib[profile].charProfile[character].UnknownF78);
 }
 #endif
 
@@ -1175,17 +1175,17 @@ void cBERewardInterface::awardUserPeakPass(int profile, int character, int award
     case kPEAK_1:
         break;
     case kPEAK_3: {
-        bool locked3 = cBELibrary::profileLib[profile][character].bPeak3Locked;
+        bool locked3 = cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked;
         if (locked3) {
-            cBELibrary::profileLib[profile][character].bPeak3Locked = 0;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked = 0;
             awards.setAward(award, 2, character * 3 + 2);
         }
         }
         // fall through
     case kPEAK_2: {
-        bool locked2 = cBELibrary::profileLib[profile][character].bPeak2Locked;
+        bool locked2 = cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked;
         if (locked2) {
-            cBELibrary::profileLib[profile][character].bPeak2Locked = 0;
+            cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked = 0;
             awards.setAward(award, 2, character * 3 + 1);
         }
         break;
@@ -1510,7 +1510,7 @@ INCLUDE_ASM("be/beintreward", awardUser__C18cBERewardInterfaceiii);
 #ifdef SKIP_ASM
 void cBERewardInterface::awardUser(int profile, int character, int award) const
 {
-    cBEProfileLib& career = cBELibrary::profileLib[profile][character];
+    cBEProfileLib& career = cBELibrary::profileLib[profile].charProfile[character];
     cBEUserAwards& awards = cBELibrary::userAwards;
     int cards[4] = { -1, -1, -1, -1 };
     int arts[2] = { -1, -1 };

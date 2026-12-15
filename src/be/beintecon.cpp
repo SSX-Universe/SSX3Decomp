@@ -27,7 +27,7 @@ int cBEEconInterface::getMoney(int profile, eBECharacters character) const
     if (profile >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile][character].mMoney;
+    return cBELibrary::profileLib[profile].charProfile[character].mMoney;
 }
 #endif
 
@@ -37,7 +37,7 @@ int cBEEconInterface::getMoney(int aiIndex) const
 {
     int profile = cBELibrary::getProfileIndex(aiIndex);
     int character = cBELibrary::getCharacterID(aiIndex);
-    return cBELibrary::profileLib[profile][character].mMoney;
+    return cBELibrary::profileLib[profile].charProfile[character].mMoney;
 }
 #endif
 
@@ -49,7 +49,7 @@ unsigned int cBEEconInterface::getTotalMoneyEarned(int profile, eBECharacters ch
     if (profile >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile][character].mTotalMoneyEarned;
+    return cBELibrary::profileLib[profile].charProfile[character].mTotalMoneyEarned;
 }
 #endif
 
@@ -60,7 +60,7 @@ unsigned int cBEEconInterface::getTotalMoneyEarned(int rider) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return cBELibrary::profileLib[profile][character].mTotalMoneyEarned;
+    return cBELibrary::profileLib[profile].charProfile[character].mTotalMoneyEarned;
 }
 #endif
 
@@ -69,7 +69,7 @@ INCLUDE_ASM("be/beintecon", setMoney__16cBEEconInterfaceiii);
 void cBEEconInterface::setMoney(int profile, int character, int money)
 {
     if (profile < 2) {
-        cBELibrary::profileLib[profile][character].mMoney = money;
+        cBELibrary::profileLib[profile].charProfile[character].mMoney = money;
     }
 }
 #endif
@@ -82,8 +82,8 @@ int cBEEconInterface::addMoney(int profile, int character, int amount)
     if (profile >= 2) {
         return 0;
     }
-    int money = cBELibrary::profileLib[profile][character].mMoney += amount;
-    cBELibrary::profileLib[profile][character].mTotalMoneyEarned += amount;
+    int money = cBELibrary::profileLib[profile].charProfile[character].mMoney += amount;
+    cBELibrary::profileLib[profile].charProfile[character].mTotalMoneyEarned += amount;
     return money;
 }
 #endif
@@ -106,7 +106,7 @@ int cBEEconInterface::reduceMoney(int profile, eBECharacters character, unsigned
     if (profile >= 2) {
         return 0;
     }
-    return cBELibrary::profileLib[profile][character].mMoney -= amount;
+    return cBELibrary::profileLib[profile].charProfile[character].mMoney -= amount;
 }
 #endif
 
@@ -121,9 +121,9 @@ bool cBEEconInterface::getPeakPass(int profile, eBECharacters character, eBEPeak
     }
     pass = !pass; // now the lock bit
     if (peak == kPEAK_2) {
-        cBELibrary::profileLib[profile][character].bPeak2Locked = pass;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak2Locked = pass;
     } else if (peak == kPEAK_3) {
-        cBELibrary::profileLib[profile][character].bPeak3Locked = pass;
+        cBELibrary::profileLib[profile].charProfile[character].bPeak3Locked = pass;
     }
     return true;
 }
@@ -143,29 +143,29 @@ bool cBEEconInterface::buyAttribute(int profile, eBECharacters character, int at
     if (profile >= 2) {
         return false;
     }
-    int money = cBELibrary::profileLib[profile][character].mMoney;
+    int money = cBELibrary::profileLib[profile].charProfile[character].mMoney;
     signed char* level = 0;
     switch (attribute) {
     case kATTRIB_SPEED:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpeed;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpeed;
         break;
     case kATTRIB_ACCEL:
-        level = &cBELibrary::profileLib[profile][character].statDB.cAccel;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cAccel;
         break;
     case kATTRIB_TRICK:
-        level = &cBELibrary::profileLib[profile][character].statDB.cTrick;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cTrick;
         break;
     case kATTRIB_EDGING:
-        level = &cBELibrary::profileLib[profile][character].statDB.cEdging;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cEdging;
         break;
     case kATTRIB_SPIN:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpin;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpin;
         break;
     case kATTRIB_TOUGH:
-        level = &cBELibrary::profileLib[profile][character].statDB.cToughness;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cToughness;
         break;
     case kATTRIB_STAB:
-        level = &cBELibrary::profileLib[profile][character].statDB.cStability;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
         break;
     }
     int cost = getAttribCost(*level / 5 - 1);
@@ -173,7 +173,7 @@ bool cBEEconInterface::buyAttribute(int profile, eBECharacters character, int at
         return false;
     }
     if (*level != 55) {
-        cBELibrary::profileLib[profile][character].mMoney -= cost;
+        cBELibrary::profileLib[profile].charProfile[character].mMoney -= cost;
         (*level)++;
         cBEStatInterface::getThis()->discard();
         return true;
@@ -201,32 +201,32 @@ bool cBEEconInterface::sellAttribute(int profile, eBECharacters character, int a
     signed char* level = 0;
     switch (attribute) {
     case 0:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpeed;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpeed;
         break;
     case 1:
-        level = &cBELibrary::profileLib[profile][character].statDB.cAccel;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cAccel;
         break;
     case 2:
-        level = &cBELibrary::profileLib[profile][character].statDB.cTrick;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cTrick;
         break;
     case 3:
-        level = &cBELibrary::profileLib[profile][character].statDB.cEdging;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cEdging;
         break;
     case 4:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpin;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpin;
         break;
     case 5:
-        level = &cBELibrary::profileLib[profile][character].statDB.cToughness;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cToughness;
         break;
     case 6:
-        level = &cBELibrary::profileLib[profile][character].statDB.cStability;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
         break;
     }
     if (*level == 5) {
         return false;
     }
     int cost = kAttributeCostTable[(*level - 1) / 5].Cost;
-    cBELibrary::profileLib[profile][character].mMoney += cost;
+    cBELibrary::profileLib[profile].charProfile[character].mMoney += cost;
     (*level)++;
     return true;
 }
@@ -323,25 +323,25 @@ int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters charact
     level = 0;
     switch (attribute) {
     case kATTRIB_SPEED:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpeed;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpeed;
         break;
     case kATTRIB_ACCEL:
-        level = &cBELibrary::profileLib[profile][character].statDB.cAccel;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cAccel;
         break;
     case kATTRIB_TRICK:
-        level = &cBELibrary::profileLib[profile][character].statDB.cTrick;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cTrick;
         break;
     case kATTRIB_EDGING:
-        level = &cBELibrary::profileLib[profile][character].statDB.cEdging;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cEdging;
         break;
     case kATTRIB_SPIN:
-        level = &cBELibrary::profileLib[profile][character].statDB.cSpin;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cSpin;
         break;
     case kATTRIB_TOUGH:
-        level = &cBELibrary::profileLib[profile][character].statDB.cToughness;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cToughness;
         break;
     case kATTRIB_STAB:
-        level = &cBELibrary::profileLib[profile][character].statDB.cStability;
+        level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
         break;
     }
     return kAttributeCostTable[(*level + 1) / 5].Cost;

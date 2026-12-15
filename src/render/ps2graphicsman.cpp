@@ -3226,13 +3226,12 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     (*view) = GetView();
     int reflectFlags = 0;
     if (model->Unknown10 & 2) {
-        t4Vector min(instance->m_fvMin, 1.0f);
-        t4Vector max(instance->m_fvMax, 1.0f);
-        t4Vector centre = (min + max) * 0.5f;
-        t4Vector toModel = t4Vector(0.0f, 0.0f, 0.0f, 1.0f) - (*view) * centre;
+        t4Vector toModel =
+            t4Vector(0.0f, 0.0f, 0.0f, 1.0f) -
+            (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
         t4Vector a = !t4Vector(0.0f, toModel.y, toModel.z, 0.0f);
         t4Vector b = !t4Vector(toModel.x, 0.0f, toModel.z, 0.0f);
-        t4Matrix turn(b.z, 0.0f, -b.x, 0.0f, a.y * b.x, a.z, a.y * b.z, 0.0f, a.z * b.x, -a.y, a.z * b.z, 0.0f,
+        t4Matrix turn(b.z, a.y * b.x, a.z * b.x, 0.0f, 0.0f, a.z, -a.y, 0.0f, -b.x, a.y * b.z, a.z * b.z, 0.0f,
                       0.0f, 0.0f, 0.0f, 1.0f);
         (*view) = (*view) * turn;
         (*reflect) = (*world) * (*view);
@@ -3440,13 +3439,13 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
             if (alpha == 1.0f) {
                 if (slot != 0) {
-                    cPS2DeferManager* deferMan = mpDeferMan;
                     tTexKeyPair pair;
                     pair.set(m_pCurrentDrawState->m_textureState.m_texid[0], m_pCurrentDrawState->m_textureState.m_texid[1]);
+                    slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (mpDeferMan->mActivePortIndex & 0x1F);
                     cTexKey key;
                     key.Value = pair.Value;
-                    slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
+                    cPS2DeferManager* deferMan = mpDeferMan;
                     int unknown = deferMan->Unknown69CC0;
                     unsigned char hash = RenderModel_texHash(list, key);
                     tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);

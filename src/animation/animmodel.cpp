@@ -534,10 +534,15 @@ static inline void DecodeQuat(tQuaternion* q, const float* data)
         : "=m"(a), "=m"(b)
         : "m"(v)
         : "$2", "$3", "$4", "$5", "$f0", "memory");
-    q->y = a.x * a.y * b.z;
-    q->w = a.x * a.y * a.z;
-    q->z = a.x * b.y;
+    float ax = a.x;
+    float ab = ax * a.y;
+    float qw = ab * a.z;
+    float qz = ax * b.y;
+    float qy = ab * b.z;
     q->x = b.x;
+    q->y = qy;
+    q->z = qz;
+    q->w = qw;
 }
 
 // One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated.
@@ -747,34 +752,32 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
 
         int count = numLevels;
         for (int l = 0; l < count; l++) {
-            tChanMask& level = levels[l];
-            unsigned long in = level.Mask & mask;
-            unsigned long out = level.Mask & ~mask;
+            unsigned long in = levels[l].Mask & mask;
+            unsigned long out = levels[l].Mask & ~mask;
             if (in == 0) {
-                level.Mask = out;
-                level.Weights[f] = 0.0f;
+                levels[l].Mask = out;
+                levels[l].Weights[f] = 0.0f;
                 continue;
             }
             if (out != 0) {
-                tChanMask& split = levels[numLevels];
-                split.Mask = out;
-                split.Weights[f] = 0.0f;
-                split.Total = level.Total;
-                split.Pending = level.Pending;
+                levels[numLevels].Mask = out;
+                levels[numLevels].Total = levels[l].Total;
+                levels[numLevels].Pending = levels[l].Pending;
+                levels[numLevels].Weights[f] = 0.0f;
                 if (f != 0) {
-                    MEM_copy(split.Weights, level.Weights, f * sizeof(float));
+                    MEM_copy(levels[numLevels].Weights, levels[l].Weights, f * sizeof(float));
                 }
                 numLevels++;
             }
-            level.Mask = in;
-            level.Pending += frame.Weight;
-            float weight = (1.0f - level.Total) * frame.Weight / level.Pending;
+            levels[l].Mask = in;
+            levels[l].Pending += frame.Weight;
+            float weight = (1.0f - levels[l].Total) * frame.Weight / levels[l].Pending;
             if (weight < 0.03f) {
                 weight = 0.0f;
             } else if (weight >= 0.97f) {
                 weight = 1.0f;
             }
-            level.Weights[f] = weight;
+            levels[l].Weights[f] = weight;
         }
     }
 

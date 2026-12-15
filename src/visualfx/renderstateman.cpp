@@ -132,24 +132,23 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         patch = 0;
     }
     const t2Vector& uv = rider->PatchUV;
-    tARGB colour;
-    tARGB lightMapColour;
     if (rider->getMotionState() == MS_Air) {
-        colour = kDefaultGroundColour;
-        lightMapColour = kDefaultLightMapColour;
+        tARGB colour = kDefaultGroundColour;
+        tARGB lightMapColour = kDefaultLightMapColour;
         float blend = 0.02f;
-        cAirPredictor* air = rider->AirPredictor;
-        if (air->isSimDone()) {
-            float total = air->TotalAirTime;
-            float left = air->getAirTimeLeft();
-            if (air->GuessLandPatchRID != tResourceID::Invalid()) {
+        if (rider->AirPredictor->isSimDone()) {
+            tResourceID landRid = rider->AirPredictor->GuessLandPatchRID;
+            float total = rider->AirPredictor->TotalAirTime;
+            float left = rider->AirPredictor->getAirTimeLeft();
+            if (landRid != tResourceID::Invalid()) {
                 float fadeTime = (total * 0.5f >? 2.0f) <? total;
                 if (fadeTime < left) {
                     float flight = total - fadeTime;
                     blend = bracket(0.0f, (flight - (left - fadeTime)) / flight, 0.1f);
                 } else {
-                    tPatchRecord* land = cWorld::getTheWorld()->getPatchResource(air->GuessLandPatchRID);
-                    calculatePatchColour(land, air->GuessLandPatchUV.x, air->GuessLandPatchUV.y, colour, lightMapColour);
+                    tPatchRecord* land = cWorld::getTheWorld()->getPatchResource(landRid);
+                    calculatePatchColour(land, rider->AirPredictor->GuessLandPatchUV.x,
+                                         rider->AirPredictor->GuessLandPatchUV.y, colour, lightMapColour);
                     if (0.0f < fadeTime) {
                         blend = bracket(0.0f, (fadeTime - left) / fadeTime, 0.1f);
                     } else {
@@ -166,12 +165,15 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     } else if (rider->getMotionState() == MS_Railslide) {
         m_doColourReset = true;
     } else {
+        tARGB colour;
+        tARGB lightMapColour;
         calculatePatchColour(patch, uv.x, uv.y, colour, lightMapColour);
         m_state[id].blendToColour(colour, lightMapColour, m_doColourReset);
         m_doColourReset = false;
     }
 
-    if (m_state[id].m_inTunnel > 0.1f) {
+    bool inTunnel = m_state[id].m_inTunnel > 0.1f;
+    if (inTunnel) {
         m_state[id].m_irradiance = static_cast<const cIrradiance&>(TunnelIrradiance(id)) * kIrradianceBlend +
                              m_state[id].m_irradiance * (1.0f - kIrradianceBlend);
     } else {

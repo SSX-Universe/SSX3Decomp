@@ -147,6 +147,23 @@ void cInstanceNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/instancenode", buildMeshMat__13cInstanceNodePC15tInstanceRecordiR8t4Matrix);
 #ifdef SKIP_ASM
+// PSP overload of animscalemult: scales parent's translation and multiplies child * scaled.
+static inline t4Matrix animscalemult(const t4Matrix& child, const t4Vector& scale, const t4Matrix& parent)
+{
+    t4Matrix scaled;
+    scaled.setXAxis(parent.getXAxis());
+    scaled.setYAxis(parent.getYAxis());
+    scaled.setZAxis(parent.getZAxis());
+    t4Vector scaledOffset;
+    t4Vector offset = parent.getOffset();
+    scaledOffset.x = offset.x * scale.x;
+    scaledOffset.y = offset.y * scale.y;
+    scaledOffset.z = offset.z * scale.z;
+    scaledOffset.w = offset.w * scale.w;
+    scaled.setOffset(scaledOffset);
+    return child * scaled;
+}
+
 // The world matrix of one mesh of an instance (or of the instance itself for mesh -1): an active node's own
 // animation matrix when it has one, otherwise the mesh's matrix and its parents' under the root transform, with
 // the translations scaled by the instance's scale.
@@ -180,19 +197,7 @@ void cInstanceNode::buildMeshMat(const tInstanceRecord* instance, int mesh, t4Ma
             transform.setOffset(scaledOffset);
         }
         for (mesh = meshes[mesh].m_iParentID; mesh != -1; mesh = meshes[mesh].m_iParentID) {
-            const t4Matrix& local = *meshes[mesh].m_MeshMatrix.m_pMatrix;
-            t4Matrix scaled;
-            scaled.setXAxis(local.getXAxis());
-            scaled.setYAxis(local.getYAxis());
-            scaled.setZAxis(local.getZAxis());
-            t4Vector localOffset = local.getOffset();
-            t4Vector scaledLocal;
-            scaledLocal.x = localOffset.x * scale.x;
-            scaledLocal.y = localOffset.y * scale.y;
-            scaledLocal.z = localOffset.z * scale.z;
-            scaledLocal.w = localOffset.w * scale.w;
-            scaled.setOffset(scaledLocal);
-            transform = transform * scaled;
+            transform = animscalemult(transform, scale, *meshes[mesh].m_MeshMatrix.m_pMatrix);
         }
         transform = transform * *root;
     } else {

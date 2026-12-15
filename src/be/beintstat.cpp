@@ -25,9 +25,9 @@ INCLUDE_ASM("be/beintstat", submit__16cBEStatInterface);
 void cBEStatInterface::submit()
 {
     for (int character = 0; character < 10; character++) {
-        cBELibrary::profileLib[0][character].statDB = currentStat[0][character];
-        cBELibrary::profileLib[1][character].statDB = currentStat[1][character];
-        cBELibrary::profileLib[2][character].statDB = currentStat[2][character];
+        cBELibrary::profileLib[0].charProfile[character].statDB = currentStat[0][character];
+        cBELibrary::profileLib[1].charProfile[character].statDB = currentStat[1][character];
+        cBELibrary::profileLib[2].charProfile[character].statDB = currentStat[2][character];
     }
 }
 #endif
@@ -38,9 +38,9 @@ INCLUDE_ASM("be/beintstat", discard__16cBEStatInterface);
 void cBEStatInterface::discard()
 {
     for (int character = 0; character < 10; character++) {
-        currentStat[0][character] = cBELibrary::profileLib[0][character].statDB;
-        currentStat[1][character] = cBELibrary::profileLib[1][character].statDB;
-        currentStat[2][character] = cBELibrary::profileLib[2][character].statDB;
+        currentStat[0][character] = cBELibrary::profileLib[0].charProfile[character].statDB;
+        currentStat[1][character] = cBELibrary::profileLib[1].charProfile[character].statDB;
+        currentStat[2][character] = cBELibrary::profileLib[2].charProfile[character].statDB;
     }
 }
 #endif
@@ -53,19 +53,19 @@ char cBEStatInterface::getStatFromProfile(int profile, int stat)
     int character = cBELibrary::getCharacterID(profile);
     switch (stat) {
     case kATTRIB_SPEED:
-        return cBELibrary::profileLib[profile][character].statDB.cSpeed;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cSpeed;
     case kATTRIB_ACCEL:
-        return cBELibrary::profileLib[profile][character].statDB.cAccel;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cAccel;
     case kATTRIB_TRICK:
-        return cBELibrary::profileLib[profile][character].statDB.cTrick;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cTrick;
     case kATTRIB_EDGING:
-        return cBELibrary::profileLib[profile][character].statDB.cEdging;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cEdging;
     case kATTRIB_SPIN:
-        return cBELibrary::profileLib[profile][character].statDB.cSpin;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cSpin;
     case kATTRIB_TOUGH:
-        return cBELibrary::profileLib[profile][character].statDB.cToughness;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cToughness;
     case kATTRIB_STAB:
-        return cBELibrary::profileLib[profile][character].statDB.cStability;
+        return cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
     default:
         return -1;
     }

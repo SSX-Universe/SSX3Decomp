@@ -371,7 +371,7 @@ void cBEBoltDB::compactTables()
         }
     }
     for (charID = 0; charID < 10; charID++) {
-        cBEProfileLib& career = cBELibrary::profileLib[2][charID];
+        cBEProfileLib& career = cBELibrary::profileLib[2].charProfile[charID];
         tCharBolt* bolt = getFirstCharBolt(charID);
         int n = getNumCharBolts(charID);
         int j;
