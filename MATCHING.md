@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,946 | 99.20% |
-| Partial | 113 | 0.80% |
+| Matching | 13,947 | 99.20% |
+| Partial | 112 | 0.80% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,888,068 of 3,135,756 bytes (92.10%).
+Code matched: 2,890,004 of 3,135,756 bytes (92.16%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -291,7 +291,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `dirtysock/rpc-e` | 15 | 0 | 0 | 15 |
 | `inline/being_140680` | 15 | 0 | 0 | 15 |
 | `lib/path/pathvol` | 15 | 0 | 0 | 15 |
-| `render/bxps2ds` | 14 | 1 | 0 | 15 |
+| `render/bxps2ds` | 15 | 0 | 0 | 15 |
 | `snd/cmn/spktplay` | 15 | 0 | 0 | 15 |
 | `world/wscriptcache` | 15 | 0 | 0 | 15 |
 | `worldpainter/quadtree` | 15 | 0 | 0 | 15 |
@@ -15494,7 +15494,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/bxps2ds`
 
-14 matching, 1 partial, 0 not started (15 total)
+15 matching, 0 partial, 0 not started (15 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15506,8 +15506,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2DeferManager::SetupDrawState(cDrawStateList const *, int, unsigned long **)` | Matching | 100.00% | 1072 |
 | `cPS2DeferManager::RadixSortSlots` | Matching | 99.99% | 496 |
 | `cPS2DeferManager::Clear` | Matching | 99.99% | 288 |
+| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Matching | 99.75% | 1936 |
 | `cPS2DeferManager::SortPackets` | Matching | 99.74% | 1704 |
-| `cPS2DeferManager::BuildChain(unsigned long **, unsigned int *, char **, char **)` | Partial | 99.73% | 1936 |
 | `cPS2DeferManager::Init` | Matching | 99.48% | 784 |
 | `cGSPacket::closeList(unsigned long *&, int)` | Matching | 99.14% | 464 |
 | `cGSPacket::setAlpha(int, int, int)` | Matching | 98.78% | 328 |

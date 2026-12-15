@@ -1,4 +1,5 @@
 #include "common.h"
+#include "eeasm.h"
 #include "render/bxps2ds.h"
 #include "render/ps2defermanager.h"
 #include "render/ps2graphicsman.h"
@@ -462,7 +463,6 @@ static inline void resetDrawState(sDrawState* state)
     *state = sDrawState::s_defaultDrawState;
 }
 
-// 99.73%, equivalent: spill slots only; see docs/problematic_functions.md.
 void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, char** upload, char** uploadHead)
 {
     SortPackets();
@@ -484,12 +484,12 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
         int index = 0;
         for (int i = 0; i < NumSortSlots; i++) {
             for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
-                short id = reinterpret_cast<short*>(&entry->TexKey)[0];
+                short id = static_cast<short>(entry->TexKey.Value);
                 if (id >= 0) {
                     gTexUsage[id].Frame = index;
                     gTexUsage[id].Count++;
                 }
-                id = reinterpret_cast<short*>(&entry->TexKey)[1];
+                id = static_cast<short>(entry->TexKey.Value >> 16);
                 if (id >= 0) {
                     gTexUsage[id].Frame = index;
                     gTexUsage[id].Count++;
@@ -521,7 +521,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
         index = 0;
         for (int seg = 0; seg < 3; seg++) {
             int start = seg != 0 ? ends[seg - 1] : 0;
-            int end = ends[seg];
+            long end = ends[seg];
             for (int i = start; i < end; i++) {
                 for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->SortNext) {
                     const cDrawStateList* drawStateList = entry->DrawStateList;
@@ -607,7 +607,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     p[1] = 0;
     p += 2;
     *chain = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
-    asm volatile("sync");
+    EE_SYNC();
     texMan->mTexMem.copyFromScratchpad();
     ring->SetMode(mode);
 }

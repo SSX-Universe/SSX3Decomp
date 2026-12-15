@@ -82,6 +82,9 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 64 | `D_004797A0` | 0x004797A0 | `cLunoVM::execute` | Opcode 25 allocation tag "cLunoTable". |
 | 65 | `jtbl_004797B0` | 0x004797B0 | `cLunoVM::execute` | Dispatch table for opcode values 0 through 42. |
 | 67 | `D_004C9098` | 0x004C9098 | `luno::gLunoNil` | Shared nil value (PSP map). Splat rename deferred due to the shared LO16 in cLunoVar::operator+ (see hard_partials_lessons.md). |
+| 77 | `D_004A4058` | 0x004A4058 | `cPS2DeferManager::BuildChain` | Local layer boundaries {6, 9} for fog and postprocessing. |
+| 78 | `D_67CAC` | offset 0x67CAC | `cPS2DeferManager::BuildChain` | Offset of SortSlots[0].Head in the defer manager. |
+| 79 | `D_30000050`, `D_300000A0` | packet +0x50, +0xA0 | `cPS2BezierMan::DrawSpecularPass` | Immediate offsets of the matrix and packet end from the mapped packet pointer. |
 | 66 | `D_00479880` | 0x00479880 | `cLunoTable::set` | Hash chain allocation tag "cLunoTableEntry". |
 
 - `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.

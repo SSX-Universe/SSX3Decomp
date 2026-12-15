@@ -705,6 +705,7 @@ INCLUDE_ASM("render/ps2bezierman", DrawSpecularPass__13cPS2BezierManPC17tBezierC
 #ifdef SKIP_ASM
 // Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
 // entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
+// 99.64%: three packet setup registers differ (see docs/problematic_functions.md).
 void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                                   const int* programs, const tPatchEntry* entry,
                                   unsigned long*& packet)
@@ -727,17 +728,17 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
         normals = 0;
         break;
     }
-    graphics->m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
+    graphics->SetTexture(-1, 0);
     int textureId = patch->m_sTextures[2];
     if (textureId < 0) {
         textureId = graphics->mSpecTexID;
     }
-    graphics->m_pCurrentDrawState->m_textureState.m_texid[1] = textureId;
-    graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
+    graphics->SetTexture(textureId, 1);
+    graphics->SetTextureClamp(3, 1);
     if (patch->m_iFlags & 0x400000) {
-        graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x880;
+        graphics->SetBlendMode(17, 1);
     } else {
-        graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x100;
+        graphics->SetBlendMode(2, 1);
     }
     int n = level * 2 + 4;
     int count = n * n;

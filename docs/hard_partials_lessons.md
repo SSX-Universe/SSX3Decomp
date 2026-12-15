@@ -492,3 +492,10 @@ uses section-relative .bss relocations. At +0xC8 objdiff displays the first colo
 In SNDI_midiparsenoteon, read smc->bend into a signed char between scaling the channel azimuth
 and adding the sequence azimuth. This matches the width of SNDPLAYOPTS::bend and schedules the
 7-bit mask before the 16-bit mask. An int local at the same point left those instructions reversed.
+
+## Defer manager spill order
+
+In cPS2DeferManager::BuildChain, extract the signed texture IDs from the low and high halves of
+TexKey.Value in the usage pass and keep the segment end in a long. Together these reproduce the
+three spill offsets. Either change alone left the offsets permuted. Keep the local cTexKey in the
+submission pass, where EnsureResident takes the two halves of the copy.
