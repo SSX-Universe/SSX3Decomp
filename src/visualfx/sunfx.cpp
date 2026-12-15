@@ -206,20 +206,22 @@ void cSunHalo::Process(tViewInfo& viewInfo, int view)
         EA::Math::fSinCos(yaw, sinYaw, cosYaw);
         EA::Math::fSinCos(pitch, sinPitch, cosPitch);
     }
-    t4Vector camPos = -viewInfo.mViewMat.getOffset();
-    // The camera position: the PSP's t4vect::operator*(const t4mat&), each component the dot product with one
-    // matrix row (on the FPU; vector.h has no helper for it yet).
     const t4Matrix& m = viewInfo.mViewMat;
-    t4Vector result = camPos;
-    result.x = camPos.x * m.Unknown00[0][0] + camPos.y * m.Unknown00[0][1] + camPos.z * m.Unknown00[0][2]
-        + camPos.w * m.Unknown00[0][3];
-    result.y = camPos.x * m.Unknown00[1][0] + camPos.y * m.Unknown00[1][1] + camPos.z * m.Unknown00[1][2]
-        + camPos.w * m.Unknown00[1][3];
-    result.z = camPos.x * m.Unknown00[2][0] + camPos.y * m.Unknown00[2][1] + camPos.z * m.Unknown00[2][2]
-        + camPos.w * m.Unknown00[2][3];
-    result.w = camPos.x * m.Unknown00[3][0] + camPos.y * m.Unknown00[3][1] + camPos.z * m.Unknown00[3][2]
-        + camPos.w * m.Unknown00[3][3];
-    camPos = result;
+    t4Vector camPos;
+    {
+        // Transform the negated view offset back to world space.
+        camPos = -m.getOffset();
+        t4Vector result = camPos;
+        result.x = camPos.x * m.Unknown00[0][0] + camPos.y * m.Unknown00[0][1] + camPos.z * m.Unknown00[0][2]
+            + camPos.w * m.Unknown00[0][3];
+        result.y = camPos.x * m.Unknown00[1][0] + camPos.y * m.Unknown00[1][1] + camPos.z * m.Unknown00[1][2]
+            + camPos.w * m.Unknown00[1][3];
+        result.z = camPos.x * m.Unknown00[2][0] + camPos.y * m.Unknown00[2][1] + camPos.z * m.Unknown00[2][2]
+            + camPos.w * m.Unknown00[2][3];
+        result.w = camPos.x * m.Unknown00[3][0] + camPos.y * m.Unknown00[3][1] + camPos.z * m.Unknown00[3][2]
+            + camPos.w * m.Unknown00[3][3];
+        camPos = result;
+    }
     camPos.w = 1.0f;
     t4Vector sunPos(cosYaw * cosPitch, sinYaw * cosPitch, sinPitch, 0.0f);
     sunPos *= distance;

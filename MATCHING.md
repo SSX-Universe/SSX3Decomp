@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,948 | 99.21% |
-| Partial | 111 | 0.79% |
+| Matching | 13,949 | 99.22% |
+| Partial | 110 | 0.78% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,890,324 of 3,135,756 bytes (92.17%).
+Code matched: 2,891,236 of 3,135,756 bytes (92.20%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -596,7 +596,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `visualfx/playerindicatorfx` | 5 | 0 | 0 | 5 |
 | `visualfx/ps2visualeffectsman` | 5 | 0 | 0 | 5 |
 | `visualfx/punchfx` | 5 | 0 | 0 | 5 |
-| `visualfx/sunfx` | 4 | 1 | 0 | 5 |
+| `visualfx/sunfx` | 5 | 0 | 0 | 5 |
 | `visualfx/trickboostfx` | 5 | 0 | 0 | 5 |
 | `wscript/wscriptman_init` | 5 | 0 | 0 | 5 |
 | `ai/all_in_one_ai` | 4 | 0 | 0 | 4 |
@@ -21122,14 +21122,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `visualfx/sunfx`
 
-4 matching, 1 partial, 0 not started (5 total)
+5 matching, 0 partial, 0 not started (5 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cSunHalo::cSunHalo(void)` | Matching | 100.00% | 96 |
 | `cSunHalo::Render(tViewInfo &, int)` | Matching | 100.00% | 944 |
 | `cSunHalo::RenderLens(tViewInfo &)` | Matching | 99.98% | 888 |
-| `cSunHalo::Process(tViewInfo &, int)` | Partial | 99.48% | 912 |
+| `cSunHalo::Process(tViewInfo &, int)` | Matching | 99.54% | 912 |
 | `cSunHalo::InitLens` | Matching | 99.35% | 688 |
 
 ### `visualfx/transitionman`
