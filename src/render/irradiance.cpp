@@ -211,6 +211,8 @@ cIrradiance& cIrradiance::operator*(float scale)
 
 INCLUDE_ASM("render/irradiance", Rotate__11cIrradianceRC8t3Matrixii);
 #ifdef SKIP_ASM
+// 57.06%, same behaviour: register allocation only (retail's local-alloc gives r1 a register and spills m01);
+// see docs/problematic_functions.md.
 // Rotates the lighting of channels first to last by rotation. Rows 7 to 9 are the linear terms, a vector;
 // rows 1 to 6 are the quadratic form (the three squares, then the three cross terms).
 void cIrradiance::Rotate(const t3Matrix& rotation, int first, int last)

@@ -77,6 +77,7 @@ void func_00212788(tList* self)
 
 INCLUDE_ASM("fe/all_in_one_fe2", func_002127E8__Fii);
 #ifdef SKIP_ASM
+// 91.33%, same behaviour: scheduling and allocation of one 10,000-insn block; see docs/problematic_functions.md.
 #include "bx/hashname.h"
 #include "fe/textpictline.h"
 #include "fe/radarriderinfo.h"
