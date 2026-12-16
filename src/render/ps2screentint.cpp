@@ -408,7 +408,7 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
-// 79.59%: same behaviour, register allocation differs (docs/problematic_functions.md).
+// 81.73%: same behaviour, register allocation differs (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &Unknown6CA4[index];
@@ -432,7 +432,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     }
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
-    p[0] = (columns * 4 + 10 + (columns * 2 + 3) * fill) | (static_cast<unsigned long>(0x8000) << 45);
+    p[0] = (columns * 4 + (10 + (columns * 2 + 3) * fill)) | (static_cast<unsigned long>(0x8000) << 45);
     p[1] = 0xE;
     bottom += y;
     unsigned int frameWidth = GetScreenWidth() >> 6;
