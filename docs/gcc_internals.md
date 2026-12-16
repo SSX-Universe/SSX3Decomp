@@ -346,6 +346,23 @@ its input's register, the input and the result have to be one variable (`x = f(x
 (i*4 + base) + C. That form comes from get_inner_reference (the variable offset first, then the constant
 bit position) when an ARRAY_REF/COMPONENT_REF is expanded as a memory reference.
 
+**Set and shift one variable to share the constant's register (2026-12-16).** `x = 1 << i` with x used in two
+blocks makes the shift result a global pseudo and the 1 a block-local one, and local-alloc can't tie a local to a
+global, so the 1 gets its own register (`li v0, 1; sllv a1, v0, s3`). Written `x = 1; x <<= i;` the constant and the
+shift are one pseudo and land in one register (`li a1, 1; sllv a1, a1, s3`; PATHI_serviceaction).
+
+**Global-alloc ties go to the lower pseudo, and PRE numbers by hash (2026-12-16).** Hoisted `%hi` values (PRE
+temporaries) often have equal priority (same refs, same live length); allocno_compare then takes the lower pseudo
+first, and PRE created them in hash-bucket order. A `(high (symbol_ref))` hashes by the symbol's string, so two
+symbols declared next to each other (sndfxbufa, sndfxbufb) hash one apart at every bucket count, and their order
+can't be swapped by changing the insn count. Changing a value's live length (where it is stored) is the only lever.
+
+**Local-alloc priority favours short lives (2026-12-16).** Block-local quantities are allocated in order of
+floor_log2(refs) * refs * size / (death - birth) in the sched1 order, each taking the first free register in
+REG_ALLOC_ORDER (v0, v1, a0...). A two-ref value used right after it is set therefore takes v0. A value in a0 or
+a2 in retail usually had a longer life in retail's sched1 order (DrawSpecularPass, SNDSTRMI_parsedata,
+PATHI_queuenode).
+
 **PRE copy or PRE computation (`gcse.c`, 2026-12-16).** When an expression is computed twice and the first
 computation is available at the second, PRE deletes the second and inserts a copy right after the first
 (`PRE/HOIST: ... copying expression N to reg R`, a `daddu` next to the first computation). When it is only
