@@ -2451,8 +2451,7 @@ void cFEStateMountainRoom::updateMarkers()
                 if (gameEvent < 0) {
                     break;
                 }
-                // Held as 64 bits: extending the result is one more loop instruction, which keeps the
-                // race markers' base from being hoisted out of the medal loop.
+                // 64-bit: the extension's extra loop instruction keeps the marker base load inside the loop.
                 unsigned long level = getChallengeMedal(mUserNum, mCharID, peak, trophy, medal);
                 if (gameEvent == 0) {
                     if (level < 4) {
