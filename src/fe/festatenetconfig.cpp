@@ -103,7 +103,6 @@ extern tChallengeEventOptions kChallengeEventOptions2;
 extern tChallengeEventOptions kChallengeEventOptions3;
 extern tChallengeEventOptions kChallengeEventOptions4;
 extern tChallengeEventOptions kChallengeEventOptions5;
-extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void showConnectionQuality(cUIScreen* screen, int unknown, int quality);

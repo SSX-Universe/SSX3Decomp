@@ -423,6 +423,16 @@ longer marked scalar and the load stays below the store. Retail loading a static
 loads it first points at such an accessor (cPS2BezierMan::DrawPatches 97.18% -> 99.90% with
 `cDetailSystem::PS2SparkleSize()`; the reverse of lessons 4.2, which is about stores through references).
 
+**A "global" that keeps landing one slot off may be a struct member (2026-12-17).** gNumAIRidersToPreselect
+(0x4A4E8C) resisted ten passes in three functions: its reads came after the argument move, its store after the
+constructor's `this`, always one instruction from retail. It is the second word of the 8-byte object at 0x4A4E88,
+which fe/all_in_one_fe defines as one struct with a constructor zeroing both words. Accessed as a member of that
+global struct (`gNetChallengePending.mNumAIRidersToPreselect`) instead of a plain scalar, the plain statements
+scheduled as in retail and setRankedSettings, onWidgetCreate and challengePlayer matched with no tricks (a struct
+member is MEM_IN_STRUCT_P, not a fixed scalar, which changes the alias and dependence decisions above). When a gp-relative
+variable sits inside a neighbour's size, or a static initialiser writes it together with the word before it, try
+it as a member before trying statement forms.
+
 **sched2 ties go to the insn with more dependents (`haifa-sched.c`, 2026-12-16).** After priority (and, in
 sched1 only, the register-weight rule), rank_for_schedule prefers the insn that more later insns depend on. After
 reload, reusing a hard register adds anti and output dependences, so two independent inline-asm dot products can be

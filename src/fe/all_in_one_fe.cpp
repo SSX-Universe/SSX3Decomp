@@ -10,6 +10,7 @@
 #include "vector.h"
 #include "argb.h"
 #include "fe/feflowstate.h"
+#include "fe/festatenetbase.h"
 
 #ifdef SKIP_ASM
 // This unit's own file static (as in online/lobbyman, after worldpainterquery.h's here): a region type with every
@@ -40,13 +41,8 @@ tARGB kColourNormal(1.0f, 1.0f, 1.0f, 1.0f);
 tARGB kColourHeader(1.0f, 0.5f, 1.0f, 1.0f);
 // The front end's flow state (PSP name; every cFEFlowState call uses this one).
 cFEFlowState gFlowState;
-// festatenet's flag gNetChallengePending (set by the net main menu, cleared by the challenge screens) and the word after
-// it, zeroed by a constructor (unnamed; the PSP initialiser has no such pair).
-struct tNetChallengeFlags {
-    tNetChallengeFlags() : Unknown00(0), Unknown04(0) {}
-    int Unknown00;
-    int Unknown04;
-};
+// festatenet's challenge state (gNetChallengePending and the AI rider count after it; the PSP initialiser has no such
+// pair).
 tNetChallengeFlags gNetChallengePending;
 tARGB kFEUnknownColour(1.0f, 0.0f, 0.1f, 0.9f);
 tARGB gPopupWhite(1.0f, 1.0f, 1.0f, 1.0f);

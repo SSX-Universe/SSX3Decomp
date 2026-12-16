@@ -66,7 +66,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     case 5: {
         switch (widget->mMiscData) {
         case 1: {
-            gNetChallengePending = 1;
+            gNetChallengePending.mPending = 1;
             cFEStateNetQuickPlayPopup* popup =
                 new ("cFEStateNetQuickPlayPopup", 0, 0) cFEStateNetQuickPlayPopup(mpEngine, this);
             popup->miMiscData = 0x82E;

@@ -151,8 +151,16 @@ public:
     virtual void updateSkip();
 };
 
-// Cleared by the challenge popup's constructor; nonzero keeps onReturnPopupEvent out of the chat room (unnamed global).
-extern int gNetChallengePending;
+// The net screens' challenge state: one 8-byte object (defined in fe/all_in_one_fe, which zeroes both words), so
+// its second word is read and written as a member (descriptive names; the PSP build has no such object).
+struct tNetChallengeFlags {
+    tNetChallengeFlags() : mPending(0), mNumAIRidersToPreselect(0) {}
+    // Cleared by the challenge popup's constructor; nonzero keeps onReturnPopupEvent out of the chat room.
+    int mPending;
+    // The number of AI riders the challenge popup preselects (set to 4 before it opens).
+    int mNumAIRidersToPreselect;
+};
+extern tNetChallengeFlags gNetChallengePending;
 
 
 // Out-of-line copies in inline/festatenetbase_1DE7B0 (#pragma implementation).
