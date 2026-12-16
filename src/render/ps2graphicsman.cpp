@@ -72,6 +72,7 @@ extern t4Vector gLightAmbient;
 // Sets the renderer up: the VU0 programs, the DMA/VIF/GIF/GS reset, the packet and upload buffers, the render
 // thread with its semaphores and the GS and DMA channel 0 interrupt handlers, the display modes, the defer and
 // texture managers, then the default draw state, dither, clear colour, brightness, display format and viewport.
+// 98.85% (same behaviour): only the low half of the scratchpad clear differs. See docs/problematic_functions.md.
 void cPS2GraphicsMan::Init()
 {
     gVu0Patch.Unknown0 = sceDmaGetChan(0);
@@ -93,9 +94,10 @@ void cPS2GraphicsMan::Init()
     char* vif = new ("VifBuff", 0, 0) char[0x199940];
     Unknown5A10 = 0;
     char* vifAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(vif) + 0x7F) & ~0x7F);
-    VifPtr = reinterpret_cast<unsigned long*>(vifAligned);
+    // sched1 issues the store holding the last use of vifAligned first, so VifPtr comes last here.
     Unknown5A0C = vifAligned;
     VifBuff = reinterpret_cast<unsigned long*>(vifAligned);
+    VifPtr = reinterpret_cast<unsigned long*>(vifAligned);
     Unknown5A08 = vif;
     char* gif = new ("GifBuff", 0, 0) char[0x4CC40];
     Unknown5A24 = 0;
