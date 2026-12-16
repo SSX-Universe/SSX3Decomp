@@ -154,7 +154,6 @@ INCLUDE_ASM("ai/motion/wipeoutmotion", resolveItemMotion__14cWipeoutMotion);
 // (Descriptive name. The PSP moved this code into cYardsaleItem::resolveMotion(cAnimModel*) in ai/yardsale.cpp.)
 // Collides the loose board with the terrain: pushes it out, then either bounces it (spinning it at random when it
 // has nearly stopped turning) or stops it where it lies.
-// 98.85% due to reuse of the force vector address. See docs/problematic_functions.md.
 void cWipeoutMotion::resolveItemMotion()
 {
     if (!UseBoardOrientation) {
@@ -177,10 +176,8 @@ void cWipeoutMotion::resolveItemMotion()
     BoardIntersectBox.MaxPoint += push;
     float into = -info.Inorm * BoardVelocity;
     if (into >= 555.55554f || info.Inorm.z < 0.8f) { // kph2cps(20) in the PSP build
-        float extra = into * 0.5f;
-        if (extra < 27.777779f) { // kph2cps(1)
-            extra = 27.777779f;
-        }
+        // At least kph2cps(1); the PSP build evaluates the half twice, as here.
+        float extra = into * 0.5f < 27.777779f ? 27.777779f : into * 0.5f;
         t4Vector bounce = info.Inorm * (into + extra);
         BoardVelocity += bounce;
         if (info.Inst) {
