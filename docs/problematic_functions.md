@@ -957,7 +957,30 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 | lib/path/pathnode | `PATHI_calcwaitbeat__FP12PATHFINDNODEP9PATHTRACKP12PATHBEATINFO` | 96.65% | equivalent | EA path library. Only register choice differs around the length-entry copy and the 0x200 compare. Tried a mode local, a bit-field mode (adds shifts), load order and index forms. |
 | dirtysock/lobbysort | `LobbyMSort` | 91.06% | equivalent | DirtySock merge sort (Burnout 3: LobbyMSort, lobbysort.o, 0x3EC bytes). 2026-12-13: raised from 80.08% to 91.06% with `compare(...) <= 0` in both the run split and merge, `for (pass = 0; runs[1] != 0; pass++)`, precomputed `src`/`left`/`leftEnd`/`right`/`rightEnd`, and `if (left == leftEnd) ... else if (right == rightEnd || compare(...) <= 0) ...`. Frame size (`-0x1d00`), `runs` spill (`0x1c20(sp)`), and all three caller-save spills now match retail; remaining diffs are `s7`/`s8` swap, `pass` vs `&stackElement` spill slots, and jump-threading of the `left == leftEnd` check in the merge loop (992 vs 1008 bytes). |
 - 2026-12-12 (w7): the bitfield screen's or-count delta and the retail-only float stores are the same colour stores through other base registers (a static initialiser); no bitfields and no missing stores.
-## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (97.27%)
+## animation/animmodel: getFrameRoot__10cAnimModelRC15tAnimBlendFramei (99.90%)
+- 2026-12-16 (helper, 97.14% -> 99.90%, 1496 bytes and frame 0x110 like retail). What worked, in order:
+  - The flip written as the PSP has it: `index < 4 ? q[index] : -q[index - 4]` with an operator[] on the
+    quaternion, spelled out for each component (now the FLIP_QUAT_COMPONENT macro) instead of an inline function.
+    Each `pose.Q[...]` gets its own (plus sp 16); loop.c hoists the first one (s5, used only for w) and gcse keeps
+    a fresh `addiu v1, sp, 0x10` for x, y and z, which is retail's (and July 17's) shape. Needs no rotation pointer
+    and no top-of-body pose (97.32%).
+  - `const float& t4Vector::operator[](int) const` returning a reference: the index is added to the base as a
+    pointer sum (`addu v0, base, idx`, retail's operand order). By value (`return (&x)[i]`) gives `addu v0, idx,
+    base` (97.32% -> 97.54%). The PSP's t4vect/tquat::operator[] return a copy; a `const float* p = &x + i; return
+    *p;` body by value works too.
+  - A separate `tAnimID first` for the part count before the loop and `tAnimID id` / `cAdfDataSource* source`
+    declared inside the loop (98.45%; fixes the int registers at the top).
+  - DecodeQuat: qw, qy, qz computed in that order (98.59%; blend 96.25% -> 96.32%), and no "memory" clobber on
+    its asm (99.86%: the frame's IsFlipped load is then free to move, so it gets a2 like retail and the float
+    products allocate like retail).
+  - `boneOffset` read before `bone` (PSP order; 99.90%).
+- Left: the three rotation floats copied into DecodeQuat's input in y, z, x order (load and store) where ours
+  copies x, y, z. Tried: the vector built member by member in all 6 orders, from float locals in all 6 orders,
+  locals x members (36 combos), w first, a t3Vector, a float[4] (aligned or not), the PSP w-first tQuaternion
+  constructor. None gives y, z, x with retail's registers (x=f0, y=f1, z=f2). blend has the same pattern (retail z,
+  y, x loads, y, z, x stores).
+- Not kept: a flip pointer local (96.78%), a `const tquat&` local for the flip (96.07-96.30%), the flip as an
+  inline function with the ternary (96.58%), `chan += 3` (no change).
 - 2026-12-12 (opus-hard-2, structdiff: retail reloads mFlipQuat[3] in the negated arm): a `flip = bone->mFlipQuat` pointer local for the four flip lookups, 96.84% -> 97.27% (8 bytes short). No change: a `const t4Vector&` to pose.Q, `*rotation`, the four components in float locals first.
 - 2026-12-12 (opus-hard-1, pointer-local screen): ours keeps bone+0x18 (the flip local) for flip[0..2] where retail reads 0x18-0x1A(bone) directly (both read each byte twice). Reading bone->mFlipQuat/mFlipOffsetScale directly: 96.84% (one saved register fewer, frame 0x100); FlipQuatComponent(*rotation, ...) with and without the flip local: 96.84% / 97.27%.
 
@@ -965,11 +988,9 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   rotation channels with getFramePartData, mirror them for a flipped frame, and put a root part into the frame's
   OrientationOffset (the PSP tPose::xform, added to vector.h). The rotation is unpacked by DecodeQuat, inline on
   the PS2: one EA hand-written VU0/MMI asm block (file-local in animmodel.cpp; blend uses the same block).
-- **Differs:** retail hoists &pose.Q into s5 (and so saves s7) and reads the first mirrored component through it;
-  ours computes the address in the block. A few int registers differ at the top, the three rotation floats are
-  copied in y, z, x order, and the four quaternion products are stored in another order.
+- **Differs:** only the three rotation floats copied into DecodeQuat's input (retail y, z, x; ours x, y, z).
 - **Needed:** the tAnimID copied to a local (one lw, then andi/srl), the frame read through a tAnimSourceFrame
-  reference (otherwise ld), the flip index as a const reference with `int i = index - 4` (the unfolded -4).
+  reference (otherwise ld), the flip index read twice (the macro repeats `bone->mFlipQuat[n]`, as the PSP does).
 - **Tried:** the flip index by value (unsigned char, int, unsigned int), a ternary, `4u`; the quaternion
   products in five orders and with an x*y local; the rotation vector built from a t3Vector or member by member;
   decoding into a local and copying.
@@ -1030,7 +1051,10 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **2026-12-12 (w2, halfword signedness):** the material's two texture ids set through SetTexture(int, stage), which gives retail's signed `lh` reads (93.15% -> 93.36%, kept). The key's zero-extended reads fit tTexKeyPair::set taking unsigned short (93.51%), but that costs cPS2DeferManager a match in bxps2ds (14 -> 13 of 15), so not kept.
 - **2026-12-14 (93.36% → 95.24%, 8488 vs 8520 bytes):** three fixes: (1) moving `slot->State.Unknown8 = ...` before `cTexKey key; key.Value = pair.Value;` and reloading `mpDeferMan` after it eliminated the 51-line `Find` diff and grew the frame `-0x270` → `-0x280` (93.36% → 94.43%); (2) fixed a real transposed-matrix bug in the reflection `turn` matrix (`t4Matrix`'s 16-float constructor is column-major, so passing row-major elements transposed it; 94.43% → 94.85%); (3) inlined `min`, `max`, and `centre` inside the `toModel` expression so `a`, `b`, and `turn` land at retail's exact `0x30(sp)`, `0x40(sp)`, `0x50(sp)` slots (94.85% → 95.24%).
 
-## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (96.16%)
+## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (96.32%)
+- **2026-12-16 (96.16% → 96.32%):** shares getFrameRoot's fixes: the flip through FLIP_QUAT_COMPONENT and
+  t4Vector::operator[] (96.25%), and DecodeQuat computing qw, qy, qz in that order (96.32%; its float products
+  now match retail).
 
 - **What it is:** ported from the PS2 asm with the PSP's calls as a guide (getNumFrameParts/getFramePartID,
   getFramePartData, as4Vector/scale, tPose::xform, OffsetBlend, DecodeQuat, tquat::operator[], QuaternionBlend,

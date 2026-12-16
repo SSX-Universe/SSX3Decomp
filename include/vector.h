@@ -186,6 +186,10 @@ struct __attribute__((aligned(16))) t4Vector {
     // PSP t4vect::operator!=
     bool operator!=(const t4Vector& v) const { return x != v.x || y != v.y || z != v.z || w != v.w; }
 
+    // Component i: 0-3 for x, y, z, w (PSP t4vect::operator[](int) const, which returns a copy). Returned by
+    // reference: retail adds the index to the base as a pointer sum (base register first).
+    const float& operator[](int i) const { return (&x)[i]; }
+
     // The component-wise product (t4vect::scale(const t4vect&) const in the PSP build).
     t4Vector scale(const t4Vector& s) const { return t4Vector(x * s.x, y * s.y, z * s.z, w * s.w); }
 
