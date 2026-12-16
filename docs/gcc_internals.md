@@ -452,6 +452,8 @@ longer marked scalar and the load stays below the store. Retail loading a static
 loads it first points at such an accessor (cPS2BezierMan::DrawPatches 97.18% -> 99.90% with
 `cDetailSystem::PS2SparkleSize()`; the reverse of lessons 4.2, which is about stores through references).
 
+**Two identical statements count twice in global-alloc's refs, at loop depth (2026-12-17).** REG_N_REFS weights each use by its loop depth, so an append written in two arms of a loop (`mItems[mNumItems] = x; mNumItems++;` in an if and in an else-if) gives the array-base copy two depth-2 uses where one shared append gives one. That moved buildItemList's base copy from 9 refs to 7 refs and from floor_log2 3 to 2, which fixed two register ties at once. jump2's cross-jumping merges the two arms after reload, so both forms end in the same code. When retail has one shared tail where the source seemingly needs two, count the refs both ways (`scripts/rtl_alloc.py`) before treating it as a cross-jump. A smaller loop can also change loop.c's hoisting decisions (the threshold is about 64 insns in a loop with a call): buildItemList's `li -1` was then hoisted (open).
+
 **A "global" that keeps landing one slot off may be a struct member (2026-12-17).** gNumAIRidersToPreselect
 (0x4A4E8C) resisted ten passes in three functions: its reads came after the argument move, its store after the
 constructor's `this`, always one instruction from retail. It is the second word of the 8-byte object at 0x4A4E88,
