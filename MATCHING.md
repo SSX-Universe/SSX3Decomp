@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,969 | 99.36% |
-| Partial | 90 | 0.64% |
+| Matching | 13,970 | 99.37% |
+| Partial | 89 | 0.63% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,928,676 of 3,135,756 bytes (93.40%).
+Code matched: 2,930,468 of 3,135,756 bytes (93.45%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -50,7 +50,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `sound/musicsys` | 87 | 1 | 0 | 88 |
 | `fe/fepopup` | 86 | 0 | 0 | 86 |
 | `sound/ssxAudio` | 86 | 0 | 0 | 86 |
-| `fe/festatenetmainmenu` | 84 | 1 | 0 | 85 |
+| `fe/festatenetmainmenu` | 85 | 0 | 0 | 85 |
 | `fe/messagecenter` | 83 | 1 | 0 | 84 |
 | `main/gamestate` | 82 | 1 | 0 | 83 |
 | `main/visualeffectsmenu` | 80 | 0 | 0 | 80 |
@@ -5812,7 +5812,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatenetmainmenu`
 
-84 matching, 1 partial, 0 not started (85 total)
+85 matching, 0 partial, 0 not started (85 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5846,6 +5846,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateStats::setMode(int)` | Matching | 99.41% | 1616 |
 | `cFEStateOnlineAgreement::onGainTransition(bool)` | Matching | 99.33% | 448 |
 | `cFEStateStats::onWidgetCreate(cUIThing *)` | Matching | 99.16% | 952 |
+| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.15% | 1792 |
 | `cFEStateNetQuickPlayPopup::lockOptions(bool)` | Matching | 99.14% | 464 |
 | `cFEStateStats::fillEventList` | Matching | 99.04% | 544 |
 | `cFEStateNetQuickMessages::setClippedText(cUIText *, char const *)` | Matching | 99.04% | 456 |
@@ -5875,7 +5876,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateOnlineMainMenu::onLogoutPopupEvent(cUIState *, unsigned int)` | Matching | 97.52% | 184 |
 | `cFEStateNetQuickPlayPopup::showOptions(bool)` | Matching | 97.14% | 168 |
 | `cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine *, cUIState *)` | Matching | 96.88% | 128 |
-| `cFEStateStats::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 96.58% | 1792 |
 | `cFEStateNetSSXWorld::onCreateScreen` | Matching | 96.53% | 128 |
 | `cFEStateNetSSXWorld::onWidgetCreate(cUIThing *)` | Matching | 96.50% | 160 |
 | `cFEStateOnlineMainMenu::onNetEvent(int, void *)` | Matching | 96.33% | 120 |
