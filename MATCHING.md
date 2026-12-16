@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,993 | 99.53% |
-| Partial | 66 | 0.47% |
+| Matching | 13,994 | 99.54% |
+| Partial | 65 | 0.46% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,966,668 of 3,135,756 bytes (94.61%).
+Code matched: 2,967,092 of 3,135,756 bytes (94.62%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -409,7 +409,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/datamanager` | 10 | 0 | 0 | 10 |
 | `scripter/scriptobjcam` | 10 | 0 | 0 | 10 |
 | `scripter/videngine` | 10 | 0 | 0 | 10 |
-| `snd/mix/sfxrevc` | 9 | 1 | 0 | 10 |
+| `snd/mix/sfxrevc` | 10 | 0 | 0 | 10 |
 | `sound/asyncsys` | 10 | 0 | 0 | 10 |
 | `ai/control/railslidecontrol` | 9 | 0 | 0 | 9 |
 | `ai/focusbox` | 9 | 0 | 0 | 9 |
@@ -17359,7 +17359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `SNDI_patchtohdrgen(void*, unsigned char*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*)` | Matching | 99.93% | 608 |
+| `SNDI_patchtohdrgen(void*, Sndgendef::GENTAGGEDPATCH*, SNDSAMPLEFORMAT*, SNDSAMPLEATTR*, SNDSAMPLEDESC*)` | Matching | 99.93% | 608 |
 
 ### `snd/cmn/slib`
 
@@ -18202,17 +18202,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/mix/sfxrevc`
 
-9 matching, 1 partial, 0 not started (10 total)
+10 matching, 0 partial, 0 not started (10 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `MIXI_mixscaled(int, float *, float *, float)` | Matching | 100.00% | 136 |
 | `remap(int, int, int)` | Matching | 100.00% | 56 |
+| `SNDMIXI_restorefx2()` | Matching | 100.00% | 424 |
 | `MIX_restorereverb` | Matching | 100.00% | 48 |
 | `SNDMIXI_modlapifxadd` | Matching | 99.94% | 624 |
 | `SNDMIXI_initfx(int, void*)` | Matching | 99.68% | 1472 |
-| `SNDMIXI_restorefx2()` | Partial | 99.67% | 424 |
-| `MIX_initreverb` | Matching | 99.25% | 536 |
+| `MIX_initreverb` | Matching | 99.03% | 536 |
 | `SNDMIXI_sendfxtoiop` | Matching | 97.50% | 160 |
 | `MIX_setfxdest` | Matching | 75.00% | 16 |
 | `MIX_getwetbuffer` | Matching | 75.00% | 16 |
