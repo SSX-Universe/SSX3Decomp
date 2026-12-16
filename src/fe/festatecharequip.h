@@ -142,7 +142,7 @@ public:
 };
 
 // The size of Unknown0D0's fill value, and the scroll bar's maximum (small data).
-extern int gRootBoltFolder;
+extern const int gRootBoltFolder;
 extern int gMaxRowWidth;
 // A folder id: opening it moves the camera (camera state 3), leaving it moves it back (4).
 extern int gEquipCameraFolder;

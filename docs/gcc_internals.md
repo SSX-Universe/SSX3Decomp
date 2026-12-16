@@ -204,6 +204,9 @@ few insns shorter. The whole function falls back to single-block scheduling if i
 labels) or if a block is unreachable. A region that is too large is split instead. To test this, compile
 with `-fno-sched-interblock` (or `-fno-sched-spec`): if the diffed spot then has retail's shape, the
 difference is the region, not the expression.
+A scan of all 96 partials with `-fno-sched-interblock`, `-fno-sched-spec`, `-fno-schedule-insns` and
+`-fno-schedule-insns2` (2026-12-16, `~/ssx3-manager-tools/sched/flagscan.py`) found this cause only in
+`OnEndObjectUse`; turning off sched1 also raises `SNDI_precalcaztospkrvol` (72.86% to 81.18%).
 `-fsched-verbose-3` (with `-dS`) prints the regions (`rgn N nr_blocks M` and their blocks) in the `.sched` dump.
 Only insns *inside* blocks count toward the 100, and expression statements with no effect are dropped before they
 leave notes. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,963 | 99.32% |
-| Partial | 96 | 0.68% |
+| Matching | 13,964 | 99.32% |
+| Partial | 95 | 0.68% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,921,636 of 3,135,756 bytes (93.17%).
+Code matched: 2,922,548 of 3,135,756 bytes (93.20%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -92,7 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `inline/rendertoggles_3961D8` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
-| `fe/festatecharequip` | 45 | 2 | 0 | 47 |
+| `fe/festatecharequip` | 46 | 1 | 0 | 47 |
 | `render/particle` | 47 | 0 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
@@ -5158,7 +5158,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-45 matching, 2 partial, 0 not started (47 total)
+46 matching, 1 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5184,6 +5184,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::updateHeading(int)` | Matching | 99.75% | 176 |
 | `cFEStateCharEquip::scrollMenu(int)` | Matching | 99.43% | 696 |
 | `cFEStateCharEquip::updateHelpText` | Matching | 99.40% | 544 |
+| `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Matching | 99.36% | 912 |
 | `cFEStateCharEquip::onWidgetCreate(cUIThing *)` | Matching | 99.25% | 1048 |
 | `cFEStateCharEquip::onInputBegin(cUIInput *)` | Matching | 99.18% | 496 |
 | `cFEStateCharEquip::buildItemList(int)` | Partial | 98.98% | 728 |
@@ -5202,7 +5203,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::initStorePreview` | Matching | 97.96% | 200 |
 | `cFEStateCharEquip::removeItem(int)` | Matching | 97.92% | 192 |
 | `cFEStateCharEquip::updatePolyBar` | Matching | 97.80% | 184 |
-| `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Partial | 97.60% | 912 |
 | `cFEStateCharEquip::openBuyPopup(tEquipItem *)` | Matching | 97.11% | 152 |
 | `cFEStateCharEquip::drawEquipRows` | Matching | 96.88% | 128 |
 | `cFEStateCharEquip::drawBuyRows` | Matching | 96.88% | 128 |
@@ -20696,6 +20696,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::getColour(tInstanceRecord *)` | Matching | 99.98% | 232 |
 | `cAvalanche::init` | Matching | 99.98% | 200 |
 | `tAvalancheNode::calculate(tAvalanche *)` | Matching | 99.97% | 5472 |
+| `tActiveAvalancheNode::getFrameData(float)` | Partial | 99.97% | 2840 |
 | `tActiveAvalanche::render` | Matching | 99.96% | 648 |
 | `cAvalanche::end` | Matching | 99.96% | 192 |
 | `cAvalanche::addAvalancheNode(int, tInstanceRecord *, float, float, float, float, int)` | Matching | 99.91% | 616 |
@@ -20713,7 +20714,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAvalanche::setAvalancheNodeEmitterData(tInstanceRecord *, tParticleData *)` | Matching | 98.64% | 296 |
 | `cAvalanche::writeToReplayFrame(cReplayFramePtr *)` | Matching | 97.83% | 184 |
 | `cAvalanche::getTransform(tInstanceRecord *, t4Matrix &)` | Matching | 97.73% | 176 |
-| `tActiveAvalancheNode::getFrameData(float)` | Partial | 97.63% | 2840 |
 | `tActiveAvalancheNode::calculateScale(float)` | Matching | 97.62% | 168 |
 | `tActiveAvalanche::end` | Matching | 97.60% | 168 |
 | `cAvalanche::update` | Matching | 97.52% | 184 |

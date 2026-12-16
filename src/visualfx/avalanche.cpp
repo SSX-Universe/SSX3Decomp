@@ -168,6 +168,7 @@ INCLUDE_ASM("visualfx/avalanche", getFrameData__20tActiveAvalancheNodef);
 // Where the node is at currTime: steps the last key frame along the packed history to the frame before
 // currTime (from the start when time went back), then lerps toward the next frame. After a replay restore,
 // the emitter is updated at each step on the way.
+// 99.97% (same behaviour): only four spill slots are in another order. See docs/problematic_functions.md.
 tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
 {
     calculateScale(currTime);
@@ -210,15 +211,13 @@ tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
                         if (!(frameTime < m_node->m_life)) {
                             break;
                         }
-                        tAvalanchePackedFrameData* history = &m_node->m_history[frame];
-                        t4Vector position = t4Vector(history->m_x * ft * 2.0f, history->m_y * ft * 2.0f,
-                                                     history->m_z * ft * 2.0f, 0.0f) +
+                        t4Vector position = t4Vector(m_node->m_history[frame].m_x * ft * 2.0f, m_node->m_history[frame].m_y * ft * 2.0f,
+                                                     m_node->m_history[frame].m_z * ft * 2.0f, 0.0f) +
                                             m_lastKeyFramePosition;
-                        history = &m_node->m_history[frame];
                         t4Vector colour =
-                            t4Vector((history[0].m_r * fs + history[1].m_r * ft) * (1.0f / 128.0f),
-                                     (history[0].m_g * fs + history[1].m_g * ft) * (1.0f / 128.0f),
-                                     (history[0].m_b * fs + history[1].m_b * ft) * (1.0f / 128.0f),
+                            t4Vector((m_node->m_history[frame].m_r * fs + m_node->m_history[frame + 1].m_r * ft) * (1.0f / 128.0f),
+                                     (m_node->m_history[frame].m_g * fs + m_node->m_history[frame + 1].m_g * ft) * (1.0f / 128.0f),
+                                     (m_node->m_history[frame].m_b * fs + m_node->m_history[frame + 1].m_b * ft) * (1.0f / 128.0f),
                                      m_emitterAlphaScale) *
                             cAvalanche::m_PatchColourScale2;
                         m_emitter.m_emitter.Cr0.w = m_emitterAlphaScale;
@@ -226,13 +225,11 @@ tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
                                          1.0f / 60.0f);
                     }
                 }
-                tAvalanchePackedFrameData* history = &m_node->m_history[m_lastKeyFrame];
                 m_lastKeyFramePosition +=
-                    t4Vector(history->m_x * 2.0f, history->m_y * 2.0f, history->m_z * 2.0f, 0.0f);
-                history = &m_node->m_history[m_lastKeyFrame];
+                    t4Vector(m_node->m_history[m_lastKeyFrame].m_x * 2.0f, m_node->m_history[m_lastKeyFrame].m_y * 2.0f, m_node->m_history[m_lastKeyFrame].m_z * 2.0f, 0.0f);
                 m_lastKeyFrameRotation.preRotate(
-                    t4Vector(!t3Vector(history->m_rx * (1.0f / 127.0f), history->m_ry * (1.0f / 127.0f),
-                                       history->m_rz * (1.0f / 127.0f)),
+                    t4Vector(!t3Vector(m_node->m_history[m_lastKeyFrame].m_rx * (1.0f / 127.0f), m_node->m_history[m_lastKeyFrame].m_ry * (1.0f / 127.0f),
+                                       m_node->m_history[m_lastKeyFrame].m_rz * (1.0f / 127.0f)),
                              0.0f),
                     m_node->m_history[m_lastKeyFrame].m_rs * ((2.0f * EA::Math::kPi / 3.0f) * (1.0f / 255.0f)));
                 m_lastKeyFrame++;
@@ -241,22 +238,20 @@ tAvalancheFrameData tActiveAvalancheNode::getFrameData(float currTime)
         }
     }
     tAvalancheFrameData data;
-    tAvalanchePackedFrameData* history = &m_node->m_history[keyFrame];
     data.position =
-        t4Vector(history->m_x * t * 2.0f, history->m_y * t * 2.0f, history->m_z * t * 2.0f, 0.0f) +
+        t4Vector(m_node->m_history[keyFrame].m_x * t * 2.0f, m_node->m_history[keyFrame].m_y * t * 2.0f,
+                 m_node->m_history[keyFrame].m_z * t * 2.0f, 0.0f) +
         m_lastKeyFramePosition;
-    history = &m_node->m_history[keyFrame];
-    data.colour = t4Vector((history[0].m_r * s + history[1].m_r * t) * (1.0f / 128.0f),
-                           (history[0].m_g * s + history[1].m_g * t) * (1.0f / 128.0f),
-                           (history[0].m_b * s + history[1].m_b * t) * (1.0f / 128.0f), m_emitterAlphaScale) *
+    data.colour = t4Vector((m_node->m_history[keyFrame].m_r * s + m_node->m_history[keyFrame + 1].m_r * t) * (1.0f / 128.0f),
+                           (m_node->m_history[keyFrame].m_g * s + m_node->m_history[keyFrame + 1].m_g * t) * (1.0f / 128.0f),
+                           (m_node->m_history[keyFrame].m_b * s + m_node->m_history[keyFrame + 1].m_b * t) * (1.0f / 128.0f), m_emitterAlphaScale) *
                   cAvalanche::m_PatchColourScale2;
     data.rotation = m_lastKeyFrameRotation;
-    history = &m_node->m_history[keyFrame];
     data.rotation.preRotate(
-        t4Vector(!t3Vector(history->m_rx * (1.0f / 127.0f), history->m_ry * (1.0f / 127.0f),
-                           history->m_rz * (1.0f / 127.0f)),
+        t4Vector(!t3Vector(m_node->m_history[keyFrame].m_rx * (1.0f / 127.0f), m_node->m_history[keyFrame].m_ry * (1.0f / 127.0f),
+                           m_node->m_history[keyFrame].m_rz * (1.0f / 127.0f)),
                  0.0f),
-        t * (history->m_rs * (2.0f * EA::Math::kPi / 3.0f)) * (1.0f / 255.0f));
+        t * (m_node->m_history[keyFrame].m_rs * (2.0f * EA::Math::kPi / 3.0f)) * (1.0f / 255.0f));
     return data;
 }
 #endif

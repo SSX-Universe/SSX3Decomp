@@ -73,8 +73,6 @@ char D_004A1960[] = "preview";
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
-int gRootBoltFolder = -1;
-int gEquipCameraFolder = 3;
 #endif
 
 INCLUDE_ASM("fe/festatecharequip", getDollarString__Fi);
@@ -140,7 +138,6 @@ int cFEStateCharEquip::compareItems(const void* first, const void* second)
 
 INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
 #ifdef SKIP_ASM
-// 97.60%: same behaviour; three zero member stores are scheduled in another order. See docs/problematic_functions.md.
 cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch) : cFEState(engine)
 {
     mCharPos.x = -105.0f;
@@ -1524,3 +1521,10 @@ INCLUDE_RODATA("fe/festatecharequip", D_004609A0);
 
 INCLUDE_RODATA("fe/festatecharequip", D_004609B0);
 
+
+#ifdef SKIP_ASM
+// const, and defined after its uses, so they read it from memory as unchanging: the constructor's load of it is
+// scheduled ahead of the Unknown960 byte store, which a non-const read would have to follow.
+const int gRootBoltFolder = -1;
+int gEquipCameraFolder = 3;
+#endif
