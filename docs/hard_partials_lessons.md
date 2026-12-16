@@ -671,7 +671,8 @@ every path returns 0x101. GCC dropped the standalone getNumEntries() call. Walki
 the channel and list arrays together and breaking on an empty list kept the lbu at
 0x318. GCC also peeled the first iteration, so there are two copies of the load
 in the code but only one executes on a match. Check the paths to the loads before
-counting memory accesses. This version is still partial (124 bytes versus 84 in the assembly, 88 with object alignment).
+counting memory accesses. That first pointer loop produced 124 bytes. Retail has 84 bytes of assembly
+and an 88-byte symbol including alignment.
 
 The counted do loop improved this to 86.36%. Advancing the index before the
 comparison lets GCC fill a normal branch delay slot with the increment. Advancing
