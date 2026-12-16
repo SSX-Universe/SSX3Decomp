@@ -22,8 +22,8 @@ const char* func_002D2948(const char* format, ...)
 struct tCurve {
     tCurve()
     {
-        X0 = 0.0f;
         Y0 = 0.004f;
+        X0 = 0.0f;
         X1 = 40.0f;
         Y1 = 0.017f;
         X2 = 80.0f;
@@ -75,7 +75,7 @@ tARGB kGraphCursorColor(1.0f, 0.9f, 0.9f, 0.4f);
 
 INCLUDE_ASM("util/all_in_one_util", func_002D2988__Fii);
 #ifdef SKIP_ASM
-// 76.61%: the same stores; the scheduling and registers differ (see docs/problematic_functions.md).
+// 77.14%: the same stores; the scheduling and registers differ (see docs/problematic_functions.md).
 // The unit's static initialiser, which GCC builds from cfm_sav.h's colours, the curves and menu colours above
 // and worldpainterquery.h's statics. Its symbol gets this name through config/static_inits.txt
 // (scripts/rename_static_init.py).

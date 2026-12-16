@@ -20060,7 +20060,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D2948(const char*, ...)` | Matching | 93.75% | 64 |
-| `func_002D2988(int, int)` | Partial | 76.61% | 3584 |
+| `func_002D2988(int, int)` | Partial | 77.14% | 3584 |
 
 ### `util/all_in_one_util2`
 
