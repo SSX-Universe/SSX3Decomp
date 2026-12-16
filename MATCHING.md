@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,968 | 99.35% |
-| Partial | 91 | 0.65% |
+| Matching | 13,969 | 99.36% |
+| Partial | 90 | 0.64% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,927,164 of 3,135,756 bytes (93.35%).
+Code matched: 2,928,676 of 3,135,756 bytes (93.40%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -712,7 +712,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/mix/sflpf` | 3 | 0 | 0 | 3 |
 | `snd/mix/sflpffir8` | 3 | 0 | 0 | 3 |
 | `snd/mix/sfmixer` | 3 | 0 | 0 | 3 |
-| `snd/mix/sfrsf` | 2 | 1 | 0 | 3 |
+| `snd/mix/sfrsf` | 3 | 0 | 0 | 3 |
 | `snd/mix/sfsplit` | 3 | 0 | 0 | 3 |
 | `snd/mix/sfsrc` | 3 | 0 | 0 | 3 |
 | `snd/mix/supf` | 3 | 0 | 0 | 3 |
@@ -12248,9 +12248,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.83% | 3816 |
 | `PATHI_conditiondone(PATHACTION *, int, PATHACTION *)` | Matching | 97.62% | 168 |
 | `PATHI_trackstatus(PATHTRACK*)` | Matching | 97.62% | 168 |
-| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 96.43% | 3816 |
 | `PATHI_addaction(PATHEVENT*, PATHACTION*)` | Matching | 95.83% | 96 |
 | `PATHI_skiptoendwhile(PATHACTION *, PATHACTION *)` | Matching | 95.45% | 88 |
 | `PATHI_skipnextaction(PATHACTION *, PATHACTION *)` | Matching | 90.00% | 40 |
@@ -12336,12 +12336,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATHI_seeknextnode(int)` | Matching | 100.00% | 816 |
 | `PATHI_timeremaining(int, int*)` | Matching | 100.00% | 80 |
 | `PATHI_pickclosestbranch(int, int, PATHFINDBRANCH*)` | Matching | 100.00% | 128 |
+| `PATHI_queuenode(PATHTRACK*)` | Partial | 99.73% | 1776 |
 | `PATHI_beatinfo(PATHTRACK*, PATHBEATINFO*)` | Matching | 99.57% | 928 |
 | `PATHI_nextnode(int, int)` | Matching | 98.86% | 352 |
 | `PATHI_nodeevent(int)` | Matching | 98.84% | 344 |
 | `PATHI_queuedrequests(PATHTRACK*)` | Matching | 96.88% | 128 |
 | `PATHI_calcwaitbeat(PATHFINDNODE*, PATHTRACK*, PATHBEATINFO*)` | Partial | 96.65% | 328 |
-| `PATHI_queuenode(PATHTRACK*)` | Partial | 96.56% | 1776 |
 | `PATHI_sampleoffset(int)` | Matching | 96.15% | 104 |
 
 ### `lib/path/pathserv`
@@ -18172,12 +18172,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/mix/sfrsf`
 
-2 matching, 1 partial, 0 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SFILTER_rsfsetpitch(RSFSTATE*, int)` | Matching | 100.00% | 8 |
-| `SFILTER_rsf(void *, int, void *, void *, int)` | Partial | 96.04% | 1512 |
+| `SFILTER_rsf(void *, int, void *, void *, int)` | Matching | 99.74% | 1512 |
 | `SFILTER_rsfinit(RSFSTATE*, int, int)` | Matching | 95.00% | 80 |
 
 ### `snd/mix/sfsplit`
