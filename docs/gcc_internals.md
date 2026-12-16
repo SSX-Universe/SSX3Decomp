@@ -220,7 +220,14 @@ Givs with the same step are combined into one pointer ("giv at X combined with g
   bases, e.g. one went through a different struct or array.
 - **A pointer passed as an argument (`&loader->DataPtr`) is a DEST_REG giv and is never combined** with the
   element pointer (`combine_givs_p` only folds a giv into a DEST_ADDR use), so it gets its own stepped register.
-  Retail computing it as `element + offset` at each use means it wasn't a giv there (cRider::loadRider, open).
+  Retail computing it as `element + offset` at each use means it wasn't a giv there. A pointer walked as a biv
+  (`p = base; ...; p++`) instead of `&base[i]` gives that: `&p->field` is then a giv with mult 1 and a benefit
+  of about 3, "not worth while", so it stays `p + offset` at each use (cRider::loadRider, 2026-12-16, 97.85% ->
+  98.26%). The biv's init is then before the loop entry test (a reduced giv's init comes after it, in the
+  preheader), which can show in the entry branch's delay slot.
+- **A giv set in conditional code can't derive another giv past a label** (`update_giv_derive` sets
+  `cant_derive`): an address taken from it after an `if` is not a giv. Such a giv is not replaceable, though, so
+  reducing it leaves a copy where it is set (loadRider: 98.09%).
 
 ### 3.3 Loop reversal (`check_dbra_loop`)
 

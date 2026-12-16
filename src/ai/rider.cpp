@@ -574,8 +574,9 @@ void cRider::loadRider()
         tRiderLoadList* list = MdlTexLoader;
         int pending = 0;
         int total = list->MdlLoadNum + list->TexLoadNum;
-        for (int i = 0; i < total; i++) {
-            tRiderLoader* loader = &list->LoadList[i];
+        // A walked pointer: retail adds 0x104 to it for each ASYNCFILE_release (98.26%, problematic_functions.md).
+        tRiderLoader* loader = list->LoadList;
+        for (int i = 0; i < total; i++, loader++) {
             bool loaded = false;
             if (loader->FileOp < 0 && loader->DataPtr) {
                 loaded = true;
