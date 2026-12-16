@@ -173,7 +173,7 @@ void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
     int i = 0;
     while (i < lobby->numpersonas - 1) {
         int next = i + 1;
-        SetCaption(&PersonaItems[i], (lobby->Unknown70 + next)->Str);
+        SetCaption(&PersonaItems[i], (lobby->personas + next)->Str);
         PersonaItems[i].activate(1);
         (PersonaItems + i)->ID = next;
         i = next;
@@ -197,7 +197,7 @@ void PersonaMenu<TSelect, TCreate, TDelete>::setpersonas(LobbyMan* lobby)
 {
     int i = 0;
     cCommandMenuItem* item = PersonaItems;
-    cBXString* name = lobby->Unknown70;
+    cBXString* name = lobby->personas;
     for (; i < lobby->numpersonas; i++, item++, name++) {
         item->Caption = name->Str;
         item->activate(1);

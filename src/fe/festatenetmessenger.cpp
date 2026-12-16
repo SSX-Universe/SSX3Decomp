@@ -356,7 +356,7 @@ INCLUDE_ASM("fe/festatenetmessenger", onUserFoundPopupEvent__20cFEStateNetMessen
 void cFEStateNetMessenger::onUserFoundPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF) {
-        if (strcasecmp(LobbyMan::mLobbyMan->Unknown80, Unknown6D0) != 0) {
+        if (strcasecmp(LobbyMan::mLobbyMan->currentpersona, Unknown6D0) != 0) {
             setSelectedPlayer(Unknown6D0);
             showPlayerOptions(getSelectedPlayer(), 0);
         }
@@ -1443,7 +1443,7 @@ INCLUDE_ASM("fe/festatenetmessenger", addSentMessage__24cFEStateReadMessagePopup
 void cFEStateReadMessagePopup::addSentMessage(const char* text)
 {
     addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(
-        LobbyMan::mLobbyMan->Unknown80, text, ""));
+        LobbyMan::mLobbyMan->currentpersona, text, ""));
 }
 #endif
 

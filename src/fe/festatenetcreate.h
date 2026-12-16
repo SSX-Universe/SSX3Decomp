@@ -47,7 +47,7 @@ public:
     cFEStateCreateStep1() : cFEStateNet(0, 0)
     {
         Unknown6EC = reinterpret_cast<void*>(1);
-        Unknown6F0 = 0;
+        mpContinueText = 0;
     }
     cFEStateCreateStep1(cUIEngine* engine, void* unknown);
     virtual ~cFEStateCreateStep1() {}
@@ -84,14 +84,15 @@ public:
     void checkAccountChanges(); // marks the account's changed details
 
     /* 0x6D0 */ tNetAccount* mpAccount;
-    /* 0x6D4 */ cBXString Unknown6D4;
-    /* 0x6D8 */ cBXString Unknown6D8;
-    /* 0x6DC */ cBXString Unknown6DC;
-    /* 0x6E0 */ int Unknown6E0;
-    /* 0x6E4 */ int Unknown6E4;
+    // Descriptive names: backupAccount's copies of the account details, which checkAccountChanges compares.
+    /* 0x6D4 */ cBXString mOldPassword;
+    /* 0x6D8 */ cBXString mOldConfirmPassword;
+    /* 0x6DC */ cBXString mOldMail;
+    /* 0x6E0 */ int mOldInform;
+    /* 0x6E4 */ int mOldShareInfo;
     /* 0x6E8 */ int Unknown6E8;
     /* 0x6EC */ void* Unknown6EC; // the constructor's argument: picks the account and the hash name
-    /* 0x6F0 */ cUIThing* Unknown6F0;
+    /* 0x6F0 */ cUIThing* mpContinueText; // "StaticContinue" (descriptive name)
 };
 
 // "cFEStateCreateStep2", 0x6E0 bytes.

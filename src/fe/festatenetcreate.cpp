@@ -400,7 +400,7 @@ int cFEStateNetAccountMem::getStepForOption(int code)
 INCLUDE_ASM("fe/festatenetcreate", __19cFEStateCreateStep1P9cUIEnginePv);
 #ifdef SKIP_ASM
 cFEStateCreateStep1::cFEStateCreateStep1(cUIEngine* engine, void* unknown)
-    : cFEStateNet(engine, 0), Unknown6F0(0)
+    : cFEStateNet(engine, 0), mpContinueText(0)
 {
     if (unknown) {
         setHashName(0x4D);
@@ -449,8 +449,8 @@ bool cFEStateCreateStep1::onGainTransition(bool first)
         updateShareInfoList();
         updateInformList();
         backupAccount();
-        if (Unknown6F0) {
-            Unknown6F0->setStatic(!isFormComplete());
+        if (mpContinueText) {
+            mpContinueText->setStatic(!isFormComplete());
         }
     }
     return false;
@@ -481,7 +481,7 @@ void cFEStateCreateStep1::onWidgetCreate(cUIThing* widget)
         } else {
             static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNSubmit"));
         }
-        Unknown6F0 = widget;
+        mpContinueText = widget;
     }
 }
 #endif
@@ -580,8 +580,8 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONKEYBOARDEND:
         takeKeyboardText();
-        if (Unknown6F0) {
-            Unknown6F0->setStatic(!isFormComplete());
+        if (mpContinueText) {
+            mpContinueText->setStatic(!isFormComplete());
         }
         break;
     case cUIState::kONMISC: {
@@ -1088,15 +1088,15 @@ INCLUDE_ASM("fe/festatenetcreate", backupAccount__19cFEStateCreateStep1);
 void cFEStateCreateStep1::backupAccount()
 {
     if (!Unknown6EC) {
-        Unknown6D4 = mpAccount->Password;
-        Unknown6D8 = mpAccount->ConfirmPassword;
-        Unknown6DC = mpAccount->Mail;
-        Unknown6E0 = mpAccount->Inform;
-        Unknown6E4 = mpAccount->ShareInfo;
+        mOldPassword = mpAccount->Password;
+        mOldConfirmPassword = mpAccount->ConfirmPassword;
+        mOldMail = mpAccount->Mail;
+        mOldInform = mpAccount->Inform;
+        mOldShareInfo = mpAccount->ShareInfo;
     } else {
-        Unknown6D4.release();
-        Unknown6D8.release();
-        Unknown6DC.release();
+        mOldPassword.release();
+        mOldConfirmPassword.release();
+        mOldMail.release();
     }
     mpAccount->MailChanged = 0;
     mpAccount->PasswordChanged = 0;
@@ -1109,11 +1109,11 @@ INCLUDE_ASM("fe/festatenetcreate", copyFieldsToAccount__19cFEStateCreateStep1);
 // Copies the edited fields into the account.
 void cFEStateCreateStep1::copyFieldsToAccount()
 {
-    mpAccount->Password = Unknown6D4;
-    mpAccount->ConfirmPassword = Unknown6D8;
-    mpAccount->Mail = Unknown6DC;
-    mpAccount->Inform = Unknown6E0;
-    mpAccount->ShareInfo = Unknown6E4;
+    mpAccount->Password = mOldPassword;
+    mpAccount->ConfirmPassword = mOldConfirmPassword;
+    mpAccount->Mail = mOldMail;
+    mpAccount->Inform = mOldInform;
+    mpAccount->ShareInfo = mOldShareInfo;
 }
 #endif
 
@@ -1141,13 +1141,13 @@ INCLUDE_ASM("fe/festatenetcreate", checkAccountChanges__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
 void cFEStateCreateStep1::checkAccountChanges()
 {
-    if (strcmp(mpAccount->Password, Unknown6D4)) {
+    if (strcmp(mpAccount->Password, mOldPassword)) {
         mpAccount->PasswordChanged = 1;
     }
-    if (strcmp(mpAccount->Mail, Unknown6DC)) {
+    if (strcmp(mpAccount->Mail, mOldMail)) {
         mpAccount->MailChanged = 1;
     }
-    if (mpAccount->Inform != Unknown6E0 || mpAccount->ShareInfo != Unknown6E4) {
+    if (mpAccount->Inform != mOldInform || mpAccount->ShareInfo != mOldShareInfo) {
         mpAccount->SpamChanged = 1;
     }
 }

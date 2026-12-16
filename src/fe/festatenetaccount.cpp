@@ -2422,7 +2422,7 @@ void cFEStateSelectPersona::fillPersonaMenu(cUIMenu* menu)
     for (i = 0; i < lobby->numpersonas; i++) {
         cUIText* entry = static_cast<cUIText*>(menu->mList.getByIndex(i));
         entry->setMiscData(i);
-        entry->setAsciiString(lobby->Unknown70[i]);
+        entry->setAsciiString(lobby->personas[i]);
         entry->setVisible(true);
     }
     for (; i < 4; i++) {

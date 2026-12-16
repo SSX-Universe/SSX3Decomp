@@ -53,7 +53,7 @@ int cFEStateRelogin::onNetEvent(int event, void* data)
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
-        LobbyMan::mLobbyMan->selectPersona(LobbyMan::mLobbyMan->Unknown80);
+        LobbyMan::mLobbyMan->selectPersona(LobbyMan::mLobbyMan->currentpersona);
         break;
     case 0x101:
         gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));

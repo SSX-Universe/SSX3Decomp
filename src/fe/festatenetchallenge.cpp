@@ -1729,7 +1729,7 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
     if (mpScreen) {
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerName")));
         if (text) {
-            text->setAsciiString(LobbyMan::mLobbyMan->Unknown80);
+            text->setAsciiString(LobbyMan::mLobbyMan->currentpersona);
             text->setVisible(true);
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextChallengerName")));
@@ -1917,7 +1917,7 @@ cFEStateChatRoom::cFEStateChatRoom(cUIEngine* engine)
     tARGB colour;
     colour.set(1.0f, 1.0f, 1.0f, 1.0f);
     mChatColour = colour;
-    strcpy(mRoomName, LobbyMan::mLobbyMan->Unknown80);
+    strcpy(mRoomName, LobbyMan::mLobbyMan->currentpersona);
 }
 #endif
 
@@ -1937,7 +1937,7 @@ void cFEStateChatRoom::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         fillPlayerList(1);
-        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
+        selectPlayer(LobbyMan::mLobbyMan->currentpersona);
         mpChatTextScroll->mAttrTextScroll.mMode = 1;
         mpChatTextScroll->setInputMap(1);
         mpChatTextScroll->mSelectedColour = mChatColour;
@@ -2457,7 +2457,7 @@ bool cFEStateChatRoom::onGainTransition(bool gain)
                 menus[i]->setFocus(true);
             }
         }
-        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
+        selectPlayer(LobbyMan::mLobbyMan->currentpersona);
     }
     return false;
 }
