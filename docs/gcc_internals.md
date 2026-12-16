@@ -253,6 +253,28 @@ Only insns *inside* blocks count toward the 100, and expression statements with 
 leave notes. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative
 motions in ours; `-fno-sched-interblock` gives retail's `bltzl` and the `b` over the null arm).
 
+**Register weight decides between equal stores (sched1, checked 2026-12-16).** Several stores of one value with
+the same priority (`Init__15cPS2GraphicsMan`: one aligned pointer stored to three members) are not issued in
+source order: sched1's second rule prefers the insn that lowers register pressure, which is the store carrying
+the REG_DEAD note of the value, i.e. the *last* one in source order. That store comes first, the others follow in
+source order. So to get retail's store order A, B, C, write B, C, A. `-fsched-verbose-5` with `-dS` prints each
+insn's priority and the "dependences resolved" order.
+
+**Alias analysis lets loads of plain statics pass struct stores (`alias.c`, checked 2026-12-16).** A load of a
+static scalar (a `static float` member or global read by name: fixed address, MEM_SCALAR_P) is judged not to
+conflict with a store to a struct member through a pointer (`this->member`: varying address, MEM_IN_STRUCT_P), so
+sched1 hoists the load above the store. Read through an inline accessor that returns `float&`, the MEM is no
+longer marked scalar and the load stays below the store. Retail loading a static after a member store where ours
+loads it first points at such an accessor (cPS2BezierMan::DrawPatches 97.18% -> 99.90% with
+`cDetailSystem::PS2SparkleSize()`; the reverse of lessons 4.2, which is about stores through references).
+
+**PRE copy or PRE computation (`gcse.c`, 2026-12-16).** When an expression is computed twice and the first
+computation is available at the second, PRE deletes the second and inserts a copy right after the first
+(`PRE/HOIST: ... copying expression N to reg R`, a `daddu` next to the first computation). When it is only
+anticipated (needed later on every path but not yet computed in the same form), PRE inserts a new computation at
+the end of the earlier block. Retail recomputing an expression late in a block where ours has an early copy means
+the first computation was not the same RTL in retail (RenderIndexedTriList, open).
+
 ## 7. Delay slots (`reorg.c`)
 
 After sched2 each branch's delay slot is filled:
