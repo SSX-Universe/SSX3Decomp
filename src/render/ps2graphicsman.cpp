@@ -5271,7 +5271,16 @@ INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripP
 #ifdef SKIP_ASM
 extern char D_2320[], D_2358[]; // the VU1 grid mesh programs (first chunk, later chunks)
 
-// 85.38%: the GIF tag's constants fold into one (see docs/problematic_functions.md).
+// A VIF UNPACK code: VU address, element count, FLG bit (address relative to TOPS) and the command byte, as the
+// high word. An inline, not a macro: the count and the FLG bit are ORed together before the address, as retail
+// does (a single expression folds the FLG constant into the address). No PSP counterpart (DevvyDont's inline).
+static inline unsigned int VifUnpackCode(int addr, int num, int flg, unsigned int cmd)
+{
+    return addr | ((num << 16) | (flg << 15)) | cmd;
+}
+
+// 87.85%: same logic; register allocation differs (retail's i/base are a6/a7, ours a5/a6) and retail moves each
+// section's new p through a temporary register. See docs/problematic_functions.md.
 // Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
 // colours for each chunk, then the program call) and points the strips at their data in it.
 void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem)
@@ -5283,6 +5292,8 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     p[0] = (Unknown1A8 - 3) | 0x10000000;
     p[1] = 0;
     int strip = 0;
+    unsigned long nreg = 3;
+    unsigned long regs = 0x412;
     p += 2;
     // Each chunk: the row/mode set-up, a GIF tag, the strip lengths, then the UVs, vertices and colours
     // (each padded to a quadword), then the program call.
@@ -5298,12 +5309,13 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p += 4;
         p[0] = 0x0400000000000000;
         p[1] = static_cast<unsigned long>(base | 0x6C028000) << 32;
-        p[2] = Unknown00C[i].NumVertices | 0x8000 | (1UL << 46) | (0x5CUL << 47) | (3UL << 60);
-        p[3] = 0x412;
+        p[2] = Unknown00C[i].NumVertices | 0x8000 | (1UL << 46) | (0x5CUL << 47);
+        p[2] |= nreg << 60;
+        p[3] = regs;
         p[4] = Unknown00C[i].NumStrips;
         p[5] = Unknown00C[i].NumVertices;
         p[6] = 0;
-        p[7] = static_cast<unsigned long>((base + 2) | (Unknown00C[i].NumStrips << 16 | 0x8000) | 0x66000000) << 32;
+        p[7] = static_cast<unsigned long>(VifUnpackCode(base + 2, Unknown00C[i].NumStrips, 1, 0x66000000)) << 32;
         p += 8;
         short* lengths = reinterpret_cast<short*>(p);
         for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
@@ -5311,23 +5323,23 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         }
         int lengthQwords = (Unknown00C[i].NumStrips * 2) / 16;
         p += (((Unknown00C[i].NumStrips * 2) & 15) ? lengthQwords + 1 : lengthQwords) * 2;
-        int vertAddr = base + (Unknown00C[i].NumStrips + 2);
+        int vertAddr = base + 2 + Unknown00C[i].NumStrips;
         p[0] = 0x5050505020000000;
         int uvAddr = vertAddr + Unknown00C[i].NumVertices;
         int colourAddr = uvAddr + Unknown00C[i].NumVertices;
-        p[1] = static_cast<unsigned long>(uvAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x75000000) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(uvAddr, Unknown00C[i].NumVertices, 1, 0x75000000)) << 32;
         p += 2;
         short* uvs = reinterpret_cast<short*>(p);
         int uvQwords = (Unknown00C[i].NumVertices * 4) / 16;
         p += (((Unknown00C[i].NumVertices * 4) & 15) ? uvQwords + 1 : uvQwords) * 2;
         p[0] = 0x4040404020000000;
-        p[1] = static_cast<unsigned long>(vertAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x79000000) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(vertAddr, Unknown00C[i].NumVertices, 1, 0x79000000)) << 32;
         p += 2;
         short* verts = reinterpret_cast<short*>(p);
         int vertQwords = (Unknown00C[i].NumVertices * 6) / 16;
         p += (((Unknown00C[i].NumVertices * 6) & 15) ? vertQwords + 1 : vertQwords) * 2;
         p[0] = 0x0100010100000000;
-        p[1] = static_cast<unsigned long>(colourAddr | (Unknown00C[i].NumVertices << 16 | 0x8000) | 0x6F000000) << 32;
+        p[1] = static_cast<unsigned long>(VifUnpackCode(colourAddr, Unknown00C[i].NumVertices, 1, 0x6F000000)) << 32;
         p += 2;
         short* colours = reinterpret_cast<short*>(p);
         int colourQwords = (Unknown00C[i].NumVertices * 2) / 16;
@@ -5340,14 +5352,13 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             p[1] = static_cast<unsigned long>(next | 0x14000000) << 32;
         }
         p += 2;
-        int vertex = 0;
         for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
+            int vertex = j * stripLen;
             strips[strip].Uvs = uvs + vertex * 2;
             strips[strip].Colours = colours + vertex;
             strips[strip].Unknown0 = stripLen;
             strips[strip].Verts = verts + vertex * 3;
             strip++;
-            vertex += stripLen;
         }
     }
     p[3] = 0x0100010100000000;
@@ -5861,12 +5872,6 @@ struct tBoardTrailPair {
 };
 extern tBoardTrailPair kNoTrailPair[]; // [0] is (-1, -1): no closing pair
 
-// A VIF UNPACK V4-32 code: VU address, qword count, FLG bit. No PSP counterpart (DevvyDont's inline).
-static inline unsigned int DrawTrail_unpack(int addr, int num, int flg, unsigned int cmd)
-{
-    return addr | ((num << 16) | (flg << 15)) | cmd;
-}
-
 // Sends one board trail to VU1 (DevvyDont: sendTrailRibbon): the trail is a ring of 54 vertices per side in
 // verts[unknown1] and verts[unknown2]; each batch of up to 36 is unpacked from the ring (wrapping), the last batch
 // re-sending its closing pair, with the alpha stepped by alphaDelta per vertex.
@@ -6073,7 +6078,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
         packet[0] = 0x10000003;
         packet[1] = 0;
         packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-        packet[3] = static_cast<unsigned long>(DrawTrail_unpack(0, 2, 1, unpack)) << 32;
+        packet[3] = static_cast<unsigned long>(VifUnpackCode(0, 2, 1, unpack)) << 32;
         packet[4] = static_cast<unsigned long>(batch * 2) | static_cast<unsigned long>(1) << 15 |
                     static_cast<unsigned long>(1) << 46 | static_cast<unsigned long>(prim) << 47 |
                     static_cast<unsigned long>(3) << 60;
@@ -6087,7 +6092,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000004;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, 3, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, 3, 1, unpack)) << 32;
             addr += 3;
             packet += 4;
             *reinterpret_cast<tBoardWakeVertex*>(packet) = verts[seg][lead];
@@ -6098,7 +6103,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000001;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, qwords, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
             packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(&verts[seg][currentLine])) << 32;
@@ -6110,7 +6115,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000001;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, qwords, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
             packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[seg])) << 32;
@@ -6121,7 +6126,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000004;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, 3, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, 3, 1, unpack)) << 32;
             addr += 3;
             packet += 4;
             *reinterpret_cast<tBoardWakeVertex*>(packet) = verts[nextSeg][lead];
@@ -6132,7 +6137,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000001;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, qwords, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
             packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(&verts[nextSeg][currentLine])) << 32;
@@ -6144,7 +6149,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             packet[0] = 0x10000001;
             packet[1] = 0;
             packet[2] = static_cast<unsigned long>(0x01000101) << 32;
-            packet[3] = static_cast<unsigned long>(DrawTrail_unpack(addr, qwords, 1, unpack)) << 32;
+            packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
             packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[nextSeg])) << 32;

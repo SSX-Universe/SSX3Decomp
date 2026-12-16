@@ -248,6 +248,15 @@ Givs with the same step are combined into one pointer ("giv at X combined with g
   the other fields of the same element, while a register hoisted in pass 1, or set by a LO_SUM (a constant address
   such as `&table[0].field`) or a copy, stays a plain register: that giv can't be combined with the others and, if
   not worth while, is left as `i*size` (a reduced biv) + register at each use (EnumerateDisplayModes' 0x90 word).
+- **A counter-derived value whose init sits after the loop entry test is a giv, not a running sum.** A source
+  variable stepped by `v += step` is a biv set before the loop, so its init lands before the entry test (in the
+  test's delay slot or above it). `int v = j * step;` in the body is a giv of the counter: strength reduction gives it
+  a new register initialised in the preheader, after the test, with the same `addu v, v, step` in the loop
+  (BuildPacket's strip loop, 2026-12-17: 86.65% -> 87.85%).
+- **gcse PRE hoists a loop-invariant frame address out of a loop.** An address like `sp + 16` (a local array's base)
+  computed in a loop body is partially redundant (available on the back edge), so PRE inserts it before the loop
+  (often before an earlier array-constructor loop) and the loop sees a plain register: a giv built on it is
+  initialised by a copy of that register, not by a fresh `addiu t5, sp, 0x10` (GetTexel, 2026-12-16/17, unsolved).
 - **A giv set in conditional code can't derive another giv past a label** (`update_giv_derive` sets
   `cant_derive`): an address taken from it after an `if` is not a giv. Such a giv is not replaceable, though, so
   reducing it leaves a copy where it is set (loadRider: 98.09%).
@@ -598,7 +607,28 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
 - **A constant is built in one register.** GCC and the assembler build a 64-bit constant in its destination
   (`ori a0, zero, 0xc000; dsll32 a0, a0, 14` for 3 << 60). Retail's `addiu v1, zero, 3; dsll32 a0, v1, 28`,
   with two registers, is a real shift of a register holding 3, a value cse did not know when it folded
-  (BuildPacket__12cPS2GridMesh, 2026-12-16).
+  (BuildPacket__12cPS2GridMesh, 2026-12-16). **Found (2026-12-17):** it is a variable set before the loop
+  (`unsigned long nreg = 3;`) shifted in its own statement (`p[2] = ... constants ...; p[2] |= nreg << 60;`). In one
+  expression fold's associate puts the shift next to the other constants (`VAR | (S | C)`) and the loop hoists `S | C`
+  as one invariant; as a separate statement the shift is used at once (life 1), stays in the loop, and the pseudo
+  holding 3 gets no register, so reload rematerialises `addiu 3` right before the `dsll32` (the same happened to
+  0x412 through a `regs` variable, reloaded into s8). A constant a saved register or reload register picks up
+  inside a big loop, set again each iteration, points at this: a named-constant variable that was spilled.
+- **An inline function boundary stops tree folding.** 2.95 inlines on RTL, so constants passed as arguments are
+  only propagated by cse, after fold-const has run. `addr | ((num << 16) | (flg << 15)) | cmd` in an inline called
+  with flg 1 keeps `(num << 16) | 0x8000` as one value ORed into the address, while the same text in the caller folds
+  the 0x8000 next to the address. Retail ORing a constant into a sub-expression before the rest is a sign of an
+  inline helper (BuildPacket's VIF unpack codes, 2026-12-17). An inline that divides a parameter (`bytes / 16`)
+  loses the caller's `n * 2 / 16 -> n / 8` simplification, so it is visible the other way too.
+- **`a + (b + C)` becomes `(a + C) + b`** (the second split in fold's associate: `ARG0 + (VAR + CON)` gives
+  `(ARG0 + CON) + VAR`). So retail's `addiu v0, X, -1; addu v0, v0, W` is `X + (W - 1)`, and `X - 1 + W` gives the
+  other order (`W - 1` first). WriteFogDraw's scissor restore, 2026-12-17.
+- **A sub-expression ORed in as one value is a variable (or an inline).** `A | B | (C << 37 | K)` folds the
+  constant K away from C; retail computing `C << 37 | K` first and ORing it into `A | B` had the pair in its own
+  variable (WriteFogDraw's TEX0 word, 2026-12-17: 91.14% -> 94.06%).
+- **`a + C + b` becomes `a + (b + C)`.** fold's associate turns `(VAR + CON) + ARG1` into `VAR + (ARG1 + CON)`, so
+  `base + 2 + n` computes `n + 2` first (`addiu v0, v0, 2; addu a2, base, v0`), while `base + (n + 2)` can end up as
+  `(base + 2) + n` sharing an earlier `base + 2` (BuildPacket's vertAddr, 2026-12-17).
 - **`x - 0.0f` and `x + 0.0f` are never folded**, even with the zero known; `x * 1.0f` is.
 - **Constant terms move inside the expression (fold-const associate).** `count + 4 - cs` becomes
   `count - (cs - 4)` (`addiu v0, v1, -4; subu a1, a1, v0`); retail's `addiu v0, a1, 4; subu a1, v0, v1` is

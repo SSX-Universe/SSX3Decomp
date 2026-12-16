@@ -1217,7 +1217,7 @@ static inline void blendColour(tARGB& out, const tARGB& from, const tARGB& to, f
 
 // Draws the HUD (PSP name): the message boxes, then each local rider's HUD fx, gauges and mission lines, then the
 // countdown, network timers and clock.
-// 94.17%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
+// 94.64%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
 // (docs/problematic_functions.md).
 void cOVStateHUD1P::onRender2D()
 {
@@ -1447,13 +1447,12 @@ void cOVStateHUD1P::onRender2D()
                     }
                     if ((flags & 0x8000001) == 0x8000001) {
                         cAI* ai = SSXApp->getGame()->getAI();
-                        cRiderHandler* handler;
-                        if (ai->NumberOfPlayersAllocated < 2) {
-                            handler = ai->Computers[0];
+                        cRider* opponent;
+                        if (ai->NumberOfPlayersAllocated >= 2) {
+                            opponent = ai->Players[1 - info->playerID];
                         } else {
-                            handler = ai->Players[1 - info->playerID];
+                            opponent = ai->Computers[0];
                         }
-                        cRider* opponent = handler;
                         int diff = opponent->getMetrix()->getTotals().TotalPoints -
                                    rider->getMetrix()->getTotals().TotalPoints;
                         tARGB colour = kOppPointDiffAheadColour;
@@ -1669,7 +1668,6 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_EarnRepeatPoints:
                 if (flags & 0x4000000) {
                     if (!(flags & 0x200)) {
-                        bool settled = t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd;
                         bool repeat = fx->ID == kHFX_EarnRepeatPoints;
                         mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
                         int elem = kHUD_EarnPts;
@@ -1680,7 +1678,7 @@ void cOVStateHUD1P::onRender2D()
                         if (repeat) {
                             elem = kHUD_EarnRepPts;
                         }
-                        if (settled) {
+                        if (t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd) {
                             renderText(mpHUDFont, defs, elem, kHUD_TotalPts, t, str, i, 0, 0, 0, &rect, 127, 127);
                         } else {
                             float u = t * 4.827374f;
@@ -2037,9 +2035,8 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_EarnTrickPointCash:
                 if (flags & 0x4000000) {
                     if (flags & 0x200) {
-                        bool settled = t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd;
                         mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
-                        if (settled) {
+                        if (t >= cfm_sav::FE_HUD_Trick_kEarnPointsCashSizeUpAnimFrameEnd) {
                             renderText(mpHUDFont, defs, kHUD_PotentialPts, 56, t, getDollarString(fx->DisplayInt), i,
                                        0, 0, 0, 0, 127, 127);
                         } else {
