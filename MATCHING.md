@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,964 | 99.32% |
-| Partial | 95 | 0.68% |
+| Matching | 13,965 | 99.33% |
+| Partial | 94 | 0.67% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,922,548 of 3,135,756 bytes (93.20%).
+Code matched: 2,924,132 of 3,135,756 bytes (93.25%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -83,7 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 50 | 0 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
-| `camera/camera` | 47 | 2 | 0 | 49 |
+| `camera/camera` | 48 | 1 | 0 | 49 |
 | `fe/fefullkeyboard` | 49 | 0 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -3369,7 +3369,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-47 matching, 2 partial, 0 not started (49 total)
+48 matching, 1 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3395,6 +3395,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCamera::init(float, float, float, int)` | Matching | 99.95% | 312 |
 | `cSimpleCamera::getHeading` | Matching | 99.94% | 256 |
 | `cCamera::updateStreamFocus` | Matching | 99.92% | 304 |
+| `cCamera::updateCamMat` | Matching | 99.74% | 1584 |
 | `cFECamera::lookAt(t4Vector const &, t4Vector const &)` | Matching | 99.33% | 600 |
 | `cRiderCameraTarget::getLandingAngle(void) const` | Matching | 98.96% | 392 |
 | `cCamera::cCamera(int)` | Matching | 98.57% | 280 |
@@ -3404,7 +3405,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
 | `cCamera::avoidGround` | Partial | 95.58% | 1896 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
-| `cCamera::updateCamMat` | Partial | 95.23% | 1584 |
 | `cRiderCameraTarget::getPosition(void) const` | Matching | 91.67% | 48 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
 | `cCamera::invalidateSafePosition` | Matching | 87.38% | 32 |
@@ -15964,9 +15964,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.24% | 8520 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::IsFrameReady` | Matching | 95.00% | 80 |
+| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.53% | 1704 |
 | `cPS2GraphicsMan::CreateScreenGrabTexture(tScreenGrabHandle &, unsigned int, unsigned int)` | Matching | 94.44% | 72 |
 | `cPS2GraphicsMan::ProjectToClip(t4Vector const &)` | Matching | 94.44% | 72 |
-| `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.04% | 1704 |
 | `cPS2GridMesh::PackUv(short *, int, t2Vector const &)` | Matching | 93.75% | 64 |
 | `cGraphicsMan::construct` | Matching | 92.86% | 56 |
 | `cPS2GraphicsMan::IsValidTexture(int)` | Matching | 92.86% | 56 |
@@ -20442,6 +20442,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphMenuItem::preRender` | Matching | 99.07% | 432 |
 | `cAngleMenuItem::input` | Matching | 98.89% | 376 |
 | `cExpandMenuItem::render(tRect const &)` | Matching | 98.81% | 336 |
+| `cGraphMenuItem::render(tRect const &)` | Partial | 98.80% | 2120 |
 | `cEnumMenuItem::preRender` | Matching | 98.61% | 288 |
 | `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
 | `cExpandMenuItem::input` | Matching | 98.33% | 240 |
@@ -20459,7 +20460,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMenu::input` | Matching | 97.06% | 136 |
 | `cMenu::addItem(cMenuItem *, int)` | Matching | 97.06% | 136 |
 | `cCommandMenuItem::input` | Matching | 97.06% | 136 |
-| `cGraphMenuItem::render(tRect const &)` | Partial | 97.05% | 2120 |
 | `cAngleMenuItem::cAngleMenuItem(int, float *, float, float, char const *)` | Matching | 96.88% | 128 |
 | `cExpandMenuItem::setTitle(cMenuItem *)` | Matching | 96.88% | 128 |
 | `cExpandMenuItem::gainFocus(tMIGainFocus)` | Matching | 96.88% | 128 |
