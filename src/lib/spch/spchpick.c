@@ -962,7 +962,9 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-/* 87.54% (same behaviour): see docs/problematic_functions.md. */
+/* 87.54% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
+   iSPCH_CheckFrequency are inlined here from their real definitions, which are public inline functions: gcc defers
+   those to the end of the file, so their out-of-line copies come last in retail and nothing calls them. */
 
 /* An event record as iSPCH_ChooseSentence reads it: count sentences, then the 20 context bits and one u16 per sentence. */
 typedef struct {
@@ -998,8 +1000,10 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int
 int iSPCH_SentenceMakeChoice();
 void iSPCH_SaveChosenSentence();
 
-/* iSPCH_RepeatEvent, inlined here: the out-of-line copy is at the end of the file. */
-static __inline__ int Unk_repeatEvent(UnkEventRec* rec, int channel) {
+/* Public inline functions: the compiler inlines them here and emits their out-of-line copies at the end of the
+   file, which is where retail has them (none of them is called). */
+/* 0 when the event has already played its repeat limit on the channel. */
+__inline__ int iSPCH_RepeatEvent(UnkEventRec* rec, int channel) {
     int result = 1;
 
     if (rec->id == gVoxInGame[channel].id) {
@@ -1011,16 +1015,7 @@ static __inline__ int Unk_repeatEvent(UnkEventRec* rec, int channel) {
     return result;
 }
 
-/* The chance roll against the sentence's weight byte; keeps pass or clears it. */
-static __inline__ int Unk_roll(int pass, unsigned char* sentence) {
-    if (iSPCH_Rand(100, -1) >= sentence[1]) {
-        pass = 0;
-    }
-    return pass;
-}
-
-/* iSPCH_InitSentencePickInfo, inlined here: the out-of-line copy is further down. */
-static __inline__ void Unk_initPickInfo(SentencePickInfo* q) {
+__inline__ void iSPCH_InitSentencePickInfo(SentencePickInfo* q) {
     int i;
 
     q->used = 0;
@@ -1028,6 +1023,15 @@ static __inline__ void Unk_initPickInfo(SentencePickInfo* q) {
     for (i = 11; i >= 0; i--) {
         q->entries[i].flag = 0;
     }
+}
+
+typedef struct {
+    char pad0;
+    unsigned char level; /* 0x1 */
+} UnkLevel;
+
+__inline__ int iSPCH_CheckFrequency(UnkLevel* p) {
+    return iSPCH_Rand(100, -1) < p->level;
 }
 
 int iSPCH_ChooseSentence(int* data) {
@@ -1055,7 +1059,7 @@ int iSPCH_ChooseSentence(int* data) {
     if (!iSPCH_FindEventChannel(&key, &channel)) {
         goto end;
     }
-    if (!Unk_repeatEvent(rec, channel)) {
+    if (!iSPCH_RepeatEvent(rec, channel)) {
         goto end;
     }
     mode = gFilterSetting[channel];
@@ -1118,13 +1122,16 @@ int iSPCH_ChooseSentence(int* data) {
                 return result;
             }
             sentence = (unsigned char*)rec + offsets[index] * 4;
-            use = Unk_roll(pass, sentence);
+            use = pass;
+            if (!iSPCH_CheckFrequency((UnkLevel*)sentence)) {
+                use = 0;
+            }
             if (use && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
                 if (hasContext && ((unsigned short*)(Unk_context(rec) + 4))[index] != mask) {
                     pass = 0;
                 }
                 if (pass) {
-                    Unk_initPickInfo(&q);
+                    iSPCH_InitSentencePickInfo(&q);
                     if (iSPCH_SentenceGetChoices(&q, (VoxSentence*)sentence, data, settings, missed, mode) > 0) {
                         result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, filterLength);
                         if (result != 0) {
@@ -1455,26 +1462,7 @@ int iSPCH_SentenceLength(VoxSentence* r, SentencePickInfo* q) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_RepeatEvent);
-#ifdef SKIP_ASM
-
-typedef struct {
-    unsigned short id; /* 0x0 */
-    char pad2[6];
-    signed char need;  /* 0x8 */
-} UnkRequest;
-
-int iSPCH_RepeatEvent(UnkRequest* req, int index) {
-    int result = 1;
-
-    if (req->id == gVoxInGame[index].id) {
-        int need = req->need;
-        if (need > 0 && gVoxInGame[index].value >= need) {
-            result = 0;
-        }
-    }
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSentence; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ShortRuleStatus);
 #ifdef SKIP_ASM
@@ -1684,31 +1672,10 @@ void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentencePickInfo);
-#ifdef SKIP_ASM
-
-void iSPCH_InitSentencePickInfo(SentencePickInfo* q) {
-    int i;
-
-    q->used = 0;
-    q->b60 = 0;
-    for (i = 11; i >= 0; i--) {
-        q->entries[i].flag = 0;
-    }
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSentence; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_CheckFrequency);
-#ifdef SKIP_ASM
-
-typedef struct {
-    char pad0;
-    unsigned char level; /* 0x1 */
-} UnkLevel;
-
-int iSPCH_CheckFrequency(UnkLevel* p) {
-    return iSPCH_Rand(100, -1) < p->level;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSentence; this is its out-of-line copy. */
 
 #ifdef SKIP_ASM
 // .data at this point of the file in retail (the linked build takes it from the asm piece).
