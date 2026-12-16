@@ -109,7 +109,6 @@ extern tChallengeEventOptions kChallengeEventOptions2;
 extern tChallengeEventOptions kChallengeEventOptions3;
 extern tChallengeEventOptions kChallengeEventOptions4;
 extern tChallengeEventOptions kChallengeEventOptions5;
-extern int gNumAIRidersToPreselect; // the number of AI riders to preselect
 
 // Free functions that have no names yet (see docs/unnamed_symbols.md).
 void showConnectionQuality(cUIScreen* screen, int unknown, int quality);
@@ -200,7 +199,7 @@ cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* pare
     : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&kChallengeEventOptions_Default), Unknown6DC(0)
 {
     mHashName = 0x3F;
-    gNetChallengePending = 0;
+    gNetChallengePending.mPending = 0;
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     newRace->setLocationID(0);
@@ -222,7 +221,7 @@ void cFEStateChallengePopup::onCreateScreen()
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        newRace->setNumberAI(gNumAIRidersToPreselect);
+        newRace->setNumberAI(gNetChallengePending.mNumAIRidersToPreselect);
         newRace->submit();
         fillSettingsText(newRace, mpScreen);
         showChallengeOptions();
@@ -311,8 +310,6 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetCreate__22cFEStateChallengePopupP8cUIThing);
 #ifdef SKIP_ASM
-// 98.24%: the list pointer store occupies the call delay slot instead of the
-// list argument move. See docs/problematic_functions.md.
 void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("TextTitle")) {
@@ -363,9 +360,8 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByAsciiString("4", reinterpret_cast<void*>(4));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        const unsigned char selection = gNumAIRidersToPreselect;
         Unknown6E0 = list;
-        list->setCurrentEntryByIndex(selection);
+        list->setCurrentEntryByIndex(gNetChallengePending.mNumAIRidersToPreselect);
     } else if (widget->getHashName() == GetHashValue32("ListBoxPowerUps")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
@@ -527,8 +523,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
                 newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
-                int* preselect = &gNumAIRidersToPreselect;
-                *preselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
+                gNetChallengePending.mNumAIRidersToPreselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
                 newRace->submit();
             }
             break;
@@ -655,7 +650,7 @@ void cFEStateChallengePopup::setRankedSettings(bool ranked)
             newRace->submit();
             Unknown6E0->setCurrentEntryByIndex(0);
         } else {
-            Unknown6E0->setCurrentEntryByIndex(gNumAIRidersToPreselect);
+            Unknown6E0->setCurrentEntryByIndex(gNetChallengePending.mNumAIRidersToPreselect);
         }
     }
 }
@@ -970,7 +965,7 @@ cFEStateChallengeReceivedPopup::cFEStateChallengeReceivedPopup(cUIEngine* engine
 {
     Unknown6D4 = 0;
     mHashName = 0x40;
-    gNetChallengePending = 0;
+    gNetChallengePending.mPending = 0;
 }
 #endif
 
@@ -1696,7 +1691,7 @@ int cFEStateOnlineCharacterSelect::onNetEvent(int event, void* data)
         gotoState(new ("cFEStateBraggingRights", 0, 0) cFEStateBraggingRights(mpEngine));
         break;
     case 0x10C:
-        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending == 0) {
+        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending.mPending == 0) {
             gotoState(new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine));
         } else {
             gotoState(new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine));

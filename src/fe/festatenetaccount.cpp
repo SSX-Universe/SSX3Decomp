@@ -38,7 +38,6 @@
 #include "sound/ssxaudio.h"
 
 extern int gFEPath;
-extern int gNumAIRidersToPreselect; // unnamed; set to 4 before the challenge popup opens
 
 // The data of event 0x102 (no source name).
 struct tNetErrorReply {
@@ -532,7 +531,7 @@ void cFEStateNet::onReturnPopupEvent(cUIState* state, unsigned int event)
     if (event == 0xF || event == 0x14) {
         onDefaultPopupEvent(state, event);
         cUIState* next;
-        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending == 0) {
+        if (LobbyMan::mLobbyMan->getCurrentRoomName() && gNetChallengePending.mPending == 0) {
             next = new ("cFEStateChatRoom", 0, 0) cFEStateChatRoom(mpEngine);
         } else {
             next = new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
@@ -1708,7 +1707,6 @@ void cFEStateNet::toggleBlocked(const char* name, int* result)
 
 INCLUDE_ASM("fe/festatenetaccount", challengePlayer__11cFEStateNetPCcP8cUIStateUii);
 #ifdef SKIP_ASM
-// 95.61% with the AI count store in the constructor delay slot. See docs/problematic_functions.md.
 // Challenges name: shows their own challenge if they already sent one, else opens the challenge popup.
 void cFEStateNet::challengePlayer(const char* name, cUIState* popup, unsigned int event, int unknown)
 {
@@ -1727,7 +1725,7 @@ void cFEStateNet::challengePlayer(const char* name, cUIState* popup, unsigned in
         MEM_fill(&cBERules::mRules, 0, 0x20);
         {
             LobbyMan* lobby = LobbyMan::mLobbyMan;
-            gNumAIRidersToPreselect = 4;
+            gNetChallengePending.mNumAIRidersToPreselect = 4;
             cBXString player(name);
             lobby->Unknown98 = player;
         }

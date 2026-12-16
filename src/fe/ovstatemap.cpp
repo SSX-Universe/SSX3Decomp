@@ -602,6 +602,8 @@ static inline bool isFreerideMode(int mode)
     return mode == kGAMEMODE_FREERIDE;
 }
 
+// 99.50%: the order of two sprintf argument moves and one nop in a struct-copy loop differ. See
+// docs/problematic_functions.md. The peak and goal cases end in `return 0` as in the PSP build.
 // Widget events: 5 selects, 6 goes back, 7 toggles the info panel, 1 and 2 highlight and unhighlight. Game state
 // 0xE is the cGFUserSelectState; game mode 4 and event 12 are the free ride the map returns to (raw PS2 values).
 // cBENewRaceInterface::setNextLocationID and cBERules::reset are written out: retail inlines them here although
@@ -692,7 +694,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
                     setupPopup();
                 }
             }
-            break;
+            return 0;
         case kMAPSTATE_SELECTGOAL:
             if (mbEventUnlocked[widget->getMiscData()]) {
                 sound->playSound(6);
@@ -703,7 +705,7 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             } else {
                 sound->playSound(4);
             }
-            break;
+            return 0;
         case kMAPSTATE_SELECTLOCATION:
             if (isSelectPeakEvent() && mbLocationUnlocked[mPeak][mSelectedEvent][widget->getMiscData()]) {
                 cBENewRaceInterface* race =
