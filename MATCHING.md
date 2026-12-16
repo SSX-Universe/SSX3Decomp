@@ -2,7 +2,7 @@
 
 Auto-generated from [objdiff](tools/objdiff) by diffing every unit's `obj/target` against `obj/current`. Regenerate with a dual build (`./configure.py -c -o && ninja`) followed by `python3 scripts/matching_report.py`; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Snapshot as of 2026-12-16.
+Snapshot as of 2026-12-17.
 
 **Status definitions:**
 - **Matching**: the C++ compiles to the same instructions as retail, by the rules of `scripts/check_func.py` (it also counts a function whose only differences are the retail alignment nop after it, or the name of a data symbol that hasn't been split out yet).
@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,977 | 99.42% |
-| Partial | 82 | 0.58% |
+| Matching | 13,980 | 99.44% |
+| Partial | 79 | 0.56% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,939,748 of 3,135,756 bytes (93.75%).
+Code matched: 2,945,268 of 3,135,756 bytes (93.93%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -135,7 +135,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/beintnetwork_15C250` | 35 | 0 | 0 | 35 |
 | `replay/replaysaveload` | 35 | 0 | 0 | 35 |
 | `snd/ps2/dtsencoder` | 35 | 0 | 0 | 35 |
-| `camera/trigger/cameratriggerman` | 33 | 1 | 0 | 34 |
+| `camera/trigger/cameratriggerman` | 34 | 0 | 0 | 34 |
 | `fe/ferider` | 34 | 0 | 0 | 34 |
 | `fe/festatebigradio` | 34 | 0 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
@@ -228,7 +228,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/world` | 19 | 0 | 0 | 19 |
 | `wscript/wscripttask` | 19 | 0 | 0 | 19 |
 | `ai/control/wipeoutcontrol` | 18 | 0 | 0 | 18 |
-| `ai/motion/wipeoutmotion` | 17 | 1 | 0 | 18 |
+| `ai/motion/wipeoutmotion` | 18 | 0 | 0 | 18 |
 | `ai/riderhandler` | 18 | 0 | 0 | 18 |
 | `bx/appman` | 18 | 0 | 0 | 18 |
 | `camera/race/fromfrontchasealgo` | 18 | 0 | 0 | 18 |
@@ -439,7 +439,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/mix/stretch` | 9 | 0 | 0 | 9 |
 | `visualfx/boltonfx` | 9 | 0 | 0 | 9 |
 | `visualfx/transitions` | 9 | 0 | 0 | 9 |
-| `world/ps2chunkresolve` | 8 | 1 | 0 | 9 |
+| `world/ps2chunkresolve` | 9 | 0 | 0 | 9 |
 | `ai/dangerman` | 8 | 0 | 0 | 8 |
 | `ai/motion/handplantmotion` | 8 | 0 | 0 | 8 |
 | `bx/memblockman` | 8 | 0 | 0 | 8 |
@@ -1558,7 +1558,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/motion/wipeoutmotion`
 
-17 matching, 1 partial, 0 not started (18 total)
+18 matching, 0 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1571,10 +1571,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cWipeoutMotion::~cWipeoutMotion(void)` | Matching | 99.89% | 368 |
 | `cWipeoutMotion::stepGroundMotion` | Matching | 99.81% | 2344 |
 | `cWipeoutMotion::resolveAirMotion` | Matching | 99.65% | 1208 |
+| `cWipeoutMotion::resolveItemMotion` | Matching | 99.56% | 1048 |
 | `cWipeoutMotion::stepItemMotion` | Matching | 99.21% | 520 |
 | `cWipeoutMotion::updateBoardSphereTree` | Matching | 99.14% | 512 |
 | `cWipeoutMotion::intersectGround(tIntersectInfo &, t4Vector const &)` | Matching | 98.93% | 376 |
-| `cWipeoutMotion::resolveItemMotion` | Partial | 98.85% | 1048 |
 | `cWipeoutMotion::cWipeoutMotion(int)` | Matching | 98.69% | 336 |
 | `cWipeoutMotion::gainFocus(eMotionState)` | Matching | 98.27% | 256 |
 | `cWipeoutMotion::throwItem(t4Vector const &, t4Vector const &, tPose const &)` | Matching | 97.50% | 160 |
@@ -1998,16 +1998,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::~cAnimModel(void)` | Matching | 99.99% | 768 |
-| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.90% | 1496 |
+| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.96% | 1496 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
 | `cAnimModel::rendershadow(int, tARGB const &, tARGB const &)` | Matching | 99.83% | 768 |
 | `cAnimModel::compile(bool)` | Partial | 99.62% | 3600 |
 | `cAnimModel::addModelPartLOD(int, tMdfModelHeader *, int)` | Matching | 99.43% | 696 |
 | `cAnimModel::transform(tPose const *)` | Matching | 99.19% | 496 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 99.10% | 3696 |
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::enablePart(int, int)` | Matching | 97.50% | 160 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 97.46% | 3696 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
@@ -3892,7 +3892,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/trigger/cameratriggerman`
 
-33 matching, 1 partial, 0 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3911,9 +3911,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::getTriggerList` | Matching | 100.00% | 8 |
 | `cCameraTriggerStack::cCameraTriggerStack(void)` | Matching | 100.00% | 40 |
 | `cCameraTriggerMan::purge` | Matching | 99.99% | 488 |
+| `cCameraTriggerMan::checkCollisions(cRider &)` | Matching | 99.89% | 3768 |
 | `cActiveTriggerList::add(tCameraTrigger *)` | Matching | 99.58% | 96 |
 | `cCameraTriggerMan::doTriggerAction(cCTAction *, cRider &)` | Matching | 99.50% | 904 |
-| `cCameraTriggerMan::checkCollisions(cRider &)` | Partial | 99.49% | 3768 |
 | `cCameraTriggerMan::setTriggers(int)` | Matching | 99.35% | 624 |
 | `cCameraTriggerMan::reset` | Matching | 99.11% | 456 |
 | `cCameraTriggerStack::recordExitGetNext(unsigned int, bool *, unsigned int *)` | Matching | 97.92% | 192 |
@@ -15810,10 +15810,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0038D660()` | Matching | 100.00% | 8 |
 | `drawWireGrid(const t3Vector*, const t2Vector*, int)` | Matching | 99.99% | 504 |
 | `cPS2BezierMan::GetProjTexMask(tPatchRecord *)` | Matching | 99.96% | 104 |
+| `cPS2BezierMan::DrawPatches` | Partial | 99.94% | 4640 |
 | `cPS2BezierMan::Init` | Matching | 99.93% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
 | `cPS2BezierMan::DrawProjTexPasses(int, int const *, tPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
-| `cPS2BezierMan::DrawPatches` | Partial | 99.90% | 4640 |
 | `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.75% | 736 |
 | `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Matching | 99.54% | 944 |
 | `cPS2BezierMan::QueueMixedPatch(int, tPatchEntry const *, unsigned char const *, unsigned long *&)` | Matching | 99.46% | 840 |
@@ -21240,14 +21240,14 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `world/ps2chunkresolve`
 
-8 matching, 1 partial, 0 not started (9 total)
+9 matching, 0 partial, 0 not started (9 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cPS2ChunkResolve::resolveModelChains(tModelRecord *)` | Matching | 100.00% | 112 |
 | `cPS2ChunkResolve::resolveContextChain(tMeshContextRecord *, tModelRecord *, int)` | Matching | 100.00% | 608 |
 | `cPS2ChunkResolve::resolveChain(tInstanceRecord *, tModelRecord *, tDmaTagVif *)` | Matching | 100.00% | 208 |
-| `cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord *, tModelRecord *, tDmaTagVif *)` | Partial | 99.15% | 704 |
+| `cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord *, tModelRecord *, tDmaTagVif *)` | Matching | 99.43% | 704 |
 | `cPS2ChunkResolve::resolveModel(tModelRecord *)` | Matching | 98.21% | 224 |
 | `cPS2ChunkResolve::resolveInstanceChains(tInstanceRecord *)` | Matching | 98.21% | 224 |
 | `cPS2ChunkResolve::resolveInstance(tInstanceRecord *)` | Matching | 97.73% | 176 |
