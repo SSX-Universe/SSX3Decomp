@@ -935,6 +935,7 @@ in lib/spch, but only when it reaches MATCH. Functions that already match withou
   D_005175F8/D_005175FC, `count != 0 && count > 0` (worse: the loop guard folds into blez).
 
 ## `snd/ps2/snddrv` `SNDPLATFORM_memalloc` (93.88%)
+  2026-12-16: An inline insertion helper, repeated returns and a loop break with a terminal gap check scored 64.58 to 75.38%. Combining the gap sum or scoping the shift index reached at most 75.42%. Kept the pre-existing control flow at 93.88%.
 - SNDPLATFORM_memalloc: 2026-12-12 (w7): no missing code. A multiset compare of calls, loads, stores, immediates and arithmetic matches retail.
 - SNDPLATFORM_memalloc: 2026-12-13 (manager): 21 forms of the gap computation (segment pointer taken before or after the arms or not held, gapStart as one expression, in either operand order, or `start` assigned in the arms): best 93.92% (`gapStart = prev->Unknown0 + prev->Unknown2`), the rest 83-93%. Retail has gapStart in v1 and the segment pointer in a2 (ours the reverse) and sets the call arguments after the length store.
 
