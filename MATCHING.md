@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,991 | 99.52% |
-| Partial | 68 | 0.48% |
+| Matching | 13,992 | 99.52% |
+| Partial | 67 | 0.48% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,961,308 of 3,135,756 bytes (94.44%).
+Code matched: 2,963,892 of 3,135,756 bytes (94.52%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -692,7 +692,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/speechsys_2BACF0` | 3 | 0 | 0 | 3 |
 | `inline/uianimation_3A4778` | 3 | 0 | 0 | 3 |
 | `inline/uiengine_1411A8` | 3 | 0 | 0 | 3 |
-| `intersect/worldinttypes` | 2 | 1 | 0 | 3 |
+| `intersect/worldinttypes` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchrand` | 3 | 0 | 0 | 3 |
 | `lib/spch/spchsamp` | 3 | 0 | 0 | 3 |
 | `mem/memvalid` | 3 | 0 | 0 | 3 |
@@ -12147,13 +12147,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `intersect/worldinttypes`
 
-2 matching, 1 partial, 0 not started (3 total)
+3 matching, 0 partial, 0 not started (3 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `gIsPointInsideTri(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, float)` | Matching | 100.00% | 56 |
 | `cWorldIntersectType::IsMeshInt(tPolyModelMesh *, bool, tIntersectInfo *, int)` | Matching | 99.99% | 1040 |
-| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, t2Vector &, tIntHint *)` | Partial | 98.45% | 2584 |
+| `cWorldIntersectType::IsPatchInt(tPatchRecord const *, tAIFwdDiff *, t4Vector &, t4Vector &, float &, t2Vector &, tIntHint *)` | Matching | 99.82% | 2584 |
 
 ### `intersect/worldline`
 
