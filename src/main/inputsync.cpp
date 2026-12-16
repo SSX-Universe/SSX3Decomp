@@ -81,8 +81,8 @@ INCLUDE_RODATA("main/inputsync", D_0047C098);
 INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
 #ifdef SKIP_ASM
 // 96.83%: same logic. The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's
-// latency + 1 then - numsamples (the plain form folds to latency - (numsamples - 1)). See
-// docs/problematic_functions.md.
+// latency + 1 then - numsamples (the plain form folds to latency - (numsamples - 1)). Ours hoists the constant
+// 24 (pad stride) out of the loop into s5, a 0x10 bigger frame. See docs/problematic_functions.md.
 void cInputSync::preupdate()
 {
     if (cGameComm::mGameComm->mState < 14)

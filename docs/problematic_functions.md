@@ -616,6 +616,13 @@ a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse 
 ## main/inputsync: preupdate__10cInputSync (94.01%)
 ## main/inputsync: preupdate__10cInputSync (96.83%)
 
+- **2026-12-16 (helper, 8 tries, no gain):** the frame difference (0x170 against 0x160) is the hoisted 24 alone:
+  it takes s5, one more saved register. Loop pass 2 counts measured with `-dL` (need 257 or more): the PSP's
+  `cGameComm::syncInputEnabled()` as an inline (with the PSP `!disconnected()` it gives xori/sltiu, 96.66%; with
+  the PS2 test inside it, 254 and no change), `delay >? 2` (254), `++tick % numsamples` (254), the sendlimit clamp
+  as `<?` (255, other code), the PadSample local outside the tick test (254), and `samples[writepos++ % latency]`
+  in each subset of the three copy loops (one loop 256, two 258, all three 260, but 90.6-93.1%: the writepos
+  store moves).
 - **Cause (2026-12-13, manager, `rtl_dump.sh ... -dL`):** the constant 24 (insn 50, life 2, savings 2 because the NumButtons store reuses it) is hoisted when 64 * 2 * 2 = 256 >= the outer loop's real insns. Ours has 270 in the first loop pass (not hoisted) and 254 in the second (hoisted); retail's second pass had at least 257. So retail's source leaves 3 or more instructions in the loop at that point that later passes remove. Tried: `samples[writepos++ % latency]` (260 insns, not hoisted, but the copy order changes: 90.62%), a slot local, `writepos += 1`, the PSP's processLocalInput(SyncedPad&) as an inline member (251 insns, 94.37%, 1400 bytes).
 - **Fixed (2026-12-09, was 92.6%):** the queue tests as `latency + (1 - numsamples)` give retail's order: load
   latency, add 1, load numsamples, subtract. The plain `latency + 1 - numsamples` folds to
