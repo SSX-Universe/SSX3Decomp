@@ -2892,10 +2892,11 @@ tRect cGraphMenuItem::preRender()
 
 INCLUDE_ASM("util/menu", render__14cGraphMenuItemRC5tRect);
 #ifdef SKIP_ASM
-// Graph colours: the plot box, the curve and the edit marker (PSP names).
-extern const tARGB kGraphBackColor;
-extern const tARGB kGraphLineColor;
-extern const tARGB kGraphCursorColor;
+// Graph colours: the plot box, the curve and the edit marker (PSP names). Not const: util/all_in_one_util.cpp
+// defines them as plain globals built by the static initialiser.
+extern tARGB kGraphBackColor;
+extern tARGB kGraphLineColor;
+extern tARGB kGraphCursorColor;
 
 // Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
 static inline void setGraphColour(tBxVertex* vertices, int n, const tARGB& colour)
@@ -2908,6 +2909,8 @@ static inline void setGraphColour(tBxVertex* vertices, int n, const tARGB& colou
     }
 }
 
+// 98.80%: same code; the curve loop differs (retail copies the point address into two more registers and
+// increments i later). See docs/problematic_functions.md.
 // The box and caption, the edited point's "x,y" one line lower while editing, and a 100-wide plot at the right:
 // a filled box, the y = 0 line when the range spans it, the curve through the points and, while editing, a
 // 5x5 marker on the current point. Each layer is drawn one draw layer higher; the layer is restored at the end.
@@ -2980,7 +2983,14 @@ void cGraphMenuItem::render(const tRect& rect)
         GrMan->RenderLineStrip(2, vertices, 0);
     }
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 2) <? 31);
-    setGraphColour(vertices, 2, kGraphLineColor);
+    // Written out (not setGraphColour): through the helper, %hi(kGraphLineColor) is hoisted to the plot-box
+    // setup and kept in s7 (an extra saved register, frame 0x10 bigger).
+    for (i = 0; i < 2; i++) {
+        vertices[i].a = static_cast<int>(kGraphLineColor.A * 128.0f);
+        vertices[i].r = static_cast<int>(kGraphLineColor.R * 128.0f);
+        vertices[i].g = static_cast<int>(kGraphLineColor.G * 128.0f);
+        vertices[i].b = static_cast<int>(kGraphLineColor.B * 128.0f);
+    }
     for (i = 1; i < NumPoints; i++) {
         float x0 = Points[i - 1].x * scaleX + offsetX;
         float y0 = Points[i - 1].y * scaleY + offsetY;
