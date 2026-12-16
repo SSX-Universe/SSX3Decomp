@@ -655,6 +655,7 @@ a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse 
   one reused temporary (kept: retail's store order), the temporary declared first, the colour floats written inline,
   tSnowBoxData through a reference or a pointer, the temporary through a pointer.
 ## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (99.49%)
+  2026-12-16: Aggregate callback initialization with a saved view, a fresh view or a list reference reached at most 96.44% and enlarged the function.
   2026-12-16: Passed a saved view to an inline list getter for callback setup alone or for both setup and clearing. Value parameters gave 98.66%, signed references 97.66%. A const unsigned reference peaked at 99.21% for callback setup only.
 Ten more variants tested inline access and clearing through a manager, array reference or pointer,
 a copied or unsigned view, an early second read and reversed callback assignments. The array helper
