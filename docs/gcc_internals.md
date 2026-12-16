@@ -517,3 +517,13 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   (`Insn N: ... move-insn ... moved to M`) and the others become its matches (`done move-insn matches N`). It then
   holds `&sndgs` in an s register for the whole loop and cse2 merges loads through it. Compiling with
   `-fno-rerun-loop-opt` (diagnosis only) shows what the code looks like without that pass (SNDPLATFORM_set3dpos).
+
+## 13. Static initialisers
+
+- **Write a curve or table object the way the other units write that kind of object, even when the stores come out
+  the same.** A static initialiser is one block of stores, so its registers depend on the shape of every object's
+  RTL, not only on the stores. util/all_in_one_util's 19 four-key curves written as a struct with a constructor of
+  eight float stores gave retail's stores in nearly retail's order, but every register differed from the first
+  instruction on (77.14%); written as `t2Vector x[4] = { t2Vector(x0, y0), ... }`, the form cfm_sav_curves.h's
+  curves use, the function matched (func_002D2988, 2026-12-16). A uniform register offset from the start (ours
+  t4/s0 where retail has t5/s1) means the RTL differs, not the order of the definitions.
