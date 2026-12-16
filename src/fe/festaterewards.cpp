@@ -2433,7 +2433,6 @@ void cFEStateMountainRoom::showPassFront()
 INCLUDE_ASM("fe/festaterewards", updateMarkers__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
 // Shows one marker per trophy medal, grouped by game event, with the done or not-done element.
-// 91.34% with the race marker base hoisted and its counter spilled. See docs/problematic_functions.md.
 void cFEStateMountainRoom::updateMarkers()
 {
     int numRace = 0;
@@ -2452,7 +2451,9 @@ void cFEStateMountainRoom::updateMarkers()
                 if (gameEvent < 0) {
                     break;
                 }
-                unsigned int level = getChallengeMedal(mUserNum, mCharID, peak, trophy, medal);
+                // Held as 64 bits: extending the result is one more loop instruction, which keeps the
+                // race markers' base from being hoisted out of the medal loop.
+                unsigned long level = getChallengeMedal(mUserNum, mCharID, peak, trophy, medal);
                 if (gameEvent == 0) {
                     if (level < 4) {
                         mpRaceMarkers[numRace]->setElement(mpDoneElem);

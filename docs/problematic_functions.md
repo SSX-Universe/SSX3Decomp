@@ -548,7 +548,7 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 
 ## fe/festaterewards: updateMarkers
 
-- `updateMarkers__20cFEStateMountainRoom` (91.34%, equivalent): six marker counters live on the stack with their
+- `updateMarkers__20cFEStateMountainRoom` (MATCH 2026-12-16, was 91.34%): six marker counters live on the stack with their
   2026-12-16: Saving and advancing marker indices before the element test in one through five event arms gave at most 81.74% for signed or unsigned indices.
   strength-reduced offsets. 2026-12-10 (agent-1): each marker written as DevvyDont does, `if (level < 4)
   setElement(done) else setElement(not done)` then `markers[count++]->setVisible(true)`, in place of one ternary
@@ -562,6 +562,7 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
   for all six arrays (59.36%) or all but the increments (62.32%). 2026-12-12 (w2, DevvyDont //100% body): retail recomputes `this + 0x58` (mpRaceMarkers) in the race arm and merges its done/not-done stores like the other five arms; ours hoists that address out of the loops into a stack slot (an eighth loop invariant), leaves the race arm unmerged and is 36 bytes bigger. Tried: an element-first store helper like DevvyDont's setMarkerElem (91.34, no change), an int level (89.48), the event enum names, a const event (91.34), a raceMarkers local per trophy (85.08, 1092 bytes), a ternary element (72.48).
   2026-12-12 (w7): only the gameEvent == 0 arm differs: ours duplicates its setElement/store tail where retail shares one, because retail keeps numRace * 4 in s3 and ours spills numRace (0x24(sp)). The six arms are written alike, so this is allocation, not a source shape.
   2026-12-16: Tried marker locals, per-arm array bases and walking pointers for the race arm alone and all six arms. Unsigned counters retained the spill. Moving numRace last scored 91.26% and short counters changed the loop. Best remains 91.34%.
+  2026-12-16 (Worker B): MATCH with the medal level held as `unsigned long`. The innermost loop had 256 real insns at the second loop pass and the race base (`this + 0x58`, life 2, savings 2) passed the move budget at exactly that count; the sign extension makes it 257 and the base stays in the race arm. The comparison `level < 4` is unchanged for every int result (a negative one is still a huge unsigned value). Also tried: an info reference (85.35%), `++medal`, `!(gameEvent >= 0)`, signed char, char and short events (91.34%), a done bool (88.98%), `trophy >= 2` (90.69%).
 - `SetCurrVolume__9cSSXAudio14eVolumeControlf`: matches only with the g++ `<?` and `>?` operators for the 0 to 1 clamp.
 - 2026-12-12 (w2, tail-merge screen): retail picks the race marker's element and shares one setElement store pair (as ours already does for the other events); ours keeps a pair per branch. The element as a ternary in the race arm (72.48%) or every arm (46.64%) is far worse.
 

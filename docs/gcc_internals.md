@@ -180,6 +180,11 @@ What this means in practice:
 - A hoisted constant becomes a register live across the whole loop, often callee-saved; a constant left inside is
   rematerialised (`lui/mtc1`, `lwc1 x(gp)`) at each use. So "retail compares against fs0, ours loads 1.0 again"
   is a hoisting difference, and through it an allocation difference.
+- **A one-insn change can be the whole difference.** `cFEStateMountainRoom::updateMarkers` (2026-12-16, Worker B):
+  its innermost loop had 256 real insns at the second loop pass, and `this + 0x58` (life 2, savings 2) passed at
+  exactly 256. Holding the call result in an `unsigned long` adds its sign extension to the loop (257 insns), the
+  address stays inside like retail's, and the function matched. Count the loop (`-dL`) before trying text forms:
+  if the decision is one insn away, look for a type that is wider or narrower than needed in the loop body.
 
 ### 3.2 Induction variables and strength reduction (`strength_reduce`)
 
