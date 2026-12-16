@@ -6503,7 +6503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 94.17% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 94.64% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
@@ -15842,9 +15842,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::WriteZToFrameCopy(int, int, int, int, char **)` | Matching | 99.51% | 824 |
 | `cPS2GraphicsMan::WriteImageUpload16x16(int, int, char **)` | Matching | 98.75% | 320 |
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 95.79% | 1168 |
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 91.14% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -15976,13 +15976,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::PlatformUploadTextures` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 88.54% | 304 |
+| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 87.85% | 1200 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::SetTextureFunction(int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::SetTextureFilter(int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::AddLockedFrameTexture(int, int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::RenderThreadEntry(void *)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
-| `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 85.38% | 1200 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::IsFlipIdle` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
@@ -16040,7 +16040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Matching | 98.53% | 272 |
 | `cPS2TexMan::Swizzle8Block(unsigned char *, unsigned char *)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 94.11% | 72 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 79.59% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 81.73% | 1592 |
 
 ### `render/renderToggles`
 
