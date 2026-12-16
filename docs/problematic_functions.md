@@ -701,6 +701,7 @@ different order. Tried: the status in a local or read directly (no change).
   reordered (85.15-86.03%), the y terms swapped (82.94%), `x + y * width / 2` (88.09%), row/col locals (63.50% /
   79.12%), the result in y (81.76%).
 - SHAPEI_pixeloffset16 (87.35%): the 16-bit offset (retail branches on page x < width / 128 with a delay-slot add). 2026-12-13 (manager): a search over about 170,000 statement and operand orders (compiled standalone, compared with the retail bytes) raised it from 73.18%: x and y are reused for the results, the else arm adds 0x20 to the in-page offset in its own variable (otherwise the constant is reassociated and the two arms share a tail). What is left in every order: the page row (`y >> 6`) and the in-page offset sit in each other's registers (retail t2/t3), and with them the two temporaries of the else arm. Both have three references, so the cause is in their live lengths, not the declaration order. The same search on SHAPEI_pixeloffset8 (630 forms: bit temporaries, joined or split x, early product) found nothing better than the current form.
+  2026-12-16: Unsigned word locals for the low fields retained 87.35%. Byte locals reached at most 85.74% and did not recover the register assignment.
   2026-12-16: Combining the disjoint fields with OR reached 85.74%. Splitting the offset into two assignments, shifting before masking and using y & ~63 for the page base all scored lower.
 
 ## shape/cmn/shpsubs: shape file helpers (partials)
