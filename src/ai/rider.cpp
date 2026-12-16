@@ -2531,15 +2531,15 @@ void cRider::OnStartObjectUse(int playerId)
         int total = db->getNumCharBolts(character);
         tCharBolt* bolt = db->getCharBolts(character);
         for (int i = 0; i < total; i++, bolt++) {
-            int part = bolt->Unknown10;
-            if (part >= 0 && (bolt->Unknown34 & 0x40)) {
-                int index = career->Unknown288[bolt->BoltID];
-                tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+            int part = bolt->getPart();
+            if (part >= 0 && bolt->isIllegal()) {
+                int index = career->getSlotIndex(bolt->getBoltID());
+                tBEProfileSlot* item = index >= 0 ? career->getSlotAt(index) : 0;
                 if (item->isEquipped()) {
-                    AnimModel->disablePart(part, 0);
-                    AnimModel->disablePart(part, 1);
-                    AnimModel->disablePart(part, 2);
-                    AnimModel->disablePart(part, 3);
+                    getAnimModel()->disablePart(part, 0);
+                    getAnimModel()->disablePart(part, 1);
+                    getAnimModel()->disablePart(part, 2);
+                    getAnimModel()->disablePart(part, 3);
                 }
             }
         }
@@ -2550,7 +2550,6 @@ void cRider::OnStartObjectUse(int playerId)
 
 INCLUDE_ASM("ai/rider", OnEndObjectUse__6cRideri);
 #ifdef SKIP_ASM
-// 92.79% (same behaviour): see docs/problematic_functions.md.
 // A script lets go of the rider: resets it, puts its model parts back (and the illegal bolts the script hid),
 // and stops the script's sounds.
 void cRider::OnEndObjectUse(int playerId)
@@ -2581,16 +2580,18 @@ void cRider::OnEndObjectUse(int playerId)
         int character = getIdentity();
         int total = db->getNumCharBolts(character);
         tCharBolt* bolt = db->getCharBolts(character);
+        // Written through the inline accessors: their notes push this loop past haifa's 100-luid region
+        // limit, so (as in retail) it isn't scheduled across blocks. See docs/problematic_functions.md.
         for (int i = 0; i < total; i++, bolt++) {
-            int part = bolt->Unknown10;
-            if (part >= 0 && (bolt->Unknown34 & 0x40)) {
-                int index = career->Unknown288[bolt->BoltID];
-                tBEProfileSlot* item = index >= 0 ? &career->Unknown290[index] : 0;
+            int part = bolt->getPart();
+            if (part >= 0 && bolt->isIllegal()) {
+                int index = career->getSlotIndex(bolt->getBoltID());
+                tBEProfileSlot* item = index >= 0 ? career->getSlotAt(index) : 0;
                 if (item->isEquipped()) {
-                    AnimModel->enablePart(part, 0);
-                    AnimModel->enablePart(part, 1);
-                    AnimModel->enablePart(part, 2);
-                    AnimModel->enablePart(part, 3);
+                    getAnimModel()->enablePart(part, 0);
+                    getAnimModel()->enablePart(part, 1);
+                    getAnimModel()->enablePart(part, 2);
+                    getAnimModel()->enablePart(part, 3);
                 }
             }
         }

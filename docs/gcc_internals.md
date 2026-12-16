@@ -208,6 +208,7 @@ A scan of all 96 partials with `-fno-sched-interblock`, `-fno-sched-spec`, `-fno
 `-fno-schedule-insns2` (2026-12-16, `~/ssx3-manager-tools/sched/flagscan.py`) found this cause only in
 `OnEndObjectUse`; turning off sched1 also raises `SNDI_precalcaztospkrvol` (72.86% to 81.18%).
 `-fsched-verbose-3` (with `-dS`) prints the regions (`rgn N nr_blocks M` and their blocks) in the `.sched` dump.
+**Exit-block rule (2026-12-16, from `find_rgns`):** the DFS that finds loops sets `dfs_nr` only for a block it leaves through an edge, and haifa makes no edges to EXIT. So a block whose only successor is the function exit (the usual last block: the return label, or straight-line code after the last loop) keeps `dfs_nr == 0`, counts as *unreachable*, and the whole function gets single-block regions. Interblock motion therefore only happens in functions whose last block is a loop latch (the function ends with a loop). `cRider::OnStartObjectUse` (ends with a call) has none; `OnEndObjectUse` (ends with the sound-handle loop) has regions.
 Only insns *inside* blocks count toward the 100, and expression statements with no effect are dropped before they
 leave notes. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative
 motions in ours; `-fno-sched-interblock` gives retail's `bltzl` and the `b` over the null arm).
