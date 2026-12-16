@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,972 | 99.38% |
-| Partial | 87 | 0.62% |
+| Matching | 13,973 | 99.39% |
+| Partial | 86 | 0.61% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,931,692 of 3,135,756 bytes (93.49%).
+Code matched: 2,932,076 of 3,135,756 bytes (93.50%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -96,7 +96,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `render/particle` | 47 | 0 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
-| `dirtysock/tags` | 44 | 1 | 0 | 45 |
+| `dirtysock/tags` | 45 | 0 | 0 | 45 |
 | `inline/instancenode_3608E8` | 45 | 0 | 0 | 45 |
 | `input/inputparse` | 45 | 0 | 0 | 45 |
 | `network/gamecomm` | 45 | 0 | 0 | 45 |
@@ -4471,7 +4471,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `dirtysock/tags`
 
-44 matching, 1 partial, 0 not started (45 total)
+45 matching, 0 partial, 0 not started (45 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -4506,6 +4506,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldGetEpoch` | Matching | 99.35% | 616 |
 | `_SecsToTime` | Matching | 99.15% | 472 |
 | `TagFieldGetCrypt` | Matching | 99.02% | 408 |
+| `TagFieldSetString` | Matching | 98.96% | 384 |
 | `TagFieldFind` | Matching | 98.89% | 360 |
 | `TagFieldGetDate` | Matching | 98.53% | 272 |
 | `TagFieldSetPackedDate` | Matching | 98.28% | 232 |
@@ -4517,7 +4518,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `TagFieldGetToken` | Matching | 97.06% | 136 |
 | `TagFieldGetNumber` | Matching | 96.88% | 128 |
 | `TagFieldSetCopy` | Matching | 96.67% | 120 |
-| `TagFieldSetString` | Partial | 96.14% | 384 |
 | `TagFieldSkip` | Matching | 95.42% | 96 |
 | `TagFieldDivider` | Matching | 74.50% | 16 |
 

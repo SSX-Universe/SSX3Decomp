@@ -185,6 +185,11 @@ What this means in practice:
   exactly 256. Holding the call result in an `unsigned long` adds its sign extension to the loop (257 insns), the
   address stays inside like retail's, and the function matched. Count the loop (`-dL`) before trying text forms:
   if the decision is one insn away, look for a type that is wider or narrower than needed in the loop body.
+- **Two copies of one constant in a loop (combine_movables).** loop.c merges a later movable constant into an
+  earlier equal one when the earlier is as wide or wider, so a QImode store of `'%'` after an SImode compare with
+  `'%'` shares one register. Retail keeping two means the second was never a movable: in `TagFieldSetString`
+  (2026-12-16, Worker B) the store's value is a variable set before the loop. It has to be `long`: cse folds an
+  int or char variable (the compare's own mode) back into the compare's constant.
 
 ### 3.2 Induction variables and strength reduction (`strength_reduce`)
 
