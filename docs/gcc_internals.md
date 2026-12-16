@@ -507,11 +507,17 @@ After sched2 each branch's delay slot is filled:
   depth), which can flip an allocation near-tie (setupMenus__15cUITemplate_MAP, 2026-12-17: 99.71% -> MATCH; the
   PSP build showed the single call).
 
-**Open case:** `EA::Math::fASin` (96.31%). Our sched2 order for the first branch is retail's order with
-coefficient 1 removed, so the scheduler agrees; retail put coefficient 1 in the slot and ours coefficient 4. By the
-rule above, in retail the loads of coefficients 4, 3 and 2 were not eligible, i.e. their registers were live on
-the other path, while coefficient 1's was not. That points at how the other paths use those registers, not at
-the first branch. Use `-dd` to see the decision.
+- **A delay slot takes only a one-insn candidate, and gcc's length for a load from `symbol+offset` is 2.** The
+  check is `eligible_for_delay`, which needs length 1. A load from a symbol is length 1 when the symbol is known
+  small data (`simple_memory_operand` returns its SYMBOL_REF_FLAG), but for `(const (plus (symbol_ref) offset))`
+  that function tests the MEM's code instead of the address's and always returns 0, so the load is "2 insns" to
+  gcc even though the assembler later emits one gp-relative `lwc1`. So the elements `t[1]`, `t[2]`, ... of a
+  small-data table are never taken for a delay slot, while `t[0]` (a bare symbol) is. Retail filling a slot with
+  the *last* of several gp-relative loads, skipping earlier independent ones, means those were table elements at an
+  offset. **Solved this way:** `EA::Math::fASin` and `fATan` (96.31% and 96.84% -> MATCH, worker A, 2026-12-17):
+  the four arcsine coefficients are one 16-byte table `kASinCoeff[4]`, in `.sdata` (a section attribute, since
+  -G8 would put 16 bytes in `.data`; retail reads it through `$gp`), so the bc1f slot gets coefficient 1. It was
+  not liveness at the other path, as the earlier notes here guessed.
 
 ## 8. Cross-jumping (`jump.c`, jump2 after sched2)
 

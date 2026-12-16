@@ -3,19 +3,16 @@
 #include "eamath.h"
 #include "animation/animmodel.h"
 
-// The arcsine/arctangent polynomial shared by fASin and fATan, in small data (descriptive names).
-extern float kASinCoeff1;
-extern float kASinCoeff2;
-extern float kASinCoeff3;
-extern float kASinCoeff4;
-
 // bx/math3d.cpp (the July 17 prototype asserts name it): 3D math helpers and, on the PS2, the out-of-line
 // EA::Math functions (fSinCos, fSin, fCos, fASin, fATan).
 
-float kASinCoeff1 = 0.167702273f;
-float kASinCoeff2 = 0.0676585063f;
-float kASinCoeff3 = 0.0520050302f;
-float kASinCoeff4 = 0.0549847297f;
+// The arcsine/arctangent polynomial shared by fASin and fATan (descriptive name): one 16-byte table in small
+// data, as retail reads it gp-relative. Reading its elements at an offset is what puts coefficient 1 in the
+// first bc1f delay slot of fASin and fATan: gcc counts a symbol+offset load as two insns, so the delay-slot
+// filler skips coefficients 4, 3 and 2 (docs/gcc_internals.md section 7).
+float kASinCoeff[4] __attribute__((section(".sdata"))) = {
+    0.167702273f, 0.0676585063f, 0.0520050302f, 0.0549847297f,
+};
 
 INCLUDE_ASM("bx/math3d", det2x2__Fffff);
 #ifdef SKIP_ASM
@@ -396,33 +393,32 @@ float EA::Math::fCos(float x)
 
 INCLUDE_ASM("bx/math3d", fASin__Q22EA4Mathf);
 #ifdef SKIP_ASM
-// 96.31%: the first branch's coefficient load order differs, as in fATan (docs/problematic_functions.md).
 // The arcsine by polynomial (the same coefficients as fATan). Beyond 1/sqrt(2) in magnitude it works from
 // sqrt(1 - x*x) and measures from a quarter turn.
 float EA::Math::fASin(float x)
 {
     if (x < -0.70710677f) {
-        float c0 = kASinCoeff1;
-        float c1 = kASinCoeff2;
-        float c2 = kASinCoeff3;
-        float c3 = kASinCoeff4;
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 0.70710677f) {
-        float c0 = kASinCoeff1;
-        float c1 = kASinCoeff2;
-        float c2 = kASinCoeff3;
-        float c3 = kASinCoeff4;
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f - x * x;
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = kASinCoeff1;
-    float c1 = kASinCoeff2;
-    float c2 = kASinCoeff3;
-    float c3 = kASinCoeff4;
+    float c0 = kASinCoeff[0];
+    float c1 = kASinCoeff[1];
+    float c2 = kASinCoeff[2];
+    float c3 = kASinCoeff[3];
     float t = x * x;
     return t * (c0 + t * (c1 + t * (c2 + t * c3))) * x + x;
 }
@@ -433,32 +429,31 @@ INCLUDE_ASM("bx/math3d", fATan__Q22EA4Mathf);
 
 // The arctangent as the arcsine of x / sqrt(1 + x*x), by polynomial. Beyond 1 in magnitude it works from the
 // complement, 1 / sqrt(1 + x*x), and measures from a quarter turn.
-// 96.84%: only the load order in the first branch differs (see docs/problematic_functions.md). The
-// coefficients are loaded into locals first, as retail does.
+// The coefficients are loaded into locals first, as retail does.
 float EA::Math::fATan(float x)
 {
     if (x < -1.0f) {
-        float c0 = kASinCoeff1;
-        float c1 = kASinCoeff2;
-        float c2 = kASinCoeff3;
-        float c3 = kASinCoeff4;
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f) + -kPi / 2.0f;
     }
     if (x > 1.0f) {
-        float c0 = kASinCoeff1;
-        float c1 = kASinCoeff2;
-        float c2 = kASinCoeff3;
-        float c3 = kASinCoeff4;
+        float c0 = kASinCoeff[0];
+        float c1 = kASinCoeff[1];
+        float c2 = kASinCoeff[2];
+        float c3 = kASinCoeff[3];
         float t = 1.0f / (x * x + 1.0f);
         x = fSqrt(t);
         return kPi / 2.0f - x * (t * (c0 + t * (c1 + t * (c2 + t * c3))) + 1.0f);
     }
-    float c0 = kASinCoeff1;
-    float c1 = kASinCoeff2;
-    float c2 = kASinCoeff3;
-    float c3 = kASinCoeff4;
+    float c0 = kASinCoeff[0];
+    float c1 = kASinCoeff[1];
+    float c2 = kASinCoeff[2];
+    float c3 = kASinCoeff[3];
     float x2 = x * x;
     float t = x2 / (x2 + 1.0f);
     float root = fSqrt(t);
