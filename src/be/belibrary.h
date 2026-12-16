@@ -356,6 +356,7 @@ struct tBEProfileSlot {
     /* 0x2 */ short Unknown2; // flags
 
     bool isEquipped() { return (Unknown2 & 0x10) > 0; } // no source name
+    bool isOwned() { return (Unknown2 & 2) > 0; } // no source name
 };
 
 // How many entries Unknown288 has (see docs/unnamed_symbols.md).
