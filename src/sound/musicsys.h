@@ -56,7 +56,7 @@ public:
     // vtable pointer at 0xA8
 };
 
-// The object cMusicSys keeps at 0x408 (no known name).
+// The object cMusicSys keeps at 0x408 (mSongInstance; the allocation tag is "SongInstance").
 struct cMusicStream {
     cMusicStream(const char* path, const char* name, cSongConfiguration* song, cMonitor* monitor,
                         signed char volume, float* volControl, int bank, int load);
@@ -128,7 +128,7 @@ public:
     cStreamSys* GetStreamSys() { return this; }
     char* MUSIC_SongName(); // the name of the current song
     void MUSIC_SetDelay();
-    void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into Unknown400
+    void MUSIC_StoreDefaultActiveMap(); // saves PlayedSongMask into mDefaultActiveMap
     int MUSIC_GetStreamHandle(); // -1 without a stream
     // Inline in the original (July 17 .gnu.linkonce.t copies); retail emits them out of line.
     cMusicStream* MUSIC_Current();
@@ -138,7 +138,7 @@ public:
     int MUSIC_GetCurrentSongNum();
     int IsSongPlaying();
     unsigned long MUSIC_GetDefaultActiveMap();
-    void ClearSongPlaying(); // clears Unknown418 (what IsSongPlaying returns)
+    void ClearSongPlaying(); // clears mSongPlaying (what IsSongPlaying returns)
 
     void MUSIC_Pause(); // descriptive name
     void MUSIC_Start(const char* name, int bank, int load); // descriptive name
@@ -190,7 +190,8 @@ public:
     unsigned long MUSIC_IsCurrentSongActive(); // true when the current song is marked in PlayedSongMask
     void MUSIC_SetState(int value);
     int MUSIC_IsFileLoaded(int force); // 1 when forced or the file load has finished
-    int MUSIC_GetFileIndex();
+    // July 17 name (assert gMusicSys->GetMPFFile() != NULL; the July 17 copy sits after MUSIC_IsFileLoaded too).
+    int GetMPFFile();
 
     // Slot 1 is pure in retail (_vt$9cMusicSys, 0x4838F8); cSSXAudio fills it (descriptive name).
     virtual int MusicBeatCallback(cMonitorInstance* cue) = 0;
@@ -209,19 +210,20 @@ public:
     /* 0x3F0 */ int CurrentSong;
     /* 0x3F4 */ char Unknown3F4[0x4];
     /* 0x3F8 */ unsigned long PlayedSongMask;
-    /* 0x400 */ unsigned long Unknown400; // a copy of PlayedSongMask (cSSXAudio::SetActivePlayList)
-    /* 0x408 */ cMusicStream* Unknown408;
+    // descriptive name, from the July 17 MUSIC_GetDefaultActiveMap/MUSIC_StoreDefaultActiveMap
+    /* 0x400 */ unsigned long mDefaultActiveMap; // a copy of PlayedSongMask (cSSXAudio::SetActivePlayList)
+    /* 0x408 */ cMusicStream* mSongInstance; // July 17 assert name
     /* 0x40C */ float Unknown40C; // volume fade: step per call,
     /* 0x410 */ float Unknown410; // current volume
     /* 0x414 */ int Unknown414;   // and target
-    /* 0x418 */ int Unknown418;
+    /* 0x418 */ int mSongPlaying; // descriptive name, from the July 17 IsSongPlaying
     /* 0x41C */ int Unknown41C;
     /* 0x420 */ int SongGroups[64][5];
     /* 0x920 */ int GroupPlayCounts[5];
     /* 0x934 */ char mDisplaySongName[64][100];
     /* 0x2234 */ char mDisplaySongArtist[64][100];
     /* 0x3B34 */ char mDisplaySongAlbum[64][100];
-    /* 0x5434 */ int Unknown5434;
+    /* 0x5434 */ int mMPFFile; // the "MPF data file" buffer (descriptive name, from GetMPFFile)
     /* 0x5438 */ int FileHandle;
     /* 0x543C */ int Unknown543C;
     // vtable pointer at 0x5440
@@ -237,25 +239,25 @@ int CreateMusicStream(SNDPLAYOPTS* opts, int requests, int priority, char* buffe
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
 inline void cMusicSys::ClearSongPlaying()
 {
-    Unknown418 = 0;
+    mSongPlaying = 0;
 }
 
 inline cMusicStream* cMusicSys::MUSIC_Current()
 {
-    return Unknown408;
+    return mSongInstance;
 }
 
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BACD8).
 inline unsigned long cMusicSys::MUSIC_GetDefaultActiveMap()
 {
-    return Unknown400;
+    return mDefaultActiveMap;
 }
 
 // Inline bodies (their out-of-line copies are in inline/musicsys_2BAC30).
 inline int cMusicSys::MUSIC_GetStreamHandle()
 {
-    if (Unknown408) {
-        return Unknown408->GetHandle(); // descriptive name
+    if (mSongInstance) {
+        return mSongInstance->GetHandle(); // descriptive name
     }
     return -1;
 }
@@ -287,16 +289,16 @@ inline int cMusicSys::MUSIC_GetCurrentSongNum()
 
 inline void cMusicSys::MUSIC_SetDelay()
 {
-    Unknown408->ApplyDelay(this); // descriptive name
+    mSongInstance->ApplyDelay(this); // descriptive name
 }
 
 inline int cMusicSys::IsSongPlaying()
 {
-    return Unknown418;
+    return mSongPlaying;
 }
 
 inline void cMusicSys::MUSIC_StoreDefaultActiveMap() {
-    Unknown400 = PlayedSongMask;
+    mDefaultActiveMap = PlayedSongMask;
 }
 
 #endif /* SOUND_MUSICSYS_H */

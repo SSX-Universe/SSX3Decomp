@@ -553,7 +553,7 @@ cDebugMenuScreen::cDebugMenuScreen()
     CurrentChar = 2;
     newPlayer->setPlayerCharID(0, CurrentChar);
     CurrentMap = newPlayer->getControllerMapping(0);
-    cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+    cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
     newPlayer->submit();
     newRace->submit();
 }
@@ -890,12 +890,12 @@ void cDebugMenuScreen::update()
             break;
         case 11:
             if (key == 3) {
-                Unknown8C34 = (Unknown8C34 + 1) % cAudioInterface::bxAudio()->Unknown6234;
-                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+                Unknown8C34 = (Unknown8C34 + 1) % cAudioInterface::bxAudio()->mNumPlayLists;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
             } else if (key == 2) {
-                int count = cAudioInterface::bxAudio()->Unknown6234;
-                Unknown8C34 = (Unknown8C34 + count - 1) % cAudioInterface::bxAudio()->Unknown6234;
-                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+                int count = cAudioInterface::bxAudio()->mNumPlayLists;
+                Unknown8C34 = (Unknown8C34 + count - 1) % cAudioInterface::bxAudio()->mNumPlayLists;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
             }
             break;
         case 12: {
@@ -1056,7 +1056,7 @@ void cDebugMenuScreen::draw()
 
         font->setColor(SelectedItem == 11 ? selected : normal);
         font->text(60.0f, y, "Playlist: ");
-        font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->Unknown60A4[Unknown8C34]);
+        font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
         y += lineHeight;
 
         unsigned int address = 0;

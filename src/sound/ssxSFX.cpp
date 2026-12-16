@@ -175,14 +175,14 @@ INCLUDE_ASM("sound/ssxSFX", PlayThunder__9cSSXAudiof);
 void cSSXAudio::PlayThunder(float value)
 {
     SNDSYS_entercritical();
-    bool over = SNDover(Unknown5FCC) != 0;
+    bool over = SNDover(mThunderHandle) != 0;
     SNDSYS_leavecritical();
     if (!over) {
-        GetStreamSys()->BANKMONITOR_StopHandle(Unknown5FCC, 0.0f, MONITOR_BANK);
+        GetStreamSys()->BANKMONITOR_StopHandle(mThunderHandle, 0.0f, MONITOR_BANK);
     }
     static_cast<cBankSys*>(this)->SFX_Begin(8, 16);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
-    Unknown5FCC = SFX_End();
+    mThunderHandle = SFX_End();
 }
 #endif
 
@@ -194,7 +194,7 @@ int cSSXAudio::Surface(cRider* rider)
 {
     int surface;
     if (rider->getMotionState() == 4) {
-        surface = Unknown598C;
+        surface = mRailType;
     } else {
         surface = rider->SurfaceType;
     }
@@ -653,7 +653,7 @@ void cSSXAudio::HardGlideProgram(cRider* rider, int& vol, int& pitch)
         pressure = pressure * speed * 10.0f;
     }
     int index = rider->getAIIndex();
-    float last = mGlidePressure[index];
+    float last = mLastGlide[index];
     float delta = last - pressure;
     if (fabsf(delta) > 0.1f) {
         if (pressure < last) {
@@ -662,7 +662,7 @@ void cSSXAudio::HardGlideProgram(cRider* rider, int& vol, int& pitch)
             pressure = last + (pressure - last) * 0.25f;
         }
     }
-    mGlidePressure[index] = pressure;
+    mLastGlide[index] = pressure;
     AudioTable volTable = {
         { 0.0185f, 0.094604343f, 0.3431811f, 0.70002645f, 1.0f },
         { 0.0f, 16.0f, 28.0f, 86.0f, 104.0f },
@@ -688,7 +688,7 @@ void cSSXAudio::SoftGlideProgram(cRider* rider, int& vol, int& pitch)
         pressure = pressure * speed * 10.0f;
     }
     int index = rider->getAIIndex();
-    float last = mGlidePressure[index];
+    float last = mLastGlide[index];
     float delta = last - pressure;
     if (fabsf(delta) > 0.1f) {
         if (pressure < last) {
@@ -697,7 +697,7 @@ void cSSXAudio::SoftGlideProgram(cRider* rider, int& vol, int& pitch)
             pressure = last + (pressure - last) * 0.25f;
         }
     }
-    mGlidePressure[index] = pressure;
+    mLastGlide[index] = pressure;
     AudioTable volTable = {
         { 0.0185f, 0.1f, 0.5f, 0.70002532f, 0.95100772f },
         { 2.0f, 15.0f, 32.0f, 97.0f, 127.0f },
@@ -723,7 +723,7 @@ void cSSXAudio::RailGlideProgram(cRider* rider, int& vol, int& pitch)
         pressure = pressure * speed * 10.0f;
     }
     int index = rider->getAIIndex();
-    float last = mGlidePressure[index];
+    float last = mLastGlide[index];
     float delta = last - pressure;
     if (fabsf(delta) > 0.1f) {
         if (pressure < last) {
@@ -732,7 +732,7 @@ void cSSXAudio::RailGlideProgram(cRider* rider, int& vol, int& pitch)
             pressure = last + (pressure - last) * 0.25f;
         }
     }
-    mGlidePressure[index] = pressure;
+    mLastGlide[index] = pressure;
     AudioTable volTable = {
         { 0.0185f, 0.1f, 0.5f, 0.6f, 0.95f },
         { 2.0f, 15.0f, 30.0f, 50.0f, 80.0f },
@@ -782,7 +782,7 @@ void cSSXAudio::HardCarveProgram(cRider* rider, int& vol, int& pitch)
     float pressure = rider->AudioPressure;
     float carve = rider->AudioEdging + rider->AudioBraking;
     int index = rider->getAIIndex();
-    float last = mCarveAmount[index];
+    float last = mLastCarveEdging[index];
     float delta = last - carve;
     if (fabsf(delta) > 0.1f) {
         if (carve < last) {
@@ -791,7 +791,7 @@ void cSSXAudio::HardCarveProgram(cRider* rider, int& vol, int& pitch)
             carve = last + (carve - last) * 0.125f;
         }
     }
-    mCarveAmount[index] = carve;
+    mLastCarveEdging[index] = carve;
     AudioTable volTable = {
         { 0.01004235f, 0.25000069f, 0.49990532f, 0.75877541f, 1.0f },
         { 0.0f, 11.0f, 36.0f, 71.0f, 107.0f },
@@ -821,7 +821,7 @@ void cSSXAudio::SoftCarveProgram(cRider* rider, int& vol, int& pitch)
     }
     float pressure = rider->AudioPressure;
     int index = rider->getAIIndex();
-    float last = mCarveAmount[index];
+    float last = mLastCarveEdging[index];
     float delta = last - carve;
     if (fabsf(delta) > 0.1f) {
         if (carve < last) {
@@ -830,7 +830,7 @@ void cSSXAudio::SoftCarveProgram(cRider* rider, int& vol, int& pitch)
             carve = last + (carve - last) * 0.125f;
         }
     }
-    mCarveAmount[index] = carve;
+    mLastCarveEdging[index] = carve;
     AudioTable volTable = {
         { 0.01f, 0.250008225f, 0.500005841f, 0.9f, 1.0f },
         { 0.0f, 49.0f, 59.0f, 70.0f, 127.0f },
@@ -853,7 +853,7 @@ void cSSXAudio::RailCarveProgram(cRider* rider, int& vol, int& pitch)
     float pressure = rider->AudioPressure;
     float carve = rider->AudioEdging + rider->AudioBraking;
     int index = rider->getAIIndex();
-    float last = mCarveAmount[index];
+    float last = mLastCarveEdging[index];
     float delta = last - carve;
     if (fabsf(delta) > 0.1f) {
         if (carve < last) {
@@ -862,7 +862,7 @@ void cSSXAudio::RailCarveProgram(cRider* rider, int& vol, int& pitch)
             carve = last + (carve - last) * 0.125f;
         }
     }
-    mCarveAmount[index] = carve;
+    mLastCarveEdging[index] = carve;
     vol = 127;
     AudioTable pitchTable = {
         { 0.05f, 0.15444331f, 0.5f, 0.8f, 0.95f },
@@ -2270,11 +2270,11 @@ extern const char D_00482DC8[]; // "%s%s%s%s"
 int cSSXAudio::LoadTriggerBank(char* name, int& bank)
 {
     bank = 3;
-    if (strcmp(name, Unknown5838)) {
+    if (strcmp(name, mUsedBank)) {
         switch (GetStreamSys()->mBank[bank].mBankStatus) {
         case 0:
         case 1:
-            Unknown5838[0] = D_004A35A8[0];
+            mUsedBank[0] = D_004A35A8[0];
             GetStreamSys()->BANK_UnLoad(bank);
             break;
         case 2:
@@ -2288,8 +2288,8 @@ int cSSXAudio::LoadTriggerBank(char* name, int& bank)
         return -1;
     case 0: {
         char path[200];
-        strcpy(Unknown5838, name);
-        sprintf(path, D_00482DC8, D_004A3590, Unknown587C, name, D_004A36C8);
+        strcpy(mUsedBank, name);
+        sprintf(path, D_00482DC8, D_004A3590, mSwapBasePath, name, D_004A36C8);
         GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
         return -1;
     }
@@ -2376,7 +2376,7 @@ void cSSXAudio::CountdownBeep(int count)
     }
     if (count == 1) {
         int state = GetMusicSys()->MUSIC_GetState();
-        if (!GetMusicSys()->Unknown418 || state == 0xC9 || state == 1 || state == 2 || state == 3) {
+        if (!GetMusicSys()->mSongPlaying || state == 0xC9 || state == 1 || state == 2 || state == 3) {
             if (Unknown627C) {
                 PickRandomSong();
                 StartEventMusic(0, 0, -1, 0);
@@ -2460,7 +2460,7 @@ void cSSXAudio::UpdateTimedEvent()
     if (left <= 0) {
         return;
     }
-    if (left != mLastTimeLeft && left < 11) {
+    if (left != mLastTime && left < 11) {
         if (left == 10 || left == 8 || left == 6 || left < 5) {
             GetStreamSys()->MONITOR_Create(
                 0x1C2,
@@ -2468,7 +2468,7 @@ void cSSXAudio::UpdateTimedEvent()
                 GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0, 0x4E, 0x7F, 0);
         }
     }
-    mLastTimeLeft = left;
+    mLastTime = left;
 }
 #endif
 
@@ -2567,7 +2567,7 @@ INCLUDE_ASM("sound/ssxSFX", StartTone__9cSSXAudio);
 // Starts the section's looping tone from the second attached bank, if one is attached.
 void cSSXAudio::StartTone()
 {
-    if (mBankAttached[1]) {
+    if (mTrackBankLoaded[1]) {
         static_cast<cBankSys*>(this)->SFX_Begin(9, 0);
         GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_SFX, 0));
         mToneHandle = SFX_End();
@@ -2641,7 +2641,7 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
         }
         GetMusicSys()->MUSIC_ClearBeatMonitor();
     }
-    if (Unknown608C == 2) {
+    if (mRadioModeID == 2) {
         return;
     }
     int state = GetMusicSys()->MUSIC_GetState();
