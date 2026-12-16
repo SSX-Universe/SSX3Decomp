@@ -459,7 +459,8 @@ Only the last call differs: retail emits `lbu a1` from D_004A4E8C, the call, the
 reverse. Tried an int, unsigned char and reference local, the box in a local, a cast, the `if` inverted and (as a
 test only) a volatile read.
 
-## fe/festatenetchallenge: `onWidgetCreate__22cFEStateChallengePopupP8cUIThing` (97.83%)
+## fe/festatenetchallenge: `onWidgetCreate__22cFEStateChallengePopupP8cUIThing` (98.24%)
+  2026-12-16: Narrowing the selection to a byte before publishing the list pointer reached 98.24%. The store now runs in the call delay slot and still precedes the callee. Moving it after the call scored 98.52% but changes what the callee can observe, so that form was rejected.
   2026-12-16: A count-first inline selector taking the list by pointer or reference stayed at 97.83% with int, unsigned int, byte and const-reference counts. Argument order in the helper did not change scheduling.
 
 The same last-call pattern as setRankedSettings above: before `setCurrentEntryByIndex(D_004A4E8C)` in the

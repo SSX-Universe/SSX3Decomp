@@ -5541,11 +5541,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateChatRoom::onWidgetCreate(cUIThing *)` | Matching | 98.33% | 744 |
 | `cFEStateChallengePopup::fillSettingsText(cBENewRaceInterface *, cUIScreen *)` | Matching | 98.31% | 520 |
 | `cFEStateChallengeReceivedPopup::declineChallenge` | Matching | 98.30% | 280 |
+| `cFEStateChallengePopup::onWidgetCreate(cUIThing *)` | Partial | 98.24% | 1368 |
 | `cFEStateOnlineCharacterSelect::raiseFrame(bool, bool)` | Matching | 98.03% | 264 |
 | `cFEStateChallengePopup::showChallengeSent` | Matching | 98.03% | 288 |
 | `cFEStateChatRoom::cFEStateChatRoom(cUIEngine *)` | Matching | 97.90% | 192 |
 | `cFEStateChallengePopup::showArrows(cUIThing *, bool)` | Matching | 97.88% | 472 |
-| `cFEStateChallengePopup::onWidgetCreate(cUIThing *)` | Partial | 97.83% | 1368 |
 | `cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 97.60% | 168 |
 | `cFEStateChallengeReceivedPopup::hideWaitingForPlayer` | Matching | 97.50% | 224 |
 | `cFEStateOnlineCharacterSelect::showOpponentChar(int)` | Matching | 97.38% | 168 |
