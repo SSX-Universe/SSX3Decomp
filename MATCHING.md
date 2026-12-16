@@ -18314,7 +18314,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MIX_setlowpass` | Partial | 90.41% | 296 |
+| `MIX_setlowpass` | Partial | 98.38% | 296 |
 
 ### `snd/mix/smixptch`
 
