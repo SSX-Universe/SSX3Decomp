@@ -851,7 +851,7 @@ void cDynamicSprayFX::update()
 
 INCLUDE_ASM("visualfx/dynamicsprayfx", updateRockSpray__15cDynamicSprayFX);
 #ifdef SKIP_ASM
-// 99.49%: the clamps share a saved constant. See docs/problematic_functions.md.
+// 99.49%: the clamps reuse fs0 for 1.0f where retail uses ft3. See docs/problematic_functions.md.
 // Updates emitter 3: rock spray off the board's edge on surfaces that have it, more likely the harder the rider
 // brakes or carves and the faster they go.
 void cDynamicSprayFX::updateRockSpray()
