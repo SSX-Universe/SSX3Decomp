@@ -95,8 +95,8 @@ void cConveyorNode::render()
     }
     t4Matrix textureMat;
     textureMat.setIdentity();
-    textureMat.Unknown00[3][0] = UV.x;
-    textureMat.Unknown00[3][1] = UV.y;
+    textureMat.Matrix.M[3][0] = UV.x;
+    textureMat.Matrix.M[3][1] = UV.y;
     graphics->RenderModel(Instance, 0, &textureMat, 2);
 }
 #endif

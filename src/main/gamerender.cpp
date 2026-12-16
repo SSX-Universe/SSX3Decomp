@@ -502,10 +502,10 @@ static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view,
     t4Matrix inverse(view);
     reinterpret_cast<t4mat*>(&inverse)->invert();
     // The rows of the inverse, read in place.
-    const t4Vector& x = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[0]);
-    const t4Vector& y = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[1]);
-    const t4Vector& z = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[2]);
-    const t4Vector& offset = *reinterpret_cast<const t4Vector*>(inverse.Unknown00[3]);
+    const t4Vector& x = static_cast<const t4Vector&>(inverse.Rows.XAxis);
+    const t4Vector& y = static_cast<const t4Vector&>(inverse.Rows.YAxis);
+    const t4Vector& z = static_cast<const t4Vector&>(inverse.Rows.ZAxis);
+    const t4Vector& offset = static_cast<const t4Vector&>(inverse.Rows.Offset);
     t4Vector corner;
     corner = nearPlane * (offset - z + x + y);
     corner.w = 1.0f;
@@ -678,14 +678,14 @@ cTerrainPatchPass::cTerrainPatchPass() : Unknown00(cBezierMan::TheBezierMan)
     Unknown10 = -cGraphicsMan::TheGraphicsMan->GetView().getOffset();
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     Unknown10 = t4Vector(
-        Unknown10.x * view.Unknown00[0][0] + Unknown10.y * view.Unknown00[0][1] +
-            Unknown10.z * view.Unknown00[0][2] + Unknown10.w * view.Unknown00[0][3],
-        Unknown10.x * view.Unknown00[1][0] + Unknown10.y * view.Unknown00[1][1] +
-            Unknown10.z * view.Unknown00[1][2] + Unknown10.w * view.Unknown00[1][3],
-        Unknown10.x * view.Unknown00[2][0] + Unknown10.y * view.Unknown00[2][1] +
-            Unknown10.z * view.Unknown00[2][2] + Unknown10.w * view.Unknown00[2][3],
-        Unknown10.x * view.Unknown00[3][0] + Unknown10.y * view.Unknown00[3][1] +
-            Unknown10.z * view.Unknown00[3][2] + Unknown10.w * view.Unknown00[3][3]);
+        Unknown10.x * view.Matrix.M[0][0] + Unknown10.y * view.Matrix.M[0][1] +
+            Unknown10.z * view.Matrix.M[0][2] + Unknown10.w * view.Matrix.M[0][3],
+        Unknown10.x * view.Matrix.M[1][0] + Unknown10.y * view.Matrix.M[1][1] +
+            Unknown10.z * view.Matrix.M[1][2] + Unknown10.w * view.Matrix.M[1][3],
+        Unknown10.x * view.Matrix.M[2][0] + Unknown10.y * view.Matrix.M[2][1] +
+            Unknown10.z * view.Matrix.M[2][2] + Unknown10.w * view.Matrix.M[2][3],
+        Unknown10.x * view.Matrix.M[3][0] + Unknown10.y * view.Matrix.M[3][1] +
+            Unknown10.z * view.Matrix.M[3][2] + Unknown10.w * view.Matrix.M[3][3]);
     Unknown10.w = 1.0f;
     Unknown28 = 1.0f;
     Unknown2C = 3.0f;

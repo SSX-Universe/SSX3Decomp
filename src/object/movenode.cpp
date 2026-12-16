@@ -829,7 +829,7 @@ cPositionModifier::cPositionModifier(const t4Vector& position)
     Offset = position;
     Transform.setIdentity();
     // t4mat::setOffset in the PSP build: the translation row. As a t4Matrix method it stops matching.
-    reinterpret_cast<t4Vector&>(Transform.Unknown00[3][0]) = Offset;
+    Transform.Rows.Offset = Offset;
     RootTransformDirty = true;
 }
 #endif
@@ -838,7 +838,7 @@ INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Matrix);
 #ifdef SKIP_ASM
 cPositionModifier::cPositionModifier(const t4Matrix& transform)
 {
-    t4Vector offset = reinterpret_cast<const t4Vector&>(transform.Unknown00[3]);
+    t4Vector offset = static_cast<const t4Vector&>(transform.Rows.Offset);
     Offset = offset;
     Transform = transform;
     RootTransformDirty = true;

@@ -42,14 +42,14 @@ INCLUDE_ASM("render/bxps2deferman", SelectViewState__16cPS2DeferManagerPC8t4Matr
 #ifdef SKIP_ASM
 static inline bool isSameMatrix(const t4Matrix& a, const t4Matrix& b)
 {
-    return a.Unknown00[0][0] == b.Unknown00[0][0] && a.Unknown00[0][1] == b.Unknown00[0][1] &&
-           a.Unknown00[0][2] == b.Unknown00[0][2] && a.Unknown00[0][3] == b.Unknown00[0][3] &&
-           a.Unknown00[1][0] == b.Unknown00[1][0] && a.Unknown00[1][1] == b.Unknown00[1][1] &&
-           a.Unknown00[1][2] == b.Unknown00[1][2] && a.Unknown00[1][3] == b.Unknown00[1][3] &&
-           a.Unknown00[2][0] == b.Unknown00[2][0] && a.Unknown00[2][1] == b.Unknown00[2][1] &&
-           a.Unknown00[2][2] == b.Unknown00[2][2] && a.Unknown00[2][3] == b.Unknown00[2][3] &&
-           a.Unknown00[3][0] == b.Unknown00[3][0] && a.Unknown00[3][1] == b.Unknown00[3][1] &&
-           a.Unknown00[3][2] == b.Unknown00[3][2] && a.Unknown00[3][3] == b.Unknown00[3][3];
+    return a.Matrix.M[0][0] == b.Matrix.M[0][0] && a.Matrix.M[0][1] == b.Matrix.M[0][1] &&
+           a.Matrix.M[0][2] == b.Matrix.M[0][2] && a.Matrix.M[0][3] == b.Matrix.M[0][3] &&
+           a.Matrix.M[1][0] == b.Matrix.M[1][0] && a.Matrix.M[1][1] == b.Matrix.M[1][1] &&
+           a.Matrix.M[1][2] == b.Matrix.M[1][2] && a.Matrix.M[1][3] == b.Matrix.M[1][3] &&
+           a.Matrix.M[2][0] == b.Matrix.M[2][0] && a.Matrix.M[2][1] == b.Matrix.M[2][1] &&
+           a.Matrix.M[2][2] == b.Matrix.M[2][2] && a.Matrix.M[2][3] == b.Matrix.M[2][3] &&
+           a.Matrix.M[3][0] == b.Matrix.M[3][0] && a.Matrix.M[3][1] == b.Matrix.M[3][1] &&
+           a.Matrix.M[3][2] == b.Matrix.M[3][2] && a.Matrix.M[3][3] == b.Matrix.M[3][3];
 }
 
 static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
@@ -321,8 +321,8 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             offset.z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->View.Unknown00[0][0];
-            projection.y = view->View.Unknown00[1][1];
+            projection.x = view->View.Matrix.M[0][0];
+            projection.y = view->View.Matrix.M[1][1];
             projection.z = 0;
             projection.w = 0;
             DeferPutQuads(packet, &projection, 1);
@@ -342,8 +342,8 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             offset.z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Unknown00[0][0];
-            projection.y = view->ViewProj.Unknown00[1][1];
+            projection.x = view->ViewProj.Matrix.M[0][0];
+            projection.y = view->ViewProj.Matrix.M[1][1];
             projection.z = 0;
             projection.w = 0;
             DeferPutQuads(packet, &projection, 1);
@@ -370,8 +370,8 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             offset.z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Unknown00[0][0];
-            projection.y = view->ViewProj.Unknown00[1][1];
+            projection.x = view->ViewProj.Matrix.M[0][0];
+            projection.y = view->ViewProj.Matrix.M[1][1];
             projection.z = 0;
             projection.w = 0;
             DeferPutQuads(packet, &projection, 1);
@@ -390,8 +390,8 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             offset.z *= 0.0625f;
             DeferPutQuads(packet, &offset, 1);
             t4Vector projection;
-            projection.x = view->ViewProj.Unknown00[0][0];
-            projection.y = view->ViewProj.Unknown00[1][1];
+            projection.x = view->ViewProj.Matrix.M[0][0];
+            projection.y = view->ViewProj.Matrix.M[1][1];
             projection.z = 0;
             projection.w = 0;
             DeferPutQuads(packet, &projection, 1);
@@ -426,9 +426,9 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[23] = 1042;
             t4Matrix biased = view->World;
             biased = biased * bias;
-            reinterpret_cast<tQuadWord*>(packet)[12] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[0]);
-            reinterpret_cast<tQuadWord*>(packet)[13] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[1]);
-            reinterpret_cast<tQuadWord*>(packet)[14] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[2]);
+            reinterpret_cast<tQuadWord*>(packet)[12] = *reinterpret_cast<tQuadWord*>(&biased.Rows.XAxis);
+            reinterpret_cast<tQuadWord*>(packet)[13] = *reinterpret_cast<tQuadWord*>(&biased.Rows.YAxis);
+            reinterpret_cast<tQuadWord*>(packet)[14] = *reinterpret_cast<tQuadWord*>(&biased.Rows.ZAxis);
             packet += 30;
             if (call != 0) {
                 packet[0] = DeferDmaCall(call);
@@ -456,9 +456,9 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[21] = 1042;
             t4Matrix biased = view->World;
             biased = biased * bias;
-            reinterpret_cast<tQuadWord*>(packet)[11] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[0]);
-            reinterpret_cast<tQuadWord*>(packet)[12] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[1]);
-            reinterpret_cast<tQuadWord*>(packet)[13] = *reinterpret_cast<tQuadWord*>(biased.Unknown00[2]);
+            reinterpret_cast<tQuadWord*>(packet)[11] = *reinterpret_cast<tQuadWord*>(&biased.Rows.XAxis);
+            reinterpret_cast<tQuadWord*>(packet)[12] = *reinterpret_cast<tQuadWord*>(&biased.Rows.YAxis);
+            reinterpret_cast<tQuadWord*>(packet)[13] = *reinterpret_cast<tQuadWord*>(&biased.Rows.ZAxis);
             packet += 28;
             if (call != 0) {
                 packet[0] = DeferDmaCall(call);

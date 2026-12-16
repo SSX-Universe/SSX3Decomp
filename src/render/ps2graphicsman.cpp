@@ -579,23 +579,23 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     float offX = 32768.0f - (float)(GetScreenWidth() * 8);
     float offY = 32768.0f - (float)(GetScreenHeight() * 8);
     float zz = -zMax * nearZ / (farZ - nearZ);
-    ScreenMatrix.Unknown00[0][0] = sx * 16.0f;
-    ScreenMatrix.Unknown00[1][0] = 0.0f;
-    ScreenMatrix.Unknown00[2][0] = (w * 0.5f + x) * 16.0f + offX;
-    ScreenMatrix.Unknown00[3][0] = 0.0f;
-    ScreenMatrix.Unknown00[0][1] = 0.0f;
-    ScreenMatrix.Unknown00[1][1] = -sy * 16.0f;
-    ScreenMatrix.Unknown00[2][1] = (h * 0.5f + y) * 16.0f + offY;
-    ScreenMatrix.Unknown00[3][1] = 0.0f;
-    ScreenMatrix.Unknown00[0][2] = 0.0f;
-    ScreenMatrix.Unknown00[1][2] = 0.0f;
-    ScreenMatrix.Unknown00[2][2] = zz;
+    ScreenMatrix.Matrix.M[0][0] = sx * 16.0f;
+    ScreenMatrix.Matrix.M[1][0] = 0.0f;
+    ScreenMatrix.Matrix.M[2][0] = (w * 0.5f + x) * 16.0f + offX;
+    ScreenMatrix.Matrix.M[3][0] = 0.0f;
+    ScreenMatrix.Matrix.M[0][1] = 0.0f;
+    ScreenMatrix.Matrix.M[1][1] = -sy * 16.0f;
+    ScreenMatrix.Matrix.M[2][1] = (h * 0.5f + y) * 16.0f + offY;
+    ScreenMatrix.Matrix.M[3][1] = 0.0f;
+    ScreenMatrix.Matrix.M[0][2] = 0.0f;
+    ScreenMatrix.Matrix.M[1][2] = 0.0f;
+    ScreenMatrix.Matrix.M[2][2] = zz;
     float zOffset = -farZ * zz + viewport->ZBias;
-    ScreenMatrix.Unknown00[3][2] = zOffset;
-    ScreenMatrix.Unknown00[0][3] = 0.0f;
-    ScreenMatrix.Unknown00[1][3] = 0.0f;
-    ScreenMatrix.Unknown00[2][3] = 1.0f;
-    ScreenMatrix.Unknown00[3][3] = 0.0f;
+    ScreenMatrix.Matrix.M[3][2] = zOffset;
+    ScreenMatrix.Matrix.M[0][3] = 0.0f;
+    ScreenMatrix.Matrix.M[1][3] = 0.0f;
+    ScreenMatrix.Matrix.M[2][3] = 1.0f;
+    ScreenMatrix.Matrix.M[3][3] = 0.0f;
     ScreenMin.x = x * 16.0f + offX;
     ScreenMin.y = y * 16.0f + offY;
     ScreenMin.z = zz * nearZ + zOffset;
@@ -621,22 +621,22 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     float cy = (h * 0.5f - height * 0.5f) + y;
     float zA = (farZ + nearZ) / (farZ - nearZ);
     float zB = -(2.0f * farZ * nearZ) / (farZ - nearZ);
-    ProjMatrix.Unknown00[0][0] = px;
-    ProjMatrix.Unknown00[0][1] = 0.0f;
-    ProjMatrix.Unknown00[0][2] = 0.0f;
-    ProjMatrix.Unknown00[0][3] = 0.0f;
-    ProjMatrix.Unknown00[1][0] = 0.0f;
-    ProjMatrix.Unknown00[1][1] = py;
-    ProjMatrix.Unknown00[1][2] = 0.0f;
-    ProjMatrix.Unknown00[1][3] = 0.0f;
-    ProjMatrix.Unknown00[2][0] = 0.0f;
-    ProjMatrix.Unknown00[2][1] = 0.0f;
-    ProjMatrix.Unknown00[2][2] = zA;
-    ProjMatrix.Unknown00[2][3] = 1.0f;
-    ProjMatrix.Unknown00[3][0] = 0.0f;
-    ProjMatrix.Unknown00[3][1] = 0.0f;
-    ProjMatrix.Unknown00[3][2] = zB;
-    ProjMatrix.Unknown00[3][3] = 0.0f;
+    ProjMatrix.Matrix.M[0][0] = px;
+    ProjMatrix.Matrix.M[0][1] = 0.0f;
+    ProjMatrix.Matrix.M[0][2] = 0.0f;
+    ProjMatrix.Matrix.M[0][3] = 0.0f;
+    ProjMatrix.Matrix.M[1][0] = 0.0f;
+    ProjMatrix.Matrix.M[1][1] = py;
+    ProjMatrix.Matrix.M[1][2] = 0.0f;
+    ProjMatrix.Matrix.M[1][3] = 0.0f;
+    ProjMatrix.Matrix.M[2][0] = 0.0f;
+    ProjMatrix.Matrix.M[2][1] = 0.0f;
+    ProjMatrix.Matrix.M[2][2] = zA;
+    ProjMatrix.Matrix.M[2][3] = 1.0f;
+    ProjMatrix.Matrix.M[3][0] = 0.0f;
+    ProjMatrix.Matrix.M[3][1] = 0.0f;
+    ProjMatrix.Matrix.M[3][2] = zB;
+    ProjMatrix.Matrix.M[3][3] = 0.0f;
     ScreenScale.x = w * 0.5f;
     ScreenScale.y = -(h * 0.5f);
     ScreenScale.z = zScale;
@@ -647,22 +647,22 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     ScreenOffset.w = 0.0f;
     float gw = 2048.0f - 2.0f * EA::Math::fAbs(cx);
     float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
-    GuardBandProjMatrix.Unknown00[0][0] = w / gw * px;
-    GuardBandProjMatrix.Unknown00[0][1] = 0.0f;
-    GuardBandProjMatrix.Unknown00[0][2] = 0.0f;
-    GuardBandProjMatrix.Unknown00[0][3] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][0] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][1] = h / gh * py;
-    GuardBandProjMatrix.Unknown00[1][2] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][3] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][0] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][1] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][2] = zA;
-    GuardBandProjMatrix.Unknown00[2][3] = 1.0f;
-    GuardBandProjMatrix.Unknown00[3][0] = 0.0f;
-    GuardBandProjMatrix.Unknown00[3][1] = 0.0f;
-    GuardBandProjMatrix.Unknown00[3][2] = zB;
-    GuardBandProjMatrix.Unknown00[3][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[0][0] = w / gw * px;
+    GuardBandProjMatrix.Matrix.M[0][1] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[0][2] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[0][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][0] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][1] = h / gh * py;
+    GuardBandProjMatrix.Matrix.M[1][2] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][0] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][1] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][2] = zA;
+    GuardBandProjMatrix.Matrix.M[2][3] = 1.0f;
+    GuardBandProjMatrix.Matrix.M[3][0] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[3][1] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[3][2] = zB;
+    GuardBandProjMatrix.Matrix.M[3][3] = 0.0f;
     GuardBandScale.x = gw * 0.5f;
     GuardBandScale.y = -(gh * 0.5f);
     GuardBandScale.z = zScale;
@@ -691,7 +691,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
     }
     float zBias;
     if (bias != 0.0f) {
-        t4Vector axis(CurrentView->Unknown00[0][2], CurrentView->Unknown00[1][2], CurrentView->Unknown00[2][2], 0.0f);
+        t4Vector axis(CurrentView->Matrix.M[0][2], CurrentView->Matrix.M[1][2], CurrentView->Matrix.M[2][2], 0.0f);
         t4Vector nearPos = CurrentNetMatrix * pos;
         t4Vector farPos = CurrentNetMatrix * (pos + axis * bias);
         float nearZ = nearPos.z / nearPos.w;
@@ -752,22 +752,22 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     float sy = h / bottom * 16.0f;
     float zz = -zMax / (farZ - nearZ);
     float zOffset = -farZ * zz;
-    ScreenMatrix.Unknown00[0][0] = sx;
-    ScreenMatrix.Unknown00[1][0] = 0.0f;
-    ScreenMatrix.Unknown00[2][0] = 0.0f;
-    ScreenMatrix.Unknown00[3][0] = x * 16.0f - sx * left + offX;
-    ScreenMatrix.Unknown00[0][1] = 0.0f;
-    ScreenMatrix.Unknown00[1][1] = sy;
-    ScreenMatrix.Unknown00[2][1] = 0.0f;
-    ScreenMatrix.Unknown00[3][1] = y * 16.0f - sy * top + offY;
-    ScreenMatrix.Unknown00[0][2] = 0.0f;
-    ScreenMatrix.Unknown00[1][2] = 0.0f;
-    ScreenMatrix.Unknown00[2][2] = zz;
-    ScreenMatrix.Unknown00[3][2] = zOffset;
-    ScreenMatrix.Unknown00[0][3] = 0.0f;
-    ScreenMatrix.Unknown00[1][3] = 0.0f;
-    ScreenMatrix.Unknown00[2][3] = 0.0f;
-    ScreenMatrix.Unknown00[3][3] = 1.0f;
+    ScreenMatrix.Matrix.M[0][0] = sx;
+    ScreenMatrix.Matrix.M[1][0] = 0.0f;
+    ScreenMatrix.Matrix.M[2][0] = 0.0f;
+    ScreenMatrix.Matrix.M[3][0] = x * 16.0f - sx * left + offX;
+    ScreenMatrix.Matrix.M[0][1] = 0.0f;
+    ScreenMatrix.Matrix.M[1][1] = sy;
+    ScreenMatrix.Matrix.M[2][1] = 0.0f;
+    ScreenMatrix.Matrix.M[3][1] = y * 16.0f - sy * top + offY;
+    ScreenMatrix.Matrix.M[0][2] = 0.0f;
+    ScreenMatrix.Matrix.M[1][2] = 0.0f;
+    ScreenMatrix.Matrix.M[2][2] = zz;
+    ScreenMatrix.Matrix.M[3][2] = zOffset;
+    ScreenMatrix.Matrix.M[0][3] = 0.0f;
+    ScreenMatrix.Matrix.M[1][3] = 0.0f;
+    ScreenMatrix.Matrix.M[2][3] = 0.0f;
+    ScreenMatrix.Matrix.M[3][3] = 1.0f;
     ScreenMin.x = x * 16.0f + offX;
     ScreenMin.y = y * 16.0f + offY;
     ScreenMin.z = zz * nearZ + zOffset;
@@ -794,22 +794,22 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     float cy = (h * 0.5f - height * 0.5f) + y;
     float zA = 2.0f / (farZ - nearZ);
     float zB = -(farZ + nearZ) / (farZ - nearZ);
-    ProjMatrix.Unknown00[0][0] = px;
-    ProjMatrix.Unknown00[0][1] = 0.0f;
-    ProjMatrix.Unknown00[0][2] = 0.0f;
-    ProjMatrix.Unknown00[0][3] = 0.0f;
-    ProjMatrix.Unknown00[1][0] = 0.0f;
-    ProjMatrix.Unknown00[1][1] = py;
-    ProjMatrix.Unknown00[1][2] = 0.0f;
-    ProjMatrix.Unknown00[1][3] = 0.0f;
-    ProjMatrix.Unknown00[2][0] = 0.0f;
-    ProjMatrix.Unknown00[2][1] = 0.0f;
-    ProjMatrix.Unknown00[2][2] = zA;
-    ProjMatrix.Unknown00[2][3] = 0.0f;
-    ProjMatrix.Unknown00[3][0] = -1.0f;
-    ProjMatrix.Unknown00[3][1] = -1.0f;
-    ProjMatrix.Unknown00[3][2] = zB;
-    ProjMatrix.Unknown00[3][3] = 1.0f;
+    ProjMatrix.Matrix.M[0][0] = px;
+    ProjMatrix.Matrix.M[0][1] = 0.0f;
+    ProjMatrix.Matrix.M[0][2] = 0.0f;
+    ProjMatrix.Matrix.M[0][3] = 0.0f;
+    ProjMatrix.Matrix.M[1][0] = 0.0f;
+    ProjMatrix.Matrix.M[1][1] = py;
+    ProjMatrix.Matrix.M[1][2] = 0.0f;
+    ProjMatrix.Matrix.M[1][3] = 0.0f;
+    ProjMatrix.Matrix.M[2][0] = 0.0f;
+    ProjMatrix.Matrix.M[2][1] = 0.0f;
+    ProjMatrix.Matrix.M[2][2] = zA;
+    ProjMatrix.Matrix.M[2][3] = 0.0f;
+    ProjMatrix.Matrix.M[3][0] = -1.0f;
+    ProjMatrix.Matrix.M[3][1] = -1.0f;
+    ProjMatrix.Matrix.M[3][2] = zB;
+    ProjMatrix.Matrix.M[3][3] = 1.0f;
     ScreenScale.x = w * 0.5f;
     ScreenScale.y = h * 0.5f;
     ScreenScale.z = zScale;
@@ -824,22 +824,22 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     float gh = 2048.0f - 2.0f * EA::Math::fAbs(cy);
     float gx = w / gw;
     float gy = h / gh;
-    GuardBandProjMatrix.Unknown00[0][0] = gx * px;
-    GuardBandProjMatrix.Unknown00[0][1] = 0.0f;
-    GuardBandProjMatrix.Unknown00[0][2] = 0.0f;
-    GuardBandProjMatrix.Unknown00[0][3] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][0] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][1] = gy * py;
-    GuardBandProjMatrix.Unknown00[1][2] = 0.0f;
-    GuardBandProjMatrix.Unknown00[1][3] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][0] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][1] = 0.0f;
-    GuardBandProjMatrix.Unknown00[2][2] = zA;
-    GuardBandProjMatrix.Unknown00[2][3] = 0.0f;
-    GuardBandProjMatrix.Unknown00[3][0] = -gx;
-    GuardBandProjMatrix.Unknown00[3][1] = -gy;
-    GuardBandProjMatrix.Unknown00[3][2] = zB;
-    GuardBandProjMatrix.Unknown00[3][3] = 1.0f;
+    GuardBandProjMatrix.Matrix.M[0][0] = gx * px;
+    GuardBandProjMatrix.Matrix.M[0][1] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[0][2] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[0][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][0] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][1] = gy * py;
+    GuardBandProjMatrix.Matrix.M[1][2] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[1][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][0] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][1] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[2][2] = zA;
+    GuardBandProjMatrix.Matrix.M[2][3] = 0.0f;
+    GuardBandProjMatrix.Matrix.M[3][0] = -gx;
+    GuardBandProjMatrix.Matrix.M[3][1] = -gy;
+    GuardBandProjMatrix.Matrix.M[3][2] = zB;
+    GuardBandProjMatrix.Matrix.M[3][3] = 1.0f;
     GuardBandScale.x = gw * 0.5f;
     GuardBandScale.y = gh * 0.5f;
     GuardBandScale.z = zScale;
@@ -974,8 +974,8 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
     float width = size.x;
     float height = size.y;
     float invw = 1.0f / centre.w;
-    float halfX = ScreenMatrix.Unknown00[0][0] * width;
-    float halfY = ScreenMatrix.Unknown00[1][1] * height;
+    float halfX = ScreenMatrix.Matrix.M[0][0] * width;
+    float halfY = ScreenMatrix.Matrix.M[1][1] * height;
     centre.x *= invw;
     centre.y *= invw;
     centre.w = invw;
@@ -1026,10 +1026,10 @@ INCLUDE_ASM("render/ps2graphicsman", DrawRotatedSprite__15cPS2GraphicsManRC8t4Ve
 // counterpart; retail builds the sprite's rotated axes this way (bulletin 388).
 static inline void DrawRotatedSprite_rotate(t4Vector& out, const t4Matrix& m, const t4Vector& v)
 {
-    float x = v.x * m.Unknown00[0][0] + v.y * m.Unknown00[0][1];
-    float y = v.x * m.Unknown00[1][0] + v.y * m.Unknown00[1][1];
-    float z = v.x * m.Unknown00[2][0] + v.y * m.Unknown00[2][1];
-    float w = v.x * m.Unknown00[3][0] + v.y * m.Unknown00[3][1];
+    float x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1];
+    float y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1];
+    float z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1];
+    float w = v.x * m.Matrix.M[3][0] + v.y * m.Matrix.M[3][1];
     out.x = x;
     out.y = y;
     out.z = z;
@@ -1153,7 +1153,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
     unsigned long* out = packet + 10;
     int count = 0;
     if (ViewportStack[mViewportStackIdx].Orthographic != 0) {
-        float depth = ScreenMatrix.Unknown00[2][2] * z + ScreenMatrix.Unknown00[3][2];
+        float depth = ScreenMatrix.Matrix.M[2][2] * z + ScreenMatrix.Matrix.M[3][2];
         t4Vector topLeft;
         t4Vector bottomRight;
         topLeft.z = depth;
@@ -1168,10 +1168,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
                 float uv1[2];
                 DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
                 DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
-                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Unknown00[0][0] + ScreenMatrix.Unknown00[3][0];
-                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Unknown00[1][1] + ScreenMatrix.Unknown00[3][1];
-                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Unknown00[0][0];
-                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Unknown00[1][1];
+                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
                 out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
@@ -1201,9 +1201,9 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
                 float inverseW = 1.0f / projected.w;
                 projected.x *= inverseW;
                 projected.y *= inverseW;
-                float dx = ScreenMatrix.Unknown00[0][0] * half[0] * inverseW;
+                float dx = ScreenMatrix.Matrix.M[0][0] * half[0] * inverseW;
                 projected.w = inverseW;
-                float dy = ScreenMatrix.Unknown00[1][1] * half[1] * inverseW;
+                float dy = ScreenMatrix.Matrix.M[1][1] * half[1] * inverseW;
                 t4Vector extent(dx, dy, 0.0f, 0.0f);
                 t4Vector topLeft = projected - extent;
                 t4Vector bottomRight = projected + extent;
@@ -1271,7 +1271,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     unsigned long* out = packet + 10;
     int count = 0;
     if (ViewportStack[mViewportStackIdx].Orthographic != 0) {
-        float depth = ScreenMatrix.Unknown00[2][2] * z + ScreenMatrix.Unknown00[3][2];
+        float depth = ScreenMatrix.Matrix.M[2][2] * z + ScreenMatrix.Matrix.M[3][2];
         t4Vector topLeft;
         t4Vector bottomRight;
         topLeft.z = depth;
@@ -1286,10 +1286,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
                 float uv1[2];
                 DrawString3D_setPair(uv0, glyph->u * scaleU, glyph->v * scaleV);
                 DrawString3D_setPair(uv1, (glyph->u + glyph->width) * scaleU, (glyph->v + glyph->height) * scaleV);
-                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Unknown00[0][0] + ScreenMatrix.Unknown00[3][0];
-                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Unknown00[1][1] + ScreenMatrix.Unknown00[3][1];
-                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Unknown00[0][0];
-                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Unknown00[1][1];
+                topLeft.x = (x + glyph->xoffset * scaleX) * ScreenMatrix.Matrix.M[0][0] + ScreenMatrix.Matrix.M[3][0];
+                topLeft.y = (y + glyph->yoffset * scaleY) * ScreenMatrix.Matrix.M[1][1] + ScreenMatrix.Matrix.M[3][1];
+                bottomRight.x = topLeft.x + glyph->width * scaleX * ScreenMatrix.Matrix.M[0][0];
+                bottomRight.y = topLeft.y + glyph->height * scaleY * ScreenMatrix.Matrix.M[1][1];
                 out[0] = DrawString3D_bits(uv0[0]) |
                          (static_cast<long>(DrawString3D_bits(uv0[1])) << 32);
                 out[1] = static_cast<int>(topLeft.x) | (static_cast<long>(static_cast<int>(topLeft.y)) << 16) |
@@ -1319,9 +1319,9 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
                 float inverseW = 1.0f / projected.w;
                 projected.x *= inverseW;
                 projected.y *= inverseW;
-                float dx = ScreenMatrix.Unknown00[0][0] * half[0] * inverseW;
+                float dx = ScreenMatrix.Matrix.M[0][0] * half[0] * inverseW;
                 projected.w = inverseW;
-                float dy = ScreenMatrix.Unknown00[1][1] * half[1] * inverseW;
+                float dy = ScreenMatrix.Matrix.M[1][1] * half[1] * inverseW;
                 t4Vector extent(dx, dy, 0.0f, 0.0f);
                 t4Vector topLeft = projected - extent;
                 t4Vector bottomRight = projected + extent;
@@ -1737,9 +1737,9 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
         t4Matrix* matrices = BlendedMatrixBuffer;
         SetTexture(GetCharSpecID(material->EnvMap), 1);
         m_pCurrentDrawState->clampMode(3, 1);
-        int sortRef = 0x400 < DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(matrices->Unknown00[3])) + 0x10
+        int sortRef = 0x400 < DrawCharModel_sortKey(this, static_cast<t4Vector&>(matrices->Rows.Offset)) + 0x10
                           ? 0x400
-                          : DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(matrices->Unknown00[3])) + 0x10;
+                          : DrawCharModel_sortKey(this, static_cast<t4Vector&>(matrices->Rows.Offset)) + 0x10;
         if (flag) {
             DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, 0);
             DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 7);
@@ -3058,7 +3058,7 @@ void cPS2GraphicsMan::WriteModelHeader(const t4Matrix& matrix, const t4Vector* r
         WriteMatrixUnpack(*matrix2, p);
     }
     if (flags & 1) {
-        WriteLightUnpack(data, t4Vector(*reinterpret_cast<const t4Vector*>(matrix.Unknown00[3])), rows, p);
+        WriteLightUnpack(data, t4Vector(static_cast<const t4Vector&>(matrix.Rows.Offset)), rows, p);
     }
     packet = p;
 }
@@ -3257,7 +3257,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             if (model->Unknown10 & 8) {
                 m_pCurrentDrawState->blendMode(7);
                 m_pCurrentDrawState->blendMode(3, 1);
-                int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                 m_pCurrentDrawState->alphaSortMode(2);
                 m_pCurrentDrawState->alphaSortRef(key);
                 m_pCurrentDrawState->depthTestMode(1);
@@ -3295,7 +3295,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 case 0x60000: {
                     m_pCurrentDrawState->blendMode(5);
                     m_pCurrentDrawState->blendMode(3, 1);
-                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSortMode(2);
                     m_pCurrentDrawState->alphaSortRef(key);
                     m_pCurrentDrawState->depthTestMode(1);
@@ -3337,7 +3337,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 case 0x660000: {
                     m_pCurrentDrawState->blendMode(5);
                     m_pCurrentDrawState->blendMode(0x11, 1);
-                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSortMode(2);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
@@ -3351,7 +3351,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 case 0x260000: {
                     m_pCurrentDrawState->blendMode(5);
                     m_pCurrentDrawState->blendMode(2, 1);
-                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSortMode(2);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
@@ -3364,7 +3364,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 default: {
                     m_pCurrentDrawState->blendMode(5);
                     m_pCurrentDrawState->blendMode(3, 1);
-                    int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                    int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                     m_pCurrentDrawState->alphaSortMode(2);
                     m_pCurrentDrawState->alphaSortRef(key);
                     matrix2 = (reflectTex);
@@ -3424,7 +3424,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 }
             } else {
                 PushDrawState();
-                int key = DrawCharModel_sortKey(this, *reinterpret_cast<t4Vector*>(scratch->Matrix.Unknown00[3]));
+                int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
                 m_pCurrentDrawState->alphaSortMode(2);
                 m_pCurrentDrawState->alphaSortRef(key);
                 m_pCurrentDrawState->blendMode(3);

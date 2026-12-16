@@ -41,9 +41,9 @@ INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
 static inline t4Vector RotateXY(const t3Matrix& m, const t4Vector& v)
 {
     t4Vector r;
-    r.x = m.m[0][0] * v.x + m.m[1][0] * v.y;
-    r.y = m.m[0][1] * v.x + m.m[1][1] * v.y;
-    r.z = m.m[0][2] * v.x + m.m[1][2] * v.y;
+    r.x = m.Matrix.M[0][0] * v.x + m.Matrix.M[1][0] * v.y;
+    r.y = m.Matrix.M[0][1] * v.x + m.Matrix.M[1][1] * v.y;
+    r.z = m.Matrix.M[0][2] * v.x + m.Matrix.M[1][2] * v.y;
     r.w = v.w;
     return r;
 }

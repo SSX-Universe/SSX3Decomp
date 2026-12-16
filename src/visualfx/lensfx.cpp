@@ -130,8 +130,8 @@ void cLightHalo::Process(tViewInfo& viewInfo)
     mZSRect.X = bracket(0.0f, mZSRect.X, viewInfo.mViewRect.X + viewInfo.mViewRect.W - 16.0f);
     mZSRect.Y = bracket(0.0f, mZSRect.Y, viewInfo.mViewRect.Y + viewInfo.mViewRect.H - 8.0f);
     float radius = cLensFxMan::getHaloRadius(mpHalo->m_iFlags & 0x70);
-    t3Vector toCamera(viewInfo.mViewMat.Unknown00[0][2], viewInfo.mViewMat.Unknown00[1][2],
-                      viewInfo.mViewMat.Unknown00[2][2]);
+    t3Vector toCamera(viewInfo.mViewMat.Matrix.M[0][2], viewInfo.mViewMat.Matrix.M[1][2],
+                      viewInfo.mViewMat.Matrix.M[2][2]);
     t4Vector front = pos - t4Vector(toCamera * radius, 0.0f);
     mZDist = graphics->GetScreenCoord(front).z;
     float frac = screen.x - viewInfo.mViewRect.X;

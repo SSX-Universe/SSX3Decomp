@@ -72,8 +72,16 @@ inline float cfmGraphEval(const t2Vector* points, float x)
 
 struct t4Vector;
 
-// Only the components are declared so far.
-struct t3Vector {
+// The components of a t3Vector (PSP name). The PSP build holds them in an anonymous union (Vector.X/Y/Z, Array.M[3],
+// Vect2) and declares the operators and the Zero/XAxis/YAxis/ZAxis constants here; only the plain components are
+// declared so far. No constructor, so t3Matrix's Rows can hold it in a union. Size 0xC.
+struct t3vect {
+    /* 0x0 */ float x;
+    /* 0x4 */ float y;
+    /* 0x8 */ float z;
+};
+
+struct t3Vector : t3vect {
     t3Vector() {}
     t3Vector(float x_, float y_, float z_)
     {
@@ -113,10 +121,6 @@ struct t3Vector {
     // Takes x, y and z from a four-component vector (operator=(const t3vect&) in the PSP build).
     inline t3Vector& operator=(const t4Vector& v);
 
-    /* 0x0 */ float x;
-    /* 0x4 */ float y;
-    /* 0x8 */ float z;
-
     static const t3Vector Zero; // (0, 0, 0); t3vect::Zero in the PSP build
     static const t3Vector XAxis; // (1, 0, 0)
     static const t3Vector YAxis; // (0, 1, 0)
@@ -132,16 +136,19 @@ inline t2Vector::t2Vector(const t3Vector& v)
 // A 128-bit EE quadword (lq/sq, MMI registers): t4Vector::clear and t4Matrix::transpose.
 typedef int tQuadWord __attribute__((mode(TI)));
 
-// Only the components are declared so far. The PSP build derives t4Vector from t4vect, which holds them in an
-// anonymous union and has static Zero/Origin/XAxis/YAxis/ZAxis constants. Size 0x10, 16-byte aligned (the PS2
-// build copies it with lq/sq).
-struct __attribute__((aligned(16))) t4Vector {
-    t4Vector() {} // empty in the original too: arrays of vectors run a constructor loop
-
+// The components of a t4Vector (PSP name). The PSP build holds them in an anonymous union (Vector.X/Y/Z/W,
+// Array.M[4], Vect2, Vect3) and declares the operators and the Zero/Origin/XAxis/YAxis/ZAxis constants here; only
+// the plain components are declared so far. No constructor, so t4Matrix's Rows can hold it in a union. Size 0x10,
+// 16-byte aligned (the PS2 build copies it with lq/sq).
+struct __attribute__((aligned(16))) t4vect {
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float z;
     /* 0xC */ float w;
+};
+
+struct __attribute__((aligned(16))) t4Vector : t4vect {
+    t4Vector() {} // empty in the original too: arrays of vectors run a constructor loop
 
     t4Vector(const t2Vector& v, float z_, float w_)
     {
@@ -760,27 +767,27 @@ struct t3Matrix {
     // The nine elements column by column, matching t4Matrix's constructor.
     t3Matrix(float m00, float m10, float m20, float m01, float m11, float m21, float m02, float m12, float m22)
     {
-        m[0][0] = m00;
-        m[1][0] = m10;
-        m[2][0] = m20;
-        m[0][1] = m01;
-        m[1][1] = m11;
-        m[2][1] = m21;
-        m[0][2] = m02;
-        m[1][2] = m12;
-        m[2][2] = m22;
+        Matrix.M[0][0] = m00;
+        Matrix.M[1][0] = m10;
+        Matrix.M[2][0] = m20;
+        Matrix.M[0][1] = m01;
+        Matrix.M[1][1] = m11;
+        Matrix.M[2][1] = m21;
+        Matrix.M[0][2] = m02;
+        Matrix.M[1][2] = m12;
+        Matrix.M[2][2] = m22;
     }
     // A copy of Identity (PSP name).
     void setIdentity() { *this = Identity; }
-    float* operator[](int row) { return m[row]; }
-    const float* operator[](int row) const { return m[row]; }
+    float* operator[](int row) { return Matrix.M[row]; }
+    const float* operator[](int row) const { return Matrix.M[row]; }
     // The matrix times the x, y and z of v; w is passed through (PSP: t3mat::operator*(const t4vect&)).
     t4Vector operator*(const t4Vector& v) const
     {
         t4Vector r;
-        r.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
-        r.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
-        r.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        r.x = Matrix.M[0][0] * v.x + Matrix.M[1][0] * v.y + Matrix.M[2][0] * v.z;
+        r.y = Matrix.M[0][1] * v.x + Matrix.M[1][1] * v.y + Matrix.M[2][1] * v.z;
+        r.z = Matrix.M[0][2] * v.x + Matrix.M[1][2] * v.y + Matrix.M[2][2] * v.z;
         r.w = v.w;
         return r;
     }
@@ -788,23 +795,23 @@ struct t3Matrix {
     t3Vector operator*(const t3Vector& v) const
     {
         t3Vector r;
-        r.x = m[0][0] * v.x + m[1][0] * v.y + m[2][0] * v.z;
-        r.y = m[0][1] * v.x + m[1][1] * v.y + m[2][1] * v.z;
-        r.z = m[0][2] * v.x + m[1][2] * v.y + m[2][2] * v.z;
+        r.x = Matrix.M[0][0] * v.x + Matrix.M[1][0] * v.y + Matrix.M[2][0] * v.z;
+        r.y = Matrix.M[0][1] * v.x + Matrix.M[1][1] * v.y + Matrix.M[2][1] * v.z;
+        r.z = Matrix.M[0][2] * v.x + Matrix.M[1][2] * v.y + Matrix.M[2][2] * v.z;
         return r;
     }
     t3Matrix operator*(float scale) const
     {
         t3Matrix r;
-        r.m[0][0] = m[0][0] * scale;
-        r.m[0][1] = m[0][1] * scale;
-        r.m[0][2] = m[0][2] * scale;
-        r.m[1][0] = m[1][0] * scale;
-        r.m[1][1] = m[1][1] * scale;
-        r.m[1][2] = m[1][2] * scale;
-        r.m[2][0] = m[2][0] * scale;
-        r.m[2][1] = m[2][1] * scale;
-        r.m[2][2] = m[2][2] * scale;
+        r.Matrix.M[0][0] = Matrix.M[0][0] * scale;
+        r.Matrix.M[0][1] = Matrix.M[0][1] * scale;
+        r.Matrix.M[0][2] = Matrix.M[0][2] * scale;
+        r.Matrix.M[1][0] = Matrix.M[1][0] * scale;
+        r.Matrix.M[1][1] = Matrix.M[1][1] * scale;
+        r.Matrix.M[1][2] = Matrix.M[1][2] * scale;
+        r.Matrix.M[2][0] = Matrix.M[2][0] * scale;
+        r.Matrix.M[2][1] = Matrix.M[2][1] * scale;
+        r.Matrix.M[2][2] = Matrix.M[2][2] * scale;
         return r;
     }
     // Replaces the matrix with its inverse: the adjugate over the determinant (PSP name).
@@ -812,44 +819,62 @@ struct t3Matrix {
     t3Matrix operator*(const t3Matrix& o) const
     {
         t3Matrix r;
-        r.m[0][0] = m[0][0] * o.m[0][0] + m[1][0] * o.m[0][1] + m[2][0] * o.m[0][2];
-        r.m[1][0] = m[0][0] * o.m[1][0] + m[1][0] * o.m[1][1] + m[2][0] * o.m[1][2];
-        r.m[2][0] = m[0][0] * o.m[2][0] + m[1][0] * o.m[2][1] + m[2][0] * o.m[2][2];
-        r.m[0][1] = m[0][1] * o.m[0][0] + m[1][1] * o.m[0][1] + m[2][1] * o.m[0][2];
-        r.m[1][1] = m[0][1] * o.m[1][0] + m[1][1] * o.m[1][1] + m[2][1] * o.m[1][2];
-        r.m[2][1] = m[0][1] * o.m[2][0] + m[1][1] * o.m[2][1] + m[2][1] * o.m[2][2];
-        r.m[0][2] = m[0][2] * o.m[0][0] + m[1][2] * o.m[0][1] + m[2][2] * o.m[0][2];
-        r.m[1][2] = m[0][2] * o.m[1][0] + m[1][2] * o.m[1][1] + m[2][2] * o.m[1][2];
-        r.m[2][2] = m[0][2] * o.m[2][0] + m[1][2] * o.m[2][1] + m[2][2] * o.m[2][2];
+        r.Matrix.M[0][0] = Matrix.M[0][0] * o.Matrix.M[0][0] + Matrix.M[1][0] * o.Matrix.M[0][1]
+            + Matrix.M[2][0] * o.Matrix.M[0][2];
+        r.Matrix.M[1][0] = Matrix.M[0][0] * o.Matrix.M[1][0] + Matrix.M[1][0] * o.Matrix.M[1][1]
+            + Matrix.M[2][0] * o.Matrix.M[1][2];
+        r.Matrix.M[2][0] = Matrix.M[0][0] * o.Matrix.M[2][0] + Matrix.M[1][0] * o.Matrix.M[2][1]
+            + Matrix.M[2][0] * o.Matrix.M[2][2];
+        r.Matrix.M[0][1] = Matrix.M[0][1] * o.Matrix.M[0][0] + Matrix.M[1][1] * o.Matrix.M[0][1]
+            + Matrix.M[2][1] * o.Matrix.M[0][2];
+        r.Matrix.M[1][1] = Matrix.M[0][1] * o.Matrix.M[1][0] + Matrix.M[1][1] * o.Matrix.M[1][1]
+            + Matrix.M[2][1] * o.Matrix.M[1][2];
+        r.Matrix.M[2][1] = Matrix.M[0][1] * o.Matrix.M[2][0] + Matrix.M[1][1] * o.Matrix.M[2][1]
+            + Matrix.M[2][1] * o.Matrix.M[2][2];
+        r.Matrix.M[0][2] = Matrix.M[0][2] * o.Matrix.M[0][0] + Matrix.M[1][2] * o.Matrix.M[0][1]
+            + Matrix.M[2][2] * o.Matrix.M[0][2];
+        r.Matrix.M[1][2] = Matrix.M[0][2] * o.Matrix.M[1][0] + Matrix.M[1][2] * o.Matrix.M[1][1]
+            + Matrix.M[2][2] * o.Matrix.M[1][2];
+        r.Matrix.M[2][2] = Matrix.M[0][2] * o.Matrix.M[2][0] + Matrix.M[1][2] * o.Matrix.M[2][1]
+            + Matrix.M[2][2] * o.Matrix.M[2][2];
         return r;
     }
     // Scales every element (PSP: t3mat::operator*=(float)).
     t3Matrix& operator*=(float scale)
     {
-        m[0][0] *= scale;
-        m[0][1] *= scale;
-        m[0][2] *= scale;
-        m[1][0] *= scale;
-        m[1][1] *= scale;
-        m[1][2] *= scale;
-        m[2][0] *= scale;
-        m[2][1] *= scale;
-        m[2][2] *= scale;
+        Matrix.M[0][0] *= scale;
+        Matrix.M[0][1] *= scale;
+        Matrix.M[0][2] *= scale;
+        Matrix.M[1][0] *= scale;
+        Matrix.M[1][1] *= scale;
+        Matrix.M[1][2] *= scale;
+        Matrix.M[2][0] *= scale;
+        Matrix.M[2][1] *= scale;
+        Matrix.M[2][2] *= scale;
         return *this;
     }
     // Multiplies in place: *this = *this * o (PSP: t3mat::operator*=(const t3mat&)).
     t3Matrix& operator*=(const t3Matrix& o)
     {
         t3Matrix t = *this;
-        m[0][0] = t.m[0][0] * o.m[0][0] + t.m[1][0] * o.m[0][1] + t.m[2][0] * o.m[0][2];
-        m[1][0] = t.m[0][0] * o.m[1][0] + t.m[1][0] * o.m[1][1] + t.m[2][0] * o.m[1][2];
-        m[2][0] = t.m[0][0] * o.m[2][0] + t.m[1][0] * o.m[2][1] + t.m[2][0] * o.m[2][2];
-        m[0][1] = t.m[0][1] * o.m[0][0] + t.m[1][1] * o.m[0][1] + t.m[2][1] * o.m[0][2];
-        m[1][1] = t.m[0][1] * o.m[1][0] + t.m[1][1] * o.m[1][1] + t.m[2][1] * o.m[1][2];
-        m[2][1] = t.m[0][1] * o.m[2][0] + t.m[1][1] * o.m[2][1] + t.m[2][1] * o.m[2][2];
-        m[0][2] = t.m[0][2] * o.m[0][0] + t.m[1][2] * o.m[0][1] + t.m[2][2] * o.m[0][2];
-        m[1][2] = t.m[0][2] * o.m[1][0] + t.m[1][2] * o.m[1][1] + t.m[2][2] * o.m[1][2];
-        m[2][2] = t.m[0][2] * o.m[2][0] + t.m[1][2] * o.m[2][1] + t.m[2][2] * o.m[2][2];
+        Matrix.M[0][0] = t.Matrix.M[0][0] * o.Matrix.M[0][0] + t.Matrix.M[1][0] * o.Matrix.M[0][1]
+            + t.Matrix.M[2][0] * o.Matrix.M[0][2];
+        Matrix.M[1][0] = t.Matrix.M[0][0] * o.Matrix.M[1][0] + t.Matrix.M[1][0] * o.Matrix.M[1][1]
+            + t.Matrix.M[2][0] * o.Matrix.M[1][2];
+        Matrix.M[2][0] = t.Matrix.M[0][0] * o.Matrix.M[2][0] + t.Matrix.M[1][0] * o.Matrix.M[2][1]
+            + t.Matrix.M[2][0] * o.Matrix.M[2][2];
+        Matrix.M[0][1] = t.Matrix.M[0][1] * o.Matrix.M[0][0] + t.Matrix.M[1][1] * o.Matrix.M[0][1]
+            + t.Matrix.M[2][1] * o.Matrix.M[0][2];
+        Matrix.M[1][1] = t.Matrix.M[0][1] * o.Matrix.M[1][0] + t.Matrix.M[1][1] * o.Matrix.M[1][1]
+            + t.Matrix.M[2][1] * o.Matrix.M[1][2];
+        Matrix.M[2][1] = t.Matrix.M[0][1] * o.Matrix.M[2][0] + t.Matrix.M[1][1] * o.Matrix.M[2][1]
+            + t.Matrix.M[2][1] * o.Matrix.M[2][2];
+        Matrix.M[0][2] = t.Matrix.M[0][2] * o.Matrix.M[0][0] + t.Matrix.M[1][2] * o.Matrix.M[0][1]
+            + t.Matrix.M[2][2] * o.Matrix.M[0][2];
+        Matrix.M[1][2] = t.Matrix.M[0][2] * o.Matrix.M[1][0] + t.Matrix.M[1][2] * o.Matrix.M[1][1]
+            + t.Matrix.M[2][2] * o.Matrix.M[1][2];
+        Matrix.M[2][2] = t.Matrix.M[0][2] * o.Matrix.M[2][0] + t.Matrix.M[1][2] * o.Matrix.M[2][1]
+            + t.Matrix.M[2][2] * o.Matrix.M[2][2];
         return *this;
     }
     // Rotation by angle radians about axis (PSP names: t3mat::setRotation and t3mat::rotate). Defined in eamath.h.
@@ -858,39 +883,54 @@ struct t3Matrix {
     // Swaps rows and columns (PSP name).
     void transpose()
     {
-        float t = m[0][1];
-        m[0][1] = m[1][0];
-        m[1][0] = t;
-        t = m[0][2];
-        m[0][2] = m[2][0];
-        m[2][0] = t;
-        t = m[1][2];
-        m[1][2] = m[2][1];
-        m[2][1] = t;
+        float t = Matrix.M[0][1];
+        Matrix.M[0][1] = Matrix.M[1][0];
+        Matrix.M[1][0] = t;
+        t = Matrix.M[0][2];
+        Matrix.M[0][2] = Matrix.M[2][0];
+        Matrix.M[2][0] = t;
+        t = Matrix.M[1][2];
+        Matrix.M[1][2] = Matrix.M[2][1];
+        Matrix.M[2][1] = t;
     }
     void invert()
     {
         t3Matrix adj;
-        adj.m[0][0] = m[1][1] * m[2][2] - m[1][2] * m[2][1];
-        adj.m[0][1] = m[2][1] * m[0][2] - m[2][2] * m[0][1];
-        adj.m[0][2] = m[0][1] * m[1][2] - m[0][2] * m[1][1];
-        adj.m[1][0] = m[2][0] * m[1][2] - m[2][2] * m[1][0];
-        adj.m[1][1] = m[0][0] * m[2][2] - m[0][2] * m[2][0];
-        adj.m[1][2] = m[1][0] * m[0][2] - m[1][2] * m[0][0];
-        adj.m[2][0] = m[1][0] * m[2][1] - m[1][1] * m[2][0];
-        adj.m[2][1] = m[2][0] * m[0][1] - m[2][1] * m[0][0];
-        adj.m[2][2] = m[0][0] * m[1][1] - m[0][1] * m[1][0];
-        float det = m[0][0] * adj.m[0][0] + m[1][0] * adj.m[0][1] + m[2][0] * adj.m[0][2];
+        adj.Matrix.M[0][0] = Matrix.M[1][1] * Matrix.M[2][2] - Matrix.M[1][2] * Matrix.M[2][1];
+        adj.Matrix.M[0][1] = Matrix.M[2][1] * Matrix.M[0][2] - Matrix.M[2][2] * Matrix.M[0][1];
+        adj.Matrix.M[0][2] = Matrix.M[0][1] * Matrix.M[1][2] - Matrix.M[0][2] * Matrix.M[1][1];
+        adj.Matrix.M[1][0] = Matrix.M[2][0] * Matrix.M[1][2] - Matrix.M[2][2] * Matrix.M[1][0];
+        adj.Matrix.M[1][1] = Matrix.M[0][0] * Matrix.M[2][2] - Matrix.M[0][2] * Matrix.M[2][0];
+        adj.Matrix.M[1][2] = Matrix.M[1][0] * Matrix.M[0][2] - Matrix.M[1][2] * Matrix.M[0][0];
+        adj.Matrix.M[2][0] = Matrix.M[1][0] * Matrix.M[2][1] - Matrix.M[1][1] * Matrix.M[2][0];
+        adj.Matrix.M[2][1] = Matrix.M[2][0] * Matrix.M[0][1] - Matrix.M[2][1] * Matrix.M[0][0];
+        adj.Matrix.M[2][2] = Matrix.M[0][0] * Matrix.M[1][1] - Matrix.M[0][1] * Matrix.M[1][0];
+        float det = Matrix.M[0][0] * adj.Matrix.M[0][0] + Matrix.M[1][0] * adj.Matrix.M[0][1]
+            + Matrix.M[2][0] * adj.Matrix.M[0][2];
         det = 1.0f / det;
         *this = adj * det;
     }
 
-    float m[3][3];
+    // PSP names (t3mat's anonymous union): the elements by row and column, the 9 elements in a row, and the rows
+    // as vectors.
+    union {
+        /* 0x00 */ struct {
+            float M[3][3];
+        } Matrix;
+        /* 0x00 */ struct {
+            float M[9];
+        } Array;
+        /* 0x00 */ struct {
+            t3vect XAxis;
+            t3vect YAxis;
+            t3vect ZAxis;
+        } Rows;
+    };
 };
 
-// Only the size is declared so far: the PSP build derives t4Matrix from t4mat, whose rows aren't in its debug
-// info. Size 0x40, 16-byte aligned. The rows are plain floats: retail constructs matrices without the loop
-// that four t4Vectors would need.
+// The PSP build derives t4Matrix from t4mat, which holds the elements in an anonymous union (below) and declares
+// the operators; here they are all in t4Matrix. Size 0x40, 16-byte aligned. The rows are t4vects, which have no
+// constructor: retail constructs matrices without the loop that four t4Vectors would need.
 struct __attribute__((aligned(16))) t4Matrix {
     t4Matrix() {} // empty, like t4Vector's: arrays of matrices run a constructor loop
     // PSP name (t4Matrix::t4Matrix(float x16)): the arguments fill the matrix a column at a time, the order of the
@@ -898,22 +938,22 @@ struct __attribute__((aligned(16))) t4Matrix {
     t4Matrix(float m00, float m10, float m20, float m30, float m01, float m11, float m21, float m31, float m02,
              float m12, float m22, float m32, float m03, float m13, float m23, float m33)
     {
-        Unknown00[0][0] = m00;
-        Unknown00[1][0] = m10;
-        Unknown00[2][0] = m20;
-        Unknown00[3][0] = m30;
-        Unknown00[0][1] = m01;
-        Unknown00[1][1] = m11;
-        Unknown00[2][1] = m21;
-        Unknown00[3][1] = m31;
-        Unknown00[0][2] = m02;
-        Unknown00[1][2] = m12;
-        Unknown00[2][2] = m22;
-        Unknown00[3][2] = m32;
-        Unknown00[0][3] = m03;
-        Unknown00[1][3] = m13;
-        Unknown00[2][3] = m23;
-        Unknown00[3][3] = m33;
+        Matrix.M[0][0] = m00;
+        Matrix.M[1][0] = m10;
+        Matrix.M[2][0] = m20;
+        Matrix.M[3][0] = m30;
+        Matrix.M[0][1] = m01;
+        Matrix.M[1][1] = m11;
+        Matrix.M[2][1] = m21;
+        Matrix.M[3][1] = m31;
+        Matrix.M[0][2] = m02;
+        Matrix.M[1][2] = m12;
+        Matrix.M[2][2] = m22;
+        Matrix.M[3][2] = m32;
+        Matrix.M[0][3] = m03;
+        Matrix.M[1][3] = m13;
+        Matrix.M[2][3] = m23;
+        Matrix.M[3][3] = m33;
     }
     // VU0 copy, like operator=: retail copies a returned matrix with lqc2/sqc2, not lq/sq.
     t4Matrix(const t4Matrix& other)
@@ -931,7 +971,22 @@ struct __attribute__((aligned(16))) t4Matrix {
                      : "memory");
     }
 
-    /* 0x00 */ float Unknown00[4][4];
+    // PSP names (t4mat's anonymous union): the elements by row and column, the 16 elements in a row, and the rows
+    // as vectors (the axes and the translation).
+    union {
+        /* 0x00 */ struct {
+            float M[4][4];
+        } Matrix;
+        /* 0x00 */ struct {
+            float M[16];
+        } Array;
+        /* 0x00 */ struct {
+            t4vect XAxis;
+            t4vect YAxis;
+            t4vect ZAxis;
+            t4vect Offset;
+        } Rows;
+    };
 
     static const t4Matrix Zero;
     static const t4Matrix Identity;
@@ -1147,35 +1202,35 @@ struct __attribute__((aligned(16))) t4Matrix {
     }
 
     // The first three rows (t4mat::getXAxis, getYAxis and getZAxis in the PSP build).
-    t4Vector getXAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[0]); }
-    t4Vector getYAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[1]); }
-    t4Vector getZAxis() const { return *reinterpret_cast<const t4Vector*>(Unknown00[2]); }
+    t4Vector getXAxis() const { return static_cast<const t4Vector&>(Rows.XAxis); }
+    t4Vector getYAxis() const { return static_cast<const t4Vector&>(Rows.YAxis); }
+    t4Vector getZAxis() const { return static_cast<const t4Vector&>(Rows.ZAxis); }
 
     // The translation row (t4mat::getOffset in the PSP build).
-    t4Vector getOffset() const { return *reinterpret_cast<const t4Vector*>(Unknown00[3]); }
+    t4Vector getOffset() const { return static_cast<const t4Vector&>(Rows.Offset); }
     // The rotation part (PSP name).
     t3Matrix as3Matrix() const
     {
         t3Matrix r;
-        r.m[0][0] = Unknown00[0][0];
-        r.m[0][1] = Unknown00[0][1];
-        r.m[0][2] = Unknown00[0][2];
-        r.m[1][0] = Unknown00[1][0];
-        r.m[1][1] = Unknown00[1][1];
-        r.m[1][2] = Unknown00[1][2];
-        r.m[2][0] = Unknown00[2][0];
-        r.m[2][1] = Unknown00[2][1];
-        r.m[2][2] = Unknown00[2][2];
+        r.Matrix.M[0][0] = Matrix.M[0][0];
+        r.Matrix.M[0][1] = Matrix.M[0][1];
+        r.Matrix.M[0][2] = Matrix.M[0][2];
+        r.Matrix.M[1][0] = Matrix.M[1][0];
+        r.Matrix.M[1][1] = Matrix.M[1][1];
+        r.Matrix.M[1][2] = Matrix.M[1][2];
+        r.Matrix.M[2][0] = Matrix.M[2][0];
+        r.Matrix.M[2][1] = Matrix.M[2][1];
+        r.Matrix.M[2][2] = Matrix.M[2][2];
         return r;
     }
 
     // Sets the translation row (t4mat::setOffset in the PSP build).
-    void setOffset(const t4Vector& offset) { *reinterpret_cast<t4Vector*>(Unknown00[3]) = offset; }
+    void setOffset(const t4Vector& offset) { Rows.Offset = offset; }
 
     // Set the first three rows (t4mat::setXAxis, setYAxis and setZAxis in the PSP build).
-    void setXAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[0]) = axis; }
-    void setYAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[1]) = axis; }
-    void setZAxis(const t4Vector& axis) { *reinterpret_cast<t4Vector*>(Unknown00[2]) = axis; }
+    void setXAxis(const t4Vector& axis) { Rows.XAxis = axis; }
+    void setYAxis(const t4Vector& axis) { Rows.YAxis = axis; }
+    void setZAxis(const t4Vector& axis) { Rows.ZAxis = axis; }
 
     // Transposes the matrix in place with the EE's 128-bit MMI word interleaves (t4mat::transpose in the PSP
     // build). The rows go through operands, so GCC picks the registers per call site as retail does.
@@ -1214,9 +1269,9 @@ struct __attribute__((aligned(16))) t4Matrix {
     {
         t4Vector result;
         t4Vector d = v - v.w * getOffset();
-        result.x = Unknown00[0][0] * d.x + Unknown00[0][1] * d.y + Unknown00[0][2] * d.z;
-        result.y = Unknown00[1][0] * d.x + Unknown00[1][1] * d.y + Unknown00[1][2] * d.z;
-        result.z = Unknown00[2][0] * d.x + Unknown00[2][1] * d.y + Unknown00[2][2] * d.z;
+        result.x = Matrix.M[0][0] * d.x + Matrix.M[0][1] * d.y + Matrix.M[0][2] * d.z;
+        result.y = Matrix.M[1][0] * d.x + Matrix.M[1][1] * d.y + Matrix.M[1][2] * d.z;
+        result.z = Matrix.M[2][0] * d.x + Matrix.M[2][1] * d.y + Matrix.M[2][2] * d.z;
         result.w = v.w;
         return result;
     }
@@ -1270,15 +1325,15 @@ inline t4Vector operator*(const t4Matrix& m, const t4Vector& v)
 inline void t4Matrix::transposeInverse()
 {
     float swap;
-    swap = Unknown00[0][1];
-    Unknown00[0][1] = Unknown00[1][0];
-    Unknown00[1][0] = swap;
-    swap = Unknown00[0][2];
-    Unknown00[0][2] = Unknown00[2][0];
-    Unknown00[2][0] = swap;
-    swap = Unknown00[1][2];
-    Unknown00[1][2] = Unknown00[2][1];
-    Unknown00[2][1] = swap;
+    swap = Matrix.M[0][1];
+    Matrix.M[0][1] = Matrix.M[1][0];
+    Matrix.M[1][0] = swap;
+    swap = Matrix.M[0][2];
+    Matrix.M[0][2] = Matrix.M[2][0];
+    Matrix.M[2][0] = swap;
+    swap = Matrix.M[1][2];
+    Matrix.M[1][2] = Matrix.M[2][1];
+    Matrix.M[2][1] = swap;
     t4Vector offset = -getOffset();
     offset.w = 0.0f;
     offset = *this * offset;
@@ -1291,9 +1346,9 @@ inline void t4Matrix::transposeInverse()
 inline t4Matrix animscalemult(const t4Matrix& parent, const t4Matrix& local, const t4Vector& scale)
 {
     t4Matrix scaled;
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = local.getXAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = local.getYAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = local.getZAxis();
+    scaled.Rows.XAxis = local.getXAxis();
+    scaled.Rows.YAxis = local.getYAxis();
+    scaled.Rows.ZAxis = local.getZAxis();
     t4Vector scaledOffset;
     t4Vector offset = local.getOffset();
     scaledOffset.x = offset.x * scale.x;

@@ -42,8 +42,8 @@ void cParentModifier::updateRootTransform()
             cInstanceNode::buildMeshMat(ParentInst, Mesh, Transform);
         }
         // Reading the translation row through t4Matrix::getOffset loads it from a different base register.
-        t4Vector position = t4Vector(reinterpret_cast<t4Vector&>(Transform.Unknown00[3])) + Transform * Offset;
-        reinterpret_cast<t4Vector&>(Transform.Unknown00[3]) = position;
+        t4Vector position = t4Vector(static_cast<t4Vector&>(Transform.Rows.Offset)) + Transform * Offset;
+        Transform.Rows.Offset = position;
     }
     RootTransformDirty = false;
 }
@@ -89,7 +89,7 @@ cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& tran
     AllowCollide = false;
     Transform = transform;
     // The translation row; getOffset() itself loads through a different base register here.
-    t4Vector offset = reinterpret_cast<const t4Vector&>(Transform.Unknown00[3]);
+    t4Vector offset = static_cast<const t4Vector&>(Transform.Rows.Offset);
     Offset = offset;
     RootTransformDirty = true;
 }

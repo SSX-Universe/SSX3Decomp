@@ -129,7 +129,7 @@ INCLUDE_ASM("bx/math3d", __5tPoseRC8t4Matrix);
 #ifdef SKIP_ASM
 tPose::tPose(const t4Matrix& m)
 {
-    P = t4Vector(m.Unknown00[3][0], m.Unknown00[3][1], m.Unknown00[3][2], m.Unknown00[3][3]);
+    P = t4Vector(m.Matrix.M[3][0], m.Matrix.M[3][1], m.Matrix.M[3][2], m.Matrix.M[3][3]);
     Q = matrixToQuat(m);
 }
 #endif
@@ -140,33 +140,33 @@ INCLUDE_ASM("bx/math3d", matrixToQuat__FRC8t4Matrix);
 // term. Returns the quaternion through the caller's result slot (named return value).
 tquat matrixToQuat(const t4Matrix& m) return q
 {
-    float tr = m.Unknown00[0][0] + m.Unknown00[1][1] + m.Unknown00[2][2];
+    float tr = m.Matrix.M[0][0] + m.Matrix.M[1][1] + m.Matrix.M[2][2];
     if (0.0f < tr) {
         float scale = EA::Math::fSqrt(tr + 1.0f);
         q.w = scale * 0.5f;
         scale = 0.5f / scale;
-        q.x = (m.Unknown00[1][2] - m.Unknown00[2][1]) * scale;
-        q.y = (m.Unknown00[2][0] - m.Unknown00[0][2]) * scale;
-        q.z = (m.Unknown00[0][1] - m.Unknown00[1][0]) * scale;
+        q.x = (m.Matrix.M[1][2] - m.Matrix.M[2][1]) * scale;
+        q.y = (m.Matrix.M[2][0] - m.Matrix.M[0][2]) * scale;
+        q.z = (m.Matrix.M[0][1] - m.Matrix.M[1][0]) * scale;
     } else {
         float quat[4];
         int i = 0;
-        if (m.Unknown00[0][0] < m.Unknown00[1][1]) {
+        if (m.Matrix.M[0][0] < m.Matrix.M[1][1]) {
             i = 1;
         }
-        if (m.Unknown00[i][i] < m.Unknown00[2][2]) {
+        if (m.Matrix.M[i][i] < m.Matrix.M[2][2]) {
             i = 2;
         }
         int j = (i + 1) % 3;
         int k = (j + 1) % 3;
-        float scale = EA::Math::fSqrt(m.Unknown00[i][i] - m.Unknown00[j][j] - m.Unknown00[k][k] + 1.0f);
+        float scale = EA::Math::fSqrt(m.Matrix.M[i][i] - m.Matrix.M[j][j] - m.Matrix.M[k][k] + 1.0f);
         quat[i] = scale * 0.5f;
         if (scale != 0.0f) {
             scale = 0.5f / scale;
         }
-        quat[3] = (m.Unknown00[j][k] - m.Unknown00[k][j]) * scale;
-        quat[j] = (m.Unknown00[i][j] + m.Unknown00[j][i]) * scale;
-        quat[k] = (m.Unknown00[i][k] + m.Unknown00[k][i]) * scale;
+        quat[3] = (m.Matrix.M[j][k] - m.Matrix.M[k][j]) * scale;
+        quat[j] = (m.Matrix.M[i][j] + m.Matrix.M[j][i]) * scale;
+        quat[k] = (m.Matrix.M[i][k] + m.Matrix.M[k][i]) * scale;
         q.x = quat[0];
         q.y = quat[1];
         q.z = quat[2];

@@ -314,9 +314,9 @@ void cMultiParticle::render()
         tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstIds[i]);
         if (instance != 0) {
             tBoundBox box = BoundBox;
-            box.MinPoint += t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3]));
-            box.MaxPoint += t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3]));
-            Emitter->render(box, t4Vector(*reinterpret_cast<const t4Vector*>(instance->m_fmTransform.Unknown00[3])) + Offset);
+            box.MinPoint += t4Vector(static_cast<const t4Vector&>(instance->m_fmTransform.Rows.Offset));
+            box.MaxPoint += t4Vector(static_cast<const t4Vector&>(instance->m_fmTransform.Rows.Offset));
+            Emitter->render(box, t4Vector(static_cast<const t4Vector&>(instance->m_fmTransform.Rows.Offset)) + Offset);
         }
     }
 }

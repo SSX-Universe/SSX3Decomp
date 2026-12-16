@@ -58,8 +58,8 @@ inline void vu0Micro570(const t4Vector& min, const t4Vector& max, const t4Matrix
 "
                  "cfc2.ni %1, $vi2"
                  : "=r"(out1), "=r"(out2)
-                 : "m"(min), "m"(max), "m"(m.Unknown00[0][0]), "m"(m.Unknown00[1][0]), "m"(m.Unknown00[2][0]),
-                   "m"(m.Unknown00[3][0]), "r"(entry));
+                 : "m"(min), "m"(max), "m"(m.Matrix.M[0][0]), "m"(m.Matrix.M[1][0]), "m"(m.Matrix.M[2][0]),
+                   "m"(m.Matrix.M[3][0]), "r"(entry));
     vi1 = out1;
     vi2 = out2;
 }

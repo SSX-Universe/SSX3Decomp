@@ -35,7 +35,7 @@ void cSkyBox::render()
             t4Matrix transform;
             transform = t4Matrix::Identity;
             t4Vector position = cObjectInterface::getCameraPosition(cObjectInterface::getCurrentCameraNum());
-            reinterpret_cast<t4Vector&>(transform.Unknown00[3]) = position;
+            transform.Rows.Offset = position;
             graphics->PushDrawState();
             int layer = graphics->CurrentDrawState()->getDrawLayer();
             graphics->SetDrawLayer(0);

@@ -187,11 +187,11 @@ void cAnimNode::calcPosition(tInstanceRecord* instance, int mesh, t4Vector& posi
 {
     t4Vector offset;
     if (instance == Instance) {
-        position = offset = reinterpret_cast<const t4Vector&>(getAnimMat(mesh)->Unknown00[3]);
+        position = offset = static_cast<const t4Vector&>(getAnimMat(mesh)->Rows.Offset);
     } else {
         t4Matrix mats[24];
         makeAnimMats(&instance->m_fmTransform, mats);
-        position = offset = reinterpret_cast<const t4Vector&>(mats[mesh].Unknown00[3]);
+        position = offset = static_cast<const t4Vector&>(mats[mesh].Rows.Offset);
     }
 }
 #endif

@@ -442,10 +442,10 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetView__15cPS2GraphicsManfffRC8t4Ve
 void cPS2GraphicsMan::SetView(float xAngle, float zAngle, float yAngle, const t4Vector& position)
 {
     *CurrentView = t4Matrix::Identity;
-    CurrentView->Unknown00[1][1] = 0.0f;
-    CurrentView->Unknown00[2][1] = 1.0f;
-    CurrentView->Unknown00[1][2] = 1.0f;
-    CurrentView->Unknown00[2][2] = 0.0f;
+    CurrentView->Matrix.M[1][1] = 0.0f;
+    CurrentView->Matrix.M[2][1] = 1.0f;
+    CurrentView->Matrix.M[1][2] = 1.0f;
+    CurrentView->Matrix.M[2][2] = 0.0f;
     CurrentView->rotate(t4Vector::XAxis, -xAngle);
     CurrentView->rotate(t4Vector::ZAxis, -zAngle);
     CurrentView->rotate(t4Vector::YAxis, -yAngle);

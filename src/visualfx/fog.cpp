@@ -139,8 +139,8 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
                             viewPos.x *= viewPos.w;
                             viewPos.y *= viewPos.w;
                             float size = sphere->m_fRadius * viewPos.w;
-                            t4Vector offset(graphicsMan->ScreenMatrix.Unknown00[0][0] * size,
-                                            graphicsMan->ScreenMatrix.Unknown00[1][1] * size, 0.0f, 0.0f);
+                            t4Vector offset(graphicsMan->ScreenMatrix.Matrix.M[0][0] * size,
+                                            graphicsMan->ScreenMatrix.Matrix.M[1][1] * size, 0.0f, 0.0f);
                             Unknown010[miNumSphere].TopLeft = viewPos - offset;
                             Unknown010[miNumSphere].BottomRight = viewPos + offset;
                             if (clipCodes != GM_CLIPCODE_INSIDE) {

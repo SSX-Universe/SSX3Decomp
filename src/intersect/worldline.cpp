@@ -165,7 +165,7 @@ INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRec
 // Component k of the four rows.
 static inline t4Vector SubPatchColumn(const t4Matrix& rows, int k)
 {
-    return t4Vector(rows.Unknown00[0][k], rows.Unknown00[1][k], rows.Unknown00[2][k], rows.Unknown00[3][k]);
+    return t4Vector(rows.Matrix.M[0][k], rows.Matrix.M[1][k], rows.Matrix.M[2][k], rows.Matrix.M[3][k]);
 }
 
 // Refines (u, v) by four Newton steps on the patch towards the line. Each step solves [dP/du dP/dv -dp] * delta =
@@ -207,15 +207,15 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v
     for (int i = 0; i < 4; i++) {
         t3Vector offset(p0 - surface);
         t3Matrix jacobian;
-        jacobian.m[0][0] = dux;
-        jacobian.m[1][0] = dvx;
-        jacobian.m[2][0] = -dp.x;
-        jacobian.m[0][1] = duy;
-        jacobian.m[1][1] = dvy;
-        jacobian.m[2][1] = -dp.y;
-        jacobian.m[0][2] = duz;
-        jacobian.m[1][2] = dvz;
-        jacobian.m[2][2] = -dp.z;
+        jacobian.Matrix.M[0][0] = dux;
+        jacobian.Matrix.M[1][0] = dvx;
+        jacobian.Matrix.M[2][0] = -dp.x;
+        jacobian.Matrix.M[0][1] = duy;
+        jacobian.Matrix.M[1][1] = dvy;
+        jacobian.Matrix.M[2][1] = -dp.y;
+        jacobian.Matrix.M[0][2] = duz;
+        jacobian.Matrix.M[1][2] = dvz;
+        jacobian.Matrix.M[2][2] = -dp.z;
         jacobian.invert();
         t3Vector delta = jacobian * offset;
         u += delta.x;

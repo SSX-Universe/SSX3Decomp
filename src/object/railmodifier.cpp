@@ -140,9 +140,9 @@ void cRailModifier::updateBoundBox()
 static inline t4Matrix animscalemult(const t4Matrix& local, const t4Vector& scale, const t4Matrix& parent)
 {
     t4Matrix scaled;
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[0]) = parent.getXAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[1]) = parent.getYAxis();
-    *reinterpret_cast<t4Vector*>(scaled.Unknown00[2]) = parent.getZAxis();
+    scaled.Rows.XAxis = parent.getXAxis();
+    scaled.Rows.YAxis = parent.getYAxis();
+    scaled.Rows.ZAxis = parent.getZAxis();
     t4Vector scaledOffset;
     t4Vector offset = parent.getOffset();
     scaledOffset.x = offset.x * scale.x;
