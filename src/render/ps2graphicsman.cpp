@@ -2554,7 +2554,7 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     p[1] = 0x3F;
     p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[3] = 0x40; // SCISSOR_1: back to the scissor
+    p[3] = SCE_GS_SCISSOR_1; // back to the scissor
     unsigned long* end = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(p + 4), 4));
     VifPtr = end;
     // AddDMAToWorld written out: retail sets the skip-flip flag before VifPtr moves past the packet, and indexes the
@@ -4302,32 +4302,32 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
         p[2] = static_cast<unsigned long>(DisplayBufferAddress) |
                (static_cast<unsigned long>(static_cast<unsigned int>(DisplayBufferWidth)) << 16) |
                (static_cast<unsigned long>(mDisplayPSM) << 24) | (0xFF000000UL << 32);
-        p[3] = 0x4C; // FRAME_1
+        p[3] = SCE_GS_FRAME_1;
         p[4] = 0x61;
-        p[5] = 0x14; // TEX1_1
+        p[5] = SCE_GS_TEX1_1;
         p[6] = static_cast<unsigned long>(FrameBufferPage << 5) | (static_cast<unsigned long>(FrameBufferWidth) << 14) |
                (static_cast<unsigned long>(mFramePSM) << 20) | (10UL << 26) | (9UL << 30);
-        p[7] = 6; // TEX0_1
+        p[7] = SCE_GS_TEX0_1;
         p[8] = (0x80UL << 32) | 0x64;
-        p[9] = 0x42; // ALPHA_1
+        p[9] = SCE_GS_ALPHA_1;
         p[10] = 5;
-        p[11] = 8; // CLAMP_1
+        p[11] = SCE_GS_CLAMP_1;
         p[12] = (static_cast<unsigned long>(static_cast<unsigned int>(DisplayWidth) - 1) << 16) |
                 (static_cast<unsigned long>(static_cast<unsigned int>(DisplayHeight) - 1) << 48);
-        p[13] = 0x40; // SCISSOR_1
+        p[13] = SCE_GS_SCISSOR_1;
         p[14] = (static_cast<unsigned long>(static_cast<unsigned int>(DisplayWidth) - 1) << 16) |
                 (static_cast<unsigned long>(static_cast<unsigned int>(DisplayHeight) - 1) << 48);
-        p[15] = 0x41; // SCISSOR_2
+        p[15] = SCE_GS_SCISSOR_2;
         p[16] = static_cast<unsigned long>((0x800 - (static_cast<unsigned int>(DisplayWidth) >> 1)) << 4) |
                 (static_cast<unsigned long>((0x800 - (static_cast<unsigned int>(DisplayHeight) >> 1)) << 4) << 32);
-        p[17] = 0x18; // XYOFFSET_1
+        p[17] = SCE_GS_XYOFFSET_1;
         p[18] = static_cast<unsigned long>(ZBufferPage) |
                 (static_cast<unsigned long>(static_cast<unsigned int>(mZPSM) - 0x30) << 24) | (1UL << 32);
-        p[19] = 0x4E; // ZBUF_1
+        p[19] = SCE_GS_ZBUF_1;
         p[20] = 0x30000;
-        p[21] = 0x47; // TEST_1
+        p[21] = SCE_GS_TEST_1;
         p[22] = 0;
-        p[23] = 0x3F; // TEXFLUSH
+        p[23] = SCE_GS_TEXFLUSH;
         int blend = ScreenFade != 0x80;
         // GIF tag: 1 loop, PRIM and RGBAQ
         p[24] = (2UL << 60) | (1UL << 58) | 1;
@@ -4399,42 +4399,42 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     p[1] = 0xE;
     p[2] = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
            (static_cast<unsigned long>(mFramePSM) << 24);
-    p[3] = 0x4C; // FRAME_1
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
            (static_cast<unsigned long>(mFramePSM) << 24) | (0xFF000000UL << 32);
-    p[5] = 0x4D; // FRAME_2
+    p[5] = SCE_GS_FRAME_2;
     p[6] = static_cast<unsigned long>(ZBufferPage) |
            (static_cast<unsigned long>(static_cast<unsigned int>(mZPSM) - 0x30) << 24);
-    p[7] = 0x4E; // ZBUF_1
+    p[7] = SCE_GS_ZBUF_1;
     p[8] = static_cast<unsigned long>(ZBufferPage) |
            (static_cast<unsigned long>(static_cast<unsigned int>(mZPSM) - 0x30) << 24);
-    p[9] = 0x4F; // ZBUF_2
+    p[9] = SCE_GS_ZBUF_2;
     p[10] = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
             (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
-    p[11] = 0x18; // XYOFFSET_1
+    p[11] = SCE_GS_XYOFFSET_1;
     p[12] = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
             (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
-    p[13] = 0x19; // XYOFFSET_2
+    p[13] = SCE_GS_XYOFFSET_2;
     p[14] = 0;
-    p[15] = 0x4A; // FBA_1
+    p[15] = SCE_GS_FBA_1;
     p[16] = 0;
-    p[17] = 0x4B; // FBA_2
+    p[17] = SCE_GS_FBA_2;
     p[18] = (0x80UL << 32) | 0x80;
-    p[19] = 0x3B; // TEXA
+    p[19] = SCE_GS_TEXA;
     p[20] = 1;
-    p[21] = 0x1A; // PRMODECONT
+    p[21] = SCE_GS_PRMODECONT;
     p[22] = 1;
-    p[23] = 0x46; // COLCLAMP
+    p[23] = SCE_GS_COLCLAMP;
     p[24] = static_cast<unsigned int>(DitherEnable);
-    p[25] = 0x45; // DTHE
+    p[25] = SCE_GS_DTHE;
     p[26] = *reinterpret_cast<unsigned long*>(&DitherMatrix);
-    p[27] = 0x44; // DIMX
+    p[27] = SCE_GS_DIMX;
     p[28] = 0;
-    p[29] = 0x49; // PABE
+    p[29] = SCE_GS_PABE;
     p[30] = 0;
-    p[31] = 0x22; // SCANMSK
+    p[31] = SCE_GS_SCANMSK;
     p[32] = 0;
-    p[33] = 0x3F; // TEXFLUSH
+    p[33] = SCE_GS_TEXFLUSH;
     p += 34;
     // Clear the frame buffer in 32-pixel sprite strips
     unsigned int frameWidth = FrameWidth;
@@ -4448,22 +4448,22 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     p[0] = static_cast<unsigned long>(strips * 2 + 4) | 0x8000 | (1UL << 60);
     p[1] = 0xE;
     p[2] = 0x30000;
-    p[3] = 0x47; // TEST_1
+    p[3] = SCE_GS_TEST_1;
     p[4] = 6;
-    p[5] = 0; // PRIM: sprite
+    p[5] = SCE_GS_PRIM; // sprite
     p[6] = static_cast<unsigned long>(ScreenClearColour | 0x80000000) | (0x3F800000UL << 32);
-    p[7] = 1; // RGBAQ
+    p[7] = SCE_GS_RGBAQ;
     p += 8;
     for (; strips != 0; strips--) {
         p[0] = static_cast<unsigned long>(x) | (static_cast<unsigned long>(y0) << 16);
-        p[1] = 5; // XYZ2
+        p[1] = SCE_GS_XYZ2;
         p[2] = static_cast<unsigned long>(x + 0x200) | (static_cast<unsigned long>(y1) << 16);
-        p[3] = 5; // XYZ2
+        p[3] = SCE_GS_XYZ2;
         x += 0x200;
         p += 4;
     }
     p[0] = 0x500AD;
-    p[1] = 0x47; // TEST_1
+    p[1] = SCE_GS_TEST_1;
     p += 2;
     // GIF tag: 2 A+D, end of packet: SCISSOR_1 and SCISSOR_2
     p[0] = (1UL << 60) | 0x8000 | 2;

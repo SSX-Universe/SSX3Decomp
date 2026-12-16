@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "libgraph.h"
 #include "render/ps2scratchpad.h"
 #include "eamath.h"
 #include "render/bxps2tex.h"
@@ -196,29 +197,29 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
     p[1] = 0xE;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = framePage | (static_cast<unsigned long>(frameWidth) << 16) | (static_cast<unsigned long>(0x3FFF0200) << 16);
-    p[3] = 0x4C; // FRAME_1
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned long>(static_cast<unsigned int>(zBase | 0x1000000))
            | (static_cast<unsigned long>(0x8000) << 17);
-    p[5] = 0x4E; // ZBUF_1
+    p[5] = SCE_GS_ZBUF_1;
     p[6] = 0x30000;
-    p[7] = 0x47; // TEST_1
+    p[7] = SCE_GS_TEST_1;
     p[8] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
-    p[9] = 0x18; // XYOFFSET_1
+    p[9] = SCE_GS_XYOFFSET_1;
     p[10] = (static_cast<unsigned long>(width - 1) << 16) | (static_cast<unsigned long>(frameHeight * 2 - 1) << 48);
-    p[11] = 0x40; // SCISSOR_1
+    p[11] = SCE_GS_SCISSOR_1;
     p[12] = 0;
-    p[13] = 0x3F; // TEXFLUSH
+    p[13] = SCE_GS_TEXFLUSH;
     p[14] = static_cast<unsigned long>(0x8000) << 24;
-    p[15] = 0x3B; // TEXA
+    p[15] = SCE_GS_TEXA;
     p[16] = 0;
-    p[17] = 0x14; // TEX1_1
+    p[17] = SCE_GS_TEX1_1;
     unsigned int textureWidth = GetScreenWidth() >> 6;
     p[18] = (zPage << 5) | (static_cast<unsigned long>(textureWidth) << 14) | (static_cast<unsigned long>(60082) << 20);
-    p[19] = 6; // TEX0_1
+    p[19] = SCE_GS_TEX0_1;
     p[20] = 0x116;
-    p[21] = 0; // PRIM
+    p[21] = SCE_GS_PRIM;
     p[22] = 0x3F80000080808080;
-    p[23] = 1; // RGBAQ
+    p[23] = SCE_GS_RGBAQ;
     p += 24;
     for (int i = 0; i < columns; i += 2) {
         int j = i * 0x80;
@@ -227,9 +228,9 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
         int u0 = 8 + j;
         int u1 = 136 + j;
         p[0] = u0 | 0x80000;
-        p[1] = 3; // UV
+        p[1] = SCE_GS_UV;
         p[2] = x0 | (static_cast<unsigned long>(offsetY) << 16);
-        p[3] = 5; // XYZ2
+        p[3] = SCE_GS_XYZ2;
         p[4] = u1 | (static_cast<unsigned long>(height * 16 + 8) << 16);
         p[5] = 3;
         p[6] = x1 | (static_cast<unsigned long>(offsetY + height * 16) << 16);
@@ -273,40 +274,40 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[1] = 0xE;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned int>(framePage) | (static_cast<unsigned long>(frameWidth) << 16);
-    p[3] = 0x4C; // FRAME_1
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned int>(zPage | 0x1000000) | (static_cast<unsigned long>(0x8000) << 17);
-    p[5] = 0x4E; // ZBUF_1
+    p[5] = SCE_GS_ZBUF_1;
     p[6] = 0x70000;
-    p[7] = 0x47; // TEST_1
+    p[7] = SCE_GS_TEST_1;
     p[8] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
-    p[9] = 0x18; // XYOFFSET_1
+    p[9] = SCE_GS_XYOFFSET_1;
     p[10] = 1;
-    p[11] = 0x42; // ALPHA_1
+    p[11] = SCE_GS_ALPHA_1;
     p[12] = 0;
-    p[13] = 0x3F; // TEXFLUSH
+    p[13] = SCE_GS_TEXFLUSH;
     p[14] = stripX | (static_cast<unsigned long>(stripX + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
             | (static_cast<unsigned long>(bottom - 1) << 48);
-    p[15] = 0x40; // SCISSOR_1
+    p[15] = SCE_GS_SCISSOR_1;
     p[16] = 0;
-    p[17] = 0x14; // TEX1_1
+    p[17] = SCE_GS_TEX1_1;
     unsigned int textureWidth = GetScreenWidth() >> 6;
     // PSMT8H, 1024 x 1024, RGBA, decal, with the fog table at texBase as the clut (CBP).
     unsigned long format = static_cast<unsigned long>(texBase) << 37 | static_cast<unsigned long>(0xEA9B) << 20;
     p[18] = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14) | format
             | (static_cast<unsigned long>(0x8000) << 46);
-    p[19] = 6; // TEX0_1
+    p[19] = SCE_GS_TEX0_1;
     p[20] = 0x156;
-    p[21] = 0; // PRIM
+    p[21] = SCE_GS_PRIM;
     p[22] = 0x3F80000080808080;
-    p[23] = 1; // RGBAQ
+    p[23] = SCE_GS_RGBAQ;
     p += 24;
     for (int i = 0; i < columns; i++) {
         int u = stripX << 4;
         p[0] = (u + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
-        p[1] = 3; // UV
+        p[1] = SCE_GS_UV;
         p[2] = (u + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
-        p[3] = 5; // XYZ2
+        p[3] = SCE_GS_XYZ2;
         p[4] = (u + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
         p[5] = 3;
         p[6] = (u + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
@@ -321,16 +322,16 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[3] = 0xE;
     int restorePage = FrameBufferPage;
     p[4] = static_cast<unsigned int>(restorePage) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
-    p[5] = 0x4C; // FRAME_1
+    p[5] = SCE_GS_FRAME_1;
     // The restored XYOFFSET is the plain centring offset (retail reloads 0x1000 here; full now holds the Y offset).
     int centreX = ((0x1000 - GetScreenWidth()) >> 1) << 4;
     int centreY = ((0x1000 - GetScreenHeight()) >> 1) << 4;
     p[6] = centreX | (static_cast<unsigned long>(centreY) << 32);
-    p[7] = 0x18; // XYOFFSET_1
+    p[7] = SCE_GS_XYOFFSET_1;
     p[8] = Scissor.X | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16)
            | (static_cast<unsigned long>(Scissor.Y) << 32)
            | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[9] = 0x40; // SCISSOR_1
+    p[9] = SCE_GS_SCISSOR_1;
     p += 10;
     *packet = reinterpret_cast<char*>(p);
 }
@@ -359,28 +360,28 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
     p[1] = 0xE;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned long>(static_cast<unsigned int>(framePage)) | (static_cast<unsigned long>(frameWidth) << 16);
-    p[3] = 0x4C; // FRAME_1
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned long>(static_cast<unsigned int>(zPage | 0x1000000))
            | (static_cast<unsigned long>(0x8000) << 17);
-    p[5] = 0x4E; // ZBUF_1
+    p[5] = SCE_GS_ZBUF_1;
     p[6] = 0x70000;
-    p[7] = 0x47; // TEST_1
+    p[7] = SCE_GS_TEST_1;
     p[8] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
-    p[9] = 0x18; // XYOFFSET_1
+    p[9] = SCE_GS_XYOFFSET_1;
     p[10] = 0x11;
-    p[11] = 0x42; // ALPHA_1
+    p[11] = SCE_GS_ALPHA_1;
     p[12] = 0x46;
-    p[13] = 0; // PRIM
+    p[13] = SCE_GS_PRIM;
     p[14] = static_cast<unsigned long>(static_cast<int>(fog->Colour.R * 256.0f))
             | (static_cast<unsigned long>(static_cast<int>(fog->Colour.G * 256.0f)) << 8)
             | (static_cast<unsigned long>(static_cast<int>(fog->Colour.B * 256.0f)) << 16) | 0x3F80000080000000;
-    p[15] = 1; // RGBAQ
+    p[15] = SCE_GS_RGBAQ;
     p += 16;
     int stripX = 0; // the strip's pixel offset from the left edge
     for (int i = 0; i < columns; i++) {
         int x0 = offsetX + stripX * 16;
         p[0] = x0 | (static_cast<unsigned long>(offsetY) << 16) | (static_cast<unsigned long>(0x7FFF) << 32);
-        p[1] = 5; // XYZ2
+        p[1] = SCE_GS_XYZ2;
         p[2] = (x0 + 0x200) | (static_cast<unsigned long>(offsetY + height * 16) << 16)
                | (static_cast<unsigned long>(0x7FFF) << 32);
         p[3] = 5;
@@ -396,15 +397,15 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
     unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);
-    p[5] = 0x4C; // FRAME_1
+    p[5] = SCE_GS_FRAME_1;
     int centreX = ((0x1000 - GetScreenWidth()) >> 1) << 4;
     int centreY = ((0x1000 - GetScreenHeight()) >> 1) << 4;
     p[6] = centreX | (static_cast<unsigned long>(centreY) << 32);
-    p[7] = 0x18; // XYOFFSET_1
+    p[7] = SCE_GS_XYOFFSET_1;
     p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16)
            | (static_cast<unsigned long>(Scissor.Y) << 32)
            | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[9] = 0x40; // SCISSOR_1
+    p[9] = SCE_GS_SCISSOR_1;
     p += 10;
     *packet = reinterpret_cast<char*>(p);
 }
@@ -646,40 +647,40 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
     if (textureWidth <= 0) {
         textureWidth = 1;
     }
-    packet[3] = 0x4C; // FRAME_1
+    packet[3] = SCE_GS_FRAME_1;
     packet[4] = (zPage | 0x1000000) | (static_cast<unsigned long>(0x8000) << 17);
-    packet[5] = 0x4E; // ZBUF_1
+    packet[5] = SCE_GS_ZBUF_1;
     packet[6] = 0x30000;
-    packet[7] = 0x47; // TEST_1
+    packet[7] = SCE_GS_TEST_1;
     packet[8] = 0;
-    packet[9] = 0x18; // XYOFFSET_1
+    packet[9] = SCE_GS_XYOFFSET_1;
     packet[10] = 0x29 | (static_cast<unsigned long>(alpha) << 32);
-    packet[11] = 0x42; // ALPHA_1
+    packet[11] = SCE_GS_ALPHA_1;
     packet[12] = 0;
-    packet[13] = 0x3F; // TEXFLUSH
+    packet[13] = SCE_GS_TEXFLUSH;
     packet[14] = x | (static_cast<unsigned long>(x + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
                  | (static_cast<unsigned long>(y + height - 1) << 48);
-    packet[15] = 0x40; // SCISSOR_1
+    packet[15] = SCE_GS_SCISSOR_1;
     packet[16] = 0x60;
-    packet[17] = 0x14; // TEX1_1
+    packet[17] = SCE_GS_TEX1_1;
     packet[18] = texBase | (static_cast<unsigned long>(textureWidth) << 14) | (static_cast<unsigned long>(54530) << 19);
-    packet[19] = 6; // TEX0_1
+    packet[19] = SCE_GS_TEX0_1;
     packet[20] = 0xA | (static_cast<unsigned long>(texWidth - 1) << 14) | (static_cast<unsigned long>(texHeight - 1) << 34);
-    packet[21] = 8; // CLAMP_1
+    packet[21] = SCE_GS_CLAMP_1;
     packet[22] = 0x156;
-    packet[23] = 0; // PRIM
+    packet[23] = SCE_GS_PRIM;
     packet[24] = grey | (static_cast<unsigned long>(grey) << 8) | (static_cast<unsigned long>(grey) << 16)
                  | (static_cast<unsigned long>(grey) << 24) | 0x3F80000000000000;
-    packet[25] = 1; // RGBAQ
+    packet[25] = SCE_GS_RGBAQ;
     packet += 26;
     int u0 = 8;
     int u1 = step + 8;
     int x0 = x << 4;
     for (int i = 0; i < cols; i++) {
         packet[0] = u0;
-        packet[1] = 3; // UV
+        packet[1] = SCE_GS_UV;
         packet[2] = x0 | (static_cast<unsigned long>(y << 4) << 16);
-        packet[3] = 5; // XYZ2
+        packet[3] = SCE_GS_XYZ2;
         packet[4] = u1 | (static_cast<unsigned long>(texHeight << 4) << 16);
         packet[5] = 3;
         packet[6] = (x0 + 0x200) | (static_cast<unsigned long>((y + height) << 4) << 16);
@@ -777,9 +778,9 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     packet[2] = 0x1000000000008002;
     packet[3] = 0xE;
     packet[4] = framePage | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
-    packet[5] = 0x4C; // FRAME_1
+    packet[5] = SCE_GS_FRAME_1;
     packet[6] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
-    packet[7] = 0x18; // XYOFFSET_1
+    packet[7] = SCE_GS_XYOFFSET_1;
     packet += 8;
     *upload = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     mTexMan->appendUploadPacket(*chain);

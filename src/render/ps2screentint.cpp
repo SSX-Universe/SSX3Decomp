@@ -401,6 +401,7 @@ void cPS2GraphicsMan::QueueScreenTintPass(int index, unsigned long** chain, char
 #endif
 
 #include "render/ps2graphicsman.h"
+#include "libgraph.h"
 
 INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 #ifdef SKIP_ASM
@@ -437,38 +438,38 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     bottom += y;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned long>(static_cast<unsigned int>(framePage)) | (static_cast<unsigned long>(frameWidth) << 16);
-    p[3] = 0x4C; // FRAME_1
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned long>(static_cast<unsigned int>(zPage | 0x1000000))
            | (static_cast<unsigned long>(0x8000) << 17);
-    p[5] = 0x4E; // ZBUF_1
+    p[5] = SCE_GS_ZBUF_1;
     p[6] = 0x30000;
-    p[7] = 0x47; // TEST_1
+    p[7] = SCE_GS_TEST_1;
     p[8] = offsetX | (static_cast<unsigned long>(offsetY) << 32);
-    p[9] = 0x18; // XYOFFSET_1
+    p[9] = SCE_GS_XYOFFSET_1;
     p[10] = x | (static_cast<unsigned long>(x + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
             | (static_cast<unsigned long>(bottom - 1) << 48);
-    p[11] = 0x40; // SCISSOR_1
+    p[11] = SCE_GS_SCISSOR_1;
     p[12] = 5;
-    p[13] = 8; // CLAMP_1
+    p[13] = SCE_GS_CLAMP_1;
     p[14] = 0;
-    p[15] = 0x14; // TEX1_1
+    p[15] = SCE_GS_TEX1_1;
     unsigned int textureWidth = GetScreenWidth() >> 6;
     p[16] = static_cast<unsigned long>(static_cast<unsigned int>(framePage << 5))
             | (static_cast<unsigned long>(textureWidth) << 14) | (static_cast<unsigned long>(0xD500) << 19);
-    p[17] = 6; // TEX0_1
+    p[17] = SCE_GS_TEX0_1;
     p[18] = 0x116;
-    p[19] = 0; // PRIM
+    p[19] = SCE_GS_PRIM;
     p[20] = static_cast<unsigned long>(static_cast<int>(tint->ColourR * 127.5f))
             | (static_cast<unsigned long>(static_cast<int>(tint->ColourG * 127.5f)) << 8)
             | (static_cast<unsigned long>(static_cast<int>(tint->ColourB * 127.5f)) << 16) | 0x3F80000080000000;
-    p[21] = 1; // RGBAQ
+    p[21] = SCE_GS_RGBAQ;
     p += 22;
     for (int i = 0; i < columns; i++) {
         p[0] = ((u << 4) + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
-        p[1] = 3; // UV
+        p[1] = SCE_GS_UV;
         p[2] = ((left << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
-        p[3] = 5; // XYZ2
+        p[3] = SCE_GS_XYZ2;
         p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
         p[5] = 3;
         p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
@@ -480,18 +481,18 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     }
     if (fill) {
         p[0] = 0x48;
-        p[1] = 0x42; // ALPHA_1
+        p[1] = SCE_GS_ALPHA_1;
         p[2] = 0x46;
-        p[3] = 0; // PRIM
+        p[3] = SCE_GS_PRIM;
         p[4] = fillR | (static_cast<unsigned long>(fillG) << 8) | (static_cast<unsigned long>(fillB) << 16)
                | 0x3F80000080000000;
-        p[5] = 1; // RGBAQ
+        p[5] = SCE_GS_RGBAQ;
         p += 6;
         u = x;
         for (int i = 0; i < columns; i++) {
             p[0] = ((u << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
-            p[1] = 5; // XYZ2
+            p[1] = SCE_GS_XYZ2;
             p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[3] = 5;
@@ -508,15 +509,15 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);
-    p[5] = 0x4C; // FRAME_1
+    p[5] = SCE_GS_FRAME_1;
     int centreX = ((0x1000 - GetScreenWidth()) >> 1) << 4;
     int centreY = ((0x1000 - GetScreenHeight()) >> 1) << 4;
     p[6] = centreX | (static_cast<unsigned long>(centreY) << 32);
-    p[7] = 0x18; // XYOFFSET_1
+    p[7] = SCE_GS_XYOFFSET_1;
     p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16)
            | (static_cast<unsigned long>(Scissor.Y) << 32)
            | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[9] = 0x40; // SCISSOR_1
+    p[9] = SCE_GS_SCISSOR_1;
     p += 10;
     *packet = reinterpret_cast<char*>(p);
 }
