@@ -1236,6 +1236,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
     packet[8] = SCE_GIF_SET_TAG(count, 1, 0, 0, SCE_GIF_REGLIST, 4); // UV, XYZ2, UV, XYZ2
     packet[9] = 0x5252;
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(out) & 0x0FFFFFFF);
+    // AddDMAToWorld written out: VifPtr steps past the packet before the queue (the inline call changes registers).
     cPS2DeferManager* deferMan = mpDeferMan;
     sDrawState* drawState = m_pCurrentDrawState;
     VifPtr = end + 2;
@@ -1353,6 +1354,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     packet[8] = SCE_GIF_SET_TAG(count, 1, 0, 0, SCE_GIF_REGLIST, 4); // UV, XYZ2, UV, XYZ2
     packet[9] = 0x5252;
     unsigned long* end = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(out), 4));
+    // AddDMAToWorld written out: VifPtr steps past the packet before the queue (the inline call changes registers).
     cPS2DeferManager* deferMan = mpDeferMan;
     sDrawState* drawState = m_pCurrentDrawState;
     VifPtr = end + 2;
@@ -1594,20 +1596,7 @@ void cPS2GraphicsMan::EndMenuVertices()
     unsigned long* end = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(mInPlaceTriListVifSPR, 4));
     VifPtr = end;
     unsigned long* start = mInPlaceTriListVifStart;
-    // AddDMAToWorld written out, as in LockFrameToTexture.
-    cPS2DeferManager* deferMan = mpDeferMan;
-    sDrawState* drawState = m_pCurrentDrawState;
-    if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
-        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
-            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-        entry->DrawState = *drawState;
-        entry->Start = start;
-        entry->End = end;
-        entry->Unknown1C = unknown;
-        entry->Flag = false;
-    }
+    AddDMAToWorld(start, end, false);
     VifPtr += 2;
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
@@ -1800,6 +1789,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 }
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
                 VifPtr = end;
+                // AddDMAToWorld written out: the inline call moves two stack slots in this function.
                 cPS2DeferManager* deferMan = mpDeferMan;
                 sDrawState* drawState = m_pCurrentDrawState;
                 if (deferMan->mNumSubmitDMA < 0xA28) {
@@ -1915,21 +1905,9 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         packet += 4;
                     }
                 }
-                cPS2DeferManager* deferMan = mpDeferMan;
                 end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
                 VifPtr = end;
-                sDrawState* drawState = m_pCurrentDrawState;
-                if (deferMan->mNumSubmitDMA < 0xA28) {
-                    drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-                    int unknown1C = deferMan->Unknown69CC0;
-                    tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
-                        (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-                    entry->DrawState = *drawState;
-                    entry->Start = start;
-                    entry->End = end;
-                    entry->Unknown1C = unknown1C;
-                    entry->Flag = false;
-                }
+                AddDMAToWorld(start, end, false);
                 VifPtr += 2;
             }
             refIndex += material->NumTracks;
@@ -2679,20 +2657,7 @@ bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
     mTexMan->AddFrameTargetPacket(textureId, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
-    // AddDMAToWorld written out, with the cursor stepped past the packet's end afterwards (as RestoreFrameLock does).
-    cPS2DeferManager* deferMan = mpDeferMan;
-    sDrawState* drawState = m_pCurrentDrawState;
-    if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
-        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
-            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-        entry->DrawState = *drawState;
-        entry->Start = start;
-        entry->End = end;
-        entry->Unknown1C = unknown;
-        entry->Flag = false;
-    }
+    AddDMAToWorld(start, end, false);
     VifPtr += 2;
     return true;
 }
@@ -2799,22 +2764,7 @@ void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
     mTexMan->AddClearPacket(textureId, colour, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
-    // AddDMAToWorld written out (flag true), as in LockFrameToTexture.
-    cPS2DeferManager* deferMan = mpDeferMan;
-    sDrawState* drawState = m_pCurrentDrawState;
-    if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
-        tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
-            (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-        do {
-        } while (0);
-        entry->DrawState = *drawState;
-        entry->Start = start;
-        entry->End = end;
-        entry->Unknown1C = unknown;
-        entry->Flag = true;
-    }
+    AddDMAToWorld(start, end, true);
     VifPtr += 2;
 }
 #endif
@@ -4845,21 +4795,7 @@ cLineBuilder::~cLineBuilder()
             reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(VifPtr) & 0x0FFFFFFF);
         VifPtr = end;
         DMATag = start;
-        // cPS2GraphicsMan::AddDMAToWorld's body, without its VifPtr step
-        cPS2GraphicsMan* gfxMan = static_cast<cPS2GraphicsMan*>(GrMan);
-        cPS2DeferManager* deferMan = gfxMan->mpDeferMan;
-        sDrawState* drawState = gfxMan->m_pCurrentDrawState;
-        if (deferMan->mNumSubmitDMA < 0xA28) {
-            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-            int unknown = deferMan->Unknown69CC0;
-            tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
-                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-            packet->DrawState = *drawState;
-            packet->Start = start;
-            packet->End = end;
-            packet->Unknown1C = unknown;
-            packet->Flag = false;
-        }
+        static_cast<cPS2GraphicsMan*>(GrMan)->AddDMAToWorld(start, end, false);
         VifPtr += 2;
         *mppPacket = VifPtr;
     }

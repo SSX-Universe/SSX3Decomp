@@ -240,20 +240,7 @@ void cPS2FogParticleMan::platformrender()
         }
         unsigned long* end =
             reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
-        // AddDMAToWorld, with VifPtr set past the end directly.
-        cPS2DeferManager* deferMan = graphics->mpDeferMan;
-        sDrawState* drawState = graphics->m_pCurrentDrawState;
-        if (deferMan->mNumSubmitDMA < 0xA28) {
-            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-            int unknown = deferMan->Unknown69CC0;
-            tDeferPacket* queued = reinterpret_cast<tDeferPacket*>(
-                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-            queued->DrawState = *drawState;
-            queued->Start = buffer;
-            queued->End = end;
-            queued->Unknown1C = unknown;
-            queued->Flag = false;
-        }
+        graphics->AddDMAToWorld(buffer, end, false);
         graphics->VifPtr = end + 2;
         left = rest;
         start += n;
