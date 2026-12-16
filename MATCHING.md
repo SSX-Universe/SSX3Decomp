@@ -4359,7 +4359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `LobbyMSort` | Partial | 92.23% | 1008 |
+| `LobbyMSort` | Partial | 93.48% | 1008 |
 
 ### `dirtysock/lobbyutf8`
 
@@ -12503,8 +12503,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_CheckFrequency` | Matching | 92.86% | 56 |
 | `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
 | `iSPCH_OneChosen` | Matching | 90.00% | 40 |
+| `iSPCH_ChooseSentence` | Partial | 87.54% | 1016 |
 | `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
-| `iSPCH_ChooseSentence` | Partial | 83.33% | 1016 |
 
 ### `lib/spch/spchrand`
 
