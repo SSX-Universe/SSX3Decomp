@@ -1998,6 +1998,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::writeToReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::readFromReplayFrame(cBxReplayFrame *)` | Matching | 100.00% | 56 |
 | `cAnimModel::~cAnimModel(void)` | Matching | 99.99% | 768 |
+| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 99.90% | 1496 |
 | `cAnimModel::render(int, bool, bool)` | Matching | 99.83% | 776 |
 | `cAnimModel::rendershadow(int, tARGB const &, tARGB const &)` | Matching | 99.83% | 768 |
 | `cAnimModel::compile(bool)` | Partial | 99.62% | 3600 |
@@ -2006,9 +2007,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::enablePart(int, int)` | Matching | 97.50% | 160 |
-| `cAnimModel::getFrameRoot(tAnimBlendFrame const &, int)` | Partial | 97.14% | 1496 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 96.16% | 3696 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 96.32% | 3696 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
