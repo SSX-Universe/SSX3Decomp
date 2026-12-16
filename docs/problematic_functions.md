@@ -1151,6 +1151,7 @@ locals in reverse order (all 96.84%) and `c0` hoisted above the first compare (9
 float constants). The same pattern is in `fASin`.
 
 ## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (93.56%)
+- 2026-12-16 (Codex): Ten construction orders of the size, UVs and colour peaked at 93.45%. Retained the original order.
 - 2026-12-16 (Codex): Changing the started flag type and moving its assignment to the end of draw setup left 93.56%. An unsigned loop index gave 89.28% and four extra bytes.
 - **2026-12-16 (behaviour audit): equivalent.** Same writes, constants and calls; only the registers and scheduling of the rematerialised mask constants differ, plus the 4-byte trailing nop.
 - **2026-12-16 (helper, cause, no code change):** the mask constants (-13, -4, -993, -125, 0x400000) are rematerialised pseudos with no hard register, so reload picks their registers, and reload1.c's allocate_reload_reg hands spill registers out round-robin (`last_spill_reg`) across the whole function. Their registers therefore depend on how many reloads came earlier in the function, not on the loop itself (retail: -13 a0, -993 v1, -125 a0, -4 and 0x400000 loaded early in a4/a3; ours: -13 a5, -993 a3, -125 a4, -4 loaded late in v1).
