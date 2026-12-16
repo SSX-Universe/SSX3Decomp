@@ -535,6 +535,7 @@ include/vector.h was on hold (bulletin 103/106), so a clobber on the binary oper
 ## fe/festaterewards: updateMarkers
 
 - `updateMarkers__20cFEStateMountainRoom` (91.34%, equivalent): six marker counters live on the stack with their
+  2026-12-16: Saving and advancing marker indices before the element test in one through five event arms gave at most 81.74% for signed or unsigned indices.
   strength-reduced offsets. 2026-12-10 (agent-1): each marker written as DevvyDont does, `if (level < 4)
   setElement(done) else setElement(not done)` then `markers[count++]->setVisible(true)`, in place of one ternary
   argument (52.86% -> 91.34%). Left: ours hoists the race markers' base (`this + 0x58`) out of the loop into one more
