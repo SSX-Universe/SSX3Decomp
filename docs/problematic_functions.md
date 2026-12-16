@@ -350,6 +350,7 @@ an extra count guard and implicit conversions (the t3Vector constructor is expli
 2026-12-16 (manager): reviewed, no new attempt. Retail's loop uses a1 (counter), a3 (-1), a4 (Zero), a6 (1), a7 (2) and leaves a0 free, so some higher-priority pseudo took a0 in retail and left no instruction behind; ours starts at a0. Scheduling flags don't help.
 
 ## util/huffread: `HUFF_decompress__FPUcT0` (99.49%)
+  2026-12-16: Named pointer aliases for the delta and comparison arrays before table setup, refill or header decoding scored 98.68% for delta alone, 96.81% for comparison alone and 94.30% together. Kept direct indexing.
 
 EA's Huffman decoder, written from the later version in the C&C Generals source (Compression/EAC/huffdecode.cpp)
 with this version's differences: no 32-bit size field, no `if (n)` guard in SQgetbits (the zero-bit fetch is a
