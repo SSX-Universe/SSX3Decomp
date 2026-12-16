@@ -736,4 +736,258 @@ public:
 // The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
 extern cGraphicsMan* GrMan;
 
+// Inline bodies; their out-of-line copies are in inline/graphicsman_393FA8.cpp.
+
+inline void cGraphicsMan::SetDTV(bool dtv) {}
+
+// The base graphics manager has no DTV mode (PSP name).
+inline bool cGraphicsMan::GetDTV() const
+{
+    return false;
+}
+
+inline void cGraphicsMan::SetScreenOffset(int x, int y)
+{
+    m_screenOffset.x = x;
+    m_screenOffset.y = y;
+}
+
+inline int cGraphicsMan::GetScreenXOffset()
+{
+    return (int)m_screenOffset.x;
+}
+
+inline int cGraphicsMan::GetScreenYOffset()
+{
+    return (int)m_screenOffset.y;
+}
+
+inline void cGraphicsMan::SetAIUpdatesPerRender(int updates) {}
+
+inline bool cGraphicsMan::IsRenderReady()
+{
+    return true;
+}
+
+inline bool cGraphicsMan::IsRenderIdle()
+{
+    return true;
+}
+
+inline void cGraphicsMan::SetNumViews(int numViews)
+{
+    mNumViews = numViews;
+}
+
+inline int cGraphicsMan::GetNumViews() const
+{
+    return mNumViews;
+}
+
+inline void cGraphicsMan::SetViewIndex(int viewIndex)
+{
+    mViewIndex = viewIndex;
+}
+
+inline int cGraphicsMan::GetViewIndex() const
+{
+    return mViewIndex;
+}
+
+inline void cGraphicsMan::setSpecularTextureId(int value, eRenderStateQueryId id)
+{
+    m_SpecularTextureId[id] = value;
+}
+
+inline int cGraphicsMan::getSpecularTextureId(eRenderStateQueryId id) const
+{
+    return m_SpecularTextureId[id];
+}
+
+inline void cGraphicsMan::setPatchSpecularTextureId(int value, eRenderStateQueryId id)
+{
+    m_PatchSpecularTextureId[id] = value;
+}
+
+inline int cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId id) const
+{
+    return m_PatchSpecularTextureId[id];
+}
+
+inline void cGraphicsMan::setSnowSparkleTextureId(int value, eRenderStateQueryId id)
+{
+    m_SnowSparkleTextureId[id] = value;
+}
+
+inline int cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId id) const
+{
+    return m_SnowSparkleTextureId[id];
+}
+
+inline void cGraphicsMan::setRimTextureId(int value, eRenderStateQueryId id)
+{
+    m_RimTextureId[id] = value;
+}
+
+inline int cGraphicsMan::getRimTextureId(eRenderStateQueryId id) const
+{
+    return m_RimTextureId[id];
+}
+
+inline void cGraphicsMan::setisInNIS(int value, eRenderStateQueryId id)
+{
+    m_isInNIS[id] = value;
+}
+
+inline int cGraphicsMan::getisInNIS(eRenderStateQueryId id) const
+{
+    return m_isInNIS[id];
+}
+
+inline void cGraphicsMan::setSnowSparkleDensity(float value, eRenderStateQueryId id)
+{
+    m_SnowSparkleDensity[id] = value;
+}
+
+inline float cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId id) const
+{
+    return m_SnowSparkleDensity[id];
+}
+
+inline void cGraphicsMan::setDrawDistance(float value, eRenderStateQueryId id)
+{
+    m_DrawDistance[id] = value;
+}
+
+inline float cGraphicsMan::getDrawDistance(eRenderStateQueryId id) const
+{
+    return m_DrawDistance[id];
+}
+
+inline void cGraphicsMan::setFogDensity(float value, eRenderStateQueryId id)
+{
+    m_FogDensity[id] = value;
+}
+
+inline float cGraphicsMan::getFogDensity(eRenderStateQueryId id) const
+{
+    return m_FogDensity[id];
+}
+
+inline void cGraphicsMan::setFogColourR(float value, eRenderStateQueryId id)
+{
+    m_FogColourR[id] = value;
+}
+
+inline float cGraphicsMan::getFogColourR(eRenderStateQueryId id) const
+{
+    return m_FogColourR[id];
+}
+
+inline void cGraphicsMan::setFogColourG(float value, eRenderStateQueryId id)
+{
+    m_FogColourG[id] = value;
+}
+
+inline float cGraphicsMan::getFogColourG(eRenderStateQueryId id) const
+{
+    return m_FogColourG[id];
+}
+
+inline void cGraphicsMan::setFogColourB(float value, eRenderStateQueryId id)
+{
+    m_FogColourB[id] = value;
+}
+
+inline float cGraphicsMan::getFogColourB(eRenderStateQueryId id) const
+{
+    return m_FogColourB[id];
+}
+
+inline void cGraphicsMan::setFogNear(float value, eRenderStateQueryId id)
+{
+    m_FogNear[id] = value;
+}
+
+inline float cGraphicsMan::getFogNear(eRenderStateQueryId id) const
+{
+    return m_FogNear[id];
+}
+
+inline void cGraphicsMan::setFogFar(float value, eRenderStateQueryId id)
+{
+    m_FogFar[id] = value;
+}
+
+inline float cGraphicsMan::getFogFar(eRenderStateQueryId id) const
+{
+    return m_FogFar[id];
+}
+
+inline void cGraphicsMan::setScreenTintScaleR(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintScaleR[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId id) const
+{
+    return m_ScreenTintScaleR[id];
+}
+
+inline void cGraphicsMan::setScreenTintScaleG(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintScaleG[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId id) const
+{
+    return m_ScreenTintScaleG[id];
+}
+
+inline void cGraphicsMan::setScreenTintScaleB(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintScaleB[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId id) const
+{
+    return m_ScreenTintScaleB[id];
+}
+
+inline void cGraphicsMan::setScreenTintOffsetR(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintOffsetR[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId id) const
+{
+    return m_ScreenTintOffsetR[id];
+}
+
+inline void cGraphicsMan::setScreenTintOffsetG(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintOffsetG[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId id) const
+{
+    return m_ScreenTintOffsetG[id];
+}
+
+inline void cGraphicsMan::setScreenTintOffsetB(float value, eRenderStateQueryId id)
+{
+    m_ScreenTintOffsetB[id] = value;
+}
+
+inline float cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId id) const
+{
+    return m_ScreenTintOffsetB[id];
+}
+
+// Not implemented here: always returns opaque magenta.
+inline tARGB cGraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
+{
+    return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
+}
+
 #endif /* RENDER_GRAPHICSMAN_H */
