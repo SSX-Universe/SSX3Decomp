@@ -1672,8 +1672,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::doFinishEvent` | Matching | 98.56% | 288 |
 | `cRider::updateLOD` | Matching | 98.53% | 280 |
 | `cRider::parsePartsFromBuf(void *)` | Matching | 98.39% | 248 |
+| `cRider::loadRider` | Partial | 98.26% | 4344 |
 | `cRider::putAtDropOffBC` | Matching | 97.98% | 200 |
-| `cRider::loadRider` | Partial | 97.85% | 4344 |
 | `cRider::putAtStartpoint(int, tPathStartType)` | Matching | 97.83% | 184 |
 | `cRider::updateSplit10` | Matching | 97.80% | 184 |
 | `cRider::updateSplit8` | Matching | 97.62% | 168 |
@@ -2007,8 +2007,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAnimModel::disablePart(int, int)` | Matching | 98.21% | 224 |
 | `cAnimModel::transform(int, tPose const *)` | Matching | 98.21% | 224 |
 | `cAnimModel::enablePart(int, int)` | Matching | 97.50% | 160 |
+| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 97.46% | 3696 |
 | `cAnimModel::setModelPartVariant(int, int)` | Matching | 97.06% | 136 |
-| `cAnimModel::blend(int, tAnimBlendFrame const *, bool)` | Partial | 96.32% | 3696 |
 | `cAnimModel::buildSkelMatrices` | Matching | 96.15% | 104 |
 | `cAnimModel::disableAllParts` | Matching | 95.83% | 96 |
 | `cAnimModel::isPartEnabled(int, int) const` | Matching | 95.45% | 88 |
