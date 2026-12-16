@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,965 | 99.33% |
-| Partial | 94 | 0.67% |
+| Matching | 13,966 | 99.34% |
+| Partial | 93 | 0.66% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,924,132 of 3,135,756 bytes (93.25%).
+Code matched: 2,924,740 of 3,135,756 bytes (93.27%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -40,7 +40,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
 | `camera/race/racealgorithms` | 112 | 1 | 0 | 113 |
 | `wscript/wscriptman` | 111 | 0 | 0 | 111 |
-| `ai/rider` | 104 | 2 | 0 | 106 |
+| `ai/rider` | 105 | 1 | 0 | 106 |
 | `inline/game_244240` | 104 | 0 | 0 | 104 |
 | `sound/ssxSpeech` | 103 | 0 | 0 | 103 |
 | `be/beintreward` | 101 | 0 | 0 | 101 |
@@ -1602,7 +1602,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `ai/rider`
 
-104 matching, 2 partial, 0 not started (106 total)
+105 matching, 1 partial, 0 not started (106 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -1621,6 +1621,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::renderShadow` | Matching | 100.00% | 40 |
 | `cRider::getEventStartPos` | Matching | 100.00% | 96 |
 | `cRider::resetForMission` | Matching | 100.00% | 72 |
+| `cRider::OnEndObjectUse(int)` | Matching | 100.00% | 608 |
 | `cRider::OnInSeqUpdate(cScriptPlayerEntity *, int, float, float, int)` | Matching | 100.00% | 136 |
 | `cRider::EulerToQuat(tQuaternion &, float, float, float)` | Matching | 100.00% | 240 |
 | `cRider::setUbersAllowed(int)` | Matching | 100.00% | 24 |
@@ -1690,7 +1691,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRider::updateTimeWarp(float)` | Matching | 93.69% | 64 |
 | `cRider::updateAnimation(float)` | Matching | 92.86% | 56 |
 | `cRider::updateOverlapList` | Matching | 92.86% | 56 |
-| `cRider::OnEndObjectUse(int)` | Partial | 92.79% | 608 |
 | `cRider::isInVertZone` | Matching | 92.79% | 56 |
 | `cRider::getControlCmd(tControlCmd &)` | Matching | 91.67% | 48 |
 | `cRider::renderLights` | Matching | 91.67% | 48 |
@@ -12504,7 +12504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ConvertTime` | Matching | 91.58% | 48 |
 | `iSPCH_OneChosen` | Matching | 90.00% | 40 |
 | `SPCH_GetEventDatInfo` | Matching | 83.33% | 24 |
-| `iSPCH_ChooseSentence` | Partial | 74.30% | 1016 |
+| `iSPCH_ChooseSentence` | Partial | 83.33% | 1016 |
 
 ### `lib/spch/spchrand`
 
