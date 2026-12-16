@@ -8,7 +8,9 @@ extern "C" {
 #endif
 int sceGsSyncPath(int mode, unsigned short timeout);
 int sceGsResetPath(void);
-int sceGsResetGraph(short mode, short inter, short omode, short ffmode);
+// void: retail returns without setting v0 on its early path (asm/sce/libgraph/graph001.s), and an int return makes
+// the ignored call a call_value whose unused v0 moves the next constant out of v0 (ApplyDisplayMode).
+void sceGsResetGraph(short mode, short inter, short omode, short ffmode);
 
 // The GS set-up sceGsResetGraph chose (the SDK's sceGsGParam); only the first fields are declared.
 struct sceGsGParam {

@@ -114,6 +114,12 @@ depends on how many reloads came before it anywhere in the function. Different r
 rematerialised constants (renderFlashes__11cCrowdMan2d, 2026-12-16) point at a different number of earlier
 reloads, not at the code around the constant.
 
+**An ignored call result still occupies v0.** A call to a function declared with a return value is a
+`call_value` even when the result is discarded: it sets v0 with a REG_UNUSED note, and local-alloc doesn't give v0
+to a constant born right after the call, so the constant takes v1 and a later reload gets v0. The fix is the callee's
+true prototype: `void sceGsResetGraph(...)` matched cPS2GraphicsMan::ApplyDisplayMode (2026-12-16, 99.45% to MATCH).
+When two registers are swapped just after a call whose result is unused, check the callee's return type.
+
 ### 2.3 Preferences travel through a variable that is reused (`global.c: expand_preferences`)
 
 `expand_preferences` runs once, in insn order: when a pseudo dies in an insn that sets another global pseudo and the
