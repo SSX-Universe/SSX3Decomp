@@ -252,6 +252,7 @@ void SNDMIXI_modlapifxadd(int frames)
 
 INCLUDE_ASM("snd/mix/sfxrevc", SNDMIXI_restorefx2__Fv);
 #ifdef SKIP_ASM
+// 99.67%: only the registers of three hoisted %hi values differ. See docs/problematic_functions.md.
 // Shuts the sound effects down: runs and frees every effect's record, the tables and the working memory, and clears
 // the state (the init flag last).
 void SNDMIXI_restorefx2(void)
@@ -288,8 +289,8 @@ void SNDMIXI_restorefx2(void)
         SNDMEMI_free(sndfxoutputs);
         sndfxoutputs = 0;
     }
-    sndfxbufb = 0;
     sndfxwork = 0;
+    sndfxbufb = 0;
     sndfxbufa = 0;
     sndfxtables = 0;
     sndfxinited = 0;

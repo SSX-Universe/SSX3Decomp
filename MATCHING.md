@@ -18211,9 +18211,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `MIX_restorereverb` | Matching | 100.00% | 48 |
 | `SNDMIXI_modlapifxadd` | Matching | 99.94% | 624 |
 | `SNDMIXI_initfx(int, void*)` | Matching | 99.68% | 1472 |
+| `SNDMIXI_restorefx2()` | Partial | 99.67% | 424 |
 | `MIX_initreverb` | Matching | 99.25% | 536 |
 | `SNDMIXI_sendfxtoiop` | Matching | 97.50% | 160 |
-| `SNDMIXI_restorefx2()` | Partial | 95.38% | 424 |
 | `MIX_setfxdest` | Matching | 75.00% | 16 |
 | `MIX_getwetbuffer` | Matching | 75.00% | 16 |
 
