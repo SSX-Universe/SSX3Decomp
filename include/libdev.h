@@ -7,10 +7,11 @@
 extern "C" {
 #endif
 int sceDevVif0Reset(void);
-// Unnamed SDK functions in the same unsplit library code (asm/2FF678.s); cPS2GraphicsMan::Init calls them after
-// sceDevVif0Reset. func_003FE690 resets VU0 (sets bit 1 of the VU0 FBRST register).
-void func_003FE690(void);
-void func_003FEBC0(void);
+// libdev's VU resets (asm/2FF678.s; the object did not match the 2.5.x archives, so the names come from the SDK's libdev
+// API and the code): sceDevVu0Reset sets FBRST bit 1 (RST0), sceDevVu1Reset bit 9 (RST1). cPS2GraphicsMan::Init calls
+// them after sceDevVif0Reset.
+void sceDevVu0Reset(void);
+void sceDevVu1Reset(void);
 #ifdef __cplusplus
 }
 #endif

@@ -960,3 +960,11 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `D_00450C54` (realcore/file/ps2/filedev .data): the word after hostdevice; nothing reads it.
 - `D_00450DF0`, `D_00450DF4` (realcore/system/cmn/timer .data): two zero words after timerlastelapsed; nothing reads them.
 - `D_00497550` (tagfile/tagfile): 12-byte empty tag header. TagFileAlloc and _TagFileDestroyTag copy it to the reserved area before the payload. _TagFileGetReservedArea checks it before a write.
+
+## render/ps2graphicsman cleanup (2026-12-17, helper)
+
+PSP map and DWARF, the July 17 asserts and strings and its kick routine were checked; none of these has a name there.
+
+- `func_003673D0__10cPS2TexMan` (render/bxps2tex) and `func_00361F90__8cPS2IntC` (render/bxps2intc): empty in retail and in the July 17 build; `cPS2GraphicsMan::DrawFrame` calls both at the end of the frame. The PSP DrawFrame/SyncFrame have no counterpart call.
+- VU1 microprogram addresses still named `D_`: `D_0` (draw types 4 and 5: the particle and snow flake programs both start at 0), `D_70`/`D_80` (draw type 7: the character model calls; splat also uses these two for every other 0x70/0x80 `%lo` in the game), `D_408` (snow fluffs, also a data word in 352538.data), `D_2320`/`D_2358` (the grid mesh and world instance chains, shared with world/ps2chunkresolve). They aren't real labels in retail but numbers in VU1 micro memory, so a name for one would also land on unrelated uses. The ones used only by ps2graphicsman are now `Vu1...Entry` (descriptive).
+- Literal pools of the unmatched ps2graphicsman functions (will become string or array literals): `D_00492878` ("PS2GraphicsMan", construct), `D_00492888` ("DEFER MAN", Init), `D_00492898` (Init's dither table), `D_004928D8` ("cPS2GridMesh"), `D_004928E8` ("%dx%dx%d (%.2fk)", EnumerateDisplayModes), `D_00492DB0` (the double 1/ln 2, AddTexture), `D_00492E18` ("GridMeshMem", the cPS2GridMesh constructor). `D_0044B960` is 24 unreferenced zero words after gDisplayModes.

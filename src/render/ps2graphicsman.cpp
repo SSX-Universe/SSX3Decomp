@@ -85,8 +85,8 @@ void cPS2GraphicsMan::Init()
     BlendedMatrixBuffer = reinterpret_cast<t4Matrix*>(0x70000000);
     CurrentDisplayMode = -1;
     sceDevVif0Reset();
-    func_003FE690();
-    func_003FEBC0();
+    sceDevVu0Reset();
+    sceDevVu1Reset();
     sceGsResetPath();
     sceDmaReset(1);
     Unknown6B90 = 0;
@@ -1372,8 +1372,11 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
 
 INCLUDE_ASM("render/ps2graphicsman", DrawMenuStrip__15cPS2GraphicsManiPC9tBxVertexi);
 #ifdef SKIP_ASM
-extern char D_12B0[];
-extern char D_12B8[];
+// VU1 microprogram entry points: VU1 micro memory addresses (the MSCAL immediate is the address / 8) in the program
+// image that cPS2DeferManager's draw type 3 uploads (D_00435BD0 in the .vutext chains). The microcode has no labels
+// in any build, so all the Vu1...Entry names are descriptive.
+extern char Vu1MenuStripAltEntry[]; // descriptive name: 0x12B0, used when gMenuMicroProgram is set
+extern char Vu1MenuStripEntry[];    // descriptive name: 0x12B8
 extern int gMenuMicroProgram;
 
 // Draws a strip of menu vertices in packets of at most 0x48, each overlapping the last by two.
@@ -1381,9 +1384,9 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
 {
     unsigned int microAddr;
     if (gMenuMicroProgram) {
-        microAddr = reinterpret_cast<unsigned int>(D_12B0) >> 3;
+        microAddr = reinterpret_cast<unsigned int>(Vu1MenuStripAltEntry) >> 3;
     } else {
-        microAddr = reinterpret_cast<unsigned int>(D_12B8) >> 3;
+        microAddr = reinterpret_cast<unsigned int>(Vu1MenuStripEntry) >> 3;
     }
     gMenuMicroProgram = 0;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
@@ -1544,7 +1547,7 @@ INCLUDE_ASM("render/ps2graphicsman", BeginMenuVertices__15cPS2GraphicsMani);
 // the caller writes them; EndMenuVertices closes it.
 tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
 {
-    unsigned int microAddr = (gMenuMicroProgram != 0 ? reinterpret_cast<unsigned int>(D_12B0) : reinterpret_cast<unsigned int>(D_12B8)) >> 3;
+    unsigned int microAddr = (gMenuMicroProgram != 0 ? reinterpret_cast<unsigned int>(Vu1MenuStripAltEntry) : reinterpret_cast<unsigned int>(Vu1MenuStripEntry)) >> 3;
     gMenuMicroProgram = 0;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
@@ -1636,7 +1639,7 @@ cGridMesh* cPS2GraphicsMan::CreateGridMesh(int width, int height, int flags)
 #ifdef SKIP_ASM
 extern char D_70[]; // VU1 micro addresses 0x70 and 0x80 (absolute in retail, no relocation)
 extern char D_80[];
-extern char D_398[]; // VU1 micro address 0x398 (the morph program)
+extern char Vu1CharMorphEntry[]; // VU1 micro address 0x398 in draw type 7's image: the morph program (descriptive name)
 
 // The character models' matrix upload (DrawCharModel, DrawCharShadowModel): count matrices from matrices (by ids) unpacked to VU memory, then the
 // microprogram calls. No PSP counterpart (DevvyDont's inline).
@@ -1815,7 +1818,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             } else if (material->Flags & 0x100) {
                 unsigned long* start = VifPtr;
                 unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-                program = reinterpret_cast<unsigned int>(D_398) >> 3;
+                program = reinterpret_cast<unsigned int>(Vu1CharMorphEntry) >> 3;
                 numWeights = header->Unknown50;
                 weights = header->Unknown40;
                 weighted = 0;
@@ -3582,7 +3585,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
 
 INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC15cDynamicEmitter);
 #ifdef SKIP_ASM
-extern char D_510[]; // VU1 micro address 0x510: the dynamic particle microprogram (absolute in retail)
+extern char Vu1DynamicParticleEntry[]; // VU1 micro address 0x510 in draw type 4's image: the dynamic particle microprogram (descriptive name)
 
 // The quadword after the emitter in each block RenderDynamicParticleEmitter sends: the block's sub-emitter count,
 // the particles per sub-emitter (as int and float) and the block's starting time. No PSP counterpart.
@@ -3672,7 +3675,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
         }
         RenderParticleEmitter_copy(q, lastVelocity, 1);
         q += padding * 2;
-        q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_510) >> 3) | 0x14000000) << 32; // VIF MSCAL
+        q[0] = (unsigned long)((reinterpret_cast<unsigned int>(Vu1DynamicParticleEntry) >> 3) | 0x14000000) << 32; // VIF MSCAL
         q[1] = 0x1100000000000000;
         q += 2;
         VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3686,8 +3689,8 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
 
 INCLUDE_ASM("render/ps2graphicsman", RenderDynamicParticleEmitter__15cPS2GraphicsManPC21cDynamicColourEmitter);
 #ifdef SKIP_ASM
-extern char D_A00[]; // VU1 micro addresses 0xA00 and 0xF10: the coloured and avalanche dynamic particle
-extern char D_F10[]; // microprograms (absolute in retail)
+extern char Vu1ColourParticleEntry[];    // VU1 micro addresses 0xA00 and 0xF10 in draw type 4's image: the coloured and avalanche
+extern char Vu1AvalancheParticleEntry[]; // dynamic particle microprograms (descriptive names)
 
 // The coloured RenderDynamicParticleEmitter: blocks of 43 sub-emitters, each with positions and velocities as in
 // the plain one plus a GIF-unpacked block of their byte colours, run by the avalanche microprogram when
@@ -3708,7 +3711,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
     header.Step = emitter->m_emitter.NumParticles / numSubEmitters;
     header.StepF = (float)header.Step;
     int numBlocks = numSubEmitters / 43 + 1;
-    unsigned int program = reinterpret_cast<unsigned int>(emitter->m_IsAvalanche ? D_F10 : D_A00) >> 3;
+    unsigned int program = reinterpret_cast<unsigned int>(emitter->m_IsAvalanche ? Vu1AvalancheParticleEntry : Vu1ColourParticleEntry) >> 3;
     for (int i = 0; i < numBlocks; i++) {
         unsigned long* start = VifPtr;
         unsigned long* q =
@@ -3966,7 +3969,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
 
 INCLUDE_ASM("render/ps2graphicsman", RenderSpline__15cPS2GraphicsManRC8t4MatrixRC5tARGBi);
 #ifdef SKIP_ASM
-extern char D_3BF0[]; // VU1 micro address 0x7DE: the spline microprogram (absolute in retail, no relocation)
+extern char Vu1SplineEntry[]; // VU1 micro address 0x3BF0 (MSCAL 0x7DE) in draw type 3's image: the spline microprogram (descriptive name)
 
 // Sends one VU1 spline job: a 0xB0 byte packet (GIF tag with the colour, the matrix, the count) and an MSCAL.
 void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count)
@@ -3994,7 +3997,7 @@ void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, 
     p[18] = count;
     p[19] = 0;
     p[20] = 0;
-    p[21] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_3BF0) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    p[21] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(Vu1SplineEntry) >> 3) | 0x14000000) << 32; // VIF MSCAL
     p += 22;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
@@ -5864,8 +5867,9 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
 INCLUDE_ASM("render/ps2graphicsman", SendTrailRibbon__15cPS2GraphicsManPP9tBxVertexiiiibff);
 #ifdef SKIP_ASM
 extern int gTrailUseAltProgram;  // set: the next trail uses the micro program at 0x3A00 (else 0x3A08); cleared on use
-extern char D_3A00[];   // VU1 micro addresses 0x3A00 and 0x3A08 (absolute, no relocation)
-extern char D_3A08[];
+extern char Vu1RibbonAltEntry[]; // VU1 micro addresses 0x3A00 and 0x3A08 in draw type 3's image: the trail and wake ribbon programs
+                                 // (descriptive names)
+extern char Vu1RibbonEntry[];
 struct tBoardTrailPair {
     /* 0x0 */ int Unknown0;
     /* 0x4 */ int Unknown4;
@@ -5878,7 +5882,7 @@ extern tBoardTrailPair kNoTrailPair[]; // [0] is (-1, -1): no closing pair
 void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int stripLength, int unknown1, int unknown2,
                                     bool unknown3, float alphaMultiplier, float alphaDelta)
 {
-    unsigned int program = reinterpret_cast<unsigned int>(gTrailUseAltProgram ? D_3A00 : D_3A08) >> 3;
+    unsigned int program = reinterpret_cast<unsigned int>(gTrailUseAltProgram ? Vu1RibbonAltEntry : Vu1RibbonEntry) >> 3;
     int prim;
     long regs;
     gTrailUseAltProgram = 0;
@@ -6052,7 +6056,7 @@ extern int gWakeUseAltProgram; // set: the next wake uses the micro program at 0
 void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, int maxLines, int numLines, int seg,
                                     int nextSeg, float taperStart, float taperStep)
 {
-    unsigned int program = reinterpret_cast<unsigned int>(gWakeUseAltProgram ? D_3A00 : D_3A08) >> 3;
+    unsigned int program = reinterpret_cast<unsigned int>(gWakeUseAltProgram ? Vu1RibbonAltEntry : Vu1RibbonEntry) >> 3;
     int prim = 92;
     unsigned long regs = 1042;
     int first = 1;
