@@ -319,6 +319,13 @@ longer marked scalar and the load stays below the store. Retail loading a static
 loads it first points at such an accessor (cPS2BezierMan::DrawPatches 97.18% -> 99.90% with
 `cDetailSystem::PS2SparkleSize()`; the reverse of lessons 4.2, which is about stores through references).
 
+**sched2 ties go to the insn with more dependents (`haifa-sched.c`, 2026-12-16).** After priority (and, in
+sched1 only, the register-weight rule), rank_for_schedule prefers the insn that more later insns depend on. After
+reload, reusing a hard register adds anti and output dependences, so two independent inline-asm dot products can be
+swapped by sched2 even though expand and sched1 keep them in source order (updateHalfPipeCam: the sqrt reuses the
+second dot's register, so that dot gets one more dependent and goes first). When the order differs only after
+sched2, look at the register reuse, not the source order. `-fsched-verbose-5` with `-dR` prints the dependents.
+
 **PRE copy or PRE computation (`gcse.c`, 2026-12-16).** When an expression is computed twice and the first
 computation is available at the second, PRE deletes the second and inserts a copy right after the first
 (`PRE/HOIST: ... copying expression N to reg R`, a `daddu` next to the first computation). When it is only
