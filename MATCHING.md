@@ -20878,7 +20878,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicSprayFX::updateHipEmitter` | Matching | 98.93% | 384 |
 | `cDynamicSprayFX::findBones` | Matching | 98.84% | 1104 |
 | `cDynamicSprayFX::addLanding(t4Vector const &, t4Vector const &, int, float, int)` | Matching | 98.33% | 240 |
-| `cDynamicSprayFX::updateChunkySpray` | Partial | 97.73% | 3120 |
+| `cDynamicSprayFX::updateChunkySpray` | Partial | 98.05% | 3120 |
 | `cDynamicSprayFX::render` | Matching | 96.88% | 128 |
 
 ### `visualfx/fog`

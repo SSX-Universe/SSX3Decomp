@@ -910,7 +910,8 @@ void cDynamicSprayFX::updateChunkySpray()
                 scale *= 0.4f;
             }
             float strength = UnknownE0 / kph2cps(30.0f);
-            scale *= strength <= 1.0f ? strength : 1.0f;
+            float push = strength <= 1.0f ? strength : 1.0f;
+            scale *= push;
             t4Vector velocity = Unknown100 * 1200.0f +
                                 t4Vector(FXRand(-500.0f, 500.0f), FXRand(-500.0f, 500.0f), FXRand(500.0f), 1.0f);
             velocity *= scale;
