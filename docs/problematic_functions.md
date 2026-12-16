@@ -350,6 +350,7 @@ temporaries and the maximum hit count to IsBoxInt. Kept this form and a referenc
 Earlier tests varied loop bounds, counter direction, pointer walks and early returns. Ten further
 tests covered a zero vector reference, separate count, bound and element references, a long counter,
 an extra count guard and implicit conversions (the t3Vector constructor is explicit). No gain.
+2026-12-16 (Worker C): the PSP debug body has no `hit` local (it calls `info[i].Init()` and then stores through a recomputed `info[i]`) and keeps `count` and `i` in stack slots; `info[i].` everywhere, `Init` through `info[i]` then a reference, and a `tIntersectInfo*` local all give 97.43%; named t3Vector locals (74.93%), a separate return local (75.27%) and returning inside the if (88.85%) are worse. In ours global-alloc order is info giv (a2, by preference), counter (a0, priority 5000), -1 (a1), Zero (a3), count (a5), 1 (a4), 2 (a6); retail is that order shifted by one register, as if one more pseudo with priority above 5000 that conflicts with all of them held a0 and left no instruction behind.
 2026-12-16 (manager): reviewed, no new attempt. Retail's loop uses a1 (counter), a3 (-1), a4 (Zero), a6 (1), a7 (2) and leaves a0 free, so some higher-priority pseudo took a0 in retail and left no instruction behind; ours starts at a0. Scheduling flags don't help.
 
 ## util/huffread: `HUFF_decompress__FPUcT0` (99.49%)
