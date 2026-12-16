@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,967 | 99.35% |
-| Partial | 92 | 0.65% |
+| Matching | 13,968 | 99.35% |
+| Partial | 91 | 0.65% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,926,636 of 3,135,756 bytes (93.33%).
+Code matched: 2,927,164 of 3,135,756 bytes (93.35%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -242,7 +242,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/visualeffectstest_396A00` | 18 | 0 | 0 | 18 |
 | `intersect/riderspheretree` | 17 | 1 | 0 | 18 |
 | `object/rollermodifier` | 18 | 0 | 0 | 18 |
-| `realcore/file/ps2/cdvd` | 15 | 3 | 0 | 18 |
+| `realcore/file/ps2/cdvd` | 16 | 2 | 0 | 18 |
 | `snd/mix/smixer` | 18 | 0 | 0 | 18 |
 | `sound/monitor` | 18 | 0 | 0 | 18 |
 | `ui/uilistbox` | 18 | 0 | 0 | 18 |
@@ -4359,7 +4359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `LobbyMSort` | Partial | 91.06% | 1008 |
+| `LobbyMSort` | Partial | 92.23% | 1008 |
 
 ### `dirtysock/lobbyutf8`
 
@@ -15118,7 +15118,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `realcore/file/ps2/cdvd`
 
-15 matching, 3 partial, 0 not started (18 total)
+16 matching, 2 partial, 0 not started (18 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15127,19 +15127,19 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `fi_cmp` | Matching | 100.00% | 64 |
 | `CDVD_restore` | Matching | 100.00% | 88 |
 | `CDVD_init` | Matching | 99.95% | 1136 |
+| `CDVD_scandir` | Matching | 99.92% | 528 |
 | `CDVD_recoverread` | Matching | 99.88% | 648 |
 | `CDVD_findfile` | Partial | 99.75% | 320 |
 | `CDVD_findentry` | Matching | 99.50% | 80 |
 | `CDVD_readerthread` | Matching | 98.92% | 408 |
+| `CDVD_readstep` | Partial | 98.78% | 656 |
 | `CDVD_buildfiletable` | Matching | 98.68% | 304 |
 | `CDVD_issueread` | Matching | 97.86% | 224 |
 | `CDVD_getentry` | Matching | 96.94% | 144 |
 | `CDVD_hashname` | Matching | 95.83% | 96 |
 | `CDVD_checkread` | Matching | 93.75% | 64 |
-| `CDVD_readstep` | Partial | 91.33% | 656 |
 | `CDVD_alarmsignal` | Matching | 90.00% | 40 |
 | `CDVD_readcallback` | Matching | 89.00% | 40 |
-| `CDVD_scandir` | Partial | 86.29% | 528 |
 
 ### `realcore/file/ps2/filedev`
 
