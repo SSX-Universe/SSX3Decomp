@@ -185,7 +185,7 @@ int SHAPEI_pixeloffset8(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset16);
 #ifdef SKIP_ASM
-// 87.35%: same operations; the page row and the in-page offset sit in each other's registers (t2/t3); see
+// 87.35%: page row and in-page offset use the opposite registers (t2/t3); see
 // docs/problematic_functions.md.
 int SHAPEI_pixeloffset16(int x, int y, int width)
 {

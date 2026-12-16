@@ -28,6 +28,7 @@ INCLUDE_ASM("render/ps2glow", BuildDepthFogTable__15cPS2GraphicsManPci);
 // Fills table with view index's 256-entry depth fog CLUT (swizzled CSM1 order): the fog colour, with an alpha that
 // ramps from 0 at the far plane's depth to 0x80 at the near plane's (linearly, or by exp(-d) or exp(-d^2) when the
 // exponent is 1 or 2). Skipped when the inputs match the last build for this view.
+// 97.43% with different ramp, slot and exponential registers. See docs/problematic_functions.md.
 void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
 {
     tDepthFogState* state = &Unknown6C64[index];
@@ -57,17 +58,18 @@ void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
     tScratchpadRing* ring = SPRMan;
     int* clut = reinterpret_cast<int*>(ring->GetBuffer(table, 0x400, 0));
     int i;
+    int slot;
     switch (state->Exponent) {
     case 0:
         for (i = 0; i < nearIndex; i++) {
-            int slot = (i & ~0x18) | ((i & 8) << 1) | ((i & 0x10) >> 1);
+            slot = ((i & 8) << 1) | (i & ~0x18) | ((i & 0x10) >> 1);
             int ramp = (((farIndex >? i) - farIndex) << 7) / range;
             clut[slot] = colour | bracket(0, ramp, 0x80) << 24;
         }
         break;
     case 1:
         for (i = 0; i < nearIndex; i++) {
-            int slot = (i & ~0x18) | ((i & 8) << 1) | ((i & 0x10) >> 1);
+            slot = ((i & 8) << 1) | (i & ~0x18) | ((i & 0x10) >> 1);
             float d = -(state->Density * 0.1f * static_cast<float>(nearIndex - (farIndex >? i) + 1) * scale);
             float fog = bracket(0.0f, func_0036A428_exp(d), 1.0f);
             clut[slot] = colour | static_cast<int>(fog * 128.0f) << 24;
@@ -75,7 +77,7 @@ void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
         break;
     case 2:
         for (i = 0; i < nearIndex; i++) {
-            int slot = (i & ~0x18) | ((i & 8) << 1) | ((i & 0x10) >> 1);
+            slot = ((i & 8) << 1) | (i & ~0x18) | ((i & 0x10) >> 1);
             float d = state->Density * 0.1f * static_cast<float>(nearIndex - (farIndex >? i) + 1) * scale;
             float fog = bracket(0.0f, func_0036A428_exp(-(d * d)), 1.0f);
             clut[slot] = colour | static_cast<int>(fog * 128.0f) << 24;

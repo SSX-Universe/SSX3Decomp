@@ -397,7 +397,7 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
 #ifdef SKIP_ASM
-// 99.49%: same code; retail recomputes &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
+// 99.49%: we reload the view index. Retail rebuilds &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
 // in s0 (see docs/problematic_functions.md).
 // Finds the triggers a local human rider is inside. Each one it has left plays its exit action, or, while
 // triggers are still around it, the entry action of the one now on top; each new one plays its entry action.

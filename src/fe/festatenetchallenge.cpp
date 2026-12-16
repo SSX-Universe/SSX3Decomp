@@ -311,8 +311,8 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetCreate__22cFEStateChallengePopupP8cUIThing);
 #ifdef SKIP_ASM
-// 97.83%: before the last setCurrentEntryByIndex retail loads the count ahead of the list argument (see
-// docs/problematic_functions.md).
+// 98.24%: the list pointer store occupies the call delay slot instead of the
+// list argument move. See docs/problematic_functions.md.
 void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
 {
     if (widget->getHashName() == GetHashValue32("TextTitle")) {
@@ -363,8 +363,9 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByAsciiString("4", reinterpret_cast<void*>(4));
         list->setVisible(true);
         list->setUseStaticColour(true);
+        const unsigned char selection = gNumAIRidersToPreselect;
         Unknown6E0 = list;
-        list->setCurrentEntryByIndex(gNumAIRidersToPreselect);
+        list->setCurrentEntryByIndex(selection);
     } else if (widget->getHashName() == GetHashValue32("ListBoxPowerUps")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));

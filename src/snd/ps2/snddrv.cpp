@@ -2069,7 +2069,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memalloc);
 #ifdef SKIP_ASM
 extern unsigned short D_0050A910; // sndgs.sso.set.maxbanks, as the code addresses it: the most segments allowed
 
-// 93.9%: see docs/problematic_functions.md.
+// 93.88% with different gap and segment registers. See docs/problematic_functions.md.
 // Allocates sound memory (SNDPLATFORM_memalloc in DevvyDont's decomp): play location 0x100 takes size + 0x40 bytes
 // of IOP heap; otherwise it finds the first gap of the sorted segment table, clipped by SNDDRV_clipsegment, that holds
 // the size in 64-byte units, inserts the segment there and returns its byte address, or 0 when nothing fits.

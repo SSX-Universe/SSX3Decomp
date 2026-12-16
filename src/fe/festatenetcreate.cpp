@@ -2777,19 +2777,28 @@ int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 
 INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi);
 #ifdef SKIP_ASM
-// 22.68%: see docs/problematic_functions.md. Same behaviour; retail keeps a dead load of the list's entry count.
+// 86.36%: retail reads the entry count but omits the branch on an empty list
+// and its delay slot. See docs/problematic_functions.md.
 int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
 {
     if (event == 1) {
         return 0x101;
     }
     if (event == 0) {
-        for (int i = 0; i < 4; i++) {
-            if (pair == mChannelPairs[i]) {
-                mChannelLists[i]->getNumEntries();
+        cUIListBox** list = mChannelLists;
+        cUIThing** channel = mChannelPairs;
+        int index = 0;
+        do {
+            ++index;
+            if (pair == *channel) {
+                if (!(*list)->getNumEntries()) {
+                    break;
+                }
                 return 0x101;
             }
-        }
+            ++list;
+            ++channel;
+        } while (index < 4);
     }
     return 0x101;
 }

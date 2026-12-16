@@ -142,6 +142,7 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 105 | `D_00477120` | 0x00477120 | `cOVStateHUD1P::onUpdate` | 1P HUD definition 56 for the large radio text. |
 | 106 | `D_00476BEC` | 0x00476BEC | `cOVStateHUD1P::onUpdate` | 1P HUD definition 19 for slopestyle places. |
 | 107 | `D_004A2138` | 0x004A2138 | `cOVStateHUD1P::onUpdate` | Shared "%d" score format string. |
+| 108 | `D_0050A910` | 0x0050A910 | `SNDPLATFORM_memalloc` | Maximum number of sound memory segments, read as an unsigned halfword before allocation. |
 
 - `0x0014FC40` `restoreBAGTChoices(int)`: for each of 10 characters copies 0x1FE bytes from
   the profile library (source D_004A788E, stride 0xF88 per character) to gBAGTChoices[profile][character].

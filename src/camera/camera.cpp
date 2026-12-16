@@ -538,7 +538,6 @@ void cCamera::switchChaseControllerTargetRider(cRider* rider)
 }
 #endif
 
-// 95.58%, see docs/problematic_functions.md.
 INCLUDE_ASM("camera/camera", avoidGround__7cCamera);
 #ifdef SKIP_ASM
 void cCamera::avoidGround()
@@ -554,9 +553,9 @@ void cCamera::avoidGround()
     flat.z = lowest;
     float flatLength = ~flat;
     float distance = ~(ResultAlgorithm.CamTargetPos - ResultAlgorithm.Position);
-    float ratio = flatLength / EA::Math::fSqrt(fullLength * fullLength + flatLength * flatLength);
+    float ratio = flatLength / EA::Math::fSqrt(flatLength * flatLength + fullLength * fullLength);
     t4Vector middle = ResultAlgorithm.Position + t4Vector::ZAxis * LastGroundMove;
-    float scalar = one / EA::Math::fMax(ratio, 0.05f);
+    float scalar = one / (ratio >? 0.05f);
     float reach = scalar * 300.0f;
     float margin = scalar * 50.0f;
     t4Vector vertical = t4Vector::ZAxis * reach;

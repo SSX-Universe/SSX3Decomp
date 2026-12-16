@@ -123,7 +123,7 @@ char D_004A3990[] = "Huffman";
 
 INCLUDE_ASM("util/huffread", HUFF_decompress__FPUcT0);
 #ifdef SKIP_ASM
-// 99.49%: same behaviour, stack slots and registers differ (docs/problematic_functions.md).
+// 99.49%: delta and comparison table addresses spill in reverse order, and the marker store reuses 1 (docs/problematic_functions.md).
 int HUFF_decompress(unsigned char* packbuf, unsigned char* unpackbuf)
 {
     unsigned int type;

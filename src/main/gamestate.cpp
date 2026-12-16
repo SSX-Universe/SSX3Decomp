@@ -691,7 +691,7 @@ static inline int isListLoading(int state)
 
 // Preloads a track in steps: queues the arrival sequences once the track has loaded, waits for the NIS lists,
 // swaps the computer riders for the next event's, loads them and resolves the race.
-// 98.96%: same behaviour; see docs/problematic_functions.md.
+// 98.96%: ScriptEngine loads before the video category constant 31. See docs/problematic_functions.md.
 void cGFTrackStartState::preloadUpdate()
 {
     mPreLoadTicks++;

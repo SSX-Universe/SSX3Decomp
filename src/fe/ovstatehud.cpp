@@ -523,7 +523,7 @@ extern int gHUDTrackerShown; // set to whether the HUD shows its 0x40 part (read
 // Per frame (PSP name): picks the HUD parts the game mode, mission and options show, runs the big radio box,
 // slopestyle places, timer and message animations, then each local rider's place, uber, trick level and point
 // challenge state.
-// 99.70% with radio address arithmetic and a timer register difference. See docs/problematic_functions.md.
+// 99.70% with the radio text offset added before this and a different countDown source register. See docs/problematic_functions.md.
 void cOVStateHUD1P::onUpdate()
 {
     t2Vector zero;

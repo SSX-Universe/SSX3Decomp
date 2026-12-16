@@ -655,3 +655,27 @@ the store means the temporary that held it was reused (`k = c * A; sh[0] = k; k 
 that is scaled in place (`mul f11, f11, f17` after the store) means a named local that is stored and then scaled.
 The GameCube copy (found by its float constants, `gcfloat.py`) confirmed the terms but is a slightly different
 revision (its literal order differs).
+
+## Camera ground avoidance (2026-12-16)
+
+In cCamera::avoidGround, replacing fMax with the native `ratio >? 0.05f` recovered the
+retail scheduling of the raised position and the saved constants (95.58% to 99.77%).
+Putting the squared flat length before the squared full length under fSqrt then matched
+all 1896 bytes under check_func. Reordering the sum with fMax still in place had failed.
+Test operand order again after changing how GCC sees a dependent operation.
+
+## Lobby channel entry count (2026-12-16)
+
+In cFEStateLobbyMenu::onWidgetPair the retail loop reads mNumEntries even though
+every path returns 0x101. GCC dropped the standalone getNumEntries() call. Walking
+the channel and list arrays together and breaking on an empty list kept the lbu at
+0x318. GCC also peeled the first iteration, so there are two copies of the load
+in the code but only one executes on a match. Check the paths to the loads before
+counting memory accesses. That first pointer loop produced 124 bytes. Retail has 84 bytes of assembly
+and an 88-byte symbol including alignment.
+
+The counted do loop improved this to 86.36%. Advancing the index before the
+comparison lets GCC fill a normal branch delay slot with the increment. Advancing
+it at the loop test instead produces a branch-likely instruction. Declaring the
+list pointer first and advancing it first recovered both pointer registers.
+The empty-list branch still adds two instructions.
