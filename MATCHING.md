@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,970 | 99.37% |
-| Partial | 89 | 0.63% |
+| Matching | 13,971 | 99.37% |
+| Partial | 88 | 0.63% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,930,468 of 3,135,756 bytes (93.45%).
+Code matched: 2,930,604 of 3,135,756 bytes (93.46%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -502,7 +502,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjevent` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjrider` | 7 | 0 | 0 | 7 |
-| `shape/cmn/shpgetoffset` | 6 | 1 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 7 | 0 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `sound/controller` | 7 | 0 | 0 | 7 |
 | `av/ps2/ps2audioplayer` | 6 | 0 | 0 | 6 |
@@ -2202,7 +2202,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `RCMP::AV_SUBTITLE_ARRAY::~AV_SUBTITLE_ARRAY(void)` | Matching | 97.62% | 168 |
 | `RCMP::AV_SUBTITLE_ARRAY::FindSubtitle(unsigned int)` | Matching | 97.50% | 160 |
 | `SkipWhiteSpace(char**, unsigned int*)` | Matching | 96.67% | 120 |
-| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.02% | 2896 |
+| `RCMP::AV_SUBTITLE_ARRAY::Init(void *, unsigned int)` | Partial | 96.19% | 2896 |
 
 ### `av/ps2/ps2audioplayer`
 
@@ -15813,6 +15813,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::Init` | Matching | 99.93% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
 | `cPS2BezierMan::DrawProjTexPasses(int, int const *, tPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
+| `cPS2BezierMan::DrawPatches` | Partial | 99.90% | 4640 |
 | `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.75% | 736 |
 | `cPS2BezierMan::QueueMixedPatch(int, tPatchEntry const *, unsigned char const *, unsigned long *&)` | Matching | 99.46% | 840 |
 | `cPS2BezierMan::DrawSparkles(tPatchRecord const *, tPatchEntry const *, unsigned long *&)` | Matching | 99.42% | 728 |
@@ -15820,7 +15821,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::QueueSparkles(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
 | `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Partial | 98.61% | 944 |
-| `cPS2BezierMan::DrawPatches` | Partial | 97.18% | 4640 |
 | `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
 | `cBezierMan::construct` | Matching | 92.86% | 56 |
 | `vuRandom(float*)` | Matching | 90.00% | 40 |
@@ -15932,7 +15932,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RestoreFrameLock` | Matching | 99.22% | 536 |
 | `cPS2GraphicsMan::PopViewport` | Matching | 99.14% | 464 |
 | `cPS2GridMesh::Update(t3Vector *, tARGB *)` | Matching | 98.98% | 392 |
-| `cPS2GraphicsMan::Init` | Partial | 98.84% | 2088 |
+| `cPS2GraphicsMan::Init` | Partial | 98.85% | 2088 |
 | `cPS2GraphicsMan::GetOutCode(t4Vector const &)` | Matching | 98.72% | 312 |
 | `cPS2GraphicsMan::GenerateBlendedMatrices(t4Matrix const *, int *, tMdfBlendedMatrix const *, int, t4Matrix *)` | Matching | 98.61% | 288 |
 | `cPS2GridMesh::cPS2GridMesh(int, int, cPS2GraphicsMan *, int)` | Matching | 98.49% | 296 |
@@ -15975,6 +15975,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::SetNewTextureData(int, char const *, unsigned int, unsigned int, unsigned int, int, int, char const *, bool)` | Matching | 91.67% | 48 |
 | `cPS2GraphicsMan::PlatformUploadTextures` | Matching | 90.00% | 40 |
 | `cLineBuilder::cLineBuilder(unsigned long *&)` | Matching | 90.00% | 40 |
+| `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 88.54% | 304 |
 | `cPS2GraphicsMan::SetTextureMemType(int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::SetTextureFunction(int, int)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::SetTextureFilter(int, int, int, int, int)` | Matching | 87.50% | 32 |
@@ -15982,7 +15983,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::RenderThreadEntry(void *)` | Matching | 87.50% | 32 |
 | `cPS2GraphicsMan::update` | Matching | 87.50% | 32 |
 | `cPS2GridMesh::BuildPacket(int, int, tGridStrip *, char *)` | Partial | 85.38% | 1200 |
-| `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 83.87% | 304 |
 | `cPS2GraphicsMan::GetDisplayModeName(int)` | Matching | 83.33% | 24 |
 | `cPS2GraphicsMan::IsFlipIdle` | Matching | 75.00% | 16 |
 | `cPS2GraphicsMan::SetLensFXCallBack(void (*)(void *), void *)` | Matching | 75.00% | 16 |
@@ -16865,17 +16865,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_getpixeloffset` | Matching | 100.00% | 464 |
 | `SHAPEI_pixeloffset4` | Matching | 100.00% | 136 |
+| `SHAPEI_pixeloffset16` | Matching | 100.00% | 136 |
 | `SHAPEI_pixeloffset32` | Matching | 100.00% | 16 |
 | `SHAPE_getpixeladr` | Matching | 99.23% | 520 |
 | `SHAPEI_pixeloffset` | Matching | 97.37% | 152 |
 | `SHAPEI_pixeloffset8` | Matching | 97.06% | 136 |
-| `SHAPEI_pixeloffset16` | Partial | 87.35% | 136 |
 
 ### `shape/cmn/shpisclut`
 
@@ -18314,7 +18314,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `MIX_setlowpass` | Partial | 90.41% | 296 |
+| `MIX_setlowpass` | Partial | 98.38% | 296 |
 
 ### `snd/mix/smixptch`
 
