@@ -249,7 +249,6 @@ tDmaTagVif* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelReco
 INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChain__16cPS2ChunkResolveP15tInstanceRecordP12tModelRecordP10tDmaTagVif);
 #ifdef SKIP_ASM
 // The instance's version of the chain: the second block of each pair is in the packet data of the instance.
-// 99.15% with a register swap in the extra REF tag. See docs/problematic_functions.md.
 tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tModelRecord* model,
                                                 tDmaTagVif* chain)
 {
@@ -286,15 +285,14 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
                     unsigned int block = model->m_iPacketData + chain->Word[1];
                     count = static_cast<int>(tag) & 0xFFFF;
                     last = reinterpret_cast<tDmaTagVif*>(block);
-                    index = count - 1;
-                    last += index;
+                    int blockIndex = count - 1;
+                    last += blockIndex;
                     if (first) {
                         last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
                     } else {
                         last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
                     }
-                    chain[1].Dword[0] = (static_cast<unsigned long>(block) << 32)
-                                        | (0x30000000 | count);
+                    chain[1].Dword[0] = (0x30000000 | count) | (static_cast<unsigned long>(block) << 32);
                     chain[2].Dword[0] = 0x60000000;
                     chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagA);
                     chain[0].Dword[1] = 0;

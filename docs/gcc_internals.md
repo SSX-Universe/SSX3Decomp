@@ -571,6 +571,12 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   `result = -0xD; if (free) {...}` makes the preset part of the result's live range from before the test, while
   `if (taken) { result = -0xD; } else {...}` keeps it in the arm; global alloc gave the first a1 and the second
   retail's v1 (PATH_createstream).
+- **A source change that fixes one spot but breaks registers elsewhere: look for a reused variable in between**
+  (2026-12-17, worker C). In resolveInstanceChain the REF-tag `or` written with the shifted address second gave
+  retail's registers for the tag but moved `last` to v1 (95.40%, 16 bytes shorter). The function-scope `index`, reused
+  in five branches, was one global pseudo with v0/v1 preferences live beside `last`; a block-scope `int blockIndex`
+  in the tag's branch made it a separate pseudo and the whole function matched. When a form gives retail's code at the
+  diff and loses elsewhere, split the variables shared across the branches before giving up on the form.
 
 ## 13. Static initialisers
 
