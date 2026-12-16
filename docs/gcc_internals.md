@@ -474,6 +474,13 @@ dying input of a recognized insn (insn_code >= 0) or a plain move, so `asm("sqrt
 always gives r a quantity of its own, while mul.s ties the product to its first operand. To put an asm's result in
 its input's register, the input and the result have to be one variable (`x = f(x)`).
 
+**An asm result next to a dying input: `"=f"` may share, `"=&f"` never does (2026-12-17).** Local-alloc gives an asm
+output its own quantity, but with `"=f"` that quantity may still take the register of an input that dies in the asm
+(`min.s fv0, fv0, fs1`). With `"=&f"` the output is born before the inputs die, so it gets a different register
+(`min.s fv1, fv0, fs1`). A multi-instruction asm that writes `%0` before reading a later input needs the earlyclobber
+anyway, so a fused min/max clamp written as one asm block gives retail's apart registers where two separate
+`"=f"` inlines don't (cSSXAudio::UpdateMusic, 99.78% -> 99.89%).
+
 **An address split across two statements isn't reassociated (`combine.c`, 2026-12-16).** `p = base; p += i;` gives
 (base + C) + i*4 as two insns; combine only merges 2 into 1 or 3 into 2, so it can't rewrite them as
 (i*4 + base) + C. That form comes from get_inner_reference (the variable offset first, then the constant

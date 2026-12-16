@@ -187,16 +187,29 @@ void cSSXAudio::func_0028C8C0(int value)
 }
 #endif
 
-// NON_MATCHING: 98.80%, register allocation only; see docs/problematic_functions.md.
 INCLUDE_ASM("sound/ssxMusic", UpdateMusic__9cSSXAudio);
 #ifdef SKIP_ASM
+// Clamps x to [lo, hi] in one asm block (min.s then max.s). The result is written before lo is read, so it needs a
+// register of its own ("=&f"): retail's first level clamp puts it apart from the dying input (min.s fv1, fv0), which
+// the separate EA::Math::fMin/fMax (whose result may share a dying input's register) don't give.
+static inline float UpdateMusic_clamp(float x, float lo, float hi)
+{
+    float r;
+    asm("min.s %0, %1, %3\n"
+        "max.s %0, %0, %2"
+        : "=&f"(r)
+        : "f"(x), "f"(lo), "f"(hi));
+    return r;
+}
+
 // Updates the wind and the music for the focus rider's air time, every frame (devvy: UpdateAirTimeVolume). The air
 // time is the predictor's total for a finished prediction, kept while gLongJumpPredicted (a long jump is on) is set. Above
 // 4 s with the song ducking to loops (and no big-air, halfpipe or rider music event) the music follows too. Outside
 // replays, above 2 s, the wind volume rises and the music volume falls with the jump's progress; the wind starts on
 // the first such frame (and music event 7 with the overlay). When the long jump ends the wind stops (event 8 when the
 // overlay was armed) and the music volume comes back.
-// 99.78%: only the FP registers of the two level clamps differ. See docs/problematic_functions.md.
+// 99.89%: only the FP registers of the second level clamp's sub/mul differ (retail fv1, ours fv0). See
+// docs/problematic_functions.md.
 void cSSXAudio::UpdateMusic()
 {
     if (Unknown6250 > 0) {
@@ -260,7 +273,7 @@ have:
             if (cur < end) {
                 float ratio = cur / end;
                 int max = 127;
-                signed char level = static_cast<int>(EA::Math::fMax(EA::Math::fMin(full - ratio * 107.0f, full), 20.0f));
+                signed char level = static_cast<int>(UpdateMusic_clamp(full - ratio * 107.0f, 20.0f, full));
                 if (play) {
                     float music = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
                     int aboveMin = level - 20;
