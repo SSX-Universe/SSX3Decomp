@@ -92,7 +92,20 @@ Spilled pseudos get stack slots in **pseudo number order** (`for (i = LAST_VIRTU
 i++) alter_reg (i, -1)`). A rotated set of spill slots means the spilled pseudos were created in another order:
 look at declaration order, which temporary is named, and the GCSE hash order (lessons 3.8).
 
+**Reload registers are handed out round-robin.** A pseudo that got no hard register and is rematerialised
+(a constant mask, say) is loaded into a reload register at each use. `allocate_reload_reg` starts its search at
+`last_spill_reg + 1`, and that counter runs across the whole function, so which register a late constant gets
+depends on how many reloads came before it anywhere in the function. Different registers for the same
+rematerialised constants (renderFlashes__11cCrowdMan2d, 2026-12-16) point at a different number of earlier
+reloads, not at the code around the constant.
+
 ## 3. The loop optimiser (`loop.c`)
+
+**Exit-test rotation (`stmt.c: expand_end_loop`).** When a loop body starts with an exit to the loop's own end
+label (a `break` in `while (1) { if (c) break; ... }`) and the body doesn't end in a conditional jump, the exit
+test is moved to the bottom and an entry jump added. A `return`, or a jump to any other label, is not the loop's
+end label, so it keeps the test at the top (iSPCH_ChooseSentence, 2026-12-16: 74.30% -> 83.33%). A do-while whose
+condition is an `&&` still gets rotated.
 
 ### 3.1 Hoisting invariants: the move budget (`move_movables`)
 
