@@ -272,3 +272,21 @@ registers must also match. Retail keeping two copies that ours merges means reta
    created earlier or later, a join that stops CSE, a counter used by something.
 5. If the numbers say the source has to contain something that no plain C++ would contain, stop and record the
    finding in `problematic_functions.md`; the permuter may find it.
+
+## 10. Constants: where a value comes from
+
+- **Float literals `li.s` can't encode go to memory.** FLT_MAX (`0x7f7fffff`) and -FLT_MAX are not loaded with
+  lui/ori/mtc1 like 0.7071068f; GCC puts them in .sdata as unnamed constants and loads them with
+  `lui %hi` / `lwc1 %lo`, not gp-relative, even though they sit in small data. So a retail lui/%lo load of an
+  unnamed .sdata float is a literal in the source, not a variable (`cPlayerShadow::CalculateShadowProjection`,
+  2026-12-16: 96.57% -> 98.85%). A named variable of the same size is loaded through $gp; an `extern float x[]`
+  with no size gets lui/%lo too but is the wrong form.
+- **OR/AND chains with constants fold at the tree level.** fold-const's associate step gathers every constant of
+  an `a | C1 | b | C2` chain into one, before RTL exists; with a 64-bit constant cse folds it again even when one
+  part is a local `int n = 3` shifted. Look at the `.rtl` dump: if the combined constant is already there, no
+  later pass is to blame.
+- **A constant is built in one register.** GCC and the assembler build a 64-bit constant in its destination
+  (`ori a0, zero, 0xc000; dsll32 a0, a0, 14` for 3 << 60). Retail's `addiu v1, zero, 3; dsll32 a0, v1, 28`,
+  with two registers, is a real shift of a register holding 3, a value cse did not know when it folded
+  (BuildPacket__12cPS2GridMesh, 2026-12-16).
+- **`x - 0.0f` and `x + 0.0f` are never folded**, even with the zero known; `x * 1.0f` is.

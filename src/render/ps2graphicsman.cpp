@@ -5275,6 +5275,7 @@ INCLUDE_ASM("render/ps2graphicsman", BuildPacket__12cPS2GridMeshiiP10tGridStripP
 #ifdef SKIP_ASM
 extern char D_2320[], D_2358[]; // the VU1 grid mesh programs (first chunk, later chunks)
 
+// 85.38%: the GIF tag's constants fold into one (see docs/problematic_functions.md).
 // Unnamed: builds one strip buffer's DMA packet in mem (a VIF unpack of the strip lengths, UVs, vertices and
 // colours for each chunk, then the program call) and points the strips at their data in it.
 void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, char* mem)

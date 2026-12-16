@@ -63,8 +63,12 @@ float cSplashToggles::m_CrystalMinPushOffSpeed = 0.02f;
 float cSplashToggles::m_CrystalMaxPushOffSpeed = 0.02f;
 float cSplashToggles::m_CrystalMaxVelocity = 5.0f;
 float cSplashToggles::m_CrystalMaxRotationChange = 360.0f;
-float kShadowBoundsMin = 3.4028235e+38f; // FLT_MAX: the starting minimum of the bone bounds
-float kShadowBoundsMax = -3.4028235e+38f; // -FLT_MAX: the starting maximum
+#ifndef SKIP_ASM
+// The FLT_MAX / -FLT_MAX literals of CalculateShadowProjection, which is still linked from asm and reaches them by
+// name. They exist only while the asm is linked: the C++ body emits its own literals here.
+float D_004A431C = 3.4028235e+38f;
+float D_004A4320 = -3.4028235e+38f;
+#endif
 int cDepthFog::m_Enable = 1;
 int cDepthFog::m_OverrideWP = 0;
 float cDepthFog::m_NearPlane = 8500.0f;
@@ -122,6 +126,7 @@ static inline t4Vector rotate(const t4Matrix& m, const t4Vector& v)
     return result;
 }
 
+// 98.90%: stack slots of the loop's vectors and the unused zero vector (see docs/problematic_functions.md).
 // Projects the shadow along lightDir onto a plane through pos: builds the light's view (mProjMat), fits it to the
 // tracked bones (ShadowBone) with a 70-unit margin, and builds the clip, UV and texel projections from it.
 void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
@@ -152,21 +157,20 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjMat.Unknown00[3][1] = 0.0f;
     mProjMat.Unknown00[3][2] = 0.0f;
     mProjMat.Unknown00[3][3] = 1.0f;
-    t4Vector trans;
-    trans = rotate(mProjMat, t4Vector(mProjPos, 1.0f));
+    t4Vector trans = rotate(mProjMat, t4Vector(mProjPos, 1.0f));
     mProjMat.Unknown00[0][3] = -trans.x;
     mProjMat.Unknown00[1][3] = -trans.y;
     mProjMat.Unknown00[2][3] = -trans.z;
 
-    float minX = kShadowBoundsMin;
-    float minY = kShadowBoundsMin;
-    float minZ = kShadowBoundsMin;
-    float maxX = kShadowBoundsMax;
-    float maxY = kShadowBoundsMax;
-    float maxZ = kShadowBoundsMax;
+    // FLT_MAX literals: GCC keeps them in .sdata as constants and loads them with lui/%lo (li.s can't encode them).
+    float minX = 3.4028235e+38f;
+    float minY = 3.4028235e+38f;
+    float minZ = 3.4028235e+38f;
+    float maxX = -3.4028235e+38f;
+    float maxY = -3.4028235e+38f;
+    float maxZ = -3.4028235e+38f;
     for (int i = 0; i < 6; i++) {
-        t4Vector bone = skelMatrices[ShadowBone[i]].getOffset();
-        t4Vector p = transform(mProjMat, bone);
+        t4Vector p = transform(mProjMat, skelMatrices[ShadowBone[i]].getOffset());
         if (p.x < minX) {
             minX = p.x;
         }
