@@ -317,6 +317,16 @@ cleared.
   set from the argument; when several inline calls take the same `&array[i]`, cse makes the later ones copies of
   the first and they keep their own registers (`daddu a2, v0, zero`). Written out without the inline, cse folds
   the addresses into one register with offsets (`cGraphMenuItem::render`, 2026-12-16).
+- **An inline's parameter also changes how an array-member address is summed.** `&this->arr[n].text` passed
+  straight to a call comes out `this + (n*size + off)` (`addiu off; addu this`); passed to an inline wrapper that
+  forwards it, it comes out `(n*size + this) + off` (`addu this; addiu off`). onUpdate__13cOVStateHUD1P
+  (2026-12-17): retail's textSmartLimit destination had the second form because it went through cFont's 4-argument
+  inline `textSmartLimit(str, width, dest, max)` (in the PSP map), like the textExtent wrapper beside it.
+- **A zero copied from an unrelated flag's register (`daddu b, a, zero`) can be two bools.** In
+  onUpdate__13cOVStateHUD1P (2026-12-17) retail's countdown flag started as a copy of `eventSet`'s zero. Only the
+  PSP's form gave it: `bool countDown = false;` at the top of the block and `countDown = isTimed && !noCheckPoints;`
+  (a bool from a bool expression). An int flag, or a bool set through an if or a ternary, gave `daddu b, zero, zero`
+  (mechanism not traced; likely cse finding the other bool's register in the class of 0).
 
 - **cse puts an operand with a known constant value second** (`fold_rtx`, 2026-12-17, worker A). For a commutative
   op, once cse knows op0 is a constant (a `li`/`lui` it saw set in the same extended block), it swaps it into the
