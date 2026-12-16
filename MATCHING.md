@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,983 | 99.46% |
-| Partial | 76 | 0.54% |
+| Matching | 13,984 | 99.47% |
+| Partial | 75 | 0.53% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,955,548 of 3,135,756 bytes (94.25%).
+Code matched: 2,956,636 of 3,135,756 bytes (94.29%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -444,7 +444,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `ai/motion/handplantmotion` | 8 | 0 | 0 | 8 |
 | `bx/memblockman` | 8 | 0 | 0 | 8 |
 | `crypt/cryptxor` | 8 | 0 | 0 | 8 |
-| `fe/festatemainmenu` | 7 | 1 | 0 | 8 |
+| `fe/festatemainmenu` | 8 | 0 | 0 | 8 |
 | `fe/ovstateautosave` | 8 | 0 | 0 | 8 |
 | `fe/ovstateonlinechat` | 8 | 0 | 0 | 8 |
 | `inline/fepopupmultiplayermode_1E02D0` | 8 | 0 | 0 | 8 |
@@ -5331,15 +5331,15 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatemainmenu`
 
-7 matching, 1 partial, 0 not started (8 total)
+8 matching, 0 partial, 0 not started (8 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `cFEStateMainMenu::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 100.00% | 64 |
 | `cFEStateMainMenu::onCreateScreen` | Matching | 99.87% | 328 |
 | `cFEStateMainMenu::onUpdate` | Matching | 99.81% | 216 |
+| `cFEStateMainMenu::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.26% | 1088 |
 | `cFEStateMainMenu::onWidgetCreate(cUIThing *)` | Matching | 98.91% | 184 |
-| `cFEStateMainMenu::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 98.53% | 1088 |
 | `cFEStateMainMenu::onPopupEvent(cUIState *, unsigned int)` | Matching | 98.48% | 368 |
 | `cFEStateMainMenu::onPreRender2D` | Matching | 98.32% | 296 |
 | `cFEStateMainMenu::cFEStateMainMenu(cUIEngine *)` | Matching | 93.89% | 72 |
