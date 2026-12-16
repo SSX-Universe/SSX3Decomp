@@ -462,7 +462,9 @@ PATHI_queuenode).
 
 **Global-alloc skips registers a conflicting pseudo prefers (2026-12-16).** find_reg's first pass leaves out every hard register in regs_someone_prefers, the preferences of the pseudos it conflicts with, so a high-priority pseudo can be pushed off v1 by a lower one that merely prefers v1. Preferences come from copies and from arithmetic sets (both operands of a commutative op), including local pseudos already given a register by local-alloc. Reusing one pointer variable for two `&table[i]` computations sums their preferences (SNDPLATFORM_memalloc).
 
-**Sched1 promotes insns that birth a live-out, single-set pseudo (2026-12-16).** In haifa's adjust_priority (before reload) an insn that becomes ready, sets a pseudo that is live at the block end and has REG_N_SETS == 1 gets max_priority. So after a call, the copy of its result and a load into a user variable used in a later block jump ahead of higher-priority block-local loads. A variable set twice loses that promotion (PATHI_calcwaitbeat's timing load).
+**Sched1 promotes insns that birth a live-out, single-set pseudo (2026-12-16).** In haifa's adjust_priority (before reload) an insn that becomes ready, sets a pseudo that is live at the block end and has REG_N_SETS == 1 gets max_priority. So after a call, the copy of its result and a load into a user variable used in a later block jump ahead of higher-priority block-local loads. A variable set twice loses that promotion (PATHI_calcwaitbeat's timing load). The same holds for a call's result: reusing an earlier `cUIText*` variable for
+the next lookup keeps its v0 copy from jumping ahead, so v0 stays busy and the following block-local chain moves to a0
+(cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen, 2026-12-17, 97.99% -> MATCH: the help text reuses the title's variable).
 
 **PRE copy or PRE computation (`gcse.c`, 2026-12-16).** When an expression is computed twice and the first
 computation is available at the second, PRE deletes the second and inserts a copy right after the first

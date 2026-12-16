@@ -1229,8 +1229,8 @@ static inline int finishPlace(int rider)
 }
 
 // The peak challenge results: the target and the rider's time or score, the verdict text and the option buttons.
-// 97.99%: the help text's copy out of v0 is scheduled right after its lookup, so the place test uses v0/v1 where
-// retail uses a0 (see docs/problematic_functions.md).
+// One cUIText* for the title and the help text: set once, the help pointer's copy out of v0 would be scheduled
+// straight after its lookup and free v0 for the place test.
 void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("70peakchal_results"), 0);
@@ -1250,8 +1250,8 @@ void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
     cGameModeMan* modes = SSXApp->GameModeMan;
     int human = players->getHumanRider(false);
 
-    cUIText* title1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
-    title1->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
+    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
+    text->setUnicodeStringByID(GetHashValue32("kT_TITLERivalChallenge"));
     cUIText* title2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title2")));
     if (event < 12) {
         if (event >= 6) {
@@ -1288,17 +1288,17 @@ void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
         }
     }
 
-    cUIText* help = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("helptext")));
     // Places 0-3 are wins.
     if (finishPlace(human) == 0 || finishPlace(human) == 1 || finishPlace(human) == 2 || finishPlace(human) == 3) {
-        help->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
+        text->setUnicodeStringByID(GetHashValue32("kT_HELPCongratWonChal"));
     } else if (static_cast<unsigned int>(event - 6) < 3) {
-        help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
+        text->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatTime"));
     } else {
-        help->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatScore"));
+        text->setUnicodeStringByID(GetHashValue32("kT_HELPSorryBeatScore"));
     }
     if (cGameModeMan::bGiveUp[human]) {
-        help->setVisible(false);
+        text->setVisible(false);
     }
 
     const char** names = kOverlayOptionLabelNames;
