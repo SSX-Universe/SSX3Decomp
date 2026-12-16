@@ -884,7 +884,7 @@ void cFEStateNetSSXWorld::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    if (!LobbyMan::mLobbyMan->Unknown00) {
+    if (!LobbyMan::mLobbyMan->state) {
         showConnectionLost();
     }
 }

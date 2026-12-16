@@ -171,7 +171,7 @@ template <class TCallback>
 void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
 {
     int i = 0;
-    while (i < lobby->Unknown6C - 1) {
+    while (i < lobby->numpersonas - 1) {
         int next = i + 1;
         SetCaption(&PersonaItems[i], (lobby->Unknown70 + next)->Str);
         PersonaItems[i].activate(1);
@@ -198,7 +198,7 @@ void PersonaMenu<TSelect, TCreate, TDelete>::setpersonas(LobbyMan* lobby)
     int i = 0;
     cCommandMenuItem* item = PersonaItems;
     cBXString* name = lobby->Unknown70;
-    for (; i < lobby->Unknown6C; i++, item++, name++) {
+    for (; i < lobby->numpersonas; i++, item++, name++) {
         item->Caption = name->Str;
         item->activate(1);
         item->ID = i;
@@ -207,8 +207,8 @@ void PersonaMenu<TSelect, TCreate, TDelete>::setpersonas(LobbyMan* lobby)
         PersonaItems[i].activate(0);
     }
     DeleteMenu.setpersonas(lobby);
-    DeleteItem.activate(lobby->Unknown6C >= 2);
-    CreateItem.activate(lobby->Unknown6C < 4);
+    DeleteItem.activate(lobby->numpersonas >= 2);
+    CreateItem.activate(lobby->numpersonas < 4);
 }
 
 template void PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona,

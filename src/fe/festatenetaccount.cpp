@@ -188,7 +188,7 @@ cUIState* cFEStateNet::checkConnection(cUIState* state)
 {
     int name = state->getHashName();
     if (Unknown6A8 && name != 0x31 && name != 0x33 && name != 0x4D && name != 0x4E
-        && LobbyMan::mLobbyMan->Unknown00 == 0) {
+        && LobbyMan::mLobbyMan->state == 0) {
         delete state;
         showConnectionLost();
         return 0;
@@ -2419,7 +2419,7 @@ void cFEStateSelectPersona::fillPersonaMenu(cUIMenu* menu)
 {
     LobbyMan* lobby = LobbyMan::mLobbyMan;
     int i;
-    for (i = 0; i < lobby->Unknown6C; i++) {
+    for (i = 0; i < lobby->numpersonas; i++) {
         cUIText* entry = static_cast<cUIText*>(menu->mList.getByIndex(i));
         entry->setMiscData(i);
         entry->setAsciiString(lobby->Unknown70[i]);
@@ -2500,7 +2500,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONNEXT:
         if (widget->mMiscData == -1) {
             gotoState(new ("cFEStateCreateStep1", 0, 0) cFEStateCreateStep1(mpEngine, 0));
-        } else if (widget->mMiscData >= LobbyMan::mLobbyMan->Unknown6C) {
+        } else if (widget->mMiscData >= LobbyMan::mLobbyMan->numpersonas) {
             openKeyboard(static_cast<cUIText*>(widget), GetHashValue32("kT_220CreateNewPersona"), "", false, -1, 0xC);
             static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
@@ -2523,7 +2523,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case cUIState::kONMISC: {
         int persona = widget->mMiscData;
-        if (persona >= 0 && persona < LobbyMan::mLobbyMan->Unknown6C) {
+        if (persona >= 0 && persona < LobbyMan::mLobbyMan->numpersonas) {
             Unknown6D4 = persona;
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(2);

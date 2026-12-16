@@ -65,11 +65,11 @@ public:
     cChallenger* getChallenger(const char* player); // descriptive name
     int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
     bool isUsingSameResource(const char* name); // isUsingSameResource of the buddy with this name
-    bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
+    bool func_unknownIsConnecting() const { return state == 1; } // inline in retail; no name known
     // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
     ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::destroy calls it out of line)
     BuddyMan()
-        : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), UnknownD8(0), UnknownDC(0),
+        : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), state(0), UnknownDC(0),
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
     {
     }
@@ -165,7 +165,7 @@ public:
     /* 0xCC */ DispListT* UnknownCC;    // the roster's display list
     /* 0xD0 */ int UnknownD0;           // the connection's error: the 'auth' code, or 1
     /* 0xD4 */ float UnknownD4; // 30.0f when connecting
-    /* 0xD8 */ int UnknownD8;
+    /* 0xD8 */ int state; // July 17 assert name ("state == idle", "state == connecting": 1)
     /* 0xDC */ int UnknownDC; // set when the connection fails or closes
     /* 0xE0 */ int UnknownE0;
     /* 0xE4 */ int UnknownE4;
@@ -323,7 +323,7 @@ public:
     // getRankCount's branch shape).
     DispListT* getCurrentRankList()
     {
-        if (Unknown00 == 0) {
+        if (state == 0) {
             return 0;
         }
         return Unknown1EC[UnknownF8];
@@ -390,8 +390,8 @@ public:
     void allocLists(); // unnamed; makes the room, player and third lists
     void onchallengestatus(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
     void onPrivateMessageReply(LobbyApiMsgT* msg); // unnamed; empty: the reply to a private 'mesg' (sendPrivateMessage) is ignored
-    void lockChallenge(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
-    void destroyLobbyApi(); // unnamed; called while LobbyApi is set
+    void lockChallenge(const char* player, int newState); // unnamed; sends "lockChal", sets the state, posts event 0x110
+    void destroyLobbyApi(); // unnamed; called while lobbyapi is set
     void withdrawChallenge(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
     int getRoomCount(); // unnamed; the number of rooms
     int isPlayerInGame(int player); // unnamed
@@ -402,8 +402,8 @@ public:
     void resetAccount(); // unnamed
     // Unnamed requests the account screens send.
     void connect(int address); // unnamed; connects to the lobby (by address when nonzero, else looks the name up)
-    // Sends a lobby request: sets the state (Unknown00) and the timeout, and keeps the request's id.
-    void sendRequest(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
+    // Sends a lobby request: sets the state and the timeout, and keeps the request's id.
+    void sendRequest(int newState, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
     void requestLostAccount(const char* email); // descriptive name
     void requestLostPassword(const char* accountName); // descriptive name
     const char* getCurrentRoomName(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
@@ -447,11 +447,14 @@ public:
     // The instance (the July 17 prototype asserts "!mLobbyMan" before creating it).
     static LobbyMan* mLobbyMan;
 
-    /* 0x00 */ int Unknown00;
+    // state, authenticated, loggedin, disconnected, lobbyapi and numpersonas are named by July 17 asserts
+    // ("state == awaiting_game" is 0x16, "authenticated", "loggedin", "!disconnected", "lobbyapi",
+    // "numpersonas < max_personas").
+    /* 0x00 */ int state;
     /* 0x04 */ unsigned int Unknown04; // server address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it)
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10; // set when the lobby disconnects
+    /* 0x08 */ int authenticated;
+    /* 0x0C */ int loggedin;
+    /* 0x10 */ int disconnected; // set when the lobby disconnects
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
     /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
@@ -460,13 +463,13 @@ public:
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
     /* 0x50 */ int Unknown50; // the persona deletePersona logs in with (an index into Unknown70)
-    /* 0x54 */ LobbyApiRefT* LobbyApi;
+    /* 0x54 */ LobbyApiRefT* lobbyapi;
     /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
     /* 0x5C */ DispListT* Unknown5C; // the rooms
     /* 0x60 */ DispListT* Unknown60; // the players shown in the room
     /* 0x64 */ DispListT* Unknown64;
     /* 0x68 */ char Unknown68[0x4];
-    /* 0x6C */ int Unknown6C; // the number of personas
+    /* 0x6C */ int numpersonas; // the number of personas
     /* 0x70 */ cBXString Unknown70[4]; // their names
     /* 0x80 */ cBXString Unknown80; // the current room's name
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)

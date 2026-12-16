@@ -142,14 +142,14 @@ INCLUDE_ASM("fe/festatenetconfig", __17cFEStateNetConfigP9cUIEngine);
 cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)
     : cFEStateNet(engine, 0)
 {
-    Unknown6D0 = 0;
+    mCurrentSetting = 0;
     Unknown6D4 = 0;
     Unknown6D8 = 0;
-    Unknown6E4 = 0;
-    Unknown6E8 = 0;
-    Unknown6F4 = 0;
-    Unknown6F8 = 0;
-    Unknown6FC = 0;
+    mpDeviceListBox = 0;
+    mpSettingsListBox = 0;
+    mpConfigMenu = 0;
+    mpConfigRectangle = 0;
+    mpNoConfiguration = 0;
     Unknown700 = 0;
     Unknown704 = 0;
     Unknown708 = 0;
@@ -376,7 +376,7 @@ void cFEStateNetConfig::startConnecting()
         popup->info.miMiscData = 0x80E;
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         showPopup(popup);
-        getConnMan()->connect(Unknown6D0);
+        getConnMan()->connect(mCurrentSetting);
         Unknown708 = 0;
     }
 }
@@ -524,7 +524,7 @@ void cFEStateNetConfig::readNetSettings()
         }
     } else {
         mpScreen->getObjectByHashName(GetHashValue32("LBSettings"))->getSize(size);
-        Unknown6E8->getScale(scale);
+        mpSettingsListBox->getScale(scale);
         if (Unknown6D4 > 4) {
             Unknown6D4 = 4;
         }
@@ -534,7 +534,7 @@ void cFEStateNetConfig::readNetSettings()
             float width;
             if (Unknown6D4 >= 2) {
                 length = sprintf(number, D_004A1B98, i + 1);
-                width = size.x - Unknown6E8->getFont()->textExtent(scale.x, scale.y, number, &rect, true);
+                width = size.x - mpSettingsListBox->getFont()->textExtent(scale.x, scale.y, number, &rect, true);
             } else {
                 width = size.x;
                 length = 0;
@@ -542,13 +542,13 @@ void cFEStateNetConfig::readNetSettings()
             }
             Utf8DecodeToUCS2(title, 0x40, source);
             UIAsciiToUnicode(entry, number);
-            Unknown6E8->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
-            Unknown6E8->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
+            mpSettingsListBox->getFont()->textSmartLimit(scale.x, title, width, entry + length, 0x40 - length);
+            mpSettingsListBox->addEntryByUnicodeString(entry, reinterpret_cast<void*>(i + 0x14));
             char* name = gNetConfigList[i].strDev;
             if (strcmp(kpNetAdaptorName, name) == 0) {
-                Unknown6E4->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
+                mpDeviceListBox->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
             } else {
-                Unknown6E4->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
+                mpDeviceListBox->addEntryByAsciiString(name, reinterpret_cast<void*>(i + 0x1E));
             }
         }
         showConfigLists(Unknown6D4);
@@ -589,26 +589,26 @@ extern tARGB gStaticColour;
 void cFEStateNetConfig::showConfigLists(int arg)
 {
     if (arg <= 0) {
-        Unknown6E4->deleteAllEntries();
-        Unknown6E8->deleteAllEntries();
-        Unknown6E8->setStatic(true);
-        Unknown6E4->setStatic(true);
-        Unknown6EC->setStatic(true);
-        Unknown6E8->setVisible(false);
-        Unknown6E4->setVisible(false);
-        Unknown6F8->setVisible(false);
-        Unknown6FC->setVisible(true);
-        Unknown6FC->setColour(gStaticColour);
-        Unknown6F4->setSelectedByIndex(0);
+        mpDeviceListBox->deleteAllEntries();
+        mpSettingsListBox->deleteAllEntries();
+        mpSettingsListBox->setStatic(true);
+        mpDeviceListBox->setStatic(true);
+        mpSettingsPair->setStatic(true);
+        mpSettingsListBox->setVisible(false);
+        mpDeviceListBox->setVisible(false);
+        mpConfigRectangle->setVisible(false);
+        mpNoConfiguration->setVisible(true);
+        mpNoConfiguration->setColour(gStaticColour);
+        mpConfigMenu->setSelectedByIndex(0);
     } else {
-        Unknown6EC->setStatic(false);
-        Unknown6E8->setStatic(false);
-        Unknown6E4->setStatic(false);
-        Unknown6E8->setVisible(true);
-        Unknown6E4->setVisible(true);
-        Unknown6F8->setVisible(true);
-        Unknown6FC->setVisible(false);
-        Unknown6F4->setSelectedByIndex(1);
+        mpSettingsPair->setStatic(false);
+        mpSettingsListBox->setStatic(false);
+        mpDeviceListBox->setStatic(false);
+        mpSettingsListBox->setVisible(true);
+        mpDeviceListBox->setVisible(true);
+        mpConfigRectangle->setVisible(true);
+        mpNoConfiguration->setVisible(false);
+        mpConfigMenu->setSelectedByIndex(1);
     }
 }
 #endif
@@ -617,11 +617,11 @@ INCLUDE_ASM("fe/festatenetconfig", recheckCard__17cFEStateNetConfigi);
 #ifdef SKIP_ASM
 void cFEStateNetConfig::recheckCard(int arg)
 {
-    Unknown6F4->setSelectedByIndex(0);
+    mpConfigMenu->setSelectedByIndex(0);
     gNetConfigMemCardPort = 0;
     Unknown70C = 1;
-    Unknown6E4->deleteAllEntries();
-    Unknown6E8->deleteAllEntries();
+    mpDeviceListBox->deleteAllEntries();
+    mpSettingsListBox->deleteAllEntries();
     showCheckingCard(1);
     Unknown708 = 1;
 }
@@ -649,22 +649,22 @@ void cFEStateNetConfig::onWidgetCreate(cUIThing* widget)
         widget->setEnabled(false);
     } else if (widget->getHashName() == GetHashValue32("LBSettings")) {
         widget->mMiscData = 100;
-        Unknown6E8 = static_cast<cUIListBox*>(widget);
-        Unknown6E8->setUseStaticColour(true);
+        mpSettingsListBox = static_cast<cUIListBox*>(widget);
+        mpSettingsListBox->setUseStaticColour(true);
     } else if (widget->getHashName() == GetHashValue32("configrectangle1")) {
-        Unknown6F8 = widget;
+        mpConfigRectangle = widget;
     } else if (widget->getHashName() == GetHashValue32("NoConfiguration")) {
-        Unknown6FC = widget;
+        mpNoConfiguration = widget;
     } else if (widget->getHashName() == GetHashValue32("LBAdapters")) {
         widget->mMiscData = 101;
-        Unknown6E4 = static_cast<cUIListBox*>(widget);
-        Unknown6E4->setUseStaticColour(true);
+        mpDeviceListBox = static_cast<cUIListBox*>(widget);
+        mpDeviceListBox->setUseStaticColour(true);
     } else if (widget->getHashName() == GetHashValue32("MenuConfig")) {
-        Unknown6F4 = static_cast<cUIMenu*>(widget);
+        mpConfigMenu = static_cast<cUIMenu*>(widget);
         widget->mMiscData = -1;
         widget->mAttr.mWrap = 1;
     } else if (widget->getHashName() == GetHashValue32("PairSettings")) {
-        Unknown6EC = widget;
+        mpSettingsPair = widget;
     }
 }
 #endif
@@ -693,7 +693,7 @@ void cFEStateNetConfig::onVerifyPopupEvent(cUIState* state, unsigned int event)
     case 0xF:
     case 0x14:
         Unknown6D8 = 1;
-        Unknown6EC->setStatic(false);
+        mpSettingsPair->setStatic(false);
         if (!BuddyMan::mBuddyMan) {
             BuddyMan::construct();
         }
@@ -741,7 +741,7 @@ void cFEStateNetConfig::onDisconnectPopupEvent(cUIState* state, unsigned int eve
         BuddyMan::mBuddyMan->disconnect();
         LobbyMan::mLobbyMan->disconnect();
         getConnMan()->disconnect(0);
-        Unknown6EC->setStatic(false);
+        mpSettingsPair->setStatic(false);
         cFEStateNet::onPopupEvent(state, event);
     } else {
         cFEStateNet::onPopupEvent(state, event);
@@ -776,7 +776,7 @@ void cFEStateNetConfig::onAuthPopupEvent(cUIState* state, unsigned int event)
         LobbyMan::mLobbyMan->disconnect();
         getConnMan()->disconnect(0);
         Unknown6D8 = 1;
-        Unknown6EC->setStatic(false);
+        mpSettingsPair->setStatic(false);
         cFEStateNet::onPopupEvent(state, 0x14);
         break;
     case 0x16:
@@ -871,7 +871,7 @@ void cFEStateNetConfig::onLoginPopupEvent(cUIState* state, unsigned int event)
         BuddyMan::mBuddyMan->disconnect();
         LobbyMan::mLobbyMan->disconnect();
         getConnMan()->disconnect(0);
-        Unknown6EC->setStatic(false);
+        mpSettingsPair->setStatic(false);
         break;
     case 0x16:
         if (Unknown6DC) {
@@ -924,7 +924,7 @@ void cFEStateNetConfig::onClosePopupEvent(cUIState* state, unsigned int event)
 {
     if (event == 0x16) {
         cFEStateNet::onPopupEvent(state, 0x16);
-        Unknown6EC->setStatic(false);
+        mpSettingsPair->setStatic(false);
     } else {
         cFEStateNet::onPopupEvent(state, event);
     }
@@ -1057,7 +1057,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 5:
             switch (widget->getMiscData()) {
             case 0:
-                Unknown6EC->setStatic(true);
+                mpSettingsPair->setStatic(true);
                 func_001B4198();
                 break;
             case 1: {
@@ -1076,8 +1076,8 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         case 9:
             if (widget->getHashName() == GetHashValue32("LBSettings")) {
-                Unknown6D0 = static_cast<cUIListBox*>(widget)->mCurrentEntry;
-                Unknown6E4->setCurrentEntryByIndex(Unknown6D0);
+                mCurrentSetting = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+                mpDeviceListBox->setCurrentEntryByIndex(mCurrentSetting);
             }
             break;
         case 8:
@@ -1103,7 +1103,7 @@ cFEStateAuthDNAS::cFEStateAuthDNAS(cUIEngine* engine, cUIState* parentState)
     Unknown6F4 = 2;
     Unknown6F8 = 0x1E;
     mHashName = 0x44;
-    Unknown6D0 = 0;
+    mpAuth = 0;
     mpTextAuth = 0;
     Unknown6E4 = 0;
     Unknown6FC = 0;
@@ -1121,9 +1121,9 @@ INCLUDE_ASM("fe/festatenetconfig", _$_16cFEStateAuthDNAS);
 #ifdef SKIP_ASM
 cFEStateAuthDNAS::~cFEStateAuthDNAS()
 {
-    if (Unknown6D0) {
-        Unknown6D0->purge();
-        delete Unknown6D0;
+    if (mpAuth) {
+        mpAuth->purge();
+        delete mpAuth;
     }
     if (Unknown6FC) {
         delete[] Unknown6FC;
@@ -1145,7 +1145,7 @@ void cFEStateAuthDNAS::onCreateScreen()
             group->setVisible(false);
         }
     }
-    Unknown6D0 = new ("cFEStateAuthDNASCreate", 0x100, 0) tDNASAuth;
+    mpAuth = new ("cFEStateAuthDNASCreate", 0x100, 0) tDNASAuth;
     Unknown6E4 = 1;
     cBEOptionInterface* optionInterface =
         static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
@@ -1166,7 +1166,7 @@ void cFEStateAuthDNAS::onCreateScreen()
         language = 3;
         break;
     }
-    Unknown6D0->loadOverlay(language);
+    mpAuth->loadOverlay(language);
 }
 #endif
 
@@ -1197,7 +1197,7 @@ bool cFEStateAuthDNAS::onInputBegin(cUIInput* input)
 {
     if (Unknown6E4 == 2) {
         if (input->isNext() || input->isPrevious()) {
-            Unknown6D0->Unknown14 = 1;
+            mpAuth->Unknown14 = 1;
             Unknown6E4 = 4;
         }
     }
@@ -1229,7 +1229,7 @@ void cFEStateAuthDNAS::onUpdate()
 {
     switch (Unknown6E4) {
     case 1: {
-        bool ready = Unknown6D0->Unknown00 >= 3;
+        bool ready = mpAuth->State >= 3;
         if (ready) {
             mpTextCancel->setVisible(true);
             mpXButton->setVisible(true);
@@ -1241,19 +1241,19 @@ void cFEStateAuthDNAS::onUpdate()
                 group->setVisible(true);
             }
             Unknown6E4 = 2;
-            Unknown6D0->start();
+            mpAuth->start();
         }
         break;
     }
     case 2: {
-        bool done = Unknown6D0->Unknown00 == 5;
+        bool done = mpAuth->State == 5;
         if (done) {
             Unknown6E4 = 3;
         }
         break;
     }
     case 3: {
-        tDNASAuth* auth = Unknown6D0;
+        tDNASAuth* auth = mpAuth;
         if (auth->Unknown1C) {
             cFEStateNetConfig* config = static_cast<cFEStateNetConfig*>(mpParentState);
             const unsigned short* body = auth->Unknown450;
@@ -1287,14 +1287,14 @@ void cFEStateAuthDNAS::onUpdate()
         break;
     }
     case 4: {
-        bool done = Unknown6D0->Unknown00 == 5;
+        bool done = mpAuth->State == 5;
         if (done) {
             mpParentState->onPopupEvent(this, 0x14);
         }
         break;
     }
     }
-    Unknown6D0->update();
+    mpAuth->update();
     cFEStateNet::onUpdate();
 }
 #endif
