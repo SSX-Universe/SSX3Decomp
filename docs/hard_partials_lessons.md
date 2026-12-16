@@ -672,3 +672,9 @@ the channel and list arrays together and breaking on an empty list kept the lbu 
 0x318. GCC also peeled the first iteration, so there are two copies of the load
 in the code but only one executes on a match. Check the paths to the loads before
 counting memory accesses. This version is still partial (124 bytes versus 84 in the assembly, 88 with object alignment).
+
+The counted do loop improved this to 86.36%. Advancing the index before the
+comparison lets GCC fill a normal branch delay slot with the increment. Advancing
+it at the loop test instead produces a branch-likely instruction. Declaring the
+list pointer first and advancing it first recovered both pointer registers.
+The empty-list branch still adds two instructions.

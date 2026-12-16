@@ -2777,24 +2777,28 @@ int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 
 INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi);
 #ifdef SKIP_ASM
-// 24.55%: GCC peels the first channel and branches on the entry count. Retail keeps
-// the read and falls through to the return (see docs/problematic_functions.md).
+// 86.36%: retail reads the entry count but omits the branch on an empty list
+// and its delay slot. See docs/problematic_functions.md.
 int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
 {
     if (event == 1) {
         return 0x101;
     }
     if (event == 0) {
-        cUIThing** channel = mChannelPairs;
         cUIListBox** list = mChannelLists;
-        for (; channel != mChannelPairs + 4; ++channel, ++list) {
+        cUIThing** channel = mChannelPairs;
+        int index = 0;
+        do {
+            ++index;
             if (pair == *channel) {
                 if (!(*list)->getNumEntries()) {
                     break;
                 }
                 return 0x101;
             }
-        }
+            ++list;
+            ++channel;
+        } while (index < 4);
     }
     return 0x101;
 }
