@@ -523,7 +523,6 @@ extern int gHUDTrackerShown; // set to whether the HUD shows its 0x40 part (read
 // Per frame (PSP name): picks the HUD parts the game mode, mission and options show, runs the big radio box,
 // slopestyle places, timer and message animations, then each local rider's place, uber, trick level and point
 // challenge state.
-// 99.70% with the radio text offset added before this and a different countDown source register. See docs/problematic_functions.md.
 void cOVStateHUD1P::onUpdate()
 {
     t2Vector zero;
@@ -609,8 +608,7 @@ void cOVStateHUD1P::onUpdate()
             mBigRadioTextLinesNum++;
             const char* title = audio->GetMusicSys()->GetSongName(-1);
             do {
-                title = Unknown428->textSmartLimit(Unknown428->Scale.x, title, 300.0f,
-                                                   mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
+                title = Unknown428->textSmartLimit(title, 300.0f, mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
                 mBigRadioText[mBigRadioTextLinesNum].width =
                     Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
                 if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
@@ -744,13 +742,10 @@ void cOVStateHUD1P::onUpdate()
     if (timer) {
         mRenderFlags |= 4;
         int ticks;
-        int countDown;
+        bool countDown = false;
         if (timer == 1) {
-            countDown = false;
             ticks = SSXApp->getGame()->getAI()->getEventTimerTick();
-            if (gameModeMan->bIsTimedEvent) {
-                countDown = !cBERules::getNoCheckPoints() ? timer : 0;
-            }
+            countDown = gameModeMan->bIsTimedEvent && !cBERules::getNoCheckPoints();
             if (countDown) {
                 ticks = static_cast<unsigned int>(SSXApp->getGameManager()->uiTimeLimit * 0.01666666754f) * 60 - ticks;
             }

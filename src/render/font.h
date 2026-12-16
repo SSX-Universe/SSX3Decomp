@@ -61,6 +61,11 @@ public:
     const char* textSmartLimit(float scale, const char* str, float width, char* dest, int max) const;
     const unsigned short* textSmartLimit(float scale, const unsigned short* str, float width, unsigned short* dest,
                                          int max) const;
+    // At the current x scale (a PSP inline).
+    const char* textSmartLimit(const char* str, float width, char* dest, int max) const
+    {
+        return textSmartLimit(Scale.x, str, width, dest, max);
+    }
     void vcentertextf(float x, float y, const char* format, char* args);
     void centertextf(float x, float y, const char* format, ...);
     void righttext(float x, float y, const char* str);
