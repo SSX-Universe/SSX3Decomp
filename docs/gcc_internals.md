@@ -331,6 +331,16 @@ swapped by sched2 even though expand and sched1 keep them in source order (updat
 second dot's register, so that dot gets one more dependent and goes first). When the order differs only after
 sched2, look at the register reuse, not the source order. `-fsched-verbose-5` with `-dR` prints the dependents.
 
+**An asm can't tie its output to its input (`local-alloc.c`, 2026-12-16).** block_alloc only ties an output to a
+dying input of a recognized insn (insn_code >= 0) or a plain move, so `asm("sqrt.s %0, %1" : "=f"(r) : "f"(x))`
+always gives r a quantity of its own, while mul.s ties the product to its first operand. To put an asm's result in
+its input's register, the input and the result have to be one variable (`x = f(x)`).
+
+**An address split across two statements isn't reassociated (`combine.c`, 2026-12-16).** `p = base; p += i;` gives
+(base + C) + i*4 as two insns; combine only merges 2 into 1 or 3 into 2, so it can't rewrite them as
+(i*4 + base) + C. That form comes from get_inner_reference (the variable offset first, then the constant
+bit position) when an ARRAY_REF/COMPONENT_REF is expanded as a memory reference.
+
 **PRE copy or PRE computation (`gcse.c`, 2026-12-16).** When an expression is computed twice and the first
 computation is available at the second, PRE deletes the second and inserts a copy right after the first
 (`PRE/HOIST: ... copying expression N to reg R`, a `daddu` next to the first computation). When it is only
