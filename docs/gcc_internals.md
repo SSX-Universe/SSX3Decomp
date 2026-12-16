@@ -192,7 +192,11 @@ Every decision for that loop in the dump follows the formula.
 line number, which includes NOTE_INSN_BLOCK_BEG/END. An argument evaluated before an inlined call (the
 `%hi(s_defaultDrawState)` of `SetDrawState(sDrawState::s_defaultDrawState)`) and used inside the inline body gets
 the inline's block notes added to its life: life 3 instead of 1 in cCrowdMan2d::renderFlashes, so it passes a
-budget a life-1 constant would fail (2026-12-16).
+budget a life-1 constant would fail (2026-12-16). Writing the copy as `*CurrentDrawState() = state;` expands the
+left side (the inline accessor and its notes) first, so the address is set right before its use (life 1). A constant
+folded into an expression (`(mode << 22) & 0x400000`) is set right before its use; computed into a local before the
+word is loaded (`int value = ...; x = (x & mask) | value;`) it gets life 2 and can be hoisted. Both together
+matched renderFlashes (2026-12-17).
 
 What this means in practice:
 - **A constant used immediately after it is loaded (life 1) is hoisted only early in a small loop.** In a big loop,

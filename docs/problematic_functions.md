@@ -1268,7 +1268,15 @@ the delay slot can only take an insn from before the branch.
 locals in reverse order (all 96.84%) and `c0` hoisted above the first compare (92.41%; it also changes the
 float constants). The same pattern is in `fASin`.
 
-## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (93.56%)
+## main/crowdman2d: `renderFlashes__11cCrowdMan2d` (MATCH 2026-12-17)
+- **2026-12-17 (helper): MATCH.** Worker C's budget reading below was right; two source changes give retail's movable
+  set. (1) The default state is copied with `*graphics->CurrentDrawState() = sDrawState::s_defaultDrawState;` instead of
+  `SetDrawState(...)`: the assignment expands its left side first, so the `%hi(s_defaultDrawState)` set comes after the
+  inline's block notes, has life 1 and is no longer hoisted (93.56% -> 93.53%, the budget then reaches -993 and -125 as
+  in retail). (2) `sDrawState::depthMaskMode` (graphicsman.h) computes `int value = (mode << 22) & 0x400000;` before
+  the mask, like alphaTestMode: the 0x400000 constant's set is then two insns from its use, so it is hoisted (no hard
+  register, reload loads it right before the `or` into a3 after the second state copy, as retail does). No match lost
+  in the 26 units that use depthMaskMode/SetDepthMask.
 - **2026-12-16 (worker C): a second cause, the loop move budget.** The loop has a call (threshold about 64, budget
   -3 per move) and 91 insns, so only constants with life 2 or more are hoisted, in insn order, until the budget runs
   out. Ours hoists %hi(s_defaultDrawState) (life 3), -13, 0xffbfffff, 0xfe7fffff, 0xffcfffff, 0xfff00fff and -4,
