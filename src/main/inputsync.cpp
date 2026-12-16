@@ -80,12 +80,13 @@ INCLUDE_RODATA("main/inputsync", D_0047C098);
 
 INCLUDE_ASM("main/inputsync", preupdate__10cInputSync);
 #ifdef SKIP_ASM
-// 96.83%: same logic. The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's
-// latency + 1 then - numsamples (the plain form folds to latency - (numsamples - 1)). Ours hoists the constant
-// 24 (pad stride) out of the loop into s5, a 0x10 bigger frame. See docs/problematic_functions.md.
+// The queue tests are written latency + (1 - numsamples) so that GCC keeps retail's latency + 1 then
+// - numsamples (the plain form folds to latency - (numsamples - 1)). The session is read through the PSP's
+// GameComm() and disconnected() inlines: without them the loop is short enough that the pad stride 24 is
+// hoisted into a saved register (see docs/problematic_functions.md).
 void cInputSync::preupdate()
 {
-    if (cGameComm::mGameComm->mState < 14)
+    if (GameComm()->mState < 14)
         return;
     for (int i = 0; i < numsyncedpads; i++) {
         SyncedPad& pad = syncedpads[i];
@@ -93,13 +94,13 @@ void cInputSync::preupdate()
         CompressedSample compressed;
         if (!pad.sourcepad) {
             bool connected = false;
-            if (cGameComm::mGameComm->m_bInGame) {
-                if (!cGameComm::mGameComm->mError)
-                    connected = cGameComm::mGameComm->mConnected != 0;
+            if (GameComm()->m_bInGame) {
+                if (!GameComm()->mError)
+                    connected = !GameComm()->disconnected();
             }
             if (connected) {
                 while (pad.writepos - pad.readpos < latency + (1 - numsamples)) {
-                    if (!cGameComm::mGameComm->readPacket(0, &compressed, sizeof(compressed)))
+                    if (!GameComm()->readPacket(0, &compressed, sizeof(compressed)))
                         break;
                     decompressinput(sample, compressed);
                     for (int j = 0; j < numsamples; j++) {
@@ -133,7 +134,7 @@ void cInputSync::preupdate()
                     pad.writepos++;
                 }
                 // send far enough ahead to cover the connection's latency, in whole samples
-                int delay = static_cast<int>(cGameComm::mGameComm->getLatency() / SSXApp->TimerPeriod);
+                int delay = static_cast<int>(GameComm()->getLatency() / SSXApp->TimerPeriod);
                 if (delay < 2)
                     delay = 2;
                 sendlimit = delay * numsamples;

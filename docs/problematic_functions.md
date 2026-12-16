@@ -690,8 +690,16 @@ a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse 
   _$_22cManualCameraAlgorithm, _$_22cEditorCameraAlgorithm and _$_15cChaseAlgorithm. ~cBasicCameraAlgorithm is
   an inline {} (retail expands it in the cManual and cEditor destructors).
 
-## main/inputsync: preupdate__10cInputSync (94.01%)
-## main/inputsync: preupdate__10cInputSync (96.83%)
+## main/inputsync: preupdate__10cInputSync (MATCH 2026-12-17, was 96.83%)
+- **2026-12-17 (partials helper, round 4): MATCH** through two PSP cGameComm accessors. Every
+  `cGameComm::mGameComm->` read is written `GameComm()->`, the PSP's static inline in gamecomm.h (one copy per
+  calling unit in the PSP map, e.g. 0x16A184: `lui; lw mGameComm; jr`), and the connected test is
+  `connected = !GameComm()->disconnected();` with the PSP's `cGameComm::disconnected() const`
+  (0x42BE10: `mConnected == 0`). The inline call's return value is one more insn per call at the loop passes,
+  so the outer loop has 257 real insns on the second loop pass (`-dL`; 254 before) and the stride 24 stays in the
+  loop as in retail
+  (combine removes the copies later; final code is otherwise unchanged). Neither accessor alone is enough:
+  GameComm() alone still gives 96.83%.
 - **2026-12-17 (helper, analysis, no source change):** `combine_movables` (loop.c 1458-1503) starts its inner scan at `m->next`, so only a *later* movable can be merged into an earlier one; with the QImode 24 first it would not merge. But the SImode stride 24 (insn 50) is the pad address at the top of the loop body, the first movable of the outer loop in both passes, so no source order puts the NumButtons store before it. What is left for retail's result: the second 24 set twice or used outside the loop (`n_times_set != 1`, `m1->global`), a wider mode for the store's value (an int or long register truncated into the byte; `SImode >= DImode` fails the width test), or 257+ insns in pass 2. Retail's July 17 copy (0x210138) has the same shape (`li v0, 24` before each mult and before the sb).
 - **2026-12-17 (worker C, round 3, no source change, 96.83%):** measured with `-dL`: `if (mConnected) connected = true;` gives pass 2 255 insns; adding `++tick`, `delay <= 1`, `pad.sourcepad == 0` or `++pad.writepos` on top adds nothing (still 255). Lead from loop.c combine_movables: the NumButtons 24 (insn 329, QImode) is merged into the stride 24 (insn 50, SImode) because the earlier movable is as wide or wider. If the narrower one came first in insn order, or the later one were set twice or used outside the loop (`m1->global`), they would not merge, savings would be 1, and 64 * 1 * 2 = 128 < 254 keeps both 24s in the loop like retail whatever the insn count.
 - **2026-12-16 (Worker B, about 27 forms measured with -dL):** the second loop pass needs 257 insns; the best found is 256, from `if (mConnected) connected = true;` (+1, same code) plus a `SyncedPad* p` copy (+1, a redundant temporary, not kept). Forms that add 1 and keep the code: the connected test nested or as if/else, `++pad.writepos`, `== 0` tests, `++tick`, `delay <= 1`, a numButtons local (each 255). A comm local, `float` latency local, a limit local, a phase local and a pointer `pad` add nothing; the ternary forms of the connected test or the delay clamp change the code. Insn 329 (the NumButtons 24) merges with insn 50 because it is QImode and later than the SImode stride constant, so `combine_movables` accepts it.
