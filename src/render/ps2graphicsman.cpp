@@ -3146,13 +3146,15 @@ static inline int RenderModel_texHash(const cDrawStateList* list, cTexKey key)
            ((((k >> 24) << 5) + k) >> 24);
 }
 
-// 93.36%: rough, written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail.
+// 95.37%: written from the asm alone (no PSP or DevvyDont body); the calls and control flow follow retail. Same
+// behaviour; register allocation and the stack frame differ (docs/problematic_functions.md).
 // Clips the instance's box, builds the mesh matrices in the scratchpad, then per mesh and per mesh context sets
 // the draw state from the material's flags and queues the context's packet (twice, blended, when alpha < 1).
 void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMaterialBlockRecord* materials,
                                   const t4Matrix& transform, float alpha, const t4Matrix* animMats,
                                   const t4Matrix* animMats2, int flags)
 {
+    int j;
     if (cRenderToggles::m_DisableMeshes != 0 || alpha == 0.0f) {
         return;
     }
@@ -3271,10 +3273,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 continue;
             }
         }
-        if (mesh->m_iNumContexts <= 0) {
-            continue;
-        }
-        for (int j = 0; j < mesh->m_iNumContexts; j++) {
+        for (j = 0; j < mesh->m_iNumContexts; j++) {
             const tMeshContextRecord* context = mesh->m_pContexts[j].m_pContext;
             const tMaterialRecord* material = materialIds[context->m_sMaterialIndex].m_pMaterial;
             int matFlags = material->Unknown0C;
@@ -3441,7 +3440,11 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             if (alpha == 1.0f) {
                 if (slot != 0) {
                     tTexKeyPair pair;
-                    pair.set(m_pCurrentDrawState->m_textureState.m_texid[0], m_pCurrentDrawState->m_textureState.m_texid[1]);
+                    // Through a pointer and as unsigned halfwords: July 17 stores both ids through a hoisted &pair
+                    // and reads them with lhu.
+                    tTexKeyPair* keyPair = &pair;
+                    keyPair->Ids.U = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[0]);
+                    keyPair->Ids.V = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[1]);
                     slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (mpDeferMan->mActivePortIndex & 0x1F);
                     cTexKey key;
                     key.Value = pair.Value;
