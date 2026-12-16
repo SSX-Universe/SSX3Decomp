@@ -458,7 +458,16 @@ longer marked scalar and the load stays below the store. Retail loading a static
 loads it first points at such an accessor (cPS2BezierMan::DrawPatches 97.18% -> 99.90% with
 `cDetailSystem::PS2SparkleSize()`; the reverse of lessons 4.2, which is about stores through references).
 
-**Two identical statements count twice in global-alloc's refs, at loop depth (2026-12-17).** REG_N_REFS weights each use by its loop depth, so an append written in two arms of a loop (`mItems[mNumItems] = x; mNumItems++;` in an if and in an else-if) gives the array-base copy two depth-2 uses where one shared append gives one. That moved buildItemList's base copy from 9 refs to 7 refs and from floor_log2 3 to 2, which fixed two register ties at once. jump2's cross-jumping merges the two arms after reload, so both forms end in the same code. When retail has one shared tail where the source seemingly needs two, count the refs both ways (`scripts/rtl_alloc.py`) before treating it as a cross-jump. A smaller loop can also change loop.c's hoisting decisions (the threshold is about 64 insns in a loop with a call): buildItemList's `li -1` was then hoisted (open).
+**Two identical statements count twice in global-alloc's refs, at loop depth (2026-12-17).** REG_N_REFS weights each use by its loop depth, so an append written in two arms of a loop (`mItems[mNumItems] = x; mNumItems++;` in an if and in an else-if) gives the array-base copy two depth-2 uses where one shared append gives one. That moved buildItemList's base copy from 9 refs to 7 refs and from floor_log2 3 to 2, which fixed two register ties at once. jump2's cross-jumping merges the two arms after reload, so both forms end in the same code. When retail has one shared tail where the source seemingly needs two, count the refs both ways (`scripts/rtl_alloc.py`) before treating it as a cross-jump. A smaller loop can also change loop.c's hoisting decisions (the threshold is about 64 insns in a loop with a call): buildItemList's `li -1` was then hoisted; see the next paragraph for how it matched.
+
+**A bool inline accessor adds loop insns that are gone by the end (2026-12-17).** A test written through an inline
+`bool isOwned() { return (Unknown2 & 2) > 0; }` instead of `!(entry->Unknown2 & 2)` gives the same final code
+(`lhu; andi; bnel`), but the inline's bool result costs two more real insns in the loop at both loop passes; combine
+removes them later. That is enough to flip a borderline move_movables decision: buildItemList's store loop had 64 real
+insns at the second pass, so its life-1 `li -1` (threshold 64) was hoisted into `s8`; with the accessor the loop has
+66 and the constant stays in the loop as in retail (MATCH). When one constant is hoisted and the loop is one or two
+insns short (`-dL`: "moved to" at N, "not desirable" at N+2), try the flag or comparison as the accessor the class
+already has a sibling of (`isEquipped()` here).
 
 **A "global" that keeps landing one slot off may be a struct member (2026-12-17).** gNumAIRidersToPreselect
 (0x4A4E8C) resisted ten passes in three functions: its reads came after the argument move, its store after the
