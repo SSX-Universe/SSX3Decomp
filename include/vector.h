@@ -1365,6 +1365,12 @@ struct tPose {
         Q = q;
     }
 
+    // No rotation, at the origin (PSP tPose::setIdentity).
+    void setIdentity()
+    {
+        Q = tQuaternion(1.0f, 0.0f, 0.0f, 0.0f);
+        P = t4Vector::Origin;
+    }
     // v turned by Q and, for a point (w not 0), moved by P (PSP tPose::xform).
     t4Vector xform(const t4Vector& v) const
     {
