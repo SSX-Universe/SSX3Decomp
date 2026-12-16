@@ -133,6 +133,8 @@ static __inline__ int UnkBank_value(EventSpec* key, int* value) {
     return result;
 }
 
+/* 97.40%: same behaviour; retail's level is a second test on linked after the if/else, resolved on the unlinked
+   path. See docs/problematic_functions.md. */
 int iSPCH_AddEvent(int* data) {
     EventSpec key;
     VoxEvent* rec;
