@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,992 | 99.52% |
-| Partial | 67 | 0.48% |
+| Matching | 13,993 | 99.53% |
+| Partial | 66 | 0.47% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,963,892 of 3,135,756 bytes (94.52%).
+Code matched: 2,966,668 of 3,135,756 bytes (94.61%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -47,7 +47,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/rider_140738` | 100 | 0 | 0 | 100 |
 | `util/bxps2memcard` | 98 | 0 | 0 | 98 |
 | `fe/festatenetaccount` | 89 | 0 | 0 | 89 |
-| `sound/musicsys` | 87 | 1 | 0 | 88 |
+| `sound/musicsys` | 88 | 0 | 0 | 88 |
 | `fe/fepopup` | 86 | 0 | 0 | 86 |
 | `sound/ssxAudio` | 86 | 0 | 0 | 86 |
 | `fe/festatenetmainmenu` | 85 | 0 | 0 | 85 |
@@ -18917,7 +18917,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `sound/musicsys`
 
-87 matching, 1 partial, 0 not started (88 total)
+88 matching, 0 partial, 0 not started (88 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -18958,9 +18958,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicStream::~cMusicStream(void)` | Matching | 99.97% | 160 |
 | `cMusicStream::GetRandomBank` | Matching | 99.94% | 64 |
 | `cMusicSys::MUSIC_LoadLoopBank` | Matching | 99.74% | 152 |
+| `cMusicSys::cMusicSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 99.46% | 2776 |
 | `cMusicStream::cMusicStream(char const *, char const *, cSongConfiguration *, cMonitor *, signed char, float *, int, int)` | Matching | 99.45% | 808 |
 | `cMusicSys::MUSIC_Play(char const *, int, float *, int)` | Matching | 99.40% | 664 |
-| `cMusicSys::cMusicSys(int, int, int, eSOUNDDEF_MODE)` | Partial | 99.29% | 2776 |
 | `cMusicSys::~cMusicSys(void)` | Matching | 99.22% | 520 |
 | `cMusicStream::Start(int)` | Matching | 99.12% | 520 |
 | `cMusicSys::MUSIC_StopBeatMonitor` | Matching | 98.85% | 104 |
