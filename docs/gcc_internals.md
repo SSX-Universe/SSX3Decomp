@@ -695,6 +695,25 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   `mem = x` and gives `sw zero`. A store of a register holding 0 in retail means the value was not a constant pseudo at
   gcse (cSSXAudio::ResetMusicLevel).
 
+- **Uncalled functions at the end of a C unit are public inline functions** (toplev.c `rest_of_compilation`,
+  2026-12-17). Every inlinable function gets DECL_DEFER_OUTPUT, so its out-of-line copy is not written where it is
+  defined but at the end of the file (`wrapup_global_declarations`, in definition order), and only because it is
+  public. So a run of functions at the end of a unit's split that nothing calls, whose bodies also appear inlined
+  earlier in the unit, were `__inline__` definitions above their callers. Define them that way instead of a static
+  inline copy plus a separate definition: lib/spch/spchpick's iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
+  iSPCH_CheckFrequency (inlined in iSPCH_ChooseSentence) match as one definition each; the uncalled run there starts
+  at iSPCH_DecodeWeight.
+- **Conditional moves are made only before reload; the arm swap that sets them up also runs after it** (jump.c,
+  2026-12-17). `x = a; if (c) x = b;` becomes movn/movz only while `! reload_completed`. The rewrite
+  `if (c) { x = a; goto l; } x = b;` -> `x = a; if (c) goto l; x = b;` has no such check, so jump2 does it after
+  reload too, and then dbr puts `x = a` in the branch's delay slot. Retail showing `bnez c, end; x = a (slot);
+  x = b` where ours has `x = b; movn x, a, c` means the if/else survived every jump pass before reload; that rewrite
+  is refused while `x = a` may trap or carries a REG_NOTE other than its own value (cSSXAudio::Lift, open).
+- **A constant's movable merges add up** (loop.c `combine_movables`). Equal constants in one loop share one movable
+  whose savings and lifetime are the sums, so three life-1 uses of `1` are judged as 3 x 3 = 9 against the insn count.
+  For the song loop of cMusicSys::cMusicSys (a loop with calls) the threshold works out at 63 or 64. Merging needs
+  the later register set once, not used outside the loop, and no wider than the first.
+
 ## 13. Static initialisers
 
 - **Write a curve or table object the way the other units write that kind of object, even when the stores come out
