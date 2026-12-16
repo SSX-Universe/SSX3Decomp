@@ -1601,6 +1601,8 @@ INCLUDE_RODATA("fe/festatenetmainmenu", D_00465E20);
 
 INCLUDE_ASM("fe/festatenetmainmenu", onWidgetEvent__13cFEStateStatsP8cUIThingUi);
 #ifdef SKIP_ASM
+// The gain-focus case and its results-row hit each pass the event on and return themselves; the lose-focus case's
+// copy of that call is cross-jumped into theirs, and only the default reaches the call after the switch.
 void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
 {
     if (!widget) {
@@ -1662,14 +1664,15 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                             rank->mPosition = pos;
                             rank->setVisible(true);
                             setSlider(i + Unknown6E8, LobbyMan::mLobbyMan->getRankCount());
-                            break;
+                            cFEStateNet::onWidgetEvent(widget, event);
+                            return;
                         }
                     }
-                    break;
                 }
             }
         }
-        break;
+        cFEStateNet::onWidgetEvent(widget, event);
+        return;
     case cUIState::kONLOSEFOCUS:
         if (widget->getHashName() == GetHashValue32("Txt_Overal")) {
             if (Unknown6E0 == 0) {

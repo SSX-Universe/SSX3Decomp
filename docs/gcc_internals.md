@@ -240,6 +240,12 @@ cleared.
   bucket). The bucket is a hash of the RTL, which includes the operands' pseudo numbers, so which of two PRE'd
   values gets the lower pseudo (and so the lower spill slot, section 2.2) depends on those numbers, not on source
   order (PATH_createstream, iSPCH_ChooseSamples).
+- **PRE's inserted copies are in expression-index order, not hash order.** `pre_insert` walks the expressions by
+  index (the order they were first seen while the table was built, i.e. insn order), so the `PRE/HOIST: end of bb N,
+  insn I, copying expression E` lines come out sorted by E while the reaching pseudos are numbered by hash. Two
+  independent copies keep that order through both schedulers. renderBigRadio (2026-12-16): `this + 0x494` is
+  expression 57 and `sp + 0x120` expression 61, so the texture base is set before the widths base; reading
+  `widths[i]` before the texture in the loop body swaps the expressions but also the order the givs are created in.
 
 ## 5. Flow: dead stores and lifetimes (`flow.c`)
 
@@ -259,6 +265,11 @@ Both scheduling passes pick from the ready list with `rank_for_schedule`, in thi
    then an anti/output dependence, then a true dependence.
 4. The insn with **more insns depending on it**.
 5. **Original order** (the lower insn number, i.e. source order).
+
+Two observed consequences (2026-12-16). Rule 2 counts a pseudo dying in an insn as -1: in setRankedSettings the
+argument load `a0 = this->field` (where `this` dies) beats `a1 = byte load` (weight 1), so the byte load comes second.
+And the copy of a call's result into a pseudo is issued straight after the call (onCreateScreen of
+cOVState_PEAKCHALLENGE_RESULTS, `-fsched-verbose=5`), which frees v0 for the temporaries that follow.
 
 Most order differences that survive the first four rules come down to rule 5, so swapping two independent
 statements in the source swaps them in the output. When it doesn't, the two insns differ in priority (a longer
@@ -319,6 +330,14 @@ Two code paths that end in the same insns jumping to the same place are merged i
 (`find_cross_jump`, minimum 2 matching insns, 1 when the merge saves a jump). It compares insns after reload, so
 registers must also match. Retail keeping two copies that ours merges means retail's tails differed in some insn
 (a register, an operand order, an extra store), or the jump structure didn't give them a common target.
+
+**Where the surviving copy sits.** A tail written as `call; return;` stays where its block is laid out, and identical
+`call; return;` tails elsewhere are folded into it; a `break` goes to the copy after the switch instead. So when
+retail has two copies of a tail (one right after some block and one at the end, reached only by the default), the
+first is an explicit `call; return;` at the end of that block's case and the second is the code after the switch.
+cFEStateStats::onWidgetEvent (2026-12-16, 96.58% -> MATCH): the gain-focus case and its results-row hit (inside the
+loop) each end with their own call and `return`, the lose-focus copy folds into them, and only the default reaches
+the call after the switch.
 
 ## 9. A method for a stuck function
 

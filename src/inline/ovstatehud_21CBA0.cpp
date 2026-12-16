@@ -1093,7 +1093,8 @@ extern const tARGB kBigRadioTextSongColour;
 // Draws the big radio box at HUD element 60: the background (the left, middle and right pieces of mpGenTexElem[20]
 // to [22]), sliding in while mBigRadioBkgdAnimFrame is under 1, then the text lines, the first one in the HUD
 // font, aligned by the element's pivotX.
-// 99.67%: the two loop base addresses are set up in reverse order (see docs/problematic_functions.md).
+// 99.67%: the two loop base addresses are set up in reverse order: PRE inserts them in expression order, and the
+// texture base is seen first (see docs/problematic_functions.md).
 void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
 {
     t2Vector one;

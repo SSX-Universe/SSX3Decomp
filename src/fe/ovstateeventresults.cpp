@@ -1229,6 +1229,8 @@ static inline int finishPlace(int rider)
 }
 
 // The peak challenge results: the target and the rider's time or score, the verdict text and the option buttons.
+// 97.99%: the help text's copy out of v0 is scheduled right after its lookup, so the place test uses v0/v1 where
+// retail uses a0 (see docs/problematic_functions.md).
 void cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen()
 {
     mpScreen = getEngine()->addScreenByHashName(this, GetHashValue32("70peakchal_results"), 0);
