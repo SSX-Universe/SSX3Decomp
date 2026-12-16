@@ -7,6 +7,7 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 #include "render/ps2defermanager.h"
+#include "render/dmautil.h"
 #include "render/irradiance.h"
 
 class cPS2TexMan;

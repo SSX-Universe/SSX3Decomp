@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "libgraph.h"
 #include "world/chunkresolve.h"
 #include <stdlib.h>
 #include "render/graphicsman.h"
@@ -207,15 +208,15 @@ void cPS2FogParticleMan::platformrender()
             odd = 1;
             qwc = (n * 5 >> 1) + 4;
         }
-        packet[0] = (qwc + 1) | 0x10000000;
+        packet[0] = (qwc + 1) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>(qwc | 0x50000000) << 32;
+        packet[3] = static_cast<unsigned long>(qwc | VIF_DIRECT) << 32;
         packet[4] = (0x14000000UL << 32) | 0x8001;
         packet[5] = 0;
         packet[6] = 86;
         packet[7] = 0;
-        packet[8] = (n | 0x8000) | (43008UL << 47);
+        packet[8] = SCE_GIF_SET_TAG(n, 1, 0, 0, SCE_GIF_REGLIST, 5);
         packet[9] = 0x52512;
         int rest = left - n;
         packet += 10;
@@ -239,20 +240,7 @@ void cPS2FogParticleMan::platformrender()
         }
         unsigned long* end =
             reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
-        // AddDMAToWorld, with VifPtr set past the end directly.
-        cPS2DeferManager* deferMan = graphics->mpDeferMan;
-        sDrawState* drawState = graphics->m_pCurrentDrawState;
-        if (deferMan->mNumSubmitDMA < 0xA28) {
-            drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-            int unknown = deferMan->Unknown69CC0;
-            tDeferPacket* queued = reinterpret_cast<tDeferPacket*>(
-                (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
-            queued->DrawState = *drawState;
-            queued->Start = buffer;
-            queued->End = end;
-            queued->Unknown1C = unknown;
-            queued->Flag = false;
-        }
+        graphics->AddDMAToWorld(buffer, end, false);
         graphics->VifPtr = end + 2;
         left = rest;
         start += n;

@@ -8,6 +8,7 @@
 #include "vector.h"
 #include "object/instancenode.h"
 #include "world/streamman.h"
+#include "render/dmautil.h"
 
 struct tParticleVolumeRecord;
 struct tTextureFlipRecord;
@@ -248,12 +249,6 @@ struct tSplineRecord;
 struct tCollideModelRecord;
 class cWorld;
 
-// One quadword of a DMA chain: the tag (quadword count in bits 0-15, ID in bits 28-30, the address in the
-// second word), then two VIF codes. No source name.
-union tDmaTagVif {
-    unsigned long Dword[2];
-    int Word[4];
-};
 
 // A mesh, animation or matrix reference of a particle mesh node: an offset from the start of the model until
 // it is resolved (union names descriptive; member names from the PSP build).
