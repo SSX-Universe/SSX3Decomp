@@ -252,4 +252,8 @@ inline void cAI::incrementEventTimerTick()
     EventTimerTick++;
 }
 
+// Inline bodies; their out-of-line copies are in inline/ai_144068.cpp.
+
+inline void cAIStateHandler::OnLoseState(cAI& ai) {}
+
 #endif /* AI_AI_H */

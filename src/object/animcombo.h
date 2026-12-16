@@ -91,4 +91,15 @@ inline void* cAnimComboNode::getNodeState()
     return static_cast<cAnimComboNodeState*>(this);
 }
 
+// Inline bodies; their out-of-line copies are in inline/animcombo_361D88.cpp.
+
+// The direction of whichever animation is playing.
+inline int cAnimComboNode::getAnimDir() const
+{
+    if (AnimActive2) {
+        return AnimSpeed2 >= 0.0f ? 1 : -1;
+    }
+    return AnimSpeed >= 0.0f ? 1 : -1;
+}
+
 #endif /* OBJECT_ANIMCOMBO_H */

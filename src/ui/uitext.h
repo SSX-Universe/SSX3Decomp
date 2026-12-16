@@ -101,4 +101,12 @@ public:
 // The default static and disabled text colour (PSP name; cUIText's constructor copies it).
 extern tARGB gStaticColour;
 
+// Inline bodies; their out-of-line copies are in inline/uitext_3A5D60.cpp.
+
+// A cUIText built with no screen or parent (for the derived classes whose constructors aren't declared yet): the
+// base class constructor with (0, 0) and the attribute byte's constructor; the colours and strings stay unset.
+inline cUIText::cUIText() : cUIThing(0, 0)
+{
+}
+
 #endif /* UI_UITEXT_H */

@@ -60,4 +60,34 @@ inline void cBankSys::SFX_Patch(int patch)
     mPatch[mInst] = patch;
 }
 
+// Inline bodies; their out-of-line copies are in inline/banksys_2B9FB8.cpp.
+
+// Opens a level of play options for a sound (devvy: cBankSys::SFX_Begin; no source name for the overload).
+inline void cBankSys::SFX_Begin()
+{
+    OPTS_Open();
+}
+
+// Opens a level of play options and sets its bank (devvy: cBankSys::SFX_Begin1).
+inline void cBankSys::SFX_Begin(int bank)
+{
+    OPTS_Open();
+    mBank[mInst] = bank;
+}
+
+// Opens a level of play options for the bank and patch and starts the sound, returning its handle (PSP name).
+inline int cBankSys::SFX_Play2D(int bank, int patch)
+{
+    SFX_Begin(bank, patch);
+    return SFX_End();
+}
+
+// SFX_Play2D with the volume of the new play-options level set before the sound starts (PSP name).
+inline int cBankSys::SFX_Play2DVol(int bank, int patch, int volume)
+{
+    SFX_Begin(bank, patch);
+    OPTS_Vol(volume);
+    return SFX_End();
+}
+
 #endif /* SOUND_BANKSYS_H */

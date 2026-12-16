@@ -83,4 +83,8 @@ public:
     /* 0x50 */ t4Matrix XForm; // the inverse of the instance's (or mesh's) world transform
 };
 
+// Inline bodies; their out-of-line copies are in inline/railmodifier_360D40.cpp.
+
+inline void cRailLink::writeToReplayFrame(cBxReplayFrame* data) {}
+
 #endif /* OBJECT_RAILMODIFIER_H */

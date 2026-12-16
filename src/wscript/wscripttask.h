@@ -63,4 +63,10 @@ public:
     /* 0x40 */ // vtable pointer
 };
 
+// Inline bodies; their out-of-line copies are in inline/wscripttask_30D420.cpp.
+
+inline cWScriptTask::~cWScriptTask()
+{
+}
+
 #endif /* WSCRIPT_WSCRIPTTASK_H */

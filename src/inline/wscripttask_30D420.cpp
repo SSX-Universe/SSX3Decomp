@@ -8,11 +8,6 @@
 
 // Implicit destructor.
 INCLUDE_ASM("inline/wscripttask_30D420", _$_12cWScriptTask);
-#ifdef SKIP_ASM
-cWScriptTask::~cWScriptTask()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/wscripttask_30D420", getLocalTable__12cWScriptTask);
 

@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "render/lightman.h"
+#include "bx/memman.h"
 
 class cLightInst;
 
@@ -50,6 +51,37 @@ inline void cPS2LightMan::SetChannel(int light, int channel)
 
 inline void cPS2LightMan::ClearChannel(int channel)
 {
+}
+
+// Inline bodies; their out-of-line copies are in inline/ps2lightman_394C68.cpp.
+
+inline cLightInst* cPS2LightMan::GetLightObj(int index)
+{
+    return &m_pLights[index];
+}
+
+inline void cPS2LightMan::Init(int numLights)
+{
+    m_iStartDynLight = numLights;
+    m_iDynLight = 0;
+    m_iMaxLights = numLights + 50;
+    m_pLights = new ("LightInst", 0, 0) cLightInst[numLights + 50];
+}
+
+inline void cPS2LightMan::Purge()
+{
+    delete[] m_pLights;
+}
+
+inline void cPS2LightMan::ResetDynamicLights()
+{
+    m_iDynLight = 0;
+}
+
+// Hands out the next dynamic light slot.
+inline int cPS2LightMan::GetDynamicLight()
+{
+    return m_iStartDynLight + m_iDynLight++;
 }
 
 #endif /* RENDER_PS2LIGHTMAN_H */

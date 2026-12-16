@@ -322,4 +322,10 @@ public:
     static int writeData(bool nativeOrder, int handle, int offset, char* data, int size, int count);
 };
 
+// Inline bodies; their out-of-line copies are in inline/avalanche_3968E8.cpp.
+
+inline void cPathArrow::update() {}
+
+inline void cPathArrow::render() {}
+
 #endif /* VISUALFX_AVALANCHE_H */
