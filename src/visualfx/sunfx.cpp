@@ -212,14 +212,14 @@ void cSunHalo::Process(tViewInfo& viewInfo, int view)
         // Transform the negated view offset back to world space.
         camPos = -m.getOffset();
         t4Vector result = camPos;
-        result.x = camPos.x * m.Unknown00[0][0] + camPos.y * m.Unknown00[0][1] + camPos.z * m.Unknown00[0][2]
-            + camPos.w * m.Unknown00[0][3];
-        result.y = camPos.x * m.Unknown00[1][0] + camPos.y * m.Unknown00[1][1] + camPos.z * m.Unknown00[1][2]
-            + camPos.w * m.Unknown00[1][3];
-        result.z = camPos.x * m.Unknown00[2][0] + camPos.y * m.Unknown00[2][1] + camPos.z * m.Unknown00[2][2]
-            + camPos.w * m.Unknown00[2][3];
-        result.w = camPos.x * m.Unknown00[3][0] + camPos.y * m.Unknown00[3][1] + camPos.z * m.Unknown00[3][2]
-            + camPos.w * m.Unknown00[3][3];
+        result.x = camPos.x * m.Matrix.M[0][0] + camPos.y * m.Matrix.M[0][1] + camPos.z * m.Matrix.M[0][2]
+            + camPos.w * m.Matrix.M[0][3];
+        result.y = camPos.x * m.Matrix.M[1][0] + camPos.y * m.Matrix.M[1][1] + camPos.z * m.Matrix.M[1][2]
+            + camPos.w * m.Matrix.M[1][3];
+        result.z = camPos.x * m.Matrix.M[2][0] + camPos.y * m.Matrix.M[2][1] + camPos.z * m.Matrix.M[2][2]
+            + camPos.w * m.Matrix.M[2][3];
+        result.w = camPos.x * m.Matrix.M[3][0] + camPos.y * m.Matrix.M[3][1] + camPos.z * m.Matrix.M[3][2]
+            + camPos.w * m.Matrix.M[3][3];
         camPos = result;
     }
     camPos.w = 1.0f;

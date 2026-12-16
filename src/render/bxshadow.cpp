@@ -109,10 +109,10 @@ INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3Ve
 static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
-    result.x = v.x * m.Unknown00[0][0] + v.y * m.Unknown00[0][1] + v.z * m.Unknown00[0][2] + v.w * m.Unknown00[0][3];
-    result.y = v.x * m.Unknown00[1][0] + v.y * m.Unknown00[1][1] + v.z * m.Unknown00[1][2] + v.w * m.Unknown00[1][3];
-    result.z = v.x * m.Unknown00[2][0] + v.y * m.Unknown00[2][1] + v.z * m.Unknown00[2][2] + v.w * m.Unknown00[2][3];
-    result.w = v.x * m.Unknown00[3][0] + v.y * m.Unknown00[3][1] + v.z * m.Unknown00[3][2] + v.w * m.Unknown00[3][3];
+    result.x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1] + v.z * m.Matrix.M[0][2] + v.w * m.Matrix.M[0][3];
+    result.y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1] + v.z * m.Matrix.M[1][2] + v.w * m.Matrix.M[1][3];
+    result.z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1] + v.z * m.Matrix.M[2][2] + v.w * m.Matrix.M[2][3];
+    result.w = v.x * m.Matrix.M[3][0] + v.y * m.Matrix.M[3][1] + v.z * m.Matrix.M[3][2] + v.w * m.Matrix.M[3][3];
     return result;
 }
 
@@ -120,9 +120,9 @@ static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 static inline t4Vector rotate(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
-    result.x = v.x * m.Unknown00[0][0] + v.y * m.Unknown00[0][1] + v.z * m.Unknown00[0][2];
-    result.y = v.x * m.Unknown00[1][0] + v.y * m.Unknown00[1][1] + v.z * m.Unknown00[1][2];
-    result.z = v.x * m.Unknown00[2][0] + v.y * m.Unknown00[2][1] + v.z * m.Unknown00[2][2];
+    result.x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1] + v.z * m.Matrix.M[0][2];
+    result.y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1] + v.z * m.Matrix.M[1][2];
+    result.z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1] + v.z * m.Matrix.M[2][2];
     result.w = v.w;
     return result;
 }
@@ -146,23 +146,23 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mProjRight = !(mObjUp % mProjNorm);
     mProjUp = !(mProjNorm % mProjRight);
 
-    mProjMat.Unknown00[0][0] = mProjRight.x;
-    mProjMat.Unknown00[0][1] = mProjRight.y;
-    mProjMat.Unknown00[0][2] = mProjRight.z;
-    mProjMat.Unknown00[1][0] = mProjUp.x;
-    mProjMat.Unknown00[1][1] = mProjUp.y;
-    mProjMat.Unknown00[1][2] = mProjUp.z;
-    mProjMat.Unknown00[2][0] = mProjNorm.x;
-    mProjMat.Unknown00[2][1] = mProjNorm.y;
-    mProjMat.Unknown00[2][2] = mProjNorm.z;
-    mProjMat.Unknown00[3][0] = 0.0f;
-    mProjMat.Unknown00[3][1] = 0.0f;
-    mProjMat.Unknown00[3][2] = 0.0f;
-    mProjMat.Unknown00[3][3] = 1.0f;
+    mProjMat.Matrix.M[0][0] = mProjRight.x;
+    mProjMat.Matrix.M[0][1] = mProjRight.y;
+    mProjMat.Matrix.M[0][2] = mProjRight.z;
+    mProjMat.Matrix.M[1][0] = mProjUp.x;
+    mProjMat.Matrix.M[1][1] = mProjUp.y;
+    mProjMat.Matrix.M[1][2] = mProjUp.z;
+    mProjMat.Matrix.M[2][0] = mProjNorm.x;
+    mProjMat.Matrix.M[2][1] = mProjNorm.y;
+    mProjMat.Matrix.M[2][2] = mProjNorm.z;
+    mProjMat.Matrix.M[3][0] = 0.0f;
+    mProjMat.Matrix.M[3][1] = 0.0f;
+    mProjMat.Matrix.M[3][2] = 0.0f;
+    mProjMat.Matrix.M[3][3] = 1.0f;
     t4Vector trans = rotate(mProjMat, t4Vector(mProjPos, 1.0f));
-    mProjMat.Unknown00[0][3] = -trans.x;
-    mProjMat.Unknown00[1][3] = -trans.y;
-    mProjMat.Unknown00[2][3] = -trans.z;
+    mProjMat.Matrix.M[0][3] = -trans.x;
+    mProjMat.Matrix.M[1][3] = -trans.y;
+    mProjMat.Matrix.M[2][3] = -trans.z;
 
     float minX = 3.4028235e+38f;
     float minY = 3.4028235e+38f;
@@ -197,58 +197,58 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     mDYU = maxY + 70.0f;
 
     t4Matrix m;
-    m.Unknown00[0][0] = 2.0f / (mDXR - mDXL);
-    m.Unknown00[0][1] = 0.0f;
-    m.Unknown00[0][2] = 0.0f;
-    m.Unknown00[0][3] = -(mDXR + mDXL) / (mDXR - mDXL);
-    m.Unknown00[1][0] = 0.0f;
-    m.Unknown00[1][1] = 2.0f / (mDYU - mDYD);
-    m.Unknown00[1][2] = 0.0f;
-    m.Unknown00[1][3] = -(mDYU + mDYD) / (mDYU - mDYD);
-    m.Unknown00[2][0] = 0.0f;
-    m.Unknown00[2][1] = 0.0f;
-    m.Unknown00[2][2] = 0.00066688895f;
-    m.Unknown00[2][3] = -1.0006669f;
-    m.Unknown00[3][0] = 0.0f;
-    m.Unknown00[3][1] = 0.0f;
-    m.Unknown00[3][2] = 0.0f;
-    m.Unknown00[3][3] = 1.0f;
+    m.Matrix.M[0][0] = 2.0f / (mDXR - mDXL);
+    m.Matrix.M[0][1] = 0.0f;
+    m.Matrix.M[0][2] = 0.0f;
+    m.Matrix.M[0][3] = -(mDXR + mDXL) / (mDXR - mDXL);
+    m.Matrix.M[1][0] = 0.0f;
+    m.Matrix.M[1][1] = 2.0f / (mDYU - mDYD);
+    m.Matrix.M[1][2] = 0.0f;
+    m.Matrix.M[1][3] = -(mDYU + mDYD) / (mDYU - mDYD);
+    m.Matrix.M[2][0] = 0.0f;
+    m.Matrix.M[2][1] = 0.0f;
+    m.Matrix.M[2][2] = 0.00066688895f;
+    m.Matrix.M[2][3] = -1.0006669f;
+    m.Matrix.M[3][0] = 0.0f;
+    m.Matrix.M[3][1] = 0.0f;
+    m.Matrix.M[3][2] = 0.0f;
+    m.Matrix.M[3][3] = 1.0f;
     mCProjMat = mProjMat * m;
 
-    m.Unknown00[0][0] = 1.0f / (mDXR - mDXL);
-    m.Unknown00[0][1] = 0.0f;
-    m.Unknown00[0][2] = 0.0f;
-    m.Unknown00[0][3] = -mDXL / (mDXR - mDXL);
-    m.Unknown00[1][0] = 0.0f;
-    m.Unknown00[1][1] = -1.0f / (mDYU - mDYD);
-    m.Unknown00[1][2] = 0.0f;
-    m.Unknown00[1][3] = mDYD / (mDYU - mDYD) + 1.0f;
-    m.Unknown00[2][0] = 0.0f;
-    m.Unknown00[2][1] = 0.0f;
-    m.Unknown00[2][2] = 0.0f;
-    m.Unknown00[2][3] = 1.0f;
-    m.Unknown00[3][0] = 0.0f;
-    m.Unknown00[3][1] = 0.0f;
-    m.Unknown00[3][2] = 0.0f;
-    m.Unknown00[3][3] = 1.0f;
+    m.Matrix.M[0][0] = 1.0f / (mDXR - mDXL);
+    m.Matrix.M[0][1] = 0.0f;
+    m.Matrix.M[0][2] = 0.0f;
+    m.Matrix.M[0][3] = -mDXL / (mDXR - mDXL);
+    m.Matrix.M[1][0] = 0.0f;
+    m.Matrix.M[1][1] = -1.0f / (mDYU - mDYD);
+    m.Matrix.M[1][2] = 0.0f;
+    m.Matrix.M[1][3] = mDYD / (mDYU - mDYD) + 1.0f;
+    m.Matrix.M[2][0] = 0.0f;
+    m.Matrix.M[2][1] = 0.0f;
+    m.Matrix.M[2][2] = 0.0f;
+    m.Matrix.M[2][3] = 1.0f;
+    m.Matrix.M[3][0] = 0.0f;
+    m.Matrix.M[3][1] = 0.0f;
+    m.Matrix.M[3][2] = 0.0f;
+    m.Matrix.M[3][3] = 1.0f;
     mUVProjMat = mProjMat * m;
 
-    m.Unknown00[0][0] = 2.0f / (mDXR - mDXL);
-    m.Unknown00[0][1] = 0.0f;
-    m.Unknown00[0][2] = 0.0f;
-    m.Unknown00[0][3] = -(mDXR + mDXL) / (mDXR - mDXL);
-    m.Unknown00[1][0] = 0.0f;
-    m.Unknown00[1][1] = -2.0f / (mDYU - mDYD);
-    m.Unknown00[1][2] = 0.0f;
-    m.Unknown00[1][3] = (mDYU + mDYD) / (mDYU - mDYD);
-    m.Unknown00[2][0] = 0.0f;
-    m.Unknown00[2][1] = 0.0f;
-    m.Unknown00[2][2] = 0.0f;
-    m.Unknown00[2][3] = 1.0f;
-    m.Unknown00[3][0] = 0.0f;
-    m.Unknown00[3][1] = 0.0f;
-    m.Unknown00[3][2] = 0.0f;
-    m.Unknown00[3][3] = 1.0f;
+    m.Matrix.M[0][0] = 2.0f / (mDXR - mDXL);
+    m.Matrix.M[0][1] = 0.0f;
+    m.Matrix.M[0][2] = 0.0f;
+    m.Matrix.M[0][3] = -(mDXR + mDXL) / (mDXR - mDXL);
+    m.Matrix.M[1][0] = 0.0f;
+    m.Matrix.M[1][1] = -2.0f / (mDYU - mDYD);
+    m.Matrix.M[1][2] = 0.0f;
+    m.Matrix.M[1][3] = (mDYU + mDYD) / (mDYU - mDYD);
+    m.Matrix.M[2][0] = 0.0f;
+    m.Matrix.M[2][1] = 0.0f;
+    m.Matrix.M[2][2] = 0.0f;
+    m.Matrix.M[2][3] = 1.0f;
+    m.Matrix.M[3][0] = 0.0f;
+    m.Matrix.M[3][1] = 0.0f;
+    m.Matrix.M[3][2] = 0.0f;
+    m.Matrix.M[3][3] = 1.0f;
     mTUVProjMat = mProjMat * m;
 
     mTUVScale.x = mShadowTexWidth * 0.5f;

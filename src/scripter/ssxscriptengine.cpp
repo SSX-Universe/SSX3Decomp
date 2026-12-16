@@ -3010,10 +3010,10 @@ void cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int anchorIndex,
         return;
     }
     tInstanceRecord* instance = cWorld::m_pTheWorld->getInstanceResource(id);
-    pos = t4Vector(instance->m_fmTransform.Unknown00[3][0], instance->m_fmTransform.Unknown00[3][1], instance->m_fmTransform.Unknown00[3][2],
-                   1.0f);
-    yaw = EA::Math::fATan2(instance->m_fmTransform.Unknown00[0][1], instance->m_fmTransform.Unknown00[0][0]);
-    pitch = EA::Math::fASin(instance->m_fmTransform.Unknown00[0][2]);
+    pos = t4Vector(instance->m_fmTransform.Matrix.M[3][0], instance->m_fmTransform.Matrix.M[3][1],
+                   instance->m_fmTransform.Matrix.M[3][2], 1.0f);
+    yaw = EA::Math::fATan2(instance->m_fmTransform.Matrix.M[0][1], instance->m_fmTransform.Matrix.M[0][0]);
+    pitch = EA::Math::fASin(instance->m_fmTransform.Matrix.M[0][2]);
     roll = 0.0f;
     if (offset != 0) {
         t4Matrix transform = instance->m_fmTransform;

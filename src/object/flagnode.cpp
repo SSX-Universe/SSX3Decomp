@@ -330,8 +330,8 @@ void cFlagSet::render()
                 const t4Matrix& transform = instance->m_fmTransform;
                 t4Matrix texMatrix;
                 texMatrix.setIdentity();
-                texMatrix.Unknown00[3][0] = mScrollU;
-                texMatrix.Unknown00[3][1] = mScrollV;
+                texMatrix.Matrix.M[3][0] = mScrollU;
+                texMatrix.Matrix.M[3][1] = mScrollV;
                 if (mGridMesh != 0) {
                     mGridMesh->Render(&transform, (const tMaterialBlockRecord*)instance->m_MaterialBlock,
                                       &texMatrix);

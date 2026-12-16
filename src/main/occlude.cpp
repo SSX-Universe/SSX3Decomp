@@ -59,7 +59,7 @@ INCLUDE_ASM("main/occlude", updateView__13cOcclusionManRC9tBoundBox);
 // The view matrix's translation row, by value.
 static inline t4Vector viewPosition()
 {
-    return *reinterpret_cast<const t4Vector*>(&cGraphicsMan::TheGraphicsMan->GetView().Unknown00[3][0]);
+    return static_cast<const t4Vector&>(cGraphicsMan::TheGraphicsMan->GetView().Rows.Offset);
 }
 
 // The squared 3D distance between two points (VU0 inline asm, like the EA::Math helpers in include/vector.h).

@@ -44,10 +44,10 @@ void cPlants::update()
 
         t4Matrix& mat = m_meshDeformationMatrixList[i];
         mat = t4Matrix::Identity;
-        mat.Unknown00[2][0] += EA::Math::fSin(m_SwayDirection * 0.017453294f) * sway;
-        mat.Unknown00[2][1] += EA::Math::fCos(m_SwayDirection * 0.017453294f) * sway;
-        branch.Unknown00[0][2] += rise * EA::Math::fSin(m_BranchDirection * 0.017453294f);
-        branch.Unknown00[1][2] += rise * EA::Math::fCos(m_BranchDirection * 0.017453294f);
+        mat.Matrix.M[2][0] += EA::Math::fSin(m_SwayDirection * 0.017453294f) * sway;
+        mat.Matrix.M[2][1] += EA::Math::fCos(m_SwayDirection * 0.017453294f) * sway;
+        branch.Matrix.M[0][2] += rise * EA::Math::fSin(m_BranchDirection * 0.017453294f);
+        branch.Matrix.M[1][2] += rise * EA::Math::fCos(m_BranchDirection * 0.017453294f);
         mat = branch * mat;
     }
 }

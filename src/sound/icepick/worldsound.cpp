@@ -156,7 +156,7 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
         }
     }
 
-    const float* position = audio->Instance->m_fmTransform.Unknown00[3];
+    const float* position = audio->Instance->m_fmTransform.Matrix.M[3];
     min.x += position[0];
     min.y += position[1];
     min.z += position[2];

@@ -55,7 +55,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", TriggerGridAudioNode__11cWorldSoundRC8
 // center, offset, dist and vol are shared by the cases: retail keeps each in one stack slot or register.
 void cWorldSound::TriggerGridAudioNode(const t4Vector& position, int view, tInstanceAudio* audio)
 {
-    const float* instPos = audio->Instance->m_fmTransform.Unknown00[3];
+    const float* instPos = audio->Instance->m_fmTransform.Matrix.M[3];
     t3Vector origin;
     tAudioVolume* volumes[4];
     t3Vector center;

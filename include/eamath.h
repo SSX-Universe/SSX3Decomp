@@ -378,22 +378,22 @@ inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
     EA::Math::fSinCos(rot.z, sz, cz);
     float sxsy = sx * sy;
     float cxsz = cx * sz;
-    Unknown00[0][0] = cy * cz;
-    Unknown00[0][1] = -cy * sz;
-    Unknown00[0][2] = sy;
-    Unknown00[0][3] = 0.0f;
-    Unknown00[1][0] = sxsy * cz + cxsz;
-    Unknown00[1][1] = cx * cz - sxsy * sz;
-    Unknown00[1][2] = -sx * cy;
-    Unknown00[1][3] = 0.0f;
-    Unknown00[2][0] = sx * sz - cx * sy * cz;
-    Unknown00[2][1] = cxsz * sy + sx * cz;
-    Unknown00[2][2] = cx * cy;
-    Unknown00[2][3] = 0.0f;
-    Unknown00[3][0] = pos.x;
-    Unknown00[3][1] = pos.y;
-    Unknown00[3][2] = pos.z;
-    Unknown00[3][3] = 1.0f;
+    Matrix.M[0][0] = cy * cz;
+    Matrix.M[0][1] = -cy * sz;
+    Matrix.M[0][2] = sy;
+    Matrix.M[0][3] = 0.0f;
+    Matrix.M[1][0] = sxsy * cz + cxsz;
+    Matrix.M[1][1] = cx * cz - sxsy * sz;
+    Matrix.M[1][2] = -sx * cy;
+    Matrix.M[1][3] = 0.0f;
+    Matrix.M[2][0] = sx * sz - cx * sy * cz;
+    Matrix.M[2][1] = cxsz * sy + sx * cz;
+    Matrix.M[2][2] = cx * cy;
+    Matrix.M[2][3] = 0.0f;
+    Matrix.M[3][0] = pos.x;
+    Matrix.M[3][1] = pos.y;
+    Matrix.M[3][2] = pos.z;
+    Matrix.M[3][3] = 1.0f;
 }
 
 inline void t4Matrix::makeAnimDerivMat(const t3Vector& rot)
@@ -401,22 +401,22 @@ inline void t4Matrix::makeAnimDerivMat(const t3Vector& rot)
     float sy, cy, sz, cz;
     EA::Math::fSinCos(rot.y, sy, cy);
     EA::Math::fSinCos(rot.z, sz, cz);
-    Unknown00[0][0] = cy * cz;
-    Unknown00[0][1] = -cy * sz;
-    Unknown00[0][2] = sy;
-    Unknown00[0][3] = 0.0f;
-    Unknown00[1][0] = sz;
-    Unknown00[1][1] = cz;
-    Unknown00[1][2] = 0.0f;
-    Unknown00[1][3] = 0.0f;
-    Unknown00[2][0] = 0.0f;
-    Unknown00[2][1] = 0.0f;
-    Unknown00[2][2] = 1.0f;
-    Unknown00[2][3] = 0.0f;
-    Unknown00[3][0] = 0.0f;
-    Unknown00[3][1] = 0.0f;
-    Unknown00[3][2] = 0.0f;
-    Unknown00[3][3] = 1.0f;
+    Matrix.M[0][0] = cy * cz;
+    Matrix.M[0][1] = -cy * sz;
+    Matrix.M[0][2] = sy;
+    Matrix.M[0][3] = 0.0f;
+    Matrix.M[1][0] = sz;
+    Matrix.M[1][1] = cz;
+    Matrix.M[1][2] = 0.0f;
+    Matrix.M[1][3] = 0.0f;
+    Matrix.M[2][0] = 0.0f;
+    Matrix.M[2][1] = 0.0f;
+    Matrix.M[2][2] = 1.0f;
+    Matrix.M[2][3] = 0.0f;
+    Matrix.M[3][0] = 0.0f;
+    Matrix.M[3][1] = 0.0f;
+    Matrix.M[3][2] = 0.0f;
+    Matrix.M[3][3] = 1.0f;
 }
 
 // The rotation by angle about axis (PSP tquat::setrotation): *this = tQuaternion(cos, sin * axis).
@@ -438,22 +438,22 @@ inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
     float sx = s * axis.x;
     float sy = s * axis.y;
     float sz = s * axis.z;
-    Unknown00[0][0] = tx * axis.x + c;
-    Unknown00[1][0] = tx * axis.y + sz;
-    Unknown00[2][0] = tx * axis.z - sy;
-    Unknown00[3][0] = 0.0f;
-    Unknown00[0][1] = ty * axis.x - sz;
-    Unknown00[1][1] = ty * axis.y + c;
-    Unknown00[2][1] = ty * axis.z + sx;
-    Unknown00[3][1] = 0.0f;
-    Unknown00[0][2] = tz * axis.x + sy;
-    Unknown00[1][2] = tz * axis.y - sx;
-    Unknown00[2][2] = tz * axis.z + c;
-    Unknown00[3][2] = 0.0f;
-    Unknown00[0][3] = 0.0f;
-    Unknown00[1][3] = 0.0f;
-    Unknown00[2][3] = 0.0f;
-    Unknown00[3][3] = 1.0f;
+    Matrix.M[0][0] = tx * axis.x + c;
+    Matrix.M[1][0] = tx * axis.y + sz;
+    Matrix.M[2][0] = tx * axis.z - sy;
+    Matrix.M[3][0] = 0.0f;
+    Matrix.M[0][1] = ty * axis.x - sz;
+    Matrix.M[1][1] = ty * axis.y + c;
+    Matrix.M[2][1] = ty * axis.z + sx;
+    Matrix.M[3][1] = 0.0f;
+    Matrix.M[0][2] = tz * axis.x + sy;
+    Matrix.M[1][2] = tz * axis.y - sx;
+    Matrix.M[2][2] = tz * axis.z + c;
+    Matrix.M[3][2] = 0.0f;
+    Matrix.M[0][3] = 0.0f;
+    Matrix.M[1][3] = 0.0f;
+    Matrix.M[2][3] = 0.0f;
+    Matrix.M[3][3] = 1.0f;
 }
 
 inline void t4Matrix::rotate(const t4Vector& axis, float angle)

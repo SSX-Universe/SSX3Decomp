@@ -29,7 +29,7 @@
 
 #ifdef SKIP_ASM
 // The matrix's third row (t4mat::getZAxis in the PSP build).
-static inline t4Vector zAxis(const t4Matrix& m) { return *reinterpret_cast<const t4Vector*>(m.Unknown00[2]); }
+static inline t4Vector zAxis(const t4Matrix& m) { return static_cast<const t4Vector&>(m.Rows.ZAxis); }
 
 // An air spin adjustment of more than five degrees is under way.
 static inline bool isAirAdjusting(float adjust) { return EA::Math::fAbs(adjust) > deg2rad(5.0f); }
@@ -80,7 +80,7 @@ void cAirMotion::step()
                 alignRiderAxis(AirPredictor->getLandNormal(), t4Vector::Zero, blend, maxAngle);
             } else if (AirPredictor->getLandNormal().z < 0.3f || IsLandVelAlign) {
                 t4Vector direction = AirPredictor->getLandVelocity();
-                t4Vector front = *reinterpret_cast<const t4Vector*>(Transform.Unknown00[1]);
+                t4Vector front = static_cast<const t4Vector&>(Transform.Rows.YAxis);
                 if (direction * front < 0.0f) {
                     direction *= -1.0f;
                 }

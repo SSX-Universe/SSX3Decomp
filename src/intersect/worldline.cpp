@@ -165,7 +165,7 @@ INCLUDE_ASM("intersect/worldline", IntersectSubPatch__C10cWorldLinePC12tPatchRec
 // Component k of the four rows.
 static inline t4Vector SubPatchColumn(const t4Matrix& rows, int k)
 {
-    return t4Vector(rows.Unknown00[0][k], rows.Unknown00[1][k], rows.Unknown00[2][k], rows.Unknown00[3][k]);
+    return t4Vector(rows.Matrix.M[0][k], rows.Matrix.M[1][k], rows.Matrix.M[2][k], rows.Matrix.M[3][k]);
 }
 
 // Refines (u, v) by four Newton steps on the patch towards the line. Each step solves [dP/du dP/dv -dp] * delta =

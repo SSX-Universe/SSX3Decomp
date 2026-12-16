@@ -150,27 +150,27 @@ const t4Matrix* cUVScrollModifier::getTextureMat(t4Matrix& mat) const
         float sx = s * Axis.x;
         float sy = s * Axis.y;
         float sz = s * Axis.z;
-        mat.Unknown00[0][0] = tx * Axis.x + c;
-        mat.Unknown00[1][0] = tx * Axis.y + sz;
-        mat.Unknown00[2][0] = tx * Axis.z - sy;
-        mat.Unknown00[3][0] = 0.0f;
-        mat.Unknown00[0][1] = ty * Axis.x - sz;
-        mat.Unknown00[1][1] = ty * Axis.y + c;
-        mat.Unknown00[2][1] = ty * Axis.z + sx;
-        mat.Unknown00[3][1] = 0.0f;
-        mat.Unknown00[0][2] = tz * Axis.x + sy;
-        mat.Unknown00[1][2] = tz * Axis.y - sx;
-        mat.Unknown00[2][2] = tz * Axis.z + c;
-        mat.Unknown00[3][2] = 0.0f;
-        mat.Unknown00[0][3] = 0.0f;
-        mat.Unknown00[1][3] = 0.0f;
-        mat.Unknown00[2][3] = 0.0f;
-        mat.Unknown00[3][3] = 1.0f;
+        mat.Matrix.M[0][0] = tx * Axis.x + c;
+        mat.Matrix.M[1][0] = tx * Axis.y + sz;
+        mat.Matrix.M[2][0] = tx * Axis.z - sy;
+        mat.Matrix.M[3][0] = 0.0f;
+        mat.Matrix.M[0][1] = ty * Axis.x - sz;
+        mat.Matrix.M[1][1] = ty * Axis.y + c;
+        mat.Matrix.M[2][1] = ty * Axis.z + sx;
+        mat.Matrix.M[3][1] = 0.0f;
+        mat.Matrix.M[0][2] = tz * Axis.x + sy;
+        mat.Matrix.M[1][2] = tz * Axis.y - sx;
+        mat.Matrix.M[2][2] = tz * Axis.z + c;
+        mat.Matrix.M[3][2] = 0.0f;
+        mat.Matrix.M[0][3] = 0.0f;
+        mat.Matrix.M[1][3] = 0.0f;
+        mat.Matrix.M[2][3] = 0.0f;
+        mat.Matrix.M[3][3] = 1.0f;
     } else {
         mat.setIdentity();
     }
-    mat.Unknown00[3][0] = UV.x;
-    mat.Unknown00[3][1] = UV.y;
+    mat.Matrix.M[3][0] = UV.x;
+    mat.Matrix.M[3][1] = UV.y;
     return &mat;
 }
 #endif
