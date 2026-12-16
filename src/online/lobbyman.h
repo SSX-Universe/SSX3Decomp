@@ -179,23 +179,26 @@ struct tNetAccount {
     // inlined there.
     tNetAccount();
 
-    /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
-    /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword
-    /* 0x08 */ cBXString Unknown08; // shown masked in EnterConfirmPassword
-    /* 0x0C */ cBXString Unknown0C; // e-mail
-    /* 0x10 */ cBXString Unknown10;
-    /* 0x14 */ cBXString Unknown14[4]; // the account names offered in place of a taken one
-    /* 0x24 */ int Unknown24;          // how many of them
-    /* 0x28 */ int Unknown28; // the LBMonth entry's data
-    /* 0x2C */ int Unknown2C; // the LBDay entry's data
-    /* 0x30 */ int Unknown30; // the LBYear entry
-    /* 0x34 */ int Unknown34; // the LBGender entry's data
-    /* 0x38 */ int Unknown38; // LBInformYesNo
-    /* 0x3C */ int Unknown3C; // LBShareInfoYesNo
-    /* 0x40 */ int Unknown40; // LBLegalYesNo
-    /* 0x44 */ int Unknown44; // set when the matching detail has changed
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
+    // Descriptive names, from the tag fields createAccount and editAccount send (NAME, PASS, MAIL, PMAIL, BORN,
+    // GEND, SPAM, CHNG) and the create screens' widgets.
+    /* 0x00 */ cBXString Name; // shown in EnterAccountName
+    /* 0x04 */ cBXString Password; // shown masked in EnterPassword
+    /* 0x08 */ cBXString ConfirmPassword; // shown masked in EnterConfirmPassword
+    /* 0x0C */ cBXString Mail;
+    /* 0x10 */ cBXString ParentMail; // the parent's e-mail, asked for when the lobby replies 'pmal'
+    /* 0x14 */ cBXString NameOptions[4]; // the account names offered in place of a taken one (readNameOptions)
+    /* 0x24 */ int NumNameOptions;          // how many of them
+    /* 0x28 */ int BirthMonth; // the LBMonth entry's data
+    /* 0x2C */ int BirthDay; // the LBDay entry's data
+    /* 0x30 */ int BirthYear; // the LBYear entry
+    /* 0x34 */ int Gender; // the LBGender entry's data; nonzero is 'F'
+    /* 0x38 */ int Inform; // LBInformYesNo; the first SPAM letter
+    /* 0x3C */ int ShareInfo; // LBShareInfoYesNo; the second SPAM letter
+    /* 0x40 */ int Legal; // LBLegalYesNo
+    // Set when the matching detail has changed (editAccount sends only those).
+    /* 0x44 */ int PasswordChanged; // CHNG
+    /* 0x48 */ int SpamChanged; // SPAM
+    /* 0x4C */ int MailChanged; // MAIL
 };
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code

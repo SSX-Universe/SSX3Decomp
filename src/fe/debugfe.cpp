@@ -1595,16 +1595,16 @@ void cDebugLobbyScreen::createAccount(const char* first, const char* second)
     Unknown1C08 = second;
     Unknown0004 = 4;
     tNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
-    account->Unknown00 = first;
-    account->Unknown04 = second;
-    account->Unknown08 = second;
-    account->Unknown0C = "please@get.lost";
-    account->Unknown30 = 1950;
-    account->Unknown34 = 1;
-    account->Unknown28 = 1;
-    account->Unknown3C = 0;
-    account->Unknown38 = 0;
-    account->Unknown2C = 1;
+    account->Name = first;
+    account->Password = second;
+    account->ConfirmPassword = second;
+    account->Mail = "please@get.lost";
+    account->BirthYear = 1950;
+    account->Gender = 1;
+    account->BirthMonth = 1;
+    account->ShareInfo = 0;
+    account->Inform = 0;
+    account->BirthDay = 1;
     LobbyMan::mLobbyMan->createAccount(account);
 }
 #endif

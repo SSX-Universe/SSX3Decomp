@@ -862,16 +862,16 @@ void LobbyMan::createAccount(tNetAccount* account)
     char spam[0x10];
     char gender[0x10];
     char born[0x10];
-    sprintf(spam, "%c%c", account->Unknown38 ? 'Y' : 'N', account->Unknown3C ? 'Y' : 'N');
-    sprintf(gender, "%c", account->Unknown34 ? 'F' : 'M');
-    sprintf(born, "%4d%02d%02d", account->Unknown30, account->Unknown28, account->Unknown2C);
+    sprintf(spam, "%c%c", account->Inform ? 'Y' : 'N', account->ShareInfo ? 'Y' : 'N');
+    sprintf(gender, "%c", account->Gender ? 'F' : 'M');
+    sprintf(born, "%4d%02d%02d", account->BirthYear, account->BirthMonth, account->BirthDay);
     request[0] = 0;
-    TagFieldSetString(request, sizeof(request), "NAME", account->Unknown00);
-    TagFieldSetString(request, sizeof(request), "PASS", account->Unknown04);
+    TagFieldSetString(request, sizeof(request), "NAME", account->Name);
+    TagFieldSetString(request, sizeof(request), "PASS", account->Password);
     TagFieldSetString(request, sizeof(request), "SPAM", spam);
-    TagFieldSetString(request, sizeof(request), "MAIL", account->Unknown0C);
-    if (account->Unknown10.length() != 0) {
-        TagFieldSetString(request, sizeof(request), "PMAIL", account->Unknown10);
+    TagFieldSetString(request, sizeof(request), "MAIL", account->Mail);
+    if (account->ParentMail.length() != 0) {
+        TagFieldSetString(request, sizeof(request), "PMAIL", account->ParentMail);
     }
     int type = 0xCA;
     TagFieldSetString(request, sizeof(request), "GEND", gender);
@@ -896,7 +896,7 @@ void LobbyMan::readNameOptions(LobbyApiMsgT* msg)
 
     TagFieldGetString(TagFieldFind(msg->Data, "OPTS"), options, sizeof(options), "");
     cursor = options;
-    Unknown260.Unknown24 = 0;
+    Unknown260.NumNameOptions = 0;
     if (options[0] != 0) {
         do {
             start = cursor;
@@ -908,8 +908,8 @@ void LobbyMan::readNameOptions(LobbyApiMsgT* msg)
                     *cursor++ = 0;
                 }
             }
-            Unknown260.Unknown14[Unknown260.Unknown24++] = start;
-        } while ((*cursor != 0) && (Unknown260.Unknown24 < 4));
+            Unknown260.NameOptions[Unknown260.NumNameOptions++] = start;
+        } while ((*cursor != 0) && (Unknown260.NumNameOptions < 4));
     }
 }
 #endif
@@ -946,16 +946,16 @@ void LobbyMan::editAccount(tNetAccount* account)
     char spam[0x10];
     request[0] = 0;
     TagFieldSetString(request, sizeof(request), "NAME", Unknown48);
-    if (account->Unknown44) {
+    if (account->PasswordChanged) {
         TagFieldSetString(request, sizeof(request), "PASS", Unknown4C);
-        TagFieldSetString(request, sizeof(request), "CHNG", account->Unknown04);
+        TagFieldSetString(request, sizeof(request), "CHNG", account->Password);
     }
-    if (account->Unknown48) {
-        sprintf(spam, "%c%c", account->Unknown38 ? 'Y' : 'N', account->Unknown3C ? 'Y' : 'N');
+    if (account->SpamChanged) {
+        sprintf(spam, "%c%c", account->Inform ? 'Y' : 'N', account->ShareInfo ? 'Y' : 'N');
         TagFieldSetString(request, sizeof(request), "SPAM", spam);
     }
-    if (account->Unknown4C) {
-        TagFieldSetString(request, sizeof(request), "MAIL", account->Unknown0C);
+    if (account->MailChanged) {
+        TagFieldSetString(request, sizeof(request), "MAIL", account->Mail);
     }
     sendRequest(5, 'edit', request, LobbyFunctor<&LobbyMan::onaccountedited>::invoke, 20.0f);
     int type = 0xCD;
@@ -1114,13 +1114,13 @@ inline void LobbyMan::onauthentication(LobbyApiMsgT* msg)
             Unknown70[numpersonas++] = name;
         }
         TagFieldGetString(TagFieldFind(msg->Data, "MAIL"), mail, 256, "");
-        Unknown2B0.Unknown0C = mail;
+        Unknown2B0.Mail = mail;
         TagFieldGetString(TagFieldFind(msg->Data, "SPAM"), spam, 3, "");
-        Unknown2B0.Unknown38 = spam[0] == 'Y';
-        Unknown2B0.Unknown3C = spam[1] == 'Y';
-        Unknown2B0.Unknown00 = Unknown48;
-        Unknown2B0.Unknown04 = Unknown4C;
-        Unknown2B0.Unknown08 = Unknown4C;
+        Unknown2B0.Inform = spam[0] == 'Y';
+        Unknown2B0.ShareInfo = spam[1] == 'Y';
+        Unknown2B0.Name = Unknown48;
+        Unknown2B0.Password = Unknown4C;
+        Unknown2B0.ConfirmPassword = Unknown4C;
         const char* field = TagFieldFind(msg->Data, "CPAT");
         if (field != 0) {
             char text[256];
@@ -2407,18 +2407,18 @@ INCLUDE_ASM("online/lobbyman", resetAccount__8LobbyMan);
 // Clears the account being entered and sets its defaults (born 1 January 1985).
 void LobbyMan::resetAccount()
 {
-    Unknown260.Unknown00.release();
-    Unknown260.Unknown04.release();
-    Unknown260.Unknown08.release();
-    Unknown260.Unknown0C.release();
-    Unknown260.Unknown10.release();
-    Unknown260.Unknown38 = 1;
-    Unknown260.Unknown3C = 1;
-    Unknown260.Unknown28 = 1;
-    Unknown260.Unknown34 = 0;
-    Unknown260.Unknown2C = 1;
-    Unknown260.Unknown30 = 1985;
-    Unknown260.Unknown40 = 0;
+    Unknown260.Name.release();
+    Unknown260.Password.release();
+    Unknown260.ConfirmPassword.release();
+    Unknown260.Mail.release();
+    Unknown260.ParentMail.release();
+    Unknown260.Inform = 1;
+    Unknown260.ShareInfo = 1;
+    Unknown260.BirthMonth = 1;
+    Unknown260.Gender = 0;
+    Unknown260.BirthDay = 1;
+    Unknown260.BirthYear = 1985;
+    Unknown260.Legal = 0;
 }
 #endif
 

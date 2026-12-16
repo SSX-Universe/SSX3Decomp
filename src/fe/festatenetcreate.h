@@ -191,16 +191,17 @@ public:
     virtual int onNetEvent(int event, void* data); // descriptive name
 
     bool validateRoomName(); // false, with a popup, while the room has no name (unnamed)
-    const char* getRoomName() { return Unknown6DC; }   
-    const char* getChannelName() { return Unknown6E0; }
-    const char* getPassword() { return Unknown6E4; }   
+    const char* getRoomName() { return mRoomName; }   
+    const char* getChannelName() { return mChannelName; }
+    const char* getPassword() { return mPassword; }   
 
-    /* 0x6D0 */ cUIThing* Unknown6D0; // "EnterRoomName"
-    /* 0x6D4 */ cUIThing* Unknown6D4; // "EnterPassword"
-    /* 0x6D8 */ cUIThing* Unknown6D8; // "LBChannelName"
-    /* 0x6DC */ cBXString Unknown6DC; // the room name
-    /* 0x6E0 */ cBXString Unknown6E0; // the channel name, from the LBChannelName list
-    /* 0x6E4 */ cBXString Unknown6E4; // the room password
+    // Descriptive names, from the widgets and what the code does with them.
+    /* 0x6D0 */ cUIThing* mpRoomNameInput; // "EnterRoomName"
+    /* 0x6D4 */ cUIThing* mpPasswordInput; // "EnterPassword"
+    /* 0x6D8 */ cUIThing* mpChannelListBox; // "LBChannelName"
+    /* 0x6DC */ cBXString mRoomName; // the room name
+    /* 0x6E0 */ cBXString mChannelName; // the channel name, from the LBChannelName list
+    /* 0x6E4 */ cBXString mPassword; // the room password
 };
 
 // The lobby menu (allocation tag "cFEStateLobbyMenu", 0xB84 bytes). Only what decompiled code uses is declared.
@@ -240,28 +241,29 @@ public:
     void showRoomPlayers(int room); // fills the player list
     void showPlayerListArrows(); // shows the player list's scroll arrows
 
-    /* 0x6D0 */ cUIMenu* Unknown6D0; // "MenuPlayers"
-    /* 0x6D4 */ cUIMenu* Unknown6D4; // "MenuRoomMenus"
-    /* 0x6D8 */ cUIText* Unknown6D8[10]; // "TextPlayer%d"
-    /* 0x700 */ cUIText* Unknown700; // "TextCreateRoom"
-    /* 0x704 */ cUIText* Unknown704; // "3inroom"
+    // Descriptive names, from the widgets and what the code does with them.
+    /* 0x6D0 */ cUIMenu* mpPlayersMenu; // "MenuPlayers"
+    /* 0x6D4 */ cUIMenu* mpRoomMenusMenu; // "MenuRoomMenus"
+    /* 0x6D8 */ cUIText* mpPlayerTexts[10]; // "TextPlayer%d"
+    /* 0x700 */ cUIText* mpCreateRoomText; // "TextCreateRoom"
+    /* 0x704 */ cUIText* mpInRoomText; // "3inroom"
     /* 0x708 */ cUIListBox* mChannelLists[4]; // descriptive name: Beginner, Voice, Advanced, Expert
     /* 0x718 */ cUIThing* mChannelPairs[4]; // descriptive name
-    /* 0x728 */ cUIThing* Unknown728; // "player up"
-    /* 0x72C */ cUIThing* Unknown72C; // "player down"
-    /* 0x730 */ cUIThing* Unknown730[4]; // their arrows
-    /* 0x740 */ cUIThing* Unknown740[4]; // their locks
-    /* 0x750 */ unsigned int Unknown750[4]; // the selected entry of each list
+    /* 0x728 */ cUIThing* mpPlayerUpArrow; // "player up"
+    /* 0x72C */ cUIThing* mpPlayerDownArrow; // "player down"
+    /* 0x730 */ cUIThing* mpChannelArrows[4]; // their arrows
+    /* 0x740 */ cUIThing* mpChannelLocks[4]; // their locks
+    /* 0x750 */ unsigned int mChannelSelection[4]; // the selected entry of each list
     /* 0x760 */ int Unknown760;
     /* 0x764 */ int Unknown764;
     /* 0x768 */ int Unknown768;
     /* 0x76C */ cBXString Unknown76C;
     /* 0x770 */ int Unknown770; // set when a room is joined with a password
     /* 0x774 */ int Unknown774;
-    /* 0x778 */ int Unknown778; // the first player shown
-    /* 0x77C */ int Unknown77C; // the number of players
-    /* 0x780 */ unsigned short Unknown780[0x200]; // the room password prompt
-    /* 0xB80 */ cBXString Unknown0B80; // the room being joined
+    /* 0x778 */ int mFirstPlayer; // the first player shown
+    /* 0x77C */ int mNumPlayers; // the number of players
+    /* 0x780 */ unsigned short mPasswordPrompt[0x200]; // the room password prompt
+    /* 0xB80 */ cBXString mJoinRoomName; // the room being joined
 };
 
 

@@ -90,8 +90,8 @@ struct tNetPlayer {
 // What the chat window's message handler passes (no source name).
 struct tChatMessage {
     /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ cBXString Unknown08; // who said it
-    /* 0x0C */ cBXString Unknown0C; // the text
+    /* 0x08 */ cBXString Name; // who said it (ChatEvent's members)
+    /* 0x0C */ cBXString Text;
 };
 
 void usprintf(unsigned short* dest, const char* format, ...);
@@ -2181,9 +2181,9 @@ void cFEStateChatRoom::addChatMessage(tChatMessage* message)
         unsigned short selected = mpChatTextScroll->mSelectedIndex;
         unsigned short linesOffset = mpChatTextScroll->mLinesOffset;
         bool empty = lineSize == 0;
-        cBXString line(message->Unknown08);
+        cBXString line(message->Name);
         line += ": ";
-        line += message->Unknown0C;
+        line += message->Text;
         mpChatTextScroll->addAsciiString(line);
         keepScrollPosition(mpChatTextScroll, 0x40, 6, lineSize, selected, linesOffset, empty, true);
     }
