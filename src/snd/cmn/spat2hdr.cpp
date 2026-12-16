@@ -57,27 +57,27 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* hdr, SNDSA
             vals[5] = rec.tagval;
         } else if (rec.tagtype == 152) {
             out->ptsdata[0] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[0], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[0], rec.tagptr, rec.tagsize);
             out->tsdatasize[0] = rec.tagsize;
         } else if (rec.tagtype == 153) {
             out->ptsdata[1] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[1], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[1], rec.tagptr, rec.tagsize);
             out->tsdatasize[1] = rec.tagsize;
         } else if (rec.tagtype == 154) {
             out->ptsdata[2] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[2], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[2], rec.tagptr, rec.tagsize);
             out->tsdatasize[2] = rec.tagsize;
         } else if (rec.tagtype == 155) {
             out->ptsdata[3] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[3], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[3], rec.tagptr, rec.tagsize);
             out->tsdatasize[3] = rec.tagsize;
         } else if (rec.tagtype == 164) {
             out->ptsdata[4] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[4], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[4], rec.tagptr, rec.tagsize);
             out->tsdatasize[4] = rec.tagsize;
         } else if (rec.tagtype == 165) {
             out->ptsdata[5] = SNDMEMI_allocz(rec.tagsize);
-            func_003C51E8(out->ptsdata[5], rec.tagptr, rec.tagsize);
+            SNDI_memcpy(out->ptsdata[5], rec.tagptr, rec.tagsize);
             out->tsdatasize[5] = rec.tagsize;
         } else if (rec.tagtype == 0x80) {
             out->platformver = rec.tagval;

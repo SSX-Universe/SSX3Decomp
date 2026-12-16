@@ -9,7 +9,7 @@ INCLUDE_ASM("snd/mix/sfsrc", SFILTER_src__FPviT0T0i);
 int SFILTER_src(void* pstate, int count, void* unused, void* dest, int requester)
 {
     SRCSTATE* object = (SRCSTATE*)pstate;
-    func_003C51E8(dest, object->data, count * 4);
+    SNDI_memcpy(dest, object->data, count * 4);
     object->data += count * 4;
     return count;
 }

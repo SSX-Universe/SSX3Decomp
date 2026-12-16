@@ -217,7 +217,7 @@ void SNDMIXI_modlapifxadd(int frames)
 
     memset(done, 0, 0x18);
     if (sndmix.Unknown14 != 0) {
-        func_003C51E8((void*)sndmix.Unknown14, &sndfx, frames * 4);
+        SNDI_memcpy((void*)sndmix.Unknown14, &sndfx, frames * 4);
         memset(&sndfx, 0, frames * 4);
         return;
     }
@@ -445,7 +445,7 @@ void MIX_initreverb(int outputRate, unsigned char* data)
 
     MIX_restorereverb();
     SNDMIXfxv2inited = 1;
-    func_003C51E8(&filehead, data, 0x38);
+    SNDI_memcpy(&filehead, data, 0x38);
     n = sndmix.mc.Unknown5 - 1;
     if (SNDI_getb(&filehead.Counts[n], 4) != 0) {
         validstructoutputs = sndmix.mc.Unknown5;

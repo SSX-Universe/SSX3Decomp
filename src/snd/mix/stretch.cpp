@@ -93,14 +93,14 @@ void applyaction(TIMESTRETCHSTATE* ts, float** ppsampledata, int delta)
         nextBlock = prevBlock + ts->windowsize * 4;
     }
     if (delta == 0) {
-        func_003C51E8(&ts->output[0], prevBlock, ts->windowsize * 4);
+        SNDI_memcpy(&ts->output[0], prevBlock, ts->windowsize * 4);
         ts->framesleft = ts->framesleft - ts->windowsize;
         ts->outputsamples = ts->windowsize;
         *ppsampledata = (float*)nextBlock;
     } else {
         if (delta > 0) {
             int deltaBytes = delta * 4;
-            func_003C51E8(&ts->output[0], prevBlock, deltaBytes);
+            SNDI_memcpy(&ts->output[0], prevBlock, deltaBytes);
             crossfade((float*)prevBlock, (float*)nextBlock, &ts->output[delta], ts->windowsize, delta);
             ts->framesleft = ts->framesleft - ts->windowsize;
             ts->outputsamples = ts->windowsize + delta;
@@ -109,7 +109,7 @@ void applyaction(TIMESTRETCHSTATE* ts, float** ppsampledata, int delta)
             int blockLen, consumed, n;
             crossfade((float*)prevBlock, (float*)nextBlock, &ts->output[0], ts->windowsize, delta);
             blockLen = ts->windowsize;
-            func_003C51E8(&ts->output[blockLen], nextBlock - delta * 4, (blockLen + delta) * 4);
+            SNDI_memcpy(&ts->output[blockLen], nextBlock - delta * 4, (blockLen + delta) * 4);
             n = ts->windowsize;
             consumed = n * 2;
             ts->framesleft = ts->framesleft - consumed;
@@ -130,7 +130,7 @@ int transferframes(TIMESTRETCHSTATE* ts, int* poutputframes, float** ppoutputdat
     if (count >= *poutputframes) {
         count = *poutputframes;
     }
-    func_003C51E8(*ppoutputdata, &ts->output[ts->outputstart], count * 4);
+    SNDI_memcpy(*ppoutputdata, &ts->output[ts->outputstart], count * 4);
     ts->outputstart += count;
     ts->outputsamples -= count;
     *poutputframes -= count;
@@ -205,7 +205,7 @@ int stretch(void* pstate, int cnt, float* buf, float* dst)
         total += transferframes(ts, &cnt, &dst);
     }
     if (shift > 0) {
-        func_003C51E8(&ts->input[0], buf, ts->windowsize * 4);
+        SNDI_memcpy(&ts->input[0], buf, ts->windowsize * 4);
         ts->inputsamples = ts->windowsize;
         buf += ts->windowsize;
     }
@@ -214,7 +214,7 @@ int stretch(void* pstate, int cnt, float* buf, float* dst)
         if (n >= cnt)
             n = cnt;
         total += n;
-        func_003C51E8(dst, buf, n * 4);
+        SNDI_memcpy(dst, buf, n * 4);
         ts->framesleft -= n;
     }
     return total;

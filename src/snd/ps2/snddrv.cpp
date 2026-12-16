@@ -374,7 +374,7 @@ void SNDDRV_iopcall(int number, void* source, int size)
     int mode = number == 2;
     volatile int i;
     if (size) {
-        func_003C51E8(SndDrvPs2.Unknown000, source, size);
+        SNDI_memcpy(SndDrvPs2.Unknown000, source, size);
     }
     while (sceSifCheckStatRpc(&SndDrvPs2.UnknownC80)) {
         for (i = 0; i < 10000; i++) {
@@ -773,7 +773,7 @@ void SNDDRV_thread(void* arg)
             sndgs.Unknown1C0++;
         }
         SNDSYSI_variabletimerservice();
-        func_003C51E8(SndDrvPs2.Unknown800, SndDrvPs2.UnknownA40, 0x240);
+        SNDI_memcpy(SndDrvPs2.Unknown800, SndDrvPs2.UnknownA40, 0x240);
         SNDDRV_freeendedvoices();
         SNDDRV_vu0save(snddrvthreadstate);
         if (SndDrvPs2.Unknown1AAE != 0) {
@@ -783,7 +783,7 @@ void SNDDRV_thread(void* arg)
         if (sndgs.sso.set.outputspdifmode & 2) {
             snddtsencode((int*)&SndDrvPs2.Unknown1ADC, (int)SndDrvPs2.Unknown1AF4, SndDrvPs2.Unknown1AFC);
         } else if (sndgs.sso.set.outputchannels == 1) {
-            func_003C51E8(SndDrvPs2.Unknown1ABC[1], SndDrvPs2.Unknown1ABC[0], SndDrvPs2.Unknown1AB0 << 1);
+            SNDI_memcpy(SndDrvPs2.Unknown1ABC[1], SndDrvPs2.Unknown1ABC[0], SndDrvPs2.Unknown1AB0 << 1);
         }
         if (SndDrvPs2.Unknown1AAE != 0) {
             SNDDRV_sprrestore();

@@ -12785,6 +12785,7 @@ SNDDRV_memlargest = 0x003C4EC8; //type:func descriptive
 SNDPLATFORM_filteradd = 0x003C5068; //type:func
 SNDPLATFORM_filterremove = 0x003C5128; //type:func
 SNDPLATFORM_outputlatency = 0x003C51E0; //type:func
+SNDI_memcpy = 0x003C51E8; //type:func
 func_003C52C8 = 0x003C52C8; //type:func
 SetMaxBanks__Q23Snd6Systemi = 0x003C52F8; //type:func
 GetMaxBanks__Q23Snd6SystemPi = 0x003C5330; //type:func

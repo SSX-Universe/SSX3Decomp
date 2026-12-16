@@ -301,7 +301,7 @@ int SNDCTRL_filteradd(int handle, SNDSTREAMENTRY* entry); // adds a filter to ea
 int SNDCTRL_filterremove(int handle, int id); // removes a filter from each of the voice's keys; returns the voice
 // The driver calls behind them (src/_UnknownLib, plain names until the snddrv split).
 int SNDPLATFORM_filteradd(int key, SNDSTREAMENTRY* entry);
-void func_003C51E8(void* dest, const void* source, int size); // copies (hand-written asm at 0x3C51E8, plain label)
+void SNDI_memcpy(void* dest, const void* source, int size); // copies (hand-written asm at 0x3C51E8; FIFA 2005 map smemcpy.o, MOH Frontline callers)
 int SNDPLATFORM_filterremove(int key, int id);
 void SNDPLATFORM_setdrylevel(int key);
 int SNDPKTPLAY_destroy(int channel);
@@ -387,8 +387,8 @@ void SNDMIX_setdrygain(int voice, int channel, float gain);
 void SFILTER_add(SFILTERNODE** phead, SFILTERNODE* psfn);
 void SFILTER_remove(SFILTERNODE** phead, SFILTERNODE* psfn);
 // Converts 16-bit samples to floats (VU0 code; no PSP counterpart, and its unit is still C).
-// Copies size bytes (hand-written assembly, so C linkage; unnamed).
-void func_003C51E8(void* dest, const void* source, int size);
+// Copies size bytes (hand-written assembly, so C linkage; name from FIFA 2005 smemcpy.o).
+void SNDI_memcpy(void* dest, const void* source, int size);
 // The C filter files (snd/mix/sfir, sfir8, sfhpffir8, sfilter); the software effect (snd/mix/sfxrevc) and its
 // plain-named functions (FIFA 2005 sfxrevc.o, MOH: MIX_getwetbuffer, SNDMIXI_modlapifxadd, MIX_initreverb/restorereverb).
 void SNDI_fir8(void* filter, int count, void* src, void* dst);

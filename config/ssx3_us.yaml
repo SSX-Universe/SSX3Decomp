@@ -915,7 +915,7 @@ segments:
       - [0x2bd910, c, snd/cmn/sexithndl]
       - [0x2bd930, c, snd/ps2/dtsencoder]
       - [0x2c17a8, cpp, snd/ps2/snddrv]
-      - [0x2c61e8, asm]  # func_003C51E8 + func_003C52C8: the second branches into the first
+      - [0x2c61e8, asm]  # SNDI_memcpy + func_003C52C8: the second branches into the first
       - [0x2c62f8, cpp, snd/cmn/ssys]
       - [0x2c7018, cpp, snd/cmn/ssysserv]
       - [0x2c7158, cpp, snd/cmn/srender]

@@ -32,11 +32,11 @@ int SFILTER_splitter(void* pstate, int frames, void* pwork, void* poutput, int r
         if (result <= 0) {
             return result;
         }
-        func_003C51E8(output, work, bytes);
-        func_003C51E8(self->pdatabuf, work, bytes);
+        SNDI_memcpy(output, work, bytes);
+        SNDI_memcpy(self->pdatabuf, work, bytes);
         self->isempty = 0;
     } else {
-        func_003C51E8(output, self->pdatabuf, bytes);
+        SNDI_memcpy(output, self->pdatabuf, bytes);
         self->mustempty = 1;
     }
     return frames;
