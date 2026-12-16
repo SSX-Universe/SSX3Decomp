@@ -2,13 +2,13 @@
 #include "snd.h"
 #include <string.h>
 
-// The software effect's header (0x38 bytes, copied from the effect data).
+// The software effect file's header (0x38 bytes; TW07's MIXFXFILTHEADER).
 typedef struct {
     /* 0x00 */ char Unknown00[2];
     /* 0x02 */ unsigned char Unknown02; // the version
     /* 0x03 */ char Unknown03[5];
     /* 0x08 */ int Counts[12];          // the node and link counts, by channel layout
-} tFxHeader;
+} MIXFXFILTHEADER;
 
 // The effect send buffer, and the count of slices since it last had input.
 typedef struct {
@@ -17,23 +17,24 @@ typedef struct {
 } tFxSend;
 
 extern int D_00515B54[];                    // (first word) where the effect send goes (the IOP's buffer)
-extern tFxSend sndfxsend;
-extern tFxHeader sndfxheader;
-extern int sndfxheaderdata[];
-extern tFxHeader* sndfxdesc;                // the effect description
-extern SFILTERNODE** sndfxnodes;            // its nodes
-extern SFILTERNODE** sndfxoutputs;          // the output nodes, from 1
-extern unsigned char* sndfxbufa;            // the current layout's node records
-extern unsigned char* sndfxbufb;            // and its links
-extern unsigned char* sndfxwork;
-extern unsigned char* sndfxtables;
-extern int sndfxcount;
-extern int sndfxlayout;                     // the channel layout
+// The effect's globals. Names from FIFA 2005's sfxrevc.o (GC map) and MOH Frontline; SSX 3 has them at the same
+// relative addresses (pheaderinfo..validstructoutputs, sndfx; filehead, modlist, conlist).
+extern tFxSend sndfx;                       // the effect send buffer
+extern MIXFXFILTHEADER filehead;                  // the effect file's header (copied)
+extern MIXFXFILTHEADER* pheaderinfo;              // the header in use (&filehead)
+extern SFILTERNODE** pfilterlist;           // the filters
+extern SFILTERNODE** phead;                 // the output filters, from 1
+extern unsigned char* modlist;              // the chosen layout's filter modules, in the file
+extern unsigned char* conlist;              // and its connections
+extern unsigned char* plisthead;            // the modules in use (modlist)
+extern unsigned char* pconhead;             // the connections in use (conlist)
+extern int lastoutputchannels;              // the layout the filters were built for
+extern int validstructoutputs;              // the channel layout
 extern int sndfxnumrecords;                 // the node fed by the send
 
 // Which other outputs an output covers, by layout and number of outputs: [layout - 1][outputs - 1][output][other],
 // -1 for none. Retail's code folds the two -1s into the table's address.
-signed char sndoutputcover[6][6][6][6] = {
+signed char tablecopyto[6][6][6][6] = {
     {
         { { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 } },
         { { 1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 } },
@@ -83,8 +84,8 @@ signed char sndoutputcover[6][6][6][6] = {
         { { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 }, { -1, -1, -1, -1, -1, -1 } },
     },
 };
-// The channel map (sndchannelmap[a - 1][b - 1][c - 1]).
-unsigned char sndchannelmap[6][6][6] = {
+// The channel map (mapchannel[a - 1][b - 1][c - 1]).
+unsigned char mapchannel[6][6][6] = {
     { { 1, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0 }, { 1, 0, 0, 0, 0, 0 } },
     { { 0, 0, 0, 0, 0, 0 }, { 1, 2, 0, 0, 0, 0 }, { 1, 3, 0, 0, 0, 0 }, { 1, 3, 0, 0, 0, 0 }, { 1, 4, 0, 0, 0, 0 }, { 1, 4, 0, 0, 0, 0 } },
     { { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 1, 2, 3, 0, 0, 0 }, { 1, 0, 3, 0, 0, 0 }, { 2, 1, 4, 0, 0, 0 }, { 2, 1, 4, 0, 0, 0 } },
@@ -93,9 +94,9 @@ unsigned char sndchannelmap[6][6][6] = {
     { { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, { 1, 2, 3, 4, 5, 6 } },
 };
 // Each effect type's size and record size.
-int sndfxtypesize[10] = { 32, 40, 288, 288, 288, 64, 32, 64, 36, 40 };
-int sndfxrecordsize[10] = { 4, 8, 4, 4, 8, 8, 4, 8, 4, 4 };
-int sndfxinited = 0;
+int filtersizetable[10] = { 32, 40, 288, 288, 288, 64, 32, 64, 36, 40 };
+int filtermodsizetable[10] = { 4, 8, 4, 4, 8, 8, 4, 8, 4, 4 };
+int SNDMIXfxv2inited = 0;
 
 INCLUDE_ASM("snd/mix/sfxrevc", MIXI_mixscaled__FiPfT1f);
 #ifdef SKIP_ASM
@@ -186,7 +187,7 @@ void MIX_setfxdest(int value) {
 INCLUDE_ASM("snd/mix/sfxrevc", MIX_getwetbuffer);
 #ifdef SKIP_ASM
 void* MIX_getwetbuffer(void) {
-    return &sndfxsend;
+    return &sndfx;
 }
 #endif
 
@@ -195,7 +196,7 @@ INCLUDE_ASM("snd/mix/sfxrevc", remap__Fiii);
 // A table lookup with 1-based indices.
 int remap(int first, int second, int third)
 {
-    return sndchannelmap[first - 1][second - 1][third - 1];
+    return mapchannel[first - 1][second - 1][third - 1];
 }
 #endif
 
@@ -216,28 +217,28 @@ void SNDMIXI_modlapifxadd(int frames)
 
     memset(done, 0, 0x18);
     if (sndmix.Unknown14 != 0) {
-        func_003C51E8((void*)sndmix.Unknown14, &sndfxsend, frames * 4);
-        memset(&sndfxsend, 0, frames * 4);
+        func_003C51E8((void*)sndmix.Unknown14, &sndfx, frames * 4);
+        memset(&sndfx, 0, frames * 4);
         return;
     }
-    buffer = (char*)&sndfxsend;
+    buffer = (char*)&sndfx;
     scratch = sndmix.ptempbuf[0];
     wet = sndmix.ptempbuf[1];
     if (++*(int*)(buffer + 0x1800) >= 3000) {
         return;
     }
-    if (SNDI_getb((char*)sndfxdesc + (sndfxlayout * 4 + 4), 4) != 0) {
-        SFILTER_initSOURCE((SRCSTATE*)sndfxnodes[sndfxnumrecords], buffer);
+    if (SNDI_getb((char*)pheaderinfo + (validstructoutputs * 4 + 4), 4) != 0) {
+        SFILTER_initSOURCE((SRCSTATE*)pfilterlist[sndfxnumrecords], buffer);
         for (i = 0; i < sndmix.mc.Unknown5; i++) {
             if (done[i] != 0)
                 continue;
-            node = sndfxoutputs[i + 1];
+            node = phead[i + 1];
             if (node == 0)
                 continue;
             node->filterfn(node, frames, scratch, wet, i + 1);
             sndmix.mix(frames, wet, sndmix.pmixbuf[i], 1.0f);
             done[i] = 1;
-            route = &sndoutputcover[sndfxlayout - 1][sndmix.mc.Unknown5 - 1][i][0];
+            route = &tablecopyto[validstructoutputs - 1][sndmix.mc.Unknown5 - 1][i][0];
             for (j = 0; j < sndmix.mc.Unknown5; j++, route++) {
                 if (*route >= 0) {
                     sndmix.mix(frames, wet, sndmix.pmixbuf[*route], 1.0f);
@@ -246,56 +247,57 @@ void SNDMIXI_modlapifxadd(int frames)
             }
         }
     }
-    memset(&sndfxsend, 0, frames * 4);
+    memset(&sndfx, 0, frames * 4);
 }
 #endif
 
 INCLUDE_ASM("snd/mix/sfxrevc", SNDMIXI_restorefx2__Fv);
 #ifdef SKIP_ASM
-// 99.67%: only the registers of three hoisted %hi values differ; their order follows the symbols' real names (PRE hashes
-// the name), which are unknown. See docs/problematic_functions.md.
-// Shuts the sound effects down: runs and frees every effect's record, the tables and the working memory, and clears
-// the state (the init flag last).
+// Shuts the sound effects down (MOH Frontline's SNDMIXI_restorefx2, same body): runs each filter's restore
+// callback and frees it, frees the filter list and the output heads, and clears the module and connection lists,
+// the init flag and the send buffer. The hoisted %hi registers depend on the globals' real names (PRE hashes the
+// symbol string) and on the hash table size, which the byte-cast count address sets; see
+// docs/problematic_functions.md.
 void SNDMIXI_restorefx2(void)
 {
     int count;
     int i;
 
-    if (sndfxinited == 0) {
+    if (SNDMIXfxv2inited == 0) {
         return;
     }
-    count = SNDI_getb((char*)sndfxdesc + (sndfxcount * 4 + 4), 4);
+    count = SNDI_getb((char*)pheaderinfo->Counts + (lastoutputchannels - 1) * 4, 4);
     if (count != 0) {
         for (i = 0; i < count; i++) {
-            if (sndfxnodes[i]->restorefn != 0) {
-                sndfxnodes[i]->restorefn(sndfxnodes[i]);
-                sndfxnodes[i]->restorefn = 0;
+            if (pfilterlist[i]->restorefn != 0) {
+                pfilterlist[i]->restorefn(pfilterlist[i]);
+                pfilterlist[i]->restorefn = 0;
             }
-            if (sndfxnodes[i] != 0) {
-                SNDMEMI_free(sndfxnodes[i]);
-                sndfxnodes[i] = 0;
+            if (pfilterlist[i] != 0) {
+                SNDMEMI_free(pfilterlist[i]);
+                pfilterlist[i] = 0;
             }
         }
     }
-    if (sndfxnodes != 0) {
-        SNDMEMI_free(sndfxnodes);
-        sndfxnodes = 0;
+    if (pfilterlist != 0) {
+        SNDMEMI_free(pfilterlist);
+        pfilterlist = 0;
     }
     for (i = 0; i < 6; i++) {
-        if (sndfxoutputs[i] != 0) {
-            sndfxoutputs[i] = 0;
+        if (phead[i] != 0) {
+            phead[i] = 0;
         }
     }
-    if (sndfxoutputs != 0) {
-        SNDMEMI_free(sndfxoutputs);
-        sndfxoutputs = 0;
+    if (phead != 0) {
+        SNDMEMI_free(phead);
+        phead = 0;
     }
-    sndfxwork = 0;
-    sndfxbufb = 0;
-    sndfxbufa = 0;
-    sndfxtables = 0;
-    sndfxinited = 0;
-    memset(&sndfxsend, 0, 0x800);
+    modlist = 0;
+    conlist = 0;
+    pconhead = 0;
+    plisthead = 0;
+    SNDMIXfxv2inited = 0;
+    memset(&sndfx, 0, 0x800);
 }
 #endif
 
@@ -309,29 +311,29 @@ void SNDMIXI_initfx(int rate, void* pdata)
     int count;
     int last;
     unsigned char* record;
-    sndfxdesc = &sndfxheader;
-    sndfxoutputs = (SFILTERNODE**)SNDMEMI_allocz(0x1C);
-    memset(sndfxoutputs, 0, 0x1C);
-    last = sndfxlayout - 1;
-    sndfxwork = sndfxbufa;
-    sndfxtables = sndfxbufb;
+    pheaderinfo = &filehead;
+    phead = (SFILTERNODE**)SNDMEMI_allocz(0x1C);
+    memset(phead, 0, 0x1C);
+    last = validstructoutputs - 1;
+    plisthead = modlist;
+    pconhead = conlist;
     {
-        SFILTERNODE*** effects = &sndfxnodes;
-        count = SNDI_getb((char*)sndfxdesc + (last * 4 + 8), 4);
+        SFILTERNODE*** effects = &pfilterlist;
+        count = SNDI_getb((char*)pheaderinfo + (last * 4 + 8), 4);
         *effects = (SFILTERNODE**)SNDMEMI_allocz(count * 4);
     }
-    record = sndfxwork;
+    record = plisthead;
     for (i = 0; i < count; i++) {
         int values[4];
-        sndfxnodes[i] = (SFILTERNODE*)SNDMEMI_allocz(sndfxtypesize[record[0]]);
-        memset(sndfxnodes[i], 0, sndfxtypesize[record[0]]);
+        pfilterlist[i] = (SFILTERNODE*)SNDMEMI_allocz(filtersizetable[record[0]]);
+        memset(pfilterlist[i], 0, filtersizetable[record[0]]);
         memset(values, 0, sizeof(values));
         switch (record[0]) {
         case 0:
-            SFILTER_createSOURCE((SRCSTATE*)sndfxnodes[i]);
+            SFILTER_createSOURCE((SRCSTATE*)pfilterlist[i]);
             break;
         case 1: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 4, 2) << 8;
             values[1] = rate << 8;
             values[2] = SNDI_getb(record + 6, 2);
@@ -340,7 +342,7 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 2: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 2, 2) << 8;
             values[1] = rate << 8;
             SFILTER_createLPFFIR8((LPFSTATE*)effect);
@@ -348,7 +350,7 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 3: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 2, 2) << 8;
             values[1] = rate << 8;
             SFILTER_createHPFFIR8(effect);
@@ -356,7 +358,7 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 4: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 4, 2) << 8;
             values[1] = SNDI_getb(record + 6, 2) << 8;
             values[2] = rate << 8;
@@ -365,7 +367,7 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 5: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 2, 2) << 8;
             values[1] = rate << 8;
             values[2] = SNDI_getb(record + 4, 2) << 8;
@@ -375,14 +377,14 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 6: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 2, 2);
             SFILTER_createAMPLF((AMPLFSTATE*)effect);
             SFILTER_modifyAMPLF((AMPLFSTATE*)effect, values);
             break;
         }
         case 7: {
-            void* effect = sndfxnodes[i];
+            void* effect = pfilterlist[i];
             values[0] = SNDI_getb(record + 2, 2);
             values[1] = rate << 8;
             values[2] = SNDI_getb(record + 4, 2) << 8;
@@ -391,37 +393,37 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         case 8:
-            SFILTER_createMIX((MIXERSTATE*)sndfxnodes[i]);
+            SFILTER_createMIX((MIXERSTATE*)pfilterlist[i]);
             break;
         case 9:
-            SFILTER_createSPLIT((SPLITSTATE*)sndfxnodes[i]);
+            SFILTER_createSPLIT((SPLITSTATE*)pfilterlist[i]);
             break;
         }
         if (record[1]) {
-            if (record[0] == 9 && sndfxdesc->Unknown02 > 10) {
+            if (record[0] == 9 && pheaderinfo->Unknown02 > 10) {
                 unsigned char channels = record[1];
-                sndfxoutputs[remap(sndfxlayout, sndmix.mc.Unknown5, channels & 0xF)] = sndfxnodes[i];
-                sndfxoutputs[remap(sndfxlayout, sndmix.mc.Unknown5, channels >> 4)] = sndfxnodes[i];
+                phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels & 0xF)] = pfilterlist[i];
+                phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels >> 4)] = pfilterlist[i];
             } else {
-                sndfxoutputs[remap(sndfxlayout, sndmix.mc.Unknown5, record[1])] = sndfxnodes[i];
+                phead[remap(validstructoutputs, sndmix.mc.Unknown5, record[1])] = pfilterlist[i];
             }
         }
-        record += sndfxrecordsize[record[0]];
+        record += filtermodsizetable[record[0]];
     }
     {
-        unsigned char* link = sndfxtables;
-        for (i = 0; i < SNDI_getb((char*)sndfxdesc + (last * 4 + 0x20), 4); i++) {
-            SFILTER_connect(sndfxnodes[SNDI_getb(link, 4)], sndfxnodes[SNDI_getb(link + 4, 4)], link[8],
+        unsigned char* link = pconhead;
+        for (i = 0; i < SNDI_getb((char*)pheaderinfo + (last * 4 + 0x20), 4); i++) {
+            SFILTER_connect(pfilterlist[SNDI_getb(link, 4)], pfilterlist[SNDI_getb(link + 4, 4)], link[8],
                           link[9]);
             link += 0xC;
         }
     }
-    sndfxsend.Idle = 3000;
-    memset(&sndfxsend, 0, 0x800);
+    sndfx.Idle = 3000;
+    memset(&sndfx, 0, 0x800);
     sndfxnumrecords = 0;
-    record = sndfxwork;
+    record = plisthead;
     while (record[0]) {
-        record += sndfxrecordsize[record[0]];
+        record += filtermodsizetable[record[0]];
         sndfxnumrecords++;
     }
 }
@@ -442,31 +444,31 @@ void MIX_initreverb(int outputRate, unsigned char* data)
     int k;
 
     MIX_restorereverb();
-    sndfxinited = 1;
-    func_003C51E8(&sndfxheader, data, 0x38);
+    SNDMIXfxv2inited = 1;
+    func_003C51E8(&filehead, data, 0x38);
     n = sndmix.mc.Unknown5 - 1;
-    if (SNDI_getb(&sndfxheader.Counts[n], 4) != 0) {
-        sndfxlayout = sndmix.mc.Unknown5;
+    if (SNDI_getb(&filehead.Counts[n], 4) != 0) {
+        validstructoutputs = sndmix.mc.Unknown5;
     } else {
-        while (SNDI_getb(&sndfxheaderdata[n], 4) == 0) {
+        while (SNDI_getb(&filehead.Counts[n], 4) == 0) {
             n--;
         }
-        sndfxlayout = n + 1;
+        validstructoutputs = n + 1;
     }
-    sndfxcount = sndfxlayout;
+    lastoutputchannels = validstructoutputs;
     for (i = 0; i < n; i++) {
-        k = SNDI_getb(&sndfxheaderdata[i], 4);
+        k = SNDI_getb(&filehead.Counts[i], 4);
         for (j = 0; j < k; j++) {
-            nodeCursor += sndfxrecordsize[*nodeCursor];
+            nodeCursor += filtermodsizetable[*nodeCursor];
         }
-        nodeCursor += SNDI_getb(&sndfxheaderdata[i + 6], 4) * 12;
+        nodeCursor += SNDI_getb(&filehead.Counts[i + 6], 4) * 12;
     }
-    sndfxbufa = nodeCursor;
-    k = SNDI_getb(&sndfxheaderdata[n], 4);
+    modlist = nodeCursor;
+    k = SNDI_getb(&filehead.Counts[n], 4);
     for (j = 0; j < k; j++) {
-        nodeCursor += sndfxrecordsize[*nodeCursor];
+        nodeCursor += filtermodsizetable[*nodeCursor];
     }
-    sndfxbufb = nodeCursor;
+    conlist = nodeCursor;
     SNDMIXI_initfx(outputRate, data);
     sndmix.fxadd = SNDMIXI_modlapifxadd;
     sndmix.wetbusactive[0] = 1;
@@ -529,7 +531,7 @@ void SNDMIXI_sendfxtoiop(int n)
                          "sqc2 $vf5, -0x10($6)\n\t"
                          ".set pop\n"
                          :
-                         : "r"(n), "r"(sndfxsend.Samples), "r"(dst)
+                         : "r"(n), "r"(sndfx.Samples), "r"(dst)
                          : "$4", "$5", "$6", "$8", "memory");
     }
 }

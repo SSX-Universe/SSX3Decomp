@@ -4,7 +4,7 @@
 #include <string.h>
 
 extern unsigned char D_0050AA62;  // in sndgs (0x17A): the CPU byte the decoders get
-extern float sndfxsend[];         // the effect send buffer
+extern float sndfx[];         // the effect send buffer
 
 INCLUDE_ASM("snd/mix/smixer", MIXI_interpolateto0__FPfT0);
 #ifdef SKIP_ASM
@@ -87,10 +87,10 @@ int SNDMIXI_volramp(SNDMIXVOICE* psmv)
     for (i = 0; i < 1; i++) {
         if (sndmix.wetbusactive[i] != 0) {
             if (psmv->wetbusgainprev[i] != psmv->wetbusgain[i]) {
-                MIXI_interpolatemix(sndmix.ptempbuf[1], sndfxsend, psmv->wetbusgainprev[i], psmv->wetbusgain[i]);
+                MIXI_interpolatemix(sndmix.ptempbuf[1], sndfx, psmv->wetbusgainprev[i], psmv->wetbusgain[i]);
                 psmv->wetbusgainprev[i] = psmv->wetbusgain[i];
             } else if (psmv->wetbusgain[i] != 0.0f) {
-                sndmix.mix(0x10, sndmix.ptempbuf[1], sndfxsend, psmv->wetbusgain[i]);
+                sndmix.mix(0x10, sndmix.ptempbuf[1], sndfx, psmv->wetbusgain[i]);
             }
         }
     }
@@ -411,7 +411,7 @@ void MIX_audioslice(float** poutput, int frames)
 
     for (i = 0; i < 1; i++) {
         if (sndmix.wetbusactive[i] != 0 && sndmix.stoppedvoiceaccwet[i] != 0.0f) {
-            MIXI_interpolateto0(&sndmix.stoppedvoiceaccwet[i], sndfxsend);
+            MIXI_interpolateto0(&sndmix.stoppedvoiceaccwet[i], sndfx);
         }
     }
     for (i = 0; i < sndmix.mc.Unknown5; i++) {
@@ -446,8 +446,8 @@ void MIX_audioslice(float** poutput, int frames)
                     }
                     for (i = 0; i < 1; i++) {
                         if (sndmix.wetbusactive[i] != 0 && psmv->wetbusgain[i] != 0.0f) {
-                            sndmix.mix(framesmixed, sndmix.ptempbuf[1], sndfxsend + framesramped, psmv->wetbusgain[i]);
-                            *(int*)((char*)sndfxsend + 0x1800) = 0;
+                            sndmix.mix(framesmixed, sndmix.ptempbuf[1], sndfx + framesramped, psmv->wetbusgain[i]);
+                            *(int*)((char*)sndfx + 0x1800) = 0;
                         }
                     }
                 }

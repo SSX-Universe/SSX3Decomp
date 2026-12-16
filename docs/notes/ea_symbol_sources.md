@@ -63,6 +63,38 @@ goes in a comment instead.
   - Not signals: 0x3E5F48-0x3E5FF0 before abortmsg are print channel/device functions (PRINTchannellist,
     PRINTdevicelist). 0x3E5A10 after systask runs the sync tasks for a number of ticks.
 
+## SND software effect globals (snd/mix/sfxrevc, applied 2026-12-17)
+
+From FIFA 2005's GC map (`sfxrevc.o`, ~/ssx3-manager-tools/earefs/fifa_z.map) and the MOH Frontline decomp
+(kyleckroeger/moh-frontline-decomp, src/ea/sfxrevc.c and smix_restorefx2.c, whose names agree with FIFA's wherever
+both have one). Each was matched by use in the same functions (SNDMIXI_initfx, MIX_initreverb = MOH's
+SNDMIXI_initfx2, SNDMIXI_restorefx2), and SSX 3 has them in FIFA's relative layout:
+
+| SSX 3 address | Was | Now | Evidence |
+|---|---|---|---|
+| 0x00515D40 | sndfxdesc | `pheaderinfo` | FIFA bss +0x00; initfx sets it to &filehead; restorefx2 reads its count |
+| 0x00515D44 | sndfxnodes | `pfilterlist` | FIFA +0x04; the filters, restored and freed in restorefx2 |
+| 0x00515D48 | sndfxoutputs | `phead` | FIFA +0x08; 7-entry alloc in initfx, six entries cleared then freed |
+| 0x00515D4C | sndfxwork | `plisthead` | FIFA +0x0C; initfx `plisthead = modlist` |
+| 0x00515D50 | sndfxtables | `pconhead` | FIFA +0x10; initfx `pconhead = conlist` |
+| 0x00515D54 | sndfxcount | `lastoutputchannels` | FIFA +0x14; `lastoutputchannels = validstructoutputs` in initfx2 |
+| 0x00515D58 | sndfxlayout | `validstructoutputs` | FIFA +0x18; the chosen channel layout |
+| 0x00515D80 | sndfxsend | `sndfx` | FIFA +0x1C (GC's is 0x784 bytes, ours 0x1804); the send buffer |
+| 0x005175C0 | sndfxheader | `filehead` | FIFA 0x38 bytes; the copied header |
+| 0x005175C8 | sndfxheaderdata | (removed) | filehead + 8, now `filehead.Counts[...]` |
+| 0x005175F8 | sndfxbufa | `modlist` | FIFA right after filehead; set in initfx2 |
+| 0x005175FC | sndfxbufb | `conlist` | FIFA next; set in initfx2 |
+| 0x0044E260 | sndoutputcover | `tablecopyto` | FIFA .data, 0x510 bytes = [6][6][6][6], first in the file |
+| 0x0044E770 | sndchannelmap | `mapchannel` | FIFA .data 0xD8 = [6][6][6]; MOH's mapchannel |
+| 0x0044E848 | sndfxtypesize | `filtersizetable` | FIFA/MOH; state size by filter type |
+| 0x0044E870 | sndfxrecordsize | `filtermodsizetable` | FIFA/MOH; module record size by type |
+| 0x0044E898 | sndfxinited | `SNDMIXfxv2inited` | FIFA/MOH; the init flag |
+
+The local typedef tFxHeader is now `MIXFXFILTHEADER` (TW07 PS3 sfxrevc.cpp's MIX_initreverb local
+`MIXFXFILTHEADER* pMixFxFiltHeader`). Still descriptive: `sndfxnumrecords` (0x00517600, FIFA has an unnamed 4-byte
+static at the same place after conlist; TW07 keeps the count per bus) and the tFxSend type. With these names
+SNDMIXI_restorefx2 matched (its `%hi` register order follows the names' GCSE hash).
+
 ## How to do a library naming and split pass
 
 This is part of the normal naming and split process for library code (the game code uses the PSP map and the

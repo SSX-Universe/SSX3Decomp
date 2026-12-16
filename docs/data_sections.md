@@ -256,6 +256,7 @@ Left in asm from that block, and why:
   0x0044DD44 is padding and the end pads to 0x0044E180. `sndanglegains` is `short[512]` (`size:0x400`); the inner
   `sndoutputcover` label is gone, and the name moved to the real table at 0x0044E260 (was `D_0044E260`), which
   SNDMIXI_modlapifxadd indexes as `&sndoutputcover[layout - 1][outputs - 1][i][0]` (GCC folds the -1s, as retail).
+  (2026-12-17: renamed `tablecopyto`, and sndchannelmap `mapchannel`, from FIFA 2005's sfxrevc.o.)
   The module path's `"host0:"` (0x00495828) is snddrv's first `.rodata`, not shpisclut's.
 - **Blocked until functions link from C** (manager, 2026-12-12 evening). These are data GCC emits only while it
   compiles the function that owns them, so they can't move while that function links from asm:

@@ -508,7 +508,13 @@ can't be swapped by changing the insn count. Changing a value's live length (whe
 SNDMIXI_restorefx2 (retail's natural store order bufa, bufb, tables, work) renaming the four descriptive symbols
 alone moves the hoisted `%hi` values between s6, s7, s8 and none (four name sets, four different allocations).
 A partial whose only difference is which hoisted `%hi` value of a descriptively named global gets which register
-can't be fixed from the source until the real names turn up. Struct members don't help: `x.a = 0` is expanded as
+can't be fixed from the source until the real names turn up. **Solved the same day:** with the real names
+(FIFA 2005 / MOH: modlist, conlist, pconhead, plisthead) the order still needed the right table size, S = 43
+instead of 41, and one extra pre-GCSE insn from writing the count address as `(char*)p->Counts + (n - 1) * 4`
+gave it (MATCH). The string part of the hash is `h += (h << 7) + c` over the name's bytes (32-bit), plus a constant
+for `(high:SI (symbol_ref))`; it fits every bucket seen at S = 41. So: first find the real names, then look for
+the bucket count that gives retail's order (a diagnostic extra call shows whether it works), then a natural form
+with that many insns before GCSE. Struct members don't help: `x.a = 0` is expanded as
 `addiu base, %lo(x)` plus offsets from one base register, never a separate `%hi(x+off)` per member.
 
 **Local-alloc priority favours short lives (2026-12-16).** Block-local quantities are allocated in order of
