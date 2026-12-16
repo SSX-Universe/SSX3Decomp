@@ -486,12 +486,23 @@ shift are one pseudo and land in one register (`li a1, 1; sllv a1, a1, s3`; PATH
 The same form also changes sched1's order when the registers don't: `1 << x` kills two pseudos (weight -1) and is
 pulled ahead of independent insns of weight 0, `bits = 1; bits <<= x;` kills one and ties them, so insn order
 decides (cFEStateMainMenu::onWidgetEvent, 2026-12-17: retail's vtable %lo before the shift, 98.53% -> MATCH).
+It also keeps a constant out of loop.c's movables (2026-12-17): `bit = 1; bit <<= n;` sets the pseudo twice, so
+the 1 is not a movable and later equal constants in the loop can't merge into it (combine_movables only merges
+into a set-once movable at least as wide). When retail rebuilds a constant at each use in a loop (`li v0, 1; bne`
+instead of `xori`), suspect a hoisted pseudo that got no hard register, and look for an earlier, wider constant
+that must not be the merge root (cMusicSys constructor: the `1L << n` song mask, 99.29% -> MATCH).
 
 **Global-alloc ties go to the lower pseudo, and PRE numbers by hash (2026-12-16).** Hoisted `%hi` values (PRE
 temporaries) often have equal priority (same refs, same live length); allocno_compare then takes the lower pseudo
 first, and PRE created them in hash-bucket order. A `(high (symbol_ref))` hashes by the symbol's string, so two
 symbols declared next to each other (sndfxbufa, sndfxbufb) hash one apart at every bucket count, and their order
 can't be swapped by changing the insn count. Changing a value's live length (where it is stored) is the only lever.
+2026-12-17: the string is the symbol's real name, so the order depends on names we don't have. In
+SNDMIXI_restorefx2 (retail's natural store order bufa, bufb, tables, work) renaming the four descriptive symbols
+alone moves the hoisted `%hi` values between s6, s7, s8 and none (four name sets, four different allocations).
+A partial whose only difference is which hoisted `%hi` value of a descriptively named global gets which register
+can't be fixed from the source until the real names turn up. Struct members don't help: `x.a = 0` is expanded as
+`addiu base, %lo(x)` plus offsets from one base register, never a separate `%hi(x+off)` per member.
 
 **Local-alloc priority favours short lives (2026-12-16).** Block-local quantities are allocated in order of
 floor_log2(refs) * refs * size / (death - birth) in the sched1 order, each taking the first free register in
