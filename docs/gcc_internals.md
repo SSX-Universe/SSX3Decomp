@@ -106,6 +106,16 @@ label (a `break` in `while (1) { if (c) break; ... }`) and the body doesn't end 
 test is moved to the bottom and an entry jump added. A `return`, or a jump to any other label, is not the loop's
 end label, so it keeps the test at the top (iSPCH_ChooseSentence, 2026-12-16: 74.30% -> 83.33%). A do-while whose
 condition is an `&&` still gets rotated.
+The scan doesn't stop at the first exit: it keeps going up to 30 insns past it and moves everything up to the
+*last* jump to the end label it saw. So in `while (1) { if (n == 0) { if (more) { ...; continue; } break; } body; }`
+the whole `if` block (with the code before the `break`) goes to the bottom, while `if (more == 0) break;` first
+moves only the two tests and leaves the rest at the top (CDVD_scandir, 2026-12-16: 86.29% -> MATCH; LobbyMSort's
+merge loop the same way).
+**Exit-test copy (`jump.c: duplicate_loop_exit_test`).** After rotation, the first jump pass copies the moved
+test in front of the loop (so it no longer starts with a jump) unless the test contains a label, a call, a
+`LOOP_CONT`/`LOOP_BEG` note or more than 20 insns. If retail enters a loop with a jump to its bottom test and ours
+has a copy of the test at the top, the original moved more than a plain test: look for a call or a second branch
+that rotation took along (the rule above).
 
 ### 3.1 Hoisting invariants: the move budget (`move_movables`)
 
@@ -153,6 +163,9 @@ Givs with the same step are combined into one pointer ("giv at X combined with g
   insn count was larger, its giv's lifetime shorter, or its benefit lower. Count insns in both.
 - **One pointer in ours, two in retail:** the givs were combined in ours; in retail they had different steps or
   bases, e.g. one went through a different struct or array.
+- **A pointer passed as an argument (`&loader->DataPtr`) is a DEST_REG giv and is never combined** with the
+  element pointer (`combine_givs_p` only folds a giv into a DEST_ADDR use), so it gets its own stepped register.
+  Retail computing it as `element + offset` at each use means it wasn't a giv there (cRider::loadRider, open).
 
 ### 3.3 Loop reversal (`check_dbra_loop`)
 
@@ -180,6 +193,20 @@ cleared.
 - The shared register then counts as one pseudo for allocation, with all those refs (section 2.1).
 - gcse (`gcse.c`) later does copy propagation and partial redundancy elimination across the whole function: a copy
   at a join that retail keeps and ours doesn't is usually gcse (lessons 3.9).
+- **GCSE's PRE is pure lazy code motion** (`lcm.c: pre_lcm`, no availability). An expression is only shared with
+  a later copy if its first computation is *anticipatable* at the start of its block, i.e. no operand is set
+  earlier in that block. The function's first block holds the copies of the incoming arguments, so `offset % 0x800`
+  in the first block is never shared with a later `offset / 0x800`; put a branch before it and it is
+  (CDVD_readstep, 2026-12-16: 91.33% -> 98.78%). A branch that is still a branch at GCSE time but ends up as a
+  `movn`/`movz`: an if/else whose arm is two insns (a load and a subtract), which the first jump pass can't turn
+  into a conditional move (it needs a single-insn arm) but a later pass can after CSE.
+- **PRE also hoists loop-carried increments.** A pointer bumped once per pass of an outer loop (`p += 4`) can get
+  its `p + 4` computed at the top of the loop body into a new register (LCM's earliest point), which then lives
+  across everything in between. LobbyMSort: retail does this for one pointer, ours for two.
+- **PRE's new registers are numbered in hash-bucket order** (`pre_delete` walks the expression table bucket by
+  bucket). The bucket is a hash of the RTL, which includes the operands' pseudo numbers, so which of two PRE'd
+  values gets the lower pseudo (and so the lower spill slot, section 2.2) depends on those numbers, not on source
+  order (PATH_createstream, iSPCH_ChooseSamples).
 
 ## 5. Flow: dead stores and lifetimes (`flow.c`)
 

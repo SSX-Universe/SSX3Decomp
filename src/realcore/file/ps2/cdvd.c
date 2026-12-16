@@ -176,7 +176,7 @@ int CDVD_hashname(const char* name, int hash)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", CDVD_scandir);
 #ifdef SKIP_ASM
-// 86.29%: same behaviour, see docs/problematic_functions.md. EA realcore CD file code (C).
+// EA realcore CD file code (C).
 // Walks a CD directory (sector and number of sectors), recursing into subdirectories, and appends every file to the
 // raw file list with its full path, sector and size.
 void CDVD_scandir(int sector, int sectors)
@@ -188,46 +188,48 @@ void CDVD_scandir(int sector, int sectors)
     tCdRecord* record;
     tCdFile* file;
     tCdRead* state = &gDiscState.Read;
-    char* path = cdcurrentpath;
 
-    sectors--;
     savedSector = state->Sector;
     state->Sector = sector;
     record = (tCdRecord*)CDVD_readsector();
+    sectors--;
+    // Skip the "." and ".." records.
     record = (tCdRecord*)((char*)record + record->Length);
     record = (tCdRecord*)((char*)record + record->Length);
-    for (;;) {
-        for (; record->Length != 0; record = (tCdRecord*)((char*)record + record->Length)) {
-            if (record->Flags & 2) {
-                memcpy(name, record->Name, record->NameLength);
-                name[record->NameLength] = '/';
-                name[record->NameLength + 1] = 0;
-                strcpy(saved, cdcurrentpath);
-                strcat(cdcurrentpath, name);
-                MEM_copy(copy, cdsectorbuffer, 0x800);
-                CDVD_scandir(record->Sector, (record->Size + 0x7FF) >> 11);
-                MEM_copy(cdsectorbuffer, copy, 0x800);
-                strcpy(cdcurrentpath, saved);
-            } else {
-                MEM_copy(name, record->Name, record->NameLength - 2);
-                name[record->NameLength - 2] = 0;
-                if (name[record->NameLength - 3] == '.') {
-                    name[record->NameLength - 3] = 0;
-                }
-                file = &cdfilelist[cdnumfiles];
-                strcpy(file->Path, cdcurrentpath);
-                strcat(file->Path, name);
-                file->Sector = record->Sector;
-                file->Size = record->Size;
-                cdnumfiles++;
+    while (1) {
+        if (record->Length == 0) {
+            if (sectors != 0) {
+                sectors--;
+                state->Sector++;
+                record = (tCdRecord*)CDVD_readsector();
+                continue;
             }
-        }
-        if (sectors == 0) {
             break;
         }
-        sectors--;
-        state->Sector++;
-        record = (tCdRecord*)CDVD_readsector();
+        if (record->Flags & 2) {
+            memcpy(name, record->Name, record->NameLength);
+            name[record->NameLength] = '/';
+            name[record->NameLength + 1] = 0;
+            strcpy(saved, cdcurrentpath);
+            strcat(cdcurrentpath, name);
+            MEM_copy(copy, cdsectorbuffer, 0x800);
+            CDVD_scandir(record->Sector, (record->Size + 0x7FF) >> 11);
+            MEM_copy(cdsectorbuffer, copy, 0x800);
+            strcpy(cdcurrentpath, saved);
+        } else {
+            MEM_copy(name, record->Name, record->NameLength - 2);
+            name[record->NameLength - 2] = 0;
+            if (name[record->NameLength - 3] == '.') {
+                name[record->NameLength - 3] = 0;
+            }
+            file = &cdfilelist[cdnumfiles];
+            strcpy(file->Path, cdcurrentpath);
+            strcat(file->Path, name);
+            file->Sector = record->Sector;
+            file->Size = record->Size;
+            cdnumfiles++;
+        }
+        record = (tCdRecord*)((char*)record + record->Length);
     }
     state->Sector = savedSector;
 }
@@ -658,15 +660,22 @@ static inline void NextStep(tCdRead* read, int count)
     }
 }
 
-// 91.33%: same behaviour, see docs/problematic_functions.md.
+// 98.78%: same behaviour, see docs/problematic_functions.md. The length clamp is an if/else on entry->Size - offset
+// (no local): the arm is then two insns, so the first jump pass cannot turn it into a conditional move, and the branch
+// keeps offset % 0x800 out of the first block, which lets GCSE share offset + 0x7ff with the later offset / 0x800.
 // Starts reading from a file (a table index from 1), taking what it can from the sector already in the buffer.
 // Returns the number of bytes the read will give.
 int CDVD_readstep(int file, void* data, int offset, int size)
 {
     tCdEntry* entry = (tCdEntry*)(gDiscState.Table + (file - 1) * (cdoptions.NameLength + 0xC));
-    int remain = entry->Size - offset;
-    int length = remain >= size ? size : remain;
+    int length;
     tCdRead* read = &gDiscState.Read;
+
+    if (entry->Size - offset < size) {
+        length = entry->Size - offset;
+    } else {
+        length = size;
+    }
 
     read->Head = offset % 0x800;
     read->Dest = data;
