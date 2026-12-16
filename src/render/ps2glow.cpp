@@ -244,14 +244,15 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
 
 INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
-// 91.14%: bottom and offsetX spill to different slots. The scissor restore also differs. See docs/problematic_functions.md.
+// 95.79%: same logic; the rectangle reads and the address copies get other registers, and the TEX0 word's ORs are
+// scheduled in another order. See docs/problematic_functions.md.
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
 void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
 {
-    int stripX;
     int offsetX;
+    int stripX;
     unsigned int full = 0x1000;
     int width = Unknown59B0[index].W;
     int y = Unknown59B0[index].Y;
@@ -289,8 +290,9 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[16] = 0;
     p[17] = 0x14; // TEX1_1
     unsigned int textureWidth = GetScreenWidth() >> 6;
-    p[18] = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14)
-            | (static_cast<unsigned long>(texBase) << 37 | static_cast<unsigned long>(0xEA9B) << 20)
+    // PSMT8H, 1024 x 1024, RGBA, decal, with the fog table at texBase as the clut (CBP).
+    unsigned long format = static_cast<unsigned long>(texBase) << 37 | static_cast<unsigned long>(0xEA9B) << 20;
+    p[18] = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14) | format
             | (static_cast<unsigned long>(0x8000) << 46);
     p[19] = 6; // TEX0_1
     p[20] = 0x156;
@@ -325,9 +327,9 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     int centreY = ((0x1000 - GetScreenHeight()) >> 1) << 4;
     p[6] = centreX | (static_cast<unsigned long>(centreY) << 32);
     p[7] = 0x18; // XYOFFSET_1
-    p[8] = Scissor.X | (static_cast<unsigned long>(Scissor.X - 1 + Scissor.W) << 16)
+    p[8] = Scissor.X | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16)
            | (static_cast<unsigned long>(Scissor.Y) << 32)
-           | (static_cast<unsigned long>(Scissor.Y - 1 + Scissor.H) << 48);
+           | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[9] = 0x40; // SCISSOR_1
     p += 10;
     *packet = reinterpret_cast<char*>(p);

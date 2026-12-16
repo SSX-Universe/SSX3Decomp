@@ -620,6 +620,12 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   the 0x8000 next to the address. Retail ORing a constant into a sub-expression before the rest is a sign of an
   inline helper (BuildPacket's VIF unpack codes, 2026-12-17). An inline that divides a parameter (`bytes / 16`)
   loses the caller's `n * 2 / 16 -> n / 8` simplification, so it is visible the other way too.
+- **`a + (b + C)` becomes `(a + C) + b`** (the second split in fold's associate: `ARG0 + (VAR + CON)` gives
+  `(ARG0 + CON) + VAR`). So retail's `addiu v0, X, -1; addu v0, v0, W` is `X + (W - 1)`, and `X - 1 + W` gives the
+  other order (`W - 1` first). WriteFogDraw's scissor restore, 2026-12-17.
+- **A sub-expression ORed in as one value is a variable (or an inline).** `A | B | (C << 37 | K)` folds the
+  constant K away from C; retail computing `C << 37 | K` first and ORing it into `A | B` had the pair in its own
+  variable (WriteFogDraw's TEX0 word, 2026-12-17: 91.14% -> 94.06%).
 - **`a + C + b` becomes `a + (b + C)`.** fold's associate turns `(VAR + CON) + ARG1` into `VAR + (ARG1 + CON)`, so
   `base + 2 + n` computes `n + 2` first (`addiu v0, v0, 2; addu a2, base, v0`), while `base + (n + 2)` can end up as
   `(base + 2) + n` sharing an earlier `base + 2` (BuildPacket's vertAddr, 2026-12-17).
