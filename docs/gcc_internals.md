@@ -192,7 +192,11 @@ Every decision for that loop in the dump follows the formula.
 line number, which includes NOTE_INSN_BLOCK_BEG/END. An argument evaluated before an inlined call (the
 `%hi(s_defaultDrawState)` of `SetDrawState(sDrawState::s_defaultDrawState)`) and used inside the inline body gets
 the inline's block notes added to its life: life 3 instead of 1 in cCrowdMan2d::renderFlashes, so it passes a
-budget a life-1 constant would fail (2026-12-16).
+budget a life-1 constant would fail (2026-12-16). Writing the copy as `*CurrentDrawState() = state;` expands the
+left side (the inline accessor and its notes) first, so the address is set right before its use (life 1). A constant
+folded into an expression (`(mode << 22) & 0x400000`) is set right before its use; computed into a local before the
+word is loaded (`int value = ...; x = (x & mask) | value;`) it gets life 2 and can be hoisted. Both together
+matched renderFlashes (2026-12-17).
 
 What this means in practice:
 - **A constant used immediately after it is loaded (life 1) is hoisted only early in a small loop.** In a big loop,
@@ -238,6 +242,12 @@ Givs with the same step are combined into one pointer ("giv at X combined with g
   of about 3, "not worth while", so it stays `p + offset` at each use (cRider::loadRider, 2026-12-16, 97.85% ->
   98.26%). The biv's init is then before the loop entry test (a reduced giv's init comes after it, in the
   preheader), which can show in the entry branch's delay slot.
+- **Which add values can combine (`simplify_giv_expr`, 2026-12-17).** A register in a giv's add value is expanded
+  to the movable that set it only if that movable belongs to the *current* loop pass and its source is a PLUS, MULT,
+  ASHIFT, CONST_INT or SYMBOL_REF. So `base + 0x8C` hoisted in pass 2 becomes `(plus base 0x8C)` and combines with
+  the other fields of the same element, while a register hoisted in pass 1, or set by a LO_SUM (a constant address
+  such as `&table[0].field`) or a copy, stays a plain register: that giv can't be combined with the others and, if
+  not worth while, is left as `i*size` (a reduced biv) + register at each use (EnumerateDisplayModes' 0x90 word).
 - **A giv set in conditional code can't derive another giv past a label** (`update_giv_derive` sets
   `cant_derive`): an address taken from it after an `if` is not a giv. Such a giv is not replaceable, though, so
   reducing it leaves a copy where it is set (loadRider: 98.09%).

@@ -123,8 +123,9 @@ struct sDrawState {
     }
     void depthMaskMode(int mode)
     {
+        int value = (mode << 22) & 0x400000;
         int mask = ~0x400000;
-        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 22) & 0x400000);
+        Unknown0[1] = (Unknown0[1] & mask) | value;
     }
     void blendMode(int mode)
     {
