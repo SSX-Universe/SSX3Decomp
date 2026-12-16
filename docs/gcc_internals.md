@@ -444,6 +444,9 @@ bit position) when an ARRAY_REF/COMPONENT_REF is expanded as a memory reference.
 blocks makes the shift result a global pseudo and the 1 a block-local one, and local-alloc can't tie a local to a
 global, so the 1 gets its own register (`li v0, 1; sllv a1, v0, s3`). Written `x = 1; x <<= i;` the constant and the
 shift are one pseudo and land in one register (`li a1, 1; sllv a1, a1, s3`; PATHI_serviceaction).
+The same form also changes sched1's order when the registers don't: `1 << x` kills two pseudos (weight -1) and is
+pulled ahead of independent insns of weight 0, `bits = 1; bits <<= x;` kills one and ties them, so insn order
+decides (cFEStateMainMenu::onWidgetEvent, 2026-12-17: retail's vtable %lo before the shift, 98.53% -> MATCH).
 
 **Global-alloc ties go to the lower pseudo, and PRE numbers by hash (2026-12-16).** Hoisted `%hi` values (PRE
 temporaries) often have equal priority (same refs, same live length); allocno_compare then takes the lower pseudo

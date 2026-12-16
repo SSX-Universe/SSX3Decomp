@@ -158,7 +158,6 @@ INCLUDE_RODATA("fe/festatemainmenu", D_004600A0);
 
 INCLUDE_ASM("fe/festatemainmenu", onWidgetEvent__16cFEStateMainMenuP8cUIThingUi);
 #ifdef SKIP_ASM
-// 98.53%: popup vtable load scheduling differs (see docs/problematic_functions.md).
 // Event 5 picks the option (multiplayer first asks for the mode), 6 goes back, 7 opens the options and 8 counts
 // towards lighting the locked options.
 void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
@@ -202,7 +201,9 @@ void cFEStateMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             mSaveCurrentCtrl = getCurrentCtrl();
             cFEPopupSelectMultiplayerMode* popup =
                 new ("cFEPopupSelectMultiplayerMode", 0, 0) cFEPopupSelectMultiplayerMode(getEngine(), this);
-            popup->mCtrlBits = 1 << mSaveCurrentCtrl;
+            int bits = 1;
+            bits <<= mSaveCurrentCtrl;
+            popup->mCtrlBits = bits;
             getEngine()->getStateStack()->pushPopup(popup);
             mpSelectMultiModeWidget = widget;
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("hl"));
