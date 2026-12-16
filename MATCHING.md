@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,994 | 99.54% |
-| Partial | 65 | 0.46% |
+| Matching | 13,995 | 99.54% |
+| Partial | 64 | 0.46% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,967,092 of 3,135,756 bytes (94.62%).
+Code matched: 2,967,820 of 3,135,756 bytes (94.64%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -92,7 +92,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `bx/bxstring` | 48 | 0 | 0 | 48 |
 | `inline/rendertoggles_3961A8` | 48 | 0 | 0 | 48 |
 | `sharedfileio/sharedfileio` | 48 | 0 | 0 | 48 |
-| `fe/festatecharequip` | 46 | 1 | 0 | 47 |
+| `fe/festatecharequip` | 47 | 0 | 0 | 47 |
 | `render/particle` | 47 | 0 | 0 | 47 |
 | `sound/ssxMusic` | 45 | 2 | 0 | 47 |
 | `sound/soundsys` | 46 | 0 | 0 | 46 |
@@ -5157,7 +5157,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festatecharequip`
 
-46 matching, 1 partial, 0 not started (47 total)
+47 matching, 0 partial, 0 not started (47 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -5173,6 +5173,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `func_0019BFE0()` | Matching | 100.00% | 8 |
 | `getDollarString(int)` | Matching | 99.99% | 688 |
 | `cFEStateCharEquip::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 99.98% | 760 |
+| `cFEStateCharEquip::buildItemList(int)` | Matching | 99.97% | 728 |
 | `cFEStateCharEquip::update3DPositions` | Matching | 99.97% | 2048 |
 | `cFEStateCharEquip::updateIconTexturesLoad` | Matching | 99.95% | 88 |
 | `cFEStateCharEquip::onDestroyScreen` | Matching | 99.95% | 80 |
@@ -5186,7 +5187,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateCharEquip::cFEStateCharEquip(cUIEngine *, char, bool, bool)` | Matching | 99.36% | 912 |
 | `cFEStateCharEquip::onWidgetCreate(cUIThing *)` | Matching | 99.25% | 1048 |
 | `cFEStateCharEquip::onInputBegin(cUIInput *)` | Matching | 99.18% | 496 |
-| `cFEStateCharEquip::buildItemList(int)` | Partial | 98.98% | 728 |
 | `cFEStateCharEquip::updateEquipInfo` | Matching | 98.91% | 368 |
 | `cFEStateCharEquip::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 98.82% | 376 |
 | `cFEStateCharEquip::drawBuyRow(int)` | Matching | 98.75% | 320 |
