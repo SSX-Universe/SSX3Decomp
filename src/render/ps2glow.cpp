@@ -244,17 +244,19 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
 
 INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
+// 81.17%: x and the column count still have different register allocations. See docs/problematic_functions.md.
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
 void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
 {
+    int offsetX;
     unsigned int full = 0x1000;
+    int width = Unknown59B0[index].W;
     int y = Unknown59B0[index].Y;
     int x = Unknown59B0[index].X;
-    int width = Unknown59B0[index].W;
     int bottom = y + Unknown59B0[index].H;
-    int offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
+    offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
     full = (((full - GetScreenHeight()) >> 1) + y) << 4;
     int offsetY = full;
     int columns = width / 32;
