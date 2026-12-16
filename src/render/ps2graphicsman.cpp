@@ -2028,21 +2028,16 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 83.87%: the 0x90 word is addressed differently (see docs/problematic_functions.md).
+// 88.54% (same behaviour): the 0x90 and bpp 0x94 words are addressed differently (see
+// docs/problematic_functions.md).
 // PSP name: the PS2 build also calls it from Init (slot 2). Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
 {
     NumDisplayModes = 8;
     DisplayModes = gDisplayModes;
     for (int i = 0; i < NumDisplayModes; i++) {
-        int bpp;
-        if (gDisplayModes[i].Unknown94 == 2) {
-            bpp = 16;
-        } else if (gDisplayModes[i].Unknown94 == 1) {
-            bpp = 24;
-        } else {
-            bpp = 32;
-        }
+        const tDisplayMode& mode = gDisplayModes[i];
+        int bpp = mode.Unknown94 == 2 ? 16 : (mode.Unknown94 == 1 ? 24 : 32);
         float size = (GetBufferBlocks(gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, gDisplayModes[i].Unknown90,
                                     gDisplayModes[i].Unknown94, gDisplayModes[i].Unknown98) << 8) / 1024.0f;
         sprintf(gDisplayModes[i].Name, "%dx%dx%d (%.2fk)", gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, bpp, size);
