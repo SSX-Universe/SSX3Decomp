@@ -749,7 +749,8 @@ config-file object declared before `mNumAudioMixes = 0` (94.82%), a per-branch c
 2026-12-06: eight while/for forms with `cur != 0 && !(key < cur->mKey)` as the loop condition and the step through
 `(*link)->mHashLink` or `cur->mHashLink`: 72.97-78.91%, none better.
 
-## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (96.58%)
+## fe/festatenetmainmenu: onWidgetEvent__13cFEStateStatsP8cUIThingUi (MATCH 2026-12-16)
+- **2026-12-16 (Worker B): MATCH.** Retail has two copies of the `cFEStateNet::onWidgetEvent` tail: one right after the results-row code, reached by the setMode, list and lose-focus arms and by the row loop running out, and one after the switch reached only by the default. Source: the gain-focus case ends with its own call and `return`, the matching results row calls and returns inside the loop (no `break` after the loop), and the lose-focus case keeps its call and `return`, which cross-jumping folds into the gain-focus copy. Lose-focus with `break` instead: 92.14%.
 2026-12-12 (w2): DevvyDont's //100% body still matches only through its RETAIL_VTABLES fake classes (separate shown/hidden object types for the lose-focus tails); its plain-C++ branch is the form we already have. Not ported.
 
 - **Best:** 94.76% (`scripts/check_func.py fe/festatenetmainmenu onWidgetEvent__13cFEStateStatsP8cUIThingUi`). 2026-12-12 (w2, goto clean-up): the gain-focus and lose-focus cases each end with their own `cFEStateNet::onWidgetEvent(widget, event); return;` and the default breaks to the call after the switch (was 92.24% with `goto other`; default with its own call 89.55%, default first 89.57%, a handled flag 87.95%, a plain `break` 90.35%). A null mpScreen returns.
