@@ -64,47 +64,50 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_SampleExists);
 #ifdef SKIP_ASM
 
 
-static __inline__ int UnkBitTest(unsigned char* map, int bit) {
+__inline__ int iSPCH_TestBit(unsigned char* map, int bit) {
     unsigned char mask = 1 << (bit % 8);
     return map[bit / 8] & mask;
+}
+
+__inline__ int iSPCH_CheckTemplateSample(PhrasePickInfo* ref, VOXBANKHDR* s, int col) {
+    int current = ref->row;
+    int res = 0;
+
+    if (current < s->limit) {
+        int k = 0;
+        unsigned char* matrix;
+        unsigned char* rowsEnd;
+        col += s->width * current;
+        rowsEnd = SLOT_DATA(s);
+        if (s->flags & 0x80) {
+            k = (s->width + 7) / 8 + 1;
+        }
+        matrix = rowsEnd + k;
+        if (s->count) {
+            matrix += s->count + 1;
+        }
+        res = iSPCH_TestBit(matrix, col);
+    }
+    return res;
 }
 
 int iSPCH_SampleExists(PhrasePickInfo* ref, VOXBANKHDR* s, int col) {
     int result = 1;
     int width = s->width;
-    int row;
 
     if (width < col) {
         result = 0;
         goto end;
     }
-    row = ref->row;
-    if (row != -1) {
-        int r = 0;
-        if (row < s->limit) {
-            int bit = width * row + col;
-            int skip = 0;
-            unsigned char* data = SLOT_DATA(s);
-            unsigned char* p;
-            int n;
-            if (s->flags & 0x80) {
-                skip = (width + 7) / 8 + 1;
-            }
-            p = data + skip;
-            n = s->count;
-            if (n) {
-                p += n + 1;
-            }
-            r = UnkBitTest(p, bit);
-        }
-        result = r;
+    if (ref->row != -1) {
+        result = iSPCH_CheckTemplateSample(ref, s, col);
         if (!result) {
             goto end;
         }
     }
     if (s->flags & 0x80) {
         unsigned char* map = SLOT_DATA(s) + 1;
-        result = UnkBitTest(map, col);
+        result = iSPCH_TestBit(map, col);
     }
 end:
     return result;
@@ -116,10 +119,9 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSamples);
 
 int iSPCHBank_GetSampleTimeInQueue(VOXBANKHDR* s, int sample);
 
-/* The next five are inlined copies of functions whose out-of-line copies are at the end of the file
-   (Unk_postMatchParm and Unk_postMatchParm2 are both iSPCH_PostMatchParmValue; the loop copy needs the
-   rounded word offset to get retail's mask register). */
-static __inline__ int Unk_hasMatchParmToPost(VoxPhrase* pat) {
+/* Public inline functions: inlined here, their out-of-line copies are written at the end of the file (where retail
+   has them, uncalled). */
+__inline__ int iSPCH_HasMatchParmToPost(VoxPhrase* pat) {
     int i = 0;
     int result = 0;
     int n = pat->count;
@@ -133,7 +135,7 @@ static __inline__ int Unk_hasMatchParmToPost(VoxPhrase* pat) {
     return result;
 }
 
-static __inline__ int Unk_bankHasValidSamples(VoxPhrase* pat, VOXBANKHDR* s, int* masks) {
+__inline__ int iSPCH_BankHasValidSamples(VoxPhrase* pat, VOXBANKHDR* s, unsigned int* masks) {
     int n = s->flags & 0xF;
     int result = 1;
     int i = 0;
@@ -155,7 +157,7 @@ end:
     return result;
 }
 
-static __inline__ int Unk_addToValidPicks(SentencePickInfo* q, int value) {
+__inline__ int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value) {
     int result = 0;
 
     if (q->used < 200) {
@@ -166,6 +168,9 @@ static __inline__ int Unk_addToValidPicks(SentencePickInfo* q, int value) {
     return result;
 }
 
+/* iSPCH_PostMatchParmValue as the loop in iSPCH_ChooseSamples inlines it: retail's mask register there needs the
+   b6 word count rounded up as well. Calling iSPCH_PostMatchParmValue in the loop scores 95.16%, and rounding inside
+   iSPCH_PostMatchParmValue breaks its out-of-line copy (83.7%). */
 static __inline__ void Unk_postMatchParm(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
     int i = 0;
     unsigned int* words =
@@ -182,10 +187,9 @@ static __inline__ void Unk_postMatchParm(VoxSentence* r, VoxPhrase* pat, unsigne
     }
 }
 
-static __inline__ void Unk_postMatchParm2(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
+__inline__ void iSPCH_PostMatchParmValue(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
     int i = 0;
-    unsigned int* words =
-        RECORD_WORDS(r);
+    unsigned int* words = RECORD_WORDS(r);
     int n = pat->count;
 
     for (; i < n; i++) {
@@ -205,11 +209,11 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
     int bestTime = 0;
     int best = -1;
     int stride;
-    int hasPost = Unk_hasMatchParmToPost(pat);
+    int hasPost = iSPCH_HasMatchParmToPost(pat);
     VOXBANKHDR* s = gVoxBanks[e->id];
 
     width = s->width;
-    if (Unk_bankHasValidSamples(pat, s, data)) {
+    if (iSPCH_BankHasValidSamples(pat, s, data)) {
         unsigned char* rows = s->rows;
         unsigned char* p = rows + 2;
         int i;
@@ -225,7 +229,7 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
                         best = i;
                     }
                 } else {
-                    count += Unk_addToValidPicks(q, i);
+                    count += iSPCH_AddSampleToValidPicks(q, i);
                     if (hasPost) {
                         Unk_postMatchParm(r, pat, p);
                     }
@@ -234,10 +238,10 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
             p += stride;
         }
         if (count == 0 && best != -1) {
-            count = Unk_addToValidPicks(q, best);
+            count = iSPCH_AddSampleToValidPicks(q, best);
             if (hasPost) {
                 // Passed straight in, not through p: that keeps retail's size and spill slots.
-                Unk_postMatchParm2(r, pat, rows + best * stride + 2);
+                iSPCH_PostMatchParmValue(r, pat, rows + best * stride + 2);
             }
         }
     }
@@ -255,16 +259,10 @@ typedef struct {
     unsigned short index[1]; /* 0xC: count entries, word offsets of the weight bytes */
 } UnkWeights;
 
-typedef struct {
-    unsigned char weight : 5; /* scaled by gWeightScale[range] */
-    unsigned char range : 3;
-} UnkWeight;
-
-static __inline__ int UnkWeight_get(UnkWeight* e) {
-    return e->weight * gWeightScale[e->range];
+/* A weight byte: the low 5 bits scaled by gWeightScale[top 3 bits]. */
+__inline__ int iSPCH_DecodeWeight(unsigned char a) {
+    return (a & 0x1F) * gWeightScale[a >> 5];
 }
-
-#define WEIGHT(e) UnkWeight_get(e)
 
 void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out) {
     int weights[100];
@@ -275,17 +273,17 @@ void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out) {
     int r;
     int* p;
     unsigned short* idx;
-    UnkWeight* e;
+    unsigned char* e;
 
     if (n != 0) {
         p = weights;
         idx = w->index;
         i = n;
         do {
-            e = (UnkWeight*)((char*)w + *idx * 4);
-            *p = WEIGHT(e);
+            e = (unsigned char*)w + *idx * 4;
+            *p = iSPCH_DecodeWeight(*e);
             p++;
-            total += WEIGHT(e);
+            total += iSPCH_DecodeWeight(*e);
             idx++;
         } while (--i != 0);
     }
@@ -302,8 +300,8 @@ void iSPCH_OrderSentences(UnkWeights* w, unsigned char* out) {
         weights[i] = 0;
     }
     for (i = 0; i < n; i++) {
-        e = (UnkWeight*)((char*)w + w->index[i] * 4);
-        if (WEIGHT(e) == 0) {
+        e = (unsigned char*)w + w->index[i] * 4;
+        if (iSPCH_DecodeWeight(*e) == 0) {
             out[k] = i;
             k++;
         }
@@ -407,8 +405,13 @@ static __inline__ unsigned int* Unk_words(VoxSentence* r) {
 }
 
 /* The sentence's kind (b4 & 3) against the filter mode: 1 = only mode 2, 2 = never mode 2. */
-static __inline__ int Unk_modeAllows(unsigned int kind, int mode) {
-    return ((kind == 1 && mode == 2) || (kind == 2 && mode != 2)) ? 1 : kind == 0;
+__inline__ int iSPCH_ShortRuleStatus(VoxSentence* r, int kind) {
+    unsigned int mode = r->b4 & 3;
+
+    if ((mode == 1 && kind == 2) || (mode == 2 && kind != 2)) {
+        return 1;
+    }
+    return mode == 0;
 }
 
 /* The first two fields of a PhrasePickInfo. */
@@ -417,7 +420,9 @@ typedef struct {
     short sub;
 } UnkBankRef;
 
-/* iSPCH_GetPhraseBank, inlined here: the out-of-line copy is at the end of the file. */
+/* iSPCH_GetPhraseBank, inlined here: the out-of-line copy is at the end of the file. No single body matches both:
+   the inlined test needs `slot = out->slot; if (slot <= -1) return 0;` (with the end copy's form the jump becomes
+   slti/movn, 98.2%), the out-of-line copy needs `if (out->slot > -1) return 1;` (92.9% with this form). */
 static __inline__ int Unk_getPhraseBank(EventSpec* key, int* table, UnkBankRef* out) {
     unsigned short id = key->id;
     unsigned int mode = key->b3;
@@ -468,7 +473,7 @@ int iSPCH_SentenceGetChoices(SentencePickInfo* q, VoxSentence* r, int* data, int
     int i;
 
     tries = 200;
-    if (n > 12 || !Unk_modeAllows(r->b4 & 3, mode) || !iSPCH_TestRuleBits(settings, missed, (EventSpec*)r)) {
+    if (n > 12 || !iSPCH_ShortRuleStatus(r, mode) || !iSPCH_TestRuleBits(settings, missed, (EventSpec*)r)) {
     fail:
         result = 0;
         goto end;
@@ -550,8 +555,8 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentenceIteratively);
 
 int iSPCH_TestMatchParms(SentencePickInfo* q, VoxSentence* r);
 
-/* iSPCH_SentenceLength, inlined. */
-static __inline__ int UnkQueue_percent(VoxSentence* r, SentencePickInfo* q) {
+/* The sentence's queued sample data as a percentage of gDataRate. */
+__inline__ int iSPCH_SentenceLength(VoxSentence* r, SentencePickInfo* q) {
     int v;
     int total = 0;
     int i;
@@ -571,7 +576,7 @@ static __inline__ int UnkQueue_percent(VoxSentence* r, SentencePickInfo* q) {
 }
 
 /* Steps the selections to the next combination like an odometer; returns 1 when it wraps. */
-static __inline__ int UnkQueue_next(VoxSentence* r, PhrasePickInfo* entries) {
+__inline__ int iSPCH_IterateChoice(VoxSentence* r, PhrasePickInfo* entries) {
     int wrapped = 0;
     int stop = 0;
     int k = (r->b4 >> 2) - 1;
@@ -609,7 +614,7 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* r, SentencePickInfo* q, int lim
         ok = 1;
         pct = 0;
         if (limit != 0) {
-            pct = UnkQueue_percent(r, q);
+            pct = iSPCH_SentenceLength(r, q);
             if (limit < pct) ok = 0;
         }
         if (ok) {
@@ -618,7 +623,7 @@ int iSPCH_ChooseSentenceIteratively(VoxSentence* r, SentencePickInfo* q, int lim
             }
         }
         if (!ok) {
-            done = UnkQueue_next(r, q->entries);
+            done = iSPCH_IterateChoice(r, q->entries);
         }
     } while (!done && !ok);
     return ok;
@@ -846,8 +851,7 @@ INCLUDE_ASM("lib/spch/spchpick", iSPCH_PlayChosen);
 void iSPCH_RuleSet(EventSpec* key, void* table, int which, int* args);
 int iSPCH_GetRuleID(void* table, unsigned int index);
 
-/* iSPCH_ConstantRuleSet, inlined here: the out-of-line copy is at the end of the file. */
-static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSentence* rec, int first) {
+__inline__ void iSPCH_ConstantRuleSet(EventSpec* key, void* table, VoxSentence* rec, int first) {
     int keyVal;
     int n;
     int i;
@@ -881,7 +885,7 @@ static __inline__ void Unk_constantRuleSet(EventSpec* key, void* table, VoxSente
     }
 }
 
-static __inline__ int Unk_oneChosen(int a) {
+__inline__ int iSPCH_OneChosen(int a) {
     int result = 0;
 
     if (gChosenKey[0] == a) {
@@ -893,7 +897,7 @@ static __inline__ int Unk_oneChosen(int a) {
 int iSPCH_PlayChosen(int a) {
     int total = 0;
 
-    if (Unk_oneChosen(a)) {
+    if (iSPCH_OneChosen(a)) {
         int n = STATE.value;
         int i;
 
@@ -901,7 +905,7 @@ int iSPCH_PlayChosen(int a) {
             EventSpec key = *(EventSpec*)STATE.records[i].data;
 
             iSPCH_RuleSet(&key, (void*)STATE.records[i].w0, (unsigned char)STATE.records[i].b8, STATE.records[i].data);
-            Unk_constantRuleSet(&key, (void*)STATE.records[i].w0, (VoxSentence*)STATE.records[i].w4, total);
+            iSPCH_ConstantRuleSet(&key, (void*)STATE.records[i].w0, (VoxSentence*)STATE.records[i].w4, total);
             iSPCH_MakeSampleRequests((VoxSentence*)STATE.records[i].w4, &key, total);
             total += ((VoxSentence*)STATE.records[i].w4)->b4 >> 2;
             if (i == 0) {
@@ -1174,25 +1178,10 @@ void SPCH_SetPreLoadTicks(int a) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_DecodeWeight);
-#ifdef SKIP_ASM
-
-int iSPCH_DecodeWeight(unsigned char a) {
-    return (a & 0x1F) * gWeightScale[a >> 5];
-}
-#endif
+/* Defined as a public inline above iSPCH_OrderSentences; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_OneChosen);
-#ifdef SKIP_ASM
-
-int iSPCH_OneChosen(int a) {
-    int result = 0;
-
-    if (gChosenKey[0] == a) {
-        result = gChosenKey[1] > 0;
-    }
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_PlayChosen; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSingleSentence);
 #ifdef SKIP_ASM
@@ -1227,41 +1216,10 @@ int iSPCH_ChooseSingleSentence(unsigned int index) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PostMatchParmValue);
-#ifdef SKIP_ASM
-
-void iSPCH_PostMatchParmValue(VoxSentence* r, VoxPhrase* pat, unsigned char* bits) {
-    int i = 0;
-    unsigned int* words = RECORD_WORDS(r);
-    int n = pat->count;
-
-    for (; i < n; i++) {
-        if (pat->ids[i] == 0xFE) {
-            unsigned int c = pat->idx[i];
-            if (c & 0x80) {
-                words[c & 0x7F] |= 1 << bits[i];
-            }
-        }
-    }
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSamples; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_HasMatchParmToPost);
-#ifdef SKIP_ASM
-
-int iSPCH_HasMatchParmToPost(VoxPhrase* pat) {
-    int i = 0;
-    int result = 0;
-    int n = pat->count;
-
-    for (; i < n; i++) {
-        if (pat->ids[i] == 0xFE) {
-            result = 1;
-            break;
-        }
-    }
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSamples; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_GetPhraseBank);
 #ifdef SKIP_ASM
@@ -1322,106 +1280,16 @@ void iSPCH_ClearCycleBit(VOXBANKHDR* s, int bit) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_TestBit);
-#ifdef SKIP_ASM
-int iSPCH_TestBit(unsigned char* map, int bit) {
-    unsigned char mask = 1 << (bit % 8);
-    return map[bit / 8] & mask;
-}
-#endif
+/* Defined as a public inline above iSPCH_SampleExists; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_CheckTemplateSample);
-#ifdef SKIP_ASM
-
-
-
-static __inline__ int UnkRowBit(VOXBANKHDR* s, int width, int row, int col) {
-    int r = 0;
-    if (row < s->limit) {
-        int skip = 0;
-        unsigned char* data = SLOT_DATA(s);
-        unsigned char* p;
-        int n;
-        col += width * row;
-        if (s->flags & 0x80) {
-            skip = (width + 7) / 8 + 1;
-        }
-        p = data + skip;
-        n = s->count;
-        if (n) {
-            p += n + 1;
-        }
-        r = UnkBitTest(p, col);
-    }
-    return r;
-}
-
-int iSPCH_CheckTemplateSample(PhrasePickInfo* ref, VOXBANKHDR* s, int col) {
-    int current = ref->row;
-    int res = 0;
-
-    if (current < s->limit) {
-        int k = 0;
-        unsigned char* matrix;
-        unsigned char* rowsEnd;
-        unsigned char mask;
-        int idx;
-        col += s->width * current;
-        rowsEnd = SLOT_DATA(s);
-        if (s->flags & 0x80) {
-            k = (s->width + 7) / 8 + 1;
-        }
-        matrix = rowsEnd + k;
-        if (s->count) {
-            matrix += s->count + 1;
-        }
-        idx = col / 8;
-        mask = 1 << (col - idx * 8);
-        res = matrix[idx] & mask;
-    }
-    return res;
-}
-#endif
+/* Defined as a public inline above iSPCH_SampleExists; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_AddSampleToValidPicks);
-#ifdef SKIP_ASM
-
-int iSPCH_AddSampleToValidPicks(SentencePickInfo* q, int value) {
-    int result = 0;
-
-    if (q->used < 200) {
-        result = 1;
-        q->buf[q->used] = value;
-        q->used++;
-    }
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSamples; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_BankHasValidSamples);
-#ifdef SKIP_ASM
-
-int iSPCH_BankHasValidSamples(VoxPhrase* pat, VOXBANKHDR* s, unsigned int* masks) {
-    int n = s->flags & 0xF;
-    int result = 1;
-    int i = 0;
-    unsigned int* words = (unsigned int*)((unsigned char*)s + ((s->width * (n + 2) + 15) & 0x3FFC));
-
-    for (; i < n; i++) {
-        int id = pat->ids[i];
-        if (id == 0 || id == 0xFF) {
-            continue;
-        }
-        if (id != 0xFE) {
-            if (!(words[i] & masks[id])) {
-                result = 0;
-                goto end;
-            }
-        }
-    }
-end:
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSamples; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConvertTime);
 #ifdef SKIP_ASM
@@ -1437,52 +1305,13 @@ int iSPCH_ConvertTime(int a) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_SentenceLength);
-#ifdef SKIP_ASM
-
-
-
-int iSPCH_SentenceLength(VoxSentence* r, SentencePickInfo* q) {
-    int n = r->b4 >> 2;
-    int total = 0;
-    int i;
-    int result;
-
-    for (i = 0; i < n; i++) {
-        int v;
-        if (iSPCH_GetSampleSizeData(gVoxBanks[q->entries[i].id], q->buf[q->entries[i].sel], &v)) {
-            total += v;
-        }
-    }
-    result = 0;
-    if (gDataRate != 0) {
-        result = total * 100 / gDataRate;
-    }
-    return result;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSentenceIteratively; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_RepeatEvent);
 /* Defined as a public inline above iSPCH_ChooseSentence; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ShortRuleStatus);
-#ifdef SKIP_ASM
-typedef struct {
-    char pad0[4];
-    unsigned char mode; /* 0x4: low 2 bits */
-} UnkMode;
-
-int iSPCH_ShortRuleStatus(UnkMode* p, int kind) {
-    unsigned int mode = p->mode & 3;
-
-    if (mode == 1 && kind == 2) {
-        return 1;
-    }
-    if (mode == 2 && kind != 2) {
-        return 1;
-    }
-    return mode == 0;
-}
-#endif
+/* Defined as a public inline above iSPCH_SentenceGetChoices; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitMatchParmIO);
 #ifdef SKIP_ASM
@@ -1547,40 +1376,7 @@ void iSPCH_RandomizeSentencePicks(VoxSentence* r, SentencePickInfo* q) {
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_IterateChoice);
-#ifdef SKIP_ASM
-
-typedef struct {
-    char pad0[4];
-    unsigned char base;  /* 0x4 */
-    unsigned char range; /* 0x5 */
-    unsigned char cur;   /* 0x6 */
-    char pad7;
-} UnkCounter;
-
-int iSPCH_IterateChoice(VoxSentence* r, UnkCounter* c) {
-    int wrap = 0;
-    int done = 0;
-    int i = (r->b4 >> 2) - 1;
-    UnkCounter* slot = &c[i];
-    int length = slot->range;
-    int limit = slot->base + length;
-    do {
-        if (++slot->cur < limit) {
-            done = 1;
-        } else {
-            slot->cur = slot->base;
-            if (--i < 0) {
-                done = 1;
-                wrap = 1;
-            }
-            slot = &c[i];
-            length = slot->range;
-            limit = slot->base + length;
-        }
-    } while (!done);
-    return wrap;
-}
-#endif
+/* Defined as a public inline above iSPCH_ChooseSentenceIteratively; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_PickPhraseSample);
 #ifdef SKIP_ASM
@@ -1629,47 +1425,7 @@ void iSPCH_PostGlobalMatchParms(EventSpec* key, SentencePickInfo* q, VoxSentence
 #endif
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ConstantRuleSet);
-
-#ifdef SKIP_ASM
-
-
-int iSPCH_GetRuleID(void* table, unsigned int index);
-
-void iSPCH_ConstantRuleSet(int a, void* table, VoxSentence* rec, int first) {
-    int key;
-    int n;
-    int i;
-
-    if (gCallbacks[2] == 0) {
-        return;
-    }
-    iSPCH_GetDatID(a, &key);
-    n = rec->b4 >> 2;
-    for (i = 0; i < n; i++) {
-        unsigned char* ids = (unsigned char*)rec + rec->hdr[i] * 4 + 0xC;
-        int j;
-
-        for (j = 0; j < 4; j++) {
-            UnkSpan span;
-            unsigned char c = ids[j];
-            int v;
-            int r;
-            long bits;
-
-            if (c == 0xFF) {
-                continue;
-            }
-            r = iSPCH_GetRuleID(table, c);
-            v = (unsigned short)STATE.entries[i + first].c;
-            if (iSPCH_GetSampleSizeData(gVoxBanks[STATE.entries[i + first].a], v, &span)) {
-                /* The callback takes an int; the shift goes through a long first (dsll32/dsra32). */
-                bits = 1 << span.ids[j];
-                ((void (*)(int, int, int, int))gCallbacks[2])(a, r, (int)bits, key);
-            }
-        }
-    }
-}
-#endif
+/* Defined as a public inline above iSPCH_PlayChosen; this is its out-of-line copy. */
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_InitSentencePickInfo);
 /* Defined as a public inline above iSPCH_ChooseSentence; this is its out-of-line copy. */
