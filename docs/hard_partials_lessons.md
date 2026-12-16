@@ -679,3 +679,12 @@ comparison lets GCC fill a normal branch delay slot with the increment. Advancin
 it at the loop test instead produces a branch-likely instruction. Declaring the
 list pointer first and advancing it first recovered both pointer registers.
 The empty-list branch still adds two instructions.
+
+## Fog strip coordinates (2026-12-16)
+
+In WriteFogDraw a copy of x for the scissor and strip loop had no effect before
+the screen-size calls. Assigning it after the two offsets separates the x used
+to centre the viewport from the strip coordinate used to write the packet.
+That change took the match from 81.17% to 91.11% and recovered the 1168-byte
+size. Declaring the strip coordinate before offsetX brought it to 91.14%.
+When testing a shorter live range, try both sides of intervening calls.
