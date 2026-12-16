@@ -1222,6 +1222,8 @@ static inline void blendColour(tARGB& out, const tARGB& from, const tARGB& to, f
 
 // Draws the HUD (PSP name): the message boxes, then each local rider's HUD fx, gauges and mission lines, then the
 // countdown, network timers and clock.
+// 94.06%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
+// (docs/problematic_functions.md).
 void cOVStateHUD1P::onRender2D()
 {
     t2Vector one;
@@ -1472,7 +1474,7 @@ void cOVStateHUD1P::onRender2D()
                         } else {
                             sprintf(value, D_004A2138, diff);
                         }
-                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffValue, value, i, 0, 0);
+                        renderText(mpHUDFont, defs, kHUD_OppScorePointDiffValue, value, i, 0, 0, &colour);
                     }
                 }
                 break;
@@ -2302,7 +2304,7 @@ void cOVStateHUD1P::onRender2D()
         if (ticks > 0) {
             int part = ticks % 60;
             float alpha = 1.0f;
-            int number = ticks / 60 + (part != 0);
+            int number = (part != 0) + ticks / 60;
             float frame = part * 0.016666668f;
             cTextureElement* texture = mpCountdownElements[number];
             if (frame < 0.1f) {
@@ -2334,6 +2336,7 @@ void cOVStateHUD1P::onRender2D()
     if (cGameComm::mGameComm) {
         int unpause = cGameComm::mGameComm->mUnPauseTimer;
         if (unpause > 0) {
+            int seconds = (unpause - 1) / 60 + 1;
             float alpha = 1.0f;
             float frame = (unpause % 60) * 0.016666668f;
             if (frame < 0.1f) {
@@ -2347,7 +2350,7 @@ void cOVStateHUD1P::onRender2D()
             colour.A *= alpha;
             t2Vector scale(grow, grow);
             char buf[16];
-            sprintf(buf, D_004A2138, (unpause - 1) / 60 + 1);
+            sprintf(buf, D_004A2138, seconds);
             renderText(Unknown428, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString(D_0046EC28), 0, 0,
                        0);
             renderText(Unknown428, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);

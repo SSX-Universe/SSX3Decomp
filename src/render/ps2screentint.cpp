@@ -408,15 +408,16 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
+// 79.59%: same behaviour, register allocation differs (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &Unknown6CA4[index];
+    int bottom = Unknown59B0[index].H;
+    int width = Unknown59B0[index].W;
     int x = Unknown59B0[index].X;
     int y = Unknown59B0[index].Y;
     int left = x;
     int u = x;
-    int bottom = Unknown59B0[index].H;
-    int width = Unknown59B0[index].W;
     int framePage = Unknown5A84;
     int zPage = Unknown5A80;
     int fillR = static_cast<int>(tint->FillR * 127.5f);
@@ -486,16 +487,16 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
                | 0x3F80000080000000;
         p[5] = 1; // RGBAQ
         p += 6;
-        int fx = x;
+        u = x;
         for (int i = 0; i < columns; i++) {
-            p[0] = ((fx << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
+            p[0] = ((u << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[1] = 5; // XYZ2
-            p[2] = ((fx << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+            p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
             p[3] = 5;
             p += 4;
-            fx += 32;
+            u += 32;
         }
     }
     *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | 0x10000000;
