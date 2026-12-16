@@ -12248,7 +12248,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.83% | 3816 |
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.85% | 3816 |
 | `PATHI_conditiondone(PATHACTION *, int, PATHACTION *)` | Matching | 97.62% | 168 |
 | `PATHI_trackstatus(PATHTRACK*)` | Matching | 97.62% | 168 |
 | `PATHI_addaction(PATHEVENT*, PATHACTION*)` | Matching | 95.83% | 96 |

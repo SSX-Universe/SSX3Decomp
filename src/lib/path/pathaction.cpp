@@ -131,7 +131,7 @@ INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
 
 INCLUDE_ASM("lib/path/pathaction", PATHI_serviceaction__FP9PATHEVENTP10PATHACTION);
 #ifdef SKIP_ASM
-// 99.83%: same behaviour, see docs/problematic_functions.md.
+// 99.85%: same behaviour, see docs/problematic_functions.md.
 // Runs one action of an event on each track it names. Returns nonzero once the action is done.
 int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
 {
@@ -147,10 +147,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
     for (i = 0; i < 24; i++) {
         PATHTRACK* track;
 
-        if (!(action->TrackMask & (1 << i))) {
+        // The bit is set and shifted in place, so the 1 and the shift share a register as in retail.
+        unsigned int bit = 1;
+        bit <<= i;
+        if (!(action->TrackMask & bit)) {
             continue;
         }
-        track = PATHI_gettrackptr((action->TrackMask & (0xFF000000 & pfstate->Handle)) | (1 << i));
+        track = PATHI_gettrackptr((action->TrackMask & (0xFF000000 & pfstate->Handle)) | bit);
         if (!track) {
             continue;
         }
