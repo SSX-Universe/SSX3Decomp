@@ -22,7 +22,7 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
     packet[3] = 0x6C0A000701000101;
     packet[1] = 0;
     packet += 4;
-    tQuadword* source = (tQuadword*)mIrradiance;
+    tQuadword* source = (tQuadword*)&mIrradiance;
     for (int i = 0; i < 10; i++) {
         ((tQuadword*)packet)[i] = source[i];
     }

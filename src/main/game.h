@@ -116,7 +116,7 @@ public:
     /* 0x0008 */ char Unknown0008[0x8];
     // The PS2 keeps two matrices where the PSP has its two PSPFrustumAABBIntersectors (VFIntersect, GFIntersect).
     /* 0x0010 */ t4Matrix clipmatrix;   // the graphics manager's net matrix (PSP local name)
-    /* 0x0050 */ t4Matrix guardbandmat; // cPS2GraphicsMan::Unknown5800 (PSP local name)
+    /* 0x0050 */ t4Matrix guardbandmat; // cPS2GraphicsMan::GuardBandMatrix (PSP local name)
     /* 0x0090 */ cWorld* world;           // PSP 0xD0
     /* 0x0094 */ int numcellsinside;
     /* 0x0098 */ CellClipT cellsinside[512];

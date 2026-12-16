@@ -479,7 +479,7 @@ FrustumIntersector::FrustumIntersector(nash::Nash* nash, cOcclusionMan& om, cons
     lastpatch = 0;
     lastfogvolume = 0;
     clipmatrix = cGraphicsMan::TheGraphicsMan->GetNetMatrix();
-    guardbandmat = static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->Unknown5800;
+    guardbandmat = static_cast<cPS2GraphicsMan*>(cGraphicsMan::TheGraphicsMan)->GuardBandMatrix;
     occlusionman.updateView(camerabox);
     loadClipMatrices(clipmatrix, guardbandmat);
     func_00229F80(camerabox);

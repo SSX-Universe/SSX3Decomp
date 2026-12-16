@@ -359,7 +359,7 @@ INCLUDE_ASM("render/ps2screentint", SaveScreenTint__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SaveScreenTint(int index)
 {
-    tScreenTintState* state = &Unknown6CA4[index];
+    tScreenTintState* state = &ScreenTintStates[index];
     state->ColourR = cScreenTint::ColourR();
     state->ColourG = cScreenTint::ColourG();
     state->ColourB = cScreenTint::ColourB();
@@ -387,7 +387,7 @@ void cPS2GraphicsMan::QueueScreenTintPass(int index, unsigned long** chain, char
     if (cScreenTint::OverrideWP() != 0) {
         SaveScreenTint(index);
     }
-    tScreenTintState* state = &Unknown6CA4[index];
+    tScreenTintState* state = &ScreenTintStates[index];
     if (state->ColourR == 1.0f && state->ColourG == 1.0f && state->ColourB == 1.0f && state->FillR == 0.0f &&
         state->FillG == 0.0f && state->FillB == 0.0f) {
         return;
@@ -396,7 +396,7 @@ void cPS2GraphicsMan::QueueScreenTintPass(int index, unsigned long** chain, char
     char* packet = ring->GetBuffer(*upload, -1, 0);
     DrawScreenTintPass(index, &packet);
     *upload = ring->FlushTo(packet, 4);
-    mpTexMan->appendUploadPacket(*chain);
+    mTexMan->appendUploadPacket(*chain);
 }
 #endif
 
@@ -411,15 +411,15 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // 81.73%: same behaviour, register allocation differs (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
-    tScreenTintState* tint = &Unknown6CA4[index];
-    int bottom = Unknown59B0[index].H;
-    int width = Unknown59B0[index].W;
-    int x = Unknown59B0[index].X;
-    int y = Unknown59B0[index].Y;
+    tScreenTintState* tint = &ScreenTintStates[index];
+    int bottom = SavedScissor[index].H;
+    int width = SavedScissor[index].W;
+    int x = SavedScissor[index].X;
+    int y = SavedScissor[index].Y;
     int left = x;
     int u = x;
-    int framePage = Unknown5A84;
-    int zPage = Unknown5A80;
+    int framePage = FrameBufferPage;
+    int zPage = ZBufferPage;
     int fillR = static_cast<int>(tint->FillR * 127.5f);
     int fillG = static_cast<int>(tint->FillG * 127.5f);
     int fillB = static_cast<int>(tint->FillB * 127.5f);
@@ -505,7 +505,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     p[1] = 0;
     p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
     p[3] = 0xE;
-    unsigned int framePage2 = Unknown5A84;
+    unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);
     p[5] = 0x4C; // FRAME_1

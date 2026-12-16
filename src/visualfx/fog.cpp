@@ -61,25 +61,25 @@ INCLUDE_ASM("visualfx/fog", addFogInstance__18cPS2FogParticleManPPC23tParticleIn
 static inline int fogOutCode(const cPS2GraphicsMan* graphicsMan, const t4Vector& p)
 {
     int code = 0;
-    if (p.x < graphicsMan->Unknown6B70.x) {
+    if (p.x < graphicsMan->ScreenMin.x) {
         code |= 2;
     }
-    if (graphicsMan->Unknown6B80.x < p.x) {
+    if (graphicsMan->ScreenMax.x < p.x) {
         code |= 1;
     }
-    if (p.y < graphicsMan->Unknown6B70.y) {
+    if (p.y < graphicsMan->ScreenMin.y) {
         code |= 8;
     }
-    if (graphicsMan->Unknown6B80.y < p.y) {
+    if (graphicsMan->ScreenMax.y < p.y) {
         code |= 4;
     }
     if (p.w < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (graphicsMan->Unknown6B70.z < p.z) {
+        if (graphicsMan->ScreenMin.z < p.z) {
             code |= 0x20;
         }
-        if (p.z < graphicsMan->Unknown6B80.z) {
+        if (p.z < graphicsMan->ScreenMax.z) {
             code |= 0x10;
         }
     }
@@ -98,7 +98,7 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
     }
     for (int i = 0; i < count; i++) {
         const tParticleInstanceRecord* volume = volumes[i];
-        t4Vector viewCentre = graphicsMan->Unknown6B30 * t4Vector((volume->m_fvMin + volume->m_fvMax) * 0.5f, 1.0f);
+        t4Vector viewCentre = graphicsMan->ScreenNetMatrix * t4Vector((volume->m_fvMin + volume->m_fvMax) * 0.5f, 1.0f);
         float centreDepth = (int)viewCentre.w;
         if (centreDepth >= 25000.0f) {
             continue;
@@ -109,7 +109,7 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
         } else {
             fade = (25000.0f - centreDepth) * 0.000142857141f;
         }
-        t4Matrix modelView = *reinterpret_cast<const t4Matrix*>(volume->m_fmTransform) * graphicsMan->Unknown6B30;
+        t4Matrix modelView = *reinterpret_cast<const t4Matrix*>(volume->m_fmTransform) * graphicsMan->ScreenNetMatrix;
         tParticleModelRecord* model = volume->m_pModel;
         tParticleMeshHeirarchyRecord* heirarchy = model->m_ParticleMeshHeirarchy.m_pMeshHeirarchy;
         for (int j = 0; j < model->m_iNumParticleMeshes; j++) {
@@ -138,8 +138,8 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
                             viewPos.x *= viewPos.w;
                             viewPos.y *= viewPos.w;
                             float size = sphere->m_fRadius * viewPos.w;
-                            t4Vector offset(graphicsMan->Unknown6AF0.Unknown00[0][0] * size,
-                                            graphicsMan->Unknown6AF0.Unknown00[1][1] * size, 0.0f, 0.0f);
+                            t4Vector offset(graphicsMan->ScreenMatrix.Unknown00[0][0] * size,
+                                            graphicsMan->ScreenMatrix.Unknown00[1][1] * size, 0.0f, 0.0f);
                             Unknown010[miNumSphere].TopLeft = viewPos - offset;
                             Unknown010[miNumSphere].BottomRight = viewPos + offset;
                             if (clipCodes != GM_CLIPCODE_INSIDE) {
