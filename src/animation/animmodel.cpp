@@ -465,7 +465,8 @@ void cAnimModel::addAnimMinPart(int partID)
 // Unpacks a rotation stored as three floats (the PSP's DecodeQuat, out of line there). EA hand-written VU0 and MMI
 // code: each of x, y and z is rounded to an int whose low bit picks the component's sign and whose second bit picks
 // which component the remaining fraction belongs to; the block leaves a scale vector in a and the square-rooted
-// components in b, and the quaternion is built from them.
+// components in b, and the quaternion is built from them. No "memory" clobber: retail schedules later frame reads
+// across the block.
 static inline void DecodeQuat(tQuaternion* q, const float* data)
 {
     t4Vector v(data[0], data[1], data[2], 0.0f);
@@ -533,51 +534,43 @@ static inline void DecodeQuat(tQuaternion* q, const float* data)
         "sq $5, %1"
         : "=m"(a), "=m"(b)
         : "m"(v)
-        : "$2", "$3", "$4", "$5", "$f0", "memory");
+        : "$2", "$3", "$4", "$5", "$f0");
     float ax = a.x;
     float ab = ax * a.y;
     float qw = ab * a.z;
-    float qz = ax * b.y;
     float qy = ab * b.z;
+    float qz = ax * b.y;
     q->x = b.x;
     q->y = qy;
     q->z = qz;
     q->w = qw;
 }
 
-// One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated.
-static inline float FlipQuatComponent(const t4Vector& v, const unsigned char& index)
-{
-    const float* q = &v.x;
-    if (index < 4) {
-        return q[index];
-    }
-    int i = index - 4;
-    return -q[i];
-}
+// One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated. Written
+// out in place (an inline function's parameter copies change which address the loop pass hoists).
+#define FLIP_QUAT_COMPONENT(q, index) ((index) < 4 ? (q)[index] : -(q)[(index) - 4])
 
 INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFramei);
 #ifdef SKIP_ASM
-// 97.27%: same code; retail keeps &pose.Q in a saved register for the first mirrored component and the
-// int registers differ (see docs/problematic_functions.md).
+// 99.90%: same code; only the copy of the three rotation floats into DecodeQuat's input differs (retail loads and
+// stores them in y, z, x order). See docs/problematic_functions.md.
 // Finds the part in the frame's animation, reads its root position and rotation channels, mirrors them for a
 // flipped frame and, for a part with no parent, places them in the frame's orientation offset.
 tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
 {
     const tAnimSourceFrame& sf = frame.SourceFrame;
-    tAnimID id = sf.AnimID;
-    cAdfDataSource* source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
-    int numParts = source->Anims[id.AnimID].mNumParts;
+    tAnimID first = sf.AnimID;
+    int numParts = cAnimDataBase::TheAnimDataBase->DataSources[first.SourceID]->Anims[first.AnimID].mNumParts;
     for (int i = 0; i < numParts; i++) {
-        id = sf.AnimID;
-        source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
+        tAnimID id = sf.AnimID;
+        cAdfDataSource* source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
         const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
         if (source->Chunks[anim->mAnimChunkIndex + i * anim->mNumChunksPerPart].mPartID != part) {
             continue;
         }
         tModelPartRef* ref = &ModelRefs[PartModelOffset[part]];
-        tMdfBone* bone = ref->Bones;
         int boneOffset = ref->PartBoneOffset;
+        tMdfBone* bone = ref->Bones;
         int chan;
         if (frame.IsFlipped) {
             chan = BoneChannelOffset[bone->mFlipSourceChanID + boneOffset];
@@ -602,14 +595,12 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
         float rot[3];
         cAnimDataBase::TheAnimDataBase->DataSources[sf.AnimID.SourceID]->getFramePartData(
             rot, &sf, i, chan + 3, 3);
-        tQuaternion* rotation = static_cast<tQuaternion*>(&pose.Q);
-        DecodeQuat(rotation, rot);
+        DecodeQuat(static_cast<tQuaternion*>(&pose.Q), rot);
         if (frame.IsFlipped) {
-            const unsigned char* flip = bone->mFlipQuat;
-            pose.Q = tQuaternion(FlipQuatComponent(pose.Q, flip[3]),
-                                 FlipQuatComponent(pose.Q, flip[0]),
-                                 FlipQuatComponent(pose.Q, flip[1]),
-                                 FlipQuatComponent(pose.Q, flip[2]));
+            pose.Q = tQuaternion(FLIP_QUAT_COMPONENT(pose.Q, bone->mFlipQuat[3]),
+                                 FLIP_QUAT_COMPONENT(pose.Q, bone->mFlipQuat[0]),
+                                 FLIP_QUAT_COMPONENT(pose.Q, bone->mFlipQuat[1]),
+                                 FLIP_QUAT_COMPONENT(pose.Q, bone->mFlipQuat[2]));
         }
         if (bone->mParentPartId == -1) {
             pose.Q = static_cast<const tquat&>(frame.OrientationOffset.Q) * pose.Q;
@@ -683,7 +674,7 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 90.21%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
+// 96.32%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
 // caller-saved registers around the calls; see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
@@ -877,10 +868,10 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                         tQuaternion* target = (w == 1.0f) ? &quats[b] : &rotation;
                         DecodeQuat(target, &channels[chan]);
                         if (frame.IsFlipped) {
-                            *target = tQuaternion(FlipQuatComponent(*target, bone->mFlipQuat[3]),
-                                                  FlipQuatComponent(*target, bone->mFlipQuat[0]),
-                                                  FlipQuatComponent(*target, bone->mFlipQuat[1]),
-                                                  FlipQuatComponent(*target, bone->mFlipQuat[2]));
+                            *target = tQuaternion(FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[3]),
+                                                  FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[0]),
+                                                  FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[1]),
+                                                  FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[2]));
                         }
                         if (bone->mParentPartId == -1) {
                             *target = static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
