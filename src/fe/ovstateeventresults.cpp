@@ -428,7 +428,6 @@ INCLUDE_ASM("fe/ovstateeventresults", onGainTransition__24cOVState_FINAL_STANDIN
 #ifdef SKIP_ASM
 extern int gPlatinumMedalShown; // 1 when a platinum medal is shown on the results screen
 
-// 98.89%: one sprintf argument is set up in a different order, see docs/problematic_functions.md.
 // Fills the final standings the first time the screen comes up: the track and event title, the results title for
 // the game path, each rider's name with their time or score (DNF for a human who gave up), the help line, the medal
 // and the overlay menu options (only the leave option in a network game).
@@ -534,30 +533,30 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
             unsigned short wide[0x38];
         } text2;
         for (int i = 0; i < 6; i++) {
-            int rider = cGameModeMan::iCharRank[i];
+            int rider = modes->getRankedChar(i);
             if (i < count) {
                 sprintf(name, "rider%d", i + 1);
                 bool dnf = false;
                 text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-                if (i == cGameModeMan::iRanking[human]) {
-                    if (cGameModeMan::bDidNotFinish[human]) {
+                if (i == modes->getMedalRank(human)) {
+                    if (modes->getDidNotFinish(human)) {
                         dnf = true;
                     }
                 } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
-                           && i == cGameModeMan::iRanking[human2]) {
-                    if (cGameModeMan::bDidNotFinish[human2]) {
+                           && i == modes->getMedalRank(human2)) {
+                    if (modes->getDidNotFinish(human2)) {
                         dnf = true;
                     }
                 }
                 if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
-                    && i == cGameModeMan::iRanking[human]) {
+                    && i == modes->getMedalRank(human)) {
                     text->setAsciiString(players->getUserName(human));
                 } else if (cBENewRaceInterface::newRace.cGamePath == kGAMEPATH_MULTIPLAYER
-                           && i == cGameModeMan::iRanking[human2]) {
+                           && i == modes->getMedalRank(human2)) {
                     text->setAsciiString(players->getUserName(human2));
                 } else {
-                    text->setAsciiString(characters->getShortNameByCharacter(modes->iCharacters[rider],
-                                                                             modes->iCheatCharacters[rider]));
+                    text->setAsciiString(characters->getShortNameByCharacter(modes->getAIRiderChar(rider),
+                                                                             modes->getAIRiderCheatChar(rider)));
                 }
                 sprintf(name, "timePoints%d", i + 1);
                 text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
@@ -566,9 +565,9 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
                     gaveUp = true;
                 } else if (gameMode == kGAMEMODE_RACE || gameMode == kGAMEMODE_TIMECHALLENGE) {
                     text->setAsciiString(
-                        formatTime(static_cast<unsigned int>(cGameModeMan::uiFinalScores[rider] * (1.0f / 60.0f))));
+                        formatTime(static_cast<unsigned int>(modes->getScore(rider) * (1.0f / 60.0f))));
                 } else {
-                    unsigned int points = cGameModeMan::uiFinalScores[rider];
+                    unsigned int points = modes->getScore(rider);
                     sprintf(text2.ascii, "%d", points);
                     text->setAsciiString(text2.ascii);
                 }

@@ -225,6 +225,12 @@ public:
     }
 
     bool isTimed() const { return bIsTimedEvent; } // PSP name
+    bool getDidNotFinish(int rider) const { return bDidNotFinish[rider]; } // PSP name
+    int getRankedChar(int rank) const { return iCharRank[rank]; } // PSP name
+    int getMedalRank(int rider) const { return iRanking[rider]; } // PSP name
+    unsigned int getScore(int rider) const { return uiFinalScores[rider]; } // PSP name
+    int getAIRiderChar(int rider) const { return iCharacters[rider]; } // PSP name
+    int getAIRiderCheatChar(int rider) const { return iCheatCharacters[rider]; } // PSP name
     int getTimeLimitSec() const { return (unsigned int)(uiTimeLimit * (1.0f / 60.0f)); } // PSP name
 
     static cGameModeMan* instance;

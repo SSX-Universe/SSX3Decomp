@@ -469,6 +469,14 @@ insns at the second pass, so its life-1 `li -1` (threshold 64) was hoisted into 
 insns short (`-dL`: "moved to" at N, "not desirable" at N+2), try the flag or comparison as the accessor the class
 already has a sibling of (`isEquipped()` here).
 
+**A member-array accessor costs one loop insn per call at the loop passes (2026-12-17).** `modes->getAIRiderChar(rider)`
+(`return iCharacters[rider];` in an inline) instead of `modes->iCharacters[rider]` computes `this + 0x18` as its own
+insn before the index add; combine folds the offset back into the load later, so the final code is the same. Two such
+calls took onGainTransition__24cOVState_FINAL_STANDINGSb's rider loop from 173 to 175 real insns at the second loop
+pass, enough for the life-3 `%hi("%d")` to fail the move budget (58 * 3 = 174 < 175): MATCH. `getDidNotFinish`
+alone (a bool accessor that only loads a static bool array) left the count at 173: the bool-accessor rule above needs
+a comparison in the inline. Use the PSP's accessor names when it has them.
+
 **A "global" that keeps landing one slot off may be a struct member (2026-12-17).** gNumAIRidersToPreselect
 (0x4A4E8C) resisted ten passes in three functions: its reads came after the argument move, its store after the
 constructor's `this`, always one instruction from retail. It is the second word of the 8-byte object at 0x4A4E88,
