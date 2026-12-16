@@ -1,7 +1,7 @@
 #ifndef RENDER_SCREENTINT_H
 #define RENDER_SCREENTINT_H
 
-// Inline methods have out-of-line copies in inline/screentint_396D60 (#pragma implementation).
+// Inline methods have out-of-line copies in inline/screentint_396D30 (#pragma implementation).
 #pragma interface
 
 #include "common.h"
@@ -129,7 +129,7 @@ public:
     static int m_timeTillThunder;
 };
 
-// Inline bodies (their out-of-line copies are in inline/screentint_396D60).
+// Inline bodies (their out-of-line copies are in inline/screentint_396D30).
 // The tint colour as opaque 0xAARRGGBB.
 inline unsigned int cScreenTint::Colour()
 {

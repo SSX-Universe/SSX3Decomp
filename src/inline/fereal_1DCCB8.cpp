@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in fereal.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/fereal_1DCCD8. The July 17 prototype has setStartState, getStartState and playAttractMovie as
+// follow inline/fereal_1DCCB8. The July 17 prototype has setStartState, getStartState and playAttractMovie as
 // linkonce copies next to getConnMan and getGameConnMan.
 #include "common.h"
 #ifdef SKIP_ASM
@@ -7,21 +7,21 @@
 #endif
 #include "fe/fereal.h"
 
-INCLUDE_ASM("inline/fereal_1DCCD8", setStartState__7cRealFEi);
+INCLUDE_ASM("inline/fereal_1DCCB8", setStartState__7cRealFEi);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "fereal.h".
 #endif
 
-INCLUDE_ASM("inline/fereal_1DCCD8", getStartState__7cRealFE);
+INCLUDE_ASM("inline/fereal_1DCCB8", getStartState__7cRealFE);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "fereal.h".
 #endif
 
-INCLUDE_ASM("inline/fereal_1DCCD8", playAttractMovie__7cRealFE);
+INCLUDE_ASM("inline/fereal_1DCCB8", playAttractMovie__7cRealFE);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "fereal.h".
 #endif
 
-INCLUDE_ASM("inline/fereal_1DCCD8", getConnMan__7cRealFE);
+INCLUDE_ASM("inline/fereal_1DCCB8", getConnMan__7cRealFE);
 
-INCLUDE_ASM("inline/fereal_1DCCD8", getGameConnMan__7cRealFE);
+INCLUDE_ASM("inline/fereal_1DCCB8", getGameConnMan__7cRealFE);

@@ -20,7 +20,7 @@ public:
     static int& R() { return m_R; }
     static int& G() { return m_G; }
     static int& B() { return m_B; }
-    cTube() {} // PSP name (out-of-line copy in inline/tube_396838)
+    cTube() {} // PSP name (out-of-line copy in inline/tube_396820)
     virtual ~cTube() {} // PSP name
     virtual void update(); // PSP name; refreshes the shared tube colours
     virtual void render() {} // PSP name; empty in cTube

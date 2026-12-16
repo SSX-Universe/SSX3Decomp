@@ -134,7 +134,7 @@ public:
     /* 0x6AED4 */ tScissorRect Unknown6AED4[32]; // the scissor table (SetScissor's)
     /* 0x6AFD4 */ char Unknown6AFD4[0x12C]; // size 0x6B100 (cPS2GraphicsMan::Init's new)
 
-    cPS2DeferManager(); // inline/ps2defermanager_395000
+    cPS2DeferManager(); // inline/ps2defermanager_394D50
     tDeferEntry* Find(const cDrawStateList* drawStateList, cTexKey texKey, unsigned char hash,
                              int unknown);
     // Unnamed: finds the scissor in its table or adds it, and makes it current (mActivePortIndex).
@@ -164,7 +164,7 @@ public:
 int getSortKey(const cDrawStateList* drawStateList, cTexKey texKey);
 
 // Find's body (walk the bucket, move the match to the front) is out of line in retail: DrawPatches, RenderModel
-// and SortPackets all call it. Its copy sits with the header's inline copies (inline/ps2defermanager_395000),
+// and SortPackets all call it. Its copy sits with the header's inline copies (inline/ps2defermanager_394D50),
 // so EA likely wrote it inline in this header and GCC chose not to inline it; the body is kept in that unit
 // until the final inline pass decides how to write it.
 

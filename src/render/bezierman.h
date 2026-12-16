@@ -14,7 +14,7 @@ struct tLightMats;
 class cBezierMan {
 public:
     cBezierMan();
-    static cBezierMan* getBezierMan() { return TheBezierMan; } // out-of-line copy in inline/bezierman_394B78
+    static cBezierMan* getBezierMan() { return TheBezierMan; } // out-of-line copy in inline/bezierman_394B70
     // Creates the platform's patch manager.
     static cBezierMan* construct();
 
@@ -48,7 +48,7 @@ public:
 };
 
 
-// Inline bodies (out-of-line copies in inline/bezierman_394B78).
+// Inline bodies (out-of-line copies in inline/bezierman_394B70).
 inline void cBezierMan::Reset() {}
 
 inline void cBezierMan::UpdatePatchesCache() {}

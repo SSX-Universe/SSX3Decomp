@@ -8,7 +8,7 @@
 
 #include "intersect/worldinttypes.h"
 
-INCLUDE_ASM("inline/worldinttypes_340A10", IntersectSubPatch__C19cWorldIntersectTypePC12tPatchRecordRfT2R8t4VectorT4T2);
+INCLUDE_ASM("inline/worldinttypes_340A08", IntersectSubPatch__C19cWorldIntersectTypePC12tPatchRecordRfT2R8t4VectorT4T2);
 #ifdef SKIP_ASM
 // The base class default (PSP name and signature): the PSP's body is only an assert, compiled out in retail.
 // cWorldLine overrides it; cWorldSphere's vtable keeps this one.
@@ -18,4 +18,4 @@ void cWorldIntersectType::IntersectSubPatch(const tPatchRecord* patch, float& u,
 }
 #endif
 
-INCLUDE_ASM("inline/worldinttypes_340A10", GetIdealParam__C10cWorldLine);
+INCLUDE_ASM("inline/worldinttypes_340A08", GetIdealParam__C10cWorldLine);

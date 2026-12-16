@@ -7,7 +7,7 @@
 #include "fe/debugfe.h"
 #include "online/lobbyman.h"
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t17CreatePersonaMenu1ZQ217cDebugLobbyScreen15OnCreatePersonaRCQ217cDebugLobbyScreen15OnCreatePersona);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t17CreatePersonaMenu1ZQ217cDebugLobbyScreen15OnCreatePersonaRCQ217cDebugLobbyScreen15OnCreatePersona);
 #ifdef SKIP_ASM
 template <class TCallback>
 CreatePersonaMenu<TCallback>::CreatePersonaMenu(const TCallback& callback)
@@ -24,7 +24,7 @@ template CreatePersonaMenu<cDebugLobbyScreen::OnCreatePersona>::CreatePersonaMen
     const cDebugLobbyScreen::OnCreatePersona&);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaRCQ217cDebugLobbyScreen15OnDeletePersona);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaRCQ217cDebugLobbyScreen15OnDeletePersona);
 #ifdef SKIP_ASM
 template <class TCallback>
 DeletePersonaMenu<TCallback>::DeletePersonaMenu(const TCallback& callback)
@@ -42,7 +42,7 @@ template DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::DeletePersonaMen
 #endif
 
 // The symbol is too long for a file name, so splat writes its asm as func_001DACB8.s (INCLUDE_ASM_FILE).
-INCLUDE_ASM_FILE("inline/debugfe_1DB528", func_001DACB8, __t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersonaRCQ217cDebugLobbyScreen15OnSelectPersonaRCQ217cDebugLobbyScreen15OnCreatePersonaRCQ217cDebugLobbyScreen15OnDeletePersona);
+INCLUDE_ASM_FILE("inline/debugfe_1DAAC8", func_001DACB8, __t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersonaRCQ217cDebugLobbyScreen15OnSelectPersonaRCQ217cDebugLobbyScreen15OnCreatePersonaRCQ217cDebugLobbyScreen15OnDeletePersona);
 #ifdef SKIP_ASM
 template <class TSelect, class TCreate, class TDelete>
 PersonaMenu<TSelect, TCreate, TDelete>::PersonaMenu(const TSelect& select, const TCreate& create,
@@ -65,7 +65,7 @@ template PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCr
                                                                       const cDebugLobbyScreen::OnDeletePersona&);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoomRCQ217cDebugLobbyScreen12OnSelectRoom);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoomRCQ217cDebugLobbyScreen12OnSelectRoom);
 #ifdef SKIP_ASM
 // The room items start empty; updaterooms fills them in.
 template <class TCallback>
@@ -81,7 +81,7 @@ LobbyMenu<TCallback>::LobbyMenu(const TCallback& callback) : Callback(callback),
 template LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::LobbyMenu(const cDebugLobbyScreen::OnSelectRoom& callback);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatRCQ217cDebugLobbyScreen12OnSelectUserRCQ217cDebugLobbyScreen6OnChat);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatRCQ217cDebugLobbyScreen12OnSelectUserRCQ217cDebugLobbyScreen6OnChat);
 #ifdef SKIP_ASM
 // The user items start empty; updateusers fills them in. The chat item's ID is -2.
 template <class TSelect, class TChat>
@@ -106,7 +106,7 @@ extern const char D_004A1408[];
 // .data.
 extern const char* const D_00467D70[14];
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessageRCQ217cDebugLobbyScreen9OnMessage);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t8ChatMenu1ZQ217cDebugLobbyScreen9OnMessageRCQ217cDebugLobbyScreen9OnMessage);
 #ifdef SKIP_ASM
 // Each message item's ID is its index and its caption the canned message; the text item is never added.
 template <class TCallback>
@@ -125,7 +125,7 @@ ChatMenu<TCallback>::ChatMenu(const TCallback& callback)
 template ChatMenu<cDebugLobbyScreen::OnMessage>::ChatMenu(const cDebugLobbyScreen::OnMessage& callback);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallengeRCQ217cDebugLobbyScreen17OnAcceptChallengeRCQ217cDebugLobbyScreen18OnDeclineChallenge);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t21ChallengeResponseMenu2ZQ217cDebugLobbyScreen17OnAcceptChallengeZQ217cDebugLobbyScreen18OnDeclineChallengeRCQ217cDebugLobbyScreen17OnAcceptChallengeRCQ217cDebugLobbyScreen18OnDeclineChallenge);
 #ifdef SKIP_ASM
 // The name item starts empty; the lobby sets it to the challenging player's name.
 template <class TAccept, class TDecline>
@@ -146,7 +146,7 @@ template ChallengeResponseMenu<cDebugLobbyScreen::OnAcceptChallenge, cDebugLobby
                           const cDebugLobbyScreen::OnDeclineChallenge& decline);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", __t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallengeRCQ217cDebugLobbyScreen16OnAbortChallenge);
+INCLUDE_ASM("inline/debugfe_1DAAC8", __t9AbortMenu1ZQ217cDebugLobbyScreen16OnAbortChallengeRCQ217cDebugLobbyScreen16OnAbortChallenge);
 #ifdef SKIP_ASM
 template <class TCallback>
 AbortMenu<TCallback>::AbortMenu(const TCallback& callback) : Callback(callback), AbortItem(0, "Abort", 0)
@@ -157,7 +157,7 @@ AbortMenu<TCallback>::AbortMenu(const TCallback& callback) : Callback(callback),
 template AbortMenu<cDebugLobbyScreen::OnAbortChallenge>::AbortMenu(const cDebugLobbyScreen::OnAbortChallenge& callback);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", setpersonas__t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
+INCLUDE_ASM("inline/debugfe_1DAAC8", setpersonas__t17DeletePersonaMenu1ZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
 #ifdef SKIP_ASM
 // A separate inline for the caption keeps its own item address (the original did not share it with the call).
 static inline void SetCaption(cCommandMenuItem* item, const char* caption)
@@ -187,7 +187,7 @@ void DeletePersonaMenu<TCallback>::setpersonas(LobbyMan* lobby)
 template void DeletePersonaMenu<cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan* lobby);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", setpersonas__t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
+INCLUDE_ASM("inline/debugfe_1DAAC8", setpersonas__t11PersonaMenu3ZQ217cDebugLobbyScreen15OnSelectPersonaZQ217cDebugLobbyScreen15OnCreatePersonaZQ217cDebugLobbyScreen15OnDeletePersonaP8LobbyMan);
 #ifdef SKIP_ASM
 // Fills the persona items from the lobby personas: each gets its name as caption and its index as ID, the rest are
 // switched off. Then refreshes the delete menu, enables the delete item from 2 personas up and the create item while
@@ -215,17 +215,17 @@ template void PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen:
                           cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan* lobby);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", updaterooms__t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoomP8LobbyMan);
+INCLUDE_ASM("inline/debugfe_1DAAC8", updaterooms__t9LobbyMenu1ZQ217cDebugLobbyScreen12OnSelectRoomP8LobbyMan);
 #ifdef SKIP_ASM
 template void LobbyMenu<cDebugLobbyScreen::OnSelectRoom>::updaterooms(LobbyMan* lobby);
 #endif
 
-INCLUDE_ASM("inline/debugfe_1DB528", updateusers__t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatP8LobbyMan);
+INCLUDE_ASM("inline/debugfe_1DAAC8", updateusers__t8RoomMenu2ZQ217cDebugLobbyScreen12OnSelectUserZQ217cDebugLobbyScreen6OnChatP8LobbyMan);
 #ifdef SKIP_ASM
 template void RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::updateusers(LobbyMan* lobby);
 #endif
 
-INCLUDE_RODATA("inline/debugfe_1DB528", D_00467DE8);
+INCLUDE_RODATA("inline/debugfe_1DAAC8", D_00467DE8);
 
-INCLUDE_RODATA("inline/debugfe_1DB528", D_00467E00);
+INCLUDE_RODATA("inline/debugfe_1DAAC8", D_00467E00);
 

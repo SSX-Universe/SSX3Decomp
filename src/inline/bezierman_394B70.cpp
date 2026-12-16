@@ -7,17 +7,17 @@
 #include "render/bezierman.h"
 #include "render/ps2bezierman.h"
 
-INCLUDE_ASM("inline/bezierman_394B78", getBezierMan__10cBezierMan);
+INCLUDE_ASM("inline/bezierman_394B70", getBezierMan__10cBezierMan);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "bezierman.h".
 #endif
 
-INCLUDE_ASM("inline/bezierman_394B78", Reset__10cBezierMan);
+INCLUDE_ASM("inline/bezierman_394B70", Reset__10cBezierMan);
 
-INCLUDE_ASM("inline/bezierman_394B78", UpdatePatchesCache__10cBezierMan);
+INCLUDE_ASM("inline/bezierman_394B70", UpdatePatchesCache__10cBezierMan);
 
-INCLUDE_ASM("inline/bezierman_394B78", SetPatchDist__10cBezierManf);
+INCLUDE_ASM("inline/bezierman_394B70", SetPatchDist__10cBezierManf);
 
-INCLUDE_ASM("inline/bezierman_394B78", GetPatchDist__10cBezierMan);
+INCLUDE_ASM("inline/bezierman_394B70", GetPatchDist__10cBezierMan);
 
-INCLUDE_ASM("inline/bezierman_394B78", AddPatch__10cBezierManP12tPatchRecordPCUcPCibP10tLightMats);
+INCLUDE_ASM("inline/bezierman_394B70", AddPatch__10cBezierManP12tPatchRecordPCUcPCibP10tLightMats);

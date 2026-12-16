@@ -5,6 +5,6 @@
 #endif
 #include "main/prestartscreen.h"
 
-INCLUDE_ASM("inline/cPreStartScreen_243A80", _$_15cPreStartScreen);
+INCLUDE_ASM("inline/prestartscreen_243A80", _$_15cPreStartScreen);
 
-INCLUDE_ASM("inline/cPreStartScreen_243A80", load__15cPreStartScreen);
+INCLUDE_ASM("inline/prestartscreen_243A80", load__15cPreStartScreen);

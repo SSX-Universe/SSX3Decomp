@@ -245,7 +245,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/ai_144070 (#pragma implementation).
+// Out-of-line copies in inline/ai_144068 (#pragma implementation).
 
 inline void cAI::incrementEventTimerTick()
 {

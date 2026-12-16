@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in particle.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/plants_3964F8.
+// follow inline/plants_3964C8.
 #ifdef SKIP_ASM
 #pragma implementation "particle.h"
 #endif

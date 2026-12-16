@@ -4,7 +4,7 @@
 #endif
 #include "object/flagnode.h"
 
-INCLUDE_ASM("inline/flags_2F82E0", _$_6cFlags);
+INCLUDE_ASM("inline/flagnode_2F82E0", _$_6cFlags);
 #ifdef SKIP_ASM
 // Emitted by #pragma implementation "flagnode.h".
 #endif

@@ -131,7 +131,7 @@ public:
 // Whether point lies inside the triangle abc, within epsilon (defined in intersect/worldinttypes).
 bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon);
 
-// Inline bodies (their out-of-line copies are in inline/worldinttypes_340A10).
+// Inline bodies (their out-of-line copies are in inline/worldinttypes_340A08).
 inline float cWorldLine::GetIdealParam() const
 {
     return idealParam;

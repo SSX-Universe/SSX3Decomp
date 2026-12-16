@@ -23,7 +23,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/cPreStartScreen_243A80 (#pragma implementation).
+// Out-of-line copies in inline/prestartscreen_243A80 (#pragma implementation).
 
 inline cPreStartScreen::~cPreStartScreen() {}
 

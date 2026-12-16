@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in musicsys.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/banksys_2BA448.
+// follow inline/banksys_2B9FB8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "musicsys.h"

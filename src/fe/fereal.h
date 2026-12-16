@@ -92,7 +92,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/fereal_1DCCD8 (#pragma implementation).
+// Out-of-line copies in inline/fereal_1DCCB8 (#pragma implementation).
 
 inline cConnMan* cRealFE::getConnMan()
 {

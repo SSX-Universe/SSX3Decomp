@@ -1,4 +1,4 @@
-// Out-of-line copies of cDangerMan functions in the ai unity unit's inline run (after inline/ai_144070): retail
+// Out-of-line copies of cDangerMan functions in the ai unity unit's inline run (after inline/ai_144068): retail
 // emits them among the deferred inline copies, so they were inline there. The bodies stay in this unit because
 // ai/dangerman's callers only match while they can't be seen (see src/inline/README.md).
 #include "common.h"

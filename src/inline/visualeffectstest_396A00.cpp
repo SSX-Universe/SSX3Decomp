@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in render/visualeffectstest.h (see src/inline/README.md). In retail they
-// follow inline/detailsystem_396960.
+// follow inline/detailsystem_396928.
 #ifdef SKIP_ASM
 #pragma implementation "visualeffectstest.h"
 #endif

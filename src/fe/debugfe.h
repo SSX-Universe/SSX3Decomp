@@ -424,12 +424,12 @@ extern cDebugLobbyScreen* gpDebugLobbyScreen;
 #ifdef SKIP_ASM
 #include "online/lobbyman.h"
 
-// "No users in room" (inline/debugfe_1DB528's .rodata).
+// "No users in room" (inline/debugfe_1DAAC8's .rodata).
 extern const char D_00467E00[];
-// "Receiving Room List..." (inline/debugfe_1DB528's .rodata).
+// "Receiving Room List..." (inline/debugfe_1DAAC8's .rodata).
 extern const char D_00467DE8[];
 
-// Template members; inline/debugfe_1DB528 instantiates the copies.
+// Template members; inline/debugfe_1DAAC8 instantiates the copies.
 
 // One active item per room (the item ID is the room's index), or an inactive-ID "Receiving Room List..." line; the
 // rest are switched off.

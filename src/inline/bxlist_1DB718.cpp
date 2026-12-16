@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in bxlist.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/debugfe_1DB528.
+// follow inline/debugfe_1DAAC8.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "bxlist.h"

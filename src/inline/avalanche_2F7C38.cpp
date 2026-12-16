@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in avalanche.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/cVisualEffect_2F7BF0.
+// follow inline/visualeffect_2F7BF0.
 #ifdef SKIP_ASM
 #pragma implementation "avalanche.h"
 #endif

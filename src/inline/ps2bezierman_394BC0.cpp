@@ -1,5 +1,5 @@
 // Out-of-line copies of the inlines in ps2bezierman.h (see docs/decomp_workflow.md, "Inline copies"). In retail they
-// follow inline/bezierman_394B78.
+// follow inline/bezierman_394B70.
 #include "common.h"
 #ifdef SKIP_ASM
 #pragma implementation "ps2bezierman.h"

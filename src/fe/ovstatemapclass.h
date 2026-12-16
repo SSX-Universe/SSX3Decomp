@@ -63,7 +63,7 @@ public:
 };
 
 
-// Out-of-line copies in inline/cOVState_MAP_2212C8 (#pragma implementation).
+// Out-of-line copies in inline/ovstatemapclass_2212C8 (#pragma implementation).
 
 inline cOVState_MAP::~cOVState_MAP()
 {

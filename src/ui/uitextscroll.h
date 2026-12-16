@@ -100,7 +100,7 @@ public:
     /* 0xCC */ float mPixelOffset; // added to each line's y
 };
 
-// Inline bodies (their out-of-line copies are in inline/uitextscroll_3A62A0).
+// Inline bodies (their out-of-line copies are in inline/uitextscroll_3A6250).
 inline cUITextScroll::~cUITextScroll()
 {
     clearBuffer();
