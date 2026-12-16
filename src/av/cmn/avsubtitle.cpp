@@ -328,7 +328,7 @@ static inline int PreviousRow(int row)
     return row - 1 > -1 ? row - 1 : 0;
 }
 
-// 96.02%: same behaviour, see docs/problematic_functions.md.
+// 96.19%: same behaviour, see docs/problematic_functions.md.
 // Reads the subtitles from a tab-separated text. The header row (the first row naming a known column) says which
 // column holds which setting; each row after it makes one subtitle, starting as a copy of the one before.
 void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
@@ -351,15 +351,14 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
     int colB = -1;
     int column;
     unsigned int pos;
-    unsigned int i;
     int lineStart;
     int headerRow = -1;
     int rows = 0;
     unsigned int row;
     unsigned int index;
 
-    for (i = 0; i < 13; i++) {
-        lengths[i] = strlen(words.word[i]);
+    for (pos = 0; pos < 13; pos++) {
+        lengths[pos] = strlen(words.word[pos]);
     }
 
     char saved = 0;

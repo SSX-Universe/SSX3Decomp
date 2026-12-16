@@ -212,6 +212,13 @@ So **retail counting up (`slti`, `bnez`) while ours counts down** means that in 
 still had a use other than counting: a giv that pass 1 left unreduced ("not worth while", section 3.2), or a
 plain use (the counter passed to a call, compared with something, converted to float). Look in retail's loop for
 a register derived from the counter. `updateChunkySpray`'s landing loop is in this state (open).
+The exact test (`check_dbra_loop`, 2026-12-16): `no_use_except_counting` starts true only if the biv has **no givs
+at all** (`bl->giv_count == 0`) and the loop has **no extra exit** (`loop_number_exit_count`), then every insn
+mentioning the biv must be its increment or one of the last two insns (compare and branch). A giv that pass 1 left
+unreduced is still a giv of the counter in pass 2, so the loop is not reversed even if pass 2 then reduces it.
+Whether pass 1 reduces a borderline giv (benefit × lifetime × threshold close to the insn count) depends on the
+loop's size: in updateChunkySpray, adding six test insns to the 131-insn landing loop was enough to keep it
+counting up.
 
 ## 4. CSE: when a value is shared (`cse.c`)
 
@@ -339,6 +346,12 @@ cFEStateStats::onWidgetEvent (2026-12-16, 96.58% -> MATCH): the gain-focus case 
 loop) each end with their own call and `return`, the lose-focus copy folds into them, and only the default reaches
 the call after the switch.
 
+**A join that starts after a merged tail.** Because jump2 merges tails after sched2, a sequence that is one copy in
+retail can have been two copies (one per arm) when it was scheduled. The join block then starts after it, and the
+independent insns that follow can't move up into its latency gaps. Retail running a chain (add.s, cvt.w.s) at a
+branch target with nothing unrelated in between, where ours fills the stalls, points at the chain being written in
+both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
+
 ## 9. A method for a stuck function
 
 1. Classify the diff with lessons section 2.
@@ -386,3 +399,10 @@ the call after the switch.
   difference of the function).
 - An asm's register inputs are reloads when the values are spilled: the register in the operand (here s8) is
   chosen by reload, not by the allocator, so it isn't a register-pressure question.
+
+- **A constant inside a sum is moved out by fold, a variable holding it is not.** `a + (b + 0x20)` becomes
+  `(a + b) + 0x20` at the tree level; with `int k = 0x20;` and `a + (b + k)` the tree keeps its shape, operand 0
+  (`a`) is expanded first, and cse later turns `b + k` into an addiu. Since sched1 breaks ties by insn number, this
+  decides which of two independent insns comes first and so which value dies first (live lengths, section 2.1).
+  Retail computing `a` before `b + C` with the sum shaped `a + (b + C)` points at such a variable
+  (SHAPEI_pixeloffset16, 2026-12-16: 87.35% -> MATCH).
