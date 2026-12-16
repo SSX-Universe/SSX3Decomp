@@ -287,6 +287,12 @@ Two code paths that end in the same insns jumping to the same place are merged i
 registers must also match. Retail keeping two copies that ours merges means retail's tails differed in some insn
 (a register, an operand order, an extra store), or the jump structure didn't give them a common target.
 
+**A join that starts after a merged tail.** Because jump2 merges tails after sched2, a sequence that is one copy in
+retail can have been two copies (one per arm) when it was scheduled. The join block then starts after it, and the
+independent insns that follow can't move up into its latency gaps. Retail running a chain (add.s, cvt.w.s) at a
+branch target with nothing unrelated in between, where ours fills the stalls, points at the chain being written in
+both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
+
 ## 9. A method for a stuck function
 
 1. Classify the diff with lessons section 2.
