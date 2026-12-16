@@ -469,7 +469,11 @@ void cAnimModel::addAnimMinPart(int partID)
 // across the block.
 static inline void DecodeQuat(tQuaternion* q, const float* data)
 {
-    t4Vector v(data[0], data[1], data[2], 0.0f);
+    // Read y and z first: retail loads them before x (getFrameRoot, 99.90% -> 99.96%).
+    float y = data[1];
+    float z = data[2];
+    float x = data[0];
+    t4Vector v(x, y, z, 0.0f);
     t4Vector a;
     t4Vector b;
     asm(
@@ -552,20 +556,16 @@ static inline void DecodeQuat(tQuaternion* q, const float* data)
 
 INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFramei);
 #ifdef SKIP_ASM
-// 99.90%: same code; only the copy of the three rotation floats into DecodeQuat's input differs (retail loads and
-// stores them in y, z, x order). See docs/problematic_functions.md.
+// 99.96%: same code; only two stores of the copy of the three rotation floats into DecodeQuat's input are swapped
+// (retail stores y, z, x; ours y, x, z). See docs/problematic_functions.md.
 // Finds the part in the frame's animation, reads its root position and rotation channels, mirrors them for a
 // flipped frame and, for a part with no parent, places them in the frame's orientation offset.
 tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
 {
     const tAnimSourceFrame& sf = frame.SourceFrame;
-    tAnimID first = sf.AnimID;
-    int numParts = cAnimDataBase::TheAnimDataBase->DataSources[first.SourceID]->Anims[first.AnimID].mNumParts;
+    int numParts = cAnimDataBase::getAnimDataBase()->getNumFrameParts(sf.AnimID);
     for (int i = 0; i < numParts; i++) {
-        tAnimID id = sf.AnimID;
-        cAdfDataSource* source = cAnimDataBase::TheAnimDataBase->DataSources[id.SourceID];
-        const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
-        if (source->Chunks[anim->mAnimChunkIndex + i * anim->mNumChunksPerPart].mPartID != part) {
+        if (cAnimDataBase::getAnimDataBase()->getFramePartID(sf.AnimID, i) != part) {
             continue;
         }
         tModelPartRef* ref = &ModelRefs[PartModelOffset[part]];
@@ -674,8 +674,8 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 97.46%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
-// caller-saved registers around the calls; see docs/problematic_functions.md).
+// 99.10%: same logic and calls; a few registers, the flip-morph base copy and DecodeQuat's input copy order differ
+// (see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
 // offsets, rotations and morph weights. Bones no frame set go back to their rest pose.
@@ -720,19 +720,16 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
         }
 
         unsigned long mask = 0;
-        const tAnimSourceFrame& sf = frame.SourceFrame;
-        tAnimID id = sf.AnimID;
-        cAdfDataSource* source = db->DataSources[id.SourceID];
-        const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
-        int numParts = anim->mNumParts;
+        int numParts = db->getNumFrameParts(frame.SourceFrame.AnimID);
         for (int p = 0; p < numParts; p++) {
-            int partID = source->Chunks[anim->mAnimChunkIndex + p * anim->mNumChunksPerPart].mPartID;
+            int partID = db->getFramePartID(frame.SourceFrame.AnimID, p);
             if (partID > MaxPartID) {
                 continue;
             }
             int ref = PartModelOffset[partID];
             if (ref >= 0) {
-                mask |= ModelRefs[ref].PartMask;
+                tModelPartRef* part = &ModelRefs[ref];
+                mask |= part->PartMask;
             }
         }
         mask &= AllEnabledPartsMask;
@@ -780,13 +777,9 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
             }
             const tAnimBlendFrame& frame = frames[f];
             const tAnimSourceFrame& sf = frame.SourceFrame;
-            tAnimID id = sf.AnimID;
-            int numParts = db->DataSources[id.SourceID]->Anims[id.AnimID].mNumParts;
+            int numParts = db->getNumFrameParts(sf.AnimID);
             for (int p = 0; p < numParts; p++) {
-                id = sf.AnimID;
-                cAdfDataSource* source = db->DataSources[id.SourceID];
-                const tAdfAnimHeader* anim = &source->Anims[id.AnimID];
-                int partID = source->Chunks[anim->mAnimChunkIndex + p * anim->mNumChunksPerPart].mPartID;
+                int partID = db->getFramePartID(sf.AnimID, p);
                 if (partID > MaxPartID) {
                     continue;
                 }

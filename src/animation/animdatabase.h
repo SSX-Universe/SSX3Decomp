@@ -117,6 +117,13 @@ public:
     float getLength(int anim) const { return (Anims[anim].mNumAnimFrames - 1) * (1.0f / 30.0f); }
 
     int getNumAnims() const { return Archive->NumAnims; }
+    int getNumFrameParts(int anim) const { return Anims[anim].mNumParts; }
+    // The part that the animation's chunk for the given part slot belongs to.
+    int getFramePartID(int anim, int part) const
+    {
+        const tAdfAnimHeader* header = &Anims[anim];
+        return Chunks[header->mAnimChunkIndex + part * header->mNumChunksPerPart].mPartID;
+    }
     unsigned int getHashName(int anim) const { return Anims[anim].mHashName; }
     int getNumTags(int anim) const { return Anims[anim].mNumTags; }
     unsigned short getTagID(int anim, int tag) const { return Tags[Anims[anim].mTagIndex + tag].mTagID; }
@@ -153,6 +160,11 @@ public:
     void purgeChanCache();
 
     int getNumTags(tAnimID anim) const { return DataSources[anim.SourceID]->getNumTags(anim.AnimID); }
+    int getNumFrameParts(tAnimID anim) const { return getSource(anim.SourceID)->getNumFrameParts(anim.AnimID); }
+    int getFramePartID(tAnimID anim, int part) const
+    {
+        return getSource(anim.SourceID)->getFramePartID(anim.AnimID, part);
+    }
     unsigned short getTagID(tAnimID anim, int tag) const
     {
         return DataSources[anim.SourceID]->getTagID(anim.AnimID, tag);

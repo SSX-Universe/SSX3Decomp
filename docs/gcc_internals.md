@@ -260,6 +260,17 @@ cleared.
   `if`, a loop head) between the uses, or the uses were in different paths. Example: in `updateChunkySpray` ours
   loads 1.0 once for the first clamp and CSE shares it with the second clamp and later code; retail reloads it.
 - The shared register then counts as one pseudo for allocation, with all those refs (section 2.1).
+- **Which paths cse follows (`cse.c: cse_end_of_basic_block`, checked 2026-12-17).** The fall-through scan stops
+  at the first CODE_LABEL. A conditional jump is followed when its label has one use and is preceded by a barrier
+  (the else arm of an if/else: "TAKEN"), or when it jumps around a block with no labels in it (`if (c) x = k;`
+  with no else: "AROUND", cse continues after the skipped block). So an `if` without an else lets cse carry a
+  value straight past it, while an if/else or a `?:` ends the path at its join label (the then arm falls into it).
+  At most 9 followed jumps per path (PATHLENGTH 10). resolveItemMotion__14cWipeoutMotion (98.85% -> MATCH): a
+  stack temporary's address computed in the push block was reused (kept in s0) for a call argument three `if`s
+  later because the clamp between them was `if (extra < k) extra = k;`; the PSP's `extra = half < k ? k : half`
+  (half evaluated twice) ends the path and the address is formed at the call as in retail. When retail forms a
+  frame address (or reloads a constant) at a later use that ours shares from an earlier block, look for an `if`
+  in between that retail wrote with an else arm or as a ternary.
 - gcse (`gcse.c`) later does copy propagation and partial redundancy elimination across the whole function: a copy
   at a join that retail keeps and ours doesn't is usually gcse (lessons 3.9).
 - **GCSE's PRE is pure lazy code motion** (`lcm.c: pre_lcm`, no availability). An expression is only shared with
@@ -397,6 +408,13 @@ computation is available at the second, PRE deletes the second and inserts a cop
 anticipated (needed later on every path but not yet computed in the same form), PRE inserts a new computation at
 the end of the earlier block. Retail recomputing an expression late in a block where ours has an early copy means
 the first computation was not the same RTL in retail (RenderIndexedTriList, open).
+
+**Equal stores keep their luid order in sched2 (2026-12-17).** Copies of three floats into a stack vector
+(`lwc1` x3, `swc1` x3) tie on priority and on dependents in sched2, so the loads and the stores each go out in
+insn order, which is sched1's order. The registers come from local-alloc, whose ties go to the quantity born
+first. So a copy whose loads and stores run in the same order (y, z, x) but whose first register goes to the
+component handled last (x in f0) can't come from reordering statements: the x value needs a shorter life or more
+refs in sched1 (getFrameRoot's DecodeQuat input, open).
 
 ## 7. Delay slots (`reorg.c`)
 
