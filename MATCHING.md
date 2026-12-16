@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,980 | 99.44% |
-| Partial | 79 | 0.56% |
+| Matching | 13,983 | 99.46% |
+| Partial | 76 | 0.54% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,945,268 of 3,135,756 bytes (93.93%).
+Code matched: 2,955,548 of 3,135,756 bytes (94.25%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -68,7 +68,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/ps2/snddrv` | 60 | 2 | 0 | 62 |
 | `ai/ai` | 60 | 0 | 0 | 60 |
 | `inline/ps2graphicsman_3950C0` | 60 | 0 | 0 | 60 |
-| `fe/ovstatemap` | 57 | 2 | 0 | 59 |
+| `fe/ovstatemap` | 58 | 1 | 0 | 59 |
 | `fe/festatenetmessenger` | 58 | 0 | 0 | 58 |
 | `sound/streamsys` | 57 | 0 | 0 | 57 |
 | `inline/uisound_1E1048` | 55 | 0 | 0 | 55 |
@@ -140,7 +140,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/festatebigradio` | 34 | 0 | 0 | 34 |
 | `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
-| `inline/ovstatehud_21CBA0` | 33 | 1 | 0 | 34 |
+| `inline/ovstatehud_21CBA0` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
 | `camera/script/scriptalgorithms` | 33 | 0 | 0 | 33 |
 | `replay/frame` | 33 | 0 | 0 | 33 |
@@ -156,7 +156,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uimenu_3A4FE0` | 29 | 0 | 0 | 29 |
 | `lib/spch/spchevnt` | 28 | 1 | 0 | 29 |
 | `object/splinemodifier` | 29 | 0 | 0 | 29 |
-| `fe/ovstatehud` | 26 | 2 | 0 | 28 |
+| `fe/ovstatehud` | 27 | 1 | 0 | 28 |
 | `inline/ai_144068` | 28 | 0 | 0 | 28 |
 | `inline/memblockman_3200E8` | 28 | 0 | 0 | 28 |
 | `object/modifierblock` | 28 | 0 | 0 | 28 |
@@ -6473,7 +6473,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatehud`
 
-26 matching, 2 partial, 0 not started (28 total)
+27 matching, 1 partial, 0 not started (28 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6484,9 +6484,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, char const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, int, float, unsigned short const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.99% | 1216 |
 | `drawTextPictLine(tTextPictLine *, t2Vector, t2Vector const &, tARGB const &, int, int)` | Matching | 99.99% | 1168 |
+| `cOVStateHUD1P::onUpdate` | Matching | 99.97% | 6336 |
 | `cBXLoadIndicator::Render` | Matching | 99.93% | 1248 |
 | `cOVStateHUD1P::onCreateScreen` | Matching | 99.87% | 3680 |
-| `cOVStateHUD1P::onUpdate` | Partial | 99.70% | 6336 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, tRect *)` | Matching | 99.48% | 784 |
 | `cOVStateHUD1P::renderMultiText(cFont *, cOVStateHUD1P::tHUDDef const *, int, unsigned short const *, int, tRect *)` | Matching | 99.48% | 784 |
 | `cOVStateHUD1P::renderText(cFont *, cOVStateHUD1P::tHUDDef const *, int, char const *, int, t2Vector const *, t2Vector const *, tARGB const *, tRect *, int, int)` | Matching | 99.47% | 760 |
@@ -6565,7 +6565,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstatemap`
 
-57 matching, 2 partial, 0 not started (59 total)
+58 matching, 1 partial, 0 not started (59 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6585,7 +6585,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cUITemplate_MAP::onDestroyScreen` | Matching | 99.92% | 96 |
 | `cUITemplate_MAP::setupMapPic` | Matching | 99.90% | 200 |
 | `cUITemplate_MAP::onUpdate` | Matching | 99.79% | 688 |
-| `cUITemplate_MAP::setupMenus` | Partial | 99.71% | 2360 |
+| `cUITemplate_MAP::setupMenus` | Matching | 99.74% | 2360 |
 | `cUITemplate_MAP::showEventPath(char *)` | Matching | 99.70% | 3488 |
 | `cOVState_MAP::setupLocalSessionList` | Matching | 99.57% | 1288 |
 | `cUITemplate_MAP::onCreateScreen(cUIScreen *, cUIState *)` | Matching | 99.54% | 720 |
@@ -9605,7 +9605,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `inline/ovstatehud_21CBA0`
 
-33 matching, 1 partial, 0 not started (34 total)
+34 matching, 0 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -9622,7 +9622,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVStateHUD1P::renderNISSkipMessage(cOVStateHUD1P::tHUDDef const *, float)` | Matching | 99.98% | 616 |
 | `cOVStateHUD1P::renderBar(float, float, float, cOVStateHUD1P::tHUDDef const *, char, int, cOVStateHUD1P::tBarConfig const *, tARGB const &, int, tRect *)` | Matching | 99.97% | 2048 |
 | `cOVStateHUD1P::renderWipeoutMeter(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tBarConfig const *, float, int, bool, t2Vector &, float)` | Matching | 99.78% | 2064 |
-| `cOVStateHUD1P::renderBigRadio(cOVStateHUD1P::tHUDDef const *, bool)` | Partial | 99.67% | 1584 |
+| `cOVStateHUD1P::renderBigRadio(cOVStateHUD1P::tHUDDef const *, bool)` | Matching | 99.73% | 1584 |
 | `cOVStateHUD1P::renderUberChar(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int, int, t2Vector &, t2Vector const &, int, int)` | Matching | 99.66% | 1520 |
 | `cOVStateHUD1P::renderRank(cOVStateHUD1P::tHUDDef const *, cOVStateHUD1P::tHUDRiderInfo *, int)` | Matching | 99.59% | 1440 |
 | `cOVStateHUD1P::renderSpeed(cOVStateHUD1P::tHUDDef const *, cRider *, int)` | Matching | 99.54% | 992 |
@@ -12248,7 +12248,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.85% | 3816 |
+| `PATHI_serviceaction(PATHEVENT*, PATHACTION*)` | Partial | 99.91% | 3816 |
 | `PATHI_conditiondone(PATHACTION *, int, PATHACTION *)` | Matching | 97.62% | 168 |
 | `PATHI_trackstatus(PATHTRACK*)` | Matching | 97.62% | 168 |
 | `PATHI_addaction(PATHEVENT*, PATHACTION*)` | Matching | 95.83% | 96 |
