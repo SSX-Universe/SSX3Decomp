@@ -203,7 +203,10 @@ few insns shorter. The whole function falls back to single-block scheduling if i
 (`is_cfg_nonregular`: a jump table or any other non-jump label reference, a computed jump, nonlocal goto or EH
 labels) or if a block is unreachable. A region that is too large is split instead. To test this, compile
 with `-fno-sched-interblock` (or `-fno-sched-spec`): if the diffed spot then has retail's shape, the
-difference is the region, not the expression. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative
+difference is the region, not the expression.
+`-fsched-verbose-3` (with `-dS`) prints the regions (`rgn N nr_blocks M` and their blocks) in the `.sched` dump.
+Only insns *inside* blocks count toward the 100, and expression statements with no effect are dropped before they
+leave notes. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative
 motions in ours; `-fno-sched-interblock` gives retail's `bltzl` and the `b` over the null arm).
 
 ## 7. Delay slots (`reorg.c`)
