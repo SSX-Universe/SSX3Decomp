@@ -500,7 +500,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             u += 32;
         }
     }
-    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | 0x10000000;
+    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     p[0] = 0x10000004;
     p[1] = 0;

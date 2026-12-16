@@ -65,12 +65,12 @@ INCLUDE_ASM("world/ps2chunkresolve", resolveContextChain__16cPS2ChunkResolveP18t
 // VU1 microprogram entry points (VU memory addresses) and the shared packets func_003AD290 builds.
 extern char D_2270[];
 extern char D_22C8[];
-extern char gChunkResolveTagA[];
-extern char gChunkResolveTagB[];
-extern char gChunkResolveTagC[];
+extern tMscalPacket gChunkResolveTagA;
+extern tMscalPacket gChunkResolveTagB;
+extern tMscalPacket gChunkResolveTagC;
 
 // A ref tag for one quadword of a shared packet.
-#define DMA_REF_PACKET(packet) ((static_cast<unsigned long>(reinterpret_cast<unsigned int>(packet)) << 32) | 0x30000001)
+#define DMA_REF_PACKET(packet) ((static_cast<unsigned long>(reinterpret_cast<unsigned int>(&packet)) << 32) | (DMA_TAG_REF | 1))
 
 // Resolves a mesh context's chain like resolveChain. A context with the flags, or a tag with bit 31 set,
 // also gets ref tags to the shared packets written in before the end of the chain.
@@ -103,9 +103,9 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
             count--;
             last += count;
             if (first) {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_2270) | VIF_MSCAL;
             } else {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
             }
             if (extra) {
                 if ((static_cast<int>((chain[1].Dword[0] << 4) >> 32) & 7) == 6) {
@@ -118,7 +118,7 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
                         chain[1].Dword[0] = DMA_REF_PACKET(gChunkResolveTagC);
                         chain[1].Dword[1] = 0;
                     }
-                    chain[2].Dword[0] = 0x60000000;
+                    chain[2].Dword[0] = DMA_TAG_RET;
                     chain[2].Dword[1] = 0;
                 } else {
                     if (chain->Word[1] & 0x80000000) {
@@ -135,7 +135,7 @@ bool cPS2ChunkResolve::resolveContextChain(tMeshContextRecord* context, tModelRe
                     last = *reinterpret_cast<tDmaTagVif**>(address);
                     count--;
                     last += count;
-                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
                     if (first) {
                         chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagB);
                     } else {
@@ -229,10 +229,10 @@ tDmaTagVif* cPS2ChunkResolve::resolveChain(tInstanceRecord* instance, tModelReco
             count--;
             last += count;
             if (first) {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_2320) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_2320) | VIF_MSCAL;
                 first = false;
             } else {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_2358) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_2358) | VIF_MSCAL;
             }
             break;
         }
@@ -275,9 +275,9 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
             int index = count - 1;
             last += index;
             if (first) {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_2270) | VIF_MSCAL;
             } else {
-                last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
             }
             if (extra) {
                 if ((static_cast<int>((chain[1].Dword[0] << 4) >> 32) & 7) == 6) {
@@ -288,12 +288,12 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
                     int blockIndex = count - 1;
                     last += blockIndex;
                     if (first) {
-                        last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                        last->Word[2] = VU_ADDR(D_2270) | VIF_MSCAL;
                     } else {
-                        last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                        last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
                     }
-                    chain[1].Dword[0] = (0x30000000 | count) | (static_cast<unsigned long>(block) << 32);
-                    chain[2].Dword[0] = 0x60000000;
+                    chain[1].Dword[0] = (DMA_TAG_REF | count) | (static_cast<unsigned long>(block) << 32);
+                    chain[2].Dword[0] = DMA_TAG_RET;
                     chain[0].Dword[0] = DMA_REF_PACKET(gChunkResolveTagA);
                     chain[0].Dword[1] = 0;
                     chain[1].Dword[1] = 0;
@@ -313,7 +313,7 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
                     last = *reinterpret_cast<tDmaTagVif**>(address);
                     index = count - 1;
                     last += index;
-                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
 
                     tag = chain->Dword[0];
                     address = &chain->Word[1];
@@ -324,9 +324,9 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
                     index = count - 1;
                     last += index;
                     if (first) {
-                        last->Word[2] = (reinterpret_cast<unsigned int>(D_2270) >> 3) | 0x14000000;
+                        last->Word[2] = VU_ADDR(D_2270) | VIF_MSCAL;
                     } else {
-                        last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                        last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
                     }
 
                     tag = chain->Dword[0];
@@ -337,7 +337,7 @@ tDmaTagVif* cPS2ChunkResolve::resolveInstanceChain(tInstanceRecord* instance, tM
                     last = *reinterpret_cast<tDmaTagVif**>(address);
                     index = count - 1;
                     last += index;
-                    last->Word[2] = (reinterpret_cast<unsigned int>(D_22C8) >> 3) | 0x14000000;
+                    last->Word[2] = VU_ADDR(D_22C8) | VIF_MSCAL;
                 }
             }
             first = false;

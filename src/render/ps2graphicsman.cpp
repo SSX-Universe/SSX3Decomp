@@ -990,7 +990,7 @@ void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size,
         return;
     }
     unsigned long* start = VifPtr;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     *reinterpret_cast<unsigned long long*>(p) = 0x10000005; // DMA cnt, 5 quadwords
     p[2] = 0;                                                 // VIF NOP
     p[3] = 0x5000000400000000;                                // VIF DIRECT, 4 quadwords
@@ -1064,7 +1064,7 @@ void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector
     t4Vector corner2 = centre - halfU + halfV;
     t4Vector corner3 = centre + halfU + halfV;
     unsigned long* start = VifPtr;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     int offsetX = (0x800 - (FrameWidth >> 1)) << 4;
     int offsetY = (0x800 - (FrameHeight >> 1)) << 4;
     int x0 = offsetX + static_cast<int>(corner0.x * 16.0f);
@@ -1149,7 +1149,7 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     unsigned long* out = packet + 10;
     int count = 0;
     if (ViewportStack[mViewportStackIdx].Orthographic != 0) {
@@ -1221,10 +1221,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
             }
         }
     }
-    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[0] = (count * 2 + 4) | DMA_TAG_CNT;
     packet[1] = 0;
     packet[2] = 0;
-    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | static_cast<unsigned int>(VIF_DIRECT)) << 32;
     packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
     packet[5] = 0x10;
     packet[6] = 0x56; // PRIM: textured sprite
@@ -1338,10 +1338,10 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
             }
         }
     }
-    packet[0] = (count * 2 + 4) | 0x10000000; // DMA cnt
+    packet[0] = (count * 2 + 4) | DMA_TAG_CNT;
     packet[1] = 0;
     packet[2] = 0;
-    packet[3] = static_cast<unsigned long>((count * 2 + 3) | 0x50000000U) << 32; // VIF DIRECT
+    packet[3] = static_cast<unsigned long>((count * 2 + 3) | static_cast<unsigned int>(VIF_DIRECT)) << 32;
     packet[4] = 0x2400000000000001UL; // GIF tag: PRIM, RGBAQ
     packet[5] = 0x10;
     packet[6] = 0x56; // PRIM: textured sprite
@@ -1418,7 +1418,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
             q = reinterpret_cast<unsigned long*>(ring->GetBuffer(reinterpret_cast<char*>(VifPtr), -1, 0));
             limit = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + size);
         }
-        q[0] = (quads + 4) | 0x10000000;
+        q[0] = (quads + 4) | DMA_TAG_CNT;
         q[1] = 0;
         q[2] = 0;
         q[3] = static_cast<unsigned long>(static_cast<unsigned int>(((quads + 2) << 16) | 0x6C008000)) << 32;
@@ -1437,7 +1437,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
         vertices -= 2;
         q = reinterpret_cast<unsigned long*>(reinterpret_cast<tBxVertex*>(q) + n);
         q[0] = 0;
-        q[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
+        q[1] = static_cast<unsigned long>(microAddr | VIF_MSCAL) << 32;
         q += 2;
     }
     VifPtr = reinterpret_cast<unsigned long*>(ring->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -1468,13 +1468,13 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
     matrix->translate(t4Vector(offset.x, offset.y, offset.z, one));
     *matrix = *matrix * ScreenNetMatrix;
     unsigned long* start = VifPtr;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     if (CurrentDrawState()->m_textureState.m_texid[0] >= 0) {
         int qwords = numTriangles * 9 / 2 + (numTriangles & 1);
-        packet[0] = (qwords + 4) | 0x10000000;
+        packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>((qwords + 3) | 0x50000000) << 32;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | VIF_DIRECT) << 32;
         packet[4] = static_cast<unsigned long>(0x10000000) << 32 | 1;
         packet[5] = 0xE;
         packet[6] = 0x5B;
@@ -1505,10 +1505,10 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
         }
     } else {
         int qwords = numTriangles * 3;
-        packet[0] = (qwords + 4) | 0x10000000;
+        packet[0] = (qwords + 4) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>((qwords + 3) | 0x50000000) << 32;
+        packet[3] = static_cast<unsigned long>((qwords + 3) | VIF_DIRECT) << 32;
         packet[4] = static_cast<unsigned long>(0x10000000) << 32 | 1;
         packet[5] = 0xE;
         packet[6] = 0x4B;
@@ -1566,7 +1566,7 @@ tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
     unsigned long* start = VifPtr;
     mInPlaceTriListVifStart = start;
     mInPlaceTriListVifSPR = SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0);
-    reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[0] = (numVertices * 3 + 4) | 0x10000000;
+    reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[0] = (numVertices * 3 + 4) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[1] = 0;
     reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[2] = 0;
     reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[3] =
@@ -1580,7 +1580,7 @@ tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
     unsigned long* words = reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR) + 8;
     mInPlaceTriListVifSPR = reinterpret_cast<char*>(words + numVertices * 6);
     reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[0] = 0;
-    reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[1] = static_cast<unsigned long>(microAddr | 0x14000000) << 32;
+    reinterpret_cast<unsigned long*>(mInPlaceTriListVifSPR)[1] = static_cast<unsigned long>(microAddr | VIF_MSCAL) << 32;
     mInPlaceTriListVifSPR += 0x10;
     tBxVertex* vertices = reinterpret_cast<tBxVertex*>(words);
     return vertices;
@@ -1649,15 +1649,15 @@ static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matri
     q[0] = static_cast<long>(((count << 2) + 2) | 0x10000000);
     q[1] = 0;
     q[2] = static_cast<unsigned long>(0x8000) << 45;
-    q[3] = static_cast<unsigned long>(static_cast<unsigned int>((count << 18) | 0x6C000011)) << 32 | 0x1000101;
+    q[3] = static_cast<unsigned long>(static_cast<unsigned int>((count << 18) | 0x6C000011)) << 32 | (VIF_STCYCL | 0x101);
     q += 4;
     for (int k = 0; k < count; k++) {
         *reinterpret_cast<t4Matrix*>(q) = matrices[ids[k]];
         q += 8;
     }
     q[0] = static_cast<unsigned long>(count) << 32 | 0x600103FF;
-    q[1] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_80) >> 3) | 0x14000000) |
-           static_cast<unsigned long>((reinterpret_cast<unsigned int>(D_70) >> 3) | 0x14000000) << 32;
+    q[1] = static_cast<unsigned long>(VU_ADDR(D_80) | VIF_MSCAL) |
+           static_cast<unsigned long>(VU_ADDR(D_70) | VIF_MSCAL) << 32;
     q += 2;
     p = q;
 }
@@ -1788,7 +1788,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             }
             if (material->Flags & 1) {
                 start = VifPtr;
-                packet = reinterpret_cast<unsigned long*>(0x30000000 | reinterpret_cast<unsigned int>(start));
+                packet = UNCACHED_ACCEL(unsigned long*, start);
                 tMdfTrack* tracks = material->Tracks;
                 tracksEnd = tracks + material->NumTracks;
                 refs = &header->Unknown3C[refIndex];
@@ -1817,7 +1817,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 VifPtr += 2;
             } else if (material->Flags & 0x100) {
                 unsigned long* start = VifPtr;
-                unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
                 program = reinterpret_cast<unsigned int>(Vu1CharMorphEntry) >> 3;
                 numWeights = header->Unknown50;
                 weights = header->Unknown40;
@@ -1840,7 +1840,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         even = (numKeys & 1) == 0;
                         for (k = 0; k < numKeys; k += 2, key++) {
                             first = reinterpret_cast<unsigned short*>(key->Unknown4);
-                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | VIF_DIRECT;
                             packet[1] = 0;
                             packet[2] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(first)) << 32 | 0x50000001;
                             packet[3] = 0;
@@ -1856,7 +1856,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                                 key++;
                             }
                             unsigned short* second = reinterpret_cast<unsigned short*>(key->Unknown4);
-                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                            packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | VIF_DIRECT;
                             packet[1] = 0;
                             packet[2] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(second)) << 32 | 0x50000001;
                             packet[3] = 0;
@@ -1887,8 +1887,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                             }
                             packet[0] = 0x10000001;
                             packet[1] = 0;
-                            packet[2] = static_cast<unsigned long>(program | 0x14000000) << 32 | 0x11000000;
-                            packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32 | 0x11000000;
+                            packet[2] = static_cast<unsigned long>(program | VIF_MSCAL) << 32 | 0x11000000;
+                            packet[3] = static_cast<unsigned long>(program | VIF_MSCAL) << 32 | 0x11000000;
                             packet += 4;
                         }
                     }
@@ -1899,20 +1899,20 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                         key = track->Keys;
                         tMdfKey* keysEnd = key + track->NumKeys;
-                        packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000000;
+                        packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | VIF_DIRECT;
                         packet[1] = 0;
                         packet += 2;
                         for (key++; key != keysEnd; key++) {
                             packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(key->Unknown0)) << 32 | 0x50000001;
                             packet[1] = 0;
                             packet[2] = 0x11000000UL << 32;
-                            packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+                            packet[3] = static_cast<unsigned long>(program | VIF_MSCAL) << 32;
                             packet += 4;
                         }
                         packet[0] = 0x10000001;
                         packet[1] = 0;
                         packet[2] = 0x11000000UL << 32;
-                        packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+                        packet[3] = static_cast<unsigned long>(program | VIF_MSCAL) << 32;
                         packet += 4;
                     }
                 }
@@ -1970,7 +1970,7 @@ static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& sh
 void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const char* data, const tARGB& shade)
 {
     unsigned long* start = VifPtr;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     m_pCurrentDrawState->clampMode(3, 1);
     m_pCurrentDrawState->blendMode(1);
     int refIndex = 0;
@@ -2013,7 +2013,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetShadowCharMatrices__15cPS2GraphicsManRC8
 void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vector& v1, const t4Vector& v2)
 {
     unsigned long* start = VifPtr;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     p[0] = 0x60000007;
     p[1] = 0;
     p[2] = 0x1000000000000000;
@@ -2676,7 +2676,7 @@ INCLUDE_ASM("render/ps2graphicsman", LockFrameToTexture__15cPS2GraphicsManib);
 bool cPS2GraphicsMan::LockFrameToTexture(int textureId, bool flag)
 {
     unsigned long* start = VifPtr;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     mTexMan->AddFrameTargetPacket(textureId, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
@@ -2705,7 +2705,7 @@ INCLUDE_ASM("render/ps2graphicsman", RestoreFrameLock__15cPS2GraphicsMan);
 bool cPS2GraphicsMan::RestoreFrameLock()
 {
     unsigned long* start = VifPtr;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     p[0] = 0x10000006;         // DMA cnt, 6 quadwords
     p[1] = 0;                  // VIF NOP
     p[2] = 0x1100000000000000; // VIF FLUSH
@@ -2796,7 +2796,7 @@ INCLUDE_ASM("render/ps2graphicsman", ShadowClearLockTexture__15cPS2GraphicsManiR
 void cPS2GraphicsMan::ShadowClearLockTexture(int textureId, const tARGB& colour)
 {
     unsigned long* start = VifPtr;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
     mTexMan->AddClearPacket(textureId, colour, packet);
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     VifPtr = end;
@@ -3100,7 +3100,7 @@ void cPS2GraphicsMan::WriteModelHeader(const t4Matrix& matrix, const t4Vector* r
     unsigned long* p = packet;
     *reinterpret_cast<u_long128*>(p) = 0x10000006;
     p[2] = 0x20000000;
-    p[3] = static_cast<unsigned long>(0x6C058000) << 32 | 0x01000101;
+    p[3] = static_cast<unsigned long>(0x6C058000) << 32 | (VIF_STCYCL | 0x101);
     *reinterpret_cast<t4Matrix*>(p + 4) = matrix;
     p[12] = 0;
     p[13] = static_cast<unsigned long>(flags) << 32;
@@ -3429,10 +3429,10 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             }
             unsigned long* start = VifPtr;
             unsigned long* packet =
-                reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                UNCACHED_ACCEL(unsigned long*, start);
             WriteModelHeader(scratch->Matrix, reinterpret_cast<const t4Vector*>((rows)),
                           reinterpret_cast<int>((scaleV)), matrix2, irradiance, packetFlags, packet);
-            packet[0] = static_cast<unsigned long>(context->m_iPacketData + packetData) << 32 | 0x50000000;
+            packet[0] = static_cast<unsigned long>(context->m_iPacketData + packetData) << 32 | VIF_DIRECT;
             packet[1] = 0;
             packet += 2;
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
@@ -3570,7 +3570,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     q[3] = 0x6C15800000000000;
     q += 4;
     RenderParticleEmitter_copy(q, &emitter, 21);
-    q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    q[0] = (unsigned long)(VU_ADDR(D_0) | VIF_MSCAL) << 32;
     q[1] = 0x1100000000000000;
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3675,7 +3675,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
         }
         RenderParticleEmitter_copy(q, lastVelocity, 1);
         q += padding * 2;
-        q[0] = (unsigned long)((reinterpret_cast<unsigned int>(Vu1DynamicParticleEntry) >> 3) | 0x14000000) << 32; // VIF MSCAL
+        q[0] = (unsigned long)(VU_ADDR(Vu1DynamicParticleEntry) | VIF_MSCAL) << 32;
         q[1] = 0x1100000000000000;
         q += 2;
         VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3778,7 +3778,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
         }
         colours[first + over] = *lastColour;
         RenderParticleEmitter_copy(q, colours, 11);
-        q[0] = (unsigned long)(program | 0x14000000) << 32; // VIF MSCAL
+        q[0] = (unsigned long)(program | VIF_MSCAL) << 32;
         q[1] = 0x1100000000000000;
         q += 2;
         VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3817,7 +3817,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     RenderParticleEmitter_copy(q, &zero, 1);
     RenderParticleEmitter_copy(q, &scale, 1);
     RenderParticleEmitter_copy(q, &data, 5);
-    q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_0) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    q[0] = (unsigned long)(VU_ADDR(D_0) | VIF_MSCAL) << 32;
     q[1] = 0x8800UL << 45;
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3858,7 +3858,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     RenderParticleEmitter_copy(q, &zero, 1);
     RenderParticleEmitter_copy(q, &scale, 1);
     RenderParticleEmitter_copy(q, &data, 5);
-    q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_408) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    q[0] = (unsigned long)(VU_ADDR(D_408) | VIF_MSCAL) << 32;
     q[1] = 0x8800UL << 45;
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
@@ -3980,7 +3980,7 @@ void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, 
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     p[0] = 0x1000000A; // DMA cnt, 10 quadwords
     p[1] = 0;
     p[2] = 0;
@@ -3997,7 +3997,7 @@ void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, 
     p[18] = count;
     p[19] = 0;
     p[20] = 0;
-    p[21] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(Vu1SplineEntry) >> 3) | 0x14000000) << 32; // VIF MSCAL
+    p[21] = static_cast<unsigned long>(VU_ADDR(Vu1SplineEntry) | VIF_MSCAL) << 32;
     p += 22;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, false);
@@ -4293,7 +4293,7 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     }
     *reinterpret_cast<volatile unsigned long*>(0x120000E0) = 0; // BGCOLOR
 
-    p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(gFlipPacket) | 0x30000000);
+    p = UNCACHED_ACCEL(unsigned long*, gFlipPacket);
 
     if (FilterEnabled != 0) {
         // Copy the drawn frame into the display buffer: GIF tag, 11 A+D
@@ -4801,7 +4801,7 @@ INCLUDE_ASM("render/ps2graphicsman", __12cLineBuilderRPUl);
 cLineBuilder::cLineBuilder(unsigned long*& packet)
 {
     mppPacket = &packet;
-    VifPtr = (unsigned long*)((unsigned int)packet | 0x30000000);
+    VifPtr = UNCACHED_ACCEL(unsigned long*, packet);
     DMATag = 0;
     CurrentPrim = 0;
 }
@@ -4836,11 +4836,11 @@ cLineBuilder::~cLineBuilder()
         }
         unsigned long* header = DMATag;
         int qwc = (VifPtr - header) / 2;
-        header[0] = (qwc - 1) | 0x10000000; // DMA cnt
+        header[0] = (qwc - 1) | DMA_TAG_CNT;
         DMATag[1] = 0;
         DMATag[2] = 0;
         unsigned int count = qwc;
-        DMATag[3] = static_cast<unsigned long>((count - 2) | 0x50000000) << 32; // VIF DIRECT
+        DMATag[3] = static_cast<unsigned long>((count - 2) | VIF_DIRECT) << 32;
         unsigned long* start =
             reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(DMATag) & 0x0FFFFFFF);
         unsigned long* end =
@@ -5195,7 +5195,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
         reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(cursor), -1, 0));
     m_pGfxMan->WriteModelHeader(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
-    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | 0x50000000;
+    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Unknown1AC[Unknown1A0])) << 32 | VIF_DIRECT;
     packet[1] = 0;
     packet += 2;
     cursor = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
@@ -5292,7 +5292,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
     unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
     MEM_fill(mem, 0, Unknown1A8 << 4);
     unsigned long* p = reinterpret_cast<unsigned long*>(mem);
-    p[0] = (Unknown1A8 - 3) | 0x10000000;
+    p[0] = (Unknown1A8 - 3) | DMA_TAG_CNT;
     p[1] = 0;
     int strip = 0;
     unsigned long nreg = 3;
@@ -5306,7 +5306,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             base = 0;
         }
         p[0] = 0x0500000001000101;
-        p[1] = 0x3000000000000000;
+        p[1] = static_cast<unsigned long>(DMA_TAG_REF) << 32;
         p[2] = 0x3F8000003F800000;
         p[3] = 0x3F8000003F800000;
         p += 4;
@@ -5349,10 +5349,10 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
         p += (((Unknown00C[i].NumVertices * 2) & 15) ? colourQwords + 1 : colourQwords) * 2;
         if (i == 0) {
             p[0] = 0;
-            p[1] = static_cast<unsigned long>(first | 0x14000000) << 32;
+            p[1] = static_cast<unsigned long>(first | VIF_MSCAL) << 32;
         } else {
             p[0] = 0;
-            p[1] = static_cast<unsigned long>(next | 0x14000000) << 32;
+            p[1] = static_cast<unsigned long>(next | VIF_MSCAL) << 32;
         }
         p += 2;
         for (int j = 0; j < Unknown00C[i].NumStrips; j++) {
@@ -5638,7 +5638,7 @@ struct tPacketBuilder {
 // Opens a DMA cnt packet at addr (uncached).
 static inline void PacketBuilder_dmaBegin(tPacketBuilder* pkt, unsigned int addr)
 {
-    unsigned long* p = reinterpret_cast<unsigned long*>(addr | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, addr);
     pkt->state = 0;
     pkt->dma = p;
     pkt->cur = p + 2;
@@ -5687,7 +5687,7 @@ static inline void PacketBuilder_directEnd(tPacketBuilder* pkt)
 {
     int size = reinterpret_cast<int>(pkt->cur) - reinterpret_cast<int>(pkt->vif);
     pkt->vif[0] = 0;
-    pkt->vif[1] = static_cast<unsigned long>(static_cast<unsigned int>(((size - 16) / 16 & 0xFF) | 0x50000000)) << 32;
+    pkt->vif[1] = static_cast<unsigned long>(static_cast<unsigned int>(((size - 16) / 16 & 0xFF) | VIF_DIRECT)) << 32;
     pkt->state = 0;
 }
 
@@ -5712,7 +5712,7 @@ static inline void PacketBuilder_unpackEnd(tPacketBuilder* pkt)
 {
     pkt->state = 0;
     int size = reinterpret_cast<int>(pkt->cur) - reinterpret_cast<int>(pkt->vif);
-    pkt->vif[0] = static_cast<unsigned long>(0x01000101) << 32;
+    pkt->vif[0] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
     int num = (size - 16) / 16 & 0xFF;
     unsigned long* dst = pkt->vif + 1;
     *dst = static_cast<unsigned long>(pkt->addr | (pkt->flg ? 0x8000 : 0) | num << 16 | 0x6C000000) << 32;
@@ -5721,7 +5721,7 @@ static inline void PacketBuilder_unpackEnd(tPacketBuilder* pkt)
 // Closes the DMA tag and moves the manager's packet pointer past it.
 static inline void PacketBuilder_dmaEnd(tPacketBuilder* pkt, cPS2GraphicsMan* gm)
 {
-    pkt->dma[0] = ((pkt->cur - pkt->dma) / 2 - 1) | 0x10000000;
+    pkt->dma[0] = ((pkt->cur - pkt->dma) / 2 - 1) | DMA_TAG_CNT;
     pkt->dma[1] = 0;
     unsigned long* p = pkt->cur;
     pkt->cur = 0;
@@ -5756,7 +5756,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     MEM_fill(pkt, 0, 0x30);
 
     {
-        unsigned long* base = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(VifPtr) | 0x30000000);
+        unsigned long* base = UNCACHED_ACCEL(unsigned long*, VifPtr);
         pkt->dma = base;
         pkt->cur = base + 2;
         pkt->cl = 1;
@@ -5893,7 +5893,7 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
         prim = 4;
         regs = 1055;
     }
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(VifPtr) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, VifPtr);
     if (stripLength != 0) {
         do {
             unsigned long tag = static_cast<unsigned long>(prim) << 47 | static_cast<unsigned long>(0x8000) << 31;
@@ -5924,18 +5924,18 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             packet[7] = *reinterpret_cast<unsigned int*>(&alphaDelta) |
                         static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&alphaMultiplier)) << 32;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[5] = regs;
             packet += 8;
             unsigned int vuAddr = 2;
             if (head != 0) {
                 packet[0] = 0x10000001;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 int qwords = head * 3;
                 unsigned int mode = (qwords << 16) | 0x8000;
                 packet[3] = static_cast<unsigned long>((vuAddr | mode) | unpack) << 32;
-                packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+                packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                             static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[unknown1] + startIndex)) << 32;
                 packet[5] = 0;
                 vuAddr = qwords + 2;
@@ -5944,11 +5944,11 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             if (wrap != 0) {
                 packet[0] = 0x10000001;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 int qwords = wrap * 3;
                 unsigned int mode = (qwords << 16) | 0x8000;
                 packet[3] = static_cast<unsigned long>((vuAddr | mode) | unpack) << 32;
-                packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+                packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                             static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[unknown1])) << 32;
                 packet[5] = 0;
                 vuAddr += qwords;
@@ -5957,7 +5957,7 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             if (last.Unknown0 >= 0) {
                 packet[0] = 0x10000007;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 unsigned int mode = vuAddr | 0x68000;
                 packet[3] = static_cast<unsigned long>(mode | unpack) << 32;
                 vuAddr += 6;
@@ -5970,11 +5970,11 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             if (head != 0) {
                 packet[0] = 0x10000001;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 int qwords = head * 3;
                 unsigned int mode = (qwords << 16) | 0x8000;
                 packet[3] = static_cast<unsigned long>((vuAddr | mode) | unpack) << 32;
-                packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+                packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                             static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[unknown2] + startIndex)) << 32;
                 packet[5] = 0;
                 vuAddr += qwords;
@@ -5983,11 +5983,11 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             if (wrap != 0) {
                 packet[0] = 0x10000001;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 int qwords = wrap * 3;
                 unsigned int mode = (qwords << 16) | 0x8000;
                 packet[3] = static_cast<unsigned long>((vuAddr | mode) | unpack) << 32;
-                packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+                packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                             static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[unknown2])) << 32;
                 packet[5] = 0;
                 vuAddr += qwords;
@@ -5996,7 +5996,7 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             if (last.Unknown0 >= 0) {
                 packet[0] = 0x10000007;
                 packet[1] = 0;
-                packet[2] = static_cast<unsigned long>(0x1000101) << 32;
+                packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
                 unsigned int mode = vuAddr | 0x68000;
                 packet[3] = static_cast<unsigned long>(mode | unpack) << 32;
                 packet += 4;
@@ -6008,7 +6008,7 @@ void cPS2GraphicsMan::SendTrailRibbon(tBxVertex** verts, int startIndex, int str
             packet[0] = 0x10000001;
             packet[1] = 0;
             packet[2] = 0;
-            packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+            packet[3] = static_cast<unsigned long>(program | VIF_MSCAL) << 32;
             packet += 4;
             alphaMultiplier += alphaDelta * static_cast<float>(batch);
             stripLength -= batch;
@@ -6060,7 +6060,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
     int prim = 92;
     unsigned long regs = 1042;
     int first = 1;
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(VifPtr) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, VifPtr);
     gWakeUseAltProgram = 0;
     while (numLines != 0) {
         int batch = numLines < 37 ? numLines : 36;
@@ -6081,7 +6081,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
         unsigned int unpack = 0x6C000000;
         packet[0] = 0x10000003;
         packet[1] = 0;
-        packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+        packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
         packet[3] = static_cast<unsigned long>(VifUnpackCode(0, 2, 1, unpack)) << 32;
         packet[4] = static_cast<unsigned long>(batch * 2) | static_cast<unsigned long>(1) << 15 |
                     static_cast<unsigned long>(1) << 46 | static_cast<unsigned long>(prim) << 47 |
@@ -6095,7 +6095,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
         if (lead >= 0) {
             packet[0] = 0x10000004;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, 3, 1, unpack)) << 32;
             addr += 3;
             packet += 4;
@@ -6106,10 +6106,10 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             int qwords = head * 3;
             packet[0] = 0x10000001;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
-            packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+            packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(&verts[seg][currentLine])) << 32;
             packet[5] = 0;
             packet += 6;
@@ -6118,10 +6118,10 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             int qwords = wrap * 3;
             packet[0] = 0x10000001;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
-            packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+            packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[seg])) << 32;
             packet[5] = 0;
             packet += 6;
@@ -6129,7 +6129,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
         if (lead >= 0) {
             packet[0] = 0x10000004;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, 3, 1, unpack)) << 32;
             addr += 3;
             packet += 4;
@@ -6140,10 +6140,10 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             int qwords = head * 3;
             packet[0] = 0x10000001;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
-            packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+            packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(&verts[nextSeg][currentLine])) << 32;
             packet[5] = 0;
             packet += 6;
@@ -6152,10 +6152,10 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
             int qwords = wrap * 3;
             packet[0] = 0x10000001;
             packet[1] = 0;
-            packet[2] = static_cast<unsigned long>(0x01000101) << 32;
+            packet[2] = static_cast<unsigned long>(VIF_STCYCL | 0x101) << 32;
             packet[3] = static_cast<unsigned long>(VifUnpackCode(addr, qwords, 1, unpack)) << 32;
             addr += qwords;
-            packet[4] = static_cast<unsigned long>(qwords | 0x30000000) |
+            packet[4] = static_cast<unsigned long>(qwords | DMA_TAG_REF) |
                         static_cast<unsigned long>(reinterpret_cast<unsigned int>(verts[nextSeg])) << 32;
             packet[5] = 0;
             packet += 6;
@@ -6163,7 +6163,7 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
         packet[0] = 0x10000001;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>(program | 0x14000000) << 32;
+        packet[3] = static_cast<unsigned long>(program | VIF_MSCAL) << 32;
         packet += 4;
         numLines -= batch;
         taperStart += taperStep * static_cast<float>(batch);

@@ -16,7 +16,7 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
     state->Unknown0[0] = (state->Unknown0[0] & ~0x3C0) | 0x180;
     sDrawState* state2 = m_pCurrentDrawState;
     state2->UnknownC = (state2->UnknownC & 0xC0000000) | ((unsigned int)VifPtr & addressMask);
-    unsigned long* packet = (unsigned long*)((unsigned int)VifPtr | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, VifPtr);
     packet[0] = 0x6000000C;
     packet[2] = (unsigned long)0x8000 << 45;
     packet[3] = 0x6C0A000701000101;
@@ -27,7 +27,7 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
         ((tQuadword*)packet)[i] = source[i];
     }
     packet[20] = 0;
-    packet[21] = (unsigned long)(((unsigned int)D_1150 >> 3) | 0x14000000) << 32;
+    packet[21] = (unsigned long)(VU_ADDR(D_1150) | VIF_MSCAL) << 32;
     packet += 22;
     VifPtr = (unsigned long*)((unsigned int)packet & 0x0FFFFFFF);
 }
@@ -59,8 +59,8 @@ void cPS2GraphicsMan::SetBlendMatrices(tMpfMatrixBlock* block, t4Matrix* matrice
         packet += 8;
     }
     packet[0] = ((unsigned long)count << 32) | 0x600103FF;
-    packet[1] = (unsigned long)(((unsigned int)D_80 >> 3) | 0x14000000) |
-                ((unsigned long)(((unsigned int)D_70 >> 3) | 0x14000000) << 32);
+    packet[1] = (unsigned long)(VU_ADDR(D_80) | VIF_MSCAL) |
+                ((unsigned long)(VU_ADDR(D_70) | VIF_MSCAL) << 32);
     packet += 2;
     *cursor = packet;
 }

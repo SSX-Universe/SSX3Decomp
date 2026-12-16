@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/dmautil.h"
 #include "world/worldinterface.h"
 #include "visualfx/lensfx.h"
 #include "visualfx/worldlightman.h"
@@ -70,18 +71,6 @@ const char* func_003AD250(const char* format, ...)
 extern char D_2400[];
 extern char D_2270[];
 extern char D_22C8[];
-
-// A shared one-quadword DMA packet: a zero doubleword, then a VIF MSCAL of a VU1 microprogram (no source name).
-// world/ps2chunkresolve chains them by reference.
-struct tMscalPacket {
-    tMscalPacket(const char* program)
-    {
-        Dword[0] = 0;
-        Dword[1] = static_cast<unsigned long>((reinterpret_cast<unsigned int>(program) >> 3) | 0x14000000) << 32;
-    }
-
-    unsigned long Dword[2];
-} __attribute__((aligned(16)));
 
 // Defined after cfm_sav.h colours and worldpainterquery.h statics, as in retail (DevvyDont: world/wscriptcache).
 tMscalPacket gChunkResolveTagA(D_2400);

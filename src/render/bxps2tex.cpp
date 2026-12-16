@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/dmautil.h"
 #include "bx/memman.h"
 #include "render/bxps2tex.h"
 #include "realmem.h"
@@ -1151,7 +1152,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
             qwc = 1;
         }
         // DMA ref: the level's data
-        p[14] = qwc | 0x30000000 | (reinterpret_cast<unsigned long>(data) << 32);
+        p[14] = qwc | DMA_TAG_REF | (reinterpret_cast<unsigned long>(data) << 32);
         p[15] = 0;
         p[16] = 0x10000002; // DMA cnt, 2 quadwords
         p[17] = 0;          // VIF NOP
@@ -1205,7 +1206,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[11] = 0x53;
     p[12] = qwords | 0x800000000000000; // GIF tag: image data
     p[13] = 0;
-    p[14] = 0x30000000 | qwords | (reinterpret_cast<unsigned long>(info->mClut) << 32); // DMA ref: the clut
+    p[14] = DMA_TAG_REF | qwords | (reinterpret_cast<unsigned long>(info->mClut) << 32); // DMA ref: the clut
     p[15] = 0;
     p[16] = 0x10000002;         // DMA cnt, 2 quadwords
     p[17] = 0;                  // VIF NOP
@@ -1345,10 +1346,10 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
                 count = 3;
             }
         }
-        p[0] = (count + 2) | 0x10000000; // DMA cnt
+        p[0] = (count + 2) | DMA_TAG_CNT;
         p[1] = 0;                        // VIF NOP
         p[2] = 0;                        // VIF NOP
-        unsigned int direct = (count + 1) | 0x50000000;
+        unsigned int direct = (count + 1) | VIF_DIRECT;
         p[3] = static_cast<unsigned long>(direct) << 32; // VIF DIRECT
         p[4] = static_cast<unsigned long>(count | 0x8000) | 0x1000000000000000; // GIF tag: A+D, end of packet
         p[5] = 0xE;

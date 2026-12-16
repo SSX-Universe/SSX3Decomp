@@ -207,10 +207,10 @@ void cPS2FogParticleMan::platformrender()
             odd = 1;
             qwc = (n * 5 >> 1) + 4;
         }
-        packet[0] = (qwc + 1) | 0x10000000;
+        packet[0] = (qwc + 1) | DMA_TAG_CNT;
         packet[1] = 0;
         packet[2] = 0;
-        packet[3] = static_cast<unsigned long>(qwc | 0x50000000) << 32;
+        packet[3] = static_cast<unsigned long>(qwc | VIF_DIRECT) << 32;
         packet[4] = (0x14000000UL << 32) | 0x8001;
         packet[5] = 0;
         packet[6] = 86;

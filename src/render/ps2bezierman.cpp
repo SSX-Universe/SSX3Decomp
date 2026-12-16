@@ -353,7 +353,7 @@ void cPS2BezierMan::DrawPatches()
         graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
         tDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
-        unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+        unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
         for (int n = 0; n < Unknown5364; n++) {
             tQueuedPatch* queued = &Unknown5368[n];
             cTexKey textures = *reinterpret_cast<const cTexKey*>(queued->Textures);
@@ -364,20 +364,20 @@ void cPS2BezierMan::DrawPatches()
                     ->append(reinterpret_cast<unsigned int>(start), reinterpret_cast<unsigned int>(end));
                 packet += 2;
                 start = packet;
-                p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+                p = UNCACHED_ACCEL(unsigned long*, start);
                 graphics->SetTexture(queued->Textures[0], 0);
                 graphics->SetTexture(queued->Textures[1], 1);
                 deferEntry = DrawPatches_find(deferMan, list, textures, DrawPatches_texHash(list, textures), unknown);
                 key = textures;
             }
-            p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | 0x50000000; // DMA call
+            p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | VIF_DIRECT; // DMA call
             p[1] = 0;
             p[2] = 0x10000001;
             p[3] = 0;
             const int* programs = kBezierVUProgramsByLevel[queued->Level];
             int flag = queued->Entry->Flag;
             p[4] = 0;
-            p[5] = static_cast<unsigned long>(programs[(flag + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+            p[5] = static_cast<unsigned long>(programs[(flag + 2) * 2] | VIF_MSCAL) << 32;
             p += 6;
         }
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
@@ -490,7 +490,7 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     }
     int count = n * n;
     unsigned long* p =
-        reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(&VifCache[level][index]) | 0x30000000);
+        UNCACHED_ACCEL(unsigned long*, &VifCache[level][index]);
     p[0] = 0x10000003; // DMA cnt
     p[1] = 0;
     p[2] = 0x3000000005000000;
@@ -499,20 +499,20 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     p[5] = 0x4040404020000000;
     p[6] = 0;
     p[7] = static_cast<unsigned long>(count << 16 | 0x78008000) << 32;
-    p[8] = ((count * 3) >> 2 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(pos)) << 32; // DMA ref
+    p[8] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(pos)) << 32;
     p[9] = 0;
     p[10] = 0x10000001;
     p[11] = 0;
     p[12] = 0x5050505020000000;
     p[13] = static_cast<unsigned long>(count << 16 | 0x74008040) << 32;
-    p[14] = (count >> 1 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(uv)) << 32;
+    p[14] = (count >> 1 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(uv)) << 32;
     p[15] = 0;
     p += 16;
     p[0] = 0x10000001;
     p[1] = 0;
     p[2] = 0x5050505020000000;
     p[3] = static_cast<unsigned long>(count << 16 | 0x74008080) << 32;
-    p[4] = (count >> 1 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(lmuv)) << 32;
+    p[4] = (count >> 1 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(lmuv)) << 32;
     p[5] = 0;
     p += 6;
     p[0] = 0x60000000; // DMA ret
@@ -602,8 +602,8 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         graphics->SetTexture(patch->m_sTextures[0], 0);
         graphics->SetTexture(patch->m_sTextures[1], 1);
         unsigned long* start = packet;
-        unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
-        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
+        unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
+        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | VIF_DIRECT;
         p[0] = call; // DMA call
         p[1] = 0;
         p[2] = 0x10000001;
@@ -611,7 +611,7 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         const int* programs = kBezierVUProgramsByLevel[level];
         int extra = entry->Flag;
         p[4] = 0;
-        p[5] = (unsigned long)(programs[(extra + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+        p[5] = (unsigned long)(programs[(extra + 2) * 2] | VIF_MSCAL) << 32;
         p += 6;
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
         packet = end;
@@ -671,7 +671,7 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
         break;
     }
     unsigned long* start = packet;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     if (lod != 0) {
         p[0] = 0x10000002;
         p[1] = 0;
@@ -683,14 +683,14 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
         p[7] = 0;
         p += 8;
     }
-    unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
+    unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | VIF_DIRECT;
     p[0] = call; // DMA call
     p[1] = 0;
     p[2] = 0x10000001;
     p[3] = 0;
     int extra = entry->Flag;
     p[4] = 0;
-    p[5] = (unsigned long)(kBezierVUProgramsLevel3[(extra + 2) * 2] | 0x14000000) << 32; // VIF MSCAL
+    p[5] = (unsigned long)(kBezierVUProgramsLevel3[(extra + 2) * 2] | VIF_MSCAL) << 32;
     p += 6;
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     packet = end;
@@ -747,12 +747,12 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     int n = level * 2 + 4;
     int count = n * n;
     unsigned long* start = packet;
-    unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+    unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     p[0] = 0x10000001;
     p[1] = 0;
     p[2] = 0x4040404020000000;
     p[3] = static_cast<unsigned long>(static_cast<unsigned int>(count << 16 | 0x78008040)) << 32;
-    p[4] = ((count * 3) >> 2 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
+    p[4] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
     p[5] = 0;
     p[6] = 0x10000006;
     p[7] = 0;
@@ -761,7 +761,7 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     *reinterpret_cast<t4Matrix*>(&p[10]) = Unknown360;
     int extra = entry->Flag;
     p[18] = 0;
-    p[19] = (unsigned long)(programs[(extra + 8) * 2] | 0x14000000) << 32;
+    p[19] = (unsigned long)(programs[(extra + 8) * 2] | VIF_MSCAL) << 32;
     p += 20;
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     packet = end;
@@ -786,7 +786,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             tShdwRend* info = &graphics->ProjTextures[i];
             unsigned long* start = packet;
             graphics->SetTexture(info->TextureId, 1);
-            unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+            unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
             sDrawState* drawState = graphics->m_pCurrentDrawState;
             drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
             p[0] = 0x10000006;
@@ -795,7 +795,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             p[3] = (unsigned long)0x6C048080 << 32;
             *reinterpret_cast<t4Matrix*>(&p[4]) = info->Matrix2;
             p[12] = 0;
-            p[13] = (unsigned long)(programs[(extra + 6) * 2] | 0x14000000) << 32;
+            p[13] = (unsigned long)(programs[(extra + 6) * 2] | VIF_MSCAL) << 32;
             p += 14;
             unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
             packet = end;
@@ -872,7 +872,7 @@ void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tPatchEntry* e
             func_0038D690_copy(q, &patch->m_fBm0, 16);
             func_0038D690_copy(q, &Unknown3E0, 4);
             func_0038D690_copy(q, &Unknown420, 2);
-            q[0] = (unsigned long)((reinterpret_cast<unsigned int>(D_1460) >> 3) | 0x14000000) << 32; // VIF MSCAL
+            q[0] = (unsigned long)(VU_ADDR(D_1460) | VIF_MSCAL) << 32;
             q[1] = 0x1100000000000000;
             q += 2;
             unsigned long* end =

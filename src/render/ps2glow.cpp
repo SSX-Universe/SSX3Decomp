@@ -237,7 +237,7 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
         p[7] = 5;
         p += 8;
     }
-    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | 0x10000000;
+    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     *packet = reinterpret_cast<char*>(p);
 }
@@ -267,7 +267,7 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     int framePage = FrameBufferPage;
     int zPage = ZBufferPage;
-    p[0] = (columns * 4 + 12) | 0x10000000;
+    p[0] = (columns * 4 + 12) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     p += 2;
     p[0] = (columns * 4 + 11) | (static_cast<unsigned long>(0x8000) << 45);
@@ -388,7 +388,7 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
         p += 4;
         stripX += 32;
     }
-    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | 0x10000000;
+    *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     p[0] = 0x10000004;
     p[1] = 0;
@@ -441,7 +441,7 @@ void cPS2GraphicsMan::QueueOffsetBlur(int texBase, int texWidth, int u, int v, i
     if (texBufWidth <= 0) {
         texBufWidth = 1;
     }
-    packet[0] = (cols * 4 * passes + 14) | 0x10000000;
+    packet[0] = (cols * 4 * passes + 14) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
     packet[0] = (cols * 4 * passes + 13) | ((unsigned long)0x8000 << 45);
@@ -585,7 +585,7 @@ void cPS2GraphicsMan::QueueGreySubtract(int frameAddr, int width, int height, in
     if (frameWidth <= 0) {
         frameWidth = 1;
     }
-    packet[0] = (cols * 2 + 7) | 0x10000000;
+    packet[0] = (cols * 2 + 7) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
     packet[0] = (cols * 2 + 6) | ((unsigned long)0x8000 << 45);
@@ -630,7 +630,7 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
     tScratchpadRing* ring = SPRMan;
     int zPage = ZBufferPage;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
-    packet[0] = (cols * 4 + 13) | 0x10000000;
+    packet[0] = (cols * 4 + 13) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
     packet[0] = (cols * 4 + 12) | (static_cast<unsigned long>(0x8000) << 45);
@@ -769,7 +769,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
         QueueTextureAdd(source, texWidth, texHeight, frameAddr, x, y, width, height, alpha[3],
                       static_cast<int>(glow->FrameDstScale * 127.5f), upload);
     }
-    unsigned long* packet = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x30000000);
+    unsigned long* packet = UNCACHED_ACCEL(unsigned long*, *upload);
     unsigned int full = 0x1000;
     int offsetX = ((full - GetScreenWidth()) >> 1) << 4;
     int offsetY = ((full - GetScreenHeight()) >> 1) << 4;
