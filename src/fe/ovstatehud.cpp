@@ -1222,7 +1222,7 @@ static inline void blendColour(tARGB& out, const tARGB& from, const tARGB& to, f
 
 // Draws the HUD (PSP name): the message boxes, then each local rider's HUD fx, gauges and mission lines, then the
 // countdown, network timers and clock.
-// 94.06%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
+// 94.17%: same behaviour as retail (audited 2026-12-16); register allocation, stack slots and tail merging differ
 // (docs/problematic_functions.md).
 void cOVStateHUD1P::onRender2D()
 {
@@ -1763,8 +1763,8 @@ void cOVStateHUD1P::onRender2D()
                             if (t > 0.3f) {
                                 colour.A *= 1.0f - (t - 0.3f) * 3.3333333f;
                             }
-                            t2Vector offset(0.0f, -rect.H);
                             sprintf(buf, D_0046EB70, data);
+                            t2Vector offset(0.0f, -rect.H);
                             renderText(mpHUDFont, defs, kHUD_EarnCombo, buf, i, &scale, &offset, &colour, &rect);
                         }
                         mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
