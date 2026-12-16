@@ -6503,7 +6503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 94.06% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 94.17% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
@@ -15844,7 +15844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 94.65% | 80 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 80.71% | 1168 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 91.14% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -20060,7 +20060,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `func_002D2948(const char*, ...)` | Matching | 93.75% | 64 |
-| `func_002D2988(int, int)` | Partial | 76.61% | 3584 |
+| `func_002D2988(int, int)` | Partial | 77.14% | 3584 |
 
 ### `util/all_in_one_util2`
 

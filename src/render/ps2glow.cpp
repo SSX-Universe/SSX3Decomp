@@ -244,19 +244,23 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
 
 INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
+// 91.14%: bottom and offsetX spill to different slots. The scissor restore also differs. See docs/problematic_functions.md.
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
 void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
 {
+    int stripX;
+    int offsetX;
     unsigned int full = 0x1000;
+    int width = Unknown59B0[index].W;
     int y = Unknown59B0[index].Y;
     int x = Unknown59B0[index].X;
-    int width = Unknown59B0[index].W;
     int bottom = y + Unknown59B0[index].H;
-    int offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
+    offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
     full = (((full - GetScreenHeight()) >> 1) + y) << 4;
     int offsetY = full;
+    stripX = x;
     int columns = width / 32;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     int framePage = Unknown5A84;
@@ -279,7 +283,7 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[11] = 0x42; // ALPHA_1
     p[12] = 0;
     p[13] = 0x3F; // TEXFLUSH
-    p[14] = x | (static_cast<unsigned long>(x + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
+    p[14] = stripX | (static_cast<unsigned long>(stripX + width - 1) << 16) | (static_cast<unsigned long>(y) << 32)
             | (static_cast<unsigned long>(bottom - 1) << 48);
     p[15] = 0x40; // SCISSOR_1
     p[16] = 0;
@@ -294,7 +298,6 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[22] = 0x3F80000080808080;
     p[23] = 1; // RGBAQ
     p += 24;
-    int stripX = x;
     for (int i = 0; i < columns; i++) {
         int u = stripX << 4;
         p[0] = (u + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
