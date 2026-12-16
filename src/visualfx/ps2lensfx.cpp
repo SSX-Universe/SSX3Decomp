@@ -71,10 +71,10 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     Unknown64A0[3] = 0x61; // FINISH
     Unknown64C0[0] = 0x1000000000008004;
     Unknown64C0[1] = 0xE;
-    Unknown64C0[2] = static_cast<unsigned int>(graphics->Unknown5A80 << 5) |
-                     static_cast<unsigned long>(mode->Unknown88 >> 6) << 16 |
-                     static_cast<unsigned long>(static_cast<unsigned int>(mode->Unknown98)) << 24 |
-                     static_cast<unsigned long>(static_cast<unsigned int>(mode->Unknown98)) << 56;
+    Unknown64C0[2] = static_cast<unsigned int>(graphics->ZBufferPage << 5) |
+                     static_cast<unsigned long>(mode->FrameWidth >> 6) << 16 |
+                     static_cast<unsigned long>(static_cast<unsigned int>(mode->ZPSM)) << 24 |
+                     static_cast<unsigned long>(static_cast<unsigned int>(mode->ZPSM)) << 56;
     Unknown64C0[3] = 0x50; // BITBLTBUF
     Unknown64C0[4] = sampleX | static_cast<unsigned long>(sampleY) << 16;
     Unknown64C0[5] = 0x51; // TRXPOS

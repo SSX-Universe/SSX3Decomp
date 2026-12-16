@@ -16,24 +16,24 @@ cPS2GraphicsMan::sViewportStack& cPS2GraphicsMan::sViewportStack::operator=(cons
     NearZ = other.NearZ;
     FarZ = other.FarZ;
     FOV = other.FOV;
-    Unknown01C = other.Unknown01C;
-    Unknown020 = other.Unknown020;
-    Unknown024 = other.Unknown024;
-    Unknown028 = other.Unknown028;
-    Unknown02C = other.Unknown02C;
-    Unknown030 = other.Unknown030;
-    Unknown040 = other.Unknown040;
-    Unknown050 = other.Unknown050;
-    Unknown060 = other.Unknown060;
-    Unknown0A0 = other.Unknown0A0;
-    Unknown0E0 = other.Unknown0E0;
-    Unknown120 = other.Unknown120;
-    Unknown160 = other.Unknown160;
-    Unknown170 = other.Unknown170;
-    Unknown180 = other.Unknown180;
-    Unknown1C0 = other.Unknown1C0;
-    Unknown200 = other.Unknown200;
-    Unknown210 = other.Unknown210;
+    ZBias = other.ZBias;
+    Orthographic = other.Orthographic;
+    CurrentFarZ = other.CurrentFarZ;
+    CurrentFOV = other.CurrentFOV;
+    SortZRange = other.SortZRange;
+    ScreenMin = other.ScreenMin;
+    ScreenMax = other.ScreenMax;
+    SortZScale = other.SortZScale;
+    ScreenMatrix = other.ScreenMatrix;
+    ViewMatrix = other.ViewMatrix;
+    GuardBandProjMatrix = other.GuardBandProjMatrix;
+    GuardBandMatrix = other.GuardBandMatrix;
+    GuardBandScale = other.GuardBandScale;
+    GuardBandOffset = other.GuardBandOffset;
+    ProjMatrix = other.ProjMatrix;
+    CurrentNetMatrix = other.CurrentNetMatrix;
+    ScreenScale = other.ScreenScale;
+    ScreenOffset = other.ScreenOffset;
     Scissor = other.Scissor;
     ScissorIndex = other.ScissorIndex;
     return *this;
@@ -89,7 +89,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetScreenWidth__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetScreenWidth()
 {
-    return DisplayModes[CurrentDisplayMode].Unknown88;
+    return DisplayModes[CurrentDisplayMode].FrameWidth;
 }
 #endif
 
@@ -98,7 +98,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetScreenHeight__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetScreenHeight()
 {
-    return DisplayModes[CurrentDisplayMode].Unknown8C;
+    return DisplayModes[CurrentDisplayMode].FrameHeight;
 }
 #endif
 
@@ -124,7 +124,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetNetMatrix__15cPS2GraphicsMan);
 t4Matrix cPS2GraphicsMan::GetNetMatrix()
 {
     updateNetMat();
-    return Unknown58A0;
+    return CurrentNetMatrix;
 }
 #endif
 
@@ -132,7 +132,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetGuardBandMatrix__15cPS2GraphicsMa
 #ifdef SKIP_ASM
 const t4Matrix& cPS2GraphicsMan::GetGuardBandMatrix()
 {
-    return Unknown5800;
+    return GuardBandMatrix;
 }
 #endif
 
@@ -216,7 +216,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", getCurrentFrameCount__15cPS2Graphics
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::getCurrentFrameCount()
 {
-    return Unknown5A74;
+    return m_iRenderFrame;
 }
 #endif
 
@@ -224,7 +224,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentFrameBufferPage__C15cPS2Gr
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentFrameBufferPage() const
 {
-    return Unknown5A84;
+    return FrameBufferPage;
 }
 #endif
 
@@ -232,7 +232,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentZBufferPage__C15cPS2Graphi
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentZBufferPage() const
 {
-    return Unknown5A80;
+    return ZBufferPage;
 }
 #endif
 
@@ -240,7 +240,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentFBFormat__C15cPS2GraphicsM
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentFBFormat() const
 {
-    return Unknown5A3C;
+    return mFramePSM;
 }
 #endif
 
@@ -248,7 +248,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetCurrentZBFormat__C15cPS2GraphicsM
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetCurrentZBFormat() const
 {
-    return Unknown5A40;
+    return mZPSM;
 }
 #endif
 
@@ -256,7 +256,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetTextureMan__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cPS2TexMan* cPS2GraphicsMan::GetTextureMan()
 {
-    return mpTexMan;
+    return mTexMan;
 }
 #endif
 
@@ -264,7 +264,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetMinFlipWait__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetMinFlipWait(int wait)
 {
-    Unknown5AB8 = wait;
+    MinFlipWait = wait;
 }
 #endif
 
@@ -272,7 +272,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetDisplayBufferAddress__15cPS2Graph
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetDisplayBufferAddress()
 {
-    return Unknown5A88;
+    return DisplayBufferAddress;
 }
 #endif
 
@@ -280,7 +280,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFrameBufferHeight__15cPS2Graphics
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetFrameBufferHeight()
 {
-    return Unknown5A5C;
+    return DisplayBufferWidth;
 }
 #endif
 
@@ -288,7 +288,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFrameBufferWidth__15cPS2GraphicsM
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetFrameBufferWidth()
 {
-    return Unknown5A50;
+    return FrameBufferWidth;
 }
 #endif
 
@@ -296,7 +296,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetPSMFormat__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 int cPS2GraphicsMan::GetPSMFormat()
 {
-    return Unknown5A3C;
+    return mFramePSM;
 }
 #endif
 
@@ -304,7 +304,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", EnableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::EnableFilter()
 {
-    Unknown59E8 = 1;
+    FilterEnabled = 1;
 }
 #endif
 
@@ -312,7 +312,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", DisableFilter__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::DisableFilter()
 {
-    Unknown59E8 = 0;
+    FilterEnabled = 0;
 }
 #endif
 
@@ -325,7 +325,7 @@ void cPS2GraphicsMan::SetFilterBrightness(float brightness)
     if (brightness >= 0.0f) {
         level = brightness <? max;
     }
-    Unknown59FC = level;
+    FilterBrightness = level;
 }
 #endif
 
@@ -333,7 +333,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetFilterBrightness__15cPS2GraphicsM
 #ifdef SKIP_ASM
 float cPS2GraphicsMan::GetFilterBrightness()
 {
-    return Unknown59FC;
+    return FilterBrightness;
 }
 #endif
 
@@ -410,7 +410,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetShinyBoarder__15cPS2GraphicsManb)
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetShinyBoarder(bool shiny)
 {
-    Unknown6D14 = shiny;
+    mShinyBoarder = shiny;
 }
 #endif
 
@@ -575,7 +575,7 @@ int cPS2GraphicsMan::CalcSortZ(const t4Vector& point)
                          "cfc2.ni    %0, $vi1
 "
                          : "=&r"(sortZ)
-                         : "r"(this), "r"(&point), "r"(&Unknown58A0)
+                         : "r"(this), "r"(&point), "r"(&CurrentNetMatrix)
                          : "memory");
     return (int)sortZ;
 }
@@ -609,25 +609,25 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", projOutCode__15cPS2GraphicsManRC8t4V
 int cPS2GraphicsMan::projOutCode(const t4Vector& pos)
 {
     int code = 0;
-    if (pos.x < Unknown6B70.x) {
+    if (pos.x < ScreenMin.x) {
         code |= 2;
     }
-    if (Unknown6B80.x < pos.x) {
+    if (ScreenMax.x < pos.x) {
         code |= 1;
     }
-    if (pos.y < Unknown6B70.y) {
+    if (pos.y < ScreenMin.y) {
         code |= 8;
     }
-    if (Unknown6B80.y < pos.y) {
+    if (ScreenMax.y < pos.y) {
         code |= 4;
     }
     if (pos.w < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (Unknown6B70.z < pos.z) {
+        if (ScreenMin.z < pos.z) {
             code |= 0x20;
         }
-        if (pos.z < Unknown6B80.z) {
+        if (pos.z < ScreenMax.z) {
             code |= 0x10;
         }
     }

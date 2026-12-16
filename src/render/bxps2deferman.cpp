@@ -25,12 +25,12 @@ void cPS2DeferManager::WriteDrawState(unsigned long** chain)
     packet.Unknown4 = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*chain) + 0x30);
     packet.setClamp((state.Unknown0[0] & 0xC) >> 2, 0);
     packet.setAlpha((state.Unknown0[1] & 0x7C) >> 2, (static_cast<unsigned int>(state.Unknown0[0]) >> 12) & 0xFF, 0);
-    packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
+    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
     packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 20) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 0);
     packet.setClamp((state.Unknown0[0] & 0x30) >> 4, 1);
     packet.setAlpha((state.Unknown0[1] & 0xF80) >> 7, (static_cast<unsigned int>(state.Unknown0[0]) >> 20) & 0xFF, 1);
-    packet.setZBuffer(graphics->Unknown5A80, graphics->Unknown5A40, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
+    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
     packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 25) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 3,
                          (state.Unknown0[1] & 0xFF000) >> 12, 1);
     packet.closeList(*chain, 1);

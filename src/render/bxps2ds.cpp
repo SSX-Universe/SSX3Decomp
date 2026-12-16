@@ -477,7 +477,7 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
     int mode = ring->Unknown00;
     ring->SetMode(5);
     cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
-    cPS2TexMan* texMan = gfx->mpTexMan;
+    cPS2TexMan* texMan = gfx->mTexMan;
     texMan->ClearActiveTextures();
     texMan->mTexMem.copyToScratchpad();
     if (NumSortSlots != 0) {
@@ -677,8 +677,8 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
     }
     if (((currentState(this)->Unknown0[1] & 0x400000) >> 22) != ((asState(drawStateList)->Unknown0[1] & 0x400000) >> 22)) {
         cPS2GraphicsMan* gfx = static_cast<cPS2GraphicsMan*>(GrMan);
-        packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
-        packet.setZBuffer(gfx->Unknown5A80, gfx->Unknown5A40, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
+        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 0);
+        packet.setZBuffer(gfx->ZBufferPage, gfx->mZPSM, (asState(drawStateList)->Unknown0[1] & 0x400000) >> 22, 1);
     }
     if ((currentState(this)->Unknown0[1] & 0x1800000) != (asState(drawStateList)->Unknown0[1] & 0x1800000) ||
         (currentState(this)->Unknown0[1] & 0x300000) != (asState(drawStateList)->Unknown0[1] & 0x300000) ||

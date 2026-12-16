@@ -42,18 +42,20 @@ struct BoardTrailInfoT {
     /* 0x10 */ float alphaDelta;
 };
 
-// One display mode: the name comes first. Size 0xA4 (PSP type name; the PS2 layout isn't known).
+// One display mode: the name comes first. Size 0xA4 (PSP type name; the PSP layout differs). The members after
+// the name are ApplyDisplayMode's arguments, in its order.
+// Descriptive names (no PSP or prototype names), after ApplyDisplayMode's parameters.
 struct tDisplayMode {
     /* 0x00 */ char Name[0x80];
-    /* 0x80 */ int Unknown80;
-    /* 0x84 */ int Unknown84;
-    /* 0x88 */ int Unknown88; // width?
-    /* 0x8C */ int Unknown8C; // height?
-    /* 0x90 */ int Unknown90; // a GS frame buffer PSM
-    /* 0x94 */ int Unknown94; // a GS frame buffer PSM: 0, 1 and 2 name the mode 32, 24 and 16 bpp
-    /* 0x98 */ int Unknown98; // the GS z buffer PSM
-    /* 0x9C */ bool Unknown9C; // interlaced (SetDisplayMode passes it and its inverse to ApplyDisplayMode)
-    /* 0xA0 */ bool UnknownA0; // ApplyDisplayMode's dtv flag
+    /* 0x80 */ int DisplayWidth;
+    /* 0x84 */ int DisplayHeight;
+    /* 0x88 */ int FrameWidth;  // GetScreenWidth returns it
+    /* 0x8C */ int FrameHeight; // GetScreenHeight returns it
+    /* 0x90 */ int DisplayPSM;  // the display buffer's GS PSM
+    /* 0x94 */ int FramePSM;    // the frame buffer's GS PSM: 0, 1 and 2 name the mode 32, 24 and 16 bpp
+    /* 0x98 */ int ZPSM;        // the GS z buffer PSM
+    /* 0x9C */ bool Interlaced; // SetDisplayMode passes it and its inverse to ApplyDisplayMode
+    /* 0xA0 */ bool DTV;        // ApplyDisplayMode's dtv flag
 };
 
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
@@ -119,24 +121,25 @@ public:
         /* 0x010 */ float NearZ;
         /* 0x014 */ float FarZ;
         /* 0x018 */ float FOV;
-        /* 0x01C */ float Unknown01C;
-        /* 0x020 */ int Unknown020;
-        /* 0x024 */ float Unknown024; // cPS2GraphicsMan::Unknown590C
-        /* 0x028 */ float Unknown028; // cPS2GraphicsMan::Unknown5908
-        /* 0x02C */ float Unknown02C; // cPS2GraphicsMan::Unknown5910
-        /* 0x030 */ t4Vector Unknown030; // cPS2GraphicsMan::Unknown6B70
-        /* 0x040 */ t4Vector Unknown040; // cPS2GraphicsMan::Unknown6B80
-        /* 0x050 */ t4Vector Unknown050; // cPS2GraphicsMan::Unknown5920
-        /* 0x060 */ t4Matrix Unknown060; // cPS2GraphicsMan::Unknown6AF0
-        /* 0x0A0 */ t4Matrix Unknown0A0; // cPS2GraphicsMan::Unknown5780
-        /* 0x0E0 */ t4Matrix Unknown0E0; // cPS2GraphicsMan::Unknown57C0
-        /* 0x120 */ t4Matrix Unknown120; // cPS2GraphicsMan::Unknown5800
-        /* 0x160 */ t4Vector Unknown160; // cPS2GraphicsMan::Unknown5840
-        /* 0x170 */ t4Vector Unknown170; // cPS2GraphicsMan::Unknown5850
-        /* 0x180 */ t4Matrix Unknown180; // cPS2GraphicsMan::Unknown5860
-        /* 0x1C0 */ t4Matrix Unknown1C0; // cPS2GraphicsMan::Unknown58A0
-        /* 0x200 */ t4Vector Unknown200; // cPS2GraphicsMan::Unknown58E0
-        /* 0x210 */ t4Vector Unknown210; // cPS2GraphicsMan::Unknown58F0
+        // Descriptive names (no PSP or prototype names); the saved copies take the manager members' names.
+        /* 0x01C */ float ZBias;    // in z buffer units (SetViewportZBias)
+        /* 0x020 */ int Orthographic; // 1 after SetViewportOrthographic, 0 after SetViewportPerspective
+        /* 0x024 */ float CurrentFarZ; // the saved cPS2GraphicsMan members, in PushViewport's order
+        /* 0x028 */ float CurrentFOV;
+        /* 0x02C */ float SortZRange;
+        /* 0x030 */ t4Vector ScreenMin;
+        /* 0x040 */ t4Vector ScreenMax;
+        /* 0x050 */ t4Vector SortZScale;
+        /* 0x060 */ t4Matrix ScreenMatrix;
+        /* 0x0A0 */ t4Matrix ViewMatrix;
+        /* 0x0E0 */ t4Matrix GuardBandProjMatrix;
+        /* 0x120 */ t4Matrix GuardBandMatrix;
+        /* 0x160 */ t4Vector GuardBandScale;
+        /* 0x170 */ t4Vector GuardBandOffset;
+        /* 0x180 */ t4Matrix ProjMatrix;
+        /* 0x1C0 */ t4Matrix CurrentNetMatrix;
+        /* 0x200 */ t4Vector ScreenScale;
+        /* 0x210 */ t4Vector ScreenOffset;
         /* 0x220 */ tScissorRect Scissor;
         /* 0x228 */ int ScissorIndex; // the defer manager's mActivePortIndex
 
@@ -216,7 +219,7 @@ public:
     // Clips the segment between vertices[0] and vertices[1] (clip-space points and outcodes alongside) to the
     // bounds, moving the outside ends onto them; false when nothing is left (unnamed).
     bool ClipLineSegment(struct tBxVertex* vertices, t4Vector* points, int* codes);
-    // Sets the dither matrix Unknown59E0 from 16 ints, clearing each entry's reserved bit. Unnamed.
+    // Sets the dither matrix DitherMatrix from 16 ints, clearing each entry's reserved bit. Unnamed.
     void SetDitherMatrix(const int* fields);
     void EndMenuVertices();
     void ComputeNetMatrix();
@@ -380,8 +383,8 @@ public:
     void InitCharModelPart(tMdfModelHeader* header, int part, tMdfBlendedMatrix* table, const t4Matrix* matrices);
     void SetTextureFunction(int textureId, int value); // passes both on to the texture manager's SetTextureFunction
     void UpdateFullScreenEffects(int index); // slot 115: resets entry index of three tables (each in its own _Unknown unit)
-    void RenderFullScreenEffects(int index); // slot 116: saves Unknown6AF0 and the scissor as entry index
-    void CopyFogSettings(int index); // Unknown6C64[index]: defaults and cDepthFog::m_Colour
+    void RenderFullScreenEffects(int index); // slot 116: saves ScreenMatrix and the scissor as entry index
+    void CopyFogSettings(int index); // DepthFogStates[index]: defaults and cDepthFog::m_Colour
     void BuildDepthFogTable(char* table, int index); // builds view index's 1KB depth fog table
     // Copies z to the frame buffer for the fog pass (DevvyDont: writeZToFrameCopy); advances *packet.
     void WriteZToFrameCopy(int index, int zPage, int framePage, int height, char** packet);
@@ -392,8 +395,8 @@ public:
     // buffer at frameAddr, in 32-pixel strips, with the given grey and alpha (DevvyDont: queueTextureAdd).
     void QueueTextureAdd(int texBase, int texWidth, int texHeight, int frameAddr, int x, int y, int width, int height,
                        int grey, int alpha, char** upload);
-    void SaveScreenTint(int index); // Unknown6CA4[index]: six float defaults
-    void CopyGlowSettings(int index); // Unknown6CD4[index]: seven float defaults
+    void SaveScreenTint(int index); // ScreenTintStates[index]: six float defaults
+    void CopyGlowSettings(int index); // LightGlowStates[index]: seven float defaults
     // Writes a VU packet: the matrix, flags, then matrix2 and data if given (unknown isn't read).
     void WriteModelHeader(const t4Matrix& matrix, const t4Vector* rows, int unknown, const t4Matrix* matrix2,
                        const t4Vector* data, int flags, unsigned long*& packet);
@@ -422,119 +425,135 @@ public:
     /* 0x10E0 */ t4Matrix ViewStack[12]; // PSP name (the July 17 asserts call its size kViewMatrixStackSize); CurrentView points into it; the constructor builds 12
     /* 0x13E0 */ int mViewStackIdx; // the view stack depth; named by the July 17 assert "mViewStackIdx < kViewMatrixStackSize" (0x810 in its PushView/PopView)
     /* 0x13E4 */ t4Matrix* CurrentView; // PSP name; GetView in the July 17 prototype returns it
-    /* 0x13E8 */ t4Matrix* Unknown13E8; // where GenerateBlendedMatrices writes when given no output
+    // Names marked "descriptive" have no PSP or prototype source (style guide: descriptive names); "PSP" names
+    // match a cPSPGraphicsMan member used the same way; "July 17" names come from that prototype's asserts.
+    /* 0x13E8 */ t4Matrix* BlendedMatrixBuffer; // descriptive: where GenerateBlendedMatrices writes when given no output (the scratchpad, Init)
+    // The PSP and July 17 call these two mNumShdw and mShdwRend (assert "mNumShdw < kMaxShadow" in
+    // AddProjectiveTexture); not renamed yet because render/ps2bezierman uses them.
     /* 0x13EC */ int NumProjTextures; // GetNumProjTextures in the July 17 prototype
     /* 0x13F0 */ tShdwRend ProjTextures[8];
     /* 0x18F0 */ cPS2DeferManager* mpDeferMan; // GetDeferMan in the July 17 prototype (next to the texture manager)
-    /* 0x18F4 */ cPS2TexMan* mpTexMan; // inferred from the bxps2tex calls on it
+    /* 0x18F4 */ cPS2TexMan* mTexMan; // July 17 asserts "mTexMan->GetTextureWidth(iTexId) == pShp->width" (its 0xD24, next to the defer manager)
     /* 0x18F8 */ int TextureUsed[2000];
     /* 0x3838 */ int TextureUsedSaved[2000];
     /* 0x5778 */ char Unknown5778[0x8];
-    /* 0x5780 */ t4Matrix Unknown5780;
-    /* 0x57C0 */ t4Matrix Unknown57C0;
-    /* 0x5800 */ t4Matrix Unknown5800;
-    /* 0x5840 */ t4Vector Unknown5840;
-    /* 0x5850 */ t4Vector Unknown5850;
-    /* 0x5860 */ t4Matrix Unknown5860;
-    /* 0x58A0 */ t4Matrix Unknown58A0; // projects to the screen (ProjectToScreen, ProjectToClip)
-    /* 0x58E0 */ t4Vector Unknown58E0; // screen scale
-    /* 0x58F0 */ t4Vector Unknown58F0; // screen offset
+    // The view state from ViewMatrix to ScreenOffset is read as one block by cPS2DeferManager::SelectViewState
+    // (as a tDeferViewState) and saved in sViewportStack by PushViewport.
+    /* 0x5780 */ t4Matrix ViewMatrix;          // descriptive: a copy of *CurrentView (ComputeNetMatrix)
+    /* 0x57C0 */ t4Matrix GuardBandProjMatrix; // descriptive: the projection scaled to the 2048-pixel guard band (SetViewportPerspective)
+    /* 0x5800 */ t4Matrix GuardBandMatrix;     // descriptive, from the July 17 inline GetGuardBandMatrix that returns it: ViewMatrix * GuardBandProjMatrix
+    /* 0x5840 */ t4Vector GuardBandScale;      // descriptive: guard band clip space to GS pixels, scale
+    /* 0x5850 */ t4Vector GuardBandOffset;     // descriptive: and offset
+    /* 0x5860 */ t4Matrix ProjMatrix;          // PSP name (tViewport::ProjMatrix, which the PSP's ComputeNetMatrix multiplies the same way)
+    /* 0x58A0 */ t4Matrix CurrentNetMatrix;    // PSP name: GetNetMatrix returns it; ViewMatrix * ProjMatrix (ProjectToScreen, ProjectToClip)
+    /* 0x58E0 */ t4Vector ScreenScale;         // descriptive: clip space to GS pixels, scale (tDeferViewState's name)
+    /* 0x58F0 */ t4Vector ScreenOffset;        // descriptive: and offset
     /* 0x5900 */ tScissorRect Scissor;
-    /* 0x5908 */ float Unknown5908;
-    /* 0x590C */ float Unknown590C;
-    /* 0x5910 */ float Unknown5910;
+    /* 0x5908 */ float CurrentFOV;  // descriptive: the fov SetViewportPerspective was given
+    /* 0x590C */ float CurrentFarZ; // descriptive: its far plane
+    /* 0x5910 */ float SortZRange;  // descriptive: the depth-sort range, 40000 (SetViewportPerspective/Orthographic)
     /* 0x5914 */ char Unknown5914[0xC];
-    /* 0x5920 */ t4Vector Unknown5920;
-    /* 0x5930 */ t4Matrix Unknown5930[2]; // Unknown6AF0 saved by RenderFullScreenEffects
-    /* 0x59B0 */ tScissorRect Unknown59B0[2]; // Scissor saved by RenderFullScreenEffects
+    /* 0x5920 */ t4Vector SortZScale; // descriptive: (1023, 0, 0, 1023 / SortZRange), CalcSortZ's key scale
+    /* 0x5930 */ t4Matrix SavedScreenMatrix[2]; // descriptive: ScreenMatrix saved by RenderFullScreenEffects
+    /* 0x59B0 */ tScissorRect SavedScissor[2]; // descriptive: Scissor saved by RenderFullScreenEffects
     /* 0x59C0 */ int NumPathEventsCur0; // the number of saved entries
     /* 0x59C4 */ int NumDisplayModes;
     /* 0x59C8 */ int CurrentDisplayMode;
     /* 0x59CC */ tDisplayMode* DisplayModes;
-    /* 0x59D0 */ int Unknown59D0; // 1 when the display buffer is 16-bit (ApplyDisplayMode)
+    /* 0x59D0 */ int DitherEnable; // descriptive: the GS DTHE register, 1 when the display buffer is 16-bit (ApplyDisplayMode)
     /* 0x59D4 */ char Unknown59D4[0xC];
-    /* 0x59E0 */ tGS_DIMX Unknown59E0; // the GS dither matrix (SetDitherMatrix sets it)
-    /* 0x59E8 */ int Unknown59E8; // EnableFilter and DisableFilter set it
-    /* 0x59EC */ unsigned int Unknown59EC[3]; // an RGB scale, 128 is 1.0 (SetRGBScale/GetRGBScale)
+    /* 0x59E0 */ tGS_DIMX DitherMatrix; // descriptive: the GS DIMX register (SetDitherMatrix sets it)
+    /* 0x59E8 */ int FilterEnabled; // descriptive: the July 17 inlines EnableFilter and DisableFilter set it
+    /* 0x59EC */ unsigned int RGBScale[3]; // descriptive: an RGB scale, 128 is 1.0 (SetRGBScale/GetRGBScale)
     /* 0x59F8 */ unsigned int ScreenFade; // 128 is black, 0 full brightness
-    /* 0x59FC */ float Unknown59FC; // clamped to 0..2 (SetFilterBrightness; the July 17 SetScreenBrightness)
+    /* 0x59FC */ float FilterBrightness; // descriptive: clamped to 0..2 (SetFilterBrightness/GetFilterBrightness; the July 17 SetScreenBrightness)
     /* 0x5A00 */ unsigned long* VifPtr; // where the next DMA packet is written (VifPtr, VifBuff, GifPtr, GifBuff: July 17 asserts "VifPtr - VifBuff <= kVifBuffSize")
     /* 0x5A04 */ unsigned long* VifBuff; // the start of this frame's packet buffer
-    /* 0x5A08 */ char* Unknown5A08; // the packet buffers' allocation (Init; VifPtr and VifBuff are it aligned to 0x80)
-    /* 0x5A0C */ char* Unknown5A0C; // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
-    /* 0x5A10 */ int Unknown5A10;   // which packet buffer this frame writes
+    // Descriptive names (no PSP or prototype names) for the buffer allocations (the July 17 build has a third,
+    // "Lens VifBuff", here).
+    /* 0x5A08 */ char* VifBuffMem;    // the packet buffers' allocation (Init; VifPtr and VifBuff are it aligned to 0x80)
+    /* 0x5A0C */ char* VifBuffBase;   // two 0xCCC80-byte packet buffers, one per frame (DrawFrame swaps them)
+    /* 0x5A10 */ int CurrentVifBuf;   // which packet buffer this frame writes
     /* 0x5A14 */ char* GifPtr; // where the next texture upload is written (cPS2DeferManager::BuildChain)
     /* 0x5A18 */ char* GifBuff; // the start of this frame's upload buffer
-    /* 0x5A1C */ char* Unknown5A1C; // the upload buffers' allocation (Init)
-    /* 0x5A20 */ char* Unknown5A20; // two 0x26600-byte texture upload buffers
-    /* 0x5A24 */ int Unknown5A24;   // which upload buffer this frame writes
-    /* 0x5A28 */ unsigned long* Unknown5A28; // the menu vertex packet BeginMenuVertices started (EndMenuVertices sends it)
-    /* 0x5A2C */ char* Unknown5A2C;          // where it ends
-    /* 0x5A30 */ unsigned int Unknown5A30; // the frame buffer's width in pixels (XYOFFSET centres on it)
-    /* 0x5A34 */ unsigned int Unknown5A34; // its height
-    /* 0x5A38 */ unsigned int Unknown5A38; // the display buffer's PSM
-    /* 0x5A3C */ unsigned int Unknown5A3C; // the frame buffer's PSM (FRAME register)
-    /* 0x5A40 */ int Unknown5A40; // a GS z buffer format (0x31 is PSMZ24)
-    /* 0x5A44 */ short Unknown5A44; // sceGsResetGraph's interlace argument
-    /* 0x5A46 */ short Unknown5A46; // its field/frame mode argument
-    /* 0x5A48 */ short Unknown5A48; // its output mode argument (2)
+    /* 0x5A1C */ char* GifBuffMem;    // the upload buffers' allocation (Init)
+    /* 0x5A20 */ char* GifBuffBase;   // two 0x26600-byte texture upload buffers
+    /* 0x5A24 */ int CurrentGifBuf;   // which upload buffer this frame writes
+    // The menu vertex packet BeginMenuVertices starts and EndMenuVertices sends (July 17 asserts
+    // "mInPlaceTriListVifStart==NULL", "mInPlaceTriListVifSPR + (5 + numVerts * 3) * 2 < SPREnd").
+    /* 0x5A28 */ unsigned long* mInPlaceTriListVifStart; // the packet's start
+    /* 0x5A2C */ char* mInPlaceTriListVifSPR;            // where it is written in the scratchpad
+    // The display set-up ApplyDisplayMode stores. Descriptive names, except mZPSM (July 17 assert
+    // "mZPSM == SCE_GS_PSMZ24" in its copy of ApplyDisplayMode).
+    /* 0x5A30 */ unsigned int FrameWidth;  // the frame buffer's width in pixels (XYOFFSET centres on it)
+    /* 0x5A34 */ unsigned int FrameHeight; // its height
+    /* 0x5A38 */ unsigned int mDisplayPSM; // the display buffer's PSM
+    /* 0x5A3C */ unsigned int mFramePSM;   // the frame buffer's PSM (FRAME register; GetCurrentFBFormat, GetPSMFormat)
+    /* 0x5A40 */ int mZPSM;                // the GS z buffer format (0x31 is PSMZ24; GetCurrentZBFormat)
+    /* 0x5A44 */ short Interlace;  // sceGsResetGraph's interlace argument
+    /* 0x5A46 */ short FieldMode;  // its field/frame mode argument
+    /* 0x5A48 */ short OutputMode; // its output mode argument (2)
     /* 0x5A4A */ char Unknown5A4A[0x2];
     /* 0x5A4C */ bool mDTV; // GetDTV returns it
-    /* 0x5A50 */ unsigned int Unknown5A50; // the frame buffer's width in 64-pixel units (FRAME register)
-    /* 0x5A54 */ int Unknown5A54; // the displayed picture's width in pixels (TakeScreenGrab copies it)
-    /* 0x5A58 */ int Unknown5A58; // its height
-    /* 0x5A5C */ int Unknown5A5C; // the displayed buffer's width in 64-pixel units
-    /* 0x5A60 */ int Unknown5A60; // DISPLAY MAGV (0)
-    /* 0x5A64 */ int Unknown5A64; // DISPLAY MAGH, from the display width
-    /* 0x5A68 */ unsigned int Unknown5A68; // the display buffer's size in VRAM pages
-    /* 0x5A6C */ unsigned int Unknown5A6C; // the frame buffer's size in VRAM pages
-    /* 0x5A70 */ unsigned int Unknown5A70; // the z buffer's size in VRAM pages
-    /* 0x5A74 */ int Unknown5A74; // getCurrentFrameCount returns it
-    /* 0x5A78 */ unsigned int Unknown5A78; // the frame buffer's base page as allocated
-    /* 0x5A7C */ unsigned int Unknown5A7C; // the display buffer's base page
-    /* 0x5A80 */ unsigned int Unknown5A80; // the z buffer's base page
-    /* 0x5A84 */ unsigned int Unknown5A84; // the frame buffer's base page (FRAME register)
-    /* 0x5A88 */ unsigned int Unknown5A88; // GetDisplayBufferAddress returns it
-    /* 0x5A8C */ volatile int Unknown5A8C; // a state the interrupt handlers move on
-    /* 0x5A90 */ volatile int Unknown5A90[2];
-    /* 0x5A98 */ volatile int Unknown5A98; // the packet buffer index being sent (RunDmaKickThread)
-    /* 0x5A9C */ unsigned int Unknown5A9C; // its second VIF1 chain (copied from Unknown5AAC)
-    /* 0x5AA0 */ char* Unknown5AA0;        // its second GIF chain (copied from Unknown5AB4)
-    // The frame handed to the interrupt handlers by DrawFrame.
-    /* 0x5AA4 */ volatile int Unknown5AA4;   // its packet buffer index (read by the interrupt handlers)
-    /* 0x5AA8 */ unsigned long* Unknown5AA8; // its packet chain start
-    /* 0x5AAC */ unsigned int Unknown5AAC;   // the chain head BuildChain returns
-    /* 0x5AB0 */ char* Unknown5AB0;          // its upload buffer start
-    /* 0x5AB4 */ char* Unknown5AB4;          // the upload head BuildChain returns
-    /* 0x5AB8 */ int Unknown5AB8; // GS interrupts to wait for while Unknown5A8C is 4
-    /* 0x5ABC */ int Unknown5ABC; // GS interrupts counted so far
+    /* 0x5A50 */ unsigned int FrameBufferWidth; // the frame buffer's width in 64-pixel units (FRAME register; the July 17 inline GetFrameBufferWidth)
+    /* 0x5A54 */ int DisplayWidth;  // the displayed picture's width in pixels (TakeScreenGrab copies it)
+    /* 0x5A58 */ int DisplayHeight; // its height
+    /* 0x5A5C */ int DisplayBufferWidth; // the displayed buffer's width in 64-pixel units (the July 17 inline GetFrameBufferHeight returns it)
+    /* 0x5A60 */ int DisplayMagV; // DISPLAY MAGV (0)
+    /* 0x5A64 */ int DisplayMagH; // DISPLAY MAGH, from the display width
+    /* 0x5A68 */ unsigned int DisplayBufferPages; // the display buffer's size in VRAM pages
+    /* 0x5A6C */ unsigned int FrameBufferPages;   // the frame buffer's size in VRAM pages
+    /* 0x5A70 */ unsigned int ZBufferPages;       // the z buffer's size in VRAM pages
+    /* 0x5A74 */ int m_iRenderFrame; // PSP name: getCurrentFrameCount returns it on both
+    /* 0x5A78 */ unsigned int FrameBufferBase;   // descriptive: the frame buffer's base page as allocated
+    /* 0x5A7C */ unsigned int DisplayBufferBase; // descriptive: the display buffer's base page
+    /* 0x5A80 */ unsigned int ZBufferPage;       // descriptive: the z buffer's base page (the July 17 inline GetCurrentZBufferPage)
+    /* 0x5A84 */ unsigned int FrameBufferPage;   // descriptive: the frame buffer's base page (FRAME register; GetCurrentFrameBufferPage)
+    /* 0x5A88 */ unsigned int DisplayBufferAddress; // descriptive: the July 17 inline GetDisplayBufferAddress returns it
+    // The DMA kick state machine. VifBufState, ActiveVifBuf and ReadyVifBuf are the July 17 names (asserts
+    // "VifBufState[ActiveVifBuf] == kVBS_Active", "ActiveVifBuf != ReadyVifBuf", "ActiveVifBuf < 0 ||
+    // VifBufState[ActiveVifBuf] != kVBS_Ready" in its kick routine; kVBS_Ready is 2, kVBS_Active 3).
+    /* 0x5A8C */ volatile int KickState; // descriptive: 1-5 as the kick thread and the interrupt handlers move it, 0 idle
+    /* 0x5A90 */ volatile int VifBufState[2]; // per packet buffer
+    /* 0x5A98 */ volatile int ActiveVifBuf; // the packet buffer being sent (RunDmaKickThread)
+    /* 0x5A9C */ unsigned int ActiveVifHead; // descriptive: its second VIF1 chain (copied from ReadyVifHead)
+    /* 0x5AA0 */ char* ActiveGifHead;        // descriptive: its second GIF chain (copied from ReadyGifHead)
+    // The frame handed to the kick thread by DrawFrame.
+    /* 0x5AA4 */ volatile int ReadyVifBuf;   // its packet buffer
+    /* 0x5AA8 */ unsigned long* ReadyVifChain; // descriptive: its packet chain start
+    /* 0x5AAC */ unsigned int ReadyVifHead;    // descriptive: the chain head BuildChain returns
+    /* 0x5AB0 */ char* ReadyGifChain;          // descriptive: its upload buffer start
+    /* 0x5AB4 */ char* ReadyGifHead;           // descriptive: the upload head BuildChain returns
+    /* 0x5AB8 */ int MinFlipWait;   // descriptive (the July 17 inline SetMinFlipWait sets it): GS interrupts to wait for while KickState is 4
+    /* 0x5ABC */ int FlipWaitCount; // descriptive: GS interrupts counted so far
     /* 0x5AC0 */ int IntcHandlerId; // the GS interrupt handler
     /* 0x5AC4 */ int DmacHandlerId; // the DMA channel 0 handler
     /* 0x5AC8 */ int SemaId; // signalled from the interrupt handlers
-    /* 0x5ACC */ int Unknown5ACC; // a semaphore guarding the frame hand-over (DrawFrame)
+    /* 0x5ACC */ int FrameSemaId; // descriptive: a semaphore guarding the frame hand-over (DrawFrame)
     /* 0x5AD0 */ int ThreadId; // the render thread
     /* 0x5AD4 */ char Unknown5AD4[0xC];
-    /* 0x5AE0 */ char Unknown5AE0[0x1000]; // the render thread's stack (Init)
+    /* 0x5AE0 */ char ThreadStack[0x1000]; // descriptive: the render thread's stack (Init)
     /* 0x6AE0 */ unsigned int ScreenClearColour; // 0xBBGGRR
     /* 0x6AE4 */ char Unknown6AE4[0xC];
-    /* 0x6AF0 */ t4Matrix Unknown6AF0;
-    /* 0x6B30 */ t4Matrix Unknown6B30; // the clip transform GetOutCode uses (ComputeNetMatrix builds it)
-    /* 0x6B70 */ t4Vector Unknown6B70;
-    /* 0x6B80 */ t4Vector Unknown6B80;
-    /* 0x6B90 */ int Unknown6B90; // PopViewport clears it
+    // Descriptive names (no PSP or prototype names).
+    /* 0x6AF0 */ t4Matrix ScreenMatrix;    // view space to GS coordinates (16ths of a pixel, z over the z buffer's range)
+    /* 0x6B30 */ t4Matrix ScreenNetMatrix; // ScreenMatrix * view, the transform GetOutCode uses (ComputeNetMatrix builds it)
+    /* 0x6B70 */ t4Vector ScreenMin;       // the viewport's near corner in GS coordinates (the outcode bounds)
+    /* 0x6B80 */ t4Vector ScreenMax;       // its far corner
+    /* 0x6B90 */ int Unknown6B90; // 1 while the net matrices are current (ComputeNetMatrix sets it, view changes clear it); not renamed yet because render/ps2bezierman uses it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x8];
     /* 0x6BB0 */ char mIrradiance[0xA0]; // the cIrradiance GetIrradiance returns (cIrradiance is 0xA0)
     /* 0x6C50 */ int Unknown6C50;    // Init clears it
     /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
-    // Per-view copies of the effect statics (CopyFogSettings, SaveScreenTint, CopyGlowSettings).
+    // Per-view copies of the effect statics (CopyFogSettings, SaveScreenTint, CopyGlowSettings; descriptive names).
     /* 0x6C64 */ struct tDepthFogState {
         float NearPlane;
         float FarPlane;
         int Exponent;
         float Density;
         tARGB Colour;
-    } Unknown6C64[2];
+    } DepthFogStates[2];
     /* 0x6CA4 */ struct tScreenTintState {
         float ColourR;
         float ColourG;
@@ -542,7 +561,7 @@ public:
         float FillR;
         float FillG;
         float FillB;
-    } Unknown6CA4[2];
+    } ScreenTintStates[2];
     /* 0x6CD4 */ struct tLightGlowState {
         float MinIntensity;
         float ModIntensity;
@@ -551,10 +570,10 @@ public:
         float FrameDstScale;
         float IntensityTex2;
         float IntensityTex3;
-    } Unknown6CD4[2];
-    /* 0x6D0C */ void (*Unknown6D0C)(void* data); // SetLensFXCallBack; RunDmaKickThread calls it between DMA phases
-    /* 0x6D10 */ void* Unknown6D10;               // its argument
-    /* 0x6D14 */ int Unknown6D14; // SetShinyBoarder sets it
+    } LightGlowStates[2];
+    /* 0x6D0C */ void (*m_lensFxCallback)(void* data); // PSP name: SetLensFXCallBack sets it; RunDmaKickThread calls it between DMA phases
+    /* 0x6D10 */ void* m_lensFxCallbackArg;            // PSP name: its argument
+    /* 0x6D14 */ int mShinyBoarder; // PSP name (a bool there): SetShinyBoarder sets it
     /* 0x6D18 */ char Unknown6D18[0x8];
     /* 0x6D20 */ sViewportStack ViewportStack[4]; // PSP name
     /* 0x75E0 */ char Unknown75E0[0x0];
@@ -571,10 +590,12 @@ public:
     void BeginStrip(const tBxVertex& vertex, const t4Vector& pos); // starts a strip
 
     /* 0x00 */ unsigned long** mppPacket;
-    /* 0x04 */ unsigned long* mpUncached; // the packet pointer in the uncached-accelerated segment
-    /* 0x08 */ unsigned long* Unknown08;  // the packet's header, reserved by the first strip
-    /* 0x0C */ unsigned long* Unknown0C;  // the open strip's tag
-    /* 0x10 */ int Unknown10;             // the open strip's vertex count
+    // VifPtr, DMATag, CurrentPrim and StripLen are the July 17 names (asserts "StripLen > 1", "((VifPtr - DMATag) & 1)
+    // == 0" and "CurrentPrim" in its CloseStrip and AddVertex, at the same offsets).
+    /* 0x04 */ unsigned long* VifPtr;      // the packet pointer in the uncached-accelerated segment
+    /* 0x08 */ unsigned long* DMATag;      // the packet's header, reserved by the first strip
+    /* 0x0C */ unsigned long* CurrentPrim; // the open strip's tag
+    /* 0x10 */ int StripLen;               // the open strip's vertex count
 };
 
 // The GS (cause 2) and DMA channel 0 interrupt handlers; arg is the graphics manager (no source names).

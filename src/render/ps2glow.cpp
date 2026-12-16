@@ -31,9 +31,9 @@ INCLUDE_ASM("render/ps2glow", BuildDepthFogTable__15cPS2GraphicsManPci);
 // 97.43% with different ramp, slot and exponential registers. See docs/problematic_functions.md.
 void cPS2GraphicsMan::BuildDepthFogTable(char* table, int index)
 {
-    tDepthFogState* state = &Unknown6C64[index];
-    t4Vector nearPoint = Unknown5930[index] * t4Vector(0.0f, 0.0f, state->NearPlane, 1.0f);
-    t4Vector farPoint = Unknown5930[index] * t4Vector(0.0f, 0.0f, state->FarPlane, 1.0f);
+    tDepthFogState* state = &DepthFogStates[index];
+    t4Vector nearPoint = SavedScreenMatrix[index] * t4Vector(0.0f, 0.0f, state->NearPlane, 1.0f);
+    t4Vector farPoint = SavedScreenMatrix[index] * t4Vector(0.0f, 0.0f, state->FarPlane, 1.0f);
     nearPoint *= 1.0f / nearPoint.w;
     farPoint *= 1.0f / farPoint.w;
     int nearIndex = bracket(0, static_cast<int>(nearPoint.z) >> 8, 0xFF);
@@ -128,7 +128,7 @@ INCLUDE_ASM("render/ps2glow", CopyFogSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::CopyFogSettings(int index)
 {
-    tDepthFogState* state = &Unknown6C64[index];
+    tDepthFogState* state = &DepthFogStates[index];
     state->NearPlane = cDepthFog::NearPlane();
     state->FarPlane = cDepthFog::FarPlane();
     state->Exponent = cDepthFog::Exponent();
@@ -150,7 +150,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     if (cDepthFog::m_OverrideWP != 0) {
         CopyFogSettings(index);
     }
-    tDepthFogState* state = &Unknown6C64[index];
+    tDepthFogState* state = &DepthFogStates[index];
     if (state->Density == 0.0f && state->Exponent != 0) {
         return;
     }
@@ -158,21 +158,21 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     BuildDepthFogTable(table, index);
     tScratchpadRing* ring = SPRMan;
     char* packet = ring->GetBuffer(*upload, -1, 0);
-    int block = mpTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
-    tTexBlock* record = &mpTexMan->mTexMem.mBlocks[block];
+    int block = mTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
+    tTexBlock* record = &mTexMan->mTexMem.mBlocks[block];
     WriteImageUpload16x16(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
-    int zPage = Unknown5A80;
-    int framePage = Unknown5A84;
+    int zPage = ZBufferPage;
+    int framePage = FrameBufferPage;
     int height = GetScreenHeight();
     WriteZToFrameCopy(index, zPage, framePage, height * 2, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
     WriteFogDraw(index, record->mFlags >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
-    mpTexMan->mTexMem.freeBlock(block);
-    mpTexMan->appendUploadPacket(*chain);
+    mTexMan->mTexMem.freeBlock(block);
+    mTexMan->appendUploadPacket(*chain);
 }
 #endif
 
@@ -184,12 +184,12 @@ INCLUDE_ASM("render/ps2glow", WriteZToFrameCopy__15cPS2GraphicsManiiiiPPc);
 void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int height, char** packet)
 {
     unsigned int full = 0x1000;
-    int width = Unknown5A30;
-    int frameHeight = Unknown5A34;
+    int width = FrameWidth;
+    int frameHeight = FrameHeight;
     int offsetX = ((full - GetScreenWidth()) >> 1) << 4;
     int offsetY = ((full - GetScreenHeight()) >> 1) << 4;
     int columns = width / 8;
-    int zBase = Unknown5A80;
+    int zBase = ZBufferPage;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
     p[0] = (columns * 2 + 11) | (static_cast<unsigned long>(0x8000) << 45);
@@ -254,18 +254,18 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     int offsetX;
     int stripX;
     unsigned int full = 0x1000;
-    int width = Unknown59B0[index].W;
-    int y = Unknown59B0[index].Y;
-    int x = Unknown59B0[index].X;
-    int bottom = y + Unknown59B0[index].H;
+    int width = SavedScissor[index].W;
+    int y = SavedScissor[index].Y;
+    int x = SavedScissor[index].X;
+    int bottom = y + SavedScissor[index].H;
     offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
     full = (((full - GetScreenHeight()) >> 1) + y) << 4;
     int offsetY = full;
     stripX = x;
     int columns = width / 32;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
-    int framePage = Unknown5A84;
-    int zPage = Unknown5A80;
+    int framePage = FrameBufferPage;
+    int zPage = ZBufferPage;
     p[0] = (columns * 4 + 12) | 0x10000000;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     p += 2;
@@ -319,7 +319,7 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[1] = 0;
     p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
     p[3] = 0xE;
-    int restorePage = Unknown5A84;
+    int restorePage = FrameBufferPage;
     p[4] = static_cast<unsigned int>(restorePage) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
     p[5] = 0x4C; // FRAME_1
     // The restored XYOFFSET is the plain centring offset (retail reloads 0x1000 here; full now holds the Y offset).
@@ -343,16 +343,16 @@ INCLUDE_ASM("render/ps2glow", WriteFogBlend__15cPS2GraphicsManiPPc);
 // writeFogBlend.
 void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
 {
-    tDepthFogState* fog = &Unknown6C64[index];
-    int x = Unknown59B0[index].X;
-    int y = Unknown59B0[index].Y;
-    int width = Unknown59B0[index].W;
-    int height = Unknown59B0[index].H;
+    tDepthFogState* fog = &DepthFogStates[index];
+    int x = SavedScissor[index].X;
+    int y = SavedScissor[index].Y;
+    int width = SavedScissor[index].W;
+    int height = SavedScissor[index].H;
     int offsetX = (((0x1000 - GetScreenWidth()) >> 1) + x) << 4;
     int offsetY = (((0x1000 - GetScreenHeight()) >> 1) + y) << 4;
     int columns = width / 32;
-    int framePage = Unknown5A84;
-    int zPage = Unknown5A80;
+    int framePage = FrameBufferPage;
+    int zPage = ZBufferPage;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
     p[0] = (columns * 2 + 7) | (static_cast<unsigned long>(0x8000) << 45);
@@ -393,7 +393,7 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
     p[1] = 0;
     p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
     p[3] = 0xE;
-    unsigned int framePage2 = Unknown5A84;
+    unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);
     p[5] = 0x4C; // FRAME_1
@@ -426,7 +426,7 @@ void cPS2GraphicsMan::QueueOffsetBlur(int texBase, int texWidth, int u, int v, i
     int vEnd = ((v + vHeight) << 4) + 8 - offset;
     int cols = width / 32;
     tScratchpadRing* ring = SPRMan;
-    int zBase = Unknown5A80;
+    int zBase = ZBufferPage;
     int xEnd = width << 4;
     int x0;
     int x1;
@@ -627,7 +627,7 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
     int cols = width / 32;
     int step = (texWidth / cols) << 4;
     tScratchpadRing* ring = SPRMan;
-    int zPage = Unknown5A80;
+    int zPage = ZBufferPage;
     unsigned long* packet = reinterpret_cast<unsigned long*>(ring->GetBuffer(*upload, -1, 0));
     packet[0] = (cols * 4 + 13) | 0x10000000;
     packet[1] = 0;
@@ -697,7 +697,7 @@ INCLUDE_ASM("render/ps2glow", CopyGlowSettings__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::CopyGlowSettings(int index)
 {
-    tLightGlowState* state = &Unknown6CD4[index];
+    tLightGlowState* state = &LightGlowStates[index];
     state->MinIntensity = cLightGlow::PS2MinIntensity();
     state->ModIntensity = cLightGlow::PS2ModIntensity();
     state->CopyIntensity = cLightGlow::PS2CopyIntensity();
@@ -721,7 +721,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     if (cLightGlow::m_OverrideWP != 0) {
         CopyGlowSettings(index);
     }
-    tLightGlowState* glow = &Unknown6CD4[index];
+    tLightGlowState* glow = &LightGlowStates[index];
     int alpha[4] = {
         static_cast<int>(cLightGlow::m_PS2IntensityTex0 * 127.5f),
         static_cast<int>(cLightGlow::m_PS2IntensityTex1 * 127.5f),
@@ -731,7 +731,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     if (alpha[3] == 0 && alpha[2] == 0 && alpha[1] == 0 && alpha[0] == 0) {
         return;
     }
-    int base = Unknown5A80 << 5;
+    int base = ZBufferPage << 5;
     int buffers[2];
     buffers[0] = base;
     buffers[1] = base + 0x400;
@@ -739,11 +739,11 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     int source = base;
     int texHeight = 1 << cLightGlow::m_PS2CaptureSize;
     int texWidth = texHeight;
-    int x = Unknown59B0[index].X;
-    int y = Unknown59B0[index].Y;
-    int width = Unknown59B0[index].W;
-    int framePage = Unknown5A84;
-    int height = Unknown59B0[index].H;
+    int x = SavedScissor[index].X;
+    int y = SavedScissor[index].Y;
+    int width = SavedScissor[index].W;
+    int framePage = FrameBufferPage;
+    int height = SavedScissor[index].H;
     int screenWidth = GetScreenWidth();
     int frameAddr = framePage << 5;
     QueueOffsetBlur(frameAddr, screenWidth, x, y, width, height, source, glow->FrameSrcScale * 127.5f, texWidth,
@@ -782,7 +782,7 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     packet[7] = 0x18; // XYOFFSET_1
     packet += 8;
     *upload = reinterpret_cast<char*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
-    mpTexMan->appendUploadPacket(*chain);
+    mTexMan->appendUploadPacket(*chain);
 }
 #endif
 
