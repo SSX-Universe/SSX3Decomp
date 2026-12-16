@@ -12,79 +12,6 @@
 #include "stdio.h"
 #include "lib/path/pathi.h"
 
-// A path data (map) file's header ('PFDx', version 4); the node offsets follow it. Descriptive (NFL Street 2:
-// PathMapHeader_t).
-struct PathMapHeader {
-    /* 0x00 */ int magic;
-    /* 0x04 */ unsigned char version;
-    /* 0x05 */ char Unknown05[7];
-    /* 0x0C */ unsigned char project;
-    /* 0x0D */ unsigned char numtracks; // descriptive
-    /* 0x0E */ char Unknown0E;
-    /* 0x0F */ unsigned char numevents; // descriptive
-    /* 0x10 */ unsigned char Unknown10;
-    /* 0x11 */ char Unknown11;
-    /* 0x12 */ unsigned short numnodes; // descriptive
-    /* 0x14 */ char Unknown14[0xC];
-};
-
-// One volume level of a track (4 bytes). Descriptive.
-struct PathLevel {
-    int Unknown0 : 8;
-    unsigned int Unknown1 : 8;
-    unsigned int Unknown2 : 16;
-};
-
-// One stream request record of a track (16 bytes). Descriptive.
-struct PathStreamRequest {
-    /* 0x00 */ char Unknown00[0xC];
-    /* 0x0C */ int Unknown0C; // -1 while unused
-};
-
-// One track (voice) of a project, 0x110 bytes. A streamed track lives at the start of the memory PATH_createstream
-// is given, followed by its request records and then the stream's own memory.
-struct PATHTRACK {
-    /* 0x00 */ char track; // descriptive: its number in the project
-    /* 0x01 */ char Unknown01;
-    /* 0x02 */ char Unknown02;
-    /* 0x03 */ char Unknown03;
-    /* 0x04 */ char Unknown04; // the volume scale
-    /* 0x05 */ char Unknown05[7];
-    /* 0x0C */ signed char Unknown0C;
-    /* 0x0D */ signed char Unknown0D;
-    /* 0x0E */ signed char Unknown0E;
-    /* 0x0F */ char Unknown0F[5];
-    /* 0x14 */ signed char Unknown14;
-    /* 0x15 */ signed char Unknown15;
-    /* 0x16 */ signed char Unknown16;
-    /* 0x17 */ char Unknown17[5];
-    /* 0x1C */ signed char Unknown1C;
-    /* 0x1D */ signed char Unknown1D;
-    /* 0x1E */ char Unknown1E[2];
-    /* 0x20 */ unsigned int Unknown20_0 : 4;
-    int Unknown20_4 : 5; // the channel
-    unsigned int Unknown20_9 : 5;
-    unsigned int requests : 5; // descriptive: the number of request records
-    unsigned int Unknown20_19 : 13;
-    /* 0x24 */ int Unknown24; // the latency
-    /* 0x28 */ char Unknown28[4];
-    /* 0x2C */ short Unknown2C;
-    /* 0x2E */ signed char Unknown2E;
-    /* 0x2F */ char Unknown2F;
-    /* 0x30 */ char Unknown30[4];
-    /* 0x34 */ PathLevel level[3];
-    /* 0x40 */ char Unknown40[0x54 - 0x40];
-    /* 0x54 */ int player; // descriptive: the stream player (PATHI_createplayer, PATH_getplayer)
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ char path[0x80];  // descriptive
-    /* 0xDC */ char name[0x20];  // descriptive: the stream's name
-    /* 0xFC */ PathStreamRequest* requestlist; // descriptive
-    /* 0x100 */ int Unknown100;
-    /* 0x104 */ unsigned int subbanksizea; // descriptive: the loaded sub-banks' sizes
-    /* 0x108 */ unsigned int subbanksizeb; // descriptive
-    /* 0x10C */ char Unknown10C[4];
-};
-
 // One sub-bank's entry in a track's sub-bank table (12 bytes). Descriptive (NFL Street 2: PathSubBankInfo_t).
 struct PathSubBankInfo {
     /* 0x0 */ unsigned int evictionorder; // the entry with the smallest one is released first
@@ -100,39 +27,6 @@ struct PathSubBankTable {
     /* 0x8 */ unsigned int limitb;
 };
 
-// descriptive (NFL Street 2: PathProject_t)
-// One project's state, 0x928 bytes.
-struct PATHPROJECT {
-    /* 0x000 */ char Unknown000[0xC];
-    /* 0x00C */ int Unknown0C; // PATH_setprojectparms' first
-    /* 0x010 */ int Unknown10; // PATH_setprojectparms' second
-    /* 0x014 */ int Unknown14;
-    /* 0x018 */ int Unknown18;
-    /* 0x01C */ char Unknown01C[0x10];
-    /* 0x02C */ char Unknown2C;
-    /* 0x02D */ char Unknown02D[3];
-    /* 0x030 */ unsigned int handle; // descriptive: the class (bits 28-31) and group (bits 24-27) bits
-    /* 0x034 */ PathMapHeader* map;  // 0 while the slot is free
-    /* 0x038 */ short* nodeoffsets;  // descriptive: each node's offset in the map, in words
-    /* 0x03C */ char* Unknown3C;
-    /* 0x040 */ short* eventoffsets; // descriptive: each event's offset in the map, in words
-    /* 0x044 */ char* Unknown44;
-    /* 0x048 */ int* Unknown48;
-    /* 0x04C */ int* trackoffsets;   // descriptive: each track's first entry, as a word offset into the map
-    /* 0x050 */ char* Unknown50;
-    /* 0x054 */ char* Unknown54;
-    /* 0x058 */ PATHTRACK* tracks[24];
-    /* 0x0B8 */ int UnknownB8; // cleared with the slot
-    /* 0x0BC */ char Unknown0BC[0xDC - 0xBC];
-    // The posted events; the 17th slot is the start of the event pool (NFL Street 2 has the same overlap).
-    /* 0x0DC */ PATHEVENT* events[17];
-    /* 0x120 */ char eventpool[0x91C - 0x120];
-    /* 0x91C */ int numevents;
-    /* 0x920 */ char Unknown920[4];
-    /* 0x924 */ int* Unknown924;
-};
-
-extern PATHPROJECT pfstates[];
 extern char D_00495B90[]; // the stream name format (a number and a file name)
 
 INCLUDE_ASM("lib/path/pathinit", PATHI_init__Fv);
@@ -145,10 +39,10 @@ int PATHI_init(void)
         return -0x12;
     }
     for (i = 0; i < 4; i++) {
-        pfstates[i].map = 0;
-        pfstates[i].Unknown924 = 0;
+        pfstates[i].Map = 0;
+        pfstates[i].TrackData = 0;
         for (j = 0; j < 0x18; j++) {
-            pfstates[i].tracks[j] = 0;
+            pfstates[i].Tracks[j] = 0;
         }
     }
     inited = 1;
@@ -179,17 +73,17 @@ int PATH_addmapfile(char* pmap)
         return -0x12;
     }
     same = 0;
-    project = file->project;
+    project = file->Project;
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].map == 0) {
+        if (pfstates[i].Map == 0) {
             if (slot == 4) {
                 slot = i;
             }
-        } else if (pfstates[i].map->project == project) {
+        } else if (pfstates[i].Map->Project == project) {
             same++;
         }
     }
-    if (slot < 4 && file->magic == 0x50464478 && file->version == 4) {
+    if (slot < 4 && file->Magic == 0x50464478 && file->Version == 4) {
         PATHPROJECT* state;
         PathMapHeader* data;
         char* node;
@@ -198,35 +92,35 @@ int PATH_addmapfile(char* pmap)
         short* offsets;
 
         memset(&pfstates[slot], 0, sizeof(PATHPROJECT));
-        pfstates[slot].map = file;
-        pfstates[slot].handle = (0x10000000 << same) | (0x1000000 << project);
-        PATHI_switchvoice(pfstates[slot].handle);
+        pfstates[slot].Map = file;
+        pfstates[slot].Handle = (0x10000000 << same) | (0x1000000 << project);
+        PATHI_switchvoice(pfstates[slot].Handle);
         state = pfstate;
-        data = state->map;
+        data = state->Map;
         offsets = (short*)(data + 1);
-        state->nodeoffsets = offsets;
-        state->Unknown3C = (char*)(offsets + data->numnodes);
+        state->NodeOffsets = offsets;
+        state->Unknown3C = (char*)(offsets + data->NumNodes);
         // The events start after the last node (0x10 bytes and a word per branch, bits 12-16 of its word 1).
-        node = (char*)data + offsets[data->numnodes - 1] * 4;
+        node = (char*)data + offsets[data->NumNodes - 1] * 4;
         events = node + ((*(unsigned int*)(node + 4) >> 10) & 0x7C);
         events = (char*)((int)(events + 0x13) & ~3);
-        state->eventoffsets = (short*)events;
-        state->Unknown44 = (char*)(((int)((short*)events + data->numevents) + 3) & ~3);
+        state->EventOffsets = (short*)events;
+        state->Unknown44 = (char*)(((int)((short*)events + data->NumEvents) + 3) & ~3);
         // The next table starts after the last event (0x10 bytes and 0x10 per action).
-        event = (char*)data + ((short*)events)[data->numevents - 1] * 4;
+        event = (char*)data + ((short*)events)[data->NumEvents - 1] * 4;
         event += 0x10 + ((*(unsigned short*)(event + 0xE) & 0x3F) << 4);
         event = (char*)(((int)event + 3) & ~3);
-        state->Unknown48 = (int*)event;
-        state->trackoffsets = (int*)data + ((int*)event)[data->Unknown10];
-        state->Unknown50 = (char*)(state->trackoffsets + data->numtracks + 1);
-        state->Unknown54 = (char*)((int*)data + state->trackoffsets[data->numtracks]);
+        state->RouteOffsets = (int*)event;
+        state->TrackOffsets = (int*)data + ((int*)event)[data->Unknown10];
+        state->StreamRecords = (PathStreamRecord*)(state->TrackOffsets + data->NumTracks + 1);
+        state->Cues = (unsigned int*)((int*)data + state->TrackOffsets[data->NumTracks]);
         for (int j = 0; j < 16; j++) {
-            state->events[j] = 0;
+            state->Events[j] = 0;
         }
-        pfstate->Unknown0C = 50;
-        pfstate->Unknown10 = 10;
-        pfstate->Unknown14 = 1000;
-        pfstate->Unknown18 = 1;
+        pfstate->ServiceStep = 50;
+        pfstate->ServiceStepB = 10;
+        pfstate->Fades[0].Time = 1000;
+        pfstate->Fades[0].Type = 1;
         result = project;
     }
     pflock = 0;
@@ -260,7 +154,7 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
     PATHI_switchvoice(trackhandle & (int)project);
 
     result = -0xD;
-    if (pfstate->tracks[track] == 0) {
+    if (pfstate->Tracks[track] == 0) {
         PATHTRACK* self = (PATHTRACK*)mem;
         int ch;
         int used;
@@ -268,47 +162,47 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
 
         memset(self, 0, sizeof(PATHTRACK));
         mem += sizeof(PATHTRACK);
-        self->requestlist = (PathStreamRequest*)mem;
-        mem += requests * sizeof(PathStreamRequest);
+        self->Requests = (PATHREQUEST*)mem;
+        mem += requests * sizeof(PATHREQUEST);
         used = mem - (char*)c;
         mem += 0x10 - used % 0x10;
         size -= mem - (char*)c;
-        memset(self->requestlist, 0, requests * sizeof(PathStreamRequest));
+        memset(self->Requests, 0, requests * sizeof(PATHREQUEST));
         for (i = 0; i < requests; i++) {
-            self->requestlist[i].Unknown0C = -1;
+            self->Requests[i].Request = -1;
         }
 
-        self->track = track;
-        self->Unknown02 = 0;
-        self->Unknown01 = pfstate->Unknown2C;
-        self->Unknown04 = volscale;
-        self->Unknown24 = (unsigned short)latency;
-        level.Unknown0 = -1;
+        self->Track = track;
+        self->PreviousController = 0;
+        self->Controller = pfstate->Unknown2C;
+        self->Volume = volscale;
+        self->Latency = (unsigned short)latency;
+        level.Level = -1;
         level.Unknown1 = 0;
-        level.Unknown2 = 0xFFFF;
-        self->level[0] = level;
-        self->level[1] = level;
-        self->level[2] = level;
-        self->level[0].Unknown0 = 0x7F;
+        level.Node = 0xFFFF;
+        self->Levels[0] = level;
+        self->Levels[1] = level;
+        self->Levels[2] = level;
+        self->Levels[0].Level = 0x7F;
         self->Unknown2E = -1;
         self->Unknown2C = -1;
-        self->Unknown100 = 2;
-        self->Unknown0E = -1;
-        self->Unknown0C = -1;
-        self->Unknown0D = -1;
-        self->Unknown16 = -1;
-        self->Unknown14 = -1;
-        self->Unknown15 = -1;
-        self->Unknown1C = -1;
-        self->Unknown1D = -1;
-        self->requests = (unsigned char)requests;
+        self->State = 2;
+        self->FadeTo = -1;
+        self->FadeFrom = -1;
+        self->FadeType = -1;
+        self->SfxFadeTo = -1;
+        self->SfxFadeFrom = -1;
+        self->SfxFadeType = -1;
+        self->DryFadeFrom = -1;
+        self->DryFadeType = -1;
+        self->NumRequests = (unsigned char)requests;
         if (latency < 0x32) {
-            self->Unknown2F = 1;
+            self->Streamed = 1;
         } else {
-            self->Unknown20_4 = -1;
+            self->Part = -1;
         }
 
-        strcpy(self->path, path);
+        strcpy(self->Path, path);
         for (c = (unsigned char*)path + strlen(path); c >= (unsigned char*)path; c--) {
             if (*c == '\\' || *c == '/' || *c == ':') {
                 break;
@@ -319,33 +213,33 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
         while (i < 4 && ((int)(((long)project >> (i + 28)) & 1)) == 0) {
             i++;
         }
-        sprintf(self->name, D_00495B90, i + 1, c + 1);
+        sprintf(self->Name, D_00495B90, i + 1, c + 1);
         // Keep the leading letters and digits; pad with spaces to 11 characters.
         ch = 'a';
-        for (c = (unsigned char*)self->name + 1; c < (unsigned char*)self->name + sizeof(self->name); c++) {
+        for (c = (unsigned char*)self->Name + 1; c < (unsigned char*)self->Name + sizeof(self->Name); c++) {
             ch = (ch != 0 && *c != 0) ? (*c | 0x20) : 0;
             if ((unsigned int)(ch - 'a') < 26 || (unsigned int)(ch - '0') < 10) {
                 continue;
             }
             ch = 0;
-            if (c >= (unsigned char*)self->name + 0xC) {
+            if (c >= (unsigned char*)self->Name + 0xC) {
                 *c = 0;
                 break;
             }
             *c = ' ';
         }
 
-        pfstate->tracks[track] = self;
+        pfstate->Tracks[track] = self;
         if (PATH_numtracks(0x0F000000) == 1) {
             pathxSND_create(PATHI_servicetask, PATHI_servicetimer);
         }
-        self->name[0xB] = 0;
-        self->player = PATHI_createplayer(self->name, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
-        if (self->player < 0) {
-            pfstate->tracks[track] = 0;
-            result = self->player;
+        self->Name[0xB] = 0;
+        self->Sound = PATHI_createplayer(self->Name, (SNDPLAYOPTS*)opts, requests, maxchunks, mem, size);
+        if (self->Sound < 0) {
+            pfstate->Tracks[track] = 0;
+            result = self->Sound;
         } else {
-            self->Unknown58 = -1;
+            self->Request = -1;
             result = 0;
         }
     }
@@ -382,20 +276,20 @@ int PATH_destroy(int trackhandle)
         return 0;
     }
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].map != 0) {
-            handle = pfstates[i].handle;
+        if (pfstates[i].Map != 0) {
+            handle = pfstates[i].Handle;
             classBits = handle & 0xF0000000;
             if ((classBits & trackhandle) != 0) {
                 groupBits = handle & 0x0F000000;
                 if ((groupBits & trackhandle) != 0 && PATHI_switchproject(i & 0xFF) != 0) {
                     for (j = 0; j < 24; j++) {
                         int player;
-                        track = pfstate->tracks[j];
+                        track = pfstate->Tracks[j];
                         if (track == 0 || isOff(trackhandle, j)) {
                             continue;
                         }
-                        player = track->player;
-                        pfstate->tracks[j] = 0;
+                        player = track->Sound;
+                        pfstate->Tracks[j] = 0;
                         pathxSND_close(player);
                         goto done;
                     }
@@ -405,7 +299,7 @@ int PATH_destroy(int trackhandle)
     }
 done:
     if (PATH_numtracks(0x1000000 << i) == 0) {
-        pfstate->map = 0;
+        pfstate->Map = 0;
         pfstate->UnknownB8 = 0;
         PATHI_sortprojects();
     }
@@ -452,11 +346,11 @@ int PATH_bytesperms(int trackhandle, int multiplier)
         i++;
     }
     state = pfstate;
-    base = (int*)state->map;
-    if (((PathMapHeader*)base)->numtracks < i) {
+    base = (int*)state->Map;
+    if (((PathMapHeader*)base)->NumTracks < i) {
         return 0;
     }
-    for (segment = base + state->trackoffsets[i]; segment < base + state->trackoffsets[i + 1] - 2; segment += 2) {
+    for (segment = base + state->TrackOffsets[i]; segment < base + state->TrackOffsets[i + 1] - 2; segment += 2) {
         ratio = (float)((unsigned int)(segment[2] - segment[0]) << 7) / (float)(unsigned int)segment[1];
         if (max < ratio) {
             max = ratio;
@@ -489,8 +383,8 @@ int PATH_loadsubbank(int trackhandle, int index, int handle)
         entry = (PathSubBankInfo*)(table + 1);
         entry += index;
         if (table != 0 && table->policy != 2) {
-            if (table->limita < track->subbanksizea + entry->sizea ||
-                table->limitb < track->subbanksizeb + entry->sizeb) {
+            if (table->limita < track->SubBankSizeA + entry->sizea ||
+                table->limitb < track->SubBankSizeB + entry->sizeb) {
                 if (table->policy == 1) {
                     unsigned int min = 0x7FFFFFFF;
                     int sel = -1;
@@ -511,7 +405,7 @@ int PATH_loadsubbank(int trackhandle, int index, int handle)
                 }
             }
         }
-        ret = pathxSND_loadbank(track->player, (int)track->path, index, handle);
+        ret = pathxSND_loadbank(track->Sound, (int)track->Path, index, handle);
     }
     pflock = 0;
     pfstate = 0;
@@ -570,7 +464,7 @@ int PATH_getplayer(int trackhandle)
     if (track == 0) {
         return -8;
     }
-    return track->player;
+    return track->Sound;
 }
 #endif
 
@@ -591,7 +485,7 @@ void PATH_setstreamparms(int trackhandle, int first, int second)
 {
     if (inited && !pflock && PATHI_switchproject(-1)) {
         PATHTRACK* track = PATHI_gettrackptr(trackhandle);
-        int player = track ? track->player : -8;
+        int player = track ? track->Sound : -8;
         pathxSND_setstreammem(player, first, second);
         pflock = 0;
         pfstate = 0;
@@ -610,7 +504,7 @@ int PATH_unloadsubbank(int trackhandle, int index)
     }
     track = PATHI_gettrackptr(trackhandle);
     if (track) {
-        result = pathxSND_unloadbank(track->player, index);
+        result = pathxSND_unloadbank(track->Sound, index);
     }
     pflock = 0;
     pfstate = 0;
@@ -628,9 +522,9 @@ void PATH_setprojectparms(unsigned int projects, int first, int second)
     }
     projects &= 0x0F000000;
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].map && (pfstates[i].handle & projects)) {
-            pfstates[i].Unknown0C = first;
-            pfstates[i].Unknown10 = second;
+        if (pfstates[i].Map && (pfstates[i].Handle & projects)) {
+            pfstates[i].ServiceStep = first;
+            pfstates[i].ServiceStepB = second;
         }
     }
     pflock = 0;

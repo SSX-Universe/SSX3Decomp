@@ -8,71 +8,6 @@
 #include "common.h"
 #include "lib/path/pathi.h"
 
-// Official name (PATHI_volume__FP9PATHTRACKSc): one track (voice) of a project, 0x110 bytes. Only the fields the
-// pathvol/pathserv functions use are declared; the field names are descriptive.
-struct PATHTRACK {
-    char Unknown00[3];
-    /* 0x03 */ unsigned char Paused;     // non-zero: not serviced, and never the master track
-    /* 0x04 */ signed char Volume;       // the track's volume percent (PATH_volume)
-    char Unknown05[3];
-    /* 0x08 */ unsigned int FadeStart;   // the volume fade: the tick it started,
-    /* 0x0C */ signed char FadeFrom;     // its start level,
-    /* 0x0D */ signed char FadeType;     // its curve (negative while no fade runs)
-    /* 0x0E */ signed char FadeTo;       // and its target (negative when none)
-    char Unknown0F;
-    /* 0x10 */ unsigned int SfxFadeStart; // the same for the effect-send level
-    /* 0x14 */ signed char SfxFadeFrom;
-    /* 0x15 */ signed char SfxFadeType;
-    /* 0x16 */ signed char SfxFadeTo;
-    char Unknown17;
-    /* 0x18 */ unsigned int DryFadeStart; // and for the dry level
-    /* 0x1C */ signed char DryFadeFrom;
-    /* 0x1D */ signed char DryFadeType;
-    /* 0x1E */ signed char DryFadeTo;
-    char Unknown1F[0x24 - 0x1F];
-    /* 0x24 */ int Unknown24;            // the master track search takes it as the play position (largest wins),
-                                         // the service as a look-ahead (in ms, and compared to the queued requests)
-    char Unknown28[0x2F - 0x28];
-    /* 0x2F */ unsigned char Streamed;   // serviced on the 'B' pass instead of the task pass
-    /* 0x30 */ unsigned int* Record;     // the current node's map entry; 0 when none
-    /* 0x34 */ signed char Level;        // the track's level before the volume percent
-    char Unknown35;
-    /* 0x36 */ short Node;               // negative when none
-    char Unknown38[0x48 - 0x38];
-    /* 0x48 */ unsigned int EndTime;     // when set, the next node is queued once the tick passes it
-    /* 0x4C */ unsigned int HoldTime;    // when set, the player's hold is released at this tick
-    char Unknown50[4];
-    /* 0x54 */ int Sound;                // the player (pathxSND_ index)
-    char Unknown58[0x110 - 0x58];
-};
-
-// One fade setting of a project (descriptive): the time (PATH_setfadetime; its low 16 bits are the fade length in
-// ms) and the curve type (PATH_setfadetype; its low 7 bits: 1 linear, 2 squared, 3 inverse).
-struct PATHFADESETTING {
-    /* 0x00 */ int Time;
-    /* 0x04 */ int Type;
-};
-
-// descriptive (NFL Street 2: PathProject_t): one project's state, 0x928 bytes. Only the fields the pathvol/pathserv
-// functions use are declared.
-struct PATHPROJECT {
-    /* 0x00 */ int MasterTrack;             // PATHI_getmastertrack: the playing track furthest along (-1: none),
-    /* 0x04 */ unsigned int MasterPosition; // its position
-    /* 0x08 */ int MasterBits;              // and bits 21-26 of its record's first word
-    /* 0x0C */ unsigned int ServiceStep;    // the service period of the task pass
-    /* 0x10 */ unsigned int ServiceStepB;   // and of the 'B' pass
-    /* 0x14 */ PATHFADESETTING Fades[3];    // volume, effect send, dry level
-    char Unknown2C[4];
-    /* 0x30 */ unsigned int Id;             // its handle bits: class 0xF0000000, group 0x0F000000
-    /* 0x34 */ int Loaded;                  // 0 when the project is unused
-    char Unknown38[0x58 - 0x38];
-    /* 0x58 */ PATHTRACK* Tracks[24];
-    char UnknownB8[0x924 - 0xB8];
-    /* 0x924 */ void** TrackData;           // per track
-};
-
-extern PATHPROJECT pfstates[]; // 4
-
 // descriptive
 static inline unsigned int hasBits(unsigned int a, unsigned int b)
 {
@@ -108,10 +43,10 @@ void PATH_volume(int tracks, signed char scale)
         volscale = scale;
     }
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded == 0) {
+        if (pfstates[i].Map == 0) {
             continue;
         }
-        id = pfstates[i].Id;
+        id = pfstates[i].Handle;
         if (hasBits(id & 0xF0000000, mask) == 0) {
             continue;
         }
@@ -153,10 +88,10 @@ void PATH_fade(int tracks, int volume, int milliseconds)
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded == 0) {
+        if (pfstates[i].Map == 0) {
             continue;
         }
-        id = pfstates[i].Id;
+        id = pfstates[i].Handle;
         if (hasBits(id & 0xF0000000, mask) == 0) {
             continue;
         }
@@ -194,9 +129,9 @@ void PATH_sfxfade(int tracks, int target, int milliseconds)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int id;
-        if (pfstates[i].Loaded == 0)
+        if (pfstates[i].Map == 0)
             continue;
-        id = pfstates[i].Id;
+        id = pfstates[i].Handle;
         if (hasBits(id & 0xF0000000, mask) == 0)
             continue;
         if (hasBits(id & 0x0F000000, mask) == 0)
@@ -454,7 +389,7 @@ void PATH_setfadetime(unsigned int tracks, int value)
     }
     tracks &= 0x0F000000;
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded && (pfstates[i].Id & tracks)) {
+        if (pfstates[i].Map && (pfstates[i].Handle & tracks)) {
             if (PATHI_switchproject((unsigned char)i)) {
                 pfstate->Fades[0].Time = value;
             }
@@ -475,7 +410,7 @@ void PATH_setfadetype(unsigned int tracks, int value)
     }
     tracks &= 0x0F000000;
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded && (pfstates[i].Id & tracks)) {
+        if (pfstates[i].Map && (pfstates[i].Handle & tracks)) {
             if (PATHI_switchproject((unsigned char)i)) {
                 pfstate->Fades[0].Type = value;
             }

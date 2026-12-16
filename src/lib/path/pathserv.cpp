@@ -9,79 +9,14 @@
 #include "common.h"
 #include "lib/path/pathi.h"
 
-// Official name (PATHI_volume__FP9PATHTRACKSc): one track (voice) of a project, 0x110 bytes. Only the fields the
-// pathvol/pathserv functions use are declared; the field names are descriptive.
-struct PATHTRACK {
-    char Unknown00[3];
-    /* 0x03 */ unsigned char Paused;     // non-zero: not serviced, and never the master track
-    /* 0x04 */ signed char Volume;       // the track's volume percent (PATH_volume)
-    char Unknown05[3];
-    /* 0x08 */ unsigned int FadeStart;   // the volume fade: the tick it started,
-    /* 0x0C */ signed char FadeFrom;     // its start level,
-    /* 0x0D */ signed char FadeType;     // its curve (negative while no fade runs)
-    /* 0x0E */ signed char FadeTo;       // and its target (negative when none)
-    char Unknown0F;
-    /* 0x10 */ unsigned int SfxFadeStart; // the same for the effect-send level
-    /* 0x14 */ signed char SfxFadeFrom;
-    /* 0x15 */ signed char SfxFadeType;
-    /* 0x16 */ signed char SfxFadeTo;
-    char Unknown17;
-    /* 0x18 */ unsigned int DryFadeStart; // and for the dry level
-    /* 0x1C */ signed char DryFadeFrom;
-    /* 0x1D */ signed char DryFadeType;
-    /* 0x1E */ signed char DryFadeTo;
-    char Unknown1F[0x24 - 0x1F];
-    /* 0x24 */ int Unknown24;            // the master track search takes it as the play position (largest wins),
-                                         // the service as a look-ahead (in ms, and compared to the queued requests)
-    char Unknown28[0x2F - 0x28];
-    /* 0x2F */ unsigned char Streamed;   // serviced on the 'B' pass instead of the task pass
-    /* 0x30 */ unsigned int* Record;     // the current node's map entry; 0 when none
-    /* 0x34 */ signed char Level;        // the track's level before the volume percent
-    char Unknown35;
-    /* 0x36 */ short Node;               // negative when none
-    char Unknown38[0x48 - 0x38];
-    /* 0x48 */ unsigned int EndTime;     // when set, the next node is queued once the tick passes it
-    /* 0x4C */ unsigned int HoldTime;    // when set, the player's hold is released at this tick
-    char Unknown50[4];
-    /* 0x54 */ int Sound;                // the player (pathxSND_ index)
-    char Unknown58[0x110 - 0x58];
-};
-
-// One fade setting of a project (descriptive): the time (PATH_setfadetime; its low 16 bits are the fade length in
-// ms) and the curve type (PATH_setfadetype; its low 7 bits: 1 linear, 2 squared, 3 inverse).
-struct PATHFADESETTING {
-    /* 0x00 */ int Time;
-    /* 0x04 */ int Type;
-};
-
-// descriptive (NFL Street 2: PathProject_t): one project's state, 0x928 bytes. Only the fields the pathvol/pathserv
-// functions use are declared.
-struct PATHPROJECT {
-    /* 0x00 */ int MasterTrack;             // PATHI_getmastertrack: the playing track furthest along (-1: none),
-    /* 0x04 */ unsigned int MasterPosition; // its position
-    /* 0x08 */ int MasterBits;              // and bits 21-26 of its record's first word
-    /* 0x0C */ unsigned int ServiceStep;    // the service period of the task pass
-    /* 0x10 */ unsigned int ServiceStepB;   // and of the 'B' pass
-    /* 0x14 */ PATHFADESETTING Fades[3];    // volume, effect send, dry level
-    char Unknown2C[4];
-    /* 0x30 */ unsigned int Id;             // its handle bits: class 0xF0000000, group 0x0F000000
-    /* 0x34 */ int Loaded;                  // 0 when the project is unused
-    char Unknown38[0x58 - 0x38];
-    /* 0x58 */ PATHTRACK* Tracks[24];
-    char UnknownB8[0x924 - 0xB8];
-    /* 0x924 */ void** TrackData;           // per track
-};
-
-extern PATHPROJECT pfstates[]; // 4
-
 // descriptive: the body of PATHI_switchproject (below), which retail inlines into PATHI_switchvoice.
 static inline unsigned int switchproject(int index)
 {
     if (pflock == 0) {
         pflock = -1;
     }
-    if ((unsigned int)index < 4 && pfstates[index].Loaded != 0) {
-        unsigned int id = pfstates[index].Id;
+    if ((unsigned int)index < 4 && pfstates[index].Map != 0) {
+        unsigned int id = pfstates[index].Handle;
         pflock = id;
         pfstate = &pfstates[index];
         return id;
@@ -106,8 +41,8 @@ void* PATHI_gettrackdata(unsigned int trackhandle)
     unsigned int i;
     unsigned int j;
     for (i = 0; i < 4; i++) {
-        unsigned int flags = pfstates[i].Id;
-        if (pfstates[i].TrackData && pfstates[i].Loaded && (flags & type) && (flags & group)) {
+        unsigned int flags = pfstates[i].Handle;
+        if (pfstates[i].TrackData && pfstates[i].Map && (flags & type) && (flags & group)) {
             for (j = 0; j < 0x18; j++) {
                 if ((bits >> j) & 1) {
                     return pfstates[i].TrackData[j];
@@ -124,7 +59,7 @@ INCLUDE_ASM("lib/path/pathserv", PATHI_getmastertrack__Fv);
 // descriptive
 static inline int IsValidTrack(PATHTRACK* track)
 {
-    return track->Node >= 0 && track->Record != 0;
+    return track->Node >= 0 && track->NextNode != 0;
 }
 
 // Records the selected project's master track: the active track (not paused, with a node and a record) with the
@@ -134,13 +69,13 @@ void PATHI_getmastertrack(void)
     int i;
     pfstate->MasterTrack = -1;
     pfstate->MasterPosition = 0;
-    pfstate->MasterBits = 0;
+    pfstate->MasterPart = 0;
     for (i = 0; i < 24; i++) {
         PATHTRACK* track = pfstate->Tracks[i];
-        if (track != 0 && track->Paused == 0 && IsValidTrack(track) && pfstate->MasterPosition < track->Unknown24) {
-            pfstate->MasterPosition = track->Unknown24;
+        if (track != 0 && track->Paused == 0 && IsValidTrack(track) && pfstate->MasterPosition < track->Latency) {
+            pfstate->MasterPosition = track->Latency;
             pfstate->MasterTrack = i;
-            pfstate->MasterBits = (*track->Record >> 21) & 0x3F;
+            pfstate->MasterPart = (track->NextNode->Word0 >> 21) & 0x3F;
         }
     }
 }
@@ -153,7 +88,7 @@ int PATHI_switchvoice(unsigned int trackhandle)
 {
     int i;
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded != 0 && pfstates[i].Id == trackhandle) {
+        if (pfstates[i].Map != 0 && pfstates[i].Handle == trackhandle) {
             return switchproject(i);
         }
     }
@@ -171,9 +106,9 @@ void PATHI_sortprojects(void)
     int j;
 
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded != 0) {
+        if (pfstates[i].Map != 0) {
             for (j = i + 1; j < 4; j++) {
-                if (pfstates[j].Loaded != 0 && pfstates[j].Id < pfstates[i].Id) {
+                if (pfstates[j].Map != 0 && pfstates[j].Handle < pfstates[i].Handle) {
                     swap = pfstates[i];
                     pfstates[i] = pfstates[j];
                     pfstates[j] = swap;
@@ -214,9 +149,9 @@ void PATHI_serviceproject(void)
             continue;
         }
         ok = 0;
-        end = milliseconds + track->Unknown24;
+        end = milliseconds + track->Latency;
         if (track->Node >= 0) {
-            ok = track->Record != 0;
+            ok = track->NextNode != 0;
         }
         if (ok) {
             if (track->FadeType >= 0) {
@@ -232,10 +167,10 @@ void PATHI_serviceproject(void)
         if ((track->Streamed != 0) != isB || !ok) {
             continue;
         }
-        if (track->HoldTime != 0) {
-            if (milliseconds + (step >> 1) >= track->HoldTime) {
+        if (track->StartTime != 0) {
+            if (milliseconds + (step >> 1) >= track->StartTime) {
                 pathxSND_releasehold(track->Sound, 0);
-                track->HoldTime = 0;
+                track->StartTime = 0;
             }
         } else if (PATHI_getplayerstatus(track->Sound) != 0) {
             queued = PATHI_queuedrequests(track);
@@ -243,7 +178,7 @@ void PATHI_serviceproject(void)
                 end += step;
                 skip = end < track->EndTime;
             } else {
-                skip = track->Unknown24 < queued;
+                skip = track->Latency < queued;
             }
             if (!skip) {
                 if (track->FadeTo == 0 && PATHI_getplayervolume(track->Sound) == 0) {
@@ -265,7 +200,7 @@ static inline unsigned int selectproject(int i)
 {
     if ((unsigned int)i < 4) {
         pfstate = &pfstates[i];
-        return pflock = pfstates[i].Id;
+        return pflock = pfstates[i].Handle;
     } else if (i != -1) {
         pflock = 0;
     }
@@ -289,7 +224,7 @@ void PATHI_service(unsigned char type)
     milliseconds = PATH_milliseconds();
     PATHI_serviceplayers(0);
     for (i = 0; i < 4; i++) {
-        if (pfstates[i].Loaded == 0)
+        if (pfstates[i].Map == 0)
             continue;
         if (pflock == 0)
             pflock = -1;
@@ -315,8 +250,8 @@ PATHTRACK* PATHI_gettrackptr(unsigned int trackhandle)
     unsigned int i;
     unsigned int j;
     for (i = 0; i < 4; i++) {
-        unsigned int flags = pfstates[i].Id;
-        if (pfstates[i].Loaded && (flags & type) && (flags & group)) {
+        unsigned int flags = pfstates[i].Handle;
+        if (pfstates[i].Map && (flags & type) && (flags & group)) {
             for (j = 0; j < 0x18; j++) {
                 if ((bits >> j) & 1) {
                     return pfstates[i].Tracks[j];
@@ -338,7 +273,7 @@ int PATH_numtracks(unsigned int tracks)
     int j;
     for (i = 0; i < 4; i++) {
         if (tracks & (0x1000000 << i)) {
-            if (pfstates[i].Loaded != 0) {
+            if (pfstates[i].Map != 0) {
                 for (j = 0; j < 24; j++) {
                     if (pfstates[i].Tracks[j] != 0) {
                         count++;
@@ -381,8 +316,8 @@ unsigned int PATHI_switchproject(int index)
     if (pflock == 0) {
         pflock = -1;
     }
-    if ((unsigned int)index < 4 && pfstates[index].Loaded != 0) {
-        unsigned int id = pfstates[index].Id;
+    if ((unsigned int)index < 4 && pfstates[index].Map != 0) {
+        unsigned int id = pfstates[index].Handle;
         pflock = id;
         pfstate = &pfstates[index];
         return id;
