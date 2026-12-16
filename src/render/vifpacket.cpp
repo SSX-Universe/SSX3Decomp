@@ -240,7 +240,7 @@ extern char D_B00[];
 extern char D_B68[];
 extern char D_C48[];
 extern char D_CF0[];
-// Second labels at the same VU addresses (no names known): retail computes the first two entries of each table,
+// REVISIT (invented names, 2026-12-16): second labels at the same VU addresses (no names known): retail computes the first two entries of each table,
 // Level3's two D_C48 entries and its D_CF0 pairs separately, which only distinct symbols give (one symbol is
 // shared through CSE, as D_948 and D_980 are).
 extern char D_610_1[];

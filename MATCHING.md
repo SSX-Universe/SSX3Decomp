@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,976 | 99.41% |
-| Partial | 83 | 0.59% |
+| Matching | 13,977 | 99.42% |
+| Partial | 82 | 0.58% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,936,164 of 3,135,756 bytes (93.63%).
+Code matched: 2,939,748 of 3,135,756 bytes (93.75%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -830,7 +830,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `snd/mix/suppf` | 2 | 0 | 0 | 2 |
 | `sound/all_in_one_sound_stubs` | 2 | 0 | 0 | 2 |
 | `ui/uivector_tail` | 2 | 0 | 0 | 2 |
-| `util/all_in_one_util` | 1 | 1 | 0 | 2 |
+| `util/all_in_one_util` | 2 | 0 | 0 | 2 |
 | `util/noisefunctions` | 2 | 0 | 0 | 2 |
 | `util/surfprop` | 2 | 0 | 0 | 2 |
 | `visualfx/cheatfx_tail` | 2 | 0 | 0 | 2 |
@@ -16089,10 +16089,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `tVifPacket::closeUnpack(int)` | Matching | 98.91% | 368 |
+| `func_00393048(int, int)` | Partial | 98.11% | 3936 |
 | `buildSinTable(float*)` | Matching | 96.39% | 112 |
 | `func_00393008(const char*, ...)` | Matching | 93.75% | 64 |
 | `tVifPacket::openUnpack(int, int, int, int)` | Matching | 92.86% | 56 |
-| `func_00393048(int, int)` | Partial | 61.87% | 3936 |
 
 ### `render/vifpacket_tail`
 
@@ -20055,12 +20055,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/all_in_one_util`
 
-1 matching, 1 partial, 0 not started (2 total)
+2 matching, 0 partial, 0 not started (2 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
+| `func_002D2988(int, int)` | Matching | 98.35% | 3584 |
 | `func_002D2948(const char*, ...)` | Matching | 93.75% | 64 |
-| `func_002D2988(int, int)` | Partial | 77.14% | 3584 |
 
 ### `util/all_in_one_util2`
 
