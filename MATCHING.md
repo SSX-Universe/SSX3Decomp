@@ -15841,7 +15841,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::QueueTextureAdd(int, int, int, int, int, int, int, int, int, int, char **)` | Matching | 99.57% | 936 |
 | `cPS2GraphicsMan::WriteZToFrameCopy(int, int, int, int, char **)` | Matching | 99.51% | 824 |
 | `cPS2GraphicsMan::WriteImageUpload16x16(int, int, char **)` | Matching | 98.75% | 320 |
-| `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.23% | 1592 |
+| `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.28% | 1592 |
 | `cPS2GraphicsMan::CopyFogSettings(int)` | Matching | 95.67% | 96 |
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 94.65% | 80 |
 | `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 80.71% | 1168 |
