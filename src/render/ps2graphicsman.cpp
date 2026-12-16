@@ -6170,6 +6170,8 @@ void cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex** verts, int currentLine, 
 
 INCLUDE_ASM("render/ps2graphicsman", GetTexel__15cPS2GraphicsManUiff13eGMFilterMode);
 #ifdef SKIP_ASM
+// 94.53%: same logic; register allocation differs (retail keeps the return slot in s0, a 0x10 bigger frame).
+// See docs/problematic_functions.md.
 // Samples a texture at (u, v), wrapped into the texture: the four texels around the point are read from the
 // texture's own copy of the data (32-bit, or 8-bit/4-bit indices into the clut, in GS-swizzled order) and blended
 // bilinearly. filter is ignored. A missing texture gives opaque magenta.
@@ -6266,6 +6268,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
     for (int i = 0; i < 4; i++, sample++) {
         int x = coords[i >> 1];
         int y = coords[(i & 1) + 2];
+        int bit;
         if (info->Unknown0C == 0) {
             int width = 1 << info->mTex0.TW;
             colour = static_cast<int*>(data)[y * width + x];
@@ -6276,7 +6279,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             y = ((y >> 6) << 5) + (((y & 0x3C) >> 1) + (y & 1));
             int x8 = x & 8;
             x = ((x >> 7) << 6) + (((x & 0x70) >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
-            int bit = (((y * width) / 2 + x) << 5) + ((x8 << 1) + (y2 << 2));
+            bit = (((y * width) / 2 + x) << 5) + ((x8 << 1) + (y2 << 2));
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             index = (index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0);
             colour = static_cast<int*>(info->mClut)[index];
@@ -6288,7 +6291,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             y = ((y >> 7) << 5) + ((((x & 0x60) >> 2) + ((y & 0xC) >> 1)) + (y & 1));
             int x18 = x & 0x18;
             x = ((x >> 7) << 6) + ((y70 >> 1) + (((x & 7) ^ (y2 << 1)) ^ y4));
-            int bit = (((y * width) / 2 + x) << 5) + (x18 + (y2 << 1));
+            bit = (((y * width) / 2 + x) << 5) + (x18 + (y2 << 1));
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             if (bit & 4) {
                 index >>= 4;
