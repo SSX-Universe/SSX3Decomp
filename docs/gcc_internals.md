@@ -283,6 +283,16 @@ cleared.
   `if`, a loop head) between the uses, or the uses were in different paths. Example: in `updateChunkySpray` ours
   loads 1.0 once for the first clamp and CSE shares it with the second clamp and later code; retail reloads it.
 - The shared register then counts as one pseudo for allocation, with all those refs (section 2.1).
+- **A named constant is only a separate value if it isn't `const` (2026-12-17).** `const float limit = 1.0f;` is
+  folded to the literal by the front end and compiles exactly like `1.0f`. A plain `float limit = 1.0f;` is a user
+  variable: its own pseudo, set where it is declared. Declared at the top of a loop body (before a branch) and used
+  by two later clamps, it gave updateChunkySpray retail's clamp code: the compares use the hoisted 1.0 and each
+  clamp result is preset with a fresh `lui/mtc1` (98.05% -> 98.81%).
+- **A local set several times in one block is one interval to local-alloc (2026-12-17).** A user variable assigned
+  three times in a straight-line chain (`r = (r * x + c) * x + d;` three times) gets a quantity, so its output
+  ties are refused at each assignment, but the quantity spans from its first set to its last death and is
+  allocated by priority: with more refs than the temporaries between the assignments it takes the first free
+  register over the whole chain and pushes those temporaries to the next one (BuildDepthFogTable's exp series).
 - **Which paths cse follows (`cse.c: cse_end_of_basic_block`, checked 2026-12-17).** The fall-through scan stops
   at the first CODE_LABEL. A conditional jump is followed when its label has one use and is preceded by a barrier
   (the else arm of an if/else: "TAKEN"), or when it jumps around a block with no labels in it (`if (c) x = k;`

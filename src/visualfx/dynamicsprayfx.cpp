@@ -887,12 +887,14 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateChunkySpray__15cDynamicSprayFX);
 // burst from the landing position along its normal; otherwise, on surfaces with chunky spray, they throw chunks off
 // the board edge, more likely the harder the rider carves or brakes and the faster they go. Carving chunks follow
 // the board wake's velocity on surfaces that ask for it.
+// 98.81%: the landing loop counts down where retail counts up, and 2.52 isn't hoisted (docs/problematic_functions.md).
 void cDynamicSprayFX::updateChunkySpray()
 {
     int ids[2] = { 2, 1 };
     float chances[2] = { UnknownD0->SmallChunkySprayChanceScale, UnknownD0->LargeChunkySprayChanceScale };
     if (UnknownE0 > kph2cps(2.0f) && !Unknown114) {
         for (int i = 0; i < 2; i++) {
+            float maxScale = 1.0f; // the limit of both clamps below
             int id = ids[i];
             t4Vector position = UnknownF0;
             if (UnknownD4 == 2) {
@@ -904,13 +906,13 @@ void cDynamicSprayFX::updateChunkySpray()
                 position += jitter;
             }
             float ratio = UnknownB8 / 2.52f;
-            float scale = ratio <= 1.0f ? ratio : 1.0f;
+            float scale = ratio <= maxScale ? ratio : maxScale;
             scale *= scale;
             if (!UnknownD0->ImpactLarge) {
                 scale *= 0.4f;
             }
             float strength = UnknownE0 / kph2cps(30.0f);
-            float push = strength <= 1.0f ? strength : 1.0f;
+            float push = strength <= maxScale ? strength : maxScale;
             scale *= push;
             t4Vector velocity = Unknown100 * 1200.0f +
                                 t4Vector(FXRand(-500.0f, 500.0f), FXRand(-500.0f, 500.0f), FXRand(500.0f), 1.0f);
