@@ -705,7 +705,7 @@ INCLUDE_ASM("render/ps2bezierman", DrawSpecularPass__13cPS2BezierManPC17tBezierC
 #ifdef SKIP_ASM
 // Queues a pass over the patch with its texture 2 (or the specular texture): a packet that unpacks the cache
 // entry's normal grid (mCache.Unknown1B4), loads Unknown360 and calls the cached VIF data.
-// 99.64%: three packet setup registers differ (see docs/problematic_functions.md).
+// 99.75%: the 0x20000000 tag and the Unknown360 address swap registers (see docs/problematic_functions.md).
 void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const tPatchRecord* patch, int level,
                                   const int* programs, const tPatchEntry* entry,
                                   unsigned long*& packet)
@@ -747,7 +747,7 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     p[0] = 0x10000001;
     p[1] = 0;
     p[2] = 0x4040404020000000;
-    p[3] = static_cast<unsigned long>(count << 16 | 0x78008040) << 32;
+    p[3] = static_cast<unsigned long>(static_cast<unsigned int>(count << 16 | 0x78008040)) << 32;
     p[4] = ((count * 3) >> 2 | 0x30000000) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
     p[5] = 0;
     p[6] = 0x10000006;
@@ -755,9 +755,9 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     p[8] = 0x20000000;
     p[9] = (unsigned long)0x6C048080 << 32;
     *reinterpret_cast<t4Matrix*>(&p[10]) = Unknown360;
-    const int* cached = reinterpret_cast<const int*>(entry->Flag * 8 + reinterpret_cast<unsigned int>(programs));
+    int extra = entry->Flag;
     p[18] = 0;
-    p[19] = (unsigned long)(cached[16] | 0x14000000) << 32;
+    p[19] = (unsigned long)(programs[(extra + 8) * 2] | 0x14000000) << 32;
     p += 20;
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     packet = end;
