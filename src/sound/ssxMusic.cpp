@@ -196,7 +196,7 @@ INCLUDE_ASM("sound/ssxMusic", UpdateMusic__9cSSXAudio);
 // replays, above 2 s, the wind volume rises and the music volume falls with the jump's progress; the wind starts on
 // the first such frame (and music event 7 with the overlay). When the long jump ends the wind stops (event 8 when the
 // overlay was armed) and the music volume comes back.
-// 99.70% with predictor and level registers swapped. See docs/problematic_functions.md.
+// 99.78%: only the FP registers of the two level clamps differ. See docs/problematic_functions.md.
 void cSSXAudio::UpdateMusic()
 {
     if (Unknown6250 > 0) {
@@ -255,9 +255,8 @@ have:
             }
             float full = 127.0f;
             float inv = 1.0f / 127.0f;
-            airTime = (1.0f - airTime * 0.8425197f * 0.5f) * full;
-            airTime = (airTime <? full) >? 20.0f;
-            float volume = airTime;
+            float volume = (1.0f - airTime * 0.8425197f * 0.5f) * full;
+            volume = (volume <? full) >? 20.0f;
             if (cur < end) {
                 float ratio = cur / end;
                 int max = 127;

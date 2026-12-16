@@ -99,6 +99,24 @@ depends on how many reloads came before it anywhere in the function. Different r
 rematerialised constants (renderFlashes__11cCrowdMan2d, 2026-12-16) point at a different number of earlier
 reloads, not at the code around the constant.
 
+### 2.3 Preferences travel through a variable that is reused (`global.c: expand_preferences`)
+
+`expand_preferences` runs once, in insn order: when a pseudo dies in an insn that sets another global pseudo and the
+two don't conflict, each gets the other's hard-register preferences. So a pointer that dies in a load into a float
+variable inherits every preference that variable picked up anywhere in the function, including a GPR from a much later
+`(set (reg a1-pseudo) (fix (reg var)))` (a float converted for a call argument). With that preference the pointer
+claims the register in pass 0 of `find_reg`, and a higher-priority pseudo that conflicts with it skips it
+(`regs_someone_prefers`). A variable reused for an unrelated later value is the usual source: in
+`cSSXAudio::UpdateMusic` the air time was reassigned to hold the music volume; giving the volume its own variable
+moved the predictor pointer and the sim-done flag to retail's a2/a1 (2026-12-16, 99.70% -> 99.78%). The `-dg` dump
+shows the result as `;; N preferences:` (pruned to the pseudo's class, so a float's GPR preferences aren't printed).
+
+**Tying in local-alloc (`combine_regs`).** An insn's output is tied to an input that dies there only if the input
+has a quantity (it is local to the block and dies once); for an asm with an `"=f"` output any dying input qualifies.
+For a commutative op the first operand is tried first. A widening cast changes which register an `or` with a
+constant ties to: `(unsigned long)(int expr) << 32` tied the `or` to the constant's register, `(unsigned long)
+(unsigned int)(expr) << 32` to the shifted value (`DrawSpecularPass`, 2026-12-16).
+
 ## 3. The loop optimiser (`loop.c`)
 
 **Exit-test rotation (`stmt.c: expand_end_loop`).** When a loop body starts with an exit to the loop's own end
