@@ -311,7 +311,7 @@ int cFEStateChallengePopup::onWidgetMenu(cUIMenu* menu, unsigned int event, unsi
 
 INCLUDE_ASM("fe/festatenetchallenge", onWidgetCreate__22cFEStateChallengePopupP8cUIThing);
 #ifdef SKIP_ASM
-// 97.83%: before the last setCurrentEntryByIndex retail loads the count ahead of the list argument (see
+// 97.83%: our final setCurrentEntryByIndex loads the list before the count, reversing retail order (see
 // docs/problematic_functions.md).
 void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
 {

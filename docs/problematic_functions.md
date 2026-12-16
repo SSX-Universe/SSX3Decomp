@@ -460,6 +460,7 @@ reverse. Tried an int, unsigned char and reference local, the box in a local, a 
 test only) a volatile read.
 
 ## fe/festatenetchallenge: `onWidgetCreate__22cFEStateChallengePopupP8cUIThing` (97.83%)
+  2026-12-16: A count-first inline selector taking the list by pointer or reference stayed at 97.83% with int, unsigned int, byte and const-reference counts. Argument order in the helper did not change scheduling.
 
 The same last-call pattern as setRankedSettings above: before `setCurrentEntryByIndex(D_004A4E8C)` in the
 ListBoxCPURiders branch retail loads the count (`lbu a1`) before the list argument and puts `daddu a0` in the delay
