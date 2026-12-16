@@ -15813,7 +15813,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::Init` | Matching | 99.93% | 456 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool)` | Matching | 99.93% | 56 |
 | `cPS2BezierMan::DrawProjTexPasses(int, int const *, tPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
-| `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.64% | 736 |
+| `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.75% | 736 |
 | `cPS2BezierMan::QueueMixedPatch(int, tPatchEntry const *, unsigned char const *, unsigned long *&)` | Matching | 99.46% | 840 |
 | `cPS2BezierMan::DrawSparkles(tPatchRecord const *, tPatchEntry const *, unsigned long *&)` | Matching | 99.42% | 728 |
 | `cPS2BezierMan::BuildVifCache(int, int)` | Matching | 99.34% | 640 |
@@ -19255,9 +19255,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXAudio::MusicDeInit` | Matching | 100.00% | 56 |
 | `cSSXAudio::ReactToWPMusicEvent(cRider *, tWPInGameData *)` | Matching | 99.87% | 1384 |
 | `cSSXAudio::SetFrontEndMusicState(int)` | Matching | 99.79% | 192 |
+| `cSSXAudio::UpdateMusic` | Partial | 99.78% | 1152 |
 | `cSSXAudio::PlayPeakTransition` | Matching | 99.77% | 176 |
 | `cSSXAudio::MUSIC_Play(char const *, int, float *, int)` | Matching | 99.74% | 168 |
-| `cSSXAudio::UpdateMusic` | Partial | 99.70% | 1152 |
 | `cSSXAudio::ReplayMusicStart` | Matching | 99.69% | 192 |
 | `cSSXAudio::MusicBeatCallback(cMonitorInstance *)` | Matching | 99.65% | 1168 |
 | `cSSXAudio::StartRandomSong(int)` | Matching | 99.52% | 336 |
