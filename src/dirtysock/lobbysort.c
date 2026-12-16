@@ -7,7 +7,7 @@ INCLUDE_ASM("dirtysock/lobbysort", LobbyMSort);
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
 
-// 93.48%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
+// 95.91%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
 // DirtySock's stable sort: a natural merge sort over pointers to the elements, then the elements are moved into
 // place one permutation cycle at a time. Arrays under 512 entries and elements up to 0x400 bytes stay on the stack.
 void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
@@ -19,6 +19,7 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
     int* runs;
     char* element;
     int pass;
+    char** src;
 
     if (count < 2) {
         return;
@@ -40,23 +41,23 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
 
     // Split into runs that are already in order.
     {
-        char** out = order[0];
         char* next;
         char* end;
         int* run;
 
         end = base + count * size;
         next = base + size;
-        *out = base;
+        src = order[0];
+        *src = base;
         run = runs;
         *run = 1;
         while (next != end) {
-            if (compare(ref, *out, next) <= 0) {
+            if (compare(ref, *src, next) <= 0) {
                 (*run)++;
             } else {
                 *++run = 1;
             }
-            *++out = next;
+            *++src = next;
             next += size;
         }
         run++;
@@ -66,40 +67,47 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
 
     // Merge neighbouring runs until one is left.
     for (pass = 0; runs[1] != 0; pass++) {
-        char** src = order[pass & 1];
         char** out = order[(pass & 1) ^ 1];
         int* merged = runs;
         int* pair = runs + 2;
-        int leftCount = runs[0];
-        int rightCount = runs[1];
-        char** right = src + leftCount;
-        char** rightEnd = right + rightCount;
-        char** left = src;
-        char** leftEnd = right;
+        char** right;
+        char** rightEnd;
+        char** left;
+        char** leftEnd;
+        int leftCount;
+        int rightCount;
+
+        src = order[pass & 1];
+        leftCount = runs[0];
+        rightCount = runs[1];
+        right = src + leftCount;
+        leftEnd = right;
+        rightEnd = right + rightCount;
+        left = src;
 
         while (leftCount != 0) {
-            int total = leftCount + rightCount;
-
             while (1) {
                 if (left == leftEnd) {
                     if (right == rightEnd) {
                         break;
                     }
                     *out++ = *right++;
-                } else if (right == rightEnd || compare(ref, *left, *right) <= 0) {
+                } else if (right == rightEnd) {
+                    *out++ = *left++;
+                } else if (compare(ref, *left, *right) <= 0) {
                     *out++ = *left++;
                 } else {
                     *out++ = *right++;
                 }
             }
-            *merged++ = total;
+            *merged++ = leftCount + rightCount;
             src = rightEnd;
-            left = src;
             leftCount = *pair++;
             rightCount = *pair++;
             right = src + leftCount;
             leftEnd = right;
             rightEnd = right + rightCount;
+            left = src;
         }
         merged[0] = 0;
         merged[1] = 0;

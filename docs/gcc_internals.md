@@ -672,6 +672,29 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   `nash` declared before the clearFlags call (B 129 -> 125) moved `nash + 0x8C` from bucket 0 to 497 and gave retail's
   spill-slot order. `scripts/rtl_gcse_hash.py` prints B and the buckets for each try.
 
+- **A copy keeps its source alive only if the source's last use comes later** (2026-12-17, cse.c `make_regs_eqv`). After
+  `src = rightEnd;`, cse puts src in rightEnd's class; src becomes the class head (and so the register later code
+  reads) only if it lives beyond the cse block and its REGNO_LAST_UID is after rightEnd's. With `left = src;` written
+  last, after `rightEnd = right + rightCount`, src survives as its own register; written right after `src = ...`, every
+  use is rewritten to rightEnd and src dies. Retail testing a variable that ours folds into a copy points at the
+  statement order (LobbyMSort, 93.48% -> 95.91%).
+- **2.95's PRE has no availability** (lcm.c `pre_lcm`; 2026-12-17). Earliest/latest use only anticipatability and
+  transparency, and DELAYOUT starts at zero, so: (1) an expression in an outer-loop latch that is transparent through
+  an inner loop is never delayed into the inner loop and is inserted at the inner loop's entry blocks ("PRE/HOIST: end
+  of bb N" for both the top block and the duplicated exit test); (2) when each arm of an if/else computes E and the
+  join computes E again, each arm is LATE and OPTIMAL, so PRE inserts a *second* E at the end of each arm instead of
+  copying the arm's value. cse2 makes that a copy of the arm's register, and sched1 may hoist the copy above a call
+  (haifa ties an insn to the last call only when its pseudo crosses no call), so the two overlap and take two
+  registers (cMCOverlayManager::SetState, LobbyMSort).
+- **Identical `return K;` arms are if-converted before cse** (2026-12-17). `if (c) return K; return K;` becomes
+  `v0 = c ? r : r` in the first jump pass, so whatever fed `c` is dead before flow. And the function-end copy of a
+  return has a `(use (reg v0))` before its `return`, which a mid-function `v0 = K; return` lacks, so jump2's return
+  cross-jumping never merges the two (cFEStateLobbyMenu::onWidgetPair).
+- **gcse cprop treats several sets of one constant as one available set** (2026-12-17). The SET table hashes
+  `(reg, const)`, so `x = 0` in both arms (or before the `if` and again in an arm) still propagates into a later
+  `mem = x` and gives `sw zero`. A store of a register holding 0 in retail means the value was not a constant pseudo at
+  gcse (cSSXAudio::ResetMusicLevel).
+
 ## 13. Static initialisers
 
 - **Write a curve or table object the way the other units write that kind of object, even when the stores come out
