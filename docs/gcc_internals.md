@@ -517,6 +517,23 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   (`Insn N: ... move-insn ... moved to M`) and the others become its matches (`done move-insn matches N`). It then
   holds `&sndgs` in an s register for the whole loop and cse2 merges loads through it. Compiling with
   `-fno-rerun-loop-opt` (diagnosis only) shows what the code looks like without that pass (SNDPLATFORM_set3dpos).
+- **The PRE bucket order can be changed through the table size** (2026-12-16, worker A). The bucket is the RTL hash
+  mod S, and S is (n/2)|1 of the pre-GCSE insn count n. For `(ashift:SI (reg T) 2)` the hash is 13272 + T and for
+  `(ashift:DI (subreg:DI (reg P) 0) 32)` it is 13368 + P (codes from 2.95's rtl.def: REG 54, CONST_INT 49, SUBREG
+  56, ASHIFT 80, PLUS 68; SImode 6, DImode 7; the plus formula in scripts/rtl_gcse_hash.py follows from the same
+  numbers). Two such values a fixed distance apart swap order only when the lower one's bucket wraps past S, so
+  adding or removing a few insns before GCSE (for example `if (a || b || c) return x;` written as three `if`s, each
+  with its own return, which adds jumps but no code) can move them across. PATH_createstream: S 139 to 141 put the
+  tracks offset in retail's 0xC slot.
+- **CSE reuses the latest constant register of any width for a narrower store** (2026-12-16, worker A). After
+  `p->short_field = -1`, later `p->char_field = -1` stores take the HImode -1 register; with the char stores first and
+  the short store after them, the short gets its own `li -1`. Retail's split of which stores share a constant
+  register shows the order the stores were written in (PATH_createstream: Unknown2E and the fades share, Unknown2C is
+  separate, so Unknown2C was written after the fades).
+- **A result preset before an `if` and a result set in an else arm allocate differently** (2026-12-16, worker A).
+  `result = -0xD; if (free) {...}` makes the preset part of the result's live range from before the test, while
+  `if (taken) { result = -0xD; } else {...}` keeps it in the arm; global alloc gave the first a1 and the second
+  retail's v1 (PATH_createstream).
 
 ## 13. Static initialisers
 
