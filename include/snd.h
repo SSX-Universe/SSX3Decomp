@@ -867,8 +867,9 @@ struct SNDMIDISTATE {
 };
 // The MIDI player's state (the PSP build's instance name isn't known).
 extern SNDMIDISTATE sndms;
-// The last partial SNDI_midiparsenoteon used (name unknown; the library is -G0, so not gp-relative).
-extern int D_0044C474;
+// The last partial SNDI_midiparsenoteon used (lastpartial: a static of smidi.c in the NASCAR GameCube symbol map; the
+// library is -G0, so not gp-relative).
+extern int lastpartial;
 // The MIDI player's internals (PSP names).
 int SNDI_midiupdatefade(int seqindex); // non-zero when the fade stopped the sequence
 int SNDI_midiseqover(int seqindex);    // 1 once none of the sequence's notes is still sounding
@@ -1034,8 +1035,12 @@ struct TAGGEDPATCH {
 // Reads a tagged patch's header.
 // Sets up one of a bank's patches for the given memory type (FIFA 2005 sresopat.o); returns 0.
 int SNDBANKI_asyncresolvepatch(int type, TAGGEDPATCH* patch, char* mem, int* state);
+// A generic ("GSTR") patch (its layout isn't known; the name is from the GameCube EA symbol maps).
+namespace Sndgendef {
+struct GENTAGGEDPATCH;
+}
 // Reads a generic ("GSTR") patch's format, attributes and description (sgparse).
-void SNDI_patchtohdrgen(void* unused, unsigned char* src, SNDSAMPLEFORMAT* hdr, SNDSAMPLEATTR* out,
+void SNDI_patchtohdrgen(void* unused, Sndgendef::GENTAGGEDPATCH* patch, SNDSAMPLEFORMAT* hdr, SNDSAMPLEATTR* out,
                         SNDSAMPLEDESC* extra);
 void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes,
                      SNDSAMPLEDESC* description, unsigned char* flags);
@@ -1129,8 +1134,9 @@ int SNDI_getb(void* data, int size);
 // Reads the next tag; returns 0 at the end of the list.
 int SNDI_gettag(SNDTAGINFO* info);
 void SNDREAL_exithandler();
-// Whether SNDSYS_vectortoreal has added its system task (name unknown).
-extern int D_0044C464;
+// Whether SNDSYS_vectortoreal has added its system task (systaskadded: a static of svecreal.cpp in the MOH and
+// GoldenEye GameCube symbol maps).
+extern int systaskadded;
 float SNDI_sin(float angle);
 float SNDI_cos(float angle);
 void SNDVOICEI_free(int voice); // SNDPLATFORM_stop calls it for each voice it stops
