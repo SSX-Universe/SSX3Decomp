@@ -769,3 +769,9 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   inherited from then on). The rotation position depends on every reload before it, so a run like retail's a3..t7
   against ours t5..t7 (fe/all_in_one_fe2's kHUDTextureNames, 2026-12-16) shows a different number of reloads
   earlier in the function, not a difference at that object.
+- **CSE forgets everything every 1000 insns (`cse.c: cse_basic_block`, 2026-12-17).** `if (code != NOTE &&
+  num_insns++ > 1000) flush_hash_table ();`: in a block longer than that (a static initialiser before its first
+  loop is one block, since calls don't end blocks here), a constant or `(high sym)` reused across a flush point
+  gets a new pseudo after it. Two registers holding the same small constant in retail (fe/all_in_one_fe2: 1 in s8
+  and again in s7) where ours has one points at a flush falling elsewhere, i.e. a different RTL length before it,
+  not at the code around the constant. Count the non-note insns of the `.jump` dump (the CSE input) to find ours.
