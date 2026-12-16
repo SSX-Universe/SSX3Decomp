@@ -527,3 +527,14 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   instruction on (77.14%); written as `t2Vector x[4] = { t2Vector(x0, y0), ... }`, the form cfm_sav_curves.h's
   curves use, the function matched (func_002D2988, 2026-12-16). A uniform register offset from the start (ours
   t4/s0 where retail has t5/s1) means the RTL differs, not the order of the definitions.
+- **The same address computed twice in one block means two symbols.** CSE shares `(symbol_ref X)` within a block,
+  so two `lui`/`addiu` pairs of the same D_ address in a static initialiser come from two labels at that address
+  (render/vifpacket's VU program tables: 61.87% -> 82.77% with a second extern for each repeated entry).
+- **An array of objects with an empty constructor leaves a counting loop** (`li v0, n-1; li v1, -1; addiu v0, -1;
+  bne`). Its counts give the dimensions: a 2-D array gives two nested loops, or only the outer loop plus a dead
+  `li` of the inner count; a large array (`tBxVertex[262]`) can lose its loop and keep only the dead `li` of n-1.
+  A stray `addiu v0, zero, 0x105` in an initialiser is such a remnant: look for a 262-element static in the PSP map.
+- **A byte store of -1, then `andi`/`or 0xFFFFFF00`/sw of the same word** is an 8/24 bitfield constructor with
+  (-1, -1): tAnimID's kAnimIDInvalid, a header static that many units have (render/vifpacket's "kOpaqueWhite32").
+- **loop.c hoists every `(high sym)` of the initialiser above its first loop**, so which high parts end up in s
+  registers (and which are rematerialised before use) is global-alloc's choice over the whole function.

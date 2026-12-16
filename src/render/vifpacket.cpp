@@ -122,6 +122,9 @@ const char* func_00393008(const char* format, ...)
 #include "bx/bxutil.h"
 #include "eamath.h"
 #include "render/vu0patch.h"
+#include "animation/animsequencer.h"
+#include "render/tube.h"
+#include "bx/bxvertex.h"
 
 #ifdef SKIP_ASM
 // The draw state field masks (PSP names: DS_x_MASK(int) gives the bits of field x set to a value; the masks are
@@ -186,27 +189,20 @@ struct tPathArrowRecord {
     tPathArrowRecord() {}
     char Unknown00[0x30];
 };
+// cSimpleTube::m_vertices (PSP map: 0x3120 bytes; 0x501440 here): its implicit constructor's loop leaves only
+// the counter (0x105) in retail.
+tBxVertex cSimpleTube::m_vertices[262];
 tPathArrowRecord gTubeRecords[8];
-
-// A 32-bit colour: an 8-bit field, then 24 bits, all set (no source name).
-struct tColour32 {
-    tColour32()
-    {
-        Unknown0[0] = 0xFF;
-        Word = Unknown0[0] | 0xFFFFFF00;
-    }
-    union {
-        unsigned char Unknown0[4];
-        unsigned int Word;
-    };
-};
-tColour32 kOpaqueWhite32;
 
 tARGB cSplashToggles::m_DropTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_DropTintMax(0.8f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_CrystalTintMin(0.6f, 0.8f, 0.85f, 1.0f);
 tARGB cSplashToggles::m_CrystalTintMax(0.8f, 0.8f, 0.85f, 1.0f);
 tARGB cDepthFog::m_Colour(1.0f, 0.462f, 0.568f, 0.741f);
+// A header file static (PSP name: kAnimIDInvalid, one copy in each of several PSP units; the symbol map's
+// kOpaqueWhite32 at gp 0x2928): retail's byte store, then the word read back, masked and or-ed, is tAnimID's
+// 8/24 bitfield constructor with (-1, -1). Only this initialiser touches it.
+static tAnimID kAnimIDInvalid(-1, -1);
 t4Vector gLightSetup[3];
 
 // The screen-to-texture projection (x and y halved, y flipped, then moved to the middle).
@@ -244,22 +240,33 @@ extern char D_B00[];
 extern char D_B68[];
 extern char D_C48[];
 extern char D_CF0[];
+// Second labels at the same VU addresses (no names known): retail computes the first two entries of each table,
+// Level3's two D_C48 entries and its D_CF0 pairs separately, which only distinct symbols give (one symbol is
+// shared through CSE, as D_948 and D_980 are).
+extern char D_610_1[];
+extern char D_648_1[];
+extern char D_680_1[];
+extern char D_930_1[];
+extern char D_C48_1[];
+extern char D_CF0_1[];
 // A VU program address in doublewords (MSCAL's operand).
 #define VU_PROGRAM(program) (reinterpret_cast<int>(program) >> 3)
-long kBezierVUProgramsLevel0[12] = {VU_PROGRAM(D_610), VU_PROGRAM(D_610), VU_PROGRAM(D_6B8), VU_PROGRAM(D_790),
+long kBezierVUProgramsLevel0[12] = {VU_PROGRAM(D_610), VU_PROGRAM(D_610_1), VU_PROGRAM(D_6B8), VU_PROGRAM(D_790),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long kBezierVUProgramsLevel1[12] = {VU_PROGRAM(D_648), VU_PROGRAM(D_648), VU_PROGRAM(D_700), VU_PROGRAM(D_7D8),
+long kBezierVUProgramsLevel1[12] = {VU_PROGRAM(D_648), VU_PROGRAM(D_648_1), VU_PROGRAM(D_700), VU_PROGRAM(D_7D8),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long kBezierVUProgramsLevel2[12] = {VU_PROGRAM(D_680), VU_PROGRAM(D_680), VU_PROGRAM(D_748), VU_PROGRAM(D_820),
+long kBezierVUProgramsLevel2[12] = {VU_PROGRAM(D_680), VU_PROGRAM(D_680_1), VU_PROGRAM(D_748), VU_PROGRAM(D_820),
                        VU_PROGRAM(D_868), VU_PROGRAM(D_8A0), VU_PROGRAM(D_8D8), VU_PROGRAM(D_910),
                        VU_PROGRAM(D_948), VU_PROGRAM(D_980), VU_PROGRAM(D_948), VU_PROGRAM(D_980)};
-long kBezierVUProgramsLevel3[12] = {VU_PROGRAM(D_930), VU_PROGRAM(D_930), VU_PROGRAM(D_9A0), VU_PROGRAM(D_A38),
-                       VU_PROGRAM(D_B00), VU_PROGRAM(D_B68), VU_PROGRAM(D_C48), VU_PROGRAM(D_C48),
-                       VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0)};
+long kBezierVUProgramsLevel3[12] = {VU_PROGRAM(D_930), VU_PROGRAM(D_930_1), VU_PROGRAM(D_9A0), VU_PROGRAM(D_A38),
+                       VU_PROGRAM(D_B00), VU_PROGRAM(D_B68), VU_PROGRAM(D_C48), VU_PROGRAM(D_C48_1),
+                       VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0_1), VU_PROGRAM(D_CF0), VU_PROGRAM(D_CF0_1)};
 t4Matrix gPatchBaseMatrix(0.5f, 0.0f, 0.0f, 0.5f, 0.0f, -0.5f, 0.0f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-t4Vector D_00504A00[5][5];
+// Two arrays with empty constructors (no names or users known; sizes from retail's loop counts: 6 by 6, then 8 by 8
+// with the inner loop gone, like m_vertices').
+t4Vector D_00504A00[6][6];
 t4Vector D_00504B90[8][8];
 t4Matrix cPlants::m_meshDeformationMatrixList[8];
 
@@ -273,8 +280,8 @@ tARGB cSnowfallToggles::m_SnowFluffColour(0.06f, 1.0f, 1.0f, 1.0f);
 
 INCLUDE_ASM("render/vifpacket", func_00393048__Fii);
 #ifdef SKIP_ASM
-// 61.87%: same objects, values and calls in retail order; the scheduling differs (retail spills the VU program
-// addresses early and keeps a 0x120 frame), see docs/problematic_functions.md.
+// 98.11%: the same code but for global-alloc's choice of which hoisted high parts get s4/s6 (CrystalTintMin and
+// the depth fog colour in retail, the fog colour and CrystalTintMax here), see docs/problematic_functions.md.
 // The render statics' initialiser (PSP: __sti__all_in_one_render_cpp), which GCC builds from the statics above and
 // the colours of cfm_sav.h. Its symbol gets this name through config/static_inits.txt
 // (scripts/rename_static_init.py).
