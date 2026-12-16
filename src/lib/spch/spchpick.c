@@ -962,7 +962,7 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-/* 83.33% (same behaviour): see docs/problematic_functions.md. */
+/* 87.54% (same behaviour): see docs/problematic_functions.md. */
 
 /* An event record as iSPCH_ChooseSentence reads it: count sentences, then the 20 context bits and one u16 per sentence. */
 typedef struct {
@@ -1017,6 +1017,17 @@ static __inline__ int Unk_roll(int pass, unsigned char* sentence) {
         pass = 0;
     }
     return pass;
+}
+
+/* iSPCH_InitSentencePickInfo, inlined here: the out-of-line copy is further down. */
+static __inline__ void Unk_initPickInfo(SentencePickInfo* q) {
+    int i;
+
+    q->used = 0;
+    q->b60 = 0;
+    for (i = 11; i >= 0; i--) {
+        q->entries[i].flag = 0;
+    }
 }
 
 int iSPCH_ChooseSentence(int* data) {
@@ -1075,15 +1086,13 @@ int iSPCH_ChooseSentence(int* data) {
 
             switch ((word >> (j * 2)) & 3) {
             case 1:
-                match = 1;
-                if (v == 0) {
-                    match = 0;
+                if (v != 0) {
+                    match = ok;
                 }
                 break;
             case 2:
-                match = 1;
-                if (~v == 0) {
-                    match = 0;
+                if (~v != 0) {
+                    match = ok;
                 }
                 break;
             }
@@ -1095,6 +1104,8 @@ int iSPCH_ChooseSentence(int* data) {
         mask = bits;
     }
     if (ok) {
+        unsigned short* offsets = rec->index;
+
         result = 0;
         while (1) {
             int index = order[i];
@@ -1106,20 +1117,14 @@ int iSPCH_ChooseSentence(int* data) {
             if (index < 0 || index >= n) {
                 return result;
             }
-            sentence = (unsigned char*)rec + rec->index[index] * 4;
+            sentence = (unsigned char*)rec + offsets[index] * 4;
             use = Unk_roll(pass, sentence);
             if (use && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
                 if (hasContext && ((unsigned short*)(Unk_context(rec) + 4))[index] != mask) {
                     pass = 0;
                 }
                 if (pass) {
-                    int j;
-
-                    q.used = 0;
-                    q.b60 = 0;
-                    for (j = 0; j < 12; j++) {
-                        q.entries[j].flag = 0;
-                    }
+                    Unk_initPickInfo(&q);
                     if (iSPCH_SentenceGetChoices(&q, (VoxSentence*)sentence, data, settings, missed, mode) > 0) {
                         result = iSPCH_SentenceMakeChoice(&key, &q, sentence, mode, filterLength);
                         if (result != 0) {

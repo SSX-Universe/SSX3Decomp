@@ -493,3 +493,20 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   decides which of two independent insns comes first and so which value dies first (live lengths, section 2.1).
   Retail computing `a` before `b + C` with the sum shaped `a + (b + C)` points at such a variable
   (SHAPEI_pixeloffset16, 2026-12-16: 87.35% -> MATCH).
+
+## 12. Jump, allocation and loop notes (2026-12-16)
+
+- **A flag set from a constant becomes sltu; set from a variable it stays a conditional move** (jump.c, 2026-12-16).
+  `match = 1; if (v == 0) match = 0;` and `if (v != 0) match = 1;` both go through jump.c's store-flag path and come
+  out as `sltu`. Retail's `daddu v1, <reg holding 1>; movz v1, zero, v` means the value was not a constant when
+  jump1 ran: `if (v != 0) match = ok;` with `ok` a variable gives the move, and gcse's cprop (or loop.c) only makes
+  the 1 a constant afterwards (iSPCH_ChooseSentence).
+- **Retail spilling a value that ours keeps in a register: check for a saved-but-unused s register.** If the prologue
+  saves an s register that no instruction uses, global alloc gave it to a pseudo and reload then spilled that hard
+  register. The pseudo's priority decided which register it got before the spill, so the other pseudos are shifted
+  up by one (iSPCH_ChooseSentence: result had s5 in retail, mode and i+1 went to s6/s7).
+- **-frerun-loop-opt's second loop pass can merge every `&global` in a loop into one hoisted register.** Pass 1
+  hoists the PRE copy of `(high sym)`; then all the `lo_sum`s in the loop have the same operands, so pass 2 moves one
+  (`Insn N: ... move-insn ... moved to M`) and the others become its matches (`done move-insn matches N`). It then
+  holds `&sndgs` in an s register for the whole loop and cse2 merges loads through it. Compiling with
+  `-fno-rerun-loop-opt` (diagnosis only) shows what the code looks like without that pass (SNDPLATFORM_set3dpos).
