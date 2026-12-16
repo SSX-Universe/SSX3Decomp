@@ -25,7 +25,7 @@ void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* hdr, SNDSA
     memset(out, 0, 104);
     memset(extra, 0, 0x1C);
     if (!(src[0] == 'P' && src[1] == 'T') && src[0] == 'G' && src[1] == 'S' && src[2] == 'T' && src[3] == 'R') {
-        SNDI_patchtohdrgen(0, src, hdr, out, extra);
+        SNDI_patchtohdrgen(0, reinterpret_cast<Sndgendef::GENTAGGEDPATCH*>(src), hdr, out, extra);
         if (isGstr) {
             *isGstr = 1;
         }

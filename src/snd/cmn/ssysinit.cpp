@@ -4,14 +4,14 @@
 
 // Whether SNDSYS_getopts has set the defaults yet, and the output capabilities it got then.
 int gotcaps = 0;
-int D_0044C460 = 0;
+int ret = 0; // ret: a static of SNDSYS_getopts in the MOH and GoldenEye GameCube symbol maps
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
 #ifdef SKIP_ASM
 int SNDSYS_getopts(SNDSYSOPTS* options)
 {
     if (gotcaps == 0) {
-        D_0044C460 = SNDPLATFORM_outputcaps();
+        ret = SNDPLATFORM_outputcaps();
         gotcaps = 1;
         sndgs.sso.set.maxbanks = 16;
         sndgs.sso.set.sndheapthreshold = 90;
@@ -20,7 +20,7 @@ int SNDSYS_getopts(SNDSYSOPTS* options)
         sndgs.prevset = sndgs.sso.set;
     }
     *options = sndgs.sso;
-    return D_0044C460;
+    return ret;
 }
 #endif
 

@@ -3,7 +3,7 @@
 #include "synctask.h"
 #include "realexit.h"
 
-int D_0044C464 = 0;
+int systaskadded = 0;
 
 INCLUDE_ASM("snd/cmn/ssysreal", SNDREAL_systemtask__Fii);
 #ifdef SKIP_ASM
@@ -25,9 +25,9 @@ INCLUDE_ASM("snd/cmn/ssysreal", SNDSYS_vectortoreal);
 int SNDSYS_vectortoreal()
 {
     sndgs.sso.vec.abortmsg = SNDREAL_abortmsg;
-    if (D_0044C464 == 0) {
+    if (systaskadded == 0) {
         SYNCTASK_add(SNDREAL_systemtask, 0, 1);
-        D_0044C464 = 1;
+        systaskadded = 1;
     }
     REAL_addexit(SNDREAL_exithandler);
     return 0;

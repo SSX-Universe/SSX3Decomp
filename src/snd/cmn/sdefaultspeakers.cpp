@@ -23,7 +23,7 @@ tLayout4 sndspkrlayout6 = { { 0x7FFF2000, 0x7FFFE000, 0x7FFF6000, 0x7FFFA000 } }
 INCLUDE_ASM("snd/cmn/sdefaultspeakers", SNDI_defaultspeakers__Fv);
 #ifdef SKIP_ASM
 
-// The layouts func_003C38E0 pans with (+0x238 of sndgs).
+// The layouts SNDPLATFORM_set3dpos pans with (+0x238 of sndgs).
 struct SNDSPEAKERLAYOUTS {
     SNDSPEAKERLAYOUT6 a, b, c, d, e;
     tLayout4 f;

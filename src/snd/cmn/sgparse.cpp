@@ -2,11 +2,13 @@
 #include "snd.h"
 #include <string.h>
 
-INCLUDE_ASM("snd/cmn/sgparse", SNDI_patchtohdrgen__FPvPUcP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESC);
+INCLUDE_ASM("snd/cmn/sgparse", SNDI_patchtohdrgen__FPvPQ29Sndgendef14GENTAGGEDPATCHP15SNDSAMPLEFORMATP13SNDSAMPLEATTRP13SNDSAMPLEDESC);
 #ifdef SKIP_ASM
 /* Reads a generic ("GSTR") patch's sample format, attributes and description (FIFA 2005 sgparse.o and the
-   PSP sgparse.cpp.obj: SNDI_patchtohdrgen). The common tag values and platform tag pointers are collected but not used. */
-void SNDI_patchtohdrgen(void* unused, unsigned char* src, SNDSAMPLEFORMAT* hdr, SNDSAMPLEATTR* out, SNDSAMPLEDESC* extra)
+   PSP sgparse.cpp.obj: SNDI_patchtohdrgen; the patch type GENTAGGEDPATCH is in the PSP DWARF, in namespace Sndgendef in
+   the FIFA 2005, NASCAR 2005, MOH and GoldenEye GameCube symbols). The common tag values and platform tag pointers are collected but not used. */
+void SNDI_patchtohdrgen(void* unused, Sndgendef::GENTAGGEDPATCH* patch, SNDSAMPLEFORMAT* hdr, SNDSAMPLEATTR* out,
+                        SNDSAMPLEDESC* extra)
 {
     int commonVals[43];
     void* commonPtrs[43];
@@ -21,7 +23,7 @@ void SNDI_patchtohdrgen(void* unused, unsigned char* src, SNDSAMPLEFORMAT* hdr, 
     memset(out, 0, 104);
     memset(extra, 0, 0x1C);
     SND_attrsetdef(out);
-    rec.ptag = src + 8;
+    rec.ptag = reinterpret_cast<unsigned char*>(patch) + 8;
     for (i = 42; i >= 0; i--) {
         commonPtrs[i] = 0;
     }

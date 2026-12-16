@@ -133,6 +133,12 @@ to a constant born right after the call, so the constant takes v1 and a later re
 true prototype: `void sceGsResetGraph(...)` matched cPS2GraphicsMan::ApplyDisplayMode (2026-12-16, 99.45% to MATCH).
 When two registers are swapped just after a call whose result is unused, check the callee's return type.
 
+**The float-to-int scratch is always an FP reload register, never the int's home.** EE GCC refuses SImode in
+every FP register (`register int r asm("$f3")` and `asm("$f4")` both fail with "register number isn't suitable for
+data type", checked 2026-12-17), so in `cvt.w.s $fN, $fM; mfc1 $v0, $fN` the $fN is the SFmode scratch reload
+picks, not a register the int was allocated to. A different $fN is a reload difference (see above), not a sign that
+the int lived in the FP unit.
+
 ### 2.3 Preferences travel through a variable that is reused (`global.c: expand_preferences`)
 
 `expand_preferences` runs once, in insn order: when a pseudo dies in an insn that sets another global pseudo and the
