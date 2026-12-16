@@ -131,7 +131,7 @@ int PATH_addmapfile(char* pmap)
 
 INCLUDE_ASM("lib/path/pathinit", PATH_createstream__FiPciPviiT1i);
 #ifdef SKIP_ASM
-// 96.56%: same behaviour, see docs/problematic_functions.md.
+// 98.06%: same behaviour, see docs/problematic_functions.md.
 // Makes a track for the track handle (bits 0-23: the track; bits 24-31: the project) that streams the file at path.
 // Returns 0, -13 when the track is taken, -18 when the library is not ready, or the stream's error.
 int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int requests, int maxchunks, char* mem,
@@ -159,8 +159,9 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
     project = trackhandle & 0xFF000000;
     PATHI_switchvoice(trackhandle & (int)project);
 
-    result = -0xD;
-    if (pfstate->Tracks[track] == 0) {
+    if (pfstate->Tracks[track] != 0) {
+        result = -0xD;
+    } else {
         PATHTRACK* self = (PATHTRACK*)mem;
         int ch;
         int used;
