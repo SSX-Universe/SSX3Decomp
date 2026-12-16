@@ -598,11 +598,11 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         break;
     }
     if (queued) {
-        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
         graphics->SetTexture(patch->m_sTextures[0], 0);
         graphics->SetTexture(patch->m_sTextures[1], 1);
         unsigned long* start = packet;
         unsigned long* p = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(start) | 0x30000000);
+        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | 0x50000000;
         p[0] = call; // DMA call
         p[1] = 0;
         p[2] = 0x10000001;
