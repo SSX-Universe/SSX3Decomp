@@ -175,6 +175,12 @@ the first movable (life 33) is moved, the budget falls 64, 61, 58 ... and from t
 registers with life at least 4 still pass (43 × 4 = 172 ≥ 129); every life-1 constant prints "not desirable".
 Every decision for that loop in the dump follows the formula.
 
+**Block notes count in `lifetime`.** loop.c's luids step on every real insn and on every note with a negative
+line number, which includes NOTE_INSN_BLOCK_BEG/END. An argument evaluated before an inlined call (the
+`%hi(s_defaultDrawState)` of `SetDrawState(sDrawState::s_defaultDrawState)`) and used inside the inline body gets
+the inline's block notes added to its life: life 3 instead of 1 in cCrowdMan2d::renderFlashes, so it passes a
+budget a life-1 constant would fail (2026-12-16).
+
 What this means in practice:
 - **A constant used immediately after it is loaded (life 1) is hoisted only early in a small loop.** In a big loop,
   or a loop with a call (half the budget), it stays inside.
