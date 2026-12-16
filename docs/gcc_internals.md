@@ -82,6 +82,21 @@ priorities from the `.lreg` dump (refs and live length are printed per pseudo). 
 fewer references (read it into a temporary, or reread a member), a longer life (use it earlier or later), or move
 its uses out of the loop. To raise it, the reverse.
 
+**Ties (`local-alloc.c: combine_regs`, 2026-12-16).** Local-alloc gives an insn's output the register of an input
+that dies there, but only between two *local* values. So:
+- `x = a + b` where `a` is a named variable used in other blocks (a global pseudo): the sum can't share `a`'s
+  register and ties to `b` instead (`addu v1, a1, v1` in retail, where ours tied to the first operand). Making a
+  value a variable that is also used elsewhere, or not, flips this (PATHI_queuenode's `wait`).
+- A value copied into an argument register dies there only if nothing reads it later: `store v; f(..., v)` ties `v`
+  to the argument register (`sra a2, ...; sw a2`), while a store *after* the copy keeps `v` in its own register and
+  leaves a `daddu a2, v1` (PATHI_serviceaction: write the field that is passed last).
+- `li 1; sllv` sharing one register in retail but not in ours: the shift result is a global pseudo, so the local
+  constant can't tie to it.
+- One variable reused for two unrelated values is one global pseudo with the sum of the refs and the union of the
+  lives; two variables get two priorities. A saved-register swap between two long-lived values can come from that
+  (PATHI_queuenode: the byte count and the volume, s2/s3). Likewise several block-scope locals of the same kind
+  (`PATHNODE* node` in four cases) versus one function-scope local change the allocation everywhere they are used.
+
 **Checked:** `cIrradiance::Rotate` (57%): retail spills matrix element m01, ours keeps it. m01 has 8 uses in the
 loop (refs 16), more than any row value, so ours gives it a register first. The source must have read m01 in a
 way that gave it fewer counted refs, or spread its uses so the live length is longer.
