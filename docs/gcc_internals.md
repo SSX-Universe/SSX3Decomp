@@ -191,6 +191,21 @@ Most order differences that survive the first four rules come down to rule 5, so
 statements in the source swaps them in the output. When it doesn't, the two insns differ in priority (a longer
 chain behind one of them) or are tied to other insns by a dependence: check the `.sched`/`.sched2` ready lists.
 
+**sched1 moves insns between blocks.** Before reload, haifa schedules whole regions, not just blocks: a loop
+body (or an acyclic stretch) of at most 10 blocks and 100 luids, where every insn *and note* counts
+(`MAX_RGN_BLOCKS`, `MAX_RGN_INSNS`, `too_large`). Within a region it hoists insns into a block that dominates
+them ("interblock") and, with `-fschedule-speculative` (on by default), past a branch they might not run after
+("speculative"). The `.sched` dump states the count at the end of each function: `;; Procedure
+interblock/speculative motions == N/M`. Signs in a diff: argument setup (`a1`, `a2`, `a3 = 0`) or a loop
+counter's decrement shows up above a branch that retail leaves it below, retail's branch-likely
+(`bltzl`/`beqzl`) slots become plain branches with the moved insn in the slot, and the function comes out a
+few insns shorter. The whole function falls back to single-block scheduling if its CFG is "nonregular"
+(`is_cfg_nonregular`: a jump table or any other non-jump label reference, a computed jump, nonlocal goto or EH
+labels) or if a block is unreachable. A region that is too large is split instead. To test this, compile
+with `-fno-sched-interblock` (or `-fno-sched-spec`): if the diffed spot then has retail's shape, the
+difference is the region, not the expression. Example: `cRider::OnEndObjectUse` (6 interblock/4 speculative
+motions in ours; `-fno-sched-interblock` gives retail's `bltzl` and the `b` over the null arm).
+
 ## 7. Delay slots (`reorg.c`)
 
 After sched2 each branch's delay slot is filled:
