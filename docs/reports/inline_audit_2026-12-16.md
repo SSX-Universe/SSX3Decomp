@@ -2,7 +2,7 @@
 
 Checked all 292 units in `src/inline` against `src/inline/README.md`: the name (`<header>_<address of the run's first
 function>`), the `#pragma implementation` setup, whether the functions are inline copies, and whether two
-neighbouring units emit the same header. Fixed in the same change: 20 renames (16 stale addresses, 4 named after a
+neighbouring units emit the same header. Fixed in the same change: 20 renames (15 stale addresses, 5 named after a
 class or the wrong header) and one merge (`banksys_2BA448` into `banksys_2B9FB8`).
 
 ## Still open: units that hold real (non-inline) code
