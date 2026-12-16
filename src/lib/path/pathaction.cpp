@@ -12,119 +12,6 @@
 
 // EA PathFinder: running the actions of an event.
 
-// One action of an event (16 bytes).
-struct PATHACTION {
-    /* 0x00 */ unsigned int TrackMask; // the tracks it applies to (NFL Street 2: mTrackMask)
-    /* 0x04 */ unsigned int Unknown04;
-    /* 0x08 */ union {
-        // bits 8-15: the operation; 16-19: what to test; 20-21: the block; 22: negate; 23-25: the comparison;
-        // 26: done
-        unsigned int Control; // descriptive (NFL Street 2: mControl)
-        struct {
-            unsigned int : 16;
-            unsigned int Test : 4;
-            unsigned int Block : 2;
-            unsigned int Negate : 1;
-            unsigned int Compare : 3;
-            unsigned int Done : 1;
-        } ControlBits;
-        struct {
-            signed char Unknown08;
-            unsigned char Operation; // descriptive
-            unsigned char Unknown0A;
-            unsigned char Unknown0B;
-        } ControlBytes;
-    };
-    /* 0x0C */ union {
-        unsigned int Operand; // descriptive (NFL Street 2: mOperand)
-        struct {
-            unsigned short Low;
-            unsigned short High;
-        } OperandHalves;
-    };
-};
-
-// An event: a header and its actions.
-struct PATHEVENT {
-    /* 0x00 */ unsigned int Unknown00;
-    /* 0x04 */ unsigned int Unknown04;
-    /* 0x08 */ unsigned int ActionStartedAt; // NFL Street 2: mActionStartedAt
-    /* 0x0C */ unsigned int Unknown0C_0 : 16;
-    /* 0x0E */ unsigned int NumActions : 6; // descriptive
-    unsigned int Unknown0C_22 : 10;
-    /* 0x10 */ PATHACTION Actions[1];
-};
-
-// A node of the map data (NFL Street 2: PathMapEntry_t).
-struct PATHNODE { // descriptive
-    /* 0x00 */ union {
-        short Unknown00;     // 0 for a node that plays
-        unsigned int Word00; // bits 21-26: the part
-    };
-    /* 0x04 */ unsigned int Unknown04;
-    /* 0x08 */ unsigned int Unknown08; // bits 20-31: the bar
-};
-
-// What PATHI_beatinfo fills in.
-struct PATHBEATINFO {
-    /* 0x00 */ unsigned int Unknown00[4];
-    /* 0x10 */ int BeatRemaining; // NFL Street 2: mBeatRemaining
-    /* 0x14 */ int BarRemaining;  // NFL Street 2: mBarRemaining
-    /* 0x18 */ int Remaining;     // NFL Street 2: mRemaining
-    /* 0x1C */ int Unknown1C;
-};
-
-// One track (voice) of a project.
-struct PATHTRACK {
-    /* 0x00 */ char Unknown00;
-    /* 0x01 */ unsigned char Controller; // descriptive: set by PATH_control
-    /* 0x02 */ char Unknown02;
-    /* 0x03 */ char Paused; // descriptive
-    /* 0x04 */ signed char Volume; // descriptive
-    /* 0x05 */ char Unknown05[0x1F];
-    /* 0x24 */ int Latency; // descriptive: set by PATH_latency
-    /* 0x28 */ char Unknown28[7];
-    /* 0x2F */ unsigned char Unknown2F;
-    /* 0x30 */ PATHNODE* NextNode; // descriptive
-    /* 0x34 */ signed char Unknown34;
-    /* 0x35 */ char Unknown35;
-    /* 0x36 */ short Node; // descriptive
-    /* 0x38 */ char Unknown38[0x14];
-    /* 0x4C */ unsigned int StartTime; // descriptive: when the queued node starts, 0 when none
-    /* 0x50 */ char Unknown50[4];
-    /* 0x54 */ int Sound; // descriptive
-    /* 0x58 */ char Unknown58[0xA8];
-    /* 0x100 */ int State; // descriptive: what PATHI_trackstatus works out
-    /* 0x104 */ char Unknown104[0xC];
-};
-
-// One project's state, 0x928 bytes.
-struct PATHPROJECT { // descriptive (NFL Street 2: PathProject_t)
-    /* 0x000 */ char Unknown000[8];
-    /* 0x008 */ int Unknown008; // the current part
-    /* 0x00C */ int Unknown00C;
-    /* 0x010 */ char Unknown010[4];
-    /* 0x014 */ int Unknown014;
-    /* 0x018 */ int Unknown018;
-    /* 0x01C */ int Unknown01C;
-    /* 0x020 */ int Unknown020;
-    /* 0x024 */ int Unknown024;
-    /* 0x028 */ int Unknown028;
-    /* 0x02C */ char Unknown02C[4];
-    /* 0x030 */ unsigned int Handle; // descriptive: the project and group bits
-    /* 0x034 */ char* Data;          // descriptive: the map data
-    /* 0x038 */ short* NodeOffsets;  // descriptive: into the data, in words
-    /* 0x03C */ char Unknown03C[4];
-    /* 0x040 */ short* EventOffsets; // descriptive: into the data, in words
-    /* 0x044 */ char Unknown044[0x14];
-    /* 0x058 */ PATHTRACK* Tracks[24]; // descriptive
-    /* 0x0B8 */ char Unknown0B8[4];
-    /* 0x0BC */ short Variables[16]; // descriptive
-    /* 0x0DC */ char Unknown0DC[0x91C - 0xDC];
-    /* 0x91C */ int Unknown91C;
-    /* 0x920 */ char Unknown920[8];
-};
-
 extern char D_004959D0[]; // the bad node message
 
 INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
@@ -136,10 +23,10 @@ INCLUDE_ASM("lib/path/pathaction", PATHI_serviceaction__FP9PATHEVENTP10PATHACTIO
 int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
 {
     unsigned int data = action->Operand;
-    int saved = pfstate->Unknown91C;
+    int saved = pfstate->NumEvents;
     int result = 0;
     int x;
-    PATHNODE* node;
+    PATHFINDNODE* node;
     int i;
     PATHTRACK save;
     PATHBEATINFO info;
@@ -182,12 +69,12 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 action->Operand = info.Remaining;
                 break;
             case 3: {
-                node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[track->Node] * 4);
+                node = (PATHFINDNODE*)((char*)pfstate->Map + pfstate->NodeOffsets[track->Node] * 4);
                 if (!(action->Operand & 0xF)) {
-                    action->Operand = (action->Operand & 0xFF000FFF) | ((node->Unknown08 >> 20) << 12);
+                    action->Operand = (action->Operand & 0xFF000FFF) | ((node->LinkAndSync >> 20) << 12);
                     action->Operand = ((int)action->Operand & ~0xF) | 1;
                 }
-                if (((action->Operand >> 12) & 0xFFF) != node->Unknown08 >> 20) {
+                if (((action->Operand >> 12) & 0xFFF) != node->LinkAndSync >> 20) {
                     action->ControlBytes.Operation = 2;
                     action->Operand = info.Remaining;
                     event->ActionStartedAt = milliseconds;
@@ -213,7 +100,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             if (part < -0xF && target >= -0x1F) {
                 part = pfstate->Variables[-part & 0xF];
             }
-            if (target < 0 || *(unsigned short*)(pfstate->Data + 0x12) < target) {
+            if (target < 0 || pfstate->Map->NumNodes < target) {
                 if (debugchannels & 0x20) {
                     PATHI_printf(D_004959D0, target);
                 }
@@ -221,25 +108,25 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             } else if (target == -0x21) {
                 target = track->Node;
             } else if (part == -0x20) {
-                part = pfstate->Unknown008;
+                part = pfstate->MasterPart;
             }
             if (part >= 0) {
                 unsigned int n;
-                for (n = 0; n < *(unsigned short*)(pfstate->Data + 0x12); n++) {
-                    node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[n] * 4);
-                    if (((node->Word00 >> 21) & 0x3F) == part && node->Unknown00 == 0 && --target == 0) {
+                for (n = 0; n < pfstate->Map->NumNodes; n++) {
+                    node = (PATHFINDNODE*)((char*)pfstate->Map + pfstate->NodeOffsets[n] * 4);
+                    if (((node->Word0 >> 21) & 0x3F) == part && node->Sample == 0 && --target == 0) {
                         target = n;
                         break;
                     }
                 }
-                if (n >= *(unsigned short*)(pfstate->Data + 0x12)) {
+                if (n >= pfstate->Map->NumNodes) {
                     target = -1;
                 }
             }
             current = track->Node;
             if (data & 0x1000000) {
                 pathxSND_stop(track->Sound);
-            } else if (track->StartTime && !track->Unknown2F) {
+            } else if (track->StartTime && !track->Streamed) {
                 PATHI_trackstatus(track);
                 if (track->State != 2 && track->State != 5) {
                     result = -9999;
@@ -252,7 +139,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             if (result >= 0) {
                 action->Control |= 0x4000000;
             } else if (result != -9999) {
-                pfstate->Unknown91C = saved;
+                pfstate->NumEvents = saved;
                 *track = save;
             }
             break;
@@ -263,20 +150,20 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             action->Control |= 0x4000000;
             break;
         case 6:
-            pfstate->Unknown018 = (int)(data << 17) >> 25;
-            pfstate->Unknown014 = data >> 16;
+            pfstate->Fades[0].Type = (int)(data << 17) >> 25;
+            pfstate->Fades[0].Time = data >> 16;
             PATHI_customvolumefade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
         case 11:
-            pfstate->Unknown020 = (int)(data << 17) >> 25;
-            pfstate->Unknown01C = data >> 16;
+            pfstate->Fades[1].Type = (int)(data << 17) >> 25;
+            pfstate->Fades[1].Time = data >> 16;
             PATHI_customsfxfade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
         case 16:
-            pfstate->Unknown028 = (int)(data << 17) >> 25;
-            pfstate->Unknown024 = data >> 16;
+            pfstate->Fades[2].Type = (int)(data << 17) >> 25;
+            pfstate->Fades[2].Time = data >> 16;
             PATHI_customdrylevelfade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
@@ -290,7 +177,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             break;
         case 12: {
             PATHEVENT* next =
-                PATHI_copyevent((PATHEVENT*)(pfstate->Data + pfstate->EventOffsets[(signed char)data] * 4));
+                PATHI_copyevent((PATHEVENT*)((char*)pfstate->Map + pfstate->EventOffsets[(signed char)data] * 4));
             PATHI_addevent(pfstate->Handle, next);
             action->Control |= 0x4000000;
             break;
@@ -301,13 +188,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             if ((signed char)data == -1) {
                 PATHI_clearalleventfilters();
             } else {
-                PATHI_seteventfilter((PATHEVENT*)(pfstate->Data + pfstate->EventOffsets[(signed char)data] * 4),
+                PATHI_seteventfilter((PATHEVENT*)((char*)pfstate->Map + pfstate->EventOffsets[(signed char)data] * 4),
                                      (signed char)(data >> 8));
             }
             action->Control |= 0x4000000;
             break;
         case 9:
-            track->Unknown34 = data;
+            track->Level = data;
             PATHI_volume(track, track->Volume);
             action->Control |= 0x4000000;
             break;
@@ -318,7 +205,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                     data |= (unsigned short)track->Node;
                 } else if ((short)data == -0x20) {
                     data &= 0xFFFF0000;
-                    data |= (unsigned short)pfstate->Unknown008;
+                    data |= (unsigned short)pfstate->MasterPart;
                 }
                 pfstate->Variables[(int)(data << 8) >> 24] = data;
             }
@@ -349,7 +236,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 2: {
-                node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[(short)data] * 4);
+                node = (PATHFINDNODE*)((char*)pfstate->Map + pfstate->NodeOffsets[(short)data] * 4);
                 switch ((action->Control >> 23) & 7) {
                 case 0:
                     action->Control |= 0x4000000;
@@ -362,13 +249,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (node && node->Unknown00 == 0 && track->NextNode &&
-                            (node->Unknown08 & 0xFFF00000) == (track->NextNode->Unknown08 & 0xFFF00000)) {
+                        if (node && node->Sample == 0 && track->NextNode &&
+                            (node->LinkAndSync & 0xFFF00000) == (track->NextNode->LinkAndSync & 0xFFF00000)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) == (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) == (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -382,13 +269,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (track->NextNode && node && node->Unknown00 == 0 &&
-                            (node->Unknown08 & 0xFFF00000) != (track->NextNode->Unknown08 & 0xFFF00000)) {
+                        if (track->NextNode && node && node->Sample == 0 &&
+                            (node->LinkAndSync & 0xFFF00000) != (track->NextNode->LinkAndSync & 0xFFF00000)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) != (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) != (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -402,13 +289,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (track->NextNode && node && node->Unknown00 == 0 &&
-                            (node->Unknown08 >> 20) < (track->NextNode->Unknown08 >> 20)) {
+                        if (track->NextNode && node && node->Sample == 0 &&
+                            (node->LinkAndSync >> 20) < (track->NextNode->LinkAndSync >> 20)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) > (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) > (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -422,13 +309,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (track->NextNode && node && node->Unknown00 == 0 &&
-                            (node->Unknown08 >> 20) > (track->NextNode->Unknown08 >> 20)) {
+                        if (track->NextNode && node && node->Sample == 0 &&
+                            (node->LinkAndSync >> 20) > (track->NextNode->LinkAndSync >> 20)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) < (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) < (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -442,13 +329,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (node && node->Unknown00 == 0 && track->NextNode &&
-                            (node->Unknown08 >> 20) <= (track->NextNode->Unknown08 >> 20)) {
+                        if (node && node->Sample == 0 && track->NextNode &&
+                            (node->LinkAndSync >> 20) <= (track->NextNode->LinkAndSync >> 20)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) >= (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) >= (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -462,13 +349,13 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                         }
                         break;
                     case 1:
-                        if (node && node->Unknown00 == 0 && track->NextNode &&
-                            (node->Unknown08 >> 20) >= (track->NextNode->Unknown08 >> 20)) {
+                        if (node && node->Sample == 0 && track->NextNode &&
+                            (node->LinkAndSync >> 20) >= (track->NextNode->LinkAndSync >> 20)) {
                             action->Control |= 0x4000000;
                         }
                         break;
                     case 2:
-                        if (track->NextNode && ((track->NextNode->Word00 >> 21) & 0x3F) <= (short)data) {
+                        if (track->NextNode && ((track->NextNode->Word0 >> 21) & 0x3F) <= (short)data) {
                             action->Control |= 0x4000000;
                         }
                         break;
@@ -478,7 +365,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 3: {
-                x = track->Unknown34;
+                x = track->Level;
                 switch ((action->Control >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {
@@ -596,7 +483,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             }
             }
             if (!(action->Control & 0x4000000)) {
-                PATHI_skiptoendwhile(action, (PATHACTION*)((char*)event + event->NumActions * 0x10));
+                PATHI_skiptoendwhile(action, (PATHACTION*)((char*)event + event->Flags.Bits.NumActions * 0x10));
             }
             if (action->Control & 0x400000) {
                 action->Control = (action->Control & ~0x4000000) | (((((int)action->Control >> 26) ^ 1) & 1) << 26);
@@ -604,7 +491,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             if ((action->Control & 0x300000) == 0x100000 || (action->Control & 0x300000) == 0x200000) {
                 if (action->Control & 0x4000000) {
                     PATHI_conditiondone(action, (action->Control >> 26) & 1,
-                                        (PATHACTION*)((char*)event + event->NumActions * 0x10));
+                                        (PATHACTION*)((char*)event + event->Flags.Bits.NumActions * 0x10));
                 }
                 action->Control |= 0x4000000;
             }
@@ -624,8 +511,8 @@ INCLUDE_ASM("lib/path/pathaction", PATHI_addaction__FP9PATHEVENTP10PATHACTION);
 void PATHI_addaction(PATHEVENT* event, PATHACTION* action)
 {
     PATHACTION* actions = event->Actions;
-    unsigned int index = event->NumActions;
-    event->NumActions = index + 1;
+    unsigned int index = event->Flags.Bits.NumActions;
+    event->Flags.Bits.NumActions = index + 1;
     actions[index] = *action;
 }
 #endif
@@ -720,7 +607,7 @@ int PATHI_trackstatus(PATHTRACK* track)
         } else if (track->Node >= 0) {
             track->State = 7;
             if (PATHI_beatinfo(track, &info) >= 0 &&
-                (unsigned int)(track->Latency + pfstate->Unknown00C) >= (unsigned int)info.Remaining) {
+                (unsigned int)(track->Latency + pfstate->ServiceStep) >= (unsigned int)info.Remaining) {
                 track->State = 5;
             }
         }

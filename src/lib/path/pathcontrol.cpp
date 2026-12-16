@@ -12,70 +12,6 @@
 
 // EA PathFinder: controlling the tracks a game request selects by project and track mask.
 
-// One action of an event (16 bytes).
-struct PATHACTION {
-    /* 0x00 */ unsigned int TrackMask; // the tracks it applies to (NFL Street 2: mTrackMask)
-    /* 0x04 */ unsigned int Unknown04;
-    /* 0x08 */ signed char Unknown08;
-    /* 0x09 */ unsigned char Operation; // descriptive
-    /* 0x0A */ unsigned char Unknown0A[2];
-    /* 0x0C */ short Node;              // descriptive: of a branch (operation 4)
-    /* 0x0E */ signed char Part;        // descriptive: of a branch, -1 for any
-    /* 0x0F */ unsigned char Unknown0F;
-};
-
-// An event: a header and its actions. Only the header is used here.
-struct PATHEVENT {
-    /* 0x00 */ unsigned int Unknown00[4];
-};
-
-// A node of the map data (NFL Street 2: PathMapEntry_t).
-struct PATHNODE { // descriptive
-    /* 0x00 */ unsigned int Unknown00;
-    /* 0x04 */ unsigned int Unknown04; // bits 20-23: the beats in a bar; 24-27: the bars
-};
-
-// A request a track has queued: a node and part to play.
-struct PATHREQUEST { // descriptive
-    /* 0x00 */ int Node;
-    /* 0x04 */ int Unknown04;
-    /* 0x08 */ int Part;
-    /* 0x0C */ int Request; // what pathxSND_status returns while it plays
-};
-
-// One track (voice) of a project, 0x110 bytes.
-struct PATHTRACK {
-    /* 0x00 */ char Unknown00;
-    /* 0x01 */ unsigned char Controller;         // descriptive: set by PATH_control
-    /* 0x02 */ unsigned char PreviousController; // descriptive
-    /* 0x03 */ unsigned char Paused;             // descriptive
-    /* 0x04 */ char Unknown04[0x1C];
-    /* 0x20 */ unsigned int Unknown20_0 : 14;
-    unsigned int NumRequests : 5; // descriptive
-    unsigned int Unknown20_19 : 13;
-    /* 0x24 */ int Latency; // descriptive
-    /* 0x28 */ char Unknown28[0xE];
-    /* 0x36 */ short Node; // descriptive
-    /* 0x38 */ char Unknown38[0x1C];
-    /* 0x54 */ int Sound; // descriptive
-    /* 0x58 */ char Unknown58[0x84];
-    /* 0xDC */ char Name[0x20]; // descriptive
-    /* 0xFC */ PATHREQUEST* Requests; // descriptive
-    /* 0x100 */ char Unknown100[0x10];
-};
-
-// One project's state, 0x928 bytes.
-struct PATHPROJECT { // descriptive (NFL Street 2: PathProject_t)
-    /* 0x000 */ char Unknown000[0x30];
-    /* 0x030 */ unsigned int Handle; // descriptive: the project bits 0xF0000000 and group bits 0x0F000000
-    /* 0x034 */ char* Data;          // descriptive: the map data, 0 when the slot is unused
-    /* 0x038 */ short* NodeOffsets;  // descriptive: into the data, in words
-    /* 0x03C */ char Unknown03C[0x1C];
-    /* 0x058 */ PATHTRACK* Tracks[24]; // descriptive
-    /* 0x0B8 */ char Unknown0B8[0x928 - 0xB8];
-};
-
-extern PATHPROJECT pfstates[];
 extern char D_00495B10[]; // "( %.8s ) PATH_status - currentrequest %d not found"
 
 static inline unsigned int has(unsigned int a, unsigned int b)
@@ -97,7 +33,7 @@ int PATH_control(int tracks, unsigned int controller)
     }
     if (controller < 0x80) {
         for (i = 0; i < 4; i++) {
-            if (pfstates[i].Data == 0) {
+            if (pfstates[i].Map == 0) {
                 continue;
             }
             handle = pfstates[i].Handle;
@@ -140,15 +76,15 @@ int PATH_branchto(int tracks, int node)
     }
     memset(&event, 0, 16);
     memset(&action, 0, 16);
-    action.Operation = 4;
+    action.ControlBytes.Operation = 4;
     action.TrackMask = tracks;
-    action.Unknown08 = -1;
-    action.Part = -1;
-    action.Node = node;
+    action.ControlBytes.Unknown08 = -1;
+    action.Branch.Part = -1;
+    action.Branch.Node = node;
     PATHI_addaction(&event, &action);
     for (i = 0; i < 4; i++) {
         unsigned int handle;
-        if (pfstates[i].Data == 0)
+        if (pfstates[i].Map == 0)
             continue;
         handle = pfstates[i].Handle;
         if (has(handle & 0xF0000000, tracks) == 0)
@@ -183,7 +119,7 @@ void PATH_pause(int tracks, unsigned char pause)
         paused = pause;
     for (i = 0; i < 4; i++) {
         unsigned int handle;
-        if (pfstates[i].Data == 0)
+        if (pfstates[i].Map == 0)
             continue;
         handle = pfstates[i].Handle;
         if (has(handle & 0xF0000000, tracks) == 0)
@@ -214,7 +150,7 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
     int ret;
     PATHTRACK* track;
     PATHPROJECT* project;
-    PATHNODE* node;
+    PATHFINDNODE* node;
     unsigned int i;
     unsigned int total;
     unsigned int perBeat;
@@ -249,15 +185,16 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
                     psps->Unknown00 = track->Requests[i].Node;
                     total = psps->Unknown0C;
                     psps->Unknown08 = track->Requests[i].Part;
-                    node = (PATHNODE*)(project->Data + project->NodeOffsets[psps->Unknown00] * 4);
+                    node = (PATHFINDNODE*)((char*)project->Map + project->NodeOffsets[psps->Unknown00] * 4);
                     perBeat = total;
-                    if (node->Unknown04 & 0xF00000) {
-                        psps->Unknown10 = total / ((node->Unknown04 >> 20) & 0xF);
-                        perBeat = total / ((node->Unknown04 >> 20) & 0xF);
-                        if (node->Unknown04 & 0xF000000) {
-                            psps->Unknown14 =
-                                total / (((node->Unknown04 >> 24) & 0xF) * ((node->Unknown04 >> 20) & 0xF));
-                            total = total / (((node->Unknown04 >> 24) & 0xF) * ((node->Unknown04 >> 20) & 0xF));
+                    if (node->TimingAndBranches & 0xF00000) {
+                        psps->Unknown10 = total / ((node->TimingAndBranches >> 20) & 0xF);
+                        perBeat = total / ((node->TimingAndBranches >> 20) & 0xF);
+                        if (node->TimingAndBranches & 0xF000000) {
+                            psps->Unknown14 = total / (((node->TimingAndBranches >> 24) & 0xF) *
+                                                       ((node->TimingAndBranches >> 20) & 0xF));
+                            total = total / (((node->TimingAndBranches >> 24) & 0xF) *
+                                             ((node->TimingAndBranches >> 20) & 0xF));
                         }
                     }
                     if (perBeat != 0) {
@@ -300,7 +237,7 @@ void PATH_stop(int tracks)
         return;
     for (i = 0; i < 4; i++) {
         unsigned int handle;
-        if (pfstates[i].Data == 0)
+        if (pfstates[i].Map == 0)
             continue;
         handle = pfstates[i].Handle;
         if (has(handle & 0xF0000000, tracks) == 0)
