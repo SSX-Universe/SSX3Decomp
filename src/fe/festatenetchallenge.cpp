@@ -90,8 +90,8 @@ struct tNetPlayer {
 // What the chat window's message handler passes (no source name).
 struct tChatMessage {
     /* 0x00 */ char Unknown00[0x8];
-    /* 0x08 */ cBXString Unknown08; // who said it
-    /* 0x0C */ cBXString Unknown0C; // the text
+    /* 0x08 */ cBXString Name; // who said it (ChatEvent's members)
+    /* 0x0C */ cBXString Text;
 };
 
 void usprintf(unsigned short* dest, const char* format, ...);
@@ -196,7 +196,7 @@ char D_00441378[24] = "0RightAttribute";
 INCLUDE_ASM("fe/festatenetchallenge", __22cFEStateChallengePopupP9cUIEngineP8cUIState);
 #ifdef SKIP_ASM
 cFEStateChallengePopup::cFEStateChallengePopup(cUIEngine* engine, cUIState* parentState)
-    : cFEStateNet(engine, parentState), Unknown6D0(0), Unknown6D8(&kChallengeEventOptions_Default), Unknown6DC(0)
+    : cFEStateNet(engine, parentState), mChallengeSent(0), mpEventOptions(&kChallengeEventOptions_Default), mpRankedGameListBox(0)
 {
     mHashName = 0x3F;
     gNetChallengePending.mPending = 0;
@@ -233,7 +233,7 @@ void cFEStateChallengePopup::onCreateScreen()
             Unknown6D4 = 0;
         }
     }
-    if (!LobbyMan::mLobbyMan->Unknown00) {
+    if (!LobbyMan::mLobbyMan->state) {
         showConnectionLost();
     }
 }
@@ -258,32 +258,32 @@ void cFEStateChallengePopup::onGainFocus(cUIState* state)
 {
     cFEStateNet::onGainFocus(state);
     SSXApp->getBE()->getInterface(kInt_Network);
-    Unknown6DC->setCurrentEntryByIndex(!cBENetworkInterface::networkOpt.bIsRankedGame);
+    mpRankedGameListBox->setCurrentEntryByIndex(!cBENetworkInterface::networkOpt.bIsRankedGame);
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     switch (newRace->getGameEvent()) {
     case 3:
-        Unknown6D8 = &kChallengeEventOptions2;
+        mpEventOptions = &kChallengeEventOptions2;
         break;
     case 1:
-        Unknown6D8 = &kChallengeEventOptions1;
+        mpEventOptions = &kChallengeEventOptions1;
         break;
     case 2:
-        Unknown6D8 = &kChallengeEventOptions3;
+        mpEventOptions = &kChallengeEventOptions3;
         break;
     case 5:
-        Unknown6D8 = &kChallengeEventOptions4;
+        mpEventOptions = &kChallengeEventOptions4;
         break;
     case 4:
-        Unknown6D8 = &kChallengeEventOptions5;
+        mpEventOptions = &kChallengeEventOptions5;
         break;
     case 0:
     default:
-        Unknown6D8 = &kChallengeEventOptions_Default;
+        mpEventOptions = &kChallengeEventOptions_Default;
         break;
     }
     setRankedSettings(cBENetworkInterface::networkOpt.bIsRankedGame);
-    lockSettings(Unknown6D0);
+    lockSettings(mChallengeSent);
 }
 #endif
 
@@ -350,7 +350,7 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(0));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        Unknown6DC = list;
+        mpRankedGameListBox = list;
     } else if (widget->getHashName() == GetHashValue32("ListBoxCPURiders")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNHUDNone"), reinterpret_cast<void*>(0));
@@ -360,7 +360,7 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByAsciiString("4", reinterpret_cast<void*>(4));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        Unknown6E0 = list;
+        mpCPURidersListBox = list;
         list->setCurrentEntryByIndex(gNetChallengePending.mNumAIRidersToPreselect);
     } else if (widget->getHashName() == GetHashValue32("ListBoxPowerUps")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
@@ -368,21 +368,21 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        Unknown6E4 = list;
+        mpPowerUpsListBox = list;
     } else if (widget->getHashName() == GetHashValue32("ListBoxMultipliers")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
         list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        Unknown6E8 = list;
+        mpMultipliersListBox = list;
     } else if (widget->getHashName() == GetHashValue32("ListBoxPointicons")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         list->addEntryByStringID(GetHashValue32("kT_CMNYes"), reinterpret_cast<void*>(0));
         list->addEntryByStringID(GetHashValue32("kT_CMNNo"), reinterpret_cast<void*>(1));
         list->setVisible(true);
         list->setUseStaticColour(true);
-        Unknown6EC = list;
+        mpPointIconsListBox = list;
     } else if (widget->getHashName() == GetHashValue32("MenuChallenge")) {
         widget->setWrap(true);
     }
@@ -396,14 +396,14 @@ void cFEStateChallengePopup::applySettings()
     if (mpScreen) {
         cBENetworkInterface* network =
             static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
-        cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+        cBENetworkInterface::networkOpt.bIsRankedGame = mpRankedGameListBox->getCurrentEntryData() != 0;
         network->submit();
-        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
-        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
-        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
+        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(mpMultipliersListBox->getCurrentEntryData());
+        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(mpPowerUpsListBox->getCurrentEntryData());
+        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(mpPointIconsListBox->getCurrentEntryData());
         cBENewRaceInterface* newRace =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
+        newRace->setNumberAI(reinterpret_cast<int>(mpCPURidersListBox->getCurrentEntryData()));
         newRace->submit();
     }
 }
@@ -466,14 +466,14 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                 break;
             }
             case 9:
-                if (!Unknown6D0) {
+                if (!mChallengeSent) {
                     applySettings();
                     showChallengeSent();
                     cBENetworkInterface* network =
                         static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
-                    cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+                    cBENetworkInterface::networkOpt.bIsRankedGame = mpRankedGameListBox->getCurrentEntryData() != 0;
                     network->submit();
-                    if (Unknown6DC->getCurrentEntryData()) {
+                    if (mpRankedGameListBox->getCurrentEntryData()) {
                         cBERules::mRules.MyRules.UnknownBit6 = 1;
                         cBERules::mRules.MyRules.UnknownBit7 = 1;
                         cBERules::mRules.MyRules.UnknownBit8 = 1;
@@ -482,19 +482,19 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                         newRace->setNumberAI(0);
                         newRace->submit();
                     } else {
-                        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
-                        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
-                        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
+                        cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(mpMultipliersListBox->getCurrentEntryData());
+                        cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(mpPowerUpsListBox->getCurrentEntryData());
+                        cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(mpPointIconsListBox->getCurrentEntryData());
                         cBENewRaceInterface* newRace =
                             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-                        newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
+                        newRace->setNumberAI(reinterpret_cast<int>(mpCPURidersListBox->getCurrentEntryData()));
                         newRace->submit();
                     }
                     LobbyMan::mLobbyMan->challengePlayer(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
                 }
                 break;
             case 10:
-                if (Unknown6D0) {
+                if (mChallengeSent) {
                     LobbyMan::mLobbyMan->cancelChallenge(0, 1);
                 }
                 mpEngine->getStateStack()->popToFloor();
@@ -502,28 +502,28 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
             }
             break;
         case 6:
-            LobbyMan::mLobbyMan->cancelChallenge(0, Unknown6D0);
+            LobbyMan::mLobbyMan->cancelChallenge(0, mChallengeSent);
             mpEngine->getStateStack()->popToFloor();
             break;
         case 9:
-            if (widget == Unknown6DC) {
+            if (widget == mpRankedGameListBox) {
                 cBENetworkInterface* network =
                     static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
-                cBENetworkInterface::networkOpt.bIsRankedGame = Unknown6DC->getCurrentEntryData() != 0;
+                cBENetworkInterface::networkOpt.bIsRankedGame = mpRankedGameListBox->getCurrentEntryData() != 0;
                 network->submit();
-                setRankedSettings(Unknown6DC->getCurrentEntryData() != 0);
-                lockSettings(Unknown6D0);
-            } else if (widget == Unknown6E8) {
-                cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(Unknown6E8->getCurrentEntryData());
-            } else if (widget == Unknown6E4) {
-                cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(Unknown6E4->getCurrentEntryData());
-            } else if (widget == Unknown6EC) {
-                cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(Unknown6EC->getCurrentEntryData());
-            } else if (widget == Unknown6E0) {
+                setRankedSettings(mpRankedGameListBox->getCurrentEntryData() != 0);
+                lockSettings(mChallengeSent);
+            } else if (widget == mpMultipliersListBox) {
+                cBERules::mRules.MyRules.UnknownBit6 = reinterpret_cast<int>(mpMultipliersListBox->getCurrentEntryData());
+            } else if (widget == mpPowerUpsListBox) {
+                cBERules::mRules.MyRules.UnknownBit8 = reinterpret_cast<int>(mpPowerUpsListBox->getCurrentEntryData());
+            } else if (widget == mpPointIconsListBox) {
+                cBERules::mRules.MyRules.UnknownBit7 = reinterpret_cast<int>(mpPointIconsListBox->getCurrentEntryData());
+            } else if (widget == mpCPURidersListBox) {
                 cBENewRaceInterface* newRace =
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-                newRace->setNumberAI(reinterpret_cast<int>(Unknown6E0->getCurrentEntryData()));
-                gNetChallengePending.mNumAIRidersToPreselect = reinterpret_cast<int>(Unknown6E0->getCurrentEntryData());
+                newRace->setNumberAI(reinterpret_cast<int>(mpCPURidersListBox->getCurrentEntryData()));
+                gNetChallengePending.mNumAIRidersToPreselect = reinterpret_cast<int>(mpCPURidersListBox->getCurrentEntryData());
                 newRace->submit();
             }
             break;
@@ -576,45 +576,45 @@ void cFEStateChallengePopup::lockSettings(bool locked)
     }
     pair = mpScreen->getObjectByHashName(GetHashValue32("PairNumCPURiders"));
     if (pair != 0) {
-        Unknown6E0->setStatic(locked);
+        mpCPURidersListBox->setStatic(locked);
         pair->setStatic(locked);
         if (!locked) {
-            pair->setStatic(Unknown6D8->Unknown00 == 0 || ranked);
-            Unknown6E0->setStatic(Unknown6D8->Unknown00 == 0 || ranked);
+            pair->setStatic(mpEventOptions->Unknown00 == 0 || ranked);
+            mpCPURidersListBox->setStatic(mpEventOptions->Unknown00 == 0 || ranked);
         }
     }
     pair = mpScreen->getObjectByHashName(GetHashValue32("PairPowerUps"));
     if (pair != 0) {
         pair->setStatic(locked);
-        Unknown6E4->setStatic(locked);
+        mpPowerUpsListBox->setStatic(locked);
         if (!locked) {
-            Unknown6E4->setStatic(Unknown6D8->Unknown04 == 0 || ranked);
-            pair->setStatic(Unknown6D8->Unknown04 == 0 || ranked);
+            mpPowerUpsListBox->setStatic(mpEventOptions->Unknown04 == 0 || ranked);
+            pair->setStatic(mpEventOptions->Unknown04 == 0 || ranked);
         }
     }
     pair = mpScreen->getObjectByHashName(GetHashValue32("PairMultipliers"));
     if (pair != 0) {
         pair->setStatic(locked);
-        Unknown6E8->setStatic(locked);
+        mpMultipliersListBox->setStatic(locked);
         if (!locked) {
-            Unknown6E8->setStatic(Unknown6D8->Unknown0C == 0 || ranked);
-            pair->setStatic(Unknown6D8->Unknown0C == 0 || ranked);
+            mpMultipliersListBox->setStatic(mpEventOptions->Unknown0C == 0 || ranked);
+            pair->setStatic(mpEventOptions->Unknown0C == 0 || ranked);
         }
     }
     pair = mpScreen->getObjectByHashName(GetHashValue32("PairPointIcons"));
     if (pair != 0) {
         pair->setStatic(locked);
-        Unknown6EC->setStatic(locked);
+        mpPointIconsListBox->setStatic(locked);
         if (!locked) {
-            Unknown6EC->setStatic(Unknown6D8->Unknown08 == 0 || ranked);
-            pair->setStatic(Unknown6D8->Unknown08 == 0 || ranked);
+            mpPointIconsListBox->setStatic(mpEventOptions->Unknown08 == 0 || ranked);
+            pair->setStatic(mpEventOptions->Unknown08 == 0 || ranked);
         }
     }
     pair = mpScreen->getObjectByHashName(GetHashValue32("Textselectevent"));
     if (pair != 0) {
         pair->setStatic(locked);
     }
-    Unknown6DC->setStatic(locked);
+    mpRankedGameListBox->setStatic(locked);
 }
 #endif
 
@@ -625,32 +625,32 @@ void cFEStateChallengePopup::setRankedSettings(bool ranked)
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (ranked) {
-        Unknown6E4->setCurrentEntryByIndex(1);
-        Unknown6E8->setCurrentEntryByIndex(1);
-        Unknown6EC->setCurrentEntryByIndex(1);
-        Unknown6E0->setCurrentEntryByIndex(0);
+        mpPowerUpsListBox->setCurrentEntryByIndex(1);
+        mpMultipliersListBox->setCurrentEntryByIndex(1);
+        mpPointIconsListBox->setCurrentEntryByIndex(1);
+        mpCPURidersListBox->setCurrentEntryByIndex(0);
     } else {
-        if (Unknown6D8->Unknown04) {
-            Unknown6E4->setCurrentEntryByIndex(cBERules::getUnknownBit8());
+        if (mpEventOptions->Unknown04) {
+            mpPowerUpsListBox->setCurrentEntryByIndex(cBERules::getUnknownBit8());
         } else {
-            Unknown6E4->setCurrentEntryByIndex(1);
+            mpPowerUpsListBox->setCurrentEntryByIndex(1);
         }
-        if (Unknown6D8->Unknown0C) {
-            Unknown6E8->setCurrentEntryByIndex(cBERules::getUnknownBit6());
+        if (mpEventOptions->Unknown0C) {
+            mpMultipliersListBox->setCurrentEntryByIndex(cBERules::getUnknownBit6());
         } else {
-            Unknown6E8->setCurrentEntryByIndex(1);
+            mpMultipliersListBox->setCurrentEntryByIndex(1);
         }
-        if (Unknown6D8->Unknown08) {
-            Unknown6EC->setCurrentEntryByIndex(cBERules::getUnknownBit7());
+        if (mpEventOptions->Unknown08) {
+            mpPointIconsListBox->setCurrentEntryByIndex(cBERules::getUnknownBit7());
         } else {
-            Unknown6EC->setCurrentEntryByIndex(1);
+            mpPointIconsListBox->setCurrentEntryByIndex(1);
         }
         if (newRace->getGameEvent()) {
             newRace->setNumberAI(0);
             newRace->submit();
-            Unknown6E0->setCurrentEntryByIndex(0);
+            mpCPURidersListBox->setCurrentEntryByIndex(0);
         } else {
-            Unknown6E0->setCurrentEntryByIndex(gNetChallengePending.mNumAIRidersToPreselect);
+            mpCPURidersListBox->setCurrentEntryByIndex(gNetChallengePending.mNumAIRidersToPreselect);
         }
     }
 }
@@ -785,7 +785,7 @@ INCLUDE_ASM("fe/festatenetchallenge", showChallengeSent__22cFEStateChallengePopu
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::showChallengeSent()
 {
-    Unknown6D0 = true;
+    mChallengeSent = true;
     cUIText* title = static_cast<cUIText*>(
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
@@ -805,7 +805,7 @@ INCLUDE_ASM("fe/festatenetchallenge", showChallengeOptions__22cFEStateChallengeP
 #ifdef SKIP_ASM
 void cFEStateChallengePopup::showChallengeOptions()
 {
-    Unknown6D0 = false;
+    mChallengeSent = false;
     cUIText* title = static_cast<cUIText*>(
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
@@ -846,8 +846,8 @@ void cFEStateChallengePopup::fillSettingsText(cBENewRaceInterface* newRace, cUIS
                     static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
                 race->setNumberAI(0);
                 race->submit();
-                Unknown6E0->setCurrentEntryByIndex(0);
-                Unknown6E0->setStatic(true);
+                mpCPURidersListBox->setCurrentEntryByIndex(0);
+                mpCPURidersListBox->setStatic(true);
             }
             text->setAsciiString(newRace->getEventName());
         }
@@ -1729,7 +1729,7 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
     if (mpScreen) {
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextPlayerName")));
         if (text) {
-            text->setAsciiString(LobbyMan::mLobbyMan->Unknown80);
+            text->setAsciiString(LobbyMan::mLobbyMan->currentpersona);
             text->setVisible(true);
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextChallengerName")));
@@ -1908,16 +1908,16 @@ cFEStateChatRoom::cFEStateChatRoom(cUIEngine* engine)
     mHashName = 0x3D;
     Unknown6F8 = 0;
     for (int i = 0; i < 2; i++) {
-        Unknown6FC[i] = 0;
-        Unknown704[i] = 0;
+        mpMenus[i] = 0;
+        mMenuSelection[i] = 0;
     }
     Unknown6EC = 0;
-    Unknown6F0 = 0;
-    Unknown6F4 = 0;
+    mpChatTextScroll = 0;
+    mpChatScrollBar = 0;
     tARGB colour;
     colour.set(1.0f, 1.0f, 1.0f, 1.0f);
-    Unknown72C = colour;
-    strcpy(Unknown70C, LobbyMan::mLobbyMan->Unknown80);
+    mChatColour = colour;
+    strcpy(mRoomName, LobbyMan::mLobbyMan->currentpersona);
 }
 #endif
 
@@ -1937,20 +1937,20 @@ void cFEStateChatRoom::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         fillPlayerList(1);
-        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
-        Unknown6F0->mAttrTextScroll.mMode = 1;
-        Unknown6F0->setInputMap(1);
-        Unknown6F0->mSelectedColour = Unknown72C;
-        Unknown6F0->mpScrollBar = Unknown6F4;
+        selectPlayer(LobbyMan::mLobbyMan->currentpersona);
+        mpChatTextScroll->mAttrTextScroll.mMode = 1;
+        mpChatTextScroll->setInputMap(1);
+        mpChatTextScroll->mSelectedColour = mChatColour;
+        mpChatTextScroll->mpScrollBar = mpChatScrollBar;
         cUIThing* up = mpScreen->getObjectByHashName(GetHashValue32("ChatUpArrow"));
         cUIThing* down = mpScreen->getObjectByHashName(GetHashValue32("ChatDownArrow"));
         cUIThing* outline = mpScreen->getObjectByHashName(GetHashValue32("slideroutline2"));
-        Unknown6F4->mpUpArrow = up;
-        Unknown6F4->mpDownArrow = down;
-        Unknown6F4->setUpHighlight("hlu2");
-        Unknown6F4->setDownHighlight("hld2");
-        Unknown6F4->mpHideOnEmpty = outline;
-        Unknown6F4->mUnknown88 = 2;
+        mpChatScrollBar->mpUpArrow = up;
+        mpChatScrollBar->mpDownArrow = down;
+        mpChatScrollBar->setUpHighlight("hlu2");
+        mpChatScrollBar->setDownHighlight("hld2");
+        mpChatScrollBar->mpHideOnEmpty = outline;
+        mpChatScrollBar->mUnknown88 = 2;
         cUIThing* up2 = mpScreen->getObjectByHashName(GetHashValue32("UpArrow"));
         cUIThing* down2 = mpScreen->getObjectByHashName(GetHashValue32("DownArrow"));
         cUIThing* outline2 = mpScreen->getObjectByHashName(GetHashValue32("slideroutline1"));
@@ -2004,13 +2004,13 @@ void cFEStateChatRoom::fillPlayerList(int arg)
             menu->setScrollableMenu(count);
         }
         if (count < 7) {
-            Unknown704[0] = 0;
+            mMenuSelection[0] = 0;
         }
         char itemName[] = "PlayerListItem00";
         cBXString player;
         int flag = 0;
         for (int i = 5; i >= 0; i--) {
-            int index = Unknown704[0] + i;
+            int index = mMenuSelection[0] + i;
             sprintf(itemName, "PlayerListItem%02d", i);
             cUIText* item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(itemName)));
             tARGB colour;
@@ -2023,7 +2023,7 @@ void cFEStateChatRoom::fillPlayerList(int arg)
                     if (!LobbyMan::mLobbyMan->getCurrentRoomName()) {
                         gotoState(new ("cFEStateLobbyMenu", 0, 0) cFEStateLobbyMenu(mpEngine));
                     }
-                    static_cast<cUIText*>(Unknown6E8)->setUnicodeString(title);
+                    static_cast<cUIText*>(mpRoomNameText)->setUnicodeString(title);
                 }
             } else {
                 player = D_004A1390;
@@ -2032,7 +2032,7 @@ void cFEStateChatRoom::fillPlayerList(int arg)
             item->setMiscData(index);
         }
         if (arg) {
-            selectPlayer(Unknown70C);
+            selectPlayer(mRoomName);
         }
         updatePlayerList();
     }
@@ -2084,7 +2084,7 @@ void cFEStateChatRoom::showPlayerInfo(int player)
 {
     int flag = 0;
     cBXString name(LobbyMan::mLobbyMan->getUserName(player, &flag));
-    strcpy(Unknown70C, name);
+    strcpy(mRoomName, name);
     if (!mpScreen) {
         return;
     }
@@ -2176,16 +2176,16 @@ INCLUDE_ASM("fe/festatenetchallenge", addChatMessage__16cFEStateChatRoomP12tChat
 #ifdef SKIP_ASM
 void cFEStateChatRoom::addChatMessage(tChatMessage* message)
 {
-    if (mpScreen && Unknown6F0) {
-        unsigned short lineSize = Unknown6F0->mLineSize;
-        unsigned short selected = Unknown6F0->mSelectedIndex;
-        unsigned short linesOffset = Unknown6F0->mLinesOffset;
+    if (mpScreen && mpChatTextScroll) {
+        unsigned short lineSize = mpChatTextScroll->mLineSize;
+        unsigned short selected = mpChatTextScroll->mSelectedIndex;
+        unsigned short linesOffset = mpChatTextScroll->mLinesOffset;
         bool empty = lineSize == 0;
-        cBXString line(message->Unknown08);
+        cBXString line(message->Name);
         line += ": ";
-        line += message->Unknown0C;
-        Unknown6F0->addAsciiString(line);
-        keepScrollPosition(Unknown6F0, 0x40, 6, lineSize, selected, linesOffset, empty, true);
+        line += message->Text;
+        mpChatTextScroll->addAsciiString(line);
+        keepScrollPosition(mpChatTextScroll, 0x40, 6, lineSize, selected, linesOffset, empty, true);
     }
 }
 #endif
@@ -2213,7 +2213,7 @@ void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
 {
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("TextRoomName")) {
-        Unknown6E8 = widget;
+        mpRoomNameText = widget;
         widget->setVisible(true);
     } else if (hashName == GetHashValue32("TextChatWindowTitle")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_235MessageHistory"));
@@ -2233,10 +2233,10 @@ void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
         } else {
             static_cast<cUIMenu*>(widget)->setScrollableMenu(count);
         }
-        Unknown6FC[0] = static_cast<cUIMenu*>(widget);
+        mpMenus[0] = static_cast<cUIMenu*>(widget);
     } else if (hashName == GetHashValue32("MenuChat")) {
         widget->setFocus(true);
-        Unknown6FC[1] = static_cast<cUIMenu*>(widget);
+        mpMenus[1] = static_cast<cUIMenu*>(widget);
     } else if (hashName == GetHashValue32("Txt_Select")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_BTNSelect"));
     } else if (hashName == GetHashValue32("Txt_Options")) {
@@ -2249,16 +2249,16 @@ void cFEStateChatRoom::onWidgetCreate(cUIThing* widget)
         Unknown6EC = static_cast<cUIScrollBar*>(widget);
         widget->mAttr.mOrientation = 1;
     } else if (hashName == GetHashValue32("TextScrollChat")) {
-        Unknown6F0 = static_cast<cUITextScroll*>(widget);
+        mpChatTextScroll = static_cast<cUITextScroll*>(widget);
     } else if (hashName == GetHashValue32("slider2")) {
-        Unknown6F4 = static_cast<cUIScrollBar*>(widget);
+        mpChatScrollBar = static_cast<cUIScrollBar*>(widget);
         widget->mAttr.mOrientation = 1;
     }
     for (int i = 0; i < 6; i++) {
         char name[0x20];
         sprintf(name, "quality%d", i + 1);
         if (hashName == GetHashValue32(name)) {
-            Unknown6D0[i] = widget;
+            mpQualityIcons[i] = widget;
             break;
         }
     }
@@ -2450,14 +2450,14 @@ bool cFEStateChatRoom::onGainTransition(bool gain)
 {
     if (gain) {
         Unknown6EC->setScrollVisibile(false);
-        Unknown6F4->setScrollVisibile(false);
-        cUIMenu** menus = Unknown6FC;
+        mpChatScrollBar->setScrollVisibile(false);
+        cUIMenu** menus = mpMenus;
         for (int i = 0; i < 2; i++) {
             if (menus[i]) {
                 menus[i]->setFocus(true);
             }
         }
-        selectPlayer(LobbyMan::mLobbyMan->Unknown80);
+        selectPlayer(LobbyMan::mLobbyMan->currentpersona);
     }
     return false;
 }
@@ -2477,12 +2477,12 @@ INCLUDE_ASM("fe/festatenetchallenge", onWidgetMenu__16cFEStateChatRoomP7cUIMenuU
 int cFEStateChatRoom::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data)
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
-        if (menu == Unknown6FC[0]) {
-            Unknown704[0] = data;
+        if (menu == mpMenus[0]) {
+            mMenuSelection[0] = data;
             fillPlayerList(0);
             return defaultWidgetMenuResult();
-        } else if (menu == Unknown6FC[1]) {
-            Unknown704[1] = data;
+        } else if (menu == mpMenus[1]) {
+            mMenuSelection[1] = data;
         }
     }
     return defaultWidgetMenuResult();
@@ -2638,7 +2638,7 @@ int cFEStateChatRoom::onNetEvent(int event, void* data)
     switch (event) {
     case 0xE0: {
         char name[0x20];
-        strcpy(name, Unknown70C);
+        strcpy(name, mRoomName);
         fillPlayerList(1);
         selectPlayer(name);
         break;
@@ -2694,20 +2694,20 @@ void cFEStateChatRoom::updatePlayerList()
     int numPlayers = LobbyMan::mLobbyMan->getUserCount();
     for (int i = 0; i < 6; i++) {
         char name[0x20];
-        int player = Unknown704[0] + i;
+        int player = mMenuSelection[0] + i;
         sprintf(name, "PlayerListItem%02d", i);
         if (player < numPlayers) {
             int hidden = LobbyMan::mLobbyMan->isPlayerInGame(player);
-            Unknown6D0[i]->setVisible(true);
+            mpQualityIcons[i]->setVisible(true);
             if (hidden) {
-                Unknown6D0[i]->setVisible(false);
+                mpQualityIcons[i]->setVisible(false);
             } else {
                 tRoomPlayer info;
                 LobbyMan::mLobbyMan->getUserInfo(player, &info);
                 showConnectionQuality(mpScreen, i, info.Unknown10);
             }
         } else {
-            Unknown6D0[i]->setVisible(false);
+            mpQualityIcons[i]->setVisible(false);
         }
     }
 }
@@ -2723,7 +2723,7 @@ void cFEStateChatRoom::fillPlayerRow(int item, bool unknown)
     }
     sprintf(name, "PlayerListItem%02d", item);
     cUIThing* entry = mpScreen->getObjectByHashName(GetHashValue32(name));
-    Unknown6EC->setValues(Unknown704[0], 6, LobbyMan::mLobbyMan->getUserCount());
+    Unknown6EC->setValues(mMenuSelection[0], 6, LobbyMan::mLobbyMan->getUserCount());
     if (entry == 0) {
         if (item >= 0) {
             if (item < 6) {

@@ -400,7 +400,7 @@ int cFEStateNetAccountMem::getStepForOption(int code)
 INCLUDE_ASM("fe/festatenetcreate", __19cFEStateCreateStep1P9cUIEnginePv);
 #ifdef SKIP_ASM
 cFEStateCreateStep1::cFEStateCreateStep1(cUIEngine* engine, void* unknown)
-    : cFEStateNet(engine, 0), Unknown6F0(0)
+    : cFEStateNet(engine, 0), mpContinueText(0)
 {
     if (unknown) {
         setHashName(0x4D);
@@ -449,8 +449,8 @@ bool cFEStateCreateStep1::onGainTransition(bool first)
         updateShareInfoList();
         updateInformList();
         backupAccount();
-        if (Unknown6F0) {
-            Unknown6F0->setStatic(!isFormComplete());
+        if (mpContinueText) {
+            mpContinueText->setStatic(!isFormComplete());
         }
     }
     return false;
@@ -481,7 +481,7 @@ void cFEStateCreateStep1::onWidgetCreate(cUIThing* widget)
         } else {
             static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_CMNSubmit"));
         }
-        Unknown6F0 = widget;
+        mpContinueText = widget;
     }
 }
 #endif
@@ -523,17 +523,17 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
     switch (event) {
     case cUIState::kONCHANGE:
         if (widget->getHashName() == GetHashValue32("LBInformYesNo") && widget) {
-            mpAccount->Unknown38 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
+            mpAccount->Inform = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
         }
         if (widget->getHashName() == GetHashValue32("LBShareInfoYesNo") && widget) {
-            mpAccount->Unknown3C = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
+            mpAccount->ShareInfo = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
         }
         break;
     case cUIState::kONNEXT:
         if (widget->getHashName() == GetHashValue32("StaticAccountName")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
             if (text) {
-                openKeyboard(text, GetHashValue32("kT_210AccountName"), mpAccount->Unknown00, false, 10, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210AccountName"), mpAccount->Name, false, 10, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->mbDisableForFirst = true;
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_SPACE, true, eKeyStateType_Both);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
@@ -541,20 +541,20 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else if (widget->getHashName() == GetHashValue32("StaticPassword")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
             if (text) {
-                openKeyboard(text, GetHashValue32("kT_210Password"), mpAccount->Unknown04, true, 11, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210Password"), mpAccount->Password, true, 11, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticConfirmPassword")) {
             cUIText* text
                 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
             if (text) {
-                openKeyboard(text, GetHashValue32("kT_210ConfirmPassword"), mpAccount->Unknown08, true, 12, 0x10);
+                openKeyboard(text, GetHashValue32("kT_210ConfirmPassword"), mpAccount->ConfirmPassword, true, 12, 0x10);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticEmail")) {
             cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterEmail")));
             if (text) {
-                openKeyboard(text, GetHashValue32("kT_210EmailAddress"), mpAccount->Unknown0C, false, 13, 0x32);
+                openKeyboard(text, GetHashValue32("kT_210EmailAddress"), mpAccount->Mail, false, 13, 0x32);
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (widget->getHashName() == GetHashValue32("StaticContinue")) {
@@ -580,8 +580,8 @@ void cFEStateCreateStep1::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONKEYBOARDEND:
         takeKeyboardText();
-        if (Unknown6F0) {
-            Unknown6F0->setStatic(!isFormComplete());
+        if (mpContinueText) {
+            mpContinueText->setStatic(!isFormComplete());
         }
         break;
     case cUIState::kONMISC: {
@@ -630,7 +630,7 @@ void cFEStateCreateStep1::onSaveAccountPopupEvent(cUIState* popup, unsigned int 
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
-            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
+            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Name, mpAccount->Password);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -749,10 +749,10 @@ bool cFEStateCreateStep1::isFormComplete()
 {
     tNetAccount* account = mpAccount;
     bool ok = true;
-    ok = ok && hasText(account->Unknown00);
-    ok = ok && hasText(account->Unknown04);
-    ok = ok && hasText(account->Unknown08);
-    ok = ok && hasText(account->Unknown0C);
+    ok = ok && hasText(account->Name);
+    ok = ok && hasText(account->Password);
+    ok = ok && hasText(account->ConfirmPassword);
+    ok = ok && hasText(account->Mail);
     return ok;
 }
 #endif
@@ -763,7 +763,7 @@ void cFEStateCreateStep1::updateAccountName()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterAccountName")));
     if (text) {
-        text->setAsciiString(mpAccount->Unknown00);
+        text->setAsciiString(mpAccount->Name);
     }
 }
 #endif
@@ -774,7 +774,7 @@ void cFEStateCreateStep1::updatePassword()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterPassword")));
     if (text) {
-        maskPassword(mpAccount->Unknown04);
+        maskPassword(mpAccount->Password);
         text->setAsciiString(Unknown05C);
     }
 }
@@ -786,7 +786,7 @@ void cFEStateCreateStep1::updateConfirmPassword()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterConfirmPassword")));
     if (text) {
-        maskPassword(mpAccount->Unknown08);
+        maskPassword(mpAccount->ConfirmPassword);
         text->setAsciiString(Unknown05C);
     }
 }
@@ -797,8 +797,8 @@ INCLUDE_ASM("fe/festatenetcreate", updateEmail__19cFEStateCreateStep1);
 void cFEStateCreateStep1::updateEmail()
 {
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterEmail")));
-    if (text && mpAccount->Unknown0C.length()) {
-        setClippedText(text, mpAccount->Unknown0C);
+    if (text && mpAccount->Mail.length()) {
+        setClippedText(text, mpAccount->Mail);
     }
 }
 #endif
@@ -810,7 +810,7 @@ void cFEStateCreateStep1::updateInformList()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBInformYesNo")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->Unknown38 != 0)), &index);
+        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->Inform != 0)), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -823,7 +823,7 @@ void cFEStateCreateStep1::updateShareInfoList()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBShareInfoYesNo")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->Unknown3C != 0)), &index);
+        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->ShareInfo != 0)), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -840,25 +840,25 @@ void cFEStateCreateStep1::takeKeyboardText()
             maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
             Unknown6A4->setAsciiString(Unknown05C);
         }
-        mpAccount->Unknown04 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->Password = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
         break;
     case 0xC: // password, again
         if (Unknown6A4) {
             maskPassword(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
             Unknown6A4->setAsciiString(Unknown05C);
         }
-        mpAccount->Unknown08 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->ConfirmPassword = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
         break;
     case 0xA: // account name
         if (Unknown6A4) {
             Unknown6A4->setAsciiString(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
         }
-        mpAccount->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        mpAccount->Name = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
         break;
     case 0xD: // e-mail
-        mpAccount->Unknown0C = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
-        if (mpAccount->Unknown0C.length()) {
-            setClippedText(Unknown6A4, mpAccount->Unknown0C);
+        mpAccount->Mail = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+        if (mpAccount->Mail.length()) {
+            setClippedText(Unknown6A4, mpAccount->Mail);
         }
         break;
     }
@@ -913,7 +913,7 @@ bool cFEStateCreateStep1::validateEmail()
 {
     cPopupInfo info;
     bool valid = true;
-    int length = strlen(mpAccount->Unknown0C);
+    int length = strlen(mpAccount->Mail);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
@@ -931,7 +931,7 @@ bool cFEStateCreateStep1::validateEmail()
         popup->info.miMiscData = 0x80D;
         showPopup(popup);
         valid = false;
-    } else if (!isEmailValid(mpAccount->Unknown0C)) {
+    } else if (!isEmailValid(mpAccount->Mail)) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailInvalid"));
@@ -968,7 +968,7 @@ bool cFEStateCreateStep1::validateAccountName()
 {
     cPopupInfo info;
     bool valid = true;
-    int length = strlen(mpAccount->Unknown00);
+    int length = strlen(mpAccount->Name);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
@@ -985,7 +985,7 @@ bool cFEStateCreateStep1::validateAccountName()
         popup->info.miMiscData = 0x80D;
         showPopup(popup);
         valid = false;
-    } else if (mpAccount->Unknown00[0] >= '1' && mpAccount->Unknown00[0] <= '8') {
+    } else if (mpAccount->Name[0] >= '1' && mpAccount->Name[0] <= '8') {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
@@ -995,7 +995,7 @@ bool cFEStateCreateStep1::validateAccountName()
         valid = false;
     } else {
         for (int i = 0; i < length; i++) {
-            char c = mpAccount->Unknown00[i];
+            char c = mpAccount->Name[i];
             if (c != ' ' && !isInRange(c, '0', '9') && !isInRange(c, 'a', 'z') && !isInRange(c, 'A', 'Z')) {
                 cScreenPopup* popup = createPopup();
                 popup->info.setPopupType(1);
@@ -1029,7 +1029,7 @@ bool cFEStateCreateStep1::validatePassword()
 {
     cPopupInfo info;
     bool valid = true;
-    int length = strlen(mpAccount->Unknown04);
+    int length = strlen(mpAccount->Password);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
@@ -1046,7 +1046,7 @@ bool cFEStateCreateStep1::validatePassword()
         popup->info.miMiscData = 0x80D;
         showPopup(popup);
         valid = false;
-    } else if (strcmp(mpAccount->Unknown04, mpAccount->Unknown08) != 0) {
+    } else if (strcmp(mpAccount->Password, mpAccount->ConfirmPassword) != 0) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMatch"));
@@ -1088,19 +1088,19 @@ INCLUDE_ASM("fe/festatenetcreate", backupAccount__19cFEStateCreateStep1);
 void cFEStateCreateStep1::backupAccount()
 {
     if (!Unknown6EC) {
-        Unknown6D4 = mpAccount->Unknown04;
-        Unknown6D8 = mpAccount->Unknown08;
-        Unknown6DC = mpAccount->Unknown0C;
-        Unknown6E0 = mpAccount->Unknown38;
-        Unknown6E4 = mpAccount->Unknown3C;
+        mOldPassword = mpAccount->Password;
+        mOldConfirmPassword = mpAccount->ConfirmPassword;
+        mOldMail = mpAccount->Mail;
+        mOldInform = mpAccount->Inform;
+        mOldShareInfo = mpAccount->ShareInfo;
     } else {
-        Unknown6D4.release();
-        Unknown6D8.release();
-        Unknown6DC.release();
+        mOldPassword.release();
+        mOldConfirmPassword.release();
+        mOldMail.release();
     }
-    mpAccount->Unknown4C = 0;
-    mpAccount->Unknown44 = 0;
-    mpAccount->Unknown48 = 0;
+    mpAccount->MailChanged = 0;
+    mpAccount->PasswordChanged = 0;
+    mpAccount->SpamChanged = 0;
 }
 #endif
 
@@ -1109,11 +1109,11 @@ INCLUDE_ASM("fe/festatenetcreate", copyFieldsToAccount__19cFEStateCreateStep1);
 // Copies the edited fields into the account.
 void cFEStateCreateStep1::copyFieldsToAccount()
 {
-    mpAccount->Unknown04 = Unknown6D4;
-    mpAccount->Unknown08 = Unknown6D8;
-    mpAccount->Unknown0C = Unknown6DC;
-    mpAccount->Unknown38 = Unknown6E0;
-    mpAccount->Unknown3C = Unknown6E4;
+    mpAccount->Password = mOldPassword;
+    mpAccount->ConfirmPassword = mOldConfirmPassword;
+    mpAccount->Mail = mOldMail;
+    mpAccount->Inform = mOldInform;
+    mpAccount->ShareInfo = mOldShareInfo;
 }
 #endif
 
@@ -1122,7 +1122,7 @@ INCLUDE_ASM("fe/festatenetcreate", submitChanges__19cFEStateCreateStep1);
 void cFEStateCreateStep1::submitChanges()
 {
     checkAccountChanges();
-    if (!mpAccount->Unknown4C && !mpAccount->Unknown44 && !mpAccount->Unknown48) {
+    if (!mpAccount->MailChanged && !mpAccount->PasswordChanged && !mpAccount->SpamChanged) {
         gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(getEngine()));
     } else {
         cScreenPopup* popup = createPopup();
@@ -1141,14 +1141,14 @@ INCLUDE_ASM("fe/festatenetcreate", checkAccountChanges__19cFEStateCreateStep1);
 #ifdef SKIP_ASM
 void cFEStateCreateStep1::checkAccountChanges()
 {
-    if (strcmp(mpAccount->Unknown04, Unknown6D4)) {
-        mpAccount->Unknown44 = 1;
+    if (strcmp(mpAccount->Password, mOldPassword)) {
+        mpAccount->PasswordChanged = 1;
     }
-    if (strcmp(mpAccount->Unknown0C, Unknown6DC)) {
-        mpAccount->Unknown4C = 1;
+    if (strcmp(mpAccount->Mail, mOldMail)) {
+        mpAccount->MailChanged = 1;
     }
-    if (mpAccount->Unknown38 != Unknown6E0 || mpAccount->Unknown3C != Unknown6E4) {
-        mpAccount->Unknown48 = 1;
+    if (mpAccount->Inform != mOldInform || mpAccount->ShareInfo != mOldShareInfo) {
+        mpAccount->SpamChanged = 1;
     }
 }
 #endif
@@ -1172,7 +1172,7 @@ void cFEStateCreateStep2::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    mpAccount->Unknown40 = 0;
+    mpAccount->Legal = 0;
     Unknown6DC = 0;
     updateMonth();
     updateDay();
@@ -1218,31 +1218,31 @@ void cFEStateCreateStep2::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONCHANGE:
         if (Unknown6D4) {
             if (widget->getHashName() == GetHashValue32("LBMonth")) {
-                mpAccount->Unknown28 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+                mpAccount->BirthMonth = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
                 cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
                 if (days) {
-                    initDayList(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                    initDayList(days, mpAccount->BirthMonth, mpAccount->BirthYear, mpAccount->BirthDay);
                 }
             }
             if (widget->getHashName() == GetHashValue32("LBYear")) {
-                mpAccount->Unknown30 = static_cast<cUIListBox*>(widget)->mCurrentEntry + 0x76C;
+                mpAccount->BirthYear = static_cast<cUIListBox*>(widget)->mCurrentEntry + 0x76C;
                 char text[16];
-                sprintf(text, "%d", mpAccount->Unknown30);
+                sprintf(text, "%d", mpAccount->BirthYear);
                 static_cast<cUIListBox*>(widget)->setEntryByAsciiString(0, text, 0);
-                mpAccount->Unknown10.release();
+                mpAccount->ParentMail.release();
                 cUIListBox* days = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
                 if (days) {
-                    initDayList(days, mpAccount->Unknown28, mpAccount->Unknown30, mpAccount->Unknown2C);
+                    initDayList(days, mpAccount->BirthMonth, mpAccount->BirthYear, mpAccount->BirthDay);
                 }
             }
             if (widget->getHashName() == GetHashValue32("LBDay")) {
-                mpAccount->Unknown2C = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+                mpAccount->BirthDay = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
             }
             if (widget->getHashName() == GetHashValue32("LBGender")) {
-                mpAccount->Unknown34 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
+                mpAccount->Gender = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
             }
             if (widget->getHashName() == GetHashValue32("LBLegalYesNo")) {
-                mpAccount->Unknown40 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
+                mpAccount->Legal = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData()) == 1;
             }
         }
         break;
@@ -1399,7 +1399,7 @@ void cFEStateCreateStep2::onSubmitError(void* data)
         checkAge(reply->Unknown0C);
         break;
     case 0x706D616C: // 'pmal'
-        if (mpAccount->Unknown10.length()) {
+        if (mpAccount->ParentMail.length()) {
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(1);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP211InvalidParentalEmail"));
@@ -1484,8 +1484,8 @@ void cFEStateCreateStep2::onAccountMemPopupEvent(cUIState* popup, unsigned int e
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
             showPopup(popup);
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Unknown00);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Unknown04);
+            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Name);
+            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Password);
             LobbyMan::mLobbyMan->authenticate();
         }
         Unknown6D8 = 0;
@@ -1516,7 +1516,7 @@ void cFEStateCreateStep2::onSubmitPopupEvent(cUIState* popup, unsigned int event
 {
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
-        mpAccount->Unknown10 = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
+        mpAccount->ParentMail = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
         submitAccount(0);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
@@ -1532,7 +1532,7 @@ void cFEStateCreateStep2::onSaveAccountPopupEvent(cUIState* popup, unsigned int 
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
-            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Unknown00, mpAccount->Unknown04);
+            cFEStateNetAccountMem(mpEngine, this, 1, mpAccount->Name, mpAccount->Password);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -1546,8 +1546,8 @@ void cFEStateCreateStep2::onSaveAccountPopupEvent(cUIState* popup, unsigned int 
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
         showPopup(popup);
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Unknown00);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Unknown04);
+        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(mpAccount->Name);
+        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(mpAccount->Password);
         LobbyMan::mLobbyMan->authenticate();
         break;
     }
@@ -1565,7 +1565,7 @@ void cFEStateCreateStep2::updateMonth()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBMonth")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(mpAccount->Unknown28), &index);
+        list->getEntryByData(reinterpret_cast<void*>(mpAccount->BirthMonth), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -1578,7 +1578,7 @@ void cFEStateCreateStep2::updateDay()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBDay")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(mpAccount->Unknown2C), &index);
+        list->getEntryByData(reinterpret_cast<void*>(mpAccount->BirthDay), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -1591,9 +1591,9 @@ void cFEStateCreateStep2::updateYear()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBYear")));
     if (list) {
         char year[16];
-        sprintf(year, "%d", mpAccount->Unknown30);
+        sprintf(year, "%d", mpAccount->BirthYear);
         list->setEntryByAsciiString(0, year, 0);
-        list->setCurrentEntryByIndex(mpAccount->Unknown30 - 0x6C);
+        list->setCurrentEntryByIndex(mpAccount->BirthYear - 0x6C);
     }
 }
 #endif
@@ -1605,7 +1605,7 @@ void cFEStateCreateStep2::updateGender()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBGender")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(mpAccount->Unknown34), &index);
+        list->getEntryByData(reinterpret_cast<void*>(mpAccount->Gender), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -1618,7 +1618,7 @@ void cFEStateCreateStep2::updateLegalList()
     cUIListBox* list = static_cast<cUIListBox*>(mpScreen->getObjectByHashName(GetHashValue32("LBLegalYesNo")));
     if (list) {
         unsigned char index = 0;
-        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->Unknown40 != 0)), &index);
+        list->getEntryByData(reinterpret_cast<void*>(static_cast<int>(mpAccount->Legal != 0)), &index);
         list->setCurrentEntryByIndex(index);
     }
 }
@@ -1697,7 +1697,7 @@ void cFEStateCreateStep2::initDayList(cUIListBox* list, int month, int year, int
     }
     if (days < day) {
         day = days;
-        mpAccount->Unknown2C = days;
+        mpAccount->BirthDay = days;
     }
     unsigned char index = 0;
     list->getEntryByData(reinterpret_cast<void*>(day), &index);
@@ -1790,7 +1790,7 @@ int cFEStateCreateStep2::checkAge(int age)
         popup->info.miMaxChars = 0x32;
         popup->info.setPopupTitle(GetHashValue32("kT_POPUPParentEmail"));
         popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_POPUPParentEmail"));
-        popup->info.setPopupEntryBoxInitial(mpAccount->Unknown10);
+        popup->info.setPopupEntryBoxInitial(mpAccount->ParentMail);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Age13to17"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x821;
@@ -1806,7 +1806,7 @@ INCLUDE_ASM("fe/festatenetcreate", checkLegalAccepted__19cFEStateCreateStep2);
 int cFEStateCreateStep2::checkLegalAccepted()
 {
     cPopupInfo info;
-    if (!mpAccount->Unknown40) {
+    if (!mpAccount->Legal) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211AcceptLegal"));
@@ -1896,10 +1896,10 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
                 static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             }
         } else if (mpAccount) {
-            Unknown6D8->Unknown00 = Unknown6D8->Unknown14[widget->getMiscData()];
+            Unknown6D8->Name = Unknown6D8->NameOptions[widget->getMiscData()];
             showSubmitting();
         } else {
-            submitPersona(Unknown6D8->Unknown14[widget->getMiscData()]);
+            submitPersona(Unknown6D8->NameOptions[widget->getMiscData()]);
         }
         break;
     case cUIState::kONPREV:
@@ -1916,7 +1916,7 @@ void cFEStateCreateDuplicate::onWidgetEvent(cUIThing* widget, unsigned int event
         break;
     case cUIState::kONKEYBOARDEND:
         if (mpAccount) {
-            Unknown6D8->Unknown00 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            Unknown6D8->Name = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
             showSubmitting();
         } else {
             submitPersona(static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
@@ -1996,8 +1996,8 @@ void cFEStateCreateDuplicate::fillNameChoices()
         sprintf(name, "SelectName%d", i);
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (text) {
-            if (i < Unknown6D8->Unknown24) {
-                text->setAsciiString(Unknown6D8->Unknown14[i]);
+            if (i < Unknown6D8->NumNameOptions) {
+                text->setAsciiString(Unknown6D8->NameOptions[i]);
                 text->setStatic(false);
             } else {
                 text->setAsciiString("");
@@ -2107,7 +2107,7 @@ void cFEStateCreateDuplicate::onSaveAccountPopupEvent(cUIState* popup, unsigned 
     case 0xF: {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetAccountMem* account = new ("cFEStateNetAccountMem", 0, 0)
-            cFEStateNetAccountMem(mpEngine, this, 1, Unknown6D8->Unknown00, Unknown6D8->Unknown04);
+            cFEStateNetAccountMem(mpEngine, this, 1, Unknown6D8->Name, Unknown6D8->Password);
         account->miMiscData = 0x82C;
         mpScreen->getEngine()->getStateStack()->pushPopup(account);
         break;
@@ -2121,8 +2121,8 @@ void cFEStateCreateDuplicate::onSaveAccountPopupEvent(cUIState* popup, unsigned 
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
         showPopup(popup);
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Unknown00);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Unknown04);
+        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Name);
+        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Password);
         LobbyMan::mLobbyMan->authenticate();
         break;
     }
@@ -2225,8 +2225,8 @@ void cFEStateCreateDuplicate::onAccountMemPopupEvent(cUIState* popup, unsigned i
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
             showPopup(popup);
-            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Unknown00);
-            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Unknown04);
+            LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown6D8->Name);
+            LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown6D8->Password);
             LobbyMan::mLobbyMan->authenticate();
         }
         Unknown6D4 = 0;
@@ -2244,22 +2244,22 @@ cFEStateLobbyMenu::cFEStateLobbyMenu(cUIEngine* engine)
     : cFEStateNet(engine, 0)
 {
     mHashName = 0x3C;
-    Unknown778 = 0;
-    Unknown6D0 = 0;
-    Unknown6D4 = 0;
+    mFirstPlayer = 0;
+    mpPlayersMenu = 0;
+    mpRoomMenusMenu = 0;
     for (int i = 0; i < 10; i++) {
-        Unknown6D8[i] = 0;
+        mpPlayerTexts[i] = 0;
     }
-    Unknown704 = 0;
+    mpInRoomText = 0;
     for (int j = 0; j < 4; j++) {
         mChannelLists[j] = 0;
         mChannelPairs[j] = 0;
-        Unknown730[j] = 0;
-        Unknown740[j] = 0;
-        Unknown750[j] = 0;
+        mpChannelArrows[j] = 0;
+        mpChannelLocks[j] = 0;
+        mChannelSelection[j] = 0;
     }
-    Unknown728 = 0;
-    Unknown72C = 0;
+    mpPlayerUpArrow = 0;
+    mpPlayerDownArrow = 0;
 }
 #endif
 
@@ -2311,7 +2311,7 @@ bool cFEStateLobbyMenu::onGainTransition(bool first)
             }
             list->setCurrentEntryByIndex(Unknown768);
         }
-        Unknown6D4->setSelectedByIndex(Unknown764);
+        mpRoomMenusMenu->setSelectedByIndex(Unknown764);
         getSelectedRoom(mChannelPairs[Unknown764]);
         showPlayerListArrows();
         showHighlight(mChannelPairs[Unknown764]);
@@ -2335,20 +2335,20 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
     char name[16];
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("MenuRoomMenus")) {
-        Unknown6D4 = static_cast<cUIMenu*>(widget);
+        mpRoomMenusMenu = static_cast<cUIMenu*>(widget);
     } else if (hashName == GetHashValue32("MenuPlayers")) {
-        Unknown6D0 = static_cast<cUIMenu*>(widget);
+        mpPlayersMenu = static_cast<cUIMenu*>(widget);
         static_cast<cUIMenu*>(widget)->setInputMap(1);
-        Unknown6D0->setFocus(true);
-        Unknown6D0->setScrollableMenu(1);
-        Unknown6D0->setWrap(false);
-        Unknown6D0->setOrientation(cUIThing::kORIENTATION_VERTICAL);
+        mpPlayersMenu->setFocus(true);
+        mpPlayersMenu->setScrollableMenu(1);
+        mpPlayersMenu->setWrap(false);
+        mpPlayersMenu->setOrientation(cUIThing::kORIENTATION_VERTICAL);
     } else if (hashName == GetHashValue32("TextVoiceChannel")) {
         static_cast<cUIText*>(widget)->setUnicodeStringByID(GetHashValue32("kT_231VoiceChannel"));
     } else if (hashName == GetHashValue32("3inroom")) {
-        Unknown704 = static_cast<cUIText*>(widget);
+        mpInRoomText = static_cast<cUIText*>(widget);
     } else if (hashName == GetHashValue32("TextCreateRoom")) {
-        Unknown700 = static_cast<cUIText*>(widget);
+        mpCreateRoomText = static_cast<cUIText*>(widget);
         widget->setMiscData(4);
     } else if (hashName == GetHashValue32("PairBeginner")) {
         mChannelPairs[0] = widget;
@@ -2363,21 +2363,21 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         mChannelPairs[3] = widget;
         widget->setMiscData(3);
     } else if (hashName == GetHashValue32("ArrowBeginner")) {
-        Unknown730[0] = widget;
+        mpChannelArrows[0] = widget;
         widget->setVisible(true);
     } else if (hashName == GetHashValue32("ArrowVoice")) {
-        Unknown730[1] = widget;
+        mpChannelArrows[1] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("ArrowAdvanced")) {
-        Unknown730[2] = widget;
+        mpChannelArrows[2] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("ArrowElite")) {
-        Unknown730[3] = widget;
+        mpChannelArrows[3] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("player up")) {
-        Unknown728 = widget;
+        mpPlayerUpArrow = widget;
     } else if (hashName == GetHashValue32("player down")) {
-        Unknown72C = widget;
+        mpPlayerDownArrow = widget;
     } else if (hashName == GetHashValue32("ListBoxBeginnerChannel")) {
         mChannelLists[0] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
@@ -2391,19 +2391,19 @@ void cFEStateLobbyMenu::onWidgetCreate(cUIThing* widget)
         mChannelLists[3] = static_cast<cUIListBox*>(widget);
         widget->setOrientation(cUIThing::kORIENTATION_HORIZONTAL);
     } else if (hashName == GetHashValue32("LockBeginner")) {
-        Unknown740[0] = widget;
+        mpChannelLocks[0] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("LockVoice")) {
-        Unknown740[1] = widget;
+        mpChannelLocks[1] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("LockAdvanced")) {
-        Unknown740[2] = widget;
+        mpChannelLocks[2] = widget;
         widget->setVisible(false);
     } else if (hashName == GetHashValue32("LockElite")) {
-        Unknown740[3] = widget;
+        mpChannelLocks[3] = widget;
         widget->setVisible(false);
     } else {
-        cUIText** slot = Unknown6D8;
+        cUIText** slot = mpPlayerTexts;
         int i;
         for (i = 0;; slot++, i++) {
             if (i >= 10) {
@@ -2480,11 +2480,11 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONCHANGE:
         for (int i = 0; i < 4; i++) {
             if (widget == mChannelLists[i]) {
-                Unknown750[i] = static_cast<cUIListBox*>(widget)->mCurrentEntry;
-                Unknown778 = 0;
+                mChannelSelection[i] = static_cast<cUIListBox*>(widget)->mCurrentEntry;
+                mFirstPlayer = 0;
                 Unknown774 = reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData());
                 bool locked = LobbyMan::mLobbyMan->isRoomLocked(Unknown774);
-                Unknown740[i]->setVisible(locked);
+                mpChannelLocks[i]->setVisible(locked);
                 LobbyMan::mLobbyMan->peekRoom(Unknown774);
                 break;
             }
@@ -2492,7 +2492,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONNEXT: {
         cUIListBox* list = 0;
-        if (widget == Unknown700) {
+        if (widget == mpCreateRoomText) {
             cFEStateNetCreateRoomPopup* popup =
                 new ("cFEStateNetCreateRoomPopup", 0, 0) cFEStateNetCreateRoomPopup(mpEngine, this);
             popup->miMiscData = 0x823;
@@ -2514,7 +2514,7 @@ void cFEStateLobbyMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     case cUIState::kONOPTION: {
         Unknown760 = 1;
-        int item = Unknown6D4->getSelected()->getMiscData();
+        int item = mpRoomMenusMenu->getSelected()->getMiscData();
         Unknown764 = item;
         if (item < 4) {
             Unknown768 = mChannelLists[item]->mCurrentEntry;
@@ -2542,7 +2542,7 @@ INCLUDE_ASM("fe/festatenetcreate", onKeyboardDone__17cFEStateLobbyMenu);
 void cFEStateLobbyMenu::onKeyboardDone()
 {
     if (Unknown69C->miMiscData == 8) {
-        joinRoom(Unknown0B80, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
+        joinRoom(mJoinRoomName, static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString);
     }
 }
 #endif
@@ -2565,7 +2565,7 @@ void cFEStateLobbyMenu::joinRoom(int room, const char* password)
         Unknown770 = 1;
         LobbyMan::mLobbyMan->joinRoom(room, password);
     }
-    Unknown0B80 = LobbyMan::mLobbyMan->getRoomName(room);
+    mJoinRoomName = LobbyMan::mLobbyMan->getRoomName(room);
 }
 #endif
 
@@ -2587,7 +2587,7 @@ void cFEStateLobbyMenu::joinRoom(const char* room, const char* password)
         Unknown770 = 1;
         LobbyMan::mLobbyMan->joinRoom(room, password);
     }
-    Unknown0B80 = room;
+    mJoinRoomName = room;
 }
 #endif
 
@@ -2631,7 +2631,7 @@ int cFEStateLobbyMenu::onNetEvent(int event, void* data)
         updateRoomInfo(Unknown774);
         break;
     case 0xDF: {
-        Unknown764 = Unknown6D4->getSelected()->mMiscData;
+        Unknown764 = mpRoomMenusMenu->getSelected()->mMiscData;
         if (Unknown764 < 4) {
             Unknown76C = mChannelLists[Unknown764]->getCurrentAsciiText();
         }
@@ -2693,12 +2693,12 @@ void cFEStateLobbyMenu::onJoinRoomError(void* data)
     }
     case 0x70617373: // 'pass'
         if (!Unknown770) {
-            const char* room = Unknown0B80;
-            sprintf(Unknown780, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUP231RoomPassword")),
+            const char* room = mJoinRoomName;
+            sprintf(mPasswordPrompt, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUP231RoomPassword")),
                     room);
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(2);
-            popup->info.setPopupMessage(Unknown780);
+            popup->info.setPopupMessage(mPasswordPrompt);
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_POPUP231EnterPassword"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x82A;
@@ -2758,16 +2758,16 @@ INCLUDE_ASM("fe/festatenetcreate", onWidgetMenu__17cFEStateLobbyMenuP7cUIMenuUiU
 #ifdef SKIP_ASM
 int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
-    if (menu == Unknown6D4) {
+    if (menu == mpRoomMenusMenu) {
         if (event == cUIMenu::kSCROLLCHANGE) {
             showHighlight(menu->getSelected());
             getSelectedRoom(menu->getSelected());
         }
         return cUIThing::kDODEFAULT;
     }
-    if (menu == Unknown6D0) {
+    if (menu == mpPlayersMenu) {
         if (event == cUIMenu::kSCROLLUPDATE) {
-            Unknown778 = item;
+            mFirstPlayer = item;
             updateRoomInfo(Unknown774);
         }
     }
@@ -2811,7 +2811,7 @@ void cFEStateLobbyMenu::onCreateRoomPopupEvent(cUIState* popup, unsigned int eve
     if (event == 0xF) {
         cFEStateNet::onPopupEvent(popup, 0xF);
         cFEStateNetCreateRoomPopup* room = static_cast<cFEStateNetCreateRoomPopup*>(popup);
-        createRoom(room->Unknown6DC, room->Unknown6E0, room->Unknown6E4);
+        createRoom(room->mRoomName, room->mChannelName, room->mPassword);
     } else {
         cFEStateNet::onPopupEvent(popup, event);
     }
@@ -2874,7 +2874,7 @@ void cFEStateLobbyMenu::showHighlight(cUIThing* pair)
     hideHighlights();
     for (int i = 0; i < 4; i++) {
         if (pair == mChannelPairs[i]) {
-            Unknown730[i]->setVisible(true);
+            mpChannelArrows[i]->setVisible(true);
             break;
         }
     }
@@ -2886,7 +2886,7 @@ INCLUDE_ASM("fe/festatenetcreate", hideHighlights__17cFEStateLobbyMenu);
 void cFEStateLobbyMenu::hideHighlights()
 {
     for (int i = 0; i < 4; i++) {
-        Unknown730[i]->setVisible(false);
+        mpChannelArrows[i]->setVisible(false);
     }
 }
 #endif
@@ -2896,11 +2896,11 @@ INCLUDE_ASM("fe/festatenetcreate", clampRoomSelection__17cFEStateLobbyMenu);
 void cFEStateLobbyMenu::clampRoomSelection()
 {
     for (unsigned int i = 0; i < 4; i++) {
-        if (!(Unknown750[i] < mChannelLists[i]->mNumEntries)) {
-            Unknown750[i] = mChannelLists[i]->mNumEntries - 1;
+        if (!(mChannelSelection[i] < mChannelLists[i]->mNumEntries)) {
+            mChannelSelection[i] = mChannelLists[i]->mNumEntries - 1;
         }
         if (mChannelLists[i]->mNumEntries) {
-            mChannelLists[i]->setCurrentEntryByIndex(Unknown750[i]);
+            mChannelLists[i]->setCurrentEntryByIndex(mChannelSelection[i]);
         }
     }
 }
@@ -2949,7 +2949,7 @@ void cFEStateLobbyMenu::fillRoomLists()
         }
         if (count[type] == 0) {
             bool locked = LobbyMan::mLobbyMan->isRoomLocked(i);
-            Unknown740[type]->setVisible(locked);
+            mpChannelLocks[type]->setVisible(locked);
         }
         list->addEntryByAsciiString(room, reinterpret_cast<void*>(i));
         list->setStatic(false);
@@ -2974,21 +2974,21 @@ void cFEStateLobbyMenu::getSelectedRoom(cUIThing* pair)
             if (mChannelLists[i]->mNumEntries) {
                 room = reinterpret_cast<int>(mChannelLists[i]->getCurrentEntryData());
                 bool locked = LobbyMan::mLobbyMan->isRoomLocked(room);
-                Unknown740[i]->setVisible(locked);
+                mpChannelLocks[i]->setVisible(locked);
             }
         } else {
-            Unknown740[i]->setVisible(false);
+            mpChannelLocks[i]->setVisible(false);
         }
     }
     if (room != -1) {
         Unknown774 = room;
-        Unknown778 = 0;
+        mFirstPlayer = 0;
         updateRoomInfo(room);
         LobbyMan::mLobbyMan->peekRoom(room);
     } else {
         unsigned short text[40];
         sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), 0);
-        Unknown704->setUnicodeString(text);
+        mpInRoomText->setUnicodeString(text);
         updateRoomInfo(-1);
         LobbyMan::mLobbyMan->peekRoom(-1);
     }
@@ -3010,29 +3010,29 @@ void cFEStateLobbyMenu::showRoomPlayers(int room)
 {
     if (room != -1) {
         LobbyMan* lobby = LobbyMan::mLobbyMan;
-        Unknown77C = lobby->getUserCount();
+        mNumPlayers = lobby->getUserCount();
         unsigned short text[40];
-        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), Unknown77C);
-        Unknown704->setUnicodeString(text);
-        unsigned char count = Unknown77C;
-        Unknown6D0->mScrollItemNum = count;
+        sprintf(text, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_231PlayersInRoom")), mNumPlayers);
+        mpInRoomText->setUnicodeString(text);
+        unsigned char count = mNumPlayers;
+        mpPlayersMenu->mScrollItemNum = count;
         for (int i = 0; i < 10; i++) {
-            int index = Unknown778 + i;
-            if (index < Unknown77C) {
-                Unknown6D8[i]->setAsciiString(lobby->getUserName(index, 0));
-                Unknown6D8[i]->setMiscData(index);
-                Unknown6D8[i]->setVisible(true);
-                Unknown6D8[i]->setStatic(false);
+            int index = mFirstPlayer + i;
+            if (index < mNumPlayers) {
+                mpPlayerTexts[i]->setAsciiString(lobby->getUserName(index, 0));
+                mpPlayerTexts[i]->setMiscData(index);
+                mpPlayerTexts[i]->setVisible(true);
+                mpPlayerTexts[i]->setStatic(false);
             } else {
-                Unknown6D8[i]->setVisible(false);
-                Unknown6D8[i]->setStatic(true);
+                mpPlayerTexts[i]->setVisible(false);
+                mpPlayerTexts[i]->setStatic(true);
             }
         }
     } else {
-        Unknown77C = 0;
+        mNumPlayers = 0;
         for (int i = 0; i < 10; i++) {
-            Unknown6D8[i]->setVisible(false);
-            Unknown6D8[i]->setStatic(true);
+            mpPlayerTexts[i]->setVisible(false);
+            mpPlayerTexts[i]->setStatic(true);
         }
     }
 }
@@ -3042,15 +3042,15 @@ INCLUDE_ASM("fe/festatenetcreate", showPlayerListArrows__17cFEStateLobbyMenu);
 #ifdef SKIP_ASM
 void cFEStateLobbyMenu::showPlayerListArrows()
 {
-    if (Unknown778 == 0) {
-        Unknown728->setVisible(false);
+    if (mFirstPlayer == 0) {
+        mpPlayerUpArrow->setVisible(false);
     } else {
-        Unknown728->setVisible(true);
+        mpPlayerUpArrow->setVisible(true);
     }
-    if (Unknown778 + 10 >= Unknown77C) {
-        Unknown72C->setVisible(false);
+    if (mFirstPlayer + 10 >= mNumPlayers) {
+        mpPlayerDownArrow->setVisible(false);
     } else {
-        Unknown72C->setVisible(true);
+        mpPlayerDownArrow->setVisible(true);
     }
 }
 #endif
@@ -3094,14 +3094,14 @@ void cFEStateNetCreateRoomPopup::onWidgetCreate(cUIThing* widget)
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Advanced"), reinterpret_cast<void*>(1));
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Elite"), 0);
         list->addEntryByStringID(GetHashValue32("kT_POPUP232Voice"), reinterpret_cast<void*>(3));
-        Unknown6E0 = kpLevelBeginner;
-        Unknown6D8 = widget;
+        mChannelName = kpLevelBeginner;
+        mpChannelListBox = widget;
     } else if (hashName == GetHashValue32("EnterRoomName")) {
         static_cast<cUIText*>(widget)->setAsciiString("");
-        Unknown6D0 = widget;
+        mpRoomNameInput = widget;
     } else if (hashName == GetHashValue32("EnterPassword")) {
         static_cast<cUIText*>(widget)->setAsciiString("");
-        Unknown6D4 = widget;
+        mpPasswordInput = widget;
     } else if (hashName == GetHashValue32("PairChannelName")) {
         widget->mMiscData = 0;
     } else if (hashName == GetHashValue32("PairRoomName")) {
@@ -3130,11 +3130,11 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
     case 5:
         switch (widget->getMiscData()) {
         case 1:
-            openKeyboard(static_cast<cUIText*>(Unknown6D0), GetHashValue32("kT_POPUP231NewRoom"), Unknown6DC, false, 1, 8);
+            openKeyboard(static_cast<cUIText*>(mpRoomNameInput), GetHashValue32("kT_POPUP231NewRoom"), mRoomName, false, 1, 8);
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 2:
-            openKeyboard(static_cast<cUIText*>(Unknown6D4), GetHashValue32("kT_POPUP231AddPassword"), Unknown6E4, false, 2, 8);
+            openKeyboard(static_cast<cUIText*>(mpPasswordInput), GetHashValue32("kT_POPUP231AddPassword"), mPassword, false, 2, 8);
             static_cast<cKeyboardPopup*>(Unknown69C)->setIncludeKey(eKeyboard_APOS, false, eKeyStateType_Both);
             break;
         case 3:
@@ -3148,19 +3148,19 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
         mpParentState->onPopupEvent(this, 0x14);
         break;
     case 9:
-        if (widget == Unknown6D8) {
+        if (widget == mpChannelListBox) {
             switch (reinterpret_cast<int>(static_cast<cUIListBox*>(widget)->getCurrentEntryData())) {
             case 0:
-                Unknown6E0 = kpLevelElite;
+                mChannelName = kpLevelElite;
                 break;
             case 1:
-                Unknown6E0 = kpLevelAdvanced;
+                mChannelName = kpLevelAdvanced;
                 break;
             case 2:
-                Unknown6E0 = kpLevelBeginner;
+                mChannelName = kpLevelBeginner;
                 break;
             case 3:
-                Unknown6E0 = kpLevelIntermediate;
+                mChannelName = kpLevelIntermediate;
                 break;
             }
         }
@@ -3168,12 +3168,12 @@ void cFEStateNetCreateRoomPopup::onWidgetEvent(cUIThing* widget, unsigned int ev
     case 0xD:
         switch (Unknown69C->miMiscData) {
         case 1:
-            Unknown6DC = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
-            static_cast<cUIText*>(Unknown6D0)->setAsciiString(Unknown6DC);
+            mRoomName = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            static_cast<cUIText*>(mpRoomNameInput)->setAsciiString(mRoomName);
             break;
         case 2:
-            Unknown6E4 = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
-            static_cast<cUIText*>(Unknown6D4)->setAsciiString(Unknown6E4);
+            mPassword = static_cast<cKeyboardPopup*>(Unknown69C)->mszEditString;
+            static_cast<cUIText*>(mpPasswordInput)->setAsciiString(mPassword);
             break;
         }
         // fall through
@@ -3188,7 +3188,7 @@ INCLUDE_ASM("fe/festatenetcreate", validateRoomName__26cFEStateNetCreateRoomPopu
 #ifdef SKIP_ASM
 bool cFEStateNetCreateRoomPopup::validateRoomName()
 {
-    if (!strlen(Unknown6DC)) {
+    if (!strlen(mRoomName)) {
         cScreenPopup* popup = createPopup();
         popup->info.setPopupType(1);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231UniqueRoom"));
@@ -3556,7 +3556,7 @@ void cFEStateOnlineMainMenu::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
-    if (!LobbyMan::mLobbyMan->Unknown00) {
+    if (!LobbyMan::mLobbyMan->state) {
         showConnectionLost();
     }
     if (cGameComm::mGameComm) {

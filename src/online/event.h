@@ -62,11 +62,11 @@ public:
 // A login refused because the account holder is too young: an ErrorEvent whose code is 'tooy'. Size 0x10.
 class AcctTooYoungEvent : public ErrorEvent {
 public:
-    AcctTooYoungEvent(int value) : ErrorEvent('tooy'), Unknown0C(value) {}
+    AcctTooYoungEvent(int value) : ErrorEvent('tooy'), Age(value) {}
     virtual ~AcctTooYoungEvent();
     virtual Event* clone() const;
 
-    /* 0xC */ int Unknown0C;
+    /* 0xC */ int Age; // the age the create screen checks (descriptive name)
 };
 
 // A login refused because the account is locked: an ErrorEvent whose code is 'lock', with two strings. Size 0x14.
@@ -103,11 +103,12 @@ public:
 // allocation tag "ChatEvent" (the other events use "NetEvent"); July 17 and the PSP lack it. Size 0x10.
 class ChatEvent : public Event {
 public:
-    ChatEvent(cBXString text1, cBXString text2) : Event(0xDE), Unknown08(text1), Unknown0C(text2) {}
+    ChatEvent(cBXString text1, cBXString text2) : Event(0xDE), Name(text1), Text(text2) {}
     virtual Event* clone() const;
 
-    /* 0x08 */ cBXString Unknown08;
-    /* 0x0C */ cBXString Unknown0C;
+    // Descriptive names: the sender (the lobby's N field) and the text (T).
+    /* 0x08 */ cBXString Name;
+    /* 0x0C */ cBXString Text;
 };
 
 // An ErrorEvent whose code is 'down', with a string (retail only; placeholder name). Size 0x10.
@@ -206,7 +207,7 @@ inline online::Event* online::NewsEvent::clone() const
 
 inline online::Event* online::AcctTooYoungEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) AcctTooYoungEvent(Unknown0C);
+    return new ("NetEvent", 0x20000000, 0) AcctTooYoungEvent(Age);
 }
 
 inline online::Event* online::AcctLockedEvent::clone() const
@@ -232,7 +233,7 @@ inline online::Event* online::PingEvent::clone() const
 #ifdef SKIP_ASM
 inline online::Event* online::ChatEvent::clone() const
 {
-    return new ("ChatEvent", 0x20000000, 0) ChatEvent(Unknown08, Unknown0C);
+    return new ("ChatEvent", 0x20000000, 0) ChatEvent(Name, Text);
 }
 
 inline online::Event* online::tDownEvent::clone() const

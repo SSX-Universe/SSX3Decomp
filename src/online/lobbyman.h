@@ -35,8 +35,8 @@ class cChallenger;
 struct tBuddy {
     /* 0x00 */ char Name[0x20];
     /* 0x20 */ char Unknown20[0x20]; // text; emptied in a new record
-    /* 0x40 */ char Unknown40[0x14]; // text; a new record gets BuddyMan's UnknownEC
-    /* 0x54 */ char Unknown54[0x50]; // tag fields; its "S" field is compared with BuddyMan's UnknownEC
+    /* 0x40 */ char Unknown40[0x14]; // text; a new record gets BuddyMan's resourcename
+    /* 0x54 */ char Unknown54[0x50]; // tag fields; its "S" field is compared with BuddyMan's resourcename
     /* 0xA4 */ char UnknownA4[0x3];
     /* 0xA7 */ unsigned char UnknownA7; // bit 0 is read by func_00263338
     // Bit 2 (4): a buddy; bit 9 (0x200): blocked; bits 20 and 23 (0x900000): a temporary buddy.
@@ -65,11 +65,11 @@ public:
     cChallenger* getChallenger(const char* player); // descriptive name
     int func_002633C8(const char* name);  // func_00263338 of the buddy with this name
     bool isUsingSameResource(const char* name); // isUsingSameResource of the buddy with this name
-    bool func_unknownIsConnecting() const { return UnknownD8 == 1; } // inline in retail; no name known
+    bool func_unknownIsConnecting() const { return state == 1; } // inline in retail; no name known
     // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
     ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::destroy calls it out of line)
     BuddyMan()
-        : Unknown40(-1), UnknownA4(86400), UnknownC8(0), UnknownCC(0), UnknownD0(0), UnknownD8(0), UnknownDC(0),
+        : Unknown40(-1), UnknownA4(86400), buddyapi(0), roster(0), UnknownD0(0), state(0), UnknownDC(0),
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
     {
     }
@@ -114,7 +114,7 @@ public:
     int getMessageCount();                       // the number of messages
     const cBXString* getChallengerName(int index); // the name of the challenger at index, or 0
     int func_00263338(int index);              // 1 when the buddy at index has UnknownA7 bit 0 or is temporary
-    bool isUsingSameResource(int index);             // true when the "S" field of the buddy at index is UnknownEC
+    bool isUsingSameResource(int index);             // true when the "S" field of the buddy at index is resourcename
     int findBuddy(const char* name);       // the index of the buddy with this name, or -1
     cPrivateMessage* getMessage(int index); // the message at index, or 0
     void removeMessage(int index);             // deletes the message at index
@@ -161,16 +161,17 @@ public:
     /* 0xA8 */ vector<const cPrivateMessage*, BXAllocator<cPrivateMessage*> > mMessages;
     // The challenges received, one per challenger.
     /* 0xB8 */ vector<const cChallenger*, BXAllocator<cChallenger*> > mChallengers;
-    /* 0xC8 */ BuddyApiRefT* UnknownC8; // the buddy API
-    /* 0xCC */ DispListT* UnknownCC;    // the roster's display list
+    // buddyapi, roster and resourcename are descriptive names in the class's style (lobbyapi, state).
+    /* 0xC8 */ BuddyApiRefT* buddyapi; // the buddy API
+    /* 0xCC */ DispListT* roster;    // the roster's display list
     /* 0xD0 */ int UnknownD0;           // the connection's error: the 'auth' code, or 1
     /* 0xD4 */ float UnknownD4; // 30.0f when connecting
-    /* 0xD8 */ int UnknownD8;
+    /* 0xD8 */ int state; // July 17 assert name ("state == idle", "state == connecting": 1)
     /* 0xDC */ int UnknownDC; // set when the connection fails or closes
     /* 0xE0 */ int UnknownE0;
     /* 0xE4 */ int UnknownE4;
     /* 0xE8 */ int UnknownE8;
-    /* 0xEC */ cBXString UnknownEC; // the resource name; copied into each new roster record
+    /* 0xEC */ cBXString resourcename; // the resource name; copied into each new roster record
 };
 
 // One online account's details as the create screens edit them (no source name). Size 0x50.
@@ -179,23 +180,26 @@ struct tNetAccount {
     // inlined there.
     tNetAccount();
 
-    /* 0x00 */ cBXString Unknown00; // shown in EnterAccountName
-    /* 0x04 */ cBXString Unknown04; // shown masked in EnterPassword
-    /* 0x08 */ cBXString Unknown08; // shown masked in EnterConfirmPassword
-    /* 0x0C */ cBXString Unknown0C; // e-mail
-    /* 0x10 */ cBXString Unknown10;
-    /* 0x14 */ cBXString Unknown14[4]; // the account names offered in place of a taken one
-    /* 0x24 */ int Unknown24;          // how many of them
-    /* 0x28 */ int Unknown28; // the LBMonth entry's data
-    /* 0x2C */ int Unknown2C; // the LBDay entry's data
-    /* 0x30 */ int Unknown30; // the LBYear entry
-    /* 0x34 */ int Unknown34; // the LBGender entry's data
-    /* 0x38 */ int Unknown38; // LBInformYesNo
-    /* 0x3C */ int Unknown3C; // LBShareInfoYesNo
-    /* 0x40 */ int Unknown40; // LBLegalYesNo
-    /* 0x44 */ int Unknown44; // set when the matching detail has changed
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
+    // Descriptive names, from the tag fields createAccount and editAccount send (NAME, PASS, MAIL, PMAIL, BORN,
+    // GEND, SPAM, CHNG) and the create screens' widgets.
+    /* 0x00 */ cBXString Name; // shown in EnterAccountName
+    /* 0x04 */ cBXString Password; // shown masked in EnterPassword
+    /* 0x08 */ cBXString ConfirmPassword; // shown masked in EnterConfirmPassword
+    /* 0x0C */ cBXString Mail;
+    /* 0x10 */ cBXString ParentMail; // the parent's e-mail, asked for when the lobby replies 'pmal'
+    /* 0x14 */ cBXString NameOptions[4]; // the account names offered in place of a taken one (readNameOptions)
+    /* 0x24 */ int NumNameOptions;          // how many of them
+    /* 0x28 */ int BirthMonth; // the LBMonth entry's data
+    /* 0x2C */ int BirthDay; // the LBDay entry's data
+    /* 0x30 */ int BirthYear; // the LBYear entry
+    /* 0x34 */ int Gender; // the LBGender entry's data; nonzero is 'F'
+    /* 0x38 */ int Inform; // LBInformYesNo; the first SPAM letter
+    /* 0x3C */ int ShareInfo; // LBShareInfoYesNo; the second SPAM letter
+    /* 0x40 */ int Legal; // LBLegalYesNo
+    // Set when the matching detail has changed (editAccount sends only those).
+    /* 0x44 */ int PasswordChanged; // CHNG
+    /* 0x48 */ int SpamChanged; // SPAM
+    /* 0x4C */ int MailChanged; // MAIL
 };
 
 // The online lobby (names from the July 17 prototype). Only the members and methods used by decompiled code
@@ -323,10 +327,10 @@ public:
     // getRankCount's branch shape).
     DispListT* getCurrentRankList()
     {
-        if (Unknown00 == 0) {
+        if (state == 0) {
             return 0;
         }
-        return Unknown1EC[UnknownF8];
+        return ranklists[rankindex];
     }
     void pingPlayer(const char* player, int address); // unnamed; pings the player
     void reportAbuse(const char* player); // unnamed; reports the player
@@ -356,9 +360,9 @@ public:
     // Releases the server name lookup, if any (inline in retail; no name known).
     void func_unknownFreeLookup()
     {
-        if (Unknown58) {
-            Unknown58->Free(Unknown58);
-            Unknown58 = 0;
+        if (serverhost) {
+            serverhost->Free(serverhost);
+            serverhost = 0;
         }
     }
     void authenticate(); // unnamed; sends the account texts
@@ -390,8 +394,8 @@ public:
     void allocLists(); // unnamed; makes the room, player and third lists
     void onchallengestatus(LobbyApiMsgT* msg); // unnamed; the reply to a 'chal' request (its MODE: chal, idle or play)
     void onPrivateMessageReply(LobbyApiMsgT* msg); // unnamed; empty: the reply to a private 'mesg' (sendPrivateMessage) is ignored
-    void lockChallenge(const char* player, int state); // unnamed; sends "lockChal", sets the state, posts event 0x110
-    void destroyLobbyApi(); // unnamed; called while LobbyApi is set
+    void lockChallenge(const char* player, int newState); // unnamed; sends "lockChal", sets the state, posts event 0x110
+    void destroyLobbyApi(); // unnamed; called while lobbyapi is set
     void withdrawChallenge(int event); // unnamed; in state 0x19 sends 'chal' with PERS=* and goes to state 1; posts event when nonzero
     int getRoomCount(); // unnamed; the number of rooms
     int isPlayerInGame(int player); // unnamed
@@ -402,8 +406,8 @@ public:
     void resetAccount(); // unnamed
     // Unnamed requests the account screens send.
     void connect(int address); // unnamed; connects to the lobby (by address when nonzero, else looks the name up)
-    // Sends a lobby request: sets the state (Unknown00) and the timeout, and keeps the request's id.
-    void sendRequest(int state, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
+    // Sends a lobby request: sets the state and the timeout, and keeps the request's id.
+    void sendRequest(int newState, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
     void requestLostAccount(const char* email); // descriptive name
     void requestLostPassword(const char* accountName); // descriptive name
     const char* getCurrentRoomName(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
@@ -413,7 +417,7 @@ public:
     void onranklistupdate(LobbyApiMsgT* msg);
     void onchatmsg(LobbyApiMsgT* msg);
     void onconnectionmsg(LobbyApiMsgT* msg);
-    void requestPersonaRecord(); // sends the current room name (Unknown80) in a tag-field request; see docs/unnamed_symbols.md
+    void requestPersonaRecord(); // sends the current persona's name (PERS) in a tag-field request; see docs/unnamed_symbols.md
     void onplaymsg(LobbyApiMsgT* msg);
     void onlobbyconnect(LobbyApiMsgT* msg);
     void onaccountcreated(LobbyApiMsgT* msg);
@@ -447,11 +451,14 @@ public:
     // The instance (the July 17 prototype asserts "!mLobbyMan" before creating it).
     static LobbyMan* mLobbyMan;
 
-    /* 0x00 */ int Unknown00;
+    // state, authenticated, loggedin, disconnected, lobbyapi and numpersonas are named by July 17 asserts
+    // ("state == awaiting_game" is 0x16, "authenticated", "loggedin", "!disconnected", "lobbyapi",
+    // "numpersonas < max_personas").
+    /* 0x00 */ int state;
     /* 0x04 */ unsigned int Unknown04; // server address (cOVState_PAUSE_ONLINE_ERROR::onCreateScreen pings it)
-    /* 0x08 */ int Unknown08;
-    /* 0x0C */ int Unknown0C;
-    /* 0x10 */ int Unknown10; // set when the lobby disconnects
+    /* 0x08 */ int authenticated;
+    /* 0x0C */ int loggedin;
+    /* 0x10 */ int disconnected; // set when the lobby disconnects
     /* 0x14 */ int Unknown14;
     /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
     /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
@@ -459,16 +466,18 @@ public:
     /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
     /* 0x48 */ cBXString Unknown48; // the debug lobby's two account texts
     /* 0x4C */ cBXString Unknown4C;
-    /* 0x50 */ int Unknown50; // the persona deletePersona logs in with (an index into Unknown70)
-    /* 0x54 */ LobbyApiRefT* LobbyApi;
-    /* 0x58 */ HostentT* Unknown58; // the lookup of the lobby server's name (UnknownE8)
-    /* 0x5C */ DispListT* Unknown5C; // the rooms
-    /* 0x60 */ DispListT* Unknown60; // the players shown in the room
-    /* 0x64 */ DispListT* Unknown64;
+    /* 0x50 */ int Unknown50; // the persona deletePersona logs in with (an index into personas)
+    /* 0x54 */ LobbyApiRefT* lobbyapi;
+    // Descriptive names in the class's own lower-case style: serverhost, roomlist, userlist, ranklist, personas,
+    // currentpersona, servername, gameutil, rankindex, ranklists.
+    /* 0x58 */ HostentT* serverhost; // the lookup of the lobby server's name (servername)
+    /* 0x5C */ DispListT* roomlist; // the rooms
+    /* 0x60 */ DispListT* userlist; // the players shown in the room
+    /* 0x64 */ DispListT* ranklist;
     /* 0x68 */ char Unknown68[0x4];
-    /* 0x6C */ int Unknown6C; // the number of personas
-    /* 0x70 */ cBXString Unknown70[4]; // their names
-    /* 0x80 */ cBXString Unknown80; // the current room's name
+    /* 0x6C */ int numpersonas; // the number of personas
+    /* 0x70 */ cBXString personas[4]; // their names
+    /* 0x80 */ cBXString currentpersona; // the persona selectPersona picked (sent as PERS)
     /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
     // The challenge race, from the lobby's play message (onplaymsg):
     /* 0x88 */ tMatchStrings Unknown88;
@@ -484,16 +493,16 @@ public:
     /* 0xCC */ tLobbyPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
     /* 0xE0 */ float mRequestTimeout; // seconds (sendRequest)
     /* 0xE4 */ float UnknownE4; // counts down by the frame time (update)
-    /* 0xE8 */ cBXString UnknownE8;
+    /* 0xE8 */ cBXString servername;
     // The events the online screens read (each handler pushes a new online::Event; tag "NetEvent").
     /* 0xEC */ list<const online::Event*, BXAllocator<online::Event*> > mEvents; // const, as in cFEStateNet (retail's clear)
-    /* 0xF4 */ NetGameUtilRefT* UnknownF4; // made once the persona is known; advertises it (createGameUtil)
-    /* 0xF8 */ int UnknownF8; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
+    /* 0xF4 */ NetGameUtilRefT* gameutil; // made once the persona is known; advertises it (createGameUtil)
+    /* 0xF8 */ int rankindex; // the rank list in use: the index into the three arrays below, sent as INDEX and SEQN
     /* 0xFC */ int UnknownFC;
     /* 0x100 */ int Unknown100;
     /* 0x104 */ unsigned int Unknown104[29]; // by the reply's SEQN: its START plus RANGE (onPlayerFound)
     /* 0x178 */ unsigned int Unknown178[29]; // the id of each list's last 'snap' request
-    /* 0x1EC */ DispListT* Unknown1EC[29]; // each list's update-callback handle (LobbyApiListAlloc)
+    /* 0x1EC */ DispListT* ranklists[29]; // each list's update-callback handle (LobbyApiListAlloc)
     /* 0x260 */ tNetAccount Unknown260;
     /* 0x2B0 */ tNetAccount Unknown2B0; // size of the instance is 0x300
 };

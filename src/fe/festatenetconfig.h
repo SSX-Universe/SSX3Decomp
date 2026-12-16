@@ -60,14 +60,16 @@ public:
     void fillSettingsText(class cBENewRaceInterface* newRace, cUIScreen* screen); // fills the settings
     void showChallengeSent(); // shows that the challenge was sent
 
-    /* 0x6D0 */ bool Unknown6D0; // set while the challenge is sent (a 4-byte PS2 bool)
+    // mpRankedGameListBox is named by a July 17 assert in festatenetchallenge.cpp; the other list boxes and members
+    // have descriptive names after it, from their widgets (ListBoxCPURiders, ListBoxPowerUps, ...).
+    /* 0x6D0 */ bool mChallengeSent; // set while the challenge is sent (a 4-byte PS2 bool)
     /* 0x6D4 */ int Unknown6D4;
-    /* 0x6D8 */ const tChallengeEventOptions* Unknown6D8; // a per-event table at 0x00441268
-    /* 0x6DC */ cUIListBox* Unknown6DC; // ranked or not
-    /* 0x6E0 */ cUIListBox* Unknown6E0; // the number of AI riders
-    /* 0x6E4 */ cUIListBox* Unknown6E4; // rule bit 8
-    /* 0x6E8 */ cUIListBox* Unknown6E8; // rule bit 6
-    /* 0x6EC */ cUIListBox* Unknown6EC; // rule bit 7
+    /* 0x6D8 */ const tChallengeEventOptions* mpEventOptions; // a per-event table at 0x00441268
+    /* 0x6DC */ cUIListBox* mpRankedGameListBox; // ranked or not
+    /* 0x6E0 */ cUIListBox* mpCPURidersListBox; // the number of AI riders
+    /* 0x6E4 */ cUIListBox* mpPowerUpsListBox; // rule bit 8
+    /* 0x6E8 */ cUIListBox* mpMultipliersListBox; // rule bit 6
+    /* 0x6EC */ cUIListBox* mpPointIconsListBox; // rule bit 7
 };
 
 // The challenge-received popup (retail vtable 0x00468D20, size 0x6D8).
@@ -161,16 +163,17 @@ public:
     void updatePlayerList(); // descriptive name
     void showPlayerInfo(int player); // descriptive name
 
-    /* 0x6D0 */ cUIThing* Unknown6D0[6]; // the connection quality icons "quality1" to "quality6"
-    /* 0x6E8 */ cUIThing* Unknown6E8;    // "TextRoomName"
+    // Descriptive names, from the widgets.
+    /* 0x6D0 */ cUIThing* mpQualityIcons[6]; // the connection quality icons "quality1" to "quality6"
+    /* 0x6E8 */ cUIThing* mpRoomNameText;    // "TextRoomName"
     /* 0x6EC */ cUIScrollBar* Unknown6EC;
-    /* 0x6F0 */ cUITextScroll* Unknown6F0; // the chat window
-    /* 0x6F4 */ cUIScrollBar* Unknown6F4;
+    /* 0x6F0 */ cUITextScroll* mpChatTextScroll; // the chat window
+    /* 0x6F4 */ cUIScrollBar* mpChatScrollBar; // "slider2", the chat window's
     /* 0x6F8 */ int Unknown6F8;
-    /* 0x6FC */ cUIMenu* Unknown6FC[2];
-    /* 0x704 */ int Unknown704[2]; // the entry selected in each menu
-    /* 0x70C */ char Unknown70C[0x20]; // the room's name
-    /* 0x72C */ tARGB Unknown72C; // the chat window's colour
+    /* 0x6FC */ cUIMenu* mpMenus[2]; // "PlayerListMenu" and "MenuChat"
+    /* 0x704 */ int mMenuSelection[2]; // the entry selected in each menu
+    /* 0x70C */ char mRoomName[0x20]; // the room's name
+    /* 0x72C */ tARGB mChatColour; // the chat window's colour
 };
 
 // The DNAS authentication error screen (retail vtable 0x004688E0, size 0x6E8).
@@ -216,7 +219,7 @@ public:
     virtual int handleEvent(int event, void* data);
     bool onLoseTransition();
 
-    /* 0x6D0 */ tDNASAuth* Unknown6D0;
+    /* 0x6D0 */ tDNASAuth* mpAuth; // descriptive name
     /* 0x6D4 */ cUIText* mpTextAuth;
     /* 0x6D8 */ cUIThing* mpTextCancel;
     /* 0x6DC */ cUIThing* mpXButton;
@@ -269,18 +272,20 @@ public:
     void onCardChecked(); // descriptive name
     void startConnecting();
 
-    /* 0x6D0 */ int Unknown6D0;
+    // mpDeviceListBox ("LBAdapters") is named by a July 17 assert; the other widgets have descriptive names after
+    // it, from their widget names.
+    /* 0x6D0 */ int mCurrentSetting; // the entry selected in LBSettings (descriptive name)
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ int Unknown6D8;
     /* 0x6DC */ int Unknown6DC;
     /* 0x6E0 */ int Unknown6E0;
-    /* 0x6E4 */ cUIListBox* Unknown6E4;
-    /* 0x6E8 */ cUIListBox* Unknown6E8;
-    /* 0x6EC */ cUIThing* Unknown6EC;
+    /* 0x6E4 */ cUIListBox* mpDeviceListBox;
+    /* 0x6E8 */ cUIListBox* mpSettingsListBox;
+    /* 0x6EC */ cUIThing* mpSettingsPair;
     /* 0x6F0 */ int Unknown6F0;
-    /* 0x6F4 */ cUIMenu* Unknown6F4;
-    /* 0x6F8 */ cUIThing* Unknown6F8;
-    /* 0x6FC */ cUIThing* Unknown6FC;
+    /* 0x6F4 */ cUIMenu* mpConfigMenu;
+    /* 0x6F8 */ cUIThing* mpConfigRectangle;
+    /* 0x6FC */ cUIThing* mpNoConfiguration;
     /* 0x700 */ int Unknown700;
     /* 0x704 */ unsigned short* Unknown704; // the error popup's message
     /* 0x708 */ int Unknown708;
@@ -368,7 +373,7 @@ inline void cFEStateChatRoom::onMenuGainFocus(cUIGroup* group)
 // Out-of-line copies in inline/festatenetconfig_1E0950 (#pragma implementation).
 
 inline cFEStateChallengePopup::cFEStateChallengePopup()
-    : cFEStateNet(0, 0), Unknown6D0(false), Unknown6D8(&kChallengeEventOptions_Default)
+    : cFEStateNet(0, 0), mChallengeSent(false), mpEventOptions(&kChallengeEventOptions_Default)
 {
 }
 
@@ -407,16 +412,16 @@ inline cFEStateOnlineCharacterSelect::~cFEStateOnlineCharacterSelect()
 
 inline cFEStateNetConfig::cFEStateNetConfig() : cFEStateNet(0, 0)
 {
-    Unknown6D0 = 0;
+    mCurrentSetting = 0;
     Unknown6D4 = 0;
     Unknown6D8 = 0;
     Unknown6DC = 0;
-    Unknown6E4 = 0;
-    Unknown6E8 = 0;
+    mpDeviceListBox = 0;
+    mpSettingsListBox = 0;
     Unknown6F0 = 0;
-    Unknown6F4 = 0;
-    Unknown6F8 = 0;
-    Unknown6FC = 0;
+    mpConfigMenu = 0;
+    mpConfigRectangle = 0;
+    mpNoConfiguration = 0;
     Unknown700 = 0;
     Unknown704 = 0;
     Unknown710 = 0;
@@ -437,7 +442,7 @@ inline cFEStateAuthDNAS::cFEStateAuthDNAS() : cFEStateNet(0, 0)
 {
     Unknown6F4 = 2;
     Unknown6F8 = 0x1E;
-    Unknown6D0 = 0;
+    mpAuth = 0;
     mpTextAuth = 0;
     Unknown6E4 = 0;
     Unknown6FC = 0;

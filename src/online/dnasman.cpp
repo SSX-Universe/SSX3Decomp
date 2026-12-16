@@ -103,12 +103,12 @@ INCLUDE_ASM("online/dnasman", reset__9tDNASAuth);
 void tDNASAuth::reset()
 {
     Unknown18 = -1;
-    Unknown04 = 0;
-    Unknown08 = 0;
-    Unknown0C = 0;
-    Unknown10 = 0;
+    ElfData = 0;
+    ElfDataSize = 0;
+    AuthData = 0;
+    AuthDataSize = 0;
     Unknown14 = 0;
-    Unknown00 = 0;
+    State = 0;
 }
 #endif
 
@@ -124,9 +124,9 @@ void tDNASAuth::loadOverlay(int unknown)
     Unknown20 = unknown;
     Unknown14 = 0;
     Unknown1C = 0;
-    Unknown00 = 1;
-    Unknown04 = new ("ElfData", 0x4000100, 0) char[0x195000];
-    Unknown18 = ASYNCFILE_loadat("OVERLAY.DAT", Unknown04, 0x195000);
+    State = 1;
+    ElfData = new ("ElfData", 0x4000100, 0) char[0x195000];
+    Unknown18 = ASYNCFILE_loadat("OVERLAY.DAT", ElfData, 0x195000);
 }
 #endif
 
@@ -136,8 +136,8 @@ void tDNASAuth::start()
 {
     Unknown1C = 0;
     MEM_fill(&Param, 0, sizeof(Param));
-    Param.Unknown48 = Unknown0C;
-    Param.Unknown4C = Unknown10;
+    Param.Unknown48 = AuthData;
+    Param.Unknown4C = AuthDataSize;
     Param.Unknown6C = 0;
     Param.Unknown68 = 0;
     Param.Key = gDNASAuthKey;
@@ -147,7 +147,7 @@ void tDNASAuth::start()
     Param.Unknown94 = 0;
     Param.Unknown98 = Unknown20;
     Param.Unknown9C = 1;
-    Unknown00 = 4;
+    State = 4;
     DirtyDnasStart(&Param);
 }
 #endif
@@ -156,13 +156,13 @@ INCLUDE_ASM("online/dnasman", purge__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::purge()
 {
-    if (Unknown0C) {
-        delete[] Unknown0C;
-        Unknown0C = 0;
+    if (AuthData) {
+        delete[] AuthData;
+        AuthData = 0;
     }
-    if (Unknown04) {
-        delete[] static_cast<char*>(Unknown04);
-        Unknown04 = 0;
+    if (ElfData) {
+        delete[] static_cast<char*>(ElfData);
+        ElfData = 0;
     }
 }
 #endif
@@ -179,7 +179,7 @@ INCLUDE_ASM("online/dnasman", update__9tDNASAuth);
 #ifdef SKIP_ASM
 void tDNASAuth::update()
 {
-    switch (Unknown00) {
+    switch (State) {
     case 0:
         break;
     case 1:
@@ -204,13 +204,13 @@ INCLUDE_ASM("online/dnasman", loadAuthData__9tDNASAuth);
 void tDNASAuth::loadAuthData()
 {
     if (ASYNCFILE_getstatus(Unknown18) == 1) {
-        Unknown08 = 0;
-        ASYNCFILE_release(Unknown18, 0, &Unknown08);
-        if (Unknown04 && Unknown08 > 0) {
-            if (DirtyDnasInit(Unknown04, Unknown08) >= 0) {
-                Unknown0C = new ("AuthData", 0x4000100, 0) unsigned char[0x10000];
-                Unknown18 = ASYNCFILE_loadat("CONFIG.DAT", Unknown0C, 0x10000);
-                Unknown00 = 2;
+        ElfDataSize = 0;
+        ASYNCFILE_release(Unknown18, 0, &ElfDataSize);
+        if (ElfData && ElfDataSize > 0) {
+            if (DirtyDnasInit(ElfData, ElfDataSize) >= 0) {
+                AuthData = new ("AuthData", 0x4000100, 0) unsigned char[0x10000];
+                Unknown18 = ASYNCFILE_loadat("CONFIG.DAT", AuthData, 0x10000);
+                State = 2;
             }
         }
     }
@@ -226,15 +226,15 @@ INCLUDE_ASM("online/dnasman", decodeAuthData__9tDNASAuth);
 void tDNASAuth::decodeAuthData()
 {
     if (ASYNCFILE_getstatus(Unknown18) == 1) {
-        Unknown10 = 0;
-        ASYNCFILE_release(Unknown18, 0, &Unknown10);
-        if (Unknown0C && Unknown10 > 0) {
-            Unknown00 = 3;
+        AuthDataSize = 0;
+        ASYNCFILE_release(Unknown18, 0, &AuthDataSize);
+        if (AuthData && AuthDataSize > 0) {
+            State = 3;
             char key[4];
             memcpy(key, kDNASAuthDecodeKey, 4);
             int i;
             unsigned char* data;
-            for (i = 0, data = Unknown0C; i < Unknown10; i++, data++) {
+            for (i = 0, data = AuthData; i < AuthDataSize; i++, data++) {
                 *data ^= key[i % 4];
             }
         }
@@ -260,7 +260,7 @@ void tDNASAuth::updateAuth()
         } else {
             Unknown1C = 0;
         }
-        Unknown00 = 5;
+        State = 5;
     }
 }
 #endif

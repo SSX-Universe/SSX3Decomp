@@ -40,12 +40,12 @@ enum eVolumeControl {
     keVolumeControl_Num = 11,
 };
 
-// One volume control's levels. Size 0x10; only the requested volume is known.
-struct tVolumeControlInfo {
-    /* 0x0 */ float mSetVolume;
-    /* 0x4 */ float mCurVolume;    // PSP name
-    /* 0x8 */ float mDuckedVolume; // PSP name
-    /* 0xC */ float mAppliedVolume;
+// One volume control's levels (PSP names and layout). Size 0x10.
+struct tSoundVolume {
+    /* 0x0 */ float setVolume;
+    /* 0x4 */ float curVolume;
+    /* 0x8 */ float duckedVolume;
+    /* 0xC */ float appliedVolume;
 };
 
 // Which set of volume scales InitSoundLevels applies (PSP name; its values are not known).
@@ -286,13 +286,13 @@ public:
     void ResetSpeechFlags(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
     void SetBigChallengeStarting(); // PSP name
-    void SetRailSurface(int surface) { Unknown598C = surface; } // PSP name
+    void SetRailSurface(int surface) { mRailType = surface; } // PSP name
     bool GetArcadeSFX() { return mArcadeSFX; } // PSP name
     // Descriptive names (the PSP has only the setters).
     int GetAudioMode() { return mAudioMode; }
     bool GetUseDJSpeech() { return mUseDJSpeech; }
     int GetPreset() { return mPreset; }
-    eUpdateState GetAudioUpdateState() { return mUpdateState; }
+    eUpdateState GetAudioUpdateState() { return mAudioUpdateState; }
     // July 17 names (.gnu.linkonce.t sections).
     // Unnamed: marks a first time on the peak as over and sets the flag the next one reads.
     void func_002BAD30()
@@ -303,12 +303,12 @@ public:
     }
     int func_002BAD48() { return Unknown578C; }
     int GetFirstTimeOnPeak() { return Unknown5790; }
-    int GetRadioModeID() { return Unknown608C; }
-    unsigned long GetRadioPlayList() { return Unknown6098; }
-    int GetNumPlayLists() { return Unknown6234; }
-    char* GetPlayListName(int index) { return Unknown60A4[index]; }
-    int GetPlayListIndex() { return Unknown6238; }
-    int PathfinderCanChangeVolume() { return Unknown6280; }
+    int GetRadioModeID() { return mRadioModeID; }
+    unsigned long GetRadioPlayList() { return mRadioPlayList; }
+    int GetNumPlayLists() { return mNumPlayLists; }
+    char* GetPlayListName(int index) { return mPlayListNames[index]; }
+    int GetPlayListIndex() { return mPlayListIndex; }
+    int PathfinderCanChangeVolume() { return mPathfinderCanChangeVolume; }
     void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void ArcadeUberSpeech(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void PlayCheckpointSpeech(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
@@ -497,18 +497,18 @@ public:
     /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
     /* 0x5830 */ float mWindVolume; // PSP name: the volume the wind loop plays at
     /* 0x5834 */ bool mWindPlaying; // PSP name: set by BeginWind, cleared by EndWind
-    /* 0x5838 */ char Unknown5838[0x40]; // the attached audio bank's name (AttachAudioBank); emptied by InGameLoad
-    /* 0x5878 */ int Unknown5878;
-    /* 0x587C */ char Unknown587C[0x80]; // the WORLD banks' base path (InGameLoad, AttachAudioBank)
-    /* 0x58FC */ char Unknown58FC[0x80];
+    // PSP names from here to mpMixQuery (cSSXAudio's PSP layout plus 0x5818, plus 0x5820 after mLastPatchRID),
+    // unless marked otherwise.
+    /* 0x5838 */ char mUsedBank[0x40]; // the swap bank's name (LoadTriggerBank); emptied by InGameLoad
+    /* 0x5878 */ int mNextUsedBank;
+    /* 0x587C */ char mSwapBasePath[0x80]; // the WORLD banks' base path (InGameLoad, LoadTriggerBank)
+    /* 0x58FC */ char mAemsSysName[0x80]; // unused on the PS2 (PSP layout)
     // Recently played one-shot sounds, five entries each: the instance, the handle, when it may play again,
     // one more value and the mesh (PSP name).
     /* 0x597C */ cCircBuffer mPlayHistory;
-    /* 0x598C */ int Unknown598C; // the surface Surface() uses in motion state 4
-    /* 0x5990 */ float mCarveAmount[6]; // descriptive name: each rider's smoothed edging + braking (by AI index)
-    /* 0x59A8 */ char Unknown59A8[0x10];
-    /* 0x59B8 */ float mGlidePressure[6]; // descriptive name: the smoothed pressure of each rider's glide (by AI index)
-    /* 0x59D0 */ char Unknown59D0[0x10];
+    /* 0x598C */ int mRailType; // the surface Surface() uses in motion state 4 (SetRailSurface)
+    /* 0x5990 */ float mLastCarveEdging[10]; // each rider's smoothed edging + braking (by AI index)
+    /* 0x59B8 */ float mLastGlide[10]; // the smoothed pressure of each rider's glide (by AI index)
     /* 0x59E0 */ int mTurboHandle; // the looping turbo sound (PSP name)
     /* 0x59E4 */ int mTurboRef; // how many local humans have turbo on (PSP name)
     /* 0x59E8 */ bool mNeedLift[6]; // PSP 0x1D0
@@ -523,7 +523,7 @@ public:
     /* 0x5FC0 */ tResourceID mLastPatchRID; // PSP name (PSP 0x7A0); InGameInit sets its section to 50
     /* 0x5FC4 */ int mPlayingTone; // PSP name: the tone UpdateTone and StopTone look after
     /* 0x5FC8 */ int mToneHandle;  // its bank handle, or -1
-    /* 0x5FCC */ int Unknown5FCC; // the bank handle of the sound PlayThunder plays
+    /* 0x5FCC */ int mThunderHandle; // the bank handle of the sound PlayThunder plays
     /* 0x5FD0 */ int mCurBigChallengeType; // eBEAudioType of the mission (PSP name)
     /* 0x5FD4 */ int mInBigChallenge; // PSP name; while this or the next is set, EnterMusicZone ignores music codes
     /* 0x5FD8 */ int mBigChallengeStarting; // PSP name
@@ -542,18 +542,21 @@ public:
     /* 0x6070 */ int mpAvalancheRiderIndex;               // PSP 0x850
     /* 0x6074 */ float mCurTrickPower[2]; // per view (SetCurTrickPower); ResetAudioVariables also stops a sound
                                           // with view 0's as the fade time
-    /* 0x607C */ int mLastTimeLeft; // the seconds left UpdateTimedEvent saw last (descriptive name)
+    /* 0x607C */ int mLastTime; // the seconds left UpdateTimedEvent saw last (PSP 0x85C)
     /* 0x6080 */ float mLastWipeoutRecoverPercent[2]; // PSP 0x860
-    /* 0x6088 */ int Unknown6088; // set while EnterMap has paused the sound effects
-    /* 0x608C */ int Unknown608C; // world painter ambience is needed when this is 2 (the PSP build never needs it)
+    /* 0x6088 */ int mPausedSFXForMapScreen; // set while EnterMap has paused the sound effects (PSP 0x868)
+    // The radio members to 0x62AC are PS2 only. Descriptive names taken from the July 17 accessors (GetRadioModeID,
+    // GetRadioPlayList, GetPlayListName, GetNumPlayLists, PathfinderCanChangeVolume, SetTransportTrack);
+    // mPlayListIndex is named by a July 17 assert.
+    /* 0x608C */ int mRadioModeID; // world painter ambience is needed when this is 2 (the PSP build never needs it)
     /* 0x6090 */ int Unknown6090;
     /* 0x6094 */ char Unknown6094[0x4];
-    /* 0x6098 */ unsigned long Unknown6098;
+    /* 0x6098 */ unsigned long mRadioPlayList;
     /* 0x60A0 */ float Unknown60A0; // the overlay level: the music volume, lowered during long jumps (UpdateMusic);
                                    // the volume control of the loop beats (MusicBeatCallback)
-    /* 0x60A4 */ char Unknown60A4[20][20]; // the names LoadSongNames reads from its file
-    /* 0x6234 */ int Unknown6234;          // how many were read
-    /* 0x6238 */ int Unknown6238;          // the index of the one SetActivePlayList was given, or 20
+    /* 0x60A4 */ char mPlayListNames[20][20]; // the names LoadSongNames reads from its file
+    /* 0x6234 */ int mNumPlayLists;            // how many were read
+    /* 0x6238 */ int mPlayListIndex;           // the index of the one SetActivePlayList was given, or 20 (MAXPLAYLISTS)
     /* 0x623C */ int Unknown623C;
     /* 0x6240 */ int Unknown6240;
     /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (UpdateMusic)
@@ -570,8 +573,8 @@ public:
     /* 0x6274 */ int Unknown6274; // set by the MusicRequestCallback monitor callback,
     /* 0x6278 */ int Unknown6278; // with its monitor's first data word
     /* 0x627C */ int Unknown627C; // cleared when the finish music starts
-    /* 0x6280 */ int Unknown6280; // set while a world painter ambience song plays (StartEventMusic)
-    /* 0x6284 */ int Unknown6284; // the location whose music is set up
+    /* 0x6280 */ int mPathfinderCanChangeVolume; // set while a world painter ambience song plays (StartEventMusic)
+    /* 0x6284 */ int mTransportTrack; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
     /* 0x628C */ int Unknown628C; // counts up to the length of UpdateMusicFadeIn's volume ramp
     /* 0x6290 */ int Unknown6290; // the music state (SetFrontEndMusicState)
@@ -585,7 +588,7 @@ public:
     /* 0x62B0 */ int mAudioMode; // PSP name
     /* 0x62B4 */ bool mArcadeSFX;
     /* 0x62B8 */ bool mUseDJSpeech;
-    /* 0x62BC */ tVolumeControlInfo mVolumeControl[keVolumeControl_Num];
+    /* 0x62BC */ tSoundVolume mSoundVolume[keVolumeControl_Num]; // PSP name
     /* 0x636C */ float mCharacterAppliedVolume[10]; // PS2 only: one per character channel
     /* 0x6394 */ float mDuckLevel[11]; // PSP 0x924 (the duck block is PSP + 0x5A70)
     /* 0x63C0 */ bool mDucking;
@@ -603,7 +606,7 @@ public:
     /* 0x6440 */ float mMixFinalValue[11];
     /* 0x646C */ int mLastMix; // PSP name
     /* 0x6470 */ int mPreset; // PSP name
-    /* 0x6474 */ eUpdateState mUpdateState;
+    /* 0x6474 */ eUpdateState mAudioUpdateState; // PSP name
     /* 0x6478 */ int mNumAudioMixes; // PSP names
     /* 0x647C */ tAudioMix mAudioMixes[25];
     /* 0x6864 */ int mRMSFrameTick; // PSP names for the RMS members
@@ -616,10 +619,10 @@ public:
     /* 0x6C64 */ float mRMSStepValue;
     /* 0x6C68 */ float mRMSCurValue;
     /* 0x6C6C */ float mRMSFinalValue;
-    /* 0x6C70 */ int mBankAttached[2]; // the two attachable banks (slots 8 and 9)
-    /* 0x6C78 */ int mAttachedSection[2]; // the section each one came from, or -1
+    /* 0x6C70 */ int mTrackBankLoaded[2]; // the two attachable banks (slots 8 and 9); PSP bools
+    /* 0x6C78 */ int mTrackBankLoadedSection[2]; // the section each one came from, or -1
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
-    /* 0x6C88 */ int Unknown6C88;
+    /* 0x6C88 */ int mPlayIntroMovieWithDJ; // PSP 0x1218; TakeFEMovieRequest reads and clears it
     /* 0x6C8C */ char Unknown6C8C[0x4];
     void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
     void LandedUberTrick(class cRider* rider, int numUbers, int totalUbers); // PSP name

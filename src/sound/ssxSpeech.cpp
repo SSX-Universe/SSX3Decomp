@@ -883,7 +883,7 @@ int cSSXAudio::OnInSeqKeyEvent(int event)
 {
     if (event == 0) {
         PlayPreEventSpeech();
-        if (!Unknown418) {
+        if (!mSongPlaying) {
             PickRandomSong();
             GetStreamSys()->MONITOR_Create(10, SPEECH_CALLBACK(MusicRequestCallback), 0, 3, 1, 0, 0);
         }

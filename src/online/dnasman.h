@@ -62,14 +62,16 @@ struct tDNASAuth {
     // Step 4: waits for the library and copies its result.
     void updateAuth(); // descriptive name
     // Descriptive names: the files are loaded and decoded (step 3 on), and authentication has finished (step 5).
-    bool isLoaded() { return Unknown00 >= 3; }
-    bool isFinished() { return Unknown00 == 5; }
+    bool isLoaded() { return State >= 3; }
+    bool isFinished() { return State == 5; }
 
-    /* 0x000 */ int Unknown00; // the current step, 0-5
-    /* 0x004 */ void* Unknown04; // the authentication data file
-    /* 0x008 */ int Unknown08; // its size
-    /* 0x00C */ unsigned char* Unknown0C; // CONFIG.DAT
-    /* 0x010 */ int Unknown10; // its size
+    // State, ElfData and AuthData are named by July 17 asserts ("State != kDNAS_Checking" (4), "!ElfData",
+    // "!AuthData"; the allocation tags are the same words). The two sizes have descriptive names.
+    /* 0x000 */ int State; // the current step, 0-5
+    /* 0x004 */ void* ElfData; // OVERLAY.DAT, the authentication program
+    /* 0x008 */ int ElfDataSize;
+    /* 0x00C */ unsigned char* AuthData; // CONFIG.DAT
+    /* 0x010 */ int AuthDataSize;
     /* 0x014 */ int Unknown14; // passed to DirtyDnasUpdate
     /* 0x018 */ int Unknown18; // the asyncfile request
     /* 0x01C */ int Unknown1C; // set when authentication succeeded

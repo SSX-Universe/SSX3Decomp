@@ -116,7 +116,7 @@ public:
     /* 0x8C28 */ int CurrentChar;
     /* 0x8C2C */ int CurrentMap;
     /* 0x8C30 */ int CurrentBack;
-    /* 0x8C34 */ int Unknown8C34; // PS2 only: index of the cSSXAudio name the menu plays (Unknown60A4)
+    /* 0x8C34 */ int Unknown8C34; // PS2 only: index of the cSSXAudio name the menu plays (mPlayListNames)
     /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
     /* 0x8C44 */ int Unknown8C44; // PS2 only; cleared by the constructor
 };
