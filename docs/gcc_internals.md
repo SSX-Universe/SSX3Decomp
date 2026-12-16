@@ -97,6 +97,19 @@ that dies there, but only between two *local* values. So:
   (PATHI_queuenode: the byte count and the volume, s2/s3). Likewise several block-scope locals of the same kind
   (`PATHNODE* node` in four cases) versus one function-scope local change the allocation everywhere they are used.
 
+**An inline call sets its parameters in parameter order (`integrate.c: expand_inline_function`, 2026-12-17).**
+Each argument that isn't already a register (an address such as `sp + 0xb0`) is copied into the parameter's pseudo,
+`this` first, then the others in order. When two such addresses feed one asm and nothing else separates them, sched1
+keeps them in that order (equal priority and weight, so the lower luid wins), the first lives longer, and local-alloc
+gives the later one v0. `b * a` on a member `operator*` therefore sets &b before &a; retail's DrawPatches set &a
+first (a helper taking `(a, b)` reproduces it). A pair of operand registers swapped right before an inlined asm
+points at the order the arguments were passed in.
+
+**One counter for several loops is one pseudo (2026-12-17).** `int i;` at function scope reused by four `for` loops
+is one global pseudo with the refs and lives of all of them, so its priority (and the register each loop's counter
+and reduced pointer get) differs from four `for (int i = 0; ...)` counters. DrawPatches' last loop had its counter
+and entry pointer swapped (s1/s2) until each loop got its own `i`.
+
 **Checked:** `cIrradiance::Rotate` (57%): retail spills matrix element m01, ours keeps it. m01 has 8 uses in the
 loop (refs 16), more than any row value, so ours gives it a register first. The source must have read m01 in a
 way that gave it fewer counted refs, or spread its uses so the live length is longer.
@@ -280,6 +293,12 @@ cleared.
   (CDVD_readstep, 2026-12-16: 91.33% -> 98.78%). A branch that is still a branch at GCSE time but ends up as a
   `movn`/`movz`: an if/else whose arm is two insns (a load and a subtract), which the first jump pass can't turn
   into a conditional move (it needs a single-insn arm) but a later pass can after CSE.
+- **gcse's cprop only uses sets that reach the start of the block** (`cprop_insn` tests `cprop_avin` of the use's
+  block). A pointer set to a constant in an earlier block is replaced by the constant in every later address
+  (`(mem (reg p))` becomes `(mem (const_int))`), while a set in the same block is left to cse and combine. Combine
+  folds `(set p C)` into the one store that uses it when p dies there. So a constant address kept in a register in
+  retail (cPS2GraphicsMan::Init's `lui a1, 0x7000; sd zero, 0(a1)` next to an `$at` store of the +8 half) means the
+  constant didn't reach that use at gcse time or the pseudo was spilled and rematerialised by reload (2026-12-17).
 - **PRE also hoists loop-carried increments.** A pointer bumped once per pass of an outer loop (`p += 4`) can get
   its `p + 4` computed at the top of the loop body into a new register (LCM's earliest point), which then lives
   across everything in between. LobbyMSort: retail does this for one pointer, ours for two.

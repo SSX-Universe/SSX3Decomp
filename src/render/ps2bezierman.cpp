@@ -221,7 +221,9 @@ static inline tDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cD
     return entry;
 }
 
-// 99.90% (same behaviour): two spill slots and two block-local registers differ. See docs/problematic_functions.md.
+// 99.94% (same behaviour): two spill slots and the two matrix addresses of `b * a` (v0/v1) differ. See
+// docs/problematic_functions.md. Each cache loop has its own counter (one function-scope `i` swapped s1/s2 in the
+// mixed-patch loop).
 void cPS2BezierMan::DrawPatches()
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -296,8 +298,7 @@ void cPS2BezierMan::DrawPatches()
     const cDrawStateList* list = deferMan->Find(
         state, DrawPatches_hash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
 
-    int i;
-    for (i = 0; i < Unknown4A60; i++) {
+    for (int i = 0; i < Unknown4A60; i++) {
         tPatchEntry* entry = &Unknown4A64[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
@@ -308,7 +309,7 @@ void cPS2BezierMan::DrawPatches()
         }
         QueuePatches(2, entry->Unknown0C, entry, packet);
     }
-    for (i = 0; i < Unknown3C9C; i++) {
+    for (int i = 0; i < Unknown3C9C; i++) {
         tPatchEntry* entry = &Unknown3CA0[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
@@ -319,7 +320,7 @@ void cPS2BezierMan::DrawPatches()
         }
         QueuePatches(1, entry->Unknown0C, entry, packet);
     }
-    for (i = 0; i < Unknown458; i++) {
+    for (int i = 0; i < Unknown458; i++) {
         tPatchEntry* entry = &Unknown45C[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
@@ -332,7 +333,7 @@ void cPS2BezierMan::DrawPatches()
     }
     graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
     graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    for (i = 0; i < Unknown4D84; i++) {
+    for (int i = 0; i < Unknown4D84; i++) {
         tMixedPatchEntry* entry = &Unknown4D88[i];
         tPatchRecord* patch = entry->Patch;
         if (entry->Unknown0C < 0) {
