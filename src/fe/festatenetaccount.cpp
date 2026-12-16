@@ -1708,6 +1708,7 @@ void cFEStateNet::toggleBlocked(const char* name, int* result)
 
 INCLUDE_ASM("fe/festatenetaccount", challengePlayer__11cFEStateNetPCcP8cUIStateUii);
 #ifdef SKIP_ASM
+// 95.61% with the AI count store in the constructor delay slot. See docs/problematic_functions.md.
 // Challenges name: shows their own challenge if they already sent one, else opens the challenge popup.
 void cFEStateNet::challengePlayer(const char* name, cUIState* popup, unsigned int event, int unknown)
 {
