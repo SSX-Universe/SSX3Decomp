@@ -317,3 +317,9 @@ registers must also match. Retail keeping two copies that ours merges means reta
   with two registers, is a real shift of a register holding 3, a value cse did not know when it folded
   (BuildPacket__12cPS2GridMesh, 2026-12-16).
 - **`x - 0.0f` and `x + 0.0f` are never folded**, even with the zero known; `x * 1.0f` is.
+- **A constant inside a sum is moved out by fold, a variable holding it is not.** `a + (b + 0x20)` becomes
+  `(a + b) + 0x20` at the tree level; with `int k = 0x20;` and `a + (b + k)` the tree keeps its shape, operand 0
+  (`a`) is expanded first, and cse later turns `b + k` into an addiu. Since sched1 breaks ties by insn number, this
+  decides which of two independent insns comes first and so which value dies first (live lengths, section 2.1).
+  Retail computing `a` before `b + C` with the sum shaped `a + (b + C)` points at such a variable
+  (SHAPEI_pixeloffset16, 2026-12-16: 87.35% -> MATCH).

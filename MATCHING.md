@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,968 | 99.35% |
-| Partial | 91 | 0.65% |
+| Matching | 13,969 | 99.36% |
+| Partial | 90 | 0.64% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,927,164 of 3,135,756 bytes (93.35%).
+Code matched: 2,927,300 of 3,135,756 bytes (93.35%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -502,7 +502,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `scripter/scriptentity` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjevent` | 7 | 0 | 0 | 7 |
 | `scripter/scriptobjrider` | 7 | 0 | 0 | 7 |
-| `shape/cmn/shpgetoffset` | 6 | 1 | 0 | 7 |
+| `shape/cmn/shpgetoffset` | 7 | 0 | 0 | 7 |
 | `snd/cmn/sserver` | 7 | 0 | 0 | 7 |
 | `sound/controller` | 7 | 0 | 0 | 7 |
 | `av/ps2/ps2audioplayer` | 6 | 0 | 0 | 6 |
@@ -16865,17 +16865,17 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `shape/cmn/shpgetoffset`
 
-6 matching, 1 partial, 0 not started (7 total)
+7 matching, 0 partial, 0 not started (7 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `SHAPE_getpixeloffset` | Matching | 100.00% | 464 |
 | `SHAPEI_pixeloffset4` | Matching | 100.00% | 136 |
+| `SHAPEI_pixeloffset16` | Matching | 100.00% | 136 |
 | `SHAPEI_pixeloffset32` | Matching | 100.00% | 16 |
 | `SHAPE_getpixeladr` | Matching | 99.23% | 520 |
 | `SHAPEI_pixeloffset` | Matching | 97.37% | 152 |
 | `SHAPEI_pixeloffset8` | Matching | 97.06% | 136 |
-| `SHAPEI_pixeloffset16` | Partial | 87.35% | 136 |
 
 ### `shape/cmn/shpisclut`
 

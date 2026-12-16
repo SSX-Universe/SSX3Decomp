@@ -185,8 +185,6 @@ int SHAPEI_pixeloffset8(int x, int y, int width)
 #endif
 INCLUDE_ASM("shape/cmn/shpgetoffset", SHAPEI_pixeloffset16);
 #ifdef SKIP_ASM
-// 87.35%: page row and in-page offset use the opposite registers (t2/t3); see
-// docs/problematic_functions.md.
 int SHAPEI_pixeloffset16(int x, int y, int width)
 {
     int pageY = y >> 6;
@@ -199,9 +197,11 @@ int SHAPEI_pixeloffset16(int x, int y, int width)
         x = (pageX << 6) + lo;
         y = (pageY << 6) + inPage;
     } else {
+        // A literal 0x20 here is reassociated by fold ((pageY << 6) + inPage) + 0x20; a variable keeps the
+        // shift expanded before the add, so pageY dies first in this arm as in retail.
+        int halfPage = 0x20;
         x = ((pageX - pagesPerRow) << 6) + lo;
-        int row = inPage + 0x20;
-        y = row + (pageY << 6);
+        y = (pageY << 6) + (inPage + halfPage);
     }
     return (((y * width) / 2 + x) << 5) | lx;
 }
