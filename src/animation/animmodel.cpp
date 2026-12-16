@@ -674,7 +674,7 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 96.32%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
+// 97.46%: same logic and calls; register allocation differs (retail spills the priority and keeps loop counters in
 // caller-saved registers around the calls; see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
@@ -864,8 +864,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                         }
                     }
                     if (bone->mChanMask & 2) {
-                        tQuaternion* quats = reinterpret_cast<tQuaternion*>(BoneQuaternion);
-                        tQuaternion* target = (w == 1.0f) ? &quats[b] : &rotation;
+                        tQuaternion* target = (w == 1.0f) ? &reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] : &rotation;
                         DecodeQuat(target, &channels[chan]);
                         if (frame.IsFlipped) {
                             *target = tQuaternion(FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[3]),
@@ -879,7 +878,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                         if (w == 1.0f) {
                             rotationSet[b] = 1;
                         } else {
-                            QuaternionBlend(quats[b], *target, w);
+                            QuaternionBlend(reinterpret_cast<tQuaternion*>(BoneQuaternion)[b], *target, w);
                         }
                     }
                 }
@@ -888,14 +887,14 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
     }
 
     for (int i = 0; i < NumModelParts; i++) {
-        tMdfBone* bone = ModelRefs[i].Bones;
-        for (int k = 0; k < ModelRefs[i].NumBones; k++, bone++) {
-            int b = ModelRefs[i].PartBoneOffset + k;
+        tMdfBone* bones = ModelRefs[i].Bones;
+        for (int k = 0; k < ModelRefs[i].NumBones; k++) {
+            int b = k + ModelRefs[i].PartBoneOffset;
             if (!offsetSet[b]) {
-                BoneOffset[b] = as4Vector(bone->mOffset);
+                BoneOffset[b] = as4Vector(bones[k].mOffset);
             }
             if (!rotationSet[b]) {
-                reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] = asQuaternion(bone->mQuaternion);
+                reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] = asQuaternion(bones[k].mQuaternion);
             }
         }
         if (ModelRefs[i].PartMorphIndex >= 0 && !morphSet[ModelRefs[i].PartMorphIndex]) {

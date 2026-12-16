@@ -1146,7 +1146,23 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
 - **2026-12-12 (w2, halfword signedness):** the material's two texture ids set through SetTexture(int, stage), which gives retail's signed `lh` reads (93.15% -> 93.36%, kept). The key's zero-extended reads fit tTexKeyPair::set taking unsigned short (93.51%), but that costs cPS2DeferManager a match in bxps2ds (14 -> 13 of 15), so not kept.
 - **2026-12-14 (93.36% → 95.24%, 8488 vs 8520 bytes):** three fixes: (1) moving `slot->State.Unknown8 = ...` before `cTexKey key; key.Value = pair.Value;` and reloading `mpDeferMan` after it eliminated the 51-line `Find` diff and grew the frame `-0x270` → `-0x280` (93.36% → 94.43%); (2) fixed a real transposed-matrix bug in the reflection `turn` matrix (`t4Matrix`'s 16-float constructor is column-major, so passing row-major elements transposed it; 94.43% → 94.85%); (3) inlined `min`, `max`, and `centre` inside the `toModel` expression so `a`, `b`, and `turn` land at retail's exact `0x30(sp)`, `0x40(sp)`, `0x50(sp)` slots (94.85% → 95.24%).
 
-## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (96.32%)
+## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (97.46%)
+- **2026-12-16 (Worker B, 96.32% -> 97.46%, frame now retail's 0x4E00):** the rotation target and the
+  QuaternionBlend argument index `reinterpret_cast<tQuaternion*>(BoneQuaternion)[b]` directly instead of through a
+  `quats` local (97.15%; the local was a long-lived pseudo that pushed the p + 1 PRE copy from t5 to t6, so t5
+  was never saved around a call and the caller-save area was one quadword short). The rest-pose loop reads
+  `bones[k].mOffset` / `bones[k].mQuaternion` from a `bones = ModelRefs[i].Bones` local instead of walking
+  `bone++` (97.45%: the two addresses become givs combined at +0x30, retail's `lq -0x10(a3)` / `lq 0x0(a3)`), and
+  `int b = k + PartBoneOffset` (retail's addu order, 97.46%). Left: the first loop's db/AllEnabledPartsMask load
+  order and a5/a2 naming, the flipMorphs base copied after the loop entry test (an extra `daddu` + nop), DecodeQuat's
+  channel address rebuilt from sp (retail adds chan*4 to the sp+0x420 register) and its y/z/x copy order.
+  Tried: `cAnimDataBase::TheAnimDataBase` read in place of `db` in the first loop or at the second-pass source
+  lookup (up to 97.91%, but retail reloads db from its spill slot at both places, so not kept); bone/first
+  declaration order (96.29%), the offset target as an if (95.96%), `true` for the set flags, chan computed in
+  each arm (94.39%), the bone mask from the levelMask local (93.88%), `&bones[k]` pointer (97.38%) or
+  `&ModelRefs[i].Bones[k]` (96.93%), ModelRefs[i].Bones[k] in place (95.83%), DecodeQuat taking three floats or
+  a t4Vector (96.90%), `channels + chan`, `(ModelRefs + ref)->PartMask`, no tAnimID copy (96.20%), the two mask
+  ands in one statement (97.44%).
 - **2026-12-16 (96.16% → 96.32%):** shares getFrameRoot's fixes: the flip through FLIP_QUAT_COMPONENT and
   t4Vector::operator[] (96.25%), and DecodeQuat computing qw, qy, qz in that order (96.32%; its float products
   now match retail).
