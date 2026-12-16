@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,971 | 99.37% |
-| Partial | 88 | 0.63% |
+| Matching | 13,972 | 99.38% |
+| Partial | 87 | 0.62% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,930,604 of 3,135,756 bytes (93.46%).
+Code matched: 2,931,692 of 3,135,756 bytes (93.49%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -35,7 +35,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
-| `fe/festaterewards` | 118 | 1 | 0 | 119 |
+| `fe/festaterewards` | 119 | 0 | 0 | 119 |
 | `inline/graphicsman_393FA8` | 117 | 0 | 0 | 117 |
 | `wscript/wscriptfunc` | 114 | 3 | 0 | 117 |
 | `camera/race/racealgorithms` | 112 | 1 | 0 | 113 |
@@ -6077,7 +6077,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/festaterewards`
 
-118 matching, 1 partial, 0 not started (119 total)
+119 matching, 0 partial, 0 not started (119 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6101,6 +6101,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateVideoPlayer::Stop` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::onUpdate` | Matching | 100.00% | 64 |
 | `cFEStateMountainRoom::showPassFront` | Matching | 100.00% | 96 |
+| `cFEStateMountainRoom::updateMarkers` | Matching | 100.00% | 1088 |
 | `cFEStatePeakRoom::updateMedalsList(int)` | Matching | 100.00% | 744 |
 | `cFEStateTrophyRoom::updateStats(int)` | Matching | 100.00% | 136 |
 | `cFEStateRewardsRoom::onWidgetEvent(cUIThing *, unsigned int)` | Matching | 100.00% | 192 |
@@ -6190,7 +6191,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateRewardGalleryCheatChars::purgeRewards` | Matching | 92.86% | 56 |
 | `cFEStatePreviewReward::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
 | `cFEStateTrophyRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 92.86% | 56 |
-| `cFEStateMountainRoom::updateMarkers` | Partial | 91.34% | 1088 |
 | `cFEStateMountainRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStateRewardsRoom::onWidgetMenu(cUIMenu *, unsigned int, unsigned int)` | Matching | 90.00% | 40 |
 | `cFEStatePeakRoom::onGainFocus(cUIState *)` | Matching | 87.50% | 32 |
