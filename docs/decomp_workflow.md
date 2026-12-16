@@ -249,6 +249,9 @@ python3 scripts/check_func.py util/menu onGainFocus__5cMenuP8cMenuSys
   Don't give up on readability to force a match. If a function only matches with unnatural code, leave it at
   its best readable version and note the percentage above it (`// 97.5%: register swap in the loop`).
 
+  For a near-match whose logic already agrees, read [hard_partials_lessons.md](hard_partials_lessons.md) (symptoms
+  and levers) and [gcc_internals.md](gcc_internals.md) (the compiler rules behind them, and which dump shows each).
+
   If 10 attempts in a row make no progress, stop and follow "When a function won't match" in
   [AGENTS.md](../AGENTS.md): record the function in [problematic_functions.md](problematic_functions.md).
   Keep the readable version only if it behaves the same as the original. If it doesn't, comment it out with

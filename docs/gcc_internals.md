@@ -1,0 +1,239 @@
+# How EE GCC 2.95.3 decides: a source-level guide for matching
+
+This explains, from the compiler's own source, why a function that already does the right thing still comes out
+with different registers, instruction order, hoisted constants or loop shape. Read it with
+[hard_partials_lessons.md](hard_partials_lessons.md): that doc lists symptoms and the levers that matched real
+functions; this one gives the rule behind each, so you can predict what a source change will do before you try it.
+
+Status: version 1, 2026-12-16. Every rule below was read in the GNU source and, where marked **checked**, compared
+with a real dump from our build.
+
+## 0. Getting the source and the dumps
+
+- **Compiler source.** The retail compiler is Sony's EE build of GCC 2.95.3 (`tools/cc/eegcc-2.95.3-V1.36-vecmark`).
+  Its machine-independent passes (loop, cse, gcse, flow, local/global allocation, reload, scheduling, jump,
+  delay slots) are GNU GCC 2.95.3's. The R5900 back end (instruction patterns, costs) is Sony's and is not in the
+  GNU tarball, so exact costs and the ready-list latencies may differ; the rules below don't depend on them.
+  Get the GNU source (not in the repo):
+  ```bash
+  mkdir -p ~/gcc-src && cd ~/gcc-src && curl -sSfLO https://ftp.gnu.org/gnu/gcc/gcc-2.95.3/gcc-core-2.95.3.tar.gz && tar xzf gcc-core-2.95.3.tar.gz
+  ```
+  Files: `gcc/loop.c`, `cse.c`, `gcse.c`, `flow.c`, `local-alloc.c`, `global.c`, `reload1.c`, `haifa-sched.c`,
+  `jump.c`, `reorg.c`, `rtlanal.c`, `toplev.c` (pass order and `-O2` flags, `rest_of_compilation`).
+- **Dumps.** `scripts/rtl_dump.sh <file.cpp> "<letters>"` writes `rtl_dumps/<unit>.cc.<pass>`. Delete stray
+  `*.cc.*` files in the repo root afterwards. The letters:
+
+  | Letter | Pass | File | Use it for |
+  |---|---|---|---|
+  | `-dr` | RTL as expanded | `.rtl` | what the source turned into, before any optimisation |
+  | `-dj` | first jump | `.jump` | |
+  | `-ds` | cse | `.cse` | which values were shared (same pseudo) |
+  | `-dG` | gcse | `.gcse` | copy propagation, PRE |
+  | `-dL` | loop (both passes) | `.loop` | hoisting, givs, strength reduction, loop reversal |
+  | `-dt` | cse2 | `.cse2` | |
+  | `-df` | flow | `.flow` | lifetimes, dead stores, REG_N_REFS |
+  | `-dc` | combine | `.combine` | |
+  | `-dN` | regmove | `.regmove` | |
+  | `-dS` | sched1 | `.sched` | ready lists before allocation |
+  | `-dl` | local-alloc | `.lreg` | per-pseudo refs/live length, block-local allocation |
+  | `-dg` | global-alloc + reload | `.greg` | allocation order, spills |
+  | `-dR` | sched2 | `.sched2` | final order before delay slots |
+  | `-dJ` | jump2 | `.jump2` | cross-jumping (tail merging) |
+  | `-dd` | delay slots | `.dbr` | what went into each branch delay slot |
+
+  `scripts/rtl_alloc.py` summarises the `.lreg`/`.greg` priorities.
+
+## 1. Pass order at -O2
+
+`toplev.c: rest_of_compilation`, with the flags `-O2` turns on (`cse-follow-jumps`, `cse-skip-blocks`, `gcse`,
+`expensive-optimizations`, `strength-reduce`, `rerun-cse-after-loop`, `rerun-loop-opt`, `caller-saves`,
+`force-mem`, `schedule-insns`, `schedule-insns2`, `regmove`; we add `-fforce-addr`):
+
+```
+expand → jump → cse → jump → gcse → loop (pass 1) → loop (pass 2, "rerun") → jump → cse2 → flow → combine
+→ regmove → sched1 → local-alloc → global-alloc + reload → sched2 → jump2 (cross-jump) → dbr (delay slots) → final
+```
+
+Consequences you can use:
+- **Loop runs twice.** The `.loop` dump shows every loop twice. Pass 2 sees pass 1's hoisted insns and reduced
+  givs, so a decision can change between the passes (loop reversal, section 3.3, only ever happens in pass 2 here).
+- **Scheduling happens twice**, on pseudos (sched1, sets live lengths and so allocation priorities) and on hard
+  registers (sched2, sets the final order). Delay slots are filled after sched2, from sched2's order.
+- **Cross-jumping runs after reload**, so whether two tails merge depends on the registers they ended up in.
+
+## 2. Allocation: who gets a register first
+
+### 2.1 Priority (`global.c: allocno_compare`, `local-alloc.c: QTY_CMP_PRI`)
+
+```
+priority = floor_log2(refs) * refs / live_length * 10000 * size
+```
+- Higher priority is allocated first and takes the first free register in the allocation order. Ties go to the
+  **lower pseudo number**, which is the value created first during expansion (roughly source order).
+- `refs` is **weighted by loop depth** (`flow.c`: `REG_N_REFS (regno) += loop_depth`, depth 1 outside loops, 2 in
+  a loop, 3 in a nested loop). A value used 8 times inside a loop has refs 16, not 8.
+- `floor_log2(refs)` makes 1 ref worth 0 and 2-3 refs worth 1 per ref: a value used once never beats anything.
+- `live_length` is counted in insns **after sched1**, so moving a use in the source changes it only if the
+  scheduler keeps that order.
+- Local-alloc (values that live in one basic block) runs before global-alloc and takes its registers first.
+
+**Reading it:** when retail gives value A a register and spills B, and ours does the reverse, compute both
+priorities from the `.lreg` dump (refs and live length are printed per pseudo). To lower a value's priority:
+fewer references (read it into a temporary, or reread a member), a longer life (use it earlier or later), or move
+its uses out of the loop. To raise it, the reverse.
+
+**Checked:** `cIrradiance::Rotate` (57%): retail spills matrix element m01, ours keeps it. m01 has 8 uses in the
+loop (refs 16), more than any row value, so ours gives it a register first. The source must have read m01 in a
+way that gave it fewer counted refs, or spread its uses so the live length is longer.
+
+### 2.2 Spill-slot order (`reload1.c`)
+
+Spilled pseudos get stack slots in **pseudo number order** (`for (i = LAST_VIRTUAL_REGISTER + 1; i < max_regno;
+i++) alter_reg (i, -1)`). A rotated set of spill slots means the spilled pseudos were created in another order:
+look at declaration order, which temporary is named, and the GCSE hash order (lessons 3.8).
+
+## 3. The loop optimiser (`loop.c`)
+
+### 3.1 Hoisting invariants: the move budget (`move_movables`)
+
+Each loop-invariant insn (a constant load, `this + offset`, a member address) is a *movable*. They are considered
+in insn order, and each is moved out of the loop only if
+
+```
+threshold * savings * lifetime >= insn_count        (2 * insn_count if the reg was already moved once)
+threshold starts at (loop has a call ? 1 : 2) * (1 + n_non_fixed_regs), and drops by 3 after every move
+```
+- `insn_count` is the loop's real insn count, printed as "Loop from A to B: N real insns".
+- `lifetime` is the distance in insns from where the register is set to its last use, printed as "(life N)".
+- `savings` is 1, more if equal movables were merged ("done move-insn matches").
+- The dump prints "moved to" or "not desirable" for each.
+
+**Checked** on `cDynamicSprayFX::updateChunkySpray` (loop with calls, so threshold about 64, `insn_count` 129):
+the first movable (life 33) is moved, the budget falls 64, 61, 58 ... and from the eighth on only
+registers with life at least 4 still pass (43 × 4 = 172 ≥ 129); every life-1 constant prints "not desirable".
+Every decision for that loop in the dump follows the formula.
+
+What this means in practice:
+- **A constant used immediately after it is loaded (life 1) is hoisted only early in a small loop.** In a big loop,
+  or a loop with a call (half the budget), it stays inside.
+- **Order matters.** Earlier movables use up the budget. An extra movable near the top of the loop (a constant,
+  an address) can push a later one out.
+- **The loop's size matters.** Adding or removing insns anywhere in the loop changes every decision. That is how
+  `cIrradiance::AddDirectional` matched: computing `3z² − 1` inside the loop (more insns at the first pass) gave
+  retail's set of hoisted constants and kept rows 7..9 indexed (lessons, "The loop pass's move budget").
+- A hoisted constant becomes a register live across the whole loop, often callee-saved; a constant left inside is
+  rematerialised (`lui/mtc1`, `lwc1 x(gp)`) at each use. So "retail compares against fs0, ours loads 1.0 again"
+  is a hoisting difference, and through it an allocation difference.
+
+### 3.2 Induction variables and strength reduction (`strength_reduce`)
+
+The loop counter is a *biv*; an address or value computed from it (`base + i*4`) is a *giv*. A giv is turned into
+its own stepped pointer ("reduced") unless
+
+```
+lifetime * threshold * benefit < insn_count     → "giv of insn N not worth while"
+threshold = (loop has a call ? 1 : 2) * (3 + n_non_fixed_regs)
+```
+A giv that needs a multiply is never reduced; a negative benefit (printed as a negative number) is never reduced.
+Givs with the same step are combined into one pointer ("giv at X combined with giv at Y"). So:
+- **Indexed in retail, stepped pointer in ours:** the giv was reduced in ours and not in retail, so retail's
+  insn count was larger, its giv's lifetime shorter, or its benefit lower. Count insns in both.
+- **One pointer in ours, two in retail:** the givs were combined in ours; in retail they had different steps or
+  bases, e.g. one went through a different struct or array.
+
+### 3.3 Loop reversal (`check_dbra_loop`)
+
+A counting-up loop `for (i = 0; i < n; i++)` is turned into a counting-down one (`bgez`/`bgezl` on a decrementing
+counter, dump "Can reverse loop" / "Reversed loop and added reg_nonneg") when, in that loop pass, the counter has
+**no givs left** and every insn that mentions it is either its increment or the final compare
+(`no_use_except_counting`). With strength reduction, pass 1 reduces the givs, so in pass 2 the counter is "only
+counting" and gets reversed.
+
+So **retail counting up (`slti`, `bnez`) while ours counts down** means that in retail's pass 2 the counter
+still had a use other than counting: a giv that pass 1 left unreduced ("not worth while", section 3.2), or a
+plain use (the counter passed to a call, compared with something, converted to float). Look in retail's loop for
+a register derived from the counter. `updateChunkySpray`'s landing loop is in this state (open).
+
+## 4. CSE: when a value is shared (`cse.c`)
+
+CSE works on *extended basic blocks*: it follows a path through jumps (`-fcse-follow-jumps`) and skips over
+blocks (`-fcse-skip-blocks`), so a constant or a load at the top of a path is reused further down that path,
+even across a branch, as long as the path has one entry. At a join (a label with two predecessors) its table is
+cleared.
+
+- **One constant register shared by several uses in ours, a fresh load per use in retail:** retail had a join (an
+  `if`, a loop head) between the uses, or the uses were in different paths. Example: in `updateChunkySpray` ours
+  loads 1.0 once for the first clamp and CSE shares it with the second clamp and later code; retail reloads it.
+- The shared register then counts as one pseudo for allocation, with all those refs (section 2.1).
+- gcse (`gcse.c`) later does copy propagation and partial redundancy elimination across the whole function: a copy
+  at a join that retail keeps and ours doesn't is usually gcse (lessons 3.9).
+
+## 5. Flow: dead stores and lifetimes (`flow.c`)
+
+- A store to memory followed by another store to the same address with no read in between is deleted
+  (`mem_set_list`). So writing a stack temporary twice keeps only the second store.
+- Flow computes `REG_N_REFS` (weighted by loop depth) and `REG_LIVE_LENGTH`, the inputs of section 2.1. It also
+  sets loop depth from the `LOOP_BEG`/`LOOP_END` notes, so anything the loop pass moved out of the loop stops being
+  weighted.
+
+## 6. Scheduling (`haifa-sched.c`)
+
+Both scheduling passes pick from the ready list with `rank_for_schedule`, in this order:
+1. Higher **priority** (the length of the longest dependence chain from this insn to the block's end, in
+   latencies).
+2. sched1 only: the insn that adds **less register pressure**.
+3. Relative to the insn just scheduled: prefer one that does **not** depend on it (or depends with latency 1),
+   then an anti/output dependence, then a true dependence.
+4. The insn with **more insns depending on it**.
+5. **Original order** (the lower insn number, i.e. source order).
+
+Most order differences that survive the first four rules come down to rule 5, so swapping two independent
+statements in the source swaps them in the output. When it doesn't, the two insns differ in priority (a longer
+chain behind one of them) or are tied to other insns by a dependence: check the `.sched`/`.sched2` ready lists.
+
+## 7. Delay slots (`reorg.c`)
+
+After sched2 each branch's delay slot is filled:
+1. **From before the branch** (`fill_simple_delay_slots`): the closest earlier insn that the branch doesn't depend
+   on and that doesn't conflict with the insns it would be moved past.
+2. Otherwise **from a thread** (`fill_slots_from_thread`), the insns at the branch target or the fall-through. It
+   walks that thread in order and takes the first insn that
+   - doesn't use or set anything set by an earlier insn of the thread it skipped, and doesn't set anything they
+     use,
+   - doesn't set a register **live at the other path** (`opposite_needed`, from `mark_target_live_regs`),
+   - **can't trap** (`may_trap_p`): any floating-point arithmetic and division count as trapping; loads from
+     `$gp` or the stack don't.
+
+   If nothing qualifies, the branch gets an annulled (`...l`, "likely") form taking the first insn of the
+   thread, or a `nop`.
+- **Retail fills the slot with a different insn of the thread than ours:** either the sched2 order of the thread
+  differs (the first eligible insn is another one), or the insn ours took sets a register live on the other path
+  in retail (so retail had to skip it). Compare `.sched2` order first, then which registers are live at the target.
+- `bc1tl`/`bnezl` (annulled) in retail where ours has a plain branch and a moved insn: nothing in the thread was
+  eligible in retail.
+
+**Open case:** `EA::Math::fASin` (96.31%). Our sched2 order for the first branch is retail's order with
+coefficient 1 removed, so the scheduler agrees; retail put coefficient 1 in the slot and ours coefficient 4. By the
+rule above, in retail the loads of coefficients 4, 3 and 2 were not eligible, i.e. their registers were live on
+the other path, while coefficient 1's was not. That points at how the other paths use those registers, not at
+the first branch. Use `-dd` to see the decision.
+
+## 8. Cross-jumping (`jump.c`, jump2 after sched2)
+
+Two code paths that end in the same insns jumping to the same place are merged into one copy
+(`find_cross_jump`, minimum 2 matching insns, 1 when the merge saves a jump). It compares insns after reload, so
+registers must also match. Retail keeping two copies that ours merges means retail's tails differed in some insn
+(a register, an operand order, an extra store), or the jump structure didn't give them a common target.
+
+## 9. A method for a stuck function
+
+1. Classify the diff with lessons section 2.
+2. Pick the pass from this doc and dump it (`rtl_dump.sh`), for ours and, where possible, reason backwards from
+   retail's asm what that pass must have decided there.
+3. Compute the rule's inputs on both sides: insn counts, lifetimes, refs, priorities, ready lists. Tools that help:
+   `~/ssx3-manager-tools/sym/mipsfp.py` (symbolic execution of a float loop: shows whether two builds compute the
+   same expression trees), objdiff counts of `lwc1`/`swc1`/`mul.s` per function.
+4. Change the source so the input changes the way retail's must have: more or fewer insns in a loop, a value
+   created earlier or later, a join that stops CSE, a counter used by something.
+5. If the numbers say the source has to contain something that no plain C++ would contain, stop and record the
+   finding in `problematic_functions.md`; the permuter may find it.

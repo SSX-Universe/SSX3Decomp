@@ -5,6 +5,9 @@ agree with retail, but whose registers, instruction order or stack slots don't. 
 the Fable compiler-dump studies of 2026-12-12 and 2026-12-13. Every lever here matched at least one real function;
 the function is named so you can look at the change on main.
 
+For the compiler rules behind these levers (loop hoisting budget, strength reduction, loop reversal, allocation
+priority, CSE, scheduling, delay slots, cross-jumping), read [gcc_internals.md](gcc_internals.md).
+
 Status: living document. Version 2, 2026-12-13 (adds Fable D and E's lessons and the manager's levers of the day).
 
 ## 1. How to work a stuck partial
