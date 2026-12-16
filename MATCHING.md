@@ -5785,7 +5785,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cFEStateNetCreateRoomPopup::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateLogin::onUpdate` | Matching | 87.50% | 32 |
 | `cFEStateOnlineMainMenu::onUpdate` | Matching | 87.50% | 32 |
-| `cFEStateLobbyMenu::onWidgetPair(cUIPair *, unsigned int)` | Partial | 22.68% | 88 |
+| `cFEStateLobbyMenu::onWidgetPair(cUIPair *, unsigned int)` | Partial | 24.55% | 88 |
 
 ### `fe/festatenethelppopup`
 

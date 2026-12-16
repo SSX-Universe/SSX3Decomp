@@ -663,3 +663,12 @@ retail scheduling of the raised position and the saved constants (95.58% to 99.7
 Putting the squared flat length before the squared full length under fSqrt then matched
 all 1896 bytes under check_func. Reordering the sum with fMax still in place had failed.
 Test operand order again after changing how GCC sees a dependent operation.
+
+## Lobby channel entry count (2026-12-16)
+
+In cFEStateLobbyMenu::onWidgetPair the retail loop reads mNumEntries even though
+every path returns 0x101. GCC dropped the standalone getNumEntries() call. Walking
+the channel and list arrays together and breaking on an empty list kept the lbu at
+0x318. GCC also peeled the first iteration, so there are two copies of the load
+in the code but only one executes on a match. Check the paths to the loads before
+counting memory accesses. This version is still partial (124 bytes versus 84 in the assembly, 88 with object alignment).
