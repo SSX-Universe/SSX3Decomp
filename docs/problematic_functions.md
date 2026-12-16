@@ -689,7 +689,17 @@ a1/a2/v1 where ours use v0/v1. A single `bool hit` returned at the end is worse 
 - **Tried:** the colour as one t4Vector(...) or tARGB(...) assignment, the PSP statement order, devvy's order with
   one reused temporary (kept: retail's store order), the temporary declared first, the colour floats written inline,
   tSnowBoxData through a reference or a pointer, the temporary through a pointer.
-## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (99.49%)
+## camera/trigger/cameratriggerman: checkCollisions__17cCameraTriggerManR6cRider (MATCH 2026-12-17, was 99.49%)
+- **2026-12-17 (worker C, round 2): MATCH**, in three steps from the PSP debug build. (1) The PSP builds the
+  callback with `CameraCollisionCallback(cActiveTriggerList&, cRider&)` (0x421D14); with that inline constructor and
+  `callback(ActiveTriggerList[view], rider)` the list address is passed by reference into the inline's parameter,
+  and retail's view*4 in s0 and `(view*4 + this) + 0x14` after clearFlags come out (99.80%). (2) The PSP's second
+  loop has its own node variable (sp+100, the first loop's is sp+76); `for (cActiveTriggerNode* entered = ...)`
+  fixed the s0/s1 swap of node and trigger at the end (99.87%). (3) The six spilled octant addresses (s6 + 0x3C ..
+  0x8C) are GCSE PRE temporaries numbered in hash order, `(13258 + B + K) mod 501`, with B the pseudo of the `nash`
+  variable: B = 129 put `+0x8C` in bucket 0 (first slot, 0x48) where retail has it last (0x5C). A user variable gets
+  its pseudo when its declaration is expanded, so declaring `cBXNash* nash;` before the clearFlags call (assigned
+  after it, B = 125) gives retail's slot order. The July 17 prototype has asserts here (no help).
 - 2026-12-16 (worker A, second pass): every form of the second address that uses `view` (`ActiveTriggerList + view`, `&ActiveTriggerList[0] + view`, `view + ActiveTriggerList`, unsigned index, a byte offset, a reference bound to the element, clearFlags through `+ view`) expands to the same RTL as the first, so CSE keeps the whole address (98.66%). Splitting it into two statements (`callback.list = ActiveTriggerList; callback.list += view;`, or a `lists` pointer local) is the first form that keeps only view*4 in s0 across clearFlags and reloads this, like retail (99.34%, 4 bytes short). It still ends (this + 0x14) + view*4 where retail has (view*4 + this) + 0x14, and combine can't reassociate a 2-insn pair. The (base + index) + constant order is what get_inner_reference gives a COMPONENT_REF/ARRAY_REF expanded as a memory reference, not an ADDR_EXPR folded to pointer arithmetic. Also tried: list before the nash fetch (98.49%), the ViewIndex reload for clearFlags with `view` for the list (98.66%).
 - **2026-12-16 (behaviour audit): equivalent.** Ours reloads rider+0x870 (the view index) after clearFlags and recomputes the list address where retail keeps view*4 in s0; clearFlags doesn't write that field, so the value is the same. The s0/s1 swap at the end is register allocation.
   2026-12-16: Aggregate callback initialization with a saved view, a fresh view or a list reference reached at most 96.44% and enlarged the function.

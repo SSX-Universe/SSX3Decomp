@@ -577,6 +577,13 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   in five branches, was one global pseudo with v0/v1 preferences live beside `last`; a block-scope `int blockIndex`
   in the tag's branch made it a separate pseudo and the whole function matched. When a form gives retail's code at the
   diff and loses elsewhere, split the variables shared across the branches before giving up on the form.
+- **A variable's pseudo number is fixed where it is declared, so the declaration point moves PRE buckets**
+  (2026-12-17, worker C). A user variable gets its pseudo when the declaration is expanded, before its initializer and
+  before the temporaries of any statement after it. PRE's `(plus (reg B) (const_int K))` hashes as
+  `(13258 + B + K) mod S`, so a base pointer declared a few statements earlier has a lower B and can move a run of
+  address offsets across the wrap at S without changing a single instruction. checkCollisions__17cCameraTriggerMan:
+  `nash` declared before the clearFlags call (B 129 -> 125) moved `nash + 0x8C` from bucket 0 to 497 and gave retail's
+  spill-slot order. `scripts/rtl_gcse_hash.py` prints B and the buckets for each try.
 
 ## 13. Static initialisers
 

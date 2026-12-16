@@ -65,6 +65,12 @@ public:
 // The nash query callback of cCameraTriggerMan::checkCollisions: marks the triggers the rider is inside as active
 // in the list, adding the ones it has just entered (the name is retail's; the members are its stack layout).
 struct CameraCollisionCallback {
+    // PSP CameraCollisionCallback::CameraCollisionCallback(cActiveTriggerList &, cRider &).
+    CameraCollisionCallback(cActiveTriggerList& activeList, cRider& owner)
+    {
+        list = &activeList;
+        rider = &owner;
+    }
     void operator()(const nash::Cell& cell) const
     {
         for (nash::Node* node = cell.nodesinside[2].head; node; node = node->next) { // 2: typed space nodes

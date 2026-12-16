@@ -397,8 +397,6 @@ bool cCameraTriggerStack::recordExitGetNext(unsigned int id, bool* haveNext, uns
 
 INCLUDE_ASM("camera/trigger/cameratriggerman", checkCollisions__17cCameraTriggerManR6cRider);
 #ifdef SKIP_ASM
-// 99.49%: we reload the view index. Retail rebuilds &ActiveTriggerList[view] after the clearFlags call from the view*4 it kept
-// in s0 (see docs/problematic_functions.md).
 // Finds the triggers a local human rider is inside. Each one it has left plays its exit action, or, while
 // triggers are still around it, the entry action of the one now on top; each new one plays its entry action.
 void cCameraTriggerMan::checkCollisions(cRider& rider)
@@ -408,11 +406,10 @@ void cCameraTriggerMan::checkCollisions(cRider& rider)
         return;
     }
     int view = rider.ViewIndex;
+    cBXNash* nash;
     ActiveTriggerList[view].clearFlags();
-    cBXNash* nash = SSXApp->Game->getNash();
-    CameraCollisionCallback callback;
-    callback.list = &ActiveTriggerList[rider.ViewIndex];
-    callback.rider = &rider;
+    nash = SSXApp->Game->getNash();
+    CameraCollisionCallback callback(ActiveTriggerList[view], rider);
     nash->intersect(callback, tBoundBox(rider.getPosition(), rider.getPosition()));
 
     cActiveTriggerNode* node = ActiveTriggerList[view].begin();
@@ -434,10 +431,10 @@ void cCameraTriggerMan::checkCollisions(cRider& rider)
             node = node->getNext();
         }
     }
-    for (node = ActiveTriggerList[view].begin(); node; node = node->getNext()) {
-        if (node->IsNewFlag) {
-            CameraTriggerStack[view].recordEnter(node->getTrigger()->TriggerID);
-            doTriggerAction(node->getTrigger()->EnterAction, rider);
+    for (cActiveTriggerNode* entered = ActiveTriggerList[view].begin(); entered; entered = entered->getNext()) {
+        if (entered->IsNewFlag) {
+            CameraTriggerStack[view].recordEnter(entered->getTrigger()->TriggerID);
+            doTriggerAction(entered->getTrigger()->EnterAction, rider);
         }
     }
 }
