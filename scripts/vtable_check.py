@@ -15,9 +15,14 @@ from elftools.elf.relocation import RelocationSection
 ROOT = Path(__file__).resolve().parent.parent
 
 # retail names a few runtime functions with placeholders; the C++ build calls them by their real names
-ALIASES = {"func_00411530": "__pure_virtual",
-           # the second out-of-line copy of cOpaqueVirtual's inline destructor (inline/menu_2D39F8)
-           "func_002D3FD8": "_$_14cOpaqueVirtual"}
+ALIASES = {"func_00411530": "__pure_virtual"}
+# Second out-of-line copies of header inlines carry a placeholder name in their unit (config/copy_names.txt); a
+# vtable emitted in that unit points at the copy, so compare it as the real name. Which unit's weak vtable is read
+# first depends only on file names.
+for _line in (ROOT / "config" / "copy_names.txt").read_text().splitlines():
+    _fields = _line.split("#", 1)[0].split()
+    if len(_fields) == 3:
+        ALIASES[_fields[2]] = _fields[1]
 
 
 def _vtables(obj_dir, to_section_end=False):

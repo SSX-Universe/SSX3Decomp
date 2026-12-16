@@ -12315,11 +12315,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `PATH_bytesperms(int, int)` | Matching | 99.15% | 472 |
 | `PATH_destroy(int)` | Matching | 99.09% | 440 |
 | `PATH_loadsubbank(int, int, int)` | Matching | 99.06% | 424 |
+| `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Partial | 98.06% | 1144 |
 | `PATHI_init()` | Matching | 97.92% | 192 |
 | `PATH_setprojectparms(unsigned int, int, int)` | Matching | 97.92% | 192 |
 | `PATH_unloadsubbank(int, int)` | Matching | 97.62% | 168 |
 | `PATH_streammemsize(int, int)` | Matching | 95.00% | 80 |
-| `PATH_createstream(int, char *, int, void *, int, int, char *, int)` | Partial | 92.91% | 1144 |
 | `func_003D2FA0()` | Matching | 87.50% | 32 |
 | `PATH_getdebugchannels()` | Matching | 87.50% | 32 |
 | `PATH_setcallbacks(int, int)` | Matching | 83.33% | 24 |
