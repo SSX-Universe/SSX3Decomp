@@ -461,15 +461,8 @@ cMusicSys* gMusicSys = 0;
 
 INCLUDE_ASM("sound/musicsys", __9cMusicSysiii14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-// 99.29% with xori/bnez for the front-end flag. See docs/problematic_functions.md.
 // Reads the song list from data/config/music.inf: the GLOBAL section's BASEPATH, then one cSongConfiguration per
 // other section (up to 64), with its display title, artist and album, front-end flag and categories.
-// An inline test keeps the constructor from holding the constant 1 in a saved register.
-static inline bool func_unknownIsSame(int value, const int& other)
-{
-    return value == other;
-}
-
 cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
     : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode)
 {
@@ -519,7 +512,9 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
         if (strcasecmp(section, D_004A3570) == 0) {
             continue;
         }
-        PlayedSongMask |= 1L << mNumSongs;
+        unsigned long bit = 1;
+        bit <<= mNumSongs;
+        PlayedSongMask |= bit;
         strcpy(SongNames[mNumSongs], section);
         cSongConfiguration* song = new ("cSongConfiguration", 0, 0) cSongConfiguration;
         mSongConfigurations[mNumSongs] = song;
@@ -533,7 +528,7 @@ cMusicSys::cMusicSys(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
                 parser.AssignString("ALBUM", mDisplaySongAlbum[mNumSongs]);
             } else if (strcasecmp(key, "ADDTOFE") == 0) {
                 parser.AssignInt("ADDTOFE", &addToFE);
-                if (func_unknownIsSame(addToFE, 1)) {
+                if (addToFE == 1) {
                     mNumFESongs++;
                 }
             } else if (strcasecmp(key, "CATEGORY") == 0) {
