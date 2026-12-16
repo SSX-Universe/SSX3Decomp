@@ -242,6 +242,12 @@ Givs with the same step are combined into one pointer ("giv at X combined with g
   of about 3, "not worth while", so it stays `p + offset` at each use (cRider::loadRider, 2026-12-16, 97.85% ->
   98.26%). The biv's init is then before the loop entry test (a reduced giv's init comes after it, in the
   preheader), which can show in the entry branch's delay slot.
+- **Which add values can combine (`simplify_giv_expr`, 2026-12-17).** A register in a giv's add value is expanded
+  to the movable that set it only if that movable belongs to the *current* loop pass and its source is a PLUS, MULT,
+  ASHIFT, CONST_INT or SYMBOL_REF. So `base + 0x8C` hoisted in pass 2 becomes `(plus base 0x8C)` and combines with
+  the other fields of the same element, while a register hoisted in pass 1, or set by a LO_SUM (a constant address
+  such as `&table[0].field`) or a copy, stays a plain register: that giv can't be combined with the others and, if
+  not worth while, is left as `i*size` (a reduced biv) + register at each use (EnumerateDisplayModes' 0x90 word).
 - **A giv set in conditional code can't derive another giv past a label** (`update_giv_derive` sets
   `cant_derive`): an address taken from it after an `if` is not a giv. Such a giv is not replaceable, though, so
   reducing it leaves a copy where it is set (loadRider: 98.09%).
