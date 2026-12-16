@@ -617,6 +617,13 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   difference of the function).
 - An asm's register inputs are reloads when the values are spilled: the register in the operand (here s8) is
   chosen by reload, not by the allocator, so it isn't a register-pressure question.
+- **An asm's inputs are counted once per output** (flow.c `mark_used_regs`, 2026-12-17). An asm with n outputs is a
+  PARALLEL of n SETs that share one input vector, and flow walks the inputs of every SET, so each input pseudo gets n
+  refs (an asm with no outputs counts them once). Writing an asm's stores as `"=m"` outputs instead of `sqc2 0x30(%0)`
+  on a pointer input raises every input's priority (section 2.1). IsPatchInt matched when its bounding-box asm wrote
+  `"=m"(cell->mMax), "=m"(cell->mMin)`: each corner pointer gained one use per call in the inner loop, which reordered
+  global alloc into retail's registers. When an allocation needs a group of asm inputs raised by the same amount, look
+  at how the asm's results are written.
 
 - **A constant inside a sum is moved out by fold, a variable holding it is not.** `a + (b + 0x20)` becomes
   `(a + b) + 0x20` at the tree level; with `int k = 0x20;` and `a + (b + k)` the tree keeps its shape, operand 0

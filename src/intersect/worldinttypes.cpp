@@ -17,28 +17,32 @@ bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, 
 
 INCLUDE_ASM("intersect/worldinttypes", IsPatchInt__19cWorldIntersectTypePC12tPatchRecordP10tAIFwdDiffR8t4VectorT3RfR8t2VectorP8tIntHint);
 #ifdef SKIP_ASM
-// Sets a cell's bounding box from its four corners (VU0 componentwise max and min).
-static inline void SetCellBounds(tAIFwdInfo* cell, const t4Vector* v00, const t4Vector* v10, const t4Vector* v01,
-                                 const t4Vector* v11)
+// Sets a cell's bounding box from its four corners on first use (1.0e10 = not built), as a VU0 componentwise max and
+// min (gGenPatchMinMax in the PSP build). The box is written through two "=m" outputs: with two outputs the corner
+// pointers count as used twice, which is what gives retail's register allocation in IsPatchInt.
+static inline void gGenPatchMinMax(tAIFwdInfo* cell, const t4Vector* v00, const t4Vector* v10, const t4Vector* v01,
+                                   const t4Vector* v11)
 {
-    asm("lqc2 $vf2, 0x0(%1)\n"
-        "lqc2 $vf3, 0x0(%2)\n"
-        "lqc2 $vf4, 0x0(%3)\n"
-        "lqc2 $vf5, 0x0(%4)\n"
+    if (cell->mMin.x != 1.0e10f) {
+        return;
+    }
+    asm("lqc2 $vf2, 0x0(%2)\n"
+        "lqc2 $vf3, 0x0(%3)\n"
+        "lqc2 $vf4, 0x0(%4)\n"
+        "lqc2 $vf5, 0x0(%5)\n"
         "vmax.xyzw $vf6, $vf2, $vf3\n"
         "vmini.xyzw $vf7, $vf2, $vf3\n"
         "vmax.xyzw $vf8, $vf4, $vf5\n"
         "vmini.xyzw $vf9, $vf4, $vf5\n"
         "vmax.xyzw $vf6, $vf6, $vf8\n"
         "vmini.xyzw $vf7, $vf7, $vf9\n"
-        "sqc2 $vf6, 0x30(%0)\n"
-        "sqc2 $vf7, 0x20(%0)"
-        :
-        : "r"(cell), "r"(v00), "r"(v10), "r"(v01), "r"(v11)
+        "sqc2 $vf6, %0\n"
+        "sqc2 $vf7, %1"
+        : "=m"(cell->mMax), "=m"(cell->mMin)
+        : "r"(v00), "r"(v10), "r"(v01), "r"(v11)
         : "memory");
 }
 
-// Stores the unit normal of the triangle a, b, c in out and returns the reciprocal of its length.
 // Stores the unit normal of the triangle a, b, c in out and returns the reciprocal of its length.
 static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vector* b, const t4Vector* c)
 {
@@ -72,8 +76,9 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
     return inverseLength.value;
 }
 
-// Builds a cell's triangle normal on first use (1.0e10 = not built); 1.0e11 marks a degenerate triangle.
-static inline void CellTriNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
+// Builds a cell's triangle normal on first use (1.0e10 = not built); 1.0e11 marks a degenerate triangle
+// (gGenPatchNormal in the PSP build).
+static inline void gGenPatchNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
 {
     if (n.x == 1.0e10f) {
         if (10.0f < TriangleNormal(&n, a, b, c)) {
@@ -82,7 +87,6 @@ static inline void CellTriNormal(t4Vector& n, const t4Vector* a, const t4Vector*
     }
 }
 
-// 98.45%: see docs/problematic_functions.md.
 // Intersects the test with a patch's cached triangles, trying the hint's cell first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
 bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
@@ -123,11 +127,9 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         const t4Vector* v10 = v00 + step * 10;
         const t4Vector* v01 = v00 + step;
         const t4Vector* v11 = v10 + step;
-        if (cachedCell->mMin.x == 1.0e10f) {
-            SetCellBounds(cachedCell, v00, v10, v01, v11);
-        }
+        gGenPatchMinMax(cachedCell, v00, v10, v01, v11);
         if (hint->mFirstTri) {
-            CellTriNormal(cachedCell->mNorm0, v11, v10, v01);
+            gGenPatchNormal(cachedCell->mNorm0, v11, v10, v01);
             if (cachedCell->mNorm0.x != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm0 * rejectNormal <= 0.8f) &&
                     IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, point, normal, dist)) {
@@ -142,7 +144,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 }
             }
         } else {
-            CellTriNormal(cachedCell->mNorm1, v01, v10, v00);
+            gGenPatchNormal(cachedCell->mNorm1, v01, v10, v00);
             if (cachedCell->mNorm1.x != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm1 * rejectNormal <= 0.8f) &&
                     IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, point, normal, dist)) {
@@ -165,11 +167,9 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         const t4Vector* v01 = v00 + step;
         const t4Vector* v11 = v10 + step;
         for (int j = 0; j < cells; j++) {
-            if (cell->mMin.x == 1.0e10f) {
-                SetCellBounds(cell, v00, v10, v01, v11);
-            }
+            gGenPatchMinMax(cell, v00, v10, v01, v11);
             if (IsInBox(cell->mMin, cell->mMax)) {
-                CellTriNormal(cell->mNorm0, v11, v10, v01);
+                gGenPatchNormal(cell->mNorm0, v11, v10, v01);
                 if (cell->mNorm0.x != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
                         IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, dist)) {
@@ -190,7 +190,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                         return true;
                     }
                 }
-                CellTriNormal(cell->mNorm1, v01, v10, v00);
+                gGenPatchNormal(cell->mNorm1, v01, v10, v00);
                 if (cell->mNorm1.x != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
                         IsTriInt(*v01, *v10, *v00, cell->mNorm1, point, normal, dist)) {
