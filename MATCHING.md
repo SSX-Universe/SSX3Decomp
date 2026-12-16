@@ -4359,7 +4359,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
-| `LobbyMSort` | Partial | 93.48% | 1008 |
+| `LobbyMSort` | Partial | 95.91% | 1008 |
 
 ### `dirtysock/lobbyutf8`
 
