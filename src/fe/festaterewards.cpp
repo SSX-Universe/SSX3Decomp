@@ -2433,7 +2433,7 @@ void cFEStateMountainRoom::showPassFront()
 INCLUDE_ASM("fe/festaterewards", updateMarkers__20cFEStateMountainRoom);
 #ifdef SKIP_ASM
 // Shows one marker per trophy medal, grouped by game event, with the done or not-done element.
-// Partial: see problematic_functions.md.
+// 91.34% with the race marker base hoisted and its counter spilled. See docs/problematic_functions.md.
 void cFEStateMountainRoom::updateMarkers()
 {
     int numRace = 0;
