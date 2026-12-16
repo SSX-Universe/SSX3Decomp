@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,984 | 99.47% |
-| Partial | 75 | 0.53% |
+| Matching | 13,985 | 99.47% |
+| Partial | 74 | 0.53% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,956,636 of 3,135,756 bytes (94.29%).
+Code matched: 2,957,996 of 3,135,756 bytes (94.33%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -138,7 +138,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `camera/trigger/cameratriggerman` | 34 | 0 | 0 | 34 |
 | `fe/ferider` | 34 | 0 | 0 | 34 |
 | `fe/festatebigradio` | 34 | 0 | 0 | 34 |
-| `fe/ovstateeventresults` | 32 | 2 | 0 | 34 |
+| `fe/ovstateeventresults` | 33 | 1 | 0 | 34 |
 | `fe/ovstatepause` | 34 | 0 | 0 | 34 |
 | `inline/ovstatehud_21CBA0` | 34 | 0 | 0 | 34 |
 | `animation/rideranimbase` | 33 | 0 | 0 | 33 |
@@ -6418,7 +6418,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `fe/ovstateeventresults`
 
-32 matching, 2 partial, 0 not started (34 total)
+33 matching, 1 partial, 0 not started (34 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -6441,9 +6441,9 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_FINAL_STANDINGS::onGainFocus(cUIState *)` | Matching | 99.42% | 848 |
 | `cOVState_FINAL_STANDINGS::onUpdate` | Matching | 99.40% | 384 |
 | `cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen` | Matching | 99.36% | 1464 |
+| `cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen` | Matching | 99.31% | 1360 |
 | `cOVState_RACE_FINISHOV::onCreateScreen` | Matching | 98.99% | 1256 |
 | `cOVState_FINAL_STANDINGS::onGainTransition(bool)` | Partial | 98.89% | 3648 |
-| `cOVState_PEAKCHALLENGE_RESULTS::onCreateScreen` | Partial | 97.99% | 1360 |
 | `cOVState_RACE_FINISHOV::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_BASSSP_QUAL_FINISHOV::onUpdate` | Matching | 97.92% | 200 |
 | `cOVState_FINAL_STANDINGS::onInputBegin(cUIInput *)` | Matching | 97.79% | 208 |
