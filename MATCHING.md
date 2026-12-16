@@ -18953,7 +18953,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cMusicSys::MUSIC_GetState` | Matching | 100.00% | 40 |
 | `cMusicSys::MUSIC_LoadFile(char const *, int)` | Matching | 100.00% | 128 |
 | `cMusicSys::MUSIC_IsFileLoaded(int)` | Matching | 100.00% | 72 |
-| `cMusicSys::MUSIC_GetFileIndex` | Matching | 100.00% | 8 |
+| `cMusicSys::GetMPFFile` | Matching | 100.00% | 8 |
 | `CreateMusicStream(SNDPLAYOPTS*, int, int, char*, int)` | Matching | 99.98% | 752 |
 | `cMusicStream::~cMusicStream(void)` | Matching | 99.97% | 160 |
 | `cMusicStream::GetRandomBank` | Matching | 99.94% | 64 |
