@@ -2781,8 +2781,8 @@ INCLUDE_ASM("render/ps2graphicsman", AddProjectiveTexture__15cPS2GraphicsManRC8t
 void cPS2GraphicsMan::AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1,
                                            const t4Matrix& matrix2, float value, int textureId)
 {
-    ProjTextures[NumProjTextures].Position = position;
-    ProjTextures[NumProjTextures].Matrix1 = matrix1;
+    ProjTextures[NumProjTextures].mShdwProjPos = position;
+    ProjTextures[NumProjTextures].mShdwClipMat = matrix1;
     ProjTextures[NumProjTextures].Matrix2 = matrix2;
     ProjTextures[NumProjTextures].Value = value;
     ProjTextures[NumProjTextures].TextureId = textureId;
@@ -3042,7 +3042,7 @@ unsigned int cPS2GraphicsMan::CheckProjectiveTexturesHits(const t4Vector& min, c
 {
     unsigned int mask = 0;
     for (unsigned int i = 0; i < NumProjTextures; i++) {
-        if (ClipBoundBox(min, max, ProjTextures[i].Matrix1) != 1) {
+        if (ClipBoundBox(min, max, ProjTextures[i].mShdwClipMat) != 1) {
             mask |= 1 << i;
         }
     }

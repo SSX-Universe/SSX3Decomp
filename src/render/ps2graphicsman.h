@@ -7,6 +7,7 @@
 #include "render/graphicsman.h"
 #include "util/menu.h"
 #include "render/ps2defermanager.h"
+#include "render/irradiance.h"
 
 class cPS2TexMan;
 class cPS2DeferManager;
@@ -59,12 +60,15 @@ struct tDisplayMode {
 };
 
 // One projected texture (cPS2GraphicsMan::GetProjTexInfo in the July 17 prototype returns these). Size 0xA0.
+// mShdwProjPos and mShdwClipMat are the PSP tShdwRend names (same use: the clip matrix is what CheckProjectiveTexturesHits
+// clips the box with); the PSP calls the other two mShdwProjMat and mShdwTexID, not applied yet because
+// render/ps2bezierman uses them. The PS2 layout differs from the PSP's.
 struct tShdwRend {
-    /* 0x00 */ t4Vector Position;
-    /* 0x10 */ t4Matrix Matrix1;
-    /* 0x50 */ t4Matrix Matrix2;
+    /* 0x00 */ t4Vector mShdwProjPos;
+    /* 0x10 */ t4Matrix mShdwClipMat;
+    /* 0x50 */ t4Matrix Matrix2; // PSP mShdwProjMat: uploaded for each projected texture pass
     /* 0x90 */ float Value;
-    /* 0x94 */ int TextureId;
+    /* 0x94 */ int TextureId; // PSP mShdwTexID
     /* 0x98 */ char Unknown98[0x8];
 };
 
@@ -543,7 +547,8 @@ public:
     /* 0x6B90 */ int Unknown6B90; // 1 while the net matrices are current (ComputeNetMatrix sets it, view changes clear it); not renamed yet because render/ps2bezierman uses it
     /* 0x6B94 */ tTVDisplayFormat mTVDisplayFormat;
     /* 0x6BA8 */ char Unknown6BA8[0x8];
-    /* 0x6BB0 */ char mIrradiance[0xA0]; // the cIrradiance GetIrradiance returns (cIrradiance is 0xA0)
+    /* 0x6BB0 */ cIrradiance mIrradiance; // GetIrradiance returns it (the PSP keeps a tIrradianceInfo, m_irradianceInfo; July 17's
+                                          // SetIrradiance takes a tIrradianceInfo)
     /* 0x6C50 */ int Unknown6C50;    // Init clears it
     /* 0x6C54 */ int Unknown6C54[4]; // Init clears them
     // Per-view copies of the effect statics (CopyFogSettings, SaveScreenTint, CopyGlowSettings; descriptive names).

@@ -191,7 +191,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", SetIrradiance__15cPS2GraphicsManRC11
 #ifdef SKIP_ASM
 void cPS2GraphicsMan::SetIrradiance(const cIrradiance& irradiance, int unknown)
 {
-    *reinterpret_cast<cIrradiance*>(mIrradiance) = irradiance;
+    mIrradiance = irradiance;
 }
 #endif
 
@@ -199,7 +199,7 @@ INCLUDE_ASM("inline/ps2graphicsman_3950C0", GetIrradiance__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
 cIrradiance& cPS2GraphicsMan::GetIrradiance()
 {
-    return *reinterpret_cast<cIrradiance*>(mIrradiance);
+    return mIrradiance;
 }
 #endif
 
