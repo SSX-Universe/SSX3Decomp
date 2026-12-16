@@ -401,6 +401,20 @@ the REG_DEAD note of the value, i.e. the *last* one in source order. That store 
 source order. So to get retail's store order A, B, C, write B, C, A. `-fsched-verbose-5` with `-dS` prints each
 insn's priority and the "dependences resolved" order.
 
+**A long run of stores gets a barrier every 33 (`sched_analyze_1`, 2026-12-17).** When the pending memory list
+passes 32 entries, haifa flushes it at the next store: that store depends on everything pending, and every later
+memory insn depends on it. In a block of 60 constant stores (initMessageCategories__Fv) the 34th store in source
+order is a fixed point that no other store crosses, so adding or removing a store earlier in the source moves the
+barrier. `-fsched-verbose-5` shows it as the one store with dozens of dependents.
+
+**A hoisted constant high part loses sched1's death credit (2026-12-17).** A `%hi(sym)` moved out of the loop by
+loop.c becomes a REG_EQUIV pseudo that reload rematerialises. It no longer dies at its use, so sched1's
+register-pressure rule doesn't pull that use ahead of independent argument moves, and the reload register it gets
+depends on which argument registers are already live. In onGainTransition__24cOVState_FINAL_STANDINGSb the `"%d"`
+high passes the second loop pass's budget by one insn (life 3, threshold 58, loop 173), so ours sets `a0` before
+`a1 = "%d"` and the score address reload takes a1. When retail sets an argument register "early" for no visible
+reason, check in `-dL` whether that constant was hoisted in ours.
+
 **Alias analysis lets loads of plain statics pass struct stores (`alias.c`, checked 2026-12-16).** A load of a
 static scalar (a `static float` member or global read by name: fixed address, MEM_SCALAR_P) is judged not to
 conflict with a store to a struct member through a pointer (`this->member`: varying address, MEM_IN_STRUCT_P), so
