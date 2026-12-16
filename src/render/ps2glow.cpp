@@ -102,25 +102,25 @@ typedef int tQuadword __attribute__((mode(TI)));
 // cPS2GraphicsMan::writeImageUpload16x16).
 void cPS2GraphicsMan::WriteImageUpload16x16(int x, int y, char** packet)
 {
-    *(tQuadword*)(*packet + 0x00) = 0x10000006;
-    *(unsigned long*)(*packet + 0x10) = ((unsigned long)0x10000000 << 32) | 4;
-    *(unsigned long*)(*packet + 0x18) = 0xE;
+    *(tQuadword*)(*packet + 0x00) = DMA_TAG_CNT | 6;
+    *(unsigned long*)(*packet + 0x10) = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
+    *(unsigned long*)(*packet + 0x18) = SCE_GIF_PACKED_AD;
     *(unsigned long*)(*packet + 0x20) = ((unsigned long)y << 32) | ((unsigned long)0x8000 << 33);
-    *(unsigned long*)(*packet + 0x28) = 80;
+    *(unsigned long*)(*packet + 0x28) = SCE_GS_BITBLTBUF;
     *(unsigned long*)(*packet + 0x30) = 0;
-    *(unsigned long*)(*packet + 0x38) = 81;
+    *(unsigned long*)(*packet + 0x38) = SCE_GS_TRXPOS;
     *(unsigned long*)(*packet + 0x40) = ((unsigned long)0x10 << 32) | 0x10;
-    *(unsigned long*)(*packet + 0x48) = 82;
+    *(unsigned long*)(*packet + 0x48) = SCE_GS_TRXREG;
     *(unsigned long*)(*packet + 0x50) = 0;
-    *(unsigned long*)(*packet + 0x58) = 83;
-    *(tQuadword*)(*packet + 0x60) = ((tQuadword)0x08000000 << 32) | 0x40;
-    *(unsigned long*)(*packet + 0x70) = ((unsigned long)x << 32) | 0x30000040;
+    *(unsigned long*)(*packet + 0x58) = SCE_GS_TRXDIR;
+    *(tQuadword*)(*packet + 0x60) = SCE_GIF_SET_TAG(0x40, 0, 0, 0, SCE_GIF_IMAGE, 0);
+    *(unsigned long*)(*packet + 0x70) = ((unsigned long)x << 32) | (DMA_TAG_REF | 0x40);
     *(unsigned long*)(*packet + 0x78) = 0;
-    *(tQuadword*)(*packet + 0x80) = 0x10000002;
-    *(unsigned long*)(*packet + 0x90) = ((unsigned long)0x10000000 << 32) | 1;
-    *(unsigned long*)(*packet + 0x98) = 0xE;
+    *(tQuadword*)(*packet + 0x80) = DMA_TAG_CNT | 2;
+    *(unsigned long*)(*packet + 0x90) = SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
+    *(unsigned long*)(*packet + 0x98) = SCE_GIF_PACKED_AD;
     *(unsigned long*)(*packet + 0xA0) = 0;
-    *(unsigned long*)(*packet + 0xA8) = 0x3F;
+    *(unsigned long*)(*packet + 0xA8) = SCE_GS_TEXFLUSH;
     *packet += 0xB0;
 }
 #endif
@@ -193,8 +193,8 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
     int zBase = ZBufferPage;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
-    p[0] = (columns * 2 + 11) | (static_cast<unsigned long>(0x8000) << 45);
-    p[1] = 0xE;
+    p[0] = SCE_GIF_SET_TAG(columns * 2 + 11, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p[1] = SCE_GIF_PACKED_AD;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = framePage | (static_cast<unsigned long>(frameWidth) << 16) | (static_cast<unsigned long>(0x3FFF0200) << 16);
     p[3] = SCE_GS_FRAME_1;
@@ -270,8 +270,8 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[0] = (columns * 4 + 12) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
     p += 2;
-    p[0] = (columns * 4 + 11) | (static_cast<unsigned long>(0x8000) << 45);
-    p[1] = 0xE;
+    p[0] = SCE_GIF_SET_TAG(columns * 4 + 11, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p[1] = SCE_GIF_PACKED_AD;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned int>(framePage) | (static_cast<unsigned long>(frameWidth) << 16);
     p[3] = SCE_GS_FRAME_1;
@@ -316,10 +316,10 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
         p += 8;
         stripX += 32;
     }
-    p[0] = 0x10000004;
+    p[0] = DMA_TAG_CNT | 4;
     p[1] = 0;
-    p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[3] = SCE_GIF_PACKED_AD;
     int restorePage = FrameBufferPage;
     p[4] = static_cast<unsigned int>(restorePage) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
     p[5] = SCE_GS_FRAME_1;
@@ -356,8 +356,8 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
     int zPage = ZBufferPage;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
-    p[0] = (columns * 2 + 7) | (static_cast<unsigned long>(0x8000) << 45);
-    p[1] = 0xE;
+    p[0] = SCE_GIF_SET_TAG(columns * 2 + 7, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p[1] = SCE_GIF_PACKED_AD;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned long>(static_cast<unsigned int>(framePage)) | (static_cast<unsigned long>(frameWidth) << 16);
     p[3] = SCE_GS_FRAME_1;
@@ -390,10 +390,10 @@ void cPS2GraphicsMan::WriteFogBlend(int index, char** packet)
     }
     *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
-    p[0] = 0x10000004;
+    p[0] = DMA_TAG_CNT | 4;
     p[1] = 0;
-    p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[3] = SCE_GIF_PACKED_AD;
     unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);
@@ -444,8 +444,8 @@ void cPS2GraphicsMan::QueueOffsetBlur(int texBase, int texWidth, int u, int v, i
     packet[0] = (cols * 4 * passes + 14) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
-    packet[0] = (cols * 4 * passes + 13) | ((unsigned long)0x8000 << 45);
-    packet[1] = 0xE;
+    packet[0] = SCE_GIF_SET_TAG(cols * 4 * passes + 13, 0, 0, 0, SCE_GIF_PACKED, 1);
+    packet[1] = SCE_GIF_PACKED_AD;
     packet[2] = (frameAddr >> 5) | ((unsigned long)frameWidth << 16) | 0xFF00000001000000;
     packet[3] = 0x4C;
     packet[4] = (zBase | 0x1000000) | ((unsigned long)0x8000 << 17);
@@ -588,8 +588,8 @@ void cPS2GraphicsMan::QueueGreySubtract(int frameAddr, int width, int height, in
     packet[0] = (cols * 2 + 7) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
-    packet[0] = (cols * 2 + 6) | ((unsigned long)0x8000 << 45);
-    packet[1] = 0xE;
+    packet[0] = SCE_GIF_SET_TAG(cols * 2 + 6, 0, 0, 0, SCE_GIF_PACKED, 1);
+    packet[1] = SCE_GIF_PACKED_AD;
     packet[2] = (frameAddr >> 5) | ((unsigned long)frameWidth << 16) | 0xFF00000001000000;
     packet[3] = 0x4C;
     packet[4] = 0;
@@ -633,8 +633,8 @@ void cPS2GraphicsMan::QueueTextureAdd(int texBase, int texWidth, int texHeight, 
     packet[0] = (cols * 4 + 13) | DMA_TAG_CNT;
     packet[1] = 0;
     packet += 2;
-    packet[0] = (cols * 4 + 12) | (static_cast<unsigned long>(0x8000) << 45);
-    packet[1] = 0xE;
+    packet[0] = SCE_GIF_SET_TAG(cols * 4 + 12, 0, 0, 0, SCE_GIF_PACKED, 1);
+    packet[1] = SCE_GIF_PACKED_AD;
     unsigned long frame = frameAddr >> 5;
     unsigned long* frameWord = packet + 2;
     if (GetScreenWidth() >> 6) {
@@ -773,10 +773,10 @@ void cPS2GraphicsMan::QueueGlowPass(int index, unsigned long** chain, char** upl
     unsigned int full = 0x1000;
     int offsetX = ((full - GetScreenWidth()) >> 1) << 4;
     int offsetY = ((full - GetScreenHeight()) >> 1) << 4;
-    packet[0] = 0x10000003;
+    packet[0] = DMA_TAG_CNT | 3;
     packet[1] = 0;
-    packet[2] = 0x1000000000008002;
-    packet[3] = 0xE;
+    packet[2] = SCE_GIF_SET_TAG(2, 1, 0, 0, SCE_GIF_PACKED, 1);
+    packet[3] = SCE_GIF_PACKED_AD;
     packet[4] = framePage | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 16);
     packet[5] = SCE_GS_FRAME_1;
     packet[6] = offsetX | (static_cast<unsigned long>(offsetY) << 32);

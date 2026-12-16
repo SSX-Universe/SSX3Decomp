@@ -370,7 +370,7 @@ void cPS2BezierMan::DrawPatches()
                 deferEntry = DrawPatches_find(deferMan, list, textures, DrawPatches_texHash(list, textures), unknown);
                 key = textures;
             }
-            p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | VIF_DIRECT; // DMA call
+            p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | DMA_TAG_CALL;
             p[1] = 0;
             p[2] = 0x10000001;
             p[3] = 0;
@@ -491,7 +491,7 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     int count = n * n;
     unsigned long* p =
         UNCACHED_ACCEL(unsigned long*, &VifCache[level][index]);
-    p[0] = 0x10000003; // DMA cnt
+    p[0] = DMA_TAG_CNT | 3;
     p[1] = 0;
     p[2] = 0x3000000005000000;
     p[3] = 0;
@@ -508,14 +508,14 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     p[14] = (count >> 1 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(uv)) << 32;
     p[15] = 0;
     p += 16;
-    p[0] = 0x10000001;
+    p[0] = DMA_TAG_CNT | 1;
     p[1] = 0;
     p[2] = 0x5050505020000000;
     p[3] = static_cast<unsigned long>(count << 16 | 0x74008080) << 32;
     p[4] = (count >> 1 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(lmuv)) << 32;
     p[5] = 0;
     p += 6;
-    p[0] = 0x60000000; // DMA ret
+    p[0] = DMA_TAG_RET;
     p[1] = 0;
 }
 #endif
@@ -603,7 +603,7 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         graphics->SetTexture(patch->m_sTextures[1], 1);
         unsigned long* start = packet;
         unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
-        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | VIF_DIRECT;
+        unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
         p[0] = call; // DMA call
         p[1] = 0;
         p[2] = 0x10000001;
@@ -673,7 +673,7 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
     unsigned long* start = packet;
     unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
     if (lod != 0) {
-        p[0] = 0x10000002;
+        p[0] = DMA_TAG_CNT | 2;
         p[1] = 0;
         p[2] = static_cast<unsigned long>(*reinterpret_cast<const int*>(lod)) << 32 | 0x6E0180D0;
         p[3] = 0;
@@ -683,7 +683,7 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
         p[7] = 0;
         p += 8;
     }
-    unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | VIF_DIRECT;
+    unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
     p[0] = call; // DMA call
     p[1] = 0;
     p[2] = 0x10000001;
@@ -748,7 +748,7 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     int count = n * n;
     unsigned long* start = packet;
     unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
-    p[0] = 0x10000001;
+    p[0] = DMA_TAG_CNT | 1;
     p[1] = 0;
     p[2] = 0x4040404020000000;
     p[3] = static_cast<unsigned long>(static_cast<unsigned int>(count << 16 | 0x78008040)) << 32;
@@ -789,7 +789,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
             sDrawState* drawState = graphics->m_pCurrentDrawState;
             drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
-            p[0] = 0x10000006;
+            p[0] = DMA_TAG_CNT | 6;
             p[1] = 0;
             p[2] = 0x20000000;
             p[3] = (unsigned long)0x6C048080 << 32;
@@ -863,7 +863,7 @@ void cPS2BezierMan::DrawSparkles(const tPatchRecord* patch, const tPatchEntry* e
             unsigned long* start = packet;
             unsigned long* q = reinterpret_cast<unsigned long*>(
                 SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
-            q[0] = 0x10000018;
+            q[0] = DMA_TAG_CNT | 24;
             q[1] = 0;
             q[2] = 0;
             q[3] = 0x6C16800000000000;

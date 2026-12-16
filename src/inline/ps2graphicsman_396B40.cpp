@@ -17,8 +17,8 @@ void cPS2GraphicsMan::InitCharMatrices(float scale)
     sDrawState* state2 = m_pCurrentDrawState;
     state2->UnknownC = (state2->UnknownC & 0xC0000000) | ((unsigned int)VifPtr & addressMask);
     unsigned long* packet = UNCACHED_ACCEL(unsigned long*, VifPtr);
-    packet[0] = 0x6000000C;
-    packet[2] = (unsigned long)0x8000 << 45;
+    packet[0] = DMA_TAG_RET | 12;
+    packet[2] = (unsigned long)VIF_FLUSHE << 32;
     packet[3] = 0x6C0A000701000101;
     packet[1] = 0;
     packet += 4;
@@ -50,7 +50,7 @@ void cPS2GraphicsMan::SetBlendMatrices(tMpfMatrixBlock* block, t4Matrix* matrice
     int* index = block->Ids;
     unsigned long* packet = *cursor;
     packet[0] = (count << 2) | 0x10000002;
-    packet[2] = (unsigned long)0x8000 << 45;
+    packet[2] = (unsigned long)VIF_FLUSHE << 32;
     packet[3] = ((unsigned long)(unsigned int)((count << 18) | 0x6C000011) << 32) | 0x1000101;
     packet[1] = 0;
     packet += 4;

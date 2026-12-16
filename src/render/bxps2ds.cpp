@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/dmautil.h"
+#include "libgraph.h"
 #include "eeasm.h"
 #include "render/bxps2ds.h"
 #include "render/ps2defermanager.h"
@@ -240,10 +241,10 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         Unknown4[1] = 0;
         Unknown4[2] = 0;
         Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | VIF_DIRECT)) << 32;
-        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
-        Unknown4[5] = 0xE;
+        Unknown4[4] = SCE_GIF_SET_TAG(Unknown0, 1, 0, 0, SCE_GIF_PACKED, 1);
+        Unknown4[5] = SCE_GIF_PACKED_AD;
         Unknown4 += 6;
-        chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(gGSPacketCall)) << 32 | VIF_DIRECT; // DMA call
+        chain[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(gGSPacketCall)) << 32 | DMA_TAG_CALL;
         chain[1] = 0;
         chain += 2;
         break;
@@ -254,8 +255,8 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         Unknown4[1] = 0;
         Unknown4[2] = 0;
         Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | VIF_DIRECT)) << 32;
-        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
-        Unknown4[5] = 0xE;
+        Unknown4[4] = SCE_GIF_SET_TAG(Unknown0, 1, 0, 0, SCE_GIF_PACKED, 1);
+        Unknown4[5] = SCE_GIF_PACKED_AD;
         Unknown4 += 6;
         break;
     case 2:
@@ -265,8 +266,8 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
         Unknown4[1] = 0;
         Unknown4[2] = 0;
         Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>(((Unknown0 + 1) << 16) | 0x6C0003F2)) << 32; // VIF UNPACK
-        Unknown4[4] = static_cast<unsigned long>(Unknown0 | 0x8000) | static_cast<unsigned long>(1) << 60; // GIF tag
-        Unknown4[5] = 0xE;
+        Unknown4[4] = SCE_GIF_SET_TAG(Unknown0, 1, 0, 0, SCE_GIF_PACKED, 1);
+        Unknown4[5] = SCE_GIF_PACKED_AD;
         Unknown4 += 6;
         break;
     }
@@ -534,12 +535,12 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
                     texMan->EnsureResident(reinterpret_cast<short*>(&key)[0], reinterpret_cast<short*>(&key)[1],
                                           index++, p, *upload);
                     if (entry->Unknown0C != 0) {
-                        p[0] = (static_cast<unsigned long>(entry->Unknown0C) << 32) | VIF_DIRECT; // DMA call
+                        p[0] = (static_cast<unsigned long>(entry->Unknown0C) << 32) | DMA_TAG_CALL;
                         p[1] = 0;
                         p += 2;
                         unsigned long* ret = reinterpret_cast<unsigned long*>(
                             reinterpret_cast<unsigned int>(entry->Unknown10) | 0x30000000);
-                        ret[0] = 0x60000000; // DMA ret
+                        ret[0] = DMA_TAG_RET;
                         ret[1] = 0;
                     }
                 }
@@ -559,11 +560,11 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
                 texMan->Unknown1F54 = -1;
                 break;
             case 9: {
-                p[0] = 0x70000000; // DMA end
+                p[0] = DMA_TAG_END;
                 p[1] = 0;
                 p += 2;
                 unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
-                end[0] = 0x70000000;
+                end[0] = DMA_TAG_END;
                 end[1] = 0;
                 *upload += 0x10;
                 *head = reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF;
@@ -588,23 +589,23 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
         }
     }
     if (*head == 0) {
-        p[0] = 0x70000000;
+        p[0] = DMA_TAG_END;
         p[1] = 0;
         p += 2;
         *head = reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF;
     }
     if (*uploadHead == 0) {
         unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
-        end[0] = 0x70000000;
+        end[0] = DMA_TAG_END;
         end[1] = 0;
         *upload += 0x10;
         *uploadHead = *upload;
     }
     unsigned long* end = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(*upload) | 0x20000000);
-    end[0] = 0x70000000;
+    end[0] = DMA_TAG_END;
     end[1] = 0;
     *upload += 0x10;
-    p[0] = 0x70000000;
+    p[0] = DMA_TAG_END;
     p[1] = 0;
     p += 2;
     *chain = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
@@ -643,10 +644,10 @@ static inline sDrawState* currentState(cPS2DeferManager* self)
 void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int unknown, unsigned long** chain)
 {
     cGSPacket packet;
-    (*chain)[0] = 0x10000001;
+    (*chain)[0] = DMA_TAG_CNT | 1;
     (*chain)[1] = 0;
     (*chain)[2] = 0;
-    (*chain)[3] = 0x1000000000000000UL;
+    (*chain)[3] = static_cast<unsigned long>(VIF_FLUSHE) << 32;
     *chain += 4;
     if (blendRank(asState(drawStateList)) != 0) {
         unsigned int address = maskBits(0x3FFFFFFF, asState(drawStateList)->UnknownC);

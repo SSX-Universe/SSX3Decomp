@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/dmautil.h"
+#include "libgraph.h"
 #include "bx/memman.h"
 #include "render/bxps2tex.h"
 #include "realmem.h"
@@ -1011,11 +1012,11 @@ void cPS2TexMan::AddFrameTargetPacket(int id, unsigned long*& packet)
     tPS2TexInfo* info = TexSlots[id].Info;
     unsigned long* p = packet;
     p[1] = 0;                  // VIF NOP
-    p[0] = 0x10000005;         // DMA cnt, 5 quadwords
+    p[0] = DMA_TAG_CNT | 5;
     p[2] = 0x1100000000000000; // VIF FLUSH
     p[3] = 0x5000000400000000; // VIF DIRECT, 4 quadwords
-    p[4] = 0x1000000000008003; // GIF tag: 3 A+D registers, end of packet
-    p[5] = 0xE;
+    p[4] = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[5] = SCE_GIF_PACKED_AD;
     // FRAME_1: FBP, FBW, PSM
     p[6] = static_cast<long>(info->Unknown28[0] >> 5) |
            (static_cast<unsigned long>((1 << info->mTex0.TW) >> 6) << 16) |
@@ -1045,7 +1046,7 @@ void cPS2TexMan::AddClearPacket(int id, const tARGB& colour, unsigned long*& pac
         int i;
     } q;
     q.f = 1.0f;
-    p[0] = 0x10000006;         // DMA cnt, 6 quadwords
+    p[0] = DMA_TAG_CNT | 6;
     p[1] = 0;                  // VIF NOP
     p[2] = 0;                  // VIF NOP
     p[3] = 0x5000000500000000; // VIF DIRECT, 5 quadwords
@@ -1062,8 +1063,8 @@ void cPS2TexMan::AddClearPacket(int id, const tARGB& colour, unsigned long*& pac
            (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TH) >> 1)) << 4) << 16) | 0x100000000;
     p[9] = static_cast<unsigned long>((((1 << info->mTex0.TW) >> 1) + 0x801) << 4) |
            (static_cast<unsigned long>((((1 << info->mTex0.TH) >> 1) + 0x801) << 4) << 16) | 0x100000000;
-    p[10] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
-    p[11] = 0xE;
+    p[10] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[11] = SCE_GIF_PACKED_AD;
     // SCISSOR_1: inside the border
     {
         unsigned long high = (static_cast<unsigned long>((1 << info->mTex0.TH) - 2) << 48) | 0x100000001;
@@ -1128,9 +1129,9 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         int levelHeight = (1 << info->mTex0.TH) >> level;
         int size = maxInt(levelWidth * levelHeight * info->mClutBits / 8, 0x100);
         int pageSize = texLevelSize(info, level);
-        *reinterpret_cast<u_long128*>(p) = 0x10000006; // DMA cnt, 6 quadwords; VIF NOP
-        p[2] = 0x1000000000000004;                    // GIF tag: 4 A+D registers
-        p[3] = 0xE;
+        *reinterpret_cast<u_long128*>(p) = DMA_TAG_CNT | 6; // VIF NOP
+        p[2] = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
+        p[3] = SCE_GIF_PACKED_AD;
         // BITBLTBUF: DBP, DBW, DPSM
         p[4] = (static_cast<unsigned long>(block) << 32) | (static_cast<unsigned long>((width + 63) >> 6) << 48) |
                (static_cast<unsigned long>(psm) << 56);
@@ -1145,7 +1146,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         if (loops < 1) {
             loops = 1;
         }
-        p[12] = loops | 0x800000000000000; // GIF tag: image data
+        p[12] = SCE_GIF_SET_TAG(loops, 0, 0, 0, SCE_GIF_IMAGE, 0);
         p[13] = 0;
         int qwc = size >> 4;
         if (qwc < 1) {
@@ -1154,11 +1155,11 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         // DMA ref: the level's data
         p[14] = qwc | DMA_TAG_REF | (reinterpret_cast<unsigned long>(data) << 32);
         p[15] = 0;
-        p[16] = 0x10000002; // DMA cnt, 2 quadwords
+        p[16] = DMA_TAG_CNT | 2;
         p[17] = 0;          // VIF NOP
         // GIF tag: 1 A+D register, end of packet after the last level
-        p[18] = level == info->Unknown24 ? 0x1000000000008001 : 0x1000000000000001;
-        p[19] = 0xE;
+        p[18] = level == info->Unknown24 ? SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1) : SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
+        p[19] = SCE_GIF_PACKED_AD;
         p[20] = 0; // TEXFLUSH
         p[21] = 0x3F;
         data += size;
@@ -1193,9 +1194,9 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
         qwords = 0x40;
     }
     p[1] = 0;                  // VIF NOP
-    p[0] = 0x10000006;         // DMA cnt, 6 quadwords
-    p[2] = 0x1000000000000004; // GIF tag: 4 A+D registers
-    p[3] = 0xE;
+    p[0] = DMA_TAG_CNT | 6;
+    p[2] = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p[3] = SCE_GIF_PACKED_AD;
     p[4] = (static_cast<long>(info->Unknown28[1]) << 32) | 0x1000000000000; // BITBLTBUF: DBP, DBW 1
     p[5] = 0x50;
     p[6] = 0; // TRXPOS
@@ -1204,14 +1205,14 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[9] = 0x52;
     p[10] = 0; // TRXDIR: host to local
     p[11] = 0x53;
-    p[12] = qwords | 0x800000000000000; // GIF tag: image data
+    p[12] = SCE_GIF_SET_TAG(qwords, 0, 0, 0, SCE_GIF_IMAGE, 0);
     p[13] = 0;
     p[14] = DMA_TAG_REF | qwords | (reinterpret_cast<unsigned long>(info->mClut) << 32); // DMA ref: the clut
     p[15] = 0;
-    p[16] = 0x10000002;         // DMA cnt, 2 quadwords
+    p[16] = DMA_TAG_CNT | 2;
     p[17] = 0;                  // VIF NOP
-    p[18] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
-    p[19] = 0xE;
+    p[18] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[19] = SCE_GIF_PACKED_AD;
     p[20] = 0; // TEXFLUSH
     p[21] = 0x3F;
     appendUploadPacket(c);
@@ -1292,10 +1293,10 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         upload = SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4);
     }
     if (!sent) {
-        cur[0] = 0x10000001;
+        cur[0] = DMA_TAG_CNT | 1;
         cur[1] = 0;
         cur[2] = 0;
-        cur[3] = 0x8800ul << 45;
+        cur[3] = static_cast<unsigned long>(VIF_FLUSH) << 32;
         cur += 4;
     }
     if (id >= 0) {
@@ -1351,8 +1352,8 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         p[2] = 0;                        // VIF NOP
         unsigned int direct = (count + 1) | VIF_DIRECT;
         p[3] = static_cast<unsigned long>(direct) << 32; // VIF DIRECT
-        p[4] = static_cast<unsigned long>(count | 0x8000) | 0x1000000000000000; // GIF tag: A+D, end of packet
-        p[5] = 0xE;
+        p[4] = SCE_GIF_SET_TAG(count, 1, 0, 0, SCE_GIF_PACKED, 1);
+        p[5] = SCE_GIF_PACKED_AD;
         p += 6;
         if (info->Unknown24 > 0) {
             int tbp1 = info->Unknown28[0] +
@@ -1390,12 +1391,12 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         tPS2TexInfo* info = TexSlots[id].Info;
         if (info->Unknown28[1] >= 0) {
             Unknown1F54 = id;
-            p[0] = 0x10000003;         // DMA cnt, 3 quadwords
+            p[0] = DMA_TAG_CNT | 3;
             p[1] = 0;                  // VIF NOP
             p[2] = 0;                  // VIF NOP
             p[3] = 0x5000000200000000; // VIF DIRECT, 2 quadwords
-            p[4] = 0x1000000000008001; // GIF tag: 1 A+D register, end of packet
-            p[5] = 0xE;
+            p[4] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
+            p[5] = SCE_GIF_PACKED_AD;
             p[6] = *reinterpret_cast<unsigned long*>(&info->mTex0) |
                    (static_cast<unsigned long>(info->Unknown28[1]) << 37);
             p[7] = context == 0 ? 0x16 : 0x17; // TEX2_1 or TEX2_2

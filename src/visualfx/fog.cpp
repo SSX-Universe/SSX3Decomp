@@ -1,5 +1,6 @@
 #include "common.h"
 #include "render/ps2graphicsman.h"
+#include "libgraph.h"
 #include "world/chunkresolve.h"
 #include <stdlib.h>
 #include "render/graphicsman.h"
@@ -215,7 +216,7 @@ void cPS2FogParticleMan::platformrender()
         packet[5] = 0;
         packet[6] = 86;
         packet[7] = 0;
-        packet[8] = (n | 0x8000) | (43008UL << 47);
+        packet[8] = SCE_GIF_SET_TAG(n, 1, 0, 0, SCE_GIF_REGLIST, 5);
         packet[9] = 0x52512;
         int rest = left - n;
         packet += 10;

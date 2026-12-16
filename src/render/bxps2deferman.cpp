@@ -1,4 +1,5 @@
 #include "common.h"
+#include "render/dmautil.h"
 #include "render/ps2bezierman.h"
 #include "render/ps2defermanager.h"
 #include "render/ps2graphicsman.h"
@@ -137,7 +138,7 @@ extern char D_00434990[]; // types 6 and 7
 // A DMA call tag to a chain.
 static inline unsigned long DeferDmaCall(unsigned int address)
 {
-    return (static_cast<unsigned long>(address) << 32) | 0x50000000;
+    return (static_cast<unsigned long>(address) << 32) | DMA_TAG_CALL;
 }
 
 // Copies count quadwords to the packet and moves it past them.

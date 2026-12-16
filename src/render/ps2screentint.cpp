@@ -433,8 +433,8 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     }
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     p += 2;
-    p[0] = (columns * 4 + (10 + (columns * 2 + 3) * fill)) | (static_cast<unsigned long>(0x8000) << 45);
-    p[1] = 0xE;
+    p[0] = (columns * 4 + (10 + (columns * 2 + 3) * fill)) | SCE_GIF_SET_TAG(0, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p[1] = SCE_GIF_PACKED_AD;
     bottom += y;
     unsigned int frameWidth = GetScreenWidth() >> 6;
     p[2] = static_cast<unsigned long>(static_cast<unsigned int>(framePage)) | (static_cast<unsigned long>(frameWidth) << 16);
@@ -502,10 +502,10 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     }
     *reinterpret_cast<unsigned long*>(*packet) = ((p - reinterpret_cast<unsigned long*>(*packet)) / 2 - 1) | DMA_TAG_CNT;
     reinterpret_cast<unsigned long*>(*packet)[1] = 0;
-    p[0] = 0x10000004;
+    p[0] = DMA_TAG_CNT | 4;
     p[1] = 0;
-    p[2] = (static_cast<unsigned long>(0x10000000) << 32) | 0x8003;
-    p[3] = 0xE;
+    p[2] = SCE_GIF_SET_TAG(3, 1, 0, 0, SCE_GIF_PACKED, 1);
+    p[3] = SCE_GIF_PACKED_AD;
     unsigned int framePage2 = FrameBufferPage;
     unsigned int frameWidth2 = GetScreenWidth() >> 6;
     p[4] = static_cast<unsigned long>(framePage2) | (static_cast<unsigned long>(frameWidth2) << 16);

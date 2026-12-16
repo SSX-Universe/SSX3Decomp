@@ -17,7 +17,9 @@
 // VIF codes (descriptive names after the VIF commands; ORed with their immediate fields).
 #define VIF_NOP 0
 #define VIF_STCYCL 0x01000000 // | WL << 8 | CL
-#define VIF_FLUSH 0x11000000
+#define VIF_FLUSHE 0x10000000 // wait for the VU program to end
+#define VIF_FLUSH 0x11000000  // ... and for PATH1/PATH2 transfers
+#define VIF_FLUSHA 0x13000000 // ... and for all GIF paths
 #define VIF_MSCAL 0x14000000  // | the microprogram's VU address in doublewords (VU_ADDR)
 #define VIF_DIRECT 0x50000000 // | the quadword count
 #define VIF_UNPACK 0x60000000 // | vn/vl << 24 | count << 16 | VU address
