@@ -351,15 +351,15 @@ inline void t3Matrix::setRotation(const t3Vector& axis, float angle)
     float sx = s * axis.x;
     float sy = s * axis.y;
     float sz = s * axis.z;
-    m[0][0] = tx * axis.x + c;
-    m[1][0] = tx * axis.y + sz;
-    m[2][0] = tx * axis.z - sy;
-    m[0][1] = ty * axis.x - sz;
-    m[1][1] = ty * axis.y + c;
-    m[2][1] = ty * axis.z + sx;
-    m[0][2] = tz * axis.x + sy;
-    m[1][2] = tz * axis.y - sx;
-    m[2][2] = tz * axis.z + c;
+    Matrix.M[0][0] = tx * axis.x + c;
+    Matrix.M[1][0] = tx * axis.y + sz;
+    Matrix.M[2][0] = tx * axis.z - sy;
+    Matrix.M[0][1] = ty * axis.x - sz;
+    Matrix.M[1][1] = ty * axis.y + c;
+    Matrix.M[2][1] = ty * axis.z + sx;
+    Matrix.M[0][2] = tz * axis.x + sy;
+    Matrix.M[1][2] = tz * axis.y - sx;
+    Matrix.M[2][2] = tz * axis.z + c;
 }
 
 inline void t3Matrix::rotate(const t3Vector& axis, float angle)

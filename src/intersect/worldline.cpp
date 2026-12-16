@@ -207,15 +207,15 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v
     for (int i = 0; i < 4; i++) {
         t3Vector offset(p0 - surface);
         t3Matrix jacobian;
-        jacobian.m[0][0] = dux;
-        jacobian.m[1][0] = dvx;
-        jacobian.m[2][0] = -dp.x;
-        jacobian.m[0][1] = duy;
-        jacobian.m[1][1] = dvy;
-        jacobian.m[2][1] = -dp.y;
-        jacobian.m[0][2] = duz;
-        jacobian.m[1][2] = dvz;
-        jacobian.m[2][2] = -dp.z;
+        jacobian.Matrix.M[0][0] = dux;
+        jacobian.Matrix.M[1][0] = dvx;
+        jacobian.Matrix.M[2][0] = -dp.x;
+        jacobian.Matrix.M[0][1] = duy;
+        jacobian.Matrix.M[1][1] = dvy;
+        jacobian.Matrix.M[2][1] = -dp.y;
+        jacobian.Matrix.M[0][2] = duz;
+        jacobian.Matrix.M[1][2] = dvz;
+        jacobian.Matrix.M[2][2] = -dp.z;
         jacobian.invert();
         t3Vector delta = jacobian * offset;
         u += delta.x;
