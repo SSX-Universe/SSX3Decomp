@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,974 | 99.40% |
-| Partial | 85 | 0.60% |
+| Matching | 13,976 | 99.41% |
+| Partial | 83 | 0.59% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,934,196 of 3,135,756 bytes (93.57%).
+Code matched: 2,936,164 of 3,135,756 bytes (93.63%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -31,7 +31,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
-| `render/ps2graphicsman` | 127 | 7 | 0 | 134 |
+| `render/ps2graphicsman` | 128 | 6 | 0 | 134 |
 | `inseq/inseq` | 132 | 0 | 0 | 132 |
 | `sound/ssxSFX` | 124 | 1 | 0 | 125 |
 | `main/memcard` | 119 | 1 | 0 | 120 |
@@ -200,7 +200,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/setupman_269008` | 22 | 0 | 0 | 22 |
 | `object/crowdman3d` | 22 | 0 | 0 | 22 |
 | `render/font` | 22 | 0 | 0 | 22 |
-| `render/ps2bezierman` | 19 | 3 | 0 | 22 |
+| `render/ps2bezierman` | 20 | 2 | 0 | 22 |
 | `ai/ridercontrol` | 21 | 0 | 0 | 21 |
 | `network/commsystem` | 21 | 0 | 0 | 21 |
 | `be/bedbprofile` | 20 | 0 | 0 | 20 |
@@ -12488,13 +12488,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ChooseSentenceIteratively` | Matching | 99.19% | 504 |
 | `iSPCH_MakeSampleRequests` | Matching | 99.14% | 528 |
 | `iSPCH_OrderSentences` | Matching | 99.06% | 424 |
+| `iSPCH_ChooseSamples` | Partial | 98.28% | 1000 |
 | `iSPCH_ChooseSingleSentence` | Matching | 98.00% | 200 |
 | `iSPCH_RandomizeSentencePicks` | Matching | 98.00% | 200 |
 | `iSPCH_CheckTemplateSample` | Matching | 97.92% | 192 |
 | `iSPCH_PostMatchParmValue` | Matching | 97.37% | 152 |
 | `iSPCH_InitSentenceChoice` | Matching | 97.06% | 136 |
 | `iSPCH_InitMatchParmIO` | Matching | 95.83% | 96 |
-| `iSPCH_ChooseSamples` | Partial | 94.89% | 1000 |
 | `iSPCH_RepeatEvent` | Matching | 94.44% | 72 |
 | `iSPCH_ShortRuleStatus` | Matching | 93.75% | 64 |
 | `iSPCH_PickPhraseSample` | Matching | 93.75% | 64 |
@@ -15800,7 +15800,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2bezierman`
 
-19 matching, 3 partial, 0 not started (22 total)
+20 matching, 2 partial, 0 not started (22 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15815,12 +15815,12 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2BezierMan::DrawProjTexPasses(int, int const *, tPatchEntry const *, int, unsigned long *&)` | Matching | 99.91% | 496 |
 | `cPS2BezierMan::DrawPatches` | Partial | 99.90% | 4640 |
 | `cPS2BezierMan::DrawSpecularPass(tBezierCacheEntry const *, tPatchRecord const *, int, int const *, tPatchEntry const *, unsigned long *&)` | Partial | 99.75% | 736 |
+| `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Matching | 99.54% | 944 |
 | `cPS2BezierMan::QueueMixedPatch(int, tPatchEntry const *, unsigned char const *, unsigned long *&)` | Matching | 99.46% | 840 |
 | `cPS2BezierMan::DrawSparkles(tPatchRecord const *, tPatchEntry const *, unsigned long *&)` | Matching | 99.42% | 728 |
 | `cPS2BezierMan::BuildVifCache(int, int)` | Matching | 99.34% | 640 |
 | `cPS2BezierMan::QueueSparkles(unsigned long *&)` | Matching | 99.34% | 616 |
 | `cPS2BezierMan::AddPatch(tPatchRecord *, unsigned char const *, int const *, bool, tLightMats *)` | Matching | 99.06% | 424 |
-| `cPS2BezierMan::QueuePatches(int, int, tPatchEntry const *, unsigned long *&)` | Partial | 98.61% | 944 |
 | `cPS2BezierMan::cPS2BezierMan(void)` | Matching | 95.00% | 80 |
 | `cBezierMan::construct` | Matching | 92.86% | 56 |
 | `vuRandom(float*)` | Matching | 90.00% | 40 |
@@ -15848,7 +15848,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/ps2graphicsman`
 
-127 matching, 7 partial, 0 not started (134 total)
+128 matching, 6 partial, 0 not started (134 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15922,8 +15922,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::DrawSprite(t4Vector const &, t2Vector const &, t2Vector const &, t2Vector const &, tARGB const &)` | Matching | 99.65% | 1200 |
 | `cPS2GraphicsMan::RenderLineStrip(int, tBxVertex const *, int)` | Matching | 99.63% | 1088 |
 | `cPS2GraphicsMan::SendWakeRibbon(tBoardWakeVertex **, int, int, int, int, int, float, float)` | Matching | 99.59% | 1040 |
+| `cPS2GraphicsMan::ApplyDisplayMode(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Matching | 99.53% | 1024 |
 | `cPS2GraphicsMan::DrawFrame` | Matching | 99.46% | 736 |
-| `cPS2GraphicsMan::ApplyDisplayMode(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, short, short, short, bool)` | Partial | 99.45% | 1024 |
 | `cPS2GraphicsMan::ComputeNetMatrix` | Matching | 99.38% | 640 |
 | `cPS2GraphicsMan::RenderParticleEmitter(tParticleEmitter const &)` | Matching | 99.35% | 648 |
 | `cPS2GraphicsMan::SetNewTextureData(int, SHAPE const *, bool)` | Matching | 99.29% | 616 |
@@ -18546,7 +18546,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDDRV_kicktransfers` | Matching | 96.88% | 128 |
 | `SNDDRV_strcat` | Matching | 95.83% | 96 |
 | `SNDDRV_azimuthgains` | Matching | 95.45% | 88 |
-| `SNDPLATFORM_memalloc` | Partial | 93.88% | 520 |
+| `SNDPLATFORM_memalloc` | Partial | 94.19% | 520 |
 | `SNDPLATFORM_set3dpos(int)` | Partial | 90.07% | 1480 |
 | `SNDDRV_enableinterrupts` | Matching | 90.00% | 40 |
 | `SNDPLATFORM_download` | Matching | 87.50% | 32 |
