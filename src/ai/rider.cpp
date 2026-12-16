@@ -527,13 +527,13 @@ static inline bool isLoadDone(tRiderLoader* loader)
 }
 
 // The inverse rotation, copied then negated (the PS2 build's form of PSP tquat::invert here).
-static inline tquat invertRotation(const tPose& pose)
+static inline tquat invertRotation(const tquat& q)
 {
     tquat result;
-    result.w = pose.Q.w;
-    result.x = pose.Q.x;
-    result.y = pose.Q.y;
-    result.z = pose.Q.z;
+    result.w = q.w;
+    result.x = q.x;
+    result.y = q.y;
+    result.z = q.z;
     result.x = -result.x;
     result.y = -result.y;
     result.z = -result.z;
@@ -544,7 +544,7 @@ static inline tquat invertRotation(const tPose& pose)
 static inline tPose invertPose(const tPose& pose)
 {
     tPose result;
-    result.Q = invertRotation(pose);
+    result.Q = invertRotation(static_cast<const tquat&>(pose.Q));
     result.P = -static_cast<const tquat&>(result.Q).xform(pose.P - t4Vector::Origin) + t4Vector::Origin;
     return result;
 }
@@ -574,7 +574,7 @@ void cRider::loadRider()
         tRiderLoadList* list = MdlTexLoader;
         int pending = 0;
         int total = list->MdlLoadNum + list->TexLoadNum;
-        // A walked pointer: retail adds 0x104 to it for each ASYNCFILE_release (98.26%, problematic_functions.md).
+        // A walked pointer: retail adds 0x104 to it for each ASYNCFILE_release (problematic_functions.md).
         tRiderLoader* loader = list->LoadList;
         for (int i = 0; i < total; i++, loader++) {
             bool loaded = false;
@@ -727,20 +727,23 @@ void cRider::loadRider()
         tPose leftFoot = AnimModel->getSkelPose()[LeftLeg.FootSkelIndex];
         tPose board = invertPose(AnimModel->getSkelPose()[BoardChildSkelIndex]);
         {
+            tRelAnimRef& head = HeadRelAnim;
             RightLeg.BoardRelativePose = board * rightFoot;
             LeftLeg.BoardRelativePose = board * leftFoot;
-            HeadRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[HeadSkelIndex]);
-            TorsoRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[MidSpineSkelIndex]);
-            LegsRelAnim.RefQ = invertRotation(AnimModel->getSkelPose()[HipSkelIndex]);
+            head.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
+            TorsoRelAnim.RefQ =
+                invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
+            LegsRelAnim.RefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
             RiderAnim->reset();
             RiderAnim->setHeadingOffset(3.14159265f);
             RiderAnim->setIsFlipped(true);
             RiderAnim->play(kAID_CruiseFwd, false, -1.0f);
             RiderAnim->setupAnimation(false);
             AnimModel->transform(poses);
-            HeadRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[HeadSkelIndex]);
-            TorsoRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[MidSpineSkelIndex]);
-            LegsRelAnim.FakieRefQ = invertRotation(AnimModel->getSkelPose()[HipSkelIndex]);
+            head.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HeadSkelIndex].Q));
+            TorsoRelAnim.FakieRefQ =
+                invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[MidSpineSkelIndex].Q));
+            LegsRelAnim.FakieRefQ = invertRotation(static_cast<const tquat&>(AnimModel->getSkelPose()[HipSkelIndex].Q));
             if (AnimModel->isPartEnabled(15, 0) || AnimModel->isPartEnabled(16, 0) ||
                 AnimModel->isPartEnabled(17, 0) || AnimModel->isPartEnabled(19, 0) ||
                 AnimModel->isPartEnabled(20, 0) || AnimModel->isPartEnabled(21, 0) ||
@@ -750,7 +753,7 @@ void cRider::loadRider()
                 AnimModel->isPartEnabled(28, 0) || AnimModel->isPartEnabled(29, 0)) {
                 active = true;
             }
-            HeadRelAnim.IsActive = active;
+            head.IsActive = active;
             TorsoRelAnim.IsActive = AnimModel->isPartEnabled(30, 0) || AnimModel->isPartEnabled(31, 0) ||
                                     AnimModel->isPartEnabled(32, 0) || AnimModel->isPartEnabled(34, 0);
             LegsRelAnim.IsActive = AnimModel->isPartEnabled(36, 0) || AnimModel->isPartEnabled(38, 0) ||
