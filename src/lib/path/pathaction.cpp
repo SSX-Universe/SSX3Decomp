@@ -18,7 +18,7 @@ INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
 
 INCLUDE_ASM("lib/path/pathaction", PATHI_serviceaction__FP9PATHEVENTP10PATHACTION);
 #ifdef SKIP_ASM
-// 99.85%: same behaviour, see docs/problematic_functions.md.
+// 99.91%: same behaviour, see docs/problematic_functions.md.
 // Runs one action of an event on each track it names. Returns nonzero once the action is done.
 int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
 {
@@ -226,7 +226,9 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                     action->ControlBits.Test = 2;
                     action->ControlBits.Negate = 1;
                     action->ControlBits.Done = 1;
-                    action->OperandHalves.Low = (short)track->Node;
+                    // The node read into an int (lh, sign-extended) and stored as the low half.
+                    int current = track->Node;
+                    action->OperandHalves.Low = current;
                     action->OperandHalves.High = 0;
                     break;
                 }
