@@ -332,3 +332,20 @@ registers must also match. Retail keeping two copies that ours merges means reta
   with two registers, is a real shift of a register holding 3, a value cse did not know when it folded
   (BuildPacket__12cPS2GridMesh, 2026-12-16).
 - **`x - 0.0f` and `x + 0.0f` are never folded**, even with the zero known; `x * 1.0f` is.
+- **Constant terms move inside the expression (fold-const associate).** `count + 4 - cs` becomes
+  `count - (cs - 4)` (`addiu v0, v1, -4; subu a1, a1, v0`); retail's `addiu v0, a1, 4; subu a1, v0, v1` is
+  written `count + (4 - cs)`. Likewise `p + n - 4` on a float pointer gives `(p + n*4) - 16` and `p + (n - 4)` gives
+  `p + (n*4 - 16)`, and `a & 0xFF000000 & b` comes out `a & (b & 0xFF000000)`: write the grouping retail's
+  instruction order shows (SFILTER_rsf, PATHI_serviceaction, 2026-12-16). The operand order of a final `addu`
+  follows the source too (`history[i + cs]` vs `history[cs + i]`).
+
+## 11. Inline asm
+
+- **A `"memory"` clobber hides stack values from reload_cse.** After reload, reload_cse replaces a load from a
+  spilled pseudo's stack slot with a register already known to hold it, for example the register an asm input
+  was reloaded into. A `"memory"` clobber on the asm forgets every memory equivalence, so the value is loaded from
+  the stack again. Retail's `daddu v0, s8, zero` (return the count the asm got in s8) where ours has
+  `lw v0, 0x0(sp)` means the retail asm had no `"memory"` clobber (SFILTER_rsf, 2026-12-16: the last
+  difference of the function).
+- An asm's register inputs are reloads when the values are spilled: the register in the operand (here s8) is
+  chosen by reload, not by the allocator, so it isn't a register-pressure question.

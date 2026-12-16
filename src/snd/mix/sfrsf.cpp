@@ -15,16 +15,16 @@ static inline int SFILTER_rsfsilent(RSFSTATE* self, int n)
     if (!self->firstdone) {
         self->firstdone = 1;
     }
-    *(int*)&self->history[3] = 0;
     *(int*)&self->history[0] = 0;
     *(int*)&self->history[1] = 0;
     *(int*)&self->history[2] = 0;
+    *(int*)&self->history[3] = 0;
     return n;
 }
 
 INCLUDE_ASM("snd/mix/sfrsf", SFILTER_rsf__FPviT0T0i);
 #ifdef SKIP_ASM
-// 96.04%: same behaviour, see docs/problematic_functions.md. EA sound library (C, hand-written MMI/VU0).
+// EA sound library (C, hand-written MMI/VU0).
 // Produces count samples into out, resampling the source linearly (four vectors a pass with VU0) when the step
 // is not 1.0. work is scratch for the input. Returns count, or what the source returned when it had nothing.
 int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
@@ -33,18 +33,17 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
     float* work = (float*)pwork;
     float* out = (float*)pout;
     float* last;
-    int n;
+    int n = count;
     int need;
     int i;
 
     if (self->incr16_16 == 0x10000) {
-        n = count;
         need = count;
         if (!self->firstdone) {
-            need = count + 4 - self->centersample;
+            need = count + (4 - self->centersample);
         } else {
             for (i = 0; i < 4 - self->centersample; i++) {
-                *out++ = self->history[self->centersample + i];
+                *out++ = self->history[i + self->centersample];
             }
         }
         if (self->sfn.pfnnext) {
@@ -57,7 +56,7 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
             self->firstdone = 1;
             last = out + (count - self->centersample);
         } else {
-            last = out + count - 4;
+            last = out + (count - 4);
         }
         self->history[0] = last[0];
         self->history[1] = last[1];
@@ -68,7 +67,7 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
 
     need = (unsigned int)(self->incr16_16 * count + self->acc16_16) >> 16;
     if (!self->firstdone) {
-        need = need + 4 - self->centersample;
+        need = need + (4 - self->centersample);
         for (i = 0; i < self->centersample; i++) {
             *(int*)work = 0;
             work++;
@@ -250,10 +249,12 @@ int SFILTER_rsf(void* pstate, int count, void* pwork, void* pout, int requester)
         "sqc2 $vf13, -0x10($7)\n\t"
         "sw $13, 0x20($4)\n\t"
         ".set reorder"
+        // No "memory" clobber: retail returns count from the register the asm got it in (reload_cse only knows
+        // that register still equals count's stack slot when the asm doesn't clobber memory).
         :
         : "r"(self), "r"(count), "r"(work), "r"(out)
         : "$4", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18",
-          "$19", "$20", "$21", "$22", "$23", "$24", "memory");
+          "$19", "$20", "$21", "$22", "$23", "$24");
     last = work + (((unsigned int)self->acc16_16 >> 16) - self->centersample);
     self->history[0] = last[0];
     self->history[1] = last[1];
