@@ -15591,7 +15591,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cPlayerShadow::AddShadow` | Matching | 99.96% | 104 |
 | `cPlayerShadow::~cPlayerShadow(void)` | Matching | 99.93% | 120 |
-| `cPlayerShadow::CalculateShadowProjection(t3Vector const &, t3Vector const &, t3Vector const &, t4Matrix const *, t4Vector const *)` | Partial | 96.57% | 2960 |
+| `cPlayerShadow::CalculateShadowProjection(t3Vector const &, t3Vector const &, t3Vector const &, t4Matrix const *, t4Vector const *)` | Partial | 98.90% | 2960 |
 | `cPlayerShadow::LockShadowTexture` | Matching | 95.41% | 88 |
 | `cPlayerShadow::InitBones(int, int, int, int, int, int)` | Matching | 87.50% | 32 |
 | `cPlayerShadow::cPlayerShadow(void)` | Matching | 87.50% | 32 |
