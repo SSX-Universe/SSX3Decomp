@@ -1074,7 +1074,8 @@ int cFEStateCharEquip::isFolderSoldOut(cBEBoltDB* db, cBEProfileLib* profile, in
 
 INCLUDE_ASM("fe/festatecharequip", buildItemList__17cFEStateCharEquipi);
 #ifdef SKIP_ASM
-// 98.98%: two saved register pairs differ (see docs/problematic_functions.md).
+// 98.98%: two saved register pairs differ (see docs/problematic_functions.md). Lead (2026-12-17): one shared append in
+// loop 1 (an || condition) fixes the registers, but loop.c then hoists the -1 compare constant.
 int cFEStateCharEquip::buildItemList(int folder)
 {
     tCharBolt* list[525];
