@@ -564,7 +564,7 @@ static inline int SampleOffset(int index) // descriptive
     return offset;
 }
 
-// 96.56%: same behaviour, see docs/problematic_functions.md.
+// 99.73%: same behaviour, see docs/problematic_functions.md.
 // Queues the next piece of a track's current node on its stream, timed against the leading track when it follows
 // one. Returns the stream request, 0 when there is no node, or -9999 when it is too early.
 int PATHI_queuenode(PATHTRACK* self)
@@ -574,14 +574,15 @@ int PATHI_queuenode(PATHTRACK* self)
     int how = 0;
     int hold = 0;
     int picked = 0;
+    int part;
     int queued = 0;
     PATHBEATINFO timing;
     PATHBEATINFO other;
     PATHFINDNODE* node;
     unsigned int i;
 
-    int part;
     int total;
+    int volume;
 
     if (pfstate->Unknown00 >= 0) {
         lead = pfstate->Unknown58[pfstate->Unknown00];
@@ -617,9 +618,9 @@ int PATHI_queuenode(PATHTRACK* self)
         }
         part = self->part;
 
-        total = (int)(self->Unknown04 * 0.01 * self->Unknown34);
-        if (total < 0) {
-            total = PATHI_getplayervolume(self->sound);
+        volume = (int)(self->Unknown04 * 0.01 * self->Unknown34);
+        if (volume < 0) {
+            volume = PATHI_getplayervolume(self->sound);
         }
         self->next = PathNode(node->mLinkAndSync >> 20);
         self->length = self->Unknown44 = pfstate->Unknown50[node->mSample - 1].mDuration;
@@ -655,21 +656,23 @@ int PATHI_queuenode(PATHTRACK* self)
                         if ((int)self->length / 2 >= wait) {
                             wait += other.mBeatDuration;
                         }
-                        self->Unknown48 = wait + milliseconds;
+                        self->Unknown48 = milliseconds + wait;
                     }
                 } else {
                     unsigned int mode = self->next->mLinkAndSync & 0x300;
                     if (mode == 0x100 || mode == 0x300) {
                         self->Unknown48 = 0;
-                        self->Unknown10C = timing.mBeatRemaining + milliseconds;
+                        wait = timing.mBeatRemaining;
+                        self->Unknown10C = wait + milliseconds;
                         self->Unknown10C -= self->Unknown10C % 10;
                         return -9999;
                     }
                     if (mode == 0x200) {
-                        wait = timing.mBeatRemaining;
                         if (how < 0) {
                             how = -how;
-                            wait = timing.mBeatRemaining + timing.mBeatDuration * how;
+                            wait = timing.mBeatRemaining + how * timing.mBeatDuration;
+                        } else {
+                            wait = timing.mBeatRemaining;
                         }
                         self->Unknown48 = milliseconds + wait;
                     }
@@ -678,13 +681,13 @@ int PATHI_queuenode(PATHTRACK* self)
                 if (milliseconds - D_0044F79C >= self->length >> 1) {
                     queued = 1;
                     self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
-                                                  (signed char)total, self->part, 0);
+                                                  (signed char)volume, self->part, 0);
                     D_0044F79C = milliseconds;
                 }
             } else {
                 self->Unknown48 = 0;
                 self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
-                                              (signed char)total, self->part, 0);
+                                              (signed char)volume, self->part, 0);
             }
             self->Unknown4C = 0;
             if (queued) {
@@ -697,7 +700,7 @@ int PATHI_queuenode(PATHTRACK* self)
             }
         } else {
             self->request = pathxSND_play(self->sound, hold, self->path, offset, self->length,
-                                          (signed char)total, self->part, 0);
+                                          (signed char)volume, self->part, 0);
         }
 
         if (self->request >= 0) {
@@ -715,8 +718,8 @@ int PATHI_queuenode(PATHTRACK* self)
     } else {
         self->next = 0;
         self->part = 0;
-        self->node = -1;
         self->request = -1;
+        self->node = -1;
         return 0;
     }
     return self->request;

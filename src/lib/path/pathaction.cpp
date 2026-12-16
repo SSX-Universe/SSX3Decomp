@@ -131,13 +131,15 @@ INCLUDE_RODATA("lib/path/pathaction", D_004959D0);
 
 INCLUDE_ASM("lib/path/pathaction", PATHI_serviceaction__FP9PATHEVENTP10PATHACTION);
 #ifdef SKIP_ASM
-// 95.78%: same behaviour, see docs/problematic_functions.md.
+// 99.83%: same behaviour, see docs/problematic_functions.md.
 // Runs one action of an event on each track it names. Returns nonzero once the action is done.
 int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
 {
     unsigned int data = action->Operand;
     int saved = pfstate->Unknown91C;
     int result = 0;
+    int x;
+    PATHNODE* node;
     int i;
     PATHTRACK save;
     PATHBEATINFO info;
@@ -148,7 +150,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
         if (!(action->TrackMask & (1 << i))) {
             continue;
         }
-        track = PATHI_gettrackptr((action->TrackMask & 0xFF000000 & pfstate->Handle) | (1 << i));
+        track = PATHI_gettrackptr((action->TrackMask & (0xFF000000 & pfstate->Handle)) | (1 << i));
         if (!track) {
             continue;
         }
@@ -177,7 +179,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 action->Operand = info.Remaining;
                 break;
             case 3: {
-                PATHNODE* node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[track->Node] * 4);
+                node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[track->Node] * 4);
                 if (!(action->Operand & 0xF)) {
                     action->Operand = (action->Operand & 0xFF000FFF) | ((node->Unknown08 >> 20) << 12);
                     action->Operand = ((int)action->Operand & ~0xF) | 1;
@@ -221,7 +223,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             if (part >= 0) {
                 unsigned int n;
                 for (n = 0; n < *(unsigned short*)(pfstate->Data + 0x12); n++) {
-                    PATHNODE* node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[n] * 4);
+                    node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[n] * 4);
                     if (((node->Word00 >> 21) & 0x3F) == part && node->Unknown00 == 0 && --target == 0) {
                         target = n;
                         break;
@@ -258,20 +260,20 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
             action->Control |= 0x4000000;
             break;
         case 6:
-            pfstate->Unknown014 = data >> 16;
             pfstate->Unknown018 = (int)(data << 17) >> 25;
+            pfstate->Unknown014 = data >> 16;
             PATHI_customvolumefade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
         case 11:
-            pfstate->Unknown01C = data >> 16;
             pfstate->Unknown020 = (int)(data << 17) >> 25;
+            pfstate->Unknown01C = data >> 16;
             PATHI_customsfxfade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
         case 16:
-            pfstate->Unknown024 = data >> 16;
             pfstate->Unknown028 = (int)(data << 17) >> 25;
+            pfstate->Unknown024 = data >> 16;
             PATHI_customdrylevelfade(track, (signed char)data, (int)(data << 17) >> 25);
             action->Control |= 0x4000000;
             break;
@@ -344,7 +346,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 2: {
-                PATHNODE* node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[(short)data] * 4);
+                node = (PATHNODE*)(pfstate->Data + pfstate->NodeOffsets[(short)data] * 4);
                 switch ((action->Control >> 23) & 7) {
                 case 0:
                     action->Control |= 0x4000000;
@@ -473,7 +475,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 3: {
-                int x = track->Unknown34;
+                x = track->Unknown34;
                 switch ((action->Control >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {
@@ -512,7 +514,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 5: {
-                int x = pathxSND_getdrylevel(track->Sound);
+                x = pathxSND_getdrylevel(track->Sound);
                 switch ((action->Control >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {
@@ -551,7 +553,7 @@ int PATHI_serviceaction(PATHEVENT* event, PATHACTION* action)
                 break;
             }
             case 4: {
-                int x = pathxSND_getfxlevel(track->Sound);
+                x = pathxSND_getfxlevel(track->Sound);
                 switch ((action->Control >> 23) & 7) {
                 case 1:
                     if ((int)data == x) {

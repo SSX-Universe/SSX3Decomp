@@ -82,6 +82,21 @@ priorities from the `.lreg` dump (refs and live length are printed per pseudo). 
 fewer references (read it into a temporary, or reread a member), a longer life (use it earlier or later), or move
 its uses out of the loop. To raise it, the reverse.
 
+**Ties (`local-alloc.c: combine_regs`, 2026-12-16).** Local-alloc gives an insn's output the register of an input
+that dies there, but only between two *local* values. So:
+- `x = a + b` where `a` is a named variable used in other blocks (a global pseudo): the sum can't share `a`'s
+  register and ties to `b` instead (`addu v1, a1, v1` in retail, where ours tied to the first operand). Making a
+  value a variable that is also used elsewhere, or not, flips this (PATHI_queuenode's `wait`).
+- A value copied into an argument register dies there only if nothing reads it later: `store v; f(..., v)` ties `v`
+  to the argument register (`sra a2, ...; sw a2`), while a store *after* the copy keeps `v` in its own register and
+  leaves a `daddu a2, v1` (PATHI_serviceaction: write the field that is passed last).
+- `li 1; sllv` sharing one register in retail but not in ours: the shift result is a global pseudo, so the local
+  constant can't tie to it.
+- One variable reused for two unrelated values is one global pseudo with the sum of the refs and the union of the
+  lives; two variables get two priorities. A saved-register swap between two long-lived values can come from that
+  (PATHI_queuenode: the byte count and the volume, s2/s3). Likewise several block-scope locals of the same kind
+  (`PATHNODE* node` in four cases) versus one function-scope local change the allocation everywhere they are used.
+
 **Checked:** `cIrradiance::Rotate` (57%): retail spills matrix element m01, ours keeps it. m01 has 8 uses in the
 loop (refs 16), more than any row value, so ours gives it a register first. The source must have read m01 in a
 way that gave it fewer counted refs, or spread its uses so the live length is longer.
@@ -335,3 +350,20 @@ registers must also match. Retail keeping two copies that ours merges means reta
   with two registers, is a real shift of a register holding 3, a value cse did not know when it folded
   (BuildPacket__12cPS2GridMesh, 2026-12-16).
 - **`x - 0.0f` and `x + 0.0f` are never folded**, even with the zero known; `x * 1.0f` is.
+- **Constant terms move inside the expression (fold-const associate).** `count + 4 - cs` becomes
+  `count - (cs - 4)` (`addiu v0, v1, -4; subu a1, a1, v0`); retail's `addiu v0, a1, 4; subu a1, v0, v1` is
+  written `count + (4 - cs)`. Likewise `p + n - 4` on a float pointer gives `(p + n*4) - 16` and `p + (n - 4)` gives
+  `p + (n*4 - 16)`, and `a & 0xFF000000 & b` comes out `a & (b & 0xFF000000)`: write the grouping retail's
+  instruction order shows (SFILTER_rsf, PATHI_serviceaction, 2026-12-16). The operand order of a final `addu`
+  follows the source too (`history[i + cs]` vs `history[cs + i]`).
+
+## 11. Inline asm
+
+- **A `"memory"` clobber hides stack values from reload_cse.** After reload, reload_cse replaces a load from a
+  spilled pseudo's stack slot with a register already known to hold it, for example the register an asm input
+  was reloaded into. A `"memory"` clobber on the asm forgets every memory equivalence, so the value is loaded from
+  the stack again. Retail's `daddu v0, s8, zero` (return the count the asm got in s8) where ours has
+  `lw v0, 0x0(sp)` means the retail asm had no `"memory"` clobber (SFILTER_rsf, 2026-12-16: the last
+  difference of the function).
+- An asm's register inputs are reloads when the values are spilled: the register in the operand (here s8) is
+  chosen by reload, not by the allocator, so it isn't a register-pressure question.
