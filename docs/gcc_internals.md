@@ -264,6 +264,11 @@ cleared.
   expression 57 and `sp + 0x120` expression 61, so the texture base is set before the widths base; reading
   `widths[i]` before the texture in the loop body swaps the expressions but also the order the givs are created in.
 
+- **A copy of an address register in retail can be an inline's parameter.** An inline's parameter is a pseudo
+  set from the argument; when several inline calls take the same `&array[i]`, cse makes the later ones copies of
+  the first and they keep their own registers (`daddu a2, v0, zero`). Written out without the inline, cse folds
+  the addresses into one register with offsets (`cGraphMenuItem::render`, 2026-12-16).
+
 ## 5. Flow: dead stores and lifetimes (`flow.c`)
 
 - A store to memory followed by another store to the same address with no read in between is deleted

@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,973 | 99.39% |
-| Partial | 86 | 0.61% |
+| Matching | 13,974 | 99.40% |
+| Partial | 85 | 0.60% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,932,076 of 3,135,756 bytes (93.50%).
+Code matched: 2,934,196 of 3,135,756 bytes (93.57%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -28,7 +28,7 @@ Only files with at least one Matching or Partial function are listed here; files
 |---|---|---|---|---|
 | `worldpainter/worldpainterquery` | 238 | 0 | 0 | 238 |
 | `online/lobbyman` | 186 | 0 | 0 | 186 |
-| `util/menu` | 172 | 1 | 0 | 173 |
+| `util/menu` | 173 | 0 | 0 | 173 |
 | `scripter/ssxscriptengine` | 140 | 0 | 0 | 140 |
 | `fe/festatenetcreate` | 134 | 1 | 0 | 135 |
 | `render/ps2graphicsman` | 127 | 7 | 0 | 134 |
@@ -20332,7 +20332,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `util/menu`
 
-172 matching, 1 partial, 0 not started (173 total)
+173 matching, 0 partial, 0 not started (173 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -20425,6 +20425,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cTextMenuItem::render(tRect const &)` | Matching | 99.95% | 1040 |
 | `cMenu::preRender` | Matching | 99.95% | 376 |
 | `cMenu::sortItems(int (*)(cMenuItem *, cMenuItem *))` | Matching | 99.89% | 72 |
+| `cGraphMenuItem::render(tRect const &)` | Matching | 99.78% | 2120 |
 | `cColorMenuItem::preRender` | Matching | 99.76% | 736 |
 | `cAngleMenuItem::render(tRect const &)` | Matching | 99.63% | 120 |
 | `cVectorMenuItem::cVectorMenuItem(int, t3Vector *, float, float, char const *)` | Matching | 99.62% | 320 |
@@ -20442,7 +20443,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphMenuItem::preRender` | Matching | 99.07% | 432 |
 | `cAngleMenuItem::input` | Matching | 98.89% | 376 |
 | `cExpandMenuItem::render(tRect const &)` | Matching | 98.81% | 336 |
-| `cGraphMenuItem::render(tRect const &)` | Partial | 98.80% | 2120 |
 | `cEnumMenuItem::preRender` | Matching | 98.61% | 288 |
 | `cBoolMenuItem::preRender` | Matching | 98.53% | 272 |
 | `cExpandMenuItem::input` | Matching | 98.33% | 240 |

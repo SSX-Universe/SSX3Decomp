@@ -2898,6 +2898,18 @@ extern tARGB kGraphBackColor;
 extern tARGB kGraphLineColor;
 extern tARGB kGraphCursorColor;
 
+// A graph point's screen x and y. The curve reads its points through these; each call takes its own copy of
+// the point's address, as retail does.
+static inline float graphX(const t2Vector& p, float scale, float offset)
+{
+    return p.x * scale + offset;
+}
+
+static inline float graphY(const t2Vector& p, float scale, float offset)
+{
+    return p.y * scale + offset;
+}
+
 // Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
 static inline void setGraphColour(tBxVertex* vertices, int n, const tARGB& colour)
 {
@@ -2909,8 +2921,6 @@ static inline void setGraphColour(tBxVertex* vertices, int n, const tARGB& colou
     }
 }
 
-// 98.80%: same code; the curve loop differs (retail copies the point address into two more registers and
-// increments i later). See docs/problematic_functions.md.
 // The box and caption, the edited point's "x,y" one line lower while editing, and a 100-wide plot at the right:
 // a filled box, the y = 0 line when the range spans it, the curve through the points and, while editing, a
 // 5x5 marker on the current point. Each layer is drawn one draw layer higher; the layer is restored at the end.
@@ -2992,10 +3002,10 @@ void cGraphMenuItem::render(const tRect& rect)
         vertices[i].b = static_cast<int>(kGraphLineColor.B * 128.0f);
     }
     for (i = 1; i < NumPoints; i++) {
-        float x0 = Points[i - 1].x * scaleX + offsetX;
-        float y0 = Points[i - 1].y * scaleY + offsetY;
-        float x1 = Points[i].x * scaleX + offsetX;
-        float y1 = Points[i].y * scaleY + offsetY;
+        float x0 = graphX(Points[i - 1], scaleX, offsetX);
+        float y0 = graphY(Points[i - 1], scaleY, offsetY);
+        float x1 = graphX(Points[i], scaleX, offsetX);
+        float y1 = graphY(Points[i], scaleY, offsetY);
         t4Vector position;
         position.x = x0;
         position.y = y0;
