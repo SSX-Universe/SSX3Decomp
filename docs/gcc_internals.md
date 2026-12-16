@@ -312,6 +312,10 @@ cleared.
   independent copies keep that order through both schedulers. renderBigRadio (2026-12-16): `this + 0x494` is
   expression 57 and `sp + 0x120` expression 61, so the texture base is set before the widths base; reading
   `widths[i]` before the texture in the loop body swaps the expressions but also the order the givs are created in.
+  **A reference splits the two orders (2026-12-17, matched it).** `const float& width = widths[i];` at the top of
+  the body computes the element address (and so `sp + 0x120`) first, which sets the expression order, but the load
+  through it comes after the texture load, so the texture giv is still created first. A `const float*` to the
+  element does the same. To swap PRE's insertion order without moving a load, take the address early.
 
 - **A copy of an address register in retail can be an inline's parameter.** An inline's parameter is a pseudo
   set from the argument; when several inline calls take the same `&array[i]`, cse makes the later ones copies of
