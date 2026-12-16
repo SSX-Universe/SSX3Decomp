@@ -636,3 +636,19 @@ For the air-time blend, subtract fadeTime from total before the comparison. The 
 total is dead once fadeTime is computed. Reusing total recovers the float registers and
 moving the subtraction outside the branch puts it into the bc1f delay slot. The other
 path still uses left and fadeTime to interpolate the landing colour.
+
+## The loop pass's move budget (cIrradiance::AddDirectional, 54% to MATCH, 2026-12-16)
+
+`scripts/rtl_dump.sh <file> "-dL"` writes the loop pass's decisions. Each loop is processed twice. A loop-invariant
+insn (a constant load, a `this + offset` row address) is moved out only while `T - 3 * (moves so far) >=` the loop's
+insn count ("N real insns" in the dump), with T = 127 or 128 here for a one-use insn; the rest print "not desirable".
+An address that stays in the loop is then not strength-reduced, so it is recomputed from the index each iteration.
+So when retail hoists a different number of constants, or indexes some rows where ours steps a pointer, the loop
+has a different insn count at that pass, not a different expression. Count what must have been moved in each pass
+to get the insn count retail's loop had, then look for source that adds or removes that many insns.
+In AddDirectional the missing five insns were the `3z^2 - 1` term, which the source computes inside the loop (the
+loop pass hoists it, which costs budget). Other signs used there: a value reloaded from its stack slot right after
+the store means the temporary that held it was reused (`k = c * A; sh[0] = k; k = c * B; ...`); a product register
+that is scaled in place (`mul f11, f11, f17` after the store) means a named local that is stored and then scaled.
+The GameCube copy (found by its float constants, `gcfloat.py`) confirmed the terms but is a slightly different
+revision (its literal order differs).

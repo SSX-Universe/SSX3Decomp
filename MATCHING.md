@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,962 | 99.31% |
-| Partial | 97 | 0.69% |
+| Matching | 13,963 | 99.32% |
+| Partial | 96 | 0.68% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,921,100 of 3,135,756 bytes (93.15%).
+Code matched: 2,921,636 of 3,135,756 bytes (93.17%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -191,7 +191,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/uitextscroll_3A62A0` | 23 | 0 | 0 | 23 |
 | `main/gamerender` | 22 | 1 | 0 | 23 |
 | `realcore/file/cmn/hlsfile` | 23 | 0 | 0 | 23 |
-| `render/irradiance` | 21 | 2 | 0 | 23 |
+| `render/irradiance` | 22 | 1 | 0 | 23 |
 | `be/beintbagt` | 22 | 0 | 0 | 22 |
 | `inline/appman_320920` | 22 | 0 | 0 | 22 |
 | `inline/event_267E18` | 22 | 0 | 0 | 22 |
@@ -15694,7 +15694,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `render/irradiance`
 
-21 matching, 2 partial, 0 not started (23 total)
+22 matching, 1 partial, 0 not started (23 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -15708,6 +15708,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradianceDataBase::Purge` | Matching | 100.00% | 96 |
 | `cIrradiance::SetDefaultLights(t4Vector const *)` | Matching | 99.97% | 128 |
 | `cIrradiance::AddLight(t4Vector const &, tLightRecord const *)` | Matching | 99.92% | 1360 |
+| `cIrradiance::AddDirectional(float, float, float, float, t3Vector const &)` | Matching | 99.92% | 536 |
 | `cIrradiance::AddSunTerm(t4Vector const *, float)` | Matching | 99.74% | 2168 |
 | `cIrradianceDataBase::Load` | Matching | 97.68% | 224 |
 | `cIrradianceDataBase::GetIDByName(char const *)` | Matching | 96.88% | 128 |
@@ -15720,7 +15721,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cIrradiance::Clear` | Matching | 91.67% | 48 |
 | `cIrradianceDataBase::Get(int)` | Matching | 90.00% | 40 |
 | `cIrradiance::Rotate(t3Matrix const &, int, int)` | Partial | 57.06% | 1016 |
-| `cIrradiance::AddDirectional(float, float, float, float, t3Vector const &)` | Partial | 54.19% | 536 |
 
 ### `render/lightman`
 
