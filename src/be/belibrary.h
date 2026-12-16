@@ -500,6 +500,7 @@ public:
     /* 0x290 */ tBEProfileSlot Unknown290[525];
     tBEProfileSlot* getSlot(int id) { return &Unknown290[Unknown288[id]]; } // no source name
     tBEProfileSlot* getSlotAt(int index) { return &Unknown290[index]; } // no source names
+    int getSlotIndex(int id) { return Unknown288[id]; } // no source name; the slot of an ID, or -1
     tBEProfileSlot* getSlots() { return Unknown290; }
     int getNumSlots() { return Unknown28C; }
     // getSlot for an ID that may have no slot (no source name).

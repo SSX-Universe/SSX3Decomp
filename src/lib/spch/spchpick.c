@@ -961,6 +961,7 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
+/* 83.33% (same behaviour): see docs/problematic_functions.md. */
 
 /* An event record as iSPCH_ChooseSentence reads it: count sentences, then the 20 context bits and one u16 per sentence. */
 typedef struct {
@@ -1100,8 +1101,9 @@ int iSPCH_ChooseSentence(int* data) {
             int pass = 1;
             int use;
 
+            /* A return, not a break: a break would let expand_end_loop rotate this exit test to the bottom. */
             if (index < 0 || index >= n) {
-                break;
+                return result;
             }
             sentence = (unsigned char*)rec + rec->index[index] * 4;
             use = Unk_roll(pass, sentence);

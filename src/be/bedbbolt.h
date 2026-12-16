@@ -29,6 +29,12 @@ struct tCharBolt {
     /* 0x30 */ const char* Unknown30; // a string
     /* 0x34 */ int Unknown34; // flags
 
+    // Descriptive accessors (no source names). Unknown10 is the model part the bolt-on draws in, or -1;
+    // flag 0x40 marks a bolt-on that hideIllegalBoltOn scenes hide. cRider::OnEndObjectUse needs them as
+    // inlines: their notes make its bolt loop too large for one interblock scheduling region, as in retail.
+    int getPart() { return Unknown10; }
+    int getFlags() { return Unknown34; }
+    int isIllegal() { return getFlags() & 0x40; }
     int getBoltID() { return BoltID; } // the name is in the prototype's assert strings
     // Unknown0E, in tens when positive (no source name).
     int getUnknown0E() { return Unknown0E > 0 ? Unknown0E * 10 : Unknown0E; }
