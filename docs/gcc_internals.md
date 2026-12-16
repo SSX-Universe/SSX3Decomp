@@ -318,6 +318,18 @@ cleared.
   the first and they keep their own registers (`daddu a2, v0, zero`). Written out without the inline, cse folds
   the addresses into one register with offsets (`cGraphMenuItem::render`, 2026-12-16).
 
+- **cse puts an operand with a known constant value second** (`fold_rtx`, 2026-12-17, worker A). For a commutative
+  op, once cse knows op0 is a constant (a `li`/`lui` it saw set in the same extended block), it swaps it into the
+  second position, even when the constant doesn't fit the insn and stays in a register. So `and a0, a0(const), v1`
+  in retail, with the constant as the first source operand, means cse did not know that register's value there; no
+  expression order, named-constant local, `&=` or inline helper written next to the use changes it
+  (PATHI_serviceaction's handle mask; the .rtl dump has the constant first, the .cse dump second). Tree-level fold
+  already puts a literal constant second.
+- **`lh` versus `lhu` for a halfword that is only copied** (2026-12-17, worker A). A short field stored straight into
+  another halfword is a HImode move (`lhu`/`sh`). Retail's `lh` means the value went through an int: a block-local
+  `int current = track->Node;` and then the store gives `lh`; a function-scope variable reused for it also gives `lh`
+  but in another register (a global pseudo); casts in the store expression don't (PATHI_serviceaction).
+
 ## 5. Flow: dead stores and lifetimes (`flow.c`)
 
 - A store to memory followed by another store to the same address with no read in between is deleted
