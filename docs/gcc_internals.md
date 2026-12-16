@@ -179,6 +179,13 @@ So **retail counting up (`slti`, `bnez`) while ours counts down** means that in 
 still had a use other than counting: a giv that pass 1 left unreduced ("not worth while", section 3.2), or a
 plain use (the counter passed to a call, compared with something, converted to float). Look in retail's loop for
 a register derived from the counter. `updateChunkySpray`'s landing loop is in this state (open).
+The exact test (`check_dbra_loop`, 2026-12-16): `no_use_except_counting` starts true only if the biv has **no givs
+at all** (`bl->giv_count == 0`) and the loop has **no extra exit** (`loop_number_exit_count`), then every insn
+mentioning the biv must be its increment or one of the last two insns (compare and branch). A giv that pass 1 left
+unreduced is still a giv of the counter in pass 2, so the loop is not reversed even if pass 2 then reduces it.
+Whether pass 1 reduces a borderline giv (benefit × lifetime × threshold close to the insn count) depends on the
+loop's size: in updateChunkySpray, adding six test insns to the 131-insn landing loop was enough to keep it
+counting up.
 
 ## 4. CSE: when a value is shared (`cse.c`)
 
