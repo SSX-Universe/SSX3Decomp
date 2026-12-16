@@ -7,7 +7,7 @@ INCLUDE_ASM("dirtysock/lobbysort", LobbyMSort);
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
 
-// 92.23%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
+// 93.48%: same behaviour, see docs/problematic_functions.md. EA DirtySock (C).
 // DirtySock's stable sort: a natural merge sort over pointers to the elements, then the elements are moved into
 // place one permutation cycle at a time. Arrays under 512 entries and elements up to 0x400 bytes stay on the stack.
 void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void* ref, void* left, void* right))
@@ -60,8 +60,8 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
             next += size;
         }
         run++;
-        run[1] = 0;
         run[0] = 0;
+        run[1] = 0;
     }
 
     // Merge neighbouring runs until one is left.
@@ -101,8 +101,8 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
             leftEnd = right;
             rightEnd = right + rightCount;
         }
-        merged[1] = 0;
         merged[0] = 0;
+        merged[1] = 0;
     }
 
     if (pass != 0) {
@@ -116,12 +116,10 @@ void LobbyMSort(void* ref, char* base, int count, int size, int (*compare)(void*
 
                 memcpy(element, sorted[i], size);
                 to = i;
-                from = (sorted[i] - base) / size;
-                while (from != i) {
+                while ((from = (sorted[to] - base) / size) != i) {
                     memcpy(sorted[to], sorted[from], size);
                     sorted[to] = 0;
                     to = from;
-                    from = (sorted[from] - base) / size;
                 }
                 memcpy(sorted[to], element, size);
                 sorted[to] = 0;
