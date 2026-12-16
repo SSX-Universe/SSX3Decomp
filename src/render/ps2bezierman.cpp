@@ -221,6 +221,7 @@ static inline tDeferEntry* DrawPatches_find(cPS2DeferManager* deferMan, const cD
     return entry;
 }
 
+// 99.90% (same behaviour): two spill slots and two block-local registers differ. See docs/problematic_functions.md.
 void cPS2BezierMan::DrawPatches()
 {
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
@@ -267,10 +268,12 @@ void cPS2BezierMan::DrawPatches()
     Unknown3E0.rotate(t4Vector::XAxis, spinX);
     Unknown3E0.rotate(t4Vector::YAxis, spinY);
     Unknown3E0.rotate(t4Vector::ZAxis, spinZ);
-    Unknown430[0] = cDetailSystem::m_PS2SparkleSize;
-    Unknown430[1] = cDetailSystem::m_PS2MinSparkleSize;
-    Unknown430[2] = cDetailSystem::m_PS2MaxSparkleSize;
+    // The sizes are read through the cDetailSystem reference accessors, which keeps the loads below the
+    // Unknown420 store.
     Unknown420 = t4Vector(128.0f, 128.0f, 128.0f, 128.0f);
+    Unknown430[0] = cDetailSystem::PS2SparkleSize();
+    Unknown430[1] = cDetailSystem::PS2MinSparkleSize();
+    Unknown430[2] = cDetailSystem::PS2MaxSparkleSize();
 
     graphics->PushDrawState();
     graphics->SetDrawLayer(2);

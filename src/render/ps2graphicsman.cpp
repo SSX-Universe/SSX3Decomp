@@ -72,6 +72,7 @@ extern t4Vector gLightAmbient;
 // Sets the renderer up: the VU0 programs, the DMA/VIF/GIF/GS reset, the packet and upload buffers, the render
 // thread with its semaphores and the GS and DMA channel 0 interrupt handlers, the display modes, the defer and
 // texture managers, then the default draw state, dither, clear colour, brightness, display format and viewport.
+// 98.85% (same behaviour): only the low half of the scratchpad clear differs. See docs/problematic_functions.md.
 void cPS2GraphicsMan::Init()
 {
     gVu0Patch.Unknown0 = sceDmaGetChan(0);
@@ -93,9 +94,10 @@ void cPS2GraphicsMan::Init()
     char* vif = new ("VifBuff", 0, 0) char[0x199940];
     Unknown5A10 = 0;
     char* vifAligned = reinterpret_cast<char*>((reinterpret_cast<unsigned int>(vif) + 0x7F) & ~0x7F);
-    VifPtr = reinterpret_cast<unsigned long*>(vifAligned);
+    // sched1 issues the store holding the last use of vifAligned first, so VifPtr comes last here.
     Unknown5A0C = vifAligned;
     VifBuff = reinterpret_cast<unsigned long*>(vifAligned);
+    VifPtr = reinterpret_cast<unsigned long*>(vifAligned);
     Unknown5A08 = vif;
     char* gif = new ("GifBuff", 0, 0) char[0x4CC40];
     Unknown5A24 = 0;
@@ -2026,21 +2028,16 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
 
 INCLUDE_ASM("render/ps2graphicsman", EnumerateDisplayModes__15cPS2GraphicsMan);
 #ifdef SKIP_ASM
-// 83.87%: the 0x90 word is addressed differently (see docs/problematic_functions.md).
+// 88.54% (same behaviour): the 0x90 and bpp 0x94 words are addressed differently (see
+// docs/problematic_functions.md).
 // PSP name: the PS2 build also calls it from Init (slot 2). Names each mode "WxHxBPP (size k)".
 void cPS2GraphicsMan::EnumerateDisplayModes()
 {
     NumDisplayModes = 8;
     DisplayModes = gDisplayModes;
     for (int i = 0; i < NumDisplayModes; i++) {
-        int bpp;
-        if (gDisplayModes[i].Unknown94 == 2) {
-            bpp = 16;
-        } else if (gDisplayModes[i].Unknown94 == 1) {
-            bpp = 24;
-        } else {
-            bpp = 32;
-        }
+        const tDisplayMode& mode = gDisplayModes[i];
+        int bpp = mode.Unknown94 == 2 ? 16 : (mode.Unknown94 == 1 ? 24 : 32);
         float size = (GetBufferBlocks(gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, gDisplayModes[i].Unknown90,
                                     gDisplayModes[i].Unknown94, gDisplayModes[i].Unknown98) << 8) / 1024.0f;
         sprintf(gDisplayModes[i].Name, "%dx%dx%d (%.2fk)", gDisplayModes[i].Unknown88, gDisplayModes[i].Unknown8C, bpp, size);
