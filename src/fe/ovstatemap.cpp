@@ -326,7 +326,7 @@ INCLUDE_ASM("fe/ovstatemap", setupMenus__15cUITemplate_MAP);
 #ifdef SKIP_ASM
 // Tags the peak, goal and location menu items with their indices and colours them by what is unlocked, filling in
 // the location items' labels.
-// 99.71% with a different Mountain widget register. See docs/problematic_functions.md.
+// One cUIText* for every widget and one setMiscData(index) after the label chain, as in the PSP build.
 void cUITemplate_MAP::setupMenus()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -347,10 +347,10 @@ void cUITemplate_MAP::setupMenus()
         text->setMiscData(0);
         setWidgetUnHiliteColor(text, mbPeakUnlocked[0]);
     }
-    cUIText* mountain = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Mountain")));
-    if (mountain) {
-        mountain->setMiscData(3);
-        setWidgetUnHiliteColor(mountain, false);
+    text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("Mountain")));
+    if (text) {
+        text->setMiscData(3);
+        setWidgetUnHiliteColor(text, false);
     }
 
     char name[32];
@@ -431,20 +431,16 @@ void cUITemplate_MAP::setupMenus()
                 if (!empty) {
                     if (location.useLocationAsLabel == true) {
                         text->setAsciiString(race->getLocationName(location.location));
-                        text->setMiscData(index);
                     } else if (strcmp(location.labelName, "") != 0) {
                         text->setAsciiString(location.labelName);
-                        text->setMiscData(index);
+                    } else if (location.gameEvent == kGAMEEVENT_RIVALTIME) {
+                        strcpy(stringformat, "%S");
+                        sprintf(string, stringformat, race->getLocationName(location.location));
+                        text->setUnicodeString(string);
                     } else {
-                        if (location.gameEvent == kGAMEEVENT_RIVALTIME) {
-                            strcpy(stringformat, "%S");
-                            sprintf(string, stringformat, race->getLocationName(location.location));
-                            text->setUnicodeString(string);
-                        } else {
-                            text->setUnicodeString(getPeakEventName(location.gameEvent));
-                        }
-                        text->setMiscData(index);
+                        text->setUnicodeString(getPeakEventName(location.gameEvent));
                     }
+                    text->setMiscData(index);
                 } else if (text) {
                     text->setStatic(true);
                 }

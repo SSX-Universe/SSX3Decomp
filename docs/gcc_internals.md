@@ -467,6 +467,12 @@ After sched2 each branch's delay slot is filled:
   in retail (so retail had to skip it). Compare `.sched2` order first, then which registers are live at the target.
 - `bc1tl`/`bnezl` (annulled) in retail where ours has a plain branch and a moved insn: nothing in the thread was
   eligible in retail.
+- **The same insn in the delay slot of several `b`s to one label is often one statement after the join.**
+  `fill_slots_from_thread` copies the target's first insn into each jump's slot, so retail's `b L; sw s2, 0x18(s1)`
+  at the end of three arms is the same output as one `text->setMiscData(index)` after the if/else chain. The two
+  forms differ before reload, though: three copies count three times in the variable's refs (times the loop
+  depth), which can flip an allocation near-tie (setupMenus__15cUITemplate_MAP, 2026-12-17: 99.71% -> MATCH; the
+  PSP build showed the single call).
 
 **Open case:** `EA::Math::fASin` (96.31%). Our sched2 order for the first branch is retail's order with
 coefficient 1 removed, so the scheduler agrees; retail put coefficient 1 in the slot and ours coefficient 4. By the
