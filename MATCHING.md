@@ -6503,7 +6503,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `makeTextPictLine(tTextPictLine*, const char*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `makeTextPictLine(tTextPictLine*, const unsigned short*, cFont*, const t2Vector&)` | Matching | 95.83% | 96 |
 | `cBXLoadIndicator::Update` | Matching | 95.41% | 88 |
-| `cOVStateHUD1P::onRender2D` | Partial | 93.74% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 94.06% | 19712 |
 | `cBXLoadIndicator::DeInit` | Matching | 83.33% | 24 |
 
 ### `fe/ovstatelodge`
@@ -15960,8 +15960,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `purgeGarbageNodes(tGarbageNode*)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::RenderFullScreenEffects(int)` | Matching | 95.45% | 88 |
 | `cPS2GraphicsMan::IsZFormatCompatible(int, int)` | Matching | 95.42% | 96 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.37% | 8520 |
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 95.25% | 1680 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.24% | 8520 |
 | `cPS2GraphicsMan::GetScreenBrightness` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::IsFrameReady` | Matching | 95.00% | 80 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.53% | 1704 |
@@ -16040,7 +16040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle4Block(unsigned char *, unsigned char *)` | Matching | 98.53% | 272 |
 | `cPS2TexMan::Swizzle8Block(unsigned char *, unsigned char *)` | Matching | 97.22% | 144 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 94.11% | 72 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 77.72% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 79.59% | 1592 |
 
 ### `render/renderToggles`
 
