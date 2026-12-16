@@ -538,3 +538,8 @@ both arms (MIX_setlowpass, 2026-12-16: 90.41% -> 98.38%).
   (-1, -1): tAnimID's kAnimIDInvalid, a header static that many units have (render/vifpacket's "kOpaqueWhite32").
 - **loop.c hoists every `(high sym)` of the initialiser above its first loop**, so which high parts end up in s
   registers (and which are rematerialised before use) is global-alloc's choice over the whole function.
+- **Rematerialised addresses rotate through the spill registers.** A hoisted address that gets no register is
+  reloaded at each use into the next spill register (a3, a4..a7, t4..t7, then s0, which survives calls and is
+  inherited from then on). The rotation position depends on every reload before it, so a run like retail's a3..t7
+  against ours t5..t7 (fe/all_in_one_fe2's kHUDTextureNames, 2026-12-16) shows a different number of reloads
+  earlier in the function, not a difference at that object.
