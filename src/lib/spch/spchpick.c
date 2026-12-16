@@ -198,6 +198,7 @@ static __inline__ void Unk_postMatchParm2(VoxSentence* r, VoxPhrase* pat, unsign
     }
 }
 
+// 98.28%: same behaviour, see docs/problematic_functions.md.
 int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, VoxPhrase* pat, int* data) {
     int count = 0;
     int width;
@@ -235,8 +236,8 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
         if (count == 0 && best != -1) {
             count = Unk_addToValidPicks(q, best);
             if (hasPost) {
-                p = rows + best * stride + 2;
-                Unk_postMatchParm2(r, pat, p);
+                // Passed straight in, not through p: that keeps retail's size and spill slots.
+                Unk_postMatchParm2(r, pat, rows + best * stride + 2);
             }
         }
     }
