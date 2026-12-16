@@ -655,3 +655,11 @@ the store means the temporary that held it was reused (`k = c * A; sh[0] = k; k 
 that is scaled in place (`mul f11, f11, f17` after the store) means a named local that is stored and then scaled.
 The GameCube copy (found by its float constants, `gcfloat.py`) confirmed the terms but is a slightly different
 revision (its literal order differs).
+
+## Camera ground avoidance (2026-12-16)
+
+In cCamera::avoidGround, replacing fMax with the native `ratio >? 0.05f` recovered the
+retail scheduling of the raised position and the saved constants (95.58% to 99.77%).
+Putting the squared flat length before the squared full length under fSqrt then matched
+all 1896 bytes under check_func. Reordering the sum with fMax still in place had failed.
+Test operand order again after changing how GCC sees a dependent operation.

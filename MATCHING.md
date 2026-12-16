@@ -11,12 +11,12 @@ Snapshot as of 2026-12-16.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,965 | 99.33% |
-| Partial | 94 | 0.67% |
+| Matching | 13,966 | 99.34% |
+| Partial | 93 | 0.66% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,924,132 of 3,135,756 bytes (93.25%).
+Code matched: 2,926,028 of 3,135,756 bytes (93.31%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -83,7 +83,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `fe/ovstatelodge` | 50 | 0 | 0 | 50 |
 | `inline/uithing_3A4900` | 50 | 0 | 0 | 50 |
 | `ai/computer` | 49 | 0 | 0 | 49 |
-| `camera/camera` | 48 | 1 | 0 | 49 |
+| `camera/camera` | 49 | 0 | 0 | 49 |
 | `fe/fefullkeyboard` | 49 | 0 | 0 | 49 |
 | `inline/sndplayopts_2B9140` | 49 | 0 | 0 | 49 |
 | `main/loadscreens` | 49 | 0 | 0 | 49 |
@@ -3369,7 +3369,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `camera/camera`
 
-48 matching, 1 partial, 0 not started (49 total)
+49 matching, 0 partial, 0 not started (49 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -3387,6 +3387,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderCameraTarget::isAirPredictorDone(void) const` | Matching | 100.00% | 48 |
 | `cRiderCameraTarget::getLandingNormal(void) const` | Matching | 100.00% | 16 |
 | `cRiderCameraTarget::getLandingVelocity(void) const` | Matching | 100.00% | 16 |
+| `cCamera::avoidGround` | Matching | 99.99% | 1896 |
 | `cCamera::shakeCamera(eCamShakeType, float, float)` | Matching | 99.98% | 256 |
 | `cCamera::onRestart` | Matching | 99.98% | 192 |
 | `cCamera::snapChaseControllers` | Matching | 99.97% | 120 |
@@ -3403,7 +3404,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `initCamShakeValues()` | Matching | 97.54% | 184 |
 | `cSimpleCamera::init(float, float, float, int)` | Matching | 96.88% | 128 |
 | `cSimpleCamera::cSimpleCamera(void)` | Matching | 96.15% | 104 |
-| `cCamera::avoidGround` | Partial | 95.58% | 1896 |
 | `cCamera::setCurrentController(eCamControllerType)` | Matching | 95.45% | 88 |
 | `cRiderCameraTarget::getPosition(void) const` | Matching | 91.67% | 48 |
 | `cCamera::snapResultAlgorithm` | Matching | 87.50% | 32 |
