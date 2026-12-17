@@ -1534,42 +1534,43 @@ replace it if a plain C form is found that gives `$f4`.
 These were Matching in MATCHING.md only because objdiff doesn't pair a compiled weak `.gnu.linkonce.t` copy (a header
 inline under `#pragma implementation`, or a function written `inline`) with retail's symbol: it reports 0% and marks
 no row, and scripts/match_rules.py took that as a match. match_rules now compares the rows, and these come out as
-Partial. None has been reworked yet; the inline copies don't affect the linked build (it uses their asm).
+Partial. The inline copies don't affect the linked build (it uses their asm). Reworked 2026-12-17: 31 of the 35 match;
+the last column says what was wrong.
 
-| Unit | Function | Now |
-|---|---|---|
-| ai/all_in_one_ai | `void mergesort__<tInstanceRecord **, InstanceCompare>(tInstanceRecord **, tInstanceRecord **, tInstanceRecord **, InstanceCompare const &)` | 80.00% |
-| inline/bxvector_1DB778 | `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | 90.38% |
-| inline/bxvector_1DB778 | `vector<cPrivateMessage const *, BXAllocator<cBXString *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | 90.38% |
-| inline/bxvector_267128 | `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | 90.38% |
-| inline/bxvector_267128 | `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | 90.38% |
-| inline/debugfe_1DAAC8 | `ChatMenu<cDebugLobbyScreen::OnMessage>::ChatMenu(cDebugLobbyScreen::OnMessage const &)` | 65.28% |
-| inline/debugfe_1DAAC8 | `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | 60.29% |
-| inline/debugfe_1DBAB8 | `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::onCommand(cMenuItem *, int)` | 83.33% |
-| inline/fefullkeyboard_1DE288 | `cKeyboardPopup::cKeyboardPopup(void)` | 60.00% |
-| inline/graphicsman_393FA8 | `cGraphicsMan::SetAlphaSortKey(unsigned int)` | 80.00% |
-| inline/graphicsman_393FA8 | `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | 59.38% |
-| inline/graphicsman_393FA8 | `cGraphicsMan::DrawStateChanged` | 16.67% |
-| inline/loadscreens_245228 | `cFELoadState::InitwidgetMultiP(char)` | 98.82% |
-| inline/ovstatehud_21CBA0 | `cOVStateHUD1P::renderGlow(tARGB, t2Vector, t2Vector, float, float, float, float, float)` | 83.82% |
-| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterColour(int) const` | 83.33% |
-| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPosition(int) const` | 56.25% |
-| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | 56.25% |
-| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector const *&, t4Vector const *&, tByteColour const *&) const` | 45.00% |
-| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | 38.89% |
-| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | 37.50% |
-| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector &, t4Vector &, tByteColour &) const` | 30.77% |
-| inline/rider_140738 | `cRider::getRoot(void) const` | 75.00% |
-| inline/setupman_268658 | `tSetupRowEvent::clone(void) const` | 80.77% |
-| inline/setupman_268658 | `tSetupSettingEvent::clone(void) const` | 75.00% |
-| inline/ssxaudio_2BAD30 | `cSSXAudio::func_002BAD30` | 50.00% |
-| inline/uiicon_3A4DF0 | `cUIIcon::setIconFlip(bool)` | 87.50% |
-| inline/uiicon_3A4DF0 | `cUIIcon::setIconRotate(bool)` | 87.50% |
-| inline/uiicon_3A4DF0 | `cUIIcon::setTiled(bool)` | 75.00% |
-| inline/uimenu_3A4FE0 | `cUIMenu::getSelectedIndex(void) const` | 50.00% |
-| inline/uithing_3A4900 | `cUIThing::setWrap(bool)` | 87.50% |
-| online/lobbyman | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | 95.88% |
-| online/lobbyman | `LobbyMan::onauthentication(LobbyApiMsgT *)` | 92.36% |
-| online/lobbyman | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | 88.64% |
-| path/patheditmenu | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | 93.27% |
-| path/patheditmenu | `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::AccountDetailsMenu(cDebugLobbyScreen::OnLogin const &, char const *)` | 93.27% |
+| Unit | Function | Was | 2026-12-17 |
+|---|---|---|---|
+| ai/all_in_one_ai | `void mergesort__<tInstanceRecord **, InstanceCompare>(tInstanceRecord **, tInstanceRecord **, tInstanceRecord **, InstanceCompare const &)` | 80.00% | MATCH: the merge loop in the PSP debug build's shape (`while (out < end)`, `*out++ = ...`, highEnd from high, high's pair declared first) |
+| inline/bxvector_1DB778 | `vector<cBXString *, BXAllocator<cBXString *> >::_M_insert_aux(cBXString **, cBXString *const &)` | 90.38% | MATCH: both copies go through SGI's `uninitialized_copy` (one more inline level gives the final finish its own register) |
+| inline/bxvector_1DB778 | `vector<cPrivateMessage const *, BXAllocator<cBXString *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | 90.38% | MATCH: both copies go through SGI's `uninitialized_copy` (one more inline level gives the final finish its own register) |
+| inline/bxvector_267128 | `vector<cPrivateMessage const *, BXAllocator<cPrivateMessage *> >::_M_insert_aux(cPrivateMessage const **, cPrivateMessage const *const &)` | 90.38% | MATCH: both copies go through SGI's `uninitialized_copy` (one more inline level gives the final finish its own register) |
+| inline/bxvector_267128 | `vector<cChallenger const *, BXAllocator<cChallenger *> >::_M_insert_aux(cChallenger const **, cChallenger const *const &)` | 90.38% | MATCH: both copies go through SGI's `uninitialized_copy` (one more inline level gives the final finish its own register) |
+| inline/debugfe_1DAAC8 | `ChatMenu<cDebugLobbyScreen::OnMessage>::ChatMenu(cDebugLobbyScreen::OnMessage const &)` | 65.28% | MATCH: the message loop works through an item pointer (one induction variable, as retail) |
+| inline/debugfe_1DAAC8 | `PersonaMenu<cDebugLobbyScreen::OnSelectPersona, cDebugLobbyScreen::OnCreatePersona, cDebugLobbyScreen::OnDeletePersona>::setpersonas(LobbyMan *)` | 60.29% | MATCH: the persona loop indexes `PersonaItems[i]` and uses `setCaption(lobby->personas[i])` |
+| inline/debugfe_1DBAB8 | `RoomMenu<cDebugLobbyScreen::OnSelectUser, cDebugLobbyScreen::OnChat>::onCommand(cMenuItem *, int)` | 83.33% | MATCH: the user handler takes the item's id (retail keeps it in a1 for the call): `closeLobbyMenus()` renamed `selectUser(int)`, its only caller |
+| inline/fefullkeyboard_1DE288 | `cKeyboardPopup::cKeyboardPopup(void)` | 60.00% | MATCH: `miMaxCharacters(63)` in the initialiser list (it is stored before mszStatic's constructor) |
+| inline/graphicsman_393FA8 | `cGraphicsMan::SetAlphaSortKey(unsigned int)` | 80.00% | MATCH: a named `mask` (as sDrawState's other setters) |
+| inline/graphicsman_393FA8 | `cGraphicsMan::SetPixelTest(int, int, unsigned int)` | 59.38% | unchanged (59.38%): register allocation and order of the depth-test constants. depthTestMode with `value` computed before `mask` (as alphaTestMode) matches this copy but breaks cGame::renderVideo's inlined SetPixelTest (98.19%), as do `mask` then `value` (59.38% / 98.19%) and the value first in the or (56.25%); `~0x1800000` inline with a `value` local matches here but gives renderVideo 98.37%. The header keeps the form its callers match with. Same behaviour |
+| inline/graphicsman_393FA8 | `cGraphicsMan::DrawStateChanged` | 16.67% | MATCH: CurrentDrawState is now defined before it (GCC only inlines bodies it has already read; ours called it out of line), and the first loop indexes `Unknown0[i]` over the four state words |
+| inline/loadscreens_245228 | `cFELoadState::InitwidgetMultiP(char)` | 98.82% | MATCH: the score branch reads the rider index into a local before indexing uiFinalScores |
+| inline/ovstatehud_21CBA0 | `cOVStateHUD1P::renderGlow(tARGB, t2Vector, t2Vector, float, float, float, float, float)` | 83.82% | unchanged (83.82%): the TheGraphicsMan load is hoisted above the position/size stores. The inlined copy in renderUberChar matches with this body; `SetTexture(mGlow.mSourceShape, 0)` gives the same. Behaviour is the same |
+| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterColour(int) const` | 83.33% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPosition(int) const` | 56.25% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterVelocity(int) const` | 56.25% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector const *&, t4Vector const *&, tByteColour const *&) const` | 45.00% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector &, t4Vector &) const` | 38.89% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cBaseClass_DynamicEmitter::getSubEmitterPositionVelocity(int, t4Vector const *&, t4Vector const *&) const` | 37.50% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/particle_3965C0 | `cDynamicColourEmitter::getSubEmitterPositionVelocityColour(int, t4Vector &, t4Vector &, tByteColour &) const` | 30.77% | MATCH: the index is `(i + 1 + m_subEmitterId) % m_numSubEmitters` (retail adds 1 to the id first); all seven getters |
+| inline/rider_140738 | `cRider::getRoot(void) const` | 75.00% | MATCH: the t4Matrix copy constructor's asm is `.set noreorder` like operator= (retail never has the last sqc2 in a jr delay slot) |
+| inline/setupman_268658 | `tSetupRowEvent::clone(void) const` | 80.77% | MATCH: the constructors take Unknown08 first (`tSetupRowEvent(value08, row)`, `tSetupSettingEvent(value08, row, value)`), so clone evaluates it first; the callers pass 0/1 first and still match |
+| inline/setupman_268658 | `tSetupSettingEvent::clone(void) const` | 75.00% | MATCH: see tSetupRowEvent::clone |
+| inline/ssxaudio_2BAD30 | `cSSXAudio::func_002BAD30` | 50.00% | MATCH: the 0x578C store comes before the 0x6254 one in the source |
+| inline/uiicon_3A4DF0 | `cUIIcon::setIconFlip(bool)` | 87.50% | MATCH: the bool bitfield setters store `b != 0` (retail's sltu), as cUIThing's setVisible/setFocus already did |
+| inline/uiicon_3A4DF0 | `cUIIcon::setIconRotate(bool)` | 87.50% | MATCH: as setIconFlip |
+| inline/uiicon_3A4DF0 | `cUIIcon::setTiled(bool)` | 75.00% | MATCH: as setIconFlip |
+| inline/uimenu_3A4FE0 | `cUIMenu::getSelectedIndex(void) const` | 50.00% | MATCH: a type error: it returns `unsigned char` (retail lbu), not `char`; festatecharequip's casts to unsigned char at its callers are gone |
+| inline/uithing_3A4900 | `cUIThing::setWrap(bool)` | 87.50% | MATCH: as setIconFlip (`wrap != 0`) |
+| online/lobbyman | `BuddyMan::onReceiveMessage(BuddyApiMsgT *)` | 95.88% | improved, 98.52% (was 95.88%): `inline` removed (retail has it in place, not among the linkonce copies; a deferred inline would be). Left: the hoisted %hi of "NetEvent" and "StlBlock" are in s5/s6 swapped. Tried the event/lobby locals in the other order (98.52%), no lobby local (93.72%), no event local (94.66%). Same behaviour |
+| online/lobbyman | `LobbyMan::onauthentication(LobbyApiMsgT *)` | 92.36% | improved, 96.10% (was 92.36%): `inline` removed (as onReceiveMessage). Left: the loop-invariant addresses (the spam buffer, accountname, the account strings) get other saved registers and spill slots. An event-type local gave 90.87%. Same behaviour |
+| online/lobbyman | `LobbyMan::onroomlistupdate(LobbyApiMsgT *)` | 88.64% | MATCH: `inline` removed; the event type is an `int event` local (as onReceiveMessage), which gives the allocation that differs from onuserlistupdate's |
+| path/patheditmenu | `AccountDetailsMenu<cDebugLobbyScreen::OnCreate>::AccountDetailsMenu(cDebugLobbyScreen::OnCreate const &, char const *)` | 93.27% | MATCH: the texts are filled with cTextMenuItem::settext (the source pointer is read before the `Text[0] = 0` store) |
+| path/patheditmenu | `AccountDetailsMenu<cDebugLobbyScreen::OnLogin>::AccountDetailsMenu(cDebugLobbyScreen::OnLogin const &, char const *)` | 93.27% | MATCH: the texts are filled with cTextMenuItem::settext (the source pointer is read before the `Text[0] = 0` store) |
