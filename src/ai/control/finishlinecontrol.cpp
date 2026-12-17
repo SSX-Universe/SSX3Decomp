@@ -58,7 +58,7 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
         if (EA::Math::fAbs(Brake.Value) < 0.2f && Lean.Value == 0.0f) {
             FinishState = kFINISH_Reaction;
             anim = kAID_FinishCruiseToStand;
-            if (Unknown100 == 1) {
+            if (ShouldCelebrateAtFinish == 1) {
                 flagEventReaction(kREACT_Pos, 0.0f);
             } else {
                 flagEventReaction(kREACT_Neg, 0.0f);

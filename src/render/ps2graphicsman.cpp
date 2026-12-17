@@ -3145,7 +3145,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     (*scaleV) = t4Vector(model->m_fvVertexScale.x * instance->m_fScale, model->m_fvVertexScale.y * instance->m_fScale,
                          model->m_fvVertexScale.z * instance->m_fScale, 1.0f);
     (*xform) = transform;
-    if (instance->Unknown92 & 1) {
+    if (instance->m_sRenderFlags & 1) {
         DeformMeshMatrix((*xform));
     }
     (*world) = (*xform);
@@ -3176,7 +3176,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     (*view) = GetView();
     int reflectFlags = 0;
-    if (model->Unknown10 & 2) {
+    if (model->m_iFlags & 2) {
         t4Vector toModel =
             t4Vector(0.0f, 0.0f, 0.0f, 1.0f) -
             (*view) * ((t4Vector(instance->m_fvMin, 1.0f) + t4Vector(instance->m_fvMax, 1.0f)) * 0.5f);
@@ -3190,7 +3190,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         (*reflectTex) = (*reflect) * gModelViewMatrix;
         reflectFlags = 0x100;
     }
-    if (model->Unknown10 & 8) {
+    if (model->m_iFlags & 8) {
         PushDrawState();
         m_pCurrentDrawState->setDrawLayer(7);
         m_pCurrentDrawState->depthMaskMode(1);
@@ -3203,7 +3203,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
         }
         if (bones != 0) {
             (*world) = bones[i] * (*xform);
-            if (model->Unknown10 & 2) {
+            if (model->m_iFlags & 2) {
                 (*reflect) = (*world) * (*view);
                 (*reflect).setOffset(t4Vector(0.0f, 0.0f, 0.0f, 1.0f));
                 (*reflectTex) = (*reflect) * gModelViewMatrix;
@@ -3254,7 +3254,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 m_pCurrentDrawState->textureClampMode(0);
                 break;
             }
-            if (model->Unknown10 & 8) {
+            if (model->m_iFlags & 8) {
                 m_pCurrentDrawState->blendMode(7);
                 m_pCurrentDrawState->blendMode(3, 1);
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
@@ -3444,7 +3444,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             }
         }
     }
-    if (model->Unknown10 & 8) {
+    if (model->m_iFlags & 8) {
         PopDrawState();
     }
 }

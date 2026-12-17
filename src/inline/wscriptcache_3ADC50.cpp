@@ -9,7 +9,7 @@ INCLUDE_ASM("inline/wscriptcache_3ADC50", getWScriptScript__C18cWScriptCacheEntr
 const char* cWScriptCacheEntry::getWScriptScript(unsigned int index) const
 {
     if (mState == 3) {
-        return mpScriptHeader->Unknown3C[index];
+        return mpScriptHeader->WScriptScriptHeaders[index];
     }
     return 0;
 }
@@ -32,7 +32,7 @@ INCLUDE_ASM("inline/wscriptcache_3ADC50", getGlobalScripts__C18cWScriptCacheEntr
 const tWScriptGlobalData* cWScriptCacheEntry::getGlobalScripts() const
 {
     if (mState == 3 && mpScriptHeader != 0) {
-        return mpScriptHeader->Unknown14;
+        return mpScriptHeader->GlobalScriptData;
     }
     return 0;
 }
@@ -55,7 +55,7 @@ INCLUDE_ASM("inline/wscriptcache_3ADC50", getProcessScripts__C18cWScriptCacheEnt
 const tWScriptProcessData* cWScriptCacheEntry::getProcessScripts() const
 {
     if (mState == 3 && mpScriptHeader != 0) {
-        return mpScriptHeader->Unknown2C;
+        return mpScriptHeader->ProcessScriptData;
     }
     return 0;
 }
@@ -78,7 +78,7 @@ INCLUDE_ASM("inline/wscriptcache_3ADC50", getMissionScripts__C18cWScriptCacheEnt
 const tWScriptMissionData* cWScriptCacheEntry::getMissionScripts() const
 {
     if (mState == 3 && mpScriptHeader != 0) {
-        return mpScriptHeader->Unknown24;
+        return mpScriptHeader->MissionScriptData;
     }
     return 0;
 }

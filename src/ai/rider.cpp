@@ -871,7 +871,7 @@ void cRider::initAlways()
     PissedOff = false;
     LastPunchTick = 0;
     PissedAIIndex = -1;
-    Unknown100 = 1;
+    ShouldCelebrateAtFinish = 1;
     cancelRiderTransitions();
     DangerLevel = 0;
 }
@@ -2955,7 +2955,7 @@ void cRider::doFinishEvent()
     }
     cAudioInterface::bxAudio()->OnFinishEvent(this);
     if (DidNotFinish == true) {
-        Unknown100 = 0;
+        ShouldCelebrateAtFinish = 0;
     }
 }
 #endif

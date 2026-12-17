@@ -52,18 +52,20 @@ public:
 
     /* 0x08 */ cGraphicsMan* m_pGrMan;
     /* 0x0C */ RCMP::FRAME* mFrame; // released by CompleteDraw
-    /* 0x10 */ SHAPE* Unknown10; // the current frame's image
+    /* 0x10 */ SHAPE* m_pShp; // the current frame's image
     /* 0x14 */ tVDTexture** m_ppTex;
     /* 0x18 */ int mNumTextures;
     /* 0x1C */ int Unknown1C; // rows of tiles
     /* 0x20 */ int Unknown20; // tiles per row
     /* 0x24 */ int Unknown24[6]; // the tile widths, powers of two
     /* 0x3C */ int Unknown3C; // the draw layer
-    /* 0x40 */ float Unknown40;
-    /* 0x44 */ float Unknown44;
-    /* 0x48 */ float Unknown48;
-    /* 0x4C */ float Unknown4C;
-    /* 0x50 */ float Unknown50;
+    // PSP names (the PSP driver keeps these in its SSX_PSP_SINGLEDRAW_RENDERER): SetPosition sets the position,
+    // SetScale the scale.
+    /* 0x40 */ float m_x;
+    /* 0x44 */ float m_y;
+    /* 0x48 */ float m_z;
+    /* 0x4C */ float m_sx;
+    /* 0x50 */ float m_sy;
 };
 
 // The exponent of value as a float: the base-2 log, rounded down.

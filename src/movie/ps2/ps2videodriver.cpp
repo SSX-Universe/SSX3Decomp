@@ -35,9 +35,9 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", SetPosition__25SSX_VD_PS2_SINGLE_BUFFERD
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::SetPosition(float x, float y, float z)
 {
-    Unknown40 = x;
-    Unknown44 = y;
-    Unknown48 = z;
+    m_x = x;
+    m_y = y;
+    m_z = z;
 }
 #endif
 
@@ -45,8 +45,8 @@ INCLUDE_ASM("movie/ps2/ps2videodriver", SetScale__25SSX_VD_PS2_SINGLE_BUFFERDff)
 #ifdef SKIP_ASM
 void SSX_VD_PS2_SINGLE_BUFFERD::SetScale(float x, float y)
 {
-    Unknown4C = x;
-    Unknown50 = y;
+    m_sx = x;
+    m_sy = y;
 }
 #endif
 
@@ -74,10 +74,10 @@ SSX_VD_PS2_SINGLE_BUFFERD::SSX_VD_PS2_SINGLE_BUFFERD(RCMP::DECODER* decoder, RCM
 {
     mDecoder = decoder;
     m_pGrMan = graphics;
-    Unknown10 = frame->m_Shp;
-    const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(Unknown10));
-    int width = Unknown10->width;
-    int height = Unknown10->height;
+    m_pShp = frame->m_Shp;
+    const char* data = reinterpret_cast<const char*>(INLINESHAPE_data(m_pShp));
+    int width = m_pShp->width;
+    int height = m_pShp->height;
     Unknown20 = 0;
     Unknown1C = width / 16;
     int remaining = height;
@@ -159,8 +159,8 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
         vertices[i].b = 128;
         vertices[i].one = 1.0f;
     }
-    float width = Unknown4C * 16.0f;
-    float left = Unknown40 + 0.5f;
+    float width = m_sx * 16.0f;
+    float left = m_x + 0.5f;
     vertices[0].u = 0.0f;
     vertices[0].v = 0.0f;
     float right = left + width;
@@ -175,13 +175,13 @@ void SSX_VD_PS2_SINGLE_BUFFERD::DrawFrame()
     for (int row = 0; row < Unknown1C; row++) {
         float offset = 0.0f;
         for (int j = 0; j < Unknown20; j++) {
-            float top = Unknown44 + 0.5f + offset;
-            float height = Unknown24[j] * Unknown50;
+            float top = m_y + 0.5f + offset;
+            float height = Unknown24[j] * m_sy;
             GrMan->SetTexture(m_ppTex[tile]->m_iTexID, 0);
-            vertices[0].p = t4Vector(left, top, Unknown48, 1.0f);
-            vertices[1].p = t4Vector(right, top, Unknown48, 1.0f);
-            vertices[2].p = t4Vector(left, top + height, Unknown48, 1.0f);
-            vertices[3].p = t4Vector(right, top + height, Unknown48, 1.0f);
+            vertices[0].p = t4Vector(left, top, m_z, 1.0f);
+            vertices[1].p = t4Vector(right, top, m_z, 1.0f);
+            vertices[2].p = t4Vector(left, top + height, m_z, 1.0f);
+            vertices[3].p = t4Vector(right, top + height, m_z, 1.0f);
             offset += height;
             m_pGrMan->DrawMenuStrip(4, vertices, 0);
             tile++;
@@ -201,15 +201,15 @@ void SSX_VD_PS2_SINGLE_BUFFERD::Draw(RCMP::FRAME* frame)
         mFrame = frame;
     }
     SHAPE* image = frame->m_Shp;
-    Unknown10 = image;
-    // INLINESHAPE_data written out: its if-without-else form does not reload Unknown10 below (93.9%).
+    m_pShp = image;
+    // INLINESHAPE_data written out: its if-without-else form does not reload m_pShp below (93.9%).
     const char* data;
     if (image->Unknown0C & 0x1000) { // referenced: the pixels are at the offset stored after the header
         data = (const char*)image + *(const int*)(image + 1);
     } else {
         data = (const char*)(image + 1);
     }
-    int stride = Unknown10->height; // the tiles run down the image, 16 pixels wide
+    int stride = m_pShp->height; // the tiles run down the image, 16 pixels wide
     int index = 0;
     for (int row = 0; row < Unknown1C; row++) {
         int x = 0;

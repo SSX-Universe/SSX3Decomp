@@ -298,7 +298,7 @@ int PATHI_findplayinghandle(int project, int track)
         int id = ((0x10000000 << i) | (0x01000000 << project)) + (1 << track);
         if (PATH_getplayer(id) >= 0) {
             PATH_status(id, &info);
-            if (info.Unknown00 >= 0) {
+            if (info.playingnode >= 0) {
                 return id;
             }
         }

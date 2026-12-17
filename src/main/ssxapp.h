@@ -72,11 +72,11 @@ public:
     void endGame() { Game = 0; }                    // PSP name
 
     /* 0x60 */ bool UseRealFE; // PSP 0x62
-    /* 0x64 */ int Unknown64; // cleared by -nohud (ShowHUD in the PSP build)
+    /* 0x64 */ int ShowHUD; // PSP name (a bool there); cleared by -nohud
     /* 0x68 */ int Unknown68;
     /* 0x6C */ int Unknown6C;
     /* 0x70 */ int Unknown70;
-    /* 0x74 */ int Unknown74; // set by -autolobby (AutoLobby in the PSP build)
+    /* 0x74 */ int AutoLobby; // PSP name (a bool there); set by -autolobby
     /* 0x78 */ cBE* BE; // PSP 0x70
     /* 0x7C */ cRealFE* m_pAptFE;  // PSP 0x80
     /* 0x80 */ cDebugFE* DebugFE; // PSP 0x84
@@ -111,7 +111,7 @@ public:
 
 // The running application (small data, PSP name).
 extern cSSXApp* SSXApp;
-// Nonzero when Unknown64 was zero at startup (name unknown).
+// Nonzero when ShowHUD was zero at startup (name unknown).
 extern int D_004A4540;
 // Whether the online features are on (PSP name).
 extern bool EnableOnline;

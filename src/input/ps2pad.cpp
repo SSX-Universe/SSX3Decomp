@@ -45,7 +45,7 @@ int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
     int read = 0;
     int count;
     if (Unknown48 == 0) {
-        int result = func_003FF708(Port, Slot, Unknown80);
+        int result = func_003FF708(Port, Slot, PadDMABuf);
         if (result == 1) {
             Unknown48 = result;
             Unknown50 = 0;

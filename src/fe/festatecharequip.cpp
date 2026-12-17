@@ -158,7 +158,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     else
         mMode = 0;
     mNumItems = 0;
-    Unknown960[0] = 0;
+    mLargePreviewFileName[0] = 0;
     mLoaded = 0;
     mpTitleText = 0;
     mpHelpText = 0;
@@ -174,7 +174,7 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mpPointsBarValue = 0;
     mpPointsCost = 0;
     mBoardRotation = 0;
-    Unknown95C = -1;
+    mLargePreviewDelay = -1;
     mFileSlot = -1;
     mIconTexture = -1;
     mPreviewSlot = -1;
@@ -193,8 +193,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mpPreviewIcon = 0;
     mpAffordElement = getEngine()->getElement(GetHashValue32("dollargreen"));
     mpTooDearElement = getEngine()->getElement(GetHashValue32("dollarred"));
-    UnknownA98 = getEngine()->getElement(GetHashValue32("checkbox"));
-    UnknownA9C = getEngine()->getElement(GetHashValue32("empty box"));
+    mpCheckMarkElem = getEngine()->getElement(GetHashValue32("checkbox"));
+    mpEmptyBoxElem = getEngine()->getElement(GetHashValue32("empty box"));
     mpFolderElement = 0;
     SSXApp->m_pAptFE->mRiders.setHumanCharacter(mUserNum, mCategory, 1);
     mPrice = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy))
@@ -459,7 +459,7 @@ void cFEStateCharEquip::onUpdate()
         bool show = false;
         bool equipping = mMode == 1;
         if (equipping) {
-            if (mPreviewSlot >= 0 || Unknown95C > 0)
+            if (mPreviewSlot >= 0 || mLargePreviewDelay > 0)
                 show = true;
         } else {
             show = rider->mVisible;
@@ -767,9 +767,9 @@ void cFEStateCharEquip::cancelLargePreviewLoad()
 {
     if (mPreviewSlot >= 0)
         SSXApp->m_pAptFE->mBoltFiles.releaseFile(mCategory, mPreviewSlot);
-    Unknown960[0] = 0;
+    mLargePreviewFileName[0] = 0;
     mPreviewSlot = -1;
-    Unknown95C = -1;
+    mLargePreviewDelay = -1;
 }
 #endif
 
@@ -788,21 +788,21 @@ void cFEStateCharEquip::startLargePreviewLoad(bool delay)
             const char* name = mItems[index]->mpPreviewName;
             if (name) {
                 if (delay)
-                    Unknown95C = 0x14;
+                    mLargePreviewDelay = 0x14;
                 else
-                    Unknown95C = 1;
+                    mLargePreviewDelay = 1;
                 const char* file = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))
                                        ->getIconFile(mCategory);
                 char* extension = strrchr(file, '.');
                 int length = extension - file - 1;
-                strncpy(Unknown960, file, length);
-                Unknown960[length] = 0;
+                strncpy(mLargePreviewFileName, file, length);
+                mLargePreviewFileName[length] = 0;
                 while (*name) {
                     if (*name >= '0' && *name <= '9')
                         break;
                     name++;
                 }
-                sprintf(Unknown960, "%s_%s%s", Unknown960, name, extension);
+                sprintf(mLargePreviewFileName, "%s_%s%s", mLargePreviewFileName, name, extension);
             }
         }
     }
@@ -815,10 +815,10 @@ void cFEStateCharEquip::updatePreviewLoad()
 {
     bool equipping = mMode == 1;
     if (equipping) {
-        if (Unknown95C > 0) {
-            if (--Unknown95C == 0) {
-                mPreviewSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, Unknown960, 9, 1, 0);
-                Unknown95C = -1;
+        if (mLargePreviewDelay > 0) {
+            if (--mLargePreviewDelay == 0) {
+                mPreviewSlot = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCategory, mLargePreviewFileName, 9, 1, 0);
+                mLargePreviewDelay = -1;
             }
         } else if (mPreviewSlot >= 0) {
             cFEBoltFileManager* files = &SSXApp->m_pAptFE->mBoltFiles;
@@ -1249,9 +1249,9 @@ void cFEStateCharEquip::drawEquipRow(int row)
         if (bolts->setEquipped(mUserNum, mCategory, item->mId, owned == 0)) {
             mRowWidth[row] = bolts->getEquippedBoltTotal(mUserNum, mCategory) - before;
             if (entry->Unknown2 & 4)
-                element = UnknownA98;
+                element = mpCheckMarkElem;
             else
-                element = UnknownA9C;
+                element = mpEmptyBoxElem;
         }
         bolts->setSlots(mUserNum, mCategory, saved);
     }
@@ -1521,7 +1521,7 @@ INCLUDE_RODATA("fe/festatecharequip", D_004609B0);
 
 #ifdef SKIP_ASM
 // const, and defined after its uses, so they read it from memory as unchanging: the constructor's load of it is
-// scheduled ahead of the Unknown960 byte store, which a non-const read would have to follow.
+// scheduled ahead of the mLargePreviewFileName byte store, which a non-const read would have to follow.
 const int gRootBoltFolder = -1;
 int gEquipCameraFolder = 3;
 #endif

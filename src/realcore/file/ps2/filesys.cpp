@@ -744,7 +744,7 @@ void iFILESYS_ExecCommand(FILEOPERATION_def* command)
                     FILEDEV_close(command->handle->info.fh);
                 } else {
                     command->handle->length = FILEDEV_getsize(command->handle->info.fh);
-                    command->handle->Unknown0C = FILEDEV_getstartsector(command->handle->info.fh);
+                    command->handle->DVDstartsector = FILEDEV_getstartsector(command->handle->info.fh);
                 }
             }
         }

@@ -14,31 +14,32 @@ struct tWScriptHeader {
 };
 struct tWScriptGlobalData; // a global script's entry in the world data; not declared yet
 // A world script file's header (PSP name and size 0x5C). The PSP names the counts; the members
-// after each count are unnamed there. Only the members used by decompiled code are declared.
+// after each count are unnamed there and are named here after their counts (descriptive names). Only the
+// members used by decompiled code are declared.
 struct tScriptFileHeader {
     /* 0x00 */ char Cookie[4];
     /* 0x04 */ char Coldfusion[4];
     /* 0x08 */ char ScriptCookie[4];
     /* 0x0C */ int WorldCheckSum;
     /* 0x10 */ int NumGlobalScriptData;
-    /* 0x14 */ const tWScriptGlobalData* Unknown14; // the global script data (getGlobalScripts)
+    /* 0x14 */ const tWScriptGlobalData* GlobalScriptData; // the global script data (getGlobalScripts)
     /* 0x18 */ int NumInstanceScriptData;
-    /* 0x1C */ const struct tWScriptHeader* Unknown1C; // the instance script headers (getWScriptHeaderId)
+    /* 0x1C */ const struct tWScriptHeader* InstanceScriptData; // the instance script headers (getWScriptHeaderId)
     /* 0x20 */ int NumMissionScriptData; // PSP name (tScriptFileHeader)
-    /* 0x24 */ const tWScriptMissionData* Unknown24; // the mission script data (getMissionScripts)
+    /* 0x24 */ const tWScriptMissionData* MissionScriptData; // the mission script data (getMissionScripts)
     /* 0x28 */ int NumProcessScriptData; // PSP name (tScriptFileHeader)
-    /* 0x2C */ const struct tWScriptProcessData* Unknown2C; // the process script data (getProcessScripts)
+    /* 0x2C */ const struct tWScriptProcessData* ProcessScriptData; // the process script data (getProcessScripts)
     /* 0x30 */ int NumTaskScriptData; // PSP name
-    /* 0x34 */ const struct tWScriptTaskData* Unknown34; // the task script data
+    /* 0x34 */ const struct tWScriptTaskData* TaskScriptData; // the task script data
     /* 0x38 */ unsigned int NumWScriptScriptHeaders;
-    /* 0x3C */ const char** Unknown3C; // the script table getWScriptScript indexes
+    /* 0x3C */ const char** WScriptScriptHeaders; // the script table getWScriptScript indexes
     /* 0x40 */ char* Unknown40; // the block the collide records lie in (unnamed in the PSP DWARF)
     /* 0x44 */ int NumCollideHandleTable; // PSP name: one per instance of the section
-    /* 0x48 */ unsigned short* Unknown48; // each instance's index into the collide records
+    /* 0x48 */ unsigned short* CollideHandleTable; // each instance's index into the collide records
     /* 0x4C */ int NumCollideRecords; // PSP name
-    /* 0x50 */ tCollideRecord** Unknown50; // the collide records
+    /* 0x50 */ tCollideRecord** CollideRecords; // the collide records
     /* 0x54 */ int NumSplineData; // PSP name
-    /* 0x58 */ struct tWScriptSplineData* Unknown58; // one per spline of the section
+    /* 0x58 */ struct tWScriptSplineData* SplineData; // one per spline of the section
 };
 
 // A spline's script settings (no PSP name; the PSP reads the two shorts as tmp[0] and tmp[1]). Size 0x4.

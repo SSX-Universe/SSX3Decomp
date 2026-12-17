@@ -116,8 +116,8 @@ public:
     /* 0x120 */ int mCurrentStackPos; // PSP name
     /* 0x124 */ tEquipItem* mItems[525];
     /* 0x958 */ int mNumItems;
-    /* 0x95C */ int Unknown95C;
-    /* 0x960 */ char Unknown960[0x100];
+    /* 0x95C */ int mLargePreviewDelay; // PSP name: frames until the preview file is requested (-1 for none)
+    /* 0x960 */ char mLargePreviewFileName[0x100]; // PSP name (255 bytes there)
     /* 0xA60 */ int mLoaded;
     /* 0xA64 */ int mFileSlot;
     /* 0xA68 */ int mIconTexture;
@@ -127,8 +127,8 @@ public:
     /* 0xA78 */ int mRowWidth[6];
     /* 0xA90 */ const cTextureElement* mpAffordElement;
     /* 0xA94 */ const cTextureElement* mpTooDearElement;
-    /* 0xA98 */ const cTextureElement* UnknownA98;
-    /* 0xA9C */ const cTextureElement* UnknownA9C;
+    /* 0xA98 */ const cTextureElement* mpCheckMarkElem; // PSP name: "checkbox"
+    /* 0xA9C */ const cTextureElement* mpEmptyBoxElem; // PSP name: "empty box"
     /* 0xAA0 */ const cTextureElement* mpFolderElement;
     /* 0xAA4 */ float mZoom;           // the PSP build's names for these camera members
     /* 0xAA8 */ float mPan;

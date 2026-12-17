@@ -412,7 +412,7 @@ public:
     /* 0x0E8 */ int mLoadedSize;
     /* 0x0EC */ int mMaxFiles;
     /* 0x0F0 */ int mSize;
-    /* 0x0F4 */ int Unknown0F4;
+    /* 0x0F4 */ int mCheckSize; // PSP name (PSP 0xD8)
     /* 0x0F8 */ int mFileCursor;
     /* 0x0FC */ int mSaveProfileID; // PSP 0xE0
     /* 0x100 */ bool mWrapItems; // PSP 0xE4

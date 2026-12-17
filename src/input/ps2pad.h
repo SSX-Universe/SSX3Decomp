@@ -32,7 +32,7 @@ public:
     /* 0x58 */ int Unknown58; // a DualShock 2 (analog sticks)
     /* 0x5C */ int Unknown5C; // motors set up
     /* 0x60 */ char Unknown60[0x20];
-    /* 0x80 */ char Unknown80[0x100]; // libpad's buffer for the port
+    /* 0x80 */ char PadDMABuf[0x100]; // July 17 assert "int(PadDMABuf) % 64 == 0": libpad's buffer for the port
 };
 
 #endif /* INPUT_PS2PAD_H */

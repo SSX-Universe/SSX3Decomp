@@ -219,11 +219,11 @@ void cGMFreestyleHandler::raceFinish(int aiIndex)
             if (cGameModeMan::iRanking[aiIndex] >= 3) {
                 cGameModeHandler::pManager->sortScores(cGameModeHandler::pManager->iNumberAI + 1);
                 if (cGameModeMan::iRanking[aiIndex] >= 3) {
-                    SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                    SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
                     break;
                 }
             }
-            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
             break;
         case 2:
             for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -236,13 +236,13 @@ void cGMFreestyleHandler::raceFinish(int aiIndex)
             cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
             if (cGameModeMan::iRanking[aiIndex] < 3) {
                 cGameModeHandler::pManager->iNextHeat = 3;
-                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT && cGameModeMan::iRanking[aiIndex] == 0) {
                     players->raiseDifficulty(0);
                 }
             } else {
                 cGameModeHandler::pManager->iNextHeat = 1;
-                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
                     players->lowerDifficulty(0);
                 }
@@ -272,12 +272,12 @@ void cGMFreestyleHandler::raceFinish(int aiIndex)
                 cGameModeHandler::pManager->iNextHeat = 3;
             }
             if (failed) {
-                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
                     players->lowerDifficulty(0);
                 }
             } else {
-                SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
                 if (gamePath == kGAMEPATH_WORLDCIRCUIT) {
                     players->raiseDifficulty(0);
                 }
@@ -464,7 +464,7 @@ void cGMMPSlopeHandler::raceFinish(int aiIndex)
         cGameModeHandler::pManager->bAreResultsLocked = true;
         cGameModeHandler::pManager->sortScores(2);
         if (cGameModeMan::iRanking[aiIndex] > 0) {
-            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         }
     }
 }
@@ -713,7 +713,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
         cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
         if (cGameModeMan::iRanking[human] < 3) {
             cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum + 1;
-            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 1;
+            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
             if (cGameModeHandler::pManager->iHeatNum == 3) {
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iNextHeat = 3;
@@ -736,7 +736,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
         } else {
             cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum;
             bHeat3Ready = bHeat2Ready = 1;
-            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
             if (race->getGamePath() == 0) {
                 if (cGameModeHandler::pManager->iHeatNum < 2 ||
                     (cGameModeHandler::pManager->iHeatNum == 2 && cGameModeMan::iRanking[human] >= 4) ||
@@ -852,7 +852,7 @@ void cGMCommonBase::raceFinish(int aiIndex)
         }
         cGameModeHandler::pManager->sortTimes(10);
         if (cGameModeMan::iRanking[aiIndex] >= 3) {
-            SSXApp->Game->getAI()->getRider(aiIndex)->Unknown100 = 0;
+            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         }
         cGameModeHandler::pManager->bAreResultsLocked = true;
     }
@@ -993,15 +993,15 @@ void cGMTimeHandler::raceFinish(int aiIndex)
     cGameModeHandler::pManager->bAreResultsLocked = true;
     if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
         cGameModeMan::uiFinalScores[aiIndex] = 360000;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
         cGameModeMan::bDidNotFinish[aiIndex] = 1;
     } else if (cGameModeMan::uiFinalScores[aiIndex] > uiTimeToBeat) {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
         cGameModeMan::bDidNotFinish[aiIndex] = 0;
     } else {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
         cGameModeHandler::pManager->Unknown84 = 1;
         unsigned int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 60;
         unsigned int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 60;
@@ -1111,7 +1111,7 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
                 winner = 0;
             }
             if (aiIndex != winner) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
             }
         } else {
             for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -1124,12 +1124,12 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
             cGameModeHandler::pManager->bAreResultsLocked = true;
             cGameModeHandler::pManager->sortTimes(10);
             if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
                 cGameModeHandler::pManager->iNextHeat = 0;
             } else {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
             }
         }
     }
@@ -1202,7 +1202,7 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
                 winner = 0;
             }
             if (aiIndex != winner) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
             }
         } else {
             for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -1215,12 +1215,12 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
             cGameModeHandler::pManager->bAreResultsLocked = true;
             cGameModeHandler::pManager->sortScores(2);
             if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
                 cGameModeHandler::pManager->iNextHeat = 0;
             } else {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
             }
         }
     }
@@ -1294,17 +1294,17 @@ void cGMPointHandler::raceFinish(int aiIndex)
     if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
         cGameModeMan::uiFinalScores[aiIndex] = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         cGameModeMan::bDidNotFinish[aiIndex] = 1;
     } else if (totals.TotalPoints < static_cast<int>(cGameModeHandler::pManager->uiPointTarget)) {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 0;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
         cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
         cGameModeHandler::pManager->iNextHeat = 1;
         cGameModeMan::bDidNotFinish[aiIndex] = 0;
     } else {
         int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 100;
         int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 100;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->Unknown100 = 1;
+        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
         cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
         cGameModeHandler::pManager->Unknown84 = 1;
         if (totals.TotalPoints >= gold) {

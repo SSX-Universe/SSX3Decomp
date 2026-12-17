@@ -67,7 +67,7 @@ struct tModelRecord {
     /* 0x4 */ int m_iNumMeshes;
     /* 0x8 */ int m_MeshHeirarchy;
     /* 0xC */ int m_MaterialBlock;
-    /* 0x10 */ int Unknown10; // flags: bit 1 a reflection map, bit 3 a decal layer (cPS2GraphicsMan::RenderModel)
+    /* 0x10 */ int m_iFlags; // PSP name (0x18 there); bit 1 a reflection map, bit 3 a decal layer (cPS2GraphicsMan::RenderModel)
     /* 0x14 */ float m_fAnimTime; // the length of the model's animation (PSP 0x1C)
     /* 0x18 */ t3Vector m_fvVertexScale; // PSP name; the packed vertex positions are scaled by it / 32767
     /* 0x24 */ int m_iPacketData; // the model's DMA chains; an offset from the record until resolved
@@ -76,7 +76,7 @@ struct tModelRecord {
 struct tInstanceAudio;
 
 struct tInstanceRecord {
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ char m_iIntersect[0x8]; // PSP name and place (int[2] there)
     /* 0x8 */ int m_iFlags;
     /* 0xC */ cInstanceNode* m_pActiveNode;
     /* 0x10 */ t4Matrix m_fmTransform;
@@ -96,8 +96,8 @@ struct tInstanceRecord {
     /* 0x84 */ float m_fScale; // PSP 0xC
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
     /* 0x8C */ tInstanceAudio* m_pInstanceAudio; // PSP 0xA0
-    /* 0x90 */ char Unknown90[0x2];
-    /* 0x92 */ unsigned short Unknown92; // the high byte indexes cAvalanche::m_nodeList
+    /* 0x90 */ char m_sLightCacheID[0x2]; // PSP name and place (a short there; m_pCollideRecord to m_MaterialBlock follow the PSP order)
+    /* 0x92 */ unsigned short m_sRenderFlags; // PSP name: bit 0 tested by RenderModel; the high byte indexes cAvalanche::m_nodeList
     /* 0x94 */ int m_MaterialBlock; // PSP 0xA8, the model's material block
     /* 0x98 */ int m_iPacketData; // the instance's DMA chains; an offset from the record until resolved
     /* 0x9C */ char Unknown9C[0x4]; // size of the record is 0xA0

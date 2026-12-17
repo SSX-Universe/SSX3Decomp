@@ -195,22 +195,22 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
         mState = 3;
         return;
     }
-    resolveOffset(mpScriptHeader->Unknown14, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown1C, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown24, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown2C, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown34, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown3C, mpScriptHeader);
+    resolveOffset(mpScriptHeader->GlobalScriptData, mpScriptHeader);
+    resolveOffset(mpScriptHeader->InstanceScriptData, mpScriptHeader);
+    resolveOffset(mpScriptHeader->MissionScriptData, mpScriptHeader);
+    resolveOffset(mpScriptHeader->ProcessScriptData, mpScriptHeader);
+    resolveOffset(mpScriptHeader->TaskScriptData, mpScriptHeader);
+    resolveOffset(mpScriptHeader->WScriptScriptHeaders, mpScriptHeader);
     resolveOffset(mpScriptHeader->Unknown40, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown48, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown50, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown58, mpScriptHeader);
-    const char** block = mpScriptHeader->Unknown3C;
+    resolveOffset(mpScriptHeader->CollideHandleTable, mpScriptHeader);
+    resolveOffset(mpScriptHeader->CollideRecords, mpScriptHeader);
+    resolveOffset(mpScriptHeader->SplineData, mpScriptHeader);
+    const char** block = mpScriptHeader->WScriptScriptHeaders;
     for (int i = 0; i < static_cast<int>(mpScriptHeader->NumWScriptScriptHeaders); i++, block++) {
         resolveOffset(*block, mpScriptHeader);
     }
     for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
-        resolveOffset(mpScriptHeader->Unknown50[i], mpScriptHeader->Unknown40);
+        resolveOffset(mpScriptHeader->CollideRecords[i], mpScriptHeader->Unknown40);
     }
     tResourceID RID;
     RID.m_ID = 0xFFFFFFFF;
@@ -218,14 +218,14 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
     for (int i = 0; i < mpScriptHeader->NumCollideHandleTable; i++) {
         RID.m_Index = i;
         tInstanceRecord* inst = world->getInstanceResource(RID);
-        const unsigned short* handle = &mpScriptHeader->Unknown48[i]; // the PSP's tCollideRecordHandle* record
-        tCollideRecord* record = mpScriptHeader->Unknown50[*handle];
+        const unsigned short* handle = &mpScriptHeader->CollideHandleTable[i]; // the PSP's tCollideRecordHandle* record
+        tCollideRecord* record = mpScriptHeader->CollideRecords[*handle];
         inst->m_pCollideRecord = record;
         int flags = record->InitFlags & 0xFFFF0000;
         inst->m_iFlags = flags | (flags >> 16) | 2;
     }
     for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
-        tCollideRecord* record = mpScriptHeader->Unknown50[i];
+        tCollideRecord* record = mpScriptHeader->CollideRecords[i];
         if (record->Method == 1 || record->Method == 3) {
             tResourceID id;
             id.m_ID = reinterpret_cast<unsigned int>(record->CollideModel);
@@ -238,18 +238,18 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
     for (int i = 0; i < numsplines; i++) {
         RID.m_Index = i;
         tSplineRecord* spline = world->getSplineResource(RID);
-        tWScriptSplineData tmp = mpScriptHeader->Unknown58[i];
+        tWScriptSplineData tmp = mpScriptHeader->SplineData[i];
         spline->m_eSurfaceType = tmp.SurfaceType;
         spline->m_iFlags = tmp.Flags << 16;
         spline->m_iFlags = (spline->m_iFlags & 0xFFFF0000) | (static_cast<unsigned int>(spline->m_iFlags) >> 16);
     }
     int numProcessScripts = mpScriptHeader->NumProcessScriptData;
-    tWScriptProcessData* process = const_cast<tWScriptProcessData*>(mpScriptHeader->Unknown2C);
+    tWScriptProcessData* process = const_cast<tWScriptProcessData*>(mpScriptHeader->ProcessScriptData);
     for (int i = 0; i < numProcessScripts; i++, process++) {
         resolveOffset(process->Unknown08, mpScriptHeader);
     }
     int numMissionScripts = mpScriptHeader->NumMissionScriptData;
-    tWScriptMissionData* mission = const_cast<tWScriptMissionData*>(mpScriptHeader->Unknown24);
+    tWScriptMissionData* mission = const_cast<tWScriptMissionData*>(mpScriptHeader->MissionScriptData);
     for (int i = 0; i < numMissionScripts; i++, mission++) {
         resolveOffset(mission->Unknown08, mpScriptHeader);
     }
@@ -269,7 +269,7 @@ tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* instan
     if (id == tResourceID::Invalid()) {
         return tResourceID::Invalid();
     }
-    return mpScriptHeader->Unknown1C[id.m_ID >> 8].Ids[index];
+    return mpScriptHeader->InstanceScriptData[id.m_ID >> 8].Ids[index];
 }
 #endif
 

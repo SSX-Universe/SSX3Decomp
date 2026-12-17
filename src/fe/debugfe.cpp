@@ -1280,7 +1280,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
     switch (event->Type) {
     case 0x115:
         closeMenus(&MenuSys);
-        if (SSXApp->Unknown74) {
+        if (SSXApp->AutoLobby) {
             Unknown0004 = 0;
             break;
         }
@@ -1291,7 +1291,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         onLobbyResult(static_cast<online::ErrorEvent*>(event)->Error);
         break;
     case 0xC9:
-        if (SSXApp->Unknown74) {
+        if (SSXApp->AutoLobby) {
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
@@ -1308,7 +1308,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
-        if (SSXApp->Unknown74) {
+        if (SSXApp->AutoLobby) {
             Unknown0004 = 7;
             LobbyMan::mLobbyMan->selectPersona(0);
         } else {
@@ -1318,7 +1318,7 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
         }
         break;
     case 0xDA:
-        if (SSXApp->Unknown74) {
+        if (SSXApp->AutoLobby) {
             for (int i = 0; i < LobbyMan::mLobbyMan->getRoomCount(); i++) {
                 if (strcmp(LobbyMan::mLobbyMan->getRoomName(i), "A.West") == 0) {
                     LobbyMan::mLobbyMan->joinRoom(i, 0);
@@ -1386,7 +1386,7 @@ void cDebugLobbyScreen::onLobbyResult(int result)
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 5:
-        if (SSXApp->Unknown74) {
+        if (SSXApp->AutoLobby) {
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
@@ -2059,7 +2059,7 @@ void cDebugFE::load()
     }
     ActiveScreen = Screens[0] = new ("DebugMenu", 0, 0) cDebugMenuScreen;
     Screens[1] = new ("LobbyMenu", 0, 0) cDebugLobbyScreen;
-    if (SSXApp->Unknown74) {
+    if (SSXApp->AutoLobby) {
         ActiveScreen = Screens[1];
     } else {
         ActiveScreen = Screens[0];

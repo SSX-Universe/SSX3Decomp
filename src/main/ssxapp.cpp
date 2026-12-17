@@ -141,12 +141,12 @@ cSSXApp::cSSXApp()
         mTextureBigFile[i] = 0;
     }
     mRewardsBigFile = 0;
-    Unknown74 = 0;
+    AutoLobby = 0;
     Unknown68 = 0;
     Unknown6C = 0;
     Unknown70 = 0;
     UseRealFE = true;
-    Unknown64 = 1;
+    ShowHUD = 1;
     MEM_fill(InputPads, 0, 8);
     MEM_fill(InputMaps, 0, 8);
     MEM_fill(Inputs, 0, 8);
@@ -457,13 +457,13 @@ void cSSXApp::parseCommandLine(int argc, char** argv)
             } else if (strcasecmp(option, "realfe") == 0) {
                 UseRealFE = true;
             } else if (strcasecmp(option, "nohud") == 0) {
-                Unknown64 = 0;
+                ShowHUD = 0;
             } else if (strcasecmp(option, "autolobby") == 0) {
-                Unknown74 = 1;
+                AutoLobby = 1;
             }
         }
     }
-    D_004A4540 = Unknown64 == 0;
+    D_004A4540 = ShowHUD == 0;
 }
 #endif
 
