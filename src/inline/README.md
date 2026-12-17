@@ -72,6 +72,8 @@ The bodies normally go in the header. Some callers only match when the inline bo
 - `lobbyman_268890`: the `tUnknownNetAccount` constructor and `~BuddyMan` (callers need the call).
 - `movieplayer_42E278`: the `RCMP::DECODER` allocation operators, `GetCodecIData`, `HasCodec`, `~RCMP_SYSTEM` and
   `AV_MS_TIMER::Update`, so that rcmpbase and the player don't inline them.
+- `dangerman_1441A0`: `DeleteTrackedDangerElemRecord` and `CalcAppliedDangerLevel` (ai/dangerman's callers
+  only match while they can't see them).
 - `handplantmotion_141320`, `wipeoutcontrol_142228`: the constructors (`cRiderHandler`'s constructor drops from
   97.9% to 68.6% when it can inline them).
 
@@ -93,7 +95,7 @@ Other bodies stay in their units because they aren't the unit header's inlines:
   `setDownHighlight`, uilistbox's `InitUIStateFlags`, particle's ring readers, radarriderinfo's
   `isHUDTrackerShown`). They move to their class's header once the class is named.
 - **Real code**: `cOVStateHUD1P`'s render helpers (ovstatehud_21CBA0), `cGame::update*` (game_244240, the inline
-  definitions of main/game.cpp), `cDangerMan` (dangerman_1441A0), `FocusCallback::operator()` (focusbox_144368),
+  definitions of main/game.cpp), `FocusCallback::operator()` (focusbox_144368),
   `nash::CellKey::iscrossingbox` (nash_328360), `cPS2GraphicsMan::InitCharMatrices` and
   `SetBlendMatrices` (ps2graphicsman_396B40, no pragma), menu's `compareItems` (menu_2D39F8).
 - **Template instantiations**: the `template class ...;` / `template ... ;` lines of memblockman_3200E8,
