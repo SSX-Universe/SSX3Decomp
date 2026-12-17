@@ -1233,7 +1233,7 @@ cSSXScriptEngine::cSSXScriptEngine()
     mpSetupInfoHeap = 0;
     mpSetupInfoUnused = 0;
     ScriptEngine = this;
-    mAttachingBank = 10;
+    mCurrAttachingBankNum = 10;
     mPlayingNISList = keNISList_Num;
     mpNISLists = 0;
     mNumFramesNoSkip = 0;
@@ -1990,17 +1990,17 @@ void cSSXScriptEngine::OnAttachData(const char* name, void* data, int size, void
 {
     if (strncmp("scr", name, 3) == 0) {
         tSSXScriptHeader* header = const_cast<tSSXScriptHeader*>(GetSSXScriptHeader(static_cast<char*>(data)));
-        header->bankNum = mAttachingBank;
+        header->bankNum = mCurrAttachingBankNum;
         userData1 = 0;
         AttachScript(data, header->scriptIndex);
     } else if (strncmp("anm", name, 3) == 0) {
         userData1 = reinterpret_cast<void*>(1);
-        userData2 = reinterpret_cast<void*>(mAttachingBank);
-        mAnimationBankManager.LinkBank(mAttachingBank, static_cast<char*>(data));
+        userData2 = reinterpret_cast<void*>(mCurrAttachingBankNum);
+        mAnimationBankManager.LinkBank(mCurrAttachingBankNum, static_cast<char*>(data));
     } else if (strncmp("snd", name, 3) == 0) {
         userData1 = reinterpret_cast<void*>(2);
-        userData2 = reinterpret_cast<void*>(mAttachingBank);
-        mSoundBankManager.LinkBank(mAttachingBank, static_cast<char*>(data), size);
+        userData2 = reinterpret_cast<void*>(mCurrAttachingBankNum);
+        mSoundBankManager.LinkBank(mCurrAttachingBankNum, static_cast<char*>(data), size);
     }
 }
 #endif
@@ -2810,9 +2810,9 @@ void cSSXScriptEngine::SyncLoadScriptBank(int bankNum, const char* pFilename, in
     if (data == 0) {
         bank->Clear();
     } else {
-        mAttachingBank = bankNum;
+        mCurrAttachingBankNum = bankNum;
         bank->dataBankHandle = AttachData(pFilename, data, size);
-        mAttachingBank = 10;
+        mCurrAttachingBankNum = 10;
         bank->dynamicMem = true;
         if (pMem != 0) {
             bank->dynamicMem = false;
@@ -2927,9 +2927,9 @@ void cSSXScriptEngine::ProcessAsyncLoadScriptBankComplete(int asyncHandle)
                 char name[0x80];
                 sprintf(name, "async%08d", bank->dataIdentifier);
                 bank->asyncHandle = 0;
-                mAttachingBank = i;
+                mCurrAttachingBankNum = i;
                 bank->dataBankHandle = AttachData(name, data, size);
-                mAttachingBank = 10;
+                mCurrAttachingBankNum = 10;
             }
             break;
         }

@@ -36,16 +36,17 @@ public:
     /* 0x1F40 */ tBoltIndexNode* mFreeList;
 };
 
-// One file slot of the bolt file manager (no source name). Size 0x120; only what decompiled code uses is
-// declared.
+// One file slot of the bolt file manager (no type name known). Size 0x120; only what decompiled code uses is
+// declared. flags, dataPtr and refCount are the July 17 asserts' names ("mFiles[charID][fileIndex].flags ==
+// kBoltFileFlag_Done", "pFile->dataPtr == NULL", "mFiles[charID][fileIndex].refCount == 0"), at the same offsets there.
 struct tBoltFileSlot {
-    /* 0x000 */ int mState; // -1, 0, 1 or 2
+    /* 0x000 */ int flags; // -1, 0, 1, 2 or 3
     /* 0x004 */ char mName[0x100];
-    /* 0x104 */ void* mData;
+    /* 0x104 */ void* dataPtr;
     /* 0x108 */ int mRequest; // descriptive name: the ASYNCFILE request of a background load
     /* 0x10C */ int mAsync; // descriptive name: non-zero to load in the background
     /* 0x110 */ int Unknown110;
-    /* 0x114 */ int mRefCount; // descriptive name: requests minus releases; the slot is only freed at 0
+    /* 0x114 */ int refCount; // requests minus releases; the slot is only freed at 0
     /* 0x118 */ int mSize;
     /* 0x11C */ unsigned int mLastUsed;
 };
@@ -74,7 +75,7 @@ public:
     int findFreeSlot(int group); // a free slot, else the least recently used idle one, else -1
     bool isGroupIdle(int group); // no slot of the group is in state 2 or -1
     int func_0019E380(int group, int slot); // the slot's Unknown110
-    int func_0019E3A8(int group, int slot); // the slot's mRefCount
+    int func_0019E3A8(int group, int slot); // the slot's refCount
     bool isLoading(int group, int slot); // descriptive name
     bool isLoaded(int group, int slot); // descriptive name
     char* getFileName(int group, int slot); // the slot's name
@@ -82,9 +83,11 @@ public:
     void* getSlotData(int group, int slot);
     void* takeData(int group, int slot); // takes the slot's data
 
-    /* 0x00000 */ tBoltFileSlot mSlots[10][256];
-    /* 0xB4000 */ int mTotalSize;
-    /* 0xB4004 */ int mNumAsyncLoads; // descriptive name: background loads in flight
+    // mFiles, mMemUsed and mNumLoadThreads are the July 17 asserts' names ("mMemUsed + memSize < kMaxMemUsed",
+    // "mNumLoadThreads < kMaxLoadThreads"); there they follow the files too.
+    /* 0x00000 */ tBoltFileSlot mFiles[10][256];
+    /* 0xB4000 */ int mMemUsed;
+    /* 0xB4004 */ int mNumLoadThreads; // background loads in flight
     /* 0xB4008 */ int mUseCounter[10]; // descriptive name: per group, the next mLastUsed stamp
 };
 

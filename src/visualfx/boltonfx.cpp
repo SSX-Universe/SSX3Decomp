@@ -23,7 +23,7 @@ tBoltOnSlot::tBoltOnSlot()
 INCLUDE_ASM("visualfx/boltonfx", __18cBoltOnFXInterfaceP6cRiderP18cAttachedEmitterFX);
 #ifdef SKIP_ASM
 cBoltOnFXInterface::cBoltOnFXInterface(cRider* rider, cAttachedEmitterFX* emitters)
-    : Unknown00(1), mRider(rider), mFERider(0), mEmitters(emitters)
+    : Unknown00(1), mRider(rider), mFERider(0), mAttachedEmitterFX(emitters)
 {
     resetSlots();
 }
@@ -32,7 +32,7 @@ cBoltOnFXInterface::cBoltOnFXInterface(cRider* rider, cAttachedEmitterFX* emitte
 INCLUDE_ASM("visualfx/boltonfx", __18cBoltOnFXInterfaceP8cFERiderP18cAttachedEmitterFX);
 #ifdef SKIP_ASM
 cBoltOnFXInterface::cBoltOnFXInterface(cFERider* rider, cAttachedEmitterFX* emitters)
-    : Unknown00(1), mRider(0), mFERider(rider), mEmitters(emitters)
+    : Unknown00(1), mRider(0), mFERider(rider), mAttachedEmitterFX(emitters)
 {
     resetSlots();
 }
@@ -54,7 +54,7 @@ cBoltOnFXInterface::~cBoltOnFXInterface()
 {
     for (int i = 0; i < 15; i++) {
         if (mSlots[i].mEmitterSlot != -1) {
-            mEmitters->removeEmitter(mSlots[i].mEmitterSlot);
+            mAttachedEmitterFX->removeEmitter(mSlots[i].mEmitterSlot);
             mSlots[i].mEmitterSlot = -1;
         }
     }
@@ -80,7 +80,7 @@ int cBoltOnFXInterface::addSlot(int type, int unknown)
 {
     for (int i = 0; i < 15; i++) {
         if (mSlots[i].mEmitterSlot == -1) {
-            mSlots[i].mEmitterSlot = mEmitters->addEmitter(type, unknown);
+            mSlots[i].mEmitterSlot = mAttachedEmitterFX->addEmitter(type, unknown);
             mSlots[i].Unknown4 = unknown;
             mSlots[i].mType = type;
             return i;
@@ -142,7 +142,7 @@ void cBoltOnFXInterface::assignCharBolts()
     }
     for (int k = 0; k < 15; k++) {
         if (slots[k].mEmitterSlot != -1 && !used[k]) {
-            mEmitters->removeEmitter(slots[k].mEmitterSlot);
+            mAttachedEmitterFX->removeEmitter(slots[k].mEmitterSlot);
             slots[k].mEmitterSlot = -1;
         }
     }

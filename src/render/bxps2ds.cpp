@@ -433,7 +433,7 @@ void cPS2DeferManager::SortPackets()
     mLastEntry = 0;
     SyncDCache(Packets, reinterpret_cast<char*>(&Packets[mNumSubmitDMA]) - 1);
     tScratchpadRing* ring = SPRMan;
-    int bytes = ring->DefaultSize << 4;
+    int bytes = ring->mBlockSize << 4;
     int chunk = bytes / sizeof(tDeferPacket);
     int chunks = mNumSubmitDMA / chunk;
     int chunkBytes = chunk * sizeof(tDeferPacket);

@@ -353,7 +353,7 @@ public:
     /* 0x3D8 */ int mHideHUDOV;
     /* 0x3DC */ tSSPlaceInfo mSlopeStylePlaceInfo[3]; // PSP name
     /* 0x424 */ float mMaxScoreTextWidth;              // PSP name
-    /* 0x428 */ cFont* mpHelpFont; // descriptive name: the "fefont" font (the help lines' font); no PSP equivalent
+    /* 0x428 */ cFont* mpFEFont; // July 17 name (assert "mpFEFont" in onCreateScreen, the font found just before mpHUDFont): the "fefont" font (the help lines' font)
     /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
     /* 0x430 */ const char* mpTimeDivider; // drawn between the time's digit pairs (the PSP build has char dividers)
     /* 0x434 */ cTextureElement* mpCountdownElements[4]; // PSP name: "go", "nm1w", "nm2w", "nm3w"
@@ -368,7 +368,7 @@ public:
     /* 0x494 */ cTextureElement* mpGenTexElem[26];
     // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
     // "<set> Bottom"), each top, middle and bottom.
-    /* 0x4FC */ cTextureElement* mpBoostGaugeElems[5][3]; // descriptive name
+    /* 0x4FC */ cTextureElement* mpBoostElem[5][3]; // July 17 name (assert "mpBoostElem[ currPart ][ currSection ]" in the same lookup loop)
     /* 0x538 */ cTextureElement* mpSphereElem; // descriptive name: the "Sphere" element; no PSP equivalent
     // The two boost gauges' segment counts and scales (sized from HUD element 0 of the 1P and 2P tables); no PSP
     // equivalent.

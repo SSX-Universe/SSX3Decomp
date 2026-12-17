@@ -1408,7 +1408,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
     tScratchpadRing* ring = SPRMan;
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(ring->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
-    int blockSize = ring->DefaultSize;
+    int blockSize = ring->mBlockSize;
     unsigned long* limit = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(q) + blockSize * 16);
     while (numVertices >= 3) {
         int n = numVertices < 0x49 ? numVertices : 0x48;
@@ -2474,7 +2474,7 @@ INCLUDE_ASM("render/ps2graphicsman", TakeScreenGrab__15cPS2GraphicsManRC17tScree
 void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
 {
     PushDrawState();
-    tPS2TexInfo* info = mTexMan->TexSlots[handle.mTextureId].Info;
+    tPS2TexInfo* info = mTexMan->m_pTexInfo[handle.mTextureId].pTexInfo;
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
     unsigned long* start = VifPtr;
@@ -2773,7 +2773,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetTextureWidth__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetTextureWidth(int textureId)
 {
-    return 1 << mTexMan->TexSlots[textureId].Info->mTex0.TW;
+    return 1 << mTexMan->m_pTexInfo[textureId].pTexInfo->mTex0.TW;
 }
 #endif
 
@@ -2781,7 +2781,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetTextureHeight__15cPS2GraphicsMani);
 #ifdef SKIP_ASM
 unsigned int cPS2GraphicsMan::GetTextureHeight(int textureId)
 {
-    return 1 << mTexMan->TexSlots[textureId].Info->mTex0.TH;
+    return 1 << mTexMan->m_pTexInfo[textureId].pTexInfo->mTex0.TH;
 }
 #endif
 
@@ -6117,7 +6117,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetTexel__15cPS2GraphicsManUiff13eGMFilterM
 // bilinearly. filter is ignored. A missing texture gives opaque magenta.
 tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
 {
-    tPS2TexInfo* info = mTexMan->TexSlots[texture].Info;
+    tPS2TexInfo* info = mTexMan->m_pTexInfo[texture].pTexInfo;
     if (info == 0) {
         return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
     }

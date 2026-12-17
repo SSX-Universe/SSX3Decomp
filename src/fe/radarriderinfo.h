@@ -20,9 +20,10 @@ struct tRadarRiderInfo {
     /* 0x14 */ int RelLateralValid; // set once RelLateral is valid
 };
 
-// The radar's course data (gpRadarCourse; the real name isn't known).
+// The radar's course data (mpRadarHeader; the type's real name isn't known). numRadarPathNodes and mpRadarHeader are
+// the July 17 asserts' names ("mpRadarHeader->numRadarPathNodes > 1" in loadRadarCourse, which reads it at 0 there too).
 struct tRadarCourse {
-    /* 0x00 */ int NumPathNodes;
+    /* 0x00 */ int numRadarPathNodes;
     /* 0x04 */ char Unknown04[0x4];
     /* 0x08 */ int NumMarkers;   // the number of course markers (gpRadarMarkers)
     /* 0x0C */ char Unknown0C[0x4];
