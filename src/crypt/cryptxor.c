@@ -4,7 +4,7 @@ extern const unsigned char* _CryptXOR_KeyFirst;   // the key passed to _CryptXOR
 extern const unsigned char* _CryptXOR_KeyLast;    // its last byte
 extern const unsigned char* _CryptXOR_KeyCurrent; // the next key byte to use, wraps to _CryptXOR_KeyFirst
 extern int _CryptXOR_State; // 4 while shut down, 6 once initialised, 5 started, 7 encrypting, 8 decrypting
-extern const char D_00497528[]; // the cipher type's description (CryptXORQueryType)
+extern const char _CryptXOR_Type[]; // descriptive name: the cipher type's description (CryptXORQueryType)
 
 INCLUDE_ASM("crypt/cryptxor", _CryptXOR_Init);
 #ifdef SKIP_ASM
@@ -122,7 +122,7 @@ INCLUDE_ASM("crypt/cryptxor", CryptXORQueryType);
 #ifdef SKIP_ASM
 const void* CryptXORQueryType(void)
 {
-    return &D_00497528;
+    return &_CryptXOR_Type;
 }
 #endif
 

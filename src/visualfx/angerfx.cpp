@@ -110,10 +110,10 @@ void cAngerFX::update()
             }
         }
         float level = streamer->Level;
-        float glowA = level * D_00488EA0[streamer->PulseA] * D_00488FF0[streamer->PulseB]
-            * D_004890F0[streamer->PulseC];
-        float glowB = level * D_00488F48[streamer->PulseA] * D_00489070[streamer->PulseB]
-            * D_00489150[streamer->PulseC];
+        float glowA = level * gAngerGlowAPulseA[streamer->PulseA] * gAngerGlowAPulseB[streamer->PulseB]
+            * gAngerGlowAPulseC[streamer->PulseC];
+        float glowB = level * gAngerGlowBPulseA[streamer->PulseA] * gAngerGlowBPulseB[streamer->PulseB]
+            * gAngerGlowBPulseC[streamer->PulseC];
         streamer->GlowA = glowA;
         streamer->GlowB = glowB;
     }

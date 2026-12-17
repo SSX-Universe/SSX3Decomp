@@ -30,7 +30,7 @@ typedef struct HasherRefT {
 void* LobbyAlloc(int size); // DirtySock's alloc
 void LobbyFree(void* ptr); // DirtySock's free
 // The key folding table: 1 for ignored characters, otherwise the character's sort value (unnamed).
-extern unsigned char D_00496A58[];
+extern unsigned char _Hasher_aFoldTable[]; // descriptive name
 
 int HasherExpand(HasherRefT* pRef, int iCount);
 int HashStrCmp(const char* pStr1, const char* pStr2);
@@ -170,9 +170,9 @@ int HashStrCmp(const char* pStr1, const char* pStr2)
     int iChar2;
     int iDiff;
     do {
-        while ((iChar1 = D_00496A58[*(unsigned char*)pStr1++]) == 1) {
+        while ((iChar1 = _Hasher_aFoldTable[*(unsigned char*)pStr1++]) == 1) {
         }
-        while ((iChar2 = D_00496A58[*(unsigned char*)pStr2++]) == 1) {
+        while ((iChar2 = _Hasher_aFoldTable[*(unsigned char*)pStr2++]) == 1) {
         }
         iDiff = iChar1 - iChar2;
         if (iDiff != 0) {

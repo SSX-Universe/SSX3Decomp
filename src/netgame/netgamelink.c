@@ -188,14 +188,14 @@ int NetGameLinkSend(NetGameLinkRefT* link, void* packet, int len)
 
 INCLUDE_ASM("netgame/netgamelink", NetGameLinkControl);
 #ifdef SKIP_ASM
-extern char D_0051EED8[];
+extern char sLinkControlState[]; // descriptive name
 
 // Sends the 'gmlk' module's 'ctrl' command with a value and returns its result.
 int NetGameLinkControl(const int* link, int command, int value)
 {
     int result;
-    RpcBind(D_0051EED8, 'gmlk', 'ctrl');
-    RpcCall(D_0051EED8, 1, *link, command, (int)&value, 4, 0, 0, 1, &result);
+    RpcBind(sLinkControlState, 'gmlk', 'ctrl');
+    RpcCall(sLinkControlState, 1, *link, command, (int)&value, 4, 0, 0, 1, &result);
     return result;
 }
 #endif

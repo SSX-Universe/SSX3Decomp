@@ -70,26 +70,27 @@ struct tSurfData {
     /* 0x90 */ t2Vector SlipFriction[4]; // PSP name
 };
 
-// Each surface's slip friction curve (four t2Vector points; PSP tunable names, one namespace per surface).
-namespace Snow_Packed { extern t2Vector* PackedSlipFriction; }
-namespace Snow_Loose { extern t2Vector* LooseSlipFriction; }
-namespace Snow_Powder { extern t2Vector* PowderSlipFriction; }
-namespace Snow_DeepPowder { extern t2Vector* DeepPowderSlipFriction; }
-namespace Ice_Surface { extern t2Vector* IceSlipFriction; }
-namespace Water_Surface { extern t2Vector* WaterSlipFriction; }
-namespace Slush_Surface { extern t2Vector* SlushSlipFriction; }
-namespace Rock_Surface { extern t2Vector* RidableRockSlipFriction; }
-namespace Rock_WipeOut { extern t2Vector* WipeoutRockSlipFriction; }
-namespace Gravel_Surface { extern t2Vector* GravelSlipFriction; }
-namespace Wood_Surface { extern t2Vector* WoodSlipFriction; }
-namespace Metal_Surface { extern t2Vector* MetalSlipFriction; }
-namespace Glass_Surface { extern t2Vector* IceSlipFriction; }
-namespace Sand_Surface { extern t2Vector* SandSlipFriction; }
-namespace Impassable { extern t2Vector* ImpassableSlipFriction; }
-namespace BlackIce { extern t2Vector* BlackIceSlipFriction; }
-namespace Grass { extern t2Vector* GrassSlipFriction; }
-namespace Pavement { extern t2Vector* PavementSlipFriction; }
-namespace Concrete { extern t2Vector* ConcreteSlipFriction; }
+// Each surface's slip friction curve (four t2Vector points; PSP tunable names, one namespace per surface), and
+// a pointer to its default curve (<name>Def, descriptive names, like ai/motion/groundmotion's kDigMultDef).
+namespace Snow_Packed { extern t2Vector* PackedSlipFriction; extern const t2Vector* PackedSlipFrictionDef; }
+namespace Snow_Loose { extern t2Vector* LooseSlipFriction; extern const t2Vector* LooseSlipFrictionDef; }
+namespace Snow_Powder { extern t2Vector* PowderSlipFriction; extern const t2Vector* PowderSlipFrictionDef; }
+namespace Snow_DeepPowder { extern t2Vector* DeepPowderSlipFriction; extern const t2Vector* DeepPowderSlipFrictionDef; }
+namespace Ice_Surface { extern t2Vector* IceSlipFriction; extern const t2Vector* IceSlipFrictionDef; }
+namespace Water_Surface { extern t2Vector* WaterSlipFriction; extern const t2Vector* WaterSlipFrictionDef; }
+namespace Slush_Surface { extern t2Vector* SlushSlipFriction; extern const t2Vector* SlushSlipFrictionDef; }
+namespace Rock_Surface { extern t2Vector* RidableRockSlipFriction; extern const t2Vector* RidableRockSlipFrictionDef; }
+namespace Rock_WipeOut { extern t2Vector* WipeoutRockSlipFriction; extern const t2Vector* WipeoutRockSlipFrictionDef; }
+namespace Gravel_Surface { extern t2Vector* GravelSlipFriction; extern const t2Vector* GravelSlipFrictionDef; }
+namespace Wood_Surface { extern t2Vector* WoodSlipFriction; extern const t2Vector* WoodSlipFrictionDef; }
+namespace Metal_Surface { extern t2Vector* MetalSlipFriction; extern const t2Vector* MetalSlipFrictionDef; }
+namespace Glass_Surface { extern t2Vector* IceSlipFriction; extern const t2Vector* IceSlipFrictionDef; }
+namespace Sand_Surface { extern t2Vector* SandSlipFriction; extern const t2Vector* SandSlipFrictionDef; }
+namespace Impassable { extern t2Vector* ImpassableSlipFriction; extern const t2Vector* ImpassableSlipFrictionDef; }
+namespace BlackIce { extern t2Vector* BlackIceSlipFriction; extern const t2Vector* BlackIceSlipFrictionDef; }
+namespace Grass { extern t2Vector* GrassSlipFriction; extern const t2Vector* GrassSlipFrictionDef; }
+namespace Pavement { extern t2Vector* PavementSlipFriction; extern const t2Vector* PavementSlipFrictionDef; }
+namespace Concrete { extern t2Vector* ConcreteSlipFriction; extern const t2Vector* ConcreteSlipFrictionDef; }
 
 class cSurfPropCache {
 public:

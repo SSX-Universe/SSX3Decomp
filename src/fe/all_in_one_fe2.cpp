@@ -1256,23 +1256,7 @@ INCLUDE_RODATA("fe/all_in_one_fe2", D_004768A0);
 
 INCLUDE_RODATA("fe/all_in_one_fe2", gHUD1P);
 
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00476940);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00476BEC);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477000);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477048);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477120);
-
 INCLUDE_RODATA("fe/all_in_one_fe2", gHUDSplitScreen);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477480);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477B40);
-
-INCLUDE_RODATA("fe/all_in_one_fe2", D_00477B88);
 
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).

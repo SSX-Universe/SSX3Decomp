@@ -13,7 +13,7 @@ void RpcSync(void);
 
 extern int _NetConn_bStarted; // gp+0x1AB0: set once NetConnStartup has run
 extern int _NetConn_pRef; // gp+0x1AB4: the IOP side's ref
-char D_004512E8[24] = { 0 }; // the MAC string NetConnMAC builds once: '$' and 12 hex digits
+char _NetConn_strMac[24] = { 0 }; // descriptive name: the MAC string NetConnMAC builds once: '$' and 12 hex digits
 extern const char D_00497028[]; // hex digits
 
 INCLUDE_ASM("dirtysock/netconnps2", NetConnStartup);
@@ -119,11 +119,11 @@ INCLUDE_ASM("dirtysock/netconnps2", NetConnMAC);
 char* NetConnMAC(void)
 {
     unsigned char mac[0x10];
-    char* str = D_004512E8;
+    char* str = _NetConn_strMac;
 
-    if (D_004512E8[0] == 0) {
+    if (_NetConn_strMac[0] == 0) {
         NetConnStatus('macx', (int)mac, (void*)0x10);
-        D_004512E8[0] = '$';
+        _NetConn_strMac[0] = '$';
         str[1] = D_00497028[mac[0] >> 4];
         str[2] = D_00497028[mac[0] & 0xF];
         str[3] = D_00497028[mac[1] >> 4];

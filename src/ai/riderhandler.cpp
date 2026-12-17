@@ -314,7 +314,7 @@ INCLUDE_ASM("ai/riderhandler", _getMotionStateName__C13cRiderHandler);
 // The bound lets MS_Num through, one past the end of the table, as _getControlStateName does.
 const char* cRiderHandler::_getMotionStateName() const
 {
-    return MotionState >= 0 && MotionState <= MS_Num ? D_00459D70[MotionState] : " -- Invalid -- ";
+    return MotionState >= 0 && MotionState <= MS_Num ? MotionStateNames[MotionState] : " -- Invalid -- ";
 }
 #endif
 

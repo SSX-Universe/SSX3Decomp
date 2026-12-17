@@ -501,17 +501,17 @@ INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DA8);
 
 INCLUDE_RODATA("visualfx/boardtrailfx", D_00488DF0);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_00488EA0);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseA);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_00488F48);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseA);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_00488FF0);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseB);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_00489070);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseB);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_004890F0);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowAPulseC);
 
-INCLUDE_RODATA("visualfx/boardtrailfx", D_00489150);
+INCLUDE_RODATA("visualfx/boardtrailfx", gAngerGlowBPulseC);
 
 INCLUDE_RODATA("visualfx/boardtrailfx", gFXShape);
 #ifdef SKIP_ASM

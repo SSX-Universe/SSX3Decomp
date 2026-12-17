@@ -87,8 +87,8 @@ extern char cdcurrentpath[];   // the path the directory walk is at
 extern int hashcollision;     // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
 extern char D_00495DE0[];      // "Named Dir"
 extern char D_00495DF0[];      // "/"
-extern char D_0051A480[];      // the callback thread's stack
-extern char D_0051AC80[];      // the reader thread's stack
+extern char cdcallbackstack[];      // descriptive name: the callback thread's stack
+extern char cdreaderstack[];      // descriptive name: the reader thread's stack
 extern int D_004A30F0[];       // the global pointer
 
 // realmem.h and synctask.h are C++-only for now.
@@ -445,7 +445,7 @@ int CDVD_recoverread(void)
             } while (req.Sectors > 0);
         }
     } while (sceCdGetError() != 0);
-    sceCdInitEeCB(11, D_0051A480, 0x800);
+    sceCdInitEeCB(11, cdcallbackstack, 0x800);
     sceCdCallback(CDVD_readcallback);
     SignalSema(gDiscState.Sema);
     return 0;
@@ -561,14 +561,14 @@ unsigned int CDVD_init(unsigned int n, void* files)
     cdfilelist = 0;
     gDiscState.Sema = CreateSema(&sp);
     tp.entry = (void (*)(void*))CDVD_readerthread;
-    tp.stack = D_0051AC80;
+    tp.stack = cdreaderstack;
     tp.gpReg = D_004A30F0;
     tp.stackSize = 0x4000;
     tp.initPriority = 0xC;
     tp.option = 0;
     gDiscState.Thread = CreateThread(&tp);
     StartThread(gDiscState.Thread, 0);
-    sceCdInitEeCB(11, D_0051A480, 0x800);
+    sceCdInitEeCB(11, cdcallbackstack, 0x800);
     sceCdCallback(CDVD_readcallback);
     gDiscState.Buffer = cdsectorbuffer;
     SYNCTASK_add(CDVD_checkread, 0, 0);

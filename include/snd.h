@@ -490,9 +490,9 @@ extern int snddrvthread;          // the sound thread
 extern unsigned int D_00515D24; // fast RAM in use elsewhere (SNDPLATFORM_init keeps the rest)
 extern struct SemaParam snddrvsemaparam;  // the sound thread semaphore's parameters (descriptive name)
 extern struct ThreadParam snddrvthreadparam; // the sound thread's parameters (descriptive name)
-extern char D_0050CB20[];       // the sound thread's stack (0x6000 bytes)
-extern char D_0050C880[];       // the SIF command handler table
-extern char D_0050C900[];       // the data passed to SNDDRV_sifcmdhandler
+extern char snddrvthreadstack[];       // descriptive name: the sound thread's stack (0x6000 bytes)
+extern char snddrvsifcmdbuffer[];       // descriptive name: the SIF command handler table
+extern char snddrvsifcmddata[];       // descriptive name: the data passed to SNDDRV_sifcmdhandler
 
 // Sound files
 // Looks an entry up by name, or by number when name is null, and gives its offset in the file.

@@ -139,7 +139,7 @@ RpcPacketT _Rpc_LoadPacket __attribute__((aligned(64))) = { 0x10, { 0 }, 0, 0, 0
 extern volatile int _Rpc_bCallSleep;          // gp+0x2A18: set while a synchronous call sleeps
 unsigned int strlen(const char* pString);
 void* memcpy(void* pDest, const void* pSrc, unsigned int uSize);
-extern char D_00523F00[0x2000]; // the rpc thread's stack
+extern char _Rpc_aThreadStack[0x2000]; // descriptive name: the rpc thread's stack
 void* sceSifAllocIopHeap(int iSize);
 unsigned int sceSifSetDma(RpcDmaT* pDma, int iCount);
 int sceSifDmaStat(unsigned int uId);
@@ -681,8 +681,8 @@ int RpcStartEE(void)
     pState->iRetryAlarmId = pState->iAlarmId = -1;
     Thread.entry = _RpcThread;
     Thread.initPriority = 10;
-    Thread.stack = D_00523F00;
-    Thread.stackSize = sizeof(D_00523F00);
+    Thread.stack = _Rpc_aThreadStack;
+    Thread.stackSize = sizeof(_Rpc_aThreadStack);
     Thread.gpReg = &_gp;
     Thread.option = 0;
     pState->iThreadId = CreateThread(&Thread);

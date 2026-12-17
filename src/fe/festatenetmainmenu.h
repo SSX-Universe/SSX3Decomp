@@ -135,8 +135,8 @@ struct tStatsCourse {
     /* 0xC */ int Mode; // matches cFEStateStats::Unknown6E0
 };
 extern tStatsCourse kStatsCourses[0x1D]; // descriptive name
-extern int D_0046DB88[]; // the event modes listed for Unknown6E0 == 2 (4 is the "back country" entry)
-extern int D_0046DB98[]; // and for Unknown6E0 == 1
+extern int kStatsFreestyleModes[]; // descriptive name: the event modes listed for Unknown6E0 == 2 (4 is the "back country" entry)
+extern int kStatsRaceModes[]; // descriptive name: and for Unknown6E0 == 1
 
 // The player stats screen ("cFEStateStats", 0x6F0 bytes). Retail vtable 0x00468278.
 class cFEStateStats : public cFEStateNet {
