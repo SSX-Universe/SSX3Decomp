@@ -1242,7 +1242,8 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
     sDrawState* drawState = m_pCurrentDrawState;
     VifPtr = end + 2;
     if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        drawState->m_bitGroups[2] =
+            (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
         int unknown = deferMan->mCurViewState;
         tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -1360,7 +1361,8 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     sDrawState* drawState = m_pCurrentDrawState;
     VifPtr = end + 2;
     if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        drawState->m_bitGroups[2] =
+            (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
         int unknown = deferMan->mCurViewState;
         tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -1392,8 +1394,9 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
         microAddr = reinterpret_cast<unsigned int>(Vu1MenuStripEntry) >> 3;
     }
     gMenuMicroProgram = 0;
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] =
+        (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -1445,8 +1448,8 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
     VifPtr = reinterpret_cast<unsigned long*>(ring->FlushTo(reinterpret_cast<char*>(q), 4));
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
-    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
 }
 #endif
 
@@ -1459,8 +1462,9 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
                                            const t3Vector* positions, const t2Vector* uvs, const tARGB* colours,
                                            const t3Vector& offset)
 {
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
-    CurrentDrawState()->clearUnknownC();
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->DMADataPtr(0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -1551,8 +1555,9 @@ tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
 {
     unsigned int microAddr = (gMenuMicroProgram != 0 ? reinterpret_cast<unsigned int>(Vu1MenuStripAltEntry) : reinterpret_cast<unsigned int>(Vu1MenuStripEntry)) >> 3;
     gMenuMicroProgram = 0;
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] =
+        (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -1599,8 +1604,8 @@ void cPS2GraphicsMan::EndMenuVertices()
     unsigned long* start = mInPlaceTriListVifStart;
     AddDMAToWorld(start, end, false);
     VifPtr += 2;
-    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     mInPlaceTriListVifStart = 0;
     mInPlaceTriListVifSPR = 0;
 }
@@ -1692,9 +1697,9 @@ static inline void DrawCharModel_field(int& word, int shift, int width, int valu
 static inline void DrawCharModel_specular(cPS2GraphicsMan* gm)
 {
     if (cRenderToggles::m_DisableCharacterSpecular == 0) {
-        DrawCharModel_field(gm->m_pCurrentDrawState->Unknown0[1], 7, 5, 0x11);
+        DrawCharModel_field(gm->m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT + 5, 5, GM_SRCxDST_ALPHA__DSTxONE);
     } else {
-        DrawCharModel_field(gm->m_pCurrentDrawState->Unknown0[1], 7, 5, 3);
+        DrawCharModel_field(gm->m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT + 5, 5, GM_SRCxZERO__DSTxONE);
     }
 }
 
@@ -1742,37 +1747,37 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                           ? 0x400
                           : DrawCharModel_sortKey(this, static_cast<t4Vector&>(matrices->Rows.Offset)) + 0x10;
         if (flag) {
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, 0);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 7);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[0], DS_ALPHAFIX_SHIFT + 8, 8, 0);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT, 5, GM_SRCxSRC_ALPHA__DSTxONE);
             DrawCharModel_specular(this);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 2);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, sortRef);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 0);
-            DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 20);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ASORT_SHIFT, 2, GM_SORT_TRANSLUCENT);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[2], DS_ALPHASORTKEY_SHIFT, 19, sortRef);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ZTEST_SHIFT, 2, GM_DEPTH_GREATER_EQUAL);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATEST_SHIFT, 2, GM_ATEST_NONE);
+            DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATESTREF_SHIFT, 8, 20);
         }
         for (int i = 0; i < header->mNumMaterialGroups; i++) {
             SetTextureFunction(material->TextureId, 3);
             SetTexture(material->TextureId, 0);
             if (!flag) {
                 if (material->Flags & 0x8000) {
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 5);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, static_cast<unsigned char>(material->Alpha));
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 7, 5, 0xC);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 2);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, sortRef);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 3);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 92);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT, 5, GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[0], DS_ALPHAFIX_SHIFT + 8, 8, static_cast<unsigned char>(material->Alpha));
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT + 5, 5, GM_SRCxFIX__DSTxONE);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ASORT_SHIFT, 2, GM_SORT_TRANSLUCENT);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[2], DS_ALPHASORTKEY_SHIFT, 19, sortRef);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ZTEST_SHIFT, 2, GM_DEPTH_GREATER_EQUAL);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATEST_SHIFT, 2, GM_ATEST_GREATER);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATESTREF_SHIFT, 8, 92);
                 } else {
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 2, 5, 1);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[0], 20, 8, 0);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ABLEND_SHIFT, 5, GM_SRCxONE__DSTxZERO);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[0], DS_ALPHAFIX_SHIFT + 8, 8, 0);
                     DrawCharModel_specular(this);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 0, 2, 0);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown8, 10, 19, 0);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 23, 2, 1);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 0);
-                    DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 20);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ASORT_SHIFT, 2, GM_SORT_OPAQUE);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[2], DS_ALPHASORTKEY_SHIFT, 19, 0);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ZTEST_SHIFT, 2, GM_DEPTH_GREATER_EQUAL);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATEST_SHIFT, 2, GM_ATEST_NONE);
+                    DrawCharModel_field(m_pCurrentDrawState->m_bitGroups[1], DS_ATESTREF_SHIFT, 8, 20);
                 }
             }
             if (material->Flags & 1) {
@@ -1794,7 +1799,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 cPS2DeferManager* deferMan = mpDeferMan;
                 sDrawState* drawState = m_pCurrentDrawState;
                 if (deferMan->mNumSubmitDMA < 0xA28) {
-                    drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+                    drawState->m_bitGroups[2] =
+                        (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
                     int unknown1C = deferMan->mCurViewState;
                     tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
                         (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -1915,8 +1921,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             material++;
         }
         PopDrawState();
-        m_pCurrentDrawState->clearUnknown0Bits6();
-        m_pCurrentDrawState->clearUnknownC();
+        m_pCurrentDrawState->vifCodeState(VIFCODE_EMPTY);
+        m_pCurrentDrawState->DMADataPtr(0);
     }
 }
 #endif
@@ -1979,8 +1985,8 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(packet) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, true);
     VifPtr += 2;
-    m_pCurrentDrawState->clearUnknown0Bits6();
-    m_pCurrentDrawState->clearUnknownC();
+    m_pCurrentDrawState->vifCodeState(VIFCODE_EMPTY);
+    m_pCurrentDrawState->DMADataPtr(0);
 }
 #endif
 
@@ -2001,9 +2007,10 @@ void cPS2GraphicsMan::SetShadowCharMatrices(const t4Matrix& matrix, const t4Vect
     *reinterpret_cast<t4Vector*>(p + 14) = v2;
     p += 16;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x1C0;
-    m_pCurrentDrawState->UnknownC =
-        (m_pCurrentDrawState->UnknownC & 0xC0000000) | (reinterpret_cast<unsigned int>(start) & 0x3FFFFFFF);
+    m_pCurrentDrawState->m_bitGroups[0] =
+        (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_SHADOW << DS_VIFCODESTATE_SHIFT);
+    m_pCurrentDrawState->m_bitGroups[3] =
+        (m_pCurrentDrawState->m_bitGroups[3] & ~DS_DMADATAPTR_BITS) | (reinterpret_cast<unsigned int>(start) & DS_DMADATAPTR_BITS);
 }
 #endif
 
@@ -2476,8 +2483,8 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
 {
     PushDrawState();
     tPS2TexInfo* info = mTexMan->m_pTexInfo[handle.mTextureId].pTexInfo;
-    m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     unsigned long* start = VifPtr;
     int page = info->mTexAddr / 32;
     int displayBase = DisplayBufferAddress << 5;
@@ -2540,7 +2547,8 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     cPS2DeferManager* deferMan = mpDeferMan;
     sDrawState* drawState = m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
-        drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        drawState->m_bitGroups[2] =
+            (drawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
         int unknown = deferMan->mCurViewState;
         tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -3141,8 +3149,9 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     t4Matrix* view = rows + 3;
     t4Matrix* reflect = rows + 4;
     t4Matrix* reflectTex = rows + 5;
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
-    m_pCurrentDrawState->clearUnknownC();
+    m_pCurrentDrawState->m_bitGroups[0] =
+        (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    m_pCurrentDrawState->DMADataPtr(0);
     (*scaleV) = t4Vector(model->m_fvVertexScale.Vector.X * instance->m_fScale, model->m_fvVertexScale.Vector.Y * instance->m_fScale,
                          model->m_fvVertexScale.Vector.Z * instance->m_fScale, 1.0f);
     (*xform) = transform;
@@ -3193,7 +3202,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     if (model->m_iFlags & 8) {
         PushDrawState();
-        m_pCurrentDrawState->setDrawLayer(7);
+        m_pCurrentDrawState->drawLayer(7);
         m_pCurrentDrawState->depthMaskMode(GM_ZMASK_ON);
     }
     const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
@@ -3240,27 +3249,27 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             int deferred = (flags >> 11) & 1;
             switch (matFlags & 0x180000) {
             case 0x100000:
-                m_pCurrentDrawState->textureClampMode(GM_CLAMP_WRAPU_CLAMPV);
+                m_pCurrentDrawState->clampMode(GM_CLAMP_WRAPU_CLAMPV);
                 deferred = 0;
                 break;
             case 0x80000:
-                m_pCurrentDrawState->textureClampMode(GM_CLAMP_CLAMPU_WRAPV);
+                m_pCurrentDrawState->clampMode(GM_CLAMP_CLAMPU_WRAPV);
                 deferred = 0;
                 break;
             case 0x180000:
-                m_pCurrentDrawState->textureClampMode(GM_CLAMP_CLAMPU_CLAMPV);
+                m_pCurrentDrawState->clampMode(GM_CLAMP_CLAMPU_CLAMPV);
                 deferred = 0;
                 break;
             default:
-                m_pCurrentDrawState->textureClampMode(GM_CLAMP_WRAPU_WRAPV);
+                m_pCurrentDrawState->clampMode(GM_CLAMP_WRAPU_WRAPV);
                 break;
             }
             if (model->m_iFlags & 8) {
                 m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
                 m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                m_pCurrentDrawState->alphaSortRef(key);
+                m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                m_pCurrentDrawState->alphaSortKey(key);
                 m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                 m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                 m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3272,8 +3281,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     } else {
                         m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
                         m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
-                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
-                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->alphaSort(GM_SORT_OPAQUE);
+                        m_pCurrentDrawState->alphaSortKey(0);
                         m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                         m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3285,8 +3294,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     } else {
                         m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
                         m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
-                        m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSPARENT);
-                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->alphaSort(GM_SORT_TRANSPARENT);
+                        m_pCurrentDrawState->alphaSortKey(0);
                         m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                         m_pCurrentDrawState->alphaTestRef(0x5C);
@@ -3297,8 +3306,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
                     m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                    m_pCurrentDrawState->alphaSortRef(key);
+                    m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                    m_pCurrentDrawState->alphaSortKey(key);
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                     m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                     m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3310,8 +3319,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     } else {
                         m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
                         m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
-                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
-                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->alphaSort(GM_SORT_OPAQUE);
+                        m_pCurrentDrawState->alphaSortKey(0);
                         m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_GREATER);
                         m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3325,8 +3334,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     } else {
                         m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxZERO);
                         m_pCurrentDrawState->blendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
-                        m_pCurrentDrawState->alphaSortMode(GM_SORT_OPAQUE);
-                        m_pCurrentDrawState->alphaSortRef(0);
+                        m_pCurrentDrawState->alphaSort(GM_SORT_OPAQUE);
+                        m_pCurrentDrawState->alphaSortKey(0);
                         m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
                         m_pCurrentDrawState->alphaTestMode(GM_ATEST_NONE);
                         m_pCurrentDrawState->alphaTestRef(0x14);
@@ -3339,8 +3348,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
                     m_pCurrentDrawState->blendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                    m_pCurrentDrawState->alphaSortRef(key);
+                    m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                    m_pCurrentDrawState->alphaSortKey(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
@@ -3353,8 +3362,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
                     m_pCurrentDrawState->blendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                    m_pCurrentDrawState->alphaSortRef(key);
+                    m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                    m_pCurrentDrawState->alphaSortKey(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
@@ -3366,8 +3375,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     m_pCurrentDrawState->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
                     m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                     int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                    m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                    m_pCurrentDrawState->alphaSortRef(key);
+                    m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                    m_pCurrentDrawState->alphaSortKey(key);
                     matrix2 = (reflectTex);
                     packetFlags = flags | reflectFlags;
                     m_pCurrentDrawState->depthTestMode(GM_DEPTH_GREATER_EQUAL);
@@ -3394,7 +3403,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                 if (slot != 0) {
                     keyPair->Ids.U = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[0]);
                     keyPair->Ids.V = static_cast<unsigned short>(m_pCurrentDrawState->m_textureState.m_texid[1]);
-                    slot->State.Unknown8 = (slot->State.Unknown8 & ~0x1F) | (mpDeferMan->mActivePortIndex & 0x1F);
+                    slot->State.m_bitGroups[2] =
+                        (slot->State.m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (mpDeferMan->mActivePortIndex & DS_VIEWPORT_BITS);
                     cTexKey key;
                     key.Value = pair.Value;
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
@@ -3426,8 +3436,8 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
             } else {
                 PushDrawState();
                 int key = DrawCharModel_sortKey(this, static_cast<t4Vector&>(scratch->Matrix.Rows.Offset));
-                m_pCurrentDrawState->alphaSortMode(GM_SORT_TRANSLUCENT);
-                m_pCurrentDrawState->alphaSortRef(key);
+                m_pCurrentDrawState->alphaSort(GM_SORT_TRANSLUCENT);
+                m_pCurrentDrawState->alphaSortKey(key);
                 m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE);
                 m_pCurrentDrawState->blendMode(GM_SRCxZERO__DSTxONE, DS_CONTEXT_1);
                 AddDMAToWorld(start, end, false);
@@ -3508,8 +3518,9 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
         return;
     }
     PushDrawState();
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_PARTICLE << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     SetDrawLayer(7);
     unsigned long* start = VifPtr;
@@ -3561,8 +3572,9 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
     if (cRenderToggles::m_DisableDynamicEmitters) {
         return;
     }
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_PARTICLE << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -3632,8 +3644,8 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
         AddDMAToWorld(start, VifPtr, false);
         VifPtr += 2;
     }
-    CurrentDrawState()->clearUnknown0Bits6();
-    CurrentDrawState()->clearUnknownC();
+    CurrentDrawState()->vifCodeState(VIFCODE_EMPTY);
+    CurrentDrawState()->DMADataPtr(0);
 }
 #endif
 
@@ -3650,8 +3662,9 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
     if (cRenderToggles::m_DisableDynamicEmitters) {
         return;
     }
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_PARTICLE << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -3735,8 +3748,8 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
         AddDMAToWorld(start, VifPtr, false);
         VifPtr += 2;
     }
-    CurrentDrawState()->clearUnknown0Bits6();
-    CurrentDrawState()->clearUnknownC();
+    CurrentDrawState()->vifCodeState(VIFCODE_EMPTY);
+    CurrentDrawState()->DMADataPtr(0);
 }
 #endif
 
@@ -3747,8 +3760,9 @@ INCLUDE_ASM("render/ps2graphicsman", RenderSnowBoxFlakes__15cPS2GraphicsManRC12t
 // five quadwords, then the particle microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
 {
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_SNOWBOX << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
@@ -3774,8 +3788,8 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
     SetAlphaSort(GM_SORT_OPAQUE, 0);
-    CurrentDrawState()->Unknown0[0] &= ~0x3C0;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
 }
 #endif
 
@@ -3788,8 +3802,9 @@ extern char D_408[]; // VU1 micro address 0x81: the snow fluff microprogram (rel
 // five quadwords, then the fluff microprogram, drawn with alpha sort mode 2.
 void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
 {
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_SNOWBOX << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
@@ -3815,8 +3830,8 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
     SetAlphaSort(GM_SORT_OPAQUE, 0);
-    CurrentDrawState()->Unknown0[0] &= ~0x3C0;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
 }
 #endif
 
@@ -3924,8 +3939,9 @@ extern char Vu1SplineEntry[]; // VU1 micro address 0x3BF0 (MSCAL 0x7DE) in draw 
 // Sends one VU1 spline job: a 0xB0 byte packet (GIF tag with the colour, the matrix, the count) and an MSCAL.
 void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, int count)
 {
-    m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
-    m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    m_pCurrentDrawState->m_bitGroups[0] =
+        (m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -5119,8 +5135,9 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     if (m_pGfxMan->NetMatrixValid == 0) {
         m_pGfxMan->ComputeNetMatrix();
     }
-    m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
-    m_pGfxMan->CurrentDrawState()->UnknownC &= 0xC0000000;
+    m_pGfxMan->CurrentDrawState()->m_bitGroups[0] =
+        (m_pGfxMan->CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    m_pGfxMan->CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     m_pGfxMan->SetTexture(texture, 0);
     unsigned long* cursor = m_pGfxMan->VifPtr;
     t4Matrix matrix = *instanceMatrix;
@@ -5138,7 +5155,8 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     sDrawState* state = m_pGfxMan->m_pCurrentDrawState;
     unsigned long* current = m_pGfxMan->VifPtr;
     if (deferMan->mNumSubmitDMA < 0xA28) {
-        state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+        state->m_bitGroups[2] =
+            (state->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
         int unknown = deferMan->mCurViewState;
         tDeferPacket* deferPacket = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -5669,9 +5687,10 @@ static inline void PacketBuilder_dmaEnd(tPacketBuilder* pkt, cPS2GraphicsMan* gm
 void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count)
 {
     SetDefaultDrawState();
-    CurrentDrawState()->setDrawLayer(3);
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
-    CurrentDrawState()->clearUnknownC();
+    CurrentDrawState()->drawLayer(3);
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->DMADataPtr(0);
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -5792,8 +5811,8 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
 
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
-    CurrentDrawState()->clearUnknown0Bits6();
-    CurrentDrawState()->clearUnknownC();
+    CurrentDrawState()->vifCodeState(VIFCODE_EMPTY);
+    CurrentDrawState()->DMADataPtr(0);
     SetDefaultDrawState();
 }
 #endif
@@ -5962,8 +5981,9 @@ INCLUDE_ASM("render/ps2graphicsman", RenderBoardWake__15cPS2GraphicsManPP16tBoar
 void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int currentLine, int maxLines,
                                       int numLines, float taperStart, float taperStep)
 {
-    CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] =
+        (CurrentDrawState()->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_OBJECT << DS_VIFCODESTATE_SHIFT);
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
@@ -5974,8 +5994,8 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
     }
     AddDMAToWorld(start, VifPtr, false);
     VifPtr += 2;
-    CurrentDrawState()->Unknown0[0] &= ~0x3C0;
-    CurrentDrawState()->UnknownC &= 0xC0000000;
+    CurrentDrawState()->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    CurrentDrawState()->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     SetDefaultDrawState();
 }
 #endif

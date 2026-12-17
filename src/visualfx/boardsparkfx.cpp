@@ -117,8 +117,8 @@ void cBoardSparkFX::reset()
     mSparkDrawState.depthTestMode(GM_DEPTH_GREATER);
     mSparkDrawState.alphaTestMode(GM_ATEST_NONE);
     mSparkDrawState.alphaTestRef(0);
-    mSparkDrawState.alphaSortMode(GM_SORT_TRANSLUCENT);
-    mSparkDrawState.setDrawLayer(7);
+    mSparkDrawState.alphaSort(GM_SORT_TRANSLUCENT);
+    mSparkDrawState.drawLayer(7);
     mSparkDrawState.blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     mSparkDrawState.m_textureState.m_texid[0] = cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x16);
     mSparkFlashDrawState = sDrawState::s_defaultDrawState;
@@ -126,11 +126,11 @@ void cBoardSparkFX::reset()
     mSparkFlashDrawState.depthTestMode(GM_DEPTH_GREATER);
     mSparkFlashDrawState.alphaTestMode(GM_ATEST_NONE);
     mSparkFlashDrawState.alphaTestRef(9);
-    mSparkFlashDrawState.alphaSortMode(GM_SORT_TRANSLUCENT);
-    mSparkFlashDrawState.setDrawLayer(7);
+    mSparkFlashDrawState.alphaSort(GM_SORT_TRANSLUCENT);
+    mSparkFlashDrawState.drawLayer(7);
     mSparkFlashDrawState.blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     mSparkFlashDrawState.m_textureState.m_texid[0] = cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x16);
-    mSparkFlashDrawState.textureClampMode(GM_CLAMP_CLAMPU_CLAMPV);
+    mSparkFlashDrawState.clampMode(GM_CLAMP_CLAMPU_CLAMPV);
 }
 #endif
 

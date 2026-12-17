@@ -174,9 +174,9 @@ void cAngerFX::render()
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(GM_SORT_TRANSLUCENT);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSort(GM_SORT_TRANSLUCENT);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortKey(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->drawLayer(7);
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(23), 0);
     tARGB colour = streamer->Colour;
     colour.A *= fade;

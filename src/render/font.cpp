@@ -214,15 +214,15 @@ void cFont::text(float x, float y, const char* str)
     t4Vector pos(x + Offset.Vector.X * Scale.Vector.X, y + Offset.Vector.Y * Scale.Vector.Y, 0.0f, 0.0f);
 
     if (ShadowOffset.Vector.X != 0.0f || ShadowOffset.Vector.Y != 0.0f) {
-        int layer = grMan->m_pCurrentDrawState->getDrawLayer();
+        int layer = grMan->m_pCurrentDrawState->drawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
-        grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
+        grMan->m_pCurrentDrawState->drawLayer(shadowLayer);
         grMan->DrawString3D(*this, pos.Vector.X + ShadowOffset.Vector.X, pos.Vector.Y + ShadowOffset.Vector.Y, str, Scale.Vector.X,
             Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, ShadowColor, pos.Vector.Z);
-        grMan->m_pCurrentDrawState->setDrawLayer(layer);
+        grMan->m_pCurrentDrawState->drawLayer(layer);
     }
     grMan->DrawString3D(*this, pos.Vector.X, pos.Vector.Y, str, Scale.Vector.X, Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, Color,
         pos.Vector.Z);
@@ -238,15 +238,15 @@ void cFont::text(float x, float y, const unsigned short* str)
     t4Vector pos(x + Offset.Vector.X * Scale.Vector.X, y + Offset.Vector.Y * Scale.Vector.Y, 0.0f, 0.0f);
 
     if (ShadowOffset.Vector.X != 0.0f || ShadowOffset.Vector.Y != 0.0f) {
-        int layer = grMan->m_pCurrentDrawState->getDrawLayer();
+        int layer = grMan->m_pCurrentDrawState->drawLayer();
         int shadowLayer = layer - 1;
         if (shadowLayer < 0) {
             shadowLayer = 0;
         }
-        grMan->m_pCurrentDrawState->setDrawLayer(shadowLayer);
+        grMan->m_pCurrentDrawState->drawLayer(shadowLayer);
         grMan->DrawString3D(*this, pos.Vector.X + ShadowOffset.Vector.X, pos.Vector.Y + ShadowOffset.Vector.Y, str, Scale.Vector.X,
             Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, ShadowColor, pos.Vector.Z);
-        grMan->m_pCurrentDrawState->setDrawLayer(layer);
+        grMan->m_pCurrentDrawState->drawLayer(layer);
     }
     grMan->DrawString3D(*this, pos.Vector.X, pos.Vector.Y, str, Scale.Vector.X, Scale.Vector.Y, UVScale.Vector.X, UVScale.Vector.Y, Color,
         pos.Vector.Z);

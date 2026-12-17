@@ -20,20 +20,29 @@ void cPS2DeferManager::WriteDrawState(unsigned long** chain)
     (*chain)[2] = 0;
     (*chain)[3] = 0x8000UL << 45;
     *chain += 4;
-    WriteVu1ProgramSetup((state.Unknown0[0] & 0x3C0) >> 6, 0, state.UnknownC & 0x3FFFFFFF, chain);
+    WriteVu1ProgramSetup((state.m_bitGroups[0] & DS_VIFCODESTATE_BITS) >> DS_VIFCODESTATE_SHIFT, 0,
+                         state.m_bitGroups[3] & DS_DMADATAPTR_BITS, chain);
     packet.Unknown0 = 0;
     packet.Unknown8 = *chain;
     packet.Unknown4 = reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*chain) + 0x30);
-    packet.setClamp((state.Unknown0[0] & 0xC) >> 2, 0);
-    packet.setAlpha((state.Unknown0[1] & 0x7C) >> 2, (static_cast<unsigned int>(state.Unknown0[0]) >> 12) & 0xFF, 0);
-    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 1, 0);
-    packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 20) & 3,
-                         (state.Unknown0[1] & 0xFF000) >> 12, 0);
-    packet.setClamp((state.Unknown0[0] & 0x30) >> 4, 1);
-    packet.setAlpha((state.Unknown0[1] & 0xF80) >> 7, (static_cast<unsigned int>(state.Unknown0[0]) >> 20) & 0xFF, 1);
-    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM, (static_cast<unsigned int>(state.Unknown0[1]) >> 23) & 1, 1);
-    packet.setTest((static_cast<unsigned int>(state.Unknown0[1]) >> 25) & 3, (static_cast<unsigned int>(state.Unknown0[1]) >> 22) & 3,
-                         (state.Unknown0[1] & 0xFF000) >> 12, 1);
+    packet.setClamp((state.m_bitGroups[0] & DS_CLAMP_BITS) >> DS_CLAMP_SHIFT, 0);
+    packet.setAlpha((state.m_bitGroups[1] & DS_ABLEND_BITS) >> DS_ABLEND_SHIFT,
+                    (static_cast<unsigned int>(state.m_bitGroups[0]) >> DS_ALPHAFIX_SHIFT) & 0xFF, 0);
+    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM,
+                      (static_cast<unsigned int>(state.m_bitGroups[1]) >> DS_ZWRITE_SHIFT) & 1, 0);
+    packet.setTest((static_cast<unsigned int>(state.m_bitGroups[1]) >> DS_ZTEST_SHIFT) & 3,
+                   (static_cast<unsigned int>(state.m_bitGroups[1]) >> DS_ATEST_SHIFT) & 3,
+                   (state.m_bitGroups[1] & DS_ATESTREF_BITS) >> DS_ATESTREF_SHIFT, 0);
+    packet.setClamp((state.m_bitGroups[0] & (DS_CLAMP_BITS << 2)) >> (DS_CLAMP_SHIFT + 2), 1);
+    packet.setAlpha((state.m_bitGroups[1] & (DS_ABLEND_BITS << 5)) >> (DS_ABLEND_SHIFT + 5),
+                    (static_cast<unsigned int>(state.m_bitGroups[0]) >> (DS_ALPHAFIX_SHIFT + 8)) & 0xFF, 1);
+    // Context 1 reads the depth and alpha test fields one field width higher, as per-context masks would; the PS2
+    // has one copy of them, so these bits belong to the neighbouring fields.
+    packet.setZBuffer(graphics->ZBufferPage, graphics->mZPSM,
+                      (static_cast<unsigned int>(state.m_bitGroups[1]) >> (DS_ZWRITE_SHIFT + 1)) & 1, 1);
+    packet.setTest((static_cast<unsigned int>(state.m_bitGroups[1]) >> (DS_ZTEST_SHIFT + 2)) & 3,
+                   (static_cast<unsigned int>(state.m_bitGroups[1]) >> (DS_ATEST_SHIFT + 2)) & 3,
+                   (state.m_bitGroups[1] & DS_ATESTREF_BITS) >> DS_ATESTREF_SHIFT, 1);
     packet.closeList(*chain, 1);
 }
 #endif

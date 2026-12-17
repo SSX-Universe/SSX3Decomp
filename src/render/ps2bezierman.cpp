@@ -230,7 +230,7 @@ void cPS2BezierMan::DrawPatches()
     unsigned long*& packet = graphics->VifPtr;
     mNumQueuedPatches = 0;
     graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
-    graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
+    graphics->m_pCurrentDrawState->m_bitGroups[0] |= GM_CLAMP_CLAMPU_CLAMPV << (DS_CLAMP_SHIFT + 2); // context 1
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->NetMatrixValid == 0) {
         graphics->ComputeNetMatrix();
@@ -282,7 +282,8 @@ void cPS2BezierMan::DrawPatches()
     graphics->SetAlphaSort(GM_SORT_OPAQUE, 0);
     graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
     graphics->SetBlendMode(GM_SRCxONE__DSTxZERO);
-    graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x400;
+    graphics->m_pCurrentDrawState->m_bitGroups[1] =
+        (graphics->m_pCurrentDrawState->m_bitGroups[1] & ~(DS_ABLEND_BITS << 5)) | (GM_SRCxMINUS_SRC_ALPHA__DSTxSRC_ALPHA << (DS_ABLEND_SHIFT + 5));
     mCache.markUsed(mNum4x4Patches, m4x4Patches, 0, viewIndex);
     mCache.markUsed(mNum6x6Patches, m6x6Patches, 1, viewIndex);
     mCache.markUsed(mNum8x8Patches, m8x8Patches, 2, viewIndex);
@@ -290,13 +291,14 @@ void cPS2BezierMan::DrawPatches()
     if (viewIndex == 0) {
         mCache.Age();
     }
-    graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x40;
-    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    graphics->m_pCurrentDrawState->Unknown8 =
-        (graphics->m_pCurrentDrawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
+    graphics->m_pCurrentDrawState->m_bitGroups[0] =
+        (graphics->m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_BEZ << DS_VIFCODESTATE_SHIFT);
+    graphics->m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
+    graphics->m_pCurrentDrawState->m_bitGroups[2] =
+        (graphics->m_pCurrentDrawState->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | (deferMan->mActivePortIndex & DS_VIEWPORT_BITS);
     sDrawState* state = graphics->m_pCurrentDrawState;
     const cDrawStateList* list = deferMan->Find(
-        state, DrawPatches_hash(state->Unknown0[0] ^ state->Unknown0[1] ^ state->Unknown8 ^ state->UnknownC));
+        state, DrawPatches_hash(state->m_bitGroups[0] ^ state->m_bitGroups[1] ^ state->m_bitGroups[2] ^ state->m_bitGroups[3]));
 
     for (int i = 0; i < mNum8x8Patches; i++) {
         tPatchEntry* entry = &m8x8Patches[i];
@@ -331,8 +333,9 @@ void cPS2BezierMan::DrawPatches()
         }
         QueuePatches(0, entry->mCache, entry, packet);
     }
-    graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x80;
-    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_pCurrentDrawState->m_bitGroups[0] =
+        (graphics->m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_BEZ_MxN << DS_VIFCODESTATE_SHIFT);
+    graphics->m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     for (int i = 0; i < mNumMixedPatches; i++) {
         tMixedPatchEntry* entry = &mMixedPatches[i];
         tPatchRecord* patch = entry->Patch;
@@ -350,7 +353,7 @@ void cPS2BezierMan::DrawPatches()
         graphics->SetTexture(mQueuedPatches[0].Textures[0], 0);
         graphics->SetTexture(mQueuedPatches[0].Textures[1], 1);
         graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
-        graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
+        graphics->m_pCurrentDrawState->m_bitGroups[0] |= GM_CLAMP_CLAMPU_CLAMPV << (DS_CLAMP_SHIFT + 2); // context 1
         tDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
         unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
@@ -389,8 +392,8 @@ void cPS2BezierMan::DrawPatches()
     graphics->PopDrawState();
     graphics->SetTexture(-1, 0);
     graphics->SetTexture(-1, 1);
-    graphics->m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
-    graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
+    graphics->m_pCurrentDrawState->m_bitGroups[0] &= ~DS_VIFCODESTATE_BITS;
+    graphics->m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
     QueueSparkles(packet);
 }
 #endif
@@ -538,7 +541,7 @@ static inline void queueDeferPacket(cPS2GraphicsMan* graphics, unsigned long* st
     sDrawState* state = graphics->m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         int port = deferMan->mActivePortIndex & 0x1F;
-        state->Unknown8 = (state->Unknown8 & ~0x1F) | port;
+        state->m_bitGroups[2] = (state->m_bitGroups[2] & ~DS_VIEWPORT_BITS) | port;
         int unknown = deferMan->mCurViewState;
         tDeferPacket* deferPacket = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
@@ -788,7 +791,8 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             graphics->SetTexture(info->mShdwTexID, 1);
             unsigned long* p = UNCACHED_ACCEL(unsigned long*, start);
             sDrawState* drawState = graphics->m_pCurrentDrawState;
-            drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
+            drawState->m_bitGroups[0] =
+                (drawState->m_bitGroups[0] & ~(DS_CLAMP_BITS << 2)) | (GM_CLAMP_CLAMPU_CLAMPV << (DS_CLAMP_SHIFT + 2));
             p[0] = DMA_TAG_CNT | 6;
             p[1] = 0;
             p[2] = DMA_TAG_NEXT;
@@ -900,8 +904,9 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
         if (graphics->NetMatrixValid == 0) {
             graphics->ComputeNetMatrix();
         }
-        graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
-        graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
+        graphics->m_pCurrentDrawState->m_bitGroups[0] =
+            (graphics->m_pCurrentDrawState->m_bitGroups[0] & ~DS_VIFCODESTATE_BITS) | (VIFCODE_PARTICLE << DS_VIFCODESTATE_SHIFT);
+        graphics->m_pCurrentDrawState->m_bitGroups[3] &= ~DS_DMADATAPTR_BITS;
         graphics->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
         for (int i = 0; i < mNum8x8Patches; i++) {
             const tPatchEntry* entry = &m8x8Patches[i];
