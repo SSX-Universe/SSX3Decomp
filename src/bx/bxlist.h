@@ -88,10 +88,13 @@ public:
     void pop_front() { erase(begin()); }
 
 protected:
+    // SGI's construct(): one more inline level than a bare placement new (LobbyMan::onauthentication's
+    // push_back calls need it for retail's register allocation).
+    static void construct(T* place, const T& value) { new (place) T(value); }
     _List_node<T>* _M_create_node(T value)
     {
         _List_node<T>* node = this->_M_get_node();
-        new (&node->_M_data) T(value);
+        construct(&node->_M_data, value);
         return node;
     }
 };

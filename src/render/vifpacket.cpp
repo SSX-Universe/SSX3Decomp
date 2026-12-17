@@ -137,9 +137,7 @@ static inline int DS_STENCILTEST_MASK(int elementid) { return elementid & 0; }
 static inline int DS_STENCILOP_MASK(int elementid) { return elementid & 0; }
 static inline int DS_STENCILREF_MASK(int elementid) { return elementid & 0; }
 static inline int DS_STENCILMASK_MASK(int elementid) { return elementid & 0; }
-static inline int DS_ZTEST_MASK(int elementid) { return (elementid << 23) & 0x1800000; }
 static inline int DS_ZWRITE_MASK(int elementid) { return (elementid << 22) & 0x400000; }
-static inline int DS_ATEST_MASK(int elementid) { return (elementid << 20) & 0x300000; }
 static inline int DS_ABLEND_MASK(int elementid) { return (elementid << 2) & 0x7C; }
 static inline int DS_CONSTCOLOUR_MASK(int elementid) { return elementid & 0; }
 static inline int DS_ASORT_MASK(int elementid) { return elementid & 0x3; }
@@ -162,9 +160,9 @@ int DS_STENCILTEST_MASKf = DS_STENCILTEST_MASK(-1);
 int DS_STENCILOP_MASKf = DS_STENCILOP_MASK(-1);
 int DS_STENCILREF_MASKf = DS_STENCILREF_MASK(-1);
 int DS_STENCILMASK_MASKf = DS_STENCILMASK_MASK(-1);
-int DS_ZTEST_MASKf = DS_ZTEST_MASK(-1);
+int DS_ZTEST_MASKf = DS_ZTEST_MASK(0); // graphicsman.h's per-context form
 int DS_ZWRITE_MASKf = DS_ZWRITE_MASK(-1);
-int DS_ATEST_MASKf = DS_ATEST_MASK(-1);
+int DS_ATEST_MASKf = DS_ATEST_MASK(0); // graphicsman.h's per-context form
 int DS_ATESTREF_MASKf = DS_ATESTREF_MASK(0); // graphicsman.h's per-context form
 int DS_ABLEND_MASKf = DS_ABLEND_MASK(-1);
 int DS_CONSTCOLOUR_MASKf = DS_CONSTCOLOUR_MASK(-1);

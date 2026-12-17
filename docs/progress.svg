@@ -41,7 +41,7 @@
   <rect x="24" y="314" width="592" height="18" rx="4" class="track"/>
   <rect x="24" y="314" width="497.1" height="18" rx="4" class="done"/>
   <rect x="521.1" y="314" width="83.7" height="18" class="created"/>
-  <text x="24" y="346" class="detail">13,793 of 14,059 functions named · 11,805 original (green) · 1,988 created (blue)</text>
+  <text x="24" y="346" class="detail">13,793 of 14,059 functions named · 11,806 original (green) · 1,987 created (blue)</text>
   <text x="24" y="364" class="label">Variable names</text>
   <text x="616" y="364" class="pct" text-anchor="end">99.52%</text>
   <rect x="24" y="374" width="592" height="18" rx="4" class="track"/>

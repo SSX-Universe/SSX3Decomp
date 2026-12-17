@@ -13,6 +13,12 @@ struct t2vect {
             float M[2];
         } Array;
     };
+
+    // PSP names: the non-const ones return a reference to the component.
+    float& x() { return Vector.X; }
+    float x() const { return Vector.X; }
+    float& y() { return Vector.Y; }
+    float y() const { return Vector.Y; }
 };
 
 // A t2vect member initialised from a t2Vector is a slice: GCC builds the t2Vector in a temporary and copies it
