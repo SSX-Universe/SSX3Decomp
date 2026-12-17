@@ -5,7 +5,7 @@
 #include "lib/spch/spchpriv.h"
 
 int gCallbacks[5] = {0, 0, 0, 0, 0}; // [3]: the event rule callback, [4]: the reparm callback
-int gSPCH_ExtVecs[3] = {0, 0, 0};    // SPCH_GetExtVecs's table; [2] is the tick callback
+int gExtVecs[3] = {0, 0, 0};    // SPCH_GetExtVecs's table; [2] is the tick callback
 UnkBankEntry gEventDats[8] = {{0}};
 UnkVoiceState gVoxEvents = {{0}};
 UnkEntry_00450660 gVoxInGame[8] = {{0}};

@@ -90,8 +90,8 @@ INCLUDE_ASM("lib/spch/spchsamp", SPCHEXT_gettick);
 unsigned int SPCHEXT_gettick(void) {
     unsigned int result = 0;
 
-    if (gSPCH_ExtVecs[2] != 0) {
-        result = ((unsigned int (*)(void))gSPCH_ExtVecs[2])();
+    if (gExtVecs[2] != 0) {
+        result = ((unsigned int (*)(void))gExtVecs[2])();
     }
     return result;
 }
