@@ -576,7 +576,7 @@ void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
         height >>= 1;
     }
     delete[] buffer;
-    info->mType = 10;
+    info->mType = GM_TEXEL_INDEX8S;
 }
 #endif
 
@@ -741,22 +741,22 @@ INCLUDE_ASM("render/bxps2tex", AddTexture__10cPS2TexManPCcT1UiUiUi14eGMTexelForm
 static inline int psmDepth(int psm)
 {
     switch (psm) {
-    case 0:
-    case 1:
-    case 0x30:
-    case 0x31:
+    case SCE_GS_PSMCT32:
+    case SCE_GS_PSMCT24:
+    case SCE_GS_PSMZ32:
+    case SCE_GS_PSMZ24:
         return 32;
-    case 2:
-    case 0xA:
-    case 0x32:
-    case 0x3A:
+    case SCE_GS_PSMCT16:
+    case SCE_GS_PSMCT16S:
+    case SCE_GS_PSMZ16:
+    case SCE_GS_PSMZ16S:
         return 16;
-    case 0x13:
-    case 0x1B:
+    case SCE_GS_PSMT8:
+    case SCE_GS_PSMT8H:
         return 8;
-    case 0x14:
-    case 0x24:
-    case 0x2C:
+    case SCE_GS_PSMT4:
+    case SCE_GS_PSMT4HL:
+    case SCE_GS_PSMT4HH:
         return 4;
     }
     return 0;
@@ -781,13 +781,13 @@ static inline int clutPsm(int format)
 {
     switch (format) {
     case 0:
-        return 0;
+        return SCE_GS_PSMCT32;
     case 1:
-        return 0;
+        return SCE_GS_PSMCT32;
     case 2:
-        return 2;
+        return SCE_GS_PSMCT16;
     }
-    return 0;
+    return SCE_GS_PSMCT32;
 }
 
 int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int width, unsigned int height,
@@ -813,22 +813,22 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     int psm;
     switch (texelFormat) {
     case GM_TEXEL_RGB888:
-        psm = 1; // PSMCT24
+        psm = SCE_GS_PSMCT24;
         break;
     case GM_TEXEL_ARGB1555:
-        psm = 2; // PSMCT16
+        psm = SCE_GS_PSMCT16;
         break;
     case GM_TEXEL_INDEX8:
     case GM_TEXEL_INDEX8S:
-        psm = 0x13; // PSMT8
+        psm = SCE_GS_PSMT8;
         break;
     case GM_TEXEL_INDEX4:
     case GM_TEXEL_INDEX4S:
-        psm = 0x14; // PSMT4
+        psm = SCE_GS_PSMT4;
         break;
     case GM_TEXEL_ARGB8888:
     default:
-        psm = 0; // PSMCT32
+        psm = SCE_GS_PSMCT32;
         break;
     }
     int depth = psmDepth(psm);
@@ -865,7 +865,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     int entrySize;
     if (clut && (entrySize = clutEntrySize(clutFormat)) != 0) {
         {
-            int entries = info->mType == 11 || info->mType == 12 ? 0x10 : 0x100;
+            int entries = info->mType == GM_TEXEL_INDEX4 || info->mType == GM_TEXEL_INDEX4S ? 0x10 : 0x100;
             if (info->mMemAlloc) {
                 info->mCLUTData = new (name, Unknown1F58 | 0x5000000, 0) char[0x400];
                 MEM_copy(info->mCLUTData, clut, entries * entrySize);
@@ -926,14 +926,14 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
 
     if (info->mMemAlloc) {
-        if (info->mType == 9) {
+        if (info->mType == GM_TEXEL_INDEX8) {
             if (mTexMem2.mSize < info->mTexMemSize && lock == GM_TEXTYPE_DYNAMIC)
                 UploadMipLevels(info);
             else
-                info->mTex0.PSM = 0x1B; // PSMT8H
+                info->mTex0.PSM = SCE_GS_PSMT8H;
         }
-    } else if (info->mType == 9) {
-        info->mTex0.PSM = 0x1B; // PSMT8H
+    } else if (info->mType == GM_TEXEL_INDEX8) {
+        info->mTex0.PSM = SCE_GS_PSMT8H;
     }
     return id;
 }
@@ -945,7 +945,7 @@ void cPS2TexMan::UnlockTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        tTexMemMan* memory = info->mType != 9 ? &mTexMem : &mTexMem2;
+        tTexMemMan* memory = info->mType != GM_TEXEL_INDEX8 ? &mTexMem : &mTexMem2;
         memory->GetBlock(info->mTexBlock)->mBlockAddr &= ~2;
     }
 }
@@ -957,7 +957,7 @@ void cPS2TexMan::RemoveTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        tTexMemMan* memory = info->mType != 9 ? &mTexMem : &mTexMem2;
+        tTexMemMan* memory = info->mType != GM_TEXEL_INDEX8 ? &mTexMem : &mTexMem2;
         memory->freeBlock(info->mTexBlock);
     }
     if (info->mCLUTAddr != -1)
@@ -1106,15 +1106,15 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
     char* data = static_cast<char*>(info->mData);
     int block = info->mTexAddr;
     int shift = 8;
-    if (format == 10) {
-        psm = 0;
+    if (format == GM_TEXEL_INDEX8S) {
+        psm = SCE_GS_PSMCT32;
         width >>= 1;
         height >>= 1;
-    } else if (format == 9) {
-        psm = 0x1B;
+    } else if (format == GM_TEXEL_INDEX8) {
+        psm = SCE_GS_PSMT8H;
         shift = 6;
-    } else if (format == 12) {
-        psm = 0;
+    } else if (format == GM_TEXEL_INDEX4S) {
+        psm = SCE_GS_PSMCT32;
         if (width == height) {
             width = height >> 1;
             height >>= 2;
@@ -1184,7 +1184,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     int width;
     int height;
     int qwords;
-    if (info->mType == 11 || info->mType == 12) {
+    if (info->mType == GM_TEXEL_INDEX4 || info->mType == GM_TEXEL_INDEX4S) {
         width = 8;
         height = 2;
         qwords = 0x10;
@@ -1253,7 +1253,7 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         tPS2TexInfo* info = m_pTexInfo[slot].pTexInfo;
         tTexMemMan* mem;
         int shift;
-        if (info->mType == 9) {
+        if (info->mType == GM_TEXEL_INDEX8) {
             mem = &mTexMem2;
             shift = 2;
         } else {
@@ -1336,7 +1336,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
             mipTbp1Reg = 0x35;
             mipTbp2Reg = 0x37;
         }
-        int shift = info->mType == 9 ? 6 : 8;
+        int shift = info->mType == GM_TEXEL_INDEX8 ? 6 : 8;
         // TEX1 and TEX0, plus MIPTBP1 for levels 1-3 and MIPTBP2 for levels 4-6.
         int count;
         if (info->mLastLevel >= 4) {
@@ -1413,7 +1413,7 @@ void cPS2TexMan::EvictTexture(int id)
 {
     tPS2TexInfo* info = m_pTexInfo[id].pTexInfo;
     if (info->mTexAddr != -1) {
-        if (info->mType != 9)
+        if (info->mType != GM_TEXEL_INDEX8)
             mTexMem.freeTexture(id);
         else
             mTexMem2.freeTexture(id);

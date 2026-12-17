@@ -267,18 +267,18 @@ int cPS2GraphicsMan::GetDisplayMode(int width, int height, int depth1, int depth
         bool match3 = false;
         switch (static_cast<unsigned int>(depth1)) {
         case 16:
-            if (m->DisplayPSM == 2) {
+            if (m->DisplayPSM == SCE_GS_PSMCT16) {
                 match1 = true;
             } else {
                 match1 = false;
             }
         case 24:
-            if (m->DisplayPSM == 1) {
+            if (m->DisplayPSM == SCE_GS_PSMCT24) {
                 match1 = true;
             }
             break;
         case 32:
-            if (m->DisplayPSM == 0) {
+            if (m->DisplayPSM == SCE_GS_PSMCT32) {
                 match1 = true;
             } else {
                 match1 = false;
@@ -287,21 +287,21 @@ int cPS2GraphicsMan::GetDisplayMode(int width, int height, int depth1, int depth
         }
         switch (static_cast<unsigned int>(depth2)) {
         case 16:
-            if (m->FramePSM == 2) {
+            if (m->FramePSM == SCE_GS_PSMCT16) {
                 match2 = true;
             } else {
                 match2 = false;
             }
             break;
         case 24:
-            if (m->FramePSM == 1) {
+            if (m->FramePSM == SCE_GS_PSMCT24) {
                 match2 = true;
             } else {
                 match2 = false;
             }
             break;
         case 32:
-            if (m->FramePSM == 0) {
+            if (m->FramePSM == SCE_GS_PSMCT32) {
                 match2 = true;
             } else {
                 match2 = false;
@@ -309,7 +309,7 @@ int cPS2GraphicsMan::GetDisplayMode(int width, int height, int depth1, int depth
             break;
         }
         if (zDepth == 24) {
-            if (m->ZPSM == 0x31) {
+            if (m->ZPSM == SCE_GS_PSMZ24) {
                 match3 = true;
             } else {
                 match3 = false;
@@ -551,7 +551,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     float zScale;
     float zCentre;
     float zMax;
-    if (mZPSM == 0x31) {
+    if (mZPSM == SCE_GS_PSMZ24) {
         zMax = 16777215.0f;
         zScale = -8388467.5f;
         zCentre = 8388467.5f;
@@ -708,7 +708,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
     if (zBias != viewport->ZBias) {
         viewport->ZBias = zBias;
         float zCentre = 32767.5f;
-        if (mZPSM == 0x31) {
+        if (mZPSM == SCE_GS_PSMZ24) {
             zCentre = 8388467.5f;
         }
         ScreenOffset.Vector.Z = zCentre + zBias;
@@ -722,7 +722,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 // (DevvyDont's ZScale) keeps retail's register allocation in SetViewportOrthographic.
 static inline void ZBufferRange(int format, float& range)
 {
-    if (format == 0x31) {
+    if (format == SCE_GS_PSMZ24) {
         range = 16777215.0f;
     } else {
         range = 65535.0f;
@@ -780,7 +780,7 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     NetMatrixValid = 0;
     float zScale;
     float zCentre;
-    if (mZPSM == 0x31) {
+    if (mZPSM == SCE_GS_PSMZ24) {
         zScale = -8388467.5f;
         zCentre = 8388467.5f;
     } else {
@@ -2018,7 +2018,7 @@ void cPS2GraphicsMan::EnumerateDisplayModes()
     DisplayModes = modes;
     for (int i = 0; i < NumDisplayModes; i++) {
         const tDisplayMode& mode = modes[i];
-        int bpp = mode.FramePSM == 2 ? 16 : (mode.FramePSM == 1 ? 24 : 32);
+        int bpp = mode.FramePSM == SCE_GS_PSMCT16 ? 16 : (mode.FramePSM == SCE_GS_PSMCT24 ? 24 : 32);
         float size = (GetBufferBlocks(modes[i].FrameWidth, modes[i].FrameHeight, modes[i].DisplayPSM,
                                     modes[i].FramePSM, modes[i].ZPSM) << 8) / 1024.0f;
         sprintf(modes[i].Name, "%dx%dx%d (%.2fk)", modes[i].FrameWidth, modes[i].FrameHeight, bpp, size);
@@ -2215,7 +2215,7 @@ bool cPS2GraphicsMan::ApplyDisplayMode(unsigned int displayWidth, unsigned int d
     if (*reinterpret_cast<unsigned long*>(&mDisplayPSM) == ((1UL << 32) | 1)) {
         mTexMan->InitTextureMemory(FrameBufferBase << 11, static_cast<unsigned int>(DisplayWidth) * DisplayHeight +
                                                        FrameWidth * FrameHeight * 2);
-    } else if (mDisplayPSM == 1) {
+    } else if (mDisplayPSM == SCE_GS_PSMCT24) {
         mTexMan->InitTextureMemory(DisplayBufferBase << 11, static_cast<unsigned int>(DisplayWidth) * DisplayHeight +
                                                        FrameWidth * FrameHeight);
     } else {
@@ -6210,10 +6210,10 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
         int x = coords[i >> 1];
         int y = coords[(i & 1) + 2];
         int bit;
-        if (info->mType == 0) {
+        if (info->mType == GM_TEXEL_ARGB8888) {
             int width = 1 << info->mTex0.TW;
             colour = static_cast<int*>(data)[y * width + x];
-        } else if (info->mType == 10) {
+        } else if (info->mType == GM_TEXEL_INDEX8S) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
@@ -6224,7 +6224,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             index = (index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0);
             colour = static_cast<int*>(info->mCLUTData)[index];
-        } else if (info->mType == 12) {
+        } else if (info->mType == GM_TEXEL_INDEX4S) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
