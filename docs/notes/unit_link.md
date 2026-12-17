@@ -147,7 +147,7 @@ INCLUDE_RODATA line, and data after it must come after that INCLUDE_ASM (wscript
 - `.lit4` with no lit4 entry, placed at retail's literals: sound/icepick/worldsound, ai/control/gatecontrol,
   ai/control/railslidecontrol, object/meshanimnode, scripter/scriptobjrider, camera/camerastatics, render/plants.
 
-2026-12-18 (round 4), 607 -> 614:
+2026-12-18 (round 4), 607 -> 622:
 - the chase camera classes whose vtable retail keeps in their own unit moved out of the `#pragma interface` header
   camera/cameraalgorithms.h into one header per unit, with no `#pragma interface` (camera/race/lazychasealgo.h,
   lookbackchasealgo.h, idlechasealgo.h, directionchasealgo.h, allspinchasealgo.h; DEFAULT_2 and DEFAULT_4 joined
@@ -167,6 +167,18 @@ INCLUDE_RODATA line, and data after it must come after that INCLUDE_ASM (wscript
   instead of being the start of bx/ps2main's. memblockman's TMemContainer template copies are dropped in favour of
   inline/memblockman_3200E8's (linked, loaded first).
 
+- lit4 entries one word too long, whose last word is the next unit's first literal (`scripts/unit_link_fix_lit4.py`
+  reports "-> start/end" 4 bytes off; the retail code that loads the word says whose it is): the next unit in code
+  order gets its own lit4 entry there. object/keyframeanim (its last word is object/meshanimnode's, which had an
+  INFO line instead), scripter/scriptobjcammgr (scripter/bxscriptengine's literal), visualfx/punchfx
+  (visualfx/attachedemitterfx's five), render/ps2lightman (render/plants', which had an INFO line), and the other
+  way round ai/motion/groundmotion (its entry's first word is railslidemotion's) and fe/festatecredits (its first
+  word is festatecharsetup's). All six linked. Same for two inline units: inline/focusbox_144368 (its entry's first
+  word is inline/dangerman_1441A0's, which now has an entry instead of its INFO line) and inline/nash_328360 (first
+  word intersect/aifwddiff's). The lit4 entries of visualfx/attachedemittertypes0, boardtrailfx, object/fencenode
+  and rollermodifier now cover all their literals (the unnamed entries after them were theirs); those units are
+  blocked by other sections.
+
 Byte-neutral yaml fixes made on the way, for units still blocked: online/voipman (`.rodata` cut after "cVoipMan",
 the vtables after it are network's; `sdata` starts at 0x3a43f4, where VoipMan is, so usbkeyboard's is 4 bytes),
 camera/race/directionchasealgo and allspinchasealgo (`.rodata` cut after their vtables: what follows is the
@@ -180,6 +192,21 @@ says why.
 ## Blockers, by category
 
 Units that are fully Matching but don't link identically yet. The reason is the useful part.
+
+### Leads from the round 4 sweep (every fully Matching unit trial-linked alone, 2026-12-18)
+
+None of the ~310 left links alone. Most stop at `.rodata` (jump-table alignment, header-inline literals, shared
+strings), then `.text`, then `.sdata`. Leads not followed up:
+- util/consoleconfig: its compiled `_$_17cPS2ConsoleConfig` calls `_$_14cConsoleConfig`, which retail doesn't have.
+  Retail's cPS2ConsoleConfig vtable (0x00486798) points at func_002D3FD8 (inline/menu_2D39F8), which stores
+  `_vt$14cOpaqueVirtual` at 0x34 and deletes: cOpaqueVirtual (visualfx/opaquevirtual.h: 0x34 bytes of members, then
+  the vptr, only an inline virtual destructor) has cConsoleConfig's layout, so it is probably cConsoleConfig with an
+  inline `virtual ~cConsoleConfig() {}`, and func_002D3FD8 the implicit `_$_17cPS2ConsoleConfig`. Needs the class
+  merge (names) before consoleconfig, opaquevirtual and menu_2D39F8's copy can link;
+- main/ssxapp: retail has PadCache, ScriptEngine, SSXApp and G2D at 0x004A28A0-0x004A28AC, the start of the unit's
+  small data (in an unnamed entry before its `.sdata` one), so they are defined before the code that uses the
+  strings; the compiled unit defines them after. Also .rodata 0x1242 against 0x1a08;
+- movie/movieplayer: the `""` its asm uses (D_004A2E98) is its only small datum; the compiled unit has no `.sdata`.
 
 ### Unity build members
 
@@ -253,14 +280,11 @@ camera/trigger/cameratriggerman, network/dsockchannel (their tables are in a nei
 ### Float literals that don't fit
 
 - Compiled `.lit4` with no lit4 entry: placed (INFO) where retail's code finds the literals when those bytes are
-  the same (render/plants, gatecontrol, railslidecontrol and 4 more linked). Left: the `all_in_one_*_stubs` units
+  the same (gatecontrol, railslidecontrol and 3 more linked; render/plants and object/meshanimnode have lit4 entries
+  since round 4). Left: the `all_in_one_*_stubs` units
   (no reference from a comparable function) and units blocked by other sections (ai/control/spincontrol's jump
   tables).
 - Compiled `.lit4` not found near its entry (literal order or dedup differs): camera/script/scriptalgorithms, camera/trigger/triggeralgorithms, intersect/intersect_init.
-- Compiled `.lit4` larger than its slot (would swallow the next entry): visualfx/attachedemittertypes0, boardtrailfx, object/fencenode,
-  rollermodifier.
-- A unit whose literals sit after the previous unit's in a way the entries don't show yet: ai/motion/groundmotion
-  (its .lit4 ends 4 bytes before all_in_one_ai's), fe/festatecredits.
 
 ### .rodata that doesn't fit the unit's range (~50 units left)
 

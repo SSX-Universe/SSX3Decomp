@@ -12,6 +12,7 @@ ai/control/prewindcontrol
 ai/control/railslidecontrol
 ai/control/resetcontrol
 ai/motion/airmotion
+ai/motion/groundmotion
 ai/motion/handplantmotion
 ai/motion/staticmotion
 animation/animdatabase
@@ -68,6 +69,7 @@ fe/feinput
 fe/feridermanager
 fe/fesound
 fe/festatecharselect
+fe/festatecredits
 fe/festatempcircuit
 fe/festateriderbio
 fe/ovstatetrophy
@@ -170,6 +172,7 @@ inline/flexrailnode_361578
 inline/flexrailnode_3615D8
 inline/floatingnode_361768
 inline/floatrailnode_3615A8
+inline/focusbox_144368
 inline/fogparticleman_2F7F30
 inline/font_1DC990
 inline/frame_360D98
@@ -191,6 +194,7 @@ inline/memcard_2D3788
 inline/messagecenter_21CAE0
 inline/monitor_2B9D88
 inline/movenode_360DA0
+inline/nash_328360
 inline/naturalaircontrol_141B48
 inline/objnode_360700
 inline/ovstateprofile_221D88
@@ -323,6 +327,7 @@ object/counternode
 object/crowdman3d
 object/effectmodifier
 object/floatingnode
+object/keyframeanim
 object/meshanimnode
 object/modifierblock
 object/objnode
@@ -380,6 +385,7 @@ render/font
 render/lightman
 render/plants
 render/playerlights
+render/ps2lightman
 render/renderToggles
 render/screentint
 render/texref
@@ -395,6 +401,7 @@ replay/replaycache
 scripter/datamanager
 scripter/scriptentitycam
 scripter/scriptobjcam
+scripter/scriptobjcammgr
 scripter/scriptobjevent
 scripter/scriptobjgs
 scripter/scriptobjrider
@@ -601,6 +608,7 @@ visualfx/fog
 visualfx/fxloader
 visualfx/playerindicatorfx
 visualfx/ps2lensfx
+visualfx/punchfx
 visualfx/splashfx
 visualfx/sunfx
 visualfx/transitions
