@@ -52,26 +52,28 @@ struct tMdfModelHeader {
     /* 0x00 */ char mName[16];
     /* 0x10 */ int mDataOffset;
     /* 0x14 */ int mDataSize;
-    // The offsets below are into the data after the header. Names are the PSP tMsfModelHeader members at the
-    // matching places.
+    // The offsets below are into the data after the header. Names without a note are the PSP tMsfModelHeader
+    // members at the matching places; those noted SSX-Library follow the names of its SSX3PS2MPF reader (GlitcherOG/
+    // SSX-Library), which reads this header, written in the PSP members' style (descriptive names).
     /* 0x18 */ int mOffsetBones;
     /* 0x1C */ int mOffsetHotSpots;
-    /* 0x20 */ int Unknown20;   // the tMdfMaterial records
-    /* 0x24 */ char Unknown24[8];
+    /* 0x20 */ int mOffsetMaterialGroups; // SSX-Library: the tMdfMaterial records
+    /* 0x24 */ int mOffsetMeshData;       // SSX-Library
+    /* 0x28 */ int mOffsetMaterials;      // SSX-Library: the tMdfTextureName records
     /* 0x2C */ int mOffsetVerts;
-    /* 0x30 */ int Unknown30;   // the tMpfMatrixBlock records
-    /* 0x34 */ int Unknown34;   // the tMdfBlendedMatrix records
-    // Set by cPS2GraphicsMan::ResolveCharModel from the offsets above.
-    /* 0x38 */ tMdfBlendedMatrix* Unknown38;
-    /* 0x3C */ tMpfMatrixBlock* Unknown3C;
-    /* 0x40 */ float* Unknown40; // ResolveCharModel's morphWeights (PSP parameter name)
-    /* 0x44 */ short Unknown44; // number of blended matrices
-    /* 0x46 */ short Unknown46; // number of tMpfMatrixBlock
-    /* 0x48 */ short Unknown48; // number of tMdfMaterial
+    /* 0x30 */ int mOffsetWeightRefs;     // SSX-Library: the tMpfMatrixBlock records
+    /* 0x34 */ int mOffsetBoneWeights;    // SSX-Library: the tMdfBlendedMatrix records
+    // Set by cPS2GraphicsMan::ResolveCharModel from the offsets above (descriptive names).
+    /* 0x38 */ tMdfBlendedMatrix* mpBoneWeights;
+    /* 0x3C */ tMpfMatrixBlock* mpWeightRefs;
+    /* 0x40 */ float* mpMorphWeights; // ResolveCharModel's morphWeights (PSP parameter name)
+    /* 0x44 */ short mNumBoneWeights;    // SSX-Library: number of blended matrices
+    /* 0x46 */ short mNumWeightRefs;     // SSX-Library: number of tMpfMatrixBlock
+    /* 0x48 */ short mNumMaterialGroups; // SSX-Library: number of tMdfMaterial
     /* 0x4A */ short mNumBones;
-    /* 0x4C */ short Unknown4C;
-    /* 0x4E */ short Unknown4E;
-    /* 0x50 */ short Unknown50;
+    /* 0x4C */ short mNumMaterials;      // SSX-Library
+    /* 0x4E */ short mNumHotSpots;       // cAnimModel keeps it as NumHotSpots
+    /* 0x50 */ short mNumMorphTargs;     // cAnimModel keeps it as NumMorphTargs
     /* 0x52 */ signed char mPartId;
     /* 0x53 */ char Unknown53[0xD];
 };

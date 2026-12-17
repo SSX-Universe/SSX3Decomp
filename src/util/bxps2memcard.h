@@ -38,10 +38,28 @@ struct tMemCardFile {
     /* 0x76 */ char Unknown76[0x2];
 };
 
-// A libmc directory entry (sceMcTblGetDir). Size 0x40.
+// libmc's file time (Sony's names).
+struct sceMcStDateTime {
+    /* 0x0 */ unsigned char Resv2;
+    /* 0x1 */ unsigned char Sec;
+    /* 0x2 */ unsigned char Min;
+    /* 0x3 */ unsigned char Hour;
+    /* 0x4 */ unsigned char Day;
+    /* 0x5 */ unsigned char Month;
+    /* 0x6 */ unsigned short Year;
+};
+
+// A libmc directory entry (Sony's names; EntryName is unsigned char in libmc.h, char here for the string calls).
+// Size 0x40.
 struct sceMcTblGetDir {
-    /* 0x00 */ char Unknown00[0x20];
-    /* 0x20 */ char Name[0x20];
+    /* 0x00 */ sceMcStDateTime _Create;
+    /* 0x08 */ sceMcStDateTime _Modify;
+    /* 0x10 */ unsigned int FileSizeByte;
+    /* 0x14 */ unsigned short AttrFile;
+    /* 0x16 */ unsigned short Reserve1;
+    /* 0x18 */ unsigned int Reserve2;
+    /* 0x1C */ unsigned int PdaAplNo;
+    /* 0x20 */ char EntryName[0x20];
 };
 
 // The PS2 memory card device. Only the members used by decompiled code are declared.
@@ -158,7 +176,7 @@ public:
     int GetLastError(); // the current device's error result
     int GetState(); // July 17 name
     void UnMount(); // July 17 name; empty
-    int GetUnknown0054(); // descriptive name: the last inline in the header, returns Unknown0054
+    int GetUnknown0054(); // descriptive name: the last inline in the header, returns NumDirFound
     int GetLastSyncResult(); // descriptive name: returns gLastMcSyncResult, the last sceMcSync result
     void ClearFiles(); // clears the file list
     int GetFreeSpace(int device); // descriptive name
@@ -166,29 +184,30 @@ public:
     void GetStatus(int device, unsigned short* text); // the status line for a device
     void GetFileSlotName(int slot, char* name); // copies a slot's file name
 
+    // Descriptive names (no PSP or prototype names) except UnMount's.
     /* 0x0004 */ int State;
-    /* 0x0008 */ int Unknown0008;
+    /* 0x0008 */ int TitleLineFeed; // the icon.sys LineFeed (the title's line break), when above 0
     /* 0x000C */ int Device; // the current device
-    /* 0x0010 */ int Unknown0010;
+    /* 0x0010 */ int InfoDevice; // the device CheckDevice asked about; the info result goes to its Devices entry
     /* 0x0014 */ int MaxFiles;
-    /* 0x0018 */ int Unknown0018;
+    /* 0x0018 */ int FileHandle; // the open file (libmc), -1 for none
     /* 0x001C */ int DeleteSlot;
     /* 0x0020 */ int TransferSize;
     /* 0x0024 */ int SaveDataSize;
-    /* 0x0028 */ int Unknown0028;
+    /* 0x0028 */ int FileSlot; // the Files entry being worked on
     /* 0x002C */ char* TransferData;
-    /* 0x0030 */ void* Unknown0030; // a buffer the destructor frees (MEM_free)
-    /* 0x0034 */ int Unknown0034;
-    /* 0x0038 */ int Unknown0038;
+    /* 0x0030 */ void* LoadBuffer; // the data of LoadHandle's file; the destructor frees it (MEM_free)
+    /* 0x0034 */ int LoadSize;
+    /* 0x0038 */ int LoadHandle; // an ASYNCFILE load, -1 for none
     /* 0x003C */ int Unknown003C;
-    /* 0x0040 */ int Unknown0040; // non-zero while a card operation is running
+    /* 0x0040 */ int InfoPending; // non-zero while a card info request is running
     /* 0x0044 */ int ReadFailed;
     /* 0x0048 */ int WriteFailed;
     /* 0x004C */ int Unknown004C;
-    /* 0x0050 */ int Unknown0050;
-    /* 0x0054 */ int Unknown0054;
+    /* 0x0050 */ int NumDirEntries; // the DirEntries to look through
+    /* 0x0054 */ int NumDirFound; // the entries the last directory read found (libmc sync result)
     /* 0x0058 */ char TitleString[0x21];
-    /* 0x0079 */ char Unknown0079[0x40];
+    /* 0x0079 */ char IconPath[0x40]; // the path of the icon file being read or written
     /* 0x00B9 */ char FileName[0x40];
     /* 0x00F9 */ char FilePath[0x40];
     /* 0x0139 */ char DirName[0x40];
@@ -201,9 +220,9 @@ public:
     /* 0x0494 */ char Unknown0494[0x2C];
     /* 0x04C0 */ sceMcTblGetDir DirEntries[0x40];
     /* 0x14C0 */ char ProductCode[0x20];
-    /* 0x14E0 */ int Unknown14E0;
-    /* 0x14E4 */ int Unknown14E4;
-    /* 0x14E8 */ int Unknown14E8;
+    /* 0x14E0 */ int OpenMode; // the libmc open mode
+    /* 0x14E4 */ int SeekOffset;
+    /* 0x14E8 */ int SeekOrigin;
     /* 0x14EC */ char Unknown14EC[0x14]; // size 0x1500 (CreateInstance allocates that much)
 };
 
@@ -293,7 +312,7 @@ inline void cPS2MemCard::UnMount()
 
 inline int cPS2MemCard::GetUnknown0054()
 {
-    return Unknown0054;
+    return NumDirFound;
 }
 
 inline int cPS2MemCard::GetLastSyncResult()

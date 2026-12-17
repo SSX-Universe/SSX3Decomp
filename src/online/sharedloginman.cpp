@@ -551,11 +551,11 @@ int SFIOProcessCallback(int* status, int* value)
         gSharedLoginDeviceFailed = 1;
         break;
     case 2:
-        if (gpLoginMemCard->Unknown0054 <= 0) {
+        if (gpLoginMemCard->NumDirFound <= 0) {
             *value = 0;
             break;
         }
-        for (int i = 0; i < gpLoginMemCard->Unknown0054; i++) {
+        for (int i = 0; i < gpLoginMemCard->NumDirFound; i++) {
             gpLoginMemCard->GetDirEntryName(i, D_00537190);
             if (SFIOValidateFilename(D_00537190)) {
                 *value = 1;

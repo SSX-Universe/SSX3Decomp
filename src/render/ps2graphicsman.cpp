@@ -1732,7 +1732,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
         if (NetMatrixValid == 0) {
             ComputeNetMatrix();
         }
-        const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(header->Unknown20 + data);
+        const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(header->mOffsetMaterialGroups + data);
         refIndex = 0;
         t4Matrix* matrices = BlendedMatrixBuffer;
         SetTexture(GetCharSpecID(material->EnvMap), 1);
@@ -1750,7 +1750,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
             DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 20, 2, 0);
             DrawCharModel_field(m_pCurrentDrawState->Unknown0[1], 12, 8, 20);
         }
-        for (int i = 0; i < header->Unknown48; i++) {
+        for (int i = 0; i < header->mNumMaterialGroups; i++) {
             SetTextureFunction(material->TextureId, 3);
             SetTexture(material->TextureId, 0);
             if (!flag) {
@@ -1779,7 +1779,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 packet = UNCACHED_ACCEL(unsigned long*, start);
                 tMdfTrack* tracks = material->Tracks;
                 tracksEnd = tracks + material->NumTracks;
-                refs = &header->Unknown3C[refIndex];
+                refs = &header->mpWeightRefs[refIndex];
                 for (track = tracks; track != tracksEnd; refs++, ++track) {
                     DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
                     packet[0] = static_cast<unsigned long>(static_cast<unsigned int>(track->Keys->Unknown0)) << 32 |
@@ -1808,8 +1808,8 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 unsigned long* start = VifPtr;
                 unsigned long* packet = UNCACHED_ACCEL(unsigned long*, start);
                 program = reinterpret_cast<unsigned int>(Vu1CharMorphEntry) >> 3;
-                numWeights = header->Unknown50;
-                weights = header->Unknown40;
+                numWeights = header->mNumMorphTargs;
+                weights = header->mpMorphWeights;
                 weighted = 0;
                 for (j = 0; j < numWeights; j++) {
                     if (weights[j] > 0.01f) {
@@ -1820,7 +1820,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 if (weighted) {
                     // A variable, not a literal: retail carries its bits in a register into each word.
                     float morphScale = 12800.0f;
-                    tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
+                    tMpfMatrixBlock* refs = &header->mpWeightRefs[refIndex];
                     tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
@@ -1882,7 +1882,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                         }
                     }
                 } else {
-                    tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
+                    tMpfMatrixBlock* refs = &header->mpWeightRefs[refIndex];
                     tMdfTrack* tracksEnd = material->Tracks + material->NumTracks;
                     for (tMdfTrack* track = material->Tracks; track != tracksEnd; refs++, track++) {
                         DrawCharShadowModel_matrices(packet, matrices, refs->Count, refs->Ids);
@@ -1958,12 +1958,12 @@ void cPS2GraphicsMan::DrawCharShadowModel(const tMdfModelHeader* header, const c
     m_pCurrentDrawState->alphaTestRef(0x14);
     m_pCurrentDrawState->m_textureState.m_texid[0] = -1;
     m_pCurrentDrawState->m_textureState.m_texid[1] = -1;
-    const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(data + header->Unknown20);
-    for (int i = 0; i < header->Unknown48; i++, material++) {
+    const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(data + header->mOffsetMaterialGroups);
+    for (int i = 0; i < header->mNumMaterialGroups; i++, material++) {
         if (material->Flags & 1) {
             packet[0] = DMA_TAG_CNT | 3;
             DrawCharShadowModel_colour(packet, shade);
-            tMpfMatrixBlock* refs = &header->Unknown3C[refIndex];
+            tMpfMatrixBlock* refs = &header->mpWeightRefs[refIndex];
             for (int j = 0; j < material->NumTracks; j++, refs++) {
                 DrawCharShadowModel_matrices(packet, BlendedMatrixBuffer, refs->Count, refs->Ids);
                 packet[0] = static_cast<unsigned long>(
@@ -5384,15 +5384,15 @@ static inline void resolveBlendedMatrixId(tMdfBlendedMatrix* matrix, tMdfBlended
 void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int* parts, int& numParts,
                                        tMdfBlendedMatrix* blendedMats, float* morphWeights)
 {
-    header->Unknown38 = reinterpret_cast<tMdfBlendedMatrix*>(data + header->Unknown34);
-    header->Unknown3C = reinterpret_cast<tMpfMatrixBlock*>(data + header->Unknown30);
+    header->mpBoneWeights = reinterpret_cast<tMdfBlendedMatrix*>(data + header->mOffsetBoneWeights);
+    header->mpWeightRefs = reinterpret_cast<tMpfMatrixBlock*>(data + header->mOffsetWeightRefs);
     tMdfBone* bones = reinterpret_cast<tMdfBone*>(data + header->mOffsetBones);
-    tMdfMaterial* materials = reinterpret_cast<tMdfMaterial*>(data + header->Unknown20);
-    header->Unknown40 = morphWeights;
-    for (int i = 0; i < header->Unknown46; i++) {
-        header->Unknown3C[i].Ids = reinterpret_cast<int*>(data + reinterpret_cast<int>(header->Unknown3C[i].Ids));
+    tMdfMaterial* materials = reinterpret_cast<tMdfMaterial*>(data + header->mOffsetMaterialGroups);
+    header->mpMorphWeights = morphWeights;
+    for (int i = 0; i < header->mNumWeightRefs; i++) {
+        header->mpWeightRefs[i].Ids = reinterpret_cast<int*>(data + reinterpret_cast<int>(header->mpWeightRefs[i].Ids));
     }
-    for (int i = 0; i < header->Unknown48; i++) {
+    for (int i = 0; i < header->mNumMaterialGroups; i++) {
         materials[i].Tracks =
             reinterpret_cast<tMdfTrack*>(data + reinterpret_cast<int>(materials[i].Tracks));
         for (int j = 0; j < materials[i].NumTracks; j++) {
@@ -5432,8 +5432,8 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
             bones[i].mParentId = parts[bones[i].mParentPartId] + bones[i].mParentId;
         }
     }
-    for (int i = 0; i < header->Unknown44; i++) {
-        tMdfBlendedMatrix* matrix = &header->Unknown38[i];
+    for (int i = 0; i < header->mNumBoneWeights; i++) {
+        tMdfBlendedMatrix* matrix = &header->mpBoneWeights[i];
         matrix->m_matrixList = reinterpret_cast<tMdfBlendedMatrixComponent*>(
             data + reinterpret_cast<int>(matrix->m_matrixList));
         for (int j = 0; j < matrix->m_iNumMatrices; j++) {
@@ -5442,10 +5442,10 @@ void cPS2GraphicsMan::ResolveCharModel(tMdfModelHeader* header, char* data, int*
         AddBlendedMatrix(*matrix);
         resolveBlendedMatrixId(matrix, blendedMats, numParts);
     }
-    for (int i = 0; i < header->Unknown46; i++) {
-        tMpfMatrixBlock* refs = &header->Unknown3C[i];
+    for (int i = 0; i < header->mNumWeightRefs; i++) {
+        tMpfMatrixBlock* refs = &header->mpWeightRefs[i];
         for (int j = 0; j < refs->Count; j++) {
-            refs->Ids[j] = header->Unknown38[refs->Ids[j]].m_iMatrixId;
+            refs->Ids[j] = header->mpBoneWeights[refs->Ids[j]].m_iMatrixId;
         }
     }
 }
