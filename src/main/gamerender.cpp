@@ -580,8 +580,8 @@ bool cGame::render()
         calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
         FrustumIntersector frustum(BXNash, *OcclusionMan, box, World);
         renderBuckets();
-        Unknown38->renderFlashes();
-        Unknown3C->render();
+        CrowdMan2d->renderFlashes();
+        CrowdMan3d->render();
         MultiParticleMan->render();
         cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
         AI->render();

@@ -371,7 +371,7 @@ union tOpCode {
 
 // Runs func from its first instruction until a return or the end of the code. Each instruction word holds the op
 // code in its low byte and operands A, B and C in the next three (a jump's target is the high half). The C-call
-// arguments are pushed on a stack of the function's NumArgs entries. Frees that stack and the registers at the end.
+// arguments are pushed on a stack of the function's NumCallParams entries. Frees that stack and the registers at the end.
 void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& retVar)
 {
     const char* chunk = reinterpret_cast<const char*>(func.getChunk());
@@ -382,11 +382,11 @@ void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& retVar)
     int numOps = (func.getChunk()->FunctionOffset - sizeof(tChunkHeader)) / sizeof(int);
     cLunoCArg* args = 0;
     int numArgs = 0;
-    int maxArgs = entry->NumArgs;
+    int maxArgs = entry->NumCallParams;
     if (maxArgs > 0) {
         args = new ("LunoVMCallParam", 0xA0000000, 0) cLunoCArg[maxArgs];
     }
-    int pc = entry->Start;
+    int pc = entry->StartAddress;
     while (pc < numOps) {
         tOpCode op;
         op.Ident = code[pc++];

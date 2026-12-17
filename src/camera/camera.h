@@ -128,7 +128,7 @@ public:
     /* 0x460 */ float LastGroundMove; // PSP 0x44C
     /* 0x464 */ char Unknown464[0xC];
     /* 0x470 */ t4Vector LastGroundNormal; // PSP 0x450
-    /* 0x480 */ char Unknown480[0x10];     // IntersectionHint in the PSP build
+    /* 0x480 */ char IntersectionHint[0x10];     // PSP name and place (a tIntHint there)
     /* 0x490 */ t4Vector LastSafePosition; // PSP 0x470
     /* 0x4A0 */ bool UsingSafePositionLastFrame; // PSP 0x480
     /* 0x4A4 */ bool LastSafePositionInvalid; // PSP 0x481

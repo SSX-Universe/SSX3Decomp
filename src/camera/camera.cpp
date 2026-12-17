@@ -570,7 +570,7 @@ void cCamera::avoidGround()
     float scale = sign * 50.0f / sideLength;
     sideways *= scale;
     cWorldLine line(top + sideways, bottom + sideways, 0.5f, kIntPrecision_High);
-    float overlap = nash->terrainIntersect(line, info, reinterpret_cast<tIntHint*>(Unknown480));
+    float overlap = nash->terrainIntersect(line, info, reinterpret_cast<tIntHint*>(IntersectionHint));
     if (lowest < overlap) {
         float adjust;
         if (0.5f < overlap) {

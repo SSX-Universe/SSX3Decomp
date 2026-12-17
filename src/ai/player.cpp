@@ -52,8 +52,8 @@ INCLUDE_ASM("ai/player", __7cPlayeri);
 cPlayer::cPlayer()
 {
     Pad = 0;
-    UnknownDFC = 0.0f;
-    UnknownE00 = 0.0f;
+    VibrationBump = 0.0f;
+    VibrationRumble = 0.0f;
     Human = true;
     ReplayCache = SSXApp->getGame()->getReplay()->addCache();
 }
@@ -194,8 +194,8 @@ INCLUDE_ASM("ai/player", vibrationReset__7cPlayer);
 // cRider slot 16 (0x4583A8): stops the pad rumble.
 void cPlayer::vibrationReset()
 {
-    UnknownE00 = 0.0f;
-    UnknownDFC = 0.0f;
+    VibrationRumble = 0.0f;
+    VibrationBump = 0.0f;
 }
 #endif
 
@@ -204,7 +204,7 @@ INCLUDE_ASM("ai/player", vibrationBump__7cPlayerf);
 // cRider slot 17 (0x4583A8): a wipeout hit the ground at this speed; keeps the largest.
 void cPlayer::vibrationBump(float speed)
 {
-    UnknownDFC = EA::Math::fMax(speed, UnknownDFC);
+    VibrationBump = EA::Math::fMax(speed, VibrationBump);
 }
 #endif
 
@@ -213,7 +213,7 @@ INCLUDE_ASM("ai/player", vibrationRumble__7cPlayerf);
 // cRider slot 18 (0x4583A8): the get-up rumble.
 void cPlayer::vibrationRumble(float amount)
 {
-    UnknownE00 = amount;
+    VibrationRumble = amount;
 }
 #endif
 
@@ -228,7 +228,7 @@ void cPlayer::vibrationUpdate()
         if (players->getUseDualShock(getAIIndex())) {
             on = !SSXApp->getGame()->getReplay()->isPlayback();
         }
-        updateRumble(&UnknownDFC, Pad, on);
+        updateRumble(&VibrationBump, Pad, on);
     }
 }
 #endif

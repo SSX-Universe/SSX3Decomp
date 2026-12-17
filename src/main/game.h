@@ -317,8 +317,8 @@ public:
     cVisualEffectsObjNode* getVisualEffectsObjNode() { return VisualEffectsMan; }
     cSnowFall* getSnowFall() { return SnowFall; }
     // Unnamed (see docs/unnamed_symbols.md).
-    cCrowdMan2d* getCrowdMan2d() const { return Unknown38; } // July 17 names
-    cCrowdMan3d* getCrowdMan3d() const { return Unknown3C; }
+    cCrowdMan2d* getCrowdMan2d() const { return CrowdMan2d; } // July 17 names
+    cCrowdMan3d* getCrowdMan3d() const { return CrowdMan3d; }
     // Unnamed: updates the stream focus, and flags the stream as paused when it isn't ready.
     bool updateStreamFocus()
     {
@@ -372,8 +372,8 @@ public:
     /* 0x2C */ cFXLoader* FXLoader; // PSP 0x34
     /* 0x30 */ cWScriptMan* WScriptMan;
     /* 0x34 */ cPlaybackMan* PlaybackMan;
-    /* 0x38 */ cCrowdMan2d* Unknown38; // restarted by clear
-    /* 0x3C */ cCrowdMan3d* Unknown3C; // restarted by reset
+    /* 0x38 */ cCrowdMan2d* CrowdMan2d; // descriptive name (its allocation tag, like the members around it); restarted by clear
+    /* 0x3C */ cCrowdMan3d* CrowdMan3d; // descriptive name (its allocation tag); restarted by reset
     /* 0x40 */ cMultiParticleMan* MultiParticleMan;
     /* 0x44 */ cSurfPropCache* SurfPropCache;
     /* 0x48 */ cUIEngine* UI; // the PSP build has its Apt in-game UI after it
@@ -425,7 +425,7 @@ public:
     /* 0x214 */ int mCurrentStateID;
     /* 0x218 */ int mPrevStateID;
     /* 0x21C */ int mPendingStateStartupFlag;
-    /* 0x220 */ int Unknown220; // the menu box texture (also cMenuSys::BoxTexture); purge removes it
+    /* 0x220 */ int mBoxTextureID; // PSP name and place: the menu box texture (also cMenuSys::BoxTexture); purge removes it
     /* 0x224 */ int ControllerUnplugged;
     /* 0x228 */ int PauseOwner; // the controller that opened the pause menu (PSP name)
 };

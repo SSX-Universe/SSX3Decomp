@@ -9,8 +9,8 @@
 // "VD::VD_TEXTURE_POINTER"; the record itself is unnamed). Size 0xC.
 struct tVDTexture {
     /* 0x0 */ int m_iTexID; // from cGraphicsMan::AddTexture; -1 once removed
-    /* 0x4 */ int Unknown4;   // 16, the texture's width (the column width)
-    /* 0x8 */ int Unknown8;   // the texture's height (an mRowHeights entry)
+    /* 0x4 */ int m_iWidth;  // descriptive name: 16, the column width
+    /* 0x8 */ int m_iHeight; // descriptive name: an mRowHeights entry
 
     static void* operator new(unsigned int size); // from the video heap (inline in ps2videodriver.cpp)
     tVDTexture(const char* pixels, int height);
