@@ -106,6 +106,66 @@ const char* kBraggingRightsTitleStrings[8] = {
     D_0045FBC8, D_0045FBE0, D_0045FBF8, D_0045FC10, D_0045FC28, D_0045FC40, D_0045FC58, D_0045FC70,
 };
 
+INCLUDE_RODATA("fe/festateruleselect", D_0045F7E0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F7F0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F800);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F810);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F830);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F848);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F858);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F870);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F888);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F8A0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F8B8);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F8D0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F8E8);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F8F8);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F910);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F928);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F940);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F958);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F970);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F988);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F9A0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F9B8);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F9D0);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045F9E8);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA00);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA10);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA20);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA38);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA50);
+
+INCLUDE_RODATA("fe/festateruleselect", D_0045FA68);
+
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA80);
 
 INCLUDE_RODATA("fe/festateruleselect", D_0045FA90);

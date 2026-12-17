@@ -9,7 +9,6 @@
 #include "string.h"
 #include "lib/path/pathi.h"
 
-extern char D_00495B48[]; // "Can't add new event" message
 
 // The inline keeps PATH_event's mask tests from being hoisted out of its loop.
 static __inline__ unsigned int UnkHas(unsigned int a, unsigned int b) { return a & b; }
@@ -313,7 +312,7 @@ PATHEVENT* PATHI_copyevent(PATHEVENT* event)
         return (PATHEVENT*)top;
     }
     if (debugchannels & 0x120) {
-        PATHI_printf(D_00495B48, size, end - top);
+        PATHI_printf("PATHI_copyevent : can't add new event, size %d bytes (%d bytes free).\n", size, end - top);
     }
     return 0;
 }
