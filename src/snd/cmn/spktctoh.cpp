@@ -9,7 +9,8 @@ typedef struct {
 } tPacketChan;
 
 typedef struct {
-    char Unknown000[0x304];
+    int callbackindex; /* PSP SNDPACKETSTATE names (the full type is in spktplay.cpp) */
+    char spcb[0x300];
     tPacketChan* ppc[1]; /* the packet player slots, sndgs's maxstreams of them */
 } tPacketState;
 

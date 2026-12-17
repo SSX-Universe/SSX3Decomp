@@ -22,26 +22,19 @@ typedef struct {
     int UnknownB4;
     int UnknownB8;
     char PadBC[0x4];
-    int UnknownC0;
-    int UnknownC4;
-    int UnknownC8;
-    int UnknownCC;
-    int UnknownD0;
-    int UnknownD4;
-    int UnknownD8;
-    int UnknownDC;
+    int history[8]; // PSP name (SNDI_fir8init takes a SNDFIRSTATE*, which starts here on the PSP); floats, zeroed as words
 } tUnknown003CEB90;
 
 void SNDI_fir8init(tUnknown003CEB90* object)
 {
-    object->UnknownC0 = 0;
-    object->UnknownC4 = 0;
-    object->UnknownC8 = 0;
-    object->UnknownCC = 0;
-    object->UnknownD0 = 0;
-    object->UnknownD4 = 0;
-    object->UnknownD8 = 0;
-    object->UnknownDC = 0;
+    object->history[0] = 0;
+    object->history[1] = 0;
+    object->history[2] = 0;
+    object->history[3] = 0;
+    object->history[4] = 0;
+    object->history[5] = 0;
+    object->history[6] = 0;
+    object->history[7] = 0;
     object->Unknown04 = 0;
     object->Unknown08 = 0;
     object->Unknown0C = 0;
@@ -62,10 +55,10 @@ INCLUDE_ASM("snd/mix/sfir8", SNDI_fir8);
 // The FIR filter state.
 typedef struct {
     float Unknown00[48];    // the banded 12x4 coefficient matrix
-    float Unknown_C0[8];    // the last 8 input samples
-    float Unknown_E0[5];    // the coefficients
-    float Unknown_F4;
-    float Unknown_F8;
+    float history[8];       // the last 8 input samples
+    float coef[5];          // the coefficients
+    float cutLow;
+    float cutHigh;
     signed char Unknown_FC; // set when the matrix must be rebuilt
 } tFir;
 
@@ -75,11 +68,11 @@ void SNDI_fir8(tFir* filter, int n, float* src, float* dst)
 {
     if (filter->Unknown_FC != 0) {
         float *matrix = filter->Unknown00;
-        float coef0 = filter->Unknown_E0[0];
-        float coef1 = filter->Unknown_E0[1];
-        float coef2 = filter->Unknown_E0[2];
-        float coef3 = filter->Unknown_E0[3];
-        float coef4 = filter->Unknown_E0[4];
+        float coef0 = filter->coef[0];
+        float coef1 = filter->coef[1];
+        float coef2 = filter->coef[2];
+        float coef3 = filter->coef[3];
+        float coef4 = filter->coef[4];
         matrix[0] = coef0;
         matrix[5] = coef0;
         matrix[10] = coef0;
@@ -208,7 +201,7 @@ void SNDI_fir8(tFir* filter, int n, float* src, float* dst)
         "sqc2         $vf21, 0x10($5)\n"
         ".set pop\n"
         :
-        : "r"(filter->Unknown00), "r"(n), "r"(filter->Unknown_C0), "r"(src), "r"(dst)
+        : "r"(filter->Unknown00), "r"(n), "r"(filter->history), "r"(src), "r"(dst)
         : "$4", "$5", "$6", "$7", "$8", "memory");
 }
 #endif

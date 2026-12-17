@@ -10,8 +10,8 @@ int SNDSTRM_setazimuth(int handle, int azimuth, int elevation)
     if (stream == 0) {
         return -8;
     }
-    stream->Unknown0F4 = azimuth;
-    stream->Unknown0F6 = elevation;
+    stream->po.azimuth = azimuth;
+    stream->po.elevation = elevation;
     SND3dpos(stream->shandle, azimuth, elevation);
     return 0;
 }

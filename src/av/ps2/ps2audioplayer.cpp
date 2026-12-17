@@ -119,7 +119,7 @@ bool RCMP::Ps2AudioPlayer::IsAudioFinished()
     SNDSTREAMSTATUS status;
 
     SNDSYS_entercritical();
-    if (SNDSTRM_status(Stream, &status) >= 0 && SNDSTRM_requeststatus(status.CurrentRequest, &request) >= 0) {
+    if (SNDSTRM_status(Stream, &status) >= 0 && SNDSTRM_requeststatus(status.currentrequest, &request) >= 0) {
         SNDSYS_leavecritical();
         return request.timetoend == 0;
     }

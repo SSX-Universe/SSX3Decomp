@@ -10,7 +10,7 @@ int SNDSTRM_drylevel(int handle, int value)
     if (stream == 0) {
         return -8;
     }
-    stream->Unknown0F0 = value;
+    stream->po.drylevel = value;
     SNDCTRL_drylevel(stream->shandle, value);
     return 0;
 }

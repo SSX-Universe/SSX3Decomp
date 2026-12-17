@@ -181,7 +181,7 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
 
         self->Track = track;
         self->PreviousController = 0;
-        self->Controller = pfstate->Unknown2C;
+        self->Controller = pfstate->DefaultController;
         self->State = 2;
         self->Volume = volscale;
         self->Latency = (unsigned short)latency;
@@ -202,7 +202,7 @@ int PATH_createstream(int trackhandle, char* path, int latency, void* opts, int 
         self->Levels[1] = level;
         self->Levels[2] = level;
         self->Levels[0].Level = 0x7F;
-        self->Unknown2C = -1;
+        self->LoopNode = -1;
         if (latency < 0x32) {
             self->Streamed = 1;
         } else {

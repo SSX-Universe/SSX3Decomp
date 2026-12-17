@@ -131,11 +131,11 @@ int PATHI_nextnode(int node, int selector)
     PATHTRACK* track = project->Tracks[(w0 >> 16) & 0x1F];
     PATHFINDBRANCH* branch = record->Branches;
     unsigned int i;
-    if (track->Unknown2C == node) {
+    if (track->LoopNode == node) {
         selector = track->Repeat & 0x7F;
         if ((int)w0 >> 28 > 0) {
             if (--track->Repeat == -1) {
-                track->Unknown2C = -1;
+                track->LoopNode = -1;
             }
         }
     }
@@ -227,8 +227,8 @@ int PATHI_enternode(int current, int target, int velocity)
         } else if (type == -1) {
             w = node->Word0;
             if (w & 0xF0000000) {
-                if (k != track->Unknown2C) {
-                    track->Unknown2C = k;
+                if (k != track->LoopNode) {
+                    track->LoopNode = k;
                     track->Repeat = w >> 28;
                 }
             }
@@ -476,11 +476,11 @@ int PATHI_queuenode(PATHTRACK* self)
                 }
 
                 if (!picked) {
-                    if (self->Unknown10C != 0) {
-                        if (self->Unknown10C >= milliseconds + 5) {
+                    if (self->RetryTime != 0) {
+                        if (self->RetryTime >= milliseconds + 5) {
                             return -9999;
                         }
-                        self->Unknown10C = 0;
+                        self->RetryTime = 0;
                         LeadTiming(lead, &other);
                         wait = other.BeatRemaining;
                         if (other.BeatDuration / 2 >= wait) {
@@ -500,8 +500,8 @@ int PATHI_queuenode(PATHTRACK* self)
                     if (mode == 0x100 || mode == 0x300) {
                         self->EndTime = 0;
                         wait = timing.BeatRemaining;
-                        self->Unknown10C = wait + milliseconds;
-                        self->Unknown10C -= self->Unknown10C % 10;
+                        self->RetryTime = wait + milliseconds;
+                        self->RetryTime -= self->RetryTime % 10;
                         return -9999;
                     }
                     if (mode == 0x200) {

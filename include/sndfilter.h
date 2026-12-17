@@ -16,8 +16,11 @@ struct MIXCONFIG {
 typedef struct SFILTERNODE SFILTERNODE;
 
 /* The type names of the two callbacks are made up; the PSP DWARF only has the members. */
+#ifndef SFILTERFN_DEFINED
+#define SFILTERFN_DEFINED
 typedef int (*SFILTERFN)(void* pstate, int frames, void* psrc, void* pdst, int requester);
 typedef void (*SFILTERRESTOREFN)(void* pstate);
+#endif
 
 /* One node of the filter graph (size 0x1C). */
 struct SFILTERNODE {
@@ -161,15 +164,17 @@ typedef struct SRCSTATE {
     /* 0x1C */ char* data; // the next data to hand out
 } SRCSTATE;
 
-// The echo node's state (layout as nflstreet2 src/engine/sfecho.c ECHOSTATE, with PS2 padding before the levels).
+// The echo node's state (PSP type and field names, with PS2 padding before the levels, which VU0 loads as a vector).
 typedef struct ECHOSTATE {
     /* 0x00 */ SFILTERNODE sfn;
-    /* 0x1C */ float* Delay;  // the circular delay line, aligned to 16 bytes
-    /* 0x20 */ void* Alloc;   // the allocation it sits in
-    /* 0x24 */ int Position;
-    /* 0x28 */ int Length;    // its length in samples
+    /* 0x1C */ float* pdelaybuf;         // the circular delay line, aligned to 16 bytes
+    /* 0x20 */ void* punaligneddelaybuf; // the allocation it sits in
+    /* 0x24 */ int sampleindex;
+    /* 0x28 */ int bufsamples;           // its length in samples
     /* 0x2C */ char Unknown2C[4];
-    /* 0x30 */ float Levels[4]; // feedback, and its negative
+    /* 0x30 */ float fblevels;           // the feedback
+    /* 0x34 */ float fbneglevels;        // and its negative
+    /* 0x38 */ float pad[2];
 } ECHOSTATE;
 
 /* A software mixer voice (PSP names; size 0x60 on the PS2, one word more than the PSP's). */

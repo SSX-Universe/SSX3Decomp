@@ -4,9 +4,10 @@
 
 // The software effect file's header (0x38 bytes; TW07's MIXFXFILTHEADER).
 typedef struct {
-    /* 0x00 */ char Unknown00[2];
-    /* 0x02 */ unsigned char Unknown02; // the version
-    /* 0x03 */ char Unknown03[5];
+    /* 0x00 */ char id[2];           // PSP field names up to Counts
+    /* 0x02 */ unsigned char ver;
+    /* 0x03 */ char pad1;
+    /* 0x04 */ char totalfilesize[4];
     /* 0x08 */ int Counts[12];          // the node and link counts, by channel layout
 } MIXFXFILTHEADER;
 
@@ -400,7 +401,7 @@ void SNDMIXI_initfx(int rate, void* pdata)
             break;
         }
         if (record[1]) {
-            if (record[0] == 9 && pheaderinfo->Unknown02 > 10) {
+            if (record[0] == 9 && pheaderinfo->ver > 10) {
                 unsigned char channels = record[1];
                 phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels & 0xF)] = pfilterlist[i];
                 phead[remap(validstructoutputs, sndmix.mc.Unknown5, channels >> 4)] = pfilterlist[i];

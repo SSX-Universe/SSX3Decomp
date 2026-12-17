@@ -24,6 +24,6 @@ void iSNDcalcvol(int channel)
     if (chan->pvoltable != 0) {
         chan->finalvol = chan->pvoltable[SNDI_ftoifast(chan->finalvol * 127.0f)];
     }
-    chan->finalvol = chan->finalvol * sndgs.Unknown175 / 127.0f;
+    chan->finalvol = chan->finalvol * sndgs.mastervol / 127.0f;
 }
 #endif

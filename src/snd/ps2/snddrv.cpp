@@ -345,7 +345,7 @@ void SNDDRV_sprsave(void)
     SndDrvPs2.Unknown1B2C = *(volatile int*)0x1000D430;
     SndDrvPs2.Unknown1B30 = *(volatile int*)0x1000D480;
     SndDrvPs2.Unknown1B34 = *(volatile int*)0x1000D420;
-    SNDDRV_dmafromspr(D_0050A94C[0], (int)SndDrvPs2.Unknown1B38, SndDrvPs2.Unknown1AAE >> 4, 0x10000);
+    SNDDRV_dmafromspr(D_0050A94C[0], (int)SndDrvPs2.pscratchsave, SndDrvPs2.fastramsize >> 4, 0x10000);
 }
 #endif
 
@@ -355,7 +355,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_sprrestore);
 // DevvyDont's decomp).
 void SNDDRV_sprrestore(void)
 {
-    SNDDRV_dmatospr((int)SndDrvPs2.Unknown1B38, D_0050A94C[0], SndDrvPs2.Unknown1AAE >> 4, 0x10000);
+    SNDDRV_dmatospr((int)SndDrvPs2.pscratchsave, D_0050A94C[0], SndDrvPs2.fastramsize >> 4, 0x10000);
     *(volatile int*)0x1000D010 = SndDrvPs2.Unknown1B1C;
     *(volatile int*)0x1000D080 = SndDrvPs2.Unknown1B20;
     *(volatile int*)0x1000D020 = SndDrvPs2.Unknown1B24;
@@ -376,11 +376,11 @@ void SNDDRV_iopcall(int number, void* source, int size)
     if (size) {
         SNDI_memcpy(SndDrvPs2.Unknown000, source, size);
     }
-    while (sceSifCheckStatRpc(&SndDrvPs2.UnknownC80)) {
+    while (sceSifCheckStatRpc(&SndDrvPs2.sifclient)) {
         for (i = 0; i < 10000; i++) {
         }
     }
-    sceSifCallRpc(&SndDrvPs2.UnknownC80, number, mode, SndDrvPs2.Unknown000, size, 0, 0, 0, 0);
+    sceSifCallRpc(&SndDrvPs2.sifclient, number, mode, SndDrvPs2.Unknown000, size, 0, 0, 0, 0);
 }
 #endif
 
@@ -412,7 +412,7 @@ void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
         *end = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
     } else if (rendermode & 0x4) {
         *first = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
-        *end = sndgs.Unknown17E;
+        *end = sndgs.voicestotal;
     }
 }
 #endif
@@ -425,7 +425,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_outputcaps__Fv);
 int SNDPLATFORM_outputcaps()
 {
     SNDSYSCAP* cap = reinterpret_cast<SNDSYSCAP*>(sndgs.sso.cap);
-    cap->numrendermodes = 0;
+    cap->Unknown0C = 0;
     cap->outputratemin = 24000;
     cap->voicesmaincpumax = 0x20;
     cap->outputratemax = 48000;
@@ -434,19 +434,19 @@ int SNDPLATFORM_outputcaps()
     cap->outputchannelsmin = 1;
     sndgs.sso.set.outputspdifmode = 1;
     cap->voicesspumax = 0x30;
-    cap->Unknown14 = 40;
-    cap->Unknown13 = 6;
+    cap->rendermode[0] = 40;
+    cap->numrendermodes = 6;
     sndgs.sso.set.useeax = 0;
     sndgs.sso.set.voicesmaincpu = 8;
-    cap->Unknown1A = 72;
-    cap->Unknown16 = 36;
-    cap->Unknown1C = 68;
-    cap->Unknown18 = 288;
+    cap->rendermode[3] = 72;
+    cap->rendermode[1] = 36;
+    cap->rendermode[4] = 68;
+    cap->rendermode[2] = 288;
     sndgs.sso.set.voicesiopcpu = 8;
     sndgs.sso.set.rendermode[0] = 40;
     sndgs.sso.set.rendermode[1] = 36;
     sndgs.sso.set.outputrate = 48000;
-    cap->Unknown1E = 320;
+    cap->rendermode[5] = 320;
     sndgs.sso.set.numrendermodes = 3;
     sndgs.sso.set.rendermode[2] = 288;
     sndgs.sso.set.voicesspu = 0x30;
@@ -558,7 +558,7 @@ int SNDPLATFORM_outputset()
         D_0050B9B0[0x13] = set.iopcpuresamplequality;
         if (sndgs.prevset.outputchannels != set.outputchannels) {
             sndgs.sso.set.outputchannels = set.outputchannels;
-            for (int i = 0; i < sndgs.Unknown17E; i++) {
+            for (int i = 0; i < sndgs.voicestotal; i++) {
                 CHANPUB* channel = reinterpret_cast<CHANPUB*>(i * 0x8C + reinterpret_cast<int>(sndgs.chan));
                 if (channel->status == 1 && channel->masterchan < 0) {
                     SNDPLATFORM_set3dpos(i);
@@ -566,7 +566,7 @@ int SNDPLATFORM_outputset()
             }
         }
     } else {
-        sndgs.Unknown17E = set.voicesmaincpu + set.voicesiopcpu + set.voicesspu;
+        sndgs.voicestotal = set.voicesmaincpu + set.voicesiopcpu + set.voicesspu;
         sndgs.sso.set = set;
     }
     return 0;
@@ -583,32 +583,32 @@ void SNDDRV_freeendedvoices(void)
     int groupVoice;
 
     for (i = 0; i < sndgs.sso.set.voicesspu; i++) {
-        if (SndDrvPs2.Unknown0CB0->Unknown020[i].Unknown0 != 0 && sndgs.chan[i].masterchan == -1) {
-            if (SndDrvPs2.Unknown83C[i].Unknown0 != SndDrvPs2.Unknown0CB0->Unknown020[i].Unknown0) {
-                SndDrvPs2.Unknown83C[i].Unknown4 = SndDrvPs2.Unknown0CB0->Unknown020[i].Unknown0 & 0x7FFFFF;
+        if (SndDrvPs2.pvoicetable->Unknown020[i].Unknown0 != 0 && sndgs.chan[i].masterchan == -1) {
+            if (SndDrvPs2.Unknown83C[i].Unknown0 != SndDrvPs2.pvoicetable->Unknown020[i].Unknown0) {
+                SndDrvPs2.Unknown83C[i].Unknown4 = SndDrvPs2.pvoicetable->Unknown020[i].Unknown0 & 0x7FFFFF;
             }
             if (SndDrvPs2.Unknown83C[i].Unknown4 == 0) {
                 for (j = 0; j < sndgs.chan[i].numchan; j++) {
                     groupVoice = sndgs.chan[i].voices[j];
-                    SndDrvPs2.Unknown0CB0->Unknown020[groupVoice].Unknown0 = 0;
+                    SndDrvPs2.pvoicetable->Unknown020[groupVoice].Unknown0 = 0;
                     SNDVOICEI_free(groupVoice);
                     if (sndgs.sso.set.outputspdifmode == 2) {
-                        SndDrvPs2.Unknown0CB0->Unknown020[groupVoice + 0x18].Unknown0 = 0;
+                        SndDrvPs2.pvoicetable->Unknown020[groupVoice + 0x18].Unknown0 = 0;
                     }
                 }
             }
         }
     }
     for (i = 0; i < sndgs.sso.set.voicesiopcpu; i++) {
-        if (SndDrvPs2.Unknown0CB0->Unknown1A0[i].Unknown0 != 0 &&
+        if (SndDrvPs2.pvoicetable->Unknown1A0[i].Unknown0 != 0 &&
             sndgs.chan[i + sndgs.sso.set.voicesspu].masterchan == -1) {
-            if (SndDrvPs2.Unknown9BC[i].Unknown0 != SndDrvPs2.Unknown0CB0->Unknown1A0[i].Unknown0) {
+            if (SndDrvPs2.Unknown9BC[i].Unknown0 != SndDrvPs2.pvoicetable->Unknown1A0[i].Unknown0) {
                 SndDrvPs2.Unknown9BC[i].Unknown4 = 0;
             }
             if (SndDrvPs2.Unknown9BC[i].Unknown4 == -1) {
                 for (j = 0; j < sndgs.chan[i + sndgs.sso.set.voicesspu].numchan; j++) {
                     groupVoice = sndgs.chan[i + sndgs.sso.set.voicesspu].voices[j];
-                    SndDrvPs2.Unknown0CB0->Unknown1A0[groupVoice - sndgs.sso.set.voicesspu].Unknown0 = 0;
+                    SndDrvPs2.pvoicetable->Unknown1A0[groupVoice - sndgs.sso.set.voicesspu].Unknown0 = 0;
                     SNDVOICEI_free(groupVoice);
                 }
             }
@@ -637,7 +637,7 @@ void SNDDRV_sifcmdhandler(void* packet, void* data)
         break;
     case 0:
         SndDrvPs2.Unknown1B04 = message->Unknown0C;
-        iSignalSema(SndDrvPs2.Unknown1AA4);
+        iSignalSema(SndDrvPs2.threadsema);
         break;
     case 3:
         break;
@@ -675,64 +675,64 @@ void SNDDRV_initpacketbuffer(int rate)
     int channels;
     int i;
 
-    SndDrvPs2.Unknown1AB4 = (char*)((int)snddrvcmdbuffer | 0x20000000);
-    memset(SndDrvPs2.Unknown1AB4, 0, 0x2C00);
+    SndDrvPs2.ppacketbuf = (char*)((int)snddrvcmdbuffer | 0x20000000);
+    memset(SndDrvPs2.ppacketbuf, 0, 0x2C00);
     length = samples = (sndgs.sso.set.outputrate << 9) / 48000;
-    SndDrvPs2.Unknown1AB2 = 0;
-    *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 0;
-    SndDrvPs2.Unknown1AB2 += 4;
-    SndDrvPs2.Unknown0CB4 = (int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2);
-    SndDrvPs2.Unknown1AB2 += 0xC;
-    *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 3;
-    SndDrvPs2.Unknown1AB2 += 4;
-    size = (int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2);
-    SndDrvPs2.Unknown1AB2 += 4;
-    SndDrvPs2.Unknown0CB0 = (SNDVOICETABLE*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2);
+    SndDrvPs2.packetbufused = 0;
+    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 0;
+    SndDrvPs2.packetbufused += 4;
+    SndDrvPs2.ppackethdr = (int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.packetbufused += 0xC;
+    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 3;
+    SndDrvPs2.packetbufused += 4;
+    size = (int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.packetbufused += 4;
+    SndDrvPs2.pvoicetable = (SNDVOICETABLE*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
     *size = 0x2A0;
-    SndDrvPs2.Unknown1AB2 += 0x2A0;
-    while (SndDrvPs2.Unknown1AB2 & 0xF) {
-        SndDrvPs2.Unknown1AB2++;
+    SndDrvPs2.packetbufused += 0x2A0;
+    while (SndDrvPs2.packetbufused & 0xF) {
+        SndDrvPs2.packetbufused++;
         (*size)++;
     }
     if (sndgs.sso.set.routemaincpufxtoiopcpu) {
-        *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 2;
-        SndDrvPs2.Unknown1AB2 += 0x10;
-        MIX_setfxdest((int)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2));
-        SndDrvPs2.Unknown1AB2 += samples * 4;
+        *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 2;
+        SndDrvPs2.packetbufused += 0x10;
+        MIX_setfxdest((int)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused));
+        SndDrvPs2.packetbufused += samples * 4;
     }
-    *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 1;
-    SndDrvPs2.Unknown1AB2 += 4;
-    pcmSize = (unsigned short*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2);
-    SndDrvPs2.Unknown1AB2 += 0xC;
+    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 1;
+    SndDrvPs2.packetbufused += 4;
+    pcmSize = (unsigned short*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.packetbufused += 0xC;
     channels = sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe;
     for (i = 0; i < channels; i++) {
-        SndDrvPs2.Unknown1ABC[i] = SndDrvPs2.Unknown1AB4 + (SndDrvPs2.Unknown1AB2 + i * length * 2);
+        SndDrvPs2.pmixout[i] = SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + i * length * 2);
     }
     *pcmSize = length * ((sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) << 1);
     if (sndgs.sso.set.outputchannels == 1) {
-        SndDrvPs2.Unknown1ABC[1] = SndDrvPs2.Unknown1AB4 + (SndDrvPs2.Unknown1AB2 + samples * 2);
+        SndDrvPs2.pmixout[1] = SndDrvPs2.ppacketbuf + (SndDrvPs2.packetbufused + samples * 2);
         *pcmSize += samples * 2;
     }
-    SndDrvPs2.Unknown1AB2 += *pcmSize;
+    SndDrvPs2.packetbufused += *pcmSize;
     if (sndgs.sso.set.outputspdifmode & 2) {
-        *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 4;
-        SndDrvPs2.Unknown1AB2 += 4;
+        *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 4;
+        SndDrvPs2.packetbufused += 4;
         // The DTS block is a 0xC-byte header and 0x800 bytes of output.
-        unsigned short dtsBlock = SndDrvPs2.Unknown1AB2;
-        SndDrvPs2.Unknown1AB2 += 0xC;
-        SndDrvPs2.Unknown1AF4 = SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2;
-        SndDrvPs2.Unknown1AB2 = dtsBlock + 0x80C;
+        unsigned short dtsBlock = SndDrvPs2.packetbufused;
+        SndDrvPs2.packetbufused += 0xC;
+        SndDrvPs2.pdtsout = SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused;
+        SndDrvPs2.packetbufused = dtsBlock + 0x80C;
     }
-    *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 5;
-    SndDrvPs2.Unknown1AB2 += 4;
-    SndDrvPs2.Unknown0CB8 = (int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2);
-    SndDrvPs2.Unknown1AB2 += 0xC;
-    *(int*)(SndDrvPs2.Unknown1AB4 + SndDrvPs2.Unknown1AB2) = 6;
-    SndDrvPs2.Unknown1AB2 += 0x10;
-    SndDrvPs2.Unknown0CB4[1] = SndDrvPs2.Unknown1AB2;
-    SndDrvPs2.Unknown1B00 = snddrvcmdbuffer;
+    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 5;
+    SndDrvPs2.packetbufused += 4;
+    SndDrvPs2.Unknown0CB8 = (int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused);
+    SndDrvPs2.packetbufused += 0xC;
+    *(int*)(SndDrvPs2.ppacketbuf + SndDrvPs2.packetbufused) = 6;
+    SndDrvPs2.packetbufused += 0x10;
+    SndDrvPs2.ppackethdr[1] = SndDrvPs2.packetbufused;
+    SndDrvPs2.ppacketbufcached = snddrvcmdbuffer;
     SndDrvPs2.Unknown1B0C = 0;
-    SndDrvPs2.Unknown1B08 = SndDrvPs2.Unknown1AB2;
+    SndDrvPs2.packetbufsize = SndDrvPs2.packetbufused;
 }
 #endif
 
@@ -741,7 +741,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_enableinterrupts);
 // The VBlank handler: counts one more call and switches interrupts back on (sync before ei, as the PS2 requires).
 int SNDDRV_enableinterrupts(int cause)
 {
-    sndgs.Unknown1C0++;
+    sndgs.variabletimertick++;
     __asm__ volatile("sync");
     __asm__ volatile("ei");
     return 0;
@@ -760,37 +760,37 @@ void SNDDRV_thread(void* arg)
     unsigned int status;
 
     for (;;) {
-        WaitSema(SndDrvPs2.Unknown1AA4);
-        if (SndDrvPs2.Unknown1AAD == 0) {
+        WaitSema(SndDrvPs2.threadsema);
+        if (SndDrvPs2.initialized == 0) {
             continue;
         }
         gMutexLockFn();
-        if (sndgs.Unknown328 != 0) {
-            sndgs.Unknown328();
+        if (sndgs.profileenter != 0) {
+            sndgs.profileenter();
         }
         SNDSYSI_timerservice(94);
-        if (SndDrvPs2.Unknown1AA8 < 0) {
-            sndgs.Unknown1C0++;
+        if (SndDrvPs2.vblankhandler < 0) {
+            sndgs.variabletimertick++;
         }
         SNDSYSI_variabletimerservice();
         SNDI_memcpy(SndDrvPs2.Unknown800, SndDrvPs2.UnknownA40, 0x240);
         SNDDRV_freeendedvoices();
         SNDDRV_vu0save(snddrvthreadstate);
-        if (SndDrvPs2.Unknown1AAE != 0) {
+        if (SndDrvPs2.fastramsize != 0) {
             SNDDRV_sprsave();
         }
-        MIX_audio((void**)SndDrvPs2.Unknown1ABC, SndDrvPs2.Unknown1AB0);
+        MIX_audio((void**)SndDrvPs2.pmixout, SndDrvPs2.framesamples);
         if (sndgs.sso.set.outputspdifmode & 2) {
-            snddtsencode((int*)&SndDrvPs2.Unknown1ADC, (int)SndDrvPs2.Unknown1AF4, SndDrvPs2.Unknown1AFC);
+            snddtsencode((int*)&SndDrvPs2.Unknown1ADC, (int)SndDrvPs2.pdtsout, SndDrvPs2.pdtswork);
         } else if (sndgs.sso.set.outputchannels == 1) {
-            SNDI_memcpy(SndDrvPs2.Unknown1ABC[1], SndDrvPs2.Unknown1ABC[0], SndDrvPs2.Unknown1AB0 << 1);
+            SNDI_memcpy(SndDrvPs2.pmixout[1], SndDrvPs2.pmixout[0], SndDrvPs2.framesamples << 1);
         }
-        if (SndDrvPs2.Unknown1AAE != 0) {
+        if (SndDrvPs2.fastramsize != 0) {
             SNDDRV_sprrestore();
         }
         SNDDRV_vu0restore(snddrvthreadstate);
         SNDPKTPLAYI_flushcallbackdata();
-        *SndDrvPs2.Unknown0CB4 = sndgs.servertick;
+        *SndDrvPs2.ppackethdr = sndgs.servertick;
         *SndDrvPs2.Unknown0CB8 = sndgs.servertick;
         FlushCache(0);
         do {
@@ -800,8 +800,8 @@ void SNDDRV_thread(void* arg)
         } while (status & 0x10000);
         sceSifSetDma(D_0050C800, 1);
         __asm__ volatile("ei");
-        if (sndgs.Unknown32C != 0) {
-            sndgs.Unknown32C();
+        if (sndgs.profileleave != 0) {
+            sndgs.profileleave();
         }
         gMutexUnlockFn();
     }
@@ -831,19 +831,19 @@ int SNDPLATFORM_init()
     unsigned int i;
     int status;
 
-    SndDrvPs2.Unknown1AAE = 0;
+    SndDrvPs2.fastramsize = 0;
     SNDSYS_entercritical();
-    SndDrvPs2.Unknown1AA0 = static_cast<SNDDRVSEGMENT*>(SNDMEMI_allocz(sndgs.sso.set.maxbanks * 4));
+    SndDrvPs2.psegments = static_cast<SNDDRVSEGMENT*>(SNDMEMI_allocz(sndgs.sso.set.maxbanks * 4));
     rate = sndgs.sso.set.outputrate;
     if (rate == 24000) {
-        SndDrvPs2.Unknown1AB0 = 0x100;
+        SndDrvPs2.framesamples = 0x100;
     } else if (rate == 36000) {
-        SndDrvPs2.Unknown1AB0 = 0x180;
+        SndDrvPs2.framesamples = 0x180;
     } else {
-        SndDrvPs2.Unknown1AB0 = 0x200;
+        SndDrvPs2.framesamples = 0x200;
     }
     SNDDRV_initpacketbuffer(rate);
-    SndDrvPs2.Unknown0CB0->Unknown008 = 0xFFFFFFFFFFFFUL;
+    SndDrvPs2.pvoicetable->Unknown008 = 0xFFFFFFFFFFFFUL;
     if (sndgs.sso.set.outputspdifmode & 2) {
         if (sndgs.sso.set.outputchannels == 5) {
             snddtsgetsizes(2, sndgs.sso.set.dtsquality, &stateSize, &workSize);
@@ -851,17 +851,17 @@ int SNDPLATFORM_init()
             snddtsgetsizes(1, sndgs.sso.set.dtsquality, &stateSize, &workSize);
         }
         if (sndgs.sso.set.fastramaddr != 0 && workSize < sndgs.sso.set.fastramsize) {
-            SndDrvPs2.Unknown1AF8 = static_cast<char*>(SNDMEMI_allocz(stateSize));
-            SndDrvPs2.Unknown1AFC = static_cast<char*>(sndgs.sso.set.fastramaddr);
-            SndDrvPs2.Unknown1AAE = workSize;
+            SndDrvPs2.pdtsstate = static_cast<char*>(SNDMEMI_allocz(stateSize));
+            SndDrvPs2.pdtswork = static_cast<char*>(sndgs.sso.set.fastramaddr);
+            SndDrvPs2.fastramsize = workSize;
         } else {
-            SndDrvPs2.Unknown1AF8 = static_cast<char*>(SNDMEMI_allocz(stateSize + workSize));
-            SndDrvPs2.Unknown1AFC = SndDrvPs2.Unknown1AF8 + stateSize;
+            SndDrvPs2.pdtsstate = static_cast<char*>(SNDMEMI_allocz(stateSize + workSize));
+            SndDrvPs2.pdtswork = SndDrvPs2.pdtsstate + stateSize;
         }
         if (sndgs.sso.set.outputchannels == 5) {
-            snddtsinit(2, sndgs.sso.set.dtsquality, SndDrvPs2.Unknown1AF8);
+            snddtsinit(2, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
         } else {
-            snddtsinit(1, sndgs.sso.set.dtsquality, SndDrvPs2.Unknown1AF8);
+            snddtsinit(1, sndgs.sso.set.dtsquality, SndDrvPs2.pdtsstate);
         }
         size = ((sndgs.sso.set.outputchannels + sndgs.sso.set.outputlfe) << 10) + 0x40;
         SndDrvPs2.Unknown1AD4 = static_cast<char*>(SNDMEMI_allocz(size));
@@ -883,13 +883,13 @@ int SNDPLATFORM_init()
         }
     }
     SNDDRV_setfxpair(0, 8);
-    SndDrvPs2.Unknown0CB0->Unknown013 = sndgs.sso.set.iopcpuresamplequality;
-    SndDrvPs2.Unknown1A9A = 321;
-    SndDrvPs2.Unknown1A9C = 0x8000;
+    SndDrvPs2.pvoicetable->Unknown013 = sndgs.sso.set.iopcpuresamplequality;
+    SndDrvPs2.memlimitlow = 321;
+    SndDrvPs2.memlimithigh = 0x8000;
     SNDSYS_leavecritical();
     D_0050ACB0.maxCount = 1;
     D_0050ACB0.initCount = 0;
-    SndDrvPs2.Unknown1AA4 = CreateSema(&D_0050ACB0);
+    SndDrvPs2.threadsema = CreateSema(&D_0050ACB0);
     if (snddrvbound == 0) {
         func_00426408(0);
         sceSifInitIopHeap();
@@ -934,12 +934,12 @@ int SNDPLATFORM_init()
             break;
         }
     }
-    if (sndgs.sso.set.fastramaddr != 0 && sndgs.sso.set.fastramsize - D_00515D24 > SndDrvPs2.Unknown1AAE) {
-        SndDrvPs2.Unknown1AAE = sndgs.sso.set.fastramsize - D_00515D24;
+    if (sndgs.sso.set.fastramaddr != 0 && sndgs.sso.set.fastramsize - D_00515D24 > SndDrvPs2.fastramsize) {
+        SndDrvPs2.fastramsize = sndgs.sso.set.fastramsize - D_00515D24;
     }
-    if (SndDrvPs2.Unknown1AAE != 0) {
+    if (SndDrvPs2.fastramsize != 0) {
         SNDSYS_entercritical();
-        SndDrvPs2.Unknown1B38 = SNDMEMI_allocz(SndDrvPs2.Unknown1AAE + 0x10);
+        SndDrvPs2.pscratchsave = SNDMEMI_allocz(SndDrvPs2.fastramsize + 0x10);
         SNDSYS_leavecritical();
     }
     if (snddrvbound == 0) {
@@ -954,35 +954,35 @@ int SNDPLATFORM_init()
         sceSifAddCmdHandler(1, SNDDRV_sifcmdhandler, D_0050C900);
         asm volatile("ei");
         do {
-            if (func_00426B48(&SndDrvPs2.UnknownC80, 0x534E44, 0) < 0) {
+            if (func_00426B48(&SndDrvPs2.sifclient, 0x534E44, 0) < 0) {
                 return -1;
             }
-        } while (SndDrvPs2.UnknownC80.serve == 0);
+        } while (SndDrvPs2.sifclient.serve == 0);
     }
     if (sndgs.sso.set.updateperiod == -1.0f) {
-        sndgs.Unknown1C4 = (sceGsGetGParam()->sceGsOutMode == 2) ? 16.683349609375f : 20.0f;
+        sndgs.variabletimerincr = (sceGsGetGParam()->sceGsOutMode == 2) ? 16.683349609375f : 20.0f;
         DisableIntc(2);
-        SndDrvPs2.Unknown1AA8 = AddIntcHandler(2, SNDDRV_enableinterrupts, 0);
+        SndDrvPs2.vblankhandler = AddIntcHandler(2, SNDDRV_enableinterrupts, 0);
         EnableIntc(2);
     } else {
-        sndgs.Unknown1C4 = 10.666667f;
-        SndDrvPs2.Unknown1AA8 = -1;
+        sndgs.variabletimerincr = 10.666667f;
+        SndDrvPs2.vblankhandler = -1;
     }
-    D_0050ACC8.Unknown00 = 0x80303;
-    D_0050ACC8.Unknown04 = &D_0050B740;
+    D_0050ACC8.version = 0x80303;
+    D_0050ACC8.iopdata = &D_0050B740;
     D_0050ACC8.Unknown08 = D_0050B740.Unknown1098;
-    D_0050ACC8.Unknown10 = sndgs.sso.set.outputchannels;
-    D_0050ACC8.Unknown11 = sndgs.sso.set.outputlfe;
-    D_0050ACC8.Unknown12 = sndgs.sso.set.voicesiopcpu;
-    D_0050ACC8.Unknown0C = sndgs.sso.set.outputrate;
-    D_0050ACC8.Unknown0E = sndgs.sso.set.outputrateiopcpu;
+    D_0050ACC8.outputchannels = sndgs.sso.set.outputchannels;
+    D_0050ACC8.outputlfe = sndgs.sso.set.outputlfe;
+    D_0050ACC8.voicesiopcpu = sndgs.sso.set.voicesiopcpu;
+    D_0050ACC8.outputrate = sndgs.sso.set.outputrate;
+    D_0050ACC8.outputrateiopcpu = sndgs.sso.set.outputrateiopcpu;
     if (sndgs.sso.set.outputchannels >= 4) {
-        D_0050ACC8.Unknown13 = sndgs.sso.set.routespufxtoiopcpu;
+        D_0050ACC8.routespufxtoiopcpu = sndgs.sso.set.routespufxtoiopcpu;
     } else {
-        D_0050ACC8.Unknown13 = 0;
+        D_0050ACC8.routespufxtoiopcpu = 0;
     }
     SNDDRV_iopcall(0, &D_0050ACC8, 20);
-    SndDrvPs2.Unknown1AAD = snddrvbound = 1;
+    SndDrvPs2.initialized = snddrvbound = 1;
     SNDI_defaultspeakers();
     return 0;
 }
@@ -1005,9 +1005,9 @@ int SNDPLATFORM_restore()
     while (sndgs.audiotick < end) {
         SNDSYS_service();
     }
-    if (SndDrvPs2.Unknown1AA8 >= 0) {
+    if (SndDrvPs2.vblankhandler >= 0) {
         DisableIntc(2);
-        if (RemoveIntcHandler(2, SndDrvPs2.Unknown1AA8) > 0) {
+        if (RemoveIntcHandler(2, SndDrvPs2.vblankhandler) > 0) {
             EnableIntc(2);
         }
     }
@@ -1019,28 +1019,28 @@ int SNDPLATFORM_restore()
         TerminateThread(snddrvthread);
         DeleteThread(snddrvthread);
     }
-    DeleteSema(SndDrvPs2.Unknown1AA4);
+    DeleteSema(SndDrvPs2.threadsema);
     for (i = 0; i < 1; i++) {
         sceSifFreeIopHeap(SndDrvPs2.Unknown0E8C[i].Unknown0);
     }
     MIX_setfxdest(0);
-    SndDrvPs2.Unknown1AAD = 0;
+    SndDrvPs2.initialized = 0;
     SNDSYS_entercritical();
     if (SndDrvPs2.Unknown1AD4) {
         SNDMEMI_free(SndDrvPs2.Unknown1AD4);
         SndDrvPs2.Unknown1AD4 = 0;
         SndDrvPs2.Unknown1AD8 = 0;
     }
-    if (SndDrvPs2.Unknown1AF8) {
-        SNDMEMI_free(SndDrvPs2.Unknown1AF8);
-        SndDrvPs2.Unknown1AF8 = 0;
+    if (SndDrvPs2.pdtsstate) {
+        SNDMEMI_free(SndDrvPs2.pdtsstate);
+        SndDrvPs2.pdtsstate = 0;
     }
-    if (SndDrvPs2.Unknown1B38) {
-        SNDMEMI_free(SndDrvPs2.Unknown1B38);
-        SndDrvPs2.Unknown1B38 = 0;
+    if (SndDrvPs2.pscratchsave) {
+        SNDMEMI_free(SndDrvPs2.pscratchsave);
+        SndDrvPs2.pscratchsave = 0;
     }
     MIX_destroy();
-    SNDMEMI_free(SndDrvPs2.Unknown1AA0);
+    SNDMEMI_free(SndDrvPs2.psegments);
     SNDSYS_leavecritical();
     return 0;
 }
@@ -1060,15 +1060,15 @@ int SNDPLATFORM_stop(int key)
 
     if (chan->rendermode & 0x8) {
         for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.Unknown0CB0->Unknown020[chan->voices[i]].Unknown0 = 0;
+            SndDrvPs2.pvoicetable->Unknown020[chan->voices[i]].Unknown0 = 0;
             SNDVOICEI_free(chan->voices[i]);
             if (sndgs.sso.set.outputspdifmode == 2) {
-                SndDrvPs2.Unknown0CB0->Unknown020[chan->voices[i] + 24].Unknown0 = 0;
+                SndDrvPs2.pvoicetable->Unknown020[chan->voices[i] + 24].Unknown0 = 0;
             }
         }
     } else if (chan->rendermode & 0x100) {
         for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.Unknown0CB0->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown0 = 0;
+            SndDrvPs2.pvoicetable->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown0 = 0;
             SNDVOICEI_free(chan->voices[i]);
         }
     } else {
@@ -1099,15 +1099,15 @@ int SNDPLATFORM_setpitch(int key)
             pitch = 0x3FFF;
         }
         for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.Unknown0CB0->Unknown020[chan->voices[i]].Unknown4 = pitch;
+            SndDrvPs2.pvoicetable->Unknown020[chan->voices[i]].Unknown4 = pitch;
             if (sndgs.sso.set.outputspdifmode == 2) {
-                SndDrvPs2.Unknown0CB0->Unknown020[chan->voices[i] + 24].Unknown4 = pitch;
+                SndDrvPs2.pvoicetable->Unknown020[chan->voices[i] + 24].Unknown4 = pitch;
             }
         }
     } else if (chan->rendermode & 0x100) {
         pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrateiopcpu * chan->finalpitch) >> 12;
         for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.Unknown0CB0->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = pitch;
+            SndDrvPs2.pvoicetable->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = pitch;
         }
     } else {
         pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrate * chan->finalpitch) >> 8;
@@ -1139,22 +1139,22 @@ int SNDPLATFORM_setfxlevel(int key, int bus)
     if (chan->rendermode & 8) {
         for (i = 0; i < chan->numchan; i++) {
             if (chan->Unknown62[0] != 0) {
-                *(unsigned long*)SndDrvPs2.Unknown0CB0 |= 1UL << chan->voices[i];
+                *(unsigned long*)SndDrvPs2.pvoicetable |= 1UL << chan->voices[i];
             } else {
-                *(unsigned long*)SndDrvPs2.Unknown0CB0 &= ~(1UL << chan->voices[i]);
+                *(unsigned long*)SndDrvPs2.pvoicetable &= ~(1UL << chan->voices[i]);
             }
             if (sndgs.sso.set.outputspdifmode == 2) {
                 if (chan->Unknown62[0] != 0) {
-                    *(unsigned long*)SndDrvPs2.Unknown0CB0 |= 1UL << (chan->voices[i] + 24);
+                    *(unsigned long*)SndDrvPs2.pvoicetable |= 1UL << (chan->voices[i] + 24);
                 } else {
-                    *(unsigned long*)SndDrvPs2.Unknown0CB0 &= ~(1UL << (chan->voices[i] + 24));
+                    *(unsigned long*)SndDrvPs2.pvoicetable &= ~(1UL << (chan->voices[i] + 24));
                 }
             }
         }
     } else if (chan->rendermode & 0x100) {
         int level = (int)(chan->finalvol * chan->Unknown62[bus] * (127.0f / 32767.0f));
         for (i = 0; i < chan->numchan; i++) {
-            ((tVoiceLevels*)SndDrvPs2.Unknown0CB0)->v[chan->voices[i] - sndgs.sso.set.voicesspu][bus] = level;
+            ((tVoiceLevels*)SndDrvPs2.pvoicetable)->v[chan->voices[i] - sndgs.sso.set.voicesspu][bus] = level;
         }
     } else {
         float level = chan->finalvol * chan->Unknown62[bus] / 32767.0f;
@@ -1181,28 +1181,28 @@ void SNDPLATFORM_setvol(int key)
     if (ch->rendermode & 8) {
         for (i = 0; i < ch->numchan; i++) {
             if (sndgs.sso.set.outputspdifmode != 2) {
-                SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
+                SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown6 =
                     (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
-                SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
+                SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown7 =
                     (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[0] * ch->finalvol * 127.0f);
             } else {
                 if (sndgs.sso.set.outputchannels == 4) {
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown6 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[3] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown7 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[0] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown6 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i] + 0x18].Unknown6 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[2] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown7 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i] + 0x18].Unknown7 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
                 } else {
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown6 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown6 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[4] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown7 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown7 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[1] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown6 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i] + 0x18].Unknown6 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[3] * ch->finalvol * 127.0f);
-                    SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown7 =
+                    SndDrvPs2.pvoicetable->Unknown020[ch->voices[i] + 0x18].Unknown7 =
                         (signed char)(SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[2] * ch->finalvol * 127.0f);
                 }
             }
@@ -1212,7 +1212,7 @@ void SNDPLATFORM_setvol(int key)
         sc = ch->finalvol * (float)ch->drylevel * 0.0078740157186985016f;
         for (i = 0; i < ch->numchan; i++) {
             for (j = 0; j < outputCount; j++) {
-                SndDrvPs2.Unknown0CB0->Unknown1A0[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown6[j] =
+                SndDrvPs2.pvoicetable->Unknown1A0[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown6[j] =
                     (signed char)(sc * SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].balances[j] * 127.0f);
             }
         }
@@ -1241,14 +1241,14 @@ void SNDPLATFORM_setdrylevel(int idx)
     if (channel->rendermode & 8) {
         for (i = 0; i < channel->numchan; i++) {
             if (channel->drylevel)
-                SndDrvPs2.Unknown0CB0->Unknown008 |= (long)1 << channel->voices[i];
+                SndDrvPs2.pvoicetable->Unknown008 |= (long)1 << channel->voices[i];
             else
-                SndDrvPs2.Unknown0CB0->Unknown008 &= ~((long)1 << channel->voices[i]);
+                SndDrvPs2.pvoicetable->Unknown008 &= ~((long)1 << channel->voices[i]);
             if (sndgs.sso.set.outputspdifmode == 2) {
                 if (channel->drylevel)
-                    SndDrvPs2.Unknown0CB0->Unknown008 |= (long)1 << (channel->voices[i] + 0x18);
+                    SndDrvPs2.pvoicetable->Unknown008 |= (long)1 << (channel->voices[i] + 0x18);
                 else
-                    SndDrvPs2.Unknown0CB0->Unknown008 &= ~((long)1 << (channel->voices[i] + 0x18));
+                    SndDrvPs2.pvoicetable->Unknown008 &= ~((long)1 << (channel->voices[i] + 0x18));
             }
         }
     } else if (channel->rendermode & 0x100) {
@@ -1335,10 +1335,10 @@ void SNDI_mutexalloc()
     volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
 
     snddrvmutexparam.maxCount = 20;
-    state->Unknown1B14 = -1;
+    state->mutexowner = -1;
     snddrvmutexparam.initCount = 1;
-    state->Unknown1B18 = 0;
-    state->Unknown1B10 = CreateSema(&snddrvmutexparam);
+    state->mutexlocks = 0;
+    state->mutex = CreateSema(&snddrvmutexparam);
 }
 #endif
 
@@ -1347,7 +1347,7 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDI_mutexfree__Fv);
 void SNDI_mutexfree()
 {
     volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
-    DeleteSema(state->Unknown1B10);
+    DeleteSema(state->mutex);
 }
 #endif
 
@@ -1358,12 +1358,12 @@ void SNDI_mutexlock()
     int thread = GetThreadId();
     volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
 
-    if (state->Unknown1B14 == thread) {
-        state->Unknown1B18++;
+    if (state->mutexowner == thread) {
+        state->mutexlocks++;
     } else {
-        WaitSema(state->Unknown1B10);
-        state->Unknown1B14 = thread;
-        state->Unknown1B18++;
+        WaitSema(state->mutex);
+        state->mutexowner = thread;
+        state->mutexlocks++;
     }
 }
 #endif
@@ -1374,15 +1374,15 @@ void SNDI_mutexunlock()
 {
     int thread = GetThreadId();
     volatile SNDPLATFORMSTATE* state = &SndDrvPs2;
-    if (state->Unknown1B14 == thread) {
-        state->Unknown1B18--;
-        if (state->Unknown1B18 == 0) {
-            state->Unknown1B14 = -1;
+    if (state->mutexowner == thread) {
+        state->mutexlocks--;
+        if (state->mutexlocks == 0) {
+            state->mutexowner = -1;
         }
     }
     volatile SNDPLATFORMSTATE* after = &SndDrvPs2;
-    if (after->Unknown1B18 <= 0) {
-        SignalSema(after->Unknown1B10);
+    if (after->mutexlocks <= 0) {
+        SignalSema(after->mutex);
     }
 }
 #endif
@@ -1448,9 +1448,9 @@ void SNDDRV_reverbmode(unsigned int setting)
         setting = 7;
     }
     SndDrvPs2.Unknown1A9E = (0x200000 - sndreverbmemsize[setting]) >> 6;
-    SndDrvPs2.Unknown0CB0->Unknown010 = setting;
-    SndDrvPs2.Unknown0CB0->Unknown011 = sndgs.fxbus2[0].Unknown04.Byte;
-    SndDrvPs2.Unknown0CB0->Unknown012 = sndgs.fxbus2[0].Unknown08.Byte;
+    SndDrvPs2.pvoicetable->Unknown010 = setting;
+    SndDrvPs2.pvoicetable->Unknown011 = sndgs.fxbus2[0].Unknown04.Byte;
+    SndDrvPs2.pvoicetable->Unknown012 = sndgs.fxbus2[0].Unknown08.Byte;
 }
 #endif
 
@@ -1494,9 +1494,9 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_setfxpair);
 // With the 8 bit of the flags set, copies bus 2's two floats (times 32767) into the voice table.
 void SNDDRV_setfxpair(int unknown, int flags)
 {
-    if (SndDrvPs2.Unknown0CB0 != 0 && (flags & 0x8)) {
-        SndDrvPs2.Unknown0CB0->Unknown014 = (int)(D_0050AB08[0].Pair.Unknown00 * 32767.0f);
-        SndDrvPs2.Unknown0CB0->Unknown016 = (int)(D_0050AB08[0].Pair.Unknown04 * 32767.0f);
+    if (SndDrvPs2.pvoicetable != 0 && (flags & 0x8)) {
+        SndDrvPs2.pvoicetable->Unknown014 = (int)(D_0050AB08[0].Pair.Unknown00 * 32767.0f);
+        SndDrvPs2.pvoicetable->Unknown016 = (int)(D_0050AB08[0].Pair.Unknown04 * 32767.0f);
     }
 }
 #endif
@@ -1701,11 +1701,11 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patchHeader, void* bank, int key, in
             SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18 =
                 *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
             SndDrvPs2.Unknown1AB8 += 0x800000;
-            SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i]].Unknown0 =
+            SndDrvPs2.pvoicetable->Unknown020[ch->voices[i]].Unknown0 =
                 SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18 | SndDrvPs2.Unknown1AB8;
             SndDrvPs2.Unknown83C[ch->voices[i]].Unknown4 = SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18;
             if (sndgs.sso.set.outputspdifmode == 2) {
-                SndDrvPs2.Unknown0CB0->Unknown020[ch->voices[i] + 0x18].Unknown0 =
+                SndDrvPs2.pvoicetable->Unknown020[ch->voices[i] + 0x18].Unknown0 =
                     SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18 | SndDrvPs2.Unknown1AB8;
                 SndDrvPs2.Unknown83C[ch->voices[i] + 0x18].Unknown4 =
                     SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18;
@@ -1719,7 +1719,7 @@ int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patchHeader, void* bank, int key, in
             SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18 =
                 *patchHeader->paudioramaddr + (patchHeader->sampleoffset[i] - patchHeader->sampleoffset[0]);
             SndDrvPs2.Unknown1AB8 += 0x800000;
-            SndDrvPs2.Unknown0CB0->Unknown1A0[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown0 =
+            SndDrvPs2.pvoicetable->Unknown1A0[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown0 =
                 SndDrvPs2.UnknownE8C.Unknown0C[ch->voices[i]].Unknown18 | SndDrvPs2.Unknown1AB8;
             SndDrvPs2.Unknown9BC[ch->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = 0;
         }
@@ -1833,33 +1833,33 @@ void SNDDRV_startnexttransfer(int inInterrupt)
     int i;
     SNDDRVTRANSFER* chosen;
     for (i = 0; i < 28; i++) {
-        SNDDRVTRANSFER* entry = &SndDrvPs2.Unknown0CC8[i];
-        if (entry->Unknown0 != 0) {
+        SNDDRVTRANSFER* entry = &SndDrvPs2.transfers[i];
+        if (entry->id != 0) {
             count++;
-            if (priority < entry->UnknownE) {
-                SndDrvPs2.Unknown0CC1 = i;
-                best = entry->Unknown0;
-                priority = entry->UnknownE;
-            } else if (entry->UnknownE == priority && entry->Unknown0 < best) {
-                SndDrvPs2.Unknown0CC1 = i;
-                best = entry->Unknown0;
+            if (priority < entry->priority) {
+                SndDrvPs2.nexttransfer = i;
+                best = entry->id;
+                priority = entry->priority;
+            } else if (entry->priority == priority && entry->id < best) {
+                SndDrvPs2.nexttransfer = i;
+                best = entry->id;
             }
-            if (count >= (signed char)SndDrvPs2.Unknown0CC0) {
+            if (count >= (signed char)SndDrvPs2.numtransfers) {
                 break;
             }
         }
     }
-    chosen = &SndDrvPs2.Unknown0CC8[(signed char)SndDrvPs2.Unknown0CC1];
-    SndDrvPs2.Unknown0CC4 = sndgs.audiotick;
-    SNDDRV_sendblock((void*)chosen->Unknown4, SndDrvPs2.Unknown0E8C[0].Unknown0, chosen->UnknownC, inInterrupt);
-    SndDrvPs2.Unknown0CC2 = 1;
+    chosen = &SndDrvPs2.transfers[(signed char)SndDrvPs2.nexttransfer];
+    SndDrvPs2.transferstart = sndgs.audiotick;
+    SNDDRV_sendblock((void*)chosen->src, SndDrvPs2.Unknown0E8C[0].Unknown0, chosen->size, inInterrupt);
+    SndDrvPs2.transferactive = 1;
     snddrvrequest.Command = 0x30;
     snddrvrequest.Unknown10 = 1;
-    snddrvrequest.Key = chosen->Unknown0;
+    snddrvrequest.Key = chosen->id;
     snddrvrequest.Staging = (int)SndDrvPs2.Unknown0E8C[0].Unknown0;
-    snddrvrequest.Size = chosen->Unknown8;
-    snddrvrequest.Length = chosen->UnknownC;
-    snddrvrequest.Priority = chosen->UnknownE;
+    snddrvrequest.Size = chosen->dst;
+    snddrvrequest.Length = chosen->size;
+    snddrvrequest.Priority = chosen->priority;
     if (inInterrupt != 0) {
         isceSifSendCmd(0, &snddrvrequest, 0x30, 0, 0, 0);
         return;
@@ -1882,7 +1882,7 @@ void SNDDRV_kicktransfers(int arg)
             __asm__ volatile("mfc0 %0, $12" : "=r"(status));
         } while (status & 0x10000);
     }
-    if (SndDrvPs2.Unknown0CC2 == 0 && ((int)SndDrvPs2.Unknown0CC0 << 24) > 0) {
+    if (SndDrvPs2.transferactive == 0 && ((int)SndDrvPs2.numtransfers << 24) > 0) {
         SNDDRV_startnexttransfer(arg);
     }
     if (arg == 0) {
@@ -1909,27 +1909,27 @@ int SNDDRV_queuetransfer(int location, int source, int dest, int size, int prior
         asm volatile("sync.p");
         asm volatile("mfc0 %0, $12" : "=r"(status));
     } while (status & 0x10000);
-    SndDrvPs2.Unknown0CBC++;
-    if (SndDrvPs2.Unknown0CBC == 0) {
-        SndDrvPs2.Unknown0CBC = 1;
+    SndDrvPs2.lasttransferid++;
+    if (SndDrvPs2.lasttransferid == 0) {
+        SndDrvPs2.lasttransferid = 1;
     }
     if (location == 0x100) {
         SNDDRV_sendblock((void*)source, (void*)dest, size, 0);
         asm volatile("ei");
-        return SndDrvPs2.Unknown0CBC;
+        return SndDrvPs2.lasttransferid;
     }
     for (i = 0; i < 28; i++) {
-        slot = &SndDrvPs2.Unknown0CC8[i];
-        if (slot->Unknown0 == 0) {
-            SndDrvPs2.Unknown0CC0++;
-            slot->Unknown0 = SndDrvPs2.Unknown0CBC;
-            slot->Unknown4 = source;
-            slot->Unknown8 = dest;
-            slot->UnknownC = size;
-            slot->UnknownE = priority;
+        slot = &SndDrvPs2.transfers[i];
+        if (slot->id == 0) {
+            SndDrvPs2.numtransfers++;
+            slot->id = SndDrvPs2.lasttransferid;
+            slot->src = source;
+            slot->dst = dest;
+            slot->size = size;
+            slot->priority = priority;
             asm volatile("ei");
             SNDDRV_kicktransfers(0);
-            return SndDrvPs2.Unknown0CBC;
+            return SndDrvPs2.lasttransferid;
         }
     }
     asm volatile("ei");
@@ -1950,7 +1950,7 @@ int SNDDRV_queuedownload(int playLoc, int source, int dest, int size, int priori
         if (!(size > 0xFFF)) {
             chunk = size;
         }
-        while (0x1C - (signed char)SndDrvPs2.Unknown0CC0 < 5) {
+        while (0x1C - (signed char)SndDrvPs2.numtransfers < 5) {
             SNDDRV_kicktransfers(0);
         }
         id = SNDDRV_queuetransfer(playLoc, source, dest, chunk, priority);
@@ -1968,11 +1968,11 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_waittransfer);
 // 500 ticks.
 int SNDDRV_waittransfer(int id)
 {
-    if ((signed char)SndDrvPs2.Unknown0CC0 > 0) {
+    if ((signed char)SndDrvPs2.numtransfers > 0) {
         int i;
         for (i = 0; i < 28; i++) {
-            if (SndDrvPs2.Unknown0CC8[i].Unknown0 == id) {
-                if (SndDrvPs2.Unknown0CC4 + 500 < sndgs.audiotick) {
+            if (SndDrvPs2.transfers[i].id == id) {
+                if (SndDrvPs2.transferstart + 500 < sndgs.audiotick) {
                     SNDDRV_startnexttransfer(0);
                 }
                 return 0;
@@ -1990,10 +1990,10 @@ void SNDDRV_transferdone(int id)
 {
     int i;
     for (i = 0; i < 0x1C; i++) {
-        if (SndDrvPs2.Unknown0CC8[i].Unknown0 == id) {
-            *(volatile unsigned char*)&SndDrvPs2.Unknown0CC2 = 0; // stored before the count, as retail
-            SndDrvPs2.Unknown0CC0--;
-            SndDrvPs2.Unknown0CC8[i].Unknown0 = 0;
+        if (SndDrvPs2.transfers[i].id == id) {
+            *(volatile unsigned char*)&SndDrvPs2.transferactive = 0; // stored before the count, as retail
+            SndDrvPs2.numtransfers--;
+            SndDrvPs2.transfers[i].id = 0;
             SNDDRV_kicktransfers(1);
             return;
         }
@@ -2049,15 +2049,15 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDDRV_clipsegment);
 void SNDDRV_clipsegment(int* start, int* count)
 {
     {
-        int lowest = SndDrvPs2.Unknown1A9A;
+        int lowest = SndDrvPs2.memlimitlow;
         int value = *start;
         if (value < lowest) {
             *start = lowest;
             *count -= lowest - value;
         }
     }
-    if (SndDrvPs2.Unknown1A9C < *start + *count) {
-        *count = SndDrvPs2.Unknown1A9C - *start;
+    if (SndDrvPs2.memlimithigh < *start + *count) {
+        *count = SndDrvPs2.memlimithigh - *start;
     }
     if (SndDrvPs2.Unknown1A9E < *start + *count) {
         *count = SndDrvPs2.Unknown1A9E - *start;
@@ -2087,41 +2087,41 @@ char* SNDPLATFORM_memalloc(int type, int size)
     if (type == 0x100) {
         return (char*)sceSifAllocIopHeap(size + 0x40);
     }
-    if (SndDrvPs2.Unknown1A98 >= D_0050A910) {
+    if (SndDrvPs2.numsegments >= D_0050A910) {
         return 0;
     }
     size += 0x3F;
     size >>= 6;
-    if (SndDrvPs2.Unknown1A98 == 0) {
-        start = SndDrvPs2.Unknown1A9A;
-        length = SndDrvPs2.Unknown1A9C - SndDrvPs2.Unknown1A9A;
+    if (SndDrvPs2.numsegments == 0) {
+        start = SndDrvPs2.memlimitlow;
+        length = SndDrvPs2.memlimithigh - SndDrvPs2.memlimitlow;
         SNDDRV_clipsegment(&start, &length);
         if (length < size) {
             return 0;
         }
     } else {
-        for (i = 0; i < SndDrvPs2.Unknown1A98; i++) {
-            segment = &SndDrvPs2.Unknown1AA0[i];
+        for (i = 0; i < SndDrvPs2.numsegments; i++) {
+            segment = &SndDrvPs2.psegments[i];
             if (i == 0) {
-                gapStart = SndDrvPs2.Unknown1A9A;
+                gapStart = SndDrvPs2.memlimitlow;
             } else {
-                prev = &SndDrvPs2.Unknown1AA0[i - 1];
-                gapStart = prev->Unknown0;
-                gapStart += prev->Unknown2;
+                prev = &SndDrvPs2.psegments[i - 1];
+                gapStart = prev->start;
+                gapStart += prev->size;
             }
             start = gapStart;
-            length = segment->Unknown0 - gapStart;
+            length = segment->start - gapStart;
             SNDDRV_clipsegment(&start, &length);
             if (length >= size) {
-                for (j = SndDrvPs2.Unknown1A98; i < j; j--) {
-                    SndDrvPs2.Unknown1AA0[j] = SndDrvPs2.Unknown1AA0[j - 1];
+                for (j = SndDrvPs2.numsegments; i < j; j--) {
+                    SndDrvPs2.psegments[j] = SndDrvPs2.psegments[j - 1];
                 }
                 goto insert;
             }
         }
-        prev = &SndDrvPs2.Unknown1AA0[i - 1];
-        start = prev->Unknown0 + prev->Unknown2;
-        length = SndDrvPs2.Unknown1A9C - start;
+        prev = &SndDrvPs2.psegments[i - 1];
+        start = prev->start + prev->size;
+        length = SndDrvPs2.memlimithigh - start;
         SNDDRV_clipsegment(&start, &length);
         if (length >= size) {
             goto insert;
@@ -2130,10 +2130,10 @@ char* SNDPLATFORM_memalloc(int type, int size)
     }
 insert:
     // A new pointer here: reusing the loop's segment makes it prefer v1 and pushes gapStart off v1.
-    SNDDRVSEGMENT* slot = &SndDrvPs2.Unknown1AA0[i];
-    slot->Unknown0 = start;
-    slot->Unknown2 = size;
-    SndDrvPs2.Unknown1A98++;
+    SNDDRVSEGMENT* slot = &SndDrvPs2.psegments[i];
+    slot->start = start;
+    slot->size = size;
+    SndDrvPs2.numsegments++;
     return (char*)(start << 6);
 }
 #endif
@@ -2150,12 +2150,12 @@ int SNDPLATFORM_memfree(int type, void* mem)
         return sceSifFreeIopHeap(mem);
     }
     address = (unsigned int)mem >> 6;
-    for (i = 0; i < SndDrvPs2.Unknown1A98; i++) {
+    for (i = 0; i < SndDrvPs2.numsegments; i++) {
         int offset = i * 4;
-        if (*(unsigned short*)((char*)SndDrvPs2.Unknown1AA0 + offset) == address) {
-            SndDrvPs2.Unknown1A98--;
-            for (; i < SndDrvPs2.Unknown1A98; i++) {
-                SndDrvPs2.Unknown1AA0[i] = SndDrvPs2.Unknown1AA0[i + 1];
+        if (*(unsigned short*)((char*)SndDrvPs2.psegments + offset) == address) {
+            SndDrvPs2.numsegments--;
+            for (; i < SndDrvPs2.numsegments; i++) {
+                SndDrvPs2.psegments[i] = SndDrvPs2.psegments[i + 1];
             }
             return 0;
         }
@@ -2171,18 +2171,18 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_memlimits__Fii);
 int SNDPLATFORM_memlimits(int low, int high)
 {
     if (low == -1) {
-        SndDrvPs2.Unknown1A9A = 0x141;
+        SndDrvPs2.memlimitlow = 0x141;
     } else {
         low = (low + 0x3F) >> 6;
         if (low < 0x141) return -8;
-        SndDrvPs2.Unknown1A9A = low;
+        SndDrvPs2.memlimitlow = low;
     }
     if (high == -1) {
-        SndDrvPs2.Unknown1A9C = 0x8000;
+        SndDrvPs2.memlimithigh = 0x8000;
     } else {
         high = (high + 0x3F) >> 6;
         if (high > 0x8000) return -8;
-        SndDrvPs2.Unknown1A9C = high;
+        SndDrvPs2.memlimithigh = high;
     }
     return 0;
 }
@@ -2202,27 +2202,27 @@ int SNDDRV_memlargest(int* out)
     SNDDRVSEGMENT* seg;
     SNDDRVSEGMENT* prev;
 
-    if (SndDrvPs2.Unknown1A98 == 0) {
-        start = SndDrvPs2.Unknown1A9A;
-        length = SndDrvPs2.Unknown1A9C - SndDrvPs2.Unknown1A9A;
+    if (SndDrvPs2.numsegments == 0) {
+        start = SndDrvPs2.memlimitlow;
+        length = SndDrvPs2.memlimithigh - SndDrvPs2.memlimitlow;
         SNDDRV_clipsegment(&start, &length);
         best = length;
         *out = start;
     } else {
-        for (i = 0; i < SndDrvPs2.Unknown1A98; i++) {
-            seg = &SndDrvPs2.Unknown1AA0[i];
+        for (i = 0; i < SndDrvPs2.numsegments; i++) {
+            seg = &SndDrvPs2.psegments[i];
             if (i == 0) {
-                start = seg->Unknown0;
-                length = seg->Unknown0 - 321;
+                start = seg->start;
+                length = seg->start - 321;
                 SNDDRV_clipsegment(&start, &length);
                 if (best < length) {
                     best = length;
                     *out = start;
                 }
             } else {
-                prev = &SndDrvPs2.Unknown1AA0[i - 1];
-                start = prev->Unknown0 + prev->Unknown2;
-                length = seg->Unknown0 - start;
+                prev = &SndDrvPs2.psegments[i - 1];
+                start = prev->start + prev->size;
+                length = seg->start - start;
                 SNDDRV_clipsegment(&start, &length);
                 if (best < length) {
                     best = length;
@@ -2230,8 +2230,8 @@ int SNDDRV_memlargest(int* out)
                 }
             }
         }
-        prev = &SndDrvPs2.Unknown1AA0[i - 1];
-        start = prev->Unknown0 + prev->Unknown2;
+        prev = &SndDrvPs2.psegments[i - 1];
+        start = prev->start + prev->size;
         length = SndDrvPs2.Unknown1A9E - start;
         SNDDRV_clipsegment(&start, &length);
         if (best < length) {
@@ -2247,13 +2247,13 @@ int SNDDRV_memlargest(int* out)
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_filteradd);
 #ifdef SKIP_ASM
 // Adds a custom filter to each of a channel's software-mixer voices; -7 for other render kinds.
-int SNDPLATFORM_filteradd(int index, SNDSTREAMENTRY* filter)
+int SNDPLATFORM_filteradd(int index, SNDFILTERDEF* filter)
 {
     CHANPUB* entry = &sndgs.chan[index];
     if (entry->rendermode & 4) {
         int i;
         for (i = 0; i < entry->numchan; i++) {
-            MIX_filteradd(entry->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), i, (SNDFILTERDEF*)filter);
+            MIX_filteradd(entry->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), i, filter);
         }
         return 0;
     }

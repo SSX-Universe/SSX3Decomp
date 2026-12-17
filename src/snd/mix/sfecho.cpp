@@ -28,13 +28,13 @@ int SFILTER_echo(void* pstate, int n, void* psrc, void* pdst, int requester)
     dst = dstBuf;
     rem = n;
     if (rem > 0) {
-        int size = self->Length;
+        int size = self->bufsamples;
         do {
             int pos;
-            if (!(self->Position < size))
-                self->Position = 0;
-            pos = self->Position;
-            chunk = self->Length - pos;
+            if (!(self->sampleindex < size))
+                self->sampleindex = 0;
+            pos = self->sampleindex;
+            chunk = self->bufsamples - pos;
             if (rem < chunk)
                 chunk = rem;
             __asm__ volatile(
@@ -87,9 +87,9 @@ int SFILTER_echo(void* pstate, int n, void* psrc, void* pdst, int requester)
                 "bne $6, $7, 1b\n\t"
                 "addi $5, $5, 0x40\n\t"
                 ".set pop\n"
-                : : "r"(chunk), "r"(&self->Levels[0]), "r"(self->Delay + pos), "r"(src), "r"(dst)
+                : : "r"(chunk), "r"(&self->fblevels), "r"(self->pdelaybuf + pos), "r"(src), "r"(dst)
                 : "$4", "$5", "$6", "$7", "$8", "memory");
-            self->Position = pos + chunk;
+            self->sampleindex = pos + chunk;
             rem -= chunk;
             src += chunk;
             dst += chunk;
@@ -105,10 +105,10 @@ INCLUDE_ASM("snd/mix/sfecho", SFILTER_echorestore__FPv);
 void SFILTER_echorestore(void* pstate)
 {
     ECHOSTATE* self = (ECHOSTATE*)pstate;
-    if (self->Alloc) {
-        SNDMEMI_free(self->Alloc);
-        self->Alloc = 0;
-        self->Delay = 0;
+    if (self->punaligneddelaybuf) {
+        SNDMEMI_free(self->punaligneddelaybuf);
+        self->punaligneddelaybuf = 0;
+        self->pdelaybuf = 0;
     }
 }
 #endif
@@ -124,8 +124,8 @@ int SFILTER_createECHO(ECHOSTATE* self)
     self->sfn.pfnprev1 = 0;
     self->sfn.pfnprev2 = 0;
     self->sfn.clean = 0;
-    self->Alloc = 0;
-    self->Delay = 0;
+    self->punaligneddelaybuf = 0;
+    self->pdelaybuf = 0;
     return 0;
 }
 #endif
@@ -148,15 +148,15 @@ void SFILTER_modifyECHO(ECHOSTATE* self, int* pparams)
     int bytes;
     unsigned int aligned;
     SFILTER_echorestore(self);
-    self->Levels[0] = (float)first * 0.00787401572f;
-    self->Levels[1] = -self->Levels[0];
+    self->fblevels = (float)first * 0.00787401572f;
+    self->fbneglevels = -self->fblevels;
     words = SNDI_findmult16(second, third);
     bytes = words << 2;
-    self->Length = words;
-    self->Alloc = SNDMEMI_allocz(bytes + 0x10);
-    aligned = ((unsigned int)self->Alloc + 0xF) >> 4 << 4;
-    self->Delay = (float*)aligned;
+    self->bufsamples = words;
+    self->punaligneddelaybuf = SNDMEMI_allocz(bytes + 0x10);
+    aligned = ((unsigned int)self->punaligneddelaybuf + 0xF) >> 4 << 4;
+    self->pdelaybuf = (float*)aligned;
     memset((void*)aligned, 0, bytes);
-    self->Position = 0;
+    self->sampleindex = 0;
 }
 #endif

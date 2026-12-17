@@ -18,9 +18,9 @@ SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle)
         return 0;
     }
     // The requests are walked as plain list nodes: a request's own next pointer is volatile.
-    for (node = reinterpret_cast<SNDLINKNODE*>(stream->Unknown11C); node != 0; node = node->pnext) {
+    for (node = stream->allocatedrequests.phead; node != 0; node = node->pnext) {
         request = reinterpret_cast<SNDSTREAMREQUEST*>(node);
-        if (request->handle == handle) {
+        if (request->sndrequesthandle == handle) {
             break;
         }
     }

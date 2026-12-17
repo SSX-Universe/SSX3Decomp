@@ -217,7 +217,7 @@ struct PATHTRACK {
     /* 0x24 */ int Latency;                 // set by PATH_latency; the master track search takes it as the play
                                             // position (largest wins), the service as a look-ahead (in ms)
     /* 0x28 */ char Unknown28[4];
-    /* 0x2C */ short Unknown2C;             // the node being looped, -1 when none
+    /* 0x2C */ short LoopNode;              // descriptive: the node being looped, -1 when none
     /* 0x2E */ signed char Unknown2E;
     /* 0x2F */ unsigned char Streamed;      // serviced on the 'B' pass instead of the task pass; set when the track
                                             // follows another
@@ -243,7 +243,7 @@ struct PATHTRACK {
     /* 0x100 */ int State;             // what PATHI_trackstatus works out (2 when created)
     /* 0x104 */ unsigned int SubBankSizeA; // the loaded sub-banks' sizes
     /* 0x108 */ unsigned int SubBankSizeB;
-    /* 0x10C */ unsigned int Unknown10C;   // when to look again
+    /* 0x10C */ unsigned int RetryTime;    // descriptive: when to look again (ms), 0 when not waiting
 };
 typedef char PATHTRACK_size_check[sizeof(PATHTRACK) == 0x110 ? 1 : -1];
 
@@ -263,7 +263,7 @@ struct PATHPROJECT {
     /* 0x00C */ unsigned int ServiceStep;    // the service period of the task pass (PATH_setprojectparms' first)
     /* 0x010 */ unsigned int ServiceStepB;   // and of the 'B' pass (PATH_setprojectparms' second)
     /* 0x014 */ PATHFADESETTING Fades[3];    // volume, effect send, dry level
-    /* 0x02C */ char Unknown2C;              // the controller new tracks start with
+    /* 0x02C */ char DefaultController;      // descriptive: the controller new tracks start with
     /* 0x02D */ char Unknown02D[3];
     /* 0x030 */ unsigned int Handle;         // the class (bits 28-31) and group (bits 24-27) bits
     /* 0x034 */ PathMapHeader* Map;          // the path map data, 0 while the slot is free

@@ -453,7 +453,7 @@ unsigned int RCMP::Ps2AvPlayer::SyncedAudioTime()
     if (Unknown54 != 0) {
         SNDSYS_entercritical();
         SNDSTRM_status(static_cast<Ps2AudioPlayer*>(Unknown00)->Stream, &stream);
-        SNDSTRM_requeststatus(stream.CurrentRequest, &request);
+        SNDSTRM_requeststatus(stream.currentrequest, &request);
         SNDSYS_leavecritical();
         int audioTime = request.currenttime - SNDPROFILE_outputlatency();
         if (Unknown50 < audioTime) {

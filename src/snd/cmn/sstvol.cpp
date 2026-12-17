@@ -10,7 +10,7 @@ int SNDSTRM_vol(int handle, int volume)
     if (stream == 0) {
         return -8;
     }
-    stream->Unknown0EC = volume;
+    stream->po.vol = volume;
     SNDvol(stream->shandle, volume);
     return 0;
 }
