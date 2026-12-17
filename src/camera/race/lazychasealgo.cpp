@@ -5,6 +5,7 @@
 #include "scripter/scriptobjcam.h"
 #include "scripter/scriptentity.h"
 #include "camera/cameraalgorithms.h"
+#include "camera/race/lazychasealgo.h"
 #include "ai/rider.h"
 #include "camera/cameratarget.h"
 #include "eamath.h"

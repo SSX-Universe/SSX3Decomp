@@ -18,6 +18,7 @@ animation/animdatabase
 animation/animsequencer
 animation/dcmpmain
 animation/mdfarchive
+animation/rideranimbase
 av/ps2/ps2audioplayer
 av/ps2/ps2avplayer
 be/bedbbolt
@@ -37,10 +38,16 @@ bx/dynamicmem_tail2
 bx/hashname
 bx/math3d
 bx/md5
+bx/memblockman
 bx/meminfoman
+bx/memman
 bx/vu0state
 camera/cameraalgolist
 camera/camerastatics
+camera/race/fromfrontchasealgo
+camera/race/idlechasealgo
+camera/race/lazychasealgo
+camera/race/lookbackchasealgo
 camera/race/midslightsidechasealgo
 camera/race/racecontroller
 decoder/cmn/rcmpbase

@@ -2,6 +2,7 @@
 #include "bx/memman.h"
 #include "animation/animdatabase.h"
 #include "animation/dcmpmain.h"
+#include "ai/rideranim.h"
 #include "filesys.h"
 #include <string.h>
 
@@ -182,4 +183,7 @@ INCLUDE_RODATA("animation/animdatabase", D_00489D50);
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 cAnimDataBase* cAnimDataBase::TheAnimDataBase = 0;
+// cRiderAnimBase's static member is defined here, not in animation/rideranimbase: retail has it right after
+// TheAnimDataBase (0x004A3DFC), in this unit's 4-aligned small data, before rideranimbase's 8-aligned strings.
+cAIAnimEventMap* cRiderAnimBase::AIAnimEventMap = 0;
 #endif

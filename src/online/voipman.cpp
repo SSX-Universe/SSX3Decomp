@@ -237,54 +237,6 @@ void func_002670C8(tList* self)
 }
 #endif
 
-INCLUDE_RODATA("online/voipman", _vt$12cGameConnMan);
-
-INCLUDE_RODATA("online/voipman", _vt$8cConnMan);
-
-INCLUDE_RODATA("online/voipman", _vt$11cChallenger);
-
-INCLUDE_RODATA("online/voipman", _vt$Q26online14tUserInfoEvent);
-
-INCLUDE_RODATA("online/voipman", _vt$18tSetupSettingEvent);
-
-INCLUDE_RODATA("online/voipman", _vt$14tSetupRowEvent);
-
-INCLUDE_RODATA("online/voipman", D_00481170);
-
-INCLUDE_RODATA("online/voipman", D_00481190);
-
-INCLUDE_RODATA("online/voipman", D_004811B0);
-
-INCLUDE_RODATA("online/voipman", D_004811D0);
-
-INCLUDE_RODATA("online/voipman", D_004811F0);
-
-INCLUDE_RODATA("online/voipman", D_00481210);
-
-INCLUDE_RODATA("online/voipman", D_00481230);
-
-INCLUDE_RODATA("online/voipman", D_00481250);
-
-INCLUDE_RODATA("online/voipman", D_00481270);
-
-INCLUDE_RODATA("online/voipman", D_00481290);
-
-INCLUDE_RODATA("online/voipman", D_004812B0);
-
-INCLUDE_RODATA("online/voipman", _vt$13cDSockChannel);
-
-INCLUDE_RODATA("online/voipman", _vt$12cCommChannel);
-
-INCLUDE_RODATA("online/voipman", D_00481370);
-
-INCLUDE_RODATA("online/voipman", D_00481380);
-
-INCLUDE_RODATA("online/voipman", D_00481390);
-
-INCLUDE_RODATA("online/voipman", D_004813A0);
-
-INCLUDE_RODATA("online/voipman", D_004813B0);
-
 #ifdef SKIP_ASM
 // .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
 class cVoipMan* VoipMan = 0;

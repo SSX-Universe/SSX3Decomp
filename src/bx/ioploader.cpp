@@ -12,6 +12,7 @@
 char D_004A3E98[] = "%s%s%s";
 char D_004A3EA0[] = ";1";
 char D_004A3EA8[] = "dev9x:";
+char D_004A3EB0[] = "dev9";
 #endif
 
 INCLUDE_ASM("bx/ioploader", init__10tIopLoader);
