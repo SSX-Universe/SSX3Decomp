@@ -1137,6 +1137,20 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   locals (99.90%), `t4Vector v(*reinterpret_cast<const t3Vector*>(data), 0.0f)` (99.90%). The sched1 dump shows our
   stores in y, x, z order with uids x 665 < y 667 < z 669 (the constructor's order), so retail's z-before-x needs
   another insn order at sched1 with x still the first local-alloc quantity.
+- **2026-12-17 (DecodeQuat helper, ~15 compiles, no gain):** the PSP gives no lead: its DecodeQuat (0x301DB0) is a
+  hand-written VFPU leaf (`lw t1/t2/t3, 0/4/8(a1)` then VFPU code), and getFrameRoot/blend just call it with the
+  float pointer; no tquat/tQuaternion constructor or `set` is involved. New forms, all no better: `t4Vector v;
+  v = t4Vector(...)` (adds an lq/sq temp copy), `tQuaternion v(0.0f, data[0], data[1], data[2])`, `tQuaternion
+  v(0.0f, *(const t3Vector*)data)`, `t4Vector v(*(const t3Vector*)data, 0.0f)`, `t4Vector v(*(const
+  t2Vector*)data, data[2], 0.0f)` (with and without a z local), a `const t4Vector&` bound to the temporary, an
+  aligned `float[4]` initialiser (ldl/sdl copy), DecodeQuat taking three floats, and the PSP's `chan += 3` before
+  the second getFramePartData. Cause, from the gcc-2.95.3 sources (~/gcc-src, local-alloc.c QTY_CMP_PRI, haifa
+  rank_for_schedule) and a small simulator of sched1 -> local-alloc -> sched2 for the six loads/stores plus the w
+  store: with three pseudos of equal refs (each 2 x loop depth) no emission order, aliased or not, gives retail's
+  y, z, x stores with x = f0 (nor July 17's x, z, y with y = f0, nor blend's). Retail's sched1 chain must have had
+  one extra insn between the z and x loads (then the lives are y 4, z 4, x 3: x f0, y f1, z f2, and sched2 by
+  luid gives y, z, x), or x's pseudo had more refs (a copy tied by combine_regs adds its refs); whatever it was
+  is gone from the final code (a tied float copy reload deletes, or a USE/CLOBBER). No source form for it found.
 - **2026-12-17 (helper, round 3, no gain):** `t4Vector v(data[0], y, z, 0.0f)` with only y and z as locals (99.96%, same diff); member writes without locals in retail's order (`v.y = data[1]; v.z = data[2]; v.x = data[0]; v.w = 0.0f;`) give retail's load and store order but y the first register (99.91%). Retail's x = f0 needs x's pseudo to have the shortest life in sched1's order (load x placed after the y and z stores) or more refs; no source form found.
 - **2026-12-17 (helper, 99.90% -> 99.96%):** DecodeQuat reads its input into `y`, `z`, `x` locals in that order
   and builds the vector from them: retail's y, z, x loads and registers (x f0, y f1, z f2). Left: the stores come
@@ -1285,6 +1299,13 @@ written (user-reviewed 2026-12-10); the real current-buffer variable is unconfir
   in OffsetBlend's address, the a5/a6/a7 names of the bone-loop bases and `MorphChannels + offset` operand order.
   No gain: `tquat* target` (99.25%, QuaternionBlend then copies), z/y/x locals in DecodeQuat (99.86%), member writes
   y/z/x (99.22%), `MorphChannels[morphOffset + k]` (97.46%), `MorphChannels + morphOffset` (99.86%).
+## animation/animmodel: blend__10cAnimModeliPC15tAnimBlendFrameb (99.10%)
+- **2026-12-17 (DecodeQuat helper, no gain):** same forms as getFrameRoot's 2026-12-17 DecodeQuat note, none
+  better here. In blend the channel loads may alias the input temp (sched1 has anti deps from the stores to all
+  three loads), so the stores always follow all loads; with equal-ref pseudos retail's z, y, x loads and y, z, x
+  stores give y the first register, so retail's x = f0 needs the same extra insn or extra refs as getFrameRoot.
+  The `t3Vector`/`t2Vector` reference forms interleave loads and stores here (they read through the channel
+  pointer after a store that may alias).
 - **2026-12-17 (helper, 97.46% -> 99.10%):** the two part loops written with the PSP's accessors: `numParts =
   db->getNumFrameParts(sf.AnimID)` and `partID = db->getFramePartID(sf.AnimID, p)` (cAnimDataBase forwards to
   getSource(id.SourceID) and cAdfDataSource::getNumFrameParts/getFramePartID; the PSP build calls all of them,
