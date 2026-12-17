@@ -16,8 +16,8 @@ public:
 
     // One of the eight keyboards the library can report. Size 0x8C.
     struct tKeyboard {
-        /* 0x00 */ int Unknown00; // the key ring's count (cleared by clearKeys)
-        /* 0x04 */ int Unknown04; // the key ring's read position
+        /* 0x00 */ int Count; // the key ring's count (cleared by clearKeys); descriptive name
+        /* 0x04 */ int ReadPos; // the key ring's read position; descriptive name
         /* 0x08 */ unsigned char Keys[64][2]; // the ring: the reader's two translated bytes per key
         // Bit 0: connected (the lobby login reports it); bits 1-3: the first LED bit of the last read;
         // cKeyboardPopup starts with caps on when bit 1 of the first is set. Bit 4: shift is down.

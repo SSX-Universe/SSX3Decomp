@@ -14,7 +14,7 @@ struct tBoltOnSlot {
     tBoltOnSlot();
 
     /* 0x0 */ int mEmitterSlot; // cAttachedEmitterFX's slot, or -1
-    /* 0x4 */ int Unknown4;     // the second argument of cAttachedEmitterFX::addEmitter
+    /* 0x4 */ int mBone;     // the second argument of cAttachedEmitterFX::addEmitter; descriptive name
     /* 0x8 */ int mType;        // its first argument
 };
 
@@ -24,15 +24,15 @@ class cBoltOnFXInterface {
 public:
     cBoltOnFXInterface(cRider* rider, cAttachedEmitterFX* emitters);
     cBoltOnFXInterface(cFERider* rider, cAttachedEmitterFX* emitters);
-    void BoltOnsHaveBeenUpdated(); // sets Unknown00
+    void BoltOnsHaveBeenUpdated(); // sets mBoltOnsUpdated
     void resetSlots();                       // marks every slot free
     int findSlot(int type, int unknown);   // the slot running that effect, else starts it
     int addSlot(int type, int unknown);   // starts the effect in a free slot; returns the slot, or 0
     // Starts the effects of the rider's fitted bolt-ons and stops the rest (updateBoltOnFX calls it
-    // while Unknown00 is set).
+    // while mBoltOnsUpdated is set).
     void assignCharBolts();
 
-    /* 0x00 */ int Unknown00; // set to 1
+    /* 0x00 */ int mBoltOnsUpdated; // set to 1; descriptive name
     /* 0x04 */ cRider* mRider;
     /* 0x08 */ cFERider* mFERider;
     /* 0x0C */ cAttachedEmitterFX* mAttachedEmitterFX; // July 17 name ("mAttachedEmitterFX!=NULL", read at 0xC there)
@@ -44,7 +44,7 @@ public:
 // Inline bodies (their out-of-line copies are in inline/boltonfxinterface_2F81E0).
 inline void cBoltOnFXInterface::BoltOnsHaveBeenUpdated()
 {
-    Unknown00 = 1;
+    mBoltOnsUpdated = 1;
 }
 
 #endif /* VISUALFX_BOLTONFXINTERFACE_H */

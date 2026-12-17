@@ -86,7 +86,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x9C */ float Unknown9C; // seconds since the screen opened
+    /* 0x9C */ float mTimeOpen; // seconds since the screen opened; descriptive name
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 
@@ -104,7 +104,7 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x9C */ float Unknown9C; // seconds since the screen opened
+    /* 0x9C */ float mTimeOpen; // seconds since the screen opened; descriptive name
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 

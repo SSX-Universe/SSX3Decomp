@@ -1531,7 +1531,7 @@ void cDebugLobbyScreen::updateConnect()
             break;
         case 16:
             if (cCommSystem::mCommSystem->isChannelConnected(RaceChannel)) {
-                cGameComm::construct(RaceChannel, LobbyMan::mLobbyMan->UnknownB4);
+                cGameComm::construct(RaceChannel, LobbyMan::mLobbyMan->ishost);
                 SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
                 unsigned int address;
                 cCommSystem::mCommSystem->netConnLocalAddr(&address);
@@ -1566,14 +1566,14 @@ void cDebugLobbyScreen::startNetworkRace()
 
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     cBENetworkInterface::networkOpt.bIsNetworkGame = true;
-    cBENetworkInterface::networkOpt.bIsHost = LobbyMan::mLobbyMan->UnknownB4;
+    cBENetworkInterface::networkOpt.bIsHost = LobbyMan::mLobbyMan->ishost;
     network->submit();
 
     unsigned int address;
     if (cBENetworkInterface::networkOpt.bIsHost) {
-        address = LobbyMan::mLobbyMan->UnknownAC;
+        address = LobbyMan::mLobbyMan->oppoaddr;
     } else {
-        address = LobbyMan::mLobbyMan->UnknownA8;
+        address = LobbyMan::mLobbyMan->hostaddr;
     }
     char host[256];
     sprintf(host, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
@@ -1934,25 +1934,25 @@ void cDebugLobbyScreen::draw()
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.6f));
         float y = 200.0f;
         font->text(110.0f, y, "Game:");
-        font->righttext(530.0f, y, LobbyMan::mLobbyMan->Unknown88.Unknown00);
+        font->righttext(530.0f, y, LobbyMan::mLobbyMan->match.Name);
         y += 20.0f;
         font->text(110.0f, y, "Opponent:");
-        font->righttext(530.0f, y, LobbyMan::mLobbyMan->Unknown98);
+        font->righttext(530.0f, y, LobbyMan::mLobbyMan->opponent);
         y += 20.0f;
         font->text(110.0f, y, "Host/Client:");
-        font->righttext(530.0f, y, LobbyMan::mLobbyMan->UnknownB4 ? "Host" : "Client");
+        font->righttext(530.0f, y, LobbyMan::mLobbyMan->ishost ? "Host" : "Client");
         y += 20.0f;
         font->text(110.0f, y, "Host Address:");
-        unsigned int host = LobbyMan::mLobbyMan->UnknownA8;
+        unsigned int host = LobbyMan::mLobbyMan->hostaddr;
         font->righttextf(530.0f, y, "%d.%d.%d.%d", host >> 24, (host >> 16) & 0xFF, (host >> 8) & 0xFF, host & 0xFF);
         y += 20.0f;
         font->text(110.0f, y, "Client Address:");
-        unsigned int client = LobbyMan::mLobbyMan->UnknownAC;
+        unsigned int client = LobbyMan::mLobbyMan->oppoaddr;
         font->righttextf(530.0f, y, "%d.%d.%d.%d", client >> 24, (client >> 16) & 0xFF, (client >> 8) & 0xFF,
                          client & 0xFF);
         y += 20.0f;
         font->text(110.0f, y, "Seed:");
-        font->righttextf(530.0f, y, "%d", LobbyMan::mLobbyMan->UnknownB0);
+        font->righttextf(530.0f, y, "%d", LobbyMan::mLobbyMan->matchseed);
         break;
     }
     }

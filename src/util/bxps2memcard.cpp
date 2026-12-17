@@ -88,7 +88,7 @@ void cPS2MemCard::Init()
     MEM_fill(DirName, 0, sizeof(DirName));
     for (int i = 0; i < 2; i++) {
         Devices[i].Unknown00 = 0;
-        Devices[i].Unknown04 = 0;
+        Devices[i].FreeSpace = 0;
         Devices[i].Result = 0;
         Devices[i].Formatted = 0;
         Devices[i].Changed = 0;
@@ -855,7 +855,7 @@ INCLUDE_ASM("util/bxps2memcard", ClearDeviceInfo__11cPS2MemCard);
 void cPS2MemCard::ClearDeviceInfo()
 {
     Devices[Device].Unknown00 = 0;
-    Devices[Device].Unknown04 = 0;
+    Devices[Device].FreeSpace = 0;
 }
 #endif
 
@@ -892,7 +892,7 @@ INCLUDE_ASM("util/bxps2memcard", GetFreeSpace__11cPS2MemCardi);
 #ifdef SKIP_ASM
 int cPS2MemCard::GetFreeSpace(int device)
 {
-    return Devices[device].Unknown04;
+    return Devices[device].FreeSpace;
 }
 #endif
 
@@ -1071,7 +1071,7 @@ void cPS2MemCard::Update()
         InfoPending = 0;
         Devices[InfoDevice].Result = gLastMcSyncResult;
         Devices[InfoDevice].Unknown00 = gMcInfoType;
-        Devices[InfoDevice].Unknown04 = gMcInfoFree;
+        Devices[InfoDevice].FreeSpace = gMcInfoFree;
         Devices[InfoDevice].Formatted = gMcInfoFormat;
     }
     switch (State) {
@@ -1190,7 +1190,7 @@ void cPS2MemCard::Update()
             SetBrokenFile(FileSlot);
             SetState(0x10);
         }
-        memcpy(&Files[FileSlot].Unknown6E, &Unknown0480[8], 8);
+        memcpy(&Files[FileSlot].Resv2, &Unknown0480[8], 8);
         SetState(12);
         return;
     case 12:
@@ -1459,7 +1459,7 @@ void cPS2MemCard::CleanUp()
     InfoPending = 0;
     Device = 0;
     Devices[0].Unknown00 = 0;
-    Devices[0].Unknown04 = 0;
+    Devices[0].FreeSpace = 0;
     Devices[0].Result = 0;
     Devices[0].Formatted = 0;
     Unknown003C = 0;

@@ -210,8 +210,8 @@ INCLUDE_ASM("fe/festatenetmainmenu", __23cFEStateOnlineAgreementP9cUIEngineP8cUI
 cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine* engine, cUIState* parent) : cFEStateNet(engine, parent)
 {
     mHashName = 0x43;
-    Unknown6D0 = 0;
-    Unknown6D8 = 0;
+    mpStringIDs = 0;
+    mNumShown = 0;
 }
 #endif
 
@@ -220,8 +220,8 @@ INCLUDE_ASM("fe/festatenetmainmenu", __23cFEStateOnlineAgreementP9cUIEngine);
 cFEStateOnlineAgreement::cFEStateOnlineAgreement(cUIEngine* engine) : cFEStateNet(engine, 0)
 {
     mHashName = 0x43;
-    Unknown6D0 = 0;
-    Unknown6D8 = 0;
+    mpStringIDs = 0;
+    mNumShown = 0;
 }
 #endif
 
@@ -229,8 +229,8 @@ INCLUDE_ASM("fe/festatenetmainmenu", __23cFEStateOnlineAgreement);
 #ifdef SKIP_ASM
 cFEStateOnlineAgreement::cFEStateOnlineAgreement() : cFEStateNet(0, 0)
 {
-    Unknown6D0 = 0;
-    Unknown6D8 = 0;
+    mpStringIDs = 0;
+    mNumShown = 0;
 }
 #endif
 
@@ -252,65 +252,65 @@ void cFEStateOnlineAgreement::onCreateScreen()
 
 INCLUDE_ASM("fe/festatenetmainmenu", fillAgreementText__23cFEStateOnlineAgreement);
 #ifdef SKIP_ASM
-// Fills Unknown6D0 with the string IDs of the agreement, kT_TOS000 to kT_TOS165 with the lettered parts of some
+// Fills mpStringIDs with the string IDs of the agreement, kT_TOS000 to kT_TOS165 with the lettered parts of some
 // clauses between them.
 void cFEStateOnlineAgreement::fillAgreementText()
 {
-    Unknown6D4 = 0xB2;
-    if (Unknown6D0) {
-        delete[] Unknown6D0;
-        Unknown6D0 = 0;
+    mNumStrings = 0xB2;
+    if (mpStringIDs) {
+        delete[] mpStringIDs;
+        mpStringIDs = 0;
     }
-    if (Unknown6D4) {
+    if (mNumStrings) {
         char name[0x20];
         int n = 0;
-        Unknown6D0 = new ("cFEStateOnlineAgreement", 0x100, 0) unsigned int[Unknown6D4];
+        mpStringIDs = new ("cFEStateOnlineAgreement", 0x100, 0) unsigned int[mNumStrings];
             for (int i = 0x0; i < 0x74; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
-            Unknown6D0[n++] = GetHashValue32("kT_TOS115a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS115a");
             for (int i = 0x74; i < 0x76; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
-            Unknown6D0[n++] = GetHashValue32("kT_TOS117a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS117b");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS117c");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS117d");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS117e");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS117a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS117b");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS117c");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS117d");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS117e");
             for (int i = 0x7A; i < 0x7D; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
-            Unknown6D0[n++] = GetHashValue32("kT_TOS124a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS125");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS125a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS125b");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS124a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS125");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS125a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS125b");
             for (int i = 0x7E; i < 0x81; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
-            Unknown6D0[n++] = GetHashValue32("kT_TOS128a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS128b");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS128c");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS128d");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS128e");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS129");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS130");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS130a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS130b");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS130c");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS130d");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS128a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS128b");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS128c");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS128d");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS128e");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS129");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS130");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS130a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS130b");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS130c");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS130d");
             for (int i = 0x83; i < 0x9A; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
-            Unknown6D0[n++] = GetHashValue32("kT_TOS153a");
-            Unknown6D0[n++] = GetHashValue32("kT_TOS153b");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS153a");
+            mpStringIDs[n++] = GetHashValue32("kT_TOS153b");
             for (int i = 0x9E; i < 0xA6; i++) {
                 sprintf(name, "kT_TOS%03d", i);
-                Unknown6D0[n++] = GetHashValue32(name);
+                mpStringIDs[n++] = GetHashValue32(name);
             }
     }
 }
@@ -320,9 +320,9 @@ INCLUDE_ASM("fe/festatenetmainmenu", _$_23cFEStateOnlineAgreement);
 #ifdef SKIP_ASM
 cFEStateOnlineAgreement::~cFEStateOnlineAgreement()
 {
-    if (Unknown6D0) {
-        delete[] Unknown6D0;
-        Unknown6D0 = 0;
+    if (mpStringIDs) {
+        delete[] mpStringIDs;
+        mpStringIDs = 0;
     }
 }
 #endif
@@ -331,11 +331,11 @@ INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__23cFEStateOnlineAgreement);
 #ifdef SKIP_ASM
 void cFEStateOnlineAgreement::onUpdate()
 {
-    if (Unknown6D8 < Unknown6D4 && Unknown6D0) {
+    if (mNumShown < mNumStrings && mpStringIDs) {
         cUITextScroll* scroll =
             static_cast<cUITextScroll*>(mpScreen->getObjectByHashName(GetHashValue32("AgTextScroll")));
         if (scroll) {
-            scroll->addUnicodeStringByID(Unknown6D0[Unknown6D8++]);
+            scroll->addUnicodeStringByID(mpStringIDs[mNumShown++]);
         }
     }
     cFEStateNet::onUpdate();
@@ -508,22 +508,22 @@ INCLUDE_ASM("fe/festatenetmainmenu", __25cFEStateNetQuickPlayPopupP9cUIEngineP8c
 cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup(cUIEngine* engine, cUIState* parent) : cFEStateNet(engine, parent)
 {
     mHashName = 0x48;
-    Unknown6EC = 0;
-    Unknown720[0] = 0;
-    Unknown720[1] = 0;
-    Unknown720[2] = 0;
-    Unknown720[3] = 0;
-    Unknown720[4] = 0;
-    Unknown6F8[0] = 0;
-    Unknown6F8[1] = 0;
-    Unknown6F8[2] = 0;
-    Unknown6F8[3] = 0;
-    Unknown6F8[4] = 0;
-    Unknown6F8[5] = 0;
-    Unknown6F8[6] = 0;
-    Unknown6F8[7] = 0;
-    Unknown6F8[8] = 0;
-    Unknown6F8[9] = 0;
+    mCountingDown = 0;
+    mpPairs[0] = 0;
+    mpPairs[1] = 0;
+    mpPairs[2] = 0;
+    mpPairs[3] = 0;
+    mpPairs[4] = 0;
+    mpOptionWidgets[0] = 0;
+    mpOptionWidgets[1] = 0;
+    mpOptionWidgets[2] = 0;
+    mpOptionWidgets[3] = 0;
+    mpOptionWidgets[4] = 0;
+    mpOptionWidgets[5] = 0;
+    mpOptionWidgets[6] = 0;
+    mpOptionWidgets[7] = 0;
+    mpOptionWidgets[8] = 0;
+    mpOptionWidgets[9] = 0;
 }
 #endif
 
@@ -543,10 +543,10 @@ INCLUDE_ASM("fe/festatenetmainmenu", onUpdate__25cFEStateNetQuickPlayPopup);
 #ifdef SKIP_ASM
 void cFEStateNetQuickPlayPopup::onUpdate()
 {
-    if (Unknown6EC) {
-        int count = Unknown6E8--;
+    if (mCountingDown) {
+        int count = mCountdown--;
         if (count == 0) {
-            Unknown6E8 = 30;
+            mCountdown = 30;
         }
     }
     cFEStateNet::onUpdate();
@@ -560,58 +560,58 @@ void cFEStateNetQuickPlayPopup::onWidgetCreate(cUIThing* widget)
     unsigned int hash = widget->mHashName;
     widget->setVisible(true);
     if (hash == GetHashValue32("TextOK")) {
-        Unknown6F4 = static_cast<cUIText*>(widget);
-        Unknown6F4->setUseStaticColour(true);
+        mpButtonText = static_cast<cUIText*>(widget);
+        mpButtonText->setUseStaticColour(true);
     } else if (hash == GetHashValue32("LBRanked")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         fillOnOffList(list, 1);
         list->setUseStaticColour(true);
-        Unknown6F8[5] = widget;
+        mpOptionWidgets[5] = widget;
     } else if (hash == GetHashValue32("LBRace")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         fillOnOffList(list, 1);
         list->setUseStaticColour(true);
-        Unknown6F8[6] = widget;
+        mpOptionWidgets[6] = widget;
     } else if (hash == GetHashValue32("LBBigAir")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         fillOnOffList(list, 1);
         list->setUseStaticColour(true);
-        Unknown6F8[7] = widget;
+        mpOptionWidgets[7] = widget;
     } else if (hash == GetHashValue32("LBSuperpipe")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         fillOnOffList(list, 1);
         list->setUseStaticColour(true);
-        Unknown6F8[8] = widget;
+        mpOptionWidgets[8] = widget;
     } else if (hash == GetHashValue32("LBSlopeStyle")) {
         cUIListBox* list = static_cast<cUIListBox*>(widget);
         fillOnOffList(list, 1);
         list->setUseStaticColour(true);
-        Unknown6F8[9] = widget;
+        mpOptionWidgets[9] = widget;
     } else if (hash == GetHashValue32("StaticRanked")) {
         static_cast<cUIText*>(widget)->setUseStaticColour(true);
-        Unknown6F8[0] = widget;
+        mpOptionWidgets[0] = widget;
     } else if (hash == GetHashValue32("StaticRace")) {
         static_cast<cUIText*>(widget)->setUseStaticColour(true);
-        Unknown6F8[1] = widget;
+        mpOptionWidgets[1] = widget;
     } else if (hash == GetHashValue32("StaticBigAir")) {
         static_cast<cUIText*>(widget)->setUseStaticColour(true);
-        Unknown6F8[2] = widget;
+        mpOptionWidgets[2] = widget;
     } else if (hash == GetHashValue32("StaticSuperpipe")) {
         static_cast<cUIText*>(widget)->setUseStaticColour(true);
-        Unknown6F8[3] = widget;
+        mpOptionWidgets[3] = widget;
     } else if (hash == GetHashValue32("StaticSlopeStyle")) {
         static_cast<cUIText*>(widget)->setUseStaticColour(true);
-        Unknown6F8[4] = widget;
+        mpOptionWidgets[4] = widget;
     } else if (hash == GetHashValue32("RankedPair")) {
-        Unknown720[0] = widget;
+        mpPairs[0] = widget;
     } else if (hash == GetHashValue32("RacePair")) {
-        Unknown720[1] = widget;
+        mpPairs[1] = widget;
     } else if (hash == GetHashValue32("BigAirPair")) {
-        Unknown720[2] = widget;
+        mpPairs[2] = widget;
     } else if (hash == GetHashValue32("SuperpipePair")) {
-        Unknown720[3] = widget;
+        mpPairs[3] = widget;
     } else if (hash == GetHashValue32("SlopestylePair")) {
-        Unknown720[4] = widget;
+        mpPairs[4] = widget;
     } else if (hash == GetHashValue32("TextSearching")) {
         Unknown6E4 = widget;
         widget->setVisible(false);
@@ -657,47 +657,47 @@ void cFEStateNetQuickPlayPopup::onWidgetEvent(cUIThing* widget, unsigned int eve
 {
     switch (event) {
     case cUIState::kONOPTION:
-        if (Unknown6EC == 0) {
+        if (mCountingDown == 0) {
             cFEStateNet::onWidgetEvent(widget, cUIState::kONOPTION);
         }
         return;
     case cUIState::kONNEXT: {
-        if (Unknown6F4 != widget) {
+        if (mpButtonText != widget) {
             return;
         }
-        if (Unknown6EC != 0) {
+        if (mCountingDown != 0) {
             static_cast<cUIText*>(Unknown6E4)->setUnicodeStringByID(GetHashValue32("kT_233AbortingQuickmatch"));
-            Unknown6F4->setStatic(true);
-            showOptions(!Unknown6EC);
+            mpButtonText->setStatic(true);
+            showOptions(!mCountingDown);
             LobbyMan::mLobbyMan->leaveRoom();
             return;
         }
         Unknown6F0 = 0;
-        Unknown6EC = 1;
+        mCountingDown = 1;
         showOptions(false);
         cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
         cBENetworkInterface::networkOpt.bIsRankedGame =
-            static_cast<cUIListBox*>(Unknown6F8[5])->getCurrentEntryData() != 0;
+            static_cast<cUIListBox*>(mpOptionWidgets[5])->getCurrentEntryData() != 0;
         network->submit();
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(SSXApp->BE->getInterface(kInt_Newrace));
         race->setNumberAI(0);
-        Unknown6D0[0] = static_cast<cUIListBox*>(Unknown6F8[5])->getCurrentEntryData();
-        Unknown6D0[1] = static_cast<cUIListBox*>(Unknown6F8[6])->getCurrentEntryData();
-        Unknown6D0[2] = static_cast<cUIListBox*>(Unknown6F8[7])->getCurrentEntryData();
-        Unknown6D0[3] = static_cast<cUIListBox*>(Unknown6F8[8])->getCurrentEntryData();
-        Unknown6D0[4] = static_cast<cUIListBox*>(Unknown6F8[9])->getCurrentEntryData();
-        LobbyMan::mLobbyMan->requestQuickMatch(Unknown6D0, mCurrentCtrl);
+        mpPicked[0] = static_cast<cUIListBox*>(mpOptionWidgets[5])->getCurrentEntryData();
+        mpPicked[1] = static_cast<cUIListBox*>(mpOptionWidgets[6])->getCurrentEntryData();
+        mpPicked[2] = static_cast<cUIListBox*>(mpOptionWidgets[7])->getCurrentEntryData();
+        mpPicked[3] = static_cast<cUIListBox*>(mpOptionWidgets[8])->getCurrentEntryData();
+        mpPicked[4] = static_cast<cUIListBox*>(mpOptionWidgets[9])->getCurrentEntryData();
+        LobbyMan::mLobbyMan->requestQuickMatch(mpPicked, mCurrentCtrl);
         Unknown6E4->setVisible(true);
-        Unknown6F4->setUnicodeStringByID(GetHashValue32("kT_BTNCancel"));
-        Unknown6E8 = 0x1E;
+        mpButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNCancel"));
+        mCountdown = 0x1E;
         lockOptions(true);
         return;
     }
     case cUIState::kONPREV:
-        showOptions(!Unknown6EC);
-        if (Unknown6EC != 0) {
+        showOptions(!mCountingDown);
+        if (mCountingDown != 0) {
             static_cast<cUIText*>(Unknown6E4)->setUnicodeStringByID(GetHashValue32("kT_233AbortingQuickmatch"));
-            Unknown6F4->setStatic(true);
+            mpButtonText->setStatic(true);
             LobbyMan::mLobbyMan->leaveRoom();
             return;
         }
@@ -731,21 +731,21 @@ INCLUDE_ASM("fe/festatenetmainmenu", lockOptions__25cFEStateNetQuickPlayPopupb);
 // Sets the static flag of the five static texts, the five list boxes and the five pairs.
 void cFEStateNetQuickPlayPopup::lockOptions(bool unknown)
 {
-    Unknown6F8[0]->setStatic(unknown);
-    Unknown6F8[1]->setStatic(unknown);
-    Unknown6F8[2]->setStatic(unknown);
-    Unknown6F8[3]->setStatic(unknown);
-    Unknown6F8[4]->setStatic(unknown);
-    Unknown6F8[5]->setStatic(unknown);
-    Unknown6F8[6]->setStatic(unknown);
-    Unknown6F8[7]->setStatic(unknown);
-    Unknown6F8[8]->setStatic(unknown);
-    Unknown6F8[9]->setStatic(unknown);
-    Unknown720[0]->setStatic(unknown);
-    Unknown720[1]->setStatic(unknown);
-    Unknown720[2]->setStatic(unknown);
-    Unknown720[3]->setStatic(unknown);
-    Unknown720[4]->setStatic(unknown);
+    mpOptionWidgets[0]->setStatic(unknown);
+    mpOptionWidgets[1]->setStatic(unknown);
+    mpOptionWidgets[2]->setStatic(unknown);
+    mpOptionWidgets[3]->setStatic(unknown);
+    mpOptionWidgets[4]->setStatic(unknown);
+    mpOptionWidgets[5]->setStatic(unknown);
+    mpOptionWidgets[6]->setStatic(unknown);
+    mpOptionWidgets[7]->setStatic(unknown);
+    mpOptionWidgets[8]->setStatic(unknown);
+    mpOptionWidgets[9]->setStatic(unknown);
+    mpPairs[0]->setStatic(unknown);
+    mpPairs[1]->setStatic(unknown);
+    mpPairs[2]->setStatic(unknown);
+    mpPairs[3]->setStatic(unknown);
+    mpPairs[4]->setStatic(unknown);
 }
 #endif
 
@@ -823,7 +823,7 @@ int cFEStateNetQuickPlayPopup::onNetEvent(int event, void* data)
             popup->info.setLayerOffset(6);
             showPopup(popup);
         } else {
-            Unknown6EC = 0;
+            mCountingDown = 0;
             mpParentState->onPopupEvent(this, 0x14);
         }
         break;
@@ -856,10 +856,10 @@ INCLUDE_ASM("fe/festatenetmainmenu", onOptionsPopupEvent__25cFEStateNetQuickPlay
 void cFEStateNetQuickPlayPopup::onOptionsPopupEvent(cUIState* popup, unsigned int event)
 {
     if (event == 0xF || event == 0x14) {
-        Unknown6EC = false;
+        mCountingDown = false;
         Unknown6E4->setVisible(false);
-        showOptions(!Unknown6EC);
-        Unknown6F4->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
+        showOptions(!mCountingDown);
+        mpButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNOK"));
         lockOptions(0);
         cFEStateNet::onPopupEvent(popup, event);
     } else {
@@ -1057,7 +1057,7 @@ void cFEStateNetQuickMessages::onWidgetCreate(cUIThing* widget)
         if (hash == GetHashValue32("Menu")) {
             widget->mAttr.mOrientation = 1;
         } else {
-            cUIText** slot = &Unknown6D4[0];
+            cUIText** slot = &mpMessageTexts[0];
             for (int i = 0; i < 10; i++) {
                 char name[0x20];
                 sprintf(name, "message%02d", i);
@@ -1115,7 +1115,7 @@ void cFEStateNetQuickMessages::fillMessage(int index)
     } else {
         text += message;
     }
-    setClippedText(Unknown6D4[index], text);
+    setClippedText(mpMessageTexts[index], text);
 }
 #endif
 
@@ -1334,9 +1334,9 @@ cFEStateStats::cFEStateStats(cUIEngine* engine) : cFEStateNet(engine, 0)
     mHashName = 0x42;
     Unknown6E0 = 0;
     Unknown6E4 = 0;
-    Unknown6E8 = 0;
+    mMenuItem = 0;
     for (int i = 3; i >= 0; i--) {
-        Unknown6D0[i] = 0;
+        mpMenus[i] = 0;
     }
 }
 #endif
@@ -1347,9 +1347,9 @@ cFEStateStats::cFEStateStats() : cFEStateNet(0, 0)
 {
     Unknown6E0 = 0;
     Unknown6E4 = 0;
-    Unknown6E8 = 0;
+    mMenuItem = 0;
     for (int i = 3; i >= 0; i--) {
-        Unknown6D0[i] = 0;
+        mpMenus[i] = 0;
     }
 }
 #endif
@@ -1414,18 +1414,18 @@ void cFEStateStats::onWidgetCreate(cUIThing* widget)
     } else if (widget->getHashName() == GetHashValue32("HeadingsMenu")) {
         widget->mAttr.mOrientation = 0;
         widget->setFocus(true);
-        Unknown6D0[0] = static_cast<cUIMenu*>(widget);
+        mpMenus[0] = static_cast<cUIMenu*>(widget);
     } else if (widget->getHashName() == GetHashValue32("EventsMenu")) {
-        Unknown6D0[1] = static_cast<cUIMenu*>(widget);
-        Unknown6D0[1]->mDisableDirSound = 1;
+        mpMenus[1] = static_cast<cUIMenu*>(widget);
+        mpMenus[1]->mDisableDirSound = 1;
     } else if (widget->getHashName() == GetHashValue32("CoursesMenu")) {
-        Unknown6D0[2] = static_cast<cUIMenu*>(widget);
-        Unknown6D0[2]->mDisableDirSound = 1;
+        mpMenus[2] = static_cast<cUIMenu*>(widget);
+        mpMenus[2]->mDisableDirSound = 1;
     } else if (widget->getHashName() == GetHashValue32("ResultsMenu")) {
         static_cast<cUIMenu*>(widget)->setScrollableMenu(10);
-        Unknown6D0[3] = static_cast<cUIMenu*>(widget);
+        mpMenus[3] = static_cast<cUIMenu*>(widget);
         static_cast<cUIMenu*>(widget)->setInputMap(1);
-        Unknown6D0[3]->setFocus(true);
+        mpMenus[3]->setFocus(true);
     } else {
         char name[0x20];
         for (int i = 0; i < 10; i++) {
@@ -1484,7 +1484,7 @@ void cFEStateStats::fillResultsRows()
                 }
             }
         }
-        int first = Unknown6E8;
+        int first = mMenuItem;
         if (count > 10) {
             if (count - first <= 9) {
                 first = count - 10;
@@ -1663,7 +1663,7 @@ void cFEStateStats::onWidgetEvent(cUIThing* widget, unsigned int event)
                             pos.Vector.X = pos.Vector.X + -40.0f;
                             rank->mPosition = pos;
                             rank->setVisible(true);
-                            setSlider(i + Unknown6E8, LobbyMan::mLobbyMan->getRankCount());
+                            setSlider(i + mMenuItem, LobbyMan::mLobbyMan->getRankCount());
                             cFEStateNet::onWidgetEvent(widget, event);
                             return;
                         }
@@ -2004,7 +2004,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", requestStats__13cFEStateStatsi);
 #ifdef SKIP_ASM
 void cFEStateStats::requestStats(int unknown)
 {
-    Unknown6E8 = 0;
+    mMenuItem = 0;
     LobbyMan::mLobbyMan->setRankList(unknown);
 }
 #endif
@@ -2014,7 +2014,7 @@ INCLUDE_ASM("fe/festatenetmainmenu", onWidgetMenu__13cFEStateStatsP7cUIMenuUiUi)
 int cFEStateStats::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
 {
     if (event == cUIMenu::kSCROLLUPDATE) {
-        Unknown6E8 = item;
+        mMenuItem = item;
         fillResultsRows();
     } else if (event == cUIMenu::kONNEXT) {
         return cUIThing::kDEFAULTFRAMEJUMP;
@@ -2044,7 +2044,7 @@ int cFEStateStats::onNetEvent(int event, void* data)
 {
     if (event == 0xE1) {
         fillResultsRows();
-        Unknown6D0[3]->setSelectedByIndex(0);
+        mpMenus[3]->setSelectedByIndex(0);
         return 0;
     }
     return cFEStateNet::onNetEvent(event, data);
@@ -2064,17 +2064,17 @@ void cFEStateStats::scrollDown()
         sound->playSound(1);
     }
     if (Unknown6E4 != 3) {
-        Unknown6D0[Unknown6E4]->setFocus(false);
+        mpMenus[Unknown6E4]->setFocus(false);
     }
     Unknown6E4 = Unknown6E4 + 1;
     if (Unknown6E4 > 3) {
         Unknown6E4 = 0;
     }
     if (Unknown6E4 == 3) {
-        Unknown6D0[3]->setFocus(true);
+        mpMenus[3]->setFocus(true);
         scrollDown();
     } else {
-        cUIMenu* menu = Unknown6D0[Unknown6E4];
+        cUIMenu* menu = mpMenus[Unknown6E4];
         if (menu->isVisible()) {
             menu->setFocus(true);
         } else {
@@ -2097,17 +2097,17 @@ void cFEStateStats::scrollUp()
         sound->playSound(1);
     }
     if (Unknown6E4 != 3) {
-        Unknown6D0[Unknown6E4]->setFocus(false);
+        mpMenus[Unknown6E4]->setFocus(false);
     }
     Unknown6E4 = Unknown6E4 - 1;
     if (Unknown6E4 > 3) {
         Unknown6E4 = 3;
     }
     if (Unknown6E4 == 3) {
-        Unknown6D0[3]->setFocus(true);
+        mpMenus[3]->setFocus(true);
         scrollUp();
     } else {
-        cUIMenu* menu = Unknown6D0[Unknown6E4];
+        cUIMenu* menu = mpMenus[Unknown6E4];
         if (menu->isVisible()) {
             menu->setFocus(true);
         } else {

@@ -18,9 +18,9 @@ INCLUDE_ASM("visualfx/attachedemitterfx", __23cAttachedDynamicEmitter);
 #ifdef SKIP_ASM
 cAttachedDynamicEmitter::cAttachedDynamicEmitter()
 {
-    Unknown200 = 0;
-    Unknown204 = 0;
-    Unknown208 = 0;
+    mBone = 0;
+    mStopped = 0;
+    mPulsePhase = 0;
 }
 #endif
 
@@ -145,7 +145,7 @@ void updateAttachedEmitters(void* data)
             continue;
         }
         tAttachedEmitterType* type = fx->mEmitters[i]->mType;
-        if (fx->mEmitters[i]->Unknown204 == 0 && type->MinSpeed * 27.777779f <= speed &&
+        if (fx->mEmitters[i]->mStopped == 0 && type->MinSpeed * 27.777779f <= speed &&
             speed <= type->MaxSpeed * 27.777779f) {
             emit = 1;
         }
@@ -153,15 +153,15 @@ void updateAttachedEmitters(void* data)
             emit = 0;
         }
         if (type->Pulse < 0.99f) {
-            fx->mEmitters[i]->Unknown208 += type->PulseRate * 0.016666668f;
-            if (fx->mEmitters[i]->Unknown208 >= 4.0f) {
-                fx->mEmitters[i]->Unknown208 -= 4.0f;
+            fx->mEmitters[i]->mPulsePhase += type->PulseRate * 0.016666668f;
+            if (fx->mEmitters[i]->mPulsePhase >= 4.0f) {
+                fx->mEmitters[i]->mPulsePhase -= 4.0f;
             }
-            if (type->Pulse < (perlinNoise(fx->mEmitters[i]->Unknown208, 3) + 1.0f) * 0.5f) {
+            if (type->Pulse < (perlinNoise(fx->mEmitters[i]->mPulsePhase, 3) + 1.0f) * 0.5f) {
                 emit = 0;
             }
         }
-        const t4Matrix& bone = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+        const t4Matrix& bone = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->mBone]];
         t4Vector position = bone.getOffset();
         {
             float x = type->OffsetX;
@@ -172,7 +172,7 @@ void updateAttachedEmitters(void* data)
             offset.Vector.Y = y;
             offset.Vector.Z = z;
             offset.Vector.W = 1.0f;
-            int bone = fx->mEmitters[i]->Unknown200;
+            int bone = fx->mEmitters[i]->mBone;
             // Set in each arm that uses it, as in DevvyDont: retail loads the 75 in each arm (x + 75.0f directly is
             // 97.52%).
             float side;
@@ -193,7 +193,7 @@ void updateAttachedEmitters(void* data)
             offset.Vector.Y *= fx->mAnimModel->ScaleVect.Vector.Y;
             offset.Vector.Z *= fx->mAnimModel->ScaleVect.Vector.Z;
             if (offset.Vector.X != 0.0f || offset.Vector.Y != 0.0f || offset.Vector.Z != 0.0f) {
-                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->mBone]];
                 boneMatrix.setOffset(t4Vector::Zero);
                 offset = boneMatrix * offset;
                 position += offset;
@@ -203,7 +203,7 @@ void updateAttachedEmitters(void* data)
             t4Vector emitVelocity =
                 velocity * type->VelScale + normal * type->NormalScale + normal * type->NormalSpeedScale * speed;
             if (type->DirX != 0.0f || type->DirY != 0.0f || type->DirZ != 0.0f) {
-                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
+                t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->mBone]];
                 boneMatrix.setOffset(t4Vector::Zero);
                 float x = type->DirX;
                 float y = type->DirY;
@@ -248,8 +248,8 @@ int cAttachedEmitterFX::addEmitter(int type, int unknown)
     for (int i = 0; i < 10; i++) {
         if (!mEmitters[i]) {
             mEmitters[i] = new ("cAttachedDynamicEmitter", 0, 0) cAttachedDynamicEmitter;
-            mEmitters[i]->Unknown200 = unknown;
-            mEmitters[i]->Unknown204 = 0;
+            mEmitters[i]->mBone = unknown;
+            mEmitters[i]->mStopped = 0;
             mEmitters[i]->mType = mEmitterDataArray + type;
             mEmitters[i]->setupEmitter(reinterpret_cast<const tParticleData*>(mEmitters[i]->mType),
                                        mEmitters[i]->m_emitter.SeedX0);
@@ -274,7 +274,7 @@ INCLUDE_ASM("visualfx/attachedemitterfx", stopEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
 void cAttachedEmitterFX::stopEmitter(int slot)
 {
-    mEmitters[slot]->Unknown204 = 1;
+    mEmitters[slot]->mStopped = 1;
 }
 #endif
 
@@ -282,7 +282,7 @@ INCLUDE_ASM("visualfx/attachedemitterfx", startEmitter__18cAttachedEmitterFXi);
 #ifdef SKIP_ASM
 void cAttachedEmitterFX::startEmitter(int slot)
 {
-    mEmitters[slot]->Unknown204 = 0;
+    mEmitters[slot]->mStopped = 0;
 }
 #endif
 

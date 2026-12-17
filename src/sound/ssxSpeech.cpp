@@ -483,7 +483,7 @@ void cSSXAudio::PositionChangeSpeech(cRider* rider, cRider* other)
         if (rider->getCheatIdentity() || other->getCheatIdentity()) {
             return;
         }
-        if (cAudioInterface::getGame()->getAI()->getAITick() - Unknown582C < 600) {
+        if (cAudioInterface::getGame()->getAI()->getAITick() - mEventStartTick < 600) {
             return;
         }
         bool finished = rider->PostFinishSec >= 0.0f;
@@ -1470,10 +1470,10 @@ void cSSXAudio::PlayDJTextMessage()
     if (IsDJSpeechOn()) {
         if (GetSpeechSys()->SPEECH_AddEntry(0, 0x212C, 0, 10, 0.0f, 0, false)) {
             int speaker = GetSpeechLanguageMask();
-            int previous = Unknown5780;
+            int previous = mDJTextMessageState;
             gSPCH_AddEvent(SPCH_MakeEventSpec(1, 0, 0x212C), 2, speaker, previous);
         }
-        Unknown5780 = 1;
+        mDJTextMessageState = 1;
     }
 }
 #endif
@@ -1530,24 +1530,24 @@ void cSSXAudio::PlayDJBanter(int shortList)
     int choice = 0;
     if (!mFirstTimeOnPeak && !Unknown6258) {
         mFirstTimeOnPeak = 1;
-        Unknown5798 = 3;
-        Unknown573C |= 0x80;
+        mNextDJBanter = 3;
+        mDJBanterPlayedMask |= 0x80;
         Unknown578C = 0;
     } else {
         if (PlayResultsSpeech()) {
             return;
         }
-        if (Unknown5798 != -1 && !Unknown6258) {
-            choice = Unknown5798;
-            Unknown5798 = -1;
+        if (mNextDJBanter != -1 && !Unknown6258) {
+            choice = mNextDJBanter;
+            mNextDJBanter = -1;
         } else {
             int count = !shortList ? 8 : 5;
             int left = 0;
             for (int i = 0; i < count; i++) {
-                left += ((Unknown573C >> i) ^ 1) & 1;
+                left += ((mDJBanterPlayedMask >> i) ^ 1) & 1;
             }
             if (!left) {
-                Unknown573C = 0;
+                mDJBanterPlayedMask = 0;
                 left = count;
                 cBENewPlayerInterface* players =
                     static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -1563,20 +1563,20 @@ void cSSXAudio::PlayDJBanter(int shortList)
                 bool first = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALTIME, location) != kMEDAL_NONE;
                 bool second = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALPOINTS, location) != kMEDAL_NONE;
                 if (first && second) {
-                    Unknown573C |= 8;
+                    mDJBanterPlayedMask |= 8;
                 }
             }
             int pick = (GetStreamSys()->SndRand() & 0x7FFF) * left / 0x7FFFu + 1;
             int found = 0;
             while (found < pick) {
-                found += ((Unknown573C >> choice) ^ 1) & 1;
+                found += ((mDJBanterPlayedMask >> choice) ^ 1) & 1;
                 if (found < pick) {
                     choice++;
                 }
             }
         }
     }
-    Unknown573C |= 1 << choice;
+    mDJBanterPlayedMask |= 1 << choice;
     switch (choice) {
     case 0:
         PlayDJHubCharStories();
@@ -1613,8 +1613,8 @@ void cSSXAudio::StartGateDropSpeech()
 {
     PlayDJRadioBigIntro(0, 0);
     GetSpeechSys()->SPEECH_Choose(0);
-    Unknown5774 = 1;
-    Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+    mPlayDJArtistIntro = 1;
+    mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
 }
 #endif
 
@@ -2147,49 +2147,49 @@ INCLUDE_ASM("sound/ssxSpeech", UpdateQueuedSpeech__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::UpdateQueuedSpeech()
 {
-    if (Unknown5768) {
+    if (mPlayDJRadioBigIntro) {
         PlayDJRadioBigIntro(0, 0);
-        Unknown5768 = 0;
-    } else if (Unknown5784) {
+        mPlayDJRadioBigIntro = 0;
+    } else if (mPlayDJBCIntro) {
         PlayDJBCIntro();
-        Unknown5784 = 0;
-    } else if (Unknown576C) {
+        mPlayDJBCIntro = 0;
+    } else if (mPlayDJFirstSpoke) {
         PlayDJFirstSpoke();
-        Unknown576C = 0;
-    } else if (Unknown577C) {
+        mPlayDJFirstSpoke = 0;
+    } else if (mPlayDJTextMessage) {
         PlayDJTextMessage();
-        Unknown577C = 0;
-    } else if (Unknown5770) {
+        mPlayDJTextMessage = 0;
+    } else if (mPlayDJFreeRideIntro) {
         PlayDJFreeRideIntro();
-        Unknown5770 = 0;
-    } else if (Unknown5788) {
+        mPlayDJFreeRideIntro = 0;
+    } else if (mPlayRiderBCChallenge) {
         PlayRiderBCChallenge(0, 0);
-        Unknown5788 = 0;
-    } else if (Unknown5774) {
-        PlayDJArtistIntro(Unknown5778);
-        Unknown5774 = 0;
-    } else if (Unknown574C) {
+        mPlayRiderBCChallenge = 0;
+    } else if (mPlayDJArtistIntro) {
+        PlayDJArtistIntro(mArtistIntroSEDValue);
+        mPlayDJArtistIntro = 0;
+    } else if (mPlayDJBanter) {
         PlayDJBanter(0);
-        Unknown574C = 0;
-    } else if (Unknown5750) {
+        mPlayDJBanter = 0;
+    } else if (mPlayDJZoneBanter) {
         PlayDJBanter(0);
-        Unknown5750 = 0;
-    } else if (Unknown5754) {
+        mPlayDJZoneBanter = 0;
+    } else if (mPlayDJNewLocationBanter) {
         PlayDJBanter(1);
-        Unknown5754 = 0;
-    } else if (Unknown5758) {
-        PlayDJEventIntro(Unknown575C);
-        Unknown5758 = 0;
-    } else if (Unknown5740) {
+        mPlayDJNewLocationBanter = 0;
+    } else if (mPlayDJEventIntro) {
+        PlayDJEventIntro(mDJEventIntroCode);
+        mPlayDJEventIntro = 0;
+    } else if (mPlayDJRadioBigOutro) {
         PlayDJRadioBigOutro();
-        Unknown5740 = 0;
+        mPlayDJRadioBigOutro = 0;
     }
-    if (Unknown5744) {
-        cRider* rider = cAudioInterface::getAI()->getRider(Unknown5748);
+    if (mPlayRiderFinishLine) {
+        cRider* rider = cAudioInterface::getAI()->getRider(mFinishLineRider);
         if (rider) {
             PlayRiderFinishLine(rider);
         }
-        Unknown5744 = 0;
+        mPlayRiderFinishLine = 0;
     }
 }
 #endif
@@ -2198,20 +2198,20 @@ INCLUDE_ASM("sound/ssxSpeech", ResetSpeechFlags__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::ResetSpeechFlags()
 {
-    Unknown5740 = 0;
-    Unknown5744 = 0;
-    Unknown574C = 0;
-    Unknown5750 = 0;
-    Unknown5754 = 0;
-    Unknown5758 = 0;
+    mPlayDJRadioBigOutro = 0;
+    mPlayRiderFinishLine = 0;
+    mPlayDJBanter = 0;
+    mPlayDJZoneBanter = 0;
+    mPlayDJNewLocationBanter = 0;
+    mPlayDJEventIntro = 0;
     Unknown5760 = 0;
-    Unknown5768 = 0;
-    Unknown576C = 0;
-    Unknown5770 = 0;
-    Unknown5774 = 0;
-    Unknown577C = 0;
-    Unknown5784 = 0;
-    Unknown5788 = 0;
+    mPlayDJRadioBigIntro = 0;
+    mPlayDJFirstSpoke = 0;
+    mPlayDJFreeRideIntro = 0;
+    mPlayDJArtistIntro = 0;
+    mPlayDJTextMessage = 0;
+    mPlayDJBCIntro = 0;
+    mPlayRiderBCChallenge = 0;
 }
 #endif
 
@@ -2219,16 +2219,16 @@ INCLUDE_ASM("sound/ssxSpeech", ResetResultsSpeech__9cSSXAudioi);
 #ifdef SKIP_ASM
 void cSSXAudio::ResetResultsSpeech(int resetAll)
 {
-    Unknown57F8 = 0;
-    Unknown57FC = 0;
-    Unknown5804 = 0;
-    Unknown5808 = 0;
-    Unknown5800 = -1;
-    Unknown5810 = -1;
+    mPlayResults = 0;
+    mResultsFinishedLastHeat = 0;
+    mResultsFrags = 0;
+    mResultsUbers = 0;
+    mResultsRanking = -1;
+    mResultsLocation = -1;
     if (resetAll) {
-        Unknown580C = -1;
+        mLastResultsChoice = -1;
     }
-    Unknown5814 = 23;
+    mLastLocation = 23;
 }
 #endif
 
@@ -2253,15 +2253,15 @@ void cSSXAudio::SetResultsSpeech(int value, int frags, int ubers, bool unknown)
 {
     cGameModeMan* gm = SSXApp->GameModeMan;
     if (gm->bIsLastHeat || gm->iNextHeat <= gm->iHeatNum) {
-        Unknown57F8 = 1;
+        mPlayResults = 1;
         if (unknown && gm->iHeatNum == 3) {
-            Unknown57FC = 1;
+            mResultsFinishedLastHeat = 1;
         }
-        Unknown5800 = value;
-        Unknown5810 = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
+        mResultsRanking = value;
+        mResultsLocation = static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
     }
-    Unknown5804 += frags;
-    Unknown5808 += ubers;
+    mResultsFrags += frags;
+    mResultsUbers += ubers;
 }
 #endif
 
@@ -2272,7 +2272,7 @@ int cSSXAudio::IsNewLocation()
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int location = newRace->getLocation()->locationID;
-    if (location == Unknown5814 || Unknown5814 == 23) {
+    if (location == mLastLocation || mLastLocation == 23) {
         return 0;
     }
     return 1;
@@ -2284,52 +2284,52 @@ INCLUDE_ASM("sound/ssxSpeech", PlayResultsSpeech__9cSSXAudio);
 // Plays one of the queued announcements, avoiding the one played last when there is a choice (unnamed).
 int cSSXAudio::PlayResultsSpeech()
 {
-    if (Unknown57F8) {
-        Unknown57F8 = 0;
+    if (mPlayResults) {
+        mPlayResults = 0;
         int queued[3];
         for (int i = 2; i >= 0; i--) {
             queued[i] = 0;
         }
         int count = 0;
-        if (Unknown57FC) {
-            if (!Unknown5800) {
+        if (mResultsFinishedLastHeat) {
+            if (!mResultsRanking) {
                 queued[0] = 1;
                 count++;
             }
-            if (Unknown5804 >= 5) {
+            if (mResultsFrags >= 5) {
                 queued[1] = 1;
                 count++;
             }
             int limit;
-            if (IsRaceLocation(Unknown5810)) {
+            if (IsRaceLocation(mResultsLocation)) {
                 limit = 0x1B;
-            } else if (IsSlopestyleLocation(Unknown5810)) {
+            } else if (IsSlopestyleLocation(mResultsLocation)) {
                 limit = 0x1B;
             } else {
-                limit = IsSuperpipeLocation(Unknown5810) ? 0x1B : 0x18;
+                limit = IsSuperpipeLocation(mResultsLocation) ? 0x1B : 0x18;
             }
-            if (Unknown5808 >= limit) {
+            if (mResultsUbers >= limit) {
                 queued[2] = 1;
                 count++;
             }
         }
-        Unknown57FC = 0;
+        mResultsFinishedLastHeat = 0;
         if (!count) {
-            if (Unknown6254 && Unknown5814 != 0x17) {
-                if (IsHubLocation(Unknown5814)) {
+            if (Unknown6254 && mLastLocation != 0x17) {
+                if (IsHubLocation(mLastLocation)) {
                     PlayDJBanter(0);
-                } else if (IsBackcountryLocation(Unknown5814)) {
-                    PlayDJHubTerrainInfo(Unknown5814);
+                } else if (IsBackcountryLocation(mLastLocation)) {
+                    PlayDJHubTerrainInfo(mLastLocation);
                 } else {
-                    PlayDJResultsEventIntro(Unknown5814);
+                    PlayDJResultsEventIntro(mLastLocation);
                 }
                 return 1;
             }
         } else {
             if (count >= 2) {
-                if (Unknown580C != -1) {
-                    if (queued[Unknown580C]) {
-                        queued[Unknown580C] = 0;
+                if (mLastResultsChoice != -1) {
+                    if (queued[mLastResultsChoice]) {
+                        queued[mLastResultsChoice] = 0;
                         count--;
                     }
                 }
@@ -2347,13 +2347,13 @@ int cSSXAudio::PlayResultsSpeech()
                 PlayDJHubCharProgress();
                 break;
             case 1:
-                PlayDJAggression(Unknown5810);
+                PlayDJAggression(mResultsLocation);
                 break;
             case 2:
-                PlayDJHighTrickScore(Unknown5810);
+                PlayDJHighTrickScore(mResultsLocation);
                 break;
             }
-            Unknown580C = choice;
+            mLastResultsChoice = choice;
             return 1;
         }
     }
@@ -2365,7 +2365,7 @@ INCLUDE_ASM("sound/ssxSpeech", StartSpeechCooldown__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::StartSpeechCooldown()
 {
-    Unknown5818 = 1;
+    mSpeechCooldown = 1;
     GetStreamSys()->MONITOR_Create(30000, SPEECH_CALLBACK(SpeechCooldownCallback), 0, 0, 0, 0, 0);
 }
 #endif
@@ -2374,7 +2374,7 @@ INCLUDE_ASM("sound/ssxSpeech", IsSpeechCooldownActive__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::IsSpeechCooldownActive()
 {
-    if (Unknown5818 != 0) {
+    if (mSpeechCooldown != 0) {
         return IsSpeechPlaying(10) != 0;
     }
     return 0;
@@ -2385,7 +2385,7 @@ INCLUDE_ASM("sound/ssxSpeech", SpeechCooldownCallback__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::SpeechCooldownCallback()
 {
-    Unknown5818 = 0;
+    mSpeechCooldown = 0;
     return 1;
 }
 #endif

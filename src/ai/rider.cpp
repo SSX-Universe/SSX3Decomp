@@ -203,8 +203,8 @@ cRider::cRider()
     TrackPathIntersect = new ("Track path intersect info", 0, 0) tPathIntersectInfo;
     AIPathIntersect = new ("AI path intersect info", 0, 0) tPathIntersectInfo;
     OverlapList = new ("OverlapList", 0, 0) cOverlapList(SSXApp->getGame()->getNash());
-    Unknown88C = new ("AttachedEmitterFX", 0, 0) cAttachedEmitterFX(this);
-    BoltOnFX = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, Unknown88C);
+    AttachedEmitterFX = new ("AttachedEmitterFX", 0, 0) cAttachedEmitterFX(this);
+    BoltOnFX = new ("cBoltOnFXInterface", 0, 0) cBoltOnFXInterface(this, AttachedEmitterFX);
     LineHint = new ("Line Intersect Hint", 0, 0) tIntHint;
     WallHint = new ("Wall Intersect Hint", 0, 0) tIntHint;
     MEM_fill(ActiveLights, 0, sizeof(ActiveLights));
@@ -267,7 +267,7 @@ cRider::~cRider()
     delete WallHint;
     delete LineHint;
     delete BoltOnFX;
-    delete Unknown88C;
+    delete AttachedEmitterFX;
     delete mBoarderShadow;
 }
 #endif
@@ -562,7 +562,7 @@ void cRider::loadRider()
     case RIDER_LOAD_INIT:
         AirPredictor = new (D_00457980, 0, 0) cAirPredictor;
         AnimModel = new (D_00457990, 0, 0) cAnimModel;
-        Unknown88C->setAnimModel(AnimModel);
+        AttachedEmitterFX->setAnimModel(AnimModel);
         LoadingState = RIDER_PREPARE_FILELIST;
     case RIDER_PREPARE_FILELIST: {
         tCharBolt* bolts[80];
@@ -1627,7 +1627,7 @@ INCLUDE_ASM("ai/rider", updateSplitMiscFX__6cRider);
 // PS2 only: empty in the PSP build.
 void cRider::updateSplitMiscFX()
 {
-    updateAttachedEmitters(Unknown88C);
+    updateAttachedEmitters(AttachedEmitterFX);
     updateBoltOnFX(BoltOnFX);
 }
 #endif
@@ -2058,7 +2058,7 @@ INCLUDE_ASM("ai/rider", renderMiscFX__6cRider);
 // PS2 only: the render step of the effect updateSplitMiscFX updates (called from cAI::render).
 void cRider::renderMiscFX()
 {
-    Unknown88C->render();
+    AttachedEmitterFX->render();
 }
 #endif
 
@@ -2380,7 +2380,7 @@ void cRider::transport(const t4Matrix& mat)
     putAt(position, direction, 0.0f, kAID_CruiseFwd);
     Velocity = getFront() * speed;
     RiderHandler->resetRiderFX();
-    Unknown88C->func_002F1A00();
+    AttachedEmitterFX->func_002F1A00();
 }
 #endif
 
@@ -2402,7 +2402,7 @@ void cRider::initForMission(const t4Matrix& mat)
     setControlState(CS_Gate);
     cancelRiderTransitions();
     RiderHandler->resetRiderFX();
-    Unknown88C->func_002F1A00();
+    AttachedEmitterFX->func_002F1A00();
     if (ViewIndex >= 0 && ViewIndex < 2) {
         SSXApp->Game->ViewMan->getView(ViewIndex)->getChaseController()->snapCurrent();
     }

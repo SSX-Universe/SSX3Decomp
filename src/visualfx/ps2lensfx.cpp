@@ -64,23 +64,23 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     unsigned int haloZ = (unsigned int)halo.mZDist;
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     tDisplayMode* mode = &graphics->DisplayModes[graphics->CurrentDisplayMode];
-    Unknown64A0[0] = 0x1000000000008001;
-    Unknown64A0[1] = 0xE;
-    Unknown64A0[2] = 0;
-    Unknown64A0[3] = 0x61; // FINISH
-    Unknown64C0[0] = 0x1000000000008004;
-    Unknown64C0[1] = 0xE;
-    Unknown64C0[2] = static_cast<unsigned int>(graphics->ZBufferPage << 5) |
+    mFinishPacket[0] = 0x1000000000008001;
+    mFinishPacket[1] = 0xE;
+    mFinishPacket[2] = 0;
+    mFinishPacket[3] = 0x61; // FINISH
+    mZReadPacket[0] = 0x1000000000008004;
+    mZReadPacket[1] = 0xE;
+    mZReadPacket[2] = static_cast<unsigned int>(graphics->ZBufferPage << 5) |
                      static_cast<unsigned long>(mode->FrameWidth >> 6) << 16 |
                      static_cast<unsigned long>(static_cast<unsigned int>(mode->ZPSM)) << 24 |
                      static_cast<unsigned long>(static_cast<unsigned int>(mode->ZPSM)) << 56;
-    Unknown64C0[3] = 0x50; // BITBLTBUF
-    Unknown64C0[4] = sampleX | static_cast<unsigned long>(sampleY) << 16;
-    Unknown64C0[5] = 0x51; // TRXPOS
-    Unknown64C0[6] = sampleW | static_cast<unsigned long>(sampleH) << 32;
-    Unknown64C0[7] = 0x52; // TRXREG
-    Unknown64C0[8] = 1;
-    Unknown64C0[9] = 0x53; // TRXDIR: local to host
+    mZReadPacket[3] = 0x50; // BITBLTBUF
+    mZReadPacket[4] = sampleX | static_cast<unsigned long>(sampleY) << 16;
+    mZReadPacket[5] = 0x51; // TRXPOS
+    mZReadPacket[6] = sampleW | static_cast<unsigned long>(sampleH) << 32;
+    mZReadPacket[7] = 0x52; // TRXREG
+    mZReadPacket[8] = 1;
+    mZReadPacket[9] = 0x53; // TRXDIR: local to host
     FlushCache(0);
     while (*D1_CHCR & 0x100) {
     }
@@ -92,14 +92,14 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
     }
     *GS_CSR = 2;
     sceGsSyncPath(0, 0);
-    sendGifDma(Unknown64A0, 2, 6);
+    sendGifDma(mFinishPacket, 2, 6);
     while (!(*GS_CSR & 2)) {
     }
     *GS_CSR = 2;
-    sendGifDma(Unknown64C0, 5, 6);
+    sendGifDma(mZReadPacket, 5, 6);
     *VIF1_STAT = 0x800000;
     *GS_BUSDIR = 1;
-    *D1_MADR = reinterpret_cast<unsigned int>(Unknown6510);
+    *D1_MADR = reinterpret_cast<unsigned int>(mZSamples);
     *D1_QWC = ((int)(sampleRect.W * sampleRect.H) * 3) >> 4;
     *D1_CHCR = 0x100;
     while (*D1_CHCR & 0x100) {
@@ -122,7 +122,7 @@ bool cPS2LensFxMan::sampleZBuffer(cLightHalo& halo, float& depth)
             if (px < boxX || px >= boxX + boxW || py < boxY || py >= boxY + boxH) {
                 continue;
             }
-            unsigned char* sample = &Unknown6510[(y * sampleW + x) * 3];
+            unsigned char* sample = &mZSamples[(y * sampleW + x) * 3];
             unsigned int z = sample[0] | sample[1] << 8 | sample[2] << 16;
             samples += 1.0f;
             if (!(haloZ < z)) {

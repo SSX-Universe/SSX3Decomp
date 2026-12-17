@@ -112,9 +112,9 @@ public:
 
     virtual bool sampleZBuffer(cLightHalo& halo, float& depth);
 
-    /* 0x64A0 */ unsigned long Unknown64A0[4]; // GIF packet: FINISH
-    /* 0x64C0 */ unsigned long Unknown64C0[10]; // GIF packet: the local-to-host transfer of the z rectangle
-    /* 0x6510 */ unsigned char Unknown6510[0x310]; // the z samples read back (24 bits each)
+    /* 0x64A0 */ unsigned long mFinishPacket[4]; // GIF packet: FINISH; descriptive name
+    /* 0x64C0 */ unsigned long mZReadPacket[10]; // GIF packet: the local-to-host transfer of the z rectangle; descriptive name
+    /* 0x6510 */ unsigned char mZSamples[0x310]; // the z samples read back (24 bits each); descriptive name
 };
 
 // Inline bodies (their out-of-line copies are in inline/lensfx_2F7BD0).

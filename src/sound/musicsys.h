@@ -72,7 +72,7 @@ struct cMusicStream {
     void SetLoopVolume(signed char value);
     void FadeOut(float seconds); // descriptive name
     int GetHandle(); // the stream's handle
-    int GetRandomBank(); // a random number below Song->Unknown40
+    int GetRandomBank(); // a random number below Song->mNumBankData
     int GetRandomPhraseOffset(); // descriptive name
     int GetPosition();
     int GetStatus(SNDSTREAMSTATUS* overhead); // descriptive name
@@ -80,37 +80,37 @@ struct cMusicStream {
     float GetCurrentTime(); // the request's current time, or 0
     float GetTimeToEnd(); // the request's time to end, or GetBarLength()
     float GetBeatLength(); // the length of a beat in ms
-    float GetBarLength(); // GetBeatLength() times Unknown64 and Unknown68
+    float GetBarLength(); // GetBeatLength() times the song's mBeatsPerMeasure and mMeasuresPerBar
     float GetTimeRemaining(); // descriptive name
     float GetTimeToNextBeat(); // the time left in the current beat
     int GetCurrentBeat(); // the current beat number
     // Copies the system's delay settings into the stream (sound/musicsys).
     void ApplyDelay(cMusicSys* sys); // descriptive name
-    void SetUnknown40(signed char value) { Unknown40 = value; }
+    void SetVolume(signed char value) { mVolume = value; } // descriptive name
     int GetDuckToLoops(); // Song->Unknown94
-    int GetSEDValue(); // Song->Unknown98
+    int GetSEDValue(); // Song->mSEDValue
 
     /* 0x00 */ cSongConfiguration* Song;
-    /* 0x04 */ SNDPLAYOPTS Unknown04; // the bank manager's play options when constructed, passed to both streams
+    /* 0x04 */ SNDPLAYOPTS mPlayOpts; // the bank manager's play options when constructed, passed to both streams; descriptive name
     /* 0x1C */ int mHandle;           // the MUSDATA stream (July 17 assert name)
-    /* 0x20 */ int Unknown20;         // the LOOPDATA stream
-    /* 0x24 */ char* Unknown24;
-    /* 0x28 */ char* Unknown28;
-    /* 0x2C */ int Unknown2C;
-    /* 0x30 */ int Unknown30;
-    /* 0x34 */ int Unknown34; // the stream's bank
-    /* 0x38 */ int Unknown38; // playback state
-    /* 0x3C */ float* Unknown3C;
-    /* 0x40 */ signed char Unknown40;
+    /* 0x20 */ int mLoopHandle;         // the LOOPDATA stream; descriptive name
+    /* 0x24 */ char* mpStreamBuffer; // descriptive name
+    /* 0x28 */ char* mpOverlayBuffer; // descriptive name
+    /* 0x2C */ int mStreamsCreated; // set once Start has created the streams; descriptive name
+    /* 0x30 */ int mPendingEvent; // SendEvent's event until the streams exist, or -1; descriptive name
+    /* 0x34 */ int mBank; // the stream's bank; descriptive name
+    /* 0x38 */ int mLoopBankState; // 1 while the loop bank loads (MUSIC_LoadLoopBank), 2 once in the loop stream; descriptive name
+    /* 0x3C */ float* mpVolControl; // descriptive name
+    /* 0x40 */ signed char mVolume; // descriptive name
     /* 0x41 */ char Unknown41[0x3];
-    /* 0x44 */ int Unknown44;
-    /* 0x48 */ int Unknown48;
-    /* 0x4C */ int Unknown4C;
-    /* 0x50 */ int Unknown50;
-    /* 0x54 */ int Unknown54;
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ int Unknown5C;
-    /* 0x60 */ char Unknown60[0x64];
+    /* 0x44 */ int mLowpass; // descriptive name
+    /* 0x48 */ int mFadingOut; // descriptive name
+    /* 0x4C */ int mTransitioning; // what MUSIC_IsTransitioning returns; descriptive name
+    /* 0x50 */ int mLoopBankRequested; // descriptive name
+    /* 0x54 */ int mLoopEnabled; // descriptive name
+    /* 0x58 */ int mState; // what MUSIC_GetState returns (SetStreamVolume sets it); descriptive name
+    /* 0x5C */ int mHoldEvents; // while set, SendEvent drops events that aren't forced (MUSIC_SetState); descriptive name
+    /* 0x60 */ char mBigPath[0x64]; // the music .big's path plus the song's folder; descriptive name
 };
 
 // Allocates a stream and constructs it (sound/musicsys).
@@ -183,7 +183,7 @@ public:
     int MUSIC_GetVolume(); // descriptive name
     int MUSIC_GetDuckToLoops(); // descriptive name
     int MUSIC_GetSEDValue(); // descriptive name
-    int MUSIC_GetSongSEDValue(); // the current song's Unknown98
+    int MUSIC_GetSongSEDValue(); // the current song's mSEDValue
     float MUSIC_GetTimeToNextBeat(); // the time left in the current beat, or 0
     void SetStreamVolume(int value);
     int MUSIC_GetState();
@@ -213,11 +213,11 @@ public:
     // descriptive name, from the July 17 MUSIC_GetDefaultActiveMap/MUSIC_StoreDefaultActiveMap
     /* 0x400 */ unsigned long mDefaultActiveMap; // a copy of PlayedSongMask (cSSXAudio::SetActivePlayList)
     /* 0x408 */ cMusicStream* mSongInstance; // July 17 assert name
-    /* 0x40C */ float Unknown40C; // volume fade: step per call,
-    /* 0x410 */ float Unknown410; // current volume
-    /* 0x414 */ int Unknown414;   // and target
+    /* 0x40C */ float mFadeStep; // volume fade: step per call; descriptive name
+    /* 0x410 */ float mFadeVolume; // current volume; descriptive name
+    /* 0x414 */ int mFadeTarget;   // and target; descriptive name
     /* 0x418 */ int mSongPlaying; // descriptive name, from the July 17 IsSongPlaying
-    /* 0x41C */ int Unknown41C;
+    /* 0x41C */ int mLastEvent; // descriptive name
     /* 0x420 */ int SongGroups[64][5];
     /* 0x920 */ int GroupPlayCounts[5];
     /* 0x934 */ char mDisplaySongName[64][100];

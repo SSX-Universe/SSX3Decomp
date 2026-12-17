@@ -155,7 +155,7 @@ int cSSXAudio::MusicBeatCallback(cMonitorInstance* cue)
     int beatLength = cue->mData3;
     cMusicStream* stream = static_cast<cMusicStream*>(cue->mPtr);
     cSongConfiguration* song = stream->Song;
-    int bank = stream->Unknown34;
+    int bank = stream->mBank;
     int asyncLevel = song->mAsyncLevel;
     int beats = song->mBeatsPerPhrase;
     if (cue->mData2 >= beats) {
@@ -168,7 +168,7 @@ int cSSXAudio::MusicBeatCallback(cMonitorInstance* cue)
             beat += beats;
         }
         SFX_Begin(bank, phraseStart + beat);
-        GetMusicSys()->OPTS_VolControl(&Unknown60A0);
+        GetMusicSys()->OPTS_VolControl(&mOverlayLevel);
         GetMusicSys()->OPTS_ScaleVol(volume * 0.01f);
         GetMusicSys()->mSongInstance->ApplyDelay(GetMusicSys());
         SFX_End();
@@ -207,23 +207,23 @@ void cSSXAudio::UpdateMusic()
     if (rider->getMotionState() == MS_Air) {
         if (rider->getAirPredictor()->isSimDone()) {
             if (gLongJumpPredicted == 1) {
-                airTime = Unknown6244;
+                airTime = mPredictedAirTime;
             } else {
                 airTime = rider->getAirPredictor()->TotalAirTime;
-                Unknown6248 = 0.0f;
-                Unknown6244 = airTime;
+                mMaxAirTime = 0.0f;
+                mPredictedAirTime = airTime;
             }
             goto have;
         }
         if (gLongJumpPredicted == 1) {
-            airTime = Unknown6244;
+            airTime = mPredictedAirTime;
             goto have;
         }
     }
     airTime = 0.0f;
 have:
     int play = 0;
-    Unknown60A0 = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
+    mOverlayLevel = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
     gLongJumpActive = gLongJumpPredicted;
     gLongJumpPredicted = 0;
     if (cfm_sav::Audio_Music_kMinFlightTime < airTime) {
@@ -238,10 +238,10 @@ have:
         if (2.0f < airTime) {
             gLongJumpPredicted = 1;
             float cur = rider->getAirPredictor()->CurAirTime;
-            if (cur < Unknown6248) {
-                cur = Unknown6248;
+            if (cur < mMaxAirTime) {
+                cur = mMaxAirTime;
             }
-            Unknown6248 = cur;
+            mMaxAirTime = cur;
             float end;
             if (gLongJumpActive == 0) {
                 end = (rider->getAirPredictor()->ApexTime - rider->getAirPredictor()->CurAirTime) * 0.5f;
@@ -249,9 +249,9 @@ have:
                     end = 0.5f;
                 }
                 end = end + cur;
-                Unknown624C = end;
+                mAirRampEndTime = end;
             } else {
-                end = Unknown624C;
+                end = mAirRampEndTime;
             }
             float full = 127.0f;
             float inv = 1.0f / 127.0f;
@@ -265,7 +265,7 @@ have:
                     float music = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
                     int aboveMin = level - 20;
                     float overlay = static_cast<float>(max - aboveMin) * (music * inv);
-                    Unknown60A0 = overlay;
+                    mOverlayLevel = overlay;
                     GetMusicSys()->MUSIC_SetLoopVolume(static_cast<int>(overlay * 100.0f));
                 }
                 level = static_cast<int>(EA::Math::fMax(EA::Math::fMin(full - (full - volume) * ratio, full), volume));
@@ -278,7 +278,7 @@ have:
                 if (play) {
                     GetMusicSys()->MUSIC_SetVolume(static_cast<int>(volume));
                     float music = *GetCurrAppliedVolumePtr(keVolumeControl_Music, 0);
-                    Unknown60A0 = music;
+                    mOverlayLevel = music;
                     GetMusicSys()->MUSIC_SetLoopVolume(static_cast<int>(music * 100.0f));
                 }
             }
@@ -304,7 +304,7 @@ have:
         }
     }
     GetMusicSys()->MUSIC_SetVolume(127);
-    GetMusicSys()->MUSIC_SetLoopVolume(static_cast<int>(Unknown60A0 * 100.0f));
+    GetMusicSys()->MUSIC_SetLoopVolume(static_cast<int>(mOverlayLevel * 100.0f));
 }
 #endif
 
@@ -365,7 +365,7 @@ void cSSXAudio::PlayPodiumTheme()
             break;
         }
         if (code >= 0) {
-            Unknown62AC = GetMusicSys()->CurrentSong;
+            mSongBeforePodium = GetMusicSys()->CurrentSong;
             GetMusicSys()->MUSIC_Play("chartune", 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
             GetMusicSys()->SetStreamVolume(0xC9);
             GetMusicSys()->MUSIC_EventIfChanged(code);
@@ -383,13 +383,13 @@ INCLUDE_ASM("sound/ssxMusic", StartEventMusic__9cSSXAudioiiii);
 // unknown1 (0x24 on a hub when unknown4 is set). unknown3 is the track, or -1 for the current location's.
 void cSSXAudio::StartEventMusic(int unknown1, int unknown2, int unknown3, int unknown4)
 {
-    if (ReplayMode() && !Unknown6294) {
+    if (ReplayMode() && !mReplayMusicStarted) {
         return;
     }
     mPathfinderCanChangeVolume = 0;
-    Unknown62A0 = -1;
-    Unknown623C = 0;
-    Unknown6240 = 0;
+    mMusicZoneOwner = -1;
+    mMusicZone = 0;
+    mLastExitedMusicZone = 0;
     if (mRadioModeID == 2) {
         int track;
         if (unknown3 == -1) {
@@ -437,8 +437,8 @@ void cSSXAudio::StartEventMusic(int unknown1, int unknown2, int unknown3, int un
         return;
     }
     GetMusicSys()->MUSIC_Play(0, 0xC, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 0);
-    Unknown62A4 = CurrentSong;
-    Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+    mLastEventSong = CurrentSong;
+    mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
     GetMusicSys()->MUSIC_SetLoopEnabled(1);
     if (unknown4 && location.locationID >= kLOCATION_HUB_A) {
         unknown1 = 0x24;
@@ -450,10 +450,10 @@ void cSSXAudio::StartEventMusic(int unknown1, int unknown2, int unknown3, int un
 
 INCLUDE_ASM("sound/ssxMusic", PickRandomSong__9cSSXAudio);
 #ifdef SKIP_ASM
-// Steps a random number of songs on, ending on another song than Unknown62A4 where it can.
+// Steps a random number of songs on, ending on another song than mLastEventSong where it can.
 void cSSXAudio::PickRandomSong()
 {
-    int previous = Unknown62A4;
+    int previous = mLastEventSong;
     int numSongs = GetMusicSys()->mNumFESongs;
     GetMusicSys()->CurrentSong = (GetStreamSys()->SndRand() & 0x7FFF) * numSongs / 0x7FFFu;
     int steps = (GetStreamSys()->SndRand() & 0x7FFF) * 10 / 0x7FFFu + 1;
@@ -493,22 +493,22 @@ INCLUDE_ASM("sound/ssxMusic", EnterMusicZone__9cSSXAudioiP6cRider);
 // Sends a music code for the rider the music follows, taking up the focus rider when there is none.
 void cSSXAudio::EnterMusicZone(int code, cRider* rider)
 {
-    if (!mInBigChallenge && !mBigChallengeStarting && Unknown623C != code) {
+    if (!mInBigChallenge && !mBigChallengeStarting && mMusicZone != code) {
         bool owner = false;
-        if (Unknown62A0 == -1) {
+        if (mMusicZoneOwner == -1) {
             if (rider == GetFocusRider(-1)) {
                 owner = true;
-                Unknown62A0 = rider->getAIIndex();
+                mMusicZoneOwner = rider->getAIIndex();
             }
         } else {
-            owner = rider->getAIIndex() == Unknown62A0;
+            owner = rider->getAIIndex() == mMusicZoneOwner;
         }
         if (owner) {
-            if (Unknown623C) {
-                GetMusicSys()->MUSIC_EventIfChanged(Unknown623C + 1);
+            if (mMusicZone) {
+                GetMusicSys()->MUSIC_EventIfChanged(mMusicZone + 1);
             }
-            Unknown623C = code;
-            Unknown6240 = 0;
+            mMusicZone = code;
+            mLastExitedMusicZone = 0;
             GetMusicSys()->MUSIC_EventIfChanged(code);
         }
     }
@@ -519,14 +519,14 @@ INCLUDE_ASM("sound/ssxMusic", ExitMusicZone__9cSSXAudioiP6cRider);
 #ifdef SKIP_ASM
 void cSSXAudio::ExitMusicZone(int code, cRider* rider)
 {
-    if (Unknown6240 != code) {
+    if (mLastExitedMusicZone != code) {
         bool owner = false;
-        if (Unknown62A0 != -1) {
-            owner = rider->getAIIndex() == Unknown62A0;
+        if (mMusicZoneOwner != -1) {
+            owner = rider->getAIIndex() == mMusicZoneOwner;
         }
         if (owner) {
-            if (Unknown623C == code) {
-                Unknown6240 = code;
+            if (mMusicZone == code) {
+                mLastExitedMusicZone = code;
             } else {
                 ReleaseMusicZone(rider);
             }
@@ -542,16 +542,16 @@ bool cSSXAudio::ReleaseMusicZone(cRider* rider)
 {
     bool released = false;
     if (rider == 0) {
-        Unknown62A0 = -1;
+        mMusicZoneOwner = -1;
         released = true;
-    } else if (Unknown62A0 != -1 && rider->getAIIndex() == Unknown62A0) {
-        Unknown62A0 = -1;
+    } else if (mMusicZoneOwner != -1 && rider->getAIIndex() == mMusicZoneOwner) {
+        mMusicZoneOwner = -1;
         released = true;
     }
-    if (released && Unknown623C) {
-        GetMusicSys()->MUSIC_EventIfChanged(Unknown623C + 1);
-        Unknown623C = 0;
-        Unknown6240 = 0;
+    if (released && mMusicZone) {
+        GetMusicSys()->MUSIC_EventIfChanged(mMusicZone + 1);
+        mMusicZone = 0;
+        mLastExitedMusicZone = 0;
     }
     return released;
 }
@@ -561,7 +561,7 @@ INCLUDE_ASM("sound/ssxMusic", GetMusicZone__9cSSXAudio);
 #ifdef SKIP_ASM
 int cSSXAudio::GetMusicZone()
 {
-    return Unknown623C;
+    return mMusicZone;
 }
 #endif
 
@@ -613,7 +613,7 @@ void cSSXAudio::ReactToWPMusicEvent(cRider* rider, tWPInGameData* data)
     int update = 1;
     switch (data->Type()) {
     case -1:
-        if (Unknown6264 == 1 || Unknown6264 == 2) {
+        if (mLastWPMusicType == 1 || mLastWPMusicType == 2) {
             update = cAudioInterface::bxAudio()->ReleaseMusicZone(rider);
         }
         Unknown6270 = 1;
@@ -636,7 +636,7 @@ void cSSXAudio::ReactToWPMusicEvent(cRider* rider, tWPInGameData* data)
                     GetMusicSys()->MUSIC_EventIfChanged(11);
                     GetStreamSys()->MONITOR_Create(0x7D0, MUSIC_CALLBACK(MusicRequestCallback), 0, 0, mUseDJSpeech ? 1 : 0, 0,
                                                   0);
-                    if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                    if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                         if (!mFirstTimeOnPeak) {
                             GetStreamSys()->MONITOR_Create(0x5DC, MUSIC_CALLBACK(DJIntroCallback), 0, 0, 0, 0, 0);
                         } else {
@@ -646,49 +646,49 @@ void cSSXAudio::ReactToWPMusicEvent(cRider* rider, tWPInGameData* data)
                     Unknown6270 = 0;
                 }
             } else if (Unknown6270 && SetMusicState(11)) {
-                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                     StartRandomSong(0);
                 }
                 Unknown6270 = 0;
             }
         } else if (value == 13) {
             if (SetMusicState(13)) {
-                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                     if (!IsPeakChallengeEvent()) {
-                        Unknown5750 = 1;
+                        mPlayDJZoneBanter = 1;
                     }
                 }
                 GetMusicSys()->MUSIC_EventIfChanged(13);
             }
         } else if (value == 14 || value == 15) {
             if (SetMusicState(value)) {
-                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                     if (!IsPeakChallengeEvent()) {
-                        Unknown575C = value;
-                        Unknown5758 = 1;
-                        Unknown5740 = 1;
+                        mDJEventIntroCode = value;
+                        mPlayDJEventIntro = 1;
+                        mPlayDJRadioBigOutro = 1;
                     }
                 }
             }
         } else if (value == 16 || value == 17) {
             if (SetMusicState(value)) {
-                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                     if (!IsPeakChallengeEvent()) {
-                        Unknown575C = value;
-                        Unknown5758 = 1;
-                        Unknown5740 = 1;
+                        mDJEventIntroCode = value;
+                        mPlayDJEventIntro = 1;
+                        mPlayDJRadioBigOutro = 1;
                     }
                 }
             }
         } else if (value == 18) {
             if (IsFreeride() && !IsPeakChallengeEvent() && Unknown6270 && SetMusicState(18)) {
-                if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+                if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                     StartRandomSong(0);
                 }
                 Unknown6270 = 0;
             }
         } else if (value == 42) {
-            if (Unknown6264 != data->Type() || Unknown6268 != data->Value()) {
+            if (mLastWPMusicType != data->Type() || mLastWPMusicValue != data->Value()) {
                 GetMusicSys()->MUSIC_Event(42);
             }
         } else {
@@ -704,8 +704,8 @@ void cSSXAudio::ReactToWPMusicEvent(cRider* rider, tWPInGameData* data)
         break;
     }
     if (update) {
-        Unknown6264 = data->Type();
-        Unknown6268 = data->Value();
+        mLastWPMusicType = data->Type();
+        mLastWPMusicValue = data->Value();
     }
 }
 #endif
@@ -715,8 +715,8 @@ INCLUDE_ASM("sound/ssxMusic", SetMusicState__9cSSXAudioi);
 // Sets the value at 0x629C; true when it changes.
 bool cSSXAudio::SetMusicState(int value)
 {
-    int old = Unknown629C;
-    Unknown629C = value;
+    int old = mMusicState;
+    mMusicState = value;
     return old != value;
 }
 #endif
@@ -725,7 +725,7 @@ INCLUDE_ASM("sound/ssxMusic", ResetMusicState__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::ResetMusicState()
 {
-    Unknown629C = -1;
+    mMusicState = -1;
 }
 #endif
 
@@ -766,14 +766,14 @@ int cSSXAudio::MusicRequestCallback(cMonitorInstance* instance)
 {
     cMusicStream* stream = GetMusicSys()->mSongInstance;
     if (!stream || stream->GetPosition() == -1) {
-        Unknown6274 = 1;
-        Unknown6278 = instance->mData1;
+        mMusicRequestPending = 1;
+        mMusicRequestCode = instance->mData1;
         return 1;
     }
     switch (instance->mData2) {
     case 1:
-        Unknown6274 = instance->mData2;
-        Unknown6278 = instance->mData1;
+        mMusicRequestPending = instance->mData2;
+        mMusicRequestCode = instance->mData1;
         return 1;
     }
     return 0;
@@ -786,10 +786,10 @@ INCLUDE_ASM("sound/ssxMusic", UpdateMusicRequest__9cSSXAudio);
 // peak song of the track, or a song through StartEventMusic.
 void cSSXAudio::UpdateMusicRequest()
 {
-    if (!Unknown6274) {
+    if (!mMusicRequestPending) {
         return;
     }
-    int code = Unknown6278;
+    int code = mMusicRequestCode;
     if (code == 0) {
         if (IsMusicModeOn()) {
             int track;
@@ -839,13 +839,13 @@ void cSSXAudio::UpdateMusicRequest()
     } else if (code == 4) {
         StartEventMusic(0, 0, -1, 0);
     } else if (IsMusicModeOn()) {
-        if (Unknown6278 == 3) {
+        if (mMusicRequestCode == 3) {
             StartEventMusic(0x24, 0, -1, 0);
         } else {
             StartEventMusic(0, 0, -1, 0);
         }
     }
-    Unknown6274 = 0;
+    mMusicRequestPending = 0;
 }
 #endif
 
@@ -870,14 +870,14 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
         PlayDJRadioBigIntro(1, 0);
         speech->SPEECH_Choose(0);
         if (!IsPeakChallengeEvent()) {
-            Unknown576C = 1;
+            mPlayDJFirstSpoke = 1;
             cBENewRaceInterface* race =
                 static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
             int track = GetLocationPeak(race->getLocation()->locationID);
             if (track == 1) {
-                Unknown577C = track;
-                Unknown5780 = 2;
-                Unknown579C[14] = 0;
+                mPlayDJTextMessage = track;
+                mDJTextMessageState = 2;
+                mFirstTimeOnTrack[14] = 0;
             }
         }
     } else if (instance->mData1 == 1 || instance->mData1 == 2) {
@@ -889,7 +889,7 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
         }
         GetSpeechSys()->SPEECH_Choose(0);
         if (!IsPeakChallengeEvent()) {
-            Unknown574C = 1;
+            mPlayDJBanter = 1;
         }
     } else if (instance->mData1 == 3 || instance->mData1 == 5 || instance->mData1 == 4) {
         if (instance->mData2 != -1) {
@@ -910,32 +910,32 @@ int cSSXAudio::DJIntroCallback(cMonitorInstance* instance)
                 int location = race->getLocation()->locationID;
                 int track = GetLocationPeak(location);
                 if (track == 1) {
-                    int first = Unknown579C[location];
+                    int first = mFirstTimeOnTrack[location];
                     if (first == track) {
                         if (IsRaceLocation(location) || IsSlopestyleLocation(location)) {
-                            Unknown5770 = first;
+                            mPlayDJFreeRideIntro = first;
                         }
-                        Unknown579C[location] = 0;
+                        mFirstTimeOnTrack[location] = 0;
                     }
                 }
             }
-            Unknown5774 = 1;
-            Unknown5778 = instance->mData2;
+            mPlayDJArtistIntro = 1;
+            mArtistIntroSEDValue = instance->mData2;
         }
     } else if (instance->mData1 == 7) {
         cSpeechSys* speech = GetSpeechSys();
         SPEECH_Purge(speech, 0);
         PlayDJRadioBigIntro(1, 0);
         speech->SPEECH_Choose(0);
-        Unknown5784 = 1;
-        Unknown5774 = 1;
-        Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+        mPlayDJBCIntro = 1;
+        mPlayDJArtistIntro = 1;
+        mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
         cBENewRaceInterface* race =
             static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
         if (GetLocationPeak(race->getLocation()->locationID) == 2) {
-            Unknown579C[15] = 0;
+            mFirstTimeOnTrack[15] = 0;
         } else {
-            Unknown579C[16] = 0;
+            mFirstTimeOnTrack[16] = 0;
         }
     }
     return 1;
@@ -998,7 +998,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
         } else if (IsInHub() && !Unknown6258) {
             PlayDJRadioBigIntro(0, 1);
             GetSpeechSys()->SPEECH_Choose(0);
-            Unknown574C = 1;
+            mPlayDJBanter = 1;
         }
         Unknown6258 = 0;
     } else if (code == 20) {
@@ -1007,9 +1007,9 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
         }
         cMusicSys* music = GetMusicSys();
         Unknown6258 = 0;
-        Unknown577C = 0;
+        mPlayDJTextMessage = 0;
         Unknown6254 = 1;
-        Unknown5814 = mTransportTrack;
+        mLastLocation = mTransportTrack;
         ResetMusicState();
         Unknown578C = 0;
         ResetSpeechFlags();
@@ -1027,7 +1027,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
                 restart = 0;
                 GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(MusicRequestCallback), 0, 3, 1, 0, 0);
             }
-            if (mTransportTrack == 23 || !IsBackcountryLocation(mTransportTrack) || Unknown579C[mTransportTrack] != 1) {
+            if (mTransportTrack == 23 || !IsBackcountryLocation(mTransportTrack) || mFirstTimeOnTrack[mTransportTrack] != 1) {
                 if (restart && mTransportTrack != 23) {
                     PickRandomSong();
                     GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(MusicRequestCallback), 0, 2, 1, 0, 0);
@@ -1035,7 +1035,7 @@ void cSSXAudio::OnScriptMusicEvent(int code, int unknown)
                 if (IsNewLocation() && !IsSpeechCooldownActive()) {
                     PlayDJRadioBigIntro(0, 1);
                     GetSpeechSys()->SPEECH_Choose(0);
-                    Unknown5754 = 1;
+                    mPlayDJNewLocationBanter = 1;
                     Unknown6258 = 1;
                 }
             } else {
@@ -1074,7 +1074,7 @@ INCLUDE_ASM("sound/ssxMusic", RestartMusic__9cSSXAudio);
 void cSSXAudio::RestartMusic()
 {
     Unknown6258 = 0;
-    Unknown577C = 0;
+    mPlayDJTextMessage = 0;
     ResetMusicState();
     Unknown578C = 0;
     PickRandomSong();
@@ -1093,7 +1093,7 @@ void cSSXAudio::UpdateMusicFadeIn()
     }
     if (Unknown6288 != 2) {
         Unknown6288 = 2;
-        Unknown628C = 0;
+        mMusicFadeInTick = 0;
     }
     cRider* rider = GetFocusRider(-1);
     int length = 0x320;
@@ -1103,11 +1103,11 @@ void cSSXAudio::UpdateMusicFadeIn()
     } else if (level == 2) {
         length = 0x4B0;
     }
-    float fraction = static_cast<float>(Unknown628C) / static_cast<float>(length);
-    if (Unknown628C < length) {
-        Unknown628C++;
+    float fraction = static_cast<float>(mMusicFadeInTick) / static_cast<float>(length);
+    if (mMusicFadeInTick < length) {
+        mMusicFadeInTick++;
     } else {
-        Unknown628C = length;
+        mMusicFadeInTick = length;
     }
     fraction = (fraction <? 1.0f) >? 0.0f; // g++ min and max operators; fMin and fMax don't match here
     GetMusicSys()->SetControl(static_cast<int>(fraction * 127.0f));
@@ -1126,7 +1126,7 @@ int cSSXAudio::ResetMusicLevel(cRider* rider)
         restart = 1;
         level = 0;
     }
-    Unknown628C = level;
+    mMusicFadeInTick = level;
     return restart;
 }
 #endif
@@ -1142,12 +1142,12 @@ INCLUDE_ASM("sound/ssxMusic", SetFrontEndMusicState__9cSSXAudioi);
 // Changes the music state and sends the music event for it.
 void cSSXAudio::SetFrontEndMusicState(int state)
 {
-    if (state != Unknown6290) {
-        Unknown6290 = state;
+    if (state != mFrontEndMusicState) {
+        mFrontEndMusicState = state;
         int event;
         switch (state) {
         case 0:
-            event = GetMusicSys()->Unknown41C == -1 ? 0 : 9;
+            event = GetMusicSys()->mLastEvent == -1 ? 0 : 9;
             break;
         case 1:
             event = 1;
@@ -1189,18 +1189,18 @@ INCLUDE_ASM("sound/ssxMusic", ReplayMusicStart__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::ReplayMusicStart()
 {
-    Unknown6294 = 0;
-    Unknown6298 = 0;
+    mReplayMusicStarted = 0;
+    mReplayMusicWasPlaying = 0;
     if (!GetMusicSys()->mSongPlaying || GetMusicSys()->MUSIC_GetState() == 0xC9) {
         if (IsMusicModeOn()) {
             if (GetMusicSys()->MUSIC_GetState() == 0xC9) {
-                GetMusicSys()->CurrentSong = Unknown62AC;
+                GetMusicSys()->CurrentSong = mSongBeforePodium;
             }
             GetStreamSys()->MONITOR_Create(10, MUSIC_CALLBACK(MusicRequestCallback), 0, 3, 1, 0, 0);
         }
-        Unknown6294 = 1;
+        mReplayMusicStarted = 1;
     } else {
-        Unknown6298 = 1;
+        mReplayMusicWasPlaying = 1;
     }
 }
 #endif
@@ -1209,16 +1209,16 @@ INCLUDE_ASM("sound/ssxMusic", ReplayMusicStop__9cSSXAudio);
 #ifdef SKIP_ASM
 void cSSXAudio::ReplayMusicStop()
 {
-    if (Unknown6294) {
+    if (mReplayMusicStarted) {
         GetMusicSys()->MUSIC_Stop();
-        Unknown6298 = 0;
+        mReplayMusicWasPlaying = 0;
     } else {
-        if (Unknown6298) {
+        if (mReplayMusicWasPlaying) {
             GetMusicSys()->MUSIC_EventIfChanged(0x24);
         }
-        Unknown6298 = 0;
+        mReplayMusicWasPlaying = 0;
     }
-    Unknown6294 = 0;
+    mReplayMusicStarted = 0;
 }
 #endif
 
@@ -1298,7 +1298,7 @@ void cSSXAudio::EnterMap()
 {
     mPausedSFXForMapScreen = 0;
     if (!mAudioPaused && cAudioInterface::isInGame()) {
-        if (!Unknown5818) {
+        if (!mSpeechCooldown) {
             PauseSFX();
             mPausedSFXForMapScreen = 1;
         }
@@ -1322,7 +1322,7 @@ void cSSXAudio::ExitMap(bool restart)
         ResumeSFX();
         mPausedSFXForMapScreen = 0;
     }
-    if (Unknown62A8 >= 0) {
+    if (mLoadScreenLoopHandle >= 0) {
         StopLoadScreenLoop(1.0f);
         if (restart && IsInHub()) {
             StartEventMusic(0, 0, -1, 0);
@@ -1359,7 +1359,7 @@ void cSSXAudio::StartLoadScreenLoop()
     cBankSys::mPatch[static_cast<cBankSys*>(this)->mInst] = 0;
     GetStreamSys()->OPTS_Vol(127);
     GetStreamSys()->OPTS_VolControl(GetCurrAppliedVolumePtr(keVolumeControl_Music, 0));
-    Unknown62A8 = SFX_End();
+    mLoadScreenLoopHandle = SFX_End();
 }
 #endif
 
@@ -1368,9 +1368,9 @@ INCLUDE_ASM("sound/ssxMusic", StopLoadScreenLoop__9cSSXAudiof);
 // Stops the bank sound at 0x62A8, if one is playing.
 void cSSXAudio::StopLoadScreenLoop(float fadeTime)
 {
-    if (Unknown62A8 >= 0) {
-        GetStreamSys()->BANKMONITOR_StopHandle(Unknown62A8, fadeTime, MONITOR_BANK);
-        Unknown62A8 = -1;
+    if (mLoadScreenLoopHandle >= 0) {
+        GetStreamSys()->BANKMONITOR_StopHandle(mLoadScreenLoopHandle, fadeTime, MONITOR_BANK);
+        mLoadScreenLoopHandle = -1;
     }
 }
 #endif
@@ -1387,7 +1387,7 @@ void cSSXAudio::NextMapSong()
         int state = GetMusicSys()->MUSIC_GetState();
         if (static_cast<unsigned int>(state - 1) < 3 || state == 0x191 || !GetMusicSys()->mSongPlaying) {
             SetMusicState(0x12);
-            Unknown5828 = 1;
+            mResetSpeechOnResume = 1;
             GetMusicSys()->MUSIC_Stop();
             PickRandomSong();
             StartEventMusic(0, 0, -1, 0);
@@ -1412,6 +1412,6 @@ void cSSXAudio::RestartFrontEndMusic()
 {
     GetMusicSys()->MUSIC_Play("charsel", 12, GetCurrAppliedVolumePtr(keVolumeControl_Music, 0), 1);
     GetMusicSys()->SetStreamVolume(301);
-    GetMusicSys()->MUSIC_EventIfChanged(Unknown6290);
+    GetMusicSys()->MUSIC_EventIfChanged(mFrontEndMusicState);
 }
 #endif

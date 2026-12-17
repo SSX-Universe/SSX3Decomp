@@ -653,7 +653,7 @@ void cFEStateNetMessenger::getNextBuddy()
     if (BuddyMan::func_unknownInstance()->getMessageCount() > 0) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(0);
         if (message) {
-            cBXString copy(message->Unknown00);
+            cBXString copy(message->Sender);
             PendingSelection = findName(copy);
             return;
         }
@@ -1453,13 +1453,13 @@ void cFEStateReadMessagePopup::collectMessages()
 {
     for (int i = 0; i < BuddyMan::func_unknownInstance()->getMessageCount(); i++) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i);
-        if (message && strcasecmp(message->Unknown00, OtherPlayer) == 0) {
+        if (message && strcasecmp(message->Sender, OtherPlayer) == 0) {
             addMessage(new ("cPrivateMessage", 0x20000000, 0) cPrivateMessage(*message));
         }
     }
     for (int i2 = BuddyMan::func_unknownInstance()->getMessageCount() - 1; i2 >= 0; i2--) {
         cPrivateMessage* message = BuddyMan::func_unknownInstance()->getMessage(i2);
-        if (message && strcasecmp(message->Unknown00, OtherPlayer) == 0) {
+        if (message && strcasecmp(message->Sender, OtherPlayer) == 0) {
             BuddyMan::func_unknownInstance()->removeMessage(i2);
         }
     }
@@ -1477,7 +1477,7 @@ void cFEStateReadMessagePopup::updateText()
             const cPrivateMessage* first = Messages.front();
             const char* sender = OtherPlayer;
             sprintf(text, SSXApp->getFELocale()->getString("kT_POPUP242PlayerID"), sender,
-                    static_cast<const char*>(first->Unknown08), "");
+                    static_cast<const char*>(first->Time), "");
             from->setUnicodeString(text);
             from->setVisible(true);
         }
@@ -1491,9 +1491,9 @@ void cFEStateReadMessagePopup::updateText()
             for (unsigned int i = 0; i < Messages.size(); i++) {
                 char line[256];
                 const cPrivateMessage* message = Messages[i];
-                strcpy(line, message->Unknown00);
+                strcpy(line, message->Sender);
                 strcat(line, ": ");
-                strcat(line, message->Unknown04);
+                strcat(line, message->Text);
                 chat->addAsciiString(line);
             }
             keepScrollPosition(chat, 0x28, 8, lineSize, selected, offset, FirstShow, 0);

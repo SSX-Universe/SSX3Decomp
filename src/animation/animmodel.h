@@ -101,6 +101,11 @@ struct tMdfBone { // PSP names. Size 0x50.
     /* 0x40 */ float mFlipOffsetScale[4];
 };
 
+// One morph target of a model part: the channel its flipped frame reads (PSP name and layout). Size 0x4.
+struct tMdfMorphTargetInfo {
+    /* 0x0 */ int mFlipSourceChanID;
+};
+
 // One part of a model, with four levels of detail. Size 0x58; PSP names.
 struct tModelPartRef {
     /* 0x00 */ int PartID;
@@ -111,7 +116,7 @@ struct tModelPartRef {
     /* 0x18 */ tModelPartData ModelLOD[4];
     /* 0x38 */ tMdfBone* Bones;
     /* 0x3C */ tMdfHotSpot* HotSpots;
-    /* 0x40 */ char* Unknown40; // the model data at the header's mOffsetVerts
+    /* 0x40 */ tMdfMorphTargetInfo* MorphTargInfo; // PSP name; at the header's mOffsetVerts
     /* 0x44 */ int NumBones;
     /* 0x48 */ int NumHotSpots;
     /* 0x4C */ int NumMorphTargs;

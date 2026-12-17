@@ -225,7 +225,7 @@ void cFEStateChallengePopup::onCreateScreen()
         newRace->submit();
         fillSettingsText(newRace, mpScreen);
         showChallengeOptions();
-        LobbyMan::mLobbyMan->findPlayer(LobbyMan::mLobbyMan->Unknown98);
+        LobbyMan::mLobbyMan->findPlayer(LobbyMan::mLobbyMan->opponent);
         clearPlayerInfo(mpScreen);
         if (!Unknown6D4) {
             static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("MenuChallenge")))->setSelectedByIndex(6);
@@ -315,7 +315,7 @@ void cFEStateChallengePopup::onWidgetCreate(cUIThing* widget)
     if (widget->getHashName() == GetHashValue32("TextTitle")) {
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
-        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
+        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->opponent);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
         widget->setVisible(true);
@@ -490,7 +490,7 @@ void cFEStateChallengePopup::onWidgetEvent(cUIThing* widget, unsigned int event)
                         newRace->setNumberAI(reinterpret_cast<int>(mpCPURidersListBox->getCurrentEntryData()));
                         newRace->submit();
                     }
-                    LobbyMan::mLobbyMan->challengePlayer(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
+                    LobbyMan::mLobbyMan->challengePlayer(LobbyMan::mLobbyMan->opponent, mCurrentCtrl);
                 }
                 break;
             case 10:
@@ -556,7 +556,7 @@ void cFEStateChallengePopup::updateSkip()
     if (!BuddyMan::mBuddyMan) {
         LobbyMan::mLobbyMan->disconnect();
     }
-    BuddyMan::mBuddyMan->setPresence(1, 7, LobbyMan::mLobbyMan->Unknown98, 0, 0);
+    BuddyMan::mBuddyMan->setPresence(1, 7, LobbyMan::mLobbyMan->opponent, 0, 0);
 }
 #endif
 
@@ -790,7 +790,7 @@ void cFEStateChallengePopup::showChallengeSent()
         mpScreen->getObjectByHashName(GetHashValue32("staticTextSetchallenge")));
     if (title) {
         unsigned short message[0x200];
-        const char* player = LobbyMan::mLobbyMan->Unknown98;
+        const char* player = LobbyMan::mLobbyMan->opponent;
         sprintf(message, SSXApp->FELocale->getString("kT_240WaitingChallenge"), player);
         title->setUnicodeString(message);
         mpScreen->getObjectByHashName(GetHashValue32("TextSubmit"))->setStatic(true);
@@ -899,10 +899,10 @@ INCLUDE_ASM("fe/festatenetchallenge", fillPlayerInfo__FP9cUIScreenPv);
 #ifdef SKIP_ASM
 void fillPlayerInfo(cUIScreen* screen, void* data)
 {
-    cBXString player(LobbyMan::mLobbyMan->Unknown98);
+    cBXString player(LobbyMan::mLobbyMan->opponent);
     tPlayerReply* reply = static_cast<tPlayerReply*>(data);
     tLobbyPlayerStats& stats = reply->Stats;
-    LobbyMan::mLobbyMan->UnknownCC = reply->Stats;
+    LobbyMan::mLobbyMan->opponentstats = reply->Stats;
     LobbyMan::mLobbyMan->pingPlayer(player, reply->Unknown14);
     cUIText* text = static_cast<cUIText*>(screen->getObjectByHashName(GetHashValue32("TextPlayerName")));
     if (text) {
@@ -979,14 +979,14 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
     if (mpScreen) {
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
         cChallenger* challenge = BuddyMan::func_unknownInstance()->getChallenger(mName);
-        LobbyMan::mLobbyMan->Unknown98 = mName;
-        LobbyMan::mLobbyMan->UnknownCC = challenge->Stats;
+        LobbyMan::mLobbyMan->opponent = mName;
+        LobbyMan::mLobbyMan->opponentstats = challenge->Stats;
         if (challenge) {
-            LobbyMan::mLobbyMan->Unknown88.Unknown04 = static_cast<const char*>(challenge->Unknown04);
+            LobbyMan::mLobbyMan->match.Text = static_cast<const char*>(challenge->Text);
             MEM_fill(&cBERules::mRules, 0, sizeof(cBERules::mRules));
-            cBERules::mRules.MyRules.UnknownBit6 = challenge->Unknown18;
-            cBERules::mRules.MyRules.UnknownBit7 = challenge->Unknown24;
-            cBERules::mRules.MyRules.UnknownBit8 = challenge->Unknown1C;
+            cBERules::mRules.MyRules.UnknownBit6 = challenge->Multipliers;
+            cBERules::mRules.MyRules.UnknownBit7 = challenge->PointIcons;
+            cBERules::mRules.MyRules.UnknownBit8 = challenge->PowerUps;
             cBENewRaceInterface* newRace =
                 static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
             newRace->setLocationID(challenge->Location);
@@ -999,7 +999,7 @@ void cFEStateChallengeReceivedPopup::onCreateScreen()
             network->networkOpt.bIsRankedGame = challenge->Ranked;
             network->submit();
             fillSettingsText(newRace, mpScreen);
-            LobbyMan::mLobbyMan->findPlayer(LobbyMan::mLobbyMan->Unknown98);
+            LobbyMan::mLobbyMan->findPlayer(LobbyMan::mLobbyMan->opponent);
             clearPlayerInfo(mpScreen);
         }
     }
@@ -1045,7 +1045,7 @@ void cFEStateChallengeReceivedPopup::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(12);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextPlayerName")) {
-        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
+        static_cast<cUIText*>(widget)->setAsciiString(LobbyMan::mLobbyMan->opponent);
         widget->setVisible(true);
     } else if (widget->getHashName() == GetHashValue32("TextSelectPeakEvent")) {
         widget->setMiscData(7);
@@ -1118,7 +1118,7 @@ void cFEStateChallengeReceivedPopup::onWidgetEvent(cUIThing* widget, unsigned in
             case 0xB:
                 if (Unknown6D4 == 0) {
                     showWaitingForPlayer();
-                    LobbyMan::mLobbyMan->acceptChallenge(LobbyMan::mLobbyMan->Unknown98, mCurrentCtrl);
+                    LobbyMan::mLobbyMan->acceptChallenge(LobbyMan::mLobbyMan->opponent, mCurrentCtrl);
                 }
                 break;
             case 0xC:
@@ -1440,7 +1440,7 @@ void cFEStateChallengeReceivedPopup::declineChallenge()
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
+        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->opponent);
         closeRaceConnection(getGameConnMan(), 2);
     } else {
         if (!BuddyMan::mBuddyMan) {
@@ -1452,7 +1452,7 @@ void cFEStateChallengeReceivedPopup::declineChallenge()
         if (!BuddyMan::mBuddyMan) {
             LobbyMan::mLobbyMan->disconnect();
         }
-        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
+        BuddyMan::mBuddyMan->removeChallenger(LobbyMan::mLobbyMan->opponent);
     }
     mpParentState->onPopupEvent(this, 0x14);
 }
@@ -1733,7 +1733,7 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
         }
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("TextChallengerName")));
         if (text) {
-            text->setAsciiString(LobbyMan::mLobbyMan->Unknown98);
+            text->setAsciiString(LobbyMan::mLobbyMan->opponent);
             text->setVisible(true);
         }
         unsigned short rank[0x80];
@@ -1741,7 +1741,7 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
         if (text) {
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             unsigned short* label = SSXApp->FELocale->getString("kT_OVRCMNRanking");
-            usprintf(rank, D_004A1A88, label, lobby->UnknownB8.Rank);
+            usprintf(rank, D_004A1A88, label, lobby->playerstats.Rank);
             text->setUnicodeString(rank);
             text->setVisible(true);
         }
@@ -1749,7 +1749,7 @@ void cFEStateOnlineCharacterSelect::showPlayerName()
         if (text) {
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             unsigned short* label = SSXApp->FELocale->getString("kT_OVRCMNRanking");
-            usprintf(rank, D_004A1A88, label, lobby->UnknownCC.Rank);
+            usprintf(rank, D_004A1A88, label, lobby->opponentstats.Rank);
             text->setUnicodeString(rank);
             text->setVisible(true);
         }
@@ -2703,7 +2703,7 @@ void cFEStateChatRoom::updatePlayerList()
             } else {
                 tRoomPlayer info;
                 LobbyMan::mLobbyMan->getUserInfo(player, &info);
-                showConnectionQuality(mpScreen, i, info.Unknown10);
+                showConnectionQuality(mpScreen, i, info.Quality);
             }
         } else {
             mpQualityIcons[i]->setVisible(false);

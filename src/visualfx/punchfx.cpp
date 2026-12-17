@@ -69,11 +69,11 @@ void cPunchFX::update()
         for (int i = 0; i < 4; i++) {
             float spread = PunchStrength * 3.0f;
             float maxSize = PunchStrength * 15.0f + 15.0f;
-            Unknown10[i] = position
+            mSpritePos[i] = position
                 + t4Vector(FXRand(-spread, spread), FXRand(-spread, spread), FXRand(-spread, spread), 0.0f);
-            Unknown90[i] = FXRand(15.0f, maxSize);
+            mSpriteSize[i] = FXRand(15.0f, maxSize);
 
-            Unknown50[i] = tPunchColor(1.0f, FXRand(PunchStrength * 0.9f));
+            mSpriteColour[i] = tPunchColor(1.0f, FXRand(PunchStrength * 0.9f));
         }
     }
 }
@@ -100,8 +100,8 @@ void cPunchFX::render()
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
     for (int i = 0; i < 4; i++) {
-        cGraphicsMan::TheGraphicsMan->DrawSprite(Unknown10[i], t2Vector(Unknown90[i], Unknown90[i]), t2Vector(0.0f, 0.0f),
-                                                 t2Vector(1.0f, 1.0f), reinterpret_cast<const tARGB&>(Unknown50[i]));
+        cGraphicsMan::TheGraphicsMan->DrawSprite(mSpritePos[i], t2Vector(mSpriteSize[i], mSpriteSize[i]), t2Vector(0.0f, 0.0f),
+                                                 t2Vector(1.0f, 1.0f), reinterpret_cast<const tARGB&>(mSpriteColour[i]));
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
 }

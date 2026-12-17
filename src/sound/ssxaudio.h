@@ -470,51 +470,51 @@ public:
     bool InCameraView(const t4Vector& Pos, float Dist);
 
     // cController up to 0x5728.
-    /* 0x5728 */ int Unknown5728;
-    /* 0x572C */ int Unknown572C;
-    /* 0x5730 */ float Unknown5730;
+    /* 0x5728 */ int mSpeechBigHandle; // descriptive name
+    /* 0x572C */ int mSpeechLanguage; // descriptive name
+    /* 0x5730 */ float mFEDJVolume; // descriptive name
     /* 0x5734 */ int mGruntCycle; // PSP name (unused there): the next patch of the in-turn grunts (PlayGrunt)
-    /* 0x5738 */ int Unknown5738; // GetSpeechInstanceBank(0) returns it
-    /* 0x573C */ int Unknown573C; // a bit per announcement already played in this rotation (PlayDJBanter)
+    /* 0x5738 */ int mSpeechVolumeID; // GetSpeechInstanceBank(0) returns it; descriptive name
+    /* 0x573C */ int mDJBanterPlayedMask; // a bit per announcement already played in this rotation (PlayDJBanter); descriptive name
     // The speech state, which ResetSpeechFlags clears. Only cSSXAudio's own code uses it, not cSpeechSys's.
-    /* 0x5740 */ int Unknown5740;
-    /* 0x5744 */ int Unknown5744;
-    /* 0x5748 */ int Unknown5748; // an AI index
-    /* 0x574C */ int Unknown574C;
-    /* 0x5750 */ int Unknown5750;
-    /* 0x5754 */ int Unknown5754;
-    /* 0x5758 */ int Unknown5758;
-    /* 0x575C */ int Unknown575C;
+    /* 0x5740 */ int mPlayDJRadioBigOutro; // descriptive name
+    /* 0x5744 */ int mPlayRiderFinishLine; // descriptive name
+    /* 0x5748 */ int mFinishLineRider; // an AI index; descriptive name
+    /* 0x574C */ int mPlayDJBanter; // descriptive name
+    /* 0x5750 */ int mPlayDJZoneBanter; // descriptive name
+    /* 0x5754 */ int mPlayDJNewLocationBanter; // descriptive name
+    /* 0x5758 */ int mPlayDJEventIntro; // descriptive name
+    /* 0x575C */ int mDJEventIntroCode; // descriptive name
     /* 0x5760 */ int Unknown5760;
     /* 0x5764 */ int Unknown5764;
-    /* 0x5768 */ int Unknown5768;
-    /* 0x576C */ int Unknown576C;
-    /* 0x5770 */ int Unknown5770;
-    /* 0x5774 */ int Unknown5774;
-    /* 0x5778 */ int Unknown5778;
-    /* 0x577C */ int Unknown577C;
-    /* 0x5780 */ int Unknown5780; // set once PlayDJTextMessage has run
-    /* 0x5784 */ int Unknown5784;
-    /* 0x5788 */ int Unknown5788;
+    /* 0x5768 */ int mPlayDJRadioBigIntro; // descriptive name
+    /* 0x576C */ int mPlayDJFirstSpoke; // descriptive name
+    /* 0x5770 */ int mPlayDJFreeRideIntro; // descriptive name
+    /* 0x5774 */ int mPlayDJArtistIntro; // descriptive name
+    /* 0x5778 */ int mArtistIntroSEDValue; // descriptive name
+    /* 0x577C */ int mPlayDJTextMessage; // descriptive name
+    /* 0x5780 */ int mDJTextMessageState; // set once PlayDJTextMessage has run; descriptive name
+    /* 0x5784 */ int mPlayDJBCIntro; // descriptive name
+    /* 0x5788 */ int mPlayRiderBCChallenge; // descriptive name
     /* 0x578C */ int Unknown578C;
     /* 0x5790 */ int mFirstTimeOnPeak; // descriptive name from the July 17 accessor GetFirstTimeOnPeak
     /* 0x5794 */ int Unknown5794; // cleared by PlayDJRadioBigIntro
-    /* 0x5798 */ int Unknown5798; // the announcement to play next, or -1
-    /* 0x579C */ int Unknown579C[23]; // per location: isFirstTimeOnTrack, filled by InGameInit
-    /* 0x57F8 */ int Unknown57F8;
-    /* 0x57FC */ int Unknown57FC;
-    /* 0x5800 */ int Unknown5800;
-    /* 0x5804 */ int Unknown5804;
-    /* 0x5808 */ int Unknown5808;
-    /* 0x580C */ int Unknown580C;
-    /* 0x5810 */ int Unknown5810;
-    /* 0x5814 */ int Unknown5814;
-    /* 0x5818 */ int Unknown5818;
+    /* 0x5798 */ int mNextDJBanter; // the announcement to play next, or -1; descriptive name
+    /* 0x579C */ int mFirstTimeOnTrack[23]; // per location: isFirstTimeOnTrack, filled by InGameInit; descriptive name
+    /* 0x57F8 */ int mPlayResults; // descriptive name
+    /* 0x57FC */ int mResultsFinishedLastHeat; // descriptive name
+    /* 0x5800 */ int mResultsRanking; // descriptive name
+    /* 0x5804 */ int mResultsFrags; // descriptive name
+    /* 0x5808 */ int mResultsUbers; // descriptive name
+    /* 0x580C */ int mLastResultsChoice; // descriptive name
+    /* 0x5810 */ int mResultsLocation; // descriptive name
+    /* 0x5814 */ int mLastLocation; // descriptive name
+    /* 0x5818 */ int mSpeechCooldown; // descriptive name
     /* 0x581C */ int mLastUberState; // descriptive names: what UpdateLandedUber saw last frame
     /* 0x5820 */ int mLastUberView;
-    /* 0x5824 */ int Unknown5824; // compared with the game mode manager's next heat
-    /* 0x5828 */ int Unknown5828; // while set, resuming audio also resets the speech state
-    /* 0x582C */ int Unknown582C; // the AI tick at the start of the event
+    /* 0x5824 */ int mGateDropHeat; // compared with the game mode manager's next heat; descriptive name
+    /* 0x5828 */ int mResetSpeechOnResume; // while set, resuming audio also resets the speech state; descriptive name
+    /* 0x582C */ int mEventStartTick; // the AI tick at the start of the event; descriptive name
     /* 0x5830 */ float mWindVolume; // PSP name: the volume the wind loop plays at
     /* 0x5834 */ bool mWindPlaying; // PSP name: set by BeginWind, cleared by EndWind
     // PSP names from here to mpMixQuery (cSSXAudio's PSP layout plus 0x5818, plus 0x5820 after mLastPatchRID),
@@ -569,42 +569,42 @@ public:
     // GetRadioPlayList, GetPlayListName, GetNumPlayLists, PathfinderCanChangeVolume, SetTransportTrack);
     // mPlayListIndex is named by a July 17 assert.
     /* 0x608C */ int mRadioModeID; // world painter ambience is needed when this is 2 (the PSP build never needs it)
-    /* 0x6090 */ int Unknown6090;
+    /* 0x6090 */ int mLoadedRadioModeID; // descriptive name
     /* 0x6094 */ char Unknown6094[0x4];
     /* 0x6098 */ unsigned long mRadioPlayList;
-    /* 0x60A0 */ float Unknown60A0; // the overlay level: the music volume, lowered during long jumps (UpdateMusic);
+    /* 0x60A0 */ float mOverlayLevel; // descriptive name: the music volume, lowered during long jumps (UpdateMusic);
                                    // the volume control of the loop beats (MusicBeatCallback)
     /* 0x60A4 */ char mPlayListNames[20][20]; // the names LoadSongNames reads from its file
     /* 0x6234 */ int mNumPlayLists;            // how many were read
     /* 0x6238 */ int mPlayListIndex;           // the index of the one SetActivePlayList was given, or 20 (MAXPLAYLISTS)
-    /* 0x623C */ int Unknown623C;
-    /* 0x6240 */ int Unknown6240;
-    /* 0x6244 */ float Unknown6244; // the current jump's predicted air time (UpdateMusic)
-    /* 0x6248 */ float Unknown6248; // the longest air time seen in the jump
-    /* 0x624C */ float Unknown624C; // the air time the volume ramp ends at
+    /* 0x623C */ int mMusicZone; // descriptive name
+    /* 0x6240 */ int mLastExitedMusicZone; // descriptive name
+    /* 0x6244 */ float mPredictedAirTime; // the current jump's predicted air time (UpdateMusic); descriptive name
+    /* 0x6248 */ float mMaxAirTime; // the longest air time seen in the jump; descriptive name
+    /* 0x624C */ float mAirRampEndTime; // the air time the volume ramp ends at; descriptive name
     /* 0x6250 */ int Unknown6250;
     /* 0x6254 */ int Unknown6254; // while set, func_0028E888 sends music code 19
     /* 0x6258 */ int Unknown6258;
-    /* 0x625C */ cWorldPainterQuery* Unknown625C[2]; // per view; its data goes to ReactToWPMusicEvent
-    /* 0x6264 */ int Unknown6264; // InGameInit sets -1, -1, 0 and 1 here
-    /* 0x6268 */ int Unknown6268;
+    /* 0x625C */ cWorldPainterQuery* mpMusicQuery[2]; // per view; its data goes to ReactToWPMusicEvent; descriptive name
+    /* 0x6264 */ int mLastWPMusicType; // InGameInit sets -1, -1, 0 and 1 here; descriptive name
+    /* 0x6268 */ int mLastWPMusicValue; // descriptive name
     /* 0x626C */ int Unknown626C;
     /* 0x6270 */ int Unknown6270;
-    /* 0x6274 */ int Unknown6274; // set by the MusicRequestCallback monitor callback,
-    /* 0x6278 */ int Unknown6278; // with its monitor's first data word
+    /* 0x6274 */ int mMusicRequestPending; // set by the MusicRequestCallback monitor callback,
+    /* 0x6278 */ int mMusicRequestCode; // with its monitor's first data word (both descriptive names)
     /* 0x627C */ int Unknown627C; // cleared when the finish music starts
     /* 0x6280 */ int mPathfinderCanChangeVolume; // set while a world painter ambience song plays (StartEventMusic)
     /* 0x6284 */ int mTransportTrack; // the location whose music is set up
     /* 0x6288 */ int Unknown6288;
-    /* 0x628C */ int Unknown628C; // counts up to the length of UpdateMusicFadeIn's volume ramp
-    /* 0x6290 */ int Unknown6290; // the music state (SetFrontEndMusicState)
-    /* 0x6294 */ int Unknown6294;
-    /* 0x6298 */ int Unknown6298;
-    /* 0x629C */ int Unknown629C;
-    /* 0x62A0 */ int Unknown62A0; // an AI index, or -1
-    /* 0x62A4 */ int Unknown62A4; // the song PickRandomSong tries not to pick again
-    /* 0x62A8 */ int Unknown62A8; // a bank sound's handle, or -1
-    /* 0x62AC */ int Unknown62AC; // a song number
+    /* 0x628C */ int mMusicFadeInTick; // counts up to the length of UpdateMusicFadeIn's volume ramp; descriptive name
+    /* 0x6290 */ int mFrontEndMusicState; // the music state (SetFrontEndMusicState); descriptive name
+    /* 0x6294 */ int mReplayMusicStarted; // descriptive name
+    /* 0x6298 */ int mReplayMusicWasPlaying; // descriptive name
+    /* 0x629C */ int mMusicState; // descriptive name
+    /* 0x62A0 */ int mMusicZoneOwner; // an AI index, or -1; descriptive name
+    /* 0x62A4 */ int mLastEventSong; // the song PickRandomSong tries not to pick again; descriptive name
+    /* 0x62A8 */ int mLoadScreenLoopHandle; // a bank sound's handle, or -1; descriptive name
+    /* 0x62AC */ int mSongBeforePodium; // a song number; descriptive name
     /* 0x62B0 */ int mAudioMode; // PSP name
     /* 0x62B4 */ bool mArcadeSFX;
     /* 0x62B8 */ bool mUseDJSpeech;

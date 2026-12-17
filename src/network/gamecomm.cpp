@@ -1116,7 +1116,7 @@ void cGameComm::gameStartRace()
         }
         BuddyMan* buddy = BuddyMan::mBuddyMan;
         if (buddy) {
-            buddy->setPresence(1, 9, LobbyMan::mLobbyMan->Unknown98, 0, 0);
+            buddy->setPresence(1, 9, LobbyMan::mLobbyMan->opponent, 0, 0);
         }
         StartSec = SSXApp->TimerTick / SSXApp->TimerHz;
         mRaceInProgress = true;

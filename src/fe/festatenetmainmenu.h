@@ -50,9 +50,9 @@ public:
 
     void fillAgreementText(); // loads the agreement text (unnamed)
 
-    /* 0x6D0 */ unsigned int* Unknown6D0; // the agreement's string IDs (new[]), freed by the destructor
-    /* 0x6D4 */ unsigned int Unknown6D4; // how many
-    /* 0x6D8 */ unsigned int Unknown6D8; // how many onUpdate has added to the scroll text
+    /* 0x6D0 */ unsigned int* mpStringIDs; // the agreement's string IDs (new[]), freed by the destructor; descriptive name
+    /* 0x6D4 */ unsigned int mNumStrings; // how many; descriptive name
+    /* 0x6D8 */ unsigned int mNumShown; // how many onUpdate has added to the scroll text; descriptive name
 };
 
 // The quick play options popup ("cFEStateNetQuickPlayPopup", 0x734 bytes). Retail vtable 0x0046AB28.
@@ -76,14 +76,14 @@ public:
     void showOptions(bool visible); // shows or hides the options text and its button icon (unnamed)
     void lockOptions(bool isStatic); // sets the static flag of the 15 widgets (unnamed)
 
-    /* 0x6D0 */ void* Unknown6D0[5]; // the entry data picked in each of the five list boxes, handed to the lobby manager
+    /* 0x6D0 */ void* mpPicked[5]; // the entry data picked in each of the five list boxes, handed to the lobby manager; descriptive name
     /* 0x6E4 */ cUIThing* Unknown6E4; // hidden when popup 0x82F closes
-    /* 0x6E8 */ int Unknown6E8; // counts down; reset to 30
-    /* 0x6EC */ bool Unknown6EC; // while set, onUpdate counts Unknown6E8 down
+    /* 0x6E8 */ int mCountdown; // counts down; reset to 30; descriptive name
+    /* 0x6EC */ bool mCountingDown; // while set, onUpdate counts mCountdown down; descriptive name
     /* 0x6F0 */ int Unknown6F0;
-    /* 0x6F4 */ cUIText* Unknown6F4; // the button text (kT_BTNOK)
-    /* 0x6F8 */ cUIThing* Unknown6F8[10]; // [0-4] the static texts, [5-9] the list boxes (ranked, race, big air, superpipe, slopestyle)
-    /* 0x720 */ cUIThing* Unknown720[5]; // the pairs
+    /* 0x6F4 */ cUIText* mpButtonText; // the button text (kT_BTNOK); descriptive name
+    /* 0x6F8 */ cUIThing* mpOptionWidgets[10]; // [0-4] the static texts, [5-9] the list boxes (ranked, race, big air, superpipe, slopestyle); descriptive name
+    /* 0x720 */ cUIThing* mpPairs[5]; // the pairs; descriptive name
 };
 
 // "cFEStateNetSSXWorld", 0x6D0 bytes (no members of its own). Retail vtable 0x0046AA18.
@@ -124,7 +124,7 @@ public:
     int func_001DF778() { return Unknown6D0; }              // unnamed
 
     /* 0x6D0 */ int Unknown6D0;
-    /* 0x6D4 */ cUIText* Unknown6D4[10]; // the ten message widgets
+    /* 0x6D4 */ cUIText* mpMessageTexts[10]; // the ten message widgets; descriptive name
 };
 
 // One row of the stats screen's course table (retail .rodata at 0x0046D9B8, 0x1D rows of 0x10 bytes).
@@ -168,10 +168,10 @@ public:
     void formatTime(char* buffer, int frames); // descriptive name
     void scrollUp(); // scrolls up (unnamed)
 
-    /* 0x6D0 */ cUIMenu* Unknown6D0[4]; // [3] is the menu onNetEvent resets
+    /* 0x6D0 */ cUIMenu* mpMenus[4]; // [3] is the menu onNetEvent resets; descriptive name
     /* 0x6E0 */ int Unknown6E0;
     /* 0x6E4 */ unsigned int Unknown6E4; // below 3, up and down scroll the scores
-    /* 0x6E8 */ int Unknown6E8; // the menu item onWidgetMenu was given
+    /* 0x6E8 */ int mMenuItem; // the menu item onWidgetMenu was given; descriptive name
     /* 0x6EC */ int Unknown6EC;
 };
 
@@ -210,7 +210,7 @@ inline bool cFEStateOnlineAgreement::onLoseTransition() {
 
 inline cFEStateNetQuickPlayPopup::cFEStateNetQuickPlayPopup() : cFEStateNet(0, 0)
 {
-    Unknown6EC = false;
+    mCountingDown = false;
 }
 
 inline cFEStateNetQuickPlayPopup::~cFEStateNetQuickPlayPopup()

@@ -56,17 +56,17 @@ void startLobbyRace(void* connMan, int controllerId, int cancelFlag)
 {
     LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
     int address;
-    if (lobbyMan->UnknownB4)
-        address = lobbyMan->UnknownAC;
+    if (lobbyMan->ishost)
+        address = lobbyMan->oppoaddr;
     else
-        address = lobbyMan->UnknownA8;
+        address = lobbyMan->hostaddr;
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
     network->setMyCharacterID(player->getPlayerCharID(0));
-    network->setRaceName(LobbyMan::mLobbyMan->Unknown98.Str);
+    network->setRaceName(LobbyMan::mLobbyMan->opponent.Str);
     network->setMyName(LobbyMan::mLobbyMan->currentpersona.Str);
     network->submit();
-    openRaceConnection(connMan, address, lobbyMan->UnknownB4, controllerId, cancelFlag);
+    openRaceConnection(connMan, address, lobbyMan->ishost, controllerId, cancelFlag);
 }
 #endif
 
@@ -228,8 +228,8 @@ int compareUserPing(void* ref, void* arg, void* reca, void* recb)
     int a[2];
     int b[2];
 
-    TagFieldGetStructure(static_cast<tLobbyUser*>(reca)->Unknown28, a, sizeof(a), "l*");
-    TagFieldGetStructure(static_cast<tLobbyUser*>(recb)->Unknown28, b, sizeof(b), "l*");
+    TagFieldGetStructure(static_cast<tLobbyUser*>(reca)->Quality, a, sizeof(a), "l*");
+    TagFieldGetStructure(static_cast<tLobbyUser*>(recb)->Quality, b, sizeof(b), "l*");
     return a[0] - b[0];
 }
 #endif
@@ -237,7 +237,7 @@ int compareUserPing(void* ref, void* arg, void* reca, void* recb)
 INCLUDE_ASM("online/lobbyman", __8LobbyMan);
 #ifdef SKIP_ASM
 LobbyMan::LobbyMan()
-    : state(0), serveraddr(0), authenticated(0), loggedin(0), disconnected(0), Unknown14(0), Unknown18(0),
+    : state(0), serveraddr(0), authenticated(0), loggedin(0), disconnected(0), Unknown14(0), hascdev(0),
       Unknown44(0), lobbyapi(0), serverhost(0), roomlist(0), userlist(0), ranklist(0), numpersonas(0),
       servername("ps2ssx04.ea.com"), gameutil(0), rankindex(0), UnknownFC(0), Unknown100(0)
 {
@@ -272,7 +272,7 @@ void LobbyMan::onconnectionmsg(LobbyApiMsgT* msg)
     if (msg->Kind == 'disc') {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x115));
         disconnected = 1;
-        if (getGameConnMan()->Unknown0 != 0)
+        if (getGameConnMan()->mState != 0)
             closeRaceConnection(getGameConnMan(), 2);
     }
 }
@@ -333,7 +333,7 @@ void LobbyMan::onchatmsg(LobbyApiMsgT* msg)
                     sendPrivateMessage(name, "badversion");
                 } else if (BuddyMan::func_unknownInstance()->isBlocked(name)) {
                     sendPrivateMessage(name, "ignore");
-                } else if (state == 0x16 && strcmp(Unknown98, name) == 0) {
+                } else if (state == 0x16 && strcmp(opponent, name) == 0) {
                     cancelChallenge(1, 1);
                 } else {
                     BuddyMan::func_unknownInstance()->addChallenger(name, value0, value1, value2, value3 != 0,
@@ -341,7 +341,7 @@ void LobbyMan::onchatmsg(LobbyApiMsgT* msg)
                                                                     text, value8, value9, value10, value11);
                 }
             } else if (strcmp(command, "lockChal") == 0) {
-                if (state == 0x16 && strcmp(Unknown98, name) == 0) {
+                if (state == 0x16 && strcmp(opponent, name) == 0) {
                     hostChallenge(name);
                 } else if (state == 0x17) {
                     joinChallenge(name);
@@ -357,7 +357,7 @@ void LobbyMan::onchatmsg(LobbyApiMsgT* msg)
                 if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
                     BuddyMan::func_unknownInstance()->removeChallenger(name);
                 }
-                bool same = strcasecmp(Unknown98, name) == 0;
+                bool same = strcasecmp(opponent, name) == 0;
                 bool post = false;
                 if (state == 0x18) {
                     if (same) {
@@ -421,19 +421,19 @@ void LobbyMan::onplaymsg(LobbyApiMsgT* msg)
     TagFieldGetString(TagFieldFind(msg->Data, "HOST"), host, 256, "");
     TagFieldGetString(TagFieldFind(msg->Data, "OPPO"), oppo, 256, "");
     TagFieldGetString(TagFieldFind(msg->Data, "AUTH"), auth, 256, "");
-    UnknownA0 = TagFieldGetEpoch(TagFieldFind(msg->Data, "WHEN"), 0);
+    matchwhen = TagFieldGetEpoch(TagFieldFind(msg->Data, "WHEN"), 0);
     int p1 = TagFieldGetNumber(TagFieldFind(msg->Data, "P1"), -1);
     int p2 = TagFieldGetNumber(TagFieldFind(msg->Data, "P2"), -1);
     TagFieldGetString(TagFieldFind(msg->Data, "P1"), location, 256, "");
-    UnknownA8 = lookupPlayerAddress(host, TagFieldGetAddress(TagFieldFind(msg->Data, "FROM"), 0));
-    UnknownAC = lookupPlayerAddress(oppo, TagFieldGetAddress(TagFieldFind(msg->Data, "ADDR"), 0));
-    Unknown88.Unknown00 = name;
-    Unknown88.Unknown08 = host;
-    Unknown88.Unknown0C = oppo;
-    Unknown9C = auth;
-    UnknownB4 = strcmp(self, host) == 0;
-    Unknown98 = UnknownB4 ? oppo : host;
-    UnknownB0 = TagFieldGetNumber(TagFieldFind(msg->Data, "SEED"), 0);
+    hostaddr = lookupPlayerAddress(host, TagFieldGetAddress(TagFieldFind(msg->Data, "FROM"), 0));
+    oppoaddr = lookupPlayerAddress(oppo, TagFieldGetAddress(TagFieldFind(msg->Data, "ADDR"), 0));
+    match.Name = name;
+    match.Host = host;
+    match.Oppo = oppo;
+    matchauth = auth;
+    ishost = strcmp(self, host) == 0;
+    opponent = ishost ? oppo : host;
+    matchseed = TagFieldGetNumber(TagFieldFind(msg->Data, "SEED"), 0);
     if (state != 0x18 && state != 0x14) {
         state = 0x19;
         closeRaceConnection(getGameConnMan(), 0);
@@ -479,7 +479,7 @@ void LobbyMan::onplaymsg(LobbyApiMsgT* msg)
         }
     }
     int type = 0xEF;
-    startLobbyRace(getGameConnMan(), UnknownA4, 0);
+    startLobbyRace(getGameConnMan(), racecontroller, 0);
     mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
 }
 #endif
@@ -699,8 +699,8 @@ void LobbyMan::update()
                 }
                 int expired = timeout < 0.0f;
                 if (expired) {
-                    if (BuddyMan::func_unknownInstance()->hasChallenged(Unknown98.Str)) {
-                        BuddyMan::func_unknownInstance()->removeChallenger(Unknown98.Str);
+                    if (BuddyMan::func_unknownInstance()->hasChallenged(opponent.Str)) {
+                        BuddyMan::func_unknownInstance()->removeChallenger(opponent.Str);
                     }
                     postEvent(0x112);
                     state = 1;
@@ -737,7 +737,7 @@ void LobbyMan::update()
         }
         int inGame = state == 0x19;
         if (!inGame) {
-            if (getGameConnMan()->Unknown0) {
+            if (getGameConnMan()->mState) {
                 closeRaceConnection(getGameConnMan(), 0);
             } else if (cCommSystem::mCommSystem->isChannelOpen(0)) {
                 cCommSystem::mCommSystem->closeChannel(0);
@@ -1126,10 +1126,10 @@ void LobbyMan::onauthentication(LobbyApiMsgT* msg)
             char text[256];
             TagFieldGetString(field, text, 256, "");
             int length = strlen(text);
-            CheatCalcResponse(text, length, Unknown1C, 0x21);
-            Unknown18 = 1;
+            CheatCalcResponse(text, length, cdev, 0x21);
+            hascdev = 1;
         } else {
-            Unknown18 = 0;
+            hascdev = 0;
         }
         authenticated = 1;
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xD4));
@@ -1163,8 +1163,8 @@ void LobbyMan::selectPersona(const char* persona)
     TagFieldSetString(request, sizeof(request), "PERS", persona);
     TagFieldSetString(request, sizeof(request), "MID", NetConnMAC());
     TagFieldSetString(request, sizeof(request), "PID", "SSX-PS2-2004");
-    if (Unknown18) {
-        TagFieldSetString(request, sizeof(request), "CDEV", Unknown1C);
+    if (hascdev) {
+        TagFieldSetString(request, sizeof(request), "CDEV", cdev);
     }
     sendRequest(9, 'pers', request, LobbyFunctor<&LobbyMan::onpersonaselected>::invoke, 20.0f);
     int type = 0xD9;
@@ -1209,11 +1209,11 @@ void LobbyMan::onpersonacreated(LobbyApiMsgT* msg)
         int values[16];
         TagFieldGetString(TagFieldFind(msg->Data, "STAT"), stat, 256, "");
         TagFieldGetStructure(stat, values, sizeof(values), "l*");
-        UnknownB8.Wins = values[2];
-        UnknownB8.NumGames = values[2] + values[3] + values[4];
-        UnknownB8.Disconnects = values[6];
-        UnknownB8.Rank = TagFieldGetNumber(TagFieldFind(msg->Data, "R"), 0);
-        UnknownB8.Unknown10 = -1;
+        playerstats.Wins = values[2];
+        playerstats.NumGames = values[2] + values[3] + values[4];
+        playerstats.Disconnects = values[6];
+        playerstats.Rank = TagFieldGetNumber(TagFieldFind(msg->Data, "R"), 0);
+        playerstats.Unknown10 = -1;
         requestNews(0);
     } else {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
@@ -1342,7 +1342,7 @@ void LobbyMan::joinRoom(const char* room, const char* password)
 
 INCLUDE_ASM("online/lobbyman", onRoomCreated__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// A reply naming a room: keeps its NAME in Unknown84 and posts event 0xDC; on an error clears Unknown84 and
+// A reply naming a room: keeps its NAME in roomname and posts event 0xDC; on an error clears roomname and
 // posts the error.
 void LobbyMan::onRoomCreated(LobbyApiMsgT* msg)
 {
@@ -1350,10 +1350,10 @@ void LobbyMan::onRoomCreated(LobbyApiMsgT* msg)
     if (msg->Error == 0) {
         char name[256];
         TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 256, "");
-        Unknown84 = name;
+        roomname = name;
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDC));
     } else {
-        Unknown84.release();
+        roomname.release();
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(msg->Error));
     }
 }
@@ -1366,7 +1366,7 @@ const char* LobbyMan::getCurrentRoomName()
     if (lobbyapi == 0) {
         return 0;
     }
-    const char* name = Unknown84;
+    const char* name = roomname;
     if (name && *name) {
         return name;
     }
@@ -1395,7 +1395,7 @@ void LobbyMan::createRoom(const char* unknown, const char* name, const char* pas
 
 INCLUDE_ASM("online/lobbyman", onPingReceived__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// A reply naming a room: keeps its NAME in Unknown84 and posts event 0xE4, or posts the error.
+// A reply naming a room: keeps its NAME in roomname and posts event 0xE4, or posts the error.
 void LobbyMan::onPingReceived(LobbyApiMsgT* msg)
 {
     state = 1;
@@ -1404,7 +1404,7 @@ void LobbyMan::onPingReceived(LobbyApiMsgT* msg)
         int type = 0xE4;
         char name[256];
         TagFieldGetString(TagFieldFind(msg->Data, "NAME"), name, 256, "");
-        Unknown84 = name;
+        roomname = name;
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(type));
     } else {
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::ErrorEvent(error));
@@ -1431,7 +1431,7 @@ void LobbyMan::pingPlayer(int index)
     if (state) {
         tLobbyUser* user = static_cast<tLobbyUser*>(DispListIndex(userlist, index));
         if (user != 0) {
-            LobbyApiPing(lobbyapi, user->Name, lookupPlayerAddress(user->Name, user->Unknown30), 5000,
+            LobbyApiPing(lobbyapi, user->Name, lookupPlayerAddress(user->Name, user->Address), 5000,
                          LobbyFunctor<&LobbyMan::onAbuseReportReceived>::invoke, this);
         }
     }
@@ -1514,7 +1514,7 @@ void LobbyMan::onRanklistRetrieved(LobbyApiMsgT* msg)
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYSERVERNAME"), server, 256, "");
             int port = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYPORT"), 13505);
             TagFieldGetString(TagFieldFind(msg->Data, "BUDDYRESOURCE"), resource, 256, "SSX-PS2-2004");
-            BuddyMan::mBuddyMan->UnknownA4 = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
+            BuddyMan::mBuddyMan->msgtimeout = TagFieldGetNumber(TagFieldFind(msg->Data, "BUDDYMSGTIMEOUT"), 864000);
             BuddyMan::mBuddyMan->connect(server, port, currentpersona, password, resource);
         }
         mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0x111));
@@ -1706,7 +1706,7 @@ void LobbyMan::requestQuickMatch(void** options, int controller)
     }
     bool idle = current == 1;
     if (idle) {
-        UnknownA4 = controller;
+        racecontroller = controller;
         request[0] = 0;
         TagFieldSetString(request, sizeof(request), "KIND", "DeathRace");
         TagFieldSetStructure(request, sizeof(request), "QMFP", options, 5 * sizeof(void*), "l*");
@@ -1725,7 +1725,7 @@ void LobbyMan::leaveRoom()
         return;
     }
     if (state == 0x19) {
-        if (getGameConnMan()->Unknown0 != 0) {
+        if (getGameConnMan()->mState != 0) {
             closeRaceConnection(getGameConnMan(), 2);
         }
     } else if (state != 1) {
@@ -1847,12 +1847,12 @@ void LobbyMan::getUserInfo(int player, tRoomPlayer* info)
         const char* stat;
         if (user && user->Stat) {
             stat = user->Stat;
-            info->Rank = user->Unknown34;
-            info->Unknown10 = atoi(user->Unknown28);
+            info->Rank = user->Rank;
+            info->Quality = atoi(user->Quality);
         } else {
             info->Rank = 0;
             stat = 0;
-            info->Unknown10 = 0;
+            info->Quality = 0;
         }
         TagFieldGetStructure(stat, values, sizeof(values), "l*");
         info->Wins = values[2];
@@ -1932,9 +1932,9 @@ void LobbyMan::challengePlayer(const char* player, int controller)
         return;
     }
     char text[0x40];
-    UnknownB4 = true;
-    Unknown98 = player;
-    UnknownA4 = controller;
+    ishost = true;
+    opponent = player;
+    racecontroller = controller;
     cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int location = newRace->getLocationID();
@@ -1946,9 +1946,9 @@ void LobbyMan::challengePlayer(const char* player, int controller)
     int numberAI = newRace->getAIRiders_Num();
     bool rule7 = cBERules::getUnknownBit7();
     sprintf(text, "%s %d %d %d %d %d %d %d %d %s %d %d %d %d", "challenge", location, gameMode, gameEvent, ranked,
-            rule6, rule8, numberAI, rule7, cCommSystem::mCommSystem->getSignature(), UnknownB8.Wins,
-            UnknownB8.NumGames, UnknownB8.Disconnects, UnknownB8.Rank);
-    sendPrivateMessage(Unknown98, text);
+            rule6, rule8, numberAI, rule7, cCommSystem::mCommSystem->getSignature(), playerstats.Wins,
+            playerstats.NumGames, playerstats.Disconnects, playerstats.Rank);
+    sendPrivateMessage(opponent, text);
     state = 0x16;
 }
 #endif
@@ -2020,7 +2020,7 @@ void LobbyMan::onchallengestatus(LobbyApiMsgT* msg)
         }
     } else if (strcmp(mode, "chal") == 0) {
         if (state == 0x15) {
-            lockChallenge(Unknown98, 0x18);
+            lockChallenge(opponent, 0x18);
         }
     } else if (strcmp(mode, "idle") != 0 && strcmp(mode, "play") == 0) {
         if (state == 0x15) {
@@ -2063,7 +2063,7 @@ INCLUDE_ASM("online/lobbyman", acceptChallenge__8LobbyManPCci);
 void LobbyMan::acceptChallenge(const char* player, int unknown)
 {
     if (state) {
-        UnknownA4 = unknown;
+        racecontroller = unknown;
         lockChallenge(player, 0x17);
     }
 }
@@ -2099,7 +2099,7 @@ INCLUDE_ASM("online/lobbyman", abortChallenge__8LobbyMan);
 #ifdef SKIP_ASM
 void LobbyMan::abortChallenge()
 {
-    sendPrivateMessage(Unknown98, "abortChal");
+    sendPrivateMessage(opponent, "abortChal");
 }
 #endif
 
@@ -2187,7 +2187,7 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     int guestCheats;
     if (network->getIsHost()) {
         hostIndex = myIndex;
-        reporter = Unknown88.Unknown08.Str;
+        reporter = match.Host.Str;
         hostQuitTime = localQuit ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
         hostDiscTime = localDropped ? func_unknownRaceTime(cGameComm::mGameComm->LocalEndSec) : 0;
         hostDisconnected = 0;
@@ -2216,7 +2216,7 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
         }
     } else {
         hostIndex = otherIndex;
-        reporter = Unknown88.Unknown0C.Str;
+        reporter = match.Oppo.Str;
         hostQuitTime = remoteQuit ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
         hostDiscTime = remoteDropped ? func_unknownRaceTime(cGameComm::mGameComm->RemoteEndSec) : 0;
         hostDisconnected = 0;
@@ -2245,10 +2245,10 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
         }
     }
     record[0] = 0;
-    TagFieldSetEpoch(record, sizeof(record), "WHEN", UnknownA0);
+    TagFieldSetEpoch(record, sizeof(record), "WHEN", matchwhen);
     TagFieldSetString(record, sizeof(record), "REPT", reporter);
     if (sendAuth) {
-        TagFieldSetString(record, sizeof(record), "AUTH", Unknown9C.Str);
+        TagFieldSetString(record, sizeof(record), "AUTH", matchauth.Str);
     }
     TagFieldSetNumber(record, sizeof(record), "COMMERR", cGameComm::mGameComm->mCommError);
     TagFieldSetNumber(record, sizeof(record), "SCOMERR", cGameComm::mGameComm->mCommErrorWasSignificant);
@@ -2275,7 +2275,7 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     }
     TagFieldSetNumber(record, sizeof(record), "RACEEVE0", scored);
     TagFieldSetNumber(record, sizeof(record), "DESYNC", cGameComm::mGameComm->mDesync);
-    TagFieldSetString(record, sizeof(record), "NAME0", Unknown88.Unknown08.Str);
+    TagFieldSetString(record, sizeof(record), "NAME0", match.Host.Str);
     TagFieldSetNumber(record, sizeof(record), "QUIT0", hostQuitTime);
     TagFieldSetNumber(record, sizeof(record), "CHEAT0", hostCheats);
     TagFieldSetNumber(record, sizeof(record), "DISC0", hostDiscTime);
@@ -2325,7 +2325,7 @@ void LobbyMan::reportResults(int sendAuth, int myIndex, int otherIndex, const tR
     } else {
         TagFieldSetNumber(record, sizeof(record), "SCORE1", cGameModeMan::uiFinalScores[guestIndex]);
     }
-    TagFieldSetString(record, sizeof(record), "NAME1", Unknown88.Unknown0C.Str);
+    TagFieldSetString(record, sizeof(record), "NAME1", match.Oppo.Str);
     TagFieldSetNumber(record, sizeof(record), "QUIT1", guestQuitTime);
     TagFieldSetNumber(record, sizeof(record), "CHEAT1", guestCheats);
     TagFieldSetNumber(record, sizeof(record), "DISC1", guestDiscTime);
@@ -2476,9 +2476,9 @@ void BuddyMan::addMessageSenders()
 {
     for (int i = 0; i < func_unknownInstance()->getMessageCount(); i++) {
         cPrivateMessage* message = func_unknownInstance()->getMessage(i);
-        if (func_unknownInstance()->findBuddy(message->Unknown00) < 0) {
+        if (func_unknownInstance()->findBuddy(message->Sender) < 0) {
             int result;
-            func_unknownInstance()->addToRoster(message->Unknown00, 2, &result);
+            func_unknownInstance()->addToRoster(message->Sender, 2, &result);
         }
     }
 }
@@ -2599,7 +2599,7 @@ void BuddyMan::destroyBuddyApi()
     if (buddyapi) {
         while (mChallengers.begin() != mChallengers.end()) {
             const cChallenger* challenger = mChallengers.back();
-            LobbyMan::mLobbyMan->declineChallenge(challenger->Unknown00);
+            LobbyMan::mLobbyMan->declineChallenge(challenger->Name);
             mChallengers.pop_back();
             delete challenger;
         }
@@ -2709,7 +2709,7 @@ inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 {
     for (unsigned int i = 0; i < mMessages.size(); i++) {
         cPrivateMessage* message = getMessage(i);
-        if (message != 0 && strcmp(message->Unknown00, name) == 0) {
+        if (message != 0 && strcmp(message->Sender, name) == 0) {
             removeMessage(i);
             return;
         }
@@ -3067,8 +3067,8 @@ void BuddyMan::sendMessage(const char* player, const char* message)
     TagFieldSetString(request, sizeof(request), "SUBJ", "");
     TagFieldSetString(request, sizeof(request), "USER", player);
     tagFieldSetEscaped(request, sizeof(request), "BODY", message);
-    TagFieldSetNumber(request, sizeof(request), "SECS", UnknownA4);
-    BuddyApiSend(buddyapi, request, BuddyFunctor<&BuddyMan::onBuddySend>::invoke, this, UnknownA4);
+    TagFieldSetNumber(request, sizeof(request), "SECS", msgtimeout);
+    BuddyApiSend(buddyapi, request, BuddyFunctor<&BuddyMan::onBuddySend>::invoke, this, msgtimeout);
 }
 #endif
 
@@ -3141,7 +3141,7 @@ int BuddyMan::getMessageCount(int index)
     int count = 0;
     for (unsigned int i = 0; i < mMessages.size(); i++) {
         cPrivateMessage* message = getMessage(i);
-        if (message && strcmp(message->Unknown00, buddy->Name) == 0) {
+        if (message && strcmp(message->Sender, buddy->Name) == 0) {
             count++;
         }
     }
@@ -3162,7 +3162,7 @@ INCLUDE_ASM("online/lobbyman", hasMessageFrom__8BuddyManPCc);
 bool BuddyMan::hasMessageFrom(const char* name)
 {
     for (const cPrivateMessage** it = mMessages.begin(); it != mMessages.end(); it++) {
-        if (strcmp((*it)->Unknown00, name) == 0) {
+        if (strcmp((*it)->Sender, name) == 0) {
             return true;
         }
     }
@@ -3177,7 +3177,7 @@ INCLUDE_ASM("online/lobbyman", hasMessageFrom__8BuddyManRC9cBXString);
 bool BuddyMan::hasMessageFrom(const cBXString& name)
 {
     for (const cPrivateMessage** it = mMessages.begin(); it != mMessages.end(); it++) {
-        strcmp((*it)->Unknown00, name);
+        strcmp((*it)->Sender, name);
         return true;
     }
     return false;
@@ -3224,10 +3224,10 @@ void BuddyMan::addChallenger(const char* player, int value0, int value1, int val
     challenger->GameMode = value1;
     challenger->GameEvent = value2;
     challenger->Ranked = flag3;
-    challenger->Unknown18 = flag4;
-    challenger->Unknown1C = flag5;
+    challenger->Multipliers = flag4;
+    challenger->PowerUps = flag5;
     challenger->NumberAI = value6;
-    challenger->Unknown24 = flag7;
+    challenger->PointIcons = flag7;
     challenger->Stats.Wins = value8;
     challenger->Stats.NumGames = value9;
     challenger->Stats.Disconnects = value10;
@@ -3245,7 +3245,7 @@ int BuddyMan::findChallenger(const char* player)
 {
     for (unsigned int i = 0; i < mChallengers.size(); i++) {
         const cChallenger* challenger = mChallengers[i];
-        if (challenger && strcasecmp(challenger->Unknown00, player) == 0) {
+        if (challenger && strcasecmp(challenger->Name, player) == 0) {
             return i;
         }
     }
@@ -3266,7 +3266,7 @@ void BuddyMan::removeTemporary(int index)
             if (hasMessageFrom((const char*)name)) {
                 for (int i = getMessageCount() - 1; i >= 0; i--) {
                     cPrivateMessage* message = getMessage(i);
-                    if (message && strcasecmp(message->Unknown00, name) == 0) {
+                    if (message && strcasecmp(message->Sender, name) == 0) {
                         removeMessage(i);
                     }
                 }
@@ -3312,7 +3312,7 @@ bool BuddyMan::hasChallenged(const char* name)
     for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
         const cChallenger* challenger = *it;
         cBXString unused(name);
-        if (strcmp(challenger->Unknown00, name) == 0) {
+        if (strcmp(challenger->Name, name) == 0) {
             return true;
         }
     }
@@ -3329,7 +3329,7 @@ bool BuddyMan::hasChallenged(const cBXString& name)
         return false;
     }
     for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
-        if (strcmp((*it)->Unknown00, name) == 0) {
+        if (strcmp((*it)->Name, name) == 0) {
             return true;
         }
     }
@@ -3346,7 +3346,7 @@ cChallenger* BuddyMan::getChallenger(const char* player)
     }
     for (const cChallenger** it = mChallengers.begin(); it != mChallengers.end(); it++) {
         const cChallenger* challenger = *it;
-        if (strcmp(challenger->Unknown00, player) == 0) {
+        if (strcmp(challenger->Name, player) == 0) {
             return const_cast<cChallenger*>(challenger);
         }
     }
@@ -3361,7 +3361,7 @@ const cBXString* BuddyMan::getChallengerName(int index)
     if (static_cast<unsigned int>(index) >= mChallengers.size()) {
         return 0;
     }
-    return &mChallengers[index]->Unknown00;
+    return &mChallengers[index]->Name;
 }
 #endif
 
@@ -3473,7 +3473,7 @@ cPrivateMessage* BuddyMan::getMessage(int index)
 
 INCLUDE_ASM("online/lobbyman", __8cConnMan);
 #ifdef SKIP_ASM
-cConnMan::cConnMan() : Unknown0(0) {}
+cConnMan::cConnMan() : mConnecting(0) {}
 #endif
 
 INCLUDE_ASM("online/lobbyman", _$_8cConnMan);
@@ -3492,8 +3492,8 @@ void cConnMan::connect(int netConn)
     } else {
         timeout = kLobbyTimeoutDefault;
     }
-    Unknown4 = timeout;
-    Unknown0 = 1;
+    mTimeout = timeout;
+    mConnecting = 1;
 }
 #endif
 
@@ -3510,7 +3510,7 @@ void cConnMan::disconnect(int error)
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             lobby->mEvents.push_back(new ("NetErrorEvent", 0x20000000, 0) online::NetErrorEvent(error));
         }
-        Unknown0 = 0;
+        mConnecting = 0;
     }
 }
 #endif
@@ -3528,22 +3528,22 @@ static inline bool isNetState(int state)
 
 void cConnMan::update()
 {
-    switch (Unknown0) {
+    switch (mConnecting) {
     case 0:
         break;
     case 1:
         if (isNetState(5)) {
-            Unknown0 = 2;
+            mConnecting = 2;
             LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
             lobbyMan->mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(261));
         } else if (isNetState(6)) {
             disconnect(cCommSystem::mCommSystem->mNetConnError);
         } else {
-            int expired = Unknown4 < 0.0f;
+            int expired = mTimeout < 0.0f;
             if (expired) {
                 disconnect(0x2D3F3F3F);
             } else {
-                Unknown4 -= SSXApp->TimerPeriod;
+                mTimeout -= SSXApp->TimerPeriod;
             }
         }
         break;
@@ -3560,7 +3560,7 @@ INCLUDE_ASM("online/lobbyman", __12cGameConnMan);
 #ifdef SKIP_ASM
 cGameConnMan::cGameConnMan()
 {
-    Unknown0 = 0;
+    mState = 0;
 }
 #endif
 
@@ -3578,7 +3578,7 @@ void openRaceConnection(void* object, int address, bool isHost, int controllerId
 {
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
     char host[256];
-    self->Unknown0C = cancelFlag;
+    self->mCancel = cancelFlag;
     cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     race->setNumberHumans(2);
@@ -3593,16 +3593,16 @@ void openRaceConnection(void* object, int address, bool isHost, int controllerId
     cBENetworkInterface::networkOpt.bIsHost = isHost;
     network->submit();
     network->submit();
-    self->Unknown08 = isHost;
+    self->mIsHost = isHost;
     unsigned int ip = address;
     sprintf(host, "%d.%d.%d.%d", ip >> 24, (ip >> 16) & 0xFF, (ip >> 8) & 0xFF, ip & 0xFF);
-    self->Unknown04 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
+    self->mChannel = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort, isHost);
     if (static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option))->getUseVOIP()) {
         voipStart(VoipMan, ip);
         voipStartSession(VoipMan);
     }
-    self->Unknown10 = kRaceConnectTimeout;
-    self->Unknown0 = 1;
+    self->mTimeout = kRaceConnectTimeout;
+    self->mState = 1;
 }
 #endif
 
@@ -3613,8 +3613,8 @@ INCLUDE_ASM("online/lobbyman", closeRaceConnection__FPvi);
 void closeRaceConnection(void* object, int reason)
 {
     cGameConnMan* self = static_cast<cGameConnMan*>(object);
-    if (self->Unknown0 != 0 && cCommSystem::mCommSystem->isChannelOpen(self->Unknown04) != 0) {
-        cCommSystem::mCommSystem->closeChannel(self->Unknown04);
+    if (self->mState != 0 && cCommSystem::mCommSystem->isChannelOpen(self->mChannel) != 0) {
+        cCommSystem::mCommSystem->closeChannel(self->mChannel);
         voipStopSession(VoipMan);
         voipStop(VoipMan);
     }
@@ -3622,7 +3622,7 @@ void closeRaceConnection(void* object, int reason)
         cSetupMan::destroy();
     }
     LobbyMan::mLobbyMan->withdrawChallenge(0);
-    self->Unknown0 = 0;
+    self->mState = 0;
     if (reason == 1) {
         LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
         lobbyMan->postEvent(268);
@@ -3643,28 +3643,28 @@ INCLUDE_ASM("online/lobbyman", update__12cGameConnMan);
 // the chosen character, a new cGameComm is made on the channel and the pre-game load screen comes next.
 void cGameConnMan::update()
 {
-    switch (Unknown0) {
+    switch (mState) {
     case 0:
         break;
     case 1:
-        if (cCommSystem::mCommSystem->isChannelConnected(Unknown04)) {
-            if (Unknown0C) {
+        if (cCommSystem::mCommSystem->isChannelConnected(mChannel)) {
+            if (mCancel) {
                 closeRaceConnection(this, 1);
                 return;
             }
             cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
-            cSetupMan::construct(Unknown04, Unknown08, network->getIsRankedGame());
-            cSetupMan::mSetupMan->sendRank(LobbyMan::mLobbyMan->Unknown88.Unknown04.Str);
-            Unknown0 = 2;
-        } else if (cCommSystem::mCommSystem->getError(Unknown04) || func_unknownTimedOut()) {
+            cSetupMan::construct(mChannel, mIsHost, network->getIsRankedGame());
+            cSetupMan::mSetupMan->sendRank(LobbyMan::mLobbyMan->match.Text.Str);
+            mState = 2;
+        } else if (cCommSystem::mCommSystem->getError(mChannel) || func_unknownTimedOut()) {
             closeRaceConnection(this, 0);
             return;
         } else {
-            Unknown10 -= SSXApp->TimerPeriod;
+            mTimeout -= SSXApp->TimerPeriod;
         }
         break;
     case 2:
-        if (cCommSystem::mCommSystem->getError(Unknown04)) {
+        if (cCommSystem::mCommSystem->getError(mChannel)) {
             int failed = cSetupMan::mSetupMan->mState == 11;
             if (!failed) {
                 LobbyMan* lobbyMan = LobbyMan::mLobbyMan;
@@ -3685,7 +3685,7 @@ void cGameConnMan::update()
             cSetupMan::destroy();
             LobbyMan::mLobbyMan->disconnect();
             cRealFE::setStartState(0x34);
-            BuddyMan::func_unknownInstance()->setPresence(1, 9, LobbyMan::mLobbyMan->Unknown98.Str, 0, 0);
+            BuddyMan::func_unknownInstance()->setPresence(1, 9, LobbyMan::mLobbyMan->opponent.Str, 0, 0);
             cBENetworkInterface* network = static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(SSXApp->BE->getInterface(kInt_Newplayer));
             player->setRiderCharID(0, network->getMyCharacterID());
@@ -3694,9 +3694,9 @@ void cGameConnMan::update()
             if (cGameComm::mGameComm) {
                 cGameComm::destroy();
             }
-            cGameComm::construct(Unknown04, Unknown08);
+            cGameComm::construct(mChannel, mIsHost);
             SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
-            Unknown0 = 0;
+            mState = 0;
         }
         break;
     }

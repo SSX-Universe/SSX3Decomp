@@ -39,9 +39,9 @@ public:
     void writeToReplayFrame(cReplayFramePtr* data) {}
     void readFromReplayFrame(cReplayFramePtr* data) { reset(); }
     void render(); // PSP name; placed by the PSP method order (ctor, dtor, reset, update, render)
-    /* 0x10 */ t4Vector Unknown10[4];           // sprite positions
-    /* 0x50 */ tPunchColor Unknown50[4]; // sprite colours
-    /* 0x90 */ float Unknown90[4];              // sprite sizes
+    /* 0x10 */ t4Vector mSpritePos[4];           // sprite positions; descriptive name
+    /* 0x50 */ tPunchColor mSpriteColour[4]; // sprite colours; descriptive name
+    /* 0x90 */ float mSpriteSize[4];              // sprite sizes; descriptive name
     /* 0xA0 */ int mActive;
 };
 

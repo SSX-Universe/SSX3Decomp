@@ -91,15 +91,15 @@ void cUsbKeyboard::poll()
                 for (int k = 0; k < read->Length; k++) {
                     unsigned char* key = UsbKbdGetKeyText(read, 0, k);
                     if (key[0] || key[1]) {
-                        int written = mKeyboards[j].Unknown00;
+                        int written = mKeyboards[j].Count;
                         int index = ringIndex(written);
-                        int first = mKeyboards[j].Unknown04;
+                        int first = mKeyboards[j].ReadPos;
                         if (written - first >= 0x40) {
-                            mKeyboards[j].Unknown04 = first + 1;
+                            mKeyboards[j].ReadPos = first + 1;
                         }
                         mKeyboards[j].Keys[index][0] = key[0];
                         mKeyboards[j].Keys[index][1] = key[1];
-                        mKeyboards[j].Unknown00++;
+                        mKeyboards[j].Count++;
                     }
                 }
                 if (UsbKbdIsKeyDown(read, 0, 0, 0x10)) {
@@ -121,8 +121,8 @@ INCLUDE_ASM("online/usbkeyboard", clearKeys__12cUsbKeyboardi);
 void cUsbKeyboard::clearKeys(int port)
 {
     if (mbInitialised) {
-        mKeyboards[port].Unknown04 = 0;
-        mKeyboards[port].Unknown00 = 0;
+        mKeyboards[port].ReadPos = 0;
+        mKeyboards[port].Count = 0;
     }
 }
 #endif
