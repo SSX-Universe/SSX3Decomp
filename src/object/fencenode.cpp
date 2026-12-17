@@ -10,7 +10,7 @@
 
 // .data
 // Half a sine wave sampled across the eight grid columns (sin 0 to sin 180 degrees, skipping the peak).
-float kFenceWaveShape[8] = {0.0f, 0.38266998529434204f, 0.707099974155426f, 0.9238700270652771f, 0.9238700270652771f, 0.707099974155426f, 0.38266998529434204f, 0.0f};
+float bendtable[8] = {0.0f, 0.38266998529434204f, 0.707099974155426f, 0.9238700270652771f, 0.9238700270652771f, 0.707099974155426f, 0.38266998529434204f, 0.0f};
 
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
@@ -180,7 +180,7 @@ void cFenceNode::updateGrid()
         t4Vector offsets[8];
         t4Vector* offset = offsets;
         for (int i = 0; i < 8; i++) {
-            *offset++ = amplitude * kFenceWaveShape[i];
+            *offset++ = amplitude * bendtable[i];
         }
         t3Vector verts[16];
         if (FenceData.Type == 1) {

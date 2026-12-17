@@ -65,8 +65,8 @@ extern const char* kOverlayOptionLabelNames[];
 // less is small data, which gives retail's gp-relative access. The real size isn't known.
 extern int kSimpleOverlayOptions[2];
 
-// The text getTimeString returns, and a flag the pause menu clears (unnamed globals).
-extern char gTimeString[];
+// The text getTimeString returns (PSP name: a static of getTimeString there).
+extern char strTime[];
 
 INCLUDE_ASM("fe/ovstates", getTimeString__Fi);
 #ifdef SKIP_ASM
@@ -79,14 +79,14 @@ char* getTimeString(int time)
     switch (option->getOptions().iLanguage) {
     case 0:
     case 2:
-        sprintf(gTimeString, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
+        sprintf(strTime, "%02.0f:%02.0f", static_cast<float>(minutes), static_cast<float>(seconds));
         break;
     case 1:
     case 3:
-        sprintf(gTimeString, "%02.0f\x27%02.0f\"", static_cast<float>(minutes), static_cast<float>(seconds));
+        sprintf(strTime, "%02.0f\x27%02.0f\"", static_cast<float>(minutes), static_cast<float>(seconds));
         break;
     }
-    return gTimeString;
+    return strTime;
 }
 #endif
 

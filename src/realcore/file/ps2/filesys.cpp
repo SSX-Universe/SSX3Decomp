@@ -625,7 +625,7 @@ INCLUDE_ASM("realcore/file/ps2/filesys", FILESYS_setcurrentpath);
 // that device can't be used. A '/' is added at the end when there is none.
 void FILESYS_setcurrentpath(const char* path)
 {
-    int length = strlen(hostdevice);
+    int length = strlen(REAL_filedevice);
 
     if (strncmp(path, hostroot[0], 3) == 0) {
         if ((availablefilesystems & 3) == 2) {
@@ -633,7 +633,7 @@ void FILESYS_setcurrentpath(const char* path)
         }
         currentfilesystem = 1;
         path += 3;
-    } else if (strncmp(path, hostdevice, length) == 0) {
+    } else if (strncmp(path, REAL_filedevice, length) == 0) {
         if (!(availablefilesystems & 2)) {
             return;
         }

@@ -13,9 +13,10 @@
 #include "confman/cmcamera.h"
 
 // .sdata
-float sManualCamHeading = 0.0f;
-float sManualCamPitch = 0.0f;
-float sManualCamDistance = 220.0f;
+// The free camera's heading, pitch and distance (PSP names: statics of cManualChaseAlgorithm::update there).
+float heading = 0.0f;
+float pitch = 0.0f;
+float distance = 220.0f;
 int splineReady = 0;           // racealgorithms' air spline, built once
 int halfpipeSplineReady = 0;   // and its halfpipe spline
 
@@ -225,7 +226,6 @@ void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* dat
 
 INCLUDE_ASM("camera/cameraalgorithms", update__21cManualChaseAlgorithm);
 #ifdef SKIP_ASM
-// The free camera's heading, pitch and distance, kept between updates (see docs/unnamed_symbols.md).
 
 void cManualChaseAlgorithm::update()
 {
@@ -238,23 +238,23 @@ void cManualChaseAlgorithm::update()
     forward *= EA::Math::fAbs(forward);
     side *= EA::Math::fAbs(side);
     zoom *= EA::Math::fAbs(zoom);
-    sManualCamHeading += forward * 0.05f;
-    if (sManualCamHeading > 6.2831855f) {
-        sManualCamHeading -= 6.2831855f;
-    } else if (sManualCamHeading < 0.0f) {
-        sManualCamHeading += 6.2831855f;
+    heading += forward * 0.05f;
+    if (heading > 6.2831855f) {
+        heading -= 6.2831855f;
+    } else if (heading < 0.0f) {
+        heading += 6.2831855f;
     }
-    sManualCamPitch += side * 0.05f;
-    sManualCamPitch = bracket(0.0f, sManualCamPitch, 1.5079645f);
-    Pitch = sManualCamPitch;
-    Heading = sManualCamHeading;
+    pitch += side * 0.05f;
+    pitch = bracket(0.0f, pitch, 1.5079645f);
+    Pitch = pitch;
+    Heading = heading;
     t4Vector look;
     calcLookVectorFromPitchAndHeading(&look);
     float scale = zoom * 0.05f + 1.0f;
     look /= ~look;
-    sManualCamDistance = bracket(150.0f, sManualCamDistance * scale, 850.0f);
+    distance = bracket(150.0f, distance * scale, 850.0f);
     CamTargetPos = setup.TPos;
-    Position = CamTargetPos - look * sManualCamDistance;
+    Position = CamTargetPos - look * distance;
 }
 #endif
 

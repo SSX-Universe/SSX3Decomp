@@ -222,7 +222,7 @@ On 2026-12-12 (helper pass, afternoon) the Data figure went from 332,560 to 341,
 - **Library `.data` and `-G0`.** `configure.py` now passes `-G0` (only that flag of `UNIT_CFLAGS`) to the linked
   objects of the -G0 libraries too, so their small variables are defined in `.data` as retail has them. With that,
   snd/ps2/dtsencoder (its 5.7 KB of encoder tables), snd/cmn/ssys (sndlibauthor, sndheap, sndoutputmode),
-  snd/cmn/sdefaultspeakers (the seven default layouts), snd/mix/sfxrevc, snd/extern/coda/cmn/eaxadecf (sndxafilter)
+  snd/cmn/sdefaultspeakers (the seven default layouts), snd/mix/sfxrevc, snd/extern/coda/cmn/eaxadecf (Snd::xafilterf)
   and snd/extern/coda/cmn/mtdecf (the MicroTalk tables) moved.
 - **Unpadded library objects.** dtsencoder's `.data` ends at 0x0044DD3C, where snddrv's starts: those objects weren't
   padded to 8. `pad_owned_data` now pads a unit only when the next yaml entry starts on an 8-byte boundary.
@@ -270,9 +270,9 @@ Left in asm from that block, and why:
   SNDBANKI_findfreekey, so it moves with that function.
 - **realcore leftovers**: hlafile moved (manager, 2026-12-12 evening: D_00450C18 was gFileSysOpts + 8, the struct's
   tail cut off by the piece boundary; hlafile's .data is just `request`). filedev/cdvd moved too: filedev owns CDdevicename to the
-  word after hostdevice (single words, since an 8-byte array gets 8-byte alignment from the EE's 64-bit word;
-  hostdevice is one pointer, nothing reads a second), cdvd owns `cdoptions` (16 bytes: cdnamesize and UseDisc were its
-  NameLength and MediaMode) to cdhashseed. Their strings ("cd:", "host0:", "") are their own .rodata, and
+  word after REAL_filedevice (single words, since an 8-byte array gets 8-byte alignment from the EE's 64-bit word;
+  REAL_filedevice is one pointer, nothing reads a second), cdvd owns `cdoptions` (16 bytes: cdnamesize and UseDisc were its
+  NameLength and MediaMode) to hashseed. Their strings ("cd:", "host0:", "") are their own .rodata, and
   pad_owned_data now pads C-owned .rodata to 8 too, so threads' strings start where retail has them. inittmr and timer moved too: nothing sits between them in text order, so inittmr owns
   tmrsub to bInTimerSubroutine (REALabortflag and REALabortmessage included; `ticks` is a single int) and timer the two
   words after timerlastelapsed. The 0x00450D78 piece (ten unread words, timerlinerate, DEBUG_break's flag) is the rest

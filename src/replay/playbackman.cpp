@@ -29,9 +29,9 @@ char D_004A3430[] = "|";
 
 INCLUDE_ASM("replay/playbackman", __12cPlaybackMani);
 #ifdef SKIP_ASM
-// The directory and path format of the playback file (unnamed; see docs/unnamed_symbols.md).
+// The directory and path format of the playback file (PSP names).
 extern const char* kPlaybackPath;
-extern const char* kpPlaybackBigFile;
+extern const char* kPlaybackBigFmt;
 
 // Records and plays with its own pad and input, on the first player's input map.
 cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
@@ -53,7 +53,7 @@ cPlaybackMan::cPlaybackMan(int maxPlaybackFiles)
     InputPad = new ("cInputPad", 0x20000000, 0) cInputPad;
     Input = new ("cInput", 0x20000000, 0) cInput(InputPad, map);
     char path[256];
-    sprintf(path, kpPlaybackBigFile, kPlaybackPath);
+    sprintf(path, kPlaybackBigFmt, kPlaybackPath);
     BigFile = new ("BigFile", 0, 0) cBigFile;
     BigFile->open(path, 0);
 }

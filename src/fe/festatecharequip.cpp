@@ -29,8 +29,8 @@
 #include "eamath.h"
 #include "confman/cmfe.h"
 
-// getDollarString's result (see docs/unnamed_symbols.md).
-extern char gDollarString[];
+// getDollarString's result (PSP name: a static of getDollarString there).
+extern char FinalString[];
 // The "%d" format string, in retail small data (shared, so not a literal here).
 extern const char D_004A12C0[];
 
@@ -100,30 +100,30 @@ const char* getDollarString(int amount)
     }
     char n = 0;
     if (prefix) {
-        gDollarString[0] = '$';
-        gDollarString[1] = ' ';
+        FinalString[0] = '$';
+        FinalString[1] = ' ';
         n = 2;
     }
     if (amount < 0) {
-        gDollarString[n++] = '-';
+        FinalString[n++] = '-';
         amount = -amount;
     }
     char value[32];
     sprintf(value, D_004A12C0, amount);
     char length = strlen(value);
     for (char i = 0; i != length; i++) {
-        gDollarString[n++] = value[i];
+        FinalString[n++] = value[i];
         char left = length - i - 1;
         if (left != 0 && left % 3 == 0) {
-            gDollarString[n++] = separator;
+            FinalString[n++] = separator;
         }
     }
     if (!prefix) {
-        gDollarString[n++] = ' ';
-        gDollarString[n++] = '$';
+        FinalString[n++] = ' ';
+        FinalString[n++] = '$';
     }
-    gDollarString[n] = 0;
-    return gDollarString;
+    FinalString[n] = 0;
+    return FinalString;
 }
 #endif
 
