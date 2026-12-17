@@ -10,10 +10,10 @@ void SNDSTRMI_startstream(SNDSTREAMCHANNEL* stream)
     unsigned int i;
 
     stream->shandle =
-        SNDPKTPLAY_start(stream->packetinstancehandle, &stream->cursf, &stream->cursa, &stream->Unknown0EC);
+        SNDPKTPLAY_start(stream->packetinstancehandle, &stream->cursf, &stream->cursa, &stream->po);
     for (i = 0; i < 1; i++) {
-        if (stream->Unknown104[i].Unknown10 != 0) {
-            SNDCTRL_filteradd(stream->shandle, &stream->Unknown104[i]);
+        if (stream->filter[i].filter != 0) {
+            SNDCTRL_filteradd(stream->shandle, &stream->filter[i]);
         }
     }
     stream->state = 1;
@@ -80,10 +80,10 @@ void SNDSTRMI_removerequest(int request)
     SNDSTREAMCHANNEL* stream = sndss[request & 0xFF];
     SNDSTREAMREQUEST* pRequest = SNDSTRMI_getrequestptr(request);
 
-    SNDLINKI_remove((SNDLINKLIST*)&stream->Unknown11C, (SNDLINKNODE*)pRequest);
-    SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)pRequest);
-    if (stream->Unknown134 == pRequest) {
-        stream->Unknown134 = 0;
+    SNDLINKI_remove(&stream->allocatedrequests, (SNDLINKNODE*)pRequest);
+    SNDLINKI_push(&stream->freerequests, (SNDLINKNODE*)pRequest);
+    if (stream->parsingrequest == pRequest) {
+        stream->parsingrequest = 0;
     }
 }
 #endif
@@ -112,9 +112,9 @@ void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata)
     // the top.
     for (;;) {
         count++;
-        SNDSTREAMREQUEST* request = stream->Unknown11C;
+        SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)stream->allocatedrequests.phead;
         if (count > 200) {
-            SNDSTRMI_removerequest(request->handle);
+            SNDSTRMI_removerequest(request->sndrequesthandle);
             return;
         }
         if (request->outstandingframes < frames) {
@@ -124,7 +124,7 @@ void SNDSTRMI_framescallback(int channel, unsigned int frames, void* clientdata)
         request->currentframe += frames;
         request->outstandingframes -= frames;
         if (request->currentframe >= request->totalframes) {
-            SNDSTRMI_removerequest(request->handle);
+            SNDSTRMI_removerequest(request->sndrequesthandle);
         }
         if (extra) {
             frames = extra;
@@ -148,22 +148,22 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
     int i = 0;
     int j;
 
-    SNDSTREAMREQUEST* current = stream->Unknown134;
+    SNDSTREAMREQUEST* current = stream->parsingrequest;
     if (!current) {
-        stream->Unknown134 = stream->Unknown11C;
+        stream->parsingrequest = (SNDSTREAMREQUEST*)stream->allocatedrequests.phead;
     } else {
-        stream->Unknown134 = current->next;
+        stream->parsingrequest = (SNDSTREAMREQUEST*)current->node.pnext;
     }
-    request = stream->Unknown134;
+    request = stream->parsingrequest;
     SNDI_patchtohdr(0, reinterpret_cast<TAGGEDPATCH*>(static_cast<char*>(chunk) + 8), &stream->newsf,
-                    &stream->newsa, &desc, request->Unknown25);
+                    &stream->newsa, &desc, &request->isgeneric);
     request->totalframes = desc.totalframes;
     request->continuation = 0;
     while (stream->newsa.puserdata[i] != 0) {
         info.type = 3;
         info.pdata = stream->newsa.puserdata[i];
         info.size = stream->newsa.userdatasize[i];
-        info.sndstrmrequest = request->handle;
+        info.sndstrmrequest = request->sndrequesthandle;
         stream->newsa.puserdata[i] = 0;
         stream->newsa.userdatasize[i++] = 0;
         for (j = 0; j < sndgs.numuserdataclients; j++) {
@@ -196,12 +196,12 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 // 98.86%: first sample pointer and frame mask registers differ (see docs/problematic_functions.md).
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
 {
-    SNDSTREAMREQUEST* request = stream->Unknown134;
+    SNDSTREAMREQUEST* request = stream->parsingrequest;
     SNDPACKET packet;
     int* words = static_cast<int*>(chunk);
     int result;
 
-    if (request->Unknown25[0]) {
+    if (request->isgeneric) {
         int value = words[2];
         char* out = reinterpret_cast<char*>(&result);
         char* in = reinterpret_cast<char*>(&value);
@@ -217,7 +217,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     int* offsets = &words[3];
     char* samples = reinterpret_cast<char*>(&offsets[channels]);
     for (int i = 0; i < channels; i++) {
-        if (request->Unknown25[0]) {
+        if (request->isgeneric) {
             int value = offsets[i];
             char* out = reinterpret_cast<char*>(&result);
             char* in = reinterpret_cast<char*>(&value);
@@ -236,7 +236,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
     }
     // The word before the samples points at their chunk, whose first word becomes the request's handle.
     static_cast<void**>(packet.psamples[0])[-1] = chunk;
-    words[0] = request->handle;
+    words[0] = request->sndrequesthandle;
     request->outstandingframes += packet.numframes;
     packet.continuation = request->continuation;
     SNDPKTPLAY_submit(stream->packetinstancehandle, &packet);
@@ -268,7 +268,7 @@ INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_isheld);
 #ifdef SKIP_ASM
 int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
 {
-    SNDSTREAMREQUEST* request = stream->Unknown134;
+    SNDSTREAMREQUEST* request = stream->parsingrequest;
 
     if (!request) {
         return 0;
@@ -296,7 +296,7 @@ int SNDSTRMI_isheld(SNDSTREAMCHANNEL* stream)
     if (STREAM_state(const_cast<int&>(stream->streamhandle)) == 2) {
         goto ready;
     }
-    if (stream->Unknown130 > 0) {
+    if (stream->freerequests.items > 0) {
         return 1;
     }
     if (STREAM_state(const_cast<int&>(stream->streamhandle)) == 0) {
@@ -314,7 +314,7 @@ void SNDSTRMI_service()
     for (int i = 0; i < sndgs.sso.set.maxstreams; i++) {
         SNDSTREAMCHANNEL* stream = sndss[i];
 
-        if (!stream || !stream->Unknown124) {
+        if (!stream || !stream->allocatedrequests.items) {
             continue;
         }
         if (stream->state == 2) {
@@ -399,10 +399,10 @@ found:
     packetMemory = static_cast<char*>(buffer);
     buffer = static_cast<char*>(buffer) + packetSize;
     size -= packetSize;
-    SNDLINKI_init((SNDLINKLIST*)&stream->Unknown11C);
-    SNDLINKI_init((SNDLINKLIST*)stream->Unknown128);
+    SNDLINKI_init(&stream->allocatedrequests);
+    SNDLINKI_init(&stream->freerequests);
     for (i = 0; i < requests; i++) {
-        SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)&node[i]);
+        SNDLINKI_push(&stream->freerequests, (SNDLINKNODE*)&node[i]);
     }
     stream->packetinstancehandle = SNDPKTPLAY_create(reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_releasecallback)),
                                           reinterpret_cast<void*>(reinterpret_cast<int>(SNDSTRMI_framescallback)), stream, packetMemory,
@@ -425,7 +425,7 @@ found:
     stream->lastsndrequesthandle = 0;
     stream->shandle = -1;
     // The stream's settings from 0xEC on have SNDPLAYOPTS' layout.
-    *reinterpret_cast<SNDPLAYOPTS*>(&stream->Unknown0EC) = *opts;
+    stream->po = *opts;
     if (!SNDSTRMI_numcreated()) {
         iSNDserveraddclient(SNDSTRMI_service);
         sndgs.streamrestore = SNDSTRMI_destroyall;
@@ -449,7 +449,7 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
     if (!stream) {
         return -8;
     }
-    if (!stream->Unknown130) {
+    if (!stream->freerequests.items) {
         return -13;
     }
     if (flags == 0) {
@@ -461,17 +461,17 @@ int SNDSTRMI_queue(int handle, int priority, const char* name, int offset, int f
         return -1;
     }
     SNDSYS_entercritical();
-    SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)SNDLINKI_pop((SNDLINKLIST*)stream->Unknown128);
+    SNDSTREAMREQUEST* request = (SNDSTREAMREQUEST*)SNDLINKI_pop(&stream->freerequests);
     memset(request, 0, sizeof(SNDSTREAMREQUEST));
-    SNDLINKI_pushtail((SNDLINKLIST*)&stream->Unknown11C, (SNDLINKNODE*)request);
+    SNDLINKI_pushtail(&stream->allocatedrequests, (SNDLINKNODE*)request);
     request->streamrequestid = offset;
     stream->lastsndrequesthandle += 0x100;
     if (stream->lastsndrequesthandle < 0) {
         stream->lastsndrequesthandle = 0;
     }
-    request->handle = stream->lastsndrequesthandle | handle;
+    request->sndrequesthandle = stream->lastsndrequesthandle | handle;
     request->holdtime = priority;
-    int result = request->handle;
+    int result = request->sndrequesthandle;
     SNDSYS_leavecritical();
     return result;
 }
@@ -542,14 +542,14 @@ int SNDSTRM_purge(int handle)
         }
     }
     do {
-        void* request = SNDLINKI_pop((SNDLINKLIST*)&stream->Unknown11C);
+        void* request = SNDLINKI_pop(&stream->allocatedrequests);
         if (!request) {
             break;
         }
-        SNDLINKI_push((SNDLINKLIST*)stream->Unknown128, (SNDLINKNODE*)request);
+        SNDLINKI_push(&stream->freerequests, (SNDLINKNODE*)request);
     } while (1);
     stream->state = 0;
-    stream->Unknown134 = 0;
+    stream->parsingrequest = 0;
     memset(&stream->cursf, 0, 4);
     memset(&stream->newsf, 0, 4);
     memset(&stream->cursa, 0, sizeof(SNDSAMPLEATTR));

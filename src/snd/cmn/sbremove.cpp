@@ -24,7 +24,7 @@ int SNDbankremove(int bank)
     }
     SNDSYS_entercritical();
     header = (BANKVER5*)sndgs.banklist[bank].phdr;
-    for (i = 0; i < sndgs.Unknown17E; i++) {
+    for (i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
         if (chan->bhandle == bank) {
             SNDstop(chan->handle);

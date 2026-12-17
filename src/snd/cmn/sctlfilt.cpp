@@ -4,7 +4,7 @@
 INCLUDE_ASM("snd/cmn/sctlfilt", SNDCTRL_filteradd);
 #ifdef SKIP_ASM
 // Adds a filter to every key of the voice a handle plays; returns the voice, negative if the sound has finished.
-int SNDCTRL_filteradd(int handle, SNDSTREAMENTRY* entry)
+int SNDCTRL_filteradd(int handle, SNDFILTERDEF* entry)
 {
     int key;
     int voice = SNDVOICEI_get(handle);

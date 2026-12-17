@@ -4,19 +4,13 @@
 
 INCLUDE_ASM("snd/cmn/smemhigh", SNDMEMI_percentused);
 #ifdef SKIP_ASM
-typedef struct {
-    char Unknown00[0x8];
-    int Unknown08;
-    int Unknown0C;
-    int Unknown10;
-} tUnknown0050AB1C;
+// sndgs.mm, the sound heap's header (the asm addresses the member as a symbol of its own).
+extern SNDMEMSTATE* D_0050AB1C[];
 
-extern tUnknown0050AB1C* D_0050AB1C[];
-
-// The percentage of Unknown08 that Unknown10 leaves over.
+// The percentage of heapsize used at the low mark.
 int SNDMEMI_percentused()
 {
-    tUnknown0050AB1C* state = D_0050AB1C[0];
-    return (state->Unknown08 - state->Unknown10) * 100 / state->Unknown08;
+    SNDMEMSTATE* state = D_0050AB1C[0];
+    return (state->heapsize - state->lowmark) * 100 / state->heapsize;
 }
 #endif

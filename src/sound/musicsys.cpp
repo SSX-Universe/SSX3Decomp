@@ -345,7 +345,7 @@ void cMusicStream::GetRequestStatus(SNDREQUESTSTATUS* status)
 {
     SNDSTREAMSTATUS overhead;
     GetStatus(&overhead);
-    SNDSTRM_requeststatus(overhead.CurrentRequest, status);
+    SNDSTRM_requeststatus(overhead.currentrequest, status);
 }
 #endif
 

@@ -12,7 +12,7 @@ int iSNDpatchkey(int voice, int* key)
 
     if (patchkey != 0) {
         (*key)++;
-        while (*key < sndgs.Unknown17E) {
+        while (*key < sndgs.voicestotal) {
             chan = &sndgs.chan[*key];
             if (chan->patchkey == patchkey && chan->status == 1 && chan->handle >= 0) {
                 return 1;

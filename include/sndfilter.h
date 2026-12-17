@@ -16,8 +16,11 @@ struct MIXCONFIG {
 typedef struct SFILTERNODE SFILTERNODE;
 
 /* The type names of the two callbacks are made up; the PSP DWARF only has the members. */
+#ifndef SFILTERFN_DEFINED
+#define SFILTERFN_DEFINED
 typedef int (*SFILTERFN)(void* pstate, int frames, void* psrc, void* pdst, int requester);
 typedef void (*SFILTERRESTOREFN)(void* pstate);
+#endif
 
 /* One node of the filter graph (size 0x1C). */
 struct SFILTERNODE {

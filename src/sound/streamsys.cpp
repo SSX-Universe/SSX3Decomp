@@ -158,7 +158,7 @@ int cStreamInstance::GetRequestStatus(SNDREQUESTSTATUS* request, SNDSTREAMSTATUS
     }
     GetStatus(status);
     SNDSYS_entercritical();
-    int result = SNDSTRM_requeststatus(status->CurrentRequest, request);
+    int result = SNDSTRM_requeststatus(status->currentrequest, request);
     SNDSYS_leavecritical();
     return result;
 }
@@ -226,7 +226,7 @@ void cStreamInstance::ReleaseHold()
 {
     SNDSTREAMSTATUS status;
     GetStatus(&status);
-    SNDSTRM_modifyhold(status.CurrentRequest, 0);
+    SNDSTRM_modifyhold(status.currentrequest, 0);
 }
 #endif
 
@@ -237,7 +237,7 @@ int cStreamInstance::GetCurrActiveSampleHandle()
     SNDSTREAMSTATUS status;
     GetStatus(&status);
     if (status.outstandingrequests) {
-        return status.CurrentRequest;
+        return status.currentrequest;
     }
     return -1;
 }

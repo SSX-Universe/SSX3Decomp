@@ -55,7 +55,7 @@ void SNDSYSI_100hzserver()
     for (int client = 0; client < sndgs.numserverclients100hz; client++) {
         sndgs.serverclient100hz[client]();
     }
-    for (int i = 0; i < sndgs.Unknown17E; i++) {
+    for (int i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
         if (chan->status == 1 && chan->handle >= 0) {
             if (chan->ppitchlfo) {

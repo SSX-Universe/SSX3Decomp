@@ -49,7 +49,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
     }
     memset(heap, 0, size);
     SNDMEMI_init(heap, size);
-    if (sndgs.Unknown17E == 0) {
+    if (sndgs.voicestotal == 0) {
         result = SNDSYS_getopts(&sndgs.sso);
         if (result < 0) {
             return result;
@@ -60,7 +60,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
     SNDI_mutexalloc();
     sndgs.installed = 1;
     SNDSYS_entercritical();
-    sndgs.chan = (CHANPUB*)SNDMEMI_allocz(sndgs.Unknown17E * sizeof(CHANPUB));
+    sndgs.chan = (CHANPUB*)SNDMEMI_allocz(sndgs.voicestotal * sizeof(CHANPUB));
     sndgs.banklist = (BANKLIST*)SNDMEMI_allocz(sndgs.sso.set.maxbanks * sizeof(BANKLIST));
     SNDSYS_leavecritical();
     sndgs.servertick = 0;

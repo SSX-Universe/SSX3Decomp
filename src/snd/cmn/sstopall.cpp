@@ -6,7 +6,7 @@ INCLUDE_ASM("snd/cmn/sstopall", SNDstopall);
 void SNDstopall()
 {
     SNDSYS_entercritical();
-    for (int i = 0; i < sndgs.Unknown17E; i++) {
+    for (int i = 0; i < sndgs.voicestotal; i++) {
         SNDstop(sndgs.chan[i].handle);
     }
     SNDSYS_leavecritical();

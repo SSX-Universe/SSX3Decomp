@@ -60,8 +60,9 @@ struct SNDSYSVEC {
     /* 0x10 */ void* profileleave;
 };
 
-// The output capabilities block (SNDSYSCAP in the PSP build, 0x1C there). The PS2 one is 0x20 bytes; only the fields
-// SNDPLATFORM_outputcaps fills in are named, by offset.
+// The output capabilities block (SNDSYSCAP in the PSP build, 0x1C there; PSP field names). The PS2 one is 0x20
+// bytes: the render-mode count and list come after six more bytes, at 0x13 and 0x14 (SNDPLATFORM_outputcaps sets 6
+// and the six modes there).
 struct SNDSYSCAP {
     /* 0x00 */ unsigned short outputratemin;
     /* 0x02 */ unsigned short outputratemax;
@@ -70,16 +71,11 @@ struct SNDSYSCAP {
     /* 0x06 */ unsigned char voicesmaincpumax;
     /* 0x07 */ unsigned char voicesiopcpumax;
     /* 0x08 */ unsigned char voicesspumax;
-    /* 0x09 */ char Unknown09[3];
-    /* 0x0C */ unsigned char numrendermodes;
+    /* 0x09 */ char Unknown09[3];       // the PSP has voicesds2dhwmax, voicesdspmax and eax here; the PS2 layout
+    /* 0x0C */ unsigned char Unknown0C; // differs from here on: set to 0 (the PSP's numrendermodes offset)
     /* 0x0D */ char Unknown0D[6];
-    /* 0x13 */ unsigned char Unknown13;
-    /* 0x14 */ unsigned short Unknown14;
-    /* 0x16 */ unsigned short Unknown16;
-    /* 0x18 */ unsigned short Unknown18;
-    /* 0x1A */ unsigned short Unknown1A;
-    /* 0x1C */ unsigned short Unknown1C;
-    /* 0x1E */ unsigned short Unknown1E;
+    /* 0x13 */ unsigned char numrendermodes;
+    /* 0x14 */ unsigned short rendermode[6];
 };
 
 // Size 0xD4 (0xCC in the PSP build).

@@ -10,7 +10,7 @@ int SNDmastervol(int volume)
 
     SNDSYS_entercritical();
     sndgs.Unknown175 = volume;
-    for (i = 0; i < sndgs.Unknown17E; i++) {
+    for (i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
 
         if (chan->status == 1 && chan->handle >= 0) {

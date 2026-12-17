@@ -11,7 +11,7 @@ again:
     if (freekey == 0) {
         freekey++;
     }
-    for (int i = 0; i < sndgs.Unknown17E; i++) {
+    for (int i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* chan = &sndgs.chan[i];
         if (chan->status != 0 && chan->patchkey == freekey) {
             goto again;

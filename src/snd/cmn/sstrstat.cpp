@@ -22,7 +22,7 @@ int SNDSTRM_requeststatus(int handle, SNDREQUESTSTATUS* status)
         if (request->continuation == 0) {
             status->state = 0;
         } else {
-            if (stream->Unknown11C == request) {
+            if ((SNDSTREAMREQUEST*)stream->allocatedrequests.phead == request) {
                 status->state = 2;
                 rate = stream->cursf.samplerate;
             } else {

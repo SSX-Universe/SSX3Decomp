@@ -10,7 +10,7 @@ int SNDSTRM_fxlevel(int handle, int index, int value)
     if (stream == 0) {
         return -8;
     }
-    stream->Unknown0F1 = value;
+    stream->po.fxlevel0 = value;
     SNDfxlevel(stream->shandle, index, value);
     return 0;
 }

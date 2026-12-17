@@ -143,7 +143,7 @@ void SNDVOICEI_free(int voice)
     int master = -1;
 
     if (patchkey != 0) {
-        for (int i = 0; i < sndgs.Unknown17E; i++) {
+        for (int i = 0; i < sndgs.voicestotal; i++) {
             CHANPUB* other = &sndgs.chan[i];
             if (other->patchkey == patchkey && other->handle >= 0 && other->status != 0) {
                 count++;
@@ -179,7 +179,7 @@ int SNDVOICEI_get(int handle)
 {
     int voice;
 
-    if (handle < 0 || (voice = handle & 0xFF) >= sndgs.Unknown17E) {
+    if (handle < 0 || (voice = handle & 0xFF) >= sndgs.voicestotal) {
         return -8;
     }
     CHANPUB* chan = &sndgs.chan[voice];

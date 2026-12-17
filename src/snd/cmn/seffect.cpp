@@ -93,7 +93,7 @@ int SNDI_fxbuslevel(int flags, int value)
         levels[1] = levels[0] = static_cast<float>(value) * 0.0078740157f;
         SNDI_fxpairlevel(index, 8, 0, levels);
     }
-    for (i = 0; i < sndgs.Unknown17E; i++) {
+    for (i = 0; i < sndgs.voicestotal; i++) {
         CHANPUB* channel = &sndgs.chan[i];
         SNDfxlevel(channel->handle, index, channel->progfxlevel[index]);
     }
