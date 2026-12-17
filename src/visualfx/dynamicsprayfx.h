@@ -65,8 +65,8 @@ public:
     /* 0x60 */ int NeedSetup; // update calls setupEmitters while set
     /* 0x64 */ char Unknown64[0x10];
     /* 0x74 */ float LastSpeed; // last frame's speed
-    /* 0x78 */ int CurrentBone; // the bone emitter 9 emits from next (cycles through BoneIndices)
-    /* 0x7C */ int* BoneIndices; // skeleton indices (allocation tag "BoneIndicies")
+    /* 0x78 */ int CurrentBone; // the bone emitter 9 emits from next (cycles through mBoneIndicies)
+    /* 0x7C */ int* mBoneIndicies; // skeleton indices (allocation tag "BoneIndicies")
     /* 0x80 */ int BonesFound; // set by findBones
     /* 0x84 */ char Unknown84[0xC];
     /* 0x90 */ t4Vector SprayColour; // the render state's colour, doubled

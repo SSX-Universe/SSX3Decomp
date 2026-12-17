@@ -50,9 +50,9 @@ public:
     /* 0x194 */ float Scale;
     /* 0x198 */ float PackScale; // 32767 / Scale: the factor to 16-bit fixed point
     /* 0x19C */ char* m_pMem; // PSP name; freed by the destructor
-    /* 0x1A0 */ int ActiveBuffer; // descriptive name: the strip buffer last handed to the GS (-1 at first); the other one is updated
+    /* 0x1A0 */ int m_ActiveHandle; // descriptive name: the strip buffer last handed to the GS (-1 at first); the other one is updated
     /* 0x1A4 */ int m_bUpdate;   // PSP name: set once a buffer has new data
-    /* 0x1A8 */ int BufferQwc; // descriptive name: the quadwords of one buffer
+    /* 0x1A8 */ int m_iDMASize; // descriptive name: the quadwords of one buffer
     /* 0x1AC */ char* Packets[2]; // descriptive name: the two packed vertex buffers in m_pMem
     /* 0x1B4 */ tGridStrip* Strips[2]; // descriptive name: the two strip buffers
     /* 0x1BC */ int m_iNumStrip; // PSP name: height - 1

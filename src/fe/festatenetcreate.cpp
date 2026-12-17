@@ -3274,22 +3274,22 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(0);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_CMNUse"));
-        usprintf(text, D_004A1BF8, label, gLoginWorkBuffer);
+        usprintf(text, D_004A1BF8, label, AccountData.strAccountName);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
-        if (!strlen(gLoginWorkBuffer)) {
+        if (!strlen(AccountData.strAccountName)) {
             static_cast<cUIText*>(widget)->setUseStaticColour(true);
             widget->setStatic(true);
             widget->setVisible(false);
         }
     } else if (widget->getHashName() == GetHashValue32("1rectangle")) {
-        if (!strlen(gLoginWorkBuffer)) {
+        if (!strlen(AccountData.strAccountName)) {
             widget->setVisible(false);
         } else {
             widget->setVisible(true);
         }
     } else if (widget->getHashName() == GetHashValue32("4rectangle")) {
-        if (!strlen(gLoginWorkBuffer)) {
+        if (!strlen(AccountData.strAccountName)) {
             widget->setVisible(false);
         } else {
             widget->setVisible(true);
@@ -3304,10 +3304,10 @@ void cFEStateLogin::onWidgetCreate(cUIThing* widget)
         widget->setMiscData(3);
         unsigned short text[64];
         const unsigned short* label = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_BTNDelete"));
-        usprintf(text, D_004A1BF8, label, gLoginWorkBuffer);
+        usprintf(text, D_004A1BF8, label, AccountData.strAccountName);
         static_cast<cUIText*>(widget)->setUnicodeString(text);
         widget->setVisible(true);
-        if (!strlen(gLoginWorkBuffer)) {
+        if (!strlen(AccountData.strAccountName)) {
             static_cast<cUIText*>(widget)->setUseStaticColour(true);
             widget->setStatic(true);
             widget->setVisible(false);
@@ -3331,8 +3331,8 @@ int cFEStateLogin::onNetEvent(int event, void* data)
         break;
     }
     case 0xC9:
-        LobbyMan::mLobbyMan->accountname = gLoginWorkBuffer;
-        LobbyMan::mLobbyMan->password = gLoginWorkBuffer + 0x11;
+        LobbyMan::mLobbyMan->accountname = AccountData.strAccountName;
+        LobbyMan::mLobbyMan->password = AccountData.strAccountPassword;
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:

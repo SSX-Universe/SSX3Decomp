@@ -95,14 +95,14 @@ void cCrowdMan3d::add(tResourceID id)
 {
     tInstanceRecord* inst = cObjectInterface::getWorld()->getInstanceResource(id);
     for (int i = 0; i < 5; i++) {
-        if (inst->m_pModel->m_RID.m_Index == Sections[i].ModelIndex) {
+        if (inst->m_Model.m_pModel->m_RID.m_Index == Sections[i].ModelIndex) {
             Sections[i].add(id);
             return;
         }
     }
     for (int i = 0; i < 5; i++) {
         if (Sections[i].ModelIndex == 0xFFFFFFFF) {
-            Sections[i].ModelIndex = inst->m_pModel->m_RID.m_Index;
+            Sections[i].ModelIndex = inst->m_Model.m_pModel->m_RID.m_Index;
             Sections[i].add(id);
             return;
         }
@@ -114,7 +114,7 @@ INCLUDE_ASM("object/crowdman3d", remove__11cCrowdMan3dG11tResourceID);
 #ifdef SKIP_ASM
 void cCrowdMan3d::remove(tResourceID id)
 {
-    tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_pModel;
+    tModelRecord* model = cObjectInterface::getWorld()->getInstanceResource(id)->m_Model.m_pModel;
     for (int i = 0; i < 5; i++) {
         if (model->m_RID.m_Index == Sections[i].ModelIndex) {
             Sections[i].remove(id);
@@ -219,7 +219,7 @@ INCLUDE_ASM("object/crowdman3d", setupAnim__13tCrowd3DBlock);
 void tCrowd3DBlock::setupAnim()
 {
     tInstanceRecord* instance = cObjectInterface::getWorld()->getInstanceResource(InstanceId);
-    Model = instance->m_pModel;
+    Model = instance->m_Model.m_pModel;
     AnimTime = Model->m_fAnimTime;
     t4Matrix*& animMats = AnimMats; // retail takes the member's address before allocating
     animMats = new ("AnimMats", 0x20000000, 0) t4Matrix[Model->m_iNumMeshes];

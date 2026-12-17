@@ -170,7 +170,7 @@ static inline t4Matrix animscalemult(const t4Matrix& child, const t4Vector& scal
 void cInstanceNode::buildMeshMat(const tInstanceRecord* instance, int mesh, t4Matrix& transform)
 {
     const t4Matrix* root = &instance->m_fmTransform;
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     if (instance->m_pActiveNode) {
         if (mesh != -1 && instance->m_pActiveNode->hasAnimMats()) {
             transform = *instance->m_pActiveNode->getAnimMat(mesh);
@@ -212,7 +212,7 @@ INCLUDE_ASM("object/instancenode", makeAnimMats__13cInstanceNodePC8t4MatrixP8t4M
 // translation scaled by the instance's scale. Parents come before their children.
 void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
 {
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     float s = Instance->m_fScale;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     t4Vector scale;
@@ -275,7 +275,7 @@ INCLUDE_ASM("object/instancenode", hasAnimationChannels__13cInstanceNodePC15tIns
 // Whether any mesh of the instance's model is animated.
 bool cInstanceNode::hasAnimationChannels(const tInstanceRecord* instance)
 {
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_MeshAnim.m_pAnim) {
@@ -307,7 +307,7 @@ cDeadFadeNode::cDeadFadeNode(const int id, tInstanceRecord* instance, tMakeDeadF
     DistRate = data->ZVel * cObjectInterface::getUpdateTime();
     Fade = 1.0f;
     Dist = 0.0f;
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     AnimMats = new ("DeadFadeAnimMats", 0x20000000, 0) t4Matrix[model->m_iNumMeshes];
     if (oldNode && oldNode->hasAnimMats()) {
         MEM_copy(AnimMats, oldNode->getAnimMats(), model->m_iNumMeshes * sizeof(t4Matrix));

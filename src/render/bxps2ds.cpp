@@ -348,8 +348,8 @@ void cPS2DeferManager::Clear()
     copyDrawState(mCurDrawState, sDrawState::s_defaultDrawState);
     mCurViewState = -1;
     mActivePortIndex = -1;
-    mNumViewStates = 0;
-    mNumPorts = 0;
+    mIndexView = 0;
+    mIndexPort = 0;
 }
 #endif
 

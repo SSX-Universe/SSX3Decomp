@@ -199,9 +199,9 @@ int cPS2SoundManager::AllocSoundMem(int size)
 
 INCLUDE_ASM("sound/ps2soundman", DeallocSoundMem__16cPS2SoundManageri);
 #ifdef SKIP_ASM
-void cPS2SoundManager::DeallocSoundMem(int soundMemHandle)
+void cPS2SoundManager::DeallocSoundMem(int memHandle)
 {
-    tSoundBlock* block = &mBlocks[soundMemHandle];
+    tSoundBlock* block = &mBlocks[memHandle];
     block->state = 1;
 
     if (block->lowAddr == mMainMemHighAddr) {

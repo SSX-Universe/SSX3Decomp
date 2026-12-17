@@ -46,7 +46,7 @@ void cSkyBox::render()
                 m_pInstanceSky->m_iFlags = (m_pInstanceSky->m_iFlags & ~2u) | 4;
                 graphics->RenderModel(
                     m_pInstanceSky,
-                    reinterpret_cast<const tMaterialBlockRecord*>(m_pInstanceSky->m_pModel->m_MaterialBlock),
+                    reinterpret_cast<const tMaterialBlockRecord*>(m_pInstanceSky->m_Model.m_pModel->m_MaterialBlock),
                     transform, 1.0f, 0, 0, 0x5420);
             }
             graphics->PopDrawState();

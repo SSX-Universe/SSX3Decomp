@@ -163,7 +163,7 @@ void cFERider::queueLoadExtraTextures()
     mDoneLoadingTextures = false;
     for (int i = 0; i < count; i++, bolt++) {
         if (bolt->TextureType == 6) {
-            int index = career->mpSlotIndex[bolt->BoltID];
+            int index = career->mpBoltsMap[bolt->BoltID];
             tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
             if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID) < 0) {
                 char path[256];
@@ -689,7 +689,7 @@ void cFERider::releaseTextures(cBEProfileLib* career)
         int count = db->getNumCharBolts(mCharID);
         tCharBolt* bolt = db->getCharBolts(mCharID);
         for (int i = 0; i < count; i++, bolt++) {
-            int index = career->mpSlotIndex[bolt->BoltID];
+            int index = career->mpBoltsMap[bolt->BoltID];
             tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
             int file = gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID);
             if (file >= 0) {
@@ -722,7 +722,7 @@ void cFERider::loadTextures(cBEProfileLib* career, int unknown1, int unknown2)
     int count = db->getNumCharBolts(mCharID);
     tCharBolt* bolt = db->getCharBolts(mCharID);
     for (int i = 0; i < count; i++, bolt++) {
-        int index = career->mpSlotIndex[bolt->BoltID];
+        int index = career->mpBoltsMap[bolt->BoltID];
         tBEProfileSlot* item = index >= 0 ? &career->mSlots[index] : 0;
         if (gpBoltFileIndexManager->getIndexA(mProfileIndex, item->BoltID) < 0 && item->isEquipped()) {
             char path[256];

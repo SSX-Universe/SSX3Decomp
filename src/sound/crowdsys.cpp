@@ -136,60 +136,60 @@ void tCrowdInstance::Update()
         entryMax[i] = 0;
         entrySum[i] = 0;
     }
-    tCrowdSlot* slot;
-    tCrowdEntry* entry;
+    tCrowdSlot* pCurrCrowdObjectInfo;
+    tCrowdEntry* pCurrAmbientInfo;
     do {
-        slot = &mCrowdObjectsInfo[k];
-        entry = slot->pInfo;
+        pCurrCrowdObjectInfo = &mCrowdObjectsInfo[k];
+        pCurrAmbientInfo = pCurrCrowdObjectInfo->pInfo;
         k++;
-        if (slot->pCrowdObjectPos != 0) {
+        if (pCurrCrowdObjectInfo->pCrowdObjectPos != 0) {
             break;
         }
     } while (k < 15);
-    mean = *slot->pCrowdObjectPos;
-    int best = slot->mVolume;
-    entryPos[entry->mIndex] = mean;
-    entryMax[entry->mIndex] = slot->mVolume;
+    mean = *pCurrCrowdObjectInfo->pCrowdObjectPos;
+    int best = pCurrCrowdObjectInfo->mVolume;
+    entryPos[pCurrAmbientInfo->mIndex] = mean;
+    entryMax[pCurrAmbientInfo->mIndex] = pCurrCrowdObjectInfo->mVolume;
     for (i = 1; i < mNumCrowdObjects; i++) {
         do {
-            slot = &mCrowdObjectsInfo[k];
-            entry = slot->pInfo;
+            pCurrCrowdObjectInfo = &mCrowdObjectsInfo[k];
+            pCurrAmbientInfo = pCurrCrowdObjectInfo->pInfo;
             k++;
-            if (slot->pCrowdObjectPos != 0) {
+            if (pCurrCrowdObjectInfo->pCrowdObjectPos != 0) {
                 break;
             }
         } while (k < 15);
-        float weight = (float)slot->mVolume / (float)(best + slot->mVolume);
-        func_unknownComponent(mean, 0) += (func_unknownComponent(*slot->pCrowdObjectPos, 0) - func_unknownComponent(mean, 0)) * weight;
-        func_unknownComponent(mean, 1) += (func_unknownComponent(*slot->pCrowdObjectPos, 1) - func_unknownComponent(mean, 1)) * weight;
-        func_unknownComponent(mean, 2) += (func_unknownComponent(*slot->pCrowdObjectPos, 2) - func_unknownComponent(mean, 2)) * weight;
-        if (best < slot->mVolume) {
+        float weight = (float)pCurrCrowdObjectInfo->mVolume / (float)(best + pCurrCrowdObjectInfo->mVolume);
+        func_unknownComponent(mean, 0) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 0) - func_unknownComponent(mean, 0)) * weight;
+        func_unknownComponent(mean, 1) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 1) - func_unknownComponent(mean, 1)) * weight;
+        func_unknownComponent(mean, 2) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 2) - func_unknownComponent(mean, 2)) * weight;
+        if (best < pCurrCrowdObjectInfo->mVolume) {
             bonus += best >> 2;
-            best = slot->mVolume;
+            best = pCurrCrowdObjectInfo->mVolume;
         } else {
-            bonus += slot->mVolume >> 2;
+            bonus += pCurrCrowdObjectInfo->mVolume >> 2;
         }
         if (mNumCrowdAmbience >= 2) {
-            weight = (float)slot->mVolume / (float)(entryMax[entry->mIndex] + slot->mVolume);
-            func_unknownComponent(entryPos[entry->mIndex], 0) += (func_unknownComponent(*slot->pCrowdObjectPos, 0) - func_unknownComponent(entryPos[entry->mIndex], 0)) * weight;
-            func_unknownComponent(entryPos[entry->mIndex], 1) += (func_unknownComponent(*slot->pCrowdObjectPos, 1) - func_unknownComponent(entryPos[entry->mIndex], 1)) * weight;
-            func_unknownComponent(entryPos[entry->mIndex], 2) += (func_unknownComponent(*slot->pCrowdObjectPos, 2) - func_unknownComponent(entryPos[entry->mIndex], 2)) * weight;
-            if (entryMax[entry->mIndex] < slot->mVolume) {
-                entrySum[entry->mIndex] += entryMax[entry->mIndex] >> 2;
-                entryMax[entry->mIndex] = slot->mVolume;
+            weight = (float)pCurrCrowdObjectInfo->mVolume / (float)(entryMax[pCurrAmbientInfo->mIndex] + pCurrCrowdObjectInfo->mVolume);
+            func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 0) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 0) - func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 0)) * weight;
+            func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 1) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 1) - func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 1)) * weight;
+            func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 2) += (func_unknownComponent(*pCurrCrowdObjectInfo->pCrowdObjectPos, 2) - func_unknownComponent(entryPos[pCurrAmbientInfo->mIndex], 2)) * weight;
+            if (entryMax[pCurrAmbientInfo->mIndex] < pCurrCrowdObjectInfo->mVolume) {
+                entrySum[pCurrAmbientInfo->mIndex] += entryMax[pCurrAmbientInfo->mIndex] >> 2;
+                entryMax[pCurrAmbientInfo->mIndex] = pCurrCrowdObjectInfo->mVolume;
             } else {
-                entrySum[entry->mIndex] += slot->mVolume >> 2;
+                entrySum[pCurrAmbientInfo->mIndex] += pCurrCrowdObjectInfo->mVolume >> 2;
             }
         }
     }
     best += bonus;
     if (mNumCrowdAmbience == 1) {
-        if (entry->handle >= 0) {
-            entry->mPosition = mean;
-            cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(entry->handle, MONITOR_BANK);
+        if (pCurrAmbientInfo->handle >= 0) {
+            pCurrAmbientInfo->mPosition = mean;
+            cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(pCurrAmbientInfo->handle, MONITOR_BANK);
             if (voice == 0) {
-                gpCrowdSys->SFX_Begin(mBank, entry->sampleID);
-                gpCrowdSys->OPTS_Position(&entry->mPosition);
+                gpCrowdSys->SFX_Begin(mBank, pCurrAmbientInfo->sampleID);
+                gpCrowdSys->OPTS_Position(&pCurrAmbientInfo->mPosition);
                 gpCrowdSys->OPTS_Vol(best);
                 gpCrowdSys->OPTS_VolControl(mVolControl);
                 gpCrowdSys->OPTS_ExternalVol(true);
@@ -197,30 +197,30 @@ void tCrowdInstance::Update()
                 gpCrowdSys->OPTS_Ptr(this);
                 gpCrowdSys->OPTS_CloseOnEnd(false);
                 gpCrowdSys->OPTS_Viewport(mViewPort);
-                entry->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
+                pCurrAmbientInfo->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
             } else {
                 voice->mBaseVol = best;
             }
         }
     } else {
         for (i = 0; i < 3; i++) {
-            entry = &mCrowdAmbientInfo[i];
-            if (entry->numObjects != 0 && entry->handle >= 0) {
-                entry->mPosition = entryPos[entry->mIndex];
-                cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(entry->handle, MONITOR_BANK);
+            pCurrAmbientInfo = &mCrowdAmbientInfo[i];
+            if (pCurrAmbientInfo->numObjects != 0 && pCurrAmbientInfo->handle >= 0) {
+                pCurrAmbientInfo->mPosition = entryPos[pCurrAmbientInfo->mIndex];
+                cBankMonitorInstance* voice = gpCrowdSys->BANKMONITOR_GetHandle(pCurrAmbientInfo->handle, MONITOR_BANK);
                 if (voice == 0) {
-                    gpCrowdSys->SFX_Begin(mBank, entry->sampleID);
-                    gpCrowdSys->OPTS_Position(&entry->mPosition);
-                    gpCrowdSys->OPTS_Vol(entryMax[entry->mIndex] + entrySum[entry->mIndex]);
+                    gpCrowdSys->SFX_Begin(mBank, pCurrAmbientInfo->sampleID);
+                    gpCrowdSys->OPTS_Position(&pCurrAmbientInfo->mPosition);
+                    gpCrowdSys->OPTS_Vol(entryMax[pCurrAmbientInfo->mIndex] + entrySum[pCurrAmbientInfo->mIndex]);
                     gpCrowdSys->OPTS_VolControl(mVolControl);
                     gpCrowdSys->OPTS_ExternalVol(true);
                     gpCrowdSys->OPTS_Viewport(mViewPort);
                     gpCrowdSys->OPTS_Callback(&cCrowdSys::UpdateSwellCallback);
                     gpCrowdSys->OPTS_Ptr(this);
                     gpCrowdSys->OPTS_CloseOnEnd(false);
-                    entry->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
+                    pCurrAmbientInfo->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
                 } else {
-                    voice->mBaseVol = entryMax[entry->mIndex] + entrySum[entry->mIndex];
+                    voice->mBaseVol = entryMax[pCurrAmbientInfo->mIndex] + entrySum[pCurrAmbientInfo->mIndex];
                 }
             }
         }
@@ -289,22 +289,22 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
     if (active >= 15 || !opts.OPTS_GetPos()) {
         return -1;
     }
-    tCrowdSlot* slot = 0;
+    tCrowdSlot* pCurrCrowdObjectInfo = 0;
     int i;
     for (i = 0; i < 15; i++) {
-        if (!slot && !mCrowdObjectsInfo[i].pCrowdObjectPos) {
-            slot = &mCrowdObjectsInfo[i];
+        if (!pCurrCrowdObjectInfo && !mCrowdObjectsInfo[i].pCrowdObjectPos) {
+            pCurrCrowdObjectInfo = &mCrowdObjectsInfo[i];
             index = i;
         }
     }
     mNumCrowdObjects++;
-    slot->pCrowdObjectPos = opts.OPTS_GetPos();
-    slot->mVolume = opts.OPTS_GetVol();
+    pCurrCrowdObjectInfo->pCrowdObjectPos = opts.OPTS_GetPos();
+    pCurrCrowdObjectInfo->mVolume = opts.OPTS_GetVol();
     i = 0;
     do {
         if (mCrowdAmbientInfo[i].sampleID == sound) {
             mCrowdAmbientInfo[i].numObjects++;
-            slot->pInfo = &mCrowdAmbientInfo[i];
+            pCurrCrowdObjectInfo->pInfo = &mCrowdAmbientInfo[i];
             break;
         }
         i++;
@@ -312,33 +312,33 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
     if (mNumCrowdObjects == 1) {
         mViewPort = opts.OPTS_GetViewport();
         mVolControl = opts.OPTS_GetVolControl();
-        mPosition = *slot->pCrowdObjectPos;
+        mPosition = *pCurrCrowdObjectInfo->pCrowdObjectPos;
     }
-    if (!slot->pInfo) {
+    if (!pCurrCrowdObjectInfo->pInfo) {
         for (int k = 0; k < 3; k++) {
             if (mCrowdAmbientInfo[k].numObjects == 0) {
-                slot->pInfo = &mCrowdAmbientInfo[k];
+                pCurrCrowdObjectInfo->pInfo = &mCrowdAmbientInfo[k];
                 mCrowdAmbientInfo[k].sampleID = sound;
                 mCrowdAmbientInfo[k].numObjects++;
                 mNumCrowdAmbience++;
                 break;
             }
         }
-        slot->pInfo->mPosition = *slot->pCrowdObjectPos;
+        pCurrCrowdObjectInfo->pInfo->mPosition = *pCurrCrowdObjectInfo->pCrowdObjectPos;
         int bank = mBank;
         cCrowdSys* crowd = gpCrowdSys;
         crowd->OPTS_Open();
         crowd->mBank[crowd->mInst] = bank;
         crowd->mPatch[crowd->mInst] = sound;
-        gpCrowdSys->OPTS_Position(&slot->pInfo->mPosition);
-        gpCrowdSys->OPTS_Vol(slot->mVolume);
+        gpCrowdSys->OPTS_Position(&pCurrCrowdObjectInfo->pInfo->mPosition);
+        gpCrowdSys->OPTS_Vol(pCurrCrowdObjectInfo->mVolume);
         gpCrowdSys->OPTS_VolControl(mVolControl);
         gpCrowdSys->OPTS_ExternalVol(true);
         gpCrowdSys->OPTS_Viewport(mViewPort);
         gpCrowdSys->OPTS_Callback(&cCrowdSys::UpdateSwellCallback);
         gpCrowdSys->OPTS_Ptr(this);
         gpCrowdSys->OPTS_CloseOnEnd(false);
-        slot->pInfo->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
+        pCurrCrowdObjectInfo->pInfo->handle = reinterpret_cast<cSSXAudio*>(gpCrowdSys)->SFX_End();
     }
     return index;
 }
@@ -346,18 +346,18 @@ int tCrowdInstance::AddSound(cSndPlayOpts& opts, int sound)
 
 INCLUDE_ASM("sound/crowdsys", StopSlot__14tCrowdInstanceif);
 #ifdef SKIP_ASM
-void tCrowdInstance::StopSlot(int slot, float fadeTime)
+void tCrowdInstance::StopSlot(int crowdObjectHandle, float fadeTime)
 {
-    if (slot >= 0 && mCrowdObjectsInfo[slot].pCrowdObjectPos) {
-        tCrowdEntry* sound = mCrowdObjectsInfo[slot].pInfo;
+    if (crowdObjectHandle >= 0 && mCrowdObjectsInfo[crowdObjectHandle].pCrowdObjectPos) {
+        tCrowdEntry* pInfo = mCrowdObjectsInfo[crowdObjectHandle].pInfo;
         mNumCrowdObjects--;
-        mCrowdObjectsInfo[slot].pCrowdObjectPos = 0;
-        mCrowdObjectsInfo[slot].pInfo = 0;
-        if (--sound->numObjects == 0) {
-            if (sound->handle >= 0)
-                gpCrowdSys->BANKMONITOR_StopHandle(sound->handle, fadeTime, MONITOR_BANK);
-            sound->handle = -1;
-            sound->sampleID = -1;
+        mCrowdObjectsInfo[crowdObjectHandle].pCrowdObjectPos = 0;
+        mCrowdObjectsInfo[crowdObjectHandle].pInfo = 0;
+        if (--pInfo->numObjects == 0) {
+            if (pInfo->handle >= 0)
+                gpCrowdSys->BANKMONITOR_StopHandle(pInfo->handle, fadeTime, MONITOR_BANK);
+            pInfo->handle = -1;
+            pInfo->sampleID = -1;
             mLevel = 0;
             mNumCrowdAmbience--;
         }

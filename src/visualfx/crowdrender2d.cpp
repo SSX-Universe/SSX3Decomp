@@ -11,7 +11,7 @@
 // until the class is known.
 
 // The one texture set: 16 shape names, the located shapes (zero) and texture IDs (-1) filled in by loadCrowdTextures.
-tCrowdAnim gCrowdTexSets[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
+tCrowdAnim mAnimTable[1] = {{0, 16, {"an00", "an01", "an02", "an03", "an04", "an05", "an06", "an07", "an08", "an09", "an10", "an11", "an12", "an13", "an14", "an15"}, {0}, {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1}}};
 // One step of a crowd animation's state change (no source name).
 struct tCrowdAnimStep {
     int Set;      // the texture set to change to
@@ -44,13 +44,13 @@ void loadCrowdTextures(cCrowdRender2D* crowd)
 {
     crowd->m_pShpFile = FILE_load(D_004875C0, 0x5000000);
     for (int i = 0; i < 1; i++) {
-        for (int j = 0; j < gCrowdTexSets[i].iNumFrame; j++) {
-            gCrowdTexSets[i].pShpFrames[j] = SHAPE_locate(crowd->m_pShpFile, gCrowdTexSets[i].sFrames[j]);
-            gCrowdTexSets[i].iTexID[j] = GrMan->AddTexture(
-                gCrowdTexSets[i].pShpFrames[j], gCrowdTexSets[i].sFrames[j], GM_TEXTYPE_DYNAMIC, false, -1);
+        for (int j = 0; j < mAnimTable[i].iNumFrame; j++) {
+            mAnimTable[i].pShpFrames[j] = SHAPE_locate(crowd->m_pShpFile, mAnimTable[i].sFrames[j]);
+            mAnimTable[i].iTexID[j] = GrMan->AddTexture(
+                mAnimTable[i].pShpFrames[j], mAnimTable[i].sFrames[j], GM_TEXTYPE_DYNAMIC, false, -1);
         }
     }
-    SHAPE* shape = gCrowdTexSets[0].pShpFrames[0];
+    SHAPE* shape = mAnimTable[0].pShpFrames[0];
     crowd->m_iWidth = shape->width;
     crowd->m_iHeight = shape->height;
     crowd->m_uiType = *reinterpret_cast<unsigned char*>(shape);
@@ -62,8 +62,8 @@ INCLUDE_ASM("visualfx/crowdrender2d", purgeCrowdTextures__FP14cCrowdRender2D);
 void purgeCrowdTextures(cCrowdRender2D* crowd)
 {
     for (int i = 0; i < 1; i++) {
-        for (int j = 0; j < gCrowdTexSets[i].iNumFrame; j++) {
-            GrMan->RemoveTexture(gCrowdTexSets[i].iTexID[j]);
+        for (int j = 0; j < mAnimTable[i].iNumFrame; j++) {
+            GrMan->RemoveTexture(mAnimTable[i].iTexID[j]);
         }
     }
     MEM_free(crowd->m_pShpFile);
@@ -91,7 +91,7 @@ void* initCrowdAnim(void* memory, void* data)
     anim->m_CurrentPlayType = kAT_CycLoop;
     anim->m_CurrentAnimation = 0;
     anim->m_iCurrentFrame = 0;
-    anim->m_iCurrentFrameTexID = gCrowdTexSets[0].iTexID[0];
+    anim->m_iCurrentFrameTexID = mAnimTable[0].iTexID[0];
     anim->m_TargetState = 0;
     anim->m_iLastTick = cAppMan::TheAppMan->Tick;
     anim->m_iUpdateTick = 3;
@@ -170,7 +170,7 @@ void updateCrowdAnim(void* object)
     tCrowdAnimStep* step = reinterpret_cast<tCrowdAnimStep*>(
         anim->m_CurrentAnimation * sizeof(tCrowdAnimStep) + reinterpret_cast<unsigned int>(row));
     if (step->Set == anim->m_CurrentAnimation) {
-        anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[step->Set].iNumFrame,
+        anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, mAnimTable[step->Set].iNumFrame,
                                         reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
     } else {
         switch (step->When) {
@@ -182,12 +182,12 @@ void updateCrowdAnim(void* object)
                 anim->m_CurrentAnimation = step->Set;
                 anim->m_CurrentPlayType = step->PlayType;
                 if (anim->m_CurrentPlayType == kAT_Bck) {
-                    anim->m_iCurrentFrame = gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1;
+                    anim->m_iCurrentFrame = mAnimTable[anim->m_CurrentAnimation].iNumFrame - 1;
                 } else {
                     anim->m_iCurrentFrame = 0;
                 }
             } else {
-                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, mAnimTable[anim->m_CurrentAnimation].iNumFrame,
                                                 reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             }
             break;
@@ -195,28 +195,28 @@ void updateCrowdAnim(void* object)
             if (anim->m_CurrentPlayType == kAT_Bck) {
                 anim->m_CurrentPlayType = kAT_Fwd;
             }
-            if (anim->m_iCurrentFrame == gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1) {
+            if (anim->m_iCurrentFrame == mAnimTable[anim->m_CurrentAnimation].iNumFrame - 1) {
                 anim->m_CurrentAnimation = step->Set;
                 anim->m_CurrentPlayType = step->PlayType;
                 if (anim->m_CurrentPlayType == kAT_Bck) {
-                    anim->m_iCurrentFrame = gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame - 1;
+                    anim->m_iCurrentFrame = mAnimTable[anim->m_CurrentAnimation].iNumFrame - 1;
                 } else {
                     anim->m_iCurrentFrame = 0;
                 }
             } else {
-                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+                anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, mAnimTable[anim->m_CurrentAnimation].iNumFrame,
                                                 reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             }
             break;
         case 2:
             anim->m_CurrentAnimation = step->Set;
             anim->m_CurrentPlayType = step->PlayType;
-            anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, gCrowdTexSets[anim->m_CurrentAnimation].iNumFrame,
+            anim->m_iCurrentFrame = nextAnimFrame(anim, anim->m_iCurrentFrame, mAnimTable[anim->m_CurrentAnimation].iNumFrame,
                                             reinterpret_cast<eAnimPlayType*>(&anim->m_CurrentPlayType));
             break;
         }
     }
-    anim->m_iCurrentFrameTexID = gCrowdTexSets[anim->m_CurrentAnimation].iTexID[anim->m_iCurrentFrame];
+    anim->m_iCurrentFrameTexID = mAnimTable[anim->m_CurrentAnimation].iTexID[anim->m_iCurrentFrame];
 }
 #endif
 

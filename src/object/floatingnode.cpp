@@ -34,7 +34,7 @@ cFloatingNode::cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloat
     Zo = offset.z;
     Z = offset.z;
     initInfo();
-    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_Model.m_pModel->m_iNumMeshes];
     setRootTransformDirty();
     Instance->m_iFlags = (Instance->m_iFlags & ~2u) | 4;
 }
@@ -52,7 +52,7 @@ cFloatingNode::cFloatingNode(const int id, cBxReplayFrame* data)
         initInfo();
     }
     data->read(reinterpret_cast<char*>(static_cast<cFloatingNodeState*>(this)), sizeof(cFloatingNodeState));
-    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_pModel->m_iNumMeshes];
+    AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_Model.m_pModel->m_iNumMeshes];
     setRootTransformDirty();
 }
 #endif
@@ -151,7 +151,7 @@ void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
     t3Vector pos(0.0f, 0.0f, Z - offset.z);
     t3Vector rot(OX, OY, 0.0f);
     anim.makeAnimMat(pos, rot);
-    tModelRecord* model = Instance->m_pModel;
+    tModelRecord* model = Instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     float s = Instance->m_fScale;
     t4Vector scale;

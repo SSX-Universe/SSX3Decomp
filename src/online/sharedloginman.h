@@ -25,8 +25,15 @@ struct tLoginConfig {
     /* 0x4 */ int Unknown4;
 };
 extern tLoginConfig gSharedLoginConfig;
-extern char gLoginWorkBuffer[]; // the request's work buffer; also the first of two 0x11-byte strings
-extern char gLoginWorkString2[];
+// The account the shared login requests load, save and create (their work buffer). The variable and member
+// names are from the July 17 prototype's asserts "strlen(name) < sizeof(AccountData.strAccountName)" and
+// "...sizeof(AccountData.strAccountPassword)" (online/sharedloginman.cpp). Descriptive type name.
+struct tSLoginAccountData {
+    /* 0x00 */ char strAccountName[0x11];
+    /* 0x11 */ char strAccountPassword[0x11];
+    /* 0x22 */ char Unknown22[0x2];
+};
+extern tSLoginAccountData AccountData;
 
 // The 8-byte object createSharedLoginMan allocates. Named from its allocation tag "cSharedLoginMan"; the instance's name
 // is from the July 17 prototype's assert "!SharedLoginMan" (online/sharedloginman.cpp). Its states have no confirmed meanings.

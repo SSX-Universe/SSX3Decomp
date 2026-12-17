@@ -334,7 +334,7 @@ INCLUDE_ASM("object/movenode", addDynamicParticle__9cMoveNodeP13tParticleDataiRC
 // The data is freed here when the model has no such mesh; otherwise the modifier takes it over.
 void cMoveNode::addDynamicParticle(tParticleData* data, int mesh, const t4Vector& offset)
 {
-    if (mesh < 0 || mesh >= Instance->m_pModel->m_iNumMeshes) {
+    if (mesh < 0 || mesh >= Instance->m_Model.m_pModel->m_iNumMeshes) {
         delete data;
         return;
     }

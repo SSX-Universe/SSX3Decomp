@@ -26,7 +26,7 @@ public:
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     virtual void Shutdown();
     virtual int AllocSoundMem(int size);
-    virtual void DeallocSoundMem(int soundMemHandle);
+    virtual void DeallocSoundMem(int memHandle);
     virtual void SetSoundMemLoadLimits(int soundMemHandle);
     virtual void RestoreSoundMemLoadLimits();
     virtual ~cPS2SoundManager(); // slot 8: cSoundManager declares no destructor

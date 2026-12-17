@@ -165,8 +165,8 @@ INCLUDE_ASM("world/ps2chunkresolve", resolveInstance__16cPS2ChunkResolveP15tInst
 // Like cChunkResolve::resolveInstance, and also gives the instance the dummy collide record and its flags.
 bool cPS2ChunkResolve::resolveInstance(tInstanceRecord* instance)
 {
-    instance->m_pModel = mp_World->getModelResource(instance->m_ModelID);
-    instance->m_MaterialBlock = instance->m_pModel->m_MaterialBlock;
+    instance->m_Model.m_pModel = mp_World->getModelResource(instance->m_Model.m_ModelRID);
+    instance->m_MaterialBlock = instance->m_Model.m_pModel->m_MaterialBlock;
     instance->m_pInstanceAudio = 0;
     instance->m_pCollideRecord = m_pDummyCollideRecord;
     instance->m_iFlags = m_pDummyCollideRecord->InitFlags;
@@ -184,7 +184,7 @@ INCLUDE_ASM("world/ps2chunkresolve", resolveInstanceChains__16cPS2ChunkResolveP1
 bool cPS2ChunkResolve::resolveInstanceChains(tInstanceRecord* instance)
 {
     instance->m_iPacketData += reinterpret_cast<int>(instance);
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     tDmaTagVif* chain = reinterpret_cast<tDmaTagVif*>(instance->m_iPacketData);
     int numMeshes = model->m_iNumMeshes;
     tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);

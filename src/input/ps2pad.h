@@ -10,7 +10,7 @@ class cPS2PadDevice : public cPadDevice {
 public:
     cPS2PadDevice(int port, int slot);
     virtual ~cPS2PadDevice();
-    virtual int sampleButtons(float* buttons, int maxButtons);
+    virtual int sampleButtons(float* buttons, int maxbuttons);
     virtual int numActuators();
     virtual void setActuator(int actuator, float strength);
 

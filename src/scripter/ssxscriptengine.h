@@ -105,7 +105,7 @@ class cBXScriptEngine : public cScriptDatabaseObject, public cInSeqComm {
 public:
     cBXScriptEngine();
     virtual ~cBXScriptEngine();
-    void SetupBXEngine(int scriptDatabaseSize, int maxScripts, int heapSize);
+    void SetupBXEngine(int scriptDatabaseSize, int maxUniqueAnimPlayers, int heapSize);
     void PurgeBXEngine();
     void ResetInstVars();
     // The one engine (small data).
@@ -402,9 +402,16 @@ struct tSSXHiveScriptFilter {
     /* 0x04 */ short charFilters[21];
 };
 
+// A category's filters: an offset from the table until AsyncLoadTrack resolves it (PSP names; July 17 asserts
+// "mpCategoryFilterTable[ currCategoryFilter ].scriptFilterPtr.scriptFilterOffset > 0").
+union tSSXHiveScriptFilterPtr {
+    tSSXHiveScriptFilter* pScriptFilter;
+    unsigned int scriptFilterOffset;
+};
+
 struct tSSXHiveScriptFilterCategory {
     /* 0x0 */ int numScripts;
-    /* 0x4 */ int scriptFilterPtr; // tSSXHiveScriptFilterPtr
+    /* 0x4 */ tSSXHiveScriptFilterPtr scriptFilterPtr;
 };
 
 struct tSSXHiveScriptFilterTableHeader {

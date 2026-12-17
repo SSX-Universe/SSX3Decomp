@@ -359,7 +359,7 @@ struct tBEProfileSlot {
     bool isOwned() { return (Flags & 2) > 0; } // no source name
 };
 
-// How many entries mpSlotIndex has (see docs/unnamed_symbols.md).
+// How many entries mpBoltsMap has (see docs/unnamed_symbols.md).
 extern int gTotalNumBolts;
 
 // What one career has collected of one kind at one location (PSP names). Size 0xC.
@@ -450,8 +450,8 @@ class cBEProfileLib {
 public:
     // The character record backupCharProfile saves (PSP name; a cBECharProfileDB there).
     static cBEProfileLib BackupCharProfile;
-    cBEProfileLib() { mpSlotIndex = 0; } // as the back end's static initialiser builds the records
-    // Frees mpSlotIndex (0x151368; the PSP's cBECharProfileDB has no destructor).
+    cBEProfileLib() { mpBoltsMap = 0; } // as the back end's static initialiser builds the records
+    // Frees mpBoltsMap (0x151368; the PSP's cBECharProfileDB has no destructor).
     ~cBEProfileLib();
     // On the PS2 this copies all ten characters of a profile row, starting at this record.
     void copy(const cBEProfileLib* source);
@@ -497,18 +497,18 @@ public:
     /* 0x284 */ short FreestyleDifficulty; // getDifficultyLevel(false) (descriptive name)
     /* 0x286 */ short FreestyleDifference; // as RaceDifference
     // Descriptive names (the PSP record keeps its unlocks in other tables).
-    /* 0x288 */ short* mpSlotIndex; // maps a bolt ID back to its slot in mSlots; each record keeps its own
+    /* 0x288 */ short* mpBoltsMap; // maps a bolt ID back to its slot in mSlots; each record keeps its own
     /* 0x28C */ int mNumSlots; // entries of mSlots in use, by its use
     /* 0x290 */ tBEProfileSlot mSlots[525];
-    tBEProfileSlot* getSlot(int id) { return &mSlots[mpSlotIndex[id]]; } // no source name
+    tBEProfileSlot* getSlot(int id) { return &mSlots[mpBoltsMap[id]]; } // no source name
     tBEProfileSlot* getSlotAt(int index) { return &mSlots[index]; } // no source names
-    int getSlotIndex(int id) { return mpSlotIndex[id]; } // no source name; the slot of an ID, or -1
+    int getSlotIndex(int id) { return mpBoltsMap[id]; } // no source name; the slot of an ID, or -1
     tBEProfileSlot* getSlots() { return mSlots; }
     int getNumSlots() { return mNumSlots; }
     // getSlot for an ID that may have no slot (no source name).
     tBEProfileSlot* findSlot(int id)
     {
-        short index = mpSlotIndex[id];
+        short index = mpBoltsMap[id];
         if (index >= 0)
             return &mSlots[index];
         return 0;

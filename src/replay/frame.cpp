@@ -84,16 +84,16 @@ bool cReplayFrame::loadFrame(char** data)
 {
     tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*data);
     *data += sizeof(tReplayFrameSave);
-    tReplayFrameSave save;
-    MEM_copy(&save, src, sizeof(save));
-    Size = save.Size;
-    FrameStartTick = save.FrameStartTick;
-    FrameEndTick = save.FrameEndTick;
-    FrameType = save.FrameType;
-    Ranking[0] = save.Ranking[0];
-    Ranking[1] = save.Ranking[1];
-    Ranking[2] = save.Ranking[2];
-    Ranking[3] = save.Ranking[3];
+    tReplayFrameSave tmp;
+    MEM_copy(&tmp, src, sizeof(tmp));
+    Size = tmp.Size;
+    FrameStartTick = tmp.FrameStartTick;
+    FrameEndTick = tmp.FrameEndTick;
+    FrameType = tmp.FrameType;
+    Ranking[0] = tmp.Ranking[0];
+    Ranking[1] = tmp.Ranking[1];
+    Ranking[2] = tmp.Ranking[2];
+    Ranking[3] = tmp.Ranking[3];
     loadBlock(data, &src->Data);
     putFrameBlock(true);
     return true;

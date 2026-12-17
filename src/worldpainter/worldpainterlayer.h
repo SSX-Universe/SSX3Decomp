@@ -35,9 +35,17 @@ public:
     int getQuadTreeContents(float x, float y) const;
     tWPRegion* getRegion(int index) { return &m_pRegions[index]; }
 
-    /* 0x0 */ cQuadTree* m_pQuadTree;
+    // The saved offsets (July 17 names, from resolve's asserts) become pointers in resolve (the PSP's tWPLayer
+    // has unnamed unions here).
+    union {
+        /* 0x0 */ int m_iQuadTreeOffset;
+        /* 0x0 */ cQuadTree* m_pQuadTree;
+    };
     /* 0x4 */ int m_iNumRegions;
-    /* 0x8 */ tWPRegion* m_pRegions;
+    union {
+        /* 0x8 */ int m_iRegionOffset;
+        /* 0x8 */ tWPRegion* m_pRegions;
+    };
 };
 
 #endif /* WORLDPAINTER_WORLDPAINTERLAYER_H */

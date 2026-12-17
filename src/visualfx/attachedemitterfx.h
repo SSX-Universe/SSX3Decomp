@@ -30,7 +30,7 @@ struct tAttachedEmitterType {
 };
 
 // The emitter type table (20 entries) and the number of cAttachedEmitterFX objects using it.
-extern tAttachedEmitterType* gpAttachedEmitterTypes;
+extern tAttachedEmitterType* mEmitterDataArray;
 extern int gNumAttachedEmitters;
 
 // Load the emitter type data; each is defined in its own _Unknown unit.

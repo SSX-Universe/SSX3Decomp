@@ -58,7 +58,7 @@ int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* ins
             root = node->getRootTransform(inst);
         }
     }
-    tModelRecord* model = inst->m_pModel;
+    tModelRecord* model = inst->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     float s = inst->m_fScale;
     t4Vector scale;

@@ -134,7 +134,7 @@ bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
     if (Empty()) {
         return false;
     }
-    if (instance->m_pModel->m_RID.m_ID != mModelID.m_ID) {
+    if (instance->m_Model.m_pModel->m_RID.m_ID != mModelID.m_ID) {
         return false;
     }
     return memcmp(state, &mFlagData, sizeof(tFlagState)) == 0;
@@ -148,7 +148,7 @@ void cFlagSet::AddFlag(tFlagState* state, tInstanceRecord* instance)
 {
     if (Empty()) {
         mFlagData = *state;
-        mModelID = instance->m_pModel->m_RID;
+        mModelID = instance->m_Model.m_pModel->m_RID;
         CreateMesh(instance);
     }
     mInstances[mCurrentNumInstances] = instance;
@@ -164,7 +164,7 @@ bool cFlagSet::RemoveFlag(tInstanceRecord* instance)
     if (Empty()) {
         return false;
     }
-    if (instance->m_pModel->m_RID.m_ID != mModelID.m_ID) {
+    if (instance->m_Model.m_pModel->m_RID.m_ID != mModelID.m_ID) {
         return false;
     }
     for (int i = 0; i < mCurrentNumInstances; i++) {

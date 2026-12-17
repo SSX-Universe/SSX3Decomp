@@ -37,19 +37,23 @@ struct sceGsTex0 {
 };
 
 // One texture slot, allocated as "BTexInfo" or "NBTexInfo". Size 0x58; only what decompiled code uses is
-// declared.
+// declared. mMemAlloc, mType, mSize, mCLUTData, mTexAddr, mTexBlock and mCLUTBlock are the July 17 asserts' names
+// ("Tex.mMemAlloc==bCopyMem", "info->mType == GM_TEXEL_INDEX4S || ...", "Size <= Tex.mSize", "Tex.mCLUTData",
+// "Tex.mTexAddr != -1", "Tex.mTexBlock >= 0", "Tex.mCLUTBlock >= 0"), at the same offsets.
 struct tPS2TexInfo {
-    /* 0x00 */ int Unknown00; // nonzero when the record owns mData and mClut
+    /* 0x00 */ int mMemAlloc; // nonzero when the record owns mData and mCLUTData
     /* 0x04 */ char mName[0x8];
-    /* 0x0C */ int Unknown0C; // the texel format; 9 keeps the texture in the second memory manager
-    /* 0x10 */ int mDataSize;
+    /* 0x0C */ int mType; // the texel format (eGMTexelFormat); 9 keeps the texture in the second memory manager
+    /* 0x10 */ int mSize; // the bytes of mData
     /* 0x14 */ int Unknown14; // the bytes of GS memory all levels take
     /* 0x18 */ int mClutBits; // bits per texel (4 and 8 have a clut of 4 << mClutBits bytes)
     /* 0x1C */ void* mData;
-    /* 0x20 */ void* mClut;
+    /* 0x20 */ void* mCLUTData;
     /* 0x24 */ int Unknown24; // the last mip level
-    /* 0x28 */ int Unknown28[2]; // -1 while the matching block isn't held
-    /* 0x30 */ int mBlock[2];
+    /* 0x28 */ int mTexAddr; // the GS address; -1 while the matching block isn't held
+    /* 0x2C */ int mCLUTAddr; // descriptive name, after mTexAddr
+    /* 0x30 */ int mTexBlock;
+    /* 0x34 */ int mCLUTBlock;
     /* 0x38 */ sceGsTex0 mTex0;
     /* 0x40 */ sceGsTex1 mTex1;
     /* 0x48 */ unsigned long mMipTbp[2]; // MIPTBP1 and MIPTBP2 with only the TBW fields set
@@ -205,7 +209,7 @@ public:
     /* 0x1F58 */ int Unknown1F58;
     /* 0x1F5C */ char Unknown1F5C[0x4];
     /* 0x1F60 */ tTexMemMan mTexMem;
-    /* 0x4350 */ tTexMemMan mTexMem2; // for textures whose Unknown0C is 9
+    /* 0x4350 */ tTexMemMan mTexMem2; // for textures whose mType is 9
 };
 
 #endif /* RENDER_BXPS2TEX_H */

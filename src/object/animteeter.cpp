@@ -16,7 +16,7 @@ INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP15tInstanceRecordPC19tMake
 cAnimTeeterNode::cAnimTeeterNode(const int id, tInstanceRecord* instance, const tMakeAnimTeeterData* data)
     : cAnimNode(id, ATYPE_ANIMTEETER, instance, false)
 {
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     float start = 0.0f;
     if (AnimFrames) {
         start = AnimFrames->getStartTime();
@@ -119,7 +119,7 @@ INCLUDE_ASM("object/animteeter", applyForce__15cAnimTeeterNodeRC14tIntersectInfo
 void cAnimTeeterNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
 {
     if (info.Mesh >= 0 &&
-        reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_pModel->m_MeshHeirarchy)[info.Mesh].m_MeshAnim.m_iAnim != 0) {
+        reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_Model.m_pModel->m_MeshHeirarchy)[info.Mesh].m_MeshAnim.m_iAnim != 0) {
         const t4Matrix* transform = getAnimMat(info.Mesh);
         const t4Matrix* mat = transform; // retail keeps a second copy of the pointer for the axis
         if (~force > 100.0f) {

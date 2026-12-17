@@ -13,7 +13,7 @@ cAnimComboNode::cAnimComboNode(int id, tInstanceRecord* instance, const tMakeAni
     : cAnimObjectNode(id, ATYPE_ANIMCOMBO, instance,
                       reinterpret_cast<const tMakeAnimObjectData*>(data))
 {
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     FromTime2 = (data->FromTime2 < 0.0f ? data->ToTime : data->FromTime2) * (1.0f / 30.0f);
     ToTime2 = data->ToTime2 < 0.0f ? model->m_fAnimTime : data->ToTime2 * (1.0f / 30.0f);
 
@@ -116,7 +116,7 @@ INCLUDE_ASM("object/animcombo", setComboXform__14cAnimComboNode);
 void cAnimComboNode::setComboXform()
 {
     if (NumAnimMeshes > 0) {
-        tModelRecord* model = Instance->m_pModel;
+        tModelRecord* model = Instance->m_Model.m_pModel;
         tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
         int frame = 0;
         for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
@@ -157,7 +157,7 @@ void cAnimComboNode::cacheFrame()
 {
     cAnimNode::cacheFrame();
     if (AnimFrames && (AnimActive2 || (StopInPlace && AnimComplete2))) {
-        tModelRecord* model = Instance->m_pModel;
+        tModelRecord* model = Instance->m_Model.m_pModel;
         tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
         int frame = 0;
         for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {

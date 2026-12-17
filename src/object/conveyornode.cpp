@@ -42,7 +42,7 @@ void cConveyorNode::updateIntersectInfo(tIntersectInfo& info)
 {
     if (info.Mesh >= 0) {
         const t4Matrix* root = getRootTransform();
-        tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_pModel->m_MeshHeirarchy);
+        tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_Model.m_pModel->m_MeshHeirarchy);
         t4Matrix transform = *meshes[info.Mesh].m_MeshMatrix.m_pMatrix;
         for (int parent = meshes[info.Mesh].m_iParentID; parent != -1; parent = meshes[parent].m_iParentID) {
             transform = transform * *meshes[parent].m_MeshMatrix.m_pMatrix;

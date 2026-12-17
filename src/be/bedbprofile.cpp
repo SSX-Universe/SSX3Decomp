@@ -11,8 +11,8 @@ INCLUDE_ASM("be/bedbprofile", _$_13cBEProfileLib);
 #ifdef SKIP_ASM
 cBEProfileLib::~cBEProfileLib()
 {
-    delete[] mpSlotIndex;
-    mpSlotIndex = 0;
+    delete[] mpBoltsMap;
+    mpBoltsMap = 0;
 }
 #endif
 
@@ -185,17 +185,17 @@ void cBEProfileLib::initSlots(int character)
     int numBolts = gBoltDB.getNumCharBolts(character);
     mCharacterID = character;
     mNumSlots = numBolts;
-    if (mpSlotIndex == 0) {
-        mpSlotIndex = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
+    if (mpBoltsMap == 0) {
+        mpBoltsMap = new (D_0045A7A8, 0, 0) short[gTotalNumBolts];
     }
     int i;
     for (i = 0; i < gTotalNumBolts; i++) {
-        mpSlotIndex[i] = -1;
+        mpBoltsMap[i] = -1;
     }
     for (i = 0; i < numBolts; i++, bolt++) {
         mSlots[i].Flags = 0;
         mSlots[i].BoltID = bolt->getBoltID();
-        mpSlotIndex[bolt->getBoltID()] = i;
+        mpBoltsMap[bolt->getBoltID()] = i;
     }
     for (i = numBolts; i < 525; i++) {
         tBEProfileSlot* slot = &mSlots[i];
@@ -238,7 +238,7 @@ INCLUDE_ASM("be/bedbprofile", setBoltOwned__13cBEProfileLibib);
 #ifdef SKIP_ASM
 void cBEProfileLib::setBoltOwned(int id, bool value)
 {
-    int slot = mpSlotIndex[id];
+    int slot = mpBoltsMap[id];
     tBEProfileSlot* entry = slot >= 0 ? &mSlots[slot] : 0;
     if (value) {
         entry->Flags |= 2;
@@ -275,7 +275,7 @@ int cBEProfileLib::setBoltEquipped(int boltID, bool equip)
         for (int i = 0; i < count; i++, other++) {
             int otherID = other->BoltID;
             if (otherID != boltID) {
-                int index = mpSlotIndex[otherID];
+                int index = mpBoltsMap[otherID];
                 if (index >= 0 && (mSlots[index].isEquipped() || (other->Flags & 8))) {
                     if (!setBoltEquipped(otherID, 0)) {
                         return 0;

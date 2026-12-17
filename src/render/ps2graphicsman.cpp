@@ -2479,7 +2479,7 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     m_pCurrentDrawState->Unknown0[0] &= ~0x3C0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
     unsigned long* start = VifPtr;
-    int page = info->Unknown28[0] / 32;
+    int page = info->mTexAddr / 32;
     int displayBase = DisplayBufferAddress << 5;
     int displayWidth = DisplayBufferWidth;
     unsigned int zBase = ZBufferPage;
@@ -3131,7 +3131,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     t4Vector* scaleV = &scratch->Scale;
     int lit = flags & 1;
     t4Matrix* boneMats = scratch->Bones;
-    const tModelRecord* model = instance->m_pModel;
+    const tModelRecord* model = instance->m_Model.m_pModel;
     int packetData = lit ? model->m_iPacketData : instance->m_iPacketData;
     t4Matrix* rows = boneMats + 24;
     const tMaterialID* materialIds = materials->m_Materials;
@@ -3458,7 +3458,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetMeshQuad__15cPS2GraphicsManPC15tInstance
 void cPS2GraphicsMan::GetMeshQuad(const tInstanceRecord* instance, int mesh, t3Vector* pos, t2Vector* uv,
                                   tARGB* rgb)
 {
-    tModelRecord* model = instance->m_pModel;
+    tModelRecord* model = instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* heirarchy = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     int packet = heirarchy[mesh].m_Mesh.m_pMesh->m_pContexts[0].m_pContext->m_iPacketData;
     char* data = *reinterpret_cast<char**>(packet + model->m_iPacketData + 4);
@@ -4872,7 +4872,7 @@ cPS2GridMesh::cPS2GridMesh(int width, int height, cPS2GraphicsMan* gfxMan, int f
         BuildPacket(rowCount, m_iStripLen, Strips[0], mem);
         BuildPacket(m_iNumStrip, m_iStripLen, Strips[1], Packets[1]);
         m_bUpdate = 0;
-        ActiveBuffer = -1;
+        m_ActiveHandle = -1;
     }
 }
 #endif
@@ -4897,7 +4897,7 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3Vector);
 // Packs each strip's two rows of vertices, interleaved, into the buffer not in use.
 void cPS2GridMesh::Update(t3Vector* verts)
 {
-    int buffer = ActiveBuffer == 0;
+    int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
         tGridStrip* dest = &Strips[buffer][strip];
@@ -4927,7 +4927,7 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t2Vector);
 // As Update(t3Vector*), for the UVs.
 void cPS2GridMesh::Update(t2Vector* uvs)
 {
-    int buffer = ActiveBuffer == 0;
+    int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
         tGridStrip* dest = &Strips[buffer][strip];
@@ -4957,7 +4957,7 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorP5tARGB);
 // As Update(t3Vector*), packing each vertex's colour too.
 void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
 {
-    int buffer = ActiveBuffer == 0;
+    int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         tGridStrip* dest = &Strips[buffer][strip];
         int width = m_iWidth;
@@ -4998,11 +4998,11 @@ INCLUDE_ASM("render/ps2graphicsman", Update__12cPS2GridMeshP8t3VectorP5tARGBP8t2
 void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
 {
     int first = 0;
-    if (ActiveBuffer < 0) {
-        ActiveBuffer = 0;
+    if (m_ActiveHandle < 0) {
+        m_ActiveHandle = 0;
         first = 1;
     }
-    int buffer = ActiveBuffer == 0;
+    int buffer = m_ActiveHandle == 0;
     int strip;
     for (strip = 0; strip < m_iNumStrip; strip++) {
         tGridStrip* dest = &Strips[buffer][strip];
@@ -5114,7 +5114,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
 {
     if (m_bUpdate) {
         m_bUpdate = 0;
-        ActiveBuffer = (ActiveBuffer + 1) & 1;
+        m_ActiveHandle = (m_ActiveHandle + 1) & 1;
     }
     if (m_pGfxMan->NetMatrixValid == 0) {
         m_pGfxMan->ComputeNetMatrix();
@@ -5130,7 +5130,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
         reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(cursor), -1, 0));
     m_pGfxMan->WriteModelHeader(scaled, reinterpret_cast<const t4Vector*>(&matrix), reinterpret_cast<int>(&scale),
                              textureMatrix, 0, textureMatrix ? 0x22 : 0x20, packet);
-    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Packets[ActiveBuffer])) << 32 | DMA_TAG_CALL;
+    packet[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(Packets[m_ActiveHandle])) << 32 | DMA_TAG_CALL;
     packet[1] = 0;
     packet += 2;
     cursor = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(packet), 4));
@@ -5186,7 +5186,7 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
             Chunks[NumChunks].NumVertices = 0;
         }
     } while (numStrip > 0);
-    BufferQwc = 1;
+    m_iDMASize = 1;
     for (int i = 0; i < NumChunks; i++) {
         // Each array's size in quadwords, rounded up (bytes / 16 plus one for a remainder).
         int total = 6;
@@ -5198,10 +5198,10 @@ int cPS2GridMesh::GetPacketSize(int numStrip, int stripLen)
         total += 1;
         total += ((Chunks[i].NumVertices * 6) & 15 ? 1 : 0) + (Chunks[i].NumVertices * 6) / 16;
         total += 1;
-        BufferQwc += total;
+        m_iDMASize += total;
     }
-    BufferQwc += 2;
-    return BufferQwc << 4;
+    m_iDMASize += 2;
+    return m_iDMASize << 4;
 }
 #endif
 
@@ -5225,9 +5225,9 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
 {
     unsigned int first = reinterpret_cast<unsigned int>(D_2320) >> 3;
     unsigned int next = reinterpret_cast<unsigned int>(D_2358) >> 3;
-    MEM_fill(mem, 0, BufferQwc << 4);
+    MEM_fill(mem, 0, m_iDMASize << 4);
     unsigned long* p = reinterpret_cast<unsigned long*>(mem);
-    p[0] = (BufferQwc - 3) | DMA_TAG_CNT;
+    p[0] = (m_iDMASize - 3) | DMA_TAG_CNT;
     p[1] = 0;
     int strip = 0;
     unsigned long nreg = 3;
@@ -6210,10 +6210,10 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
         int x = coords[i >> 1];
         int y = coords[(i & 1) + 2];
         int bit;
-        if (info->Unknown0C == 0) {
+        if (info->mType == 0) {
             int width = 1 << info->mTex0.TW;
             colour = static_cast<int*>(data)[y * width + x];
-        } else if (info->Unknown0C == 10) {
+        } else if (info->mType == 10) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
@@ -6223,8 +6223,8 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             bit = (((y * width) / 2 + x) << 5) + ((x8 << 1) + (y2 << 2));
             unsigned int index = static_cast<unsigned char*>(data)[bit >> 3];
             index = (index & 7) | ((index & 8) << 1) | ((index & 0x10) >> 1) | (index & 0xE0);
-            colour = static_cast<int*>(info->mClut)[index];
-        } else if (info->Unknown0C == 12) {
+            colour = static_cast<int*>(info->mCLUTData)[index];
+        } else if (info->mType == 12) {
             int width = 1 << info->mTex0.TW;
             int y2 = y & 2;
             int y4 = y & 4;
@@ -6239,7 +6239,7 @@ tARGB cPS2GraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilte
             } else {
                 index &= 0xF;
             }
-            colour = static_cast<int*>(info->mClut)[index];
+            colour = static_cast<int*>(info->mCLUTData)[index];
         }
         sample->w = static_cast<int>(static_cast<unsigned int>(colour) >> 24);
         sample->x = (colour >> 16) & 0xFF;

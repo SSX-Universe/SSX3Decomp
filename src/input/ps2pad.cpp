@@ -38,7 +38,7 @@ INCLUDE_ASM("input/ps2pad", sampleButtons__13cPS2PadDevicePfi);
 // Steps the pad's setup state machine once, then (once ready) reads the pad: 4 system buttons, 12 face and
 // direction buttons (digital, or pressure-sensitive once that mode is on) and 4 analog sticks split into 8 half
 // axes. Returns how many values it wrote (24), or 0 when nothing was read. Also sends changed motor speeds.
-int cPS2PadDevice::sampleButtons(float* buttons, int maxButtons)
+int cPS2PadDevice::sampleButtons(float* buttons, int maxbuttons)
 {
     static unsigned char actAlign[6] = {0, 1, 0xFF, 0xFF, 0xFF, 0xFF};
     unsigned char data[32];

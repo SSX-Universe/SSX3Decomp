@@ -283,20 +283,20 @@ cAIPath* cPathSys::getAIPath(int index)
 
 INCLUDE_ASM("path/pathsys", getNearResetPaths__C8cPathSysRC8t4VectorPP7cAIPathi);
 #ifdef SKIP_ASM
-int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxPaths) const
+int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxListLen) const
 {
-    return getNearAIPaths(position, paths, maxPaths, true);
+    return getNearAIPaths(position, paths, maxListLen, true);
 }
 #endif
 
 INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 #ifdef SKIP_ASM
-// Fills paths with up to maxPaths AI paths: first those position is within, then the nearest others.
+// Fills paths with up to maxListLen AI paths: first those position is within, then the nearest others.
 // With resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken.
-int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxPaths, bool resetOnly) const
+int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxListLen, bool resetOnly) const
 {
-    if (NumAIPaths < maxPaths) {
-        maxPaths = NumAIPaths;
+    if (NumAIPaths < maxListLen) {
+        maxListLen = NumAIPaths;
     }
     float distances[200];
     int count = 0;
@@ -311,13 +311,13 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxP
             distances[i] = 1.0e37f;
             paths[count] = &AIPaths[i];
             count++;
-            if (count == maxPaths) {
+            if (count == maxListLen) {
                 break;
             }
         }
     }
 
-    for (; count < maxPaths; count++) {
+    for (; count < maxListLen; count++) {
         float nearestDistance = distances[0];
         int nearest = 0;
         for (i = 1; i < NumAIPaths; i++) {
@@ -335,10 +335,10 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxP
 
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 #ifdef SKIP_ASM
-int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxPaths) const
+int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxListLen) const
 {
-    int numWanted = maxPaths;
-    if (NumTrackPaths < maxPaths) {
+    int numWanted = maxListLen;
+    if (NumTrackPaths < maxListLen) {
         numWanted = NumTrackPaths;
     }
     float distances[50];

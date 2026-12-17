@@ -192,7 +192,7 @@ bool cBESaveInterface::loadSaveGame(char* data)
 
 INCLUDE_ASM("be/beintsavefile", loadSaveProfile__16cBESaveInterfacePci);
 #ifdef SKIP_ASM
-// Checks the CRC, then loads what generateSaveProfile wrote into the player's slot. Each career's mpSlotIndex
+// Checks the CRC, then loads what generateSaveProfile wrote into the player's slot. Each career's mpBoltsMap
 // table pointer is kept across the copy, and restoreEquipped then runs on every career.
 bool cBESaveInterface::loadSaveProfile(char* data, int player)
 {
@@ -205,7 +205,7 @@ bool cBESaveInterface::loadSaveProfile(char* data, int player)
     }
     short* tables[10];
     for (int i = 0; i < 10; i++) {
-        tables[i] = cBELibrary::profileLib[player].charProfile[i].mpSlotIndex;
+        tables[i] = cBELibrary::profileLib[player].charProfile[i].mpBoltsMap;
     }
     char* in = data;
     strncpy(cBELibrary::playerDB[player].strUserName, in, sizeof(cBELibrary::playerDB[player].strUserName));
@@ -217,7 +217,7 @@ bool cBESaveInterface::loadSaveProfile(char* data, int player)
     cBEStatInterface::getThis()->discard();
     cBEBAGTInterface::getThis()->discard();
     for (int j = 0; j < 10; j++) {
-        cBELibrary::profileLib[player].charProfile[j].mpSlotIndex = tables[j];
+        cBELibrary::profileLib[player].charProfile[j].mpBoltsMap = tables[j];
         cBELibrary::profileLib[player].charProfile[j].restoreEquipped();
     }
     return true;

@@ -2751,8 +2751,7 @@ const tSSXHiveScriptFilter* cSSXScriptEngine::GetScriptFromCategory(eSSXScriptCa
     int numFound = 0;
     const tSSXHiveScriptFilter** found = new ("ScriptChoice", 0x100, 0) const tSSXHiveScriptFilter*[100];
     int numScripts = mpCategoryFilterTable[category].numScripts;
-    const tSSXHiveScriptFilter* filters =
-        reinterpret_cast<const tSSXHiveScriptFilter*>(mpCategoryFilterTable[category].scriptFilterPtr);
+    const tSSXHiveScriptFilter* filters = mpCategoryFilterTable[category].scriptFilterPtr.pScriptFilter;
     for (int i = 0; i < numScripts; i++) {
         const tSSXHiveScriptFilter* filter = &filters[i];
         int plays = mpMasterTable[filter->scriptIndex].numTimesPlayed;
@@ -2952,8 +2951,8 @@ void cSSXScriptEngine::ProcessAsyncLoadTrackTableComplete(int asyncHandle)
         mpCategoryFilterTable = &mpFilterTableHeader->scriptFilterCategoryStart;
         for (int i = 0; i < mpFilterTableHeader->numScriptCategories; i++) {
             if (mpCategoryFilterTable[i].numScripts != 0) {
-                mpCategoryFilterTable[i].scriptFilterPtr =
-                    reinterpret_cast<int>(data) + mpCategoryFilterTable[i].scriptFilterPtr;
+                mpCategoryFilterTable[i].scriptFilterPtr.scriptFilterOffset =
+                    reinterpret_cast<int>(data) + mpCategoryFilterTable[i].scriptFilterPtr.scriptFilterOffset;
             }
         }
     }

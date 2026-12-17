@@ -22,14 +22,17 @@ struct tPolyModelList;
 // A collision model (PSP names; the PSP leaves the last three members unnamed).
 struct tSphTreeInfo;
 struct tSphTreeList;
+class bxSphereTree;
+struct tPolyModelMesh;
 
 struct tCollideModelRecord {
     /* 0x0 */ unsigned short m_usMethod; // 1 polygon meshes, 3 sphere trees
     /* 0x2 */ unsigned short m_usNumMesh;
-    // The meshes' data: an offset from the record until the chunk is resolved.
+    // The meshes' data: an offset from the record until the chunk is resolved. The pointer names here and at
+    // 0xC are from the July 17 asserts in cChunkResolve::resolveCollideModel.
     union {
         /* 0x4 */ int Unknown4Offset;
-        /* 0x4 */ unsigned char* Unknown4;
+        /* 0x4 */ unsigned char* m_pColData;
     };
     // Which one depends on the collision method (the PSP debug info leaves the member unnamed).
     union {
@@ -38,10 +41,11 @@ struct tCollideModelRecord {
         /* 0x8 */ tSphTreeList* m_pSphTreeList;
         /* 0x8 */ int Unknown8Offset;
     };
-    // The array the list at 0x8 points at (mesh pointers or sphere trees); an offset until resolved.
+    // The array the list at 0x8 points at (sphere trees or mesh pointers); an offset until resolved.
     union {
         /* 0xC */ int UnknownCOffset;
-        /* 0xC */ void* UnknownC;
+        /* 0xC */ bxSphereTree* m_pSphTree;    // method 3
+        /* 0xC */ tPolyModelMesh** m_pPolyMesh; // method 1
     };
 };
 
@@ -75,6 +79,19 @@ struct tModelRecord {
 
 struct tInstanceAudio;
 
+// Where a resource streams from (PSP names and layout). Size 0x4.
+struct tStreamMap {
+    /* 0x0 */ unsigned char m_uiLocked;
+    /* 0x1 */ unsigned char m_uiSectionID; // 0xFF: no section
+    /* 0x2 */ short m_iHullID;             // the world cache hull page
+};
+
+// An instance's model: its resource ID until the chunk is resolved, then the record (PSP names).
+union tModelID {
+    _tResourceID m_ModelRID;
+    tModelRecord* m_pModel;
+};
+
 struct tInstanceRecord {
     /* 0x0 */ char m_iIntersect[0x8]; // PSP name and place (int[2] there)
     /* 0x8 */ int m_iFlags;
@@ -84,15 +101,10 @@ struct tInstanceRecord {
     /* 0x60 */ t3Vector m_fvMin;
     /* 0x6C */ t3Vector m_fvMax;
     /* 0x78 */ tResourceID m_RID;
-    // 0x7C-0x7F are reset to 0, 0xFF and -1 when the instance manager creates its records.
-    /* 0x7C */ unsigned char Unknown7C;
-    /* 0x7D */ unsigned char Unknown7D;
-    /* 0x7E */ short Unknown7E;
-    // The model's resource ID in the file; a pointer once the chunk is resolved.
-    union {
-        /* 0x80 */ tModelRecord* m_pModel;
-        /* 0x80 */ _tResourceID m_ModelID;
-    };
+    /* 0x7C */ tStreamMap m_SMap; // PSP name; reset to 0, 0xFF and -1 when the instance manager creates its records
+    // The model's resource ID in the file; a pointer once the chunk is resolved (PSP name; July 17 asserts
+    // "mInstances[i]->m_Model.m_pModel->m_RID == mModelID").
+    /* 0x80 */ tModelID m_Model;
     /* 0x84 */ float m_fScale; // PSP 0xC
     /* 0x88 */ tCollideRecord* m_pCollideRecord; // PSP 0x9C
     /* 0x8C */ tInstanceAudio* m_pInstanceAudio; // PSP 0xA0
@@ -113,9 +125,9 @@ struct tInstanceManRecord {
     tInstanceManRecord()
     {
         Record.m_RID.m_ID = 0xFFFFFFFF;
-        Record.Unknown7C = 0;
-        Record.Unknown7D = 0xFF;
-        Record.Unknown7E = -1;
+        Record.m_SMap.m_uiLocked = 0;
+        Record.m_SMap.m_uiSectionID = 0xFF;
+        Record.m_SMap.m_iHullID = -1;
     }
 
     tInstanceRecord Record;

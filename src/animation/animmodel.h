@@ -115,7 +115,7 @@ struct tModelPartRef {
     /* 0x44 */ int NumBones;
     /* 0x48 */ int NumHotSpots;
     /* 0x4C */ int NumMorphTargs;
-    /* 0x50 */ int Variant;
+    /* 0x50 */ int ActiveVariant; // PSP name (July 17 asserts "ModelRefs[i].ActiveVariant == 0")
     /* 0x54 */ char Unknown54[0x4];
 };
 
@@ -127,11 +127,11 @@ public:
     ~cAnimModel();
     tPose* getSkelPose() { return SkelPoses; }
 
-    void init(int maxModelParts, int maxModelVariants);
+    void init(int maxModels, int maxModelVariants);
     void setScale(float lengthScale, float widthScale);
     bool isPartEnabled(int partID, int lod) const;
     void addTextureFile(const void* pFile);
-    void addModelPartLOD(int lod, tMdfModelHeader* header, int variant);
+    void addModelPartLOD(int lod, tMdfModelHeader* modelPart, int variant);
     void addAnimMinPart(int partID);
     // Turns off one level of detail of a part, or all of them when lod is negative (unnamed; see
     // docs/unnamed_symbols.md).

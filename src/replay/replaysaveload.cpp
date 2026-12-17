@@ -271,7 +271,7 @@ void cReplay::writeFrames()
         WriteFrameCount++;
         WriteFrame->getFrameBlock(true);
         tReplayFrameSave* save = reinterpret_cast<tReplayFrameSave*>(WriteTmp);
-        save->Type = 0x11111113;
+        save->SaveType = 0x11111113;
         save->FrameStartTick = WriteFrame->FrameStartTick;
         save->FrameEndTick = WriteFrame->FrameEndTick;
         save->Size = WriteFrame->Size;
@@ -336,7 +336,7 @@ void cReplay::writeInput()
             WriteCmdFrame = cache->CmdFrame;
             WriteCmdFrameSize = 0x8000;
             WriteCacheSave = reinterpret_cast<tReplayCacheSave*>(WriteTmp);
-            WriteCacheSave->Type = 0x11111112;
+            WriteCacheSave->SaveType = 0x11111112;
             WriteCacheSave->RecordCursor = cache->RecordCursor;
             WriteIndex++;
         } else {
