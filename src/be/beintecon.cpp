@@ -184,9 +184,9 @@ bool cBEEconInterface::buyAttribute(int profile, eBECharacters character, int at
 
 INCLUDE_ASM("be/beintecon", getAttribCost__16cBEEconInterfacei);
 #ifdef SKIP_ASM
-int cBEEconInterface::getAttribCost(int level)
+int cBEEconInterface::getAttribCost(int iLevel)
 {
-    return cBELibrary::attribCost[level].Cost;
+    return cBELibrary::attribCost[iLevel].iCost;
 }
 #endif
 
@@ -225,7 +225,7 @@ bool cBEEconInterface::sellAttribute(int profile, eBECharacters character, int a
     if (*level == 5) {
         return false;
     }
-    int cost = cBELibrary::attribCost[(*level - 1) / 5].Cost;
+    int cost = cBELibrary::attribCost[(*level - 1) / 5].iCost;
     cBELibrary::profileLib[profile].charProfile[character].mMoney += cost;
     (*level)++;
     return true;
@@ -344,7 +344,7 @@ int cBEEconInterface::getCostForNextIncrement(int profile, eBECharacters charact
         level = &cBELibrary::profileLib[profile].charProfile[character].statDB.cStability;
         break;
     }
-    return cBELibrary::attribCost[(*level + 1) / 5].Cost;
+    return cBELibrary::attribCost[(*level + 1) / 5].iCost;
 }
 #endif
 

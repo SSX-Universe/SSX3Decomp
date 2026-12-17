@@ -273,16 +273,16 @@ void cAnimSequence::removeAllTriggers()
 INCLUDE_ASM("animation/animsequencer", setSubAnim__13cAnimSequenceiG7tAnimID);
 #ifdef SKIP_ASM
 // Puts an animation in a sub-animation slot; a slot that wasn't playing starts from the beginning.
-void cAnimSequence::setSubAnim(int index, tAnimID anim)
+void cAnimSequence::setSubAnim(int sub, tAnimID animID)
 {
-    SubAnims[index].AnimID = anim;
-    SubAnims[index].TotalTime = cAnimDataBase::TheAnimDataBase->getLength(anim);
-    if (!SubAnims[index].IsActive) {
-        SubAnims[index].Time = 0.0f;
-        SubAnims[index].TimeScale = 1.0f;
-        SubAnims[index].Weight = 1.0f;
-        SubAnims[index].IsActive = true;
-        SubAnims[index].Type = kSequenceHold;
+    SubAnims[sub].AnimID = animID;
+    SubAnims[sub].TotalTime = cAnimDataBase::TheAnimDataBase->getLength(animID);
+    if (!SubAnims[sub].IsActive) {
+        SubAnims[sub].Time = 0.0f;
+        SubAnims[sub].TimeScale = 1.0f;
+        SubAnims[sub].Weight = 1.0f;
+        SubAnims[sub].IsActive = true;
+        SubAnims[sub].Type = kSequenceHold;
         CheckTriggersAtCurrentFrame = true;
     }
 }
@@ -290,53 +290,53 @@ void cAnimSequence::setSubAnim(int index, tAnimID anim)
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimTime__13cAnimSequenceif);
 #ifdef SKIP_ASM
-void cAnimSequence::setSubAnimTime(int index, float time)
+void cAnimSequence::setSubAnimTime(int sub, float time)
 {
-    SubAnims[index].Time = time;
+    SubAnims[sub].Time = time;
     CheckTriggersAtCurrentFrame = true;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimTimeScale__13cAnimSequenceif);
 #ifdef SKIP_ASM
-void cAnimSequence::setSubAnimTimeScale(int index, float scale)
+void cAnimSequence::setSubAnimTimeScale(int sub, float timeScale)
 {
-    SubAnims[index].TimeScale = scale;
+    SubAnims[sub].TimeScale = timeScale;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimWeight__13cAnimSequenceif);
 #ifdef SKIP_ASM
-void cAnimSequence::setSubAnimWeight(int index, float weight)
+void cAnimSequence::setSubAnimWeight(int sub, float weight)
 {
-    SubAnims[index].Weight = weight;
+    SubAnims[sub].Weight = weight;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", setSubAnimType__13cAnimSequenceiQ213cAnimSequence13eSequenceType);
 #ifdef SKIP_ASM
-void cAnimSequence::setSubAnimType(int index, eSequenceType type)
+void cAnimSequence::setSubAnimType(int sub, eSequenceType type)
 {
-    SubAnims[index].Type = type;
+    SubAnims[sub].Type = type;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", resetSubAnim__13cAnimSequencei);
 #ifdef SKIP_ASM
-void cAnimSequence::resetSubAnim(int index)
+void cAnimSequence::resetSubAnim(int sub)
 {
-    SubAnims[index].IsActive = false;
+    SubAnims[sub].IsActive = false;
 }
 #endif
 
 INCLUDE_ASM("animation/animsequencer", getNetWeight__13cAnimSequencei);
 #ifdef SKIP_ASM
 // A sub-animation's blend weight, faded near its start and end.
-float cAnimSequence::getNetWeight(int index)
+float cAnimSequence::getNetWeight(int sub)
 {
-    float weight = CurrentWeight * SubAnims[index].Weight;
-    float totalTime = SubAnims[index].TotalTime;
-    float time = SubAnims[index].Time;
+    float weight = CurrentWeight * SubAnims[sub].Weight;
+    float totalTime = SubAnims[sub].TotalTime;
+    float time = SubAnims[sub].Time;
     if (time < StartFadeTime) {
         weight = EA::Math::fMin(time / StartFadeTime, weight);
     }

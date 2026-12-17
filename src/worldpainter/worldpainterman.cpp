@@ -32,7 +32,7 @@ INCLUDE_ASM("worldpainter/worldpainterman", __ne__FRC12tWPNameFieldT0);
 #ifdef SKIP_ASM
 bool operator!=(const tWPNameField& a, const tWPNameField& b)
 {
-    return a.m_resolved.m_nameId != b.m_resolved.m_nameId || a.m_resolved.m_resolvedTag != b.m_resolved.m_resolvedTag;
+    return a.m_nameId.m_id[0] != b.m_nameId.m_id[0] || a.m_nameId.m_id[1] != b.m_nameId.m_id[1];
 }
 #endif
 

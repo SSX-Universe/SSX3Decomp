@@ -14,7 +14,7 @@ struct tWorldPainterQuery;
 
 // Size 0x40.
 struct tOverlapListNode {
-    tOverlapListNode() { RID.m_ID = 0xFFFFFFFF; }
+    tOverlapListNode() { RID.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x00 */ tResourceID RID;
     /* 0x04 */ int iTick;
@@ -24,7 +24,7 @@ struct tOverlapListNode {
 
 // A cached light result. Size 0x180 on the PS2 (0x90 in the PSP build, whose member names these are).
 struct tLightCacheEntry {
-    tLightCacheEntry() { RID.m_ID = 0xFFFFFFFF; }
+    tLightCacheEntry() { RID.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x000 */ tResourceID RID;
     /* 0x004 */ int iTick;

@@ -220,30 +220,30 @@ INCLUDE_ASM("visualfx/lensfx", SampleLens__10cLensFxMan);
 void cLensFxMan::SampleLens()
 {
     if (!mbLocked) {
-        int buffer = 0;
+        int bufferId = 0;
         if (cLensFxMan::mbDrawSun) {
             for (int i = 0; i < mNumViews; i++) {
-                int prev = !buffer;
-                if (mSunHalo[buffer][i].mbRequestZSample) {
+                int prev = !bufferId;
+                if (mSunHalo[bufferId][i].mbRequestZSample) {
                     float depth = 0.0f;
-                    if (sampleZBuffer(mSunHalo[buffer][i], depth)) {
-                        mSunHalo[buffer][i].mfOcclude = depth;
+                    if (sampleZBuffer(mSunHalo[bufferId][i], depth)) {
+                        mSunHalo[bufferId][i].mfOcclude = depth;
                     } else {
-                        mSunHalo[buffer][i].mfOcclude = mSunHalo[prev][i].mfOcclude;
+                        mSunHalo[bufferId][i].mfOcclude = mSunHalo[prev][i].mfOcclude;
                     }
                 }
             }
         }
-        for (int view = 0; view < mNumViews; view++) {
-            int prev = !buffer;
-            for (int j = 0; j < mNumHalo[buffer][view]; j++) {
-                if (mLightHalo[buffer][view][j].mbRequestZSample) {
+        for (int v = 0; v < mNumViews; v++) {
+            int prev = !bufferId;
+            for (int i = 0; i < mNumHalo[bufferId][v]; i++) {
+                if (mLightHalo[bufferId][v][i].mbRequestZSample) {
                     float depth = 0.0f;
-                    if (sampleZBuffer(mLightHalo[buffer][view][j], depth)) {
-                        mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] = depth;
+                    if (sampleZBuffer(mLightHalo[bufferId][v][i], depth)) {
+                        mLightHalo[bufferId][v][i].mpHalo->m_fOcclude[v] = depth;
                     } else {
-                        mLightHalo[buffer][view][j].mpHalo->m_fOcclude[view] =
-                            mLightHalo[prev][view][j].mpHalo->m_fOcclude[view];
+                        mLightHalo[bufferId][v][i].mpHalo->m_fOcclude[v] =
+                            mLightHalo[prev][v][i].mpHalo->m_fOcclude[v];
                     }
                 }
             }

@@ -166,7 +166,7 @@ tInstanceRecord* cReplayFramePtr::readReplayInstance()
     tInstanceRecord* instance = 0;
     tResourceID id;
     unsigned int invalid = 0xFFFFFFFF;
-    id.m_ID = invalid;
+    id.m_uiRID = invalid;
     read(reinterpret_cast<char*>(&id), sizeof(id));
     if (id != tResourceID::Invalid()) {
         instance = SSXApp->Game->InstanceMan->getInstanceRecord(id);
@@ -186,7 +186,7 @@ tInstanceRecord* cReplayFramePtr::readReplayInstance(cInstanceNode* node)
     tInstanceRecord* instance = 0;
     tReplayInstance save;
     unsigned int invalid = 0xFFFFFFFF;
-    save.Id.m_ID = invalid;
+    save.Id.m_uiRID = invalid;
     read(reinterpret_cast<char*>(&save), sizeof(save));
     if (save.Id != tResourceID::Invalid()) {
         instance = cWorld::m_pTheWorld->getInstanceResource(save.Id);
@@ -203,7 +203,7 @@ void cReplayFramePtr::writeReplayInstance(const tInstanceRecord* record)
 {
     tResourceID id;
     unsigned int invalid = 0xFFFFFFFF;
-    id.m_ID = invalid;
+    id.m_uiRID = invalid;
     if (record) {
         id = record->m_RID;
     }
@@ -217,7 +217,7 @@ void cReplayFramePtr::writeReplayInstance(cInstanceNode* node)
 {
     tReplayInstance save;
     unsigned int invalid = 0xFFFFFFFF;
-    save.Id.m_ID = invalid;
+    save.Id.m_uiRID = invalid;
     tInstanceRecord* record = node->Instance;
     if (record) {
         save.Id = record->m_RID;

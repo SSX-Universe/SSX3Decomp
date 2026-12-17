@@ -10,24 +10,22 @@
 class cReplayFramePtr;
 struct tPatchRecord;
 
-// A world painter name that is swapped for its database ID the first time it is used. Size 0x8.
+// A world painter name that is swapped for its database ID the first time it is used (PSP layout and names).
+// Size 0x8.
 struct tWPNameField {
-    // m_resolvedTag's value once m_nameId has replaced the name.
-    enum { kResolved = 0x123400 };
+    // m_id[1]'s value once m_id[0] holds the ID in place of the name (July 17 assert name).
+    enum { kResolvedNameFieldId = 0x123400 };
 
     union {
+        int m_id[2]; // the database ID and kResolvedNameFieldId once resolved
         char m_name[8];
-        struct {
-            int m_nameId;
-            int m_resolvedTag;
-        } m_resolved;
-    };
+    } m_nameId;
 
     // Starts empty: the lighting data constructor clears each name before filling it in.
     tWPNameField()
     {
-        m_resolved.m_resolvedTag = 0;
-        m_resolved.m_nameId = 0;
+        m_nameId.m_id[1] = 0;
+        m_nameId.m_id[0] = 0;
     }
 };
 

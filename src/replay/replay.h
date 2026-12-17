@@ -58,6 +58,9 @@ struct tWriteCheckSum {
 struct tReplayMemCardBlock;
 
 // The header at the start of a saved replay. Size 0x28 (PSP layout).
+// tReplayManSaveHeader::Version in a saved replay (July 17 assert name).
+const int kMCReplayFileVersion = static_cast<int>(0xABCD0002);
+
 struct tReplayManSaveHeader {
     /* 0x00 */ int Version;
     /* 0x04 */ int NumSaveFrames;

@@ -53,7 +53,7 @@ struct tMeshCollideRecord;
 
 // An instance's collision record (PSP layout). Size 0x10, followed by one tMeshCollideRecord per mesh.
 struct tCollideRecord {
-    tCollideRecord() { InstanceScriptId.m_ID = 0xFFFFFFFF; }
+    tCollideRecord() { InstanceScriptId.m_uiRID = 0xFFFFFFFF; }
 
     // The settings of mesh number mesh (PSP name). Defined in world/chunkresolve.h.
     inline const tMeshCollideRecord& meshCollide(int mesh) const;
@@ -124,7 +124,7 @@ struct tInstanceList {
 struct tInstanceManRecord {
     tInstanceManRecord()
     {
-        Record.m_RID.m_ID = 0xFFFFFFFF;
+        Record.m_RID.m_uiRID = 0xFFFFFFFF;
         Record.m_SMap.m_uiLocked = 0;
         Record.m_SMap.m_uiSectionID = 0xFF;
         Record.m_SMap.m_iHullID = -1;
@@ -172,7 +172,7 @@ public:
     bool runOnLoseFocusScript();
     void runCollideScript(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
     void getBoundBoxInfo(tBoundBox& box, float& radius) const;
-    static void buildMeshMat(const tInstanceRecord* instance, int mesh, t4Matrix& transform);
+    static void buildMeshMat(const tInstanceRecord* inst, int mesh, t4Matrix& mat);
 
     virtual bool updateNode();
     virtual bool isMoveNode();
@@ -250,11 +250,11 @@ public:
 struct tMakeDeadData {
     tMakeDeadData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMakeDeadData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Type = 0;
         Null = null;
     }
@@ -350,7 +350,7 @@ inline bool cInstanceNode::isMoveNode()
 
 inline unsigned int cInstanceNode::getSectionId()
 {
-    return Instance->m_RID.m_Section;
+    return Instance->m_RID.m_bfRID.m_uiSectionID;
 }
 
 inline bool cInstanceNode::isComplete()

@@ -1677,7 +1677,7 @@ void cRider::updateSplit1()
     }
     ResolveOffset = t4Vector::Zero;
     CollideIntersectInfo.Inst = 0;
-    IntersectRIDList[0].m_ID = 0xFFFFFFFF;
+    IntersectRIDList[0].m_uiRID = 0xFFFFFFFF;
     updateTerminalVelocity();
     if (PostFinishSec >= 0.0f) {
         PostFinishSec += 1.0f / 60.0f;
@@ -1830,7 +1830,8 @@ INCLUDE_ASM("ai/rider", updateSplit11__6cRider);
 void cRider::updateSplit11()
 {
     if (PatchRID != tResourceID::Invalid()) {
-        SectionID = SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_Section);
+        SectionID =
+            SSXApp->getGame()->getSectionMan()->getBESectionIDFromWorldSectionID(PatchRID.m_bfRID.m_uiSectionID);
     }
     cRenderStateMan::update(static_cast<eRenderStateQueryId>(getAIIndex()), SurfacePos.x, SurfacePos.y, -99999.0f);
     static_cast<cPlayerLights*>(RiderHandler)->Clear();

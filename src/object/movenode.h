@@ -16,7 +16,7 @@ struct tMaterialBlockRecord;
 struct tAddParticleData {
     tAddParticleData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddParticleData(const WScriptNullType& null)
     {
@@ -74,7 +74,7 @@ struct tAddParticleData {
         SizeFinal = unknownDefaultFloat(0.0f);
         NumFlipTextures = 1;
         FlipTextureRate = 20.0f;
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Null = null;
     }
 
@@ -140,11 +140,11 @@ struct tAddParticleData {
 struct tAddFadeData {
     tAddFadeData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddFadeData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Fade = 1.0f;
         Null = null;
     }
@@ -158,11 +158,11 @@ struct tAddFadeData {
 struct tAddDebounceData {
     tAddDebounceData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tAddDebounceData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Time = 1.0f;
         Null = null;
     }

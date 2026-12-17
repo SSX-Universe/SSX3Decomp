@@ -38,7 +38,7 @@ tModifierBlock::~tModifierBlock()
     remPhysicsModifier();
     remEffectModifier();
     tResourceID id;
-    id.m_ID = 0xFFFFFFFF;
+    id.m_uiRID = 0xFFFFFFFF;
     remRailModifier(id);
 }
 #endif
@@ -381,7 +381,7 @@ INCLUDE_ASM("object/modifierblock", findRail__14tModifierBlockG11tResourceID);
 bool tModifierBlock::findRail(tResourceID splineId)
 {
     for (cRailLink* link = Rail.Next; link; link = link->Next) {
-        if (static_cast<cRailModifier*>(link)->SplineId.m_ID == splineId.m_ID) {
+        if (static_cast<cRailModifier*>(link)->SplineId.m_uiRID == splineId.m_uiRID) {
             return true;
         }
     }

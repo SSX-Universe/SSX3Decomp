@@ -18,13 +18,13 @@ class cRailSpaceNode;
 struct tAddRailData {
     tAddRailData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
     }
     tAddRailData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
         Mesh = -1;
         Null = null;
     }
@@ -52,7 +52,7 @@ public:
 
 // The saved state of a rail modifier. Size 0x30.
 struct cRailModifierState {
-    cRailModifierState() { SplineId.m_ID = 0xFFFFFFFF; }
+    cRailModifierState() { SplineId.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x00 */ tBoundBox BoundBox;
     /* 0x20 */ tResourceID SplineId;

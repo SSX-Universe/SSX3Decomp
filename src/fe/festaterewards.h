@@ -215,7 +215,7 @@ struct tIconInfo {
 // 0xA24). Only what decompiled code uses is declared.
 class cFEStateRewardGalleryBase : public cFEState {
 public:
-    cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType);
+    cFEStateRewardGalleryBase(cUIEngine* pEngine, char userNum, bool inStore, int rewardType);
     cFEStateRewardGalleryBase() {} // never called; only #pragma implementation emits it
     // PSP name. Inline: every gallery destructor has it inlined, with purgeRewards called directly.
     virtual ~cFEStateRewardGalleryBase()
@@ -224,11 +224,11 @@ public:
         purgeIcons();
     }
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* widget);
-    virtual void onGainFocus(cUIState* state);
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual void onGainFocus(cUIState* pPrevState);
     virtual void onUpdate();
-    virtual bool onInputBegin(cUIInput* input);
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual bool onInputBegin(cUIInput* pInput);
+    virtual void onPopupEvent(cUIState* pPopup, unsigned int Event);
     // Slots 25-46 of the retail vtables (0x00469AC8 and the five after it). The names are the PSP build's, in
     // its method order, for the slots whose bodies agree; the others are not identified yet.
     virtual const char* getIconsFileName();
@@ -237,17 +237,17 @@ public:
     virtual void allocRewards();
     virtual void purgeRewards();
     // PSP names (this one, updateList and updatePageNumber; the bodies agree).
-    virtual void buyReward(int index);
-    virtual void showReward(int index);
+    virtual void buyReward(int rIndex);
+    virtual void showReward(int rIndex);
     // PSP names from the PSP method order; each override agrees.
-    virtual void showBuyPopup(int index);
-    virtual void updateHelpText(int index);
+    virtual void showBuyPopup(int rIndex);
+    virtual void updateHelpText(int rIndex);
     virtual const void* getReward(int index);
-    virtual int getRewardCost(const void* reward);
-    virtual int getRewardStoreNum(const void* reward);
-    virtual const char* getRewardName(const void* reward);
-    virtual bool isRewardOwned(int index);
-    virtual void updateRow(int row);
+    virtual int getRewardCost(const void* pReward);
+    virtual int getRewardStoreNum(const void* pReward);
+    virtual const char* getRewardName(const void* pReward);
+    virtual bool isRewardOwned(int rIndex);
+    virtual void updateRow(int rowNum);
     virtual void updateList();
     virtual void updatePageNumber();
     virtual void updateRewardInfo();

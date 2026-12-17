@@ -17,7 +17,7 @@ INCLUDE_ASM("world/streamman", __10cStreamMan);
 #ifdef SKIP_ASM
 cStreamMan::cStreamMan()
 {
-    m_BxChunkResourceID.m_ID = 0xFFFFFFFF;
+    m_BxChunkResourceID.m_uiRID = 0xFFFFFFFF;
     int needed = STREAM_overhead(2, 1, 1) + 0x18000;
     needed += 0x50000;
     int size = needed <? 0x80000;
@@ -34,7 +34,7 @@ INCLUDE_ASM("world/streamman", _$_10cStreamMan);
 cStreamMan::~cStreamMan()
 {
     // A half-read chunk of the shared section (0xFF) is freed here.
-    if (m_pBxChunkMemHandle && m_uiBxChunkSizeLeft && m_BxChunkResourceID.m_Section == 0xFF) {
+    if (m_pBxChunkMemHandle && m_uiBxChunkSizeLeft && m_BxChunkResourceID.m_bfRID.m_uiSectionID == 0xFF) {
         delete[] m_pBxChunkMemHandle;
     }
     reset();

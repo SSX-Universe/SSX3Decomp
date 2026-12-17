@@ -21,7 +21,7 @@ unsigned char kSaveIconData[] = {
 cSharedLoginMan* SharedLoginMan = 0;
 int gLoginMemCardRequest = 0;
 cPS2MemCard* gpLoginMemCard = 0;
-int gSharedLoginDevice = 0;
+int MemCardDevice = 0;
 int gSharedLoginDeviceFailed = 0;
 int gSharedLoginRetries = 0;
 #ifndef SKIP_ASM
@@ -73,7 +73,7 @@ void cSharedLoginMan::init()
     Error = 0;
     gSharedLoginConfig.Callbacks = &gSharedLoginCallbacks;
     gSharedLoginDeviceFailed = 0;
-    gSharedLoginDevice = 0;
+    MemCardDevice = 0;
     gSharedLoginRetries = 0;
     gSharedLoginConfig.Unknown4 = 0;
     SLoginInit(&gSharedLoginConfig);
@@ -97,7 +97,7 @@ INCLUDE_ASM("online/sharedloginman", sharedLoginCheckDevice__FP15cSharedLoginMan
 void sharedLoginCheckDevice(cSharedLoginMan* login)
 {
     if (!gpLoginMemCard->IsBusy()) {
-        gpLoginMemCard->CheckDevice(gSharedLoginDevice);
+        gpLoginMemCard->CheckDevice(MemCardDevice);
     }
 }
 #endif
@@ -349,8 +349,8 @@ INCLUDE_ASM("online/sharedloginman", SFIOFindCallback__FPCcPCv);
 #ifdef SKIP_ASM
 void SFIOFindCallback(const char* dir, const void* source)
 {
-    char DeviceInfo[0x10];
-    SFIOGetDeviceInformation(source, DeviceInfo);
+    SFIODeviceInfoT DeviceInfo;
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     MEM_fill(D_00537190, 0, 0x40);
     gpLoginMemCard->RequestGetDir(dir);
     gLoginMemCardRequest = 2;
@@ -361,8 +361,8 @@ INCLUDE_ASM("online/sharedloginman", SFIOFreeSpaceCallback__FPCv);
 #ifdef SKIP_ASM
 int SFIOFreeSpaceCallback(const void* source)
 {
-    char text[16];
-    int result = SFIOGetDeviceInformation(source, text);
+    SFIODeviceInfoT DeviceInfo;
+    int result = SFIOGetDeviceInformation(source, &DeviceInfo);
     gLoginMemCardRequest = 9;
     return result;
 }
@@ -372,8 +372,8 @@ INCLUDE_ASM("online/sharedloginman", SFIOFreeEntryCallback__FPCv);
 #ifdef SKIP_ASM
 int SFIOFreeEntryCallback(const void* source)
 {
-    char text[16];
-    int result = SFIOGetDeviceInformation(source, text);
+    SFIODeviceInfoT DeviceInfo;
+    int result = SFIOGetDeviceInformation(source, &DeviceInfo);
     gLoginMemCardRequest = 0xA;
     return result;
 }
@@ -383,11 +383,11 @@ INCLUDE_ASM("online/sharedloginman", SFIOMountCallback__FPCv);
 #ifdef SKIP_ASM
 void SFIOMountCallback(const void* source)
 {
-    unsigned char DeviceInfo[0x10];
-    SFIOGetDeviceInformation(source, reinterpret_cast<char*>(DeviceInfo));
+    SFIODeviceInfoT DeviceInfo;
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     gSharedLoginRetries = 9;
-    int device = DeviceInfo[0];
-    gSharedLoginDevice = device;
+    int device = DeviceInfo.uPort;
+    MemCardDevice = device;
     gpLoginMemCard->SelectDevice(device);
     gLoginMemCardRequest = 1;
 }
@@ -397,8 +397,8 @@ INCLUDE_ASM("online/sharedloginman", SFIOUnMountCallback__FPCv);
 #ifdef SKIP_ASM
 int SFIOUnMountCallback(const void* source)
 {
-    char text[16];
-    int result = SFIOGetDeviceInformation(source, text);
+    SFIODeviceInfoT DeviceInfo;
+    int result = SFIOGetDeviceInformation(source, &DeviceInfo);
     gLoginMemCardRequest = 3;
     return result;
 }
@@ -408,9 +408,9 @@ INCLUDE_ASM("online/sharedloginman", SFIOOpenCallback__FPCcT0PCvi);
 #ifdef SKIP_ASM
 void SFIOOpenCallback(const char* first, const char* second, const void* source, int size)
 {
-    char DeviceInfo[0x10];
+    SFIODeviceInfoT DeviceInfo;
     char name[0x50];
-    SFIOGetDeviceInformation(source, DeviceInfo);
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     sprintf(name, D_004A33E8, first, second);
     gpLoginMemCard->OpenFile(name, size);
     gLoginMemCardRequest = 4;
@@ -430,9 +430,9 @@ INCLUDE_ASM("online/sharedloginman", SFIOCreateCallback__FPCciPCv);
 #ifdef SKIP_ASM
 void SFIOCreateCallback(const char* first, int size, const void* source)
 {
-    char DeviceInfo[0x10];
+    SFIODeviceInfoT DeviceInfo;
     char name[0x50];
-    SFIOGetDeviceInformation(source, DeviceInfo);
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     strcpy(name, first);
     gpLoginMemCard->MakeDir(name, size);
     gLoginMemCardRequest = 0xB;
@@ -443,9 +443,9 @@ INCLUDE_ASM("online/sharedloginman", SFIODeleteCallback__FPCcT0PCv);
 #ifdef SKIP_ASM
 void SFIODeleteCallback(const char* first, const char* second, const void* source)
 {
-    char DeviceInfo[0x10];
+    SFIODeviceInfoT DeviceInfo;
     char name[0x50];
-    SFIOGetDeviceInformation(source, DeviceInfo);
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     sprintf(name, D_004A33E8, first, second);
     gpLoginMemCard->DeleteFile(name);
     gLoginMemCardRequest = 0xC;
@@ -456,9 +456,9 @@ INCLUDE_ASM("online/sharedloginman", SFIODestroyCallback__FPCcPCv);
 #ifdef SKIP_ASM
 void SFIODestroyCallback(const char* first, const void* source)
 {
-    char DeviceInfo[0x10];
+    SFIODeviceInfoT DeviceInfo;
     char name[0x50];
-    SFIOGetDeviceInformation(source, DeviceInfo);
+    SFIOGetDeviceInformation(source, &DeviceInfo);
     strcpy(name, first);
     gpLoginMemCard->DeleteFile(name);
     gLoginMemCardRequest = 0xD;
@@ -516,11 +516,11 @@ void SFIOSetAttrCallback()
 INCLUDE_ASM("online/sharedloginman", SFIOProcessCallback__FPiT0);
 #ifdef SKIP_ASM
 // Polls the request in gLoginMemCardRequest: status 1 while the card is busy, 2 when done. Writes the
-// request's result to value (a size in bytes, a flag or the last libmc result) and returns
+// request's result to pResult (July 17 assert name) (a size in bytes, a flag or the last libmc result) and returns
 // SFIOTranslateError's code when the card reported an error, else 0.
-int SFIOProcessCallback(int* status, int* value)
+int SFIOProcessCallback(int* status, int* pResult)
 {
-    *value = 0;
+    *pResult = 0;
     switch (gLoginMemCardRequest) {
     case 3:
     case 15:
@@ -529,7 +529,7 @@ int SFIOProcessCallback(int* status, int* value)
         return 0;
     case 10:
         *status = 2;
-        *value = 0x800;
+        *pResult = 0x800;
         return 0;
     }
     if (gpLoginMemCard->IsBusy()) {
@@ -545,36 +545,36 @@ int SFIOProcessCallback(int* status, int* value)
         if (gSharedLoginRetries > 0) {
             *status = 1;
             gSharedLoginRetries--;
-            gpLoginMemCard->SelectDevice(gSharedLoginDevice);
+            gpLoginMemCard->SelectDevice(MemCardDevice);
             return 0;
         }
         gSharedLoginDeviceFailed = 1;
         break;
     case 2:
         if (gpLoginMemCard->NumDirFound <= 0) {
-            *value = 0;
+            *pResult = 0;
             break;
         }
         for (int i = 0; i < gpLoginMemCard->NumDirFound; i++) {
             gpLoginMemCard->GetDirEntryName(i, D_00537190);
             if (SFIOValidateFilename(D_00537190)) {
-                *value = 1;
+                *pResult = 1;
                 return 0;
             }
         }
-        *value = 0;
+        *pResult = 0;
         break;
     case 5:
-        *value = gLastMcSyncResult;
+        *pResult = gLastMcSyncResult;
         break;
     case 6:
-        *value = gLastMcSyncResult;
+        *pResult = gLastMcSyncResult;
         break;
     case 14:
-        *value = gLastMcSyncResult;
+        *pResult = gLastMcSyncResult;
         break;
     case 9:
-        *value = gpLoginMemCard->GetFreeSpace() << 10;
+        *pResult = gpLoginMemCard->GetFreeSpace() << 10;
         break;
     case 0:
     case 3:

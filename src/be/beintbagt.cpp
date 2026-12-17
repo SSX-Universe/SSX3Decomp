@@ -73,7 +73,7 @@ int cBEBAGTInterface::clearUberVariantNew(int rider, int grab, int variant)
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    gBAGTChoices[profile][character].Slots[grab].Unknown2 &= ~(1 << variant);
+    gBAGTChoices[profile][character].Slots[grab].canBuyMask &= ~(1 << variant);
     return 1;
 }
 #endif
@@ -116,7 +116,7 @@ int cBEBAGTInterface::isUberVariantNew(int rider, int grab, int variant) const
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return (gBAGTChoices[profile][character].Slots[grab].Unknown2 >> variant) & 1;
+    return (gBAGTChoices[profile][character].Slots[grab].canBuyMask >> variant) & 1;
 }
 #endif
 
@@ -126,7 +126,7 @@ int cBEBAGTInterface::isUberVariantAvailable(int rider, int grab, int variant) c
 {
     int profile = cBELibrary::getProfileIndex(rider);
     int character = cBELibrary::getCharacterID(rider);
-    return (gBAGTChoices[profile][character].Slots[grab].Unknown4 >> variant) & 1;
+    return (gBAGTChoices[profile][character].Slots[grab].canSelectMask >> variant) & 1;
 }
 #endif
 
@@ -291,11 +291,11 @@ INCLUDE_ASM("be/beintbagt", initDefaultUberVariants__FiP11tBEBAGTData);
 #ifdef SKIP_ASM
 // Sets up a character's default uber variant choices for the first 15 grab slots, then marks every variant
 // of each slot available except the first two and the chosen second uber's.
-void initDefaultUberVariants(int character, tBEBAGTData* data)
+void initDefaultUberVariants(int charID, tBEBAGTData* data)
 {
     int i;
     MEM_fill(data, 0, sizeof(tBEBAGTData::tSlot) * 15);
-    switch (character) {
+    switch (charID) {
     case 0:
         data->Slots[0].UberVar[0] = 1;
         data->Slots[0].UberVar[1] = 3;
@@ -437,17 +437,17 @@ void initDefaultUberVariants(int character, tBEBAGTData* data)
         data->Slots[9].UberVar[1] = 2;
         break;
     }
-    tBEBAGTData::tSlot* slots = data->Slots;
+    tBEBAGTData::tSlot* ubers = data->Slots;
     for (i = 0; i < 15; i++) {
         int j;
-        slots[i].Unknown2 = 0;
-        slots[i].Unknown4 = 0;
+        ubers[i].canBuyMask = 0;
+        ubers[i].canSelectMask = 0;
         for (j = 0; j < kGrabDB[i].numUbers; j++) {
-            slots[i].Unknown2 |= 1 << j;
-            slots[i].Unknown4 |= 1 << j;
+            ubers[i].canBuyMask |= 1 << j;
+            ubers[i].canSelectMask |= 1 << j;
         }
-        slots[i].Unknown4 &= 0xFFFC;
-        slots[i].Unknown2 = (slots[i].Unknown2 & 0xFFFC) & ~(1 << slots[i].UberVar[1]);
+        ubers[i].canSelectMask &= 0xFFFC;
+        ubers[i].canBuyMask = (ubers[i].canBuyMask & 0xFFFC) & ~(1 << ubers[i].UberVar[1]);
     }
 }
 #endif

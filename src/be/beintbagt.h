@@ -48,9 +48,9 @@ public:
     // The variant the rider's career picked for the grab's first or second uber, or -1 if it has none.
     int chooseUberVar(int rider, int grab, bool secondUber) const;
     int setSecondUber(int rider, int grab, int variant); // sets the second uber's variant; returns 1
-    int clearUberVariantNew(int rider, int grab, int variant);  // clears the variant's Unknown2 bit; returns 1
-    int isUberVariantNew(int rider, int grab, int variant) const; // the variant's Unknown2 bit
-    int isUberVariantAvailable(int rider, int grab, int variant) const; // the variant's Unknown4 bit
+    int clearUberVariantNew(int rider, int grab, int variant);  // clears the variant's canBuyMask bit; returns 1
+    int isUberVariantNew(int rider, int grab, int variant) const; // the variant's canBuyMask bit
+    int isUberVariantAvailable(int rider, int grab, int variant) const; // the variant's canSelectMask bit
     // The grab's uber variant table; *count gets its length.
     tBEUber* getUberVariants(int rider, int grab, int* count) const;
     int getGrabPoints(eTrickNameGrab grab) const;
@@ -66,7 +66,7 @@ public:
 };
 
 // Sets up a character's default uber variant choices (unnamed).
-void initDefaultUberVariants(int character, tBEBAGTData* data);
+void initDefaultUberVariants(int charID, tBEBAGTData* data);
 
 
 // Out-of-line copies in inline/beintbagt_15C6E8 (#pragma implementation).

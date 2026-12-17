@@ -71,7 +71,7 @@ struct tInstanceAudio : public nash::Node {
     // The instance's resource ID in the file; a pointer (or 0) once resolved.
     union {
         /* 0x0C */ tInstanceRecord* Instance;
-        /* 0x0C */ unsigned int InstanceId; // tResourceID::m_ID
+        /* 0x0C */ unsigned int InstanceId; // tResourceID::m_uiRID
     };
     // An offset from the start of the audio file until resolved.
     union {

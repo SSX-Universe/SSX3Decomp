@@ -10,7 +10,7 @@
 
 // One floating node of a cFloatRailNode (PSP layout). Size 0x50.
 struct tFloatRailNode {
-    tFloatRailNode() { InstId.m_ID = 0xFFFFFFFF; }
+    tFloatRailNode() { InstId.m_uiRID = 0xFFFFFFFF; }
 
     /* 0x00 */ t4Vector Force;
     /* 0x10 */ t4Vector Vel;

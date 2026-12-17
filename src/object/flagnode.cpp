@@ -97,7 +97,7 @@ INCLUDE_ASM("object/flagnode", __13tFlagSetState);
 #ifdef SKIP_ASM
 tFlagSetState::tFlagSetState()
 {
-    mModelID.m_ID = 0xFFFFFFFF;
+    mModelID.m_uiRID = 0xFFFFFFFF;
     mCurrentNumInstances = 0;
 }
 #endif
@@ -134,7 +134,7 @@ bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
     if (Empty()) {
         return false;
     }
-    if (instance->m_Model.m_pModel->m_RID.m_ID != mModelID.m_ID) {
+    if (instance->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
         return false;
     }
     return memcmp(state, &mFlagData, sizeof(tFlagState)) == 0;
@@ -164,11 +164,11 @@ bool cFlagSet::RemoveFlag(tInstanceRecord* instance)
     if (Empty()) {
         return false;
     }
-    if (instance->m_Model.m_pModel->m_RID.m_ID != mModelID.m_ID) {
+    if (instance->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
         return false;
     }
     for (int i = 0; i < mCurrentNumInstances; i++) {
-        if (mInstances[i]->m_RID.m_ID == instance->m_RID.m_ID) {
+        if (mInstances[i]->m_RID.m_uiRID == instance->m_RID.m_uiRID) {
             mInstances[i] = mInstances[mCurrentNumInstances - 1];
             mInstances[mCurrentNumInstances - 1] = 0;
             mCurrentNumInstances--;

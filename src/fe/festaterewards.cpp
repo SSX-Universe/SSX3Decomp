@@ -432,8 +432,8 @@ INCLUDE_RODATA("fe/festaterewards", D_00466D50);
 
 INCLUDE_ASM("fe/festaterewards", __25cFEStateRewardGalleryBaseP9cUIEnginecbi);
 #ifdef SKIP_ASM
-cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* engine, char userNum, bool inStore, int rewardType)
-    : cFEState(engine)
+cFEStateRewardGalleryBase::cFEStateRewardGalleryBase(cUIEngine* pEngine, char userNum, bool inStore, int rewardType)
+    : cFEState(pEngine)
 {
     mHashName = 47;
     mUserNum = userNum;
@@ -522,7 +522,7 @@ void cFEStateRewardGalleryBase::onCreateScreen()
 
 INCLUDE_ASM("fe/festaterewards", onGainFocus__25cFEStateRewardGalleryBaseP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateRewardGalleryBase::onGainFocus(cUIState* state)
+void cFEStateRewardGalleryBase::onGainFocus(cUIState* pPrevState)
 {
     if (mpIcons[0][0]) {
         t3Vector iconPos;
@@ -559,7 +559,7 @@ void cFEStateRewardGalleryBase::onUpdate()
 
 INCLUDE_ASM("fe/festaterewards", onInputBegin__25cFEStateRewardGalleryBaseP8cUIInput);
 #ifdef SKIP_ASM
-bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
+bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* pInput)
 {
     // cUIEngine::getSoundInterface() in the PSP build: the UI's sounds, or a silent default
     cUIEngine* engine = getEngine();
@@ -567,7 +567,7 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
     if (engine->mpSound) {
         sound = engine->mpSound;
     }
-    if (input->isPrevious()) {
+    if (pInput->isPrevious()) {
         sound->playSound(3);
         for (int row = 0; row < 4; row++) {
             for (int column = 0; column < 8; column++) {
@@ -586,7 +586,7 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
     int column = selected % mMaxRewardColumns;
     bool moved = false;
     int firstRow = mFirstVisibleRow;
-    if (input->isNext()) {
+    if (pInput->isNext()) {
         int index = mFirstVisibleRow * mMaxRewardColumns + selected;
         if (mNumTotalRewards > 0) {
             if (isRewardOwned(index)) {
@@ -613,38 +613,38 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
         sound->playSound(4);
         return true;
     }
-    if (input->isLeft()) {
+    if (pInput->isLeft()) {
         column--;
         if (column < 0) {
             column = mMaxRewardColumns - 1;
         }
         moved = true;
-    } else if (input->isRight()) {
+    } else if (pInput->isRight()) {
         column++;
         if (column >= mMaxRewardColumns ||
             (mFirstVisibleRow + row) * mMaxRewardColumns + column >= mNumTotalRewards) {
             column = 0;
         }
         moved = true;
-    } else if (input->isUp()) {
+    } else if (pInput->isUp()) {
         row--;
         if (row < 0) {
             row = mMaxRewardRows - 1;
         }
         moved = true;
-    } else if (input->isDown()) {
+    } else if (pInput->isDown()) {
         row++;
         if (row >= mMaxRewardRows || mFirstVisibleRow + row > mNumRows) {
             row = 0;
         }
         moved = true;
-    } else if (input->isLShift1()) {
+    } else if (pInput->isLShift1()) {
         firstRow -= mMaxRewardRows;
         if (firstRow < 0) {
             firstRow = (mNumRows - 1) / mMaxRewardRows * mMaxRewardRows;
         }
         moved = true;
-    } else if (input->isRShift1()) {
+    } else if (pInput->isRShift1()) {
         firstRow += mMaxRewardRows;
         if (firstRow >= mNumRows) {
             firstRow = 0;
@@ -663,7 +663,7 @@ bool cFEStateRewardGalleryBase::onInputBegin(cUIInput* input)
             mpSelected = mpIcons[local / mMaxRewardColumns][local % mMaxRewardColumns];
             updateList();
             updateHelpText(index);
-            if (input->isUp() || input->isDown()) {
+            if (pInput->isUp() || pInput->isDown()) {
                 sound->playSound(2);
             } else {
                 sound->playSound(1);
@@ -744,35 +744,35 @@ extern const char D_004A1408[];
 extern const char D_00460488[];
 // The widget names of the gallery's icons and their backgrounds, by row and column.
 
-void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
+void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int name = widget->getHashName();
+    unsigned int name = pWidget->getHashName();
     if (name == GetHashValue32(D_00460488)) {
-        mpHelpText = static_cast<cUIText*>(widget);
-        widget->setVisible(false);
+        mpHelpText = static_cast<cUIText*>(pWidget);
+        pWidget->setVisible(false);
     } else if (name == GetHashValue32("arrow_up")) {
-        mpArrowUp = widget;
+        mpArrowUp = pWidget;
     } else if (name == GetHashValue32("arrow_down")) {
-        mpArrowDown = widget;
+        mpArrowDown = pWidget;
     } else if (name == GetHashValue32("orange select bar")) {
-        mpHilighter = widget;
-        widget->setVisible(false);
+        mpHilighter = pWidget;
+        pWidget->setVisible(false);
     } else if (name == GetHashValue32("max_rewards")) {
-        mpTotalRewards = static_cast<cUIText*>(widget);
+        mpTotalRewards = static_cast<cUIText*>(pWidget);
         char value[16];
         sprintf(value, D_004A12C0, mNumTotalRewards);
         mpTotalRewards->setAsciiString(value);
     } else if (name == GetHashValue32("num_rewards")) {
-        mpNumRewards = static_cast<cUIText*>(widget);
+        mpNumRewards = static_cast<cUIText*>(pWidget);
         char value[16];
         sprintf(value, D_004A12C0, mNumUnlockedRewards);
         mpNumRewards->setAsciiString(value);
     } else if (name == GetHashValue32(D_004A1EE8)) {
-        static_cast<cUIText*>(widget)->setAsciiString(D_004A1EF0);
+        static_cast<cUIText*>(pWidget)->setAsciiString(D_004A1EF0);
     } else if (name == GetHashValue32(D_0045DB90)) {
-        mpMenu = widget;
+        mpMenu = pWidget;
     } else if (name == GetHashValue32("Poster icon")) {
-        cUIIcon* icon = static_cast<cUIIcon*>(widget);
+        cUIIcon* icon = static_cast<cUIIcon*>(pWidget);
         switch (mRewardType) {
         case 3:
             icon->setElement(getEngine()->getElement(GetHashValue32("poster icon")));
@@ -791,7 +791,7 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
             break;
         }
     } else if (name == GetHashValue32("screentitle")) {
-        cUIText* text = static_cast<cUIText*>(widget);
+        cUIText* text = static_cast<cUIText*>(pWidget);
         switch (mRewardType) {
         case 3:
             text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPosters"));
@@ -813,10 +813,10 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
             break;
         }
     } else if (name == GetHashValue32("Page of text")) {
-        mpPageNumberText = static_cast<cUIText*>(widget);
+        mpPageNumberText = static_cast<cUIText*>(pWidget);
         mpPageNumberText->setAsciiString(D_004A1408);
     } else if (name == GetHashValue32("reward name colon")) {
-        cUIText* text = static_cast<cUIText*>(widget);
+        cUIText* text = static_cast<cUIText*>(pWidget);
         if (mRewardType == 3) {
             text->setUnicodeStringByID(GetHashValue32(D_00466210));
         } else if (mRewardType == 4) {
@@ -831,24 +831,24 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
             text->setUnicodeStringByID(GetHashValue32(D_00466288));
         }
     } else if (name == GetHashValue32("reward name")) {
-        mpRewardNameText = static_cast<cUIText*>(widget);
+        mpRewardNameText = static_cast<cUIText*>(pWidget);
         mpRewardNameText->setAsciiString(D_004A1408);
     } else if (name == GetHashValue32("reward cost")) {
-        mpRewardCostText = static_cast<cUIText*>(widget);
+        mpRewardCostText = static_cast<cUIText*>(pWidget);
         mpRewardCostText->setAsciiString(D_004A1408);
     } else if (name == GetHashValue32("you have amount")) {
-        mpAvailableCashText = static_cast<cUIText*>(widget);
+        mpAvailableCashText = static_cast<cUIText*>(pWidget);
         updateAvailableCash();
     } else {
         for (int row = 0; row < mMaxRewardRows; row++) {
             for (int column = 0; column < mMaxRewardColumns; column++) {
                 if (name == GetHashValue32(kGalleryIconNames[row][column])) {
-                    widget->setMiscData(row * mMaxRewardColumns + column);
-                    widget->setVisible(false);
-                    mpIcons[row][column] = static_cast<cUIIcon*>(widget);
+                    pWidget->setMiscData(row * mMaxRewardColumns + column);
+                    pWidget->setVisible(false);
+                    mpIcons[row][column] = static_cast<cUIIcon*>(pWidget);
                 } else if (name == GetHashValue32(kGalleryBackgroundNames[row][column])) {
-                    mpIconBacks[row][column] = widget;
-                    widget->setVisible(false);
+                    mpIconBacks[row][column] = pWidget;
+                    pWidget->setVisible(false);
                 }
             }
         }
@@ -859,11 +859,11 @@ void cFEStateRewardGalleryBase::onWidgetCreate(cUIThing* widget)
 INCLUDE_ASM("fe/festaterewards", onPopupEvent__25cFEStateRewardGalleryBaseP8cUIStateUi);
 #ifdef SKIP_ASM
 // Popup events 0x15 and 0x16; hash name 7 is the buy popup.
-void cFEStateRewardGalleryBase::onPopupEvent(cUIState* popup, unsigned int event)
+void cFEStateRewardGalleryBase::onPopupEvent(cUIState* pPopup, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case 0x15:
-        if (popup->getHashName() != 7) {
+        if (pPopup->getHashName() != 7) {
             setVisible(false);
         }
         break;
@@ -871,7 +871,7 @@ void cFEStateRewardGalleryBase::onPopupEvent(cUIState* popup, unsigned int event
         if (!isVisible()) {
             setVisible(true);
         }
-        if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+        if (pPopup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(pPopup)->mAccept) {
             buyReward(mFirstVisibleRow * mMaxRewardColumns + mpSelected->getMiscData());
         }
         break;
@@ -1003,14 +1003,14 @@ void cFEStateRewardGalleryBase::updateRewardsLoad()
 
 INCLUDE_ASM("fe/festaterewards", buyReward__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
-void cFEStateRewardGalleryBase::buyReward(int index)
+void cFEStateRewardGalleryBase::buyReward(int rIndex)
 {
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    reward->buyReward(mUserNum, mCharID, mRewardType, index, true);
+    reward->buyReward(mUserNum, mCharID, mRewardType, rIndex, true);
     cBEEconInterface* econ = static_cast<cBEEconInterface*>(cBE::getBE()->getInterface(kInt_Economy));
     mMoney = econ->getMoney(mUserNum, static_cast<eBECharacters>(mCharID));
     updateRewardInfo();
-    updateHelpText(index);
+    updateHelpText(rIndex);
     updateAvailableCash();
     updateHighlither();
 }
@@ -1019,10 +1019,10 @@ void cFEStateRewardGalleryBase::buyReward(int index)
 INCLUDE_ASM("fe/festaterewards", showReward__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
 // Opens the selected reward in a popup: a picture preview, or a player for a video.
-void cFEStateRewardGalleryBase::showReward(int index)
+void cFEStateRewardGalleryBase::showReward(int rIndex)
 {
     cUIState* popup = 0;
-    const void* reward = getReward(index);
+    const void* reward = getReward(rIndex);
     switch (mRewardType) {
     case 3:
     case 4:
@@ -1050,9 +1050,9 @@ void cFEStateRewardGalleryBase::showReward(int index)
 
 INCLUDE_ASM("fe/festaterewards", showBuyPopup__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
-void cFEStateRewardGalleryBase::showBuyPopup(int index)
+void cFEStateRewardGalleryBase::showBuyPopup(int rIndex)
 {
-    const void* reward = getReward(index);
+    const void* reward = getReward(rIndex);
     cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
     const char* name = getRewardName(reward);
     int cost = getRewardCost(reward);
@@ -1063,30 +1063,30 @@ void cFEStateRewardGalleryBase::showBuyPopup(int index)
 
 INCLUDE_ASM("fe/festaterewards", isRewardOwned__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
-bool cFEStateRewardGalleryBase::isRewardOwned(int index)
+bool cFEStateRewardGalleryBase::isRewardOwned(int rIndex)
 {
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    return reward->isRewardOwned(mUserNum, mCharID, mRewardType, index);
+    return reward->isRewardOwned(mUserNum, mCharID, mRewardType, rIndex);
 }
 #endif
 
 INCLUDE_ASM("fe/festaterewards", updateHelpText__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
 // The help line under the gallery: what selecting the reward does, or why it can't be bought here.
-void cFEStateRewardGalleryBase::updateHelpText(int index)
+void cFEStateRewardGalleryBase::updateHelpText(int rIndex)
 {
     if (!mpHelpText) {
         return;
     }
     mpHelpText->setVisible(false);
-    const void* reward = getReward(index);
+    const void* reward = getReward(rIndex);
     if (!reward) {
         return;
     }
     int storeNum = getRewardStoreNum(reward);
     mpHelpText->setVisible(true);
     if (mRewardType == 8) {
-        if (isRewardOwned(index)) {
+        if (isRewardOwned(rIndex)) {
             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPSelectCheatChar"));
         } else if (storeNum < 0) {
             mpHelpText->setUnicodeStringByID(
@@ -1109,7 +1109,7 @@ void cFEStateRewardGalleryBase::updateHelpText(int index)
             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPBuyInCTM"));
         }
     } else {
-        if (isRewardOwned(index)) {
+        if (isRewardOwned(rIndex)) {
             mpHelpText->setUnicodeStringByID(GetHashValue32("kT_129HELPViewItem"));
         } else if (mStoreNum >= 0) {
             if (storeNum != mStoreNum) {
@@ -1136,21 +1136,21 @@ INCLUDE_ASM("fe/festaterewards", updateRow__25cFEStateRewardGalleryBasei);
 #ifdef SKIP_ASM
 // Draws one visible row: each owned reward's picture, otherwise a dollar sign where it can be bought here
 // and a question mark where it can't.
-void cFEStateRewardGalleryBase::updateRow(int row)
+void cFEStateRewardGalleryBase::updateRow(int rowNum)
 {
-    int index = (mFirstVisibleRow + row) * mMaxRewardColumns;
+    int index = (mFirstVisibleRow + rowNum) * mMaxRewardColumns;
     for (int i = 0; i < mMaxRewardColumns; i++, index++) {
         if (index < mNumTotalRewards) {
-            mpIcons[row][i]->setVisible(true);
-            mpIconBacks[row][i]->setVisible(true);
+            mpIcons[rowNum][i]->setVisible(true);
+            mpIconBacks[rowNum][i]->setVisible(true);
             if (isRewardOwned(index)) {
                 int textureID = getIconID(index);
                 if (textureID >= 0) {
-                    mpIcons[row][i]->setTexture(textureID);
+                    mpIcons[rowNum][i]->setTexture(textureID);
                 } else {
                     const cTextureElement* element = getTextureElement(index);
                     if (element) {
-                        mpIcons[row][i]->setElement(element);
+                        mpIcons[rowNum][i]->setElement(element);
                     }
                 }
             } else {
@@ -1161,12 +1161,12 @@ void cFEStateRewardGalleryBase::updateRow(int row)
                 } else {
                     element = getEngine()->getElement(GetHashValue32("questmark"));
                 }
-                mpIcons[row][i]->setElement(element);
+                mpIcons[rowNum][i]->setElement(element);
             }
-            mpIcons[row][i]->setColour(gUnselectedColour);
+            mpIcons[rowNum][i]->setColour(gUnselectedColour);
         } else {
-            mpIcons[row][i]->setVisible(false);
-            mpIconBacks[row][i]->setVisible(false);
+            mpIcons[rowNum][i]->setVisible(false);
+            mpIconBacks[rowNum][i]->setVisible(false);
         }
     }
 }

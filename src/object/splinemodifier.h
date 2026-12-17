@@ -36,13 +36,13 @@ struct cSplineModifierState {
 struct tAddSplineData {
     tAddSplineData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
     }
     tAddSplineData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
         Sequence = 1;
         Orient = 3;
         Speed = 20.0f;
@@ -73,13 +73,13 @@ struct tAddSplineData {
 struct tAddMultiSplineData {
     tAddMultiSplineData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
     }
     tAddMultiSplineData(const WScriptNullType& null)
     {
-        InstId.m_ID = 0xFFFFFFFF;
-        SplineId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
+        SplineId.m_uiRID = 0xFFFFFFFF;
         Orient = 3;
         Speed = 20.0f;
         Heading = unknownDefaultFloat(0.0f);

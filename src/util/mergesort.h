@@ -6,7 +6,10 @@
 
 // Orders instance records by resource ID (PSP name).
 struct InstanceCompare {
-    bool operator()(const tInstanceRecord* a, const tInstanceRecord* b) const { return a->m_RID.m_ID < b->m_RID.m_ID; }
+    bool operator()(const tInstanceRecord* a, const tInstanceRecord* b) const
+    {
+        return a->m_RID.m_uiRID < b->m_RID.m_uiRID;
+    }
 };
 
 // The recursive merge step behind mergesort (PSP template names).

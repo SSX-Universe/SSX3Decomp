@@ -71,7 +71,7 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
                 }
             }
             if (j >= numIDs) {
-                (IntersectRIDList + numIDs++)->m_ID = hits[i].Inst->m_RID.m_ID;
+                (IntersectRIDList + numIDs++)->m_uiRID = hits[i].Inst->m_RID.m_uiRID;
             }
         }
         float dist = EA::Math::fAbs(hits[i].Iparam - ideal);
@@ -117,7 +117,7 @@ float cRider::objectIntersect(cWorldIntersectType& test, tIntersectInfo& info)
             info.Inorm = sum / length;
         }
     }
-    (IntersectRIDList + numIDs)->m_ID = 0xFFFFFFFF;
+    (IntersectRIDList + numIDs)->m_uiRID = 0xFFFFFFFF;
     if (info.Inst && info.Inst->m_pActiveNode) {
         info.Inst->m_pActiveNode->updateIntersectInfo(info);
     }
@@ -991,7 +991,7 @@ bool cRider::isIntersecting(tInstanceRecord* instance) const
                 return true;
             }
             i++;
-        } while (i < 64 && IntersectRIDList[i].m_ID != 0xFFFFFFFF);
+        } while (i < 64 && IntersectRIDList[i].m_uiRID != 0xFFFFFFFF);
     }
     return false;
 }

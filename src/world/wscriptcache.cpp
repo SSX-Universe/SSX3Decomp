@@ -58,25 +58,25 @@ void cWScriptCache::update()
 
 INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiRC9cBXString);
 #ifdef SKIP_ASM
-void cWScriptCache::load(unsigned int section, const cBXString& name)
+void cWScriptCache::load(unsigned int sectionId, const cBXString& fileName)
 {
-    mpCache[section].load(name);
+    mpCache[sectionId].load(fileName);
 }
 #endif
 
 INCLUDE_ASM("world/wscriptcache", load__13cWScriptCacheUiP17tScriptFileHeader);
 #ifdef SKIP_ASM
-void cWScriptCache::load(unsigned int section, tScriptFileHeader* header)
+void cWScriptCache::load(unsigned int sectionId, tScriptFileHeader* pData)
 {
-    mpCache[section].load(section, header);
+    mpCache[sectionId].load(sectionId, pData);
 }
 #endif
 
 INCLUDE_ASM("world/wscriptcache", getScriptBase__C13cWScriptCacheUi);
 #ifdef SKIP_ASM
-const tScriptFileHeader* cWScriptCache::getScriptBase(unsigned int section) const
+const tScriptFileHeader* cWScriptCache::getScriptBase(unsigned int sectionId) const
 {
-    return mpCache[section].getScriptHeader();
+    return mpCache[sectionId].getScriptHeader();
 }
 #endif
 
@@ -213,10 +213,10 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
         resolveOffset(mpScriptHeader->CollideRecords[i], mpScriptHeader->Unknown40);
     }
     tResourceID RID;
-    RID.m_ID = 0xFFFFFFFF;
-    RID.m_Section = section;
+    RID.m_uiRID = 0xFFFFFFFF;
+    RID.m_bfRID.m_uiSectionID = section;
     for (int i = 0; i < mpScriptHeader->NumCollideHandleTable; i++) {
-        RID.m_Index = i;
+        RID.m_bfRID.m_uiUID = i;
         tInstanceRecord* inst = world->getInstanceResource(RID);
         const unsigned short* handle = &mpScriptHeader->CollideHandleTable[i]; // the PSP's tCollideRecordHandle* record
         tCollideRecord* record = mpScriptHeader->CollideRecords[*handle];
@@ -228,7 +228,7 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
         tCollideRecord* record = mpScriptHeader->CollideRecords[i];
         if (record->Method == 1 || record->Method == 3) {
             tResourceID id;
-            id.m_ID = reinterpret_cast<unsigned int>(record->CollideModel);
+            id.m_uiRID = reinterpret_cast<unsigned int>(record->CollideModel);
             record->CollideModel = world->getCollideModelResource(id);
         } else {
             record->CollideModel = 0;
@@ -236,7 +236,7 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
     }
     int numsplines = mpScriptHeader->NumSplineData;
     for (int i = 0; i < numsplines; i++) {
-        RID.m_Index = i;
+        RID.m_bfRID.m_uiUID = i;
         tSplineRecord* spline = world->getSplineResource(RID);
         tWScriptSplineData tmp = mpScriptHeader->SplineData[i];
         spline->m_eSurfaceType = tmp.SurfaceType;
@@ -269,7 +269,7 @@ tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* instan
     if (id == tResourceID::Invalid()) {
         return tResourceID::Invalid();
     }
-    return mpScriptHeader->InstanceScriptData[id.m_ID >> 8].Ids[index];
+    return mpScriptHeader->InstanceScriptData[id.m_uiRID >> 8].Ids[index];
 }
 #endif
 

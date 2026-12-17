@@ -117,10 +117,10 @@ void cSectionMan::init()
         mSectionMap[i].State = 0;
     }
     mSectionMap[49].iWorldSectionID = 0;
-    for (int section = 0; section < 50; section++) {
+    for (int currSection = 0; currSection < 50; currSection++) {
         for (unsigned int j = 0; j < mpGame->getWorld()->getNumSections(); j++) {
-            if (strcmp(newRace->getSectionFile(section), mpGame->getWorld()->getSectionName(j)) == 0) {
-                mSectionMap[section].iWorldSectionID = j;
+            if (strcmp(newRace->getSectionFile(currSection), mpGame->getWorld()->getSectionName(j)) == 0) {
+                mSectionMap[currSection].iWorldSectionID = j;
             }
         }
     }

@@ -52,7 +52,7 @@ void cCrowdMan2d::reset()
     mLevel = 0;
     MEM_fill(mAreas, 0, sizeof(mAreas));
     for (int i = 0; i < 128; i++) {
-        mSlots[i].Id.m_ID = 0xFFFFFFFF;
+        mSlots[i].Id.m_uiRID = 0xFFFFFFFF;
         mAreas[i].Timer = BXrand() % 300 + 300;
     }
     mNextFlash = 0;
@@ -78,7 +78,7 @@ void cCrowdMan2d::removeSection(unsigned int section)
 {
     for (int i = 0; i < 128; i++) {
         if (mSlots[i].Id != tCrowd2DSlot().Id) {
-            if (mSlots[i].Id.m_Section == section) {
+            if (mSlots[i].Id.m_bfRID.m_uiSectionID == section) {
                 clearSlot(i);
             }
         }
@@ -126,7 +126,7 @@ void cCrowdMan2d::updateLevel()
     }
     int step = mLevel * 10 + 4;
     for (int i = 0; i < 128; i++) {
-        if (mSlots[i].Id.m_ID != 0xFFFFFFFF) {
+        if (mSlots[i].Id.m_uiRID != 0xFFFFFFFF) {
             mAreas[i].Timer -= step;
             if (mAreas[i].Timer <= 0) {
                 float x = frand(-1.0f, 1.0f);
@@ -279,7 +279,7 @@ void cCrowdMan2d::readFromReplayFrame(cReplayFramePtr* data)
     tCrowd2DSlot slots[128];
     data->read(reinterpret_cast<char*>(slots), sizeof(slots));
     for (int i = 0; i < 128; i++) {
-        if (slots[i].Id.m_ID != 0xFFFFFFFF) {
+        if (slots[i].Id.m_uiRID != 0xFFFFFFFF) {
             setSlot(i, slots[i].Id);
         }
     }

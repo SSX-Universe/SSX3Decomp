@@ -54,7 +54,7 @@ INCLUDE_ASM("intersect/aifwddiff", GetFwdDiff__15cAIFwdDiffCacheRC12tPatchRecord
 // oldest entry is taken from the age queue, rehashed under the patch's key and tesselated again.
 void cAIFwdDiffCache::GetFwdDiff(const tPatchRecord& patch, tAIFwdDiff** diff)
 {
-    unsigned int key = patch.m_RID.m_ID;
+    unsigned int key = patch.m_RID.m_uiRID;
     unsigned int hash = key % mHashSize;
     tAIFwdDiff* entry = mPatchHash[hash];
 

@@ -1092,21 +1092,22 @@ bool tNISList::DoTransitionToNext()
             }
         }
     } else {
-        const tVideoDB* video = GetVideoDBRecord(entry);
+        const tVideoDB* pVideoDBEntry = GetVideoDBRecord(entry);
         cTransitionMan* transition = SSXApp->Game->getTransitionMan(0);
         if (transition->IsTransitionActive()) {
             transition->EndTransition();
         }
-        if (video->transitionOutTime > 0.0f) {
-            if (video->transitionOut != 7) {
-                transition->StartTransitionOut(eTransitionInitiator_NIS,
-                                               mpNISEngine->MakeTransitionObject(video->transitionOut, video->transitionColour),
-                                               video->transitionOutTime);
+        if (pVideoDBEntry->transitionOutTime > 0.0f) {
+            if (pVideoDBEntry->transitionOut != 7) {
+                transition->StartTransitionOut(
+                    eTransitionInitiator_NIS,
+                    mpNISEngine->MakeTransitionObject(pVideoDBEntry->transitionOut, pVideoDBEntry->transitionColour),
+                    pVideoDBEntry->transitionOutTime);
                 mTransitionWaitFrames = 0;
             } else {
-                transition->StartTransitionScreenGrab(eTransitionInitiator_NIS,
-                                                      ScriptEngine->MakeTransitionObject(7, video->transitionColour),
-                                                      video->transitionOutTime, 0);
+                transition->StartTransitionScreenGrab(
+                    eTransitionInitiator_NIS, ScriptEngine->MakeTransitionObject(7, pVideoDBEntry->transitionColour),
+                    pVideoDBEntry->transitionOutTime, 0);
                 mTransitionWaitFrames = 0;
             }
         }

@@ -101,7 +101,7 @@ INCLUDE_ASM("sound/musicsys", __12cMusicStreamPCcT1P18cSongConfigurationP8cMonit
 // music2.big) followed by path.
 cMusicStream::cMusicStream(const char* path, const char* name, cSongConfiguration* song,
                                          cMonitor* monitor, signed char volume, float* volControl, int bank, int load)
-    : Unknown1C(-1), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown30(-1), Unknown34(bank), Unknown38(0),
+    : mHandle(-1), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown30(-1), Unknown34(bank), Unknown38(0),
       Unknown3C(volControl), Unknown40(volume), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(1), Unknown58(-1),
       Unknown5C(0)
 {
@@ -231,7 +231,7 @@ void cMusicStream::Start(int value)
             char path[0x100];
             PATH_addmapfile((char*)gMusicSys->GetMPFFile());
             sprintf(path, "%s%s", Unknown60, Song->mMusData);
-            Unknown1C =
+            mHandle =
                 PATH_createstream(0x11000001, path, 500, &Unknown04, 2, 0x96, Unknown24, 0x37000);
             if (static_cast<int>(Song->mNumBankData) > 0) {
                 sprintf(path, "%s%s", Unknown60, Song->mLoopData[0]);

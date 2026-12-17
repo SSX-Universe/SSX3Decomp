@@ -187,7 +187,7 @@ bool cChunkResolve::resolveMaterialBlocks(int count, tMaterialBlockRecord* block
         tMaterialID* material = blocks->m_Materials;
         for (int j = 0; j < blocks->m_iNumMaterials; j++, material++) {
             tResourceID id;
-            id.m_ID = material->m_uiID;
+            id.m_uiRID = material->m_uiID;
             material->m_pMaterial = mp_World->getMaterialResource(id);
         }
         blocks = reinterpret_cast<tMaterialBlockRecord*>(&blocks->m_Materials[blocks->m_iNumMaterials]);
@@ -272,41 +272,41 @@ INCLUDE_ASM("world/chunkresolve", resolveCollideModel__13cChunkResolveG11tResour
 #ifdef SKIP_ASM
 // Turns the record's offsets into pointers (-1 for none), then builds the mesh list of its collision method:
 // sphere trees are read from the data, polygon meshes are resolved in place.
-bool cChunkResolve::resolveCollideModel(tResourceID id, tCollideModelRecord* model)
+bool cChunkResolve::resolveCollideModel(tResourceID RID, tCollideModelRecord* pCollideModel)
 {
-    if (model->Unknown4Offset == -1) {
-        model->Unknown4Offset = 0;
+    if (pCollideModel->Unknown4Offset == -1) {
+        pCollideModel->Unknown4Offset = 0;
     } else {
-        model->Unknown4Offset = reinterpret_cast<int>(model) + model->Unknown4Offset;
+        pCollideModel->Unknown4Offset = reinterpret_cast<int>(pCollideModel) + pCollideModel->Unknown4Offset;
     }
-    if (model->Unknown8Offset == -1) {
-        model->Unknown8Offset = 0;
+    if (pCollideModel->Unknown8Offset == -1) {
+        pCollideModel->Unknown8Offset = 0;
     } else {
-        model->Unknown8Offset = reinterpret_cast<int>(model) + model->Unknown8Offset;
+        pCollideModel->Unknown8Offset = reinterpret_cast<int>(pCollideModel) + pCollideModel->Unknown8Offset;
     }
-    if (model->UnknownCOffset == -1) {
-        model->UnknownCOffset = 0;
+    if (pCollideModel->UnknownCOffset == -1) {
+        pCollideModel->UnknownCOffset = 0;
     } else {
-        model->UnknownCOffset = reinterpret_cast<int>(model) + model->UnknownCOffset;
+        pCollideModel->UnknownCOffset = reinterpret_cast<int>(pCollideModel) + pCollideModel->UnknownCOffset;
     }
-    if (model->m_usMethod == 3) {
-        tSphTreeList* list = model->m_pSphTreeList;
+    if (pCollideModel->m_usMethod == 3) {
+        tSphTreeList* list = pCollideModel->m_pSphTreeList;
         list->init();
-        list->NumMesh = model->m_usNumMesh;
-        list->MeshTree = model->m_pSphTree;
+        list->NumMesh = pCollideModel->m_usNumMesh;
+        list->MeshTree = pCollideModel->m_pSphTree;
         for (int i = 0; i < list->NumMesh; i++) {
             list->MeshTree[i].init();
         }
-        unsigned char* data = model->m_pColData;
+        unsigned char* data = pCollideModel->m_pColData;
         for (int j = 0; j < list->NumMesh; j++) {
-            data += list->MeshTree[j].Load(data, id.m_ID);
+            data += list->MeshTree[j].Load(data, RID.m_uiRID);
         }
-    } else if (model->m_usMethod == 1) {
-        tPolyModelList* list = model->m_pPolyModelList;
+    } else if (pCollideModel->m_usMethod == 1) {
+        tPolyModelList* list = pCollideModel->m_pPolyModelList;
         list->init();
-        list->NumMesh = model->m_usNumMesh;
-        list->MeshPolyModel = model->m_pPolyMesh;
-        tPolyModelMesh* mesh = reinterpret_cast<tPolyModelMesh*>(model->m_pColData);
+        list->NumMesh = pCollideModel->m_usNumMesh;
+        list->MeshPolyModel = pCollideModel->m_pPolyMesh;
+        tPolyModelMesh* mesh = reinterpret_cast<tPolyModelMesh*>(pCollideModel->m_pColData);
         for (int i = 0; i < list->NumMesh; i++) {
             list->MeshPolyModel[i] = mesh;
             char* base = reinterpret_cast<char*>(mesh);
@@ -445,7 +445,7 @@ INCLUDE_ASM("world/chunkresolve", resolve__16cPS2ChunkResolve17eBxStreamDataType
 #ifdef SKIP_ASM
 // Resolves one streamed resource by its type, adds the placed ones to the octree and hands the rest to their
 // owners.
-char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* data)
+char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID RID, char* data)
 {
     switch (type) {
     case kBxStreamData_Patch: {
@@ -457,11 +457,11 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
     }
     case kBxStreamData_Image:
         GrMan->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_tex", GM_TEXTYPE_DYNAMIC, false,
-                               id.m_Index);
+                               RID.m_bfRID.m_uiUID);
         break;
     case kBxStreamData_LightPage:
         GrMan->AddTexture(reinterpret_cast<const SHAPE*>(data), "strm_lpg", GM_TEXTYPE_DYNAMIC, false,
-                               id.m_Index + m_iNumImages);
+                               RID.m_bfRID.m_uiUID + m_iNumImages);
         break;
     case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
@@ -517,34 +517,37 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         resolveParticleModel(reinterpret_cast<tParticleModelRecord*>(data));
         break;
     case kBxStreamData_CollideModel:
-        resolveCollideModel(id, reinterpret_cast<tCollideModelRecord*>(data));
+        resolveCollideModel(RID, reinterpret_cast<tCollideModelRecord*>(data));
         break;
     case kBxStreamData_IcePick:
-        cAudioInterface::getGame()->getWorldSound()->InitWorldAudioFile(data, id);
+        cAudioInterface::getGame()->getWorldSound()->InitWorldAudioFile(data, RID);
         break;
     case kBxStreamData_CameraFile:
-        gCamTriggerMan_resolve(id, data);
+        gCamTriggerMan_resolve(RID, data);
         break;
     case kBxStreamData_WorldPainter:
         if (cWorld::m_pTheWorld) {
-            cWorld::m_pTheWorld->m_pWorldPainterMan->load(id.m_Section, reinterpret_cast<tWPHeader*>(data));
+            cWorld::m_pTheWorld->m_pWorldPainterMan->load(RID.m_bfRID.m_uiSectionID,
+                                                          reinterpret_cast<tWPHeader*>(data));
         }
         break;
     case kBxStreamData_ColdSpell:
         if (cWorld::m_pTheWorld) {
-            cWorld::m_pTheWorld->getWScriptCache()->load(id.m_Section, reinterpret_cast<tScriptFileHeader*>(data));
-            getGame()->loadWScriptManSection(id.m_Section);
+            cWorld::m_pTheWorld->getWScriptCache()->load(RID.m_bfRID.m_uiSectionID,
+                                                         reinterpret_cast<tScriptFileHeader*>(data));
+            getGame()->loadWScriptManSection(RID.m_bfRID.m_uiSectionID);
         }
         break;
     case kBxStreamData_NISTable:
-        ScriptEngine->AttachAnchorDataTable(id.m_Section, data);
+        ScriptEngine->AttachAnchorDataTable(RID.m_bfRID.m_uiSectionID, data);
         break;
     case kBxStreamData_AudioBank:
-        cAudioInterface::bxAudio()->AttachAudioBank(id, data);
+        cAudioInterface::bxAudio()->AttachAudioBank(RID, data);
         break;
     case kBxStreamData_Mission:
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))
-            ->addStreamData(id.m_Section, reinterpret_cast<tBEMissionInfoDB*>(data + 4), *reinterpret_cast<int*>(data));
+            ->addStreamData(RID.m_bfRID.m_uiSectionID, reinterpret_cast<tBEMissionInfoDB*>(data + 4),
+                            *reinterpret_cast<int*>(data));
         break;
     case kBxStreamData_Radar:
         loadRadarCourse(data);
@@ -553,7 +556,8 @@ char* cPS2ChunkResolve::resolve(eBxStreamDataType type, tResourceID id, char* da
         getOcclusionMan()->addVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
     case kBxStreamData_AIPath:
-        if (!SSXApp->getGame()->getAI()->swaploadInjectedPathFile(id.m_Section, id.m_Index, data)) {
+        if (!SSXApp->getGame()->getAI()->swaploadInjectedPathFile(RID.m_bfRID.m_uiSectionID, RID.m_bfRID.m_uiUID,
+                                                                  data)) {
             delete[] data;
         }
         break;
@@ -569,7 +573,7 @@ INCLUDE_ASM("world/chunkresolve", unresolve__16cPS2ChunkResolve17eBxStreamDataTy
 #ifdef SKIP_ASM
 // Takes one streamed resource back out: removes the placed ones from the octree and tells the owners of the
 // rest to drop them.
-char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* data)
+char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID RID, char* data)
 {
     switch (type) {
     case kBxStreamData_Patch: {
@@ -579,10 +583,10 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         break;
     }
     case kBxStreamData_Image:
-        GrMan->RemoveTexture(id.m_Index);
+        GrMan->RemoveTexture(RID.m_bfRID.m_uiUID);
         break;
     case kBxStreamData_LightPage:
-        GrMan->RemoveTexture(id.m_Index + m_iNumImages);
+        GrMan->RemoveTexture(RID.m_bfRID.m_uiUID + m_iNumImages);
         break;
     case kBxStreamData_Instance: {
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(data);
@@ -626,24 +630,25 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         break;
     }
     case kBxStreamData_IcePick:
-        cAudioInterface::getGame()->getWorldSound()->PurgeWorldAudioFile(data, id);
+        cAudioInterface::getGame()->getWorldSound()->PurgeWorldAudioFile(data, RID);
         break;
     case kBxStreamData_CameraFile:
-        gCamTriggerMan_unresolve(id);
+        gCamTriggerMan_unresolve(RID);
         break;
     case kBxStreamData_WorldPainter:
         if (cWorld::m_pTheWorld) {
-            cWorld::m_pTheWorld->m_pWorldPainterMan->getWPSection(id.m_Section)->unload();
+            cWorld::m_pTheWorld->m_pWorldPainterMan->getWPSection(RID.m_bfRID.m_uiSectionID)->unload();
         }
         break;
     case kBxStreamData_NISTable:
-        ScriptEngine->DetachAnchorDataTable(id.m_Section);
+        ScriptEngine->DetachAnchorDataTable(RID.m_bfRID.m_uiSectionID);
         break;
     case kBxStreamData_AudioBank:
-        cAudioInterface::bxAudio()->UnAttachAudioBank(id, data);
+        cAudioInterface::bxAudio()->UnAttachAudioBank(RID, data);
         break;
     case kBxStreamData_Mission:
-        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->remStreamData(id.m_Section);
+        static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))
+            ->remStreamData(RID.m_bfRID.m_uiSectionID);
         break;
     case kBxStreamData_Radar:
         unloadRadarCourse(data);
@@ -652,7 +657,7 @@ char* cPS2ChunkResolve::unresolve(eBxStreamDataType type, tResourceID id, char* 
         getOcclusionMan()->removeVisCurtain(reinterpret_cast<tVisCurtainRecord*>(data));
         break;
     case kBxStreamData_AIPath:
-        SSXApp->getGame()->getAI()->removeInjectedFile(id.m_Section);
+        SSXApp->getGame()->getAI()->removeInjectedFile(RID.m_bfRID.m_uiSectionID);
         data = 0;
         break;
     case kBxStreamData_Avalanche:

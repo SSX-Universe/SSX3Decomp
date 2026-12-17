@@ -1054,7 +1054,7 @@ int SFIOProcess(int* state, unsigned int* size)
 
 INCLUDE_ASM("sharedfileio/sharedfileio", SFIOGetDeviceInformation);
 #ifdef SKIP_ASM
-int SFIOGetDeviceInformation(const void* device, char* info)
+int SFIOGetDeviceInformation(const void* device, SFIODeviceInfoT* info)
 {
     if (info == 0) {
         return 12;

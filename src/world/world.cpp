@@ -56,14 +56,14 @@ void cWorld::resetMap()
     tResourceID id;
     // The PSP build constructs the ID as invalid. tResourceID can't have a constructor here (it sits in unions),
     // and setting it through a reference gives the same code as one.
-    unsigned int& raw = id.m_ID;
+    unsigned int& raw = id.m_uiRID;
     raw = 0xFFFFFFFF;
     for (unsigned int section = 0; section < getNumSections(); section++) {
         if (isSectionLoaded(section)) {
             int numInstances = getNumInstances(section);
-            id.m_Section = section;
+            id.m_bfRID.m_uiSectionID = section;
             for (int i = 0; i < numInstances; i++) {
-                id.m_Index = i;
+                id.m_bfRID.m_uiUID = i;
                 tInstanceRecord* instance = getInstanceResource(id);
                 if (instance) {
                     instance->m_iFlags &= 0xFFFF0000;
@@ -233,7 +233,7 @@ INCLUDE_ASM("world/world", getWScriptScript__6cWorldRC11tResourceID);
 // A resource id holds the section in its low byte and the script index above it.
 const char* cWorld::getWScriptScript(const tResourceID& scriptId)
 {
-    return m_pWScriptCache->mpCache[scriptId.m_ID & 0xFF].getWScriptScript(scriptId.m_ID >> 8);
+    return m_pWScriptCache->mpCache[scriptId.m_uiRID & 0xFF].getWScriptScript(scriptId.m_uiRID >> 8);
 }
 #endif
 

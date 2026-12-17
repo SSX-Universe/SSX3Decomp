@@ -167,41 +167,41 @@ static inline t4Matrix animscalemult(const t4Matrix& child, const t4Vector& scal
 // The world matrix of one mesh of an instance (or of the instance itself for mesh -1): an active node's own
 // animation matrix when it has one, otherwise the mesh's matrix and its parents' under the root transform, with
 // the translations scaled by the instance's scale.
-void cInstanceNode::buildMeshMat(const tInstanceRecord* instance, int mesh, t4Matrix& transform)
+void cInstanceNode::buildMeshMat(const tInstanceRecord* inst, int mesh, t4Matrix& mat)
 {
-    const t4Matrix* root = &instance->m_fmTransform;
-    tModelRecord* model = instance->m_Model.m_pModel;
-    if (instance->m_pActiveNode) {
-        if (mesh != -1 && instance->m_pActiveNode->hasAnimMats()) {
-            transform = *instance->m_pActiveNode->getAnimMat(mesh);
+    const t4Matrix* root = &inst->m_fmTransform;
+    tModelRecord* pModel = inst->m_Model.m_pModel;
+    if (inst->m_pActiveNode) {
+        if (mesh != -1 && inst->m_pActiveNode->hasAnimMats()) {
+            mat = *inst->m_pActiveNode->getAnimMat(mesh);
             return;
         }
-        root = instance->m_pActiveNode->getRootTransform();
+        root = inst->m_pActiveNode->getRootTransform();
     }
-    tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
+    tMeshHeirarchyRecord* meshes = reinterpret_cast<tMeshHeirarchyRecord*>(pModel->m_MeshHeirarchy);
     if (mesh >= 0) {
-        float s = instance->m_fScale;
+        float s = inst->m_fScale;
         t4Vector scale;
         scale.x = s;
         scale.y = s;
         scale.z = s;
         scale.w = 1.0f;
-        transform = *meshes[mesh].m_MeshMatrix.m_pMatrix;
+        mat = *meshes[mesh].m_MeshMatrix.m_pMatrix;
         {
             t4Vector scaledOffset;
-            t4Vector offset = transform.getOffset();
+            t4Vector offset = mat.getOffset();
             scaledOffset.x = offset.x * scale.x;
             scaledOffset.y = offset.y * scale.y;
             scaledOffset.z = offset.z * scale.z;
             scaledOffset.w = offset.w * scale.w;
-            transform.setOffset(scaledOffset);
+            mat.setOffset(scaledOffset);
         }
         for (mesh = meshes[mesh].m_iParentID; mesh != -1; mesh = meshes[mesh].m_iParentID) {
-            transform = animscalemult(transform, scale, *meshes[mesh].m_MeshMatrix.m_pMatrix);
+            mat = animscalemult(mat, scale, *meshes[mesh].m_MeshMatrix.m_pMatrix);
         }
-        transform = transform * *root;
+        mat = mat * *root;
     } else {
-        transform = *root;
+        mat = *root;
     }
 }
 #endif
@@ -343,7 +343,7 @@ INCLUDE_ASM("object/instancenode", __13cDeadFadeNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
 cDeadFadeNode::cDeadFadeNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
 {
-    Data.InstId.m_ID = 0xFFFFFFFF;
+    Data.InstId.m_uiRID = 0xFFFFFFFF;
     AnimMats = 0;
 }
 #endif
@@ -495,9 +495,9 @@ tInstanceRecord* cInstanceMan::allocInstance()
     }
 
     tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
-    instance->m_RID.m_Section = InstanceSectionId;
+    instance->m_RID.m_bfRID.m_uiSectionID = InstanceSectionId;
     int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;
-    instance->m_RID.m_ID = instance->m_RID.m_Section | (index << 8);
+    instance->m_RID.m_uiRID = instance->m_RID.m_bfRID.m_uiSectionID | (index << 8);
     instance->m_iFlags |= 0x2000;
     return instance;
 }
@@ -510,13 +510,13 @@ tInstanceRecord* cInstanceMan::allocInstance(tResourceID id)
 {
     tInstanceList** link = &FreeInstances;
     for (tInstanceList* node = *link; node != 0; node = node->Next) {
-        if (reinterpret_cast<tInstanceManRecord*>(node) - Instances == id.m_Index) {
+        if (reinterpret_cast<tInstanceManRecord*>(node) - Instances == id.m_bfRID.m_uiUID) {
             *link = node->Next;
 
             tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
-            instance->m_RID.m_Section = InstanceSectionId;
+            instance->m_RID.m_bfRID.m_uiSectionID = InstanceSectionId;
             int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;
-            instance->m_RID.m_ID = instance->m_RID.m_Section | (index << 8);
+            instance->m_RID.m_uiRID = instance->m_RID.m_bfRID.m_uiSectionID | (index << 8);
             instance->m_iFlags |= 0x2000;
             return instance;
         }
@@ -558,12 +558,12 @@ INCLUDE_ASM("object/instancenode", getInstanceRecord__12cInstanceManG11tResource
 // Takes the record at the ID's index when the ID belongs to this manager's section; no free-list check.
 tInstanceRecord* cInstanceMan::getInstanceRecord(tResourceID id)
 {
-    if (id.m_Section == InstanceSectionId) {
-        tInstanceList* node = reinterpret_cast<tInstanceList*>(&Instances[id.m_Index]);
+    if (id.m_bfRID.m_uiSectionID == InstanceSectionId) {
+        tInstanceList* node = reinterpret_cast<tInstanceList*>(&Instances[id.m_bfRID.m_uiUID]);
         tInstanceRecord* instance = reinterpret_cast<tInstanceRecord*>(node);
-        instance->m_RID.m_Section = InstanceSectionId;
+        instance->m_RID.m_bfRID.m_uiSectionID = InstanceSectionId;
         int index = reinterpret_cast<tInstanceManRecord*>(instance) - Instances;
-        instance->m_RID.m_ID = instance->m_RID.m_Section | (index << 8);
+        instance->m_RID.m_uiRID = instance->m_RID.m_bfRID.m_uiSectionID | (index << 8);
         instance->m_iFlags |= 0x2000;
         return instance;
     }

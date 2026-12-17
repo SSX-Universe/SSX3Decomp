@@ -2550,7 +2550,7 @@ void cSSXAudio::UpdateTrackBanks()
     if (rid == tResourceID::Invalid()) {
         return;
     }
-    if (rid.m_Section == mLastPatchRID.m_Section) {
+    if (rid.m_bfRID.m_uiSectionID == mLastPatchRID.m_bfRID.m_uiSectionID) {
         return;
     }
     mLastPatchRID = rid;

@@ -71,12 +71,12 @@ struct tParticleData {
 struct tMultiParticleInstData {
     tMultiParticleInstData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tMultiParticleInstData(const WScriptNullType& null)
     {
         Id = 0;
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Cmd = 0;
         Null = null;
     }
@@ -161,7 +161,7 @@ struct tMultiParticleData : public tParticleData {
 struct tDynamicParticleData : public tParticleData {
     tDynamicParticleData()
     {
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
     }
     tDynamicParticleData(const WScriptNullType& null)
     {
@@ -219,7 +219,7 @@ struct tDynamicParticleData : public tParticleData {
         SizeFinal = unknownDefaultFloat(0.0f);
         NumFlipTextures = 1;
         FlipTextureRate = 20.0f;
-        InstId.m_ID = 0xFFFFFFFF;
+        InstId.m_uiRID = 0xFFFFFFFF;
         Mesh = 0;
         OffsetX = unknownDefaultFloat(0.0f);
         OffsetY = unknownDefaultFloat(0.0f);

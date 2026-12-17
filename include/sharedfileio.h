@@ -16,6 +16,14 @@ typedef struct SFIOSaveInfoT {
     unsigned int iconSize; // 0x3CC
 } SFIOSaveInfoT;
 
+// What SFIOGetDeviceInformation reports for a device: its memory card port and slot. The type and uSlot are
+// descriptive names; uPort is from a July 17 assert ("MemCardDevice == (int)DeviceInfo.uPort").
+typedef struct SFIODeviceInfoT {
+    unsigned char uPort; // 0x00
+    unsigned char uSlot; // 0x01: descriptive name
+    char unk02[0xE];
+} SFIODeviceInfoT; // 0x10, descriptive name
+
 // The library's state block: the game's callbacks (copied by SFIOInit from the struct it is passed, which starts
 // at find) plus the handler tables and the system data. Callback offsets match Burnout 3's CB3SFIOCallbacks members.
 typedef struct SFIOCallbacksT {
@@ -101,7 +109,7 @@ int SFIORecoverCloseStart(const SFIOFileT* file, int* started);
 int SFIORecoverUnMountStart(int device, int* started);
 int SFIOIsInitialized(void);
 // device = port * 4 + slot (0-7); info gets {port, slot}.
-int SFIOGetDeviceInformation(const void* device, char* info);
+int SFIOGetDeviceInformation(const void* device, SFIODeviceInfoT* info);
 int SFIOValidateFilename(const char* name);
 void SFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
 void SFIOGetSignatureMethod(const void** method);
@@ -123,7 +131,7 @@ int SFIOGetStorageMediaInfo(SFIOFileT* info);
 int SFIOReadStart(const SFIOFileT* file, void* data, unsigned int size);
 int SFIOWriteStart(const SFIOFileT* file, const void* data, unsigned int size);
 
-void llSFIOGetDeviceInformation(unsigned int device, char* info);
+void llSFIOGetDeviceInformation(unsigned int device, SFIODeviceInfoT* info);
 int llSFIOValidateFilename(const char* name);
 void llSFIOCalculateSaveSize(const SFIOSaveInfoT* info, unsigned int* size, int* blocks);
 void llSFIOGetSignatureMethod(const void** method);

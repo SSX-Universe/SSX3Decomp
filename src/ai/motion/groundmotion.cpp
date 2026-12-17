@@ -291,7 +291,7 @@ bool cGroundMotion::setupGroundVectors(tIntersectInfo& info, float& depth)
         PatchUV.y = info.v;
         SurfaceFlags = info.Patch->m_sSurfaceFlags; // PSP tIntersectInfo::getPatchFlags
     } else {
-        PatchRID.m_ID = 0xFFFFFFFF;
+        PatchRID.m_uiRID = 0xFFFFFFFF;
     }
     if (info.Inst) {
         cInstanceNode* node = info.Inst->m_pActiveNode;

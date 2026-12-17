@@ -363,8 +363,8 @@ public:
     virtual ~cChunkResolve() {}
     virtual void init(nash::Nash* nash) = 0;
     // Resolves one loaded resource's data in place; returns the data to cache.
-    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data) = 0;
-    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data) = 0;
+    virtual char* resolve(eBxStreamDataType type, tResourceID RID, char* data) = 0;
+    virtual char* unresolve(eBxStreamDataType type, tResourceID RID, char* data) = 0;
     virtual bool resolveModel(tModelRecord* model);
     virtual bool resolveModelHeirarchy(tModelRecord* model);
     virtual bool resolveMesh(tMeshRecord* mesh, tModelRecord* model);
@@ -379,7 +379,7 @@ public:
     virtual bool resolveParticleMesh(tParticleMeshRecord* mesh);
     virtual bool resolveParticleInstance(tParticleInstanceRecord* instance);
     virtual bool resolveSpline(tSplineRecord* spline);
-    virtual bool resolveCollideModel(tResourceID id, tCollideModelRecord* model);
+    virtual bool resolveCollideModel(tResourceID RID, tCollideModelRecord* pCollideModel);
 
     virtual bool resolveHalo(tHaloRecord* halo);
     virtual bool resolveLight(tLightRecord* light);
@@ -396,8 +396,8 @@ public:
     cPS2ChunkResolve() {}
     ~cPS2ChunkResolve();
     virtual void init(nash::Nash* nash);
-    virtual char* resolve(eBxStreamDataType type, tResourceID id, char* data);
-    virtual char* unresolve(eBxStreamDataType type, tResourceID id, char* data);
+    virtual char* resolve(eBxStreamDataType type, tResourceID RID, char* data);
+    virtual char* unresolve(eBxStreamDataType type, tResourceID RID, char* data);
     virtual bool resolveModel(tModelRecord* model);
     bool relocateModel(tModelRecord* model); // relocates the model's offset at +0x24
     void purge();

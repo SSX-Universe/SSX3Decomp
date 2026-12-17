@@ -16,7 +16,7 @@
 
 // The rail's instance ids while a constructor gathers them: an array of these starts out invalid.
 struct tRailInstId {
-    tRailInstId() { Id.m_ID = 0xFFFFFFFF; }
+    tRailInstId() { Id.m_uiRID = 0xFFFFFFFF; }
 
     tResourceID Id;
 };
@@ -58,7 +58,7 @@ cFlexRailNode::cFlexRailNode(tObjNodeType type, tInstanceRecord* instance, const
     RailFlags = data->Flags;
     NumNodes = 0;
     for (int i = 0; i < 8; i++) {
-        if (data->InstIds[i].m_ID != 0xFFFFFFFF) {
+        if (data->InstIds[i].m_uiRID != 0xFFFFFFFF) {
             NumNodes++;
         }
     }
@@ -327,7 +327,7 @@ cFloatRailNode::cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailDa
     const _tResourceID* id = data->InstIds;
     const int* mesh = data->Meshes;
     for (int n = 0; n < 8; n++, id++, mesh++) {
-        if (id->m_ID != 0xFFFFFFFF) {
+        if (id->m_uiRID != 0xFFFFFFFF) {
             ids[count].Id = *id;
             meshes[count] = *mesh;
             count++;
@@ -478,7 +478,7 @@ cSpringRailNode::cSpringRailNode(tInstanceRecord* instance, const tMakeSpringRai
     const _tResourceID* id = data->InstIds;
     const int* mesh = data->Meshes;
     for (int n = 0; n < 8; n++, id++, mesh++) {
-        if (id->m_ID != 0xFFFFFFFF) {
+        if (id->m_uiRID != 0xFFFFFFFF) {
             ids[count].Id = *id;
             meshes[count] = *mesh;
             count++;

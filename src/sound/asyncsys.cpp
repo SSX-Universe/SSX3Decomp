@@ -219,16 +219,16 @@ void cAsyncSys::ASYNCSYS_Update()
         case 1:
             {
                 void* pBuffer = 0;
-                int size = 0;
-                ASYNCFILE_release(mHandle, &pBuffer, &size);
-                if (size > 0) {
+                int Size = 0;
+                ASYNCFILE_release(mHandle, &pBuffer, &Size);
+                if (Size > 0) {
                     if (SNDbankadd(&mHandle, pBuffer) != 7) {
                         SNDbankremove(mHandle);
-                        void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), size, mMainMemFlags.Peek());
-                        MEM_copy(pMainMem, pBuffer, size);
+                        void* pMainMem = ASYNCSYS_OnAsyncMainMemAlloc(mUserHandle.Peek(), Size, mMainMemFlags.Peek());
+                        MEM_copy(pMainMem, pBuffer, Size);
                         SNDbankadd(&mHandle, pMainMem);
                         ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
-                                                mFilename[mFilenameIndex.Peek()], pMainMem, size);
+                                                mFilename[mFilenameIndex.Peek()], pMainMem, Size);
                     } else {
                         // Only part of the bank has to stay in main memory: copy that part.
                         int keepSize = SNDbankheadersize(mHandle);
@@ -263,12 +263,12 @@ void cAsyncSys::ASYNCSYS_Update()
         case 1:
             {
                 void* pBuffer = 0;
-                int size = 0;
-                ASYNCFILE_release(mHandle, &pBuffer, &size);
-                if (size > 0) {
+                int Size = 0;
+                ASYNCFILE_release(mHandle, &pBuffer, &Size);
+                if (Size > 0) {
                     SNDbankadd(&mHandle, pBuffer);
                     ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), mHandle, keAsyncSysEndState_Complete,
-                                            mFilename[mFilenameIndex.Peek()], pBuffer, size);
+                                            mFilename[mFilenameIndex.Peek()], pBuffer, Size);
                 } else {
                     ASYNCSYS_OnEndAsyncLoad(mUserHandle.Peek(), -1, keAsyncSysEndState_Error,
                                             mFilename[mFilenameIndex.Peek()], pBuffer, 0);

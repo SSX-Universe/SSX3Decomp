@@ -14,38 +14,38 @@ struct tCollideInfo;
 struct tIntersectInfo;
 
 // An instance reference: section in the low byte, index above it; -1 when invalid. The plain base (PSP name)
-// has no constructors, so it can sit in unions.
+// has no constructors, so it can sit in unions. Member names from the PSP debug info.
 struct _tResourceID {
     union {
-        unsigned int m_ID;
         struct {
-            unsigned int m_Section : 8;
-            unsigned int m_Index : 24;
-        };
+            unsigned int m_uiSectionID : 8;
+            unsigned int m_uiUID : 24;
+        } m_bfRID;
+        unsigned int m_uiRID;
     };
 };
 
 // The instance reference with the PSP build's constructors.
 struct tResourceID : _tResourceID {
     tResourceID() {}
-    tResourceID(unsigned int id) { m_ID = id; }
-    tResourceID(unsigned int section, unsigned int index) { m_Section = section; m_Index = index; }
-    tResourceID(const _tResourceID& id) { m_ID = id.m_ID; }
+    tResourceID(unsigned int id) { m_uiRID = id; }
+    tResourceID(unsigned int section, unsigned int index) { m_bfRID.m_uiSectionID = section; m_bfRID.m_uiUID = index; }
+    tResourceID(const _tResourceID& id) { m_uiRID = id.m_uiRID; }
     static tResourceID Invalid()
     {
         tResourceID id(0xFFFFFFFF);
         return id;
     }
-    bool operator==(const tResourceID& other) const { return m_ID == other.m_ID; }
-    bool operator!=(const tResourceID& other) const { return m_ID != other.m_ID; }
+    bool operator==(const tResourceID& other) const { return m_uiRID == other.m_uiRID; }
+    bool operator!=(const tResourceID& other) const { return m_uiRID != other.m_uiRID; }
 };
 
 // A resource ID that starts out invalid (the PSP's tResourceID does this itself; the PS2 one doesn't).
 struct tInvalidResourceID : tResourceID {
-    tInvalidResourceID() { m_ID = 0xFFFFFFFF; }
+    tInvalidResourceID() { m_uiRID = 0xFFFFFFFF; }
     tInvalidResourceID& operator=(const tResourceID& id)
     {
-        m_ID = id.m_ID;
+        m_uiRID = id.m_uiRID;
         return *this;
     }
 };
@@ -187,21 +187,21 @@ public:
 
     static cWScriptMan* TheWScriptMan;
 
-    bool hasOnFocusScript(tInstanceRecord* instance) const;
-    void upFocusScript(tInstanceRecord* instance);
-    void downFocusScript(tInstanceRecord* instance);
-    bool isFocusInstance(tInstanceRecord* instance) const;
+    bool hasOnFocusScript(tInstanceRecord* inst) const;
+    void upFocusScript(tInstanceRecord* inst);
+    void downFocusScript(tInstanceRecord* inst);
+    bool isFocusInstance(tInstanceRecord* inst) const;
     void init();
     void initMissions();
     void runGlobalScripts();
     void setupMissions();
-    void doOnFocusScript(tInstanceRecord* instance);
+    void doOnFocusScript(tInstanceRecord* inst);
     void eventLand();
     void eventWipeout();
     void eventReset();
-    bool hasOnLoseFocusScript(tInstanceRecord* instance) const;
-    void doOnLoseFocusScript(tInstanceRecord* instance);
-    void doOnFrameUpdateScript(tInstanceRecord* instance);
+    bool hasOnLoseFocusScript(tInstanceRecord* inst) const;
+    void doOnLoseFocusScript(tInstanceRecord* inst);
+    void doOnFrameUpdateScript(tInstanceRecord* inst);
     void runScript(const tResourceID& scriptId);
     void loadSection(unsigned int sectionId);
     void allocateGlobalTable(unsigned int sectionId);
@@ -258,12 +258,12 @@ public:
     void setBeing(int being) { Being = being; }
     void quitLocalMission();
     void failActiveLocalMission();
-    bool hasOnExpireScript(tInstanceRecord* instance) const;
-    void doOnExpireScript(tInstanceRecord* instance);
+    bool hasOnExpireScript(tInstanceRecord* inst) const;
+    void doOnExpireScript(tInstanceRecord* inst);
     void remProcess(unsigned int processId); // descriptive name; deletes the process
     void removeProcess(cWScriptProcess* process); // unlinks the process
-    void doOnInitScript(tInstanceRecord* instance);
-    bool hasOnFrameUpdateScript(tInstanceRecord* instance);
+    void doOnInitScript(tInstanceRecord* inst);
+    bool hasOnFrameUpdateScript(tInstanceRecord* inst);
     cWScriptMission* findMission(unsigned int processId);
     bool previewLocalMission();
     void cancelPreviewLocalMission();

@@ -138,7 +138,8 @@ int cFEStateCharEquip::compareItems(const void* first, const void* second)
 
 INCLUDE_ASM("fe/festatecharequip", __17cFEStateCharEquipP9cUIEnginecbT3);
 #ifdef SKIP_ASM
-cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip, bool canSwitch) : cFEState(engine)
+cFEStateCharEquip::cFEStateCharEquip(cUIEngine* pEngine, char userNum, bool inStore, bool canSwitchMode)
+    : cFEState(pEngine)
 {
     mCharPos.x = -105.0f;
     mCharPos.y = -100.0f;
@@ -153,10 +154,10 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     mCtrlBits = static_cast<cFECustom*>(getEngine()->getCustomInterface())->getPlayerCtrlMask(userNum);
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     mCharID = players->getPlayerCharID(mUserNum);
-    if (equip)
-        mEquipMode = 1;
+    if (inStore)
+        mEquipMode = kEQUIP_STORE;
     else
-        mEquipMode = 0;
+        mEquipMode = kEQUIP_INVENTORY;
     mNumItems = 0;
     mLargePreviewFileName[0] = 0;
     mIconsLoaded = 0;
@@ -202,8 +203,8 @@ cFEStateCharEquip::cFEStateCharEquip(cUIEngine* engine, char userNum, bool equip
     cBEBoltInterface* bolts = static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9));
     bolts->markEquippedSlots(mUserNum, mCharID);
     mCurrentPolyCount = bolts->getEquippedBoltTotal(mUserNum, mCharID);
-    mCanSwitchMode = canSwitch;
-    if (equip || canSwitch) {
+    mCanSwitchMode = canSwitchMode;
+    if (inStore || canSwitchMode) {
         switch (players->getLastHub(cBELibrary::getRiderIndex(mUserNum))) {
         case 0x11:
             mStoreNum = 1;
@@ -296,8 +297,8 @@ INCLUDE_ASM("fe/festatecharequip", onGainFocus__17cFEStateCharEquipP8cUIState);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::onGainFocus(cUIState* previous)
 {
-    bool equipping = mEquipMode == 1;
-    if (equipping)
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (inStore)
         initStorePreview();
     else
         initInventoryPreview();
@@ -323,8 +324,8 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
     unsigned int hashName = widget->getHashName();
     if (hashName == GetHashValue32("title equip character")) {
         mpTitleText = static_cast<cUIText*>(widget);
-        bool equipping = mEquipMode == 1;
-        if (equipping)
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore)
             mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
         else
             mpTitleText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
@@ -334,8 +335,8 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
     } else if (hashName == GetHashValue32("btext5")) {
         mpButtonHelpText = static_cast<cUIText*>(widget);
         if (mCanSwitchMode) {
-            bool equipping = mEquipMode == 1;
-            if (equipping)
+            bool inStore = mEquipMode == kEQUIP_STORE;
+            if (inStore)
                 mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
             else
                 mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
@@ -355,8 +356,8 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
         mpMenu->setScrollableMenu(mNumItems);
     } else if (hashName == GetHashValue32("buytotals")) {
         mpMoneyGroup = widget;
-        bool equipping = mEquipMode == 1;
-        if (!equipping)
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (!inStore)
             widget->setVisible(false);
     } else if (hashName == GetHashValue32("1right")) {
         mpBank = static_cast<cUIText*>(widget);
@@ -392,8 +393,8 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
                 mpBoltNameWidgets[i] = static_cast<cUIText*>(widget);
                 widget->setMiscData(i);
                 if (i < mNumItems) {
-                    bool equipping = mEquipMode == 1;
-                    if (equipping)
+                    bool inStore = mEquipMode == kEQUIP_STORE;
+                    if (inStore)
                         drawBuyRow(i);
                     else
                         drawEquipRow(i);
@@ -405,8 +406,8 @@ void cFEStateCharEquip::onWidgetCreate(cUIThing* widget)
             if (hashName == GetHashValue32(kEquipCheckIconNames[i])) {
                 mpBoltCheckWidgets[i] = static_cast<cUIIcon*>(widget);
                 if (i < mNumItems) {
-                    bool equipping = mEquipMode == 1;
-                    if (equipping)
+                    bool inStore = mEquipMode == kEQUIP_STORE;
+                    if (inStore)
                         drawBuyRow(i);
                     else
                         drawEquipRow(i);
@@ -457,8 +458,8 @@ void cFEStateCharEquip::onUpdate()
     if (loadingText) {
         cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
         bool show = false;
-        bool equipping = mEquipMode == 1;
-        if (equipping) {
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore) {
             if (mPreviewTextureFileIndex >= 0 || mLargePreviewDelay > 0)
                 show = true;
         } else {
@@ -477,8 +478,8 @@ INCLUDE_ASM("fe/festatecharequip", onInputBegin__17cFEStateCharEquipP8cUIInput);
 bool cFEStateCharEquip::onInputBegin(cUIInput* input)
 {
     bool handled = false;
-    bool equipping = mEquipMode == 1;
-    if (!equipping && (mCameraState == 1 || mCameraState == 4)) {
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (!inStore && (mCameraState == 1 || mCameraState == 4)) {
         if (input->isCamRotate()) {
             mPlayerRotation += input->getCamRotate() * 3.0f;
             while (mPlayerRotation >= 360.0f)
@@ -529,8 +530,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         if (!(item->mFlags & 4))
             return;
-        bool equipping = mEquipMode == 1;
-        if (equipping) {
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore) {
             int cost = item->mCost;
             if (cost > 0)
                 cost *= 10;
@@ -568,8 +569,8 @@ void cFEStateCharEquip::onWidgetEvent(cUIThing* widget, unsigned int event)
         }
         break;
     case cUIState::kONGAINFOCUS: {
-        bool equipping = mEquipMode == 1;
-        if (equipping)
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore)
             startLargePreviewLoad(true);
         updateItemInfo();
         break;
@@ -631,8 +632,8 @@ int cFEStateCharEquip::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
             tEquipItem* entry = mItems[selected];
             if (entry->mFlags & 0x20)
                 return cUIThing::kDODEFAULT;
-            bool equipping = mEquipMode == 1;
-            if (equipping) {
+            bool inStore = mEquipMode == kEQUIP_STORE;
+            if (inStore) {
                 int cost = entry->mCost;
                 if (cost > 0)
                     cost *= 10;
@@ -741,14 +742,14 @@ INCLUDE_ASM("fe/festatecharequip", switchEquipMode__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::switchEquipMode()
 {
-    bool equipping = mEquipMode == 1;
-    if (equipping) {
-        mEquipMode = 0;
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (inStore) {
+        mEquipMode = kEQUIP_INVENTORY;
         initInventoryPreview();
         if (mpButtonHelpText)
             mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNBuyGear"));
     } else {
-        mEquipMode = 1;
+        mEquipMode = kEQUIP_STORE;
         initStorePreview();
         if (mpButtonHelpText)
             mpButtonHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNEquipGear"));
@@ -813,8 +814,8 @@ INCLUDE_ASM("fe/festatecharequip", updatePreviewLoad__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updatePreviewLoad()
 {
-    bool equipping = mEquipMode == 1;
-    if (equipping) {
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (inStore) {
         if (mLargePreviewDelay > 0) {
             if (--mLargePreviewDelay == 0) {
                 mPreviewTextureFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(mCharID, mLargePreviewFileName, 9, 1, 0);
@@ -857,8 +858,8 @@ void cFEStateCharEquip::updateHelpText()
         int index = static_cast<unsigned char>(mpMenu->getSelectedIndex());
         if (index < 0 || index >= mNumItems) {
             mpHelpText->setVisible(true);
-            bool equipping = mEquipMode == 1;
-            if (!equipping) {
+            bool inStore = mEquipMode == kEQUIP_STORE;
+            if (!inStore) {
                 if (mCanSwitchMode)
                     mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPNoItemsCTM"));
                 else
@@ -871,8 +872,8 @@ void cFEStateCharEquip::updateHelpText()
             if (item->mFlags & 0x20) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FEHELPChooseCatContinue"));
             } else {
-                bool equipping = mEquipMode == 1;
-                if (equipping) {
+                bool inStore = mEquipMode == kEQUIP_STORE;
+                if (inStore) {
                     int cost = item->mCost;
                     if (cost > 0)
                         cost *= 10;
@@ -907,8 +908,8 @@ INCLUDE_ASM("fe/festatecharequip", updateItemInfo__17cFEStateCharEquip);
 #ifdef SKIP_ASM
 void cFEStateCharEquip::updateItemInfo()
 {
-    bool equipping = mEquipMode == 1;
-    if (equipping)
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (inStore)
         updateBuyInfo();
     else
         updateEquipInfo();
@@ -995,8 +996,8 @@ void cFEStateCharEquip::scrollMenu(int delta)
     if (!mpMenu)
         return;
     if (delta < -6 || delta > 6) {
-        bool equipping = mEquipMode == 1;
-        if (equipping)
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore)
             drawBuyRows();
         else
             drawEquipRows();
@@ -1008,8 +1009,8 @@ void cFEStateCharEquip::scrollMenu(int delta)
             mpBoltNameWidgets[i]->setUnicodeString(mpBoltNameWidgets[i + delta]->getUnicodeString());
             mpBoltCheckWidgets[i]->setVisible(mpBoltCheckWidgets[i + delta]->isVisible());
         }
-        bool equipping = mEquipMode == 1;
-        if (equipping) {
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore) {
             for (int i = 0; i < -delta; i++)
                 drawBuyRow(i);
         } else {
@@ -1022,8 +1023,8 @@ void cFEStateCharEquip::scrollMenu(int delta)
             mpBoltNameWidgets[i - delta]->setUnicodeString(mpBoltNameWidgets[i]->getUnicodeString());
             mpBoltCheckWidgets[i - delta]->setVisible(mpBoltCheckWidgets[i]->isVisible());
         }
-        bool equipping = mEquipMode == 1;
-        if (equipping) {
+        bool inStore = mEquipMode == kEQUIP_STORE;
+        if (inStore) {
             for (int i = 6 - delta; i < 6; i++)
                 drawBuyRow(i);
         } else {
@@ -1083,8 +1084,8 @@ int cFEStateCharEquip::buildItemList(int folder)
     int count = db->listGroupBolts(mCharID, folder, list, -1, 0);
     mNumItems = 0;
     MEM_fill(mItems, 0, sizeof(mItems));
-    bool equipping = mEquipMode == 1;
-    if (equipping) {
+    bool inStore = mEquipMode == kEQUIP_STORE;
+    if (inStore) {
         for (int i = 0; i < count; i++) {
             tCharBolt* bolt = list[i];
             if (!bolt->mName)
@@ -1185,9 +1186,9 @@ void cFEStateCharEquip::refreshMenu(int reset, int select)
             else
                 mpMenu->setScrollableMenu(mNumItems);
         }
-        bool equipping = mEquipMode == 1;
+        bool inStore = mEquipMode == kEQUIP_STORE;
         int rows;
-        if (equipping)
+        if (inStore)
             rows = drawBuyRows();
         else
             rows = drawEquipRows();

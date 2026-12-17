@@ -11,7 +11,7 @@ class cPS2GraphicsMan;
 
 // One strip of a grid mesh's packed vertex data (unnamed). Size 0x10.
 struct tGridStrip {
-    /* 0x0 */ int Unknown0;
+    /* 0x0 */ int cnt;     // the strip length (July 17 assert "pAStrip->cnt == m_StripLen")
     /* 0x4 */ short* Verts;   // 16-bit fixed point (PackVertex)
     /* 0x8 */ short* Uvs;     // 4.12 fixed point (PackUv)
     /* 0xC */ short* Colours; // RGBA 5551 (PackColour)

@@ -4900,7 +4900,7 @@ void cPS2GridMesh::Update(t3Vector* verts)
     int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tGridStrip* dest = &Strips[buffer][strip];
+        tGridStrip* pAStrip = &Strips[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4909,8 +4909,8 @@ void cPS2GridMesh::Update(t3Vector* verts)
             t3Vector* lower = &verts[nextRow];
             t3Vector* upper = &verts[row];
             do {
-                PackVertex(dest->Verts, k, *upper);
-                PackVertex(dest->Verts, k + 1, *lower);
+                PackVertex(pAStrip->Verts, k, *upper);
+                PackVertex(pAStrip->Verts, k + 1, *lower);
                 k += 2;
                 upper++;
                 lower++;
@@ -4930,7 +4930,7 @@ void cPS2GridMesh::Update(t2Vector* uvs)
     int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
         int width = m_iWidth;
-        tGridStrip* dest = &Strips[buffer][strip];
+        tGridStrip* pAStrip = &Strips[buffer][strip];
         int row = strip * width;
         int nextRow = row + width;
         int k = 0;
@@ -4939,8 +4939,8 @@ void cPS2GridMesh::Update(t2Vector* uvs)
             t2Vector* lower = reinterpret_cast<t2Vector*>((nextRow << 3) + reinterpret_cast<int>(uvs));
             t2Vector* upper = reinterpret_cast<t2Vector*>((row << 3) + reinterpret_cast<int>(uvs));
             do {
-                PackUv(dest->Uvs, k, *upper);
-                PackUv(dest->Uvs, k + 1, *lower);
+                PackUv(pAStrip->Uvs, k, *upper);
+                PackUv(pAStrip->Uvs, k + 1, *lower);
                 k += 2;
                 upper++;
                 lower++;
@@ -4959,7 +4959,7 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
 {
     int buffer = m_ActiveHandle == 0;
     for (int strip = 0; strip < m_iNumStrip; strip++) {
-        tGridStrip* dest = &Strips[buffer][strip];
+        tGridStrip* pAStrip = &Strips[buffer][strip];
         int width = m_iWidth;
         int row = strip * width;
         int nextRow = row + width;
@@ -4975,10 +4975,10 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours)
             tARGB* colour =
                 reinterpret_cast<tARGB*>(row * static_cast<int>(sizeof(tARGB)) + reinterpret_cast<int>(colours));
             do {
-                PackColour(dest->Colours, k, *colour);
-                PackVertex(dest->Verts, k, *vert);
-                PackColour(dest->Colours, k + 1, *nextColour);
-                PackVertex(dest->Verts, k + 1, *nextVert);
+                PackColour(pAStrip->Colours, k, *colour);
+                PackVertex(pAStrip->Verts, k, *vert);
+                PackColour(pAStrip->Colours, k + 1, *nextColour);
+                PackVertex(pAStrip->Verts, k + 1, *nextVert);
                 k += 2;
                 vert++;
                 colour++;
@@ -5005,17 +5005,17 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
     int buffer = m_ActiveHandle == 0;
     int strip;
     for (strip = 0; strip < m_iNumStrip; strip++) {
-        tGridStrip* dest = &Strips[buffer][strip];
+        tGridStrip* pAStrip = &Strips[buffer][strip];
         int row = strip * m_iWidth;
         int nextRow = row + m_iWidth;
         int k = 0;
         for (int i = 0; i < m_iWidth; i++) {
-            PackUv(dest->Uvs, k, uvs[row]);
-            PackColour(dest->Colours, k, colours[row]);
-            PackVertex(dest->Verts, k, verts[row]);
-            PackUv(dest->Uvs, k + 1, uvs[nextRow]);
-            PackColour(dest->Colours, k + 1, colours[nextRow]);
-            PackVertex(dest->Verts, k + 1, verts[nextRow]);
+            PackUv(pAStrip->Uvs, k, uvs[row]);
+            PackColour(pAStrip->Colours, k, colours[row]);
+            PackVertex(pAStrip->Verts, k, verts[row]);
+            PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+            PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+            PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
             k += 2;
             row++;
             nextRow++;
@@ -5025,17 +5025,17 @@ void cPS2GridMesh::Update(t3Vector* verts, tARGB* colours, t2Vector* uvs)
     if (first) {
         buffer = 0;
         for (strip = 0; strip < m_iNumStrip; strip++) {
-            tGridStrip* dest = &Strips[buffer][strip];
+            tGridStrip* pAStrip = &Strips[buffer][strip];
             int row = strip * m_iWidth;
             int nextRow = row + m_iWidth;
             int k = 0;
             for (int i = 0; i < m_iWidth; i++) {
-                PackUv(dest->Uvs, k, uvs[row]);
-                PackColour(dest->Colours, k, colours[row]);
-                PackVertex(dest->Verts, k, verts[row]);
-                PackUv(dest->Uvs, k + 1, uvs[nextRow]);
-                PackColour(dest->Colours, k + 1, colours[nextRow]);
-                PackVertex(dest->Verts, k + 1, verts[nextRow]);
+                PackUv(pAStrip->Uvs, k, uvs[row]);
+                PackColour(pAStrip->Colours, k, colours[row]);
+                PackVertex(pAStrip->Verts, k, verts[row]);
+                PackUv(pAStrip->Uvs, k + 1, uvs[nextRow]);
+                PackColour(pAStrip->Colours, k + 1, colours[nextRow]);
+                PackVertex(pAStrip->Verts, k + 1, verts[nextRow]);
                 k += 2;
                 row++;
                 nextRow++;
@@ -5294,7 +5294,7 @@ void cPS2GridMesh::BuildPacket(int numStrip, int stripLen, tGridStrip* strips, c
             int vertex = j * stripLen;
             strips[strip].Uvs = uvs + vertex * 2;
             strips[strip].Colours = colours + vertex;
-            strips[strip].Unknown0 = stripLen;
+            strips[strip].cnt = stripLen;
             strips[strip].Verts = verts + vertex * 3;
             strip++;
         }
