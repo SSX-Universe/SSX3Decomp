@@ -137,8 +137,8 @@ public:
     /* 0x4 */ tBucketHeader* Buckets;
 };
 
-// The one object bucket manager (name not from the PSP build).
-extern cBucketMan TheBucketMan;
+// The one object bucket manager (PSP DWARF name gBucketMan).
+extern cBucketMan gBucketMan;
 
 // Inline bodies (their out-of-line copies are in inline/objnode_360700).
 // Empty in the base class (slot name from the PSP vtable).

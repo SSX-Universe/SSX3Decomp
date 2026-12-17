@@ -35,7 +35,7 @@ int cBEMissionInterface::getTotalCollectForMnt(unsigned int kind) const
 {
     int total = 0;
     for (int i = 0; i < 17; i++) {
-        total += cBELibrary::locationCollectibles[i][kind];
+        total += cBELibrary::secCollectibles[i][kind];
     }
     return total;
 }
@@ -45,7 +45,7 @@ INCLUDE_ASM("be/beintmission", getTotalCollectByType__C19cBEMissionInterfaceUi);
 #ifdef SKIP_ASM
 int cBEMissionInterface::getTotalCollectByType(unsigned int kind) const
 {
-    return cBELibrary::locationCollectibles[cBELibrary::raceDB.iLocationIdx][kind];
+    return cBELibrary::secCollectibles[cBELibrary::raceDB.iLocationIdx][kind];
 }
 #endif
 
@@ -55,7 +55,7 @@ int cBEMissionInterface::getTotalCollectForSection(eBELocationID location) const
 {
     int total = 0;
     for (int kind = 0; kind < 1; kind++) {
-        total += cBELibrary::locationCollectibles[location][kind];
+        total += cBELibrary::secCollectibles[location][kind];
     }
     return total;
 }
@@ -69,7 +69,7 @@ int cBEMissionInterface::getTotalCollectForPeak(eBEPeakID peak) const
     for (int kind = 0; kind < 1; kind++) {
         for (int i = 0; i < 22; i++) {
             if (cBELibrary::locationDB[i].segmentID == peak) {
-                total += cBELibrary::locationCollectibles[i][kind];
+                total += cBELibrary::secCollectibles[i][kind];
             }
         }
     }

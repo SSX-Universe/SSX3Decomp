@@ -173,13 +173,13 @@ void cReplay::saveBucket(cReplayFramePtr* data, const int bucket)
 {
     tNumObj num;
     num.clear();
-    cObjNode* node = TheBucketMan.first(bucket);
-    for (; node; node = TheBucketMan.next(node, bucket)) {
+    cObjNode* node = gBucketMan.first(bucket);
+    for (; node; node = gBucketMan.next(node, bucket)) {
         num.Count++;
     }
     data->write(reinterpret_cast<const char*>(&num), sizeof(num));
     if (num.Count > 0) {
-        for (node = TheBucketMan.first(bucket); node; node = TheBucketMan.next(node, bucket)) {
+        for (node = gBucketMan.first(bucket); node; node = gBucketMan.next(node, bucket)) {
             node->writeToReplayFrame(data);
         }
     }
@@ -194,12 +194,12 @@ void cReplay::saveDeadBucket(cReplayFramePtr* data)
     tNumObj num;
     num.clear();
     cObjNode* node;
-    for (node = TheBucketMan.first(8); node; node = TheBucketMan.next(node, 8)) {
+    for (node = gBucketMan.first(8); node; node = gBucketMan.next(node, 8)) {
         num.Count++;
     }
     data->write(reinterpret_cast<const char*>(&num), sizeof(num));
     if (num.Count > 0) {
-        for (node = TheBucketMan.first(8); node; node = TheBucketMan.next(node, 8)) {
+        for (node = gBucketMan.first(8); node; node = gBucketMan.next(node, 8)) {
             tResourceID id = static_cast<cInstanceNode*>(node)->Instance->m_RID;
             data->write(reinterpret_cast<const char*>(&id), sizeof(id));
         }
@@ -229,9 +229,9 @@ INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 // Puts the game back to the state saveFrame wrote into the block.
 void cReplay::restoreFrame(cReplayFramePtr* data)
 {
-    TheBucketMan.mergeBucket(1);
-    TheBucketMan.purgeBucket(1);
-    TheBucketMan.purgeBucket(8);
+    gBucketMan.mergeBucket(1);
+    gBucketMan.purgeBucket(1);
+    gBucketMan.purgeBucket(8);
     cWorld::m_pTheWorld->resetMap();
     data->readRewind();
     unsigned int seed[6];
@@ -269,7 +269,7 @@ void cReplay::restoreBucket(int bucket, cReplayFramePtr* data)
     for (int i = 0; i < header[0]; i++) {
         restoreObject(bucket, data);
     }
-    TheBucketMan.mergeBucket(bucket);
+    gBucketMan.mergeBucket(bucket);
 }
 #endif
 
@@ -277,7 +277,7 @@ INCLUDE_ASM("replay/frame", applyBucket__7cReplayi);
 #ifdef SKIP_ASM
 void cReplay::applyBucket(int bucket)
 {
-    for (cObjNode* node = TheBucketMan.first(bucket); node; node = TheBucketMan.next(node, bucket)) {
+    for (cObjNode* node = gBucketMan.first(bucket); node; node = gBucketMan.next(node, bucket)) {
         node->apply();
     }
 }

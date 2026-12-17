@@ -903,46 +903,47 @@ cPathArrowMenu::cPathArrowMenu()
 
 INCLUDE_ASM("main/visualeffectsmenu", __22cVisualEffectsMainMenu);
 #ifdef SKIP_ASM
-// The sub-menu objects have no known names. They are defined here so that the static initialiser
+// The sub-menu objects, with their PSP names (the debug map's __RenderTogglesMenu .. __PathArrowMenu, same order).
+// They are defined here so that the static initialiser
 // (func_0024E8D8) builds them, after cfm_sav.h's colours.
-cRenderTogglesMenu gRenderTogglesMenu;
-cVisualEffectsTestMenu gVisualEffectsTestMenu;
-cLightGlowMenu gLightGlowMenu;
-cPlantsMenu gPlantsMenu;
-cDepthFogMenu gDepthFogMenu;
-cHeightFogMenu gHeightFogMenu;
-cDetailSystemMenu gDetailSystemMenu;
-cScreenTintMenu gScreenTintMenu;
-cShadowMenu gShadowMenu;
-cSnowSurfaceMenu gSnowSurfaceMenu;
-cBoardTrailMenu gBoardTrailMenu;
-cFlagsMenu gFlagsMenu;
-cPowerUpFXTogglesMenu gPowerUpFXTogglesMenu;
-cSnowfallTogglesMenu gSnowfallTogglesMenu;
-cSplashTogglesMenu gSplashTogglesMenu;
-cTubeMenu gTubeMenu;
-cPathArrowMenu gPathArrowMenu;
+cRenderTogglesMenu __RenderTogglesMenu;
+cVisualEffectsTestMenu __VisualEffectsTestMenu;
+cLightGlowMenu __LightGlowMenu;
+cPlantsMenu __PlantsMenu;
+cDepthFogMenu __DepthFogMenu;
+cHeightFogMenu __HeightFogMenu;
+cDetailSystemMenu __DetailSystemMenu;
+cScreenTintMenu __ScreenTintMenu;
+cShadowMenu __ShadowMenu;
+cSnowSurfaceMenu __SnowSurfaceMenu;
+cBoardTrailMenu __BoardTrailMenu;
+cFlagsMenu __FlagsMenu;
+cPowerUpFXTogglesMenu __PowerUpFXTogglesMenu;
+cSnowfallTogglesMenu __SnowfallTogglesMenu;
+cSplashTogglesMenu __SplashTogglesMenu;
+cTubeMenu __TubeMenu;
+cPathArrowMenu __PathArrowMenu;
 
 cVisualEffectsMainMenu::cVisualEffectsMainMenu()
     : TitleItem("Visual Effects Main Menu"),
       SpaceItem(40),
-      RenderTogglesItem(&gRenderTogglesMenu, "Render Toggles"),
-      VisualEffectsTestItem(&gVisualEffectsTestMenu, "Visual Effects Test"),
-      LightGlowItem(&gLightGlowMenu, "Light Glow"),
-      PlantsItem(&gPlantsMenu, "Plants"),
-      DepthFogItem(&gDepthFogMenu, "Depth Fog"),
-      HeightFogItem(&gHeightFogMenu, "Height Fog"),
-      DetailSystemItem(&gDetailSystemMenu, "Detail System"),
-      ScreenTintItem(&gScreenTintMenu, "Screen Tint"),
-      ShadowItem(&gShadowMenu, "Shadow"),
-      SnowSurfaceItem(&gSnowSurfaceMenu, "Snow Surface"),
-      BoardTrailItem(&gBoardTrailMenu, "Board Trail"),
-      FlagsItem(&gFlagsMenu, "Flags"),
-      PowerUpFXTogglesItem(&gPowerUpFXTogglesMenu, "Power Up Effects Toggles"),
-      SnowfallTogglesItem(&gSnowfallTogglesMenu, "Snowfall Test Effects"),
-      SplashTogglesItem(&gSplashTogglesMenu, "Camera Snow Splash Effects"),
-      TubeItem(&gTubeMenu, "Tube Effects"),
-      PathArrowItem(&gPathArrowMenu, "Path Arrow Effects")
+      RenderTogglesItem(&__RenderTogglesMenu, "Render Toggles"),
+      VisualEffectsTestItem(&__VisualEffectsTestMenu, "Visual Effects Test"),
+      LightGlowItem(&__LightGlowMenu, "Light Glow"),
+      PlantsItem(&__PlantsMenu, "Plants"),
+      DepthFogItem(&__DepthFogMenu, "Depth Fog"),
+      HeightFogItem(&__HeightFogMenu, "Height Fog"),
+      DetailSystemItem(&__DetailSystemMenu, "Detail System"),
+      ScreenTintItem(&__ScreenTintMenu, "Screen Tint"),
+      ShadowItem(&__ShadowMenu, "Shadow"),
+      SnowSurfaceItem(&__SnowSurfaceMenu, "Snow Surface"),
+      BoardTrailItem(&__BoardTrailMenu, "Board Trail"),
+      FlagsItem(&__FlagsMenu, "Flags"),
+      PowerUpFXTogglesItem(&__PowerUpFXTogglesMenu, "Power Up Effects Toggles"),
+      SnowfallTogglesItem(&__SnowfallTogglesMenu, "Snowfall Test Effects"),
+      SplashTogglesItem(&__SplashTogglesMenu, "Camera Snow Splash Effects"),
+      TubeItem(&__TubeMenu, "Tube Effects"),
+      PathArrowItem(&__PathArrowMenu, "Path Arrow Effects")
 {
     addItem(&RenderTogglesItem, -1);
     addItem(&VisualEffectsTestItem, -1);

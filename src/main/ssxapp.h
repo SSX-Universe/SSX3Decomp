@@ -115,9 +115,10 @@ extern cSSXApp* SSXApp;
 extern bool EnableOnline;
 // Loads the IOP modules for the network adaptor, modem, USB keyboard and DirtySock, and sets EnableOnline.
 void initOnline();
-// The model, rewards and character texture big files initload adds (see docs/unnamed_symbols.md).
-extern const char* kpCharModelBigFile;
-extern const char* kpRewardModelBigFile;
+// The model, rewards and character texture big files initload adds. kpModelBigFile and kpRewardsBigFile are the
+// PSP names (function-local statics of cSSXApp::initload there).
+extern const char* kpModelBigFile;
+extern const char* kpRewardsBigFile;
 extern const char* kTextureBigFileNames[11];
 // Adds one more big file of its own (unnamed).
 void loadOverlayBig();

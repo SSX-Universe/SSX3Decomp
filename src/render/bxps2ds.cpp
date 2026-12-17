@@ -488,13 +488,13 @@ void cPS2DeferManager::BuildChain(unsigned long** chain, unsigned int* head, cha
             for (tDeferEntry* entry = SortSlots[i].Head; entry != 0; entry = entry->mImmState) {
                 short id = static_cast<short>(entry->TexKey.Value);
                 if (id >= 0) {
-                    gTexUsage[id].Frame = index;
-                    gTexUsage[id].Count++;
+                    mTexStats[id].Frame = index;
+                    mTexStats[id].Count++;
                 }
                 id = static_cast<short>(entry->TexKey.Value >> 16);
                 if (id >= 0) {
-                    gTexUsage[id].Frame = index;
-                    gTexUsage[id].Count++;
+                    mTexStats[id].Frame = index;
+                    mTexStats[id].Count++;
                 }
                 index++;
             }
@@ -711,14 +711,14 @@ void cPS2DeferManager::SetupDrawState(const cDrawStateList* drawStateList, int u
 
 INCLUDE_ASM("render/bxps2ds", RadixSortSlots__16cPS2DeferManager);
 #ifdef SKIP_ASM
-extern tDeferSortSlot gRadixSortBuffer[]; // the radix sort's second buffer (no source name)
+extern tDeferSortSlot temparray[]; // the radix sort's second buffer (July 17 assert "dst == temparray")
 
 // Unnamed: sorts the used sort slots by their keys (a radix sort, a byte at a time).
 void cPS2DeferManager::RadixSortSlots()
 {
     tScratchpadRing* ring = SPRMan;
     tDeferSortSlot* src = SortSlots;
-    tDeferSortSlot* dst = gRadixSortBuffer;
+    tDeferSortSlot* dst = temparray;
     int count = NumSortSlots;
     int (*counts)[257] = reinterpret_cast<int (*)[257]>(ring->GetBuffer(0, -1, 0));
     int i;

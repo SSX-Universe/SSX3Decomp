@@ -20,8 +20,6 @@ struct tBETrackRewardDB {
     /* 0x04 */ int Cash[4];
 };
 
-extern tBEAttribcostDB kAttributeCostTable[10];
-extern tBETrackRewardDB kEventMedalCashTable[17];
 
 // Back-end interface to the riders' money. Only the members decompiled so far are declared.
 class cBEEconInterface : public cBEInterface {

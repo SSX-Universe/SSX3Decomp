@@ -304,8 +304,8 @@ void cGame::load()
         cGameComm::mGameComm->syncGame();
     }
     static_cast<cBEBoltInterface*>(cBE::getBE()->getInterface(kInt_Unknown9))->equipFlaggedBolts();
-    TheBucketMan.init(9);
-    TheBucketMan.setsortflag(1);
+    gBucketMan.init(9);
+    gBucketMan.setsortflag(1);
     gCamTriggerMan.init();
     StreamPause = cStreamPause::construct();
     OcclusionMan = new ("OcclusionMan", 0x20000000, 0) cOcclusionMan;
@@ -521,8 +521,8 @@ void cGame::purge()
     gPaths.purgePaths();
     BXNash->purgeTheAIFwdDiffCache();
     delete MenuSys;
-    TheBucketMan.mergeBucket(1);
-    TheBucketMan.purge();
+    gBucketMan.mergeBucket(1);
+    gBucketMan.purge();
     delete WScriptMan;
     delete Unknown38;
     delete Unknown3C;
@@ -588,7 +588,7 @@ void cGame::resetWorld()
 {
     getPlaybackMan()->restart();
     WScriptMan->initMissions();
-    cBucketMan& buckets = TheBucketMan;
+    cBucketMan& buckets = gBucketMan;
     buckets.mergeBucket(1);
     buckets.purgeBucket(1);
     buckets.purgeBucket(8);
@@ -605,7 +605,7 @@ INCLUDE_ASM("main/game", partialRestart__5cGame);
 // Restarts the run in place, keeping the loaded world.
 void cGame::partialRestart()
 {
-    cBucketMan* buckets = &TheBucketMan;
+    cBucketMan* buckets = &gBucketMan;
     PlaybackMan->restart();
     WScriptMan->initMissions();
     buckets->mergeBucket(1);
@@ -662,7 +662,7 @@ INCLUDE_ASM("main/game", sectionUnloading__5cGameUi);
 void cGame::sectionUnloading(unsigned int section)
 {
     cRailManNode::unloadSection(section);
-    cBucketMan& buckets = TheBucketMan; // retail takes the address before the other calls
+    cBucketMan& buckets = gBucketMan; // retail takes the address before the other calls
     TheCrowdMan2d->removeSection(section);
     TheCrowdMan3d->removeSection(section);
     cMultiParticleMan::TheMultiParticleMan->unloadSection(section);
@@ -735,7 +735,7 @@ INCLUDE_ASM("main/game", renderBuckets__5cGame);
 #ifdef SKIP_ASM
 void cGame::renderBuckets()
 {
-    cBucketMan& buckets = TheBucketMan;
+    cBucketMan& buckets = gBucketMan;
     for (int i = 0; i < 6; i++) {
         buckets.renderBucket(gRenderBuckets[i]);
     }
@@ -870,7 +870,7 @@ inline void cGame::updateAI()
     if (!InputSync || InputSync->aiinputready()) {
         if (mCurrentStateID == 3) {
             updateState();
-            TheBucketMan.mergeBucket(1);
+            gBucketMan.mergeBucket(1);
         } else {
             updateState();
         }
@@ -892,32 +892,32 @@ inline void cGame::updateAI()
     }
     if (!frozen) {
         if (!cPauseState::isPaused(2)) {
-            TheBucketMan.updateBucket(1);
+            gBucketMan.updateBucket(1);
         }
-        TheBucketMan.updateBucket(5);
-        TheBucketMan.updateBucket(6);
+        gBucketMan.updateBucket(5);
+        gBucketMan.updateBucket(6);
         if (!cPauseState::isPaused(2)) {
-            TheBucketMan.applyBucket(1);
+            gBucketMan.applyBucket(1);
         }
         AI->update();
         if (!cPauseState::isPaused(0x10)) {
-            TheBucketMan.updateBucket(2);
+            gBucketMan.updateBucket(2);
         }
         if (!cPauseState::isPaused(4)) {
-            TheBucketMan.updateBucket(3);
+            gBucketMan.updateBucket(3);
         }
         WScriptMan->update();
         Unknown38->update();
         Unknown3C->update();
         MultiParticleMan->update();
-        TheBucketMan.mergeBucket(1);
+        gBucketMan.mergeBucket(1);
     } else {
-        TheBucketMan.updateBucket(5);
+        gBucketMan.updateBucket(5);
         if (!cPauseState::isPaused(4)) {
-            TheBucketMan.updateBucket(3);
+            gBucketMan.updateBucket(3);
         }
     }
-    TheBucketMan.updateBucket(4);
+    gBucketMan.updateBucket(4);
     if (!Replay->isPlayback() || !Replay->isPlaybackInput()) {
         ViewMan->updateAll();
     }
