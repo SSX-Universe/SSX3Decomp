@@ -62,6 +62,43 @@ The bodies normally go in the header. Some callers only match when the inline bo
   events need the definitions before `setupman.h`. In `setupman_269008` the implicit ready and unready
   destructors call the copy of `online::Event::~Event` at 0x00267E18. Keeping the definition out of
   this unit reproduces that call. The original header boundary is unknown.
+- `ps2graphicsman_3950C0`: the `sViewportStack` assignment, the `cPS2GraphicsMan` constructor and
+  `updateNetMat`. Retail calls them (`PushViewport`, `cGraphicsMan::construct`, `GetNetMatrix`), and from
+  render/ps2graphicsman.h GCC inlines them there. The unit includes eamath.h before the header so that the view
+  inlines (`SetView`, `RotateView`) can inline `t4Matrix::rotate`.
+- `ps2defermanager_394D50`: the `cPS2DeferManager` constructor (`cPS2GraphicsMan::Init` calls it) and `Find`.
+- `festatenetbase_1DE7B0`: the `cFEStateNet` constructor. In the header it is inlined into the derived net
+  screens' constructors (fe/festatenetconfig, festatenetcreate, festatenetmessenger, ...), which changes their code.
+- `lobbyman_268890`: the `tUnknownNetAccount` constructor and `~BuddyMan` (callers need the call).
+- `movieplayer_42E278`: the `RCMP::DECODER` allocation operators, `GetCodecIData`, `HasCodec`, `~RCMP_SYSTEM` and
+  `AV_MS_TIMER::Update`, so that rcmpbase and the player don't inline them.
+- `handplantmotion_141320`, `wipeoutcontrol_142228`: the constructors (`cRiderHandler`'s constructor drops from
+  97.9% to 68.6% when it can inline them).
+
+Other bodies stay in their units because they aren't the unit header's inlines:
+
+- **Copies of another header's inline.** Retail emitted the copy in this unit's run, but this unit is the
+  `#pragma implementation` of a different header, and the copy's own header is implemented elsewhere (moving
+  the body there would emit it in the wrong unit): `cOVStateHUD1P`'s and `cOVStateHiScoreList`'s constructors and
+  destructors and `cUIIcon::tAttrIcon` (ovstatehud_21CBA0), `cOVState_AUTOSAVE` and `cOVStateTrophy`
+  (ovstateautosave_222218), `cUIText::tAttrText` and `cUITextScroll::tAttrTextScroll` (uilistbox_3A65A0),
+  `cUIIcon::tAttrIcon` again (uiicon_3A4DF0), `cPS2TexMan::ClearActiveTextures` (ps2gridmesh_396108),
+  `cTransitionMan::GetViewIndex` (splashfx_2F7F90), `cPadDevice::numActuators`/`setActuator` (padcache_327800,
+  paddevice.h is implemented by input/ps2pad), `cGridMesh::SetScale` (flagnode_394B68, flagnode.h is implemented
+  by flagnode_2F82E0/361750), `cRiderState`'s implicit constructor (rider_140738).
+- **Unknown-owner placeholders**: `func_XXXXXXXX(char* self, ...)` getters and empty `func_XXXXXXXX()` bodies whose
+  class isn't known yet (splashfx, uisound, trickboostfx, gamestate, game_243838, ps2sonycodec, ps2gridmesh,
+  uiengine_1411A8, debugfe_1DC900, festaterewards, rollermodifier, railslidemotion, speechsys, snowfall, plants,
+  punchfx, fecustom, wscripttask), and free helpers standing in for one (uiscreen's `setUpHighlight`/
+  `setDownHighlight`, uilistbox's `InitUIStateFlags`, particle's ring readers, radarriderinfo's
+  `isHUDTrackerShown`). They move to their class's header once the class is named.
+- **Real code**: `cOVStateHUD1P`'s render helpers (ovstatehud_21CBA0), `cGame::update*` (game_244240, the inline
+  definitions of main/game.cpp), `cDangerMan` (dangerman_1441A0), `FocusCallback::operator()` (focusbox_144368),
+  `nash::CellKey::iscrossingbox` (nash_328360), `cPS2GraphicsMan::InitCharMatrices` and
+  `SetBlendMatrices` (ps2graphicsman_396B40, no pragma), menu's `compareItems` (menu_2D39F8).
+- **Template instantiations**: the `template class ...;` / `template ... ;` lines of memblockman_3200E8,
+  ssxscriptengine_283C20, the debugfe units, bxvector and bxlist emit the copies; the template bodies are in the
+  headers. debugfe_1DAAC8 still defines `setpersonas` (it reads `LobbyMan` fields).
 
 ## Later
 
