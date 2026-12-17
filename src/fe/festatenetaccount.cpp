@@ -1935,9 +1935,9 @@ void cFEUseExistingAccount::setupHelp(cUIState* state)
     popup->setNumHelpOptions(3);
     popup->muiScreenName = GetHashValue32("kT_HELP204UseAnotherAccount");
     popup->setDescription(0, GetHashValue32("kT_HELP204UseAnotherAccountMessage"));
-    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    popup->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    popup->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    popup->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    popup->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -2443,10 +2443,10 @@ void cFEStateSelectPersona::setupHelp(cUIState* state)
     popup->muiScreenName = GetHashValue32("kT_HELP220Persona");
     popup->setDescription(0, GetHashValue32("kT_HELP220CreateName"));
     popup->setDescription(1, GetHashValue32("kT_HELP220SelectName"));
-    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    popup->setOption(1, GetHashValue32("kT_HELP220DeleteName"), 2);
-    popup->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    popup->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    popup->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    popup->setOption(1, GetHashValue32("kT_HELP220DeleteName"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    popup->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    popup->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 

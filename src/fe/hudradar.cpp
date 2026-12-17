@@ -183,10 +183,10 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(2);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(GM_DEPTH_ALWAYS);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(20);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(5);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
 
     float windowStart = myDistance - 5000.0f;
@@ -563,10 +563,10 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(2);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(GM_DEPTH_ALWAYS);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(20);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(5);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
 
     // The line.

@@ -1615,9 +1615,9 @@ void cFEStateOnlineCharacterSelect::setupHelp(cUIState* popup)
     help->setNumHelpOptions(3);
     help->muiScreenName = GetHashValue32("kT_HELP245SelectCharacter");
     help->setDescription(0, GetHashValue32("kT_HELP245SelectCharacterMessage"));
-    help->setOption(0, GetHashValue32("kT_HELP245ChangeCharacter"), 4);
-    help->setOption(1, GetHashValue32("kT_HELP245SelectCharacterButton"), 0);
-    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELP245ChangeCharacter"), cFEStateNetHelpPopup::eHelpObjectType_HArrows);
+    help->setOption(1, GetHashValue32("kT_HELP245SelectCharacterButton"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -2197,12 +2197,12 @@ void cFEStateChatRoom::setupHelp(cUIState* popup)
     help->setNumHelpOptions(6);
     help->muiScreenName = GetHashValue32("kT_HELP235ChatRoom");
     help->setDescription(0, GetHashValue32("kT_HELP235InitiateChallenge"));
-    help->setOption(0, GetHashValue32("kT_HELP235ChangePlayer"), 3);
-    help->setOption(1, GetHashValue32("kT_HELP235PlayerOptions"), 0);
-    help->setOption(2, GetHashValue32("kT_HELP235TypeMessages"), 6);
-    help->setOption(3, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->setOption(5, GetHashValue32("kT_HELP235ScrollChat"), 8);
+    help->setOption(0, GetHashValue32("kT_HELP235ChangePlayer"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELP235PlayerOptions"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(2, GetHashValue32("kT_HELP235TypeMessages"), cFEStateNetHelpPopup::eHelpObjectType_L1);
+    help->setOption(3, GetHashValue32("kT_BTNEAMessenger"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
+    help->setOption(5, GetHashValue32("kT_HELP235ScrollChat"), cFEStateNetHelpPopup::eHelpObjectType_Analog);
 }
 #endif
 

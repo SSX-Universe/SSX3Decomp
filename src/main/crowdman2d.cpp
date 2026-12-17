@@ -246,12 +246,12 @@ void cCrowdMan2d::renderFlashes()
                 graphics->PushDrawState();
                 *graphics->CurrentDrawState() = sDrawState::s_defaultDrawState;
                 graphics->SetTexture(graphics->getEffectTexMap(65), 0);
-                graphics->SetTextureClamp(3, 0);
-                graphics->SetDepthMask(1);
-                graphics->SetPixelTest(0, 0, 0x14);
-                graphics->SetAlphaSort(1, 0);
+                graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV, 0);
+                graphics->SetDepthMask(GM_ZMASK_ON);
+                graphics->SetPixelTest(GM_DEPTH_GREATER, GM_ATEST_NONE, 0x14);
+                graphics->SetAlphaSort(GM_SORT_TRANSPARENT, 0);
                 graphics->SetDrawLayer(4);
-                graphics->SetBlendMode(7);
+                graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE);
             }
             graphics->DrawSprite(mFlashes[i].Position, size, uv0, uv1, colour);
         }

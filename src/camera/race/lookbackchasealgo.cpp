@@ -54,10 +54,10 @@ void cLookBackChaseAlgorithm::update()
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, cfm_sav::Camera_Chase_LookBack_Pullback_kStoppedDistance_LOOKBACK, 0.0f, 76.68663f, 0.0f, 1.7668397f, 0.92397803f, 0.907415f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_LookBack_Pullback_kStoppedDistance_LOOKBACK, 0.0f, cfm_sav::Camera_Chase_LookBack_Pullback_kBackReduceSpeed_LOOKBACK, 0.0f, cfm_sav::Camera_Chase_LookBack_Pullback_kBoostBleed_LOOKBACK, cfm_sav::Camera_Chase_LookBack_Pullback_kDistHistoryAccel_LOOKBACK, cfm_sav::Camera_Chase_LookBack_Pullback_kDistHistoryDecel_LOOKBACK);
     updateDropWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_LookBack_Drop_kDefaultSpeedDropRise_LOOKBACK, 0.0f, 0.0f, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
     updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_LookBack_FOV_kDefaultViewScalar_LOOKBACK, 1.0f, 0.95f);
-    updateCamTargetLate(setup, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUpDefault_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUp_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetCrouchCorrection_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetBoostUp_LOOKBACK, 0.9241908f);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUpDefault_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUp_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetCrouchCorrection_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetBoostUp_LOOKBACK, cfm_sav::Camera_Chase_LookBack_TargetHeight_kTargetUpSmoothness_LOOKBACK);
     updateSlowSpeedCam(setup, 15.0f, 1.5f, 1.5f);
     updateLateralShift(setup, cfm_sav::Camera_Chase_LookBack_LateralShift_kLateralShift_LOOKBACK, cfm_sav::Camera_Chase_LookBack_LateralShift_kLateralShiftTarget_LOOKBACK);
     t4Vector look = CamTargetPos - Position;
@@ -77,7 +77,7 @@ void cLookBackChaseAlgorithm::snap(int subjectID)
 {
     if (subjectID == Target->getRider()->getAIIndex()) {
         cLookAtChaseAlgorithm::snap(subjectID);
-        setupInitialCamDir(559.744f, 300.0f);
+        setupInitialCamDir(cfm_sav::Camera_Chase_LookBack_Reset_kDefaultBackDist_LOOKBACK, 300.0f);
         update();
     }
 }

@@ -1195,7 +1195,7 @@ void cFEStateCareerStats::setupHighlightsList()
         sprintf(name, "hlsec%d", i + 1);
         cUIText* trickLine = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (trickLine) {
-            MEM_fill(&scratch.trick, 0, 8);
+            MEM_fill(&scratch.trick, 0, sizeof(scratch.trick));
             scratch.trick.monster = kHighlightMonsterTricks[highlight];
             gGenTrickName(trickText, &scratch.trick, 100);
             sprintf(text, "%s Monster Trick", trickText);

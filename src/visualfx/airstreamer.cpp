@@ -113,17 +113,17 @@ void cAirStreamerFX::render()
         boost = true;
         alpha = 1.0f;
         cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(61), 0);
-        cGraphicsMan::TheGraphicsMan->SetTextureClamp(0);
+        cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         vStart = mVOffset;
     } else {
-        cGraphicsMan::TheGraphicsMan->SetTextureClamp(3);
+        cGraphicsMan::TheGraphicsMan->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(63), 0);
     }
-    cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetAlphaSort(0, 0);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_ON);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER, GM_ATEST_NONE, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetAlphaSort(GM_SORT_OPAQUE, 0);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(8);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(7);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE);
 
     tBxVertex left[52];
     tBxVertex right[52];

@@ -145,7 +145,7 @@ void cHandplantControl::update(const tHandplantCmd& cmd)
         }
     } else if (getMotionState() == MS_Air) {
         int state = AirPredictor->SimState;
-        bool predicting = state == 1 || state == 3;
+        bool predicting = state == cAirPredictor::kSS_SimDone || state == cAirPredictor::kSS_SimCheckObjectsDone;
         if (predicting) {
             float airTime = AirPredictor->TotalAirTime - AirPredictor->CurAirTime;
             if (0.0f < airTime) {

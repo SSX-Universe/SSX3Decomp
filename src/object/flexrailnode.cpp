@@ -161,7 +161,7 @@ void cFlexRailNode::render()
         sFlexRailBasisReady = true;
     }
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(1);
+    graphics->SetBlendMode(GM_SRCxONE__DSTxZERO);
     for (int i = 0; i < NumNodes - 1; i++) {
         int j = 7;
         do {

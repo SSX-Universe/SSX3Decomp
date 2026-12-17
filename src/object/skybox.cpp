@@ -39,9 +39,9 @@ void cSkyBox::render()
             graphics->PushDrawState();
             int layer = graphics->CurrentDrawState()->getDrawLayer();
             graphics->SetDrawLayer(0);
-            graphics->SetTextureClamp(3);
-            graphics->SetDepthMask(1);
-            graphics->SetPixelTest(2, 0, 0x14);
+            graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
+            graphics->SetDepthMask(GM_ZMASK_ON);
+            graphics->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
             if (m_pInstanceSky) {
                 m_pInstanceSky->m_iFlags = (m_pInstanceSky->m_iFlags & ~2u) | 4;
                 graphics->RenderModel(

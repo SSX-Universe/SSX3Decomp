@@ -24,9 +24,27 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual int handleEvent(int event, void* data);
 
+    // The button pictures an option line can show (PSP names and values; the PS2's onWidgetCreate files the icon
+    // widgets under the same indices: "xselect", "ps2triangle", "ps2circle", "updownarrows", "leftrightarrows",
+    // "ps2r1", "ps2l1", "ps2sel", "actrl").
+    enum eHelpObjectType {
+        eHelpObjectType_Invalid = -1,
+        eHelpObjectType_X = 0,
+        eHelpObjectType_Tri = 1,
+        eHelpObjectType_Circle = 2,
+        eHelpObjectType_VArrows = 3,
+        eHelpObjectType_HArrows = 4,
+        eHelpObjectType_R1 = 5,
+        eHelpObjectType_L1 = 6,
+        eHelpObjectType_Sel = 7,
+        eHelpObjectType_Analog = 8,
+        eHelpObjectType_Count = 9,
+    };
+
     // PSP names and layout.
     // PSP names; out of line in retail.
-    void setOption(int index, unsigned int stringID, int object); // an option line and its button picture
+    // An option line and its button picture (an eHelpObjectType).
+    void setOption(int index, unsigned int stringID, int object);
     void setNumHelpOptions(int numOptions);
     void setDescription(int index, unsigned int stringID); // a line of the description
     void setScreenName(unsigned int stringID);
@@ -51,7 +69,7 @@ public:
     /* 0x0AC */ cUIText* mpDescription;
     /* 0x0B0 */ cUIText* mpBottom;
     /* 0x0B4 */ cUIText* mpOptions[7];
-    /* 0x0D0 */ cUIIcon* mpObject[9];
+    /* 0x0D0 */ cUIIcon* mpObject[eHelpObjectType_Count];
     // PSP name and count; the element type is inferred. The PSP element is t3Vector (class 0x148), but the PS2
     // allocation is 0x140, so the seven elements (built with an empty constructor) are at most 10 bytes each.
     /* 0x0F4 */ t2Vector mtObjectInitialPos[7];

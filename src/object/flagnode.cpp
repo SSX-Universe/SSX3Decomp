@@ -317,9 +317,9 @@ void cFlagSet::render()
         // The context in a local gives retail's register order for the mask constants (a literal 0 is 99.23%).
         unsigned int context = 0;
         GrMan->CurrentDrawState()->alphaFix(0xFF, context);
-        GrMan->CurrentDrawState()->blendMode(11);
+        GrMan->CurrentDrawState()->blendMode(GM_SRCxFIX__DSTxONE_MINUS_FIX);
     } else {
-        grMan->CurrentDrawState()->blendMode(5);
+        grMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     }
     for (int i = 0; i < mCurrentNumInstances; i++) {
         tInstanceRecord* instance = mInstances[i];

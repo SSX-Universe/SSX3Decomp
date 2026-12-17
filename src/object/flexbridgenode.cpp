@@ -313,7 +313,7 @@ void cFlexBridgeNode::render()
     }
     const t4Matrix* transform = getRootTransform();
     graphics->PushDrawState();
-    graphics->SetBlendMode(5);
+    graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     if (GridMesh != 0) {
         GridMesh->Render(transform, reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock), 0);
     } else {

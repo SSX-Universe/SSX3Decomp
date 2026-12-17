@@ -11,7 +11,8 @@
 #include "bx/bxutil.h"
 
 // The draw-state blend mode for each emitter BlendMode (July 17 assert and PSP DWARF name; PSP has int[3]).
-int gBlendTable[4] = { 7, 5, 9, 0 };
+int gBlendTable[4] = { GM_SRCxSRC_ALPHA__DSTxONE, GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA, GM_SRCxMINUS_SRC_ALPHA__DSTxONE,
+                       GM_SRCxZERO__DSTxZERO };
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM
@@ -458,8 +459,8 @@ void cStaticEmitter::render()
     int blendMode = gBlendTable[BlendMode];
     graphics->PushDrawState();
     graphics->SetDrawLayer(7);
-    graphics->SetDepthMask(1);
-    graphics->SetPixelTest(0, 0, 0x14);
+    graphics->SetDepthMask(GM_ZMASK_ON);
+    graphics->SetPixelTest(GM_DEPTH_GREATER, GM_ATEST_NONE, 0x14);
     graphics->SetBlendMode(blendMode);
     graphics->SetTexture(GrMan->getEffectTexMap(TextureId + static_cast<int>(mCurrentFlipTexture)), 0);
     graphics->RenderParticleEmitter(Emitter);
@@ -618,9 +619,9 @@ void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* particleData, 
     }
     m_initialized = true;
     mDrawState = sDrawState::s_defaultDrawState;
-    mDrawState.depthMaskMode(1);
-    mDrawState.alphaTestMode(0);
-    mDrawState.alphaSortMode(2);
+    mDrawState.depthMaskMode(GM_ZMASK_ON);
+    mDrawState.alphaTestMode(GM_ATEST_NONE);
+    mDrawState.alphaSortMode(GM_SORT_TRANSLUCENT);
     mDrawState.alphaSortRef(0);
 }
 #endif

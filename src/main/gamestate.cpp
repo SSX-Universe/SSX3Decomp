@@ -192,7 +192,7 @@ void cGFFinishlineState::update()
         break;
     }
     case 1: {
-        if (ScriptEngine->GetNISListState(keNISList_Main) == 1) {
+        if (ScriptEngine->GetNISListState(keNISList_Main) == keNISListState_Loading) {
             return;
         }
         cUIState* overlay = SSXApp->getGame()->getUI()->getStateStack()->findState(GetHashValue32("finishov"));
@@ -317,11 +317,11 @@ void cGFEventStartState::update()
 {
     if (mSubState < keEventStartSubState_WaitNIS) {
         SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_Event);
-        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == 4) {
+        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == keNISListStatePlay_GoingToNext) {
             ScriptEngine->PauseNISList(keNISList_Main, true);
         }
     } else {
-        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == 3) {
+        if (ScriptEngine->GetNISListPlayState(keNISList_Main) == keNISListStatePlay_Paused) {
             ScriptEngine->PauseNISList(keNISList_Main, false);
         }
         SSXApp->getGame()->getLoadIndicator()->Hide(cBXLoadIndicator::keLoadIndicator_Event);
@@ -371,7 +371,7 @@ void cGFEventStartState::update()
         mSubState = keEventStartSubState_WaitNIS;
         break;
     case keEventStartSubState_WaitNIS: {
-        if (ScriptEngine->GetNISListPlayState(keNISList_AuxTransition) != 0) {
+        if (ScriptEngine->GetNISListPlayState(keNISList_AuxTransition) != keNISListStatePlay_Stopped) {
             return;
         }
         if (mpGame->getAI()->NumberOfActorsAllocated > 0) {
@@ -380,13 +380,13 @@ void cGFEventStartState::update()
         if (mpGame->getAI()->NumberOfComputersAllocated > 0) {
             mpGame->getAI()->ComputerRidersActive = true;
         }
-        if (ScriptEngine->GetNISListState(keNISList_Main) == 2) {
+        if (ScriptEngine->GetNISListState(keNISList_Main) == keNISListState_Ready) {
             ScriptEngine->PlayNISList(keNISList_Main, mHasTransitionNIS == false, true);
             return;
         }
         int playState = ScriptEngine->GetNISListPlayState(keNISList_Main);
         int category = ScriptEngine->GetNISListScriptCategory(keNISList_Main, 0);
-        bool playing = playState != 0 && category != keSSXScriptCategory_wcracestartframe;
+        bool playing = playState != keNISListStatePlay_Stopped && category != keSSXScriptCategory_wcracestartframe;
         if (playing) {
             return;
         }
@@ -686,7 +686,7 @@ INCLUDE_ASM("main/gamestate", preloadUpdate__18cGFTrackStartState);
 // True while a NIS list is still loading (state 1).
 static inline int isListLoading(int state)
 {
-    return state == 1;
+    return state == keNISListState_Loading;
 }
 
 // Preloads a track in steps: queues the arrival sequences once the track has loaded, waits for the NIS lists,
@@ -1048,7 +1048,7 @@ void cGFNextHeatState::update()
             if (WaitTicks < 120) {
                 break;
             }
-            if (ScriptEngine->GetNISListState(keNISList_Main) == 1) {
+            if (ScriptEngine->GetNISListState(keNISList_Main) == keNISListState_Loading) {
                 break;
             }
             cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(0);
@@ -1215,7 +1215,8 @@ void cGFUserSelectState::update()
     switch (mCurrState) {
     case US_WAITSTARTNIS: {
         int playState = ScriptEngine->GetNISListPlayState(keNISList_AuxTransition);
-        if (playState != 4 && playState != 5 && playState != 0) {
+        if (playState != keNISListStatePlay_GoingToNext && playState != keNISListStatePlay_GoingToStop
+            && playState != keNISListStatePlay_Stopped) {
             return;
         }
         if (mMode == keUserSelectMode_Lodge) {
@@ -1584,7 +1585,7 @@ INCLUDE_ASM("main/gamestate", update__14cGFPodiumState);
 void cGFPodiumState::update()
 {
     int state = ScriptEngine->GetNISListPlayState(keNISList_Main);
-    bool playing = state != 0 && state != 5;
+    bool playing = state != keNISListStatePlay_Stopped && state != keNISListStatePlay_GoingToStop;
     if (!playing) {
         gotoNextState();
     }

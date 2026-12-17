@@ -177,9 +177,9 @@ void cScreenTint::render()
         graphics->SetViewportOrthographic(left, 0.0f, width, 480.0f, 0.0f, 1.0f, false, false);
         graphics->SetDrawState(sDrawState::s_defaultDrawState);
         graphics->CurrentDrawState()->setDrawLayer(5);
-        graphics->CurrentDrawState()->depthMaskMode(1);
-        graphics->CurrentDrawState()->depthTestMode(2);
-        graphics->CurrentDrawState()->alphaTestMode(0);
+        graphics->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
+        graphics->CurrentDrawState()->depthTestMode(GM_DEPTH_ALWAYS);
+        graphics->CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
         graphics->CurrentDrawState()->alphaTestRef(20);
         graphics->CurrentDrawState()->blendMode(m_blendMode);
         graphics->SetTexture(-1, 0);

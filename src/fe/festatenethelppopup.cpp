@@ -107,23 +107,23 @@ void cFEStateNetHelpPopup::onWidgetCreate(cUIThing* widget)
         mpBottom = static_cast<cUIText*>(widget);
         widget->setWrap(true);
     } else if (widget->getHashName() == GetHashValue32("xselect")) {
-        mpObject[0] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_X] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("ps2triangle")) {
-        mpObject[1] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_Tri] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("ps2circle")) {
-        mpObject[2] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_Circle] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("updownarrows")) {
-        mpObject[3] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_VArrows] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("leftrightarrows")) {
-        mpObject[4] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_HArrows] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("ps2l1")) {
-        mpObject[6] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_L1] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("ps2r1")) {
-        mpObject[5] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_R1] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("actrl")) {
-        mpObject[8] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_Analog] = static_cast<cUIIcon*>(widget);
     } else if (widget->getHashName() == GetHashValue32("ps2sel")) {
-        mpObject[7] = static_cast<cUIIcon*>(widget);
+        mpObject[eHelpObjectType_Sel] = static_cast<cUIIcon*>(widget);
     } else {
         char name[16];
         for (int i = 0; i < 7; i++) {
@@ -242,7 +242,7 @@ void cFEStateNetHelpPopup::clear()
     muiBottomText = 0;
     for (int i = 0; i < 7; i++) {
         muiOptions[i] = 0;
-        meObject[i] = -1;
+        meObject[i] = eHelpObjectType_Invalid;
     }
 }
 #endif

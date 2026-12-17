@@ -544,12 +544,36 @@ void cSSXAudio::ChatterProgram(cRider* Rider, int& Volume, int& Bend)
 {
     float speed = Rider->AudioSpeed;
     AudioTable volTable = {
-        { 0.00024549f, 0.0025536099f, 0.02695501f, 0.1500098f, 0.19995706f },
-        { 0.0f, 101.0f, 61.0f, 0.0f, 0.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterSpeed0,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterSpeed1,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterSpeed2,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterSpeed3,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterVol0,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterVol1,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterVol2,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterVol3,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.05f, 0.1f, 0.15f, 0.2f, 0.25f },
-        { 1.0000762f, 1.2f, 1.5f, 2.0f, 2.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBendSpeed0,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBendSpeed1,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBendSpeed2,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBendSpeed3,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBendSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBend0,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBend1,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBend2,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBend3,
+            cfm_sav::Audio_SFX_Board_Chatter_kBoardChatterBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, speed);
     Bend = (int)(TABLE_Scale(&pitchTable, speed) * 4096.0f);
@@ -664,12 +688,36 @@ void cSSXAudio::HardGlideProgram(cRider* Rider, int& Volume, int& Bend)
     }
     mLastGlide[index] = pressure;
     AudioTable volTable = {
-        { 0.0185f, 0.094604343f, 0.3431811f, 0.70002645f, 1.0f },
-        { 0.0f, 16.0f, 28.0f, 86.0f, 104.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideVol0,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideVol1,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideVol2,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideVol3,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.05f, 0.0f, 0.5f, 0.80544323f, 0.95f },
-        { 1.0f, 0.5f, 0.5f, 0.5f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBendInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBendInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBendInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBendInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBend0,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBend1,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBend2,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBend3,
+            cfm_sav::Audio_SFX_Board_Glide_Hard_kHardBoardGlideBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, pressure);
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
@@ -699,12 +747,36 @@ void cSSXAudio::SoftGlideProgram(cRider* Rider, int& Volume, int& Bend)
     }
     mLastGlide[index] = pressure;
     AudioTable volTable = {
-        { 0.0185f, 0.1f, 0.5f, 0.70002532f, 0.95100772f },
-        { 2.0f, 15.0f, 32.0f, 97.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideVol0,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideVol1,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideVol2,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideVol3,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.15556425f, 1.0f, 0.5f, 0.8f, 0.95f },
-        { 0.99996835f, 0.93587768f, 0.75f, 0.64963967f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBendInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBendInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBendInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBendInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBend0,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBend1,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBend2,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBend3,
+            cfm_sav::Audio_SFX_Board_Glide_Soft_kSoftBoardGlideBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, pressure);
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
@@ -734,12 +806,36 @@ void cSSXAudio::RailGlideProgram(cRider* Rider, int& Volume, int& Bend)
     }
     mLastGlide[index] = pressure;
     AudioTable volTable = {
-        { 0.0185f, 0.1f, 0.5f, 0.6f, 0.95f },
-        { 2.0f, 15.0f, 30.0f, 50.0f, 80.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideVol0,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideVol1,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideVol2,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideVol3,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.05f, 0.2f, 0.5f, 0.8f, 0.95f },
-        { 1.0f, 0.9f, 0.75f, 0.65f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBendInput0,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBendInput1,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBendInput2,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBendInput3,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBend0,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBend1,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBend2,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBend3,
+            cfm_sav::Audio_SFX_Board_Glide_Rail_kRailBoardGlideBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, pressure);
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
@@ -793,12 +889,36 @@ void cSSXAudio::HardCarveProgram(cRider* Rider, int& Volume, int& Bend)
     }
     mLastCarveEdging[index] = carve;
     AudioTable volTable = {
-        { 0.01004235f, 0.25000069f, 0.49990532f, 0.75877541f, 1.0f },
-        { 0.0f, 11.0f, 36.0f, 71.0f, 107.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveInput0,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveInput1,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveInput2,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveInput3,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveVol0,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveVol1,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveVol2,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveVol3,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.0f, 0.0f, 0.49995083f, 0.8f, 1.0f },
-        { 1.0f, 0.5f, 0.5f, 0.5f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBendInput0,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBendInput1,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBendInput2,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBendInput3,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBend0,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBend1,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBend2,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBend3,
+            cfm_sav::Audio_SFX_Board_Carve_Hard_kHardBoardCarveBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, carve);
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
@@ -832,12 +952,36 @@ void cSSXAudio::SoftCarveProgram(cRider* Rider, int& Volume, int& Bend)
     }
     mLastCarveEdging[index] = carve;
     AudioTable volTable = {
-        { 0.01f, 0.250008225f, 0.500005841f, 0.9f, 1.0f },
-        { 0.0f, 49.0f, 59.0f, 70.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveInput0,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveInput1,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveInput2,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveInput3,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveVol0,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveVol1,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveVol2,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveVol3,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveVol4,
+        },
     };
     AudioTable pitchTable = {
-        { 0.05f, 0.2f, 0.5f, 0.8f, 0.95f },
-        { 0.601154745f, 0.5f, 0.567287743f, 0.5f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBendInput0,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBendInput1,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBendInput2,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBendInput3,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBend0,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBend1,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBend2,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBend3,
+            cfm_sav::Audio_SFX_Board_Carve_Soft_kSoftBoardCarveBend4,
+        },
     };
     Volume = (int)TABLE_Scale(&volTable, carve);
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
@@ -865,8 +1009,20 @@ void cSSXAudio::RailCarveProgram(cRider* Rider, int& Volume, int& Bend)
     mLastCarveEdging[index] = carve;
     Volume = 127;
     AudioTable pitchTable = {
-        { 0.05f, 0.15444331f, 0.5f, 0.8f, 0.95f },
-        { 1.0f, 0.5f, 0.5f, 1.0003544f, 0.5f },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBendInput0,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBendInput1,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBendInput2,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBendInput3,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBendInput4,
+        },
+        {
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBend0,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBend1,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBend2,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBend3,
+            cfm_sav::Audio_SFX_Board_Carve_Rail_kRailBoardCarveBend4,
+        },
     };
     Bend = (int)(TABLE_Scale(&pitchTable, pressure) * 4096.0f);
     float speed = Rider->AudioSpeed;
@@ -1035,8 +1191,20 @@ void cSSXAudio::Land(cRider* Rider, float PowerupGained)
         }
     }
     AudioTable volTable = {
-        { 100.0f, 300.0f, 800.0f, 1200.0f, 2000.0f },
-        { 10.0f, 28.0f, 34.0f, 80.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Land_kLandSpeed0,
+            cfm_sav::Audio_SFX_Land_kLandSpeed1,
+            cfm_sav::Audio_SFX_Land_kLandSpeed2,
+            cfm_sav::Audio_SFX_Land_kLandSpeed3,
+            cfm_sav::Audio_SFX_Land_kLandSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Land_kLandVol0,
+            cfm_sav::Audio_SFX_Land_kLandVol1,
+            cfm_sav::Audio_SFX_Land_kLandVol2,
+            cfm_sav::Audio_SFX_Land_kLandVol3,
+            cfm_sav::Audio_SFX_Land_kLandVol4,
+        },
     };
     int vol = (int)TABLE_Scale(&volTable, Rider->LastLandSpeed);
     if (vol > 127) {
@@ -1377,8 +1545,20 @@ void cSSXAudio::WipeoutHit(cRider* Rider)
         }
     }
     AudioTable volTable = {
-        { 100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f },
-        { 127.0f, 127.0f, 127.0f, 127.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol4,
+        },
     };
     int vol = (int)TABLE_Scale(&volTable, Rider->LastLandSpeed);
     if (vol > 127) {
@@ -1434,8 +1614,20 @@ void cSSXAudio::WipeoutSlideStart(cWipeoutControl* Rider)
         }
     }
     AudioTable volTable = {
-        { 100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f },
-        { 127.0f, 127.0f, 127.0f, 127.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol4,
+        },
     };
     int vol = (int)TABLE_Scale(&volTable, Rider->LastLandSpeed);
     if (vol > 127) {
@@ -1502,8 +1694,20 @@ void cSSXAudio::WipeoutTumbleStart(cWipeoutControl* Rider)
         }
     }
     AudioTable volTable = {
-        { 100.0f, 800.0f, 1200.0f, 1400.0f, 1600.0f },
-        { 127.0f, 127.0f, 127.0f, 127.0f, 127.0f },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitSpeed4,
+        },
+        {
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol0,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol1,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol2,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol3,
+            cfm_sav::Audio_SFX_Wipeout_Hit_kWipeoutHitVol4,
+        },
     };
     int vol = (int)TABLE_Scale(&volTable, Rider->LastLandSpeed);
     if (vol > 127) {

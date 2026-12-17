@@ -67,10 +67,10 @@ void cLightHalo::Render(int view)
     cGraphicsMan* graphics = GrMan;
     if (mbRequestZSample) {
         colour.A = mpHalo->m_fOcclude[view];
-        graphics->SetPixelTest(2, 0, 0x14);
+        graphics->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
     } else {
         colour.A = 1.0f;
-        graphics->SetPixelTest(1, 0, 0x14);
+        graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
     }
     if (colour.A <= 0.0f) {
         return;
@@ -294,9 +294,9 @@ void cLensFxMan::beginDrawFrame()
     cGraphicsMan* gm = GrMan;
     gm->PushDrawState();
     gm->SetDefaultDrawState();
-    gm->SetDepthMask(1);
-    gm->SetAlphaSort(2, 0);
-    gm->SetBlendMode(7);
+    gm->SetDepthMask(GM_ZMASK_ON);
+    gm->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
+    gm->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE);
     gm->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
 }
 #endif

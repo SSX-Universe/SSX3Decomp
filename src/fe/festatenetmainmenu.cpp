@@ -498,8 +498,8 @@ void cFEStateOnlineAgreement::setupHelp(cUIState* popup)
     help->setNumHelpOptions(2);
     help->muiScreenName = GetHashValue32("kT_HELP259MembershipAgreement");
     help->setDescription(0, GetHashValue32("kT_HELP259MembershipAgreementMessage"));
-    help->setOption(0, GetHashValue32("kT_HELP259ScrollAgreement"), 8);
-    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELP259ScrollAgreement"), cFEStateNetHelpPopup::eHelpObjectType_Analog);
+    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -644,10 +644,10 @@ void cFEStateNetQuickPlayPopup::setupHelp(cUIState* popup)
     help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP233QuickMatchup");
     help->setDescription(0, GetHashValue32("kT_HELP233QuickMatchupMessage"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), cFEStateNetHelpPopup::eHelpObjectType_HArrows);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -906,10 +906,10 @@ void cFEStateNetSSXWorld::setupHelp(cUIState* popup)
     help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP234SSXWorld");
     help->setDescription(0, GetHashValue32("kT_HELP234SSXWorldMessage"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELPCmnSelectHighlight"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -1037,10 +1037,10 @@ void cFEStateNetQuickMessages::setupHelp(cUIState* popup)
     help->setNumHelpOptions(4);
     help->muiScreenName = GetHashValue32("kT_HELP206QuickMessages");
     help->setDescription(0, GetHashValue32("kT_HELP206QuickMessagesMessage"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELP206EnterMessage"), 0);
-    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->setOption(3, GetHashValue32("kT_206ResetMessages"), 7);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELP206EnterMessage"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(2, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
+    help->setOption(3, GetHashValue32("kT_206ResetMessages"), cFEStateNetHelpPopup::eHelpObjectType_Sel);
 }
 #endif
 
@@ -1537,11 +1537,11 @@ void cFEStateStats::setupHelp(cUIState* popup)
     help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP249HighScore");
     help->setDescription(0, GetHashValue32("kT_HELP249HighScoreMessages"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
-    help->setOption(3, GetHashValue32("kT_HELP249ScrollScore"), 8);
-    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), cFEStateNetHelpPopup::eHelpObjectType_HArrows);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    help->setOption(3, GetHashValue32("kT_HELP249ScrollScore"), cFEStateNetHelpPopup::eHelpObjectType_Analog);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 
@@ -2288,9 +2288,9 @@ void cFEStateNetNews::setupHelp(cUIState* popup)
     help->setNumHelpOptions(3);
     help->muiScreenName = GetHashValue32("kT_HELP252ServerNews");
     help->setDescription(0, GetHashValue32("kT_HELP252ServerNewsMessage"));
-    help->setOption(0, GetHashValue32("kT_HELP252ScrollNews"), 3);
-    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), 2);
+    help->setOption(0, GetHashValue32("kT_HELP252ScrollNews"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
+    help->setOption(2, GetHashValue32("kT_BTNEAMessenger"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
 }
 #endif
 

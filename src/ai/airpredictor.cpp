@@ -30,7 +30,7 @@ INCLUDE_ASM("ai/airpredictor", reset__13cAirPredictor);
 // Clears the prediction: no landing found yet and no air time.
 void cAirPredictor::reset()
 {
-    SimState = 0;
+    SimState = kSS_Sim;
     CurAirTime = 0.0f;
     TotalAirTime = 0.0f;
     ApexTime = 0.0f;
@@ -77,7 +77,7 @@ void cAirPredictor::simStep()
     tIntersectInfo info;
     cWorldLine line(lineStart, lineEnd, 1.0f, kIntPrecision_Med);
     float depth;
-    if (SimState == 0) {
+    if (SimState == kSS_Sim) {
         depth = SSXApp->getGame()->getNash()->terrainIntersect(line, info, 0);
     } else {
         depth = SSXApp->getGame()->getNash()->staticObjectIntersect(line, info, false);
@@ -87,16 +87,16 @@ void cAirPredictor::simStep()
             GuessLandPosition = info.Ipos;
             TotalAirTime -= ticks * (depth * (1.0f / 60.0f));
             GuessLandVelocity = startVel * depth + CurSimVel * (1.0f - depth);
-            if (SimState == 2) {
-                SimState = 3;
+            if (SimState == kSS_SimCheckObjects) {
+                SimState = kSS_SimCheckObjectsDone;
                 GuessLandNormal = t4Vector::ZAxis;
                 GuessLandSurface = eST_Impassable;
             } else {
-                SimState = 1;
+                SimState = kSS_SimDone;
                 GuessLandNormal = info.Inorm;
                 GuessLandSurface = info.Stype;
             }
-            if (info.Patch && SimState == 1) {
+            if (info.Patch && SimState == kSS_SimDone) {
                 SurfaceFlags = info.getPatchFlags();
                 GuessLandPatchRID = info.Patch->m_RID;
                 GuessLandPatchUV.Vector.X = info.u;
@@ -124,7 +124,7 @@ INCLUDE_ASM("ai/airpredictor", initLaunch__13cAirPredictorRC8t4VectorT1);
 #ifdef SKIP_ASM
 void cAirPredictor::initLaunch(const t4Vector& launchPos, const t4Vector& launchVel)
 {
-    SimState = 0;
+    SimState = kSS_Sim;
     PrevTickPos = launchPos;
     PrevTickVel = launchVel;
     CurSimPos = launchPos;
@@ -140,28 +140,28 @@ INCLUDE_ASM("ai/airpredictor", updateFlightPath__13cAirPredictorfR8t4VectorT2);
 void cAirPredictor::updateFlightPath(float dt, t4Vector& airPos, t4Vector& airVel)
 {
     if (TotalAirTime > 60.0f) {
-        if (SimState == 2) {
-            SimState = 3;
+        if (SimState == kSS_SimCheckObjects) {
+            SimState = kSS_SimCheckObjectsDone;
             GuessLandPosition = t4Vector::Origin;
             GuessLandVelocity = t4Vector::XAxis;
             GuessLandNormal = t4Vector::ZAxis;
             GuessLandSurface = eST_Impassable;
         } else {
             initLaunch(airPos, airVel);
-            SimState = 2;
+            SimState = kSS_SimCheckObjects;
         }
     } else {
-        if (SimState == 1 && TotalAirTime - CurAirTime < -0.2f) {
+        if (SimState == kSS_SimDone && TotalAirTime - CurAirTime < -0.2f) {
             initLaunch(airPos, airVel);
         }
-        if (SimState == 0) {
+        if (SimState == kSS_Sim) {
             simStep();
-            while (SimState == 0 && TotalAirTime < CurAirTime + dt) {
+            while (SimState == kSS_Sim && TotalAirTime < CurAirTime + dt) {
                 simStep();
             }
-        } else if (SimState == 2) {
+        } else if (SimState == kSS_SimCheckObjects) {
             simStep();
-            while (SimState == 2 && TotalAirTime < CurAirTime + dt) {
+            while (SimState == kSS_SimCheckObjects && TotalAirTime < CurAirTime + dt) {
                 simStep();
             }
         }

@@ -15,12 +15,12 @@ void cDirectionChaseAlgorithm::update()
     setupHalfPipeCam(setup);
     updateCamTarget(setup);
     setupCamDirection(setup);
-    updateFollowDistance(setup, cfm_sav::Camera_Chase_Direction_Pullback_kStoppedDistance_DIRECTION, 0.0f, 76.68663f, 0.0f, cfm_sav::Camera_Chase_Direction_Pullback_kBoostBleed_DIRECTION, 0.92397803f, 0.907415f);
+    updateFollowDistance(setup, cfm_sav::Camera_Chase_Direction_Pullback_kStoppedDistance_DIRECTION, 0.0f, cfm_sav::Camera_Chase_Direction_Pullback_kBackReduceSpeed_DIRECTION, 0.0f, cfm_sav::Camera_Chase_Direction_Pullback_kBoostBleed_DIRECTION, cfm_sav::Camera_Chase_Direction_Pullback_kDistHistoryAccel_DIRECTION, cfm_sav::Camera_Chase_Direction_Pullback_kDistHistoryDecel_DIRECTION);
     updateDropWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_Direction_Drop_kDefaultSpeedDropRise_DIRECTION, 0.0f, 0.0f, cfm_sav::Camera_Chase_Common_Drop_kDropHistory_COMMON);
     updateFOVWithSpeed(setup, 0.0f, cfm_sav::Camera_Chase_Direction_FOV_kDefaultViewScalar_DIRECTION, 1.0f, 0.95f);
-    updateCamTargetLate(setup, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetUpDefault_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetUp_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetCrouchCorrection_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetBoostUp_DIRECTION, 0.9241908f);
-    updateAirCam(setup, 1.8786271f, cfm_sav::Camera_Chase_Common_Air_kBlendTime_COMMON, cfm_sav::Camera_Chase_Direction_Air_kAmplitudeScalar_DIRECTION, 0.86729145f);
-    updateHalfPipeCam(setup, 1.5269116f);
+    updateCamTargetLate(setup, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetUpDefault_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetUp_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetCrouchCorrection_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetBoostUp_DIRECTION, cfm_sav::Camera_Chase_Direction_TargetHeight_kTargetUpSmoothness_DIRECTION);
+    updateAirCam(setup, cfm_sav::Camera_Chase_Direction_Air_kFullScalar_DIRECTION, cfm_sav::Camera_Chase_Common_Air_kBlendTime_COMMON, cfm_sav::Camera_Chase_Direction_Air_kAmplitudeScalar_DIRECTION, cfm_sav::Camera_Chase_Direction_Air_kAirExitSmoothness_DIRECTION);
+    updateHalfPipeCam(setup, cfm_sav::Camera_Chase_Direction_HalfPipe_kHalfpipeBlendOutTime_DIRECTION);
     updateRailCam(setup, 0.0f, cfm_sav::Camera_Chase_Common_Rail_kRailSmoothness_COMMON);
     updateRotation(Angle);
 }
@@ -57,8 +57,8 @@ void cDirectionChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* 
 {
     data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
     data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data_outArg->PitchBlendingSmoothnessDown = 0.84256876f;
-    data_outArg->PitchBlendingSmoothnessUp = 0.9264263f;
+    data_outArg->PitchBlendingSmoothnessDown = cfm_sav::Camera_Chase_Direction_Pitch_kPitchHistoryDown_DIRECTION;
+    data_outArg->PitchBlendingSmoothnessUp = cfm_sav::Camera_Chase_Direction_Pitch_kPitchHistoryUp_DIRECTION;
     data_outArg->DoPitchBlending = true;
 }
 #endif
@@ -69,7 +69,7 @@ void cDirectionChaseAlgorithm::snap(int subjectID)
 {
     if (subjectID == Target->getRider()->getAIIndex()) {
         cLookAtChaseAlgorithm::snap(subjectID);
-        setupInitialCamDir(559.744f, 300.0f);
+        setupInitialCamDir(cfm_sav::Camera_Chase_Direction_Reset_kDefaultBackDist_DIRECTION, 300.0f);
         update();
     }
 }

@@ -105,6 +105,87 @@ enum eGMClutFormat {
     GM_CLUT_ARGB8888 = 1,
 };
 
+// Draw state modes (PSP names and values). The PS2 numbering is the same: cGSPacket::setAlpha turns each blend mode
+// into the GS ALPHA register formula its name gives, setTest maps the depth and alpha tests to the GS ZTST/ATST
+// values, setClamp the clamp modes to the CLAMP register's WMS/WMT, and setZBuffer sets ZMSK for GM_ZMASK_ON.
+enum eGMBlendMode {
+    GM_SRCxZERO__DSTxZERO = 0,
+    GM_SRCxONE__DSTxZERO = 1,
+    GM_SRCxONE__DSTxONE = 2,
+    GM_SRCxZERO__DSTxONE = 3,
+    GM_SRCxZERO__DSTxSRC_ALPHA = 4,
+    GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA = 5,
+    GM_SRCxZERO__DSTxONE_MINUS_SRC_ALPHA = 6,
+    GM_SRCxSRC_ALPHA__DSTxONE = 7,
+    GM_SRCxMINUS_SRC_ALPHA__DSTxSRC_ALPHA = 8,
+    GM_SRCxMINUS_SRC_ALPHA__DSTxONE = 9,
+    GM_SRCxZERO__DSTxONE_PLUS_SRC_ALPHA = 10,
+    GM_SRCxFIX__DSTxONE_MINUS_FIX = 11,
+    GM_SRCxFIX__DSTxONE = 12,
+    GM_SRCxFIX__DSTxZERO = 13,
+    GM_SRCxONE__FIX = 14,
+    GM_SRCxSRC_ALPHA__DST_ZERO = 15,
+    GM_SRCxDST_ALPHA__DSTxZERO = 16,
+    GM_SRCxDST_ALPHA__DSTxONE = 17,
+    GM_SRCxDST_ALPHA__DSTxINVDST_ALPHA = 18,
+    GM_SRCxZERO__DSTxDST_ALPHA = 19,
+    GM_SRCxZERO__DSTxINVDST_ALPHA = 20,
+    GM_DSTxSRC_ALPHA__DSTxONE = 21,
+    GM_SRCxSRC_ALPHA__MINUS__DSTxSRC_ALPHA = 22,
+    GM_SRCxONE__DSTxCONST = 23,
+    GM_SRCxDST__DSTxZERO = 24,
+    GM_SRCxDST_COL__DSTxSRC_COL = 25,
+    GM_SRCxDOUBLE_SRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA = 26,
+    GM_SRCxDOUBLE_SRC_ALPHA__DSTxONE = 27,
+    GM_SRCxDOUBLE_SRC_ALPHA__DSTxZERO = 28,
+    GM_SRCxZERO__DSTxSRC_COLOR = 29,
+    GM_ABLEND_NUMSTATES = 30,
+};
+
+enum eGMDepthTestMode {
+    GM_DEPTH_GREATER = 0,
+    GM_DEPTH_GREATER_EQUAL = 1,
+    GM_DEPTH_ALWAYS = 2,
+    GM_DEPTH_NONE = 3,
+    GM_DEPTH_NUMSTATES = 4,
+};
+
+enum eGMAlphaTestMode {
+    GM_ATEST_NONE = 0,
+    GM_ATEST_EQUAL = 1,
+    GM_ATEST_LESS = 2,
+    GM_ATEST_GREATER = 3,
+    GM_ATEST_NUMSTATES = 4,
+};
+
+enum eGMDepthMaskMode {
+    GM_ZMASK_OFF = 0,
+    GM_ZMASK_ON = 1,
+    GM_ZMASK_NUMSTATES = 2,
+};
+
+// The sort order getSortKey gives a draw state: opaque first, then transparent, then translucent by its reference.
+enum eGMAlphaSort {
+    GM_SORT_OPAQUE = 0,
+    GM_SORT_TRANSPARENT = 1,
+    GM_SORT_TRANSLUCENT = 2,
+    GM_SORT_NUMSTATES = 3,
+};
+
+enum eGMClampMode {
+    GM_CLAMP_WRAPU_WRAPV = 0,
+    GM_CLAMP_WRAPU_CLAMPV = 1,
+    GM_CLAMP_CLAMPU_WRAPV = 2,
+    GM_CLAMP_CLAMPU_CLAMPV = 3,
+    GM_CLAMP_NUMSTATES = 4,
+};
+
+// The GS drawing contexts (PSP name; the PSP has eight, the PS2 GS two).
+enum eDSContextId {
+    DS_CONTEXT_0 = 0,
+    DS_CONTEXT_1 = 1,
+};
+
 class cIrradiance;
 class cFont;
 struct tARGB;
@@ -201,11 +282,11 @@ struct sDrawState {
     static void initDefaults()
     {
         memset(&s_defaultDrawState, 0, 0x10);
-        s_defaultDrawState.depthTestMode(1);
-        s_defaultDrawState.depthMaskMode(0);
-        s_defaultDrawState.alphaTestMode(3);
+        s_defaultDrawState.depthTestMode(GM_DEPTH_GREATER_EQUAL);
+        s_defaultDrawState.depthMaskMode(GM_ZMASK_OFF);
+        s_defaultDrawState.alphaTestMode(GM_ATEST_GREATER);
         s_defaultDrawState.alphaTestRef(0);
-        s_defaultDrawState.alphaSortMode(0);
+        s_defaultDrawState.alphaSortMode(GM_SORT_OPAQUE);
         s_defaultDrawState.setDrawLayer(4); // the game layer (9 in the PSP's eGMDrawLayer)
         s_defaultDrawState.viewport(0);
         s_defaultDrawState.clearUnknown0Bits0();
@@ -213,11 +294,11 @@ struct sDrawState {
         s_defaultDrawState.clearUnknown0Bits6();
         s_defaultDrawState.clearUnknownC();
         for (unsigned int i = 0; i < 2; i++) {
-            s_defaultDrawState.blendMode(5, i);
+            s_defaultDrawState.blendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA, i);
             s_defaultDrawState.alphaFix(0, i);
         }
         for (unsigned int i = 0; i < 2; i++) {
-            s_defaultDrawState.clampMode(0, i);
+            s_defaultDrawState.clampMode(GM_CLAMP_WRAPU_WRAPV, i);
         }
         s_defaultDrawState.textureState().SetDefaults();
     }

@@ -459,8 +459,8 @@ void cMenu::preRender()
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(0x11); // GM_DRAWLAYER_OVERLAY2 in the PSP's enum
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5); // GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_GREATER, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
 }
@@ -513,7 +513,7 @@ void cMenu::drawBox(const tRect& rect, const tARGB& color)
 
     int layer = cGraphicsMan::TheGraphicsMan->CurrentDrawState()->getDrawLayer();
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer - 2) >? 0);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetTexture(MenuSys->getBoxTexture(), 0);
 
     float left = rect.X + 5.0f;
@@ -579,7 +579,7 @@ void cMenu::renderUpArrow(const tRect& rect)
 {
     drawBox(rect, kBoxSelectedColor);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
 
     tBxVertex vertices[6];
     for (int i = 0; i < 6; i++) {
@@ -609,7 +609,7 @@ void cMenu::renderDownArrow(const tRect& rect)
 {
     drawBox(rect, kBoxSelectedColor);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
 
     tBxVertex vertices[6];
     for (int i = 0; i < 6; i++) {
@@ -2135,7 +2135,7 @@ void cTextMenuItem::render(const tRect& rect)
         position.Vector.W = one;
         vertices[3] = vertices[0];
         vertices[3].p = position;
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
     }
@@ -2302,9 +2302,9 @@ void cColorMenuItem::render(const tRect& rect)
     position.Vector.W = one;
     vertices[3].p = position;
     if (Color->A != 1.0f) {
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     } else {
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
@@ -2623,9 +2623,9 @@ void cRGBTitleMenuItem::render(const tRect& rect)
     vertices[3].one = 1.0f;
     vertices[3].p = t4Vector(box.X + box.W, box.Y + box.H, 0.0f, 1.0f);
     if (Color->A != 1.0f) {
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     } else {
-        cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
+        cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxONE__DSTxZERO);
     }
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);

@@ -3,6 +3,14 @@
 
 // Sony's memory card library (libmc, C). Only what decompiled code calls is declared.
 
+// sceMcSync results (the SDK's names and values).
+#define sceMcResChangedCard -1 // the card was changed since the last sceMcGetInfo
+#define sceMcResNoFormat -2    // the card is not formatted
+#define sceMcResNoEntry -4
+
+// Card types from sceMcGetInfo.
+#define sceMcTypePS2 2
+
 #ifdef __cplusplus
 extern "C" {
 #endif

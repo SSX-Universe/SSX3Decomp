@@ -229,7 +229,7 @@ void cPS2BezierMan::DrawPatches()
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     unsigned long*& packet = graphics->VifPtr;
     mNumQueuedPatches = 0;
-    graphics->SetTextureClamp(0);
+    graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
     graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
     cPS2DeferManager* deferMan = graphics->mpDeferMan;
     if (graphics->NetMatrixValid == 0) {
@@ -279,9 +279,9 @@ void cPS2BezierMan::DrawPatches()
 
     graphics->PushDrawState();
     graphics->SetDrawLayer(2);
-    graphics->SetAlphaSort(0, 0);
-    graphics->SetPixelTest(1, 0, 0x14);
-    graphics->SetBlendMode(1);
+    graphics->SetAlphaSort(GM_SORT_OPAQUE, 0);
+    graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_NONE, 0x14);
+    graphics->SetBlendMode(GM_SRCxONE__DSTxZERO);
     graphics->m_pCurrentDrawState->Unknown0[1] = (graphics->m_pCurrentDrawState->Unknown0[1] & ~0xF80) | 0x400;
     mCache.markUsed(mNum4x4Patches, m4x4Patches, 0, viewIndex);
     mCache.markUsed(mNum6x6Patches, m6x6Patches, 1, viewIndex);
@@ -349,7 +349,7 @@ void cPS2BezierMan::DrawPatches()
         cTexKey key = *reinterpret_cast<const cTexKey*>(mQueuedPatches[0].Textures);
         graphics->SetTexture(mQueuedPatches[0].Textures[0], 0);
         graphics->SetTexture(mQueuedPatches[0].Textures[1], 1);
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         graphics->m_pCurrentDrawState->Unknown0[0] |= 0x30;
         tDeferEntry* deferEntry = DrawPatches_find(deferMan, list, key, DrawPatches_texHash(list, key), unknown);
         unsigned long* start = packet;
@@ -372,7 +372,7 @@ void cPS2BezierMan::DrawPatches()
             }
             p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | DMA_TAG_CALL;
             p[1] = 0;
-            p[2] = 0x10000001;
+            p[2] = DMA_TAG_CNT | 1;
             p[3] = 0;
             const int* programs = kBezierVUProgramsByLevel[queued->Level];
             int flag = queued->Entry->Flag;
@@ -501,7 +501,7 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     p[7] = static_cast<unsigned long>(count << 16 | 0x78008000) << 32;
     p[8] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(pos)) << 32;
     p[9] = 0;
-    p[10] = 0x10000001;
+    p[10] = DMA_TAG_CNT | 1;
     p[11] = 0;
     p[12] = 0x5050505020000000;
     p[13] = static_cast<unsigned long>(count << 16 | 0x74008040) << 32;
@@ -583,19 +583,19 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
     }
     switch (patch->m_iFlags & 0x180000) {
     case 0x80000:
-        graphics->SetTextureClamp(2);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_WRAPV);
         queued = true;
         break;
     case 0x100000:
-        graphics->SetTextureClamp(1);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_CLAMPV);
         queued = true;
         break;
     case 0x180000:
-        graphics->SetTextureClamp(3);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         queued = true;
         break;
     default:
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         break;
     }
     if (queued) {
@@ -606,7 +606,7 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
         p[0] = call; // DMA call
         p[1] = 0;
-        p[2] = 0x10000001;
+        p[2] = DMA_TAG_CNT | 1;
         p[3] = 0;
         const int* programs = kBezierVUProgramsByLevel[level];
         int extra = entry->Flag;
@@ -658,16 +658,16 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
     graphics->SetTexture(patch->m_sTextures[1], 1);
     switch (patch->m_iFlags & 0x180000) {
     case 0x80000:
-        graphics->SetTextureClamp(2);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_WRAPV);
         break;
     case 0x100000:
-        graphics->SetTextureClamp(1);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_CLAMPV);
         break;
     case 0x180000:
-        graphics->SetTextureClamp(3);
+        graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV);
         break;
     default:
-        graphics->SetTextureClamp(0);
+        graphics->SetTextureClamp(GM_CLAMP_WRAPU_WRAPV);
         break;
     }
     unsigned long* start = packet;
@@ -679,14 +679,14 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
         p[3] = 0;
         p[4] = 0;
         p[5] = (unsigned long)0x6C1080C0 << 32;
-        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(&entry->Patch->m_fBm0)) << 32 | 0x30000010;
+        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(&entry->Patch->m_fBm0)) << 32 | (DMA_TAG_REF | 16);
         p[7] = 0;
         p += 8;
     }
     unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
     p[0] = call; // DMA call
     p[1] = 0;
-    p[2] = 0x10000001;
+    p[2] = DMA_TAG_CNT | 1;
     p[3] = 0;
     int extra = entry->Flag;
     p[4] = 0;
@@ -738,11 +738,11 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
         textureId = graphics->mSpecTexID;
     }
     graphics->SetTexture(textureId, 1);
-    graphics->SetTextureClamp(3, 1);
+    graphics->SetTextureClamp(GM_CLAMP_CLAMPU_CLAMPV, 1);
     if (patch->m_iFlags & 0x400000) {
-        graphics->SetBlendMode(17, 1);
+        graphics->SetBlendMode(GM_SRCxDST_ALPHA__DSTxONE, DS_CONTEXT_1);
     } else {
-        graphics->SetBlendMode(2, 1);
+        graphics->SetBlendMode(GM_SRCxONE__DSTxONE, DS_CONTEXT_1);
     }
     int n = level * 2 + 4;
     int count = n * n;
@@ -754,9 +754,9 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     p[3] = static_cast<unsigned long>(static_cast<unsigned int>(count << 16 | 0x78008040)) << 32;
     p[4] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
     p[5] = 0;
-    p[6] = 0x10000006;
+    p[6] = DMA_TAG_CNT | 6;
     p[7] = 0;
-    p[8] = 0x20000000;
+    p[8] = DMA_TAG_NEXT;
     p[9] = (unsigned long)0x6C048080 << 32;
     *reinterpret_cast<t4Matrix*>(&p[10]) = mSpecularMatrix;
     int extra = entry->Flag;
@@ -791,7 +791,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
             p[0] = DMA_TAG_CNT | 6;
             p[1] = 0;
-            p[2] = 0x20000000;
+            p[2] = DMA_TAG_NEXT;
             p[3] = (unsigned long)0x6C048080 << 32;
             *reinterpret_cast<t4Matrix*>(&p[4]) = info->mShdwProjMat;
             p[12] = 0;
@@ -893,16 +893,16 @@ void cPS2BezierMan::QueueSparkles(unsigned long*& packet)
         cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
         graphics->PushDrawState();
         graphics->SetTexture(graphics->getEffectTexMap(graphics->m_SnowSparkleTextureId[eRSCamera0]), 0);
-        graphics->SetBlendMode(0x15);
+        graphics->SetBlendMode(GM_DSTxSRC_ALPHA__DSTxONE);
         graphics->SetDrawLayer(4);
-        graphics->SetPixelTest(1, 3, 0x5C);
-        graphics->SetDepthMask(1);
+        graphics->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 0x5C);
+        graphics->SetDepthMask(GM_ZMASK_ON);
         if (graphics->NetMatrixValid == 0) {
             graphics->ComputeNetMatrix();
         }
         graphics->m_pCurrentDrawState->Unknown0[0] = (graphics->m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0x100;
         graphics->m_pCurrentDrawState->UnknownC &= 0xC0000000;
-        graphics->SetAlphaSort(2, 0);
+        graphics->SetAlphaSort(GM_SORT_TRANSLUCENT, 0);
         for (int i = 0; i < mNum8x8Patches; i++) {
             const tPatchEntry* entry = &m8x8Patches[i];
             tPatchRecord* patch = static_cast<tPatchRecord*>(loadScratchpad(entry->Patch, 0x1B0, 2));

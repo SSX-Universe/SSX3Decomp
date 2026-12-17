@@ -290,7 +290,7 @@ void cFenceNode::render()
         return;
     }
     graphics->PushDrawState();
-    graphics->SetBlendMode(5);
+    graphics->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     tInstanceRecord* instance = Instance;
     const t4Matrix* transform = &instance->m_fmTransform;
     if (GridMesh != 0) {

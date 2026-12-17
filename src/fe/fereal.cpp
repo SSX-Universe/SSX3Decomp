@@ -866,10 +866,10 @@ bool cRealFE::render()
     cGraphicsMan::TheGraphicsMan->SetView(mCamera.CamMat);
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
-    cGraphicsMan::TheGraphicsMan->SetDepthMask(0);
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
+    cGraphicsMan::TheGraphicsMan->SetDepthMask(GM_ZMASK_OFF);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_GREATER_EQUAL, GM_ATEST_GREATER, 13);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     mpUIEngine->render3D();
     mRiders.render();
     cGraphicsMan::TheGraphicsMan->PopDrawState();

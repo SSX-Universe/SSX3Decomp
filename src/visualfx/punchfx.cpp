@@ -90,15 +90,15 @@ void cPunchFX::render()
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->SetDrawState(sDrawState::s_defaultDrawState);
     cGraphicsMan::TheGraphicsMan->SetTexture(cGraphicsMan::TheGraphicsMan->getEffectTexMap(24), 0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->textureClampMode(3);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(0);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->textureClampMode(GM_CLAMP_CLAMPU_CLAMPV);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthTestMode(GM_DEPTH_GREATER);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestMode(GM_ATEST_NONE);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(0x14);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(GM_SORT_TRANSLUCENT);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(GM_SRCxSRC_ALPHA__DSTxONE);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(GM_ZMASK_ON);
     for (int i = 0; i < 4; i++) {
         cGraphicsMan::TheGraphicsMan->DrawSprite(Unknown10[i], t2Vector(Unknown90[i], Unknown90[i]), t2Vector(0.0f, 0.0f),
                                                  t2Vector(1.0f, 1.0f), reinterpret_cast<const tARGB&>(Unknown50[i]));

@@ -69,6 +69,21 @@
 #define SCE_GS_FINISH 0x61
 #define SCE_GS_LABEL 0x62
 
+// Pixel storage formats (the PSM fields of FRAME, ZBUF, TEX0, BITBLTBUF and the display modes).
+#define SCE_GS_PSMCT32 0
+#define SCE_GS_PSMCT24 1
+#define SCE_GS_PSMCT16 2
+#define SCE_GS_PSMCT16S 0xA
+#define SCE_GS_PSMT8 0x13
+#define SCE_GS_PSMT4 0x14
+#define SCE_GS_PSMT8H 0x1B
+#define SCE_GS_PSMT4HL 0x24
+#define SCE_GS_PSMT4HH 0x2C
+#define SCE_GS_PSMZ32 0x30
+#define SCE_GS_PSMZ24 0x31
+#define SCE_GS_PSMZ16 0x32
+#define SCE_GS_PSMZ16S 0x3A
+
 // PRIM register: the primitive type and its flags.
 #define SCE_GS_PRIM_POINT 0
 #define SCE_GS_PRIM_LINE 1

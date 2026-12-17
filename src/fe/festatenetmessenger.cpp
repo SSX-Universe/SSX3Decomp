@@ -127,11 +127,11 @@ void cFEStateNetMessenger::setupHelp(cUIState* popup)
     help->setDescription(0, GetHashValue32("kT_HELP279BuddiesOnline"));
     help->setDescription(1, GetHashValue32("kT_HELP279ReadMessages"));
     help->setDescription(2, GetHashValue32("kT_HELP279StoreBuddies"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELP279SelectBuddy"), 0);
-    help->setOption(2, GetHashValue32("kT_HELP279FindUser"), 2);
-    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), 1);
-    help->setOption(4, GetHashValue32("kT_POPUPCMNNextChallenge"), 6);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELP279SelectBuddy"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(2, GetHashValue32("kT_HELP279FindUser"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    help->setOption(3, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
+    help->setOption(4, GetHashValue32("kT_POPUPCMNNextChallenge"), cFEStateNetHelpPopup::eHelpObjectType_L1);
 }
 #endif
 

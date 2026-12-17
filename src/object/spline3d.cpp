@@ -73,7 +73,7 @@ void cSpline::draw(const tARGB& col)
     int numSegments = getNumSegments();
     cGraphicsMan* graphics = GrMan;
     graphics->SetTexture(-1, 0);
-    graphics->SetBlendMode(1);
+    graphics->SetBlendMode(GM_SRCxONE__DSTxZERO);
     for (int i = 0; i < numSegments; i++) {
         if (segment->isVisible()) {
             graphics->RenderSpline(segment->mBasisMat, col, 10);

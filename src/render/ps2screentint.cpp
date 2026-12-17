@@ -110,8 +110,8 @@ int cPS2TexMan::Swizzle4Tile(int width, int height, unsigned char* src, unsigned
     int blocksY = height / 16;
     int srcPitch = 0x40;
     int dstPitch = 0x100;
-    memset(block, 0, 0x100);
-    memset(out, 0, 0x100);
+    memset(block, 0, sizeof(block));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
             int id = kSwizzleBlockOrderA[i * blocksX + j];
@@ -167,8 +167,8 @@ int cPS2TexMan::Swizzle8Tile(int width, int height, unsigned char* src, unsigned
     int blocksY = height / 16;
     int srcPitch = 0x80;
     int dstPitch = 0x100;
-    memset(block, 0, 0x100);
-    memset(out, 0, 0x100);
+    memset(block, 0, sizeof(block));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < blocksY; i++) {
         for (j = 0; j < blocksX; j++) {
             int id = kSwizzleBlockOrderB[i * blocksX + j];
@@ -216,8 +216,8 @@ int cPS2TexMan::Swizzle4(int width, int height, unsigned char* src, unsigned cha
     if (i == 11) {
         return -1;
     }
-    memset(tile, 0, 0x2000);
-    memset(out, 0, 0x2000);
+    memset(tile, 0, sizeof(tile));
+    memset(out, 0, sizeof(out));
     for (i = 0; i < 11; i++) {
         if (height == (0x400 >> i)) {
             break;
@@ -303,8 +303,8 @@ int cPS2TexMan::Swizzle8(int width, int height, char* buffer, char* data)
     if (i == 11) {
         return -1;
     }
-    memset(tile, 0, 0x2000);
-    memset(out, 0, 0x2000);
+    memset(tile, 0, sizeof(tile));
+    memset(out, 0, sizeof(out));
     int lastX = (width - 1) / 128;
     int tilesY = (height - 1) / 64 + 1;
     int tilesX = lastX + 1;
@@ -472,10 +472,10 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = SCE_GS_XYZ2;
         p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>(bottom16 + 8) << 16);
-        p[5] = 3;
+        p[5] = SCE_GS_UV;
         p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
-        p[7] = 5;
+        p[7] = SCE_GS_XYZ2;
         p += 8;
         u += 32;
         left += 32;
@@ -496,7 +496,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             p[1] = SCE_GS_XYZ2;
             p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
-            p[3] = 5;
+            p[3] = SCE_GS_XYZ2;
             p += 4;
             u += 32;
         }

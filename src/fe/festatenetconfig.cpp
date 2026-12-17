@@ -677,11 +677,11 @@ void cFEStateNetConfig::setupHelp(cUIState* popup)
     help->setNumHelpOptions(5);
     help->muiScreenName = GetHashValue32("kT_HELP200NetworkConfig");
     help->setDescription(0, GetHashValue32("kT_HELP200NetworkConfigMessage"));
-    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), 3);
-    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), 4);
-    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), 0);
-    help->setOption(3, GetHashValue32("kT_HELP200Refresh"), 2);
-    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), 1);
+    help->setOption(0, GetHashValue32("kT_HELPCmnChangeHighlight"), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+    help->setOption(1, GetHashValue32("kT_HELPCmnToggleHighlight"), cFEStateNetHelpPopup::eHelpObjectType_HArrows);
+    help->setOption(2, GetHashValue32("kT_HELPCmnSelectHighlight"), cFEStateNetHelpPopup::eHelpObjectType_X);
+    help->setOption(3, GetHashValue32("kT_HELP200Refresh"), cFEStateNetHelpPopup::eHelpObjectType_Circle);
+    help->setOption(4, GetHashValue32("kT_HELPCmnPrevious"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
 }
 #endif
 

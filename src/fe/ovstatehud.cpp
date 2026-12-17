@@ -1245,8 +1245,8 @@ void cOVStateHUD1P::onRender2D()
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->PushView();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
@@ -3139,8 +3139,8 @@ void cBXLoadIndicator::Render()
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->PushView();
     *cGraphicsMan::TheGraphicsMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
-    cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
-    cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
+    cGraphicsMan::TheGraphicsMan->SetPixelTest(GM_DEPTH_ALWAYS, GM_ATEST_NONE, 0x14);
+    cGraphicsMan::TheGraphicsMan->SetBlendMode(GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);

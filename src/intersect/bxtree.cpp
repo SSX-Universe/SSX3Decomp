@@ -36,10 +36,10 @@ int bxSphereTree::Load(unsigned char* staticBuf, int aTreeID)
     staticInfo.refCount = 1;
     int compressedSize;
     int bitSize;
-    MEM_copy(&compressedSize, staticBuf, 4);
-    MEM_copy(&bitSize, staticBuf + 4, 4);
-    MEM_copy(&treeInfo->isCompressed, staticBuf + 8, 4);
-    MEM_copy(&treeInfo->depth, staticBuf + 0xC, 4);
+    MEM_copy(&compressedSize, staticBuf, sizeof(compressedSize));
+    MEM_copy(&bitSize, staticBuf + 4, sizeof(bitSize));
+    MEM_copy(&treeInfo->isCompressed, staticBuf + 8, sizeof(treeInfo->isCompressed));
+    MEM_copy(&treeInfo->depth, staticBuf + 0xC, sizeof(treeInfo->depth));
     MEM_copy(&treeInfo->rootCenter, staticBuf + 0x10, sizeof(t3Vector));
     MEM_copy(&treeInfo->centerOfMass, staticBuf + 0x1C, sizeof(t3Vector));
     MEM_copy(treeInfo->momentOfInertia, staticBuf + 0x28, sizeof(treeInfo->momentOfInertia));
