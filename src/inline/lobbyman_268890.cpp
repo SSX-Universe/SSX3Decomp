@@ -17,11 +17,6 @@ INCLUDE_ASM("inline/lobbyman_268890", func_002688E0);
 
 // cChallenger's destructor (its two strings); its vtable _vt$11cChallenger comes right before cPrivateMessage's.
 INCLUDE_ASM("inline/lobbyman_268890", _$_11cChallenger);
-#ifdef SKIP_ASM
-cChallenger::~cChallenger()
-{
-}
-#endif
 
 // BuddyMan's destructor (its string and two vectors).
 INCLUDE_ASM("inline/lobbyman_268890", _$_8BuddyMan);

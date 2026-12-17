@@ -62,9 +62,9 @@ The bodies normally go in the header. Some callers only match when the inline bo
   events need the definitions before `setupman.h`. In `setupman_269008` the implicit ready and unready
   destructors call the copy of `online::Event::~Event` at 0x00267E18. Keeping the definition out of
   this unit reproduces that call. The original header boundary is unknown.
-- `setupman_269008`: `cSetupMan`'s message handlers (`selectAcknowledged` .. `unreadyAcknowledged`) and the ready
-  and unready events' clones. Tried in online/setupman.h under `#ifdef SKIP_ASM` (2026-12-17): online/setupman.cpp
-  then inlines the handlers into `cSetupMan::update`, which drops from matching to 12.6%.
+- `setupman_269008`: `cSetupMan`'s message handlers (`selectAcknowledged` .. `unreadyAcknowledged`). Tried in
+  online/setupman.h under `#ifdef SKIP_ASM` (2026-12-17): online/setupman.cpp then inlines the handlers into
+  `cSetupMan::update`, which drops from matching to 12.6%. (The ready and unready events' clones are in the header.)
 - `ps2graphicsman_3950C0`: the `sViewportStack` assignment, the `cPS2GraphicsMan` constructor and
   `updateNetMat`. Retail calls them (`PushViewport`, `cGraphicsMan::construct`, `GetNetMatrix`), and from
   render/ps2graphicsman.h GCC inlines them there. The unit includes eamath.h before the header so that the view
@@ -76,9 +76,9 @@ The bodies normally go in the header. Some callers only match when the inline bo
 - `ps2defermanager_394D50`: the `cPS2DeferManager` constructor (`cPS2GraphicsMan::Init` calls it) and `Find`.
 - `festatenetbase_1DE7B0`: the `cFEStateNet` constructor. In the header it is inlined into the derived net
   screens' constructors (fe/festatenetconfig, festatenetcreate, festatenetmessenger, ...), which changes their code.
-- `lobbyman_268890`: the `tNetAccount` constructor and `~BuddyMan` (callers need the call), and `~cChallenger`
-  (tried inline in online/lobbyman.h together with the setupman_269008 move on 2026-12-17: `LobbyMan::createLobbyApi`
-  lost 0.1%; online/lobbyman.cpp is a `#pragma implementation` unit of lobbyman.h. Not tried on its own).
+- `lobbyman_268890`: the `tNetAccount` constructor and `~BuddyMan` (callers need the call). (`~cChallenger` moved
+  into online/lobbyman.h on its own on 2026-12-18 with no change; the 0.1% `LobbyMan::createLobbyApi` loss of the
+  2026-12-17 try came from the setupman_269008 handlers.)
 - `movieplayer_42E278`: the `RCMP::DECODER` allocation operators, `GetCodecIData`, `HasCodec`, `~RCMP_SYSTEM` and
   `AV_MS_TIMER::Update`, so that rcmpbase and the player don't inline them.
 - `dangerman_1441A0`: `DeleteTrackedDangerElemRecord` and `CalcAppliedDangerLevel` (ai/dangerman's callers
@@ -91,18 +91,19 @@ Other bodies stay in their units because they aren't the unit header's inlines:
 - **Copies of another header's inline.** Retail emitted the copy in this unit's run, but this unit is the
   `#pragma implementation` of a different header, and the copy's own header is implemented elsewhere (moving
   the body there would emit it in the wrong unit): `cOVStateHUD1P`'s and `cOVStateHiScoreList`'s constructors and
-  destructors and `cUIIcon::tAttrIcon` (ovstatehud_21CBA0), `cOVState_AUTOSAVE` and `cOVStateTrophy`
+  destructors, `cUIIcon::tAttrIcon` and a second copy of `cFont::textf(x, y, format, ...)` (ovstatehud_21CBA0;
+  font.h's first copy is `func_001DC990` in font_1DC990), `cOVState_AUTOSAVE` and `cOVStateTrophy`
   (ovstateautosave_222218), `cUIText::tAttrText` and `cUITextScroll::tAttrTextScroll` (uilistbox_3A65A0),
   `cUIIcon::tAttrIcon` again (uiicon_3A4DF0), `cPS2TexMan::ClearActiveTextures` (ps2gridmesh_396108),
   `cTransitionMan::GetViewIndex` (splashfx_2F7F90), `cPadDevice::numActuators`/`setActuator` (padcache_327800,
   paddevice.h is implemented by input/ps2pad), `cGridMesh::SetScale` (flagnode_394B68, flagnode.h is implemented
   by flagnode_2F82E0/361750), `cRiderState`'s implicit constructor (rider_140738).
 - **Unknown-owner placeholders**: `func_XXXXXXXX(char* self, ...)` getters and empty `func_XXXXXXXX()` bodies whose
-  class isn't known yet (splashfx, uisound, trickboostfx, gamestate, game_243838, ps2sonycodec, ps2gridmesh,
+  class isn't known yet (splashfx, uisound, trickboostfx, musicsys, gamestate, game_243838, ps2sonycodec, ps2gridmesh,
   uiengine_1411A8, debugfe_1DC900, festaterewards, rollermodifier, railslidemotion, speechsys, snowfall, plants,
-  punchfx, fecustom, wscripttask), and free helpers standing in for one (uiscreen's `setUpHighlight`/
-  `setDownHighlight`, particle's ring readers, radarriderinfo's
-  `isHUDTrackerShown`). They move to their class's header once the class is named.
+  punchfx, fecustom, wscripttask), lobbyman's `tLobbyWordA`/`tLobbyWordB` getters (placeholder structs for two
+  unknown classes), and free helpers standing in for one (uiscreen's `setUpHighlight`/`setDownHighlight`,
+  particle's ring readers, radarriderinfo's `isHUDTrackerShown`). They move to their class's header once the class is named.
 - **Real code**: `cOVStateHUD1P`'s render helpers (ovstatehud_21CBA0), `cGame::update*` (game_244240, the inline
   definitions of main/game.cpp), `FocusCallback::operator()` (focusbox_144368),
   `nash::CellKey::iscrossingbox` (nash_328360), `cPS2GraphicsMan::InitCharMatrices` and

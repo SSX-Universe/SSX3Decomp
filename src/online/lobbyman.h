@@ -241,7 +241,7 @@ public:
     /* 0x20 */ int NumberAI;
     /* 0x24 */ bool Unknown24; // rule bit 7
     /* 0x28 */ tLobbyPlayerStats Stats; // the challenger's record
-    virtual ~cChallenger(); // vtable pointer at 0x3C
+    virtual ~cChallenger() {} // vtable pointer at 0x3C
 };
 
 // What LobbyMan::getUserInfo fills in about one player of the room's list (no source name).
