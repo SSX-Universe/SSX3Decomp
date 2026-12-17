@@ -11,12 +11,12 @@ Snapshot as of 2026-12-18.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 14,000 | 99.58% |
-| Partial | 59 | 0.42% |
+| Matching | 14,002 | 99.59% |
+| Partial | 57 | 0.41% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,973,852 of 3,135,756 bytes (94.84%).
+Code matched: 2,975,324 of 3,135,756 bytes (94.88%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -112,7 +112,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `world/worldcache` | 41 | 0 | 0 | 41 |
 | `ai/rideranim` | 40 | 0 | 0 | 40 |
 | `fe/feboltfilemanager` | 40 | 0 | 0 | 40 |
-| `lib/spch/spchpick` | 38 | 2 | 0 | 40 |
+| `lib/spch/spchpick` | 39 | 1 | 0 | 40 |
 | `scripter/bxscriptengine` | 40 | 0 | 0 | 40 |
 | `sound/bankmonitor` | 40 | 0 | 0 | 40 |
 | `sound/icepick/worldtriggermanager` | 40 | 0 | 0 | 40 |
@@ -221,7 +221,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/bxps2memcard_2D37D8` | 19 | 0 | 0 | 19 |
 | `movie/movieplayer` | 19 | 0 | 0 | 19 |
 | `scripter/scriptdbobject` | 19 | 0 | 0 | 19 |
-| `snd/cmn/sst` | 18 | 1 | 0 | 19 |
+| `snd/cmn/sst` | 19 | 0 | 0 | 19 |
 | `sound/fileparser` | 19 | 0 | 0 | 19 |
 | `util/gamelink_real` | 19 | 0 | 0 | 19 |
 | `visualfx/attachedemitterfx` | 19 | 0 | 0 | 19 |
@@ -12461,12 +12461,13 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `lib/spch/spchpick`
 
-38 matching, 2 partial, 0 not started (40 total)
+39 matching, 1 partial, 0 not started (40 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
 | `iSPCH_MatchSample` | Matching | 100.00% | 440 |
 | `iSPCH_SampleExists` | Matching | 100.00% | 328 |
+| `iSPCH_ChooseSamples` | Matching | 100.00% | 1000 |
 | `iSPCH_OrderSentences` | Matching | 100.00% | 424 |
 | `iSPCH_TestMatchParms` | Matching | 100.00% | 560 |
 | `iSPCH_SentenceGetChoices` | Matching | 100.00% | 824 |
@@ -12503,8 +12504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `iSPCH_ConstantRuleSet` | Matching | 100.00% | 392 |
 | `iSPCH_InitSentencePickInfo` | Matching | 100.00% | 56 |
 | `iSPCH_CheckFrequency` | Matching | 100.00% | 56 |
-| `iSPCH_ChooseSamples` | Partial | 98.28% | 1000 |
-| `iSPCH_ChooseSentence` | Partial | 92.15% | 1016 |
+| `iSPCH_ChooseSentence` | Partial | 92.30% | 1016 |
 
 ### `lib/spch/spchrand`
 
@@ -17669,7 +17669,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `snd/cmn/sst`
 
-18 matching, 1 partial, 0 not started (19 total)
+19 matching, 0 partial, 0 not started (19 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -17681,6 +17681,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSTRMI_releasecallback` | Matching | 100.00% | 56 |
 | `SNDSTRMI_framescallback` | Matching | 100.00% | 192 |
 | `SNDSTRMI_parseheader` | Matching | 100.00% | 728 |
+| `SNDSTRMI_parsedata` | Matching | 100.00% | 472 |
 | `SNDSTRMI_parsechunk` | Matching | 100.00% | 120 |
 | `SNDSTRMI_isheld` | Matching | 100.00% | 224 |
 | `SNDSTRMI_service` | Matching | 100.00% | 568 |
@@ -17691,7 +17692,6 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `SNDSTRM_destroy` | Matching | 100.00% | 160 |
 | `SNDSTRM_queuefile` | Matching | 100.00% | 32 |
 | `SNDSTRM_purge` | Matching | 100.00% | 376 |
-| `SNDSTRMI_parsedata` | Partial | 98.86% | 472 |
 
 ### `snd/cmn/sst3dpos`
 
