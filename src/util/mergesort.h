@@ -44,19 +44,20 @@ void mergesort__(RandomIt first, RandomIt last, RandomIt result, const Compare& 
         mergesort__(mid, last, first, comp);
     }
 
-    RandomIt low = first;
-    RandomIt lowEnd = first + count / 2;
     RandomIt high = upper;
-    RandomIt highEnd = upper + (count + 1) / 2;
-    for (RandomIt out = result; out < end; out++) {
+    RandomIt highEnd = high + (count + 1) / 2;
+    RandomIt low = first;
+    RandomIt lowEnd = low + count / 2;
+    RandomIt out = result;
+    while (out < end) {
         if (low < lowEnd) {
             if (high < highEnd && comp(*high, *low)) {
-                *out = *high++;
+                *out++ = *high++;
             } else {
-                *out = *low++;
+                *out++ = *low++;
             }
         } else {
-            *out = *high++;
+            *out++ = *high++;
         }
     }
 }
