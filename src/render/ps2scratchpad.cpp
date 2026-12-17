@@ -36,34 +36,34 @@ void tScratchpadRing::SetMode(int mode)
         break;
     }
     Unknown08 = 0;
-    CurBuffer = 0;
+    mDMABlock = 0;
     switch (mode) {
     case 1:
-        DefaultSize = 0x400;
+        mBlockSize = 0x400;
         break;
     case 2:
-        DefaultSize = 0x200;
+        mBlockSize = 0x200;
         break;
     case 3:
-        DefaultSize = 0x1C0;
+        mBlockSize = 0x1C0;
         break;
     case 4:
-        DefaultSize = 0x180;
+        mBlockSize = 0x180;
         break;
     case 6:
-        DefaultSize = 0x140;
+        mBlockSize = 0x140;
         break;
     case 5:
     case 7:
-        DefaultSize = 0x100;
+        mBlockSize = 0x100;
         break;
     }
     for (int i = 0; i < BufferCount; i++) {
-        ScratchpadBuffers[i] = reinterpret_cast<char*>(0x70000000 + DefaultSize * i * 16);
+        mBlockAddr[i] = reinterpret_cast<char*>(0x70000000 + mBlockSize * i * 16);
         DestAddrs[i] = 0;
         Sizes[i] = 0;
     }
-    int total = DefaultSize * BufferCount;
+    int total = mBlockSize * BufferCount;
     if (total < 0x400) {
         gpScratchpadWork = reinterpret_cast<void*>(0x70000000 + total * 16);
     } else {
@@ -82,7 +82,7 @@ char* tScratchpadRing::GetBuffer(char* dest, int size, int flags)
         waitFromScratchpad();
     }
     if (size < 0) {
-        size = DefaultSize;
+        size = mBlockSize;
     } else {
         size >>= 4;
     }
@@ -90,7 +90,7 @@ char* tScratchpadRing::GetBuffer(char* dest, int size, int flags)
     Unknown08 %= BufferCount;
     DestAddrs[slot] = dest;
     Sizes[slot] = size;
-    return ScratchpadBuffers[slot];
+    return mBlockAddr[slot];
 }
 #endif
 
@@ -108,7 +108,7 @@ INCLUDE_ASM("render/ps2scratchpad", FlushAll__15tScratchpadRingi);
 #ifdef SKIP_ASM
 char* tScratchpadRing::FlushAll(int flags)
 {
-    return Flush(Sizes[CurBuffer] << 4, flags);
+    return Flush(Sizes[mDMABlock] << 4, flags);
 }
 #endif
 
@@ -120,15 +120,15 @@ char* tScratchpadRing::Flush(int size, int flags)
         if (flags & 6) {
             waitFromScratchpad();
         }
-        char* dest = DestAddrs[CurBuffer];
+        char* dest = DestAddrs[mDMABlock];
         Next();
         return dest;
     }
     size >>= 4;
     EE_SYNC();
-    dmaFromScratchpad(ScratchpadBuffers[CurBuffer], DestAddrs[CurBuffer], size, flags);
-    char* end = DestAddrs[CurBuffer] + (size << 4);
-    CurBuffer = (CurBuffer + 1) % BufferCount;
+    dmaFromScratchpad(mBlockAddr[mDMABlock], DestAddrs[mDMABlock], size, flags);
+    char* end = DestAddrs[mDMABlock] + (size << 4);
+    mDMABlock = (mDMABlock + 1) % BufferCount;
     return end;
 }
 #endif
@@ -137,7 +137,7 @@ INCLUDE_ASM("render/ps2scratchpad", FlushTo__15tScratchpadRingPci);
 #ifdef SKIP_ASM
 char* tScratchpadRing::FlushTo(char* end, int flags)
 {
-    int size = end - ScratchpadBuffers[CurBuffer];
+    int size = end - mBlockAddr[mDMABlock];
     return Flush(size + (-size & 0xF), flags);
 }
 #endif
@@ -146,7 +146,7 @@ INCLUDE_ASM("render/ps2scratchpad", Next__15tScratchpadRing);
 #ifdef SKIP_ASM
 void tScratchpadRing::Next()
 {
-    CurBuffer = (CurBuffer + 1) % BufferCount;
+    mDMABlock = (mDMABlock + 1) % BufferCount;
 }
 #endif
 
@@ -154,8 +154,8 @@ INCLUDE_ASM("render/ps2scratchpad", GetDestEnd__15tScratchpadRingPc);
 #ifdef SKIP_ASM
 char* tScratchpadRing::GetDestEnd(char* end)
 {
-    int size = end - ScratchpadBuffers[CurBuffer];
-    return DestAddrs[CurBuffer] + ((size + (-size & 0xF)) >> 4 << 4);
+    int size = end - mBlockAddr[mDMABlock];
+    return DestAddrs[mDMABlock] + ((size + (-size & 0xF)) >> 4 << 4);
 }
 #endif
 

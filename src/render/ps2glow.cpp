@@ -161,7 +161,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     char* packet = ring->GetBuffer(*upload, -1, 0);
     int block = mTexMan->mTexMem.allocBlock(0x400, 0x7FFFFFFF, 0, 0, true);
     tTexBlock* record = &mTexMan->mTexMem.mBlocks[block];
-    WriteImageUpload16x16(reinterpret_cast<int>(table), record->mFlags >> 8, &packet);
+    WriteImageUpload16x16(reinterpret_cast<int>(table), record->mBlockAddr >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
     int zPage = ZBufferPage;
@@ -170,7 +170,7 @@ void cPS2GraphicsMan::QueueDepthFogPass(int index, unsigned long** chain, char**
     WriteZToFrameCopy(index, zPage, framePage, height * 2, &packet);
     *upload = ring->FlushTo(packet, 4);
     packet = ring->GetBuffer(*upload, -1, 0);
-    WriteFogDraw(index, record->mFlags >> 8, &packet);
+    WriteFogDraw(index, record->mBlockAddr >> 8, &packet);
     *upload = ring->FlushTo(packet, 4);
     mTexMan->mTexMem.freeBlock(block);
     mTexMan->appendUploadPacket(*chain);

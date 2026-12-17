@@ -179,7 +179,7 @@ void cPS2FogParticleMan::platformrender()
     int left = miNumSphere;
     int start = 0;
     // The size is read as a signed 28-bit field.
-    int max = ((SPRMan->DefaultSize << 4 >> 4) - 4) * 2 / 5 - 1;
+    int max = ((SPRMan->mBlockSize << 4 >> 4) - 4) * 2 / 5 - 1;
     cPS2GraphicsMan* graphics = static_cast<cPS2GraphicsMan*>(GrMan);
     if (left <= 0) {
         return;

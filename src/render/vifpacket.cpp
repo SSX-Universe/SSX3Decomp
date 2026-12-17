@@ -15,23 +15,23 @@ float* buildSinTable(float* table)
 }
 #endif
 
-INCLUDE_ASM("render/vifpacket", openUnpack__10tVifPacketiiii);
+INCLUDE_ASM("render/vifpacket", openUnpack__10cDMABufferiiii);
 #ifdef SKIP_ASM
-void tVifPacket::openUnpack(int writeLength, int cycleLength, int format, int vuAddr)
+void cDMABuffer::openUnpack(int writeLength, int cycleLength, int format, int vuAddr)
 {
     char* ptr = Ptr;
     UnpackStart = ptr;
-    UnpackOpen = 1;
-    CycleLength = cycleLength;
+    m_mode = 1;
+    m_cyclelength = cycleLength;
     VuAddr = vuAddr;
-    WriteLength = writeLength;
-    Format = format;
+    m_writelength = writeLength;
+    m_unpackformattype = format;
     UseTops = vuAddr != 0;
     Ptr = ptr + 0x10;
 }
 #endif
 
-INCLUDE_ASM("render/vifpacket", closeUnpack__10tVifPacketi);
+INCLUDE_ASM("render/vifpacket", closeUnpack__10cDMABufferi);
 #ifdef SKIP_ASM
 // The STCYCL/UNPACK word pair's second word: the VU address (low 16 bits), the element count, the FLG bit when the
 // address was nonzero and the format, as the high word.
@@ -43,13 +43,13 @@ static inline long PackUnpackWord(int vuAddr, int count, int useTops, int format
 // Closes the unpack block openUnpack opened: writes its STCYCL and UNPACK codes at the block start. A negative count
 // takes the element count from the bytes written since the start (less the 16 byte header) divided by the format's
 // element size, then scaled by the larger over the smaller of the cycle lengths (devvy: vifPacket_closeUnpack).
-void tVifPacket::closeUnpack(int count)
+void cDMABuffer::closeUnpack(int count)
 {
     int n;
     int requested = count;
     if (requested < 0) {
         n = Ptr - UnpackStart - 16;
-        switch (Format) {
+        switch (m_unpackformattype) {
         case 0:
             n /= 4;
             break;
@@ -87,17 +87,17 @@ void tVifPacket::closeUnpack(int count)
             n /= 2;
             break;
         }
-        int low = WriteLength < CycleLength ? WriteLength : CycleLength;
-        int high = CycleLength < WriteLength ? WriteLength : CycleLength;
+        int low = m_writelength < m_cyclelength ? m_writelength : m_cyclelength;
+        int high = m_cyclelength < m_writelength ? m_writelength : m_cyclelength;
         n = n / low * high;
     } else {
         n = requested;
     }
     n &= 0xFF;
-    UnpackOpen = 0;
-    *(long*)UnpackStart = (long)(CycleLength | (WriteLength << 8) | 0x1000000) << 32;
+    m_mode = 0;
+    *(long*)UnpackStart = (long)(m_cyclelength | (m_writelength << 8) | 0x1000000) << 32;
     long* unpackWord = (long*)(UnpackStart + 8);
-    *unpackWord = PackUnpackWord(VuAddr, n, UseTops, Format, 0x8000);
+    *unpackWord = PackUnpackWord(VuAddr, n, UseTops, m_unpackformattype, 0x8000);
 }
 #endif
 

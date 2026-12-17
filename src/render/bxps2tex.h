@@ -61,19 +61,21 @@ struct tPS2TexInfo {
 
 // One entry of the texture slot table. A free slot holds the link to the next free one.
 union tPS2TexSlot {
-    tPS2TexInfo* Info;
+    tPS2TexInfo* pTexInfo; // July 17 name ("m_pTexInfo[texid].pTexInfo")
     tPS2TexSlot* NextFree;
 };
 
-// One block of texture memory (no source name). Size 0x1C.
+// One block of texture memory (no type name known). Size 0x1C. mBlockAddr, mBlockSize, mSPrev and mSNext are the July 17
+// asserts' names ("!(Block->mBlockAddr & VRB_USED)", "Size <= Block->mBlockSize", "Block->mSPrev != -1",
+// "Prev->mSNext == BlockIdx"), at the same offsets there.
 struct tTexBlock {
-    /* 0x00 */ int mFlags; // bit 0: in use
-    /* 0x04 */ int mSize;
+    /* 0x00 */ int mBlockAddr; // the block's address; bit 0 (VRB_USED): in use, bit 1 (VRB_LOCKED)
+    /* 0x04 */ int mBlockSize;
     /* 0x08 */ int mId;
     /* 0x0C */ int mPrev; // below 0: a list head, see unlinkBlock
     /* 0x10 */ int mNext;
-    /* 0x14 */ int mPrevFree;
-    /* 0x18 */ int mNextFree;
+    /* 0x14 */ int mSPrev; // the free list links
+    /* 0x18 */ int mSNext;
 };
 
 // Per texture ID: when it was last used and how often (no source name). Size 0x8.
@@ -82,7 +84,7 @@ struct tTexUsage {
     /* 0x4 */ int Count;
 };
 
-// Indexed by texture ID (2000 entries, as cPS2TexMan::TexSlots).
+// Indexed by texture ID (2000 entries, as cPS2TexMan::m_pTexInfo).
 void resetTextureUsage(); // unnamed (bxps2tex)
 extern tTexUsage gTexUsage[2000];
 
@@ -153,7 +155,7 @@ public:
     int Swizzle8Tile(int width, int height, unsigned char* src, unsigned char* dst);
     int Swizzle4(int width, int height, unsigned char* src, unsigned char* dst);
     int Swizzle8(int width, int height, char* buffer, char* data);
-    // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at Info+0x38.
+    // In its own _Unknown unit: sets two bits (35-36) of a texture's 64-bit register word at pTexInfo+0x38.
     void SetTextureFunction(int id, int value); // descriptive name
     // Negative IDs count as valid. The PSP keeps this table in cPSPGraphicsMan, whose IsValidTexture this is;
     // on the PS2 it is inlined into cPS2GraphicsMan::IsValidTexture.
@@ -161,7 +163,7 @@ public:
     {
         if (id >= 0) {
             if (id < 2000) {
-                return TexSlots[id].Info != 0;
+                return m_pTexInfo[id].pTexInfo != 0;
             }
             return false;
         }
@@ -195,10 +197,12 @@ public:
     void EvictTexture(int id); // descriptive name
     void SetTextureFilter(int id, int mmin, int mmag, int l, int k); // sets the texture's TEX1 filtering
 
-    /* 0x0 */ int NumBindTextures;
+    // m_iNumBindTextures, m_pTexInfo and m_pNonBindFreeTexInfo are the July 17 asserts' names ("m_iNumBindTextures==0",
+    // "!m_pTexInfo[texid].pTexInfo", "m_pNonBindFreeTexInfo"), at the same offsets there.
+    /* 0x0 */ int m_iNumBindTextures;
     /* 0x4 */ int NumNonBindTextures;
-    /* 0x0008 */ tPS2TexSlot TexSlots[2000];
-    /* 0x1F48 */ tPS2TexSlot* FreeNonBindSlot; // the head of the free list
+    /* 0x0008 */ tPS2TexSlot m_pTexInfo[2000];
+    /* 0x1F48 */ tPS2TexSlot* m_pNonBindFreeTexInfo; // the head of the free list
     /* 0x1F4C */ int Unknown1F4C[2];
     /* 0x1F54 */ int Unknown1F54;
     /* 0x1F58 */ int Unknown1F58;

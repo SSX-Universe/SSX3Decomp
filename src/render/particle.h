@@ -231,27 +231,30 @@ public:
     // colour defaults to m_currColour; a colour passed in replaces it.
     void update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour, bool enabled,
                 float time);
+    // PSP names (the PSP returns t4Vector colours): the colour-ring versions of the base class's sub-emitter
+    // accessors. Retail's out-of-line copies are in inline/particle_3965C0, in this order.
+    void getSubEmitterPositionVelocityColour(int i, const t4Vector*& position, const t4Vector*& velocity,
+                                             const tByteColour*& colour) const
+    {
+        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        position = &m_positions[index];
+        velocity = &m_velocities[index];
+        colour = &m_colours[index];
+    }
+    void getSubEmitterPositionVelocityColour(int i, t4Vector& position, t4Vector& velocity, tByteColour& colour) const
+    {
+        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        position = m_positions[index];
+        velocity = m_velocities[index];
+        colour = m_colours[index];
+    }
+    tByteColour getSubEmitterColour(int i) const
+    {
+        return m_colours[(i + m_subEmitterId + 1) % m_numSubEmitters];
+    }
 
     /* 0x200 */ bool m_IsAvalanche;
     /* 0x204 */ tByteColour* m_colours; // t4Vector* in the PSP build
-};
-
-// An unaligned four-byte word of a tHistoryRing (the real name isn't known).
-struct tPackedWord {
-    int Value;
-} __attribute__((packed));
-
-// The owner of a ring of 0x10-byte records read by GetRingRecord, ReadRingEntry and ReadRingWord (the real name
-// isn't known): two vector tables and a table of words, indexed from the head. Only these members are known.
-struct tHistoryRing {
-    /* 0x000 */ char Unknown000[0x178];
-    /* 0x178 */ int Size; // the capacity
-    /* 0x17C */ int Head;
-    /* 0x180 */ char Unknown180[0x20];
-    /* 0x1A0 */ t4Vector* VectorsA;
-    /* 0x1A4 */ t4Vector* VectorsB;
-    /* 0x1A8 */ char Unknown1A8[0x5C];
-    /* 0x204 */ tPackedWord* Words;
 };
 
 #endif /* RENDER_PARTICLE_H */

@@ -7,9 +7,11 @@ struct tScratchpadRing {
     /* 0x00 */ int Unknown00; // a mode SetMode switches (cPS2DeferManager::BuildChain sets 5, then restores it)
     /* 0x04 */ int BufferCount;
     /* 0x08 */ int Unknown08; // next slot handed out by GetBuffer
-    /* 0x0C */ int CurBuffer; // the oldest slot still to be copied out
-    /* 0x10 */ int DefaultSize; // quadwords
-    /* 0x14 */ char* ScratchpadBuffers[3];
+    // mDMABlock, mBlockSize and mBlockAddr are the July 17 asserts' names ("Size <= mBlockSize",
+    // "mBlockAddr[mDMABlock] != NULL" in ps2scratchpad.cpp), at the same offsets there.
+    /* 0x0C */ int mDMABlock; // the oldest slot still to be copied out
+    /* 0x10 */ int mBlockSize; // quadwords
+    /* 0x14 */ char* mBlockAddr[3];
     /* 0x20 */ char* DestAddrs[3]; // main memory
     /* 0x2C */ int Sizes[3];       // quadwords
 
