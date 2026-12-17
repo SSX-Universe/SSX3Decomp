@@ -352,9 +352,6 @@ def _same_linkonce_call(a, b):
     return group is not None and ya in group
 
 
-BRANCH_TARGET = re.compile(r",?\s*0x[0-9a-fA-F]+$")
-
-
 def _branch_offsets(sym):
     """Per row: the branch target relative to the function start, or None."""
     start = int(sym.get("address", 0) or 0)
@@ -366,8 +363,46 @@ def _branch_offsets(sym):
     return out
 
 
-def _strip_branch(text):
-    return BRANCH_TARGET.sub("", text.strip())
+def _operands(sym):
+    """Per row: (mnemonic, operands), a relocated operand as "R", a number as ("N", value), a branch target as "B"."""
+    out = []
+    for r in sym.get("instructions", []):
+        ins = r.get("instruction") or {}
+        ops, mnem = [], None
+        for part in ins.get("parts", []):
+            if "opcode" in part:
+                mnem = part["opcode"].get("mnemonic")
+            arg = part.get("arg")
+            if arg is None:
+                continue
+            if arg.get("reloc"):
+                ops.append("R")
+            elif "branch_dest" in arg:
+                ops.append("B")
+            elif "signed" in arg or "unsigned" in arg:
+                ops.append(("N", arg.get("signed", arg.get("unsigned"))))
+            else:
+                ops.append(str(arg.get("opaque")))
+        out.append((mnem, ops))
+    return out
+
+
+def _same_outside_relocs(a, b):
+    """The same instruction apart from its relocated operands (a number on one side may be a relocated operand on
+    the other: splat leaves some %hi/%lo and $gp offsets raw). Which data the operands address is what
+    scripts/data_reloc_check.py checks."""
+    if a[0] is None or a[0] != b[0] or len(a[1]) != len(b[1]):
+        return False
+    relocated = False
+    for x, y in zip(a[1], b[1]):
+        if x == y:
+            relocated |= x == "R"
+            continue
+        if "R" in (x, y) and (isinstance(x, tuple) or isinstance(y, tuple) or x == y):
+            relocated = True
+            continue
+        return False
+    return relocated
 
 
 def compare(left, right):
@@ -444,15 +479,21 @@ def compare(left, right):
     unpaired = not pct and not any(k for _, k in lr) and not any(k for _, k in rr)
     if unpaired:
         lb, rb = _branch_offsets(left), _branch_offsets(right)
+        lo, ro = _operands(left), _operands(right)
 
         def same_row(i):
             if i >= len(lr) or i >= len(rr):
                 return False
-            if lr[i][0] == rr[i][0] and lb[i] == rb[i]:
+            if lb[i] != rb[i]:
+                return False
+            if lo[i] == ro[i]:
                 return True
-            if lb[i] is not None and lb[i] == rb[i] and _strip_branch(lr[i][0]) == _strip_branch(rr[i][0]):
-                return True
-            return same_but_data_name(i)
+            if lb[i] is not None:
+                # a branch to the same offset (retail asm may branch to a global label, a relocation)
+                norm = [(m, ["B" if x == "R" else x for x in ops]) for m, ops in (lo[i], ro[i])]
+                if norm[0] == norm[1]:
+                    return True
+            return _same_outside_relocs(lo[i], ro[i]) or same_but_data_name(i)
 
         first_diff = next((i for i in range(max(len(lr), len(rr))) if not same_row(i)), None)
         if first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff):

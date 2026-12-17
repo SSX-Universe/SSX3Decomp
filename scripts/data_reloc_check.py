@@ -297,7 +297,10 @@ def main():
             if not tsize or not csize:
                 continue
             size = min(tsize, csize)
-            if tsize != csize and not (tsize - csize == 4 and tobj.word(tsec, toff + csize) == 0):
+            # retail's symbol can include the alignment nops after the function (one word, or more where the
+            # next function is 16-byte aligned)
+            if tsize != csize and not (0 < tsize - csize <= 12 and
+                                       all(tobj.word(tsec, toff + o) == 0 for o in range(csize, tsize, 4))):
                 stats["skipped (size differs)"] += 1
                 skipped.append((unit["name"], name, "size differs"))
                 continue
