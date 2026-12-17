@@ -181,7 +181,8 @@ static __inline__ void Unk_postMatchParm(VoxSentence* r, VoxPhrase* pat, unsigne
         if (pat->ids[i] == 0xFE) {
             unsigned int c = pat->idx[i];
             if (c & 0x80) {
-                words[c & 0x7F] |= 1 << bits[i];
+                c &= 0x7F;
+                words[c] |= 1 << bits[i];
             }
         }
     }
@@ -202,7 +203,6 @@ __inline__ void iSPCH_PostMatchParmValue(VoxSentence* r, VoxPhrase* pat, unsigne
     }
 }
 
-// 98.28%: same behaviour, see docs/problematic_functions.md.
 int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, VoxPhrase* pat, int* data) {
     int count = 0;
     int width;
@@ -214,8 +214,8 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
 
     width = s->width;
     if (iSPCH_BankHasValidSamples(pat, s, data)) {
-        unsigned char* rows = s->rows;
-        unsigned char* p = rows + 2;
+        unsigned char* p = s->rows + 2;
+        unsigned char* rows;
         int i;
 
         stride = (s->flags & 0xF) + 2;
@@ -237,11 +237,13 @@ int iSPCH_ChooseSamples(SentencePickInfo* q, VoxSentence* r, PhrasePickInfo* e, 
             }
             p += stride;
         }
+        rows = s->rows;
         if (count == 0 && best != -1) {
             count = iSPCH_AddSampleToValidPicks(q, best);
             if (hasPost) {
-                // Passed straight in, not through p: that keeps retail's size and spill slots.
-                iSPCH_PostMatchParmValue(r, pat, rows + best * stride + 2);
+                p = rows + best * stride;
+                p += 2;
+                iSPCH_PostMatchParmValue(r, pat, p);
             }
         }
     }
