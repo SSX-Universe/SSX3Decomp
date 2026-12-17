@@ -84,37 +84,37 @@ void QueryHelper<A, B, tBoundBox>::helpX(const A& crossingcallback, const B& ins
 
     float lox0 = (child.x - 0.2f) * size;
     float hix0 = (child.x + 1 + 0.2f) * size;
-    bool overlapx0 = box.MinPoint.x < hix0 && lox0 < box.MaxPoint.x;
+    bool overlapx0 = box.MinPoint.Vector.X < hix0 && lox0 < box.MaxPoint.Vector.X;
     float lox1 = (child.x + 1 - 0.2f) * size;
     float hix1 = (child.x + 2 + 0.2f) * size;
-    bool overlapx1 = box.MinPoint.x < hix1 && lox1 < box.MaxPoint.x;
+    bool overlapx1 = box.MinPoint.Vector.X < hix1 && lox1 < box.MaxPoint.Vector.X;
     if (!overlapx0 && !overlapx1) {
         return;
     }
     float loy0 = (child.y - 0.2f) * size;
     float hiy0 = (child.y + 1 + 0.2f) * size;
-    bool overlapy0 = box.MinPoint.y < hiy0 && loy0 < box.MaxPoint.y;
+    bool overlapy0 = box.MinPoint.Vector.Y < hiy0 && loy0 < box.MaxPoint.Vector.Y;
     float loy1 = (child.y + 1 - 0.2f) * size;
     float hiy1 = (child.y + 2 + 0.2f) * size;
-    bool overlapy1 = box.MinPoint.y < hiy1 && loy1 < box.MaxPoint.y;
+    bool overlapy1 = box.MinPoint.Vector.Y < hiy1 && loy1 < box.MaxPoint.Vector.Y;
     if (!overlapy0 && !overlapy1) {
         return;
     }
     float loz0 = (child.z - 0.2f) * size;
     float hiz0 = (child.z + 1 + 0.2f) * size;
-    bool overlapz0 = box.MinPoint.z < hiz0 && loz0 < box.MaxPoint.z;
+    bool overlapz0 = box.MinPoint.Vector.Z < hiz0 && loz0 < box.MaxPoint.Vector.Z;
     float loz1 = (child.z + 1 - 0.2f) * size;
     float hiz1 = (child.z + 2 + 0.2f) * size;
-    bool overlapz1 = box.MinPoint.z < hiz1 && loz1 < box.MaxPoint.z;
+    bool overlapz1 = box.MinPoint.Vector.Z < hiz1 && loz1 < box.MaxPoint.Vector.Z;
     if (!overlapz0 && !overlapz1) {
         return;
     }
-    bool insidex0 = box.MinPoint.x < lox0 && hix0 < box.MaxPoint.x;
-    bool insidex1 = box.MinPoint.x < lox1 && hix1 < box.MaxPoint.x;
-    bool insidey0 = box.MinPoint.y < loy0 && hiy0 < box.MaxPoint.y;
-    bool insidey1 = box.MinPoint.y < loy1 && hiy1 < box.MaxPoint.y;
-    bool insidez0 = box.MinPoint.z < loz0 && hiz0 < box.MaxPoint.z;
-    bool insidez1 = box.MinPoint.z < loz1 && hiz1 < box.MaxPoint.z;
+    bool insidex0 = box.MinPoint.Vector.X < lox0 && hix0 < box.MaxPoint.Vector.X;
+    bool insidex1 = box.MinPoint.Vector.X < lox1 && hix1 < box.MaxPoint.Vector.X;
+    bool insidey0 = box.MinPoint.Vector.Y < loy0 && hiy0 < box.MaxPoint.Vector.Y;
+    bool insidey1 = box.MinPoint.Vector.Y < loy1 && hiy1 < box.MaxPoint.Vector.Y;
+    bool insidez0 = box.MinPoint.Vector.Z < loz0 && hiz0 < box.MaxPoint.Vector.Z;
+    bool insidez1 = box.MinPoint.Vector.Z < loz1 && hiz1 < box.MaxPoint.Vector.Z;
 
     const Cell* c;
     c = cell->children[0][0][0];

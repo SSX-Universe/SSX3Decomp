@@ -327,12 +327,12 @@ INCLUDE_ASM("world/chunkresolve", resolveHalo__13cChunkResolveP11tHaloRecord);
 bool cChunkResolve::resolveHalo(tHaloRecord* pLightHalo)
 {
     float fHaloRadius = cWorldInterface::getHaloRadius(pLightHalo->m_iFlags & 0x70);
-    pLightHalo->m_fvMin.x = pLightHalo->m_fvWorldPos.x - fHaloRadius;
-    pLightHalo->m_fvMin.y = pLightHalo->m_fvWorldPos.y - fHaloRadius;
-    pLightHalo->m_fvMin.z = pLightHalo->m_fvWorldPos.z - fHaloRadius;
-    pLightHalo->m_fvMax.x = pLightHalo->m_fvWorldPos.x + fHaloRadius;
-    pLightHalo->m_fvMax.y = pLightHalo->m_fvWorldPos.y + fHaloRadius;
-    pLightHalo->m_fvMax.z = pLightHalo->m_fvWorldPos.z + fHaloRadius;
+    pLightHalo->m_fvMin.Vector.X = pLightHalo->m_fvWorldPos.Vector.X - fHaloRadius;
+    pLightHalo->m_fvMin.Vector.Y = pLightHalo->m_fvWorldPos.Vector.Y - fHaloRadius;
+    pLightHalo->m_fvMin.Vector.Z = pLightHalo->m_fvWorldPos.Vector.Z - fHaloRadius;
+    pLightHalo->m_fvMax.Vector.X = pLightHalo->m_fvWorldPos.Vector.X + fHaloRadius;
+    pLightHalo->m_fvMax.Vector.Y = pLightHalo->m_fvWorldPos.Vector.Y + fHaloRadius;
+    pLightHalo->m_fvMax.Vector.Z = pLightHalo->m_fvWorldPos.Vector.Z + fHaloRadius;
     pLightHalo->m_fOcclude[0] = 0.0f;
     pLightHalo->m_fOcclude[1] = 0.0f;
     return true;

@@ -100,19 +100,19 @@ void cUIVector::setChannelData(unsigned short channel, float data)
             unsigned short component = channel % 9u;
             switch (component) {
             case 0:
-                mpVertexPosition[vertex].x = data;
+                mpVertexPosition[vertex].Vector.X = data;
                 break;
             case 1:
-                mpVertexPosition[vertex].y = data;
+                mpVertexPosition[vertex].Vector.Y = data;
                 break;
             case 2:
-                mpVertexPosition[vertex].z = data;
+                mpVertexPosition[vertex].Vector.Z = data;
                 break;
             case 3:
-                mpUV[vertex].x = data;
+                mpUV[vertex].Vector.X = data;
                 break;
             case 4:
-                mpUV[vertex].y = data;
+                mpUV[vertex].Vector.Y = data;
                 break;
             case 5:
                 mpVertexColour[vertex].A = data;
@@ -151,13 +151,13 @@ void cUIVector::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
             if (vertex < mAttrVector.mNumVertices) {
                 switch (channel % 9) {
                 case 0:
-                    mpVertexPosition[vertex].x = value;
+                    mpVertexPosition[vertex].Vector.X = value;
                     break;
                 case 1:
-                    mpVertexPosition[vertex].y = value;
+                    mpVertexPosition[vertex].Vector.Y = value;
                     break;
                 case 2:
-                    mpVertexPosition[vertex].z = value;
+                    mpVertexPosition[vertex].Vector.Z = value;
                     break;
                 case 5:
                     mpVertexColour[vertex].A = value;
@@ -176,16 +176,16 @@ void cUIVector::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
         } else {
             switch (channel) {
             case 0:
-                mPosition.x = value;
+                mPosition.Vector.X = value;
                 break;
             case 1:
-                mPosition.y = value;
+                mPosition.Vector.Y = value;
                 break;
             case 9:
-                mScale.x = value * (1.0f / 100.0f);
+                mScale.Vector.X = value * (1.0f / 100.0f);
                 break;
             case 10:
-                mScale.y = value * (1.0f / 100.0f);
+                mScale.Vector.Y = value * (1.0f / 100.0f);
                 break;
             case 12:
                 setPivot(static_cast<unsigned char>(value));
@@ -203,10 +203,10 @@ void cUIVector::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
                 mColour.B = value * (1.0f / 255.0f);
                 break;
             case 6:
-                mSize.x = value;
+                mSize.Vector.X = value;
                 break;
             case 7:
-                mSize.y = value;
+                mSize.Vector.Y = value;
                 break;
             }
         }
@@ -215,8 +215,8 @@ void cUIVector::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
 #endif
 
 // The PSP build reaches a vertex position's x and y through t4vect::x() / t4vect::y(), inlined reference accessors.
-static inline float& vecX(t4Vector& vec) { return vec.x; }
-static inline float& vecY(t4Vector& vec) { return vec.y; }
+static inline float& vecX(t4Vector& vec) { return vec.Vector.X; }
+static inline float& vecY(t4Vector& vec) { return vec.Vector.Y; }
 
 INCLUDE_ASM("ui/uivector", render2D__9cUIVectorff);
 #ifdef SKIP_ASM
@@ -229,22 +229,22 @@ void cUIVector::render2D(float x, float y)
     }
     for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
         mpVertexPositionRender[i] = mpVertexPosition[i];
-        mpVertexPositionRender[i].x *= mScale.x;
-        mpVertexPositionRender[i].y *= mScale.y;
+        mpVertexPositionRender[i].Vector.X *= mScale.Vector.X;
+        mpVertexPositionRender[i].Vector.Y *= mScale.Vector.Y;
     }
     // cUIThing::getDrawLayer (only declared): retail loads mAttr's second byte.
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     if (mAttrVector.mFill) {
-        t3Vector offset(mPosition.x + x, mPosition.y + y, 0.0f);
+        t3Vector offset(mPosition.Vector.X + x, mPosition.Vector.Y + y, 0.0f);
         cGraphicsMan::TheGraphicsMan->RenderIndexedTriList(mAttrVector.mNumTriangles, mAttrVector.mNumVertices,
                                                            mpTriangles, mpVertexPositionRender, 0, mpVertexColour,
                                                            offset);
     } else if (mpVertices != 0) {
         for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
             mpVertices[i].p = t4Vector(mpVertexPositionRender[i], 1.0f);
-            vecX(mpVertices[i].p) += mPosition.x + x;
-            vecY(mpVertices[i].p) += mPosition.y + y;
+            vecX(mpVertices[i].p) += mPosition.Vector.X + x;
+            vecY(mpVertices[i].p) += mPosition.Vector.Y + y;
             mpVertices[i].one = 1.0f;
             mpVertices[i].u = 0.0f;
             mpVertices[i].v = 0.0f;
@@ -282,21 +282,21 @@ void cUIVector::getSize(t3Vector& Size)
         float maxY = -1000.0f;
         Size = t3Vector::Zero;
         for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
-            if (mpVertexPosition[i].x < minX) {
-                minX = mpVertexPosition[i].x;
+            if (mpVertexPosition[i].Vector.X < minX) {
+                minX = mpVertexPosition[i].Vector.X;
             }
-            if (mpVertexPosition[i].x > maxX) {
-                maxX = mpVertexPosition[i].x;
+            if (mpVertexPosition[i].Vector.X > maxX) {
+                maxX = mpVertexPosition[i].Vector.X;
             }
-            if (mpVertexPosition[i].y < minY) {
-                minY = mpVertexPosition[i].y;
+            if (mpVertexPosition[i].Vector.Y < minY) {
+                minY = mpVertexPosition[i].Vector.Y;
             }
-            if (mpVertexPosition[i].y > maxY) {
-                maxY = mpVertexPosition[i].y;
+            if (mpVertexPosition[i].Vector.Y > maxY) {
+                maxY = mpVertexPosition[i].Vector.Y;
             }
         }
-        Size.x = maxX - minX;
-        Size.y = maxY - minY;
+        Size.Vector.X = maxX - minX;
+        Size.Vector.Y = maxY - minY;
     }
 }
 #endif
@@ -310,10 +310,10 @@ void cUIVector::setSize(const t3Vector& vec)
         for (signed char i = 1; i < 4; i++) {
             mpVertexPosition[i] = mpVertexPosition[0];
         }
-        mpVertexPosition[1].x += vec.x;
-        mpVertexPosition[3].y += vec.y;
-        mpVertexPosition[2].x += vec.x;
-        mpVertexPosition[2].y += vec.y;
+        mpVertexPosition[1].Vector.X += vec.Vector.X;
+        mpVertexPosition[3].Vector.Y += vec.Vector.Y;
+        mpVertexPosition[2].Vector.X += vec.Vector.X;
+        mpVertexPosition[2].Vector.Y += vec.Vector.Y;
     }
     mSize = vec;
 }

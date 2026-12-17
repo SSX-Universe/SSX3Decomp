@@ -227,7 +227,7 @@ void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4V
                                              float rotation)
 {
     if (!cGraphicsMan::TheGraphicsMan->GetOutCode(position)) {
-        tARGB argb(colour.w, colour.x, colour.y, colour.z);
+        tARGB argb(colour.Vector.W, colour.Vector.X, colour.Vector.Y, colour.Vector.Z);
         cGraphicsMan* graphics = GrMan;
         graphics->PushDrawState();
         graphics->SetDrawState(sDrawState::s_defaultDrawState);

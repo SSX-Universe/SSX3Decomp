@@ -83,10 +83,10 @@ void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
     float s = Instance->m_fScale;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     t4Vector scale;
-    scale.x = s;
-    scale.y = s;
-    scale.z = s;
-    scale.w = 1.0f;
+    scale.Vector.X = s;
+    scale.Vector.Y = s;
+    scale.Vector.Z = s;
+    scale.Vector.W = 1.0f;
     int frame = 0;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_MeshAnim.m_pAnim) {

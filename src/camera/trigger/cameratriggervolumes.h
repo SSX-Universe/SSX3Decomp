@@ -18,9 +18,9 @@ public:
         Pitch = 0.0f;
         Roll = 0.0f;
         t3Vector one;
-        one.x = 1.0f;
-        one.y = 1.0f;
-        one.z = 1.0f;
+        one.Vector.X = 1.0f;
+        one.Vector.Y = 1.0f;
+        one.Vector.Z = 1.0f;
         Scale = one;
     }
 

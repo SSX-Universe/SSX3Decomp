@@ -140,8 +140,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
                     blend = bracket(0.0f, (total - (left - fadeTime)) / total, 0.1f);
                 } else {
                     tPatchRecord* land = cWorld::getTheWorld()->getPatchResource(landRid);
-                    calculatePatchColour(land, rider->AirPredictor->GuessLandPatchUV.x,
-                                         rider->AirPredictor->GuessLandPatchUV.y, colour, lightMapColour);
+                    calculatePatchColour(land, rider->AirPredictor->GuessLandPatchUV.Vector.X,
+                                         rider->AirPredictor->GuessLandPatchUV.Vector.Y, colour, lightMapColour);
                     if (0.0f < fadeTime) {
                         blend = bracket(0.0f, (fadeTime - left) / fadeTime, 0.1f);
                     } else {
@@ -160,7 +160,7 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     } else {
         tARGB colour;
         tARGB lightMapColour;
-        calculatePatchColour(patch, uv.x, uv.y, colour, lightMapColour);
+        calculatePatchColour(patch, uv.Vector.X, uv.Vector.Y, colour, lightMapColour);
         m_state[id].blendToColour(colour, lightMapColour, m_doColourReset);
         m_doColourReset = false;
     }
@@ -194,16 +194,16 @@ void cRenderStateMan::calculatePatchColour(tPatchRecord* patch, float u, float v
     }
     for (int i = 0; i < 3; i++) {
         if (((patch->m_iFlags >> (i * 3)) & 7) == 5) {
-            float mapU = patch->m_fMapScale[0].x + patch->m_fMapScale[1].x * bracket(0.0f, u, 1.0f);
-            float mapV = patch->m_fMapScale[0].y + patch->m_fMapScale[1].y * bracket(0.0f, v, 1.0f);
+            float mapU = patch->m_fMapScale[0].Vector.X + patch->m_fMapScale[1].Vector.X * bracket(0.0f, u, 1.0f);
+            float mapV = patch->m_fMapScale[0].Vector.Y + patch->m_fMapScale[1].Vector.Y * bracket(0.0f, v, 1.0f);
             lightMap = cGraphicsMan::TheGraphicsMan->GetTexel(patch->m_sTextures[i], mapU, mapV, GM_FILTER_LINEAR);
         }
         if (((patch->m_iFlags >> (i * 3)) & 7) == 1) {
             const t2Vector* uv = patch->m_fUV0;
-            float x0 = uv[0].x + (uv[2].x - uv[0].x) * u;
-            float x1 = uv[1].x + (uv[3].x - uv[1].x) * u;
-            float y0 = uv[0].y + (uv[1].y - uv[0].y) * v;
-            float y1 = uv[2].y + (uv[3].y - uv[2].y) * v;
+            float x0 = uv[0].Vector.X + (uv[2].Vector.X - uv[0].Vector.X) * u;
+            float x1 = uv[1].Vector.X + (uv[3].Vector.X - uv[1].Vector.X) * u;
+            float y0 = uv[0].Vector.Y + (uv[1].Vector.Y - uv[0].Vector.Y) * v;
+            float y1 = uv[2].Vector.Y + (uv[3].Vector.Y - uv[2].Vector.Y) * v;
             float x = x0 + (x1 - x0) * v + 1000.0f;
             float y = y0 + (y1 - y0) * u + 1000.0f;
             base = cGraphicsMan::TheGraphicsMan->GetTexel(patch->m_sTextures[i], x - static_cast<int>(x),

@@ -21,12 +21,12 @@ INCLUDE_ASM("object/keyframeanim", setAnimRecord__10cAnimFramePC11tAnimRecord);
 void cAnimFrame::setAnimRecord(const tAnimRecord* animrecord)
 {
     AnimRecord = animrecord;
-    Vals[0] = animrecord->m_fvTranslation.x;
-    Vals[1] = animrecord->m_fvTranslation.y;
-    Vals[2] = animrecord->m_fvTranslation.z;
-    Vals[3] = animrecord->m_fvRotation.x;
-    Vals[4] = animrecord->m_fvRotation.y;
-    Vals[5] = animrecord->m_fvRotation.z;
+    Vals[0] = animrecord->m_fvTranslation.Vector.X;
+    Vals[1] = animrecord->m_fvTranslation.Vector.Y;
+    Vals[2] = animrecord->m_fvTranslation.Vector.Z;
+    Vals[3] = animrecord->m_fvRotation.Vector.X;
+    Vals[4] = animrecord->m_fvRotation.Vector.Y;
+    Vals[5] = animrecord->m_fvRotation.Vector.Z;
 }
 #endif
 

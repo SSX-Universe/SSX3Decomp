@@ -56,17 +56,17 @@ int cDangerMan::CalcAppliedDangerLevel(int aiIndex)
         }
         numLeft--;
         float radiusSq = elem.radius * elem.radius;
-        float dx = elem.pos.x - pos.x;
+        float dx = elem.pos.Vector.X - pos.Vector.X;
         dx *= dx;
         if (dx > radiusSq) {
             continue;
         }
-        float dy = elem.pos.y - pos.y;
+        float dy = elem.pos.Vector.Y - pos.Vector.Y;
         dy *= dy;
         if (dy > radiusSq) {
             continue;
         }
-        float dz = elem.pos.z - pos.z;
+        float dz = elem.pos.Vector.Z - pos.Vector.Z;
         dz *= dz;
         if (!(dx + dy + dz > radiusSq)) {
             return baseLevel;

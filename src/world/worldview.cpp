@@ -12,8 +12,8 @@
 // include/vector.h beside the t3Vector one, whose comparisons load the other way round.
 static inline bool isOverlaping(const tBoundBox& box, const t4Vector& min, const t4Vector& max)
 {
-    return box.MinPoint.x <= max.x && box.MaxPoint.x >= min.x && box.MinPoint.y <= max.y && box.MaxPoint.y >= min.y
-        && box.MinPoint.z <= max.z && box.MaxPoint.z >= min.z;
+    return box.MinPoint.Vector.X <= max.Vector.X && box.MaxPoint.Vector.X >= min.Vector.X && box.MinPoint.Vector.Y <= max.Vector.Y && box.MaxPoint.Vector.Y >= min.Vector.Y
+        && box.MinPoint.Vector.Z <= max.Vector.Z && box.MaxPoint.Vector.Z >= min.Vector.Z;
 }
 #endif
 
@@ -510,9 +510,9 @@ INCLUDE_ASM("world/worldview", getDistanceToBox__10cWorldViewRC8t4VectorN21);
 // that axis's difference; otherwise the length over the axes that are outside.
 float cWorldView::getDistanceToBox(const t4Vector& pos, const t4Vector& boxMin, const t4Vector& boxMax)
 {
-    bool insideX = boxMin.x <= pos.x && pos.x <= boxMax.x;
-    bool insideY = boxMin.y <= pos.y && pos.y <= boxMax.y;
-    bool insideZ = boxMin.z <= pos.z && pos.z <= boxMax.z;
+    bool insideX = boxMin.Vector.X <= pos.Vector.X && pos.Vector.X <= boxMax.Vector.X;
+    bool insideY = boxMin.Vector.Y <= pos.Vector.Y && pos.Vector.Y <= boxMax.Vector.Y;
+    bool insideZ = boxMin.Vector.Z <= pos.Vector.Z && pos.Vector.Z <= boxMax.Vector.Z;
     if (insideX && insideY && insideZ) {
         return -1.0f;
     }
@@ -550,23 +550,23 @@ float cWorldView::getDistanceToBox(const t4Vector& pos, const t4Vector& boxMin, 
         square = true;
     }
     if (useX) {
-        float delta = pos.x - boxMax.x;
+        float delta = pos.Vector.X - boxMax.Vector.X;
         if (delta < 0.0f) {
-            delta = boxMin.x - pos.x;
+            delta = boxMin.Vector.X - pos.Vector.X;
         }
         distance += square ? delta * delta : delta;
     }
     if (useY) {
-        float delta = pos.y - boxMax.y;
+        float delta = pos.Vector.Y - boxMax.Vector.Y;
         if (delta < 0.0f) {
-            delta = boxMin.y - pos.y;
+            delta = boxMin.Vector.Y - pos.Vector.Y;
         }
         distance += square ? delta * delta : delta;
     }
     if (useZ) {
-        float delta = pos.z - boxMax.z;
+        float delta = pos.Vector.Z - boxMax.Vector.Z;
         if (delta < 0.0f) {
-            delta = boxMin.z - pos.z;
+            delta = boxMin.Vector.Z - pos.Vector.Z;
         }
         distance += square ? delta * delta : delta;
     }

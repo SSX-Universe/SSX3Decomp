@@ -167,9 +167,9 @@ INCLUDE_ASM("ui/uipair", render2D__7cUIPairff);
 void cUIPair::render2D(float x, float y)
 {
     if (mpEntry)
-        mpEntry->render2D(x + mPosition.x, y + mPosition.y);
+        mpEntry->render2D(x + mPosition.Vector.X, y + mPosition.Vector.Y);
     if (mpWidget)
-        mpWidget->render2D(x + mPosition.x, y + mPosition.y);
+        mpWidget->render2D(x + mPosition.Vector.X, y + mPosition.Vector.Y);
 }
 #endif
 

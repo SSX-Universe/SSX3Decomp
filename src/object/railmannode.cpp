@@ -74,14 +74,14 @@ void cRailManNode::disableRail(int index)
     cSplineSegment* segment = spline->mpStartSegment;
     for (int i = 0; i < spline->mNumSegments; i++) {
         tBoundBox box;
-        box.MinPoint.x = segment->mBoxMin.x;
-        box.MinPoint.y = segment->mBoxMin.y;
-        box.MinPoint.z = segment->mBoxMin.z;
-        box.MinPoint.w = 1.0f;
-        box.MaxPoint.x = segment->mBoxMax.x;
-        box.MaxPoint.y = segment->mBoxMax.y;
-        box.MaxPoint.z = segment->mBoxMax.z;
-        box.MaxPoint.w = 1.0f;
+        box.MinPoint.Vector.X = segment->mBoxMin.Vector.X;
+        box.MinPoint.Vector.Y = segment->mBoxMin.Vector.Y;
+        box.MinPoint.Vector.Z = segment->mBoxMin.Vector.Z;
+        box.MinPoint.Vector.W = 1.0f;
+        box.MaxPoint.Vector.X = segment->mBoxMax.Vector.X;
+        box.MaxPoint.Vector.Y = segment->mBoxMax.Vector.Y;
+        box.MaxPoint.Vector.Z = segment->mBoxMax.Vector.Z;
+        box.MaxPoint.Vector.W = 1.0f;
         cObjectInterface::getNash()->remnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
         segment = segment->mpNext;
     }
@@ -98,14 +98,14 @@ void cRailManNode::enableRail(int index)
     cSplineSegment* segment = spline->mpStartSegment;
     for (int i = 0; i < spline->mNumSegments; i++) {
         tBoundBox box;
-        box.MinPoint.x = segment->mBoxMin.x;
-        box.MinPoint.y = segment->mBoxMin.y;
-        box.MinPoint.z = segment->mBoxMin.z;
-        box.MinPoint.w = 1.0f;
-        box.MaxPoint.x = segment->mBoxMax.x;
-        box.MaxPoint.y = segment->mBoxMax.y;
-        box.MaxPoint.z = segment->mBoxMax.z;
-        box.MaxPoint.w = 1.0f;
+        box.MinPoint.Vector.X = segment->mBoxMin.Vector.X;
+        box.MinPoint.Vector.Y = segment->mBoxMin.Vector.Y;
+        box.MinPoint.Vector.Z = segment->mBoxMin.Vector.Z;
+        box.MinPoint.Vector.W = 1.0f;
+        box.MaxPoint.Vector.X = segment->mBoxMax.Vector.X;
+        box.MaxPoint.Vector.Y = segment->mBoxMax.Vector.Y;
+        box.MaxPoint.Vector.Z = segment->mBoxMax.Vector.Z;
+        box.MaxPoint.Vector.W = 1.0f;
         cObjectInterface::getNash()->addnode(nash::kNodeType2, reinterpret_cast<nash::Node*>(segment), box);
         segment = segment->mpNext;
     }

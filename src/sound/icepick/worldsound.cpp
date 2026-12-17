@@ -122,23 +122,23 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* pInst, t3Vector& t3mi
         t3Vector volumeMin;
         t3Vector volumeMax;
         CalcAudioVolumeBox(volume, volumeMin, volumeMax);
-        if (volumeMin.x < t3min.x) {
-            t3min.x = volumeMin.x;
+        if (volumeMin.Vector.X < t3min.Vector.X) {
+            t3min.Vector.X = volumeMin.Vector.X;
         }
-        if (volumeMin.y < t3min.y) {
-            t3min.y = volumeMin.y;
+        if (volumeMin.Vector.Y < t3min.Vector.Y) {
+            t3min.Vector.Y = volumeMin.Vector.Y;
         }
-        if (volumeMin.z < t3min.z) {
-            t3min.z = volumeMin.z;
+        if (volumeMin.Vector.Z < t3min.Vector.Z) {
+            t3min.Vector.Z = volumeMin.Vector.Z;
         }
-        if (volumeMax.x > t3max.x) {
-            t3max.x = volumeMax.x;
+        if (volumeMax.Vector.X > t3max.Vector.X) {
+            t3max.Vector.X = volumeMax.Vector.X;
         }
-        if (volumeMax.y > t3max.y) {
-            t3max.y = volumeMax.y;
+        if (volumeMax.Vector.Y > t3max.Vector.Y) {
+            t3max.Vector.Y = volumeMax.Vector.Y;
         }
-        if (volumeMax.z > t3max.z) {
-            t3max.z = volumeMax.z;
+        if (volumeMax.Vector.Z > t3max.Vector.Z) {
+            t3max.Vector.Z = volumeMax.Vector.Z;
         }
         switch (volume->m_eType) {
         case kAUDIO_VOLUME_SPHERE:
@@ -157,12 +157,12 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* pInst, t3Vector& t3mi
     }
 
     const float* position = pInst->Instance->m_fmTransform.Matrix.M[3];
-    t3min.x += position[0];
-    t3min.y += position[1];
-    t3min.z += position[2];
-    t3max.x += position[0];
-    t3max.y += position[1];
-    t3max.z += position[2];
+    t3min.Vector.X += position[0];
+    t3min.Vector.Y += position[1];
+    t3min.Vector.Z += position[2];
+    t3max.Vector.X += position[0];
+    t3max.Vector.Y += position[1];
+    t3max.Vector.Z += position[2];
 }
 #endif
 
@@ -175,12 +175,12 @@ void cWorldSound::CalcAudioVolumeBox(tAudioVolume* pAVol, t3Vector& t3min, t3Vec
     switch (pAVol->m_eType) {
     case kAUDIO_VOLUME_SPHERE: {
         tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(pAVol);
-        t3min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
-        t3min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
-        t3min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
-        t3max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
-        t3max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
-        t3max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        t3min.Vector.X = sphere->m_f3pos[0] - sphere->m_fRadius;
+        t3min.Vector.Y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        t3min.Vector.Z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        t3max.Vector.X = sphere->m_f3pos[0] + sphere->m_fRadius;
+        t3max.Vector.Y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        t3max.Vector.Z = sphere->m_f3pos[2] + sphere->m_fRadius;
         break;
     }
     case kAUDIO_VOLUME_ELLIPSE: {
@@ -202,22 +202,22 @@ void cWorldSound::CalcAudioVolumeBox(tAudioVolume* pAVol, t3Vector& t3min, t3Vec
     }
     case kAUDIO_VOLUME_CONE: {
         tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(pAVol);
-        t3min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
-        t3min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
-        t3min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
-        t3max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
-        t3max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
-        t3max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        t3min.Vector.X = sphere->m_f3pos[0] - sphere->m_fRadius;
+        t3min.Vector.Y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        t3min.Vector.Z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        t3max.Vector.X = sphere->m_f3pos[0] + sphere->m_fRadius;
+        t3max.Vector.Y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        t3max.Vector.Z = sphere->m_f3pos[2] + sphere->m_fRadius;
         break;
     }
     case kAUDIO_VOLUME_AMBIENT: {
         tAudioVolumeSphere* sphere = static_cast<tAudioVolumeSphere*>(pAVol);
-        t3min.x = sphere->m_f3pos[0] - sphere->m_fRadius;
-        t3min.y = sphere->m_f3pos[1] - sphere->m_fRadius;
-        t3min.z = sphere->m_f3pos[2] - sphere->m_fRadius;
-        t3max.x = sphere->m_f3pos[0] + sphere->m_fRadius;
-        t3max.y = sphere->m_f3pos[1] + sphere->m_fRadius;
-        t3max.z = sphere->m_f3pos[2] + sphere->m_fRadius;
+        t3min.Vector.X = sphere->m_f3pos[0] - sphere->m_fRadius;
+        t3min.Vector.Y = sphere->m_f3pos[1] - sphere->m_fRadius;
+        t3min.Vector.Z = sphere->m_f3pos[2] - sphere->m_fRadius;
+        t3max.Vector.X = sphere->m_f3pos[0] + sphere->m_fRadius;
+        t3max.Vector.Y = sphere->m_f3pos[1] + sphere->m_fRadius;
+        t3max.Vector.Z = sphere->m_f3pos[2] + sphere->m_fRadius;
         break;
     }
     }

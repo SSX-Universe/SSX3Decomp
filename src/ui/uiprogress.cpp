@@ -32,8 +32,8 @@ INCLUDE_ASM("ui/uiprogress", render2D__11cUIProgressff);
 void cUIProgress::render2D(float x, float y)
 {
     if (mpObjBackground != 0 && mpObjKnob != 0) {
-        float xPos = x + mPosition.x;
-        float yPos = y + mPosition.y;
+        float xPos = x + mPosition.Vector.X;
+        float yPos = y + mPosition.Vector.Y;
         mpObjBackground->render2D(xPos, yPos);
         mpObjKnob->render2D(xPos, yPos);
     }
@@ -69,9 +69,9 @@ void cUIProgress::setValue(int value)
     if (mpObjKnob != 0 && mNumValues != 0) {
         bool horizontal = mAttr.mOrientation == 0; // isHorizontal(), inline here
         if (horizontal) {
-            size.x *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
+            size.Vector.X *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
         } else {
-            size.y *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
+            size.Vector.Y *= static_cast<float>(mValue) / static_cast<float>(mNumValues);
         }
         mpObjKnob->setSize(size);
     }

@@ -31,8 +31,8 @@ cFloatingNode::cFloatingNode(const int bucket, tInstanceRecord* pInst, tMakeFloa
     Vel = 0.0f;
     Force = 0.0f;
     Info = 0;
-    Zo = offset.z;
-    Z = offset.z;
+    Zo = offset.Vector.Z;
+    Z = offset.Vector.Z;
     initInfo();
     AnimMats = new ("FloatingMats", 0x20000000, 0) t4Matrix[Instance->m_Model.m_pModel->m_iNumMeshes];
     setRootTransformDirty();
@@ -99,10 +99,10 @@ void cFloatingNode::updateOverlapSystem()
         tBoundBox oldBox = Info->BoundBox;
         float radius = Info->Radius;
         t4Vector extent;
-        extent.x = radius;
-        extent.y = radius;
-        extent.z = radius;
-        extent.w = 0.0f;
+        extent.Vector.X = radius;
+        extent.Vector.Y = radius;
+        extent.Vector.Z = radius;
+        extent.Vector.W = 0.0f;
         box.MinPoint = getRootTransform()->getOffset() - extent;
         box.MaxPoint = getRootTransform()->getOffset() + extent;
         Info->BoundBox = box;
@@ -122,14 +122,14 @@ void cFloatingNode::restoreOverlapSystem()
         tBoundBox box;
         tBoundBox oldBox = Info->BoundBox;
         t4Vector point;
-        point.x = Instance->m_fvMin.x;
-        point.y = Instance->m_fvMin.y;
-        point.z = Instance->m_fvMin.z;
-        point.w = 1.0f;
+        point.Vector.X = Instance->m_fvMin.Vector.X;
+        point.Vector.Y = Instance->m_fvMin.Vector.Y;
+        point.Vector.Z = Instance->m_fvMin.Vector.Z;
+        point.Vector.W = 1.0f;
         box.MinPoint = point;
-        point.x = Instance->m_fvMax.x;
-        point.y = Instance->m_fvMax.y;
-        point.z = Instance->m_fvMax.z;
+        point.Vector.X = Instance->m_fvMax.Vector.X;
+        point.Vector.Y = Instance->m_fvMax.Vector.Y;
+        point.Vector.Z = Instance->m_fvMax.Vector.Z;
         box.MaxPoint = point;
         Info->BoundBox = box;
         nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
@@ -148,17 +148,17 @@ void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
 {
     t4Matrix anim;
     t4Vector offset = root->getOffset();
-    t3Vector pos(0.0f, 0.0f, Z - offset.z);
+    t3Vector pos(0.0f, 0.0f, Z - offset.Vector.Z);
     t3Vector rot(OX, OY, 0.0f);
     anim.makeAnimMat(pos, rot);
     tModelRecord* model = Instance->m_Model.m_pModel;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     float s = Instance->m_fScale;
     t4Vector scale;
-    scale.x = s;
-    scale.y = s;
-    scale.z = s;
-    scale.w = 1.0f;
+    scale.Vector.X = s;
+    scale.Vector.Y = s;
+    scale.Vector.Z = s;
+    scale.Vector.W = 1.0f;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_iParentID != -1) {
             animMats[i] = animscalemult(animMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);

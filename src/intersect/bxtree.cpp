@@ -57,10 +57,10 @@ int bxSphereTree::Load(unsigned char* staticBuf, int aTreeID)
         treeInfo->bitTree = treeInfo->cmpTree;
     }
     t4Vector center;
-    center.x = treeInfo->rootCenter.x;
-    center.y = treeInfo->rootCenter.y;
-    center.z = treeInfo->rootCenter.z;
-    center.w = 1.0f;
+    center.Vector.X = treeInfo->rootCenter.Vector.X;
+    center.Vector.Y = treeInfo->rootCenter.Vector.Y;
+    center.Vector.Z = treeInfo->rootCenter.Vector.Z;
+    center.Vector.W = 1.0f;
     transCenter = center;
     return cursor - staticBuf;
 }

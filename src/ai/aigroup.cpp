@@ -90,8 +90,8 @@ void cAI::UpdateGroupAI()
                 continue;
             }
             t4Vector delta = Riders[i]->getPosition() - Riders[j]->getPosition();
-            float dist = EA::Math::fSqrt(delta.x * delta.x + delta.y * delta.y);
-            float heading = EA::Math::fATan2(delta.y, delta.x);
+            float dist = EA::Math::fSqrt(delta.Vector.X * delta.Vector.X + delta.Vector.Y * delta.Vector.Y);
+            float heading = EA::Math::fATan2(delta.Vector.Y, delta.Vector.X);
             Riders[i]->Opponents[j].XYDist = dist;
             Riders[j]->Opponents[i].XYDist = dist;
             Riders[i]->Opponents[j].Theta = minradian(heading + EA::Math::kPi);

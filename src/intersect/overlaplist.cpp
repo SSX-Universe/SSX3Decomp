@@ -109,8 +109,8 @@ int cOverlapList::terrainIntersect(cWorldIntersectType& inttype, tIntersectInfo*
         intersectinfo[numintersectinfo].Stype = patch->m_sSurfaceType;
         intersectinfo[numintersectinfo].Patch = patch;
         intersectinfo[numintersectinfo].Iparam = dist;
-        intersectinfo[numintersectinfo].u = uv.x;
-        intersectinfo[numintersectinfo].v = uv.y;
+        intersectinfo[numintersectinfo].u = uv.Vector.X;
+        intersectinfo[numintersectinfo].v = uv.Vector.Y;
         numintersectinfo++;
     }
     for (unsigned int j = 0; j < numinstances; j++) {

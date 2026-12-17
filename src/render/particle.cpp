@@ -133,7 +133,7 @@ void tParticleEmitter::setVelocity(const t4Vector& velocity, float spread)
 {
     V0 = velocity / Damp;
     float speed = ~V0;
-    t4Vector side = !(velocity.x != 0.0f ? velocity % t4Vector::YAxis : velocity % t4Vector::XAxis);
+    t4Vector side = !(velocity.Vector.X != 0.0f ? velocity % t4Vector::YAxis : velocity % t4Vector::XAxis);
     Vr0 = side * spread * speed;
     Vr1 = V0 % side * spread;
     Vr2 = t4Vector::Zero;
@@ -260,12 +260,12 @@ void tParticleEmitter::calcBoundBox(tBoundBox& bb)
         bb.add(start.MaxPoint + Force * life + offsetMin * drag);
     }
 
-    float turnX0 = (Force.x / (velocity.MinPoint.x - Force.x) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnX1 = (Force.x / (velocity.MaxPoint.x - Force.x) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnY0 = (Force.y / (velocity.MinPoint.y - Force.y) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnY1 = (Force.y / (velocity.MaxPoint.y - Force.y) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnZ0 = (Force.z / (velocity.MinPoint.z - Force.z) - -0.73f) * (1.0f / (2.0f * 0.113f));
-    float turnZ1 = (Force.z / (velocity.MaxPoint.z - Force.z) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnX0 = (Force.Vector.X / (velocity.MinPoint.Vector.X - Force.Vector.X) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnX1 = (Force.Vector.X / (velocity.MaxPoint.Vector.X - Force.Vector.X) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnY0 = (Force.Vector.Y / (velocity.MinPoint.Vector.Y - Force.Vector.Y) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnY1 = (Force.Vector.Y / (velocity.MaxPoint.Vector.Y - Force.Vector.Y) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnZ0 = (Force.Vector.Z / (velocity.MinPoint.Vector.Z - Force.Vector.Z) - -0.73f) * (1.0f / (2.0f * 0.113f));
+    float turnZ1 = (Force.Vector.Z / (velocity.MaxPoint.Vector.Z - Force.Vector.Z) - -0.73f) * (1.0f / (2.0f * 0.113f));
     if (turnX0 > 0.0f) {
         turnX0 = turnX0 <? 2.7f;
         {
@@ -635,7 +635,7 @@ void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vec
     if (!m_enabled) {
         return;
     }
-    bool wasEnabled = m_velocities[m_subEmitterId].w > 0.0f;
+    bool wasEnabled = m_velocities[m_subEmitterId].Vector.W > 0.0f;
     if (wasEnabled) {
         if (!enable) {
             m_enabledCount--;
@@ -654,9 +654,9 @@ void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vec
         velocity = &m_currVelocity;
     }
     m_positions[m_subEmitterId] = *position;
-    m_positions[m_subEmitterId].w = 0.0f;
+    m_positions[m_subEmitterId].Vector.W = 0.0f;
     m_velocities[m_subEmitterId] = *velocity;
-    m_velocities[m_subEmitterId].w = enable ? frand(1.0f) + 1.0f : 0.0f;
+    m_velocities[m_subEmitterId].Vector.W = enable ? frand(1.0f) + 1.0f : 0.0f;
     if (--m_subEmitterId < 0) {
         m_subEmitterId = m_numSubEmitters - 1;
     }
@@ -817,16 +817,16 @@ void cDynamicColourEmitter::update(const t4Vector* position, const t4Vector* vel
     } else {
         colour = &m_currColour;
     }
-    float alphaScaled = colour->w * 255.0f;
+    float alphaScaled = colour->Vector.W * 255.0f;
     float alpha = alphaScaled >= 0.0f ? (alphaScaled <? 255.0f) : 0.0f;
     m_colours[m_subEmitterId].a = static_cast<int>(alpha);
-    float redScaled = colour->x * 255.0f;
+    float redScaled = colour->Vector.X * 255.0f;
     float red = redScaled >= 0.0f ? (redScaled <? 255.0f) : 0.0f;
     m_colours[m_subEmitterId].r = static_cast<int>(red);
-    float greenScaled = colour->y * 255.0f;
+    float greenScaled = colour->Vector.Y * 255.0f;
     float green = greenScaled >= 0.0f ? (greenScaled <? 255.0f) : 0.0f;
     m_colours[m_subEmitterId].g = static_cast<int>(green);
-    float blueScaled = colour->z * 255.0f;
+    float blueScaled = colour->Vector.Z * 255.0f;
     float blue = blueScaled >= 0.0f ? (blueScaled <? 255.0f) : 0.0f;
     m_colours[m_subEmitterId].b = static_cast<int>(blue);
     updateBASE(position, velocity, enable, dt);

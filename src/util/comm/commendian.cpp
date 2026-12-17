@@ -164,7 +164,7 @@ int get_t3Vector(char** src, t3Vector& data)
     t3Vector result;
     int size = 0;
     for (int i = 0; i < 3; i++) {
-        size += get_float(src, (&result.x)[i]);
+        size += get_float(src, (&result.Vector.X)[i]);
     }
     data = result;
     return size;

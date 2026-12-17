@@ -47,9 +47,9 @@ struct CellKey {
     bool isboxinside(const tBoundBox& box) const
     {
         float size = ipow2f(level);
-        return (x - 0.2f) * size <= box.MinPoint.x && (y - 0.2f) * size <= box.MinPoint.y &&
-               (z - 0.2f) * size <= box.MinPoint.z && box.MaxPoint.x <= ((x + 1) + 0.2f) * size &&
-               box.MaxPoint.y <= ((y + 1) + 0.2f) * size && box.MaxPoint.z <= ((z + 1) + 0.2f) * size;
+        return (x - 0.2f) * size <= box.MinPoint.Vector.X && (y - 0.2f) * size <= box.MinPoint.Vector.Y &&
+               (z - 0.2f) * size <= box.MinPoint.Vector.Z && box.MaxPoint.Vector.X <= ((x + 1) + 0.2f) * size &&
+               box.MaxPoint.Vector.Y <= ((y + 1) + 0.2f) * size && box.MaxPoint.Vector.Z <= ((z + 1) + 0.2f) * size;
     }
 
     // The same cell at the same level (PSP name).

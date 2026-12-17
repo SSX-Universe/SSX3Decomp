@@ -626,10 +626,10 @@ void cFEStateNetMessenger::setScrollButton(int selected, int count)
                 count--;
             }
             float rows = selected;
-            float step = (size.y + -15.0f) / count;
+            float step = (size.Vector.Y + -15.0f) / count;
             t3Vector at = position;
-            at.y += rows * step;
-            at.x += -2.0f;
+            at.Vector.Y += rows * step;
+            at.Vector.X += -2.0f;
             button->setPosition(at);
             button->setVisible(true);
             bar->setVisible(true);
@@ -1212,7 +1212,7 @@ void cFEStateNetMessenger::showPresence(const char* record, bool unknown)
         nameText->getSize(size);
         static_cast<cUIText*>(nameText)->getScale(scale);
         const unsigned short* rest =
-            static_cast<cUIText*>(nameText)->getFont()->textSmartLimit(scale.x, wide, size.x, limited, 0x30);
+            static_cast<cUIText*>(nameText)->getFont()->textSmartLimit(scale.Vector.X, wide, size.Vector.X, limited, 0x30);
         static_cast<cUIText*>(nameText)->setUnicodeString(limited);
         if (rest) {
             location->setUnicodeString(rest);

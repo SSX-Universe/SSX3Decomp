@@ -226,11 +226,11 @@ inline void cFlexRailNode::updateMat(t4Matrix& mat, const t4Vector& p0, const t4
                                      const t4Vector& p3)
 {
     // The PSP reads the coordinates through the accessors t4vect::x()/y()/z(); the component pointers stand in for
-    // them (written as p0.x etc., GCC forms each point's address in a register before the first segment).
-    const float* c0 = &p0.x;
-    const float* c1 = &p1.x;
-    const float* c2 = &p2.x;
-    const float* c3 = &p3.x;
+    // them (written as p0.Vector.X etc., GCC forms each point's address in a register before the first segment).
+    const float* c0 = &p0.Vector.X;
+    const float* c1 = &p1.Vector.X;
+    const float* c2 = &p2.Vector.X;
+    const float* c3 = &p3.Vector.X;
     t4Vector x = CatmullRom * t4Vector(c0[0], c1[0], c2[0], c3[0]);
     t4Vector y = CatmullRom * t4Vector(c0[1], c1[1], c2[1], c3[1]);
     t4Vector z = CatmullRom * t4Vector(c0[2], c1[2], c2[2], c3[2]);

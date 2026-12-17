@@ -21,11 +21,11 @@ INCLUDE_ASM("visualfx/splashfx", init__5tDropG8t2VectorRC8t2Vector);
 // A new drop at position with a random size (no larger than maxSize), life, rotation and tint.
 void tDrop::init(t2Vector basePosition, const t2Vector& maxSize)
 {
-    float sizeX = FXRand(cSplashToggles::DropMinSize(), maxSize.x);
+    float sizeX = FXRand(cSplashToggles::DropMinSize(), maxSize.Vector.X);
     float sizeY = bracket(cSplashToggles::DropMinSize(),
                      sizeX + FXRand(-cSplashToggles::DropMaxWidthHeightDifference(),
                                      cSplashToggles::DropMaxWidthHeightDifference()),
-                     maxSize.y);
+                     maxSize.Vector.Y);
     mAge = 0.0f;
     mDeath = FXRand(cSplashToggles::DropMinLifeSpan(), cSplashToggles::DropMaxLifeSpan());
     mActive = true;
@@ -53,8 +53,8 @@ INCLUDE_ASM("visualfx/splashfx", update__5tDropf);
 void tDrop::update(float cameraSpeed)
 {
     mAge += 1.0f / 60.0f;
-    component(mVelocity.x) += FXRand(cSplashToggles::DropMinVelocityJiggleX(), cSplashToggles::DropMaxVelocityJiggleX());
-    component(mVelocity.y) += FXRand(cSplashToggles::DropMinVelocityJiggleY(), cSplashToggles::DropMaxVelocityJiggleY());
+    component(mVelocity.Vector.X) += FXRand(cSplashToggles::DropMinVelocityJiggleX(), cSplashToggles::DropMaxVelocityJiggleX());
+    component(mVelocity.Vector.Y) += FXRand(cSplashToggles::DropMinVelocityJiggleY(), cSplashToggles::DropMaxVelocityJiggleY());
 
     t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
@@ -63,21 +63,21 @@ void tDrop::update(float cameraSpeed)
                          1.0f);
     mVelocity += direction * push * FXRand(cSplashToggles::DropMinPushOffSpeed(), cSplashToggles::DropMaxPushOffSpeed());
 
-    component(mSize.x) += FXRand(cSplashToggles::DropMinSizeGrowth(), cSplashToggles::DropMaxSizeGrowth());
-    component(mSize.y) += FXRand(cSplashToggles::DropMinSizeGrowth(), cSplashToggles::DropMaxSizeGrowth());
+    component(mSize.Vector.X) += FXRand(cSplashToggles::DropMinSizeGrowth(), cSplashToggles::DropMaxSizeGrowth());
+    component(mSize.Vector.Y) += FXRand(cSplashToggles::DropMinSizeGrowth(), cSplashToggles::DropMaxSizeGrowth());
 
     if (~mVelocity > cSplashToggles::DropMaxVelocity()) {
         mVelocity = cSplashToggles::DropMaxVelocity() * !mVelocity;
     }
 
-    float moveX = FXRand(component(mVelocity.x) * cSplashToggles::DropMinVelocityUsage(),
-                         component(mVelocity.x) * cSplashToggles::DropMaxVelocityUsage());
-    float moveY = FXRand(component(mVelocity.y) * cSplashToggles::DropMinVelocityUsage(),
-                         component(mVelocity.y) * cSplashToggles::DropMaxVelocityUsage());
+    float moveX = FXRand(component(mVelocity.Vector.X) * cSplashToggles::DropMinVelocityUsage(),
+                         component(mVelocity.Vector.X) * cSplashToggles::DropMaxVelocityUsage());
+    float moveY = FXRand(component(mVelocity.Vector.Y) * cSplashToggles::DropMinVelocityUsage(),
+                         component(mVelocity.Vector.Y) * cSplashToggles::DropMaxVelocityUsage());
     mPosition += t2Vector(moveX, moveY);
 
-    if (mAge >= mDeath || mPosition.x + mSize.x <= 0.0f || mPosition.x - mSize.x >= 640.0f ||
-        mPosition.y + mSize.y <= 0.0f || mPosition.y - mSize.y >= 480.0f) {
+    if (mAge >= mDeath || mPosition.Vector.X + mSize.Vector.X <= 0.0f || mPosition.Vector.X - mSize.Vector.X >= 640.0f ||
+        mPosition.Vector.Y + mSize.Vector.Y <= 0.0f || mPosition.Vector.Y - mSize.Vector.Y >= 480.0f) {
         mActive = false;
     }
 }
@@ -158,8 +158,8 @@ void tCrystal::update(float cameraSpeed)
         mSmallMovementY =
             FXRand(cSplashToggles::CrystalMinVelocityJiggleY(), cSplashToggles::CrystalMaxVelocityJiggleY());
     }
-    mVelocity.x += mSmallMovementX;
-    mVelocity.y += mSmallMovementY;
+    mVelocity.Vector.X += mSmallMovementX;
+    mVelocity.Vector.Y += mSmallMovementY;
 
     t2Vector direction = !(mPosition - kSplashScreenCenter);
     float push = bracket(0.0f,
@@ -169,9 +169,9 @@ void tCrystal::update(float cameraSpeed)
     mVelocity += direction * push *
                  FXRand(cSplashToggles::CrystalMinPushOffSpeed(), cSplashToggles::CrystalMaxPushOffSpeed());
 
-    component(mSize.x) +=
+    component(mSize.Vector.X) +=
         FXRand(cSplashToggles::CrystalMinSizeGrowth(), cSplashToggles::CrystalMaxSizeGrowth());
-    component(mSize.y) +=
+    component(mSize.Vector.Y) +=
         FXRand(cSplashToggles::CrystalMinSizeGrowth(), cSplashToggles::CrystalMaxSizeGrowth());
 
     if (~mVelocity > cSplashToggles::CrystalMaxVelocity()) {
@@ -180,8 +180,8 @@ void tCrystal::update(float cameraSpeed)
 
     mPosition += mVelocity;
 
-    if (mAge >= mDeath || mPosition.x + mSize.x <= 0.0f || mPosition.x - mSize.x >= 640.0f ||
-        mPosition.y + mSize.y <= 0.0f || mPosition.y - mSize.y >= 480.0f) {
+    if (mAge >= mDeath || mPosition.Vector.X + mSize.Vector.X <= 0.0f || mPosition.Vector.X - mSize.Vector.X >= 640.0f ||
+        mPosition.Vector.Y + mSize.Vector.Y <= 0.0f || mPosition.Vector.Y - mSize.Vector.Y >= 480.0f) {
         mActive = false;
     }
 }
@@ -217,10 +217,10 @@ cSplashManager::cSplashManager(const int bucket, int viewIndex)
     , mNumActiveCrystals(0)
 {
     mLastCameraPositionValid = false;
-    mLastCameraPosition.x = 0.0f;
-    mLastCameraPosition.y = 0.0f;
-    mLastCameraPosition.z = 0.0f;
-    mLastCameraPosition.w = 1.0f;
+    mLastCameraPosition.Vector.X = 0.0f;
+    mLastCameraPosition.Vector.Y = 0.0f;
+    mLastCameraPosition.Vector.Z = 0.0f;
+    mLastCameraPosition.Vector.W = 1.0f;
     mLastCameraSpeed = 0.0f;
     mNumSplashesToAdd = 0.0f;
     reset();
@@ -362,7 +362,7 @@ void cSplashManager::update()
             if (spawnIndex == j && mCrystalList[j].mNumSpawned < cSplashToggles::MaxSpawnPerCrystal()) {
                 mCrystalList[j].mNumSpawned++;
                 const t2Vector& size = mCrystalList[j].mSize * 0.6f;
-                if (size.x > cSplashToggles::DropMinSize() && size.y > cSplashToggles::DropMinSize()) {
+                if (size.Vector.X > cSplashToggles::DropMinSize() && size.Vector.Y > cSplashToggles::DropMinSize()) {
                     AddDrop(mCrystalList[j].mPosition, size);
                 }
             }

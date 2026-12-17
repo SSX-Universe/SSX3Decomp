@@ -11,10 +11,10 @@ INCLUDE_ASM("object/spline3d", getPos__C14cSplineSegmentfR8t4VectorN22);
 void cSplineSegment::getPos(float dist, t4Vector& pos, t4Vector& dir, t4Vector& dDir) const
 {
     float s = dist - mDistance; // the distance into the segment
-    float t = ((mInv.x * s + mInv.y) * s + mInv.z) * s + mInv.w;
+    float t = ((mInv.Vector.X * s + mInv.Vector.Y) * s + mInv.Vector.Z) * s + mInv.Vector.W;
     float t2 = t * t;
     float t3 = t2 * t;
-    float dt = (mInv.x * (s * 3.0f) + 2.0f * mInv.y) * s + mInv.z;
+    float dt = (mInv.Vector.X * (s * 3.0f) + 2.0f * mInv.Vector.Y) * s + mInv.Vector.Z;
     t4Vector accel(6.0f * t, 2.0f, 0.0f, 0.0f);
     dDir = (mBasisMat * accel) * dt;
     t4Vector point(t3, t2, t, 1.0f);

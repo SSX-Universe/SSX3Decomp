@@ -50,8 +50,8 @@ public:
     bool IsInBox(const t3Vector& bMin, const t3Vector& bMax) const
     {
         bool inside = false;
-        if (boxMax.x > bMin.x && boxMin.x < bMax.x && boxMax.y > bMin.y && boxMin.y < bMax.y && boxMax.z > bMin.z &&
-            boxMin.z < bMax.z) {
+        if (boxMax.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && boxMax.Vector.Y > bMin.Vector.Y && boxMin.Vector.Y < bMax.Vector.Y && boxMax.Vector.Z > bMin.Vector.Z &&
+            boxMin.Vector.Z < bMax.Vector.Z) {
             inside = true;
         }
         return inside;
@@ -59,8 +59,8 @@ public:
     bool IsInBox(const t4Vector& bMin, const t4Vector& bMax) const
     {
         bool inside = false;
-        if (boxMax.x > bMin.x && boxMin.x < bMax.x && boxMax.y > bMin.y && boxMin.y < bMax.y && boxMax.z > bMin.z &&
-            boxMin.z < bMax.z) {
+        if (boxMax.Vector.X > bMin.Vector.X && boxMin.Vector.X < bMax.Vector.X && boxMax.Vector.Y > bMin.Vector.Y && boxMin.Vector.Y < bMax.Vector.Y && boxMax.Vector.Z > bMin.Vector.Z &&
+            boxMin.Vector.Z < bMax.Vector.Z) {
             inside = true;
         }
         return inside;

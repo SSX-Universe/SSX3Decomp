@@ -547,20 +547,20 @@ bool cOVState_MULTIFREESTYLE_PREEVENT::onGainTransition(bool gained)
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("screendata"));
             t3Vector pos;
             thing->getPosition(pos);
-            thing->setPosition(t3Vector(pos.x + 130.0f, pos.y, pos.z));
+            thing->setPosition(t3Vector(pos.Vector.X + 130.0f, pos.Vector.Y, pos.Vector.Z));
         } else if (mode == kGAMEMODE_TIMECHALLENGE || mode == kGAMEMODE_PNTSCHALLENGE) {
             cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32("vsGroup"));
             t3Vector pos;
             thing->getPosition(pos);
-            thing->setPosition(t3Vector(pos.x, pos.y + 40.0f, pos.z));
+            thing->setPosition(t3Vector(pos.Vector.X, pos.Vector.Y + 40.0f, pos.Vector.Z));
 
             thing = mpScreen->getObjectByHashName(GetHashValue32("objectives"));
             thing->getPosition(pos);
-            thing->setPosition(t3Vector(pos.x, pos.y + 67.0f, pos.z));
+            thing->setPosition(t3Vector(pos.Vector.X, pos.Vector.Y + 67.0f, pos.Vector.Z));
 
             thing = mpScreen->getObjectByHashName(GetHashValue32("topScoreGroup"));
             thing->getPosition(pos);
-            thing->setPosition(t3Vector(pos.x, pos.y - 48.0f, pos.z));
+            thing->setPosition(t3Vector(pos.Vector.X, pos.Vector.Y - 48.0f, pos.Vector.Z));
         }
     }
     return false;

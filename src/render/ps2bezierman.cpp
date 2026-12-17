@@ -242,8 +242,8 @@ void cPS2BezierMan::DrawPatches()
     camera.transposeInverse();
     t4Vector position = camera.getOffset();
 
-    float angleA = position.y * kBezierDepthBias;
-    float angleB = position.x * kBezierDepthBias;
+    float angleA = position.Vector.Y * kBezierDepthBias;
+    float angleB = position.Vector.X * kBezierDepthBias;
     angleA = DrawPatches_frac(angleA * 0.15915494f) * 6.2831855f;
     angleB = DrawPatches_frac(angleB * 0.15915494f) * 6.2831855f;
     float sinA, cosA, sinB, cosB;
@@ -256,9 +256,9 @@ void cPS2BezierMan::DrawPatches()
         mSpecularMatrix = rotation * gPatchBaseMatrix;
     }
 
-    float spinX = position.y * cDetailSystem::m_SpinScale;
-    float spinY = position.x * cDetailSystem::m_SpinScale;
-    float spinZ = position.z * cDetailSystem::m_SpinScale;
+    float spinX = position.Vector.Y * cDetailSystem::m_SpinScale;
+    float spinY = position.Vector.X * cDetailSystem::m_SpinScale;
+    float spinZ = position.Vector.Z * cDetailSystem::m_SpinScale;
     spinX = DrawPatches_frac(spinX * 0.15915494f) * 6.2831855f;
     spinY = DrawPatches_frac(spinY * 0.15915494f) * 6.2831855f;
     spinZ = DrawPatches_frac(spinZ * 0.15915494f) * 6.2831855f;
@@ -408,8 +408,8 @@ void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
             int index = row * n + i;
             t4Vector position(points[index], 1.0f);
             verts[i].p = position;
-            verts[i].u = uvs[index].x;
-            verts[i].v = uvs[index].y;
+            verts[i].u = uvs[index].Vector.X;
+            verts[i].v = uvs[index].Vector.Y;
             verts[i].one = 1.0f;
             verts[i].b = 0x80;
             verts[i].g = 0x80;
@@ -423,8 +423,8 @@ void drawWireGrid(const t3Vector* points, const t2Vector* uvs, int n)
             int index = i * n + column;
             t4Vector position(points[index], 1.0f);
             verts[i].p = position;
-            verts[i].u = uvs[index].x;
-            verts[i].v = uvs[index].y;
+            verts[i].u = uvs[index].Vector.X;
+            verts[i].v = uvs[index].Vector.Y;
             verts[i].one = 1.0f;
             verts[i].b = 0x80;
             verts[i].g = 0x80;

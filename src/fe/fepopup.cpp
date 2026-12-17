@@ -311,9 +311,9 @@ bool cScreenPopup::onGainTransition(bool bFirstTime)
 {
     if (bFirstTime) {
         t3Vector start;
-        start.x = 0.2f;
-        start.y = 0.2f;
-        start.z = 1.0f;
+        start.Vector.X = 0.2f;
+        start.Vector.Y = 0.2f;
+        start.Vector.Z = 1.0f;
         mbFirstGainTran = true;
         initScreenPopup(&info);
         scaleBackground(start);
@@ -330,16 +330,16 @@ bool cScreenPopup::onGainTransition(bool bFirstTime)
             miStartFrame = 2;
         }
         miGainTransistionCount = 1;
-        mvAnimateIncrement.x = (mvCurrentScale.x - 0.2f) / (float)(miStartFrame - 1);
-        mvAnimateIncrement.y = (mvCurrentScale.y - 0.2f) / (float)(miStartFrame - 1);
+        mvAnimateIncrement.Vector.X = (mvCurrentScale.Vector.X - 0.2f) / (float)(miStartFrame - 1);
+        mvAnimateIncrement.Vector.Y = (mvCurrentScale.Vector.Y - 0.2f) / (float)(miStartFrame - 1);
     }
     if (meBackgroundType == ePopupBackground_Blue) {
         float step = (float)miGainTransistionCount;
         t3Vector pos;
         mpBackGroundSmall->getPosition(pos);
         t3Vector scale;
-        scale.x = step * mvAnimateIncrement.x + 0.2f;
-        scale.y = step * mvAnimateIncrement.y + 0.2f;
+        scale.Vector.X = step * mvAnimateIncrement.Vector.X + 0.2f;
+        scale.Vector.Y = step * mvAnimateIncrement.Vector.Y + 0.2f;
         scaleBackground(scale);
         if (miGainTransistionCount < miStartFrame) {
             miGainTransistionCount++;
@@ -716,7 +716,7 @@ bool cScreenPopup::handleEntryBox(cPopupInfo* pInfo)
         if (mpEntryText) {
             setTextString(mszInputText, &pInfo->mtEntryBoxInitial);
             t3Vector entryPosition = position;
-            entryPosition.x = entryPosition.x + width + 10.0f;
+            entryPosition.Vector.X = entryPosition.Vector.X + width + 10.0f;
             mpEntryText->setPosition(entryPosition);
             increaseBoxSize(mvCurSize, rect);
             mpEntryText->setStatic(false);
@@ -760,7 +760,7 @@ void cScreenPopup::handlePostPending(cPopupInfo* pInfo)
 {
     if (mpPostText && pInfo->mtPostPending.eType) {
         t3Vector position = mvPosTitle;
-        position.y += mvCurSize.y;
+        position.Vector.Y += mvCurSize.Vector.Y;
         mpPostText->setPosition(position);
         getTextBoxWrapSize(&pInfo->mtPostPending, mvCurSize, 10.0f, false);
         if (mbCenterText) {
@@ -779,33 +779,33 @@ void cScreenPopup::setTextObjectSize(t3Vector& vSize)
     if (mpMessageText != 0) {
         t3Vector objectSize;
         mpMessageText->getSize(objectSize);
-        if (vSize.x != 0.0f) {
-            objectSize.x = vSize.x;
+        if (vSize.Vector.X != 0.0f) {
+            objectSize.Vector.X = vSize.Vector.X;
         }
-        if (vSize.y != 0.0f) {
-            objectSize.y = vSize.y;
+        if (vSize.Vector.Y != 0.0f) {
+            objectSize.Vector.Y = vSize.Vector.Y;
         }
         mpMessageText->setSize(vSize);
     }
     if (mpPostText != 0) {
         t3Vector objectSize;
         mpPostText->getSize(objectSize);
-        if (vSize.x != 0.0f) {
-            objectSize.x = vSize.x;
+        if (vSize.Vector.X != 0.0f) {
+            objectSize.Vector.X = vSize.Vector.X;
         }
-        if (vSize.y != 0.0f) {
-            objectSize.y = vSize.y;
+        if (vSize.Vector.Y != 0.0f) {
+            objectSize.Vector.Y = vSize.Vector.Y;
         }
         mpPostText->setSize(objectSize);
     }
     if (mpTitleText != 0) {
         t3Vector objectSize;
         mpTitleText->getSize(objectSize);
-        if (vSize.x != 0.0f) {
-            objectSize.x = vSize.x;
+        if (vSize.Vector.X != 0.0f) {
+            objectSize.Vector.X = vSize.Vector.X;
         }
-        if (vSize.y != 0.0f) {
-            objectSize.y = vSize.y;
+        if (vSize.Vector.Y != 0.0f) {
+            objectSize.Vector.Y = vSize.Vector.Y;
         }
         mpTitleText->setSize(vSize);
     }
@@ -820,12 +820,12 @@ void cScreenPopup::setPopupMessage(cPopupInfo* pInfo)
 {
     if (mpMessageText) {
         t3Vector position = mvPosTitle;
-        position.y += mvCurSize.y;
+        position.Vector.Y += mvCurSize.Vector.Y;
         mpMessageText->setPosition(position);
         if (mbCenterText) {
             t3Vector size = t3Vector::Zero;
             getMessageLineWrapSize(&pInfo->mtMessage, size);
-            if (size.x > mvCurSize.x) {
+            if (size.Vector.X > mvCurSize.Vector.X) {
                 setTextObjectSize(size);
             }
         }
@@ -850,8 +850,8 @@ void cScreenPopup::FillOptions(cPopupInfo* pInfo)
     } else {
         mpMenu->mDisableDirSound = false;
     }
-    mvButtonOffset.x = 0.0f;
-    mvLargestOption.x = 0.0f;
+    mvButtonOffset.Vector.X = 0.0f;
+    mvLargestOption.Vector.X = 0.0f;
     bool entryBox = handleEntryBox(pInfo);
     if (pInfo->meType == ePopupType_NoButton) {
         mpButtonGroup->setVisible(false);
@@ -873,15 +873,15 @@ void cScreenPopup::FillOptions(cPopupInfo* pInfo)
             getStringSize(text, &rect);
             tRect nameRect;
             getStringSize(text, name, &nameRect);
-            if (mvLargestOption.x < nameRect.W) {
-                mvLargestOption.x = nameRect.W;
+            if (mvLargestOption.Vector.X < nameRect.W) {
+                mvLargestOption.Vector.X = nameRect.W;
             }
             increaseBoxSize(mvCurSize, rect);
             text->setStatic(false);
             text->setVisible(true);
         }
     }
-    mvCurSize.y += 10.0f;
+    mvCurSize.Vector.Y += 10.0f;
     if (entryBox) {
         pInfo->meType = ePopupType_EntryBox;
     }
@@ -918,16 +918,16 @@ void cScreenPopup::determineAndSetScaling(t3Vector vSize)
 {
     switch (meBackgroundType) {
     case ePopupBackground_Online:
-        mvCurrentScale.x = (vSize.x + 15.0f) / mvSizeBackWhite.x;
-        mvCurrentScale.y = (vSize.y + 10.0f) / mvSizeBackWhite.y;
+        mvCurrentScale.Vector.X = (vSize.Vector.X + 15.0f) / mvSizeBackWhite.Vector.X;
+        mvCurrentScale.Vector.Y = (vSize.Vector.Y + 10.0f) / mvSizeBackWhite.Vector.Y;
         break;
     case ePopupBackground_Blue:
-        mvCurrentScale.x = (vSize.x + 20.0f) / mvSizeBackSmall.x * 1.05;
-        mvCurrentScale.y = (vSize.y + 15.0f) / mvSizeBackSmall.y;
+        mvCurrentScale.Vector.X = (vSize.Vector.X + 20.0f) / mvSizeBackSmall.Vector.X * 1.05;
+        mvCurrentScale.Vector.Y = (vSize.Vector.Y + 15.0f) / mvSizeBackSmall.Vector.Y;
         break;
     case ePopupBackground_Black:
-        mvCurrentScale.x = 1.0f;
-        mvCurrentScale.y = 1.0f;
+        mvCurrentScale.Vector.X = 1.0f;
+        mvCurrentScale.Vector.Y = 1.0f;
         break;
     }
 }
@@ -983,54 +983,54 @@ void cScreenPopup::resizeBackground(t3Vector vSize, float fXOffset, float fYOffs
     case ePopupBackground_Online:
         if (mpBackGroundWhite) {
             t3Vector position = mvPosBackWhite;
-            fNewYPos = mvPosTitle.y + fYOffset + vSize.y * 0.5f - 5.0f;
-            position.x += fXOffset;
-            position.y = fNewYPos;
+            fNewYPos = mvPosTitle.Vector.Y + fYOffset + vSize.Vector.Y * 0.5f - 5.0f;
+            position.Vector.X += fXOffset;
+            position.Vector.Y = fNewYPos;
             mpBackGroundWhite->setPosition(position);
         }
         if (mpBackGroundRed) {
             t3Vector position = mvPosBackRed;
-            position.y = fNewYPos;
-            position.x += fXOffset;
+            position.Vector.Y = fNewYPos;
+            position.Vector.X += fXOffset;
             mpBackGroundRed->setPosition(position);
         }
         break;
     case ePopupBackground_Blue:
         if (mpBackGroundSmall) {
             t3Vector position = mvPosBackSmall;
-            fNewYPos = mvPosTitle.y + fYOffset + vSize.y * 0.5f - 7.5;
-            position.x += fXOffset;
-            position.y = fNewYPos;
+            fNewYPos = mvPosTitle.Vector.Y + fYOffset + vSize.Vector.Y * 0.5f - 7.5;
+            position.Vector.X += fXOffset;
+            position.Vector.Y = fNewYPos;
             mpBackGroundSmall->setPosition(position);
         }
         if (mpBackGroundSmallOutline) {
             t3Vector position = mvPosBackSmallOutline;
-            position.y = fNewYPos;
-            position.x += fXOffset;
+            position.Vector.Y = fNewYPos;
+            position.Vector.X += fXOffset;
             mpBackGroundSmallOutline->setPosition(position);
         }
         if (mpBackGroundLarge) {
             t3Vector position = mvPosBackLarge;
-            position.y = fNewYPos;
-            position.x += fXOffset;
+            position.Vector.Y = fNewYPos;
+            position.Vector.X += fXOffset;
             mpBackGroundLarge->setPosition(position);
         }
         if (mpBackGroundLargeOutline) {
             t3Vector position = mvPosBackLargeOutline;
-            position.y = fNewYPos;
-            position.x += fXOffset;
+            position.Vector.Y = fNewYPos;
+            position.Vector.X += fXOffset;
             mpBackGroundLargeOutline->setPosition(position);
         }
         if (mpBackGroundShadow) {
             t3Vector position = mvPosBackShadow;
-            position.y = fNewYPos;
-            position.x += fXOffset;
+            position.Vector.Y = fNewYPos;
+            position.Vector.X += fXOffset;
             mpBackGroundShadow->setPosition(position);
         }
         break;
     case ePopupBackground_Black:
-        mvCurrentScale.x = 1.0f;
-        mvCurrentScale.y = 1.0f;
+        mvCurrentScale.Vector.X = 1.0f;
+        mvCurrentScale.Vector.Y = 1.0f;
         break;
     }
 }
@@ -1044,7 +1044,7 @@ float cScreenPopup::centerOffset()
     if (mbCenterText) {
         return 0.0f;
     }
-    return (640.0f - mvCurSize.x) * 0.5f - mvPosTitle.x;
+    return (640.0f - mvCurSize.Vector.X) * 0.5f - mvPosTitle.Vector.X;
 }
 #endif
 
@@ -1053,55 +1053,55 @@ INCLUDE_ASM("fe/fepopup", centerPopup__12cScreenPopup);
 // Sizes the background and moves the popup's widgets to their place.
 void cScreenPopup::centerPopup()
 {
-    float xOffset = centerOffset() + mvOffset.x;
-    float yOffset = mvOffset.y;
+    float xOffset = centerOffset() + mvOffset.Vector.X;
+    float yOffset = mvOffset.Vector.Y;
     determineAndSetScaling(mvCurSize);
-    resizeBackground(mvCurSize, mvOffset.x, yOffset);
+    resizeBackground(mvCurSize, mvOffset.Vector.X, yOffset);
     if (mpMenu != 0) {
         t3Vector pos;
         mpMenu->getPosition(pos);
-        pos.x += mvOffset.x;
-        pos.y += yOffset;
+        pos.Vector.X += mvOffset.Vector.X;
+        pos.Vector.Y += yOffset;
         mpMenu->setPosition(pos);
     }
     if (mpButtonGroup != 0) {
         t3Vector pos;
         mpButtonGroup->getPosition(pos);
-        pos.x += mvOffset.x;
-        pos.y += yOffset;
+        pos.Vector.X += mvOffset.Vector.X;
+        pos.Vector.Y += yOffset;
         mpButtonGroup->setPosition(pos);
     }
     if (mpMessageText != 0) {
         t3Vector pos;
         mpMessageText->getPosition(pos);
         if (mbCenterText) {
-            pos.x = xOffset + 320.0f;
+            pos.Vector.X = xOffset + 320.0f;
         } else {
-            pos.x += xOffset;
+            pos.Vector.X += xOffset;
         }
-        pos.y += yOffset;
+        pos.Vector.Y += yOffset;
         mpMessageText->setPosition(pos);
     }
     if (mpTitleText != 0) {
         t3Vector pos;
         mpTitleText->getPosition(pos);
         if (mbCenterText) {
-            pos.x = xOffset + 320.0f;
+            pos.Vector.X = xOffset + 320.0f;
         } else {
-            pos.x += xOffset;
+            pos.Vector.X += xOffset;
         }
-        pos.y += yOffset;
+        pos.Vector.Y += yOffset;
         mpTitleText->setPosition(pos);
     }
     if (mpPostText != 0) {
         t3Vector pos;
         mpPostText->getPosition(pos);
         if (mbCenterText) {
-            pos.x = xOffset + 320.0f;
+            pos.Vector.X = xOffset + 320.0f;
         } else {
-            pos.x += xOffset;
+            pos.Vector.X += xOffset;
         }
-        pos.y += yOffset;
+        pos.Vector.Y += yOffset;
         mpPostText->setPosition(pos);
     }
 }
@@ -1120,13 +1120,13 @@ void cScreenPopup::FillTextEntryBox()
     mpMenu->getPosition(menuPos);
     mpStaticBox->getPosition(staticPos);
     mpEntryText->getSize(size);
-    size.x = mvCurSize.x - (entryPos.x - staticPos.x) - 10.0f;
+    size.Vector.X = mvCurSize.Vector.X - (entryPos.Vector.X - staticPos.Vector.X) - 10.0f;
     mpEntryText->setSize(size);
-    t3Vector scale((size.x + 6.0f) / mvSizeBackEnterBox.x, 1.0f, 1.0f);
+    t3Vector scale((size.Vector.X + 6.0f) / mvSizeBackEnterBox.Vector.X, 1.0f, 1.0f);
     if (mpEnterBoxBackground) {
         t3Vector backPos(entryPos);
-        backPos.y = backPos.y + mvSizeBackEnterBox.y * 0.5f + menuPos.y - 3.0f;
-        backPos.x = backPos.x + (size.x + 6.0f) * 0.5f;
+        backPos.Vector.Y = backPos.Vector.Y + mvSizeBackEnterBox.Vector.Y * 0.5f + menuPos.Vector.Y - 3.0f;
+        backPos.Vector.X = backPos.Vector.X + (size.Vector.X + 6.0f) * 0.5f;
         mpEnterBoxBackground->setPosition(backPos);
         mpEnterBoxBackground->mScale = scale;
     }
@@ -1225,7 +1225,7 @@ void cScreenPopup::getStringSize(cUIText* pText, const tPopupElement* ptElement,
 {
     t3Vector vScale;
     pText->getScale(vScale);
-    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->setScale(vScale.Vector.X, vScale.Vector.Y);
     switch (ptElement->eType) {
     case ePopupStringType_Unicode:
         pText->getFont()->textExtent(reinterpret_cast<const unsigned short*>(ptElement->Data), pRect, false);
@@ -1259,9 +1259,9 @@ void cScreenPopup::getStringSize(cUIText* pText, const char* szString, tRect* pR
 {
     t3Vector vScale;
     pText->getScale(vScale);
-    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->setScale(vScale.Vector.X, vScale.Vector.Y);
     pText->getFont()->textExtent(szString, pRect, false);
-    pRect->H = vScale.y * pText->getFont()->getMaxCharHeight();
+    pRect->H = vScale.Vector.Y * pText->getFont()->getMaxCharHeight();
 }
 #endif
 
@@ -1272,9 +1272,9 @@ void cScreenPopup::getStringSize(cUIText* pText, const unsigned short* ustrStrin
 {
     t3Vector vScale;
     pText->getScale(vScale);
-    pText->getFont()->setScale(vScale.x, vScale.y);
+    pText->getFont()->setScale(vScale.Vector.X, vScale.Vector.Y);
     pText->getFont()->textExtent(ustrString, pRect, false);
-    pRect->H = vScale.y * pText->getFont()->getMaxCharHeight();
+    pRect->H = vScale.Vector.Y * pText->getFont()->getMaxCharHeight();
 }
 #endif
 
@@ -1285,8 +1285,8 @@ void cScreenPopup::getStringSize(cUIText* pText, tRect* pRect)
 {
     t3Vector vSize;
     pText->getSize(vSize);
-    pRect->W = vSize.x;
-    pRect->H = vSize.y;
+    pRect->W = vSize.Vector.X;
+    pRect->H = vSize.Vector.Y;
 }
 #endif
 
@@ -1303,7 +1303,7 @@ void cScreenPopup::createTitleBar(cPopupInfo* pInfo)
             tRect rect;
             getStringSize(mpTitleText, title, &rect);
             increaseBoxSize(mvCurSize, rect);
-            mvCurSize.y += 5.0f;
+            mvCurSize.Vector.Y += 5.0f;
             if (mbCenterText) {
                 changePivot(mpTitleText, 0x11, 0.0f);
             }
@@ -1322,27 +1322,27 @@ void cScreenPopup::adjustMenuPosition()
     if (mpMenu != 0) {
         t3Vector pos;
         mpOptions[0]->getPosition(pos);
-        float offset = (640.0f - mvLargestOption.x) * 0.5f - pos.x;
+        float offset = (640.0f - mvLargestOption.Vector.X) * 0.5f - pos.Vector.X;
 
         t3Vector menuPos = mvPosMenu;
-        menuPos.y += mvMenuSize.y;
-        menuPos.x += offset;
+        menuPos.Vector.Y += mvMenuSize.Vector.Y;
+        menuPos.Vector.X += offset;
         mpMenu->setPosition(menuPos);
 
         t3Vector pairPos;
         mpTextBoxPair->getPosition(pairPos);
-        pairPos.x = pairPos.x - offset + 5.0f;
+        pairPos.Vector.X = pairPos.Vector.X - offset + 5.0f;
         mpTextBoxPair->setPosition(pairPos);
 
         if (mbCenterOptions) {
             for (int i = 0; i < 5; i++) {
                 if (mpOptions[i] != 0) {
-                    changePivot(mpOptions[i], 0x12, mvLargestOption.x * 0.5f);
+                    changePivot(mpOptions[i], 0x12, mvLargestOption.Vector.X * 0.5f);
                 }
             }
         }
-        mvButtonOffset.x = offset;
-        mvButtonOffset.y = mvMenuSize.y;
+        mvButtonOffset.Vector.X = offset;
+        mvButtonOffset.Vector.Y = mvMenuSize.Vector.Y;
     }
 }
 #endif
@@ -1354,8 +1354,8 @@ void cScreenPopup::adjustButtonPosition()
     if (mpButtonGroup)
     {
         t3Vector pos = mvPosButtons;
-        pos.y += mvButtonOffset.y;
-        pos.x += mvButtonOffset.x;
+        pos.Vector.Y += mvButtonOffset.Vector.Y;
+        pos.Vector.X += mvButtonOffset.Vector.X;
         mpButtonGroup->setPosition(pos);
     }
 }
@@ -1375,16 +1375,16 @@ void cScreenPopup::changePivot(cUIText* pText, unsigned char ucPivot, float fOff
     pText->getPosition(position);
     pText->setPivot(ucPivot);
     if (fOffset == 0.0f) {
-        fOffset = size.x * 0.5f;
+        fOffset = size.Vector.X * 0.5f;
     }
     switch (ucPivot) {
     case 17:
     case 18:
-        position.x += fOffset;
+        position.Vector.X += fOffset;
         break;
     case 9:
     case 10:
-        position.x -= fOffset;
+        position.Vector.X -= fOffset;
         break;
     }
     pText->setPosition(position);
@@ -1455,11 +1455,11 @@ void cScreenPopup::restoreElements()
     }
     for (int i = 0; i < 5; i++) {
         if (mpOptions[i]) {
-            changePivot(mpOptions[i], 10, mvLargestOption.x * 0.5f);
+            changePivot(mpOptions[i], 10, mvLargestOption.Vector.X * 0.5f);
         }
     }
     t3Vector size = t3Vector::Zero;
-    size.x = 472.0f;
+    size.Vector.X = 472.0f;
     setTextObjectSize(size);
     mvCurrentScale = t3Vector(1.0f, 1.0f, 1.0f);
     adjustLayer(-miLayerOffset);
@@ -1495,7 +1495,7 @@ void cScreenPopup::getTextBoxSize(tPopupElement* element, t3Vector& size, float 
         case 0:
             return;
         }
-        size.y += margin;
+        size.Vector.Y += margin;
     }
 }
 #endif
@@ -1520,14 +1520,14 @@ void cScreenPopup::getTextBoxSize(cUIText* pText, const unsigned short* pustrStr
             i += 2;
             count = 0;
             increaseBoxSize(vSize, rect);
-            vSize.y += 3.0f;
+            vSize.Vector.Y += 3.0f;
         } else if (c == 0xD) {
             line[count] = 0;
             getStringSize(pText, line, &rect);
             i++;
             count = 0;
             increaseBoxSize(vSize, rect);
-            vSize.y += 3.0f;
+            vSize.Vector.Y += 3.0f;
         } else {
             line[count] = c;
             i++;
@@ -1538,7 +1538,7 @@ void cScreenPopup::getTextBoxSize(cUIText* pText, const unsigned short* pustrStr
         line[count] = 0;
         getStringSize(pText, line, &rect);
         increaseBoxSize(vSize, rect);
-        vSize.y += 3.0f;
+        vSize.Vector.Y += 3.0f;
     }
     if (line) {
         delete[] line;
@@ -1565,14 +1565,14 @@ void cScreenPopup::getTextBoxSize(cUIText* pText, const char* szString, t3Vector
             i += 2;
             increaseBoxSize(vSize, rect);
             count = 0;
-            vSize.y += 3.0f;
+            vSize.Vector.Y += 3.0f;
         } else if (c == 0xD) {
             line[count] = 0;
             getStringSize(pText, line, &rect);
             i++;
             increaseBoxSize(vSize, rect);
             count = 0;
-            vSize.y += 3.0f;
+            vSize.Vector.Y += 3.0f;
         } else {
             line[count] = c;
             i++;
@@ -1626,7 +1626,7 @@ INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCUsR8t
 #ifdef SKIP_ASM
 // The break character: two in a row end a line (unnamed small data).
 
-// Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
+// Sets size.Vector.X to the width of the string's first line: up to the character that passes the widget's width.
 void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize)
 {
     pText->setWrap(true);
@@ -1647,10 +1647,10 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const unsigned short* 
                 width = 0.0f;
                 i += 2;
             } else {
-                float advance = font->charAdvance(copy[i]) * scale.x;
+                float advance = font->charAdvance(copy[i]) * scale.Vector.X;
                 width += advance;
-                if (width > textSize.x) {
-                    vSize.x = width - advance;
+                if (width > textSize.Vector.X) {
+                    vSize.Vector.X = width - advance;
                     wrapped = true;
                     break;
                 }
@@ -1658,7 +1658,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const unsigned short* 
             }
         }
         if (!wrapped) {
-            vSize.x = width;
+            vSize.Vector.X = width;
         }
         if (copy != 0) {
             delete[] copy;
@@ -1669,7 +1669,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const unsigned short* 
 
 INCLUDE_ASM("fe/fepopup", getMessageLineWrapSize__12cScreenPopupP7cUITextPCcR8t3Vector);
 #ifdef SKIP_ASM
-// Sets size.x to the width of the string's first line: up to the character that passes the widget's width.
+// Sets size.Vector.X to the width of the string's first line: up to the character that passes the widget's width.
 // A doubled backslash or a carriage return starts the width again.
 void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const char* pString, t3Vector& vSize)
 {
@@ -1695,10 +1695,10 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const char* pString, t
                 width = 0.0f;
                 i++;
             } else {
-                float advance = font->charAdvance(copy[i]) * scale.x;
+                float advance = font->charAdvance(copy[i]) * scale.Vector.X;
                 width += advance;
-                if (width > textSize.x) {
-                    vSize.x = width - advance;
+                if (width > textSize.Vector.X) {
+                    vSize.Vector.X = width - advance;
                     wrapped = true;
                     break;
                 }
@@ -1706,7 +1706,7 @@ void cScreenPopup::getMessageLineWrapSize(cUIText* pText, const char* pString, t
             }
         }
         if (!wrapped) {
-            vSize.x = width;
+            vSize.Vector.X = width;
         }
         if (copy != 0) {
             delete[] copy;
@@ -1745,7 +1745,7 @@ void cScreenPopup::getTextBoxWrapSize(tPopupElement* ptElement, t3Vector& vSize,
             setTextString(pText, ptElement);
             return;
         }
-        vSize.y += fGapDistance;
+        vSize.Vector.Y += fGapDistance;
     }
 }
 #endif
@@ -1778,11 +1778,11 @@ void cScreenPopup::getTextBoxWrapSize(cUIText* pText, const unsigned short* pust
                 space = -1;
                 i++;
             } else {
-                width += font->charAdvance(copy[i]) * scale.x;
+                width += font->charAdvance(copy[i]) * scale.Vector.X;
                 if (copy[i] == 0x20) {
                     space = i;
                 }
-                if (width > textSize.x && space >= 0) {
+                if (width > textSize.Vector.X && space >= 0) {
                     copy[space] = 0xD;
                     i = space;
                     width = 0.0f;
@@ -1815,11 +1815,11 @@ INCLUDE_ASM("fe/fepopup", increaseBoxSize__12cScreenPopupR8t3VectorR5tRect);
 // Grows the box to the widest line and adds the line's height.
 void cScreenPopup::increaseBoxSize(t3Vector& vBox, tRect& rectString)
 {
-    if (vBox.x < rectString.W)
+    if (vBox.Vector.X < rectString.W)
     {
-        vBox.x = rectString.W;
+        vBox.Vector.X = rectString.W;
     }
-    vBox.y += rectString.H;
+    vBox.Vector.Y += rectString.H;
 }
 #endif
 
@@ -2199,7 +2199,7 @@ void cScreenPopup::checkAndFixTextEntry(cUIText* pText, const char* szNewString)
     t3Vector textSize;
     pText->getScale(scale);
     pText->getSize(textSize);
-    pText->getFont()->setScale(scale.x, scale.y);
+    pText->getFont()->setScale(scale.Vector.X, scale.Vector.Y);
     bool trimmed = false;
     char* buffer = new ("checkAndFixTextEntry", 0x100, 0) char[miMaxCharacters + 4];
     int last = strlen(szNewString) - 1;
@@ -2209,7 +2209,7 @@ void cScreenPopup::checkAndFixTextEntry(cUIText* pText, const char* szNewString)
     const char* ellipsis = D_004A1BD0;
     pText->getFont()->textExtent(ellipsis, &ellipsisRect, false);
     pText->getFont()->textExtent(buffer, &rect, false);
-    while (textSize.x - ellipsisRect.W - 1.0f < rect.W) {
+    while (textSize.Vector.X - ellipsisRect.W - 1.0f < rect.W) {
         trimmed = true;
         buffer[last] = 0;
         last--;

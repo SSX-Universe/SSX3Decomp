@@ -14,7 +14,7 @@ INCLUDE_ASM("sound/icepick/worldtrigger", update__17cAudioOverlapListRC8t4Vector
 // Rebuilds the list once the position has moved more than 10 units from where it was last built.
 void cAudioOverlapList::update(const t4Vector& position)
 {
-    if (lastposition.w == 0.0f || ~(position - lastposition) > 10.0f) {
+    if (lastposition.Vector.W == 0.0f || ~(position - lastposition) > 10.0f) {
         numoverlaps = 0;
         cAudioInterface::getGame()->getNash()->intersect(AudioOverlapCallback(this), PointProximityTest(position));
         lastposition = position;
@@ -150,9 +150,9 @@ void cWorldSound::TriggerGridAudioNode(const t4Vector& wpos, int ViewPort, tInst
             dist = EA::Math::fAbs(~offset);
             if (dist < cone->m_fRadius) {
                 float inv = 1.0f / dist;
-                offset.x *= inv;
-                offset.y *= inv;
-                offset.z *= inv;
+                offset.Vector.X *= inv;
+                offset.Vector.Y *= inv;
+                offset.Vector.Z *= inv;
                 float dot = offset * t3Vector(cone->m_f3dir[0], cone->m_f3dir[1], cone->m_f3dir[2]);
                 if (cone->m_fcoscone < dot) {
                     vol = CalculateVolume(cone->m_fDecayRate, dist / cone->m_fRadius);

@@ -27,8 +27,8 @@ inline nash::ProximityResult PointProximityTest::operator()(const nash::CellKey&
 {
     float size = ipow2f(key.level);
     const t4Vector& p = *point;
-    if (p.x < (key.x - 0.2f) * size || (key.x + 1 + 0.2f) * size < p.x || p.y < (key.y - 0.2f) * size
-        || (key.y + 1 + 0.2f) * size < p.y || p.z < (key.z - 0.2f) * size || (key.z + 1 + 0.2f) * size < p.z) {
+    if (p.Vector.X < (key.x - 0.2f) * size || (key.x + 1 + 0.2f) * size < p.Vector.X || p.Vector.Y < (key.y - 0.2f) * size
+        || (key.y + 1 + 0.2f) * size < p.Vector.Y || p.Vector.Z < (key.z - 0.2f) * size || (key.z + 1 + 0.2f) * size < p.Vector.Z) {
         return nash::outside;
     }
     return nash::crossing;

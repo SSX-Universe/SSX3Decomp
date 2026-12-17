@@ -62,10 +62,10 @@ int intersect::instanceIntersect(cWorldIntersectType& w, tInstanceRecord* inst, 
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     float s = inst->m_fScale;
     t4Vector scale;
-    scale.x = s;
-    scale.y = s;
-    scale.z = s;
-    scale.w = 1.0f;
+    scale.Vector.X = s;
+    scale.Vector.Y = s;
+    scale.Vector.Z = s;
+    scale.Vector.W = 1.0f;
     int num = 0;
     const t4Matrix* meshMat = meshMats;
     int i = 0;
@@ -146,9 +146,9 @@ INCLUDE_ASM("intersect/intersect", staticSplineSegmentIntersect__9intersectP20tS
 void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* pSplineSeg, const tBoundBox& box, const t4Vector& intersectpos,
                                              bool& hit, float& intersectdist, tIntersectInfo* intersectinfo)
 {
-    if (box.MaxPoint.x < pSplineSeg->m_fvMin.x || box.MinPoint.x > pSplineSeg->m_fvMax.x ||
-        box.MaxPoint.y < pSplineSeg->m_fvMin.y || box.MinPoint.y > pSplineSeg->m_fvMax.y ||
-        box.MaxPoint.z < pSplineSeg->m_fvMin.z || box.MinPoint.z > pSplineSeg->m_fvMax.z) {
+    if (box.MaxPoint.Vector.X < pSplineSeg->m_fvMin.Vector.X || box.MinPoint.Vector.X > pSplineSeg->m_fvMax.Vector.X ||
+        box.MaxPoint.Vector.Y < pSplineSeg->m_fvMin.Vector.Y || box.MinPoint.Vector.Y > pSplineSeg->m_fvMax.Vector.Y ||
+        box.MaxPoint.Vector.Z < pSplineSeg->m_fvMin.Vector.Z || box.MinPoint.Vector.Z > pSplineSeg->m_fvMax.Vector.Z) {
         return;
     }
     int i;
@@ -260,8 +260,8 @@ void TerrainCallback::intersectpatch(tPatchRecord* patch) const
     intersectinfo[numintersectinfo].Stype = patch->m_sSurfaceType;
     intersectinfo[numintersectinfo].Patch = patch;
     intersectinfo[numintersectinfo].Iparam = dist;
-    intersectinfo[numintersectinfo].u = uv.x;
-    intersectinfo[numintersectinfo].v = uv.y;
+    intersectinfo[numintersectinfo].u = uv.Vector.X;
+    intersectinfo[numintersectinfo].v = uv.Vector.Y;
     numintersectinfo++;
 }
 #endif
@@ -342,10 +342,10 @@ INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4Vecto
 #ifdef SKIP_ASM
 bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& ipos, t4Vector& inorm)
 {
-    float bottom = pos.z - 100000.0f;
-    float top = pos.z + 100000.0f;
-    float ideal = bracket(0.0f, (pos.z + 20.0f - bottom) / (top - bottom), 1.0f);
-    cWorldLine line(t4Vector(pos.x, pos.y, bottom, 1.0f), t4Vector(pos.x, pos.y, top, 1.0f), ideal,
+    float bottom = pos.Vector.Z - 100000.0f;
+    float top = pos.Vector.Z + 100000.0f;
+    float ideal = bracket(0.0f, (pos.Vector.Z + 20.0f - bottom) / (top - bottom), 1.0f);
+    cWorldLine line(t4Vector(pos.Vector.X, pos.Vector.Y, bottom, 1.0f), t4Vector(pos.Vector.X, pos.Vector.Y, top, 1.0f), ideal,
                     kIntPrecision_High);
     tIntersectInfo hits[64];
     int count;
@@ -357,11 +357,11 @@ bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& ipos, t4Vector& ino
         return false;
     }
 
-    float height = pos.z;
+    float height = pos.Vector.Z;
     int best = 0;
-    float bestDist = EA::Math::fAbs(hits[0].Ipos.z - height);
+    float bestDist = EA::Math::fAbs(hits[0].Ipos.Vector.Z - height);
     for (int i = 1; i < count; i++) {
-        float dist = EA::Math::fAbs((hits + i)->Ipos.z - height);
+        float dist = EA::Math::fAbs((hits + i)->Ipos.Vector.Z - height);
         if (dist < bestDist) {
             bestDist = dist;
             best = i;

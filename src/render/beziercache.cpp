@@ -291,18 +291,18 @@ INCLUDE_ASM("render/beziercache", evalPatchPoint__12tBezierCacheRC8t3VectorPA3_A
 // A bicubic patch point from (u^3, u^2, u) and (v^3, v^2, v); the constant terms are 1.
 void tBezierCache::evalPatchPoint(const t3Vector& u, const float (*m)[4][4], const t3Vector& v, t3Vector& out)
 {
-    out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0]) * v.x
-        + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0]) * v.y
-        + (m[2][0][0] * u.x + m[2][1][0] * u.y + m[2][2][0] * u.z + m[2][3][0]) * v.z
-        + (m[3][0][0] * u.x + m[3][1][0] * u.y + m[3][2][0] * u.z + m[3][3][0]);
-    out.y = (m[0][0][1] * u.x + m[0][1][1] * u.y + m[0][2][1] * u.z + m[0][3][1]) * v.x
-        + (m[1][0][1] * u.x + m[1][1][1] * u.y + m[1][2][1] * u.z + m[1][3][1]) * v.y
-        + (m[2][0][1] * u.x + m[2][1][1] * u.y + m[2][2][1] * u.z + m[2][3][1]) * v.z
-        + (m[3][0][1] * u.x + m[3][1][1] * u.y + m[3][2][1] * u.z + m[3][3][1]);
-    out.z = (m[0][0][2] * u.x + m[0][1][2] * u.y + m[0][2][2] * u.z + m[0][3][2]) * v.x
-        + (m[1][0][2] * u.x + m[1][1][2] * u.y + m[1][2][2] * u.z + m[1][3][2]) * v.y
-        + (m[2][0][2] * u.x + m[2][1][2] * u.y + m[2][2][2] * u.z + m[2][3][2]) * v.z
-        + (m[3][0][2] * u.x + m[3][1][2] * u.y + m[3][2][2] * u.z + m[3][3][2]);
+    out.Vector.X = (m[0][0][0] * u.Vector.X + m[0][1][0] * u.Vector.Y + m[0][2][0] * u.Vector.Z + m[0][3][0]) * v.Vector.X
+        + (m[1][0][0] * u.Vector.X + m[1][1][0] * u.Vector.Y + m[1][2][0] * u.Vector.Z + m[1][3][0]) * v.Vector.Y
+        + (m[2][0][0] * u.Vector.X + m[2][1][0] * u.Vector.Y + m[2][2][0] * u.Vector.Z + m[2][3][0]) * v.Vector.Z
+        + (m[3][0][0] * u.Vector.X + m[3][1][0] * u.Vector.Y + m[3][2][0] * u.Vector.Z + m[3][3][0]);
+    out.Vector.Y = (m[0][0][1] * u.Vector.X + m[0][1][1] * u.Vector.Y + m[0][2][1] * u.Vector.Z + m[0][3][1]) * v.Vector.X
+        + (m[1][0][1] * u.Vector.X + m[1][1][1] * u.Vector.Y + m[1][2][1] * u.Vector.Z + m[1][3][1]) * v.Vector.Y
+        + (m[2][0][1] * u.Vector.X + m[2][1][1] * u.Vector.Y + m[2][2][1] * u.Vector.Z + m[2][3][1]) * v.Vector.Z
+        + (m[3][0][1] * u.Vector.X + m[3][1][1] * u.Vector.Y + m[3][2][1] * u.Vector.Z + m[3][3][1]);
+    out.Vector.Z = (m[0][0][2] * u.Vector.X + m[0][1][2] * u.Vector.Y + m[0][2][2] * u.Vector.Z + m[0][3][2]) * v.Vector.X
+        + (m[1][0][2] * u.Vector.X + m[1][1][2] * u.Vector.Y + m[1][2][2] * u.Vector.Z + m[1][3][2]) * v.Vector.Y
+        + (m[2][0][2] * u.Vector.X + m[2][1][2] * u.Vector.Y + m[2][2][2] * u.Vector.Z + m[2][3][2]) * v.Vector.Z
+        + (m[3][0][2] * u.Vector.X + m[3][1][2] * u.Vector.Y + m[3][2][2] * u.Vector.Z + m[3][3][2]);
 }
 #endif
 
@@ -311,18 +311,18 @@ INCLUDE_ASM("render/beziercache", evalPatchPoint__12tBezierCacheRC8t4VectorPA3_A
 // A bicubic patch point from two four-term parameter vectors.
 void tBezierCache::evalPatchPoint(const t4Vector& u, const float (*m)[4][4], const t4Vector& v, t3Vector& out)
 {
-    out.x = (m[0][0][0] * u.x + m[0][1][0] * u.y + m[0][2][0] * u.z + m[0][3][0] * u.w) * v.x
-        + (m[1][0][0] * u.x + m[1][1][0] * u.y + m[1][2][0] * u.z + m[1][3][0] * u.w) * v.y
-        + (m[2][0][0] * u.x + m[2][1][0] * u.y + m[2][2][0] * u.z + m[2][3][0] * u.w) * v.z
-        + (m[3][0][0] * u.x + m[3][1][0] * u.y + m[3][2][0] * u.z + m[3][3][0] * u.w) * v.w;
-    out.y = (m[0][0][1] * u.x + m[0][1][1] * u.y + m[0][2][1] * u.z + m[0][3][1] * u.w) * v.x
-        + (m[1][0][1] * u.x + m[1][1][1] * u.y + m[1][2][1] * u.z + m[1][3][1] * u.w) * v.y
-        + (m[2][0][1] * u.x + m[2][1][1] * u.y + m[2][2][1] * u.z + m[2][3][1] * u.w) * v.z
-        + (m[3][0][1] * u.x + m[3][1][1] * u.y + m[3][2][1] * u.z + m[3][3][1] * u.w) * v.w;
-    out.z = (m[0][0][2] * u.x + m[0][1][2] * u.y + m[0][2][2] * u.z + m[0][3][2] * u.w) * v.x
-        + (m[1][0][2] * u.x + m[1][1][2] * u.y + m[1][2][2] * u.z + m[1][3][2] * u.w) * v.y
-        + (m[2][0][2] * u.x + m[2][1][2] * u.y + m[2][2][2] * u.z + m[2][3][2] * u.w) * v.z
-        + (m[3][0][2] * u.x + m[3][1][2] * u.y + m[3][2][2] * u.z + m[3][3][2] * u.w) * v.w;
+    out.Vector.X = (m[0][0][0] * u.Vector.X + m[0][1][0] * u.Vector.Y + m[0][2][0] * u.Vector.Z + m[0][3][0] * u.Vector.W) * v.Vector.X
+        + (m[1][0][0] * u.Vector.X + m[1][1][0] * u.Vector.Y + m[1][2][0] * u.Vector.Z + m[1][3][0] * u.Vector.W) * v.Vector.Y
+        + (m[2][0][0] * u.Vector.X + m[2][1][0] * u.Vector.Y + m[2][2][0] * u.Vector.Z + m[2][3][0] * u.Vector.W) * v.Vector.Z
+        + (m[3][0][0] * u.Vector.X + m[3][1][0] * u.Vector.Y + m[3][2][0] * u.Vector.Z + m[3][3][0] * u.Vector.W) * v.Vector.W;
+    out.Vector.Y = (m[0][0][1] * u.Vector.X + m[0][1][1] * u.Vector.Y + m[0][2][1] * u.Vector.Z + m[0][3][1] * u.Vector.W) * v.Vector.X
+        + (m[1][0][1] * u.Vector.X + m[1][1][1] * u.Vector.Y + m[1][2][1] * u.Vector.Z + m[1][3][1] * u.Vector.W) * v.Vector.Y
+        + (m[2][0][1] * u.Vector.X + m[2][1][1] * u.Vector.Y + m[2][2][1] * u.Vector.Z + m[2][3][1] * u.Vector.W) * v.Vector.Z
+        + (m[3][0][1] * u.Vector.X + m[3][1][1] * u.Vector.Y + m[3][2][1] * u.Vector.Z + m[3][3][1] * u.Vector.W) * v.Vector.W;
+    out.Vector.Z = (m[0][0][2] * u.Vector.X + m[0][1][2] * u.Vector.Y + m[0][2][2] * u.Vector.Z + m[0][3][2] * u.Vector.W) * v.Vector.X
+        + (m[1][0][2] * u.Vector.X + m[1][1][2] * u.Vector.Y + m[1][2][2] * u.Vector.Z + m[1][3][2] * u.Vector.W) * v.Vector.Y
+        + (m[2][0][2] * u.Vector.X + m[2][1][2] * u.Vector.Y + m[2][2][2] * u.Vector.Z + m[2][3][2] * u.Vector.W) * v.Vector.Z
+        + (m[3][0][2] * u.Vector.X + m[3][1][2] * u.Vector.Y + m[3][2][2] * u.Vector.Z + m[3][3][2] * u.Vector.W) * v.Vector.W;
 }
 #endif
 
@@ -424,15 +424,15 @@ void tBezierCache::BuildLightmapUVs(const tPatchRecord* patch, t2Vector* out, in
     t2Vector start = patch->m_fMapScale[0];
     t2Vector step = patch->m_fMapScale[1];
     float scale = 1.0f / (num - 1);
-    step.x *= scale;
-    step.y *= scale;
+    step.Vector.X *= scale;
+    step.Vector.Y *= scale;
     for (int i = 0; i < num; i++) {
         t2Vector uv = start;
         for (int j = 0; j < num; j++) {
             *out++ = uv;
-            uv.y += step.y;
+            uv.Vector.Y += step.Vector.Y;
         }
-        start.x += step.x;
+        start.Vector.X += step.Vector.X;
     }
 }
 #endif

@@ -106,7 +106,7 @@ void cBoostNode::applyBoost(cBeing* pBeing)
     t4Vector velocity = pBeing->getVelocity();
     t4Vector boost = Boost;
 
-    if (boost.x == 0.0f && boost.y == 0.0f && boost.z == 0.0f) {
+    if (boost.Vector.X == 0.0f && boost.Vector.Y == 0.0f && boost.Vector.Z == 0.0f) {
         boost = !velocity;
     }
     float along = velocity * boost;

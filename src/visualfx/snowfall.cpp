@@ -101,8 +101,8 @@ void cSnowBox::update(const tWorldPainterSnowfallParameters& params)
         float windCos;
         cSinCosTable::sincos(deg2rad(params.mWindRotation), windSin, windCos);
         t4Vector windBase(mWindScale * windCos, mWindScale * windSin, 0.0f, 0.0f);
-        mWindNext = t4Vector(windBase.x * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
-                             windBase.y * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
+        mWindNext = t4Vector(windBase.Vector.X * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
+                             windBase.Vector.Y * (1.0f - params.mSnowFlurries) + params.mSnowFlurries * FXRand(-mWindScale, mWindScale),
                              params.mSnowFlurries * FXRand(-mWindScale, mWindScale), 0.0f);
         mCurrentTimeToWindChange = mTotalTimeToWindChange = FXRand(1.0f, 5.0f);
         if (mResetWind) {
@@ -113,9 +113,9 @@ void cSnowBox::update(const tWorldPainterSnowfallParameters& params)
     float windBlend = mCurrentTimeToWindChange / mTotalTimeToWindChange;
     mOffset += (mWindNext * (1.0f - windBlend) + mWindLast * windBlend) * timeDiff;
     mOffset += t4Vector::ZAxis * (mGravity * params.mGravityMultiplier * timeDiff);
-    float x = mOffset.x;
-    float y = mOffset.y;
-    float z = mOffset.z;
+    float x = mOffset.Vector.X;
+    float y = mOffset.Vector.Y;
+    float z = mOffset.Vector.Z;
     BringIntoRange(x, mBoxScale);
     BringIntoRange(y, mBoxScale);
     BringIntoRange(z, mBoxScale);
@@ -128,9 +128,9 @@ INCLUDE_ASM("visualfx/snowfall", updateForCameraPosition__8cSnowBoxRC8t4Vector);
 void cSnowBox::updateForCameraPosition(const t4Vector& cameraDifference)
 {
     mOffset -= cameraDifference;
-    float x = mOffset.x;
-    float y = mOffset.y;
-    float z = mOffset.z;
+    float x = mOffset.Vector.X;
+    float y = mOffset.Vector.Y;
+    float z = mOffset.Vector.Z;
     BringIntoRange(x, mBoxScale);
     BringIntoRange(y, mBoxScale);
     BringIntoRange(z, mBoxScale);
@@ -171,39 +171,39 @@ void cSnowBox::render(t4Matrix& snowMatrix, float minX, float minY, float minZ)
     float blue = mColourB * 128.0f;
     float alpha = mOpacity * 128.0f;
     // The colour is built in the same temporary; this statement order gives retail's store order.
-    temp.y = green;
+    temp.Vector.Y = green;
     data.mNumFlakes = mNumFlakes;
     data.mRandSeed = mRandSeed;
     data.mRandSeed2 = mRandSeed2;
     data.mRandSeed3 = mRandSeed3;
     data.mFlakeSize = mFlakeSize;
     data.mBoxScale = mBoxScale;
-    temp.x = red;
-    temp.z = blue;
+    temp.Vector.X = red;
+    temp.Vector.Z = blue;
     data.mMinX = minX;
     data.mMinY = minY;
     data.mMinZ = minZ;
     data.mMaxX = maxX;
     data.mMaxY = maxY;
     data.mMaxZ = maxZ;
-    temp.w = alpha;
+    temp.Vector.W = alpha;
     data.mColour = temp;
-    if (data.mParticleOffset.x < minX + -0.5f)
+    if (data.mParticleOffset.Vector.X < minX + -0.5f)
         data.mParticleOffset += t4Vector::XAxis;
-    if (data.mParticleOffset.x > maxX + 0.5f)
+    if (data.mParticleOffset.Vector.X > maxX + 0.5f)
         data.mParticleOffset -= t4Vector::XAxis;
-    if (data.mParticleOffset.y < minY + -0.5f)
+    if (data.mParticleOffset.Vector.Y < minY + -0.5f)
         data.mParticleOffset += t4Vector::YAxis;
-    if (data.mParticleOffset.y > maxY + 0.5f)
+    if (data.mParticleOffset.Vector.Y > maxY + 0.5f)
         data.mParticleOffset -= t4Vector::YAxis;
-    if (data.mParticleOffset.z < minZ + -0.5f)
+    if (data.mParticleOffset.Vector.Z < minZ + -0.5f)
         data.mParticleOffset += t4Vector::ZAxis;
-    if (data.mParticleOffset.z > maxZ + 0.5f)
+    if (data.mParticleOffset.Vector.Z > maxZ + 0.5f)
         data.mParticleOffset -= t4Vector::ZAxis;
-    temp.x = 1.5f;
-    temp.y = 1.5f;
-    temp.z = 1.5f;
-    temp.w = 0.0f;
+    temp.Vector.X = 1.5f;
+    temp.Vector.Y = 1.5f;
+    temp.Vector.Z = 1.5f;
+    temp.Vector.W = 0.0f;
     cSnowBox_subtractInPlace(data.mParticleOffset, temp);
     switch (mSnowBoxType) {
     case eSnowBoxFlake:
@@ -347,9 +347,9 @@ void cSnowFall::render()
     t4Matrix viewMatrix = graphics->GetView();
     viewMatrix.setOffset(t4Vector::Origin);
     t4Vector direction = SSXApp->Game->ViewMan->getCurrentView()->Direction;
-    float dx = direction.x * 0.6f + -0.5f;
-    float dy = direction.y * 0.6f + -0.5f;
-    float dz = direction.z * 0.6f + -0.5f;
+    float dx = direction.Vector.X * 0.6f + -0.5f;
+    float dy = direction.Vector.Y * 0.6f + -0.5f;
+    float dz = direction.Vector.Z * 0.6f + -0.5f;
     for (int i = 0; i < 12; i++) {
         cSnowBox* box = mSnowBoxes[i];
         if (box && box->mViewNum == view) {

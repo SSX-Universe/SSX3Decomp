@@ -259,10 +259,10 @@ void cFEStateCharSelect::updateCharacter3DPos()
         tPose pose;
         pos = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
         pose.P = pos;
-        pose.Q.w = 1.0f;
-        pose.Q.x = 0.0f;
-        pose.Q.y = 0.0f;
-        pose.Q.z = 0.0f;
+        pose.Q.Vector.W = 1.0f;
+        pose.Q.Vector.X = 0.0f;
+        pose.Q.Vector.Y = 0.0f;
+        pose.Q.Vector.Z = 0.0f;
         float angle = mPlayerRotation;
         static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
         static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
@@ -621,10 +621,10 @@ void cFEStateCharSetup::updateCharacter3DPos()
         tPose pose;
         pos = t4Vector(136.0f, -250.0f, -82.0f, 1.0f);
         pose.P = pos;
-        pose.Q.w = 1.0f;
-        pose.Q.x = 0.0f;
-        pose.Q.y = 0.0f;
-        pose.Q.z = 0.0f;
+        pose.Q.Vector.W = 1.0f;
+        pose.Q.Vector.X = 0.0f;
+        pose.Q.Vector.Y = 0.0f;
+        pose.Q.Vector.Z = 0.0f;
         static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
         static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
         static_cast<tquat&>(pose.Q).rotate(zAxis, deg2rad(100.0f));
@@ -1005,8 +1005,8 @@ void SetButtonSize(cUIThing* thing, const cTextureElement* element, float scale)
     if (element) {
         t3Vector size;
         thing->getSize(size);
-        size.x = (element->mRight - element->mLeft) * (scale * 256.0f);
-        size.y = (element->mBottom - element->mTop) * (scale * 256.0f);
+        size.Vector.X = (element->mRight - element->mLeft) * (scale * 256.0f);
+        size.Vector.Y = (element->mBottom - element->mTop) * (scale * 256.0f);
         thing->setSize(size);
         thing->setVisible(true);
     } else {
@@ -1157,10 +1157,10 @@ void cFEStateUberTrick::sizeButtonIcons()
     t3Vector btnSize1;
     t3Vector btnSize2;
     inst0->getTextExtent(textSize0);
-    textSize0.x += 10.0f;
+    textSize0.Vector.X += 10.0f;
     inst1->getTextExtent(textSize1);
     inst2->getTextExtent(textSize2);
-    textSize2.x += 10.0f;
+    textSize2.Vector.X += 10.0f;
     inst0->getAbsPosition(textPos0);
     inst2->getAbsPosition(textPos2);
 
@@ -1170,22 +1170,22 @@ void cFEStateUberTrick::sizeButtonIcons()
     btn0->getSize(btnSize0);
     btn1->getSize(btnSize1);
     btn2->getSize(btnSize2);
-    btnPos0.x = textPos0.x + textSize0.x;
-    btnPos1.x = btnPos0.x;
+    btnPos0.Vector.X = textPos0.Vector.X + textSize0.Vector.X;
+    btnPos1.Vector.X = btnPos0.Vector.X;
     if (btn1->mpTextureElem) {
-        btnSize1.x += 10.0f;
-        btnPos1.x += btnSize0.x + 10.0f;
+        btnSize1.Vector.X += 10.0f;
+        btnPos1.Vector.X += btnSize0.Vector.X + 10.0f;
     } else {
         btnSize1 = t3Vector::Zero;
     }
-    btnPos2.x = textPos2.x + textSize2.x;
+    btnPos2.Vector.X = textPos2.Vector.X + textSize2.Vector.X;
     btn0->setPosition(btnPos0);
     btn1->setPosition(btnPos1);
     btn2->setPosition(btnPos2);
 
     inst0->getPosition(textPos0);
     inst1->getPosition(pos);
-    pos.x = textPos0.x + textSize0.x + 10.0f + btnSize0.x + btnSize1.x;
+    pos.Vector.X = textPos0.Vector.X + textSize0.Vector.X + 10.0f + btnSize0.Vector.X + btnSize1.Vector.X;
     inst1->setPosition(pos);
 }
 #endif
@@ -1388,10 +1388,10 @@ void cFEStateUberTrick::onUpdate()
             pos = t4Vector(-228.0f, -205.0f, 63.0f, 1.0f);
             pose.P = pos;
             mbModelVisible = 1;
-            pose.Q.w = 1.0f;
-            pose.Q.x = 0.0f;
-            pose.Q.y = 0.0f;
-            pose.Q.z = 0.0f;
+            pose.Q.Vector.W = 1.0f;
+            pose.Q.Vector.X = 0.0f;
+            pose.Q.Vector.Y = 0.0f;
+            pose.Q.Vector.Z = 0.0f;
             static_cast<tquat&>(pose.Q).rotate(xAxis, 0.0f);
             static_cast<tquat&>(pose.Q).rotate(yAxis, 0.0f);
             static_cast<tquat&>(pose.Q).rotate(zAxis, deg2rad(62.0f));

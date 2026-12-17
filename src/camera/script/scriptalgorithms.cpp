@@ -87,8 +87,8 @@ void cScriptManualAlgorithm::update()
     Target = base * t4Vector(FrameInfo.targetX, FrameInfo.targetY, FrameInfo.targetZ, 1.0f);
 
     t4Vector direction = Target - Position;
-    Heading = EA::Math::fATan2(direction.y, direction.x);
-    Pitch = EA::Math::fATan2(direction.z, ~t2Vector(direction));
+    Heading = EA::Math::fATan2(direction.Vector.Y, direction.Vector.X);
+    Pitch = EA::Math::fATan2(direction.Vector.Z, ~t2Vector(direction));
 
     Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
     Jitterer.updateRollJitter(FrameInfo.jitterRoll);
@@ -229,13 +229,13 @@ void cScriptTargetAlgorithm::update()
     t4Vector scale = rider->getAnimModel()->ScaleVect;
     View = deg2rad(FrameInfo.fov);
     Roll = deg2rad(FrameInfo.roll) + ScriptObj->mBaseRotX;
-    Position = t4Vector(FrameInfo.posX, FrameInfo.posY, FrameInfo.posZ, Position.w);
+    Position = t4Vector(FrameInfo.posX, FrameInfo.posY, FrameInfo.posZ, Position.Vector.W);
     Position = baseTransform * Position;
-    Target = rider->getPosition() + rider->getFront() * (FrameInfo.targetLeadDistance * scale.y) +
-             rider->getUp() * (FrameInfo.targetLeadHeight * scale.x);
+    Target = rider->getPosition() + rider->getFront() * (FrameInfo.targetLeadDistance * scale.Vector.Y) +
+             rider->getUp() * (FrameInfo.targetLeadHeight * scale.Vector.X);
     t4Vector look = Target - Position;
-    Heading = EA::Math::fATan2(look.y, look.x);
-    Pitch = EA::Math::fATan2(look.z, ~t2Vector(look.x, look.y));
+    Heading = EA::Math::fATan2(look.Vector.Y, look.Vector.X);
+    Pitch = EA::Math::fATan2(look.Vector.Z, ~t2Vector(look.Vector.X, look.Vector.Y));
     Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
     Jitterer.updateRollJitter(FrameInfo.jitterRoll);
 }
@@ -293,8 +293,8 @@ void cScriptRelativeAlgorithm::snap(int viewIndex)
         pRider = SSXApp->Game->AI->getRider(0);
     }
     t4Vector charScaleVect = pRider->getAnimModel()->ScaleVect;
-    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.y) * pRider->getFront() +
-             (FrameInfo.targetLeadHeight * charScaleVect.x) * pRider->getUp();
+    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.Vector.Y) * pRider->getFront() +
+             (FrameInfo.targetLeadHeight * charScaleVect.Vector.X) * pRider->getUp();
 
     float optPitch;
     float optHead;
@@ -303,8 +303,8 @@ void cScriptRelativeAlgorithm::snap(int viewIndex)
         t4Vector front = pRider->getFront();
         const t4Vector& tFront = front;
         optPitch = deg2rad(FrameInfo.optimalPitch);
-        optPitch = EA::Math::fATan2(front.z, ~t2Vector(front)) - optPitch;
-        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.y, tFront.x);
+        optPitch = EA::Math::fATan2(front.Vector.Z, ~t2Vector(front)) - optPitch;
+        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.Vector.Y, tFront.Vector.X);
         optDist = FrameInfo.optimalTargetDistance;
     } else {
         optPitch = deg2rad(FrameInfo.optimalPitch);
@@ -360,8 +360,8 @@ void cScriptRelativeAlgorithm::update()
         t4Vector front = pRider->getFront();
         const t4Vector& tFront = front;
         optPitch = deg2rad(FrameInfo.optimalPitch);
-        optPitch = EA::Math::fATan2(front.z, ~t2Vector(front)) - optPitch;
-        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.y, tFront.x);
+        optPitch = EA::Math::fATan2(front.Vector.Z, ~t2Vector(front)) - optPitch;
+        optHead = deg2rad(FrameInfo.optimalHeading) + EA::Math::fATan2(tFront.Vector.Y, tFront.Vector.X);
         optDist = FrameInfo.optimalTargetDistance;
     } else {
         optPitch = deg2rad(FrameInfo.optimalPitch);
@@ -372,8 +372,8 @@ void cScriptRelativeAlgorithm::update()
     optHead += ScriptObj->mBaseRotZ;
 
     t4Vector charScaleVect = pRider->getAnimModel()->ScaleVect;
-    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.y) * pRider->getFront() +
-             (FrameInfo.targetLeadHeight * charScaleVect.x) * pRider->getUp();
+    Target = pRider->getPosition() + (FrameInfo.targetLeadDistance * charScaleVect.Vector.Y) * pRider->getFront() +
+             (FrameInfo.targetLeadHeight * charScaleVect.Vector.X) * pRider->getUp();
 
     float sinHead;
     float cosHead;
@@ -384,20 +384,20 @@ void cScriptRelativeAlgorithm::update()
     t4Vector look(cosPitch * cosHead, cosPitch * sinHead, -sinPitch, 0.0f);
     t4Vector idealPos = Target - look * optDist;
     t4Vector newPos = idealPos * pHeader->stickiness + Position * (1.0f - pHeader->stickiness);
-    newPos.w = 1.0f;
+    newPos.Vector.W = 1.0f;
 
     t4Vector delta = newPos - Position;
     float speed = ~delta * (1.0f / (1.0f / 60.0f));
     if (speed > pHeader->maxSpeed) {
         Position = Position + (pHeader->maxSpeed * (1.0f / 60.0f)) * !delta;
-        Position.w = 1.0f;
+        Position.Vector.W = 1.0f;
     } else {
         Position = newPos;
     }
 
     t4Vector fLook = Target - Position;
-    Heading = EA::Math::fATan2(fLook.y, fLook.x);
-    Pitch = EA::Math::fATan2(fLook.z, ~t2Vector(fLook));
+    Heading = EA::Math::fATan2(fLook.Vector.Y, fLook.Vector.X);
+    Pitch = EA::Math::fATan2(fLook.Vector.Z, ~t2Vector(fLook));
     Jitterer.updatePositionalJitter(FrameInfo.jitterFocus);
     Jitterer.updateRollJitter(FrameInfo.jitterRoll);
 }

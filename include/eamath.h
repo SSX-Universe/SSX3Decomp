@@ -144,17 +144,17 @@ inline int INLINE_intlog2(unsigned int val)
 // the x axis. Retail clamps w with min.s/max.s, so the g++ operators.
 inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
 {
-    if (w > 0.0f) {
-        angle = 2.0f * EA::Math::fACos(w <? 1.0f);
+    if (Vector.W > 0.0f) {
+        angle = 2.0f * EA::Math::fACos(Vector.W <? 1.0f);
         if (angle >= 1e-5f) {
-            axis = t4Vector(x, y, z, 0.0f) / EA::Math::fSin(angle * 0.5f);
+            axis = t4Vector(Vector.X, Vector.Y, Vector.Z, 0.0f) / EA::Math::fSin(angle * 0.5f);
         } else {
             axis = t4Vector::XAxis;
         }
     } else {
-        angle = 2.0f * EA::Math::fACos(-(w >? -1.0f));
+        angle = 2.0f * EA::Math::fACos(-(Vector.W >? -1.0f));
         if (angle >= 1e-5f) {
-            axis = t4Vector(x, y, z, 0.0f) / EA::Math::fSin(angle * -0.5f);
+            axis = t4Vector(Vector.X, Vector.Y, Vector.Z, 0.0f) / EA::Math::fSin(angle * -0.5f);
         } else {
             axis = t4Vector::XAxis;
         }
@@ -162,7 +162,7 @@ inline void tquat::getAngleAxis(float& angle, t4Vector& axis) const
 }
 
 // t2vect::operator~ in the PSP build: the vector's length.
-inline float t2Vector::operator~() const { return EA::Math::fSqrt(x * x + y * y); }
+inline float t2Vector::operator~() const { return EA::Math::fSqrt(Vector.X * Vector.X + Vector.Y * Vector.Y); }
 
 // The unit vector, or the vector itself when its length is 0 (t2vect::operator! in the PSP build). Returning
 // constructed vectors keeps x in a register and reloads y for the zero case, as retail does.
@@ -171,34 +171,34 @@ inline t2Vector t2Vector::operator!() const
     float length = ~*this;
     if (length != 0.0f) {
         float inv = 1.0f / length;
-        return t2Vector(x * inv, y * inv);
+        return t2Vector(Vector.X * inv, Vector.Y * inv);
     }
-    return t2Vector(x, y);
+    return t2Vector(Vector.X, Vector.Y);
 }
 
 // t3Vector operators that need the math helpers (t3vect in the PSP build).
 inline float t3Vector::operator~() const
 {
-    return EA::Math::fSqrt(x * x + y * y + z * z);
+    return EA::Math::fSqrt(Vector.X * Vector.X + Vector.Y * Vector.Y + Vector.Z * Vector.Z);
 }
 
 // The unit vector, or the vector itself when its length is 0. Retail keeps the components in registers for the
 // length and the scaling (hence the locals) but reloads them for the zero case.
 inline t3Vector t3Vector::operator!() const return result
 {
-    float vx = x;
-    float vy = y;
-    float vz = z;
+    float vx = Vector.X;
+    float vy = Vector.Y;
+    float vz = Vector.Z;
     float length = EA::Math::fSqrt(vx * vx + vy * vy + vz * vz);
     if (length != 0.0f) {
         float inv = 1.0f / length;
-        result.x = vx * inv;
-        result.y = vy * inv;
-        result.z = vz * inv;
+        result.Vector.X = vx * inv;
+        result.Vector.Y = vy * inv;
+        result.Vector.Z = vz * inv;
     } else {
-        result.x = x;
-        result.y = y;
-        result.z = z;
+        result.Vector.X = Vector.X;
+        result.Vector.Y = Vector.Y;
+        result.Vector.Z = Vector.Z;
     }
 }
 
@@ -309,14 +309,14 @@ inline void asymptote(t4Vector& newVal_outArg, t4Vector& lastVal_outArg, const t
 
 // The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the
 // PSP build). The PSP writes v through the float& accessors t4vect::w()/z()/y()/x(); the references stand in for
-// them, so that GCC does not keep the address of v.w in a callee-saved register across a caller loop.
+// them, so that GCC does not keep the address of v.Vector.W in a callee-saved register across a caller loop.
 inline t4Vector splineEval(const t4Matrix& emat, float w)
 {
     t4Vector v;
-    float& vx = v.x;
-    float& vy = v.y;
-    float& vz = v.z;
-    float& vw = v.w;
+    float& vx = v.Vector.X;
+    float& vy = v.Vector.Y;
+    float& vz = v.Vector.Z;
+    float& vw = v.Vector.W;
     vw = 1.0f;
     vz = w;
     vy = w * vz;
@@ -328,10 +328,10 @@ inline t4Vector splineEval(const t4Matrix& emat, float w)
 inline t4Vector splineSlope(const t4Matrix& emat, float w)
 {
     t4Vector v;
-    float& vx = v.x;
-    float& vy = v.y;
-    float& vz = v.z;
-    float& vw = v.w;
+    float& vx = v.Vector.X;
+    float& vy = v.Vector.Y;
+    float& vz = v.Vector.Z;
+    float& vw = v.Vector.W;
     vw = 0.0f;
     vz = 1.0f;
     vy = w * 2.0f;
@@ -345,21 +345,21 @@ inline void t3Matrix::setRotation(const t3Vector& axis, float angle)
     float s, c;
     EA::Math::fSinCos(angle, s, c);
     float t = 1.0f - c;
-    float tx = t * axis.x;
-    float ty = t * axis.y;
-    float tz = t * axis.z;
-    float sx = s * axis.x;
-    float sy = s * axis.y;
-    float sz = s * axis.z;
-    Matrix.M[0][0] = tx * axis.x + c;
-    Matrix.M[1][0] = tx * axis.y + sz;
-    Matrix.M[2][0] = tx * axis.z - sy;
-    Matrix.M[0][1] = ty * axis.x - sz;
-    Matrix.M[1][1] = ty * axis.y + c;
-    Matrix.M[2][1] = ty * axis.z + sx;
-    Matrix.M[0][2] = tz * axis.x + sy;
-    Matrix.M[1][2] = tz * axis.y - sx;
-    Matrix.M[2][2] = tz * axis.z + c;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    Matrix.M[0][0] = tx * axis.Vector.X + c;
+    Matrix.M[1][0] = tx * axis.Vector.Y + sz;
+    Matrix.M[2][0] = tx * axis.Vector.Z - sy;
+    Matrix.M[0][1] = ty * axis.Vector.X - sz;
+    Matrix.M[1][1] = ty * axis.Vector.Y + c;
+    Matrix.M[2][1] = ty * axis.Vector.Z + sx;
+    Matrix.M[0][2] = tz * axis.Vector.X + sy;
+    Matrix.M[1][2] = tz * axis.Vector.Y - sx;
+    Matrix.M[2][2] = tz * axis.Vector.Z + c;
 }
 
 inline void t3Matrix::rotate(const t3Vector& axis, float angle)
@@ -373,9 +373,9 @@ inline void t3Matrix::rotate(const t3Vector& axis, float angle)
 inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
 {
     float sx, cx, sy, cy, sz, cz;
-    EA::Math::fSinCos(rot.x, sx, cx);
-    EA::Math::fSinCos(rot.y, sy, cy);
-    EA::Math::fSinCos(rot.z, sz, cz);
+    EA::Math::fSinCos(rot.Vector.X, sx, cx);
+    EA::Math::fSinCos(rot.Vector.Y, sy, cy);
+    EA::Math::fSinCos(rot.Vector.Z, sz, cz);
     float sxsy = sx * sy;
     float cxsz = cx * sz;
     Matrix.M[0][0] = cy * cz;
@@ -390,17 +390,17 @@ inline void t4Matrix::makeAnimMat(const t3Vector& pos, const t3Vector& rot)
     Matrix.M[2][1] = cxsz * sy + sx * cz;
     Matrix.M[2][2] = cx * cy;
     Matrix.M[2][3] = 0.0f;
-    Matrix.M[3][0] = pos.x;
-    Matrix.M[3][1] = pos.y;
-    Matrix.M[3][2] = pos.z;
+    Matrix.M[3][0] = pos.Vector.X;
+    Matrix.M[3][1] = pos.Vector.Y;
+    Matrix.M[3][2] = pos.Vector.Z;
     Matrix.M[3][3] = 1.0f;
 }
 
 inline void t4Matrix::makeAnimDerivMat(const t3Vector& rot)
 {
     float sy, cy, sz, cz;
-    EA::Math::fSinCos(rot.y, sy, cy);
-    EA::Math::fSinCos(rot.z, sz, cz);
+    EA::Math::fSinCos(rot.Vector.Y, sy, cy);
+    EA::Math::fSinCos(rot.Vector.Z, sz, cz);
     Matrix.M[0][0] = cy * cz;
     Matrix.M[0][1] = -cy * sz;
     Matrix.M[0][2] = sy;
@@ -424,7 +424,7 @@ inline void tquat::setrotation(const t4Vector& axis, float angle)
 {
     float s, c;
     EA::Math::fSinCos(angle * 0.5f, s, c);
-    *this = tQuaternion(c, s * axis.x, s * axis.y, s * axis.z);
+    *this = tQuaternion(c, s * axis.Vector.X, s * axis.Vector.Y, s * axis.Vector.Z);
 }
 
 inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
@@ -432,23 +432,23 @@ inline void t4Matrix::setRotation(const t4Vector& axis, float angle)
     float s, c;
     EA::Math::fSinCos(angle, s, c);
     float t = 1.0f - c;
-    float tx = t * axis.x;
-    float ty = t * axis.y;
-    float tz = t * axis.z;
-    float sx = s * axis.x;
-    float sy = s * axis.y;
-    float sz = s * axis.z;
-    Matrix.M[0][0] = tx * axis.x + c;
-    Matrix.M[1][0] = tx * axis.y + sz;
-    Matrix.M[2][0] = tx * axis.z - sy;
+    float tx = t * axis.Vector.X;
+    float ty = t * axis.Vector.Y;
+    float tz = t * axis.Vector.Z;
+    float sx = s * axis.Vector.X;
+    float sy = s * axis.Vector.Y;
+    float sz = s * axis.Vector.Z;
+    Matrix.M[0][0] = tx * axis.Vector.X + c;
+    Matrix.M[1][0] = tx * axis.Vector.Y + sz;
+    Matrix.M[2][0] = tx * axis.Vector.Z - sy;
     Matrix.M[3][0] = 0.0f;
-    Matrix.M[0][1] = ty * axis.x - sz;
-    Matrix.M[1][1] = ty * axis.y + c;
-    Matrix.M[2][1] = ty * axis.z + sx;
+    Matrix.M[0][1] = ty * axis.Vector.X - sz;
+    Matrix.M[1][1] = ty * axis.Vector.Y + c;
+    Matrix.M[2][1] = ty * axis.Vector.Z + sx;
     Matrix.M[3][1] = 0.0f;
-    Matrix.M[0][2] = tz * axis.x + sy;
-    Matrix.M[1][2] = tz * axis.y - sx;
-    Matrix.M[2][2] = tz * axis.z + c;
+    Matrix.M[0][2] = tz * axis.Vector.X + sy;
+    Matrix.M[1][2] = tz * axis.Vector.Y - sx;
+    Matrix.M[2][2] = tz * axis.Vector.Z + c;
     Matrix.M[3][2] = 0.0f;
     Matrix.M[0][3] = 0.0f;
     Matrix.M[1][3] = 0.0f;

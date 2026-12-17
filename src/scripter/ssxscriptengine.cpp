@@ -2258,7 +2258,7 @@ cRider* cSSXScriptEngine::GetSubjectRider(int subjectType, cScriptPlayerMain* pP
 #endif
 
 // t4vect::z() in the PSP build: a reference to the element.
-static inline float& vecZ(t4Vector& v) { return v.z; }
+static inline float& vecZ(t4Vector& v) { return v.Vector.Z; }
 
 INCLUDE_ASM("scripter/ssxscriptengine", GetAnchorOrientation__16cSSXScriptEngineiP17cScriptPlayerMainR8t4VectorRfN24);
 #ifdef SKIP_ASM
@@ -2293,7 +2293,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2303,7 +2303,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2313,7 +2313,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2323,7 +2323,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2351,7 +2351,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2367,7 +2367,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2380,7 +2380,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2391,7 +2391,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t3Vector(-20.0f, 275.0f, 280.0f),
         };
         const t3Vector& base = kPodiumOffsetTable[anchorType - 20];
-        t4Vector offset(base.x, base.y, base.z, 0.0f);
+        t4Vector offset(base.Vector.X, base.Vector.Y, base.Vector.Z, 0.0f);
         FillOrientationFromObjectOrientationInfo(0, basePos, baseRotX, baseRotY, baseRotZ, kSECTION_SKY_G, &offset);
         break;
     }
@@ -2401,7 +2401,7 @@ void cSSXScriptEngine::GetAnchorOrientation(int anchorType, cScriptPlayerMain* p
             t4Vector normal;
             t4Vector hit;
             if (SSXApp->getGame()->getNash()->getGroundHeight(basePos, hit, normal)) {
-                basePos.z = hit.z;
+                basePos.Vector.Z = hit.Vector.Z;
             }
         }
         break;
@@ -2959,9 +2959,9 @@ void cSSXScriptEngine::FillOrientationFromStartPointInfo(cRider* pRider, t4Vecto
                                                          float& baseRotZ)
 {
     tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, pRider->getAIIndex());
-    basePos = t4Vector(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
-    baseRotZ = EA::Math::fATan2(start->Dir.y, start->Dir.x);
-    float height = start->Dir.z;
+    basePos = t4Vector(start->Pos.Vector.X, start->Pos.Vector.Y, start->Pos.Vector.Z, 1.0f);
+    baseRotZ = EA::Math::fATan2(start->Dir.Vector.Y, start->Dir.Vector.X);
+    float height = start->Dir.Vector.Z;
     t2Vector flat(start->Dir);
     baseRotY = EA::Math::fATan2(height, ~flat);
     baseRotX = 0.0f;
@@ -2975,9 +2975,9 @@ void cSSXScriptEngine::FillOrientationFromRiderOrientationInfo(cRider* pRider, t
 {
     basePos = pRider->getPosition();
     t4Vector dir = pRider->getFront();
-    baseRotZ = EA::Math::fATan2(dir.y, dir.x);
-    t2Vector flat(dir.x, dir.y);
-    baseRotY = EA::Math::fATan2(dir.z, EA::Math::fSqrt(flat.x * flat.x + flat.y * flat.y));
+    baseRotZ = EA::Math::fATan2(dir.Vector.Y, dir.Vector.X);
+    t2Vector flat(dir.Vector.X, dir.Vector.Y);
+    baseRotY = EA::Math::fATan2(dir.Vector.Z, EA::Math::fSqrt(flat.Vector.X * flat.Vector.X + flat.Vector.Y * flat.Vector.Y));
     baseRotX = 0.0f;
 }
 #endif
@@ -3010,7 +3010,7 @@ void cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int objectType, 
     if (pBaseOffset != 0) {
         t4Matrix transform = instance->m_fmTransform;
         t4Vector localOffset = *pBaseOffset;
-        localOffset.w = 0.0f;
+        localOffset.Vector.W = 0.0f;
         localOffset = transform * localOffset;
         basePos += localOffset;
     }

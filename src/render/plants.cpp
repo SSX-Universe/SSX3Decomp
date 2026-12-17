@@ -57,6 +57,6 @@ INCLUDE_ASM("render/plants", getDeformationMatrix__7cPlantsRC8t4Vector);
 #ifdef SKIP_ASM
 const t4Matrix& cPlants::getDeformationMatrix(const t4Vector& pos)
 {
-    return m_meshDeformationMatrixList[(int)(m_PositionScale * EA::Math::fSqrt(pos.x * pos.x + pos.y * pos.y)) % 8];
+    return m_meshDeformationMatrixList[(int)(m_PositionScale * EA::Math::fSqrt(pos.Vector.X * pos.Vector.X + pos.Vector.Y * pos.Vector.Y)) % 8];
 }
 #endif

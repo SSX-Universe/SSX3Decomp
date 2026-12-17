@@ -170,7 +170,7 @@ void cSunHalo::Render(tViewInfo& ViewInfo, int ViewID)
     graphics->SetBlendMode(7);
     graphics->SetDrawLayer(8);
     graphics->SetTexture(graphics->getEffectTexMap(type + 51), 0);
-    t4Vector position(mScreenPosition.x, mScreenPosition.y, 0.0f, 1.0f);
+    t4Vector position(mScreenPosition.Vector.X, mScreenPosition.Vector.Y, 0.0f, 1.0f);
     graphics->DrawSprite(position, t2Vector(radius, radius), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), colour);
     RenderLens(ViewInfo);
     graphics->PopDrawState();
@@ -212,17 +212,17 @@ void cSunHalo::Process(tViewInfo& ViewInfo, int ViewID)
         // Transform the negated view offset back to world space.
         camPos = -m.getOffset();
         t4Vector result = camPos;
-        result.x = camPos.x * m.Matrix.M[0][0] + camPos.y * m.Matrix.M[0][1] + camPos.z * m.Matrix.M[0][2]
-            + camPos.w * m.Matrix.M[0][3];
-        result.y = camPos.x * m.Matrix.M[1][0] + camPos.y * m.Matrix.M[1][1] + camPos.z * m.Matrix.M[1][2]
-            + camPos.w * m.Matrix.M[1][3];
-        result.z = camPos.x * m.Matrix.M[2][0] + camPos.y * m.Matrix.M[2][1] + camPos.z * m.Matrix.M[2][2]
-            + camPos.w * m.Matrix.M[2][3];
-        result.w = camPos.x * m.Matrix.M[3][0] + camPos.y * m.Matrix.M[3][1] + camPos.z * m.Matrix.M[3][2]
-            + camPos.w * m.Matrix.M[3][3];
+        result.Vector.X = camPos.Vector.X * m.Matrix.M[0][0] + camPos.Vector.Y * m.Matrix.M[0][1] + camPos.Vector.Z * m.Matrix.M[0][2]
+            + camPos.Vector.W * m.Matrix.M[0][3];
+        result.Vector.Y = camPos.Vector.X * m.Matrix.M[1][0] + camPos.Vector.Y * m.Matrix.M[1][1] + camPos.Vector.Z * m.Matrix.M[1][2]
+            + camPos.Vector.W * m.Matrix.M[1][3];
+        result.Vector.Z = camPos.Vector.X * m.Matrix.M[2][0] + camPos.Vector.Y * m.Matrix.M[2][1] + camPos.Vector.Z * m.Matrix.M[2][2]
+            + camPos.Vector.W * m.Matrix.M[2][3];
+        result.Vector.W = camPos.Vector.X * m.Matrix.M[3][0] + camPos.Vector.Y * m.Matrix.M[3][1] + camPos.Vector.Z * m.Matrix.M[3][2]
+            + camPos.Vector.W * m.Matrix.M[3][3];
         camPos = result;
     }
-    camPos.w = 1.0f;
+    camPos.Vector.W = 1.0f;
     t4Vector sunPos(cosYaw * cosPitch, sinYaw * cosPitch, sinPitch, 0.0f);
     sunPos *= distance;
     sunPos += camPos;
@@ -235,13 +235,13 @@ void cSunHalo::Process(tViewInfo& ViewInfo, int ViewID)
     mbOnScreen = 1;
     mbRequestZSample = 1;
     mScreenPosition = graphics->GetScreenCoord(sunPos);
-    mZRect.X = mScreenPosition.x - 8.0f;
-    mZRect.Y = mScreenPosition.y - 8.0f;
+    mZRect.X = mScreenPosition.Vector.X - 8.0f;
+    mZRect.Y = mScreenPosition.Vector.Y - 8.0f;
     mZRect.W = 16.0f;
     mZRect.H = 16.0f;
     mZSRect = mZRect;
     mZSRect.X = bracket(0.0f, mZSRect.X, ViewInfo.mViewRect.X + ViewInfo.mViewRect.W - 16.0f);
     mZSRect.Y = bracket(0.0f, mZSRect.Y, ViewInfo.mViewRect.X + ViewInfo.mViewRect.H - 16.0f); // retail adds X here
-    mZDist = mScreenPosition.z;
+    mZDist = mScreenPosition.Vector.Z;
 }
 #endif

@@ -108,15 +108,15 @@ void cMeshAnimNode::init()
         Axis[i] = !Axis[i];
     }
     for (int j = 0; j < pModel->m_iNumMeshes; j++) {
-        float vx = frandScaled(Disperse.x) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
+        float vx = frandScaled(Disperse.Vector.X) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         if (BXrand() & 1) {
             vx = -vx;
         }
-        float vy = frandScaled(Disperse.y) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
+        float vy = frandScaled(Disperse.Vector.Y) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         if (BXrand() & 1) {
             vy = -vy;
         }
-        float vz = frandScaled(Disperse.z) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
+        float vz = frandScaled(Disperse.Vector.Z) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         Vel[j] = InitVel * cAppMan::TheAppMan->TimerPeriod;
         Vel[j] += t4Vector(vx, vy, vz, 0.0f);
     }
@@ -142,7 +142,7 @@ void cMeshAnimNode::update()
             float cosHalf;
             EA::Math::fSinCos(Angle[i] * 0.5f, sinHalf, cosHalf);
             tquat& rotation = Qrot[i];
-            rotation = rotation * tQuaternion(cosHalf, sinHalf * Axis[i].x, sinHalf * Axis[i].y, sinHalf * Axis[i].z);
+            rotation = rotation * tQuaternion(cosHalf, sinHalf * Axis[i].Vector.X, sinHalf * Axis[i].Vector.Y, sinHalf * Axis[i].Vector.Z);
             rotation.normalize();
         }
         for (int i = 0; i < model->m_iNumMeshes; i++) {

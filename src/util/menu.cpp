@@ -213,10 +213,10 @@ tRect cMenuItem::textPreRender(const char* left, const char* center, const char*
     rect.X = zero;
     cFont* font = Menu->getMenuSys()->getFont();
     float height = font->getMaxCharHeight();
-    float sx = font->Scale.x / font->BaseScale.x;
-    float sy = font->Scale.y / font->BaseScale.y;
-    scale.x = sx;
-    scale.y = sy;
+    float sx = font->Scale.Vector.X / font->BaseScale.Vector.X;
+    float sy = font->Scale.Vector.Y / font->BaseScale.Vector.Y;
+    scale.Vector.X = sx;
+    scale.Vector.Y = sy;
     rect.H = height * sy;
     if (left && center && right) {
         rect.W = Menu->getMenuSys()->getFont()->textExtent(center, 0, false) +
@@ -2105,10 +2105,10 @@ void cTextMenuItem::render(const tRect& rect)
         float zero = 0.0f;
         float one = 1.0f;
         t4Vector position;
-        position.x = x1;
-        position.y = y1;
-        position.z = zero;
-        position.w = one;
+        position.Vector.X = x1;
+        position.Vector.Y = y1;
+        position.Vector.Z = zero;
+        position.Vector.W = one;
         vertices[0].v = zero;
         vertices[0].u = zero;
         vertices[0].one = one;
@@ -2117,22 +2117,22 @@ void cTextMenuItem::render(const tRect& rect)
         vertices[0].b = static_cast<int>(colour.B * 127.0f);
         vertices[0].a = 0x7F;
         vertices[0].p = position;
-        position.x = x1;
-        position.y = y2;
-        position.z = zero;
-        position.w = one;
+        position.Vector.X = x1;
+        position.Vector.Y = y2;
+        position.Vector.Z = zero;
+        position.Vector.W = one;
         vertices[1] = vertices[0];
         vertices[1].p = position;
-        position.x = x2;
-        position.y = y1;
-        position.z = zero;
-        position.w = one;
+        position.Vector.X = x2;
+        position.Vector.Y = y1;
+        position.Vector.Z = zero;
+        position.Vector.W = one;
         vertices[2] = vertices[0];
         vertices[2].p = position;
-        position.x = x2;
-        position.y = y2;
-        position.z = zero;
-        position.w = one;
+        position.Vector.X = x2;
+        position.Vector.Y = y2;
+        position.Vector.Z = zero;
+        position.Vector.W = one;
         vertices[3] = vertices[0];
         vertices[3].p = position;
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);
@@ -2260,10 +2260,10 @@ void cColorMenuItem::render(const tRect& rect)
     vertices[0].v = zero;
     vertices[0].u = zero;
     vertices[0].one = one;
-    position.x = bar.X;
-    position.y = bar.Y;
-    position.z = zero;
-    position.w = one;
+    position.Vector.X = bar.X;
+    position.Vector.Y = bar.Y;
+    position.Vector.Z = zero;
+    position.Vector.W = one;
     vertices[0].p = position;
     vertices[1].r = static_cast<int>(from.R * 128.0f);
     vertices[1].g = static_cast<int>(from.G * 128.0f);
@@ -2272,10 +2272,10 @@ void cColorMenuItem::render(const tRect& rect)
     vertices[1].v = zero;
     vertices[1].u = zero;
     vertices[1].one = one;
-    position.x = bar.X;
-    position.y = bar.Y + bar.H;
-    position.z = zero;
-    position.w = one;
+    position.Vector.X = bar.X;
+    position.Vector.Y = bar.Y + bar.H;
+    position.Vector.Z = zero;
+    position.Vector.W = one;
     vertices[1].p = position;
     vertices[2].r = static_cast<int>(to.R * 128.0f);
     vertices[2].g = static_cast<int>(to.G * 128.0f);
@@ -2284,10 +2284,10 @@ void cColorMenuItem::render(const tRect& rect)
     vertices[2].v = zero;
     vertices[2].u = zero;
     vertices[2].one = one;
-    position.x = bar.X + bar.W;
-    position.y = bar.Y;
-    position.z = zero;
-    position.w = one;
+    position.Vector.X = bar.X + bar.W;
+    position.Vector.Y = bar.Y;
+    position.Vector.Z = zero;
+    position.Vector.W = one;
     vertices[2].p = position;
     vertices[3].r = static_cast<int>(to.R * 128.0f);
     vertices[3].g = static_cast<int>(to.G * 128.0f);
@@ -2296,10 +2296,10 @@ void cColorMenuItem::render(const tRect& rect)
     vertices[3].v = zero;
     vertices[3].u = zero;
     vertices[3].one = one;
-    position.x = bar.X + bar.W;
-    position.y = bar.Y + bar.H;
-    position.z = zero;
-    position.w = one;
+    position.Vector.X = bar.X + bar.W;
+    position.Vector.Y = bar.Y + bar.H;
+    position.Vector.Z = zero;
+    position.Vector.W = one;
     vertices[3].p = position;
     if (Color->A != 1.0f) {
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
@@ -2313,26 +2313,26 @@ void cColorMenuItem::render(const tRect& rect)
     vertices[0].r = static_cast<int>(colour.R * 128.0f);
     vertices[0].g = static_cast<int>(colour.G * 128.0f);
     vertices[0].b = static_cast<int>(colour.B * 128.0f);
-    position.x = marker - 5.0f;
-    position.y = bar.Y - 7.0f;
-    position.z = 0.0f;
-    position.w = 1.0f;
+    position.Vector.X = marker - 5.0f;
+    position.Vector.Y = bar.Y - 7.0f;
+    position.Vector.Z = 0.0f;
+    position.Vector.W = 1.0f;
     vertices[0].p = position;
     vertices[1].r = static_cast<int>(colour.R * 128.0f);
     vertices[1].g = static_cast<int>(colour.G * 128.0f);
     vertices[1].b = static_cast<int>(colour.B * 128.0f);
-    position.x = marker;
-    position.y = bar.Y - 2.0f;
-    position.z = 0.0f;
-    position.w = 1.0f;
+    position.Vector.X = marker;
+    position.Vector.Y = bar.Y - 2.0f;
+    position.Vector.Z = 0.0f;
+    position.Vector.W = 1.0f;
     vertices[1].p = position;
     vertices[2].r = static_cast<int>(colour.R * 128.0f);
     vertices[2].g = static_cast<int>(colour.G * 128.0f);
     vertices[2].b = static_cast<int>(colour.B * 128.0f);
-    position.x = marker + 5.0f;
-    position.y = bar.Y - 7.0f;
-    position.z = 0.0f;
-    position.w = 1.0f;
+    position.Vector.X = marker + 5.0f;
+    position.Vector.Y = bar.Y - 7.0f;
+    position.Vector.Z = 0.0f;
+    position.Vector.W = 1.0f;
     vertices[2].p = position;
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(3, vertices, 0);
 }
@@ -2677,7 +2677,7 @@ tRect cVectorTitleMenuItem::preRender()
 {
     char text[128];
 
-    sprintf(text, "%.2f, %.2f, %.2f", Vector->x, Vector->y, Vector->z);
+    sprintf(text, "%.2f, %.2f, %.2f", Vector->Vector.X, Vector->Vector.Y, Vector->Vector.Z);
     return textPreRender(Caption, 0, text);
 }
 #endif
@@ -2688,7 +2688,7 @@ void cVectorTitleMenuItem::render(const tRect& rect)
 {
     char text[128];
 
-    sprintf(text, "%.2f, %.2f, %.2f", Vector->x, Vector->y, Vector->z);
+    sprintf(text, "%.2f, %.2f, %.2f", Vector->Vector.X, Vector->Vector.Y, Vector->Vector.Z);
     textRender(rect, Caption, 0, text);
 }
 #endif
@@ -2696,8 +2696,8 @@ void cVectorTitleMenuItem::render(const tRect& rect)
 INCLUDE_ASM("util/menu", __15cVectorMenuItemiP8t3VectorffPCc);
 #ifdef SKIP_ASM
 cVectorMenuItem::cVectorMenuItem(int id, t3Vector* vector, float min, float max, const char* caption)
-    : cExpandMenuItem(id, &Title), Vector(vector), X(0, &vector->x, min, max, "X"), Y(1, &vector->y, min, max, "Y"),
-      Z(2, &vector->z, min, max, "Z"), Title(caption, vector)
+    : cExpandMenuItem(id, &Title), Vector(vector), X(0, &vector->Vector.X, min, max, "X"), Y(1, &vector->Vector.Y, min, max, "Y"),
+      Z(2, &vector->Vector.Z, min, max, "Z"), Title(caption, vector)
 {
     addItem(&X, -1);
     addItem(&Y, -1);
@@ -2714,9 +2714,9 @@ tMIR cVectorMenuItem::input()
     tMIR result = cExpandMenuItem::input();
     if (Normalize) {
         t3Vector unit = !t3Vector(X.getValue(), Y.getValue(), Z.getValue());
-        X.setValue(unit.x);
-        Y.setValue(unit.y);
-        Z.setValue(unit.z);
+        X.setValue(unit.Vector.X);
+        Y.setValue(unit.Vector.Y);
+        Z.setValue(unit.Vector.Z);
     }
     return result;
 }
@@ -2783,32 +2783,32 @@ tMIR cGraphMenuItem::input()
             }
 
             // The closest two points may get sideways.
-            float minGap = (Max.x - Min.x) / (NumPoints * 2 >? 50);
+            float minGap = (Max.Vector.X - Min.Vector.X) / (NumPoints * 2 >? 50);
 
             float stick = getUp() - getDown();
             if (stick != 0.0f) {
                 int pointBit = 1 << CurrentPoint;
                 if (!(LockedY & pointBit)) {
-                    Points[CurrentPoint].y += stick * (Max.y - Min.y) * (1.0f / 120.0f);
+                    Points[CurrentPoint].Vector.Y += stick * (Max.Vector.Y - Min.Vector.Y) * (1.0f / 120.0f);
                     changed = true;
-                    if (Points[CurrentPoint].y > Max.y) {
-                        Points[CurrentPoint].y = Max.y;
+                    if (Points[CurrentPoint].Vector.Y > Max.Vector.Y) {
+                        Points[CurrentPoint].Vector.Y = Max.Vector.Y;
                     }
-                    if (Points[CurrentPoint].y < Min.y) {
-                        Points[CurrentPoint].y = Min.y;
+                    if (Points[CurrentPoint].Vector.Y < Min.Vector.Y) {
+                        Points[CurrentPoint].Vector.Y = Min.Vector.Y;
                     }
                     if (CurrentPoint < NumPoints - 1) {
-                        if (Order > 0 && Points[CurrentPoint + 1].y < Points[CurrentPoint].y) {
-                            Points[CurrentPoint].y = Points[CurrentPoint + 1].y;
-                        } else if (Order < 0 && Points[CurrentPoint].y < Points[CurrentPoint + 1].y) {
-                            Points[CurrentPoint].y = Points[CurrentPoint + 1].y;
+                        if (Order > 0 && Points[CurrentPoint + 1].Vector.Y < Points[CurrentPoint].Vector.Y) {
+                            Points[CurrentPoint].Vector.Y = Points[CurrentPoint + 1].Vector.Y;
+                        } else if (Order < 0 && Points[CurrentPoint].Vector.Y < Points[CurrentPoint + 1].Vector.Y) {
+                            Points[CurrentPoint].Vector.Y = Points[CurrentPoint + 1].Vector.Y;
                         }
                     }
                     if (CurrentPoint > 0) {
-                        if (Order > 0 && Points[CurrentPoint].y < Points[CurrentPoint - 1].y) {
-                            Points[CurrentPoint].y = Points[CurrentPoint - 1].y;
-                        } else if (Order < 0 && Points[CurrentPoint - 1].y < Points[CurrentPoint].y) {
-                            Points[CurrentPoint].y = Points[CurrentPoint - 1].y;
+                        if (Order > 0 && Points[CurrentPoint].Vector.Y < Points[CurrentPoint - 1].Vector.Y) {
+                            Points[CurrentPoint].Vector.Y = Points[CurrentPoint - 1].Vector.Y;
+                        } else if (Order < 0 && Points[CurrentPoint - 1].Vector.Y < Points[CurrentPoint].Vector.Y) {
+                            Points[CurrentPoint].Vector.Y = Points[CurrentPoint - 1].Vector.Y;
                         }
                     }
                 }
@@ -2818,24 +2818,24 @@ tMIR cGraphMenuItem::input()
             if (stick != 0.0f) {
                 int pointBit = 1 << CurrentPoint;
                 if (!(LockedX & pointBit)) {
-                    Points[CurrentPoint].x += stick * (Max.x - Min.x) * (1.0f / 120.0f);
+                    Points[CurrentPoint].Vector.X += stick * (Max.Vector.X - Min.Vector.X) * (1.0f / 120.0f);
                     changed = true;
-                    if (Points[CurrentPoint].x > Max.x) {
-                        Points[CurrentPoint].x = Max.x;
+                    if (Points[CurrentPoint].Vector.X > Max.Vector.X) {
+                        Points[CurrentPoint].Vector.X = Max.Vector.X;
                     }
-                    if (Points[CurrentPoint].x < Min.x) {
-                        Points[CurrentPoint].x = Min.x;
+                    if (Points[CurrentPoint].Vector.X < Min.Vector.X) {
+                        Points[CurrentPoint].Vector.X = Min.Vector.X;
                     }
                     if (CurrentPoint < NumPoints - 1) {
-                        float limit = Points[CurrentPoint + 1].x - minGap;
-                        if (limit < Points[CurrentPoint].x) {
-                            Points[CurrentPoint].x = limit;
+                        float limit = Points[CurrentPoint + 1].Vector.X - minGap;
+                        if (limit < Points[CurrentPoint].Vector.X) {
+                            Points[CurrentPoint].Vector.X = limit;
                         }
                     }
                     if (CurrentPoint > 0) {
-                        float limit = Points[CurrentPoint - 1].x + minGap;
-                        if (Points[CurrentPoint].x < limit) {
-                            Points[CurrentPoint].x = limit;
+                        float limit = Points[CurrentPoint - 1].Vector.X + minGap;
+                        if (Points[CurrentPoint].Vector.X < limit) {
+                            Points[CurrentPoint].Vector.X = limit;
                         }
                     }
                 }
@@ -2902,12 +2902,12 @@ extern tARGB kGraphCursorColor;
 // the point's address, as retail does.
 static inline float graphX(const t2Vector& p, float scale, float offset)
 {
-    return p.x * scale + offset;
+    return p.Vector.X * scale + offset;
 }
 
 static inline float graphY(const t2Vector& p, float scale, float offset)
 {
-    return p.y * scale + offset;
+    return p.Vector.Y * scale + offset;
 }
 
 // Sets the first n vertices' colour (file-local helper; retail reloads the colour after the draw layer store).
@@ -2939,7 +2939,7 @@ void cGraphMenuItem::render(const tRect& rect)
     Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
     Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, Caption);
     if (Editing && focused) {
-        cBXString text = prettyFloat(Points[CurrentPoint].x) + "," + prettyFloat(Points[CurrentPoint].y);
+        cBXString text = prettyFloat(Points[CurrentPoint].Vector.X) + "," + prettyFloat(Points[CurrentPoint].Vector.Y);
         Menu->getMenuSys()->getFont()->text(rect.X + 32.0f, rect.Y + 12.0f - 1.0f + lineHeight, text);
     }
     float height;
@@ -2972,23 +2972,23 @@ void cGraphMenuItem::render(const tRect& rect)
         uv.H = 1.0f;
         drawRect(vertices, graph, uv);
     }
-    float scaleX = graph.W / (Max.x - Min.x);
-    float scaleY = graph.H / (Min.y - Max.y);
-    float offsetX = graph.X - Min.x * scaleX;
-    float offsetY = graph.Y - Max.y * scaleY;
-    if ((Min.y >= 0.0f) != (Max.y > 0.0f)) {
+    float scaleX = graph.W / (Max.Vector.X - Min.Vector.X);
+    float scaleY = graph.H / (Min.Vector.Y - Max.Vector.Y);
+    float offsetX = graph.X - Min.Vector.X * scaleX;
+    float offsetY = graph.Y - Max.Vector.Y * scaleY;
+    if ((Min.Vector.Y >= 0.0f) != (Max.Vector.Y > 0.0f)) {
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 1) <? 31);
         setGraphColour(vertices, 2, kBoxSelectedColor);
         t4Vector position;
-        position.x = graph.X;
-        position.y = offsetY;
-        position.z = 0.0f;
-        position.w = 1.0f;
+        position.Vector.X = graph.X;
+        position.Vector.Y = offsetY;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 1.0f;
         vertices[0].p = position;
-        position.x = graph.X + graph.W;
-        position.y = offsetY;
-        position.z = 0.0f;
-        position.w = 1.0f;
+        position.Vector.X = graph.X + graph.W;
+        position.Vector.Y = offsetY;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 1.0f;
         vertices[1].p = position;
         GrMan->RenderLineStrip(2, vertices, 0);
     }
@@ -3007,15 +3007,15 @@ void cGraphMenuItem::render(const tRect& rect)
         float x1 = graphX(Points[i], scaleX, offsetX);
         float y1 = graphY(Points[i], scaleY, offsetY);
         t4Vector position;
-        position.x = x0;
-        position.y = y0;
-        position.z = 0.0f;
-        position.w = 1.0f;
+        position.Vector.X = x0;
+        position.Vector.Y = y0;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 1.0f;
         vertices[0].p = position;
-        position.x = x1;
-        position.y = y1;
-        position.z = 0.0f;
-        position.w = 1.0f;
+        position.Vector.X = x1;
+        position.Vector.Y = y1;
+        position.Vector.Z = 0.0f;
+        position.Vector.W = 1.0f;
         vertices[1].p = position;
         GrMan->RenderLineStrip(2, vertices, 0);
     }
@@ -3023,8 +3023,8 @@ void cGraphMenuItem::render(const tRect& rect)
         cGraphicsMan::TheGraphicsMan->SetDrawLayer((layer + 3) <? 31);
         setGraphColour(vertices, 4, kGraphCursorColor);
         tRect marker;
-        float x = Points[CurrentPoint].x * scaleX + offsetX;
-        float y = Points[CurrentPoint].y * scaleY + offsetY;
+        float x = Points[CurrentPoint].Vector.X * scaleX + offsetX;
+        float y = Points[CurrentPoint].Vector.Y * scaleY + offsetY;
         marker.X = x - 2.0f;
         marker.Y = y - 2.0f;
         marker.W = 5.0f;

@@ -793,7 +793,7 @@ void cRiderMetrix::update()
         float dist = speed * dt;
         CurTrickRailslideDist += dist;
         CurTrickPower += dist * (0.5f * (1.0f / 10000.0f));
-        if (Rider->getUp().z < 0.0f)
+        if (Rider->getUp().Vector.Z < 0.0f)
         {
             CurTrickStylePower += dist * (2.0f * (1.0f / 10000.0f));
         }

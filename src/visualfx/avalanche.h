@@ -55,7 +55,7 @@ struct tAvalancheNode {
     void setStartPosition(const t4Vector& position)
     {
         m_start = position;
-        m_start.w = 1.0f;
+        m_start.Vector.W = 1.0f;
     }
 
     /* 0x000 */ tParticleData m_data;

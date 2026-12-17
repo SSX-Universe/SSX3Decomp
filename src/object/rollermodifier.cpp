@@ -35,9 +35,9 @@ void cRigidBody::updateImplicit()
 {
     V = P * InvM;
     t4Vector w;
-    w = t4Vector(InvMOI[0][0] * L.x + InvMOI[1][0] * L.y + InvMOI[2][0] * L.z,
-                 InvMOI[0][1] * L.x + InvMOI[1][1] * L.y + InvMOI[2][1] * L.z,
-                 InvMOI[0][2] * L.x + InvMOI[1][2] * L.y + InvMOI[2][2] * L.z, L.w);
+    w = t4Vector(InvMOI[0][0] * L.Vector.X + InvMOI[1][0] * L.Vector.Y + InvMOI[2][0] * L.Vector.Z,
+                 InvMOI[0][1] * L.Vector.X + InvMOI[1][1] * L.Vector.Y + InvMOI[2][1] * L.Vector.Z,
+                 InvMOI[0][2] * L.Vector.X + InvMOI[1][2] * L.Vector.Y + InvMOI[2][2] * L.Vector.Z, L.Vector.W);
     W = w;
 }
 #endif
@@ -50,10 +50,10 @@ void cRigidBody::stepMotion(float dt, const t4Vector& f, const t4Vector& t)
     {
         t4Vector step = reinterpret_cast<const tquat&>(Pose.Q).deriv(W) * dt;
         t4Vector& q = Pose.Q; // tquat::operator+= in the PSP build
-        q.x += step.x;
-        q.y += step.y;
-        q.z += step.z;
-        q.w += step.w;
+        q.Vector.X += step.Vector.X;
+        q.Vector.Y += step.Vector.Y;
+        q.Vector.Z += step.Vector.Z;
+        q.Vector.W += step.Vector.W;
     }
     reinterpret_cast<tquat&>(Pose.Q).normalize();
     P += f * dt;

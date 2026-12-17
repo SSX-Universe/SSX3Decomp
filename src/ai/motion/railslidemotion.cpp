@@ -155,8 +155,8 @@ void cRailslideMotion::step()
         // Slide sideways by the lean input, with a drift that pulls back to the rail early on or on steep rails
         // and otherwise pushes outward.
         float turnRate = bracket(0.5f, relSpeed, 2.0f) * 180.0f;
-        float slide = (getUp().z < 0.0f ? -RailBalance.Value : RailBalance.Value) * turnRate;
-        bool steep = EA::Math::fAbs(info.Inorm.z) > 0.92f;
+        float slide = (getUp().Vector.Z < 0.0f ? -RailBalance.Value : RailBalance.Value) * turnRate;
+        bool steep = EA::Math::fAbs(info.Inorm.Vector.Z) > 0.92f;
         float drift;
         if (RailTime < 0.6f || steep) {
             drift = -5.0f;
@@ -181,7 +181,7 @@ void cRailslideMotion::step()
             driftOffset = bracket(-20.0f, sideOffset, 20.0f);
         }
         slide -= driftOffset * (drift * bracket(1.0f, 1.0f / relSpeedSq, 4.0f));
-        bool upsideDown = getUp().z < 0.0f && EA::Math::fAbs(sideOffset) < 20.0f;
+        bool upsideDown = getUp().Vector.Z < 0.0f && EA::Math::fAbs(sideOffset) < 20.0f;
         if (upsideDown) {
             if (sideOffset > 0.0f) {
                 slide = slide <? -360.0f;
@@ -205,7 +205,7 @@ void cRailslideMotion::step()
             leanTarget = offCenter * deg2rad(20.0f);
             crooked = bracket(-deg2rad(20.0f), CrookedSlideAngle, deg2rad(20.0f));
         }
-        if (getUp().z < 0.0f) {
+        if (getUp().Vector.Z < 0.0f) {
             leanTarget = -leanTarget;
         }
         RailLeanAngle = rateslide(RailLeanAngle, leanTarget, dt * 300.0f);
@@ -268,9 +268,9 @@ t4Vector cRailslideMotion::getRailUpNorm(const t4Vector& railnorm)
     EA::Math::fSinCos(RailLeanAngle, sinLean, cosLean);
 
     t4Vector upNorm;
-    bool isSteep = EA::Math::fAbs(railnorm.z) > 0.92f;
+    bool isSteep = EA::Math::fAbs(railnorm.Vector.Z) > 0.92f;
     if (!isSteep) {
-        upNorm = !(t4Vector::ZAxis - railnorm * railnorm.z);
+        upNorm = !(t4Vector::ZAxis - railnorm * railnorm.Vector.Z);
         if (upNorm * getUp() < 0.0f) {
             upNorm *= -1.0f;
         }

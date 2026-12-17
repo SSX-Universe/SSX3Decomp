@@ -116,7 +116,7 @@ bool cUITextScroll::onInput(const cUIInput* pInput)
     if (!font) {
         return false;
     }
-    signed char visibleLines = static_cast<int>(mSize.y / (mScale.y * font->getMaxCharHeight() + 3.0f));
+    signed char visibleLines = static_cast<int>(mSize.Vector.Y / (mScale.Vector.Y * font->getMaxCharHeight() + 3.0f));
     if (isChatWindowMode()) {
         if (pInput->getState(mInputMap[0])) {
             if (mSelectedIndex) {
@@ -166,7 +166,7 @@ void cUITextScroll::render2D(float x, float y)
     if (!font) {
         return;
     }
-    t2Vector scale(mScale.x, mScale.y);
+    t2Vector scale(mScale.Vector.X, mScale.Vector.Y);
     font->setScale(scale);
     if (hasShadow()) {
         tARGB colour = mShadowColour;
@@ -180,11 +180,11 @@ void cUITextScroll::render2D(float x, float y)
     // bits). Reading the bitfield loads the whole word instead.
     cGraphicsMan::TheGraphicsMan->SetDrawLayer((reinterpret_cast<const unsigned char*>(&mAttr)[1] & 0x1F) + 9);
     t3Vector position;
-    position.z = 0.0f;
-    position.x = mPosition.x + x;
-    position.y = mPosition.y + y;
-    float lineHeight = mScale.y * font->getMaxCharHeight() + 3.0f;
-    signed char visibleLines = static_cast<int>(mSize.y / lineHeight);
+    position.Vector.Z = 0.0f;
+    position.Vector.X = mPosition.Vector.X + x;
+    position.Vector.Y = mPosition.Vector.Y + y;
+    float lineHeight = mScale.Vector.Y * font->getMaxCharHeight() + 3.0f;
+    signed char visibleLines = static_cast<int>(mSize.Vector.Y / lineHeight);
     for (int i = 0; i < visibleLines; i++) {
         unsigned short line = mLinesOffset + i;
         if (line < mLineSize) {
@@ -195,12 +195,12 @@ void cUITextScroll::render2D(float x, float y)
             }
             const unsigned short* string = mpLineOffset[i + mLinesOffset];
             tRect bounds;
-            font->textExtent(mScale.x, mScale.y, string, &bounds, false);
-            t3Vector size(bounds.W, mScale.y * font->getMaxCharHeight(), 0.0f);
+            font->textExtent(mScale.Vector.X, mScale.Vector.Y, string, &bounds, false);
+            t3Vector size(bounds.W, mScale.Vector.Y * font->getMaxCharHeight(), 0.0f);
             t3Vector textPosition = position;
             applyPivot(&textPosition, size);
-            position.y += lineHeight;
-            font->text(textPosition.x, textPosition.y + mPixelOffset, string);
+            position.Vector.Y += lineHeight;
+            font->text(textPosition.Vector.X, textPosition.Vector.Y + mPixelOffset, string);
         } else {
             break;
         }
@@ -278,11 +278,11 @@ void cUITextScroll::addAsciiString(const char* string)
                 width = 0.0f;
                 start = i;
             } else {
-                width += font->charAdvance(text[i]) * mScale.x;
+                width += font->charAdvance(text[i]) * mScale.Vector.X;
                 if (text[i] == ' ') {
                     lastSpace = i;
                 }
-                if (mSize.x < width) {
+                if (mSize.Vector.X < width) {
                     if (lastSpace < 0) {
                         lastSpace = i - 1;
                     }
@@ -365,11 +365,11 @@ void cUITextScroll::addUnicodeStringWrap(const unsigned short* pString)
                 width = 0.0f;
                 start = i;
             } else {
-                width += font->charAdvance(text[i]) * mScale.x;
+                width += font->charAdvance(text[i]) * mScale.Vector.X;
                 if (text[i] == ' ') {
                     lastSpace = i;
                 }
-                if (mSize.x < width) {
+                if (mSize.Vector.X < width) {
                     if (lastSpace < 0) {
                         lastSpace = i - 1;
                     }

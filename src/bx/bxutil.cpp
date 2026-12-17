@@ -172,7 +172,7 @@ INCLUDE_ASM("bx/bxutil", setPlaneFacing__FP8t4VectorN30);
 static inline void SetPlane(t4Vector* out, const t4Vector& normal, const t4Vector& point)
 {
     *out = normal;
-    out->w = (normal * -1.0f) * point;
+    out->Vector.W = (normal * -1.0f) * point;
 }
 
 // Sets a half-space: the plane through point with the normal, flipped so that frontPoint ends up on its positive
@@ -192,7 +192,7 @@ INCLUDE_ASM("bx/bxutil", isSimilar__FRC8t4VectorT0);
 static inline t4Vector DropW(const t4Vector& plane)
 {
     t4Vector v = plane;
-    v.w = 0.0f;
+    v.Vector.W = 0.0f;
     return v;
 }
 
@@ -200,13 +200,13 @@ static inline t4Vector DropW(const t4Vector& plane)
 // ratio of 0.999 to 1.001) and the normals' dot product is at least 0.999. Devvy: tSemiSpace_isSimilar.
 bool isSimilar(const t4Vector& planeA, const t4Vector& planeB)
 {
-    float distA = planeA.w;
+    float distA = planeA.Vector.W;
     if (distA == 0.0f) {
-        if (EA::Math::fAbs(planeB.w) > 0.1f) {
+        if (EA::Math::fAbs(planeB.Vector.W) > 0.1f) {
             return false;
         }
     } else {
-        float ratio = planeB.w / distA;
+        float ratio = planeB.Vector.W / distA;
         if (ratio > 1.001f) {
             return false;
         }

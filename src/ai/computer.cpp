@@ -243,7 +243,7 @@ void cComputer::getBoardPressCmd(tBoardPressCmd& cmd)
     if (isBoardPress) {
         cmd.setBoardPress(press);
         t4Vector side = Transform.getXAxis();
-        float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
+        float balance = bracket(-1.0f, side.Vector.Z * 2.0f, 1.0f);
         if (EA::Math::fAbs(balance) > 0.1f) {
             cmd.setRailBalance(balance);
         }
@@ -273,7 +273,7 @@ void cComputer::getRailslideCmd(tRailslideCmd& cmd)
         return;
     }
     t4Vector side = Transform.getXAxis();
-    float balance = bracket(-1.0f, side.z * 2.0f, 1.0f);
+    float balance = bracket(-1.0f, side.Vector.Z * 2.0f, 1.0f);
     if (EA::Math::fAbs(balance) > 0.1f) {
         cmd.RailBalance = static_cast<int>(balance * 31.0f);
     }
@@ -578,7 +578,7 @@ bool cComputer::checkForTargets(bool& isAttack)
                 continue;
             }
             bool shouldAttack = checkForAttack(i);
-            float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+            float heading = EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X); // the inlined cRider::getHeading
             float cosDiff = EA::Math::fCos(minradian(Opponents[i].Theta - heading));
             if (shouldAttack) {
                 score *= EA::Math::fAbs(cosDiff) + 1.0f;
@@ -1089,7 +1089,7 @@ INCLUDE_ASM("ai/computer", checkForReset__9cComputer);
 // air too long, or on a rail while facing the wrong way, is reset at once.
 bool cComputer::checkForReset()
 {
-    float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+    float heading = EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X); // the inlined cRider::getHeading
     float headingDiff = minradian(PathHeading - heading);
     if (mTargetID < 0) {
         // fabsf (the compiler builtin): EA::Math::fAbs schedules differently here
@@ -1335,7 +1335,7 @@ bool cComputer::checkForPunching(bool& isPunchRight)
         cAI* ai = SSXApp->getGame()->getAI();
         for (int i = 0; i < ai->getNumRiders(); i++) {
             if (i != getAIIndex() && Opponents[i].XYDist < 200.0f) {
-                float heading = EA::Math::fATan2(getFront().y, getFront().x);
+                float heading = EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X);
                 float angle = minradian(heading - Opponents[i].Theta);
                 float side = EA::Math::fAbs(angle);
                 if (side > deg2rad(30.0f) && side < deg2rad(150.0f)) {

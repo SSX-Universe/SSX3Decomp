@@ -94,9 +94,9 @@ INCLUDE_ASM("sound/bankmonitor", DistSq__20cBankMonitorInstanceRC8t4VectorT1);
 #ifdef SKIP_ASM
 float cBankMonitorInstance::DistSq(const t4Vector& a, const t4Vector& b)
 {
-    float x = a.x - b.x;
-    float y = a.y - b.y;
-    float z = a.z - b.z;
+    float x = a.Vector.X - b.Vector.X;
+    float y = a.Vector.Y - b.Vector.Y;
+    float z = a.Vector.Z - b.Vector.Z;
     return x * x + y * y + z * z;
 }
 #endif

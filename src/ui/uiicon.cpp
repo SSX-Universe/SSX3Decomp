@@ -32,7 +32,7 @@ void SwapFloats(float* pA, float* pB)
 #endif
 
 // t4vect::z() in the PSP build: a reference to the element.
-static inline float& vecZ(t4Vector& v) { return v.z; }
+static inline float& vecZ(t4Vector& v) { return v.Vector.Z; }
 
 INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
 #ifdef SKIP_ASM
@@ -41,10 +41,10 @@ INCLUDE_ASM("ui/uiicon", render2D__7cUIIconff);
 static inline t4Vector RotateXY(const t3Matrix& m, const t4Vector& v)
 {
     t4Vector r;
-    r.x = m.Matrix.M[0][0] * v.x + m.Matrix.M[1][0] * v.y;
-    r.y = m.Matrix.M[0][1] * v.x + m.Matrix.M[1][1] * v.y;
-    r.z = m.Matrix.M[0][2] * v.x + m.Matrix.M[1][2] * v.y;
-    r.w = v.w;
+    r.Vector.X = m.Matrix.M[0][0] * v.Vector.X + m.Matrix.M[1][0] * v.Vector.Y;
+    r.Vector.Y = m.Matrix.M[0][1] * v.Vector.X + m.Matrix.M[1][1] * v.Vector.Y;
+    r.Vector.Z = m.Matrix.M[0][2] * v.Vector.X + m.Matrix.M[1][2] * v.Vector.Y;
+    r.Vector.W = v.Vector.W;
     return r;
 }
 
@@ -103,30 +103,30 @@ void cUIIcon::render2D(float x, float y)
     t3Vector scale;
     getScale(scale);
     getSize(size);
-    size.x *= scale.x;
-    size.y *= scale.y;
+    size.Vector.X *= scale.Vector.X;
+    size.Vector.Y *= scale.Vector.Y;
     applyPivot(&pos, size);
-    pos.x += x;
-    pos.y += y;
+    pos.Vector.X += x;
+    pos.Vector.Y += y;
 
     t3Matrix rotation;
     rotation.setIdentity();
-    if (mAngle.x != 0.0f) {
-        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), mAngle.x);
+    if (mAngle.Vector.X != 0.0f) {
+        rotation.rotate(t3Vector(1.0f, 0.0f, 0.0f), mAngle.Vector.X);
     }
-    if (mAngle.y != 0.0f) {
-        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), mAngle.y);
+    if (mAngle.Vector.Y != 0.0f) {
+        rotation.rotate(t3Vector(0.0f, 1.0f, 0.0f), mAngle.Vector.Y);
     }
-    if (mAngle.z != 0.0f) {
-        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), mAngle.z);
+    if (mAngle.Vector.Z != 0.0f) {
+        rotation.rotate(t3Vector(0.0f, 0.0f, 1.0f), mAngle.Vector.Z);
     }
 
     t3Vector topLeft(pos - mPosition);
     t3Vector bottomRight((pos + size) - mPosition);
-    vertices[0].p = RotateXY(rotation, t4Vector(topLeft.x, topLeft.y, 0.0f, 1.0f));
-    vertices[1].p = RotateXY(rotation, t4Vector(bottomRight.x, topLeft.y, 0.0f, 1.0f));
-    vertices[2].p = RotateXY(rotation, t4Vector(topLeft.x, bottomRight.y, 0.0f, 1.0f));
-    vertices[3].p = RotateXY(rotation, t4Vector(bottomRight.x, bottomRight.y, 0.0f, 1.0f));
+    vertices[0].p = RotateXY(rotation, t4Vector(topLeft.Vector.X, topLeft.Vector.Y, 0.0f, 1.0f));
+    vertices[1].p = RotateXY(rotation, t4Vector(bottomRight.Vector.X, topLeft.Vector.Y, 0.0f, 1.0f));
+    vertices[2].p = RotateXY(rotation, t4Vector(topLeft.Vector.X, bottomRight.Vector.Y, 0.0f, 1.0f));
+    vertices[3].p = RotateXY(rotation, t4Vector(bottomRight.Vector.X, bottomRight.Vector.Y, 0.0f, 1.0f));
     vertices[0].p += t4Vector(mPosition, 0.0f);
     vertices[1].p += t4Vector(mPosition, 0.0f);
     vertices[2].p += t4Vector(mPosition, 0.0f);

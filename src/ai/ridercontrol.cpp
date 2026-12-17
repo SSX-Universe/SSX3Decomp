@@ -155,17 +155,17 @@ void cRider::applyJumpPop(float jumpPower)
     if (getMotionState() == 4) {
         Velocity += getUp() * pop;
     } else {
-        float steep = (GroundNormal.z - cosMin) * (1.0f / (cosMax - cosMin));
+        float steep = (GroundNormal.Vector.Z - cosMin) * (1.0f / (cosMax - cosMin));
         t4Vector normal = !(GroundNormal + SlipDir * 0.2f);
-        if (SlipDir.z < 0.0f || steep < 0.0f || Velocity.z < 0.0f) {
+        if (SlipDir.Vector.Z < 0.0f || steep < 0.0f || Velocity.Vector.Z < 0.0f) {
             Velocity += normal * pop;
         } else {
-            t4Vector across = !t4Vector(GroundNormal.x, GroundNormal.y, 0.0f, 0.0f);
+            t4Vector across = !t4Vector(GroundNormal.Vector.X, GroundNormal.Vector.Y, 0.0f, 0.0f);
             t4Vector slip = !(SlipDir - (SlipDir * across) * across);
             t4Vector dir = !(Velocity - (Velocity * across) * across);
             float sinMin = EA::Math::fSin(deg2rad(0.0f));
             float sinMax = EA::Math::fSin(deg2rad(20.0f));
-            float blend = steep * (slip.z - sinMin) * (1.0f / (sinMax - sinMin));
+            float blend = steep * (slip.Vector.Z - sinMin) * (1.0f / (sinMax - sinMin));
             blend = bracket(0.0f, blend, 0.95f);
             isPipe = true;
             normal = !((1.0f - blend) * normal + blend * slip);
@@ -177,20 +177,20 @@ void cRider::applyJumpPop(float jumpPower)
     cWScriptMan::TheWScriptMan->eventJump();
     flagEventBoostPowerUp(RiderMetrix->evTakeoff(IsRidingFakie != IsGoofyStance, isPipe), 1);
 
-    if (GroundNormal.z > cosMax + 0.02f) {
+    if (GroundNormal.Vector.Z > cosMax + 0.02f) {
         t4Vector flatChange = Velocity - startVelocity;
         t4Vector flatStart = startVelocity;
-        flatStart.z = 0.0f;
-        flatChange.z = 0.0f;
+        flatStart.Vector.Z = 0.0f;
+        flatChange.Vector.Z = 0.0f;
         if (flatStart * flatChange < 0.0f) {
             Velocity -= rampStep(TerminalVelocity * 0.5f, TerminalVelocity * 0.7f, speed) * flatChange;
         }
     }
 
-    float pipeZ = LastGroundNormal.z;
+    float pipeZ = LastGroundNormal.Vector.Z;
     t4Vector pipeNormal = LastGroundNormal;
-    pipeNormal.z = 0.0f;
-    if (EA::Math::fAbs(pipeNormal.x) > 0.0f || EA::Math::fAbs(pipeNormal.y) > 0.0f) {
+    pipeNormal.Vector.Z = 0.0f;
+    if (EA::Math::fAbs(pipeNormal.Vector.X) > 0.0f || EA::Math::fAbs(pipeNormal.Vector.Y) > 0.0f) {
         pipeNormal.normalizeInPlace();
     } else {
         pipeNormal = t4Vector::XAxis;
@@ -296,7 +296,7 @@ bool cRider::isChangeFakieAir()
         return false;
     }
     t4Vector hip = AnimModel->getBoneOffset(HipSkelIndex) - t4Vector::Origin;
-    hip.z = 0.0f;
+    hip.Vector.Z = 0.0f;
     Orientation.P += static_cast<const tquat&>(Orientation.Q).xform(2.0f * hip);
     updateOrientationImplicit();
     doChangeFakie();
@@ -547,7 +547,7 @@ void cRider::checkForProximityAction()
     if (ProximityActionDelay < 1.0f) {
         return;
     }
-    float heading = EA::Math::fATan2(getFront().y, getFront().x); // the inlined cRider::getHeading
+    float heading = EA::Math::fATan2(getFront().Vector.Y, getFront().Vector.X); // the inlined cRider::getHeading
     if (static_cast<int>(_AIrand() % 100) < 90) {
         for (int i = 0; i < 6; i++) {
             if (Opponents[i].IsValid && Opponents[i].ShouldTaunt && Opponents[i].LastTauntTick + 600 <= AITick()) {

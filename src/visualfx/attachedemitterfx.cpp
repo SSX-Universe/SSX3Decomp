@@ -130,10 +130,10 @@ void updateAttachedEmitters(void* data)
     t4Vector velocity = t4Vector::Zero;
     fx->UnknownA0 = 0;
     t4Vector normal;
-    normal.x = 0.0f;
-    normal.y = 0.0f;
-    normal.z = 1.0f;
-    normal.w = 1.0f;
+    normal.Vector.X = 0.0f;
+    normal.Vector.Y = 0.0f;
+    normal.Vector.Z = 1.0f;
+    normal.Vector.W = 1.0f;
     if (fx->mRider) {
         velocity = fx->mRider->getVelocity();
         normal = fx->mRider->getGroundNormal();
@@ -168,10 +168,10 @@ void updateAttachedEmitters(void* data)
             float y = type->OffsetY;
             float z = type->OffsetZ;
             t4Vector offset;
-            offset.x = x;
-            offset.y = y;
-            offset.z = z;
-            offset.w = 1.0f;
+            offset.Vector.X = x;
+            offset.Vector.Y = y;
+            offset.Vector.Z = z;
+            offset.Vector.W = 1.0f;
             int bone = fx->mEmitters[i]->Unknown200;
             // Set in each arm that uses it, as in DevvyDont: retail loads the 75 in each arm (x + 75.0f directly is
             // 97.52%).
@@ -180,19 +180,19 @@ void updateAttachedEmitters(void* data)
                 fx->UnknownA0 = 1;
                 float spreadX = FXRand(-85.0f, 85.0f);
                 float spreadZ = FXRand(-14.0f, 14.0f);
-                offset.x = x + spreadX;
-                offset.z = z + spreadZ;
+                offset.Vector.X = x + spreadX;
+                offset.Vector.Z = z + spreadZ;
             } else if (bone == 23) {
                 side = 75.0f;
-                offset.x = x + side;
+                offset.Vector.X = x + side;
             } else if (bone == 24) {
                 side = 75.0f;
-                offset.x = x - side;
+                offset.Vector.X = x - side;
             }
-            offset.x *= fx->mAnimModel->ScaleVect.x;
-            offset.y *= fx->mAnimModel->ScaleVect.y;
-            offset.z *= fx->mAnimModel->ScaleVect.z;
-            if (offset.x != 0.0f || offset.y != 0.0f || offset.z != 0.0f) {
+            offset.Vector.X *= fx->mAnimModel->ScaleVect.Vector.X;
+            offset.Vector.Y *= fx->mAnimModel->ScaleVect.Vector.Y;
+            offset.Vector.Z *= fx->mAnimModel->ScaleVect.Vector.Z;
+            if (offset.Vector.X != 0.0f || offset.Vector.Y != 0.0f || offset.Vector.Z != 0.0f) {
                 t4Matrix boneMatrix = fx->mAnimModel->SkelMatrices[fx->mBoneIndices[fx->mEmitters[i]->Unknown200]];
                 boneMatrix.setOffset(t4Vector::Zero);
                 offset = boneMatrix * offset;
@@ -209,10 +209,10 @@ void updateAttachedEmitters(void* data)
                 float y = type->DirY;
                 float z = type->DirZ;
                 t4Vector direction;
-                direction.x = x;
-                direction.y = y;
-                direction.z = z;
-                direction.w = 1.0f;
+                direction.Vector.X = x;
+                direction.Vector.Y = y;
+                direction.Vector.Z = z;
+                direction.Vector.W = 1.0f;
                 direction = boneMatrix * direction;
                 emitVelocity += direction;
             }

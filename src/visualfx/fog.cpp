@@ -62,25 +62,25 @@ INCLUDE_ASM("visualfx/fog", addFogInstance__18cPS2FogParticleManPPC23tParticleIn
 static inline int fogOutCode(const cPS2GraphicsMan* graphicsMan, const t4Vector& p)
 {
     int code = 0;
-    if (p.x < graphicsMan->ScreenMin.x) {
+    if (p.Vector.X < graphicsMan->ScreenMin.Vector.X) {
         code |= 2;
     }
-    if (graphicsMan->ScreenMax.x < p.x) {
+    if (graphicsMan->ScreenMax.Vector.X < p.Vector.X) {
         code |= 1;
     }
-    if (p.y < graphicsMan->ScreenMin.y) {
+    if (p.Vector.Y < graphicsMan->ScreenMin.Vector.Y) {
         code |= 8;
     }
-    if (graphicsMan->ScreenMax.y < p.y) {
+    if (graphicsMan->ScreenMax.Vector.Y < p.Vector.Y) {
         code |= 4;
     }
-    if (p.w < 0.0f) {
+    if (p.Vector.W < 0.0f) {
         code ^= 0x2F;
     } else {
-        if (graphicsMan->ScreenMin.z < p.z) {
+        if (graphicsMan->ScreenMin.Vector.Z < p.Vector.Z) {
             code |= 0x20;
         }
-        if (p.z < graphicsMan->ScreenMax.z) {
+        if (p.Vector.Z < graphicsMan->ScreenMax.Vector.Z) {
             code |= 0x10;
         }
     }
@@ -100,7 +100,7 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
     for (int i = 0; i < count; i++) {
         const tParticleInstanceRecord* volume = volumes[i];
         t4Vector viewCentre = graphicsMan->ScreenNetMatrix * t4Vector((volume->m_fvMin + volume->m_fvMax) * 0.5f, 1.0f);
-        float centreDepth = (int)viewCentre.w;
+        float centreDepth = (int)viewCentre.Vector.W;
         if (centreDepth >= 25000.0f) {
             continue;
         }
@@ -118,8 +118,8 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
             if (mesh != 0 && mesh->m_iNumParticleVolumes != 0) {
                 tParticleVolumeRecord* sphere = mesh->m_ParticleVolumes.m_pVolume;
                 for (int k = 0; k < mesh->m_iNumParticleVolumes; k++, sphere++) {
-                    t4Vector viewPos = modelView * t4Vector(sphere->m_fvPos.x, sphere->m_fvPos.y, sphere->m_fvPos.z, 1.0f);
-                    int depth = (int)viewPos.w;
+                    t4Vector viewPos = modelView * t4Vector(sphere->m_fvPos.Vector.X, sphere->m_fvPos.Vector.Y, sphere->m_fvPos.Vector.Z, 1.0f);
+                    int depth = (int)viewPos.Vector.W;
                     if (depth > 0) {
                         float fd = depth;
                         float nearFade;
@@ -132,13 +132,13 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
                         }
                         float alpha = fade * nearFade;
                         if (alpha != 0.0f) {
-                            viewPos.w = 1.0f / viewPos.w;
+                            viewPos.Vector.W = 1.0f / viewPos.Vector.W;
                             unsigned short id = miNumSphere;
                             mSortKey[id].mIdx = id;
                             mSortKey[id].miZ = depth;
-                            viewPos.x *= viewPos.w;
-                            viewPos.y *= viewPos.w;
-                            float size = sphere->m_fRadius * viewPos.w;
+                            viewPos.Vector.X *= viewPos.Vector.W;
+                            viewPos.Vector.Y *= viewPos.Vector.W;
+                            float size = sphere->m_fRadius * viewPos.Vector.W;
                             t4Vector offset(graphicsMan->ScreenMatrix.Matrix.M[0][0] * size,
                                             graphicsMan->ScreenMatrix.Matrix.M[1][1] * size, 0.0f, 0.0f);
                             Unknown010[miNumSphere].TopLeft = viewPos - offset;
@@ -150,9 +150,9 @@ void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes,
                                 }
                             }
                             Unknown010[miNumSphere].Colour[0] = alpha * 128.0f;
-                            Unknown010[miNumSphere].Colour[1] = sphere->m_fvRGB.x * 128.0f;
-                            Unknown010[miNumSphere].Colour[2] = sphere->m_fvRGB.y * 128.0f;
-                            Unknown010[miNumSphere].Colour[3] = sphere->m_fvRGB.z * 128.0f;
+                            Unknown010[miNumSphere].Colour[1] = sphere->m_fvRGB.Vector.X * 128.0f;
+                            Unknown010[miNumSphere].Colour[2] = sphere->m_fvRGB.Vector.Y * 128.0f;
+                            Unknown010[miNumSphere].Colour[3] = sphere->m_fvRGB.Vector.Z * 128.0f;
                             miNumSphere++;
                         }
                     }
@@ -222,17 +222,17 @@ void cPS2FogParticleMan::platformrender()
         packet += 10;
         for (int i = start; i < start + n; i++) {
             tFogParticle* sprite = &Unknown010[mSortKey[i].mIdx];
-            float q = sprite->TopLeft.w;
+            float q = sprite->TopLeft.Vector.W;
             packet[0] = floatBits(st0[0] * q) | (static_cast<unsigned long>(floatBits(st0[1] * q)) << 32);
             packet[1] = (int)sprite->Colour[1] | (static_cast<unsigned long>((int)sprite->Colour[2]) << 8) |
                         (static_cast<unsigned long>((int)sprite->Colour[3]) << 16) |
                         (static_cast<unsigned long>((int)sprite->Colour[0]) << 24) |
                         (static_cast<unsigned long>(floatBits(q)) << 32);
-            packet[2] = (int)sprite->TopLeft.x | (static_cast<unsigned long>((int)sprite->TopLeft.y) << 16) |
-                        (static_cast<unsigned long>((int)(sprite->TopLeft.z * q)) << 32);
+            packet[2] = (int)sprite->TopLeft.Vector.X | (static_cast<unsigned long>((int)sprite->TopLeft.Vector.Y) << 16) |
+                        (static_cast<unsigned long>((int)(sprite->TopLeft.Vector.Z * q)) << 32);
             packet[3] = floatBits(st1[0] * q) | (static_cast<unsigned long>(floatBits(st1[1] * q)) << 32);
-            packet[4] = (int)sprite->BottomRight.x | (static_cast<unsigned long>((int)sprite->BottomRight.y) << 16) |
-                        (static_cast<unsigned long>((int)(sprite->BottomRight.z * q)) << 32);
+            packet[4] = (int)sprite->BottomRight.Vector.X | (static_cast<unsigned long>((int)sprite->BottomRight.Vector.Y) << 16) |
+                        (static_cast<unsigned long>((int)(sprite->BottomRight.Vector.Z * q)) << 32);
             packet += 5;
         }
         if (odd) {

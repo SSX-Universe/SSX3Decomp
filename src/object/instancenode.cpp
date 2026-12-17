@@ -156,10 +156,10 @@ static inline t4Matrix animscalemult(const t4Matrix& r, const t4Vector& s, const
     scaled.setZAxis(l.getZAxis());
     t4Vector scaledOffset;
     t4Vector offset = l.getOffset();
-    scaledOffset.x = offset.x * s.x;
-    scaledOffset.y = offset.y * s.y;
-    scaledOffset.z = offset.z * s.z;
-    scaledOffset.w = offset.w * s.w;
+    scaledOffset.Vector.X = offset.Vector.X * s.Vector.X;
+    scaledOffset.Vector.Y = offset.Vector.Y * s.Vector.Y;
+    scaledOffset.Vector.Z = offset.Vector.Z * s.Vector.Z;
+    scaledOffset.Vector.W = offset.Vector.W * s.Vector.W;
     scaled.setOffset(scaledOffset);
     return r * scaled;
 }
@@ -182,18 +182,18 @@ void cInstanceNode::buildMeshMat(const tInstanceRecord* inst, int mesh, t4Matrix
     if (mesh >= 0) {
         float s = inst->m_fScale;
         t4Vector scale;
-        scale.x = s;
-        scale.y = s;
-        scale.z = s;
-        scale.w = 1.0f;
+        scale.Vector.X = s;
+        scale.Vector.Y = s;
+        scale.Vector.Z = s;
+        scale.Vector.W = 1.0f;
         mat = *meshes[mesh].m_MeshMatrix.m_pMatrix;
         {
             t4Vector scaledOffset;
             t4Vector offset = mat.getOffset();
-            scaledOffset.x = offset.x * scale.x;
-            scaledOffset.y = offset.y * scale.y;
-            scaledOffset.z = offset.z * scale.z;
-            scaledOffset.w = offset.w * scale.w;
+            scaledOffset.Vector.X = offset.Vector.X * scale.Vector.X;
+            scaledOffset.Vector.Y = offset.Vector.Y * scale.Vector.Y;
+            scaledOffset.Vector.Z = offset.Vector.Z * scale.Vector.Z;
+            scaledOffset.Vector.W = offset.Vector.W * scale.Vector.W;
             mat.setOffset(scaledOffset);
         }
         for (mesh = meshes[mesh].m_iParentID; mesh != -1; mesh = meshes[mesh].m_iParentID) {
@@ -216,10 +216,10 @@ void cInstanceNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
     float s = Instance->m_fScale;
     tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
     t4Vector scale;
-    scale.x = s;
-    scale.y = s;
-    scale.z = s;
-    scale.w = 1.0f;
+    scale.Vector.X = s;
+    scale.Vector.Y = s;
+    scale.Vector.Z = s;
+    scale.Vector.W = 1.0f;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_iParentID != -1) {
             animMats[i] = animscalemult(animMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
@@ -237,14 +237,14 @@ void cInstanceNode::getBoundBoxInfo(tBoundBox& boundbox, float& radius) const
 {
     {
         t4Vector point;
-        point.x = Instance->m_fvMin.x;
-        point.y = Instance->m_fvMin.y;
-        point.z = Instance->m_fvMin.z;
-        point.w = 1.0f;
+        point.Vector.X = Instance->m_fvMin.Vector.X;
+        point.Vector.Y = Instance->m_fvMin.Vector.Y;
+        point.Vector.Z = Instance->m_fvMin.Vector.Z;
+        point.Vector.W = 1.0f;
         boundbox.MinPoint = point;
-        point.x = Instance->m_fvMax.x;
-        point.y = Instance->m_fvMax.y;
-        point.z = Instance->m_fvMax.z;
+        point.Vector.X = Instance->m_fvMax.Vector.X;
+        point.Vector.Y = Instance->m_fvMax.Vector.Y;
+        point.Vector.Z = Instance->m_fvMax.Vector.Z;
         boundbox.MaxPoint = point;
     }
     float maxDistSq = 0.0f;
@@ -252,14 +252,14 @@ void cInstanceNode::getBoundBoxInfo(tBoundBox& boundbox, float& radius) const
     const t4Vector& max = boundbox.MaxPoint;
     const t4Vector& position = Instance->m_fmTransform.getOffset();
     for (int i = 0; i < 8; i++) {
-        float x = (i & 1) ? min.x : max.x;
-        float y = (i & 2) ? min.y : max.y;
-        float z = (i & 4) ? min.z : max.z;
+        float x = (i & 1) ? min.Vector.X : max.Vector.X;
+        float y = (i & 2) ? min.Vector.Y : max.Vector.Y;
+        float z = (i & 4) ? min.Vector.Z : max.Vector.Z;
         t4Vector corner;
-        corner.x = x;
-        corner.y = y;
-        corner.z = z;
-        corner.w = 1.0f;
+        corner.Vector.X = x;
+        corner.Vector.Y = y;
+        corner.Vector.Z = z;
+        corner.Vector.W = 1.0f;
         t4Vector offset = corner - position;
         float distSq = offset * offset;
         if (maxDistSq < distSq) {
@@ -319,10 +319,10 @@ cDeadFadeNode::cDeadFadeNode(const int bucket, tInstanceRecord* pInst, tMakeDead
         float s = Instance->m_fScale;
         tMeshHeirarchyRecord* mesh = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
         t4Vector scale;
-        scale.x = s;
-        scale.y = s;
-        scale.z = s;
-        scale.w = 1.0f;
+        scale.Vector.X = s;
+        scale.Vector.Y = s;
+        scale.Vector.Z = s;
+        scale.Vector.W = 1.0f;
         for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
             if (mesh->m_iParentID != -1) {
                 AnimMats[i] = animscalemult(AnimMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);

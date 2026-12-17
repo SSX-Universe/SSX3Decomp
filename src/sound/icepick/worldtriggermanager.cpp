@@ -42,10 +42,10 @@ cWorldTriggerInstance::cWorldTriggerInstance()
     m_eAudioTrigger = kAUDIO_TRIGGER_NONE;
     m_fVolume = 0.0f;
     m_bPositional = false;
-    m_vPosition.x = 0.0f;
-    m_vPosition.y = 0.0f;
-    m_vPosition.z = 0.0f;
-    m_vPosition.w = 1.0f;
+    m_vPosition.Vector.X = 0.0f;
+    m_vPosition.Vector.Y = 0.0f;
+    m_vPosition.Vector.Z = 0.0f;
+    m_vPosition.Vector.W = 1.0f;
     m_iAudioHandle = -1;
     m_bTouch = false;
     m_bCrowdTrigger = false;
@@ -373,7 +373,7 @@ void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort
         cWorldTriggerInstance* instance = GetTriggerInstance(ObjectRef, VolNum, ViewPort);
         if (instance == 0) {
             t4Vector start;
-            start = t4Vector(Position.x, Position.y, Position.z, 1.0f);
+            start = t4Vector(Position.Vector.X, Position.Vector.Y, Position.Vector.Z, 1.0f);
             instance = GetFreeInstance();
             instance->m_bInUse = true;
             instance->m_iObjectRef = ObjectRef;

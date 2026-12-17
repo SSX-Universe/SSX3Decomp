@@ -108,7 +108,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
         t4Vector diff = cursor - cur;
         float along;
         if (is2D) {
-            along = diff.x * dir.x + diff.y * dir.y;
+            along = diff.Vector.X * dir.Vector.X + diff.Vector.Y * dir.Vector.Y;
         } else {
             along = diff * dir;
         }
@@ -117,7 +117,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
         diff = cursor - nearest;
         float sq;
         if (is2D) {
-            sq = diff.x * diff.x + diff.y * diff.y;
+            sq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
         } else {
             sq = diff * diff;
         }
@@ -126,7 +126,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
             if (is2D) {
                 distSq = sq;
             } else {
-                distSq = diff.x * diff.x + diff.y * diff.y;
+                distSq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
             }
             param = total + t;
             iPos = nearest;
@@ -173,7 +173,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
         t4Vector diff = cursor - cur;
         float along;
         if (is2D) {
-            along = diff.x * dir.x + diff.y * dir.y;
+            along = diff.Vector.X * dir.Vector.X + diff.Vector.Y * dir.Vector.Y;
         } else {
             along = diff * dir;
         }
@@ -182,7 +182,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
         diff = cursor - nearest;
         float sq;
         if (is2D) {
-            sq = diff.x * diff.x + diff.y * diff.y;
+            sq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
         } else {
             sq = diff * diff;
         }
@@ -191,7 +191,7 @@ float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistX
             if (is2D) {
                 distSq = sq;
             } else {
-                distSq = diff.x * diff.x + diff.y * diff.y;
+                distSq = diff.Vector.X * diff.Vector.X + diff.Vector.Y * diff.Vector.Y;
             }
             param = total + t;
             iPos = nearest;
@@ -221,10 +221,10 @@ t4Vector cPath::getPathHeading(float distance) return heading;
     for (int i = 0;; i++) {
         tPathNode* node = &Nodes[i];
         if (i == NumNodes - 1 || distance <= node->Len) {
-            heading.x = node->Dir.x;
-            heading.y = node->Dir.y;
-            heading.z = node->Dir.z;
-            heading.w = 0.0f;
+            heading.Vector.X = node->Dir.Vector.X;
+            heading.Vector.Y = node->Dir.Vector.Y;
+            heading.Vector.Z = node->Dir.Vector.Z;
+            heading.Vector.W = 0.0f;
             return;
         }
         distance -= node->Len;

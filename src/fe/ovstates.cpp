@@ -1382,7 +1382,7 @@ void cOVState_REPLAY::onUpdate()
     cUIThing* bottom = mpScreen->getObjectByHashName(GetHashValue32("bottom"));
     t3Vector position;
     bottom->getPosition(position);
-    position.y = mBottom_y;
+    position.Vector.Y = mBottom_y;
     bottom->setPosition(position);
     if (mShowPopupMenu) {
         showObjSafe("ReplayMenuPopup");
@@ -1481,7 +1481,7 @@ void cOVState_REPLAY::setupTicker()
     if (pThing != 0) {
         t3Vector pos;
         pThing->getPosition(pos);
-        pos.x = SSXApp->getGame()->getReplay()->getPlaybackPercent() * 315.0f + 170.0f;
+        pos.Vector.X = SSXApp->getGame()->getReplay()->getPlaybackPercent() * 315.0f + 170.0f;
         pThing->setPosition(pos);
     }
 }

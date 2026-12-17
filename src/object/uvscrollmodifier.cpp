@@ -12,16 +12,16 @@ cUVScrollModifier::cUVScrollModifier(const tAddUVScrollData& udata)
 {
     On = true;
     Type = udata.Type;
-    UV.x = udata.UStart;
-    UV.y = udata.VStart;
+    UV.Vector.X = udata.UStart;
+    UV.Vector.Y = udata.VStart;
     TimeOn = udata.TimeOn;
     TimeOff = udata.TimeOff;
     Time = 0.0f;
     Angle = 0.0f;
     AngVel = udata.AngVel * (1.0f / cAppMan::getAppMan()->getTimerHz());
     Axis = t4Vector(udata.AxisX, udata.AxisY, udata.AxisZ, 0.0f);
-    UVScroll.x = udata.UScroll;
-    UVScroll.y = udata.VScroll;
+    UVScroll.Vector.X = udata.UScroll;
+    UVScroll.Vector.Y = udata.VScroll;
 }
 #endif
 
@@ -62,7 +62,7 @@ void cUVScrollModifier::update()
             if (On) {
                 if (Type == 6) {
                     // The speed ramps up to the middle of the on time and back down.
-                    if (UVScroll.x < 0.0f) {
+                    if (UVScroll.Vector.X < 0.0f) {
                         if (Time < TimeOn * 0.5f) {
                             UV += UVScroll * Time * (1.0f / TimeOn);
                         } else {
@@ -79,15 +79,15 @@ void cUVScrollModifier::update()
                 } else {
                     UV += UVScroll;
                 }
-                if (UV.x > 1.0f) {
-                    UV.x -= 1.0f;
-                } else if (UV.x < -1.0f) {
-                    UV.x += 1.0f;
+                if (UV.Vector.X > 1.0f) {
+                    UV.Vector.X -= 1.0f;
+                } else if (UV.Vector.X < -1.0f) {
+                    UV.Vector.X += 1.0f;
                 }
-                if (UV.y > 1.0f) {
-                    UV.y -= 1.0f;
-                } else if (UV.y < -1.0f) {
-                    UV.y += 1.0f;
+                if (UV.Vector.Y > 1.0f) {
+                    UV.Vector.Y -= 1.0f;
+                } else if (UV.Vector.Y < -1.0f) {
+                    UV.Vector.Y += 1.0f;
                 }
             }
         } else if (TimeOff <= Time) {
@@ -109,9 +109,9 @@ void cUVScrollModifier::signal(int signal, float arg)
     if (signal == 200 || signal == 201) {
         if (arg >= -1.0f && arg <= 1.0f) {
             if (signal == 201) {
-                UVScroll.x = arg;
+                UVScroll.Vector.X = arg;
             } else {
-                UVScroll.y = arg;
+                UVScroll.Vector.Y = arg;
             }
         }
     } else if (signal == 202 || signal == 203) {
@@ -125,9 +125,9 @@ void cUVScrollModifier::signal(int signal, float arg)
     } else if (signal == 204 || signal == 205) {
         if (arg >= -4.0f && arg <= 4.0f) {
             if (signal == 204) {
-                UV.x = arg;
+                UV.Vector.X = arg;
             } else {
-                UV.y = arg;
+                UV.Vector.Y = arg;
             }
         }
     }
@@ -144,23 +144,23 @@ const t4Matrix* cUVScrollModifier::getTextureMat(t4Matrix& mat) const
         float c;
         EA::Math::fSinCos(Angle, s, c);
         float t = 1.0f - c;
-        float tx = t * Axis.x;
-        float ty = t * Axis.y;
-        float tz = t * Axis.z;
-        float sx = s * Axis.x;
-        float sy = s * Axis.y;
-        float sz = s * Axis.z;
-        mat.Matrix.M[0][0] = tx * Axis.x + c;
-        mat.Matrix.M[1][0] = tx * Axis.y + sz;
-        mat.Matrix.M[2][0] = tx * Axis.z - sy;
+        float tx = t * Axis.Vector.X;
+        float ty = t * Axis.Vector.Y;
+        float tz = t * Axis.Vector.Z;
+        float sx = s * Axis.Vector.X;
+        float sy = s * Axis.Vector.Y;
+        float sz = s * Axis.Vector.Z;
+        mat.Matrix.M[0][0] = tx * Axis.Vector.X + c;
+        mat.Matrix.M[1][0] = tx * Axis.Vector.Y + sz;
+        mat.Matrix.M[2][0] = tx * Axis.Vector.Z - sy;
         mat.Matrix.M[3][0] = 0.0f;
-        mat.Matrix.M[0][1] = ty * Axis.x - sz;
-        mat.Matrix.M[1][1] = ty * Axis.y + c;
-        mat.Matrix.M[2][1] = ty * Axis.z + sx;
+        mat.Matrix.M[0][1] = ty * Axis.Vector.X - sz;
+        mat.Matrix.M[1][1] = ty * Axis.Vector.Y + c;
+        mat.Matrix.M[2][1] = ty * Axis.Vector.Z + sx;
         mat.Matrix.M[3][1] = 0.0f;
-        mat.Matrix.M[0][2] = tz * Axis.x + sy;
-        mat.Matrix.M[1][2] = tz * Axis.y - sx;
-        mat.Matrix.M[2][2] = tz * Axis.z + c;
+        mat.Matrix.M[0][2] = tz * Axis.Vector.X + sy;
+        mat.Matrix.M[1][2] = tz * Axis.Vector.Y - sx;
+        mat.Matrix.M[2][2] = tz * Axis.Vector.Z + c;
         mat.Matrix.M[3][2] = 0.0f;
         mat.Matrix.M[0][3] = 0.0f;
         mat.Matrix.M[1][3] = 0.0f;
@@ -169,8 +169,8 @@ const t4Matrix* cUVScrollModifier::getTextureMat(t4Matrix& mat) const
     } else {
         mat.setIdentity();
     }
-    mat.Matrix.M[3][0] = UV.x;
-    mat.Matrix.M[3][1] = UV.y;
+    mat.Matrix.M[3][0] = UV.Vector.X;
+    mat.Matrix.M[3][1] = UV.Vector.Y;
     return &mat;
 }
 #endif

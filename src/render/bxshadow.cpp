@@ -109,10 +109,10 @@ INCLUDE_ASM("render/bxshadow", CalculateShadowProjection__13cPlayerShadowRC8t3Ve
 static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
-    result.x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1] + v.z * m.Matrix.M[0][2] + v.w * m.Matrix.M[0][3];
-    result.y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1] + v.z * m.Matrix.M[1][2] + v.w * m.Matrix.M[1][3];
-    result.z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1] + v.z * m.Matrix.M[2][2] + v.w * m.Matrix.M[2][3];
-    result.w = v.x * m.Matrix.M[3][0] + v.y * m.Matrix.M[3][1] + v.z * m.Matrix.M[3][2] + v.w * m.Matrix.M[3][3];
+    result.Vector.X = v.Vector.X * m.Matrix.M[0][0] + v.Vector.Y * m.Matrix.M[0][1] + v.Vector.Z * m.Matrix.M[0][2] + v.Vector.W * m.Matrix.M[0][3];
+    result.Vector.Y = v.Vector.X * m.Matrix.M[1][0] + v.Vector.Y * m.Matrix.M[1][1] + v.Vector.Z * m.Matrix.M[1][2] + v.Vector.W * m.Matrix.M[1][3];
+    result.Vector.Z = v.Vector.X * m.Matrix.M[2][0] + v.Vector.Y * m.Matrix.M[2][1] + v.Vector.Z * m.Matrix.M[2][2] + v.Vector.W * m.Matrix.M[2][3];
+    result.Vector.W = v.Vector.X * m.Matrix.M[3][0] + v.Vector.Y * m.Matrix.M[3][1] + v.Vector.Z * m.Matrix.M[3][2] + v.Vector.W * m.Matrix.M[3][3];
     return result;
 }
 
@@ -120,10 +120,10 @@ static inline t4Vector transform(const t4Matrix& m, const t4Vector& v)
 static inline t4Vector rotate(const t4Matrix& m, const t4Vector& v)
 {
     t4Vector result;
-    result.x = v.x * m.Matrix.M[0][0] + v.y * m.Matrix.M[0][1] + v.z * m.Matrix.M[0][2];
-    result.y = v.x * m.Matrix.M[1][0] + v.y * m.Matrix.M[1][1] + v.z * m.Matrix.M[1][2];
-    result.z = v.x * m.Matrix.M[2][0] + v.y * m.Matrix.M[2][1] + v.z * m.Matrix.M[2][2];
-    result.w = v.w;
+    result.Vector.X = v.Vector.X * m.Matrix.M[0][0] + v.Vector.Y * m.Matrix.M[0][1] + v.Vector.Z * m.Matrix.M[0][2];
+    result.Vector.Y = v.Vector.X * m.Matrix.M[1][0] + v.Vector.Y * m.Matrix.M[1][1] + v.Vector.Z * m.Matrix.M[1][2];
+    result.Vector.Z = v.Vector.X * m.Matrix.M[2][0] + v.Vector.Y * m.Matrix.M[2][1] + v.Vector.Z * m.Matrix.M[2][2];
+    result.Vector.W = v.Vector.W;
     return result;
 }
 
@@ -141,28 +141,28 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& objPos, const t3Ve
     mProjPos = objPos - t3Vector(distance, distance, distance);
     mProjD = -mProjNorm * mProjPos;
     if (mObjUp == mProjNorm || mObjUp == -mProjNorm) {
-        mObjUp.x += 0.01f;
+        mObjUp.Vector.X += 0.01f;
     }
     mProjRight = !(mObjUp % mProjNorm);
     mProjUp = !(mProjNorm % mProjRight);
 
-    mProjMat.Matrix.M[0][0] = mProjRight.x;
-    mProjMat.Matrix.M[0][1] = mProjRight.y;
-    mProjMat.Matrix.M[0][2] = mProjRight.z;
-    mProjMat.Matrix.M[1][0] = mProjUp.x;
-    mProjMat.Matrix.M[1][1] = mProjUp.y;
-    mProjMat.Matrix.M[1][2] = mProjUp.z;
-    mProjMat.Matrix.M[2][0] = mProjNorm.x;
-    mProjMat.Matrix.M[2][1] = mProjNorm.y;
-    mProjMat.Matrix.M[2][2] = mProjNorm.z;
+    mProjMat.Matrix.M[0][0] = mProjRight.Vector.X;
+    mProjMat.Matrix.M[0][1] = mProjRight.Vector.Y;
+    mProjMat.Matrix.M[0][2] = mProjRight.Vector.Z;
+    mProjMat.Matrix.M[1][0] = mProjUp.Vector.X;
+    mProjMat.Matrix.M[1][1] = mProjUp.Vector.Y;
+    mProjMat.Matrix.M[1][2] = mProjUp.Vector.Z;
+    mProjMat.Matrix.M[2][0] = mProjNorm.Vector.X;
+    mProjMat.Matrix.M[2][1] = mProjNorm.Vector.Y;
+    mProjMat.Matrix.M[2][2] = mProjNorm.Vector.Z;
     mProjMat.Matrix.M[3][0] = 0.0f;
     mProjMat.Matrix.M[3][1] = 0.0f;
     mProjMat.Matrix.M[3][2] = 0.0f;
     mProjMat.Matrix.M[3][3] = 1.0f;
     t4Vector trans = rotate(mProjMat, t4Vector(mProjPos, 1.0f));
-    mProjMat.Matrix.M[0][3] = -trans.x;
-    mProjMat.Matrix.M[1][3] = -trans.y;
-    mProjMat.Matrix.M[2][3] = -trans.z;
+    mProjMat.Matrix.M[0][3] = -trans.Vector.X;
+    mProjMat.Matrix.M[1][3] = -trans.Vector.Y;
+    mProjMat.Matrix.M[2][3] = -trans.Vector.Z;
 
     float minX = 3.4028235e+38f;
     float minY = 3.4028235e+38f;
@@ -172,23 +172,23 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& objPos, const t3Ve
     float maxZ = -3.4028235e+38f;
     for (int i = 0; i < 6; i++) {
         t4Vector p = transform(mProjMat, pBones[ShadowBone[i]].getOffset());
-        if (p.x < minX) {
-            minX = p.x;
+        if (p.Vector.X < minX) {
+            minX = p.Vector.X;
         }
-        if (maxX < p.x) {
-            maxX = p.x;
+        if (maxX < p.Vector.X) {
+            maxX = p.Vector.X;
         }
-        if (p.y < minY) {
-            minY = p.y;
+        if (p.Vector.Y < minY) {
+            minY = p.Vector.Y;
         }
-        if (maxY < p.y) {
-            maxY = p.y;
+        if (maxY < p.Vector.Y) {
+            maxY = p.Vector.Y;
         }
-        if (p.z < minZ) {
-            minZ = p.z;
+        if (p.Vector.Z < minZ) {
+            minZ = p.Vector.Z;
         }
-        if (maxZ < p.z) {
-            maxZ = p.z;
+        if (maxZ < p.Vector.Z) {
+            maxZ = p.Vector.Z;
         }
     }
     mDXL = minX - 70.0f;
@@ -251,14 +251,14 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& objPos, const t3Ve
     m.Matrix.M[3][3] = 1.0f;
     mTUVProjMat = mProjMat * m;
 
-    mTUVScale.x = mShadowTexWidth * 0.5f;
-    mTUVScale.y = mShadowTexHeight * 0.5f;
-    mTUVScale.z = 0.0f;
-    mTUVScale.w = 0.0f;
-    mTUVTrans.x = 2048.0f;
-    mTUVTrans.y = 2048.0f;
-    mTUVTrans.z = 0.0f;
-    mTUVTrans.w = 0.0f;
+    mTUVScale.Vector.X = mShadowTexWidth * 0.5f;
+    mTUVScale.Vector.Y = mShadowTexHeight * 0.5f;
+    mTUVScale.Vector.Z = 0.0f;
+    mTUVScale.Vector.W = 0.0f;
+    mTUVTrans.Vector.X = 2048.0f;
+    mTUVTrans.Vector.Y = 2048.0f;
+    mTUVTrans.Vector.Z = 0.0f;
+    mTUVTrans.Vector.W = 0.0f;
 
     mCProjMat.transpose();
     mTUVProjMat.transpose();

@@ -140,14 +140,14 @@ void cSplineModifier::updateRootTransform()
     float pitch = 0.0f;
     float yaw = 0.0f;
     Spline.getPos(State.OffsetDistance, Pos, Dir, DDir);
-    X2 = Dir.x * Dir.x;
-    Y2 = Dir.y * Dir.y;
+    X2 = Dir.Vector.X * Dir.Vector.X;
+    Y2 = Dir.Vector.Y * Dir.Vector.Y;
     t4Vector dir = !Dir;
     if (State.OrientType == 2 || State.OrientType == 3) {
-        yaw = pitch - EA::Math::fATan2(dir.y, dir.x);
+        yaw = pitch - EA::Math::fATan2(dir.Vector.Y, dir.Vector.X);
     }
     if (State.OrientType == 1 || State.OrientType == 3) {
-        pitch += EA::Math::fATan2(Dir.z, EA::Math::fSqrt(X2 + Y2));
+        pitch += EA::Math::fATan2(Dir.Vector.Z, EA::Math::fSqrt(X2 + Y2));
     }
     t3Vector rot(roll, pitch, yaw);
     t3Vector pos;
@@ -173,17 +173,17 @@ void cSplineModifier::updateIntersectInfo(tIntersectInfo& intInfo)
     if (state.Start && !state.Complete) {
         float pitch, yaw;
         yaw = pitch = 0.0f;
-        if (EA::Math::fAbs(Dir.x) > 0.00001f) {
+        if (EA::Math::fAbs(Dir.Vector.X) > 0.00001f) {
             yaw = -X2 / (X2 + Y2);
-            yaw *= DDir.y / Dir.x - Dir.y * DDir.x / X2;
-            pitch = 1.0f / EA::Math::fSqrt(X2 + Y2) * (DDir.z - Dir.z * (DDir.x + DDir.y) / (X2 + Y2));
+            yaw *= DDir.Vector.Y / Dir.Vector.X - Dir.Vector.Y * DDir.Vector.X / X2;
+            pitch = 1.0f / EA::Math::fSqrt(X2 + Y2) * (DDir.Vector.Z - Dir.Vector.Z * (DDir.Vector.X + DDir.Vector.Y) / (X2 + Y2));
         }
         t4Vector velocity = !Dir * state.Velocity;
         t4Vector angVel;
-        angVel.x = 0.0f;
-        angVel.z = yaw * State.Velocity;
-        angVel.y = pitch * State.Velocity;
-        angVel.w = 0.0f;
+        angVel.Vector.X = 0.0f;
+        angVel.Vector.Z = yaw * State.Velocity;
+        angVel.Vector.Y = pitch * State.Velocity;
+        angVel.Vector.W = 0.0f;
         angVel = Transform * angVel;
         t4Vector offset = intInfo.Ipos - Pos;
         intInfo.Ivel += velocity + offset % angVel;
@@ -427,10 +427,10 @@ void cMultiSplineModifier::updateOverlapSystem()
         tBoundBox oldBox = Nodes[i].BoundBox;
         float radius = Radius;
         t4Vector extent;
-        extent.x = radius;
-        extent.y = radius;
-        extent.z = radius;
-        extent.w = 0.0f;
+        extent.Vector.X = radius;
+        extent.Vector.Y = radius;
+        extent.Vector.Z = radius;
+        extent.Vector.W = 0.0f;
         Nodes[i].BoundBox.MinPoint = NodeInst[i]->m_fmTransform.getOffset() - extent;
         Nodes[i].BoundBox.MaxPoint = NodeInst[i]->m_fmTransform.getOffset() + extent;
         nash::Node* node = reinterpret_cast<nash::Node*>(NodeInst[i]); // starts with the node's links
@@ -528,13 +528,13 @@ void cMultiSplineModifier::updateNodes()
         float pitch = 0.0f;
         float yaw = 0.0f;
         Spline.getPos(distance[i], node->Pos, node->Dir, node->DDir);
-        node->X2 = node->Dir.x * node->Dir.x;
-        node->Y2 = node->Dir.y * node->Dir.y;
+        node->X2 = node->Dir.Vector.X * node->Dir.Vector.X;
+        node->Y2 = node->Dir.Vector.Y * node->Dir.Vector.Y;
         if (OrientType == 2 || OrientType == 3) {
-            yaw = pitch - EA::Math::fATan2(node->Dir.y, node->Dir.x);
+            yaw = pitch - EA::Math::fATan2(node->Dir.Vector.Y, node->Dir.Vector.X);
         }
         if (OrientType == 1 || OrientType == 3) {
-            pitch += EA::Math::fATan2(node->Dir.z, EA::Math::fSqrt(node->X2 + node->Y2));
+            pitch += EA::Math::fATan2(node->Dir.Vector.Z, EA::Math::fSqrt(node->X2 + node->Y2));
         }
         t3Vector rot(roll, pitch, yaw);
         t4Matrix& mat = NodeInst[i]->m_fmTransform;
@@ -564,18 +564,18 @@ void cMultiSplineModifier::updateIntersectInfo(tIntersectInfo& intInfo)
         tMultiNode* node = &Nodes[nodeNum];
         float pitch, yaw;
         yaw = pitch = 0.0f;
-        if (EA::Math::fAbs(node->Dir.x) > 0.00001f) {
+        if (EA::Math::fAbs(node->Dir.Vector.X) > 0.00001f) {
             yaw = -node->X2 / (node->X2 + node->Y2);
-            yaw *= node->DDir.y / node->Dir.x - node->Dir.y * node->DDir.x / node->X2;
+            yaw *= node->DDir.Vector.Y / node->Dir.Vector.X - node->Dir.Vector.Y * node->DDir.Vector.X / node->X2;
             pitch = 1.0f / EA::Math::fSqrt(node->X2 + node->Y2)
-                    * (node->DDir.z - node->Dir.z * (node->DDir.x + node->DDir.y) / (node->X2 + node->Y2));
+                    * (node->DDir.Vector.Z - node->Dir.Vector.Z * (node->DDir.Vector.X + node->DDir.Vector.Y) / (node->X2 + node->Y2));
         }
         t4Vector velocity = !node->Dir * Velocity;
         t4Vector angVel;
-        angVel.x = 0.0f;
-        angVel.z = yaw * Velocity;
-        angVel.y = pitch * Velocity;
-        angVel.w = 0.0f;
+        angVel.Vector.X = 0.0f;
+        angVel.Vector.Z = yaw * Velocity;
+        angVel.Vector.Y = pitch * Velocity;
+        angVel.Vector.W = 0.0f;
         angVel = NodeInst[nodeNum]->m_fmTransform * angVel;
         t4Vector offset = intInfo.Ipos - node->Pos;
         intInfo.Ivel += velocity + offset % angVel;

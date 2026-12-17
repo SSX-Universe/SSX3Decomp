@@ -367,10 +367,10 @@ static inline void cellSphere(t4Vector& sphere, const nash::CellKey& key)
 {
     t4Vector s;
     float size = ipow2f(key.level);
-    s.w = size * 1.2124355f;
-    s.x = (key.x + 0.5f) * size;
-    s.y = (key.y + 0.5f) * size;
-    s.z = (key.z + 0.5f) * size;
+    s.Vector.W = size * 1.2124355f;
+    s.Vector.X = (key.x + 0.5f) * size;
+    s.Vector.Y = (key.y + 0.5f) * size;
+    s.Vector.Z = (key.z + 0.5f) * size;
     sphere = s;
 }
 
@@ -508,29 +508,29 @@ static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& frust
     const t4Vector& offset = static_cast<const t4Vector&>(inverse.Rows.Offset);
     t4Vector corner;
     corner = near * (offset - z + x + y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.MinPoint = corner;
     box.MaxPoint = corner;
     corner = near * (offset - z + x - y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = near * (offset - z - x + y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = near * (offset - z - x - y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = _far * (offset + z - x - y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = _far * (offset + z - x + y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = _far * (offset + z + x - y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
     corner = _far * (offset + z + x + y);
-    corner.w = 1.0f;
+    corner.Vector.W = 1.0f;
     box.add(corner);
 }
 
@@ -678,15 +678,15 @@ cTerrainPatchPass::cTerrainPatchPass() : Unknown00(cBezierMan::TheBezierMan)
     Unknown10 = -cGraphicsMan::TheGraphicsMan->GetView().getOffset();
     const t4Matrix& view = cGraphicsMan::TheGraphicsMan->GetView();
     Unknown10 = t4Vector(
-        Unknown10.x * view.Matrix.M[0][0] + Unknown10.y * view.Matrix.M[0][1] +
-            Unknown10.z * view.Matrix.M[0][2] + Unknown10.w * view.Matrix.M[0][3],
-        Unknown10.x * view.Matrix.M[1][0] + Unknown10.y * view.Matrix.M[1][1] +
-            Unknown10.z * view.Matrix.M[1][2] + Unknown10.w * view.Matrix.M[1][3],
-        Unknown10.x * view.Matrix.M[2][0] + Unknown10.y * view.Matrix.M[2][1] +
-            Unknown10.z * view.Matrix.M[2][2] + Unknown10.w * view.Matrix.M[2][3],
-        Unknown10.x * view.Matrix.M[3][0] + Unknown10.y * view.Matrix.M[3][1] +
-            Unknown10.z * view.Matrix.M[3][2] + Unknown10.w * view.Matrix.M[3][3]);
-    Unknown10.w = 1.0f;
+        Unknown10.Vector.X * view.Matrix.M[0][0] + Unknown10.Vector.Y * view.Matrix.M[0][1] +
+            Unknown10.Vector.Z * view.Matrix.M[0][2] + Unknown10.Vector.W * view.Matrix.M[0][3],
+        Unknown10.Vector.X * view.Matrix.M[1][0] + Unknown10.Vector.Y * view.Matrix.M[1][1] +
+            Unknown10.Vector.Z * view.Matrix.M[1][2] + Unknown10.Vector.W * view.Matrix.M[1][3],
+        Unknown10.Vector.X * view.Matrix.M[2][0] + Unknown10.Vector.Y * view.Matrix.M[2][1] +
+            Unknown10.Vector.Z * view.Matrix.M[2][2] + Unknown10.Vector.W * view.Matrix.M[2][3],
+        Unknown10.Vector.X * view.Matrix.M[3][0] + Unknown10.Vector.Y * view.Matrix.M[3][1] +
+            Unknown10.Vector.Z * view.Matrix.M[3][2] + Unknown10.Vector.W * view.Matrix.M[3][3]);
+    Unknown10.Vector.W = 1.0f;
     Unknown28 = 1.0f;
     Unknown2C = 3.0f;
     float nearLOD = Unknown00->GetNearLOD();
@@ -716,21 +716,21 @@ void cTerrainPatchPass::addPatch(tPatchRecord* patch, bool crossing)
     float x;
     float y;
     float z;
-    x = Unknown10.x - corners[0].x;
-    y = Unknown10.y - corners[0].y;
-    z = Unknown10.z - corners[0].z;
+    x = Unknown10.Vector.X - corners[0].Vector.X;
+    y = Unknown10.Vector.Y - corners[0].Vector.Y;
+    z = Unknown10.Vector.Z - corners[0].Vector.Z;
     float dist0 = x * x + y * y + z * z;
-    x = Unknown10.x - corners[1].x;
-    y = Unknown10.y - corners[1].y;
-    z = Unknown10.z - corners[1].z;
+    x = Unknown10.Vector.X - corners[1].Vector.X;
+    y = Unknown10.Vector.Y - corners[1].Vector.Y;
+    z = Unknown10.Vector.Z - corners[1].Vector.Z;
     float dist1 = x * x + y * y + z * z;
-    x = Unknown10.x - corners[2].x;
-    y = Unknown10.y - corners[2].y;
-    z = Unknown10.z - corners[2].z;
+    x = Unknown10.Vector.X - corners[2].Vector.X;
+    y = Unknown10.Vector.Y - corners[2].Vector.Y;
+    z = Unknown10.Vector.Z - corners[2].Vector.Z;
     float dist2 = x * x + y * y + z * z;
-    x = Unknown10.x - corners[3].x;
-    y = Unknown10.y - corners[3].y;
-    z = Unknown10.z - corners[3].z;
+    x = Unknown10.Vector.X - corners[3].Vector.X;
+    y = Unknown10.Vector.Y - corners[3].Vector.Y;
+    z = Unknown10.Vector.Z - corners[3].Vector.Z;
     float dist3 = x * x + y * y + z * z;
     float level0 = Unknown24 + Unknown20 * (dist0 + dist1);
     float level1 = Unknown24 + Unknown20 * (dist2 + dist3);

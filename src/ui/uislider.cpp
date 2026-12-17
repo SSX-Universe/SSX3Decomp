@@ -78,8 +78,8 @@ void cUISlider::render2D(float x, float y)
     if (!mpObjBackground || !mpObjKnob) {
         return;
     }
-    float px = x + mPosition.x;
-    float py = y + mPosition.y;
+    float px = x + mPosition.Vector.X;
+    float py = y + mPosition.Vector.Y;
     mpObjBackground->render2D(px, py);
     t3Vector start;
     mpObjBackground->getPosition(start);
@@ -87,10 +87,10 @@ void cUISlider::render2D(float x, float y)
     mpObjBackground->getSize(backSize);
     t3Vector knobSize;
     mpObjKnob->getSize(knobSize);
-    float width = backSize.x - knobSize.x;
+    float width = backSize.Vector.X - knobSize.Vector.X;
     t3Vector knobPos;
     mpObjKnob->getPosition(knobPos);
-    knobPos.x = start.x + width / (mNumValues - 1.0f) * mValue;
+    knobPos.Vector.X = start.Vector.X + width / (mNumValues - 1.0f) * mValue;
     mpObjKnob->setPosition(knobPos);
     mpObjKnob->render2D(px, py);
 }

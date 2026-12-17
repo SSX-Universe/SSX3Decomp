@@ -25,23 +25,23 @@ struct tRailInstId {
 // the loop, GCC indexes the node instead of walking a pointer to the position.
 static inline void growBoundBox(tBoundBox& box, const t4Vector& point)
 {
-    if (point.x < box.MinPoint.x) {
-        box.MinPoint.x = point.x;
+    if (point.Vector.X < box.MinPoint.Vector.X) {
+        box.MinPoint.Vector.X = point.Vector.X;
     }
-    if (point.y < box.MinPoint.y) {
-        box.MinPoint.y = point.y;
+    if (point.Vector.Y < box.MinPoint.Vector.Y) {
+        box.MinPoint.Vector.Y = point.Vector.Y;
     }
-    if (point.z < box.MinPoint.z) {
-        box.MinPoint.z = point.z;
+    if (point.Vector.Z < box.MinPoint.Vector.Z) {
+        box.MinPoint.Vector.Z = point.Vector.Z;
     }
-    if (point.x > box.MaxPoint.x) {
-        box.MaxPoint.x = point.x;
+    if (point.Vector.X > box.MaxPoint.Vector.X) {
+        box.MaxPoint.Vector.X = point.Vector.X;
     }
-    if (point.y > box.MaxPoint.y) {
-        box.MaxPoint.y = point.y;
+    if (point.Vector.Y > box.MaxPoint.Vector.Y) {
+        box.MaxPoint.Vector.Y = point.Vector.Y;
     }
-    if (point.z > box.MaxPoint.z) {
-        box.MaxPoint.z = point.z;
+    if (point.Vector.Z > box.MaxPoint.Vector.Z) {
+        box.MaxPoint.Vector.Z = point.Vector.Z;
     }
 }
 
