@@ -566,7 +566,7 @@ public:
     /* 0x92C */ cScriptObjEvent mObjectEvent;
     /* 0xA28 */ cScriptAnimBankManager mAnimationBankManager; // PSP 0xF24
     /* 0xA38 */ cScriptSoundBankManager mSoundBankManager;
-    /* 0xA48 */ int mAttachingBank; // the bank slot being attached, else 10
+    /* 0xA48 */ int mCurrAttachingBankNum; // the bank slot being attached, else 10 (keSSXScriptDataBanks_Num); July 17 name ("mCurrAttachingBankNum >= 0 && mCurrAttachingBankNum < keSSXScriptDataBanks_Num", read at 0xA48 there)
 };
 
 // The master script table's file name and its debug names' file name (small data, unnamed).

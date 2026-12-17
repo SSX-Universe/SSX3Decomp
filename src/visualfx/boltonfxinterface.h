@@ -35,7 +35,7 @@ public:
     /* 0x00 */ int Unknown00; // set to 1
     /* 0x04 */ cRider* mRider;
     /* 0x08 */ cFERider* mFERider;
-    /* 0x0C */ cAttachedEmitterFX* mEmitters;
+    /* 0x0C */ cAttachedEmitterFX* mAttachedEmitterFX; // July 17 name ("mAttachedEmitterFX!=NULL", read at 0xC there)
     /* 0x10 */ tBoltOnSlot mSlots[15];
     /* 0xC4 */ // vtable pointer
     virtual ~cBoltOnFXInterface();
