@@ -45,9 +45,9 @@ INCLUDE_RODATA("be/bestate", D_0045A8A8);
 INCLUDE_ASM("be/bestate", getInterface__16cBEPostRaceState13eBE_Interface);
 #ifdef SKIP_ASM
 // Every interface is reachable in every state; the cases follow retail's block order.
-cBEInterface* cBEPostRaceState::getInterface(eBE_Interface kind)
+cBEInterface* cBEPostRaceState::getInterface(eBE_Interface interfaceType)
 {
-    switch (kind) {
+    switch (interfaceType) {
     case kInt_Newrace:
         return cBENewRaceInterface::getThis();
     case kInt_Newplayer:
@@ -134,9 +134,9 @@ cBEState* cBEPreRaceState::getState(eBE_State state)
 INCLUDE_ASM("be/bestate", getInterface__15cBEPreRaceState13eBE_Interface);
 #ifdef SKIP_ASM
 // Same switch as cBEPostRaceState::getInterface.
-cBEInterface* cBEPreRaceState::getInterface(eBE_Interface kind)
+cBEInterface* cBEPreRaceState::getInterface(eBE_Interface interfaceType)
 {
-    switch (kind) {
+    switch (interfaceType) {
     case kInt_Newrace:
         return cBENewRaceInterface::getThis();
     case kInt_Newplayer:

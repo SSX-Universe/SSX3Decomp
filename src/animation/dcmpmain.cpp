@@ -6,14 +6,14 @@ INCLUDE_ASM("animation/dcmpmain", dcmpGetFrame__FPC17tCmpFrameAccessorfiiPf);
 #ifdef SKIP_ASM
 // Evaluates channels firstChannel .. firstChannel + numChannels - 1 at the given time (in frames from the chunk's
 // start), blending between the two nearest frames of the quantized and raw data, and stores one float per channel.
-void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChannel, int numChannels, float* out)
+void dcmpGetFrame(const tCmpFrameAccessor* accessor, float findex, int startChan, int numChan, float* frameBuf)
 {
-    int frame = static_cast<int>(time);
-    int half = static_cast<int>(time * 0.5f);
-    float frac = time - static_cast<float>(frame);
-    float frac2 = time * 0.5f - static_cast<float>(half);
-    const tCmpChannel* channel = accessor->mChannels + firstChannel;
-    const tCmpChannel* end = channel + numChannels;
+    int frame = static_cast<int>(findex);
+    int half = static_cast<int>(findex * 0.5f);
+    float frac = findex - static_cast<float>(frame);
+    float frac2 = findex * 0.5f - static_cast<float>(half);
+    const tCmpChannel* channel = accessor->mChannels + startChan;
+    const tCmpChannel* end = channel + numChan;
     const unsigned char* qb = accessor->mDataQB + frame * accessor->mNumQB;
     const unsigned char* qb2 = accessor->mDataQB2 + half * accessor->mNumQB2;
     const unsigned short* qs = accessor->mDataQS + frame * accessor->mNumQS;
@@ -33,19 +33,19 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
             const tCmpChannel& param = *channel;
             switch (channel->channelType) {
             case eCT_Zero:
-                *out++ = 0.0f;
+                *frameBuf++ = 0.0f;
                 break;
             case eCT_Constant:
-                *out++ = param.uParam.Polynomial.coef0;
+                *frameBuf++ = param.uParam.Polynomial.coef0;
                 break;
             case eCT_Linear:
-                *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                *frameBuf++ = findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
                 break;
             case eCT_Quadratic:
-                *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
+                *frameBuf++ = findex * (findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
                 break;
             case eCT_Cubic:
-                *out++ = time * (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
+                *frameBuf++ = findex * (findex * (findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
                                  + param.uParam.Polynomial.coef2)
                     + param.uParam.Polynomial.coef3;
                 break;
@@ -54,35 +54,35 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
                 float slope = param.uParam.Polynomial.coef0;
                 float intercept = param.uParam.Polynomial.coef1;
                 float tailSlope = param.uParam.Polynomial.coef2;
-                if (time <= split) {
-                    *out++ = time * slope + intercept;
+                if (findex <= split) {
+                    *frameBuf++ = findex * slope + intercept;
                 } else {
-                    *out++ = slope * split + intercept + tailSlope * (time - split);
+                    *frameBuf++ = slope * split + intercept + tailSlope * (findex - split);
                 }
                 break;
             }
             case eCT_QuantizeByte: {
                 float low = qb[param.uParam.Quantized.dataIndex];
                 float high = qbNext[param.uParam.Quantized.dataIndex];
-                *out++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             }
             case eCT_QuantizeByte2: {
                 float low = qb2[param.uParam.Quantized.dataIndex];
                 float high = qb2Next[param.uParam.Quantized.dataIndex];
-                *out++ = (low + frac2 * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = (low + frac2 * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             }
             case eCT_QuantizeShort: {
                 float low = qs[param.uParam.Quantized.dataIndex];
                 float high = qsNext[param.uParam.Quantized.dataIndex];
-                *out++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = (low + frac * (high - low)) * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             }
             case eCT_Raw: {
                 float low = raw[param.uParam.Quantized.dataIndex];
                 float high = rawNext[param.uParam.Quantized.dataIndex];
-                *out++ = low + frac * (high - low);
+                *frameBuf++ = low + frac * (high - low);
                 break;
             }
             }
@@ -96,19 +96,19 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
             const tCmpChannel& param = *channel;
             switch (channel->channelType) {
             case eCT_Zero:
-                *out++ = 0.0f;
+                *frameBuf++ = 0.0f;
                 break;
             case eCT_Constant:
-                *out++ = param.uParam.Polynomial.coef0;
+                *frameBuf++ = param.uParam.Polynomial.coef0;
                 break;
             case eCT_Linear:
-                *out++ = time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
+                *frameBuf++ = findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1;
                 break;
             case eCT_Quadratic:
-                *out++ = time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
+                *frameBuf++ = findex * (findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1) + param.uParam.Polynomial.coef2;
                 break;
             case eCT_Cubic:
-                *out++ = time * (time * (time * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
+                *frameBuf++ = findex * (findex * (findex * param.uParam.Polynomial.coef0 + param.uParam.Polynomial.coef1)
                                  + param.uParam.Polynomial.coef2)
                     + param.uParam.Polynomial.coef3;
                 break;
@@ -117,24 +117,24 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
                 float slope = param.uParam.Polynomial.coef0;
                 float intercept = param.uParam.Polynomial.coef1;
                 float tailSlope = param.uParam.Polynomial.coef2;
-                if (time <= split) {
-                    *out++ = time * slope + intercept;
+                if (findex <= split) {
+                    *frameBuf++ = findex * slope + intercept;
                 } else {
-                    *out++ = slope * split + intercept + tailSlope * (time - split);
+                    *frameBuf++ = slope * split + intercept + tailSlope * (findex - split);
                 }
                 break;
             }
             case eCT_QuantizeByte:
-                *out++ = qb[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = qb[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             case eCT_QuantizeByte2:
-                *out++ = qb2[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = qb2[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             case eCT_QuantizeShort:
-                *out++ = qs[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
+                *frameBuf++ = qs[param.uParam.Quantized.dataIndex] * param.uParam.Quantized.scale + param.uParam.Quantized.offset;
                 break;
             case eCT_Raw:
-                *out++ = raw[param.uParam.Quantized.dataIndex];
+                *frameBuf++ = raw[param.uParam.Quantized.dataIndex];
                 break;
             }
             channel++;
@@ -149,21 +149,21 @@ void dcmpGetFrame(const tCmpFrameAccessor* accessor, float time, int firstChanne
 INCLUDE_ASM("animation/dcmpmain", dcmpInitFrameAccessor__FP17tCmpFrameAccessorPCUci);
 #ifdef SKIP_ASM
 // PSP dcmpGet3Float (inlined here): a float stored as its top three bytes, little-endian.
-static inline float dcmpGet3Float(const unsigned char* data)
+static inline float dcmpGet3Float(const unsigned char* ptr)
 {
     union {
         unsigned int bits;
         float value;
     } u;
-    u.bits = (data[0] << 8) | (data[1] << 16) | (data[2] << 24);
+    u.bits = (ptr[0] << 8) | (ptr[1] << 16) | (ptr[2] << 24);
     return u.value;
 }
 
 // Reads a chunk's header: the channel count, a nibble per channel type, then each channel's parameters;
 // the quantized and raw frame data follow.
-void dcmpInitFrameAccessor(tCmpFrameAccessor* accessor, const unsigned char* data, int numFrames)
+void dcmpInitFrameAccessor(tCmpFrameAccessor* accessor, const unsigned char* chanBuf, int numFrames)
 {
-    const unsigned char* p = data;
+    const unsigned char* p = chanBuf;
     int numChannels = *p++;
     if (numChannels == 0) {
         return;
@@ -250,7 +250,7 @@ void dcmpInitFrameAccessor(tCmpFrameAccessor* accessor, const unsigned char* dat
     int qbSize = numFrames * accessor->mNumQB;
     int qb2Size = ((numFrames - 2) / 2 + 2) * accessor->mNumQB2;
     int qsSize = numFrames * accessor->mNumQS * 2;
-    int offset = (p - data) + qbSize + qb2Size;
+    int offset = (p - chanBuf) + qbSize + qb2Size;
     int qsPad = offset & 1;
     accessor->mDataQB = (unsigned char*)p;
     accessor->mDataQB2 = (unsigned char*)p + qbSize;

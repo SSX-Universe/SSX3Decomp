@@ -535,7 +535,7 @@ Snd::Result Snd::System::SetAbortHandler(void (*abortMessage)(const char*))
 
 INCLUDE_ASM("snd/cmn/ssys", Init__Q23Snd6Systemi);
 #ifdef SKIP_ASM
-int SNDSYSI_init(void* heap, int heapSize, int headerVersion);
+int SNDSYSI_init(void* psndheap, int heapsize, int headerversion);
 
 // Starts the sound system with the selected output mode, in the heap set up earlier. Builds the render-mode list
 // (0x24 and 0x28 always, 0x120 with IOP-CPU voices, and 0x44, 0x140, 0x48 for Dolby Pro Logic II), picks the output

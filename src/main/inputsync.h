@@ -30,8 +30,8 @@ public:
     };
 
     // Packs a sample and returns the number of bytes to send (PSP names).
-    int compressinput(const PadSample& sample, CompressedSample& compressed) const;
-    void decompressinput(PadSample& sample, const CompressedSample& compressed) const;
+    int compressinput(const PadSample& sample, CompressedSample& compsample) const;
+    void decompressinput(PadSample& sample, const CompressedSample& compsample) const;
     void sendClientInput(PadSample& sample); // PSP name
 
     // A pad whose input goes through the sample queue. Size 0x18.
@@ -45,11 +45,11 @@ public:
     };
 
     // Queues a local pad and returns the input the game should read in its place.
-    cInputSync(int bufferTicks, int numSamples); // PSP signature (cInputSync(int, int))
+    cInputSync(int l, int n); // PSP signature (cInputSync(int, int))
     ~cInputSync();
-    cInput* createlocalinput(cInput* input);
+    cInput* createlocalinput(cInput* realinput);
     // The input for a pad on another machine, fed from the sample queue.
-    cInput* createremoteinput(cInputMap* map);
+    cInput* createremoteinput(cInputMap* realinputmap);
 
     /* 0x00 */ int sendlimit;
     /* 0x04 */ int latency;

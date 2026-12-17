@@ -77,6 +77,6 @@ struct TAPSTRUCTtag {
     /* 0xC */ char* getptr;
 };
 
-void restartstream(STREAMHEADERtag* stream, int priority);
+void restartstream(STREAMHEADERtag* strm, int priority);
 
 #endif /* REALFILE_H */

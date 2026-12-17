@@ -81,16 +81,16 @@ bool cResetControl::shouldTransition()
 
 INCLUDE_ASM("ai/control/resetcontrol", writeToReplayFrame__13cResetControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cResetControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cResetControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/resetcontrol", readFromReplayFrame__13cResetControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cResetControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cResetControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cResetControlState*>(this)), sizeof(cResetControlState));
 }
 #endif

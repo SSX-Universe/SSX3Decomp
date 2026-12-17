@@ -106,12 +106,12 @@ INCLUDE_ASM("main/memcard", readSetFileType__17cMCOverlayManager11tMCFileType);
 #ifdef SKIP_ASM
 // Sets up for loading a file of this type: how many files and how much data to expect, and the name pattern
 // to look for.
-void cMCOverlayManager::readSetFileType(tMCFileType type)
+void cMCOverlayManager::readSetFileType(tMCFileType filetype)
 {
     unsigned short prefix[256];
     unsigned short fileName[256];
     unsigned short format[256];
-    mFileType = type;
+    mFileType = filetype;
     SetAction(kMCOVAction_DeviceSelect);
     mSaveProfileID = -1;
     mSave = false;
@@ -138,9 +138,9 @@ void cMCOverlayManager::readSetFileType(tMCFileType type)
 
 INCLUDE_ASM("main/memcard", readFile__17cMCOverlayManageriPci);
 #ifdef SKIP_ASM
-void cMCOverlayManager::readFile(int slot, char* data, int size)
+void cMCOverlayManager::readFile(int file, char* data, int size)
 {
-    mpMemCard->StartFileSlotRead(slot, data, size);
+    mpMemCard->StartFileSlotRead(file, data, size);
     mLoadedSize = size;
 }
 #endif
@@ -165,12 +165,12 @@ void cMCOverlayManager::readSetSize(int size)
 INCLUDE_ASM("main/memcard", writeSetFileType__17cMCOverlayManager11tMCFileTypei);
 #ifdef SKIP_ASM
 // Prepares a save of the given type: the card's data size and the pattern that matches its files.
-void cMCOverlayManager::writeSetFileType(tMCFileType type, int player)
+void cMCOverlayManager::writeSetFileType(tMCFileType filetype, int prof)
 {
-    mFileType = type;
+    mFileType = filetype;
     SetAction(kMCOVAction_DeviceSelect);
     mSave = true;
-    mSaveProfileID = player;
+    mSaveProfileID = prof;
     if (mFileType == kMCFileType_Replay) {
         mMaxFiles = 4;
         mpMemCard->SetDataSize(0x80000);
@@ -216,7 +216,7 @@ void cMCOverlayManager::writeSetSize(int size)
 
 INCLUDE_ASM("main/memcard", GetTitleString__17cMCOverlayManageriPUs);
 #ifdef SKIP_ASM
-void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
+void cMCOverlayManager::GetTitleString(int file, unsigned short* titlestring)
 {
     switch (mFileType)
     {
@@ -226,11 +226,11 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
         unsigned short format[256];
         strcpy(format, "%s%d");
         getFileName(mFileType, name, 128);
-        sprintf(title, format, name, slot + 1);
+        sprintf(titlestring, format, name, file + 1);
         break;
     }
     case kMCFileType_Settings:
-        strcpy(title, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
+        strcpy(titlestring, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVGameOptions")));
         break;
     case kMCFileType_Profile:
     {
@@ -238,7 +238,7 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
         unsigned short format[256];
         strcpy(format, "%s%d");
         getFileName(mFileType, name, 128);
-        sprintf(title, format, name, slot + 1);
+        sprintf(titlestring, format, name, file + 1);
         break;
     }
     }
@@ -248,11 +248,11 @@ void cMCOverlayManager::GetTitleString(int slot, unsigned short* title)
 INCLUDE_ASM("main/memcard", setTitleString__17cMCOverlayManageri);
 #ifdef SKIP_ASM
 // Gives the card the name the save in slot is listed under, and keeps it as the current title.
-void cMCOverlayManager::setTitleString(int slot)
+void cMCOverlayManager::setTitleString(int file)
 {
     unsigned short fullTitle[256];
     unsigned short title[256];
-    GetTitleString(slot, title);
+    GetTitleString(file, title);
     unsigned short format[256];
     strcpy(format, "SSX 3 %s");
 
@@ -260,7 +260,7 @@ void cMCOverlayManager::setTitleString(int slot)
     case kMCFileType_Replay:
         sprintf(title, format,
             SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFileNameReplay")));
-        sprintf(fullTitle, title, slot);
+        sprintf(fullTitle, title, file);
         break;
     case kMCFileType_Profile: {
         cBENewPlayerInterface* player =
@@ -1258,13 +1258,13 @@ void cMCOverlayManager::CheckForCard(bool proceed)
 
 INCLUDE_ASM("main/memcard", CancelCardOp__17cMCOverlayManagerb);
 #ifdef SKIP_ASM
-void cMCOverlayManager::CancelCardOp(bool cancel)
+void cMCOverlayManager::CancelCardOp(bool showFailMessage)
 {
     mSaveInProgress = false;
     if (mSave)
     {
         mSave = false;
-        WriteFailed(cancel);
+        WriteFailed(showFailMessage);
     }
     mDelete = false;
     mFormatPressedBuffered = false;
@@ -1810,18 +1810,18 @@ void cMCOverlayManager::setSelectedDevice()
 
 INCLUDE_ASM("main/memcard", selectDevice__17cMCOverlayManageri);
 #ifdef SKIP_ASM
-void cMCOverlayManager::selectDevice(int device)
+void cMCOverlayManager::selectDevice(int Device)
 {
-    mSelectedDevice = device;
+    mSelectedDevice = Device;
 }
 #endif
 
 INCLUDE_ASM("main/memcard", checkDevice__17cMCOverlayManageri);
 #ifdef SKIP_ASM
-void cMCOverlayManager::checkDevice(int device)
+void cMCOverlayManager::checkDevice(int iSlot)
 {
-    mCurrCheckDevice = device;
-    mpMemCard->CheckDevice(device);
+    mCurrCheckDevice = iSlot;
+    mpMemCard->CheckDevice(iSlot);
 }
 #endif
 
@@ -2527,14 +2527,14 @@ void cMCOverlayManager::WriteData(char* data, int size)
 
 INCLUDE_ASM("main/memcard", WriteFailed__17cMCOverlayManagerb);
 #ifdef SKIP_ASM
-void cMCOverlayManager::WriteFailed(bool cancel)
+void cMCOverlayManager::WriteFailed(bool showWriteFailPopup)
 {
     mSaveInProgress = false;
     if (mWriteInProgress)
     {
         mpMemCard->SetWriteFailed();
     }
-    if (cancel)
+    if (showWriteFailPopup)
     {
         SetAction(kMCOVAction_LoadSave);
         SetState(kMCOverlay_SaveFailed);
@@ -2726,28 +2726,28 @@ void cMCOverlayManager::OnHighlightNextFile()
 INCLUDE_ASM("main/memcard", GetDeviceDisplayString__17cMCOverlayManageriPUsi);
 #ifdef SKIP_ASM
 // A device's name for the selection list, or why it can't be used. length is not used.
-void cMCOverlayManager::GetDeviceDisplayString(int device, unsigned short* string, int length)
+void cMCOverlayManager::GetDeviceDisplayString(int iDevice, unsigned short* pString, int iNumberOfChars)
 {
     unsigned short number[256];
 
-    if (mpMemCard->IsAvailable(device)) {
-        if (mpMemCard->IsInvalid(device) || mpMemCard->IsDamaged(device) || mpMemCard->IsWrongDevice(device)) {
-            getDeviceNumberString(number, device);
-            sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
-        } else if (!mpMemCard->IsFormatted(device)) {
-            getDeviceNumberString(number, device);
-            sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotFormattedPS2"), number);
-        } else if (mpMemCard->IsEncodingCorrect(device)) {
-            getDeviceNumberString(number, device);
-            if (strlen(mDevices[device].szName) == 0) {
-                sprintf(string, SSXApp->getFELocale()->getString("kT_MEMMemDevicePS2"), number);
+    if (mpMemCard->IsAvailable(iDevice)) {
+        if (mpMemCard->IsInvalid(iDevice) || mpMemCard->IsDamaged(iDevice) || mpMemCard->IsWrongDevice(iDevice)) {
+            getDeviceNumberString(number, iDevice);
+            sprintf(pString, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
+        } else if (!mpMemCard->IsFormatted(iDevice)) {
+            getDeviceNumberString(number, iDevice);
+            sprintf(pString, SSXApp->getFELocale()->getString("kT_MEMOVNotFormattedPS2"), number);
+        } else if (mpMemCard->IsEncodingCorrect(iDevice)) {
+            getDeviceNumberString(number, iDevice);
+            if (strlen(mDevices[iDevice].szName) == 0) {
+                sprintf(pString, SSXApp->getFELocale()->getString("kT_MEMMemDevicePS2"), number);
             } else {
-                strcpy(string, mDevices[device].szName);
+                strcpy(pString, mDevices[iDevice].szName);
             }
         }
     } else {
-        getDeviceNumberString(number, device);
-        sprintf(string, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
+        getDeviceNumberString(number, iDevice);
+        sprintf(pString, SSXApp->getFELocale()->getString("kT_MEMOVNotDetectedPS2"), number);
     }
 }
 #endif
@@ -2863,18 +2863,18 @@ bool cMCOverlayManager::updateDeviceStateMonitor()
 
 INCLUDE_ASM("main/memcard", getFileName__17cMCOverlayManager11tMCFileTypePUsi);
 #ifdef SKIP_ASM
-void cMCOverlayManager::getFileName(tMCFileType type, unsigned short* name, int size)
+void cMCOverlayManager::getFileName(tMCFileType fileType, unsigned short* pBuffer, int iNumChars)
 {
-    switch (type)
+    switch (fileType)
     {
     case kMCFileType_Replay:
-        strcpy(name, "REP");
+        strcpy(pBuffer, "REP");
         break;
     case kMCFileType_Profile:
-        strcpy(name, "GAM");
+        strcpy(pBuffer, "GAM");
         break;
     case kMCFileType_Settings:
-        strcpy(name, "SET");
+        strcpy(pBuffer, "SET");
         break;
     }
 }
@@ -2891,12 +2891,12 @@ char cMCOverlayManager::getExpansionSlot()
 
 INCLUDE_ASM("main/memcard", getDeviceNumberString__17cMCOverlayManagerPUsi);
 #ifdef SKIP_ASM
-void cMCOverlayManager::getDeviceNumberString(unsigned short* string, int device)
+void cMCOverlayManager::getDeviceNumberString(unsigned short* pBuffer, int iDevice)
 {
     unsigned short format[256];
 
     strcpy(format, "%d");
-    sprintf(string, format, device + 1);
+    sprintf(pBuffer, format, iDevice + 1);
 }
 #endif
 
@@ -2921,9 +2921,9 @@ INCLUDE_RODATA("main/memcard", D_0047C420);
 INCLUDE_ASM("main/memcard", GetMessage__17cMCOverlayManagerPUsi);
 #ifdef SKIP_ASM
 // The message for the current state, naming the selected device where it says which. length is not used.
-void cMCOverlayManager::GetMessage(unsigned short* message, int length)
+void cMCOverlayManager::GetMessage(unsigned short* pString, int iNumberOfChars)
 {
-    strcpy(message, "");
+    strcpy(pString, "");
     unsigned short device[256];
     getDeviceNumberString(device, mSelectedDevice);
 
@@ -2941,36 +2941,36 @@ void cMCOverlayManager::GetMessage(unsigned short* message, int length)
     case kMCOverlay_InitFileCheckDone:
     case kMCOverlay_InitFileCheckWait:
     case kMCOverlay_InitFileCheckDevice:
-        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFECheckingCardPS2")), device);
+        sprintf(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFECheckingCardPS2")), device);
         break;
     case kMCOverlay_NoCardsError: {
         unsigned short missingDevice[256];
         getDeviceNumberString(missingDevice, mSelectedDevice);
-        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2")), missingDevice);
+        sprintf(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVNotDetectedPS2")), missingDevice);
         break;
     }
     case kMCOverlay_FormatConfirm:
     case kMCOverlay_FormatProgress:
     case kMCOverlay_InitFormatConfirm:
     case kMCOverlay_InitFormatProgress:
-        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFormattingPS2")), device);
+        sprintf(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMFormattingPS2")), device);
         break;
     case kMCOverlay_CreateFile:
     case kMCOverlay_SaveFile:
     case kMCOverlay_SaveProgress:
     case kMCOverlay_SaveClosing:
-        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVSaveSavingPS2NGC")), device);
+        sprintf(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVSaveSavingPS2NGC")), device);
         break;
     case kMCOverlay_LoadStart:
     case kMCOverlay_LoadProgress:
     case kMCOverlay_LoadClosing:
     case kMCOverlay_LoadDoneWait:
-        sprintf(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVLoadingPS2NGC")), device);
+        sprintf(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMOVLoadingPS2NGC")), device);
         break;
     case kMCOverlay_DeleteProgress:
     case kMCOverlay_DeleteDoneWait:
     case kMCOverlay_InitDeleteProgress:
-        strcpy(message, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMDeletingPS2")));
+        strcpy(pString, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_MEMDeletingPS2")));
         break;
     case kMCOverlay_FileExists:
     default:
@@ -3021,34 +3021,34 @@ void cMCOverlayManager::RecheckCard()
 
 INCLUDE_ASM("main/memcard", GatherDeviceInfo__17cMCOverlayManageri);
 #ifdef SKIP_ASM
-void cMCOverlayManager::GatherDeviceInfo(int device)
+void cMCOverlayManager::GatherDeviceInfo(int iDevice)
 {
-    mDevices[device].bValid = true;
-    mDevices[device].bFormatted = true;
-    mDevices[device].bCorrectEncoding = true;
-    mDevices[device].bPluggedIn = true;
-    MEM_fill(mDevices[device].szName, 0, sizeof(mDevices[device].szName));
+    mDevices[iDevice].bValid = true;
+    mDevices[iDevice].bFormatted = true;
+    mDevices[iDevice].bCorrectEncoding = true;
+    mDevices[iDevice].bPluggedIn = true;
+    MEM_fill(mDevices[iDevice].szName, 0, sizeof(mDevices[iDevice].szName));
 
-    if (mpMemCard->IsInvalid(device) || mpMemCard->IsDamaged(device) || mpMemCard->IsWrongDevice(device))
+    if (mpMemCard->IsInvalid(iDevice) || mpMemCard->IsDamaged(iDevice) || mpMemCard->IsWrongDevice(iDevice))
     {
-        mDevices[device].bValid = false;
+        mDevices[iDevice].bValid = false;
         return;
     }
-    if (!mpMemCard->IsFormatted(device))
+    if (!mpMemCard->IsFormatted(iDevice))
     {
-        mDevices[device].bFormatted = false;
+        mDevices[iDevice].bFormatted = false;
         return;
     }
-    if (!mpMemCard->IsEncodingCorrect(device))
+    if (!mpMemCard->IsEncodingCorrect(iDevice))
     {
-        mDevices[device].bCorrectEncoding = false;
+        mDevices[iDevice].bCorrectEncoding = false;
         return;
     }
-    if (device == mCurrCheckDevice)
+    if (iDevice == mCurrCheckDevice)
     {
         mDevices[mCurrCheckDevice].iFreeSpace = mpMemCard->GetFreeSpace();
     }
-    mpMemCard->GetDeviceName(device, mDevices[device].szName, 100);
+    mpMemCard->GetDeviceName(iDevice, mDevices[iDevice].szName, 100);
 }
 #endif
 

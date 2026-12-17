@@ -86,8 +86,8 @@ const char* gFreeSongMarkerNames[6] = {D_004A1870, D_004A1878, D_004A1880, D_004
 
 INCLUDE_ASM("fe/festatebigradio", __20cFEStateAudioOptionsP9cUIEnginecb);
 #ifdef SKIP_ASM
-cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine* engine, char userNum, bool inStore)
-    : cFEState(engine)
+cFEStateAudioOptions::cFEStateAudioOptions(cUIEngine* pEngine, char userNum, bool inStore)
+    : cFEState(pEngine)
 {
     mHashName = 16;
     mUserNum = userNum;
@@ -178,7 +178,7 @@ extern const tARGB gDisableColour;
 
 // Without a request list yet, the request line and playlist options are greyed out, and outside the store the
 // list editor too.
-void cFEStateAudioOptions::onGainFocus(cUIState* state)
+void cFEStateAudioOptions::onGainFocus(cUIState* pPrevState)
 {
     if (!mCreatedRequestList) {
         mpRequestLineOption->setVisible(true);
@@ -197,65 +197,65 @@ void cFEStateAudioOptions::onGainFocus(cUIState* state)
             mpEditRequestOption->setEnabled(false);
         }
     }
-    cFEState::onGainFocus(state);
+    cFEState::onGainFocus(pPrevState);
 }
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", onWidgetCreate__20cFEStateAudioOptionsP8cUIThing);
 #ifdef SKIP_ASM
 // The four radio mode boxes (ticked for the mode in use) and the menu options.
-void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
+void cFEStateAudioOptions::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int hash = widget->getHashName();
-    if (hash == GetHashValue32("0box")) {
-        mpChecks[0] = widget;
+    unsigned int hashName = pWidget->getHashName();
+    if (hashName == GetHashValue32("0box")) {
+        mpChecks[0] = pWidget;
         if (mRadioMode == kRADIOMODE_RADIO) {
-            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpCheckBox);
         } else {
-            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpEmptyBox);
         }
-    } else if (hash == GetHashValue32("1box")) {
-        mpChecks[2] = widget;
+    } else if (hashName == GetHashValue32("1box")) {
+        mpChecks[2] = pWidget;
         if (mRadioMode == kRADIOMODE_MOUNTAIN) {
-            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpCheckBox);
         } else {
-            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpEmptyBox);
         }
-    } else if (hash == GetHashValue32("2box")) {
-        mpChecks[1] = widget;
+    } else if (hashName == GetHashValue32("2box")) {
+        mpChecks[1] = pWidget;
         if (mRadioMode == kRADIOMODE_REQUESTLINE) {
-            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpCheckBox);
         } else {
-            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpEmptyBox);
         }
-    } else if (hash == GetHashValue32("2box")) {
+    } else if (hashName == GetHashValue32("2box")) {
         // retail tests "2box" twice; this branch never runs
-        mpChecks[1] = widget;
+        mpChecks[1] = pWidget;
         if (mRadioMode == kRADIOMODE_REQUESTLINE) {
-            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpCheckBox);
         } else {
-            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpEmptyBox);
         }
-    } else if (hash == GetHashValue32("3box")) {
-        mpChecks[3] = widget;
+    } else if (hashName == GetHashValue32("3box")) {
+        mpChecks[3] = pWidget;
         if (mRadioMode == kRADIOMODE_PLAYLIST) {
-            static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpCheckBox);
         } else {
-            static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
+            static_cast<cUIIcon*>(pWidget)->setElement(mpEmptyBox);
         }
-    } else if (hash == GetHashValue32("radio big")) {
-        widget->mMiscData = 0;
-    } else if (hash == GetHashValue32("big mountain")) {
-        widget->mMiscData = 2;
-    } else if (hash == GetHashValue32("request line")) {
-        mpRequestLineOption = widget;
-        widget->mMiscData = 1;
-    } else if (hash == GetHashValue32("edit req")) {
-        mpEditRequestOption = widget;
-        widget->mMiscData = 4;
-    } else if (hash == GetHashValue32("playlist")) {
-        mpPlaylistOption = widget;
-        widget->mMiscData = 3;
+    } else if (hashName == GetHashValue32("radio big")) {
+        pWidget->mMiscData = 0;
+    } else if (hashName == GetHashValue32("big mountain")) {
+        pWidget->mMiscData = 2;
+    } else if (hashName == GetHashValue32("request line")) {
+        mpRequestLineOption = pWidget;
+        pWidget->mMiscData = 1;
+    } else if (hashName == GetHashValue32("edit req")) {
+        mpEditRequestOption = pWidget;
+        pWidget->mMiscData = 4;
+    } else if (hashName == GetHashValue32("playlist")) {
+        mpPlaylistOption = pWidget;
+        pWidget->mMiscData = 3;
     }
 }
 #endif
@@ -299,31 +299,31 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__20cFEStateAudioOptionsP8cUIThin
 // Event 5 picks a radio mode (the request line and playlist modes only once a request list exists) or opens
 // the request list editor; event 6 keeps the mode and leaves; event 1 shows the highlighted option's help.
 // The event numbers have no PSP names.
-void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cFEStateAudioOptions::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case 5: {
         // The PSP build repeats the selection code in both branches.
-        if (widget->getMiscData() == 0 || widget->getMiscData() == 2) {
+        if (pWidget->getMiscData() == 0 || pWidget->getMiscData() == 2) {
         static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
-            mRadioMode = widget->getMiscData();
+            mRadioMode = pWidget->getMiscData();
             static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
             static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
                 ->setRadioMode(mUserNum, mCharID, mRadioMode);
             cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
-        } else if (widget->getMiscData() == 1 || widget->getMiscData() == 3) {
+        } else if (pWidget->getMiscData() == 1 || pWidget->getMiscData() == 3) {
             if (mCreatedRequestList) {
             static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpEmptyBox);
-                mRadioMode = widget->getMiscData();
+                mRadioMode = pWidget->getMiscData();
                 static_cast<cUIIcon*>(mpChecks[mRadioMode])->setElement(mpCheckBox);
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
                     ->setRadioMode(mUserNum, mCharID, mRadioMode);
                 cAudioInterface::bxAudio()->SetMusicMode(mRadioMode);
             }
-        } else if (widget->getMiscData() == 4) {
+        } else if (pWidget->getMiscData() == 4) {
             if (mInStore || mCreatedRequestList) {
                 cFEStateRequestLine* state =
                     new ("cFEStateRequestLine", 0, 0) cFEStateRequestLine(getEngine(), mUserNum, mInStore);
@@ -344,7 +344,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (SSXApp->InGame()) {
             getEngine()->getStateStack()->pop(1);
         } else {
-            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, widget->getMiscData());
+            cUIState* next = getEngine()->getCustomInterface()->getPrevState(this, pWidget->getMiscData());
             if (next != 0) {
                 getEngine()->getStateStack()->push(next);
             }
@@ -359,7 +359,7 @@ void cFEStateAudioOptions::onWidgetEvent(cUIThing* widget, unsigned int event)
         bool editRequestOn = false;
         bool playlistOn = false;
         bool requestLineOn = false;
-        switch (widget->getMiscData()) {
+        switch (pWidget->getMiscData()) {
         case 0:
             help->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIORadioBig"));
             break;
@@ -422,9 +422,9 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__20cFEStateAudioOptionsP7cUIMenuU
 #ifdef SKIP_ASM
 // Menu events 6 on entries 2 to 4 return 0x10 while no request list has been made (entry 4 is allowed in
 // the store); events 8 and 9 return 0.
-int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cFEStateAudioOptions::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (event == cUIMenu::kONNEXT && (index == 2 || index == 3 || index == 4)) {
+    if (Event == cUIMenu::kONNEXT && (index == 2 || index == 3 || index == 4)) {
         if (index == 2 && !mCreatedRequestList) {
             return cUIThing::kERRORSOUND;
         }
@@ -434,7 +434,7 @@ int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
         if (index == 4 && !isInStore() && !mCreatedRequestList) {
             return cUIThing::kERRORSOUND;
         }
-    } else if (event == cUIMenu::kONOPTION || event == cUIMenu::kONMISC) {
+    } else if (Event == cUIMenu::kONOPTION || Event == cUIMenu::kONMISC) {
         return cUIThing::kDONOTHING;
     }
     return cUIThing::kDODEFAULT;
@@ -443,8 +443,8 @@ int cFEStateAudioOptions::onWidgetMenu(cUIMenu* menu, unsigned int event, unsign
 
 INCLUDE_ASM("fe/festatebigradio", __19cFEStateRequestLineP9cUIEnginecb);
 #ifdef SKIP_ASM
-cFEStateRequestLine::cFEStateRequestLine(cUIEngine* engine, char userNum, bool inStore)
-    : cFEState(engine)
+cFEStateRequestLine::cFEStateRequestLine(cUIEngine* pEngine, char userNum, bool inStore)
+    : cFEState(pEngine)
 {
     mHashName = 17;
     mUserNum = userNum;
@@ -532,9 +532,9 @@ void cFEStateRequestLine::onDestroyScreen()
 
 INCLUDE_ASM("fe/festatebigradio", onGainFocus__19cFEStateRequestLineP8cUIState);
 #ifdef SKIP_ASM
-void cFEStateRequestLine::onGainFocus(cUIState* state)
+void cFEStateRequestLine::onGainFocus(cUIState* pPrevState)
 {
-    cFEState::onGainFocus(state);
+    cFEState::onGainFocus(pPrevState);
     mFirstVisibleSong = 0;
     updatePlayList();
     updateCurrentlyPlaying();
@@ -564,102 +564,102 @@ extern const char* gSelectButtonIconName;
 extern const char* gPreviewButtonIconName;
 
 // Keeps the named widgets and sets what they show first: the cost and cash lines only in the store.
-void cFEStateRequestLine::onWidgetCreate(cUIThing* widget)
+void cFEStateRequestLine::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int hash = widget->getHashName();
-    if (hash == GetHashValue32("CurrentSong")) {
-        mpCurSongTitle = static_cast<cUIText*>(widget);
-        static_cast<cUIText*>(widget)->setAsciiString("");
-    } else if (hash == GetHashValue32("CurrentArtist")) {
-        mpCurSongArtist = static_cast<cUIText*>(widget);
-        static_cast<cUIText*>(widget)->setAsciiString("");
-    } else if (hash == GetHashValue32("helptext")) {
-        mpHelpText = static_cast<cUIText*>(widget);
-    } else if (hash == GetHashValue32("arr_up")) {
-        mpArrowUp = widget;
-    } else if (hash == GetHashValue32("arr_down")) {
-        mpArrowDown = widget;
-    } else if (hash == GetHashValue32("num_songs")) {
-        widget->setVisible(false);
-    } else if (hash == GetHashValue32("song list")) {
+    unsigned int hashName = pWidget->getHashName();
+    if (hashName == GetHashValue32("CurrentSong")) {
+        mpCurSongTitle = static_cast<cUIText*>(pWidget);
+        static_cast<cUIText*>(pWidget)->setAsciiString("");
+    } else if (hashName == GetHashValue32("CurrentArtist")) {
+        mpCurSongArtist = static_cast<cUIText*>(pWidget);
+        static_cast<cUIText*>(pWidget)->setAsciiString("");
+    } else if (hashName == GetHashValue32("helptext")) {
+        mpHelpText = static_cast<cUIText*>(pWidget);
+    } else if (hashName == GetHashValue32("arr_up")) {
+        mpArrowUp = pWidget;
+    } else if (hashName == GetHashValue32("arr_down")) {
+        mpArrowDown = pWidget;
+    } else if (hashName == GetHashValue32("num_songs")) {
+        pWidget->setVisible(false);
+    } else if (hashName == GetHashValue32("song list")) {
         const unsigned short* format =
             SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNSongsInList"));
         unsigned short* text = new ("cFEStateRequestLine", 0x100, 0) unsigned short[USTR_length(format) + 5];
         sprintf(text, format, getNumSongsInPlaylist());
-        mpNumSongs = static_cast<cUIText*>(widget);
-        static_cast<cUIText*>(widget)->setUnicodeString(text);
+        mpNumSongs = static_cast<cUIText*>(pWidget);
+        static_cast<cUIText*>(pWidget)->setUnicodeString(text);
         if (text != 0) {
             delete[] text;
         }
-    } else if (hash == GetHashValue32("singer")) {
-        widget->setVisible(false);
-    } else if (hash == GetHashValue32("song by")) {
-        mpArtist = static_cast<cUIText*>(widget);
-        widget->setVisible(false);
-    } else if (hash == GetHashValue32("cost")) {
+    } else if (hashName == GetHashValue32("singer")) {
+        pWidget->setVisible(false);
+    } else if (hashName == GetHashValue32("song by")) {
+        mpArtist = static_cast<cUIText*>(pWidget);
+        pWidget->setVisible(false);
+    } else if (hashName == GetHashValue32("cost")) {
         if (!mInStore) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-        mpCostText = static_cast<cUIText*>(widget);
-    } else if (hash == GetHashValue32("cost_answer")) {
-        mpCost = static_cast<cUIText*>(widget);
-        static_cast<cUIText*>(widget)->setAsciiString("");
+        mpCostText = static_cast<cUIText*>(pWidget);
+    } else if (hashName == GetHashValue32("cost_answer")) {
+        mpCost = static_cast<cUIText*>(pWidget);
+        static_cast<cUIText*>(pWidget)->setAsciiString("");
         if (!mInStore) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-    } else if (hash == GetHashValue32("you have")) {
+    } else if (hashName == GetHashValue32("you have")) {
         if (!mInStore) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-    } else if (hash == GetHashValue32("you have_answer")) {
-        mpCash = static_cast<cUIText*>(widget);
+    } else if (hashName == GetHashValue32("you have_answer")) {
+        mpCash = static_cast<cUIText*>(pWidget);
         mpCash->setAsciiString(getDollarString(mMoney));
         if (!mInStore) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-    } else if (hash == GetHashValue32("free songs")) {
+    } else if (hashName == GetHashValue32("free songs")) {
         if (!mInStore || getNumOwnedSongs() >= 6) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-    } else if (hash == GetHashValue32("Menu0000")) {
-        mpRadioMenu = static_cast<cUIMenu*>(widget);
-    } else if (hash == GetHashValue32("btext_select")) {
-        mpSelectButtonText = static_cast<cUIText*>(widget);
-        widget->setVisible(false);
-    } else if (hash == GetHashValue32("btext_preview")) {
-        mpPreviewButtonText = static_cast<cUIText*>(widget);
-        widget->setVisible(true);
-    } else if (hash == GetHashValue32(gSelectButtonIconName)) {
-        mpSelectButtonIcon = widget;
+    } else if (hashName == GetHashValue32("Menu0000")) {
+        mpRadioMenu = static_cast<cUIMenu*>(pWidget);
+    } else if (hashName == GetHashValue32("btext_select")) {
+        mpSelectButtonText = static_cast<cUIText*>(pWidget);
+        pWidget->setVisible(false);
+    } else if (hashName == GetHashValue32("btext_preview")) {
+        mpPreviewButtonText = static_cast<cUIText*>(pWidget);
+        pWidget->setVisible(true);
+    } else if (hashName == GetHashValue32(gSelectButtonIconName)) {
+        mpSelectButtonIcon = pWidget;
         mpSelectButtonText->setVisible(false);
-    } else if (hash == GetHashValue32(gPreviewButtonIconName)) {
-        mpPreviewButtonIcon = widget;
-        widget->setVisible(true);
+    } else if (hashName == GetHashValue32(gPreviewButtonIconName)) {
+        mpPreviewButtonIcon = pWidget;
+        pWidget->setVisible(true);
     } else {
         int i;
         for (i = 0; i < 8; i++) {
-            if (hash == GetHashValue32(gSongWidgetNames[i])) {
-                mpSongTitles[i] = static_cast<cUIText*>(widget);
-                widget->setVisible(false);
+            if (hashName == GetHashValue32(gSongWidgetNames[i])) {
+                mpSongTitles[i] = static_cast<cUIText*>(pWidget);
+                pWidget->setVisible(false);
                 break;
             }
-            if (hash == GetHashValue32(gCheckMarkWidgetNames[i])) {
-                mpCheckMarks[i] = static_cast<cUIIcon*>(widget);
-                widget->setVisible(false);
+            if (hashName == GetHashValue32(gCheckMarkWidgetNames[i])) {
+                mpCheckMarks[i] = static_cast<cUIIcon*>(pWidget);
+                pWidget->setVisible(false);
                 break;
             }
         }
         if (i < 8) {
-            widget->setMiscData(i);
+            pWidget->setMiscData(i);
             return;
         }
         for (i = 0; i < 6; i++) {
-            if (hash == GetHashValue32(gFreeSongMarkerNames[i])) {
-                mpFreeSongMarker[i] = widget;
+            if (hashName == GetHashValue32(gFreeSongMarkerNames[i])) {
+                mpFreeSongMarker[i] = pWidget;
                 if (mInStore && 6 - i > getNumOwnedSongs()) {
-                    widget->setVisible(true);
+                    pWidget->setVisible(true);
                 } else {
-                    widget->setVisible(false);
+                    pWidget->setVisible(false);
                 }
             }
         }
@@ -671,17 +671,17 @@ INCLUDE_ASM("fe/festatebigradio", onWidgetEvent__19cFEStateRequestLineP8cUIThing
 #ifdef SKIP_ASM
 // Event 5 toggles an owned song in the playlist (never removing the last one) or offers to buy one in the
 // store; event 6 saves the lists and leaves; event 1 updates the highlighted song's details.
-void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cFEStateRequestLine::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT: {
-        if (mFirstVisibleSong + widget->getMiscData() >= mNumSongs) {
+        if (mFirstVisibleSong + pWidget->getMiscData() >= mNumSongs) {
             return;
         }
-        int song = mSongOrder[mFirstVisibleSong + widget->getMiscData()];
+        int song = mSongOrder[mFirstVisibleSong + pWidget->getMiscData()];
         if (!isSongOwned(song)) {
             if (mInStore) {
                 if (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6) {
@@ -720,7 +720,7 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case cUIState::kONGAINFOCUS: {
-        int song = mSongOrder[mFirstVisibleSong + widget->getMiscData()];
+        int song = mSongOrder[mFirstVisibleSong + pWidget->getMiscData()];
         updateHilightedSongInfo(song);
         updateHelpText(song);
         updateButtonsText(song);
@@ -733,9 +733,9 @@ void cFEStateRequestLine::onWidgetEvent(cUIThing* widget, unsigned int event)
 INCLUDE_ASM("fe/festatebigradio", onWidgetMenu__19cFEStateRequestLineP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Returns 0x10 when a song's check mark may not be toggled; 0x101 is cUIState::onWidgetMenu's result.
-int cFEStateRequestLine::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cFEStateRequestLine::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONNEXT: {
         int song = mSongOrder[mFirstVisibleSong + index];
         if (isOnlySongInPlaylist(song)) {
@@ -780,11 +780,11 @@ INCLUDE_ASM("fe/festatebigradio", onPopupEvent__19cFEStateRequestLineP8cUIStateU
 #ifdef SKIP_ASM
 // Hides behind other popups. When the buy popup (hash 7) closes with a yes, buys the selected song. The event
 // numbers have no PSP names.
-void cFEStateRequestLine::onPopupEvent(cUIState* popup, unsigned int event)
+void cFEStateRequestLine::onPopupEvent(cUIState* pPopup, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case 0x15:
-        if (popup->getHashName() != 7) {
+        if (pPopup->getHashName() != 7) {
             setVisible(false);
         }
         break;
@@ -792,7 +792,7 @@ void cFEStateRequestLine::onPopupEvent(cUIState* popup, unsigned int event)
         if (!isVisible()) {
             setVisible(true);
         }
-        if (popup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(popup)->mAccept) {
+        if (pPopup->getHashName() == 7 && static_cast<cUIStateBuyPopup*>(pPopup)->mAccept) {
             int song = mSongOrder[mFirstVisibleSong + mpRadioMenu->getSelected()->getMiscData()];
             buySong(song);
             updatePlayList();
@@ -812,15 +812,15 @@ INCLUDE_ASM("fe/festatebigradio", generatePlayList__19cFEStateRequestLine);
 // Lists the owned songs first, then the others.
 void cFEStateRequestLine::generatePlayList()
 {
-    int num = 0;
+    int index = 0;
     for (int i = 0; i < mNumSongs; i++) {
         if (isSongOwned(i)) {
-            mSongOrder[num++] = i;
+            mSongOrder[index++] = i;
         }
     }
     for (int j = 0; j < mNumSongs; j++) {
         if (!isSongOwned(j)) {
-            mSongOrder[num++] = j;
+            mSongOrder[index++] = j;
         }
     }
 }
@@ -960,17 +960,17 @@ void cFEStateRequestLine::updatePlayListCounter()
 INCLUDE_ASM("fe/festatebigradio", updateHelpText__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
 // Describes what the button does for the highlighted song.
-void cFEStateRequestLine::updateHelpText(int song)
+void cFEStateRequestLine::updateHelpText(int songIndex)
 {
     if (mpHelpText) {
-        if (isSongOwned(song)) {
-            if (isOnlySongInPlaylist(song)) {
+        if (isSongOwned(songIndex)) {
+            if (isOnlySongInPlaylist(songIndex)) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAudio1SongMin"));
             } else {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOAddRem"));
             }
         } else if (mInStore) {
-            if (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6) {
+            if (mMoney >= getSongCost(songIndex) || getNumOwnedSongs() < 6) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_HELPAUDIOAvailBuy"));
             } else {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_16SaveMoreCarsh"));
@@ -992,31 +992,31 @@ INCLUDE_ASM("fe/festatebigradio", updateButtonsText__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
 // Sets the select button's prompt for the highlighted song, and hides the preview button for songs that
 // can't be previewed in a game.
-void cFEStateRequestLine::updateButtonsText(int song)
+void cFEStateRequestLine::updateButtonsText(int songIndex)
 {
     if (mpSelectButtonText) {
         bool show = false;
         mpSelectButtonText->setAsciiString(" ");
         mpSelectButtonText->setVisible(false);
         mpSelectButtonIcon->setVisible(false);
-        if (isSongOwned(song)) {
+        if (isSongOwned(songIndex)) {
             // isOnlySongInPlaylist written out, the mask cleared in place (DevvyDont's form): the inline gives 97.53%.
             unsigned long rest = mPlaylist;
-            rest &= ~(1UL << song);
+            rest &= ~(1UL << songIndex);
             int only = rest == 0;
             if (!only) {
-                if (isSongSelected(song)) {
+                if (isSongSelected(songIndex)) {
                     show = true;
                     mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNRemSong"));
                 } else {
                     show = true;
                     mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNAddSong"));
                 }
-            } else if (!isSongSelected(song)) {
+            } else if (!isSongSelected(songIndex)) {
                 show = true;
                 mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_BTNAddSong"));
             }
-        } else if (mInStore && (mMoney >= getSongCost(song) || getNumOwnedSongs() < 6)) {
+        } else if (mInStore && (mMoney >= getSongCost(songIndex) || getNumOwnedSongs() < 6)) {
             show = true;
             mpSelectButtonText->setUnicodeStringByID(GetHashValue32("kT_16BuyMusicTracks"));
         }
@@ -1025,7 +1025,7 @@ void cFEStateRequestLine::updateButtonsText(int song)
             mpSelectButtonIcon->setVisible(true);
         }
     }
-    if (SSXApp->InGame() && !isSongOwned(song)) {
+    if (SSXApp->InGame() && !isSongOwned(songIndex)) {
         mpPreviewButtonText->setVisible(false);
         mpPreviewButtonIcon->setVisible(false);
     } else {
@@ -1050,10 +1050,10 @@ INCLUDE_ASM("fe/festatebigradio", updateFreeSongMarkers__19cFEStateRequestLine);
 // In the store, one marker shows for each of the first six songs still to be bought.
 void cFEStateRequestLine::updateFreeSongMarkers()
 {
-    int numOwned = getNumOwnedSongs();
+    int numOwnedSongs = getNumOwnedSongs();
     for (int i = 0; i < 6; i++) {
         if (mpFreeSongMarker[i]) {
-            if (mInStore && numOwned < 6 - i) {
+            if (mInStore && numOwnedSongs < 6 - i) {
                 mpFreeSongMarker[i]->setVisible(true);
             } else {
                 mpFreeSongMarker[i]->setVisible(false);
@@ -1067,11 +1067,11 @@ INCLUDE_ASM("fe/festatebigradio", updateHilightedSongInfo__19cFEStateRequestLine
 #ifdef SKIP_ASM
 // Shows the highlighted song's artist and its price: nothing for an owned song, "free" while fewer than six
 // songs are owned, otherwise the cost (the cost caption only in the store).
-void cFEStateRequestLine::updateHilightedSongInfo(int song)
+void cFEStateRequestLine::updateHilightedSongInfo(int songIndex)
 {
     if (mpArtist) {
         const unsigned short* format = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_OVRCMNSongBy"));
-        const char* artist = getSongArtist(song);
+        const char* artist = getSongArtist(songIndex);
         unsigned short* text = new ("disconnected_from_serverErrorString", 0x100, 0)
             unsigned short[USTR_length(format) + strlen(artist) + 1];
         sprintf(text, format, artist);
@@ -1082,7 +1082,7 @@ void cFEStateRequestLine::updateHilightedSongInfo(int song)
         }
     }
     if (mpCost) {
-        if (isSongOwned(song)) {
+        if (isSongOwned(songIndex)) {
             mpCost->setAsciiString("");
             mpCostText->setVisible(false);
         } else if (getNumOwnedSongs() < 6) {
@@ -1091,7 +1091,7 @@ void cFEStateRequestLine::updateHilightedSongInfo(int song)
                 mpCostText->setVisible(true);
             }
         } else {
-            mpCost->setAsciiString(getDollarString(getSongCost(song)));
+            mpCost->setAsciiString(getDollarString(getSongCost(songIndex)));
             if (mInStore) {
                 mpCostText->setVisible(true);
             }
@@ -1103,25 +1103,25 @@ void cFEStateRequestLine::updateHilightedSongInfo(int song)
 INCLUDE_ASM("fe/festatebigradio", buySong__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
 // Buys the song: the first six songs owned are free.
-void cFEStateRequestLine::buySong(int song)
+void cFEStateRequestLine::buySong(int songIndex)
 {
     bool free = getNumOwnedSongs() >= 6;
     cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-    mMoney = reward->buySong(mUserNum, mCharID, song, free);
-    ownSong(song);
-    selectSong(song);
+    mMoney = reward->buySong(mUserNum, mCharID, songIndex, free);
+    ownSong(songIndex);
+    selectSong(songIndex);
 }
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", showBuyPopup__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
-void cFEStateRequestLine::showBuyPopup(int song)
+void cFEStateRequestLine::showBuyPopup(int songIndex)
 {
     cUIStateBuyPopup* popup = new ("cUIStateBuyPopup", 0, 0) cUIStateBuyPopup(getEngine(), this, mUserNum);
     int numOwned = getNumOwnedSongs();
-    const char* title = getSongTitle(song);
+    const char* title = getSongTitle(songIndex);
     if (numOwned >= 6) {
-        popup->initBuySong(title, getSongCost(song), mMoney);
+        popup->initBuySong(title, getSongCost(songIndex), mMoney);
     } else {
         popup->initBuySongByCredit(title, 6 - numOwned);
     }
@@ -1131,17 +1131,17 @@ void cFEStateRequestLine::showBuyPopup(int song)
 
 INCLUDE_ASM("fe/festatebigradio", getSongTitle__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
-const char* cFEStateRequestLine::getSongTitle(int song)
+const char* cFEStateRequestLine::getSongTitle(int songIndex)
 {
-    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongName(song);
+    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongName(songIndex);
 }
 #endif
 
 INCLUDE_ASM("fe/festatebigradio", getSongArtist__19cFEStateRequestLinei);
 #ifdef SKIP_ASM
-const char* cFEStateRequestLine::getSongArtist(int song)
+const char* cFEStateRequestLine::getSongArtist(int songIndex)
 {
-    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongArtist(song);
+    return cAudioInterface::bxAudio()->GetMusicSys()->GetSongArtist(songIndex);
 }
 #endif
 

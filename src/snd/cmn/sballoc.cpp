@@ -18,14 +18,14 @@ int SNDBANKI_alloc(void)
 
 INCLUDE_ASM("snd/cmn/sballoc", SNDBANKI_getppatch__FP8BANKVER5i);
 #ifdef SKIP_ASM
-void* SNDBANKI_getppatch(BANKVER5* header, int patch)
+void* SNDBANKI_getppatch(BANKVER5* pb, int patnum)
 {
-    if (patch >= header->numpatches) {
+    if (patnum >= pb->numpatches) {
         return 0;
     }
-    if (header->patch[patch] == 0) {
+    if (pb->patch[patnum] == 0) {
         return 0;
     }
-    return (char*)&header->patch[patch] + header->patch[patch];
+    return (char*)&pb->patch[patnum] + pb->patch[patnum];
 }
 #endif

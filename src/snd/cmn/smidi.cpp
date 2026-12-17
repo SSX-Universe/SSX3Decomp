@@ -5,18 +5,18 @@ int lastpartial = 0;
 
 INCLUDE_ASM("snd/cmn/smidi", SNDI_midigetseqindex__Fi);
 #ifdef SKIP_ASM
-int SNDI_midigetseqindex(int handle)
+int SNDI_midigetseqindex(int seqhandle)
 {
     int index;
 
-    if (handle < 0) {
+    if (seqhandle < 0) {
         return -8;
     }
-    index = handle & 0x1F;
+    index = seqhandle & 0x1F;
     if (index >= 16) {
         return -8;
     }
-    if (sndms.ssi[index].seqhandle != handle) {
+    if (sndms.ssi[index].seqhandle != seqhandle) {
         return -8;
     }
     return index;

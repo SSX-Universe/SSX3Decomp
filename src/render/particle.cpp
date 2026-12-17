@@ -15,16 +15,16 @@ int gBlendTable[4] = { 7, 5, 9, 0 };
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM
-void tParticleEmitter::init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force,
+void tParticleEmitter::init(int num, int numblur, float duration, float blurstep, const t4Vector& force,
                             float damp)
 {
-    NumParticles = numParticles;
-    NumBlur = numBlur;
-    TimeStep = endTime * damp / (float)numParticles;
+    NumParticles = num;
+    NumBlur = numblur;
+    TimeStep = duration * damp / (float)num;
     Force = force / damp / damp;
     Damp = damp;
     BlurAlpha = 1.0f / (float)NumBlur;
-    BlurStep = blurStep * damp;
+    BlurStep = blurstep * damp;
     UpperUV = t4Vector::Zero;
     LowerUV = t4Vector(1.0f, 1.0f, 0.0f, 0.0f);
 }
@@ -49,20 +49,20 @@ void tParticleEmitter::randomize()
 
 INCLUDE_ASM("render/particle", setSize__16tParticleEmitterfff);
 #ifdef SKIP_ASM
-void tParticleEmitter::setSize(float size, float finalSize, float sizeRandom)
+void tParticleEmitter::setSize(float startsize, float endsize, float sizerandomness)
 {
-    SizeR = sizeRandom;
-    Size0 = size - sizeRandom * 1.5f;
-    SizeFinalDelta = finalSize - size;
+    SizeR = sizerandomness;
+    Size0 = startsize - sizerandomness * 1.5f;
+    SizeFinalDelta = endsize - startsize;
 }
 #endif
 
 INCLUDE_ASM("render/particle", setLife__16tParticleEmitterff);
 #ifdef SKIP_ASM
-void tParticleEmitter::setLife(float minLife, float maxLife)
+void tParticleEmitter::setLife(float minlife, float maxlife)
 {
-    LifeR = (maxLife - minLife) * Damp;
-    Life0 = minLife * Damp - LifeR;
+    LifeR = (maxlife - minlife) * Damp;
+    Life0 = minlife * Damp - LifeR;
 }
 #endif
 
@@ -100,12 +100,12 @@ void tParticleEmitter::setLine(const t4Vector& start, const t4Vector& end)
 INCLUDE_ASM("render/particle", setPlane__16tParticleEmitterRC8t4VectorN21);
 #ifdef SKIP_ASM
 // Particles start on the plane around center spanned by the two axes.
-void tParticleEmitter::setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1)
+void tParticleEmitter::setPlane(const t4Vector& xc, const t4Vector& d0, const t4Vector& d1)
 {
     float scale = 2.0f;
-    Position = center - (axis0 + axis1) * 3.0f;
-    Xr0 = axis0 * scale;
-    Xr1 = axis1 * scale;
+    Position = xc - (d0 + d1) * 3.0f;
+    Xr0 = d0 * scale;
+    Xr1 = d1 * scale;
 }
 #endif
 
@@ -143,42 +143,42 @@ void tParticleEmitter::setVelocity(const t4Vector& velocity, float spread)
 
 INCLUDE_ASM("render/particle", setVelocity__16tParticleEmitterRC8t4VectorN31);
 #ifdef SKIP_ASM
-void tParticleEmitter::setVelocity(const t4Vector& velocity, const t4Vector& range0, const t4Vector& range1,
-                                   const t4Vector& range2)
+void tParticleEmitter::setVelocity(const t4Vector& v0, const t4Vector& vr0, const t4Vector& vr1,
+                                   const t4Vector& vr2)
 {
-    Vr0 = range0 / Damp;
+    Vr0 = vr0 / Damp;
     float scale = 1.5f;
-    Vr1 = range1 / Damp;
-    Vr2 = range2 / Damp;
-    V0 = velocity / Damp - (Vr0 + Vr1 + Vr2) * scale;
+    Vr1 = vr1 / Damp;
+    Vr2 = vr2 / Damp;
+    V0 = v0 / Damp - (Vr0 + Vr1 + Vr2) * scale;
 }
 #endif
 
 INCLUDE_ASM("render/particle", setColour__16tParticleEmitterRC8t4VectorN31f);
 #ifdef SKIP_ASM
-void tParticleEmitter::setColour(const t4Vector& start, const t4Vector& end, const t4Vector& range0,
-                                 const t4Vector& range1, float duration)
+void tParticleEmitter::setColour(const t4Vector& cstart, const t4Vector& cend, const t4Vector& cr0,
+                                 const t4Vector& cr1, float time)
 {
-    C0 = start - (range0 + range1) * 1.5f;
-    Ct = (end - start) / (duration * Damp);
-    Cr0 = range0;
-    Cr1 = range1;
+    C0 = cstart - (cr0 + cr1) * 1.5f;
+    Ct = (cend - cstart) / (time * Damp);
+    Cr0 = cr0;
+    Cr1 = cr1;
 }
 #endif
 
 INCLUDE_ASM("render/particle", setTime__16tParticleEmitterf);
 #ifdef SKIP_ASM
-void tParticleEmitter::setTime(float time)
+void tParticleEmitter::setTime(float t)
 {
-    EndTime = time * Damp;
+    EndTime = t * Damp;
 }
 #endif
 
 INCLUDE_ASM("render/particle", step__16tParticleEmitterf);
 #ifdef SKIP_ASM
-void tParticleEmitter::step(float time)
+void tParticleEmitter::step(float dt)
 {
-    EndTime += time * Damp;
+    EndTime += dt * Damp;
 }
 #endif
 
@@ -195,9 +195,9 @@ INCLUDE_ASM("render/particle", stepContinous__16tParticleEmitterf);
 #ifdef SKIP_ASM
 // Steps time, then replaces each particle that ran out: moves the emitter on and re-seeds. The loop test is
 // written out in front of the body (retail copies it); nextRand returns the new seed, which keeps $f0 busy at the exit test.
-void tParticleEmitter::stepContinous(float time)
+void tParticleEmitter::stepContinous(float dt)
 {
-    step(time);
+    step(dt);
     for (;;) {
         float timeStep = TimeStep;
         float endTime = EndTime;
@@ -223,20 +223,20 @@ INCLUDE_ASM("render/particle", calcBoundBox__16tParticleEmitterR9tBoundBox);
 // A box round every particle the emitter can make over its life: the spawn box (the random seeds are in [1, 2)),
 // moved along each corner's path to the end of the longest life (the drag time capped at 2.7) and to each axis's
 // turning point, where the drag curve stops the motion, when that comes first.
-void tParticleEmitter::calcBoundBox(tBoundBox& box)
+void tParticleEmitter::calcBoundBox(tBoundBox& bb)
 {
     float lifeA = Life0 + LifeR;
     float lifeB = Life0 + LifeR * 2.0f;
     float life = lifeA > lifeB ? lifeA : lifeB;
 
-    box.MinPoint = box.MaxPoint = Position + Xr0 + Xr1;
-    box.add(Position + Xr0 * 2.0f + Xr1);
-    box.add(Position + Xr0 + Xr1 * 2.0f);
-    box.add(Position + Xr0 * 2.0f + Xr1 * 2.0f);
-    box.add(Position + Xr0 * 2.0f + Xr1 + Xi * static_cast<float>(NumParticles));
-    box.add(Position + Xr0 + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
-    box.add(Position + Xr0 * 2.0f + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
-    tBoundBox start = box;
+    bb.MinPoint = bb.MaxPoint = Position + Xr0 + Xr1;
+    bb.add(Position + Xr0 * 2.0f + Xr1);
+    bb.add(Position + Xr0 + Xr1 * 2.0f);
+    bb.add(Position + Xr0 * 2.0f + Xr1 * 2.0f);
+    bb.add(Position + Xr0 * 2.0f + Xr1 + Xi * static_cast<float>(NumParticles));
+    bb.add(Position + Xr0 + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
+    bb.add(Position + Xr0 * 2.0f + Xr1 * 2.0f + Xi * static_cast<float>(NumParticles));
+    tBoundBox start = bb;
 
     tBoundBox velocity;
     velocity.MinPoint = velocity.MaxPoint = V0 + Vr0 + Vr1 + Vr2;
@@ -254,10 +254,10 @@ void tParticleEmitter::calcBoundBox(tBoundBox& box)
     // is t * (0.113 * t - 0.73).
     {
         float drag = (life <? 2.7f) * ((life <? 2.7f) * 0.113f + -0.73f);
-        box.add(start.MinPoint + Force * life + offsetMax * drag);
-        box.add(start.MinPoint + Force * life + offsetMin * drag);
-        box.add(start.MaxPoint + Force * life + offsetMax * drag);
-        box.add(start.MaxPoint + Force * life + offsetMin * drag);
+        bb.add(start.MinPoint + Force * life + offsetMax * drag);
+        bb.add(start.MinPoint + Force * life + offsetMin * drag);
+        bb.add(start.MaxPoint + Force * life + offsetMax * drag);
+        bb.add(start.MaxPoint + Force * life + offsetMin * drag);
     }
 
     float turnX0 = (Force.x / (velocity.MinPoint.x - Force.x) - -0.73f) * (1.0f / (2.0f * 0.113f));
@@ -270,60 +270,60 @@ void tParticleEmitter::calcBoundBox(tBoundBox& box)
         turnX0 = turnX0 <? 2.7f;
         {
             float drag = turnX0 * (turnX0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnX0 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnX0 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnX0 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnX0 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnX0 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnX0 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnX0 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnX0 + offsetMin * drag);
         }
     }
     if (turnX1 > 0.0f) {
         turnX1 = turnX1 <? 2.7f;
         {
             float drag = turnX1 * (turnX1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnX1 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnX1 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnX1 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnX1 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnX1 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnX1 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnX1 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnX1 + offsetMin * drag);
         }
     }
     if (turnY0 > 0.0f) {
         turnY0 = turnY0 <? 2.7f;
         {
             float drag = turnY0 * (turnY0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnY0 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnY0 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnY0 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnY0 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnY0 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnY0 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnY0 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnY0 + offsetMin * drag);
         }
     }
     if (turnY1 > 0.0f) {
         turnY1 = turnY1 <? 2.7f;
         {
             float drag = turnY1 * (turnY1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnY1 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnY1 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnY1 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnY1 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnY1 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnY1 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnY1 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnY1 + offsetMin * drag);
         }
     }
     if (turnZ0 > 0.0f) {
         turnZ0 = turnZ0 <? 2.7f;
         {
             float drag = turnZ0 * (turnZ0 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnZ0 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnZ0 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnZ0 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnZ0 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnZ0 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnZ0 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnZ0 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnZ0 + offsetMin * drag);
         }
     }
     if (turnZ1 > 0.0f) {
         turnZ1 = turnZ1 <? 2.7f;
         {
             float drag = turnZ1 * (turnZ1 * 0.113f + -0.73f);
-            box.add(start.MinPoint + Force * turnZ1 + offsetMax * drag);
-            box.add(start.MinPoint + Force * turnZ1 + offsetMin * drag);
-            box.add(start.MaxPoint + Force * turnZ1 + offsetMax * drag);
-            box.add(start.MaxPoint + Force * turnZ1 + offsetMin * drag);
+            bb.add(start.MinPoint + Force * turnZ1 + offsetMax * drag);
+            bb.add(start.MinPoint + Force * turnZ1 + offsetMin * drag);
+            bb.add(start.MaxPoint + Force * turnZ1 + offsetMax * drag);
+            bb.add(start.MaxPoint + Force * turnZ1 + offsetMin * drag);
         }
     }
 }
@@ -342,49 +342,49 @@ INCLUDE_ASM("render/particle", setupEmitter__16tParticleEmitterRC8t4MatrixPC13tP
 #ifdef SKIP_ASM
 // Sets the emitter up from a particle effect's data, in the space of transform. A seed below 0 picks random seeds;
 // otherwise it becomes SeedX0. An effect with a negative Duration starts at its average life.
-void tParticleEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* data, tBoundBox& box,
+void tParticleEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* particleData, tBoundBox& boundBox,
                                     float seed)
 {
-    setSize(data->Size, data->SizeFinal, data->SizeR);
-    setLife(data->Life - data->LifeR * 0.5f, data->Life + data->LifeR * 0.5f);
+    setSize(particleData->Size, particleData->SizeFinal, particleData->SizeR);
+    setLife(particleData->Life - particleData->LifeR * 0.5f, particleData->Life + particleData->LifeR * 0.5f);
     if (seed < 0.0f) {
         randomize();
     } else {
         SeedX0 = seed;
     }
     stopMotion();
-    Position = transform * t4Vector(data->OffX, data->OffY, data->OffZ, 1.0f);
-    Xr0 = transform * t4Vector(data->R0X, data->R0Y, data->R0Z, 0.0f);
-    Xr1 = transform * t4Vector(data->R1X, data->R1Y, data->R1Z, 0.0f);
+    Position = transform * t4Vector(particleData->OffX, particleData->OffY, particleData->OffZ, 1.0f);
+    Xr0 = transform * t4Vector(particleData->R0X, particleData->R0Y, particleData->R0Z, 0.0f);
+    Xr1 = transform * t4Vector(particleData->R1X, particleData->R1Y, particleData->R1Z, 0.0f);
     Position -= (Xr0 + Xr1) * 1.5f;
-    V0 = transform * t4Vector(data->VelX, data->VelY, data->VelZ, 0.0f) / data->Damp;
-    Vr0 = transform * t4Vector(data->R0VX, data->R0VY, data->R0VZ, 0.0f) / data->Damp;
-    Vr1 = transform * t4Vector(data->R1VX, data->R1VY, data->R1VZ, 0.0f) / data->Damp;
-    Vr2 = transform * t4Vector(data->R2VX, data->R2VY, data->R2VZ, 0.0f) / data->Damp;
+    V0 = transform * t4Vector(particleData->VelX, particleData->VelY, particleData->VelZ, 0.0f) / particleData->Damp;
+    Vr0 = transform * t4Vector(particleData->R0VX, particleData->R0VY, particleData->R0VZ, 0.0f) / particleData->Damp;
+    Vr1 = transform * t4Vector(particleData->R1VX, particleData->R1VY, particleData->R1VZ, 0.0f) / particleData->Damp;
+    Vr2 = transform * t4Vector(particleData->R2VX, particleData->R2VY, particleData->R2VZ, 0.0f) / particleData->Damp;
     V0 -= (Vr0 + Vr1 + Vr2) * 1.5f;
-    setColour(128.0f * t4Vector(data->StartColR, data->StartColG, data->StartColB, data->StartColA),
-              128.0f * t4Vector(data->EndColR, data->EndColG, data->EndColB, data->EndColA),
-              128.0f * t4Vector(data->R0R, data->R0G, data->R0B, data->R0A),
-              128.0f * t4Vector(data->R1R, data->R1G, data->R1B, data->R1A), data->Life + data->LifeR * 0.5f);
-    setTime(data->Duration < 0.0f ? data->Life + data->LifeR * 0.5f : 0.0f);
-    calcBoundBox(box);
+    setColour(128.0f * t4Vector(particleData->StartColR, particleData->StartColG, particleData->StartColB, particleData->StartColA),
+              128.0f * t4Vector(particleData->EndColR, particleData->EndColG, particleData->EndColB, particleData->EndColA),
+              128.0f * t4Vector(particleData->R0R, particleData->R0G, particleData->R0B, particleData->R0A),
+              128.0f * t4Vector(particleData->R1R, particleData->R1G, particleData->R1B, particleData->R1A), particleData->Life + particleData->LifeR * 0.5f);
+    setTime(particleData->Duration < 0.0f ? particleData->Life + particleData->LifeR * 0.5f : 0.0f);
+    calcBoundBox(boundBox);
 }
 #endif
 
 INCLUDE_ASM("render/particle", setupEmitter__14cStaticEmitterRC8t4MatrixPC13tParticleData);
 #ifdef SKIP_ASM
-void cStaticEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* data)
+void cStaticEmitter::setupEmitter(const t4Matrix& transform, const tParticleData* particleData)
 {
-    mNumFlipTextures = data->NumFlipTextures;
-    mFlipTextureRate = data->FlipTextureRate;
-    TextureId = data->TextureId;
-    BlendMode = data->BlendMode;
+    mNumFlipTextures = particleData->NumFlipTextures;
+    mFlipTextureRate = particleData->FlipTextureRate;
+    TextureId = particleData->TextureId;
+    BlendMode = particleData->BlendMode;
     // The emitter lasts until its last particle dies.
-    Duration = data->Duration < 0.0f ? data->Duration : data->Duration + data->Life + data->LifeR * 0.5f;
-    float endTime = data->Duration >= 0.0f ? data->Duration : data->Life + data->LifeR * 0.5f;
-    Emitter.init(data->NumParticles, data->NumBlur, endTime, data->BlurStep,
-                 t4Vector(data->ForceX, data->ForceY, data->ForceZ, 0.0f), data->Damp);
-    Emitter.setupEmitter(transform, data, BoundBox, -1.0f);
+    Duration = particleData->Duration < 0.0f ? particleData->Duration : particleData->Duration + particleData->Life + particleData->LifeR * 0.5f;
+    float endTime = particleData->Duration >= 0.0f ? particleData->Duration : particleData->Life + particleData->LifeR * 0.5f;
+    Emitter.init(particleData->NumParticles, particleData->NumBlur, endTime, particleData->BlurStep,
+                 t4Vector(particleData->ForceX, particleData->ForceY, particleData->ForceZ, 0.0f), particleData->Damp);
+    Emitter.setupEmitter(transform, particleData, BoundBox, -1.0f);
 }
 #endif
 
@@ -411,7 +411,7 @@ cStaticEmitter::~cStaticEmitter()
 INCLUDE_ASM("render/particle", update__14cStaticEmitterf);
 #ifdef SKIP_ASM
 // Moves the particles on a tick (a negative duration never runs out) and advances the flipbook texture.
-void cStaticEmitter::update(float elapsed)
+void cStaticEmitter::update(float dt)
 {
     if (Duration == 0.0f) {
         return;
@@ -425,7 +425,7 @@ void cStaticEmitter::update(float elapsed)
             Duration = 0.0f;
         }
     }
-    mCurrentFlipTexture += mFlipTextureRate * elapsed;
+    mCurrentFlipTexture += mFlipTextureRate * dt;
     if (static_cast<int>(mCurrentFlipTexture) >= mNumFlipTextures) {
         mCurrentFlipTexture = 0.0f;
     }
@@ -435,10 +435,10 @@ void cStaticEmitter::update(float elapsed)
 
 INCLUDE_ASM("render/particle", render__14cStaticEmitterRC9tBoundBoxRC8t4Vector);
 #ifdef SKIP_ASM
-void cStaticEmitter::render(const tBoundBox& box, const t4Vector& position)
+void cStaticEmitter::render(const tBoundBox& bbox, const t4Vector& pos)
 {
-    BoundBox = box;
-    Emitter.Position = position;
+    BoundBox = bbox;
+    Emitter.Position = pos;
     render();
 }
 #endif
@@ -530,7 +530,7 @@ void cBaseClass_DynamicEmitter::Allocate()
 
 INCLUDE_ASM("render/particle", purge__25cBaseClass_DynamicEmitterb);
 #ifdef SKIP_ASM
-void cBaseClass_DynamicEmitter::purge(bool full)
+void cBaseClass_DynamicEmitter::purge(bool resetEmitter)
 {
     if (m_positions)
     {
@@ -542,7 +542,7 @@ void cBaseClass_DynamicEmitter::purge(bool full)
         delete[] m_velocities;
         m_velocities = 0;
     }
-    if (full)
+    if (resetEmitter)
     {
         m_numSubEmitters = -1;
         m_initialized = false;
@@ -579,10 +579,10 @@ static inline float emitterCeil(float x)
 }
 
 // One sub-emitter is restarted each 60th of a second, so there is one for each frame a particle batch lives.
-void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float time)
+void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* particleData, float seed)
 {
-    mNumFlipTextures = data->NumFlipTextures;
-    mFlipTextureRate = data->FlipTextureRate;
+    mNumFlipTextures = particleData->NumFlipTextures;
+    mFlipTextureRate = particleData->FlipTextureRate;
     if (mNumFlipTextures >= 2) {
         float frame = mNumFlipTextures;
         frame *= frand(1.0f);
@@ -590,13 +590,13 @@ void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float ti
     } else {
         mCurrentFlipTexture = 0.0f;
     }
-    TextureId = data->TextureId;
-    BlendMode = data->BlendMode;
-    Duration = data->Duration < 0.0f ? data->Duration : data->Duration + data->Life + data->LifeR * 0.5f;
-    float life = data->Duration;
+    TextureId = particleData->TextureId;
+    BlendMode = particleData->BlendMode;
+    Duration = particleData->Duration < 0.0f ? particleData->Duration : particleData->Duration + particleData->Life + particleData->LifeR * 0.5f;
+    float life = particleData->Duration;
     bool resized = false;
     if (!(life >= 0.0f)) {
-        life = data->Life + data->LifeR * 0.5f;
+        life = particleData->Life + particleData->LifeR * 0.5f;
     }
     float frames = life * 60.0f;
     if (m_numSubEmitters != static_cast<int>(emitterCeil(frames))) {
@@ -606,11 +606,11 @@ void cBaseClass_DynamicEmitter::setupEmitter(const tParticleData* data, float ti
     m_currPosition = t4Vector::Zero;
     m_currVelocity = t4Vector::Zero;
     m_currColour = t4Vector::Zero;
-    float endTime = data->Duration >= 0.0f ? data->Duration : data->Life + data->LifeR * 0.5f;
-    m_emitter.init(data->NumParticles * m_numSubEmitters, data->NumBlur,
-                   endTime, data->BlurStep,
-                   t4Vector(data->ForceX, data->ForceY, data->ForceZ, 0.0f), data->Damp);
-    m_emitter.setupEmitter(t4Matrix::Identity, data, m_boundBox, time);
+    float endTime = particleData->Duration >= 0.0f ? particleData->Duration : particleData->Life + particleData->LifeR * 0.5f;
+    m_emitter.init(particleData->NumParticles * m_numSubEmitters, particleData->NumBlur,
+                   endTime, particleData->BlurStep,
+                   t4Vector(particleData->ForceX, particleData->ForceY, particleData->ForceZ, 0.0f), particleData->Damp);
+    m_emitter.setupEmitter(t4Matrix::Identity, particleData, m_boundBox, seed);
     if (resized) {
         purge(false);
         Allocate();
@@ -629,18 +629,18 @@ INCLUDE_ASM("render/particle", updateBASE__25cBaseClass_DynamicEmitterPC8t4Vecto
 #ifdef SKIP_ASM
 // Restarts the next sub-emitter at the given (or last) position and velocity. The velocity's w is the
 // sub-emitter's life state (0 while disabled), and m_enabledCount counts the live ones.
-void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled,
-                                           float time)
+void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vector* velocity, bool enable,
+                                           float dt)
 {
     if (!m_enabled) {
         return;
     }
     bool wasEnabled = m_velocities[m_subEmitterId].w > 0.0f;
     if (wasEnabled) {
-        if (!enabled) {
+        if (!enable) {
             m_enabledCount--;
         }
-    } else if (enabled) {
+    } else if (enable) {
         m_enabledCount++;
     }
     if (position != 0) {
@@ -656,11 +656,11 @@ void cBaseClass_DynamicEmitter::updateBASE(const t4Vector* position, const t4Vec
     m_positions[m_subEmitterId] = *position;
     m_positions[m_subEmitterId].w = 0.0f;
     m_velocities[m_subEmitterId] = *velocity;
-    m_velocities[m_subEmitterId].w = enabled ? frand(1.0f) + 1.0f : 0.0f;
+    m_velocities[m_subEmitterId].w = enable ? frand(1.0f) + 1.0f : 0.0f;
     if (--m_subEmitterId < 0) {
         m_subEmitterId = m_numSubEmitters - 1;
     }
-    mCurrentFlipTexture += mFlipTextureRate * time;
+    mCurrentFlipTexture += mFlipTextureRate * dt;
     if (static_cast<int>(mCurrentFlipTexture) >= mNumFlipTextures) {
         mCurrentFlipTexture = 0.0f;
     }
@@ -711,7 +711,7 @@ void cBaseClass_DynamicEmitter::readFromReplayFrame(cBxReplayFrame* frame)
 INCLUDE_ASM("render/particle", render__15cDynamicEmitter12eGMDrawLayer);
 #ifdef SKIP_ASM
 // Draws the particles with the emitter's own draw state, if it has any and its texture is loaded.
-void cDynamicEmitter::render(eGMDrawLayer layer)
+void cDynamicEmitter::render(eGMDrawLayer drawLayer)
 {
     if (m_enabled && m_enabledCount) {
         cGraphicsMan* graphics = GrMan;
@@ -719,7 +719,7 @@ void cDynamicEmitter::render(eGMDrawLayer layer)
         if (textureId >= 0) {
             // sDrawState::blendMode and setDrawLayer written out, as in cDynamicColourEmitter::render.
             mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
-            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0);
+            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((drawLayer << 5) & 0x3E0);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();
             graphics->SetDrawState(mDrawState);
@@ -760,14 +760,14 @@ void cDynamicColourEmitter::Allocate()
 
 INCLUDE_ASM("render/particle", purge__21cDynamicColourEmitterb);
 #ifdef SKIP_ASM
-void cDynamicColourEmitter::purge(bool full)
+void cDynamicColourEmitter::purge(bool resetEmitter)
 {
     if (m_colours)
     {
         delete[] m_colours;
         m_colours = 0;
     }
-    cBaseClass_DynamicEmitter::purge(full);
+    cBaseClass_DynamicEmitter::purge(resetEmitter);
 }
 #endif
 
@@ -786,7 +786,7 @@ void cDynamicColourEmitter::reset()
 INCLUDE_ASM("render/particle", render__21cDynamicColourEmitter12eGMDrawLayer);
 #ifdef SKIP_ASM
 // Draws the particles with the emitter's own draw state, if it has any and its texture is loaded.
-void cDynamicColourEmitter::render(eGMDrawLayer layer)
+void cDynamicColourEmitter::render(eGMDrawLayer drawLayer)
 {
     if (m_enabled && m_enabledCount) {
         cGraphicsMan* graphics = GrMan;
@@ -795,7 +795,7 @@ void cDynamicColourEmitter::render(eGMDrawLayer layer)
             // sDrawState::blendMode and setDrawLayer written out: through the inline methods retail's load order
             // does not come out.
             mDrawState.Unknown0[1] = (mDrawState.Unknown0[1] & ~0x7C) | ((gBlendTable[BlendMode] << 2) & 0x7C);
-            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((layer << 5) & 0x3E0);
+            mDrawState.Unknown8 = (mDrawState.Unknown8 & ~0x3E0) | ((drawLayer << 5) & 0x3E0);
             mDrawState.m_textureState.m_texid[0] = textureId;
             graphics->PushDrawState();
             graphics->SetDrawState(mDrawState);
@@ -810,7 +810,7 @@ INCLUDE_ASM("render/particle", update__21cDynamicColourEmitterPC8t4VectorN21bf);
 #ifdef SKIP_ASM
 // Stores the next particle's colour as clamped bytes, then runs the base update.
 void cDynamicColourEmitter::update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour,
-                                   bool enabled, float time)
+                                   bool enable, float dt)
 {
     if (colour != 0) {
         m_currColour = *colour;
@@ -829,7 +829,7 @@ void cDynamicColourEmitter::update(const t4Vector* position, const t4Vector* vel
     float blueScaled = colour->z * 255.0f;
     float blue = blueScaled >= 0.0f ? (blueScaled <? 255.0f) : 0.0f;
     m_colours[m_subEmitterId].b = static_cast<int>(blue);
-    updateBASE(position, velocity, enabled, time);
+    updateBASE(position, velocity, enable, dt);
 }
 #endif
 

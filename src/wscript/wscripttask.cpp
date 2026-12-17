@@ -237,19 +237,19 @@ void cWScriptTask::taskEnd()
 
 INCLUDE_ASM("wscript/wscripttask", writeToReplayFrame__12cWScriptTaskP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWScriptTask::writeToReplayFrame(cReplayFramePtr* frame)
+void cWScriptTask::writeToReplayFrame(cReplayFramePtr* data)
 {
-    const cWScriptTaskState* state = this;
-    frame->write(reinterpret_cast<const char*>(state), sizeof(cWScriptTaskState));
+    const cWScriptTaskState* r = this;
+    data->write(reinterpret_cast<const char*>(r), sizeof(cWScriptTaskState));
 }
 #endif
 
 INCLUDE_ASM("wscript/wscripttask", readFromReplayFrame__12cWScriptTaskP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWScriptTask::readFromReplayFrame(cReplayFramePtr* frame)
+void cWScriptTask::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cWScriptTaskState* state = this;
-    frame->read(reinterpret_cast<char*>(state), sizeof(cWScriptTaskState));
+    cWScriptTaskState* r = this;
+    data->read(reinterpret_cast<char*>(r), sizeof(cWScriptTaskState));
 }
 #endif
 

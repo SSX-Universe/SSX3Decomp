@@ -56,7 +56,7 @@ int SNDPLATFORM_packetoverhead()
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplaycreate__FiPv);
 #ifdef SKIP_ASM
-int SNDPLATFORM_packetplaycreate(int handle, void* mem)
+int SNDPLATFORM_packetplaycreate(int pktchan, void* pmem)
 {
     return 0;
 }
@@ -64,7 +64,7 @@ int SNDPLATFORM_packetplaycreate(int handle, void* mem)
 
 INCLUDE_ASM("snd/ps2/snddrv_tail", SNDPLATFORM_packetplaydestroy__Fi);
 #ifdef SKIP_ASM
-int SNDPLATFORM_packetplaydestroy(int handle)
+int SNDPLATFORM_packetplaydestroy(int pktchan)
 {
     return 0;
 }

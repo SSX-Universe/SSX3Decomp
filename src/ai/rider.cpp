@@ -174,9 +174,9 @@ INCLUDE_ASM("ai/rider", riderLoaderCmp__FPCvT0);
 #ifdef SKIP_ASM
 // qsort comparator for the rider part loaders' tRiderLoader lists (populateMdlLoadList, populateTexLoadList):
 // a case-insensitive compare of the file names they start with (PSP name).
-int riderLoaderCmp(const void* a, const void* b)
+int riderLoaderCmp(const void* p0, const void* p1)
 {
-    return strcasecmp(static_cast<const char*>(a), static_cast<const char*>(b));
+    return strcasecmp(static_cast<const char*>(p0), static_cast<const char*>(p1));
 }
 #endif
 
@@ -381,10 +381,10 @@ bool cRider::isSafeToDelete()
 INCLUDE_ASM("ai/rider", parsePartsFromBuf__6cRiderPv);
 #ifdef SKIP_ASM
 // Adds the model parts of the rider's bolt-ons, at each LOD that names one, from the MDF archive in buf.
-void cRider::parsePartsFromBuf(void* buf)
+void cRider::parsePartsFromBuf(void* pData)
 {
     cMdfArchive archive;
-    archive.attachArchive(buf);
+    archive.attachArchive(pData);
 
     tCharBolt* bolts[50];
     int count = getEquippedBolts(bolts);
@@ -406,9 +406,9 @@ void cRider::parsePartsFromBuf(void* buf)
 INCLUDE_ASM("ai/rider", initOnce__6cRiderb);
 #ifdef SKIP_ASM
 // Starts loading the rider; unless asynchronous, waits until the load is complete (LoadingState 7).
-void cRider::initOnce(bool async)
+void cRider::initOnce(bool LoadAsync)
 {
-    if (async) {
+    if (LoadAsync) {
         loadRider();
     } else {
         while (LoadingState != RIDER_LOADED) {
@@ -1047,9 +1047,9 @@ void cRider::putAtDropOffBC()
 INCLUDE_ASM("ai/rider", putAtStartpoint__6cRideri14tPathStartType);
 #ifdef SKIP_ASM
 // Puts the rider on a path start point, facing along it, and resets its state.
-void cRider::putAtStartpoint(int index, tPathStartType type)
+void cRider::putAtStartpoint(int StartpointID, tPathStartType StartpointType)
 {
-    tPathStartpoint* start = gPaths.getStartpoint(type, index);
+    tPathStartpoint* start = gPaths.getStartpoint(StartpointType, StartpointID);
     t4Vector position(start->Pos.x, start->Pos.y, start->Pos.z, 1.0f);
     t4Vector direction(start->Dir.x, start->Dir.y, start->Dir.z, 1.0f);
     RiderMetrix->evReset(true);
@@ -1063,14 +1063,14 @@ INCLUDE_ASM("ai/rider", cleanupAfterPutAt__6cRiderb);
 #ifdef SKIP_ASM
 // Starts the rider moving forward at 30 km/h after a putAt and resets the world scripts; on a reset it also
 // snaps the first view's camera.
-void cRider::cleanupAfterPutAt(bool reset)
+void cRider::cleanupAfterPutAt(bool resetCamera)
 {
     t4Vector front = Transform.getYAxis();
     RiderAnim->getCurrentAnimSequence(kSEQR_Body)->TimeScale = 0.0f;
     Velocity = front * (30.0f * (100.0f / 3.6f));
     Velocity.z = 0.0f;
     RiderHandler->resetRiderFX();
-    if (reset) {
+    if (resetCamera) {
         SSXApp->Game->ViewMan->getView(0)->Controller->snap(getAIIndex());
     }
     cWScriptMan::TheWScriptMan->eventReset();
@@ -1104,37 +1104,37 @@ INCLUDE_ASM("ai/rider", updateBoundBox__6cRiderP8t4Vector);
 #ifdef SKIP_ASM
 // Rebuilds BoundBox around the eight corners of a 300 x 200 x 300 box about the position (the rider's own by
 // default), aligned to the rider's axes, and centres BoundSphere there.
-void cRider::updateBoundBox(t4Vector* pos)
+void cRider::updateBoundBox(t4Vector* pRiderPos)
 {
     t4Vector up = getUp();
     t4Vector side = Transform.getXAxis(); // the inline getSide (cRider::getSide has an out-of-line copy)
     t4Vector front = getFront();
     float length = 150.0f;
     float width = 100.0f;
-    if (!pos) {
-        pos = &Orientation.P;
+    if (!pRiderPos) {
+        pRiderPos = &Orientation.P;
     }
 
-    BoundBox.MinPoint = BoundBox.MaxPoint = *pos;
-    BoundBox.add(*pos + front * length + side * width + up * 250.0f);
-    BoundBox.add(*pos + front * length + side * width - up * 50.0f);
-    BoundBox.add(*pos + front * length - side * width + up * 250.0f);
-    BoundBox.add(*pos + front * length - side * width - up * 50.0f);
-    BoundBox.add(*pos - front * length + side * width + up * 250.0f);
-    BoundBox.add(*pos - front * length + side * width - up * 50.0f);
-    BoundBox.add(*pos - front * length - side * width + up * 250.0f);
-    BoundBox.add(*pos - front * length - side * width - up * 50.0f);
+    BoundBox.MinPoint = BoundBox.MaxPoint = *pRiderPos;
+    BoundBox.add(*pRiderPos + front * length + side * width + up * 250.0f);
+    BoundBox.add(*pRiderPos + front * length + side * width - up * 50.0f);
+    BoundBox.add(*pRiderPos + front * length - side * width + up * 250.0f);
+    BoundBox.add(*pRiderPos + front * length - side * width - up * 50.0f);
+    BoundBox.add(*pRiderPos - front * length + side * width + up * 250.0f);
+    BoundBox.add(*pRiderPos - front * length + side * width - up * 50.0f);
+    BoundBox.add(*pRiderPos - front * length - side * width + up * 250.0f);
+    BoundBox.add(*pRiderPos - front * length - side * width - up * 50.0f);
 
-    BoundSphere = *pos;
+    BoundSphere = *pRiderPos;
     BoundSphere.w = 250.0f;
 }
 #endif
 
 INCLUDE_ASM("ai/rider", updateAnimation__6cRiderf);
 #ifdef SKIP_ASM
-void cRider::updateAnimation(float timeWarp)
+void cRider::updateAnimation(float timescale)
 {
-    RiderAnim->updateAnimation(timeWarp, mUpdateMinAnimOnly);
+    RiderAnim->updateAnimation(timescale, mUpdateMinAnimOnly);
     RiderAnim->expireAnimation();
 }
 #endif
@@ -1208,14 +1208,14 @@ INCLUDE_ASM("ai/rider", doLegIK__6cRiderRQ26cRider8tLegInfoRC5tPosef);
 // Two-bone leg IK: blends the foot toward target, bends the knee so the thigh and calf span the hip to foot
 // distance, turns the thigh so the leg reaches the foot, then rebuilds the calf pose. The PSP build's asserts
 // on the quaternions' w are compiled out.
-void cRider::doLegIK(tLegInfo& leg, const tPose& target, float blend)
+void cRider::doLegIK(tLegInfo& leg, const tPose& targetFootPose, float frac)
 {
     tPose* foot = &AnimModel->getSkelPose()[leg.FootSkelIndex];
-    if (blend == 1.0f) {
-        *foot = target;
+    if (frac == 1.0f) {
+        *foot = targetFootPose;
     } else {
-        foot->P = foot->P + (target.P - foot->P) * blend;
-        foot->Q = static_cast<const tquat&>(foot->Q).slerp(blend, static_cast<const tquat&>(target.Q));
+        foot->P = foot->P + (targetFootPose.P - foot->P) * frac;
+        foot->Q = static_cast<const tquat&>(foot->Q).slerp(frac, static_cast<const tquat&>(targetFootPose.Q));
     }
     tPose* poses = AnimModel->getSkelPose();
     float thighLength = AnimModel->getBoneOffset(leg.CalfSkelIndex).x;
@@ -1281,9 +1281,9 @@ void cRider::doLeanPoseAdjust(tPose& root)
 
 INCLUDE_ASM("ai/rider", setMotionState__6cRider12eMotionState);
 #ifdef SKIP_ASM
-void cRider::setMotionState(eMotionState state)
+void cRider::setMotionState(eMotionState mstate)
 {
-    RiderHandler->_setMotionState(state);
+    RiderHandler->_setMotionState(mstate);
 }
 #endif
 
@@ -1305,9 +1305,9 @@ const char* cRider::getMotionStateName() const
 
 INCLUDE_ASM("ai/rider", setControlState__6cRider13eControlState);
 #ifdef SKIP_ASM
-void cRider::setControlState(eControlState state)
+void cRider::setControlState(eControlState cstate)
 {
-    RiderHandler->_setControlState(state);
+    RiderHandler->_setControlState(cstate);
 }
 #endif
 
@@ -1356,10 +1356,10 @@ INCLUDE_ASM("ai/rider", getMass__C6cRider);
 // The rider's weight, scaled up by its collision toughness and by the boost warp.
 float cRider::getMass() const
 {
-    int weight = static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getWeight(AIIndex);
-    float collision = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
+    int myMass = static_cast<cBECharacterInterface*>(cBE::getBE()->getInterface(kInt_Character))->getWeight(AIIndex);
+    float af = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))
                           ->getCollisionAttrib(AIIndex, mForcedAttribLevel);
-    return weight * (collision * 1.5003352f + 1.0f) * (BoostWarp * 10.0f + 1.0f);
+    return myMass * (af * 1.5003352f + 1.0f) * (BoostWarp * 10.0f + 1.0f);
 }
 #endif
 
@@ -1376,15 +1376,15 @@ float cRider::getGrabAnimSpeedScale() const
 INCLUDE_ASM("ai/rider", updateTimeWarp__6cRiderf);
 #ifdef SKIP_ASM
 // Moves TimeWarp toward the target by at most 1/1200 per call.
-void cRider::updateTimeWarp(float target)
+void cRider::updateTimeWarp(float DesiredTimeWarp)
 {
     const float step = 0.00083333341f;
-    if (target + step < TimeWarp) {
-        target = TimeWarp - step;
-    } else if (TimeWarp < target - step) {
-        target = TimeWarp + step;
+    if (DesiredTimeWarp + step < TimeWarp) {
+        DesiredTimeWarp = TimeWarp - step;
+    } else if (TimeWarp < DesiredTimeWarp - step) {
+        DesiredTimeWarp = TimeWarp + step;
     }
-    TimeWarp = target;
+    TimeWarp = DesiredTimeWarp;
 }
 #endif
 
@@ -1592,10 +1592,10 @@ INCLUDE_ASM("ai/rider", updateLegIK__6cRider);
 // Fades the leg IK out during uber tricks and board-less wipeouts and back in otherwise (3 per second).
 void cRider::updateLegIK()
 {
-    tAIAnimCategoryID category = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
-    if (category == kANCAT_Uber || category == kANCAT_UberGrind || category == kANCAT_WHitNoBoard ||
-        category == kANCAT_WHitLoseBoard || category == kANCAT_WTumbleNoBoard || category == kANCAT_WSlideNoBoard ||
-        category == kANCAT_WStuckNoBoard) {
+    tAIAnimCategoryID ancat = RiderAnim->getCurrentAnimCategory(kSEQR_Body);
+    if (ancat == kANCAT_Uber || ancat == kANCAT_UberGrind || ancat == kANCAT_WHitNoBoard ||
+        ancat == kANCAT_WHitLoseBoard || ancat == kANCAT_WTumbleNoBoard || ancat == kANCAT_WSlideNoBoard ||
+        ancat == kANCAT_WStuckNoBoard) {
         LegIK = rateslide(LegIK, 0.0f, 3.0f * (1.0f / 60.0f));
     } else {
         LegIK = rateslide(LegIK, 1.0f, 3.0f * (1.0f / 60.0f));
@@ -1864,20 +1864,20 @@ INCLUDE_ASM("ai/rider", alignRiderAxis__6cRiderRC8t4VectorT1ff);
 #ifdef SKIP_ASM
 // Turns the rider towards the orientation whose up axis is axis (and, given a velocity, whose front follows it),
 // by at most maxAngle per second, blend times the remaining angle.
-void cRider::alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, float blend, float maxAngle)
+void cRider::alignRiderAxis(const t4Vector& desUp, const t4Vector& desFront, float rateFactor, float maxRate)
 {
     tquat target = static_cast<const tquat&>(Orientation.Q);
-    target.prerotateto(static_cast<const tquat&>(Orientation.Q).getZAxis(), axis);
-    if (velocity != t4Vector::Zero) {
-        t4Vector local = target.invxform(velocity);
-        target.prerotate(axis, -EA::Math::fATan2(local.x, local.y));
+    target.prerotateto(static_cast<const tquat&>(Orientation.Q).getZAxis(), desUp);
+    if (desFront != t4Vector::Zero) {
+        t4Vector local = target.invxform(desFront);
+        target.prerotate(desUp, -EA::Math::fATan2(local.x, local.y));
     }
 
     tquat delta = target * static_cast<const tquat&>(Orientation.Q).invert();
     float angle;
     t4Vector turnAxis;
     delta.getAngleAxis(angle, turnAxis);
-    angle = (maxAngle <? angle * blend) * (1.0f / 60.0f); // g++ min: fMin keeps the operands swapped
+    angle = (maxRate <? angle * rateFactor) * (1.0f / 60.0f); // g++ min: fMin keeps the operands swapped
     // The turn reuses delta (retail keeps both in one stack slot), built w first as tquat::setrotation does.
     {
         float s, c;
@@ -1930,8 +1930,8 @@ INCLUDE_ASM("ai/rider", updateActiveLights__6cRider);
 // Picks the world lights that light the rider, scored from the hip position.
 void cRider::updateActiveLights()
 {
-    t4Vector hip = getHipPosition();
-    SSXApp->Game->WorldLightMan->IntersectLights(hip, OverlapList, ActiveLights, 8);
+    t4Vector HipPos = getHipPosition();
+    SSXApp->Game->WorldLightMan->IntersectLights(HipPos, OverlapList, ActiveLights, 8);
 }
 #endif
 
@@ -2249,10 +2249,10 @@ INCLUDE_ASM("ai/rider", getMissionInt__C6cRider13eMissionQuery);
 #ifdef SKIP_ASM
 // Answers a mission script's question about the rider: a state test (0 or 1) or a points total. Stall, off-axis and
 // inverted are not answered on the PS2 (0).
-int cRider::getMissionInt(eMissionQuery query) const
+int cRider::getMissionInt(eMissionQuery q) const
 {
     int result;
-    switch (query) {
+    switch (q) {
     case kMQ_Wipeout:
         return getMotionState() == MS_Wipeout;
     case kMQ_Reset:
@@ -2318,8 +2318,8 @@ INCLUDE_ASM("ai/rider", getIdentity__C6cRider);
 #ifdef SKIP_ASM
 int cRider::getIdentity() const
 {
-    cBENewPlayerInterface* player = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
-    return player->getRiderCharID(AIIndex);
+    cBENewPlayerInterface* playerInt = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
+    return playerInt->getRiderCharID(AIIndex);
 }
 #endif
 
@@ -2426,9 +2426,9 @@ INCLUDE_ASM("ai/rider", OnStartObjectUse__6cRideri);
 // A script takes the rider: stops its control and motion, puts it at the script's start position and rotation,
 // clears its sliders, swaps in the script's model parts (hiding the illegal bolts if the script asks) and drops
 // any boost warp.
-void cRider::OnStartObjectUse(int playerId)
+void cRider::OnStartObjectUse(int playerID)
 {
-    cScriptObjRider::OnStartObjectUse(playerId);
+    cScriptObjRider::OnStartObjectUse(playerID);
     setControlState(CS_Void);
     setMotionState(MS_Static);
     RiderAnim->reset();
@@ -2560,9 +2560,9 @@ INCLUDE_ASM("ai/rider", OnEndObjectUse__6cRideri);
 #ifdef SKIP_ASM
 // A script lets go of the rider: resets it, puts its model parts back (and the illegal bolts the script hid),
 // and stops the script's sounds.
-void cRider::OnEndObjectUse(int playerId)
+void cRider::OnEndObjectUse(int playerID)
 {
-    cScriptObjRider::OnEndObjectUse(playerId);
+    cScriptObjRider::OnEndObjectUse(playerID);
     initAlways();
     if (mHasTriggeredSpeechEvents) {
         cAudioInterface::bxAudio()->OnEndObjectUse();
@@ -2617,13 +2617,13 @@ void cRider::OnEndObjectUse(int playerId)
 INCLUDE_ASM("ai/rider", OnInSeqUpdate__6cRiderP19cScriptPlayerEntityiffi);
 #ifdef SKIP_ASM
 // While the rider plays in a cutscene, applies its animation and sound keys for the frame.
-void cRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags)
+void cRider::OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float currFrame, float frameDelta, int eventBits)
 {
     if (mPlayingNIS) {
         tSSXFrameActor frame;
         GetSSXActorFrame(pEntity, &frame);
-        DoInSeqAnimUpdate(&frame, currFrame, frameDelta, flags);
-        DoInSeqSoundUpdate(&frame, currFrame, frameDelta, flags);
+        DoInSeqAnimUpdate(&frame, currFrame, frameDelta, eventBits);
+        DoInSeqSoundUpdate(&frame, currFrame, frameDelta, eventBits);
     }
 }
 #endif
@@ -2632,9 +2632,9 @@ INCLUDE_ASM("ai/rider", OnInSeqKeyEvent__6cRiderP19cScriptPlayerEntityifi);
 #ifdef SKIP_ASM
 // Plays the speech events of a key frame: ids below 100 are the rider's own, 100 and up are custom events about
 // a subject rider, and 102 is skipped.
-void cRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+void cRider::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits)
 {
-    if (key & 0x10) {
+    if (eventBits & 0x10) {
         tSSXFrameActor frame;
         GetSSXActorFrame(pEntity, &frame);
         for (int i = 0; i < frame.numSpeechEvent; i++) {
@@ -2719,15 +2719,15 @@ t4Vector cRider::GetNISEndPosition()
 INCLUDE_ASM("ai/rider", EulerToQuat__6cRiderR11tQuaternionfff);
 #ifdef SKIP_ASM
 // Builds q from Euler angles (radians), z applied first, with the PSP w-first tQuaternion constructor.
-void cRider::EulerToQuat(tQuaternion& q, float x, float y, float z)
+void cRider::EulerToQuat(tQuaternion& quat, float heading, float pitch, float roll)
 {
     float sz, cz, sy, cy, sx, cx;
-    EA::Math::fSinCos(z * 0.5f, sz, cz);
-    EA::Math::fSinCos(y * 0.5f, sy, cy);
-    EA::Math::fSinCos(x * 0.5f, sx, cx);
+    EA::Math::fSinCos(roll * 0.5f, sz, cz);
+    EA::Math::fSinCos(pitch * 0.5f, sy, cy);
+    EA::Math::fSinCos(heading * 0.5f, sx, cx);
     float cycx = cy * cx;
     float sysx = sy * sx;
-    q = tQuaternion(cz * cycx + sz * sysx, sz * cycx - cz * sysx, cz * sy * cx + sz * cy * sx,
+    quat = tQuaternion(cz * cycx + sz * sysx, sz * cycx - cz * sysx, cz * sy * cx + sz * cy * sx,
                     cz * cy * sx - sz * sy * cx);
 }
 #endif
@@ -2924,9 +2924,9 @@ INCLUDE_ASM("ai/rider", applyBoost__6cRiderRC8t4Vector);
 #ifdef SKIP_ASM
 // Adds a boost to the velocity. A rider launching into the air has the flight predicted again, with a
 // terminal velocity of 120 km/h (kph2cps in the PSP build).
-void cRider::applyBoost(const t4Vector& boost)
+void cRider::applyBoost(const t4Vector& f)
 {
-    Velocity += boost;
+    Velocity += f;
     if (getMotionState() == MS_Air) {
         AirPredictor->startLaunchIntoAir(Orientation.P, Velocity, 120.0f * (100000.0f / 3600.0f));
     }
@@ -3055,10 +3055,10 @@ void cRider::DoInSeqSoundUpdate(tSSXFrameActor* pFrameInfo, float currFrame, flo
 
 INCLUDE_ASM("ai/rider", setUbersAllowed__6cRideri);
 #ifdef SKIP_ASM
-void cRider::setUbersAllowed(int allowed)
+void cRider::setUbersAllowed(int uberAllowedFlags)
 {
-    UbersAllowed = allowed;
-    if (!allowed) {
+    UbersAllowed = uberAllowedFlags;
+    if (!uberAllowedFlags) {
         UberState = eUS_None;
         UberStateSec = 0.0f;
     }

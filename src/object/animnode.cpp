@@ -13,8 +13,8 @@
 INCLUDE_ASM("object/animnode", __9cAnimNodei12tObjNodeTypeP15tInstanceRecordb);
 #ifdef SKIP_ASM
 // Starts the animation at the first mesh's start time.
-cAnimNode::cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance, bool forceVisible)
-    : cMoveNode(id, type, instance)
+cAnimNode::cAnimNode(const int bucket, tObjNodeType type, tInstanceRecord* pInstance, bool forceVisible)
+    : cMoveNode(bucket, type, pInstance)
 {
     cInstanceNode* node = this; // retail keeps the base pointer for the Instance reads
     t4Matrix*& animMats = AnimMats;
@@ -37,8 +37,8 @@ cAnimNode::cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance,
 
 INCLUDE_ASM("object/animnode", __9cAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimNode::cAnimNode(const int id, cBxReplayFrame* data)
-    : cMoveNode(id, data)
+cAnimNode::cAnimNode(const int bucket, cBxReplayFrame* data)
+    : cMoveNode(bucket, data)
 {
     cInstanceNode* node = this; // retail keeps the base pointer for the Instance read
     t4Matrix*& animMats = AnimMats; // and takes the member's address before the allocation
@@ -76,7 +76,7 @@ INCLUDE_ASM("object/animnode", makeAnimMats__9cAnimNodePC8t4MatrixP8t4Matrix);
 #ifdef SKIP_ASM
 // Builds every mesh's matrix: its parent mesh's (or root, for the top meshes) times its own, with the translation
 // scaled by the instance's scale. An animated mesh uses its next animation frame's matrix instead of the model's.
-void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
 {
     const t4Matrix* top = root; // the top meshes' parent (a copy, which gives retail's stack slots)
     tModelRecord* model = Instance->m_Model.m_pModel;
@@ -91,15 +91,15 @@ void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_MeshAnim.m_pAnim) {
             if (mesh->m_iParentID != -1) {
-                mats[i] = animscalemult(mats[mesh->m_iParentID], *getFrameMat(frame++), scale);
+                animMats[i] = animscalemult(animMats[mesh->m_iParentID], *getFrameMat(frame++), scale);
             } else {
-                mats[i] = animscalemult(*top, *getFrameMat(frame++), scale);
+                animMats[i] = animscalemult(*top, *getFrameMat(frame++), scale);
             }
         } else {
             if (mesh->m_iParentID != -1) {
-                mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+                animMats[i] = animscalemult(animMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
             } else {
-                mats[i] = animscalemult(*top, *mesh->m_MeshMatrix.m_pMatrix, scale);
+                animMats[i] = animscalemult(*top, *mesh->m_MeshMatrix.m_pMatrix, scale);
             }
         }
     }
@@ -109,12 +109,12 @@ void cAnimNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
 INCLUDE_ASM("object/animnode", getFrameMat__C9cAnimNodei);
 #ifdef SKIP_ASM
 // The matrix of an animation frame, or the identity when the node has no frames (PSP name).
-const t4Matrix* cAnimNode::getFrameMat(int index) const
+const t4Matrix* cAnimNode::getFrameMat(int animmat) const
 {
     if (!AnimFrames) {
         return &t4Matrix::Identity;
     }
-    return &AnimFrames[index].FrameMatrix;
+    return &AnimFrames[animmat].FrameMatrix;
 }
 #endif
 
@@ -183,15 +183,15 @@ INCLUDE_RODATA("object/animnode", D_0048E870);
 INCLUDE_ASM("object/animnode", calcPosition__9cAnimNodeP15tInstanceRecordiR8t4Vector);
 #ifdef SKIP_ASM
 // A mesh's world position: from the node's own matrices, or built for another instance.
-void cAnimNode::calcPosition(tInstanceRecord* instance, int mesh, t4Vector& position)
+void cAnimNode::calcPosition(tInstanceRecord* inst, int mesh, t4Vector& pos)
 {
     t4Vector offset;
-    if (instance == Instance) {
-        position = offset = static_cast<const t4Vector&>(getAnimMat(mesh)->Rows.Offset);
+    if (inst == Instance) {
+        pos = offset = static_cast<const t4Vector&>(getAnimMat(mesh)->Rows.Offset);
     } else {
         t4Matrix mats[24];
-        makeAnimMats(&instance->m_fmTransform, mats);
-        position = offset = static_cast<const t4Vector&>(mats[mesh].Rows.Offset);
+        makeAnimMats(&inst->m_fmTransform, mats);
+        pos = offset = static_cast<const t4Vector&>(mats[mesh].Rows.Offset);
     }
 }
 #endif
@@ -199,21 +199,21 @@ void cAnimNode::calcPosition(tInstanceRecord* instance, int mesh, t4Vector& posi
 INCLUDE_ASM("object/animnode", updateIntersectInfo__9cAnimNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
 // Adds the hit mesh's velocity at the contact point to the hit information.
-void cAnimNode::updateIntersectInfo(tIntersectInfo& info)
+void cAnimNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    cMoveNode::updateIntersectInfo(info);
-    int mesh = info.Mesh;
+    cMoveNode::updateIntersectInfo(intInfo);
+    int mesh = intInfo.Mesh;
     if (mesh >= 0) {
         if (MeshVelocityDirty) {
             updateMeshVelocity();
         }
         t4Vector position;
-        calcPosition(info.Inst, mesh, position);
-        t4Vector arm = info.Ipos - position;
+        calcPosition(intInfo.Inst, mesh, position);
+        t4Vector arm = intInfo.Ipos - position;
         t4Vector angVel = MeshVelocity[mesh].AngVel;
         t4Vector velocity = MeshVelocity[mesh].Vel + arm % MeshVelocity[mesh].AngVel;
-        info.Ivel += velocity;
-        info.Iangvel += angVel;
+        intInfo.Ivel += velocity;
+        intInfo.Iangvel += angVel;
     }
 }
 #endif

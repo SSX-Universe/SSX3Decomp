@@ -16,30 +16,30 @@ class cUIThing;
 // 43final_standings).
 class cOVState_HEAT_STANDINGS : public cOVState {
 public:
-    cOVState_HEAT_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_HEAT_STANDINGS(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_HEAT_STANDINGS();
     virtual void onCreateScreen();
     virtual void onUpdate();
-    virtual bool onInputBegin(cUIInput* input);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
-    virtual void onGainFocus(cUIState* previous);
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
+    virtual bool onInputBegin(cUIInput* pInput);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
 
     static tARGB sSelectedColour; // PSP name
 };
 
 class cOVState_FINAL_STANDINGS : public cOVState {
 public:
-    cOVState_FINAL_STANDINGS(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_FINAL_STANDINGS(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_FINAL_STANDINGS();
     virtual void onUpdate();
-    virtual void onGainFocus(cUIState* previous);
-    virtual bool onInputBegin(cUIInput* input);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual bool onInputBegin(cUIInput* pInput);
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* thing);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index);
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
-    virtual void onLoseFocus(cUIState* next); // empty in retail
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual void onLoseFocus(cUIState* pPrevState); // empty in retail
     virtual bool onGainTransition(bool);
 
     /* 0x9C */ int Unknown9C; // 1 once the screen is up; onGainTransition clears it

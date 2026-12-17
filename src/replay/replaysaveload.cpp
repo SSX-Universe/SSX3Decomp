@@ -110,13 +110,13 @@ void cReplay::writeBuffered()
 INCLUDE_ASM("replay/replaysaveload", writeSetup__7cReplayPci);
 #ifdef SKIP_ASM
 // Queues size bytes from src for writing, adding them to the checksum.
-void cReplay::writeSetup(char* src, int size)
+void cReplay::writeSetup(char* data, int size)
 {
     WriteCheckSum.Size += size;
     for (int i = 0; i < size; i++) {
-        WriteCheckSum.CheckSum += src[i];
+        WriteCheckSum.CheckSum += data[i];
     }
-    WriteSrc = src;
+    WriteSrc = data;
     WriteSrcSize = size;
     WriteSaveSize += size;
 }
@@ -130,7 +130,7 @@ INCLUDE_ASM("replay/replaysaveload", getSaveData__7cReplayPP19tReplayMemCardBloc
 #ifdef SKIP_ASM
 // Fills the write block with the next part of the save, running the writing steps until it's full or
 // they're all done (state 11).
-bool cReplay::getSaveData(tReplayMemCardBlock** block, int& size)
+bool cReplay::getSaveData(tReplayMemCardBlock** data, int& size)
 {
     if (WriteState == 11) {
         size = 0;
@@ -184,7 +184,7 @@ bool cReplay::getSaveData(tReplayMemCardBlock** block, int& size)
         }
     } while (WriteState != 11);
     size = WriteSize;
-    *block = reinterpret_cast<tReplayMemCardBlock*>(WriteBlock);
+    *data = reinterpret_cast<tReplayMemCardBlock*>(WriteBlock);
     return true;
 }
 #endif

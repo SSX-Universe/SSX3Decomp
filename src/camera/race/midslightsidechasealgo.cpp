@@ -38,13 +38,13 @@ float cMidRightChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/midslightsidechasealgo", getRaceCamFinalPhaseData__23cMidRightChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cMidRightChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
-    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data->PitchBlendingSmoothnessDown = 0.8425687551498413f;
-    data->PitchBlendingSmoothnessUp = 0.9264262914657593f;
-    data->DoPitchBlending = true;
+    data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
+    data_outArg->PitchBlendingSmoothnessDown = 0.8425687551498413f;
+    data_outArg->PitchBlendingSmoothnessUp = 0.9264262914657593f;
+    data_outArg->DoPitchBlending = true;
 }
 #endif
 
@@ -74,10 +74,10 @@ void cMidRightChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/race/midslightsidechasealgo", snap__23cMidRightChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cMidRightChaseAlgorithm::snap(int viewIndex)
+void cMidRightChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(559.744f, 300.0f);
         update();
     }
@@ -110,13 +110,13 @@ float cMidLeftChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/midslightsidechasealgo", getRaceCamFinalPhaseData__22cMidLeftChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cMidLeftChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
-    data->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
-    data->PitchBlendingSmoothnessDown = 0.8425687551498413f;
-    data->PitchBlendingSmoothnessUp = 0.9264262914657593f;
-    data->DoPitchBlending = true;
+    data_outArg->PitchBlendingMaxAngleDown = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleDown_COMMON;
+    data_outArg->PitchBlendingMaxAngleUp = cfm_sav::Camera_Chase_Common_Pitch_kMaxPitchBlendAngleUp_COMMON;
+    data_outArg->PitchBlendingSmoothnessDown = 0.8425687551498413f;
+    data_outArg->PitchBlendingSmoothnessUp = 0.9264262914657593f;
+    data_outArg->DoPitchBlending = true;
 }
 #endif
 
@@ -146,10 +146,10 @@ void cMidLeftChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/race/midslightsidechasealgo", snap__22cMidLeftChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cMidLeftChaseAlgorithm::snap(int viewIndex)
+void cMidLeftChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(559.744f, 300.0f);
         update();
     }

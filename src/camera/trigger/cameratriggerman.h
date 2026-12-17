@@ -17,10 +17,10 @@ public:
     cCameraTriggerStack(); // PSP name
     void init();
     // Pushes a trigger the rider entered (PSP name).
-    void recordEnter(unsigned int id);
+    void recordEnter(unsigned int triggerID);
     // Takes out a trigger the rider left. With triggers left, *haveNext says whether the new top differs from the
     // last one entered and *next is that top; returns true when the stack is now empty (PSP name).
-    bool recordExitGetNext(unsigned int id, bool* haveNext, unsigned int* next);
+    bool recordExitGetNext(unsigned int triggerID, bool* playEnter_outArg, unsigned int* enterToPlay_outArg);
 
     /* 0x0 */ unsigned int NumTriggers;
     /* 0x4 */ unsigned int LastEnterPlayed;
@@ -33,11 +33,11 @@ struct tCameraTrigger;
 // Size 0x10.
 class cActiveTriggerNode {
 public:
-    void setTrigger(tCameraTrigger* trigger) { Trigger = trigger; }
+    void setTrigger(tCameraTrigger* trig) { Trigger = trig; }
     tCameraTrigger* getTrigger() { return Trigger; }
     cActiveTriggerNode* getNext() { return Next; }
     void setNext(cActiveTriggerNode* next) { Next = next; }
-    void flagActive(bool active) { IsActiveFlag = active; }
+    void flagActive(bool isActive) { IsActiveFlag = isActive; }
     void flagNew(bool isNew) { IsNewFlag = isNew; }
 
     /* 0x0 */ tCameraTrigger* Trigger;
@@ -55,8 +55,8 @@ public:
     void purge();
     void clearFlags();
     cActiveTriggerNode* begin() { return Head; }
-    void add(tCameraTrigger* trigger);
-    cActiveTriggerNode* find(tCameraTrigger* trigger);
+    void add(tCameraTrigger* trig);
+    cActiveTriggerNode* find(tCameraTrigger* trig);
     tCameraTrigger* find(unsigned int triggerID);
 
     /* 0x0 */ cActiveTriggerNode* Head;
@@ -66,10 +66,10 @@ public:
 // in the list, adding the ones it has just entered (the name is retail's; the members are its stack layout).
 struct CameraCollisionCallback {
     // PSP CameraCollisionCallback::CameraCollisionCallback(cActiveTriggerList &, cRider &).
-    CameraCollisionCallback(cActiveTriggerList& activeList, cRider& owner)
+    CameraCollisionCallback(cActiveTriggerList& atl, cRider& r)
     {
-        list = &activeList;
-        rider = &owner;
+        list = &atl;
+        rider = &r;
     }
     void operator()(const nash::Cell& cell) const
     {
@@ -94,23 +94,23 @@ struct CameraCollisionCallback {
 
 class cCameraTriggerMan {
 public:
-    void loadTriggersIfNotStreaming(const char* name); // PSP name
+    void loadTriggersIfNotStreaming(const char* path); // PSP name
     static void mergeCamFiles(); // PSP name; empty
     void checkCollisions(cRider& rider); // PSP name
     static void doTriggerAction(cCTAction* action, cRider& rider); // PSP name
     cCameraTriggerMan(); // PSP name
     ~cCameraTriggerMan();
-    void unresolve(tResourceID resourceId); // PSP name
+    void unresolve(tResourceID rid); // PSP name
     // Takes the triggers out of the spatial tree and empties the list (unnamed; see docs/unnamed_symbols.md).
     void reset();
     void streamOut(); // calls reset
     int loadTriggers(const char* fileName);
     void streamIn(char* fileBuffer);
-    void setTriggers(int type);
+    void setTriggers(int gameMode);
     void setInGameTriggers();
     void setReplayTriggers();
     cCameraTriggerList& getTriggerList();
-    void resolve(tResourceID resourceId, char* fileBuffer);
+    void resolve(tResourceID rid, char* pFileBuffer);
     void initOnRestart();
     void purge();
     void cleanupOnExit();
@@ -122,9 +122,9 @@ public:
 };
 
 // Resolve callback for camera trigger chunks.
-void gCamTriggerMan_resolve(tResourceID resourceId, char* fileBuffer);
+void gCamTriggerMan_resolve(tResourceID rid, char* pFileBuffer);
 // Unresolve callback for camera trigger chunks (PSP name).
-void gCamTriggerMan_unresolve(tResourceID resourceId);
+void gCamTriggerMan_unresolve(tResourceID rid);
 
 // The camera trigger manager (gCamTriggerMan).
 extern cCameraTriggerMan gCamTriggerMan;

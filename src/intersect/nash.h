@@ -6,9 +6,9 @@
 #include "realmem.h"
 
 // 2 to the power n, built straight from the float exponent bits (PSP name).
-inline float ipow2f(int n)
+inline float ipow2f(int i)
 {
-    int bits = (n + 127) << 23;
+    int bits = (i + 127) << 23;
     return *reinterpret_cast<float*>(&bits);
 }
 

@@ -31,7 +31,7 @@ struct tAnimChanFlags {
 };
 
 // qsort comparator for GameAnimSort: orders two slot numbers by gameanimcmphack's hashes (PSP name).
-int gameanimcmp(const void* a, const void* b);
+int gameanimcmp(const void* p0, const void* p1);
 // A compiled-out printf-style function that returns its first argument (unnamed; see
 // docs/unnamed_symbols.md).
 char* func_003150B8(char* buffer, ...);
@@ -47,12 +47,12 @@ public:
     tAnimID getMap(int id) const { return GameAnimMap[id]; }
     // The game anim slot with this name hash, or -1 (binary search of GameAnimSort).
     int lookupGAD(unsigned int hash);
-    void setMap(unsigned int hash, tAnimID anim);
-    void remSource(cAdfDataSource* source);
+    void setMap(unsigned int hash, tAnimID animID);
+    void remSource(cAdfDataSource* bank);
     // Unnamed (see docs/unnamed_symbols.md): the name of the first slot mapped to anim.
     const char* getAnimName(tAnimID anim);
     // Unnamed (see docs/unnamed_symbols.md).
-    void addSource(int sourceID, cAdfDataSource* source);
+    void addSource(int bankID, cAdfDataSource* bank);
     void testResolve();
 
     /* 0x0000 */ unsigned int GameAnimHashes[kGAD_Num];

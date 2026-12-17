@@ -42,16 +42,16 @@ public:
     }
     cListNode* next() { return mpNext; }
     cListNode* prev() { return mpPrev; }
-    void setNext(cListNode* node) { mpNext = node; }
-    void setPrev(cListNode* node) { mpPrev = node; }
+    void setNext(cListNode* pNext) { mpNext = pNext; }
+    void setPrev(cListNode* pPrev) { mpPrev = pPrev; }
     void removeFromList();
     bool isSentinel();
 
     // The destructor comes first so its call to destroyListNode stays a call, as in retail.
     virtual ~cListNode() { destroyListNode(); }
     void destroyListNode() { removeFromList(); }
-    virtual void* traverseFlat(cListOperator* op);
-    virtual void* traverseRecurse(cListOperator* op);
+    virtual void* traverseFlat(cListOperator* pOperator);
+    virtual void* traverseRecurse(cListOperator* pOperator);
 
     /* 0x0 */ cListNode* mpPrev;
     /* 0x4 */ cListNode* mpNext;
@@ -70,7 +70,7 @@ public:
 // Gives or takes the focus on every node it visits.
 class cListOpSetFocus : public cListOperator {
 public:
-    cListOpSetFocus(bool focus) : mFocus(focus) {}
+    cListOpSetFocus(bool b) : mFocus(b) {}
     virtual void* onListNode(cListNode* pNode);
 
     /* 0x4 */ bool mFocus; // after cListOperator's vtable pointer at 0x0
@@ -99,7 +99,7 @@ public:
         kDODEFAULT = 0x101,
     };
 
-    cUIThing(cUIScreen* screen, cUIThing* parent);
+    cUIThing(cUIScreen* pScreen, cUIThing* pParent);
 
 protected:
     // For the derived classes whose constructors aren't declared yet.
@@ -107,32 +107,32 @@ protected:
 
 public:
     virtual ~cUIThing();
-    virtual void setActive(bool active) { mAttr.mActive = active != 0; }
-    virtual void setCached(bool cached) { mAttr.mCached = cached != 0; }
-    virtual void setEnabled(bool enabled) { mAttr.mEnabled = enabled != 0; }
+    virtual void setActive(bool a) { mAttr.mActive = a != 0; }
+    virtual void setCached(bool a) { mAttr.mCached = a != 0; }
+    virtual void setEnabled(bool a) { mAttr.mEnabled = a != 0; }
     // Inline: cUIMenu::setFocus expands it, and retail keeps an out-of-line copy with the other inlines.
-    virtual void setFocus(bool focus) { mAttr.mFocused = focus != 0; }
-    virtual void setStatic(bool isStatic) { mAttr.mStatic = isStatic != 0; }
-    virtual void setVisible(bool visible) { mAttr.mVisible = visible != 0; }
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setFocus(bool a) { mAttr.mFocused = a != 0; }
+    virtual void setStatic(bool a) { mAttr.mStatic = a != 0; }
+    virtual void setVisible(bool a) { mAttr.mVisible = a != 0; }
+    virtual void setUIData(tUIBaseObject* pObj);
     virtual void setColour(const tARGB& colour) { mColour = colour; }
-    virtual void setChannelData(unsigned short channel, float value);
-    virtual void setChannelDataKCP(unsigned int channel, short* data);
-    virtual cUIThing* getObjectByHashName(unsigned int hashName);
-    virtual bool onInput(const cUIInput* input) { return false; }
+    virtual void setChannelData(unsigned short channel, float data);
+    virtual void setChannelDataKCP(unsigned int NumChannels, short* pPtr);
+    virtual cUIThing* getObjectByHashName(unsigned int hashname);
+    virtual bool onInput(const cUIInput* pInput) { return false; }
     virtual void updateLocale() {}
     virtual void render2D(float, float) {}
     virtual void render3D(cUIRenderContext *) {}
     virtual void update(unsigned short FrameNum);
-    virtual void getSize(t3Vector& size) { size = mSize; }
-    virtual void setSize(const t3Vector& size) { mSize = size; }
+    virtual void getSize(t3Vector& vec) { vec = mSize; }
+    virtual void setSize(const t3Vector& vec) { mSize = vec; }
     // The last slot: pure here (the retail cUIThing vtable has __pure_virtual), each kind returns its own number.
     virtual char getType() = 0;
 
     // PSP name: the position with every parent's added.
     void getAbsPosition(t3Vector& pos) const;
     void getScale(t3Vector& scale) const { scale = mScale; }
-    unsigned short getKeyframerEvent(char event);
+    unsigned short getKeyframerEvent(char e);
     bool playKeyframerEvent(char event);
     void setFrameByPercent(float percent);
     bool isLastAnimFrame();
@@ -148,10 +148,10 @@ public:
     bool isWrap() const { return mAttr.mWrap; }
     bool isEnabled() const { return mAttr.mEnabled; }
     cUIScreen* getScreen() { return mpScreen; }
-    void setSound(char index, int soundId);
-    int getSound(char index) const;
+    void setSound(char s, int SoundID);
+    int getSound(char s) const;
     unsigned int getHashName() const { return mHashName; }
-    void setHashName(unsigned int hashName) { mHashName = hashName; }
+    void setHashName(unsigned int hashname) { mHashName = hashname; }
     void setDrawLayer(unsigned char layer) { mAttr.mLayer = layer; }
     unsigned char getDrawLayer() const { return mAttr.mLayer; }
     // PSP names.
@@ -163,21 +163,21 @@ public:
     void setWrap(bool wrap) { mAttr.mWrap = wrap; }
     unsigned char getPivot() const { return mAttr.mPivot; }
     void setPivot(unsigned char pivot) { mAttr.mPivot = pivot; }
-    void setScale(const t3Vector& scale) { mScale = scale; }
-    void getColour(tARGB& colour) { colour = mColour; }
+    void setScale(const t3Vector& vec) { mScale = vec; }
+    void getColour(tARGB& col) { col = mColour; }
     // PSP names.
     const tARGB& getColour() const { return mColour; }
     void setRadAngle(float angle) { mAngle.z = angle; }
     float getRadAngle() const { return mAngle.z; }
-    void setParent(cUIThing* parent) { mpParent = parent; }
+    void setParent(cUIThing* pParent) { mpParent = pParent; }
     cUIThing* getParent() { return mpParent; }
     cUIAnimation* getAnimation() { return mpAnim; }
-    void setMiscData(int data) { mMiscData = data; }
+    void setMiscData(int v) { mMiscData = v; }
     int getMiscData() const { return mMiscData; }
     void deleteAnimation();
     bool isPlayingAnimation() { return mpAnim != 0; } // no PSP name: July 17 retail symbol
-    void playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop);
-    void applyPivot(t3Vector* pos, const t3Vector& size);
+    void playAnimation(cUIAnimation* pAnim, unsigned char playback, unsigned short FrameNum, bool expire);
+    void applyPivot(t3Vector* pNewPosition, const t3Vector& size);
     void setPosition(const t3Vector& pos) { mPosition = pos; }
     void getPosition(t3Vector& pos) const { pos = mPosition; }
 

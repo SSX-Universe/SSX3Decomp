@@ -195,16 +195,16 @@ void cGateControl::doGateLaunch(const tGateCmd& cmd)
 
 INCLUDE_ASM("ai/control/gatecontrol", writeToReplayFrame__12cGateControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGateControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cGateControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/gatecontrol", readFromReplayFrame__12cGateControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGateControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cGateControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cGateControlState*>(this)), sizeof(cGateControlState));
 }
 #endif

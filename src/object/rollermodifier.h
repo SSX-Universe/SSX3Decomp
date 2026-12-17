@@ -47,16 +47,16 @@ public:
     void updateImplicit(); // PSP name
     // Moves the body on by dt: position and rotation by the velocities, momentum and angular momentum by the force
     // and torque (PSP name).
-    void stepMotion(float dt, const t4Vector& force, const t4Vector& torque);
+    void stepMotion(float dt, const t4Vector& f, const t4Vector& t);
     void setW(const t4Vector& w); // PSP name
     // Bounces the body off a surface at pos with the given normal (PSP name).
     void rigidImpact(const t4Vector& pos, const t4Vector& normal, float elastic, float friction);
-    void applyImpulse(const t4Vector& pos, const t4Vector& impulse); // PSP name
+    void applyImpulse(const t4Vector& r, const t4Vector& f); // PSP name
 
     // PSP names; inline on the PS2.
     const tPose& getPose() const { return Pose; }
-    void setPose(const tPose& pose) { Pose = pose; }
-    void setM(float m) { InvM = 1.0f / m; }
+    void setPose(const tPose& p) { Pose = p; }
+    void setM(float mass) { InvM = 1.0f / mass; }
     float getInvM() const { return InvM; }
     float getM() const { return InvM == 0.0f ? -1.0f : 1.0f / InvM; }
     const t4Vector& getP() const { return P; }
@@ -65,7 +65,7 @@ public:
         P = p;
         V = InvM * p;
     }
-    void setInvMOI(const t3Matrix& m) { InvMOI = m; }
+    void setInvMOI(const t3Matrix& imoi) { InvMOI = imoi; }
     const t4Vector& getL() const { return L; }
     const t4Vector& getV() const { return V; }
     void setL(const t4Vector& l)
@@ -91,27 +91,27 @@ public:
 // Derives from cTransformModifier (0x0), cRollerNodeState (0x4) and cRigidBody (0x30). Size 0x2D0.
 class cRollerModifier : public cTransformModifier, public cRollerNodeState, public cRigidBody {
 public:
-    cRollerModifier(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
-    cRollerModifier(class cBxReplayFrame* frame);
+    cRollerModifier(const tAddRollerData& rdata, const tIntersectInfo* ii, const tCollideInfo* ci);
+    cRollerModifier(class cBxReplayFrame* data);
     ~cRollerModifier();
-    void collide(const tCollideInfo* info, const tIntersectInfo* intersect);
+    void collide(const tCollideInfo* tc, const tIntersectInfo* ti);
     void collide(); // PSP name: keeps the roller out of the terrain
-    void Collision(const tCollideInfo* info, const tIntersectInfo* intersect);
+    void Collision(const tCollideInfo* tc, const tIntersectInfo* ti);
     void update();
     void updateRootTransform();
     bool shouldRebound();
     bool isComplete();
     bool runCollide(int);
-    void setBoundBox(const tBoundBox& box);
+    void setBoundBox(const tBoundBox& bb);
     const tBoundBox* getBoundBox() const;
     float getRadius() const;
-    void setRadius(float radius);
+    void setRadius(float r);
     const t4Matrix* getRootTransform();
     const t4Matrix* getRootTransform(tInstanceRecord*);
     int getTransformType() const;
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     // Moves the body and its sphere tree by offset (PSP name).
-    void translateMe(const t4Vector& offset);
+    void translateMe(const t4Vector& off);
     tPose getBodyPose() const; // PSP name
     void updateMOI();          // PSP name
 
@@ -141,10 +141,10 @@ inline bool cRollerModifier::isComplete()
     return Life >= 17.0f;
 }
 
-inline void cRollerModifier::collide(const tCollideInfo* info, const tIntersectInfo* intersect)
+inline void cRollerModifier::collide(const tCollideInfo* tc, const tIntersectInfo* ti)
 {
     Life = 0.0f;
-    Collision(info, intersect);
+    Collision(tc, ti);
 }
 
 inline bool cRollerModifier::runCollide(int)
@@ -152,9 +152,9 @@ inline bool cRollerModifier::runCollide(int)
     return false;
 }
 
-inline void cRollerModifier::setBoundBox(const tBoundBox& box)
+inline void cRollerModifier::setBoundBox(const tBoundBox& bb)
 {
-    boundbox = box;
+    boundbox = bb;
 }
 
 inline const tBoundBox* cRollerModifier::getBoundBox() const
@@ -167,9 +167,9 @@ inline float cRollerModifier::getRadius() const
     return Radius;
 }
 
-inline void cRollerModifier::setRadius(float radius)
+inline void cRollerModifier::setRadius(float r)
 {
-    Radius = radius;
+    Radius = r;
 }
 
 inline const t4Matrix* cRollerModifier::getRootTransform()

@@ -107,29 +107,29 @@ void loadOcclusionSlot(int slot, const t4Vector& vector, const t4Matrix& matrix)
 #endif
 
 // Whether the instance can be drawn: both low flag bits set and its section and hull page loaded (PSP name).
-inline bool FrustumIntersector::instancetest(tInstanceRecord* instance)
+inline bool FrustumIntersector::instancetest(tInstanceRecord* inst)
 {
-    if ((instance->m_iFlags & 3) != 3) {
+    if ((inst->m_iFlags & 3) != 3) {
         return false;
     }
-    return world->isValid(instance);
+    return world->isValid(inst);
 }
 
 INCLUDE_ASM("main/gamerender", crossinginstance__18FrustumIntersectorP15tInstanceRecordUi);
 #ifdef SKIP_ASM
 // Starts the frustum test of an instance and sorts the previous one by the code its test left behind: the
 // VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
-void FrustumIntersector::crossinginstance(tInstanceRecord* instance, unsigned int visMask)
+void FrustumIntersector::crossinginstance(tInstanceRecord* inst, unsigned int vismask)
 {
     int code;
-    if (instance) {
-        if (!instancetest(instance)) {
+    if (inst) {
+        if (!instancetest(inst)) {
             return;
         }
-        t4Vector min(instance->m_fvMin, 1.0f);
-        t4Vector max(instance->m_fvMax, 1.0f);
+        t4Vector min(inst->m_fvMin, 1.0f);
+        t4Vector max(inst->m_fvMax, 1.0f);
         code = vu0MicroDB8Result();
-        vu0MicroDB8(min, max, instance->m_fvBSphere, visMask);
+        vu0MicroDB8(min, max, inst->m_fvBSphere, vismask);
     } else {
         code = vu0MicroDB8Result();
     }
@@ -149,7 +149,7 @@ void FrustumIntersector::crossinginstance(tInstanceRecord* instance, unsigned in
     case 2:
         break;
     }
-    lastinstance = instance;
+    lastinstance = inst;
 }
 #endif
 
@@ -157,7 +157,7 @@ INCLUDE_ASM("main/gamerender", crossingpatch__18FrustumIntersectorP12tPatchRecor
 #ifdef SKIP_ASM
 // Starts the frustum test of a patch and sorts the previous one by the code its test left behind: the
 // VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
-void FrustumIntersector::crossingpatch(tPatchRecord* patch, unsigned int visMask)
+void FrustumIntersector::crossingpatch(tPatchRecord* patch, unsigned int vismask)
 {
     int code;
     if (patch) {
@@ -167,7 +167,7 @@ void FrustumIntersector::crossingpatch(tPatchRecord* patch, unsigned int visMask
         t4Vector min(patch->m_fvMin, 1.0f);
         t4Vector max(patch->m_fvMax, 1.0f);
         code = vu0MicroDB8Result();
-        vu0MicroDB8(min, max, patch->m_fvBSphere, visMask);
+        vu0MicroDB8(min, max, patch->m_fvBSphere, vismask);
     } else {
         code = vu0MicroDB8Result();
     }
@@ -195,14 +195,14 @@ INCLUDE_ASM("main/gamerender", crossingfogvolume__18FrustumIntersectorP23tPartic
 #ifdef SKIP_ASM
 // Starts the frustum test of a fog volume and sorts the previous one by the code its test left behind: the
 // VU0 micro program runs while the next record is fetched. Called with no record to sort the last one.
-void FrustumIntersector::crossingfogvolume(tParticleInstanceRecord* volume, unsigned int visMask)
+void FrustumIntersector::crossingfogvolume(tParticleInstanceRecord* fogvolume, unsigned int vismask)
 {
     int code;
-    if (volume) {
-        t4Vector min(volume->m_fvMin, 1.0f);
-        t4Vector max(volume->m_fvMax, 1.0f);
+    if (fogvolume) {
+        t4Vector min(fogvolume->m_fvMin, 1.0f);
+        t4Vector max(fogvolume->m_fvMax, 1.0f);
         code = vu0MicroDB8Result();
-        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(volume->m_fvBSphere), visMask);
+        vu0MicroDB8(min, max, *reinterpret_cast<const t4Vector*>(fogvolume->m_fvBSphere), vismask);
     } else {
         code = vu0MicroDB8Result();
     }
@@ -222,18 +222,18 @@ void FrustumIntersector::crossingfogvolume(tParticleInstanceRecord* volume, unsi
     case 2:
         break;
     }
-    lastfogvolume = volume;
+    lastfogvolume = fogvolume;
 }
 #endif
 
 INCLUDE_ASM("main/gamerender", AddAllInstancesCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
 // Tests every instance in the crossing cells, then flushes the last one (crossinginstance with no instance).
-void FrustumIntersector::AddAllInstancesCrossing(CellClipT* cells, int count)
+void FrustumIntersector::AddAllInstancesCrossing(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[0].head; node; node = node->next) {
-            crossinginstance(reinterpret_cast<tInstanceRecord*>(node), cells->uVisMask);
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[0].head; node; node = node->next) {
+            crossinginstance(reinterpret_cast<tInstanceRecord*>(node), pCellClip->uVisMask);
         }
     }
     if (lastinstance) {
@@ -245,11 +245,11 @@ void FrustumIntersector::AddAllInstancesCrossing(CellClipT* cells, int count)
 INCLUDE_ASM("main/gamerender", AddAllPatchesCrossing__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
 // Tests every patch in the crossing cells, then flushes the last one (crossingpatch with no patch).
-void FrustumIntersector::AddAllPatchesCrossing(CellClipT* cells, int count)
+void FrustumIntersector::AddAllPatchesCrossing(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[1].head; node; node = node->next) {
-            crossingpatch(reinterpret_cast<tPatchRecord*>(node), cells->uVisMask);
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[1].head; node; node = node->next) {
+            crossingpatch(reinterpret_cast<tPatchRecord*>(node), pCellClip->uVisMask);
         }
     }
     if (lastpatch) {
@@ -262,13 +262,13 @@ INCLUDE_ASM("main/gamerender", AddAllTypedCrossing__18FrustumIntersectorP9CellCl
 #ifdef SKIP_ASM
 // Tests every fog volume and light halo in the crossing cells, then flushes the last fog volume (crossingfogvolume
 // with no volume).
-void FrustumIntersector::AddAllTypedCrossing(CellClipT* cells, int count)
+void FrustumIntersector::AddAllTypedCrossing(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[2].head; node; node = node->next) {
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[2].head; node; node = node->next) {
             cTypedSpaceNode* typed = static_cast<cTypedSpaceNode*>(node);
             if (typed->type == kSNT_FogVol) {
-                crossingfogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), cells->uVisMask);
+                crossingfogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), pCellClip->uVisMask);
             } else if (typed->type == kSNT_Halo) {
                 crossinglighthalo(reinterpret_cast<tHaloRecord*>(typed));
             }
@@ -282,25 +282,25 @@ void FrustumIntersector::AddAllTypedCrossing(CellClipT* cells, int count)
 
 // Adds a drawable instance to the inside list unless its bounding sphere falls outside one of the planes in
 // visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
-inline void FrustumIntersector::insideinstance(tInstanceRecord* instance, unsigned int visMask)
+inline void FrustumIntersector::insideinstance(tInstanceRecord* inst, unsigned int vismask)
 {
-    if (!instancetest(instance)) {
+    if (!instancetest(inst)) {
         return;
     }
-    if (visMask != 0 && vu0MicroEF0(instance->m_fvBSphere, visMask) == 2) {
+    if (vismask != 0 && vu0MicroEF0(inst->m_fvBSphere, vismask) == 2) {
         return;
     }
-    instancesinside[numinstancesinside++] = instance;
+    instancesinside[numinstancesinside++] = inst;
 }
 
 INCLUDE_ASM("main/gamerender", AddAllInstancesInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
 // Adds every drawable instance in the inside cells.
-void FrustumIntersector::AddAllInstancesInside(CellClipT* cells, int count)
+void FrustumIntersector::AddAllInstancesInside(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[0].head; node; node = node->next) {
-            insideinstance(reinterpret_cast<tInstanceRecord*>(node), cells->uVisMask);
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[0].head; node; node = node->next) {
+            insideinstance(reinterpret_cast<tInstanceRecord*>(node), pCellClip->uVisMask);
         }
     }
 }
@@ -308,12 +308,12 @@ void FrustumIntersector::AddAllInstancesInside(CellClipT* cells, int count)
 
 // Adds a loaded patch to the inside list unless its bounding sphere (PSP m_fvBSphere, at 0x140) falls outside one
 // of the planes in visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
-inline void FrustumIntersector::insidepatch(tPatchRecord* patch, unsigned int visMask)
+inline void FrustumIntersector::insidepatch(tPatchRecord* patch, unsigned int vismask)
 {
     if (!world->isValid(patch)) {
         return;
     }
-    if (visMask != 0 && vu0MicroEF0(patch->m_fvBSphere, visMask) == 2) {
+    if (vismask != 0 && vu0MicroEF0(patch->m_fvBSphere, vismask) == 2) {
         return;
     }
     patchesinside[numpatchesinside++] = patch;
@@ -322,11 +322,11 @@ inline void FrustumIntersector::insidepatch(tPatchRecord* patch, unsigned int vi
 INCLUDE_ASM("main/gamerender", AddAllPatchesInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
 // Adds every loaded patch in the inside cells.
-void FrustumIntersector::AddAllPatchesInside(CellClipT* cells, int count)
+void FrustumIntersector::AddAllPatchesInside(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[1].head; node; node = node->next) {
-            insidepatch(reinterpret_cast<tPatchRecord*>(node), cells->uVisMask);
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[1].head; node; node = node->next) {
+            insidepatch(reinterpret_cast<tPatchRecord*>(node), pCellClip->uVisMask);
         }
     }
 }
@@ -334,24 +334,24 @@ void FrustumIntersector::AddAllPatchesInside(CellClipT* cells, int count)
 
 // Adds a fog volume to the inside list unless its bounding sphere (PSP m_fvBSphere, at 0x50) falls outside one of
 // the planes in visMask (PSP: cOcclusionMan::isSphereOccluded; VU0 micro subroutine 0xEF0 on the PS2).
-inline void FrustumIntersector::insidefogvolume(tParticleInstanceRecord* volume, unsigned int visMask)
+inline void FrustumIntersector::insidefogvolume(tParticleInstanceRecord* fogvolume, unsigned int vismask)
 {
-    if (visMask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(volume->m_fvBSphere), visMask) == 2) {
+    if (vismask != 0 && vu0MicroEF0(*reinterpret_cast<const t4Vector*>(fogvolume->m_fvBSphere), vismask) == 2) {
         return;
     }
-    fogvolumesinside[numfogvolumesinside++] = volume;
+    fogvolumesinside[numfogvolumesinside++] = fogvolume;
 }
 
 INCLUDE_ASM("main/gamerender", AddAllTypedInside__18FrustumIntersectorP9CellClipTi);
 #ifdef SKIP_ASM
 // Adds every fog volume and light halo in the inside cells.
-void FrustumIntersector::AddAllTypedInside(CellClipT* cells, int count)
+void FrustumIntersector::AddAllTypedInside(CellClipT* pCellClip, int nCellClips)
 {
-    for (; count > 0; count--, cells++) {
-        for (nash::Node* node = cells->pCell->nodesinside[2].head; node; node = node->next) {
+    for (; nCellClips > 0; nCellClips--, pCellClip++) {
+        for (nash::Node* node = pCellClip->pCell->nodesinside[2].head; node; node = node->next) {
             cTypedSpaceNode* typed = static_cast<cTypedSpaceNode*>(node);
             if (typed->type == kSNT_FogVol) {
-                insidefogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), cells->uVisMask);
+                insidefogvolume(reinterpret_cast<tParticleInstanceRecord*>(typed), pCellClip->uVisMask);
             } else if (typed->type == kSNT_Halo) {
                 insidelighthalo(reinterpret_cast<tHaloRecord*>(typed));
             }
@@ -497,9 +497,9 @@ INCLUDE_ASM("main/gamerender", render__5cGame);
 #ifdef SKIP_ASM
 // The box around the view frustum between nearPlane and farPlane: the eight corners of the inverse view's
 // axes at the two distances (PSP name; out of line in the PSP build).
-static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view, float nearPlane, float farPlane)
+static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& frustum, float near, float _far)
 {
-    t4Matrix inverse(view);
+    t4Matrix inverse(frustum);
     reinterpret_cast<t4mat*>(&inverse)->invert();
     // The rows of the inverse, read in place.
     const t4Vector& x = static_cast<const t4Vector&>(inverse.Rows.XAxis);
@@ -507,29 +507,29 @@ static inline void calcboundboxfromfrustum(tBoundBox& box, const t4Matrix& view,
     const t4Vector& z = static_cast<const t4Vector&>(inverse.Rows.ZAxis);
     const t4Vector& offset = static_cast<const t4Vector&>(inverse.Rows.Offset);
     t4Vector corner;
-    corner = nearPlane * (offset - z + x + y);
+    corner = near * (offset - z + x + y);
     corner.w = 1.0f;
     box.MinPoint = corner;
     box.MaxPoint = corner;
-    corner = nearPlane * (offset - z + x - y);
+    corner = near * (offset - z + x - y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = nearPlane * (offset - z - x + y);
+    corner = near * (offset - z - x + y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = nearPlane * (offset - z - x - y);
+    corner = near * (offset - z - x - y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = farPlane * (offset + z - x - y);
+    corner = _far * (offset + z - x - y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = farPlane * (offset + z - x + y);
+    corner = _far * (offset + z - x + y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = farPlane * (offset + z + x - y);
+    corner = _far * (offset + z + x - y);
     corner.w = 1.0f;
     box.add(corner);
-    corner = farPlane * (offset + z + x + y);
+    corner = _far * (offset + z + x + y);
     corner.w = 1.0f;
     box.add(corner);
 }
@@ -754,15 +754,15 @@ void cTerrainPatchPass::addPatch(tPatchRecord* patch, bool crossing)
 
 INCLUDE_ASM("main/gamerender", renderPatches__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM
-void cGame::renderPatches(const FrustumIntersector& frustum)
+void cGame::renderPatches(const FrustumIntersector& fi)
 {
     cTerrainPatchPass pass;
     int count;
-    tPatchRecord* const* patches = frustum.getpatchesinside(count);
+    tPatchRecord* const* patches = fi.getpatchesinside(count);
     for (int i = 0; i < count; i++) {
         pass.addPatch(patches[i], false);
     }
-    patches = frustum.getpatchescrossing(count);
+    patches = fi.getpatchescrossing(count);
     for (int j = 0; j < count; j++) {
         pass.addPatch(patches[j], true);
     }
@@ -774,14 +774,14 @@ void cGame::renderPatches(const FrustumIntersector& frustum)
 
 INCLUDE_ASM("main/gamerender", renderFogVolumes__5cGameRC18FrustumIntersector);
 #ifdef SKIP_ASM
-void cGame::renderFogVolumes(const FrustumIntersector& frustum)
+void cGame::renderFogVolumes(const FrustumIntersector& fi)
 {
     int count;
-    tParticleInstanceRecord* const* volumes = frustum.getfogvolumesinside(count);
+    tParticleInstanceRecord* const* volumes = fi.getfogvolumesinside(count);
     if (count) {
         FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, GM_CLIPCODE_INSIDE);
     }
-    volumes = frustum.getfogvolumescrossing(count);
+    volumes = fi.getfogvolumescrossing(count);
     if (count) {
         FogMan->addFogInstance(const_cast<const tParticleInstanceRecord**>(volumes), count, GM_CLIPCODE_CROSSING);
     }
@@ -791,20 +791,20 @@ void cGame::renderFogVolumes(const FrustumIntersector& frustum)
 
 INCLUDE_ASM("main/gamerender", renderLightHalos__5cGameRC18FrustumIntersectori);
 #ifdef SKIP_ASM
-void cGame::renderLightHalos(const FrustumIntersector& frustum, int view)
+void cGame::renderLightHalos(const FrustumIntersector& fi, int ViewID)
 {
     LensFxMan->mbLocked = 1;
-    LensFxMan->Reset(view);
+    LensFxMan->Reset(ViewID);
     int count;
-    tHaloRecord* const* halos = frustum.gethalorecordsinside(count);
+    tHaloRecord* const* halos = fi.gethalorecordsinside(count);
     if (count) {
-        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_INSIDE, view);
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_INSIDE, ViewID);
     }
-    halos = frustum.gethalorecordscrossing(count);
+    halos = fi.gethalorecordscrossing(count);
     if (count) {
-        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_CROSSING, view);
+        LensFxMan->AddLightHalos(const_cast<const tHaloRecord**>(halos), count, GM_CLIPCODE_CROSSING, ViewID);
     }
-    LensFxMan->render(view);
+    LensFxMan->render(ViewID);
     LensFxMan->mbLocked = 0;
 }
 #endif

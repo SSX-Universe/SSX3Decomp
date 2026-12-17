@@ -18,41 +18,41 @@ struct SYNC_TRANSFER_OP {
     /* 0x20 */ int op;        // the operation in flight, or 0
 };
 
-void synccallback(int op, int status, void* userdata);
+void synccallback(int ophandle, int opstatus, void* userdata);
 
 INCLUDE_ASM("realcore/file/cmn/syncfile", synccallback__FiiPv);
 #ifdef SKIP_ASM
 // Called when one block of a syncblockio finishes: advances past the bytes moved and queues the next block of at
 // most 0x8000 bytes, or ends the transfer (on a failure or a short block).
-void synccallback(int op, int status, void* userdata)
+void synccallback(int ophandle, int opstatus, void* userdata)
 {
-    SYNC_TRANSFER_OP* io = (SYNC_TRANSFER_OP*)userdata;
-    int size = FILESYS_completeop(op);
-    io->op = 0;
-    if (status == 1) {
-        io->offset += size;
-        io->data += size;
-        io->total += size;
-        if (size < io->block) {
-            io->remaining = 0;
+    SYNC_TRANSFER_OP* desc = (SYNC_TRANSFER_OP*)userdata;
+    int bytes = FILESYS_completeop(ophandle);
+    desc->op = 0;
+    if (opstatus == 1) {
+        desc->offset += bytes;
+        desc->data += bytes;
+        desc->total += bytes;
+        if (bytes < desc->block) {
+            desc->remaining = 0;
         } else {
-            io->remaining -= size;
+            desc->remaining -= bytes;
         }
-        if (io->remaining <= 0) {
+        if (desc->remaining <= 0) {
             return;
         }
-        if (io->remaining > 0x8000) {
-            io->block = 0x8000;
+        if (desc->remaining > 0x8000) {
+            desc->block = 0x8000;
         } else {
-            io->block = io->remaining;
+            desc->block = desc->remaining;
         }
-        io->op = io->func(io->handle, io->offset, io->data, io->block, io->priority, (void*)io);
-        if (io->op != 0) {
-            FILESYS_callbackop(io->op, synccallback);
+        desc->op = desc->func(desc->handle, desc->offset, desc->data, desc->block, desc->priority, (void*)desc);
+        if (desc->op != 0) {
+            FILESYS_callbackop(desc->op, synccallback);
             return;
         }
     }
-    io->remaining = 0;
+    desc->remaining = 0;
 }
 #endif
 

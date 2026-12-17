@@ -137,14 +137,14 @@ public:
 // Moves copies of a model along a spline. Size 0x58; only the members used by decompiled code are declared.
 class cMultiSplineModifier : public cTransformModifier, public cMultiSplineModifierState {
 public:
-    cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance);
+    cMultiSplineModifier(const tAddMultiSplineData& sdata, tInstanceRecord* inst);
     cMultiSplineModifier(cBxReplayFrame* data);
     virtual ~cMultiSplineModifier();
     virtual const t4Matrix* getRootTransform(); // the first copy's
-    const t4Matrix* getRootTransform(tInstanceRecord* instance);
-    const t4Matrix* getAnimMats(tInstanceRecord* instance);
-    int incFocusCount(tInstanceRecord* instance); // the new count
-    int decFocusCount(tInstanceRecord* instance); // the new count
+    const t4Matrix* getRootTransform(tInstanceRecord* inst);
+    const t4Matrix* getAnimMats(tInstanceRecord* inst);
+    int incFocusCount(tInstanceRecord* inst); // the new count
+    int decFocusCount(tInstanceRecord* inst); // the new count
     int getFocusCount() const { return FocusCount; }
     void writeToReplayFrame(cBxReplayFrame* data);
     virtual void updateRootTransform();
@@ -154,8 +154,8 @@ public:
     virtual void updateOverlapSystem();
     virtual const tBoundBox* getBoundBox() const; // the first copy's
     virtual int getTransformType() const;
-    virtual void setBoundBox(const tBoundBox& box);
-    virtual void updateIntersectInfo(tIntersectInfo& info); // slot 22
+    virtual void setBoundBox(const tBoundBox& boundbox);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo); // slot 22
     void update();
     void render();
     void updateNodes();
@@ -178,13 +178,13 @@ public:
 // also derives it from cSplineModifierState.
 class cSplineModifier : public cTransformModifier {
 public:
-    cSplineModifier(const tAddSplineData& data);
+    cSplineModifier(const tAddSplineData& sdata);
     cSplineModifier(cBxReplayFrame* data);
     virtual ~cSplineModifier();
     virtual bool isComplete();
     virtual void clearComplete();
     virtual const tBoundBox* getBoundBox() const;
-    virtual void setBoundBox(const tBoundBox& box);
+    virtual void setBoundBox(const tBoundBox& boundbox);
     virtual float getRadius() const;
     virtual const t4Matrix* getRootTransform();
     virtual void setRadius(float radius);
@@ -192,10 +192,10 @@ public:
     virtual void updateRootTransform();
     virtual int getTransformType() const;
     void update();
-    void signal(int signal, float value);
+    void signal(int signal, float arg);
     void setSpeed(float speed);
     void writeToReplayFrame(cBxReplayFrame* data);
-    void updateIntersectInfo(tIntersectInfo& info);
+    void updateIntersectInfo(tIntersectInfo& intInfo);
 
     /* 0x04 */ char Unknown04[0xC];
     /* 0x10 */ cSplineModifierState State;
@@ -228,9 +228,9 @@ inline const tBoundBox* cSplineModifier::getBoundBox() const
     return &State.BoundBox;
 }
 
-inline void cSplineModifier::setBoundBox(const tBoundBox& box)
+inline void cSplineModifier::setBoundBox(const tBoundBox& boundbox)
 {
-    State.BoundBox = box;
+    State.BoundBox = boundbox;
 }
 
 inline float cSplineModifier::getRadius() const
@@ -267,9 +267,9 @@ inline const tBoundBox* cMultiSplineModifier::getBoundBox() const
     return &Nodes[0].BoundBox;
 }
 
-inline void cMultiSplineModifier::setBoundBox(const tBoundBox& box)
+inline void cMultiSplineModifier::setBoundBox(const tBoundBox& boundbox)
 {
-    Nodes->BoundBox = box;
+    Nodes->BoundBox = boundbox;
 }
 
 inline float cMultiSplineModifier::getRadius() const

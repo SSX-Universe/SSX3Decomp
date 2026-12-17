@@ -18,9 +18,9 @@ INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP15tInstanceRecordP17tMakeM
 #ifdef SKIP_ASM
 // Sets up the flying pieces of an instance: each mesh starts at its place in the world (under the parent node,
 // or under the root instance data names) and gets its pose, then init picks the spins and velocities.
-cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshAnimData* mdata,
-                              const tCollideInfo* collide, cInstanceNode* parent)
-    : cInstanceNode(id, ATYPE_MESHANIM, instance)
+cMeshAnimNode::cMeshAnimNode(const int bucket, tInstanceRecord* pInstance, tMakeMeshAnimData* mdata,
+                              const tCollideInfo* tc, cInstanceNode* pOldNode)
+    : cInstanceNode(bucket, ATYPE_MESHANIM, pInstance)
 {
     Type = mdata->Type;
     Life = mdata->Life;
@@ -32,7 +32,7 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
     t4Matrix local[24];
     const t4Matrix* rootMat = &Instance->m_fmTransform;
     const t4Matrix* mats = local;
-    cInstanceNode* root = parent;
+    cInstanceNode* root = pOldNode;
     if (mdata->RootInstId != tResourceID::Invalid()) {
         tInstanceRecord* rootInst = cObjectInterface::getWorld()->getInstanceResource(mdata->RootInstId);
         if (rootInst && rootInst->m_pActiveNode) {
@@ -65,13 +65,13 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
         Qrot[i] = *reinterpret_cast<tQuaternion*>(&pose.Q);
         Pos[i] = pose.P;
     }
-    if (parent) {
-        delete parent;
+    if (pOldNode) {
+        delete pOldNode;
     }
     Disperse = t4Vector(mdata->DisperseX, mdata->DisperseY, mdata->DisperseZ, 0.0f);
     InitVel = t4Vector(mdata->VelX, mdata->VelY, mdata->VelZ, 0.0f);
-    if (collide) {
-        InitVel += collide->Direct * fabsf(collide->Vel) * mdata->VelScale;
+    if (tc) {
+        InitVel += tc->Direct * fabsf(tc->Vel) * mdata->VelScale;
     }
     Instance->m_iFlags = (Instance->m_iFlags & ~2U) | 4;
     Instance->m_iFlags &= ~0x60U;
@@ -81,7 +81,7 @@ cMeshAnimNode::cMeshAnimNode(const int id, tInstanceRecord* instance, tMakeMeshA
 
 INCLUDE_ASM("object/meshanimnode", __13cMeshAnimNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cMeshAnimNode::cMeshAnimNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cMeshAnimNode::cMeshAnimNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cMeshAnimNodeState*>(this)), sizeof(cMeshAnimNodeState));
     Life = -1.0f;
@@ -101,13 +101,13 @@ INCLUDE_ASM("object/meshanimnode", init__13cMeshAnimNode);
 // spread of up to Disperse per second (x and y in either direction).
 void cMeshAnimNode::init()
 {
-    tModelRecord* model = Instance->m_Model.m_pModel;
-    for (int i = 0; i < model->m_iNumMeshes; i++) {
+    tModelRecord* pModel = Instance->m_Model.m_pModel;
+    for (int i = 0; i < pModel->m_iNumMeshes; i++) {
         Angle[i] = AngVel * frand(0.5f, 1.0f);
         Axis[i] = t4Vector(frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), frand(-1.0f, 1.0f), 0.0f);
         Axis[i] = !Axis[i];
     }
-    for (int j = 0; j < model->m_iNumMeshes; j++) {
+    for (int j = 0; j < pModel->m_iNumMeshes; j++) {
         float vx = frandScaled(Disperse.x) * (1.0f / (float)cAppMan::TheAppMan->TimerHz);
         if (BXrand() & 1) {
             vx = -vx;
@@ -155,9 +155,9 @@ void cMeshAnimNode::update()
 
 INCLUDE_ASM("object/meshanimnode", expire__13cMeshAnimNodeb);
 #ifdef SKIP_ASM
-void cMeshAnimNode::expire(const bool runScript)
+void cMeshAnimNode::expire(const bool runscript)
 {
-    if (runScript && runExpireScript()) {
+    if (runscript && runExpireScript()) {
         return;
     }
     if (Type == 0) {

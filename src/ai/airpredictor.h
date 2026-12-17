@@ -15,14 +15,14 @@ public:
     void reset();
     void startLaunchIntoAir(const t4Vector& launchPos, const t4Vector& launchVel, float terminalVel);
     void initLaunch(const t4Vector& launchPos, const t4Vector& launchVel);
-    void updateFlightPath(float timeStep, t4Vector& position, t4Vector& velocity);
-    void land(const t4Vector& position, const t4Vector& velocity);
+    void updateFlightPath(float dt, t4Vector& airPos, t4Vector& airVel);
+    void land(const t4Vector& landPos, const t4Vector& landVel);
     // Advances a position and velocity by one 60th of a second; returns the new speed.
-    float simOneTick(const t4Vector& position, const t4Vector& velocity, t4Vector& newPosition, t4Vector& newVelocity);
+    float simOneTick(const t4Vector& curPos, const t4Vector& curVel, t4Vector& nextPos, t4Vector& nextVel);
     void simStep();
     void debugRender(); // PSP name; empty in retail
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     bool isSimDone() const { return SimState == 1 || SimState == 3; }
     float getAirTimeLeft() const { return TotalAirTime - CurAirTime; }
     float getCurrentAirTime() const { return CurAirTime; } // PSP name

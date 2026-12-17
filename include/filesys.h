@@ -321,9 +321,9 @@ int FILEDEV_close(int fd);
 // Queue a read or write of size bytes at offset. PSP: FILEDEV_readreq(int, void*, int, int, bool) and
 // FILEDEV_write(int, void*, int, int).
 int FILEDEV_readreq(int fd, void* data, int offset, int size); // 1 if queued
-int FILEDEV_write(int fd, void* data, int offset, int size); // returns 0
+int FILEDEV_write(int fshandle, void* buf, int offset, int bytes); // returns 0
 // Turns a file name into a device path in out and its device (1 disc, 2 host) in *device.
-void FILEDEV_resolvename(const char* path, char* out, int* device);
+void FILEDEV_resolvename(const char* name, char* path, int* fs);
 // The pending device read FILEDEV_init's sync task does: sceLseek, sceRead, then iFILESYS_CommandCompleteCallback.
 int FILEDEV_readexec(void); // returns 0
 // Stored in a newly opened HANDLE_def at 0xC (the PSP stores DVDstartsector after bigoffset).
@@ -331,9 +331,9 @@ int FILEDEV_getstartsector(int fd);
 
 // C++ linkage, as in the PSP map (BIG_debuginfo__FPCvPiPUi).
 // The size of a BIG header's debug trailer (8), or 0 when there is none; stores its version and stamp.
-int BIG_debuginfo(const void* data, int* version, unsigned int* stamp);
+int BIG_debuginfo(const void* bigfileptr, int* infovenom, unsigned int* infoflags);
 // A case-blind strcmp: the difference at the first mismatch, or 0 (C++ linkage, as in the PSP map).
-int BIG_stricmp(const char* s1, const char* s2);
+int BIG_stricmp(const char* d, const char* s);
 
 #ifdef __cplusplus
 #include "mutex.h"
@@ -381,10 +381,10 @@ struct FILE_FILEDEVICE {
 extern FILE_FILEDEVICE gFileDevice;
 
 // Whether op is a live operation's handle: its slot's handle has the same count and type (PSP name).
-static inline int OPVALID(int op)
+static inline int OPVALID(int o)
 {
     int valid = 0;
-    if (op != 0 && (op & 0xFFFFF) == (gFileDevice.oplist[((OP_def*)&op)->sep.index].op.id & 0xFFFFF)) {
+    if (o != 0 && (o & 0xFFFFF) == (gFileDevice.oplist[((OP_def*)&o)->sep.index].op.id & 0xFFFFF)) {
         valid = 1;
     }
     return valid;

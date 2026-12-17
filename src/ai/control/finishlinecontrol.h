@@ -35,8 +35,8 @@ class cFinishLineControl : public cFinishLineControlState, virtual public cRider
 public:
     void update(const tFinishLineCmd& cmd);
     void gainFocus(eControlState prev);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_FINISHLINECONTROL_H */

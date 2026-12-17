@@ -4,12 +4,12 @@
 INCLUDE_ASM("snd/cmn/SNDI_cos", SNDI_cos__Ff);
 #ifdef SKIP_ASM
 // Taylor series up to x^12, after bringing the angle down to at most 2 pi.
-float SNDI_cos(float angle)
+float SNDI_cos(float input)
 {
-    while (angle > 6.28318548f) {
-        angle -= 6.28318548f;
+    while (input > 6.28318548f) {
+        input -= 6.28318548f;
     }
-    float x2 = angle * angle;
+    float x2 = input * input;
     float x4 = x2 * x2;
     float x6 = x2 * x4;
     float x8 = x4 * x4;

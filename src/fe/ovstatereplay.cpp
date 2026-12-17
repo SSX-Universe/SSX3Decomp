@@ -16,8 +16,8 @@
 
 INCLUDE_ASM("fe/ovstatereplay", __19cOVState_SAVEREPLAYP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cOVState_SAVEREPLAY::cOVState_SAVEREPLAY(cUIEngine* engine, tOVStateEnum state)
-    : cFEMemCard(engine, 1, state)
+cOVState_SAVEREPLAY::cOVState_SAVEREPLAY(cUIEngine* pEngine, tOVStateEnum eOVState)
+    : cFEMemCard(pEngine, 1, eOVState)
 {
     mIsHidden = false;
 }
@@ -164,25 +164,25 @@ char D_004A2560[] = "";
 
 INCLUDE_ASM("fe/ovstatereplay", hideActionButtons__19cOVState_SAVEREPLAYb);
 #ifdef SKIP_ASM
-void cOVState_SAVEREPLAY::hideActionButtons(bool hide)
+void cOVState_SAVEREPLAY::hideActionButtons(bool bHide)
 {
-    if (mIsHidden != hide) {
-        bool visible = !hide;
+    if (mIsHidden != bHide) {
+        bool visible = !bHide;
         mpScreen->getObjectByHashName(GetHashValue32("ps2x"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("o_delete"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
-        mIsHidden = hide;
+        mIsHidden = bHide;
     }
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", hideDeleteButton__19cOVState_SAVEREPLAYb);
 #ifdef SKIP_ASM
-void cOVState_SAVEREPLAY::hideDeleteButton(bool hide)
+void cOVState_SAVEREPLAY::hideDeleteButton(bool bHide)
 {
     unsigned int hash = GetHashValue32("o_delete");
-    bool visible = !hide;
+    bool visible = !bHide;
     mpScreen->getObjectByHashName(hash)->setVisible(visible);
     mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
     mDeleteButtonActive = visible;
@@ -192,10 +192,10 @@ void cOVState_SAVEREPLAY::hideDeleteButton(bool hide)
 INCLUDE_ASM("fe/ovstatereplay", hideMainButton__19cOVState_SAVEREPLAYbT1);
 #ifdef SKIP_ASM
 // Only the second flag is used.
-void cOVState_SAVEREPLAY::hideMainButton(bool hide, bool other)
+void cOVState_SAVEREPLAY::hideMainButton(bool bLoadHide, bool bSaveHide)
 {
     unsigned int hash = GetHashValue32("ps2x");
-    bool visible = !other;
+    bool visible = !bSaveHide;
     cUIThing* button = mpScreen->getObjectByHashName(hash);
     mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
     mMainButtonActive = visible;
@@ -206,15 +206,15 @@ void cOVState_SAVEREPLAY::hideMainButton(bool hide, bool other)
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__19cOVState_SAVEREPLAYP8cUIThingUi);
 #ifdef SKIP_ASM
 // 5 saves into the chosen slot, 6 cancels and 7 deletes the highlighted file.
-void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
     if (mIsProcessing) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT: {
         int one = 1;
         if (mState == 6) {
@@ -225,7 +225,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (status != 3) {
             return;
         }
-        int slot = widget->getMiscData();
+        int slot = pWidget->getMiscData();
         mSlot = slot;
         manager->mFileCursor = slot;
         mIsProcessing = one;
@@ -264,7 +264,7 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             return;
         }
-        int slot = widget->getMiscData();
+        int slot = pWidget->getMiscData();
         mSlot = slot;
         manager->mFileCursor = slot;
         int state = mState;
@@ -286,20 +286,20 @@ void cOVState_SAVEREPLAY::onWidgetEvent(cUIThing* widget, unsigned int event)
 
 INCLUDE_ASM("fe/ovstatereplay", onPopupEvent__19cOVState_SAVEREPLAYP8cUIStateUi);
 #ifdef SKIP_ASM
-void cOVState_SAVEREPLAY::onPopupEvent(cUIState* popup, unsigned int event)
+void cOVState_SAVEREPLAY::onPopupEvent(cUIState* pPopup, unsigned int Event)
 {
-    if (event == 0x16 && mPopupType == 5) {
+    if (Event == 0x16 && mPopupType == 5) {
         SSXApp->getGame()->getReplay()->purgeSave();
         mIsReplayAlloc = false;
     }
-    cFEMemCard::onPopupEvent(popup, event);
+    cFEMemCard::onPopupEvent(pPopup, Event);
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", __20cOVState_SAVEOPTIONSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
-cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine* engine, tOVStateEnum state)
-    : cFEMemCard(engine, 2, state)
+cOVState_SAVEOPTIONS::cOVState_SAVEOPTIONS(cUIEngine* pEngine, tOVStateEnum eOVState)
+    : cFEMemCard(pEngine, 2, eOVState)
 {
     mIsHidden = false;
 }
@@ -434,25 +434,25 @@ void cOVState_SAVEOPTIONS::displayStatus()
 
 INCLUDE_ASM("fe/ovstatereplay", hideActionButtons__20cOVState_SAVEOPTIONSb);
 #ifdef SKIP_ASM
-void cOVState_SAVEOPTIONS::hideActionButtons(bool hide)
+void cOVState_SAVEOPTIONS::hideActionButtons(bool bHide)
 {
-    if (mIsHidden != hide) {
-        bool visible = !hide;
+    if (mIsHidden != bHide) {
+        bool visible = !bHide;
         mpScreen->getObjectByHashName(GetHashValue32("ps2x"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("o_delete"))->setVisible(visible);
         mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
-        mIsHidden = hide;
+        mIsHidden = bHide;
     }
 }
 #endif
 
 INCLUDE_ASM("fe/ovstatereplay", hideDeleteButton__20cOVState_SAVEOPTIONSb);
 #ifdef SKIP_ASM
-void cOVState_SAVEOPTIONS::hideDeleteButton(bool hide)
+void cOVState_SAVEOPTIONS::hideDeleteButton(bool bHide)
 {
     unsigned int hash = GetHashValue32("o_delete");
-    bool visible = !hide;
+    bool visible = !bHide;
     mpScreen->getObjectByHashName(hash)->setVisible(visible);
     mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
     mDeleteButtonActive = visible;
@@ -462,10 +462,10 @@ void cOVState_SAVEOPTIONS::hideDeleteButton(bool hide)
 INCLUDE_ASM("fe/ovstatereplay", hideMainButton__20cOVState_SAVEOPTIONSbT1);
 #ifdef SKIP_ASM
 // Only the second flag is used.
-void cOVState_SAVEOPTIONS::hideMainButton(bool hide, bool other)
+void cOVState_SAVEOPTIONS::hideMainButton(bool bLoadHide, bool bSaveHide)
 {
     unsigned int hash = GetHashValue32("ps2x");
-    bool visible = !other;
+    bool visible = !bSaveHide;
     cUIThing* button = mpScreen->getObjectByHashName(hash);
     mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
     mMainButtonActive = visible;
@@ -476,15 +476,15 @@ void cOVState_SAVEOPTIONS::hideMainButton(bool hide, bool other)
 INCLUDE_ASM("fe/ovstatereplay", onWidgetEvent__20cOVState_SAVEOPTIONSP8cUIThingUi);
 #ifdef SKIP_ASM
 // 5 saves the options into the slot, 6 cancels and 7 deletes the highlighted file.
-void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
     if (mIsProcessing) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT: {
         int one = 1;
         if (mState == 6) {
@@ -495,7 +495,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (status != 3) {
             return;
         }
-        int slot = widget->getMiscData();
+        int slot = pWidget->getMiscData();
         mSlot = slot;
         manager->mFileCursor = slot;
         mIsProcessing = one;
@@ -530,7 +530,7 @@ void cOVState_SAVEOPTIONS::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             return;
         }
-        int slot = widget->getMiscData();
+        int slot = pWidget->getMiscData();
         mSlot = slot;
         manager->mFileCursor = slot;
         int state = mState;

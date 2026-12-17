@@ -27,15 +27,15 @@ public:
     void loseFocus(eMotionState next);
     void step();
     void resolve();
-    bool setupGroundVectors(tIntersectInfo& info, float& depth);
-    float getBoostForce(const tSurfData* surfData);
-    float getSlipForce(const tSurfData* surfData, float arg1, float arg2);
+    bool setupGroundVectors(tIntersectInfo& ti, float& latOffset);
+    float getBoostForce(const tSurfData* snow);
+    float getSlipForce(const tSurfData* snow, float v, float gforce);
     void checkWallCollisions();
-    float getDigForce(const tSurfData* surfData, float edge, float speed, float lean);
+    float getDigForce(const tSurfData* snow, float dv, float sv, float lean);
     // The push of the snow at a depth (positive is above the surface). The last argument is unused.
-    float getSnowForce(const tSurfData* surfData, float depth, float depthSpeed, float arg3);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    float getSnowForce(const tSurfData* snow, float d, float v, float dt);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
     int getAITickOnGainFocus() { return AITickOnGainFocus; } // PSP name
     void notifyNaturalAir() { AITickOnLoseFocus = -1; } // PSP name
 };

@@ -7,12 +7,12 @@
 
 INCLUDE_ASM("scripter/scsndmgr", __23cScriptSoundBankManageriii);
 #ifdef SKIP_ASM
-cScriptSoundBankManager::cScriptSoundBankManager(int memFlags, int maxBanks, int firstBankNum)
+cScriptSoundBankManager::cScriptSoundBankManager(int memFlags, int maxBanks, int startBankNum)
 {
     mMemFlags = memFlags;
     mMaxBanks = maxBanks;
     mpBankInfo = new ("tScriptSoundBankInfo", memFlags, 0) tScriptSoundBankInfo[maxBanks];
-    int bankNum = firstBankNum;
+    int bankNum = startBankNum;
     for (int i = 0; i < mMaxBanks; i++) {
         mpBankInfo[i].userID = -1;
         mpBankInfo[i].bankNum = bankNum++;
@@ -33,16 +33,16 @@ cScriptSoundBankManager::~cScriptSoundBankManager()
 INCLUDE_ASM("scripter/scsndmgr", LinkBank__23cScriptSoundBankManageriPci);
 #ifdef SKIP_ASM
 // The bank loaded for the user ID; a new one takes a free slot and attaches the data to its bank.
-int cScriptSoundBankManager::LinkBank(int userID, char* pData, int size)
+int cScriptSoundBankManager::LinkBank(int userID, char* pData, int dataSize)
 {
-    tScriptSoundBankInfo* bankInfo = GetBankInfo(userID);
-    if (!bankInfo) {
-        bankInfo = GetEmptyBankInfo();
-        bankInfo->userID = userID;
-        bankInfo->pData = pData;
-        cAudioInterface::bxAudio()->GetStreamSys()->BANK_Attach(bankInfo->bankNum, pData, size);
+    tScriptSoundBankInfo* pBankInfo = GetBankInfo(userID);
+    if (!pBankInfo) {
+        pBankInfo = GetEmptyBankInfo();
+        pBankInfo->userID = userID;
+        pBankInfo->pData = pData;
+        cAudioInterface::bxAudio()->GetStreamSys()->BANK_Attach(pBankInfo->bankNum, pData, dataSize);
     }
-    return bankInfo->bankNum;
+    return pBankInfo->bankNum;
 }
 #endif
 
@@ -50,9 +50,9 @@ INCLUDE_ASM("scripter/scsndmgr", UnlinkBank__23cScriptSoundBankManageri);
 #ifdef SKIP_ASM
 void cScriptSoundBankManager::UnlinkBank(int userID)
 {
-    tScriptSoundBankInfo* bankInfo = GetBankInfo(userID);
-    if (bankInfo) {
-        UnlinkBank(bankInfo);
+    tScriptSoundBankInfo* pBankInfo = GetBankInfo(userID);
+    if (pBankInfo) {
+        UnlinkBank(pBankInfo);
     }
 }
 #endif
@@ -86,11 +86,11 @@ tScriptSoundBankInfo* cScriptSoundBankManager::GetBankInfo(int userID)
 
 INCLUDE_ASM("scripter/scsndmgr", UnlinkBank__23cScriptSoundBankManagerP20tScriptSoundBankInfo);
 #ifdef SKIP_ASM
-void cScriptSoundBankManager::UnlinkBank(tScriptSoundBankInfo* bankInfo)
+void cScriptSoundBankManager::UnlinkBank(tScriptSoundBankInfo* pBankInfo)
 {
-    cAudioInterface::bxAudio()->GetStreamSys()->BANK_UnAttach(bankInfo->bankNum);
-    bankInfo->pData = 0;
-    bankInfo->userID = -1;
+    cAudioInterface::bxAudio()->GetStreamSys()->BANK_UnAttach(pBankInfo->bankNum);
+    pBankInfo->pData = 0;
+    pBankInfo->userID = -1;
 }
 #endif
 

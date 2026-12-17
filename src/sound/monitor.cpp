@@ -60,10 +60,10 @@ void cMonitorInstance::Reset()
 
 INCLUDE_ASM("sound/monitor", CountReset__16cMonitorInstancei);
 #ifdef SKIP_ASM
-void cMonitorInstance::CountReset(int count)
+void cMonitorInstance::CountReset(int ms)
 {
-    mCountReset = count;
-    mCountdown = count;
+    mCountReset = ms;
+    mCountdown = ms;
 }
 #endif
 
@@ -94,8 +94,8 @@ void MONITOR_Callback()
 INCLUDE_ASM("sound/monitor", __8cMonitori14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // mPaused is left as it is on the PS2.
-cMonitor::cMonitor(eSOUNDDEF_MODE mode)
-    : cSoundSys(mode), cSndPlayOpts(mode), mCounter(0), mLastCounter(0), mReEntryCheck(0)
+cMonitor::cMonitor(eSOUNDDEF_MODE audioMode)
+    : cSoundSys(audioMode), cSndPlayOpts(audioMode), mCounter(0), mLastCounter(0), mReEntryCheck(0)
 {
     gMonitor = this;
 }
@@ -174,11 +174,11 @@ void cMonitor::MONITOR_Update()
 
 INCLUDE_ASM("sound/monitor", MONITOR_GetFreeInstance__8cMonitori);
 #ifdef SKIP_ASM
-int cMonitor::MONITOR_GetFreeInstance(int nth)
+int cMonitor::MONITOR_GetFreeInstance(int Count)
 {
     for (int i = 0; i < 48; i++) {
         if (mMonitorInstance[i].IsFree()) {
-            if (--nth == 0) {
+            if (--Count == 0) {
                 return i;
             }
         }

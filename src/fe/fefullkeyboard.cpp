@@ -118,10 +118,10 @@ char D_004A1ED8[] = "bg_3_7";
 INCLUDE_ASM("fe/fefullkeyboard", __14cKeyboardPopupP9cUIEngineP8cUIStatebUc);
 #ifdef SKIP_ASM
 
-cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool password, unsigned char ctrlBits)
-    : cUIState(engine, parentState)
+cKeyboardPopup::cKeyboardPopup(cUIEngine* pEngine, cUIState* pParentState, bool Password, unsigned char CtrlBits)
+    : cUIState(pEngine, pParentState)
 {
-    mCtrlBits = ctrlBits;
+    mCtrlBits = CtrlBits;
     mbSetInputText = false;
     mbTransistionDone = false;
     mbPopOnEnd = true;
@@ -136,7 +136,7 @@ cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool pa
     miCurrentKey = eKeyboard_Q;
     mbClearOnFirst = false;
     mbDisableForFirst = false;
-    mbPassword = password;
+    mbPassword = Password;
     mszStatic.release();
     mpustrStatic = 0;
     muiStatic = 0;
@@ -196,9 +196,9 @@ void cKeyboardPopup::onUpdate()
 
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetEvent__14cKeyboardPopupP8cUIThingUi);
 #ifdef SKIP_ASM
-void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
+void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case cUIState::kONNEXT:
     case cUIState::kONPREV:
         mpEngine->mStateStack.pop(1);
@@ -210,23 +210,23 @@ void cKeyboardPopup::onWidgetEvent(cUIThing* pWidget, unsigned int event)
 INCLUDE_ASM("fe/fefullkeyboard", onWidgetCreate__14cKeyboardPopupP8cUIThing);
 #ifdef SKIP_ASM
 // The help only shows when gFEPath is 1 and no game is running; the three backgrounds are kept.
-void cKeyboardPopup::onWidgetCreate(cUIThing* widget)
+void cKeyboardPopup::onWidgetCreate(cUIThing* pWidget)
 {
-    if (widget->getHashName() == GetHashValue32("HelpGroup")) {
-        widget->setVisible(false);
+    if (pWidget->getHashName() == GetHashValue32("HelpGroup")) {
+        pWidget->setVisible(false);
         bool showHelp = gFEPath == 1;
         if (showHelp) {
-            widget->setVisible(true);
+            pWidget->setVisible(true);
         }
         if (SSXApp->InGame()) {
-            widget->setVisible(false);
+            pWidget->setVisible(false);
         }
-    } else if (widget->getHashName() == GetHashValue32("back_com")) {
-        mpBackCompact = static_cast<cUIVector*>(widget);
-    } else if (widget->getHashName() == GetHashValue32("back_exp")) {
-        mpBackExpand = static_cast<cUIVector*>(widget);
-    } else if (widget->getHashName() == GetHashValue32("back_reg")) {
-        mpBackRegular = static_cast<cUIVector*>(widget);
+    } else if (pWidget->getHashName() == GetHashValue32("back_com")) {
+        mpBackCompact = static_cast<cUIVector*>(pWidget);
+    } else if (pWidget->getHashName() == GetHashValue32("back_exp")) {
+        mpBackExpand = static_cast<cUIVector*>(pWidget);
+    } else if (pWidget->getHashName() == GetHashValue32("back_reg")) {
+        mpBackRegular = static_cast<cUIVector*>(pWidget);
     }
 }
 #endif
@@ -278,7 +278,7 @@ INCLUDE_ASM("fe/fefullkeyboard", kbMoveLeft__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Moves to the key on the left, wrapping within the row and skipping keys that can't be selected. Pressing
 // left straight after the opposite move goes back to the key it came from.
-void cKeyboardPopup::kbMoveLeft(bool user)
+void cKeyboardPopup::kbMoveLeft(bool bControllerInput)
 {
     bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
     if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
@@ -287,7 +287,7 @@ void cKeyboardPopup::kbMoveLeft(bool user)
 
     int lastKey = miLastKey;
     int lastDirection = meLastDirection;
-    if (user) {
+    if (bControllerInput) {
         miLastKey = miCurrentKey;
         meLastDirection = eMovementDirection_Left;
         if (lastDirection == 3) {
@@ -322,7 +322,7 @@ void cKeyboardPopup::kbMoveLeft(bool user)
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveRight__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // kbMoveLeft to the right. Going back to the key a left move came from also needs the skip state to allow it.
-void cKeyboardPopup::kbMoveRight(bool user)
+void cKeyboardPopup::kbMoveRight(bool bControllerInput)
 {
     bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
     if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
@@ -331,7 +331,7 @@ void cKeyboardPopup::kbMoveRight(bool user)
 
     int lastKey = miLastKey;
     int lastDirection = meLastDirection;
-    if (user) {
+    if (bControllerInput) {
         miLastKey = miCurrentKey;
         meLastDirection = eMovementDirection_Right;
         // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
@@ -370,7 +370,7 @@ void cKeyboardPopup::kbMoveRight(bool user)
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveUp__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // kbMoveLeft upwards: the rows at the bottom and the number row have their own moves.
-void cKeyboardPopup::kbMoveUp(bool user)
+void cKeyboardPopup::kbMoveUp(bool bControllerInput)
 {
     bool upper;
     int caps = mbCapsOn != false;
@@ -385,7 +385,7 @@ void cKeyboardPopup::kbMoveUp(bool user)
 
     int lastKey = miLastKey;
     int lastDirection = meLastDirection;
-    if (user) {
+    if (bControllerInput) {
         miLastKey = miCurrentKey;
         meLastDirection = eMovementDirection_Up;
         // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
@@ -436,7 +436,7 @@ void cKeyboardPopup::kbMoveUp(bool user)
 INCLUDE_ASM("fe/fefullkeyboard", kbMoveDown__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // kbMoveLeft downwards. The quick key row and the two bottom rows have their own rules.
-void cKeyboardPopup::kbMoveDown(bool user)
+void cKeyboardPopup::kbMoveDown(bool bControllerInput)
 {
     bool upper = (mbCapsOn != false) ^ (mbShiftOn != false);
     if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
@@ -445,7 +445,7 @@ void cKeyboardPopup::kbMoveDown(bool user)
 
     int lastKey = miLastKey;
     int lastDirection = meLastDirection;
-    if (user) {
+    if (bControllerInput) {
         miLastKey = miCurrentKey;
         meLastDirection = eMovementDirection_Down;
         if (lastDirection == 0
@@ -495,37 +495,37 @@ void cKeyboardPopup::kbMoveDown(bool user)
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromQuickKeyRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Up from a quick key goes to one of the bottom row's wide keys.
-bool cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool wrap)
+bool cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool bUseReg)
 {
-    bool otherState;
+    bool bCheckOther;
     if (miCurrentKey >= eKeyboard_Q2 && miCurrentKey <= eKeyboard_Q5) {
-        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+        if (allowSelection(eKeyboard_SPACE, &bCheckOther)) {
             miCurrentKey = eKeyboard_SPACE;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
         return true;
     }
     if (miCurrentKey >= eKeyboard_Q6 && miCurrentKey <= eKeyboard_Q7) {
-        if (allowSelection(eKeyboard_LARROW, &otherState)) {
+        if (allowSelection(eKeyboard_LARROW, &bCheckOther)) {
             miCurrentKey = eKeyboard_LARROW;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
         return true;
     }
     if (miCurrentKey >= eKeyboard_Q8 && miCurrentKey <= eKeyboard_Q9) {
-        if (allowSelection(eKeyboard_DARROW, &otherState)) {
+        if (allowSelection(eKeyboard_DARROW, &bCheckOther)) {
             miCurrentKey = eKeyboard_DARROW;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
@@ -538,26 +538,26 @@ bool cKeyboardPopup::handleMovementUpFromQuickKeyRow(bool wrap)
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromQuickKeyRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Down from a quick key goes to a fixed key on the number row.
-bool cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool wrap)
+bool cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool bUseReg)
 {
-    bool otherState;
+    bool bCheckOther;
     if (miCurrentKey == eKeyboard_Q1) {
-        if (allowSelection(eKeyboard_2, &otherState)) {
+        if (allowSelection(eKeyboard_2, &bCheckOther)) {
             miCurrentKey = eKeyboard_2;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             moveDownRows();
         }
         return true;
     }
     if (miCurrentKey == eKeyboard_Q2) {
-        if (allowSelection(eKeyboard_4, &otherState)) {
+        if (allowSelection(eKeyboard_4, &bCheckOther)) {
             miCurrentKey = eKeyboard_4;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             moveDownRows();
         }
@@ -570,7 +570,7 @@ bool cKeyboardPopup::handleMovementDownFromQuickKeyRow(bool wrap)
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownFromLast__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Down from the bottom row wraps to the top.
-bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
+bool cKeyboardPopup::handleMovementDownFromLast(bool bUseReg)
 {
     if (miCurrentKey == eKeyboard_LARROW) {
         bool otherState;
@@ -580,7 +580,7 @@ bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
             miCurrentKey = eKeyboard_9;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToTop();
         }
@@ -592,7 +592,7 @@ bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
             miCurrentKey = eKeyboard_5;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToTop();
         }
@@ -605,7 +605,7 @@ bool cKeyboardPopup::handleMovementDownFromLast(bool wrap)
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromNumberRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Up from the number row: to the quick keys when ESC can be selected, otherwise to the bottom row.
-bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
+bool cKeyboardPopup::handleMovementUpFromNumberRow(bool bUseReg)
 {
     bool otherState;
     bool escAllowed = allowSelection(eKeyboard_ESC, 0);
@@ -624,7 +624,7 @@ bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
             miCurrentKey = eKeyboard_SPACE;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             if (miCurrentKey == eKeyboard_6) {
                 skipRowToBottom(eKeyboard_N);
@@ -638,7 +638,7 @@ bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
             miCurrentKey = eKeyboard_LARROW;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
@@ -648,7 +648,7 @@ bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
             miCurrentKey = eKeyboard_RARROW;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
@@ -658,7 +658,7 @@ bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
             miCurrentKey = eKeyboard_DARROW;
         } else {
             if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToBottom(-1);
         }
@@ -670,26 +670,26 @@ bool cKeyboardPopup::handleMovementUpFromNumberRow(bool wrap)
 
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementUpFromLast__14cKeyboardPopupb);
 #ifdef SKIP_ASM
-bool cKeyboardPopup::handleMovementUpFromLast(bool wrap)
+bool cKeyboardPopup::handleMovementUpFromLast(bool bUseReg)
 {
-    bool otherState;
+    bool bCheckOther;
     if (miCurrentKey == eKeyboard_LARROW) {
-        if (allowSelection(eKeyboard_FORWARDSLASH, &otherState)) {
+        if (allowSelection(eKeyboard_FORWARDSLASH, &bCheckOther)) {
             miCurrentKey = eKeyboard_FORWARDSLASH;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             moveUpRows();
         }
         return true;
     }
     if (miCurrentKey == eKeyboard_DARROW) {
-        if (allowSelection(eKeyboard_FORWARDSLASH, &otherState)) {
+        if (allowSelection(eKeyboard_FORWARDSLASH, &bCheckOther)) {
             miCurrentKey = eKeyboard_FORWARDSLASH;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             moveUpRows();
         }
@@ -702,37 +702,37 @@ bool cKeyboardPopup::handleMovementUpFromLast(bool wrap)
 INCLUDE_ASM("fe/fefullkeyboard", handleMovementDownToLast__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Down into the bottom row goes to the space bar or the left arrow.
-bool cKeyboardPopup::handleMovementDownToLast(bool wrap)
+bool cKeyboardPopup::handleMovementDownToLast(bool bUseReg)
 {
-    bool otherState;
+    bool bCheckOther;
     if (miCurrentKey == eKeyboard_Z) {
-        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+        if (allowSelection(eKeyboard_SPACE, &bCheckOther)) {
             miCurrentKey = eKeyboard_SPACE;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToTop();
         }
         return true;
     }
     if (miCurrentKey >= eKeyboard_X && miCurrentKey <= eKeyboard_PERIOD) {
-        if (allowSelection(eKeyboard_SPACE, &otherState)) {
+        if (allowSelection(eKeyboard_SPACE, &bCheckOther)) {
             miCurrentKey = eKeyboard_SPACE;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToTop();
         }
         return true;
     }
     if (miCurrentKey == eKeyboard_FORWARDSLASH) {
-        if (allowSelection(eKeyboard_LARROW, &otherState)) {
+        if (allowSelection(eKeyboard_LARROW, &bCheckOther)) {
             miCurrentKey = eKeyboard_LARROW;
         } else {
-            if (otherState) {
-                meSkipState = wrap ? eKeyStateType_Reg : eKeyStateType_Alt;
+            if (bCheckOther) {
+                meSkipState = bUseReg ? eKeyStateType_Reg : eKeyStateType_Alt;
             }
             skipRowToTop();
         }
@@ -757,13 +757,13 @@ void cKeyboardPopup::skipRowToTop()
 INCLUDE_ASM("fe/fefullkeyboard", skipRowToBottom__14cKeyboardPopupi);
 #ifdef SKIP_ASM
 // Goes to the given key, or (with -1) to the bottom row, moving up until a key can be selected.
-void cKeyboardPopup::skipRowToBottom(int key)
+void cKeyboardPopup::skipRowToBottom(int iStartingLook)
 {
     int i;
-    if (key == -1) {
+    if (iStartingLook == -1) {
         i = miCurrentKey + 56;
     } else {
-        i = key;
+        i = iStartingLook;
     }
     while (!allowSelection(i, 0)) {
         i -= 14;
@@ -810,7 +810,7 @@ INCLUDE_ASM("fe/fefullkeyboard", pressKey__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Applies the selected key to the text: typing, backspace, clear, cursor moves, caps and shift, enter and escape.
 // The first key press after a preset text clears it, as if clear had been pressed. fromScan skips the key itself.
-void cKeyboardPopup::pressKey(bool fromScan)
+void cKeyboardPopup::pressKey(bool bScreenUpdateOnly)
 {
     bool clearedFirst = false;
     bool changed;
@@ -825,7 +825,7 @@ void cKeyboardPopup::pressKey(bool fromScan)
         }
     }
     changed = false;
-    if (!fromScan) {
+    if (!bScreenUpdateOnly) {
         if (allowSelection(miCurrentKey, 0)) {
             switch (miCurrentKey) {
             case eKeyboard_BACKSPACE:
@@ -955,10 +955,10 @@ void cKeyboardPopup::pressKey(bool fromScan)
 INCLUDE_ASM("fe/fefullkeyboard", AddAsciiEdit__14cKeyboardPopupc);
 #ifdef SKIP_ASM
 // Writes a character at the cursor and moves on. Typing at the end of the string also terminates it there.
-void cKeyboardPopup::AddAsciiEdit(char ch)
+void cKeyboardPopup::AddAsciiEdit(char c)
 {
     bool atEnd = miCursorPos == strlen(mszEditString);
-    mszEditString[miCursorPos] = ch;
+    mszEditString[miCursorPos] = c;
     if (atEnd) {
         if (miCursorPos == miMaxCharacters - 1) {
             mszEditString[miCursorPos + 1] = 0;
@@ -1006,11 +1006,11 @@ INCLUDE_ASM("fe/fefullkeyboard", AddCharacterEdit__14cKeyboardPopup);
 // to the symbols.
 void cKeyboardPopup::AddCharacterEdit()
 {
-    bool useKeyValues = (mbCapsOn != 0) ^ (mbShiftOn != 0);
+    bool bUseReg = (mbCapsOn != 0) ^ (mbShiftOn != 0);
     if (miCurrentKey >= eKeyboard_1 && miCurrentKey <= eKeyboard_EQUALS) {
-        useKeyValues = !mbShiftOn;
+        bUseReg = !mbShiftOn;
     }
-    if (useKeyValues) {
+    if (bUseReg) {
         AddAsciiEdit(m_KeyValues[miCurrentKey]);
     } else {
         AddAsciiEdit(m_AltValues[miCurrentKey]);
@@ -1021,9 +1021,9 @@ void cKeyboardPopup::AddCharacterEdit()
 INCLUDE_ASM("fe/fefullkeyboard", updateEdit__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Redraws the entered text (as stars for a password) and the cursor.
-void cKeyboardPopup::updateEdit(bool flag)
+void cKeyboardPopup::updateEdit(bool bDropFromRight)
 {
-    updateViewable(flag);
+    updateViewable(bDropFromRight);
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterValue")));
     if (text) {
         if (mbPassword) {
@@ -1041,7 +1041,7 @@ INCLUDE_ASM("fe/fefullkeyboard", updateViewable__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Picks the part of the string that fits the entry box, scrolling from the start (or, with flag, from the
 // end), and shows the arrows for the text left out.
-void cKeyboardPopup::updateViewable(bool flag)
+void cKeyboardPopup::updateViewable(bool bDropFromRight)
 {
     if (strlen(mszEditString)) {
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("EnterValue")));
@@ -1056,13 +1056,13 @@ void cKeyboardPopup::updateViewable(bool flag)
         if (miCursorPos == strlen(mszEditString)) {
             width -= mvSizeCursor.x;
             if (width < rect.W) {
-                if (flag) {
+                if (bDropFromRight) {
                     width += mvSizeCursor.x;
                 }
             }
         }
         while (width < rect.W) {
-            if (flag) {
+            if (bDropFromRight) {
                 miViewableEndIndex--;
             } else {
                 miViewableStartIndex++;
@@ -1160,15 +1160,15 @@ void cKeyboardPopup::setPasswordText(char* szText)
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCc);
 #ifdef SKIP_ASM
 // Shows a string above the keyboard; before the screen exists, a copy is kept for later.
-void cKeyboardPopup::setStatic(const char* string)
+void cKeyboardPopup::setStatic(const char* szStatic)
 {
     if (!mpScreen) {
-        mszStatic = string;
+        mszStatic = szStatic;
         return;
     }
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
     if (text) {
-        text->setAsciiString(string);
+        text->setAsciiString(szStatic);
     }
 }
 #endif
@@ -1176,20 +1176,20 @@ void cKeyboardPopup::setStatic(const char* string)
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupPCUs);
 #ifdef SKIP_ASM
 // Shows a string above the keyboard; before the screen exists, a copy is kept for later.
-void cKeyboardPopup::setStatic(const unsigned short* string)
+void cKeyboardPopup::setStatic(const unsigned short* ustrStatic)
 {
     if (!mpScreen) {
         if (mpustrStatic) {
             delete[] mpustrStatic;
             mpustrStatic = 0;
         }
-        mpustrStatic = new ("cKeyboardPopup_setStatic", 0x100, 0) unsigned short[USTR_length(string) + 1];
-        USTR_copy(mpustrStatic, string);
+        mpustrStatic = new ("cKeyboardPopup_setStatic", 0x100, 0) unsigned short[USTR_length(ustrStatic) + 1];
+        USTR_copy(mpustrStatic, ustrStatic);
         return;
     }
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
     if (text) {
-        text->setUnicodeString(string);
+        text->setUnicodeString(ustrStatic);
     }
 }
 #endif
@@ -1197,15 +1197,15 @@ void cKeyboardPopup::setStatic(const unsigned short* string)
 INCLUDE_ASM("fe/fefullkeyboard", setStatic__14cKeyboardPopupUi);
 #ifdef SKIP_ASM
 // Shows a string above the keyboard; before the screen exists, the ID is kept for later.
-void cKeyboardPopup::setStatic(unsigned int stringID)
+void cKeyboardPopup::setStatic(unsigned int iStatic)
 {
     if (!mpScreen) {
-        muiStatic = stringID;
+        muiStatic = iStatic;
         return;
     }
     cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("StaticValue")));
     if (text) {
-        text->setUnicodeStringByID(stringID);
+        text->setUnicodeStringByID(iStatic);
     }
 }
 #endif
@@ -1252,51 +1252,51 @@ INCLUDE_RODATA("fe/fefullkeyboard", D_00466590);
 
 INCLUDE_ASM("fe/fefullkeyboard", getObjName__14cKeyboardPopupiPcb);
 #ifdef SKIP_ASM
-bool cKeyboardPopup::getObjName(int key, char* name, bool background)
+bool cKeyboardPopup::getObjName(int iCursorPos, char* objName, bool bCursor)
 {
     char number[16];
     char character[2];
-    if (background) {
-        strcpy(name, "cursor_");
+    if (bCursor) {
+        strcpy(objName, "cursor_");
     } else {
-        strcpy(name, "keyboard_");
+        strcpy(objName, "keyboard_");
     }
-    switch (key) {
+    switch (iCursorPos) {
     case eKeyboard_BACKSPACE:
-        strcat(name, "back");
+        strcat(objName, "back");
         break;
     case eKeyboard_CAPS:
-        strcat(name, "caps");
+        strcat(objName, "caps");
         break;
     case eKeyboard_LSHIFT:
-        strcat(name, "Lshift");
+        strcat(objName, "Lshift");
         break;
     case eKeyboard_CLEAR:
-        strcat(name, "clear");
+        strcat(objName, "clear");
         break;
     case eKeyboard_LARROW:
-        strcat(name, "arrLeft");
+        strcat(objName, "arrLeft");
         break;
     case eKeyboard_RARROW:
-        strcat(name, "arrRight");
+        strcat(objName, "arrRight");
         break;
     case eKeyboard_TAB:
-        strcat(name, "tab");
+        strcat(objName, "tab");
         break;
     case eKeyboard_ENTER:
-        strcat(name, "enter");
+        strcat(objName, "enter");
         break;
     case eKeyboard_UARROW:
-        strcat(name, "arrUp");
+        strcat(objName, "arrUp");
         break;
     case eKeyboard_DARROW:
-        strcat(name, "arrDown");
+        strcat(objName, "arrDown");
         break;
     case eKeyboard_SPACE:
-        strcat(name, "space");
+        strcat(objName, "space");
         break;
     case eKeyboard_ESC:
-        strcat(name, "ESC");
+        strcat(objName, "ESC");
         break;
     case eKeyboard_Q1:
     case eKeyboard_Q2:
@@ -1308,16 +1308,16 @@ bool cKeyboardPopup::getObjName(int key, char* name, bool background)
     case eKeyboard_Q8:
     case eKeyboard_Q9:
     case eKeyboard_Q10:
-        sprintf(number, "Q%d", key - 3);
-        strcat(name, number);
+        sprintf(number, "Q%d", iCursorPos - 3);
+        strcat(objName, number);
         break;
     default:
-        if (m_KeyValues[key] == '*') {
+        if (m_KeyValues[iCursorPos] == '*') {
             return false;
         }
-        character[0] = m_KeyValues[key];
+        character[0] = m_KeyValues[iCursorPos];
         character[1] = 0;
-        strcat(name, character);
+        strcat(objName, character);
         break;
     }
     return true;
@@ -1326,14 +1326,14 @@ bool cKeyboardPopup::getObjName(int key, char* name, bool background)
 
 INCLUDE_ASM("fe/fefullkeyboard", onGainFocus__14cKeyboardPopupP8cUIState);
 #ifdef SKIP_ASM
-void cKeyboardPopup::onGainFocus(cUIState* previous)
+void cKeyboardPopup::onGainFocus(cUIState* pPrevState)
 {
     // Keep the cursor on the last character of a full string.
     if (miCursorPos == miMaxCharacters) {
         miCursorPos--;
     }
     updateCursor();
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
 }
 #endif
 
@@ -1341,9 +1341,9 @@ INCLUDE_ASM("fe/fefullkeyboard", onGainTransition__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Resets the typing state, picks the compact/regular/expanded layout of the keyboard, measures the cursor and
 // the input box from the screen, and shows the text that was waiting for the screen.
-bool cKeyboardPopup::onGainTransition(bool gain)
+bool cKeyboardPopup::onGainTransition(bool bFirstTime)
 {
-    if (gain) {
+    if (bFirstTime) {
         char frameName[16];
         mbTransistionDone = true;
         mbCapsOn = true;
@@ -1531,17 +1531,17 @@ extern tARGB gtStaticColor;
 extern tARGB gtNotStatic;
 
 // Labels a key's text widget: grey when it can't be picked, with the named keys and the digit row.
-void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
+void cKeyboardPopup::SetNameForKey(cUIText* pText, int iValue)
 {
     if (!pText) {
         return;
     }
-    if (!allowSelection(key, 0)) {
+    if (!allowSelection(iValue, 0)) {
         pText->setColour(gtStaticColor);
     } else {
         pText->setColour(gtNotStatic);
     }
-    switch (key) {
+    switch (iValue) {
     case eKeyboard_BACKSPACE:
         pText->setUnicodeStringByID(GetHashValue32("kT_POPUPKeyboardBackspace"));
         break;
@@ -1589,7 +1589,7 @@ void cKeyboardPopup::SetNameForKey(cUIText* pText, int key)
             pText->setVisible(true);
         }
         char name[16];
-        sprintf(name, "Q%d", key - 3);
+        sprintf(name, "Q%d", iValue - 3);
         pText->setAsciiString(name);
         break;
     }
@@ -1619,9 +1619,9 @@ INCLUDE_ASM("fe/fefullkeyboard", onInputBegin__14cKeyboardPopupP8cUIInput);
 // Moves the cursor with the pad, presses the selected key with Select, opens the keyboard help with Option,
 // cancels with Previous, flips caps and shift with the shoulder buttons, and types what a USB keyboard sends.
 // The key under the cursor is dimmed while the input is handled and restored after.
-bool cKeyboardPopup::onInputBegin(cUIInput* input)
+bool cKeyboardPopup::onInputBegin(cUIInput* pInput)
 {
-    if (input->isMisc()) {
+    if (pInput->isMisc()) {
         return true;
     }
     char name[32];
@@ -1632,22 +1632,22 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
     if (key) {
         key->setColour(tARGB(0.3f, 0.0f, 0.0f, 0.0f));
     }
-    if (input->isLeft()) {
+    if (pInput->isLeft()) {
         play = 1;
         kbMoveLeft(true);
-    } else if (input->isRight()) {
+    } else if (pInput->isRight()) {
         play = 1;
         kbMoveRight(true);
-    } else if (input->isUp()) {
+    } else if (pInput->isUp()) {
         play = 1;
         kbMoveUp(true);
-    } else if (input->isDown()) {
+    } else if (pInput->isDown()) {
         play = 1;
         kbMoveDown(true);
-    } else if (input->isNext()) {
+    } else if (pInput->isNext()) {
         play = 1;
         pressKey(false);
-    } else if (input->isOption()) {
+    } else if (pInput->isOption()) {
         bool showHelp = gFEPath == 1;
         if (showHelp) {
             if (!SSXApp->InGame()) {
@@ -1667,24 +1667,24 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
             }
             sound = 5;
         }
-    } else if (input->isPrevious()) {
+    } else if (pInput->isPrevious()) {
         play = 1;
         sound = 6;
         mpEngine->mStateStack.pop(1);
         mpParentState->onWidgetEvent(0, cUIState::kONKEYBOARDCANCEL);
-    } else if (input->isRShift1()) {
+    } else if (pInput->isRShift1()) {
         play = 1;
         mbCapsOn = !mbCapsOn;
         redrawScreen();
-    } else if (input->isLShift1()) {
+    } else if (pInput->isLShift1()) {
         play = 1;
         mbShiftOn = !mbShiftOn;
         redrawScreen();
     } else {
         int failed = 0;
-        if (input->getKeyReady()) {
+        if (pInput->getKeyReady()) {
             int typed = 0;
-            switch (input->getVKey()) {
+            switch (pInput->getVKey()) {
             case 8:
                 if (allowSelection(eKeyboard_BACKSPACE, 0)) {
                     miCurrentKey = eKeyboard_BACKSPACE;
@@ -1762,7 +1762,7 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
             case 120:
             case 121: {
                 // F1 to F10 are the ten quick-message keys.
-                int quickKey = input->getVKey() - 0x6C;
+                int quickKey = pInput->getVKey() - 0x6C;
                 if (allowSelection(quickKey, 0)) {
                     miCurrentKey = quickKey;
                 } else {
@@ -1771,8 +1771,8 @@ bool cKeyboardPopup::onInputBegin(cUIInput* input)
                 break;
             }
             default:
-                if (input->getAsciiKey() >= 0x20) {
-                    char ch = input->getAsciiKey();
+                if (pInput->getAsciiKey() >= 0x20) {
+                    char ch = pInput->getAsciiKey();
                     failed = !updateToAscii(ch);
                     if (!failed) {
                         if (allowSelection(miCurrentKey, 0)) {
@@ -1839,13 +1839,13 @@ void cKeyboardPopup::fillSelectableKeys()
 
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeKey__14cKeyboardPopup19eScreenFullKeyboardb13eKeyStateType);
 #ifdef SKIP_ASM
-void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard key, bool include, eKeyStateType state)
+void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard eCharacter, bool bIncludeKey, eKeyStateType eType)
 {
-    if (state == eKeyStateType_Reg || state == eKeyStateType_Both) {
-        mbRegular[key] = include;
+    if (eType == eKeyStateType_Reg || eType == eKeyStateType_Both) {
+        mbRegular[eCharacter] = bIncludeKey;
     }
-    if (state == eKeyStateType_Alt || state == eKeyStateType_Both) {
-        mbAlternate[key] = include;
+    if (eType == eKeyStateType_Alt || eType == eKeyStateType_Both) {
+        mbAlternate[eCharacter] = bIncludeKey;
     }
 }
 #endif
@@ -1853,10 +1853,10 @@ void cKeyboardPopup::setIncludeKey(eScreenFullKeyboard key, bool include, eKeySt
 INCLUDE_ASM("fe/fefullkeyboard", setDisableShiftNumbers__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Takes the number row out of the shifted layout, or puts it back.
-void cKeyboardPopup::setDisableShiftNumbers(bool disable)
+void cKeyboardPopup::setDisableShiftNumbers(bool bDisable)
 {
     for (int key = eKeyboard_1; key <= eKeyboard_0; key++) {
-        setIncludeKey((eScreenFullKeyboard)key, !disable, eKeyStateType_Alt);
+        setIncludeKey((eScreenFullKeyboard)key, !bDisable, eKeyStateType_Alt);
     }
 }
 #endif
@@ -1864,10 +1864,10 @@ void cKeyboardPopup::setDisableShiftNumbers(bool disable)
 INCLUDE_ASM("fe/fefullkeyboard", setIncludeQuickKeyRow__14cKeyboardPopupb);
 #ifdef SKIP_ASM
 // Puts the top row (ESC and Q1-Q10) into both layouts, or takes it out.
-void cKeyboardPopup::setIncludeQuickKeyRow(bool include)
+void cKeyboardPopup::setIncludeQuickKeyRow(bool bIncludeQuickKeyRow)
 {
     for (int key = eKeyboard_ESC; key <= eKeyboard_Q10; key++) {
-        setIncludeKey((eScreenFullKeyboard)key, include, eKeyStateType_Both);
+        setIncludeKey((eScreenFullKeyboard)key, bIncludeQuickKeyRow, eKeyStateType_Both);
     }
 }
 #endif
@@ -1877,9 +1877,9 @@ INCLUDE_ASM("fe/fefullkeyboard", setScale__14cKeyboardPopupP7cUIText);
 // Scales the text's font by the text's own scale.
 void cKeyboardPopup::setScale(cUIText* pText)
 {
-    t3Vector scale;
-    pText->getScale(scale);
-    pText->getFont()->setScale(scale.x, scale.y);
+    t3Vector vScale;
+    pText->getScale(vScale);
+    pText->getFont()->setScale(vScale.x, vScale.y);
 }
 #endif
 
@@ -1896,20 +1896,20 @@ void cKeyboardPopup::checkAndFixConflict()
 INCLUDE_ASM("fe/fefullkeyboard", allowSelection__14cKeyboardPopupiPb);
 #ifdef SKIP_ASM
 // Caps lock and shift swap the two key sets; the number row only follows shift.
-bool cKeyboardPopup::allowSelection(int iKey, bool* bOtherState)
+bool cKeyboardPopup::allowSelection(int iKey, bool* bOtherSet)
 {
-    bool regular = mbCapsOn ^ mbShiftOn;
+    bool bUseReg = mbCapsOn ^ mbShiftOn;
     if (iKey >= eKeyboard_1 && iKey <= eKeyboard_EQUALS) {
-        regular = !mbShiftOn;
+        bUseReg = !mbShiftOn;
     }
-    if (regular) {
-        if (bOtherState) {
-            *bOtherState = mbAlternate[iKey];
+    if (bUseReg) {
+        if (bOtherSet) {
+            *bOtherSet = mbAlternate[iKey];
         }
         return mbRegular[iKey];
     }
-    if (bOtherState) {
-        *bOtherState = mbRegular[iKey];
+    if (bOtherSet) {
+        *bOtherSet = mbRegular[iKey];
     }
     return mbAlternate[iKey];
 }
@@ -1917,15 +1917,15 @@ bool cKeyboardPopup::allowSelection(int iKey, bool* bOtherState)
 
 INCLUDE_ASM("fe/fefullkeyboard", handleQuickKeyPress__14cKeyboardPopupi);
 #ifdef SKIP_ASM
-void cKeyboardPopup::handleQuickKeyPress(int key)
+void cKeyboardPopup::handleQuickKeyPress(int iKeyIndex)
 {
     int room = miMaxCharacters - strlen(mszEditString);
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
     char buffer[64];
-    char* message = option->getQuickKeyMessage(key);
+    char* message = option->getQuickKeyMessage(iKeyIndex);
     if (message == 0) {
         unsigned short* text =
-            SSXApp->getFELocale()->getStringByHash(option->getDefaultQuickKeyMessageHashValue(key));
+            SSXApp->getFELocale()->getStringByHash(option->getDefaultQuickKeyMessageHashValue(iKeyIndex));
         if (text) {
             USTR_strcpyW(buffer, text);
         } else {

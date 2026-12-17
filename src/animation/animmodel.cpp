@@ -132,9 +132,9 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* modelPart, int varian
 
 INCLUDE_ASM("animation/animmodel", addTextureFile__10cAnimModelPCv);
 #ifdef SKIP_ASM
-void cAnimModel::addTextureFile(const void* pFile)
+void cAnimModel::addTextureFile(const void* data)
 {
-    TextureFiles[NumTextureFiles++] = pFile;
+    TextureFiles[NumTextureFiles++] = data;
 }
 #endif
 
@@ -457,8 +457,8 @@ INCLUDE_ASM("animation/animmodel", addAnimMinPart__10cAnimModeli);
 #ifdef SKIP_ASM
 void cAnimModel::addAnimMinPart(int partID)
 {
-    tModelPartRef* ref = &ModelRefs[PartModelOffset[partID]];
-    AnimMinPartsMask |= ref->PartMask;
+    tModelPartRef* modelRef = &ModelRefs[PartModelOffset[partID]];
+    AnimMinPartsMask |= modelRef->PartMask;
 }
 #endif
 
@@ -467,12 +467,12 @@ void cAnimModel::addAnimMinPart(int partID)
 // which component the remaining fraction belongs to; the block leaves a scale vector in a and the square-rooted
 // components in b, and the quaternion is built from them. No "memory" clobber: retail schedules later frame reads
 // across the block.
-static inline void DecodeQuat(tQuaternion* q, const float* data)
+static inline void DecodeQuat(tQuaternion* dest, const float* src)
 {
     // Read y and z first: retail loads them before x (getFrameRoot, 99.90% -> 99.96%).
-    float y = data[1];
-    float z = data[2];
-    float x = data[0];
+    float y = src[1];
+    float z = src[2];
+    float x = src[0];
     t4Vector v(x, y, z, 0.0f);
     t4Vector a;
     t4Vector b;
@@ -544,10 +544,10 @@ static inline void DecodeQuat(tQuaternion* q, const float* data)
     float qw = ab * a.z;
     float qy = ab * b.z;
     float qz = ax * b.y;
-    q->x = b.x;
-    q->y = qy;
-    q->z = qz;
-    q->w = qw;
+    dest->x = b.x;
+    dest->y = qy;
+    dest->z = qz;
+    dest->w = qw;
 }
 
 // One component of a rotation for the mirrored skeleton: index 0-3 picks x, y, z or w, 4-7 the same negated. Written
@@ -560,15 +560,15 @@ INCLUDE_ASM("animation/animmodel", getFrameRoot__10cAnimModelRC15tAnimBlendFrame
 // (retail stores y, z, x; ours y, x, z). See docs/problematic_functions.md.
 // Finds the part in the frame's animation, reads its root position and rotation channels, mirrors them for a
 // flipped frame and, for a part with no parent, places them in the frame's orientation offset.
-tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
+tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int wantPartID)
 {
     const tAnimSourceFrame& sf = frame.SourceFrame;
     int numParts = cAnimDataBase::getAnimDataBase()->getNumFrameParts(sf.AnimID);
     for (int i = 0; i < numParts; i++) {
-        if (cAnimDataBase::getAnimDataBase()->getFramePartID(sf.AnimID, i) != part) {
+        if (cAnimDataBase::getAnimDataBase()->getFramePartID(sf.AnimID, i) != wantPartID) {
             continue;
         }
-        tModelPartRef* ref = &ModelRefs[PartModelOffset[part]];
+        tModelPartRef* ref = &ModelRefs[PartModelOffset[wantPartID]];
         int boneOffset = ref->PartBoneOffset;
         tMdfBone* bone = ref->Bones;
         int chan;
@@ -609,7 +609,7 @@ tPose cAnimModel::getFrameRoot(const tAnimBlendFrame& frame, int part)
 #endif
 
 // Moves offset toward target by t (the PSP's OffsetBlend; EA hand-written VU0 code, inline on the PS2).
-static inline void OffsetBlend(t4Vector& offset, const t4Vector& target, float t)
+static inline void OffsetBlend(t4Vector& dest, const t4Vector& src, float weight)
 {
     asm("lqc2 $vf4, %1\n"
         "qmtc2.ni %2, $vf3\n"
@@ -618,14 +618,14 @@ static inline void OffsetBlend(t4Vector& offset, const t4Vector& target, float t
         "vmsubax.xyzw ACC, $vf4, $vf3x\n"
         "vmaddx.xyzw $vf4, $vf5, $vf3x\n"
         "sqc2 $vf4, %0"
-        : "=m"(offset)
-        : "m"(offset), "r"(t), "m"(target));
+        : "=m"(dest)
+        : "m"(dest), "r"(weight), "m"(src));
 }
 
 // Turns rotation toward target by t (the PSP's QuaternionBlend; EA hand-written VU0 and MMI code, inline on the
 // PS2): target is negated when the two point apart, then the linear blend is normalised. The block reuses the
 // register holding t.
-static inline void QuaternionBlend(tQuaternion& rotation, const tQuaternion& target, float t)
+static inline void QuaternionBlend(tQuaternion& dest, const tQuaternion& src, float weight)
 {
     asm("lqc2 $vf4, %1\n"
         "qmtc2.ni %2, $vf3\n"
@@ -655,8 +655,8 @@ static inline void QuaternionBlend(tQuaternion& rotation, const tQuaternion& tar
         "vwaitq\n"
         "vmulq.xyzw $vf5, $vf3, Q\n"
         "sqc2 $vf5, %0"
-        : "=m"(rotation)
-        : "m"(rotation), "r"(t), "m"(target)
+        : "=m"(dest)
+        : "m"(dest), "r"(weight), "m"(src)
         : "$3");
 }
 
@@ -676,7 +676,7 @@ INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
 // offsets, rotations and morph weights. Bones no frame set go back to their rest pose.
-void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minimalOnly)
+void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool animMinParts)
 {
     cAnimDataBase* db = cAnimDataBase::TheAnimDataBase;
     t4Vector offset;
@@ -731,7 +731,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
         }
         mask &= AllEnabledPartsMask;
         mask &= frame.Mask;
-        if (minimalOnly) {
+        if (animMinParts) {
             mask &= AnimMinPartsMask;
         }
 
@@ -901,10 +901,10 @@ INCLUDE_ASM("animation/animmodel", transform__10cAnimModeliPC5tPose);
 #ifdef SKIP_ASM
 // Retail scales straight into SkelMatricesScaled[bone] with no temporary, which only the out-parameter
 // scale() gives (a returned t4Matrix is always copied: 59.82%, or 80.32% with a placement new).
-void cAnimModel::transform(int bone, const tPose* pose)
+void cAnimModel::transform(int numRoots, const tPose* roots)
 {
-    pose->matrix(SkelMatrices[bone]);
-    SkelMatrices[bone].scale(ScaleVect, SkelMatricesScaled[bone]);
+    roots->matrix(SkelMatrices[numRoots]);
+    SkelMatrices[numRoots].scale(ScaleVect, SkelMatricesScaled[numRoots]);
 }
 #endif
 
@@ -976,7 +976,7 @@ void cAnimModel::applyOffset(const t4Vector& offset)
 INCLUDE_ASM("animation/animmodel", render__10cAnimModelibT2);
 #ifdef SKIP_ASM
 // Draws every enabled part at one level of detail. Part 2 takes unknown2, the others unknown3.
-void cAnimModel::render(int lod, bool unknown2, bool unknown3)
+void cAnimModel::render(int lod, bool additiveBoard, bool additivePlayer)
 {
     cGraphicsMan* graphics = GrMan;
     static t4Matrix matlist[64];
@@ -992,7 +992,7 @@ void cAnimModel::render(int lod, bool unknown2, bool unknown3)
                     graphics->GenerateBlendedMatrices(matlist, 0, variant->BlendTable.Table,
                                                       variant->BlendTable.NumEntries, 0);
                     graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
-                                            ModelRefs[i].PartID == 2 ? unknown2 : unknown3, 0);
+                                            ModelRefs[i].PartID == 2 ? additiveBoard : additivePlayer, 0);
                 }
             }
         }
@@ -1003,7 +1003,7 @@ void cAnimModel::render(int lod, bool unknown2, bool unknown3)
                 tModelPartVariant* variant = ModelRefs[i].ModelLOD[lod].Variants;
                 if (variant->Header) {
                     graphics->DrawCharModel(variant->Header, variant->Data, ScaleVect.y,
-                                            ModelRefs[i].PartID == 2 ? unknown2 : unknown3, 0);
+                                            ModelRefs[i].PartID == 2 ? additiveBoard : additivePlayer, 0);
                 }
             }
         }
@@ -1053,13 +1053,13 @@ void cAnimModel::rendershadow(int lod, const tARGB& shade12, const tARGB& shade)
 INCLUDE_ASM("animation/animmodel", getBoneSkelIndex__10cAnimModeliPCc);
 #ifdef SKIP_ASM
 // The skeleton index of the part's bone with this name, or -1.
-int cAnimModel::getBoneSkelIndex(int partID, const char* boneName)
+int cAnimModel::getBoneSkelIndex(int partID, const char* name)
 {
-    tModelPartRef& part = ModelRefs[PartModelOffset[partID]];
-    const tMdfBone* bones = part.Bones;
-    for (int i = 0; i < part.NumBones; i++) {
-        if (strcmp(bones[i].mName, boneName) == 0) {
-            return part.PartBoneOffset + i;
+    tModelPartRef& modelRef = ModelRefs[PartModelOffset[partID]];
+    const tMdfBone* bones = modelRef.Bones;
+    for (int i = 0; i < modelRef.NumBones; i++) {
+        if (strcmp(bones[i].mName, name) == 0) {
+            return modelRef.PartBoneOffset + i;
         }
     }
     return -1;
@@ -1070,12 +1070,12 @@ INCLUDE_ASM("animation/animmodel", getGraftMask__10cAnimModeliPCc);
 #ifdef SKIP_ASM
 // A bit for each bone of the part named in the comma-separated list. A name that starts "morph" instead sets
 // the part's morph bit, above the skeleton's bones, if the part has one.
-unsigned long cAnimModel::getGraftMask(int partID, const char* names)
+unsigned long cAnimModel::getGraftMask(int partID, const char* name)
 {
     if (partID > MaxPartID || PartModelOffset == 0 || PartModelOffset[partID] < 0) {
         return 0;
     }
-    const char* token = names;
+    const char* token = name;
     tModelPartRef* part = &ModelRefs[PartModelOffset[partID]];
     unsigned long mask = 0;
     while (*token) {

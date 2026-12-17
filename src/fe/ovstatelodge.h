@@ -11,12 +11,12 @@ class cUIThing;
 // The enter-lodge screen. Only what decompiled code uses is declared.
 class cOVState_ENTERLODGE : public cOVState {
 public:
-    cOVState_ENTERLODGE(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_ENTERLODGE(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_ENTERLODGE();
     void onCreateScreen();
     void onDestroyScreen();
     void onGainFocus(cUIState* pPrevState);
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 };
 

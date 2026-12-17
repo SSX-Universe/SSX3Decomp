@@ -15,18 +15,18 @@ class cOVTemplate_PauseMenu : public cOVState {
 public:
     static unsigned char mSelectedMenuIndex; // the item the pause menu was last on
     cOVTemplate_PauseMenu() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cOVTemplate_PauseMenu(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { mpThread = 0; }
+    cOVTemplate_PauseMenu(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) { mpThread = 0; }
     virtual ~cOVTemplate_PauseMenu() {} // inline: derived destructors expand it (a July 17 linkonce)
-    void onGainFocus(cUIState* previous);
+    void onGainFocus(cUIState* pPrevState);
     void onLoseFocus(cUIState *);
     bool onInputBegin(cUIInput* pInput);
-    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     void onCreateScreen();
-    bool onGainTransition(bool gained);
+    bool onGainTransition(bool bFirstTime);
     void onDestroyScreen();
-    void setPDAIconColor(int icon, bool selected);
+    void setPDAIconColor(int type, bool focus);
     void onUpdate();
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
 
     // The PSP layout; the PS2 members are 0xC further on, and its bools are 4 bytes.
     /* 0x09C */ int mPauseMenuOptions[8];

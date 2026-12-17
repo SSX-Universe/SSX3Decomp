@@ -45,9 +45,9 @@ extern int kEventTypeToUID[PE_Num];
 class cPath {
 public:
     // PSP name and signature.
-    float intersectPath(const t4Vector& pos, t4Vector& point, float& dist, bool unknown) const;
-    float intersectPath(const t4Vector& pos, t4Vector& point, float& dist, struct tPathIntersectInfo& info,
-                        bool unknown) const;
+    float intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistXY, bool is2D) const;
+    float intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistXY, struct tPathIntersectInfo& pi,
+                        bool is2D) const;
     // One segment of the path: its direction and length. Size 0x10.
     struct tPathNode {
         /* 0x00 */ t3Vector Dir;
@@ -55,23 +55,23 @@ public:
     };
 
     // Reads the path from its data; returns the bytes used.
-    int initPath(char* data);
-    void populateNode(char* data, tPathNode* node);
-    void populateEvent(char* data, tPathEventNode* node);
+    int initPath(char* p);
+    void populateNode(char* p, tPathNode* node);
+    void populateEvent(char* p, tPathEventNode* node);
 
     // cAIPath's vtable (0x00481478) has four slots; their functions aren't named yet.
     // Collects the events between two distances along the path; returns how many.
-    virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
+    virtual int getEventsInRange(float l, float h, tPathEventNode* events, int maxEvents);
     // Whether a fork event lies between two distances along the path.
-    virtual bool isForkInPath(float start, float end);
+    virtual bool isForkInPath(float l, float h);
     virtual void populateDataWithDefaults(); // called before the data is read
-    virtual void populateData(char* data, int type, int size); // reads one extra block of the data
+    virtual void populateData(char* p, int id, int size); // reads one extra block of the data
 
     // The direction of travel at a distance along the path.
     t4Vector getPathHeading(float distance);
 
     // The position at a distance along the path (the PSP's second argument is a flag it may set).
-    t4Vector getPathPos(float distance, bool* flag) const;
+    t4Vector getPathPos(float param, bool* isOnPath) const;
 
     t4Vector getStart() const;
 
@@ -79,7 +79,7 @@ public:
     float getLength() const;
 
     // How far position is from the path's bounds along the worst axis, 0 inside them.
-    float getProximity(const t4Vector& position) const;
+    float getProximity(const t4Vector& pos) const;
 
     // Whether the path's bounds reach into a box (compared in x and y only).
     bool isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const;

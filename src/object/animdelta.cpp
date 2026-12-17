@@ -6,8 +6,8 @@
 
 INCLUDE_ASM("object/animdelta", __14cAnimDeltaNodeiP15tInstanceRecordPC18tMakeAnimDeltaData);
 #ifdef SKIP_ASM
-cAnimDeltaNode::cAnimDeltaNode(const int id, tInstanceRecord* instance, const tMakeAnimDeltaData* data)
-    : cAnimObjectNode(id, ATYPE_ANIMDELTA, instance, reinterpret_cast<const tMakeAnimObjectData*>(data))
+cAnimDeltaNode::cAnimDeltaNode(const int bucket, tInstanceRecord* pInstance, const tMakeAnimDeltaData* adata)
+    : cAnimObjectNode(bucket, ATYPE_ANIMDELTA, pInstance, reinterpret_cast<const tMakeAnimObjectData*>(adata))
 {
     Delta = 0.0f;
     AnimActive = false;
@@ -16,7 +16,7 @@ cAnimDeltaNode::cAnimDeltaNode(const int id, tInstanceRecord* instance, const tM
 
 INCLUDE_ASM("object/animdelta", __14cAnimDeltaNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimDeltaNode::cAnimDeltaNode(int id, cBxReplayFrame* data) : cAnimObjectNode(id, data)
+cAnimDeltaNode::cAnimDeltaNode(int bucket, cBxReplayFrame* data) : cAnimObjectNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(&Delta), sizeof(Delta));
 }
@@ -65,12 +65,12 @@ bool cAnimDeltaNode::updateNode()
 INCLUDE_ASM("object/animdelta", signal__14cAnimDeltaNodeif);
 #ifdef SKIP_ASM
 // Signal 0x8C advances the delta by a number of frames (30 a second).
-void cAnimDeltaNode::signal(int signal, float value)
+void cAnimDeltaNode::signal(int signal, float arg)
 {
     if (signal == 0x8C) {
-        Delta += value * (1.0f / 30.0f);
+        Delta += arg * (1.0f / 30.0f);
     } else {
-        cAnimObjectNode::signal(signal, value);
+        cAnimObjectNode::signal(signal, arg);
     }
 }
 #endif

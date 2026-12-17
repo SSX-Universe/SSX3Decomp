@@ -13,12 +13,12 @@ void cAIPath::populateDataWithDefaults()
 
 INCLUDE_ASM("path/aipath", populateData__7cAIPathPcii);
 #ifdef SKIP_ASM
-void cAIPath::populateData(char* data, int type, int size)
+void cAIPath::populateData(char* p, int id, int size)
 {
-    if (type == 100) {
-        pathREAD_tInt32(&PathAttributes, data);
-    } else if (type == 101) {
-        pathREAD_tInt32(&IsResetPath, data);
+    if (id == 100) {
+        pathREAD_tInt32(&PathAttributes, p);
+    } else if (id == 101) {
+        pathREAD_tInt32(&IsResetPath, p);
     }
 }
 #endif
@@ -26,13 +26,13 @@ void cAIPath::populateData(char* data, int type, int size)
 INCLUDE_ASM("path/aipath", getResetPos__C7cAIPathRf);
 #ifdef SKIP_ASM
 // Where a rider who falls at dist is put back: past any jump that covers dist, or to the reset zone around it.
-t4Vector cAIPath::getResetPos(float& dist) const
+t4Vector cAIPath::getResetPos(float& param) const
 {
-    float pastJump = dist + 50.0f;
+    float pastJump = param + 50.0f;
     float reset = pastJump;
     for (int i = 0; i < NumEvents; i++) {
         tPathEventNode* event = &Events[i];
-        if (dist < event->ParamStart || event->ParamEnd < dist) {
+        if (param < event->ParamStart || event->ParamEnd < param) {
             continue;
         }
         if (event->Type == PE_Jump) {
@@ -43,12 +43,12 @@ t4Vector cAIPath::getResetPos(float& dist) const
             reset = event->ParamEnd >? reset;
         }
     }
-    if (reset != dist) {
-        dist = reset;
+    if (reset != param) {
+        param = reset;
     } else {
-        dist = pastJump;
+        param = pastJump;
     }
-    return getPathPos(dist, 0);
+    return getPathPos(param, 0);
 }
 #endif
 

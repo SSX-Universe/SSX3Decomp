@@ -95,9 +95,9 @@ bool cBE::IsBEInitialized()
 
 INCLUDE_ASM("be/be", getInterface__3cBE13eBE_Interface);
 #ifdef SKIP_ASM
-cBEInterface* cBE::getInterface(eBE_Interface kind)
+cBEInterface* cBE::getInterface(eBE_Interface interfaceType)
 {
-    return aBEState[currentState]->getInterface(kind);
+    return aBEState[currentState]->getInterface(interfaceType);
 }
 #endif
 
@@ -118,12 +118,12 @@ void cBE::purgeBE()
 INCLUDE_ASM("be/be", newProfile__3cBEc);
 #ifdef SKIP_ASM
 // Resets a player profile: in the library, then the back end's copy of each character's block.
-void cBE::newProfile(char profile)
+void cBE::newProfile(char index)
 {
     if (library != 0) {
-        library->newProfile(profile);
+        library->newProfile(index);
     }
-    restoreBAGTChoices(profile);
+    restoreBAGTChoices(index);
 }
 #endif
 
@@ -150,12 +150,12 @@ void cBE::reloadData()
 INCLUDE_ASM("be/be", writeToReplayFrame__3cBEP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Saves the current state number, then every interface the state has.
-void cBE::writeToReplayFrame(cReplayFramePtr* frame)
+void cBE::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(&currentState), sizeof(currentState));
+    data->write(reinterpret_cast<const char*>(&currentState), sizeof(currentState));
     for (int i = 0; i < kNum_Interfaces; i++) {
         if (getInterface(static_cast<eBE_Interface>(i))) {
-            getInterface(static_cast<eBE_Interface>(i))->writeToReplayFrame(frame);
+            getInterface(static_cast<eBE_Interface>(i))->writeToReplayFrame(data);
         }
     }
 }
@@ -163,12 +163,12 @@ void cBE::writeToReplayFrame(cReplayFramePtr* frame)
 
 INCLUDE_ASM("be/be", readFromReplayFrame__3cBEP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cBE::readFromReplayFrame(cReplayFramePtr* frame)
+void cBE::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&currentState), sizeof(currentState));
+    data->read(reinterpret_cast<char*>(&currentState), sizeof(currentState));
     for (int i = 0; i < kNum_Interfaces; i++) {
         if (getInterface(static_cast<eBE_Interface>(i))) {
-            getInterface(static_cast<eBE_Interface>(i))->readFromReplayFrame(frame);
+            getInterface(static_cast<eBE_Interface>(i))->readFromReplayFrame(data);
         }
     }
 }

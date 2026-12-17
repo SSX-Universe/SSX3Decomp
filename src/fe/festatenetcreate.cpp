@@ -870,7 +870,7 @@ INCLUDE_ASM("fe/festatenetcreate", setClippedText__19cFEStateCreateStep1P7cUITex
 // The retail "%s %S" (unnamed; addressed without $gp).
 extern char D_004A1BF8[];
 // Defined in util/bxustr.cpp.
-void usprintf(unsigned short* dest, const char* format, ...);
+void usprintf(unsigned short* s, const char* fmt, ...);
 
 // The retail "..." (unnamed; addressed without $gp, so it is not a literal here).
 extern const char D_004A1BD0[];

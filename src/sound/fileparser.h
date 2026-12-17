@@ -7,9 +7,9 @@
 // upper bound from cCrowdSys::CROWD_Init's frame.
 class FileParser {
 public:
-    FileParser(const char* name, int memFlags); // loads the whole file
+    FileParser(const char* Filename, int MemType); // loads the whole file
     ~FileParser();
-    bool FindSection(const char* section);        // finds a section
+    bool FindSection(const char* Section);        // finds a section
     char* GetName();                          // the next key
     char* FindNextSection();                          // the next section's name, or 0
     bool FindPartialSection(const char* name);           // finds a section whose name starts, or is the start of, name (PS2 only)
@@ -17,10 +17,10 @@ public:
     bool IsEOF();                           // at the end of the section
     // Each reads the current key's value after an "=" when the key is the one asked for (PSP names; the
     // float pair is PS2 only, named after the others).
-    bool AssignString(const char* key, char* out);
+    bool AssignString(const char* ID, char* Dest);
     bool AssignFloat(const char* key, float* out);
-    bool AssignInt(const char* key, int* out);
-    int ExpectToken(const char* token);  // nonzero when the token isn't next (PSP name)
+    bool AssignInt(const char* ID, int* Dest);
+    int ExpectToken(const char* Token);  // nonzero when the token isn't next (PSP name)
     char* GetString();                   // PSP name: a quoted string, into mKey
     int GetInt();                        // PSP name
     float GetFloat();

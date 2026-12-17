@@ -17,7 +17,7 @@ public:
     virtual bool isConnected() const;
     virtual float getLatency() const;
     virtual int getChannelType() const;
-    virtual int readPacket(void* data, int size);
+    virtual int readPacket(void* data, int maxsize);
     virtual int writePacket(const void* data, int size);
     void channelOpen();
     void channelClose();
@@ -57,7 +57,7 @@ inline int cCommChannel::getChannelType() const
 }
 
 // The base channel has nothing to read.
-inline int cCommChannel::readPacket(void* data, int size)
+inline int cCommChannel::readPacket(void* data, int maxsize)
 {
     return 0;
 }

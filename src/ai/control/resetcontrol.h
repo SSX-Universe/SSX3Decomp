@@ -24,10 +24,10 @@ class cResetControl : public cResetControlState, virtual public cRider {
 public:
     void update(const tResetCmd& cmd);
     void gainFocus(eControlState prev);
-    void setIsAutoReset(bool isAutoReset) { IsAutoReset = isAutoReset; }
+    void setIsAutoReset(bool isAuto) { IsAutoReset = isAuto; }
     bool shouldTransition();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_RESETCONTROL_H */

@@ -19,7 +19,7 @@ struct tWScriptMissionData : public tWScriptProcessData {
 // allocates that much, so the PSP build's MedalLevel at 0x78 isn't here).
 class cWScriptMission : public cWScriptProcess {
 public:
-    cWScriptMission(cWScriptMan* manager, unsigned int processId, const tWScriptMissionData* data, int sortKey);
+    cWScriptMission(cWScriptMan* manager, unsigned int sectionId, const tWScriptMissionData* data, int key);
     ~cWScriptMission();
     void processStart();
     void processComplete();

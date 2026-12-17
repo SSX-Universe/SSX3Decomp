@@ -8,9 +8,9 @@
 
 INCLUDE_ASM("ui/uipair", setUIData__7cUIPairP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIPair::setUIData(tUIBaseObject* data)
+void cUIPair::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
 }
 #endif
 
@@ -65,23 +65,23 @@ void cUIPair::setFocus(bool focus)
 
 INCLUDE_ASM("ui/uipair", traverseFlat__7cUIPairP13cListOperator);
 #ifdef SKIP_ASM
-void* cUIPair::traverseFlat(cListOperator* op)
+void* cUIPair::traverseFlat(cListOperator* pOperator)
 {
-    return op->onListNode(this);
+    return pOperator->onListNode(this);
 }
 #endif
 
 INCLUDE_ASM("ui/uipair", traverseRecurse__7cUIPairP13cListOperator);
 #ifdef SKIP_ASM
 // Stops at the first of the pair, its entry and its widget that the operator accepts.
-void* cUIPair::traverseRecurse(cListOperator* op)
+void* cUIPair::traverseRecurse(cListOperator* pOperator)
 {
-    if (op->onListNode(this))
+    if (pOperator->onListNode(this))
         return this;
-    if (mpEntry && mpEntry->traverseRecurse(op))
+    if (mpEntry && mpEntry->traverseRecurse(pOperator))
         return mpEntry;
     if (mpWidget)
-        return mpWidget->traverseRecurse(op);
+        return mpWidget->traverseRecurse(pOperator);
     return 0;
 }
 #endif
@@ -116,14 +116,14 @@ INCLUDE_ASM("ui/uipair", onInput__7cUIPairPC8cUIInput);
 #ifdef SKIP_ASM
 // Left and right go to the screen's state, which says whether to play the pair's keyframe and which sound;
 // anything else goes to the value widget.
-bool cUIPair::onInput(const cUIInput* input)
+bool cUIPair::onInput(const cUIInput* pInput)
 {
     int soundID = 0;
     cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound)
         sound = engineSound;
-    if (input->isNext()) {
+    if (pInput->isNext()) {
         mpScreen->mpState->onWidgetEvent(this, cUIState::kONNEXT);
         int flags = mpScreen->mpState->onWidgetPair(this, 0);
         if (flags & 0x100) {
@@ -137,7 +137,7 @@ bool cUIPair::onInput(const cUIInput* input)
             soundID = getSound(cUIThing::kSOUNDERROR);
         if (sound)
             sound->playSound(soundID);
-    } else if (input->isPrevious()) {
+    } else if (pInput->isPrevious()) {
         mpScreen->mpState->onWidgetEvent(this, cUIState::kONPREV);
         int flags = mpScreen->mpState->onWidgetPair(this, 1);
         if (flags & 0x100) {
@@ -151,11 +151,11 @@ bool cUIPair::onInput(const cUIInput* input)
             soundID = getSound(cUIThing::kSOUNDERROR);
         if (sound)
             sound->playSound(soundID);
-    } else if (input->isSelect()) {
+    } else if (pInput->isSelect()) {
         mpScreen->mpState->onWidgetEvent(this, cUIState::kONSELECT);
     } else {
         if (mpWidget)
-            return mpWidget->onInput(input);
+            return mpWidget->onInput(pInput);
         return false;
     }
     return true;

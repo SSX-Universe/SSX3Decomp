@@ -8,19 +8,19 @@ INCLUDE_ASM("shape/cmn/shpsize", SHAPE_size__FiiiUib);
 // The size in bytes of an image of a shape type, with its 0x10-byte header; 0 for an empty image. A swizzled
 // 32-bit image (types 0x20 and 0x21) is padded across whole 32-pixel rows; otherwise each of the levels + 1 mip
 // levels is padded to whole bytes and starts on a 16-byte boundary (types 0x60-0x62 are in 4x4 blocks).
-int SHAPE_size(int type, int width, int height, unsigned int levels, bool swizzled)
+int SHAPE_size(int shptype, int width, int height, unsigned int mipmaps, bool swizzled)
 {
     int size;
     SHAPE shape;
     int bits;
 
     size = 0;
-    *reinterpret_cast<unsigned char*>(&shape) = type;
+    *reinterpret_cast<unsigned char*>(&shape) = shptype;
     bits = SHAPE_depth(&shape);
     if (bits == 0xF) {
         bits = 16;
     }
-    if (static_cast<unsigned int>(type - 0x20) < 2 && swizzled) {
+    if (static_cast<unsigned int>(shptype - 0x20) < 2 && swizzled) {
         int column = width & 0x1F;
         if (static_cast<unsigned int>(column - 0x10) < 8) {
             width = (width & -32) + 0x18;
@@ -30,7 +30,7 @@ int SHAPE_size(int type, int width, int height, unsigned int levels, bool swizzl
         size = (width * bits) / 8;
     } else {
         unsigned int level;
-        for (level = 0; level <= levels; level++) {
+        for (level = 0; level <= mipmaps; level++) {
             int w = width >> level;
             int h = height >> level;
             if (w <= 0) {
@@ -39,7 +39,7 @@ int SHAPE_size(int type, int width, int height, unsigned int levels, bool swizzl
             if (h <= 0) {
                 h = 1;
             }
-            if (static_cast<unsigned int>(type - 0x60) < 3) {
+            if (static_cast<unsigned int>(shptype - 0x60) < 3) {
                 w = (w + 3) & -4;
                 h = (h + 3) & -4;
             }

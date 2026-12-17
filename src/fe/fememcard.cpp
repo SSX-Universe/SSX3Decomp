@@ -38,17 +38,17 @@ bool cFEPopupConfirm::mUsePreFE = 1;
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei12tOVStateEnum);
 #ifdef SKIP_ASM
-cFEMemCard::cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state) : cOVState(engine, state)
+cFEMemCard::cFEMemCard(cUIEngine* pEngine, int iType, tOVStateEnum eOVState) : cOVState(pEngine, eOVState)
 {
-    initFEMemCard(type);
+    initFEMemCard(iType);
 }
 #endif
 
 INCLUDE_ASM("fe/fememcard", __10cFEMemCardP9cUIEnginei);
 #ifdef SKIP_ASM
-cFEMemCard::cFEMemCard(cUIEngine* engine, int type) : cOVState(engine, kOVSTATE_NULL)
+cFEMemCard::cFEMemCard(cUIEngine* pEngine, int iType) : cOVState(pEngine, kOVSTATE_NULL)
 {
-    initFEMemCard(type);
+    initFEMemCard(iType);
 }
 #endif
 
@@ -62,9 +62,9 @@ cFEMemCard::~cFEMemCard()
 
 INCLUDE_ASM("fe/fememcard", onWidgetMenu__10cFEMemCardP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cFEMemCard::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONOPTION:
     case cUIMenu::kONMISC:
         return cUIThing::kDEFAULTFRAMEJUMP;
@@ -76,7 +76,7 @@ int cFEMemCard::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int ite
 INCLUDE_ASM("fe/fememcard", initFEMemCard__10cFEMemCardi);
 #ifdef SKIP_ASM
 // Hooks the screen up to the memory card manager, resets its state and builds the name for a new file.
-void cFEMemCard::initFEMemCard(int type)
+void cFEMemCard::initFEMemCard(int iType)
 {
     mInstance = this;
     mState = 0;
@@ -128,7 +128,7 @@ void cFEMemCard::initFEMemCard(int type)
     mIsLoadWait = false;
     mIsLoadDoneOK = false;
     mIsInvalidConfirmed = false;
-    mType = type;
+    mType = iType;
     mSlot = 0;
     mPlayerIdx = 0;
     mIsManagerStarted = false;
@@ -930,16 +930,16 @@ void cFEMemCard::callbackFileChecked()
 INCLUDE_ASM("fe/fememcard", getPopup__10cFEMemCardPUsbT2iT2T2);
 #ifdef SKIP_ASM
 // Shows a message in the status popup, opening the popup if it isn't up yet.
-void cFEMemCard::getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e)
+void cFEMemCard::getPopup(unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons, int layerOffset, bool passUpdate, bool bSnowFlake)
 {
     if (mInstance->mPopupType != 22) {
         mIsStatusPopupOn = false;
     }
     if (mStatusPopup != 0) {
-        mStatusPopup->initPopup(message, a, b, c, d, e);
+        mStatusPopup->initPopup(ustrDisplay, bYesOnly, bNoButtons, layerOffset, passUpdate, bSnowFlake);
     } else {
         mStatusPopup = new ("cFEPopupConfirm", 0x100, 0)
-            cFEPopupConfirm(mInstance->getEngine(), mInstance, message, a, b, c, d, e);
+            cFEPopupConfirm(mInstance->getEngine(), mInstance, ustrDisplay, bYesOnly, bNoButtons, layerOffset, passUpdate, bSnowFlake);
         getEngine()->mStateStack.pushPopup(mStatusPopup);
     }
     if (mInstance->mPopupType == 1) {
@@ -1008,12 +1008,12 @@ INCLUDE_RODATA("fe/fememcard", D_004678C8);
 INCLUDE_ASM("fe/fememcard", onPopupEvent__10cFEMemCardP8cUIStateUi);
 #ifdef SKIP_ASM
 // Handles the answer to the popup that is up (event 15 to 17 gives its button), or its closing (event 22).
-void cFEMemCard::onPopupEvent(cUIState* popup, unsigned int event)
+void cFEMemCard::onPopupEvent(cUIState* pPopup, unsigned int Event)
 {
-    if (event >= 15 && event <= 17) {
+    if (Event >= 15 && Event <= 17) {
 int button = 0;
-if (event == 16) button = 1;
-else if (event == 17) button = 2;
+if (Event == 16) button = 1;
+else if (Event == 17) button = 2;
         cMCOverlayManager* manager = SSXApp->getMCManager();
         switch (mPopupType) {
         case 2:
@@ -1189,7 +1189,7 @@ else if (event == 17) button = 2;
             mInstance->getEngine()->getStateStack()->pop(1);
         }
         mIsStatusPopupOn = false;
-    } else if (event == 22) {
+    } else if (Event == 22) {
         if (mInstance->mProcessingKeyboard) {
             mInstance->mpKeyboard = 0;
             mInstance->mProcessingKeyboard = false;
@@ -1233,14 +1233,14 @@ void cFEMemCard::exitSave()
 INCLUDE_ASM("fe/fememcard", onInputBegin__10cFEMemCardP8cUIInput);
 #ifdef SKIP_ASM
 // Left and right play the matching arrow animation.
-bool cFEMemCard::onInputBegin(cUIInput* input)
+bool cFEMemCard::onInputBegin(cUIInput* pInput)
 {
-    bool handled = false;
+    bool bProcessed = false;
     if (mIsProcessing == true) {
         return false;
     }
-    if (input->isLeft()) {
-        handled = true;
+    if (pInput->isLeft()) {
+        bProcessed = true;
         mDoPrevMemCard = true;
         if (mpScreen != 0) {
             unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("left arr"));
@@ -1248,8 +1248,8 @@ bool cFEMemCard::onInputBegin(cUIInput* input)
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
         }
-    } else if (input->isRight()) {
-        handled = true;
+    } else if (pInput->isRight()) {
+        bProcessed = true;
         mDoNextMemCard = true;
         if (mpScreen != 0) {
             unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32("right arr"));
@@ -1258,7 +1258,7 @@ bool cFEMemCard::onInputBegin(cUIInput* input)
             }
         }
     }
-    return handled;
+    return bProcessed;
 }
 #endif
 
@@ -1378,17 +1378,17 @@ INCLUDE_ASM("fe/fememcard", setMenuHighlight__10cFEMemCard);
 // Highlights the "onmenu" menu's selected item, or its first usable one.
 void cFEMemCard::setMenuHighlight()
 {
-    cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("onmenu")));
-    if (menu) {
-        int index = menu->mScrollItemCurrent;
-        if (menu->getSelected() == 0 || menu->getSelected()->isStatic()) {
-            index = menu->findFirstHighlightable(0);
+    cUIMenu* pMenu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("onmenu")));
+    if (pMenu) {
+        int index = pMenu->mScrollItemCurrent;
+        if (pMenu->getSelected() == 0 || pMenu->getSelected()->isStatic()) {
+            index = pMenu->findFirstHighlightable(0);
         }
         if (index != 0xFF) {
-            menu->setSelectedByIndex(index);
+            pMenu->setSelectedByIndex(index);
             mSlot = index;
         } else {
-            menu->setSelectedByIndex(0);
+            pMenu->setSelectedByIndex(0);
             mSlot = 0;
         }
     }
@@ -1397,10 +1397,10 @@ void cFEMemCard::setMenuHighlight()
 
 INCLUDE_ASM("fe/fememcard", SetLoadPressed__10cFEMemCardb);
 #ifdef SKIP_ASM
-void cFEMemCard::SetLoadPressed(bool pressed)
+void cFEMemCard::SetLoadPressed(bool isPressed)
 {
-    mIsLoadPressed = pressed;
-    if (pressed)
+    mIsLoadPressed = isPressed;
+    if (isPressed)
     {
         cMCOverlayManager* manager = SSXApp->getMCManager();
         manager->mpMemCard->GetTitleString(manager->mFileCursor, mTitleString);
@@ -1470,11 +1470,11 @@ bool cFEMemCard::onLoseTransition()
 INCLUDE_ASM("fe/fememcard", triggerArrowPulse__10cFEMemCardPCcT1);
 #ifdef SKIP_ASM
 // Plays the named animation on the named widget of the screen.
-void cFEMemCard::triggerArrowPulse(const char* pName, const char* pTarget)
+void cFEMemCard::triggerArrowPulse(const char* strArrowName, const char* strAnimName)
 {
-    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(pName));
+    cUIThing* thing = mpScreen->getObjectByHashName(GetHashValue32(strArrowName));
     if (thing) {
-        cUIAnimation* anim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(pTarget));
+        cUIAnimation* anim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(strAnimName));
         if (anim) {
             thing->playAnimation(anim, 3, 0, true);
         }
@@ -1485,11 +1485,11 @@ void cFEMemCard::triggerArrowPulse(const char* pName, const char* pTarget)
 INCLUDE_ASM("fe/fememcard", triggerDisplayState__10cFEMemCardi);
 #ifdef SKIP_ASM
 // Shows the menu or the checking card message that goes with the screen status.
-void cFEMemCard::triggerDisplayState(int state)
+void cFEMemCard::triggerDisplayState(int gotoScreenState)
 {
     int frame = 0xFFFF;
-    mScreenStatus = state;
-    switch (state) {
+    mScreenStatus = gotoScreenState;
+    switch (gotoScreenState) {
     case 1: {
         cUIThing* onMenu = mpScreen->getObjectByHashName(GetHashValue32("onmenu"));
         if (onMenu) {
@@ -1562,11 +1562,11 @@ void cFEMemCard::triggerDisplayState(int state)
 INCLUDE_ASM("fe/fememcard", checkNextAvailableDevice__10cFEMemCardP17cMCOverlayManagerib);
 #ifdef SKIP_ASM
 // 1 if there is a device after (or before, when previous is set) the given one, -1 if not.
-int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous)
+int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* pMC, int currentDeviceIndex, bool leftOrRight)
 {
-    int step = previous ? -1 : 1;
-    device += step;
-    if (device >= 0 && device <= manager->mMaxDevices - 1) {
+    int step = leftOrRight ? -1 : 1;
+    currentDeviceIndex += step;
+    if (currentDeviceIndex >= 0 && currentDeviceIndex <= pMC->mMaxDevices - 1) {
         return 1;
     }
     return -1;
@@ -1576,9 +1576,9 @@ int cFEMemCard::checkNextAvailableDevice(cMCOverlayManager* manager, int device,
 INCLUDE_ASM("fe/fememcard", onGainFocus__10cFEMemCardP8cUIState);
 #ifdef SKIP_ASM
 // Hides the message text box.
-void cFEMemCard::onGainFocus(cUIState* pPrevState)
+void cFEMemCard::onGainFocus(cUIState* pPreState)
 {
-    cUIState::onGainFocus(pPrevState);
+    cUIState::onGainFocus(pPreState);
     cUIThing* textBox = mpScreen->getObjectByHashName(GetHashValue32("text box message"));
     if (textBox != 0) {
         textBox->setVisible(false);
@@ -1619,14 +1619,14 @@ bool cFEMemCard::displayFileOK()
 INCLUDE_ASM("fe/fememcard", createReadBuffer__10cFEMemCardi);
 #ifdef SKIP_ASM
 // Replaces the read buffer with a new one of size bytes.
-void cFEMemCard::createReadBuffer(int size)
+void cFEMemCard::createReadBuffer(int iSize)
 {
     if (mBufferState == keBufferState_Valid) {
         delete[] mpStartReadBuffer;
         mpStartReadBuffer = 0;
         mBufferState = keBufferState_Invalid;
     }
-    char* buffer = new ("read buffer", 0x100, 0) char[size];
+    char* buffer = new ("read buffer", 0x100, 0) char[iSize];
     mBufferState = keBufferState_Valid;
     mpReadBuffer = buffer;
     mpStartReadBuffer = buffer;
@@ -1639,9 +1639,9 @@ INCLUDE_RODATA("fe/fememcard", D_00467990);
 
 INCLUDE_ASM("fe/fememcard", __15cFEPopupConfirmP9cUIEngineP8cUIStatePUsbT4iT4T4);
 #ifdef SKIP_ASM
-cFEPopupConfirm::cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b,
-                                 int c, bool d, bool e)
-    : cScreenPopup(engine, parentState)
+cFEPopupConfirm::cFEPopupConfirm(cUIEngine* pEngine, cUIState* pParentState, unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons,
+                                 int layerOffset, bool passUpdate, bool bSnowFlake)
+    : cScreenPopup(pEngine, pParentState)
 {
     if (!mUsePreFE) {
         info.meBackgroundType = ePopupBackground_Blue;
@@ -1649,7 +1649,7 @@ cFEPopupConfirm::cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsig
         info.meBackgroundType = ePopupBackground_Black;
         info.miLayerOffset = 4;
     }
-    initPopup(message, a, b, c, d, e);
+    initPopup(ustrDisplay, bYesOnly, bNoButtons, layerOffset, passUpdate, bSnowFlake);
 }
 #endif
 
@@ -1657,8 +1657,8 @@ INCLUDE_ASM("fe/fememcard", initPopup__15cFEPopupConfirmPUsbT2iT2T2);
 #ifdef SKIP_ASM
 // Sets up the popup's Yes and No options, text and buttons: none while the message stays up, one or two
 // otherwise. The sixth argument is not used.
-void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool noButtons, int layerOffset,
-                                bool passUpdate, bool unused)
+void cFEPopupConfirm::initPopup(unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons, int layerOffset,
+                                bool passUpdate, bool bSnowFlake)
 {
     cPopupInfo* pInfo = &info;
     pInfo->setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
@@ -1668,17 +1668,17 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
     pInfo->setPassUpdate(false);
     pInfo->setLayerOffset(layerOffset);
     pInfo->setReceivePrevCommand(false);
-    if (message != 0) {
-        strcpy(mDisplayText, message);
+    if (ustrDisplay != 0) {
+        strcpy(mDisplayText, ustrDisplay);
     } else {
         strcpy(mDisplayText, "");
     }
-    strcpy(mDisplayText, message);
-    if (noButtons) {
+    strcpy(mDisplayText, ustrDisplay);
+    if (bNoButtons) {
         mNumButtons = 0;
         pInfo->setPassUpdate(true);
         pInfo->setPopupType(ePopupType_NoButton);
-    } else if (singleButton) {
+    } else if (bYesOnly) {
         mNumButtons = 1;
         pInfo->setPopupType(ePopupType_1Option);
         pInfo->setPassUpdate(passUpdate);
@@ -1696,21 +1696,21 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
 INCLUDE_ASM("fe/fememcard", setButtonText__15cFEPopupConfirmPUsUi);
 #ifdef SKIP_ASM
 // Button 1 only takes a name when the popup has two buttons; any other button makes it a three-button popup.
-void cFEPopupConfirm::setButtonText(unsigned short* text, unsigned int button)
+void cFEPopupConfirm::setButtonText(unsigned short* ustrText, unsigned int uiButton)
 {
     cPopupInfo* pInfo = &info;
-    if (button == 0) {
-        strcpy(mButtonText[0], text);
+    if (uiButton == 0) {
+        strcpy(mButtonText[0], ustrText);
         pInfo->setPopupOptionNames(0, mButtonText[0]);
-    } else if (button == 1) {
+    } else if (uiButton == 1) {
         if (mNumButtons >= 2) {
-            strcpy(mButtonText[1], text);
+            strcpy(mButtonText[1], ustrText);
             pInfo->setPopupOptionNames(1, mButtonText[1]);
         }
     } else {
         mNumButtons = 3;
         pInfo->meType = 3;
-        strcpy(mButtonText[2], text);
+        strcpy(mButtonText[2], ustrText);
         pInfo->setPopupOptionNames(2, mButtonText[2]);
     }
     if (mpScreen) {
@@ -1722,10 +1722,10 @@ void cFEPopupConfirm::setButtonText(unsigned short* text, unsigned int button)
 INCLUDE_ASM("fe/fememcard", setMessage__15cFEPopupConfirmPUs);
 #ifdef SKIP_ASM
 // Copies a non-empty message and shows it, redrawing the popup if it is already on screen.
-void cFEPopupConfirm::setMessage(unsigned short* message)
+void cFEPopupConfirm::setMessage(unsigned short* ustrText)
 {
-    if (message != 0 && strlen(message) != 0) {
-        strcpy(mDisplayText, message);
+    if (ustrText != 0 && strlen(ustrText) != 0) {
+        strcpy(mDisplayText, ustrText);
         info.setPopupMessage(mDisplayText);
         if (mpScreen != 0) {
             redrawPopup();
@@ -1736,9 +1736,9 @@ void cFEPopupConfirm::setMessage(unsigned short* message)
 
 INCLUDE_ASM("fe/fememcard", setDefaultButton__15cFEPopupConfirmUi);
 #ifdef SKIP_ASM
-void cFEPopupConfirm::setDefaultButton(unsigned int button)
+void cFEPopupConfirm::setDefaultButton(unsigned int uiButton)
 {
-    info.setDefaultOption(button);
+    info.setDefaultOption(uiButton);
     if (mpScreen != 0) {
         redrawPopup();
     }

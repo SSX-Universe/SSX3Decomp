@@ -3,26 +3,26 @@
 
 INCLUDE_ASM("snd/mix/sflpf", SFILTER_lpfRC__FPviT0T0i);
 #ifdef SKIP_ASM
-int SFILTER_lpfRC(void* pstate, int count, void* inputv, void* outputv, int requester)
+int SFILTER_lpfRC(void* pstate, int outputframes, void* psrcp, void* pdstp, int requester)
 {
     LPFRCSTATE* node = (LPFRCSTATE*)pstate;
-    float* input = (float*)inputv;
-    float* output = (float*)outputv;
+    float* input = (float*)psrcp;
+    float* output = (float*)pdstp;
     int i;
     LPFRC* filter;
     if (node->sfn.pfnnext) {
-        int result = node->sfn.pfnnext->filterfn(node->sfn.pfnnext, count, output, input, node->sfn.requester);
+        int result = node->sfn.pfnnext->filterfn(node->sfn.pfnnext, outputframes, output, input, node->sfn.requester);
         if (result <= 0) {
             return result;
         }
     }
     filter = &node->lpf;
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < outputframes; i++) {
         float value = filter->accumulator * filter->leakage + filter->inverse * input[i];
         filter->accumulator = value;
         output[i] = value;
     }
-    return count;
+    return outputframes;
 }
 #endif
 

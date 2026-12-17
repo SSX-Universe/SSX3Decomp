@@ -42,12 +42,12 @@ public:
     // calls slot 9.
     virtual bool IsTransitionPending() = 0; // slot 8 (cTransitionMan's name): cGFSectionLoadState::update waits on it
     virtual int GetViewIndex() = 0;
-    void Update(float dt);
+    void Update(float frameDelta);
     // The times are in 60ths of a second.
-    void SetTransition(int playerID, eScriptTransition transition, float currTime, float outTime, float inTime,
-                       float holdTime);
-    void SetTransition(int playerID, eScriptTransition transition, int transitionColour, float currTime,
-                       float outTime, float inTime, float holdTime);
+    void SetTransition(int playerID, eScriptTransition transition, float currFrame, float outFrames, float inFrames,
+                       float holdFrames);
+    void SetTransition(int playerID, eScriptTransition transition, int transitionColour, float currFrame,
+                       float outFrames, float inFrames, float holdFrames);
     void SetCameraManager(cScriptObjCameraManager* pManager);
     bool IsInUseByPlayer(int playerID);
     // Out-of-line copies in inline/scriptobjtransition_284AA8, in this order (PSP names).

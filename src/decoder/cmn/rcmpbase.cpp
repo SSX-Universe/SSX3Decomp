@@ -106,9 +106,9 @@ RCMP::FRAME* RCMP::DECODER::GetFrame(unsigned int frameNumber)
 
 INCLUDE_ASM("decoder/cmn/rcmpbase", ReleaseFrame__Q24RCMP7DECODERPQ24RCMP5FRAME);
 #ifdef SKIP_ASM
-void RCMP::DECODER::ReleaseFrame(FRAME* frame)
+void RCMP::DECODER::ReleaseFrame(FRAME* Frame)
 {
-    m_codec->ReleaseFrame(frame);
+    m_codec->ReleaseFrame(Frame);
 }
 #endif
 

@@ -110,12 +110,12 @@ int ExpScale(int Vol, float Dist, float Vanish)
     if (Dist < 0.0f) {
         Dist = 0.0f;
     }
-    int result = 0;
+    int out = 0;
     if (Dist < Vanish && 0.0f < Vanish) {
         float scale = (Vanish - Dist) / Vanish;
-        result = (int)(scale * scale * Vol);
+        out = (int)(scale * scale * Vol);
     }
-    return result;
+    return out;
 }
 #endif
 
@@ -130,9 +130,9 @@ int cBankMonitorInstance::Dist2Vol(int Vol, float Dist, float Vanish)
 INCLUDE_ASM("sound/bankmonitor", Doppler__20cBankMonitorInstanceff);
 #ifdef SKIP_ASM
 // Pitch multiplier for a sound moving at delta / time, clamped to +-20 mph (894.08 cm/s).
-float cBankMonitorInstance::Doppler(float delta, float time)
+float cBankMonitorInstance::Doppler(float Delta, float Time)
 {
-    float speed = delta / time;
+    float speed = Delta / Time;
     const float kMaxSpeed = 20.0f * 44.704f; // 20 mph in cm/s
     if (speed < -kMaxSpeed) {
         speed = -kMaxSpeed;
@@ -173,36 +173,36 @@ void cBankMonitorInstance::SetMIDI(int bank, int patch)
 
 INCLUDE_ASM("sound/bankmonitor", SetLastDistance__20cBankMonitorInstanceP12cBankMonitor);
 #ifdef SKIP_ASM
-void cBankMonitorInstance::SetLastDistance(cBankMonitor* monitor)
+void cBankMonitorInstance::SetLastDistance(cBankMonitor* Monitor)
 {
     SNDPLAYOPTS opts;
-    mLastDist = EA::Math::fSqrt(monitor->Calc3DPos(this, &opts));
+    mLastDist = EA::Math::fSqrt(Monitor->Calc3DPos(this, &opts));
 }
 #endif
 
 INCLUDE_ASM("sound/bankmonitor", PosUpdate__20cBankMonitorInstanceii);
 #ifdef SKIP_ASM
 // Repositions the sound, skipping azimuth changes smaller than 512.
-void cBankMonitorInstance::PosUpdate(int azimuth, int elevation)
+void cBankMonitorInstance::PosUpdate(int Azimuth, int Elevation)
 {
-    int delta = azimuth - mLastAzimuth;
+    int delta = Azimuth - mLastAzimuth;
     if (delta > -512 && delta < 512) {
         return;
     }
-    mLastAzimuth = azimuth;
+    mLastAzimuth = Azimuth;
     switch (mMonitorType) {
     case MONITOR_BANK:
         SNDSYS_entercritical();
-        SND3dpos(mHandle, azimuth, elevation);
+        SND3dpos(mHandle, Azimuth, Elevation);
         SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI:
         SNDSYS_entercritical();
-        SNDMIDI_azimuth(mHandle, azimuth);
+        SNDMIDI_azimuth(mHandle, Azimuth);
         SNDSYS_leavecritical();
         break;
     case MONITOR_STREAM:
-        mStream->Set3DPosition(azimuth, elevation);
+        mStream->Set3DPosition(Azimuth, Elevation);
         break;
     }
 }
@@ -243,7 +243,7 @@ INCLUDE_ASM("sound/bankmonitor", VolUpdate__20cBankMonitorInstancei);
 // of -1 stops the sound instead.
 void cBankMonitorInstance::VolUpdate(int Vol)
 {
-    int requested = Vol;
+    int Level = Vol;
     switch (mMonitorType) {
     case MONITOR_BANK: // bank
         if (mVolMultiplier >= 0.0f) {
@@ -256,7 +256,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         }
         mLastVolume = Vol;
         SNDSYS_entercritical();
-        if (requested == -1) {
+        if (Level == -1) {
             SNDstop(mHandle);
         } else {
             SNDvol(mHandle, Vol);
@@ -274,7 +274,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         }
         mLastVolume = Vol;
         SNDSYS_entercritical();
-        if (requested == -1) {
+        if (Level == -1) {
             SNDseqstop(mHandle);
         } else {
             SNDseqvol(mHandle, Vol);
@@ -291,7 +291,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
             return;
         }
         mLastVolume = Vol;
-        if (requested == -1) {
+        if (Level == -1) {
             mStream->Purge();
         } else {
             mStream->SetBaseVolume(Vol);
@@ -329,28 +329,28 @@ void cBankMonitorInstance::StopSound()
 INCLUDE_ASM("sound/bankmonitor", RestartSound__20cBankMonitorInstanceP12cBankMonitor);
 #ifdef SKIP_ASM
 // Starts the instance's bank sound or MIDI sequence again, silent, with its own volume control.
-void cBankMonitorInstance::RestartSound(cBankMonitor* monitor)
+void cBankMonitorInstance::RestartSound(cBankMonitor* Monitor)
 {
     mActive = true;
     mFading = 0;
     switch (mMonitorType) {
     case MONITOR_BANK:
-        monitor->OPTS_Open();
-        monitor->OPTS_VolControl(mVolControl);
-        monitor->OPTS_Vol(0);
+        Monitor->OPTS_Open();
+        Monitor->OPTS_VolControl(mVolControl);
+        Monitor->OPTS_Vol(0);
         SNDSYS_entercritical();
-        mHandle = SNDBANK_play(mRestartBank, mRestartPatch, monitor->OPTS_Current());
+        mHandle = SNDBANK_play(mRestartBank, mRestartPatch, Monitor->OPTS_Current());
         SNDSYS_leavecritical();
-        monitor->OPTS_Close();
+        Monitor->OPTS_Close();
         break;
     case MONITOR_MIDI:
-        monitor->OPTS_Open();
-        monitor->OPTS_VolControl(mVolControl);
-        monitor->OPTS_Vol(0);
+        Monitor->OPTS_Open();
+        Monitor->OPTS_VolControl(mVolControl);
+        Monitor->OPTS_Vol(0);
         SNDSYS_entercritical();
-        mHandle = SNDMIDI_play(monitor->OPTS_Current(), mRestartBank, mRestartPatch, -1);
+        mHandle = SNDMIDI_play(Monitor->OPTS_Current(), mRestartBank, mRestartPatch, -1);
         SNDSYS_leavecritical();
-        monitor->OPTS_Close();
+        Monitor->OPTS_Close();
         break;
     case MONITOR_STREAM: // streams are not restarted
         break;
@@ -362,20 +362,20 @@ INCLUDE_ASM("sound/bankmonitor", CheckActive__20cBankMonitorInstanceP12cBankMoni
 #ifdef SKIP_ASM
 // Stops the sound when the listener is beyond its radius and restarts it when back inside; a zero radius
 // means no limit. Returns whether the sound is active.
-bool cBankMonitorInstance::CheckActive(cBankMonitor* monitor, float dist)
+bool cBankMonitorInstance::CheckActive(cBankMonitor* Monitor, float Radius)
 {
     if (mRadius == 0.0f) {
         return true;
     }
     if (mActive) {
-        if (dist > mRadius) {
+        if (Radius > mRadius) {
             StopSound();
             return false;
         }
         return true;
     }
-    if (dist < mRadius) {
-        RestartSound(monitor);
+    if (Radius < mRadius) {
+        RestartSound(Monitor);
         return true;
     }
     return false;
@@ -385,12 +385,12 @@ bool cBankMonitorInstance::CheckActive(cBankMonitor* monitor, float dist)
 INCLUDE_ASM("sound/bankmonitor", Update3D__20cBankMonitorInstanceP12cBankMonitorf);
 #ifdef SKIP_ASM
 // Repositions a playing sound and updates its pitch and volume; frees the slot once a faded sound is done.
-void cBankMonitorInstance::Update3D(cBankMonitor* monitor, float delta)
+void cBankMonitorInstance::Update3D(cBankMonitor* Monitor, float Time)
 {
     if (mMonitorType == MONITOR_NONE) {
         return;
     }
-    int vol = 0;
+    int Vol = 0;
     if (mMonitorType == MONITOR_STREAM) {
         SNDREQUESTSTATUS status;
         SNDSYS_entercritical();
@@ -400,42 +400,42 @@ void cBankMonitorInstance::Update3D(cBankMonitor* monitor, float delta)
             return;
         }
     }
-    if (monitor->mPositionalEnable && mPosition) {
+    if (Monitor->mPositionalEnable && mPosition) {
         SNDPLAYOPTS opts;
-        float dist = EA::Math::fSqrt(monitor->Calc3DPos(this, &opts));
-        if (mExternalVol || CheckActive(monitor, dist)) {
+        float dist = EA::Math::fSqrt(Monitor->Calc3DPos(this, &opts));
+        if (mExternalVol || CheckActive(Monitor, dist)) {
             float pitch;
-            if (mLastDist != -1.0f && monitor->mDopplerEnable) {
-                pitch = Doppler(mLastDist - dist, delta);
+            if (mLastDist != -1.0f && Monitor->mDopplerEnable) {
+                pitch = Doppler(mLastDist - dist, Time);
             } else {
                 pitch = 1.0f;
             }
             PosUpdate(opts.azimuth, opts.elevation);
             PitchUpdate(static_cast<int>(pitch * 4096.0f));
             if (mExternalVol) {
-                vol = mBaseVol;
+                Vol = mBaseVol;
             } else {
                 if (mVanish == 0.0f) {
-                    vol = Dist2Vol(mBaseVol, dist, 30.0f);
+                    Vol = Dist2Vol(mBaseVol, dist, 30.0f);
                 } else {
-                    vol = Dist2Vol(mBaseVol, dist, mVanish);
+                    Vol = Dist2Vol(mBaseVol, dist, mVanish);
                 }
                 if (mMapToMaxVol != 127) {
-                    vol = vol * 127 / mMapToMaxVol;
-                    vol = (vol <? 127) >? 0;
+                    Vol = Vol * 127 / mMapToMaxVol;
+                    Vol = (Vol <? 127) >? 0;
                 }
             }
         }
-        vol = (vol <? 127) >? 0;
+        Vol = (Vol <? 127) >? 0;
         mLastDist = dist;
     } else {
-        vol = mBaseVol;
+        Vol = mBaseVol;
     }
     if (!mFading) {
         if (mVolControl) {
-            vol = static_cast<int>(vol * *mVolControl);
+            Vol = static_cast<int>(Vol * *mVolControl);
         }
-        VolUpdate(vol);
+        VolUpdate(Vol);
     } else if (DonePlaying()) {
         mHandle = -1;
         mFading = 0;
@@ -475,36 +475,36 @@ INCLUDE_ASM("sound/bankmonitor", Fade__20cBankMonitorInstancefib);
 #ifdef SKIP_ASM
 // Fades to a volume (0 to 127) over time (100 library ticks per second); volume -1 fades the sound out.
 // Nothing happens once it is fading out.
-void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
+void cBankMonitorInstance::Fade(float Duration, int Level, bool ResetMonitor)
 {
-    if (stopAtEnd) {
+    if (ResetMonitor) {
         mCloseStateLocked = true;
         mCloseOnEnd = true;
     }
     if (mFading) {
         return;
     }
-    if (volume == -1) {
+    if (Level == -1) {
         mFading = 1;
     } else {
-        volume = (volume <? 127) >? 0;
+        Level = (Level <? 127) >? 0;
     }
     switch (mMonitorType) {
     case MONITOR_BANK:
         SNDSYS_entercritical();
-        if (time != 0.0f) {
-            SNDautovol(mHandle, static_cast<int>(time * 100.0f), volume);
+        if (Duration != 0.0f) {
+            SNDautovol(mHandle, static_cast<int>(Duration * 100.0f), Level);
         } else {
-            SNDvol(mHandle, volume);
+            SNDvol(mHandle, Level);
         }
         SNDSYS_leavecritical();
         break;
     case MONITOR_MIDI:
         SNDSYS_entercritical();
-        if (time != 0.0f) {
-            SNDseqautovol(mHandle, static_cast<int>(time * 100.0f), volume);
+        if (Duration != 0.0f) {
+            SNDseqautovol(mHandle, static_cast<int>(Duration * 100.0f), Level);
         } else {
-            SNDseqvol(mHandle, volume);
+            SNDseqvol(mHandle, Level);
         }
         SNDSYS_leavecritical();
         break;
@@ -512,7 +512,7 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
         if (mFading) {
             mStream->Purge();
         } else {
-            mStream->SetBaseVolume(volume);
+            mStream->SetBaseVolume(Level);
         }
         break;
     }
@@ -521,7 +521,7 @@ void cBankMonitorInstance::Fade(float time, int volume, bool stopAtEnd)
 
 INCLUDE_ASM("sound/bankmonitor", __12cBankMonitori14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
-cBankMonitor::cBankMonitor(eSOUNDDEF_MODE mode) : cSoundSys(mode), cMonitor(mode)
+cBankMonitor::cBankMonitor(eSOUNDDEF_MODE audioMode) : cSoundSys(audioMode), cMonitor(audioMode)
 {
     mReEntry = 0;
     mDopplerEnable = true;
@@ -541,10 +541,10 @@ cBankMonitor::~cBankMonitor()
 INCLUDE_ASM("sound/bankmonitor", FindFreeInstance__12cBankMonitori);
 #ifdef SKIP_ASM
 // The index of the which-th free instance (counting from 1), or -1.
-int cBankMonitor::FindFreeInstance(int which)
+int cBankMonitor::FindFreeInstance(int SkipCount)
 {
     for (int i = 0; i < 64; i++) {
-        if (mBankMonitorInstance[i].IsFree() && --which == 0) {
+        if (mBankMonitorInstance[i].IsFree() && --SkipCount == 0) {
             return i;
         }
     }
@@ -554,50 +554,50 @@ int cBankMonitor::FindFreeInstance(int which)
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Create__12cBankMonitorii12eMonitorType);
 #ifdef SKIP_ASM
-cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int handle, int vol, eMonitorType type)
+cBankMonitorInstance* cBankMonitor::BANKMONITOR_Create(int Handle, int BaseVol, eMonitorType Type)
 {
-    cBankMonitorInstance* instance = 0;
+    cBankMonitorInstance* Inst = 0;
     mReEntry++;
-    int index = FindFreeInstance(mReEntry);
-    if (index >= 0) {
-        instance = &mBankMonitorInstance[index];
-        instance->Reset();
-        instance->SetType(type);
-        instance->SetHandle(handle);
-        instance->SetVolControl(OPTS_GetVolControl());
-        instance->SetBaseVol(vol);
-        instance->SetPosition(OPTS_GetPos());
-        instance->SetCallback(OPTS_GetCallback());
-        instance->SetPtr(OPTS_GetPtr());
-        instance->SetViewport(OPTS_GetViewport());
+    int Index = FindFreeInstance(mReEntry);
+    if (Index >= 0) {
+        Inst = &mBankMonitorInstance[Index];
+        Inst->Reset();
+        Inst->SetType(Type);
+        Inst->SetHandle(Handle);
+        Inst->SetVolControl(OPTS_GetVolControl());
+        Inst->SetBaseVol(BaseVol);
+        Inst->SetPosition(OPTS_GetPos());
+        Inst->SetCallback(OPTS_GetCallback());
+        Inst->SetPtr(OPTS_GetPtr());
+        Inst->SetViewport(OPTS_GetViewport());
         if (OPTS_GetStaticPos()) {
-            instance->SetStatic();
+            Inst->SetStatic();
         }
-        instance->SetVanish(OPTS_GetVanish());
-        instance->SetRadius(OPTS_GetRadius());
-        instance->SetExternalVol(OPTS_GetExternalVol());
-        instance->SetMapToMaxVol(OPTS_GetMapToMaxVol());
-        instance->SetCloseOnEnd(OPTS_GetCloseOnEnd());
-        instance->SetVolMultiplier(-1.0f);
-        instance->SetTwoPlayerPan(OPTS_GetTwoPlayerPan());
-        instance->SetTwoPlayerSide(OPTS_GetTwoPlayerSide());
+        Inst->SetVanish(OPTS_GetVanish());
+        Inst->SetRadius(OPTS_GetRadius());
+        Inst->SetExternalVol(OPTS_GetExternalVol());
+        Inst->SetMapToMaxVol(OPTS_GetMapToMaxVol());
+        Inst->SetCloseOnEnd(OPTS_GetCloseOnEnd());
+        Inst->SetVolMultiplier(-1.0f);
+        Inst->SetTwoPlayerPan(OPTS_GetTwoPlayerPan());
+        Inst->SetTwoPlayerSide(OPTS_GetTwoPlayerSide());
         if (OPTS_GetPos()) {
-            instance->SetLastDistance(this);
+            Inst->SetLastDistance(this);
         }
-        instance->SetActive(handle >= 0);
+        Inst->SetActive(Handle >= 0);
     } else {
         bxLogPrint("************* WARNING: Out of BankMonitor instances\n");
-        switch (type) {
+        switch (Type) {
         case MONITOR_BANK:
-            SNDstop(handle);
+            SNDstop(Handle);
             break;
         case MONITOR_MIDI:
-            SNDseqstop(handle);
+            SNDseqstop(Handle);
             break;
         }
     }
     mReEntry--;
-    return instance;
+    return Inst;
 }
 #endif
 
@@ -637,9 +637,9 @@ void cBankMonitor::BANKMONITOR_FadeOut(int handle, float fadeTime, eMonitorType 
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_Destroy__12cBankMonitori);
 #ifdef SKIP_ASM
-void cBankMonitor::BANKMONITOR_Destroy(int index)
+void cBankMonitor::BANKMONITOR_Destroy(int Index)
 {
-    mBankMonitorInstance[index].Reset();
+    mBankMonitorInstance[Index].Reset();
 }
 #endif
 
@@ -655,10 +655,10 @@ void cBankMonitor::BANKMONITOR_DestroyAll()
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAll__12cBankMonitorPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
 #ifdef SKIP_ASM
-void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
+void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
 {
     for (int i = 0; i < 64; i++) {
-        if (mBankMonitorInstance[i].Calls(callback)) {
+        if (mBankMonitorInstance[i].Calls(Callback)) {
             mBankMonitorInstance[i].Reset();
         }
     }
@@ -667,10 +667,10 @@ void cBankMonitor::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
 
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_DestroyAllWithPtr__12cBankMonitorPv);
 #ifdef SKIP_ASM
-void cBankMonitor::BANKMONITOR_DestroyAllWithPtr(void* ptr)
+void cBankMonitor::BANKMONITOR_DestroyAllWithPtr(void* Ptr)
 {
     for (int i = 0; i < 64; i++) {
-        if (mBankMonitorInstance[i].mPtr == ptr) {
+        if (mBankMonitorInstance[i].mPtr == Ptr) {
             mBankMonitorInstance[i].Reset();
         }
     }
@@ -680,11 +680,11 @@ void cBankMonitor::BANKMONITOR_DestroyAllWithPtr(void* ptr)
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_GetHandle__12cBankMonitori12eMonitorType);
 #ifdef SKIP_ASM
 // The instance playing this handle, or 0.
-cBankMonitorInstance* cBankMonitor::BANKMONITOR_GetHandle(int handle, eMonitorType type)
+cBankMonitorInstance* cBankMonitor::BANKMONITOR_GetHandle(int Handle, eMonitorType type)
 {
     for (int i = 0; i < 64; i++) {
         if (!mBankMonitorInstance[i].IsFree() && mBankMonitorInstance[i].mMonitorType == type &&
-            mBankMonitorInstance[i].mHandle == handle) {
+            mBankMonitorInstance[i].mHandle == Handle) {
             return &mBankMonitorInstance[i];
         }
     }
@@ -695,14 +695,14 @@ cBankMonitorInstance* cBankMonitor::BANKMONITOR_GetHandle(int handle, eMonitorTy
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopHandle__12cBankMonitorif12eMonitorType);
 #ifdef SKIP_ASM
 // A zero fade time stops the sound at once.
-void cBankMonitor::BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorType type)
+void cBankMonitor::BANKMONITOR_StopHandle(int Handle, float FadeTime, eMonitorType type)
 {
-    cBankMonitorInstance* instance = BANKMONITOR_GetHandle(handle, type);
-    if (instance) {
-        if (fadeTime != 0.0f) {
-            instance->Fade(fadeTime, -1, true);
+    cBankMonitorInstance* Inst = BANKMONITOR_GetHandle(Handle, type);
+    if (Inst) {
+        if (FadeTime != 0.0f) {
+            Inst->Fade(FadeTime, -1, true);
         } else {
-            instance->Reset();
+            Inst->Reset();
         }
     }
 }
@@ -711,13 +711,13 @@ void cBankMonitor::BANKMONITOR_StopHandle(int handle, float fadeTime, eMonitorTy
 INCLUDE_ASM("sound/bankmonitor", BANKMONITOR_StopBank__12cBankMonitorif);
 #ifdef SKIP_ASM
 // A zero fade time stops the sounds at once.
-void cBankMonitor::BANKMONITOR_StopBank(int bank, float fadeTime)
+void cBankMonitor::BANKMONITOR_StopBank(int BankHandle, float FadeTime)
 {
     for (int i = 0; i < 64; i++) {
         if (!mBankMonitorInstance[i].IsFree() && mBankMonitorInstance[i].mMonitorType == MONITOR_BANK
-            && mBankMonitorInstance[i].mRestartBank == bank) {
-            if (fadeTime != 0.0f) {
-                mBankMonitorInstance[i].Fade(fadeTime, -1, true);
+            && mBankMonitorInstance[i].mRestartBank == BankHandle) {
+            if (FadeTime != 0.0f) {
+                mBankMonitorInstance[i].Fade(FadeTime, -1, true);
             } else {
                 mBankMonitorInstance[i].Reset();
             }

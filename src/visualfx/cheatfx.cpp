@@ -155,25 +155,25 @@ void cCheatFX::updateState()
 
 INCLUDE_ASM("visualfx/cheatfx", writeToReplayFrame__8cCheatFXP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCheatFX::writeToReplayFrame(cReplayFramePtr* frame)
+void cCheatFX::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(&m_cheatState), sizeof(m_cheatState));
+    data->write(reinterpret_cast<const char*>(&m_cheatState), sizeof(m_cheatState));
 }
 #endif
 
 INCLUDE_ASM("visualfx/cheatfx", readFromReplayFrame__8cCheatFXP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cCheatFX::readFromReplayFrame(cReplayFramePtr* frame)
+void cCheatFX::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&m_cheatState), sizeof(m_cheatState));
+    data->read(reinterpret_cast<char*>(&m_cheatState), sizeof(m_cheatState));
 }
 #endif
 
 INCLUDE_ASM("visualfx/cheatfx", setCheatInput__8cCheatFXi);
 #ifdef SKIP_ASM
-void cCheatFX::setCheatInput(int input)
+void cCheatFX::setCheatInput(int flag)
 {
-    switch (input) {
+    switch (flag) {
     case 0:
         m_cheatState.m_misc |= 0x10;
         break;

@@ -151,8 +151,8 @@ extern t2Vector kSplashScreenCenter;
 // One drop on the screen. Size 0x3C on the PS2 (0x50 in the PSP build); PSP member names.
 struct tDrop {
     tDrop();
-    void init(t2Vector position, const t2Vector& velocity);
-    void update(float speed);
+    void init(t2Vector basePosition, const t2Vector& maxSize);
+    void update(float cameraSpeed);
     bool active() { return mActive; }
     void render(t2Vector& offset);
 
@@ -170,8 +170,8 @@ struct tDrop {
 // One ice crystal on the screen. Size 0x4C on the PS2 (0x60 in the PSP build).
 struct tCrystal {
     tCrystal();
-    void init(t2Vector position, int index);
-    void update(float speed);
+    void init(t2Vector basePosition, int crystalNum);
+    void update(float cameraSpeed);
     bool active() { return mActive; }
     void render(t2Vector& offset);
 
@@ -195,13 +195,13 @@ class cCamera;
 
 class cSplashManager : public cObjNode {
 public:
-    cSplashManager(const int id, int viewIndex);
+    cSplashManager(const int bucket, int viewIndex);
     virtual ~cSplashManager();
     virtual void update();
     virtual void render();
     virtual void reset();
-    void AddDrop(const t2Vector& position, const t2Vector& velocity);
-    void AddCrystal(const t2Vector& position, int count);
+    void AddDrop(const t2Vector& basePosition, const t2Vector& maxSize);
+    void AddCrystal(const t2Vector& basePosition, int numCrystalsInGroup);
     // Turns the whole part of mNumSplashesToAdd into drops and ice crystals at random screen positions.
     void AddSplashes();
     void ReportSnowfall(float intensity); // PSP name

@@ -22,19 +22,19 @@
 INCLUDE_ASM("fe/ovstateprofile", __16cOVState_PROFILEP9cUIEngineUc12tOVStateEnum);
 #ifdef SKIP_ASM
 // The player whose controller is the first one set in ctrlBits owns the screen.
-cOVState_PROFILE::cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV)
-    : cFEMemCard(engine, 0)
+cOVState_PROFILE::cOVState_PROFILE(cUIEngine* pEngine, unsigned char ucActiveControl, tOVStateEnum ov)
+    : cFEMemCard(pEngine, 0)
 {
     setHashName(0x24);
     mPlayerIdx = 0;
     mIsOn = false;
     mIsHidden = false;
-    mParentOV = parentOV;
+    mParentOV = ov;
 
     int ctrlID = 0;
     for (int i = 1; i < 9; i++) {
-        ctrlBits >>= i;
-        if (!ctrlBits) {
+        ucActiveControl >>= i;
+        if (!ucActiveControl) {
             ctrlID = i - 1;
             break;
         }
@@ -180,11 +180,11 @@ void cOVState_PROFILE::displayOn()
 INCLUDE_ASM("fe/ovstateprofile", hideActionButtons__16cOVState_PROFILEb);
 #ifdef SKIP_ASM
 // The action button prompts stay hidden until the overlay is on.
-void cOVState_PROFILE::hideActionButtons(bool hide)
+void cOVState_PROFILE::hideActionButtons(bool bHide)
 {
     bool hidden = true;
     if (mIsOn) {
-        hidden = hide;
+        hidden = bHide;
     }
     if (mIsHidden != hidden) {
         cUIThing* button = mpScreen->getObjectByHashName(GetHashValue32("ps2x"));
@@ -204,10 +204,10 @@ void cOVState_PROFILE::hideActionButtons(bool hide)
 
 INCLUDE_ASM("fe/ovstateprofile", hideDeleteButton__16cOVState_PROFILEb);
 #ifdef SKIP_ASM
-void cOVState_PROFILE::hideDeleteButton(bool hide)
+void cOVState_PROFILE::hideDeleteButton(bool bHide)
 {
     unsigned int hash = GetHashValue32("delete text");
-    bool visible = !hide;
+    bool visible = !bHide;
     mpScreen->getObjectByHashName(hash)->setVisible(visible);
     mpScreen->getObjectByHashName(GetHashValue32("ps2sq"))->setVisible(visible);
     mDeleteButtonActive = visible;
@@ -217,10 +217,10 @@ void cOVState_PROFILE::hideDeleteButton(bool hide)
 INCLUDE_ASM("fe/ovstateprofile", hideMainButton__16cOVState_PROFILEbT1);
 #ifdef SKIP_ASM
 // Only the second flag is used.
-void cOVState_PROFILE::hideMainButton(bool hide, bool other)
+void cOVState_PROFILE::hideMainButton(bool bLoadHide, bool bSaveHide)
 {
     unsigned int hash = GetHashValue32("ps2x");
-    bool visible = !other;
+    bool visible = !bSaveHide;
     cUIThing* button = mpScreen->getObjectByHashName(hash);
     mpScreen->getObjectByHashName(GetHashValue32("x_save"))->setVisible(visible);
     mMainButtonActive = visible;
@@ -256,13 +256,13 @@ void cOVState_PROFILE::onDestroyScreen()
 INCLUDE_ASM("fe/ovstateprofile", onWidgetMenu__16cOVState_PROFILEP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // 0x101 is cUIState::onWidgetMenu's result.
-int cOVState_PROFILE::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item)
+int cOVState_PROFILE::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    cMCOverlayManager* manager = SSXApp->getMCManager();
-    switch (event) {
+    cMCOverlayManager* pMC = SSXApp->getMCManager();
+    switch (Event) {
     case cUIMenu::kONNEXT:
     case cUIMenu::kONOPTION:
-        if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
+        if (!pMC->mpMemCard->IsUsable(pMC->mSelectedDevice)) {
             return cUIThing::kDEFAULTFRAMEJUMP;
         }
         break;
@@ -296,9 +296,9 @@ INCLUDE_ASM("fe/ovstateprofile", onWidgetEvent__16cOVState_PROFILEP8cUIThingUi);
 // 5 picks a slot: on an empty one, asks for the player's name on the keyboard (up to eight characters, no space
 // or punctuation). 13 is the keyboard's result: names the player ("Player n" if left empty) and saves the
 // profile. 6 cancels. 7 deletes the picked file.
-void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState_PROFILE::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    switch (event) {
+    switch (Event) {
     case cUIState::kONKEYBOARDEND: {
         const char* name = mpKeyboard->mszEditString;
         strcpy(SSXApp->getMCManager()->mNewFileName, name);
@@ -320,14 +320,14 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case cUIState::kONNEXT: {
-        if (widget == 0 || mIsProcessing) {
+        if (pWidget == 0 || mIsProcessing) {
             break;
         }
         cMCOverlayManager* manager = SSXApp->getMCManager();
         if (mScreenStatus != 3) {
             break;
         }
-        manager->mFileCursor = mSlot = widget->getMiscData();
+        manager->mFileCursor = mSlot = pWidget->getMiscData();
         if (mState != 1) {
             break;
         }
@@ -379,7 +379,7 @@ void cOVState_PROFILE::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (!manager->mpMemCard->IsUsable(manager->mSelectedDevice)) {
             break;
         }
-        manager->mFileCursor = mSlot = widget->getMiscData();
+        manager->mFileCursor = mSlot = pWidget->getMiscData();
         if (mState != 1) {
             break;
         }

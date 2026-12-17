@@ -67,7 +67,7 @@ public:
     cCTVolume() {}
     virtual tBoundBox boundBox() = 0; // by value: cCameraTriggerMan::purge
     virtual bool containsPoint(const t4Vector& point) = 0;
-    virtual t4Vector getBoundaryPointClosestTo(const t4Vector& point, const float distance);
+    virtual t4Vector getBoundaryPointClosestTo(const t4Vector& pos, const float tolerance_cm);
 
     /* 0x28 */ eCTVolumeType Type;
 };
@@ -80,7 +80,7 @@ public:
         Type = eCTVolumeEllipse;
     }
     virtual tBoundBox boundBox();
-    virtual bool containsPoint(const t4Vector& point);
+    virtual bool containsPoint(const t4Vector& pt);
 };
 
 // A box-shaped trigger volume. Size 0x2C.
@@ -91,21 +91,21 @@ public:
         Type = eCTVolumeBox;
     }
     virtual tBoundBox boundBox();
-    virtual bool containsPoint(const t4Vector& point);
+    virtual bool containsPoint(const t4Vector& pt);
 };
 
 // The largest of the three components (unnamed; see docs/unnamed_symbols.md).
-float GetMaxElement(const t3Vector& v);
+float GetMaxElement(const t3Vector& vec);
 
 // Reads an ellipse volume from a trigger file buffer and returns the bytes read (unnamed; see
 // docs/unnamed_symbols.md).
-int get_cCTVolumeEllipse(char** buffer, cCTVolumeEllipse& volume);
+int get_cCTVolumeEllipse(char** src, cCTVolumeEllipse& ellipse);
 
 // Reads a box volume from a trigger file buffer and returns the bytes read.
-int get_cCTVolumeBox(char** buffer, cCTVolumeBox& volume);
+int get_cCTVolumeBox(char** src, cCTVolumeBox& box);
 
 // Reads one volume (its type, then its data), allocating it, and returns the bytes read. An unknown type
 // puts the buffer back and returns 0.
-int get_camvolume(char** buffer, cCTVolume*& volume);
+int get_camvolume(char** src, cCTVolume*& vol);
 
 #endif /* CAMERA_TRIGGER_CAMERATRIGGERVOLUMES_H */

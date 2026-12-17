@@ -32,7 +32,7 @@ struct tViewInfo {
 struct cLightHalo {
     cLightHalo(); // out of line and empty
     void Render(int view);                // PSP name
-    void Process(tViewInfo& viewInfo);    // PSP name
+    void Process(tViewInfo& ViewInfo);    // PSP name
 
     /* 0x00 */ tRect mZRect;  // PSP names: the 16x16 box around the halo
     /* 0x10 */ tRect mZSRect; // the same box kept inside the viewport, where the Z buffer is sampled
@@ -56,9 +56,9 @@ class cSunHalo : public cLightHalo {
 public:
     cSunHalo();
     void InitLens();
-    void RenderLens(tViewInfo& viewInfo);
-    void Render(tViewInfo& viewInfo, int view);
-    void Process(tViewInfo& viewInfo, int view);
+    void RenderLens(tViewInfo& ViewInfo);
+    void Render(tViewInfo& ViewInfo, int ViewID);
+    void Process(tViewInfo& ViewInfo, int ViewID);
 
     /* 0x030 */ tSunLens mSunLens[16];
     /* 0x1F0 */ t4Vector mScreenPosition;
@@ -77,11 +77,11 @@ public:
     virtual bool sampleZBuffer(cLightHalo& halo, float& depth) = 0; // the signature of cPS2LensFxMan's
     static void _drawFrameCallBack(void* data); // the draw frame callback the constructor registers
     void SampleLens();                  // reads back the Z samples the halos asked for
-    void render(int view);
-    void ProcessLens(int view);
+    void render(int ViewID);
+    void ProcessLens(int ViewID);
     void DrawLens(int view);
     static cLensFxMan* construct(); // the platform's lens effect manager
-    void SetNumViews(int numViews); // inline in the original (July 17 .gnu.linkonce.t copy)
+    void SetNumViews(int numviews); // inline in the original (July 17 .gnu.linkonce.t copy)
     void Lock(bool lock);           // inline in the original (July 17 .gnu.linkonce.t copy)
     // The inline in lensfx.cpp (100/80/200; its callers pass unsigned flags) is a different radius whose PSP name
     // is not known.
@@ -89,7 +89,7 @@ public:
     // A halo type's radius (PSP name and signature; out of line, just before lensfx).
     static float getHaloRadius(int type);
 
-    void Reset(int view);
+    void Reset(int ViewID);
     void AddHalo(tHaloRecord* halo, int view);
     void AddLightHalos(const tHaloRecord** halos, int numHalos, GMClipCodes clipCodes, int view);
 
@@ -118,9 +118,9 @@ public:
 };
 
 // Inline bodies (their out-of-line copies are in inline/lensfx_2F7BD0).
-inline void cLensFxMan::SetNumViews(int numViews)
+inline void cLensFxMan::SetNumViews(int numviews)
 {
-    mNumViews = numViews;
+    mNumViews = numviews;
 }
 
 inline void cLensFxMan::Lock(bool lock)

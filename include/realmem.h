@@ -46,7 +46,7 @@ struct MEMCLASS {
 extern MEMCLASS* memclass[64];
 
 // The C++ worker behind MEM_allocalign, which passes true for the last argument (meaning unknown).
-void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown);
+void* MEM_allocaligna(const char* name, int size, int alignment, int hdrsize, int memtype, bool abortflag);
 
 extern "C" {
 // Unnamed small functions (docs/unnamed_symbols.md): clear the class table, two that return 0, and seven
@@ -140,13 +140,13 @@ int MEM_tailsize(const char* unknown, int type);
 
 // The common allocator behind MEM_alloc and MEM_allocalign (C++ linkage). MEM_alloc passes true
 // as the last argument.
-void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknownFlag);
+void* MEM_allocaligna(const char* name, int size, int alignment, int hdrsize, int memtype, bool abortflag);
 
 // The free list of a memory class (FIFA 2005's memlist.o names and signatures).
 FREEBLOCK* FREE_find(MEMCLASS* mem, int size, int fromTop);
 FREEBLOCK* FREE_findlargest(MEMCLASS* mem, int size, int fromTop);
 int FREE_gettotalfree(MEMCLASS* mem, int fromTop);
-void FREE_add(MEMCLASS* mem, MEMBLOCK* block);
+void FREE_add(MEMCLASS* mc, MEMBLOCK* memblk);
 void FREE_remove(MEMBLOCK* block);
 
 #endif /* REALMEM_H */

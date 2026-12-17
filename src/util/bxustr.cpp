@@ -6,53 +6,53 @@
 
 INCLUDE_ASM("util/bxustr", strlen__FPCUs);
 #ifdef SKIP_ASM
-int strlen(const unsigned short* string)
+int strlen(const unsigned short* s)
 {
-    int length = 0;
+    int len = 0;
 
-    while (*string++) {
-        length++;
+    while (*s++) {
+        len++;
     }
-    return length;
+    return len;
 }
 #endif
 
 INCLUDE_ASM("util/bxustr", strcpy__FPUsPCUs);
 #ifdef SKIP_ASM
-unsigned short* strcpy(unsigned short* dest, const unsigned short* src)
+unsigned short* strcpy(unsigned short* d, const unsigned short* s)
 {
-    unsigned short* result = dest;
+    unsigned short* t = d;
 
-    while (*src) {
-        *dest++ = *src++;
+    while (*s) {
+        *d++ = *s++;
     }
-    *dest = 0;
-    return result;
+    *d = 0;
+    return t;
 }
 #endif
 
 INCLUDE_ASM("util/bxustr", strcpy__FPUsPCc);
 #ifdef SKIP_ASM
-unsigned short* strcpy(unsigned short* dest, const char* src)
+unsigned short* strcpy(unsigned short* d, const char* s)
 {
-    unsigned short* start = dest;
-    while (*src != 0) {
-        *dest++ = *src++;
+    unsigned short* t = d;
+    while (*s != 0) {
+        *d++ = *s++;
     }
-    *dest = 0;
-    return start;
+    *d = 0;
+    return t;
 }
 #endif
 
 INCLUDE_ASM("util/bxustr", strcpy__FPcPCUs);
 #ifdef SKIP_ASM
-char* strcpy(char* dest, const unsigned short* src)
+char* strcpy(char* d, const unsigned short* s)
 {
-    char* start = dest;
-    while (*src != 0) {
-        *dest++ = *src++;
+    char* start = d;
+    while (*s != 0) {
+        *d++ = *s++;
     }
-    *dest = 0;
+    *d = 0;
     return start;
 }
 #endif
@@ -105,22 +105,22 @@ char* strncpy(char* dest, const unsigned short* src, int size)
 INCLUDE_ASM("util/bxustr", strcat__FPUsPCUs);
 #ifdef SKIP_ASM
 // Appends a 16-bit string.
-unsigned short* strcat(unsigned short* dest, const unsigned short* src)
+unsigned short* strcat(unsigned short* d, const unsigned short* s)
 {
-    while (*dest) {
-        dest++;
+    while (*d) {
+        d++;
     }
-    return strcpy(dest, src);
+    return strcpy(d, s);
 }
 #endif
 
 INCLUDE_ASM("util/bxustr", sprintf__FPUsPCUse);
 #ifdef SKIP_ASM
-void sprintf(unsigned short* dest, const unsigned short* format, ...)
+void sprintf(unsigned short* s, const unsigned short* fmt, ...)
 {
     va_list args;
-    va_start(args, format);
-    USTR_vsprintf(dest, format, args);
+    va_start(args, fmt);
+    USTR_vsprintf(s, fmt, args);
     va_end(args);
 }
 #endif
@@ -128,38 +128,38 @@ void sprintf(unsigned short* dest, const unsigned short* format, ...)
 INCLUDE_ASM("util/bxustr", usprintf__FPUsPCce);
 #ifdef SKIP_ASM
 // sprintf into a UTF-16 string, with an ASCII format.
-void usprintf(unsigned short* dest, const char* format, ...)
+void usprintf(unsigned short* s, const char* fmt, ...)
 {
     unsigned short wideFormat[1024];
     unsigned short* out = wideFormat;
-    int length = strlen(format);
+    int length = strlen(fmt);
     for (int i = 0; i < length; i++) {
-        *out++ = *format++;
+        *out++ = *fmt++;
     }
     *out = 0;
 
     va_list args;
-    va_start(args, format);
-    USTR_vsprintf(dest, wideFormat, args);
+    va_start(args, fmt);
+    USTR_vsprintf(s, wideFormat, args);
 }
 #endif
 
 INCLUDE_ASM("util/bxustr", sprintf__FPUsPCce);
 #ifdef SKIP_ASM
 // The UTF-16 overload of sprintf, with an ASCII format.
-void sprintf(unsigned short* dest, const char* format, ...)
+void sprintf(unsigned short* s, const char* fmt, ...)
 {
     unsigned short wideFormat[1024];
     unsigned short* out = wideFormat;
-    int length = strlen(format);
+    int length = strlen(fmt);
     for (int i = 0; i < length; i++) {
-        *out++ = *format++;
+        *out++ = *fmt++;
     }
     *out = 0;
 
     va_list args;
-    va_start(args, format);
-    USTR_vsprintf(dest, wideFormat, args);
+    va_start(args, fmt);
+    USTR_vsprintf(s, wideFormat, args);
 }
 #endif
 

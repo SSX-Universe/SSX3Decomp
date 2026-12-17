@@ -41,30 +41,30 @@ public:
     float GetRadius() const;
     static void initCache(int numBuffers, int depth, int numBigBuffers, int bigDepth);
     static void purgeCache();
-    void TransformRel(const t4Matrix& matrix, float scale);
-    void TransformAbs(const t4Matrix& matrix, float scale);
+    void TransformRel(const t4Matrix& transMat, float s);
+    void TransformAbs(const t4Matrix& transMat, float s);
     void AddOffset(const t4Vector& offset);
     void MoveOffset(const t4Vector& offset);
     float GetResolution() const;
-    bool IsSphereCollision(const t4Vector& center, float radius, t4Vector& hitPos, t4Vector& hitNorm);
-    bool IsTreeCollision(SphereTree& other, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsSphereCollision(const t4Vector& aCen, float aRad, t4Vector& overlap, t4Vector& loc);
+    bool IsTreeCollision(SphereTree& aTree, t4Vector& overlap, t4Vector& loc);
     bool IsPlaneCollision(const t4Vector& plane, t4Vector& hitPos, t4Vector& hitNorm);
-    bool IsTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                        t4Vector& hitPos, t4Vector& hitNorm);
-    bool IsBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, t4Vector& hitPos, t4Vector& hitNorm);
-    bool isSphereCollision(const t4Vector& center, float radius, const t4Vector& nodeCenter, int level, int node,
-                           t4Vector& hitPos, t4Vector& hitNorm) const;
-    bool isBoxCollision(const t3Vector& boxMin, const t3Vector& boxMax, const t4Vector& nodeCenter, int level,
-                        int node, t4Vector& hitPos, t4Vector& hitNorm) const;
-    bool isTreeCollision(const SphereTree& other, const t4Vector& nodeCenter, int level, int node,
-                         t4Vector& hitPos, t4Vector& hitNorm) const;
-    void checkTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                           const t4Vector& nodeCenter, int level, int node, t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& uNorm,
+                        t4Vector& overlap, t4Vector& loc);
+    bool IsBoxCollision(const t3Vector& bMin, const t3Vector& bMax, t4Vector& overlap, t4Vector& loc);
+    bool isSphereCollision(const t4Vector& aCen, float aRad, const t4Vector& center, int level, int index,
+                           t4Vector& overlap, t4Vector& loc) const;
+    bool isBoxCollision(const t3Vector& bMin, const t3Vector& bMax, const t4Vector& center, int level,
+                        int index, t4Vector& overlap, t4Vector& loc) const;
+    bool isTreeCollision(const SphereTree& aTree, const t4Vector& center, int level, int index,
+                         t4Vector& overlap, t4Vector& loc) const;
+    void checkTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& uNorm,
+                           const t4Vector& center, int level, int index, t4Vector& overlap, t4Vector& loc);
     void checkPlaneCollision(const t4Vector& plane, const t4Vector& nodeCenter, int level, int node,
                              t4Vector& hitPos, t4Vector& hitNorm);
-    bool isSphereInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& center,
-                           float radius) const;
-    void populateSortAxis(const t4Vector& direction);
+    bool isSphereInsideTri(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& center,
+                           float rad) const;
+    void populateSortAxis(const t4Vector& norm);
     static unsigned char* AllocBuf(tSphTreeInfo* info);
 
     // Compressed trees are unpacked into a cache buffer before use.
@@ -96,15 +96,15 @@ public:
 // The PSP build's bxSphereTree adds its info block after the base.
 class bxSphereTree : public SphereTree {
 public:
-    bxSphereTree& operator=(const bxSphereTree& other);
+    bxSphereTree& operator=(const bxSphereTree& aTree);
     // Reads the tree from data; returns the number of bytes read (0 if data is null).
-    int Load(unsigned char* data, int treeID);
+    int Load(unsigned char* staticBuf, int aTreeID);
     // True when the rider's bounding sphere and one of its collision spheres touch the tree (PSP name).
-    bool IsRiderTreeCollision(const cRiderSphereTree* rider, t4Vector& hitPos, t4Vector& hitNorm);
-    bool Is2SidedTriCollision(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& normal,
-                              t4Vector& hitPos, t4Vector& hitNorm);
+    bool IsRiderTreeCollision(const cRiderSphereTree* aTree, t4Vector& overlap, t4Vector& loc);
+    bool Is2SidedTriCollision(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& normal,
+                              t4Vector& overlap, t4Vector& loc);
     void Draw(); // PSP name
-    void drawLeaves(int depth, const t4Vector& center, int level, int node); // PSP name
+    void drawLeaves(int desLevel, const t4Vector& center, int level, int index); // PSP name
 
     /* 0xC0 */ tSphTreeInfo staticInfo;
 };

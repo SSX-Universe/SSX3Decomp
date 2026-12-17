@@ -42,16 +42,16 @@ public:
         /* 0xC */ tDangerZoneTrack* pNext;
     };
 
-    cDangerMan(cAI* ai);
+    cDangerMan(cAI* pAI);
     void Reset();
-    int GetRiderDangerLevel(int riderIndex) const;
-    void AddDangerVolume(tResourceID& rID, int level);
-    void RemoveDangerElem(const tResourceID& rID);
-    void DeleteTrackedDangerElemRecord(tDangerElemInfo* elem);
-    void RemoveDangerVolume(tResourceID& rID);
-    void AddDangerElem(const tResourceID& rID, float radius, float endDelaySecs);
+    int GetRiderDangerLevel(int aiIndex) const;
+    void AddDangerVolume(tResourceID& instID, int level);
+    void RemoveDangerElem(const tResourceID& instID);
+    void DeleteTrackedDangerElemRecord(tDangerElemInfo* pElemInfo);
+    void RemoveDangerVolume(tResourceID& instID);
+    void AddDangerElem(const tResourceID& instID, float radius, float onEndDelaySecs);
     void Update();
-    int CalcAppliedDangerLevel(int riderIndex); // retail 0x1441B8, outside ai/dangerman
+    int CalcAppliedDangerLevel(int aiIndex); // retail 0x1441B8, outside ai/dangerman
     void AddAvalancheElem() { mNumActiveAvalanche++; }
     void RemoveAvalancheElem()
     {

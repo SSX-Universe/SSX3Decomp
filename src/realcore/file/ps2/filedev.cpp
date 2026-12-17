@@ -43,40 +43,40 @@ INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_resolvename__FPCcPcPi);
 // default, or unless its third character is the ':'. Host paths get the host root back in front, a name not starting
 // with a slash or '~' gets the current directory in front, and backslashes become slashes. A refused name returns
 // before kind is written.
-void FILEDEV_resolvename(const char* path, char* out, int* kind)
+void FILEDEV_resolvename(const char* name, char* path, int* fs)
 {
     int k;
-    out[0] = 0;
+    path[0] = 0;
     k = currentfilesystem;
-    if (strchr(path, 58) != 0) {
+    if (strchr(name, 58) != 0) {
         int n = strlen(REAL_filedevice);
-        if (strncmp(path, CDdevicename, 3) == 0) {
+        if (strncmp(name, CDdevicename, 3) == 0) {
             k = 1;
-            path += 3;
-        } else if (strncmp(path, REAL_filedevice, n) == 0) {
-            path += n;
+            name += 3;
+        } else if (strncmp(name, REAL_filedevice, n) == 0) {
+            name += n;
             k = 2;
         } else {
             if (currentfilesystem == 1)
                 return;
-            if (path[2] != 58)
+            if (name[2] != 58)
                 return;
         }
     }
     if (k == 2) {
-        strcat(out, REAL_filedevice);
+        strcat(path, REAL_filedevice);
     }
-    if (path[0] != 92 && path[0] != 47 && path[0] != 0x7E) {
-        strcat(out, currentdirectory);
+    if (name[0] != 92 && name[0] != 47 && name[0] != 0x7E) {
+        strcat(path, currentdirectory);
     }
-    strcat(out, path);
-    for (; *out != 0; out++) {
-        if (*out == 92) {
-            *out = 47;
+    strcat(path, name);
+    for (; *path != 0; path++) {
+        if (*path == 92) {
+            *path = 47;
         }
     }
-    if (kind != 0) {
-        *kind = k;
+    if (fs != 0) {
+        *fs = k;
     }
 }
 #endif
@@ -194,11 +194,11 @@ int FILEDEV_readexec(void)
 INCLUDE_ASM("realcore/file/ps2/filedev", FILEDEV_write__FiPvii);
 #ifdef SKIP_ASM
 // Writes size bytes of data at offset in the device file fd, then finishes the running file operation. Returns 0.
-int FILEDEV_write(int fd, void* data, int offset, int size)
+int FILEDEV_write(int fshandle, void* buf, int offset, int bytes)
 {
-    fd &= 0xFFFFFF;
-    sceLseek(fd, offset, 0);
-    sceWrite(fd, data, size);
+    fshandle &= 0xFFFFFF;
+    sceLseek(fshandle, offset, 0);
+    sceWrite(fshandle, buf, bytes);
     iFILESYS_CommandCompleteCallback(1);
     return 0;
 }

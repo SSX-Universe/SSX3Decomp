@@ -7,7 +7,7 @@
 
 INCLUDE_ASM("ui/uithing", __8cUIThingP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-cUIThing::cUIThing(cUIScreen* screen, cUIThing* parent)
+cUIThing::cUIThing(cUIScreen* pScreen, cUIThing* pParent)
     : mpAnim(0), mAnimPlaybackStatus(0)
 {
     mMiscData = 0;
@@ -18,12 +18,12 @@ cUIThing::cUIThing(cUIScreen* screen, cUIThing* parent)
     mAngle = t3Vector::Zero;
     mHashName = 0;
     mpEvents = 0;
-    mpParent = parent;
+    mpParent = pParent;
     mPosition = t3Vector::Zero;
     mScale.x = 1.0f;
     mScale.y = 1.0f;
     mScale.z = 1.0f;
-    mpScreen = screen;
+    mpScreen = pScreen;
     mSize = t3Vector::Zero;
     mSound[0] = 4;
     mSound[1] = 6;
@@ -40,15 +40,15 @@ cUIThing::~cUIThing()
 
 INCLUDE_ASM("ui/uithing", playAnimation__8cUIThingP12cUIAnimationUcUsb);
 #ifdef SKIP_ASM
-void cUIThing::playAnimation(cUIAnimation* anim, unsigned char status, unsigned short frame, bool loop)
+void cUIThing::playAnimation(cUIAnimation* pAnim, unsigned char playback, unsigned short FrameNum, bool expire)
 {
-    if (mpAnim != anim)
+    if (mpAnim != pAnim)
     {
         deleteAnimation();
     }
-    mAnimPlaybackStatus = status;
-    mpAnim = anim;
-    mpAnim->start(mAnimPlaybackStatus, frame);
+    mAnimPlaybackStatus = playback;
+    mpAnim = pAnim;
+    mpAnim->start(mAnimPlaybackStatus, FrameNum);
 }
 #endif
 
@@ -90,14 +90,14 @@ bool cUIThing::isLastAnimFrame()
 
 INCLUDE_ASM("ui/uithing", setUIData__8cUIThingP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIThing::setUIData(tUIBaseObject* data)
+void cUIThing::setUIData(tUIBaseObject* pObj)
 {
-    setHashName(data->mHashID);
-    setDrawLayer(data->mBaseFlags & 0x1F);
-    setOrientation(static_cast<tOrientation>(static_cast<int>((data->mBaseFlags & 0x40) != 0)));
-    setVisible((data->mBaseFlags & 0x200) != 0);
-    setWrap((data->mBaseFlags & 0x80) != 0);
-    mpEvents = data->mEventAnims;
+    setHashName(pObj->mHashID);
+    setDrawLayer(pObj->mBaseFlags & 0x1F);
+    setOrientation(static_cast<tOrientation>(static_cast<int>((pObj->mBaseFlags & 0x40) != 0)));
+    setVisible((pObj->mBaseFlags & 0x200) != 0);
+    setWrap((pObj->mBaseFlags & 0x80) != 0);
+    mpEvents = pObj->mEventAnims;
 }
 #endif
 
@@ -105,7 +105,7 @@ INCLUDE_ASM("ui/uithing", applyPivot__8cUIThingP8t3VectorRC8t3Vector);
 #ifdef SKIP_ASM
 // Moves a position from the pivot point to the top left: the pivot bits pick top/middle/bottom (0x1, 0x4)
 // and left/centre/right (0x8, 0x20).
-void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
+void cUIThing::applyPivot(t3Vector* pNewPosition, const t3Vector& size)
 {
     unsigned char pivot = mAttr.mPivot;
     if ((pivot & 0x1) == 0)
@@ -113,22 +113,22 @@ void cUIThing::applyPivot(t3Vector* pos, const t3Vector& size)
         if (pivot & 0x4)
         {
             float height = size.y;
-            pos->y -= height;
+            pNewPosition->y -= height;
         }
         else
         {
-            pos->y -= size.y * 0.5f;
+            pNewPosition->y -= size.y * 0.5f;
         }
     }
     if ((pivot & 0x8) == 0)
     {
         if (pivot & 0x20)
         {
-            pos->x -= size.x;
+            pNewPosition->x -= size.x;
         }
         else
         {
-            pos->x -= size.x * 0.5f;
+            pNewPosition->x -= size.x * 0.5f;
         }
     }
 }
@@ -144,9 +144,9 @@ cUIEngine* cUIThing::getEngine()
 
 INCLUDE_ASM("ui/uithing", getObjectByHashName__8cUIThingUi);
 #ifdef SKIP_ASM
-cUIThing* cUIThing::getObjectByHashName(unsigned int hashName)
+cUIThing* cUIThing::getObjectByHashName(unsigned int hashname)
 {
-    if (mHashName == hashName)
+    if (mHashName == hashname)
     {
         return this;
     }
@@ -156,11 +156,11 @@ cUIThing* cUIThing::getObjectByHashName(unsigned int hashName)
 
 INCLUDE_ASM("ui/uithing", getKeyframerEvent__8cUIThingc);
 #ifdef SKIP_ASM
-unsigned short cUIThing::getKeyframerEvent(char event)
+unsigned short cUIThing::getKeyframerEvent(char e)
 {
     if (mpEvents)
     {
-        return mpEvents[event];
+        return mpEvents[e];
     }
     return 0xFFFF;
 }
@@ -197,50 +197,50 @@ void cUIThing::update(unsigned short FrameNum)
 
 INCLUDE_ASM("ui/uithing", setChannelData__8cUIThingUsf);
 #ifdef SKIP_ASM
-void cUIThing::setChannelData(unsigned short channel, float value)
+void cUIThing::setChannelData(unsigned short channel, float data)
 {
     switch (channel) {
     case 0:
-        mPosition.x = value;
+        mPosition.x = data;
         break;
     case 1:
-        mPosition.y = value;
+        mPosition.y = data;
         break;
     case 9:
-        mScale.x = value * (1.0f / 100.0f);
+        mScale.x = data * (1.0f / 100.0f);
         break;
     case 10:
-        mScale.y = value * (1.0f / 100.0f);
+        mScale.y = data * (1.0f / 100.0f);
         break;
     case 3:
-        mAngle.x = value * (3.14f / 180.0f);
+        mAngle.x = data * (3.14f / 180.0f);
         break;
     case 4:
-        mAngle.y = value * (3.14f / 180.0f);
+        mAngle.y = data * (3.14f / 180.0f);
         break;
     case 5:
-        mAngle.z = value * (3.14f / 180.0f);
+        mAngle.z = data * (3.14f / 180.0f);
         break;
     case 12:
-        setPivot(static_cast<unsigned char>(value));
+        setPivot(static_cast<unsigned char>(data));
         break;
     case 13:
-        mColour.A = value * (1.0f / 255.0f);
+        mColour.A = data * (1.0f / 255.0f);
         break;
     case 14:
-        mColour.R = value * (1.0f / 255.0f);
+        mColour.R = data * (1.0f / 255.0f);
         break;
     case 15:
-        mColour.G = value * (1.0f / 255.0f);
+        mColour.G = data * (1.0f / 255.0f);
         break;
     case 16:
-        mColour.B = value * (1.0f / 255.0f);
+        mColour.B = data * (1.0f / 255.0f);
         break;
     case 6:
-        mSize.x = value;
+        mSize.x = data;
         break;
     case 7:
-        mSize.y = value;
+        mSize.y = data;
         break;
     }
 }
@@ -249,11 +249,11 @@ void cUIThing::setChannelData(unsigned short channel, float value)
 INCLUDE_ASM("ui/uithing", setChannelDataKCP__8cUIThingUiPs);
 #ifdef SKIP_ASM
 // setChannelData for a keyframe packet's (channel, value) pairs.
-void cUIThing::setChannelDataKCP(unsigned int numChannels, short* data)
+void cUIThing::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
 {
-    for (unsigned int i = 0; i < numChannels; i++, data += 2) {
-        float value = data[1];
-        switch (data[0]) {
+    for (unsigned int i = 0; i < NumChannels; i++, pPtr += 2) {
+        float value = pPtr[1];
+        switch (pPtr[0]) {
         case 0:
             mPosition.x = value;
             break;
@@ -319,17 +319,17 @@ void cUIThing::getAbsPosition(t3Vector& pos) const
 
 INCLUDE_ASM("ui/uithing", getSound__C8cUIThingc);
 #ifdef SKIP_ASM
-int cUIThing::getSound(char index) const
+int cUIThing::getSound(char s) const
 {
-    return mSound[index];
+    return mSound[s];
 }
 #endif
 
 INCLUDE_ASM("ui/uithing", setSound__8cUIThingci);
 #ifdef SKIP_ASM
-void cUIThing::setSound(char index, int soundId)
+void cUIThing::setSound(char s, int SoundID)
 {
-    mSound[index] = soundId;
+    mSound[s] = SoundID;
 }
 #endif
 

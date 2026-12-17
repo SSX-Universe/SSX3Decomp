@@ -7,10 +7,10 @@
 class cBigFile {
 public:
     cBigFile();
-    cBigFile(const char* name, int memFlags);
+    cBigFile(const char* path, int memtype);
     ~cBigFile();
     bool close();
-    bool open(const char* name, int memFlags);
+    bool open(const char* bigname, int memtype);
 
     /* 0x0 */ int Handle;
     /* 0x4 */ bool Mounted;

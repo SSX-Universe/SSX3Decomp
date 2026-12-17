@@ -55,30 +55,30 @@ int cBEUserAwards::coutBits(int count, const unsigned char* bits) const
 
 INCLUDE_ASM("be/bedbreward", setBit__C13cBEUserAwardsiPUc);
 #ifdef SKIP_ASM
-void cBEUserAwards::setBit(int bit, unsigned char* bits) const
+void cBEUserAwards::setBit(int bitIndex, unsigned char* pBitsArray) const
 {
-    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
-    int shift = bit % 8;
-    bits[byteIndex] |= 1 << shift;
+    unsigned int byteIndex = static_cast<unsigned int>(bitIndex) >> 3;
+    int shift = bitIndex % 8;
+    pBitsArray[byteIndex] |= 1 << shift;
 }
 #endif
 
 INCLUDE_ASM("be/bedbreward", isBitSet__C13cBEUserAwardsiPCUc);
 #ifdef SKIP_ASM
-bool cBEUserAwards::isBitSet(int bit, const unsigned char* bits) const
+bool cBEUserAwards::isBitSet(int bitIndex, const unsigned char* pBitsArray) const
 {
-    unsigned int byteIndex = static_cast<unsigned int>(bit) >> 3;
-    int shift = bit % 8;
-    return (bits[byteIndex] >> shift) & 1;
+    unsigned int byteIndex = static_cast<unsigned int>(bitIndex) >> 3;
+    int shift = bitIndex % 8;
+    return (pBitsArray[byteIndex] >> shift) & 1;
 }
 #endif
 
 INCLUDE_ASM("be/bedbreward", setAward__13cBEUserAwardsiii);
 #ifdef SKIP_ASM
 // Kinds 0-7 set the bit of the thing given and count it. 8 and 9 record the value itself.
-void cBEUserAwards::setAward(int award, int kind, int value)
+void cBEUserAwards::setAward(int awardCategory, int rewardType, int index)
 {
-    switch (kind) {
+    switch (rewardType) {
     case 0:
     case 1:
     case 2:
@@ -87,15 +87,15 @@ void cBEUserAwards::setAward(int award, int kind, int value)
     case 5:
     case 6:
     case 7:
-        setBit(value, mpAwardBits[kind]);
-        mAwards[award][kind]++;
+        setBit(index, mpAwardBits[rewardType]);
+        mAwards[awardCategory][rewardType]++;
         break;
     case 8:
-        mAwards[award][kind] = value;
+        mAwards[awardCategory][rewardType] = index;
         break;
     case 9:
-        mAwards[award][kind] = 1;
-        iCharBoltID = value;
+        mAwards[awardCategory][rewardType] = 1;
+        iCharBoltID = index;
         break;
     }
 }
@@ -117,17 +117,17 @@ int cBEUserAwards::getTotalNumAwards() const
 
 INCLUDE_ASM("be/bedbreward", getNumAwards__C13cBEUserAwardsii);
 #ifdef SKIP_ASM
-int cBEUserAwards::getNumAwards(int group, int kind) const
+int cBEUserAwards::getNumAwards(int awardCategory, int rewardType) const
 {
-    return mAwards[group][kind];
+    return mAwards[awardCategory][rewardType];
 }
 #endif
 
 INCLUDE_ASM("be/bedbreward", getAwardBits__C13cBEUserAwardsi);
 #ifdef SKIP_ASM
-unsigned char* cBEUserAwards::getAwardBits(int index) const
+unsigned char* cBEUserAwards::getAwardBits(int rewardType) const
 {
-    return mpAwardBits[index];
+    return mpAwardBits[rewardType];
 }
 #endif
 
@@ -169,67 +169,67 @@ INCLUDE_ASM("be/bedbreward", initRewards__11cBERewardDBPc);
 #ifdef SKIP_ASM
 // The file is nine tables, each with its kind and count first, then the strings. The tables hold their
 // strings as offsets from 1 (0 is none).
-void cBERewardDB::initRewards(char* data)
+void cBERewardDB::initRewards(char* pFileData)
 {
-    mpRewardsFile = data;
+    mpRewardsFile = pFileData;
     for (int section = 0; section < 9; section++) {
-        int kind = *reinterpret_cast<int*>(data);
-        data += 4;
-        int count = *reinterpret_cast<int*>(data);
-        data += 4;
+        int kind = *reinterpret_cast<int*>(pFileData);
+        pFileData += 4;
+        int count = *reinterpret_cast<int*>(pFileData);
+        pFileData += 4;
         if (count == 0) {
             continue;
         }
         switch (kind) {
         case 0:
-            mpTrophies = reinterpret_cast<tTrophyInfo*>(data);
+            mpTrophies = reinterpret_cast<tTrophyInfo*>(pFileData);
             mNumTrophies = count;
-            data += count * sizeof(tTrophyInfo);
+            pFileData += count * sizeof(tTrophyInfo);
             break;
         case 1:
-            mpMedals = reinterpret_cast<tMedalInfo*>(data);
+            mpMedals = reinterpret_cast<tMedalInfo*>(pFileData);
             mNumMedals = count;
-            data += count * sizeof(tMedalInfo);
+            pFileData += count * sizeof(tMedalInfo);
             break;
         case 2:
-            mpPeakPasses = reinterpret_cast<tPeakPassInfo*>(data);
+            mpPeakPasses = reinterpret_cast<tPeakPassInfo*>(pFileData);
             mNumPeakPasses = count;
-            data += count * sizeof(tPeakPassInfo);
+            pFileData += count * sizeof(tPeakPassInfo);
             break;
         case 3:
-            mpPosters = reinterpret_cast<tPosterInfo*>(data);
+            mpPosters = reinterpret_cast<tPosterInfo*>(pFileData);
             mNumPosters = count;
-            data += count * sizeof(tPosterInfo);
+            pFileData += count * sizeof(tPosterInfo);
             break;
         case 4:
-            mpTradingCards = reinterpret_cast<tTradingCardInfo*>(data);
+            mpTradingCards = reinterpret_cast<tTradingCardInfo*>(pFileData);
             mNumTradingCards = count;
-            data += count * sizeof(tTradingCardInfo);
+            pFileData += count * sizeof(tTradingCardInfo);
             break;
         case 5:
-            mpConceptArts = reinterpret_cast<tConceptArtInfo*>(data);
+            mpConceptArts = reinterpret_cast<tConceptArtInfo*>(pFileData);
             mNumConceptArts = count;
-            data += count * sizeof(tConceptArtInfo);
+            pFileData += count * sizeof(tConceptArtInfo);
             break;
         case 6:
-            mpVideos = reinterpret_cast<tVideoInfo*>(data);
+            mpVideos = reinterpret_cast<tVideoInfo*>(pFileData);
             mNumVideos = count;
-            data += count * sizeof(tVideoInfo);
+            pFileData += count * sizeof(tVideoInfo);
             break;
         case 7:
-            mpToys = reinterpret_cast<tToyInfo*>(data);
+            mpToys = reinterpret_cast<tToyInfo*>(pFileData);
             mNumToys = count;
-            data += count * sizeof(tToyInfo);
+            pFileData += count * sizeof(tToyInfo);
             break;
         case 8:
-            mpCheatChars = reinterpret_cast<tCheatCharInfo*>(data);
+            mpCheatChars = reinterpret_cast<tCheatCharInfo*>(pFileData);
             mNumCheatChars = count;
-            data += count * sizeof(tCheatCharInfo);
+            pFileData += count * sizeof(tCheatCharInfo);
             break;
         }
     }
-    data += 4;
-    mpStrings = data;
+    pFileData += 4;
+    mpStrings = pFileData;
     for (int i = 0; i < mNumTrophies; i++) {
         tTrophyInfo* entry = &mpTrophies[i];
         if (entry->mNameStringID) {
@@ -341,16 +341,16 @@ void cBERewardDB::initRewards(char* data)
 INCLUDE_ASM("be/bedbreward", init__11cBERewardDBb);
 #ifdef SKIP_ASM
 // Either loads the rewards file now, or has the front end's file manager load it.
-void cBERewardDB::init(bool bAsync)
+void cBERewardDB::init(bool async)
 {
-    if (!bAsync) {
+    if (!async) {
         int size = BXFILE_sizez(gRewardsFileName);
         char* data = new ("Rewards File", 0, 0) char[size];
         FILE_loadatz(gRewardsFileName, data, size);
         initRewards(data);
         mRewardFileIndex = -1;
     } else {
-        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(0, gRewardsFileName, 10, bAsync, 0);
+        mRewardFileIndex = SSXApp->m_pAptFE->mBoltFiles.requestFile(0, gRewardsFileName, 10, async, 0);
     }
 }
 #endif

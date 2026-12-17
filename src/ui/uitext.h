@@ -11,7 +11,7 @@
 // A text widget. Derives from cUIThing in the PSP build; the base isn't declared yet, so its members are
 // padding here. The PS2 offsets are 0xC (attributes) and 0x18 (the rest) lower than the PSP ones.
 // Converts an ASCII string to UTF-16 (ui/uiengine).
-void UIAsciiToUnicode(unsigned short* dest, const char* src);
+void UIAsciiToUnicode(unsigned short* pUnicode, const char* pAscii);
 
 class cFont;
 
@@ -38,22 +38,22 @@ protected:
     cUIText(); // for the derived classes whose constructors aren't declared yet
 
 public:
-    cUIText(cUIScreen* screen, cUIThing* parent);
+    cUIText(cUIScreen* pState, cUIThing* pParent);
     virtual ~cUIText() { deleteText(); }
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setUIData(tUIBaseObject* pUIBase);
     virtual void render2D(float x, float y);
     virtual char getType() { return 0x17; }
-    virtual void setShadow(bool shadow) { mAttrText.mShadow = shadow != 0; }
-    virtual void setUnicode(bool unicode) { mAttrText.mUnicode = unicode != 0; }
-    virtual void setUseStaticColour(bool use) { mAttrText.mStaticColour = use != 0; }
-    virtual void setUseDisabledColour(bool use) { mAttrText.mDisabledColour = use != 0; }
-    virtual void setEllipses(bool ellipses) { mAttrText.mEllipses = ellipses != 0; }
+    virtual void setShadow(bool a) { mAttrText.mShadow = a != 0; }
+    virtual void setUnicode(bool a) { mAttrText.mUnicode = a != 0; }
+    virtual void setUseStaticColour(bool a) { mAttrText.mStaticColour = a != 0; }
+    virtual void setUseDisabledColour(bool a) { mAttrText.mDisabledColour = a != 0; }
+    virtual void setEllipses(bool a) { mAttrText.mEllipses = a != 0; }
 
-    void setUnicodeStringByID(unsigned int stringID);
-    void setFontIndex(unsigned char font) { mAttrText.mFont = font; }
+    void setUnicodeStringByID(unsigned int hashname);
+    void setFontIndex(unsigned char f) { mAttrText.mFont = f; }
     bool hasShadow() const { return mAttrText.mShadow; }
-    void setShadowColour(tARGB* colour) { mShadowColour = *colour; }
-    void setStaticColour(tARGB* colour) { mStaticColour = *colour; }
+    void setShadowColour(tARGB* pSColour) { mShadowColour = *pSColour; }
+    void setStaticColour(tARGB* pSColour) { mStaticColour = *pSColour; }
     // One byte of flags.
     struct tAttrText {
         tAttrText(); // out of line (inline/uilistbox_3A65A0); uitext.cpp has its own inline copy
@@ -78,13 +78,13 @@ public:
     int getNumLinesOfString();
     void updateLocale();
     bool isEllipses() const { return mAttrText.mEllipses; }
-    void setUnicodeStringWrap(const unsigned short* string);
-    void setAsciiStringPrivate(const char* string);
-    void setUnicodeStringPrivate(const unsigned short* string);
+    void setUnicodeStringWrap(const unsigned short* pString);
+    void setAsciiStringPrivate(const char* pAscii);
+    void setUnicodeStringPrivate(const unsigned short* pString);
     const char* getAsciiString() const;
     const unsigned short* getUnicodeString() const;
-    void setAsciiString(const char* string);
-    void setUnicodeString(const unsigned short* string);
+    void setAsciiString(const char* pAscii);
+    void setUnicodeString(const unsigned short* pString);
 
     /* 0x74 */ tAttrText mAttrText;
     /* 0x78 */ tARGB mShadowColour;

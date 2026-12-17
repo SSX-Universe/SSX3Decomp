@@ -68,8 +68,8 @@ class cWorldBlockAllocator {
 public:
     ~cWorldBlockAllocator();
     tWorldMemBlock* getFreeBlock(); // PSP name
-    void init(unsigned int numBlock, unsigned int blockSize);
-    void releaseBlock(tWorldMemBlock* block);
+    void init(unsigned int uiNumBlocks, unsigned int uiBlockSize);
+    void releaseBlock(tWorldMemBlock* pMemBlock);
 
     /* 0x00 */ unsigned int m_uiBlockSize;
     /* 0x04 */ unsigned int m_uiTotalBlocks;
@@ -96,10 +96,10 @@ struct tWorldBlockMemType {
 // The allocator for one loaded section's memory. Only the members used by decompiled code are declared.
 class cSectionBlockAllocator {
 public:
-    cSectionBlockAllocator(cWorldBlockAllocator* blockAllocator, unsigned int section);
+    cSectionBlockAllocator(cWorldBlockAllocator* pAllocator, unsigned int uiSectionID);
     ~cSectionBlockAllocator();
     void releaseBlocks();
-    void* allocate(unsigned int size, int flags); // PSP name (0x3A7878)
+    void* allocate(unsigned int uiSize, int type); // PSP name (0x3A7878)
     // Puts a fresh block at the head of the section's list and makes it the one to allocate from (the PSP has this
     // out of line as cSectionBlockAllocator::getNewBlock; the name below is descriptive).
     void addNewBlock()
@@ -125,13 +125,13 @@ class cWorldMemoryMan {
 public:
     cWorldMemoryMan();
     ~cWorldMemoryMan();
-    void activateSectionMem(unsigned int section, eWorldBlockMemType type);
-    void deactivateSectionMem(unsigned int section);
+    void activateSectionMem(unsigned int uiSectionID, eWorldBlockMemType blocktype);
+    void deactivateSectionMem(unsigned int uiSectionID);
     // Inline on the PS2 (out of line in the PSP build): shared data comes from the heap, section data from the
     // section's block allocator.
     // Defined in worldcache.cpp: a string literal in an inline in this header would be emitted into every file
     // that includes it.
-    inline void* allocate(unsigned int section, unsigned int size, int flags);
+    inline void* allocate(unsigned int uiSize, unsigned int uiSectionID, int iType);
 
     /* 0x00 */ cWorldBlockAllocator m_BlockAllocator[3];
     /* 0x3C */ cSectionBlockAllocator* m_pSectionAllocator[64];
@@ -154,11 +154,11 @@ struct tWorldCacheDataTable {
 // The table of cached world data. Only the members used by decompiled code are declared.
 class cWorldCacheTable {
 public:
-    cWorldCacheTable(short* table);
+    cWorldCacheTable(short* piSectionTable);
     ~cWorldCacheTable();
 
-    static void* TAG24toADD32(int tag) { return reinterpret_cast<void*>(tag << 2); }
-    static int ADD32toTAG24(int address) { return address >> 2; }
+    static void* TAG24toADD32(int a) { return reinterpret_cast<void*>(a << 2); }
+    static int ADD32toTAG24(int a) { return a >> 2; }
     void set(eBxStreamDataType dataType, unsigned int uiUID, char* pData)
     {
         m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiMemLoc = ADD32toTAG24(reinterpret_cast<int>(pData));
@@ -173,8 +173,8 @@ public:
     }
     void* get(eBxStreamDataType dataType, unsigned int uiUID)
     {
-        int tag = m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiMemLoc;
-        return tag ? TAG24toADD32(tag) : 0;
+        int iMemLoc = m_pCacheTable[dataType].m_pDataTag[uiUID].m_bfuiMemLoc;
+        return iMemLoc ? TAG24toADD32(iMemLoc) : 0;
     }
 
     // Adds a reference; true if the resource already had one (it is loaded), false for the first. PSP name.
@@ -192,11 +192,11 @@ public:
     // The tags local indexed at each use is the PSP build's shape; a pointer to the tag swaps an address add.
     void* testDecrement(eBxStreamDataType dataType, unsigned int uiUID, bool bMemFail)
     {
-        tWorldCacheDataTag* tags = m_pCacheTable[dataType].m_pDataTag;
-        if (--tags[uiUID].m_bfuiRefCnt == 0) {
-            int location = tags[uiUID].m_bfuiMemLoc;
+        tWorldCacheDataTag* pDataCacheTags = m_pCacheTable[dataType].m_pDataTag;
+        if (--pDataCacheTags[uiUID].m_bfuiRefCnt == 0) {
+            int location = pDataCacheTags[uiUID].m_bfuiMemLoc;
             if (bMemFail) {
-                tags[uiUID].m_bfuiMemLoc = 0;
+                pDataCacheTags[uiUID].m_bfuiMemLoc = 0;
             }
             return TAG24toADD32(location);
         }
@@ -227,7 +227,7 @@ struct tBxBSPHull {
 // The pages of streamed data that one hull needs. Size 0x14 in the PSP build.
 class cHullPage {
 public:
-    cHullPage(const tBxBSPHull* bspHull);
+    cHullPage(const tBxBSPHull* pBSPHull);
     ~cHullPage();
     unsigned int getNumEntry() const { return m_uiCurrentPageEntry; }
     void add(eBxStreamDataType eType, tResourceID RID)
@@ -324,21 +324,21 @@ public:
         }
         return static_cast<tParticleModelRecord*>(table->get(kBxStreamData_ParticleModel, RID.m_bfRID.m_uiUID));
     }
-    int getNumInstances(unsigned int section) const
+    int getNumInstances(unsigned int uiSection) const
     {
-        return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Instance];
+        return mp_DataHeader->m_pSection[uiSection].m_iTable[kBxStreamData_Instance];
     }
     bool isSectionLoaded(unsigned int section) { return m_WorldView.isSectionLoaded(section); }
-    void activateSection(unsigned int section) { m_WorldView.activateSection(section); }
-    unsigned int getNumPatches(unsigned int section) const
+    void activateSection(unsigned int id) { m_WorldView.activateSection(id); }
+    unsigned int getNumPatches(unsigned int uiSection) const
     {
-        return mp_DataHeader->m_pSection[section].m_iTable[kBxStreamData_Patch];
+        return mp_DataHeader->m_pSection[uiSection].m_iTable[kBxStreamData_Patch];
     }
-    void activateSectionPatches(unsigned int section);
-    bool init(const char* name, nash::Nash* nash);
+    void activateSectionPatches(unsigned int uiSectionID);
+    bool init(const char* baseFileName, nash::Nash* pNash);
     unsigned int getNumSections() { return m_WorldView.getNumSections(); }
     const char* getSectionName(unsigned int id) { return m_WorldView.getSectionName(id); }
-    void touchPage(unsigned int page, float priority);
+    void touchPage(unsigned int uiHullPage, float fPriority);
 
     enum eHullPageState {
         kHullPage_Empty = 0,
@@ -359,25 +359,25 @@ public:
     };
 
     void initPageMap();
-    bool isPageEmpty(unsigned int page);
-    bool isPageLoaded(unsigned int page);
+    bool isPageEmpty(unsigned int uiHullPage);
+    bool isPageLoaded(unsigned int uiHullPage);
     bool isPageLocked(unsigned int page);
     void flushOnePage();
     void resetPageMap();
-    void deactivateSectionMem(unsigned int section);
-    void activateSectionMem(unsigned int section, eWorldBlockMemType type);
-    void purgePage(unsigned int page);
-    void removeBxStreamData(unsigned int page, eBxStreamDataType type, tResourceID id);
+    void deactivateSectionMem(unsigned int uiSectionID);
+    void activateSectionMem(unsigned int uiSectionID, eWorldBlockMemType blocktype);
+    void purgePage(unsigned int uiHullPage);
+    void removeBxStreamData(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID);
     // Records a streamed resource on its page and caches it, resolving it unless it is the null chunk.
-    char* addBxStreamDataTest(unsigned int page, eBxStreamDataType type, tResourceID id, unsigned int size);
-    void addBxStreamDataSubmit(unsigned int page, eBxStreamDataType type, tResourceID id, char* data);
-    void flushPage(unsigned int page);
-    void signalPageLoadComplete(unsigned int uiPage);
-    void setPageLock(unsigned int page, bool lock);
+    char* addBxStreamDataTest(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID, unsigned int uiDataSize);
+    void addBxStreamDataSubmit(unsigned int uiHullPage, eBxStreamDataType dataType, tResourceID RID, char* pData);
+    void flushPage(unsigned int uiHullPage);
+    void signalPageLoadComplete(unsigned int uiHullPage);
+    void setPageLock(unsigned int uiHullPage, bool bLock);
     void update();
     void updatePages();
     void flushInActivePages();
-    void limitBandWidth(bool limit) { m_StreamMan.limitBandWidth(limit); } // PSP name, inline on the PS2
+    void limitBandWidth(bool bVal) { m_StreamMan.limitBandWidth(bVal); } // PSP name, inline on the PS2
     cWorldCache();
     ~cWorldCache();
     void purge();
@@ -461,9 +461,9 @@ inline void cWorld::setStreamFocus(eStreamFocusID id, const t4Vector& position, 
     m_pWorldCache->m_WorldView.setFocus(id, position, radius);
 }
 
-inline bool cWorld::getStreamFocus(eStreamFocusID id, t4Vector& position, float& radius)
+inline bool cWorld::getStreamFocus(eStreamFocusID id, t4Vector& pos, float& fsafeRadius)
 {
-    return m_pWorldCache->m_WorldView.getFocus(id, position, radius);
+    return m_pWorldCache->m_WorldView.getFocus(id, pos, fsafeRadius);
 }
 
 inline const char* cWorld::getSectionName(unsigned int section)
@@ -476,9 +476,9 @@ inline unsigned int cWorld::getNumSections()
     return m_pWorldCache->getNumSections();
 }
 
-inline void cWorld::activateSection(unsigned int section)
+inline void cWorld::activateSection(unsigned int id)
 {
-    m_pWorldCache->activateSection(section);
+    m_pWorldCache->activateSection(id);
 }
 
 inline bool cWorld::isSectionLoaded(unsigned int section)
@@ -486,9 +486,9 @@ inline bool cWorld::isSectionLoaded(unsigned int section)
     return m_pWorldCache->isSectionLoaded(section);
 }
 
-inline tCollideModelRecord* cWorld::getCollideModelResource(tResourceID id)
+inline tCollideModelRecord* cWorld::getCollideModelResource(tResourceID RID)
 {
-    return m_pWorldCache->getCollideModel(id);
+    return m_pWorldCache->getCollideModel(RID);
 }
 
 inline unsigned int cWorld::getWorldCheckSum() const
@@ -496,19 +496,19 @@ inline unsigned int cWorld::getWorldCheckSum() const
     return m_pWorldCache->getWorldCheckSum();
 }
 
-inline tSplineRecord* cWorld::getSplineResource(tResourceID id)
+inline tSplineRecord* cWorld::getSplineResource(tResourceID RID)
 {
-    return m_pWorldCache->getSpline(id);
+    return m_pWorldCache->getSpline(RID);
 }
 
-inline tMaterialRecord* cWorld::getMaterialResource(tResourceID id)
+inline tMaterialRecord* cWorld::getMaterialResource(tResourceID RID)
 {
-    return m_pWorldCache->getMaterial(id);
+    return m_pWorldCache->getMaterial(RID);
 }
 
-inline void cWorld::limitBandWidth(bool limit)
+inline void cWorld::limitBandWidth(bool bVal)
 {
-    m_pWorldCache->limitBandWidth(limit);
+    m_pWorldCache->limitBandWidth(bVal);
 }
 
 inline void cWorld::flushInActivePages()

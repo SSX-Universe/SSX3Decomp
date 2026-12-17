@@ -11,20 +11,20 @@
 class cFEStateProfileLoad : public cFEMemCard {
 public:
     cFEStateProfileLoad(); // the default constructor (never called)
-    cFEStateProfileLoad(cUIEngine* engine, int screenAction, unsigned char ctrlBits);
+    cFEStateProfileLoad(cUIEngine* pEngine, int iType, unsigned char ucActiveControl);
     virtual ~cFEStateProfileLoad();
     virtual void onCreateScreen();
     virtual void onDestroyScreen();
     virtual void onRender2D();
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
 
     void updateDone();
     void displayStatus();
-    void hideActionButtons(bool hide);
-    void hideDeleteButton(bool hide);
+    void hideActionButtons(bool bHide);
+    void hideDeleteButton(bool bHide);
     // One flag for the load screen, one for the others.
-    void hideMainButton(bool hideOnLoad, bool hideOtherwise);
+    void hideMainButton(bool bLoadHide, bool bSaveHide);
     void displayOn();
     void displayOff();
     void initGeneral();
@@ -32,7 +32,7 @@ public:
     void initLoadScreen();
     void initSaveScreen();
     void startSave();
-    void setQuitPath(int type) { mTypeOfQuit = type; } // PSP name
+    void setQuitPath(int path) { mTypeOfQuit = path; } // PSP name
 
     static int mScreenAction; // 1 create, 2 load, 3 save
 

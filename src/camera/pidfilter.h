@@ -16,20 +16,20 @@ public:
         DerrivativeFactor = getDefaultDerrivativeFactor();
         reset(0.0f);
     }
-    void setProportionFactor(float factor) { ProportionFactor = factor; }
-    void setErrorHistoryFactor(float factor) { ErrorHistoryFactor = factor; }
-    void setDerrivativeFactor(float factor) { DerrivativeFactor = factor; }
+    void setProportionFactor(float f) { ProportionFactor = f; }
+    void setErrorHistoryFactor(float f) { ErrorHistoryFactor = f; }
+    void setDerrivativeFactor(float f) { DerrivativeFactor = f; }
     // Inlines whose out-of-line copies retail keeps in camera/race/racealgorithms (#pragma implementation there):
     // the constructor calls them, while cLookAtChaseAlgorithm::snap expands reset.
     static float getDefaultProportionFactor() { return 0.1f; }
     static float getDefaultErrorHistoryFactor() { return 0.1f; }
     static float getDefaultDerrivativeFactor() { return 0.1f; }
-    void reset(float value)
+    void reset(float initialValue)
     {
         NextFreeIndex = 0;
         for (int i = 0; i < kHistorySize; i++) {
-            InputHistory[i] = value;
-            ResultHistory[i] = value;
+            InputHistory[i] = initialValue;
+            ResultHistory[i] = initialValue;
             Difference[i] = 0.0f;
         }
     }

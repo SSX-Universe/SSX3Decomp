@@ -26,46 +26,46 @@ static inline void setVector(t3Vector& v, float x, float y, float z)
 }
 
 // Speeds are per second in the script data and per timer tick here.
-tFlagState::tFlagState(tMakeFlagData* data)
+tFlagState::tFlagState(tMakeFlagData* flagData)
 {
-    mBaseSideHeld = data->BaseSideHeld != 0;
-    mOppositeSideHeld = data->OppositeSideHeld != 0;
-    mPerpSideHeld = data->PerpSideHeld != 0;
-    mOverSaturate = data->OverSaturate != 0;
-    setVector(mLowWindMovement, data->LowWindX, data->LowWindY, data->LowWindZ);
-    setVector(mHighWindMovement, data->HighWindX, data->HighWindY, data->HighWindZ);
-    mMinWindFactor = data->MinWindFactor;
-    mUScrollRate = data->UScroll * ticks2secs(1.0f);
-    mVScrollRate = data->VScroll * ticks2secs(1.0f);
-    mSpeed[0] = data->Speed1 * ticks2secs(1.0f);
-    mMagnitude[0] = data->Magnitude1;
-    mFrequency[0] = data->Frequency1;
-    mSpeed[1] = data->Speed2 * ticks2secs(1.0f);
-    mMagnitude[1] = data->Magnitude2;
-    mFrequency[1] = data->Frequency2;
-    mSpeed[2] = data->Speed3 * ticks2secs(1.0f);
-    mMagnitude[2] = data->Magnitude3;
-    mFrequency[2] = data->Frequency3;
-    mSpeed[3] = data->Speed4 * ticks2secs(1.0f);
-    mMagnitude[3] = data->Magnitude4;
-    mFrequency[3] = data->Frequency4;
+    mBaseSideHeld = flagData->BaseSideHeld != 0;
+    mOppositeSideHeld = flagData->OppositeSideHeld != 0;
+    mPerpSideHeld = flagData->PerpSideHeld != 0;
+    mOverSaturate = flagData->OverSaturate != 0;
+    setVector(mLowWindMovement, flagData->LowWindX, flagData->LowWindY, flagData->LowWindZ);
+    setVector(mHighWindMovement, flagData->HighWindX, flagData->HighWindY, flagData->HighWindZ);
+    mMinWindFactor = flagData->MinWindFactor;
+    mUScrollRate = flagData->UScroll * ticks2secs(1.0f);
+    mVScrollRate = flagData->VScroll * ticks2secs(1.0f);
+    mSpeed[0] = flagData->Speed1 * ticks2secs(1.0f);
+    mMagnitude[0] = flagData->Magnitude1;
+    mFrequency[0] = flagData->Frequency1;
+    mSpeed[1] = flagData->Speed2 * ticks2secs(1.0f);
+    mMagnitude[1] = flagData->Magnitude2;
+    mFrequency[1] = flagData->Frequency2;
+    mSpeed[2] = flagData->Speed3 * ticks2secs(1.0f);
+    mMagnitude[2] = flagData->Magnitude3;
+    mFrequency[2] = flagData->Frequency3;
+    mSpeed[3] = flagData->Speed4 * ticks2secs(1.0f);
+    mMagnitude[3] = flagData->Magnitude4;
+    mFrequency[3] = flagData->Frequency4;
 }
 #endif
 
 INCLUDE_ASM("object/flagnode", __9cFlagNodeiP15tInstanceRecordP13tMakeFlagData);
 #ifdef SKIP_ASM
-cFlagNode::cFlagNode(const int id, tInstanceRecord* instance, tMakeFlagData* data)
-    : cInstanceNode(id, ATYPE_FLAG, instance)
+cFlagNode::cFlagNode(const int bucket, tInstanceRecord* pInst, tMakeFlagData* tData)
+    : cInstanceNode(bucket, ATYPE_FLAG, pInst)
 {
-    instance->m_iFlags = (instance->m_iFlags & ~2u) | 4;
-    tFlagState state(data);
-    cObjectInterface::getFlagManager()->AddFlag(instance, &state);
+    pInst->m_iFlags = (pInst->m_iFlags & ~2u) | 4;
+    tFlagState state(tData);
+    cObjectInterface::getFlagManager()->AddFlag(pInst, &state);
 }
 #endif
 
 INCLUDE_ASM("object/flagnode", __9cFlagNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFlagNode::cFlagNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data)
+cFlagNode::cFlagNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data)
 {
 }
 #endif
@@ -129,29 +129,29 @@ cFlagSet::~cFlagSet()
 INCLUDE_ASM("object/flagnode", SameKind__8cFlagSetP10tFlagStateP15tInstanceRecord);
 #ifdef SKIP_ASM
 // True if this set already holds flags with the same model and settings as the new instance.
-bool cFlagSet::SameKind(tFlagState* state, tInstanceRecord* instance)
+bool cFlagSet::SameKind(tFlagState* tData, tInstanceRecord* pInst)
 {
     if (Empty()) {
         return false;
     }
-    if (instance->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
+    if (pInst->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
         return false;
     }
-    return memcmp(state, &mFlagData, sizeof(tFlagState)) == 0;
+    return memcmp(tData, &mFlagData, sizeof(tFlagState)) == 0;
 }
 #endif
 
 INCLUDE_ASM("object/flagnode", AddFlag__8cFlagSetP10tFlagStateP15tInstanceRecord);
 #ifdef SKIP_ASM
 // The first flag of a set decides its kind and creates the mesh.
-void cFlagSet::AddFlag(tFlagState* state, tInstanceRecord* instance)
+void cFlagSet::AddFlag(tFlagState* tData, tInstanceRecord* pInst)
 {
     if (Empty()) {
-        mFlagData = *state;
-        mModelID = instance->m_Model.m_pModel->m_RID;
-        CreateMesh(instance);
+        mFlagData = *tData;
+        mModelID = pInst->m_Model.m_pModel->m_RID;
+        CreateMesh(pInst);
     }
-    mInstances[mCurrentNumInstances] = instance;
+    mInstances[mCurrentNumInstances] = pInst;
     mCurrentNumInstances++;
 }
 #endif
@@ -159,16 +159,16 @@ void cFlagSet::AddFlag(tFlagState* state, tInstanceRecord* instance)
 INCLUDE_ASM("object/flagnode", RemoveFlag__8cFlagSetP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Removes the flag, moving the last one into its place; the mesh goes with the last flag.
-bool cFlagSet::RemoveFlag(tInstanceRecord* instance)
+bool cFlagSet::RemoveFlag(tInstanceRecord* pInst)
 {
     if (Empty()) {
         return false;
     }
-    if (instance->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
+    if (pInst->m_Model.m_pModel->m_RID.m_uiRID != mModelID.m_uiRID) {
         return false;
     }
     for (int i = 0; i < mCurrentNumInstances; i++) {
-        if (mInstances[i]->m_RID.m_uiRID == instance->m_RID.m_uiRID) {
+        if (mInstances[i]->m_RID.m_uiRID == pInst->m_RID.m_uiRID) {
             mInstances[i] = mInstances[mCurrentNumInstances - 1];
             mInstances[mCurrentNumInstances - 1] = 0;
             mCurrentNumInstances--;
@@ -202,7 +202,7 @@ static inline float frandUnit()
 }
 
 // Builds the cloth grid from the instance's first quad: 8 by 2 vertices for a flag with almost no ripple, else 8 by 5.
-void cFlagSet::CreateMesh(tInstanceRecord* instance)
+void cFlagSet::CreateMesh(tInstanceRecord* pInst)
 {
     for (int i = 0; i < 4; i++) {
         mFlagTime[i] = frandUnit();
@@ -213,7 +213,7 @@ void cFlagSet::CreateMesh(tInstanceRecord* instance)
     t2Vector quv[4];
     tARGB qcol[4];
     t3Vector pos[4];
-    gfx->GetMeshQuad(instance, 0, pos, quv, qcol);
+    gfx->GetMeshQuad(pInst, 0, pos, quv, qcol);
     if (mFlagData.mMagnitude[2] < 0.01f && mFlagData.mMagnitude[3] < 0.01f) {
         mFlagVertsHorizontal = 8;
         mFlagVertsVertical = 2;
@@ -310,22 +310,22 @@ void cFlagSet::render()
     if (!cFlags::m_EnableRender) {
         return;
     }
-    cGraphicsMan* gfx = GrMan;
-    gfx->PushDrawState();
-    *gfx->CurrentDrawState() = sDrawState::s_defaultDrawState;
+    cGraphicsMan* grMan = GrMan;
+    grMan->PushDrawState();
+    *grMan->CurrentDrawState() = sDrawState::s_defaultDrawState;
     if (mFlagData.mOverSaturate) {
         // The context in a local gives retail's register order for the mask constants (a literal 0 is 99.23%).
         unsigned int context = 0;
         GrMan->CurrentDrawState()->alphaFix(0xFF, context);
         GrMan->CurrentDrawState()->blendMode(11);
     } else {
-        gfx->CurrentDrawState()->blendMode(5);
+        grMan->CurrentDrawState()->blendMode(5);
     }
     for (int i = 0; i < mCurrentNumInstances; i++) {
         tInstanceRecord* instance = mInstances[i];
         if (cWorld::getTheWorld()->isValid(instance)) {
-            int clipped = gfx->ClipBoundBox(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f),
-                                            gfx->GetNetMatrix());
+            int clipped = grMan->ClipBoundBox(t4Vector(instance->m_fvMin, 1.0f), t4Vector(instance->m_fvMax, 1.0f),
+                                            grMan->GetNetMatrix());
             if (clipped != 1) {
                 const t4Matrix& transform = instance->m_fmTransform;
                 t4Matrix texMatrix;
@@ -336,12 +336,12 @@ void cFlagSet::render()
                     mGridMesh->Render(&transform, (const tMaterialBlockRecord*)instance->m_MaterialBlock,
                                       &texMatrix);
                 } else {
-                    gfx->RenderModel(instance, 0, 0, 0);
+                    grMan->RenderModel(instance, 0, 0, 0);
                 }
             }
         }
     }
-    gfx->PopDrawState();
+    grMan->PopDrawState();
 }
 #endif
 
@@ -446,22 +446,22 @@ void cFlagSet::updateGrid(t3Vector* verts)
 
 INCLUDE_ASM("object/flagnode", writeToReplayFrame__8cFlagSetP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFlagSet::writeToReplayFrame(cBxReplayFrame* frame)
+void cFlagSet::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
+    data->write(reinterpret_cast<const char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
     for (int i = 0; i < mCurrentNumInstances; i++) {
-        frame->writeReplayInstance(mInstances[i]);
+        data->writeReplayInstance(mInstances[i]);
     }
 }
 #endif
 
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__8cFlagSetP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFlagSet::readFromReplayFrame(cBxReplayFrame* frame)
+void cFlagSet::readFromReplayFrame(cBxReplayFrame* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
+    data->read(reinterpret_cast<char*>(static_cast<tFlagSetState*>(this)), sizeof(tFlagSetState));
     for (int i = 0; i < mCurrentNumInstances; i++) {
-        mInstances[i] = frame->readReplayInstance();
+        mInstances[i] = data->readReplayInstance();
     }
     if (mCurrentNumInstances > 0) {
         CreateMesh(mInstances[0]);
@@ -471,8 +471,8 @@ void cFlagSet::readFromReplayFrame(cBxReplayFrame* frame)
 
 INCLUDE_ASM("object/flagnode", __12cFlagManageri);
 #ifdef SKIP_ASM
-cFlagManager::cFlagManager(int id)
-    : cObjNode(id)
+cFlagManager::cFlagManager(int bucket)
+    : cObjNode(bucket)
 {
     mWindBase = 0.5f;
     mWindDelta = 0.25f;
@@ -491,17 +491,17 @@ cFlagManager::~cFlagManager()
 INCLUDE_ASM("object/flagnode", AddFlag__12cFlagManagerP15tInstanceRecordP10tFlagState);
 #ifdef SKIP_ASM
 // Puts the instance's flag in a set of its kind, or starts a new set in an empty one.
-void cFlagManager::AddFlag(tInstanceRecord* instance, tFlagState* state)
+void cFlagManager::AddFlag(tInstanceRecord* instance, tFlagState* flagData)
 {
     for (int i = 0; i < 15; i++) {
-        if (!mFlagSets[i].Empty() && mFlagSets[i].SameKind(state, instance)) {
-            mFlagSets[i].AddFlag(state, instance);
+        if (!mFlagSets[i].Empty() && mFlagSets[i].SameKind(flagData, instance)) {
+            mFlagSets[i].AddFlag(flagData, instance);
             return;
         }
     }
     for (int i = 0; i < 15; i++) {
         if (mFlagSets[i].Empty()) {
-            mFlagSets[i].AddFlag(state, instance);
+            mFlagSets[i].AddFlag(flagData, instance);
             return;
         }
     }
@@ -574,20 +574,20 @@ void cFlagManager::render()
 
 INCLUDE_ASM("object/flagnode", writeToReplayFrame__12cFlagManagerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFlagManager::writeToReplayFrame(cBxReplayFrame* frame)
+void cFlagManager::writeToReplayFrame(cBxReplayFrame* data)
 {
     for (int i = 0; i < 15; i++) {
-        mFlagSets[i].writeToReplayFrame(frame);
+        mFlagSets[i].writeToReplayFrame(data);
     }
 }
 #endif
 
 INCLUDE_ASM("object/flagnode", readFromReplayFrame__12cFlagManagerP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cFlagManager::readFromReplayFrame(cBxReplayFrame* frame)
+void cFlagManager::readFromReplayFrame(cBxReplayFrame* data)
 {
     for (int i = 0; i < 15; i++) {
-        mFlagSets[i].readFromReplayFrame(frame);
+        mFlagSets[i].readFromReplayFrame(data);
     }
 }
 #endif

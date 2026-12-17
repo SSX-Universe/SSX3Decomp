@@ -80,10 +80,10 @@ void cReplayFrame::clearFrame()
 
 INCLUDE_ASM("replay/frame", loadFrame__12cReplayFramePPc);
 #ifdef SKIP_ASM
-bool cReplayFrame::loadFrame(char** data)
+bool cReplayFrame::loadFrame(char** d)
 {
-    tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*data);
-    *data += sizeof(tReplayFrameSave);
+    tReplayFrameSave* src = reinterpret_cast<tReplayFrameSave*>(*d);
+    *d += sizeof(tReplayFrameSave);
     tReplayFrameSave tmp;
     MEM_copy(&tmp, src, sizeof(tmp));
     Size = tmp.Size;
@@ -94,7 +94,7 @@ bool cReplayFrame::loadFrame(char** data)
     Ranking[1] = tmp.Ranking[1];
     Ranking[2] = tmp.Ranking[2];
     Ranking[3] = tmp.Ranking[3];
-    loadBlock(data, &src->Data);
+    loadBlock(d, &src->Data);
     putFrameBlock(true);
     return true;
 }
@@ -102,9 +102,9 @@ bool cReplayFrame::loadFrame(char** data)
 
 INCLUDE_ASM("replay/frame", setRanking__12cReplayFrameii);
 #ifdef SKIP_ASM
-void cReplayFrame::setRanking(int rider, int ranking)
+void cReplayFrame::setRanking(int playerId, int ranking)
 {
-    Ranking[rider] = ranking;
+    Ranking[playerId] = ranking;
 }
 #endif
 
@@ -142,27 +142,27 @@ void cReplay::saveFrame(cReplayFrame* frame, tReplayFrameType type)
 INCLUDE_ASM("replay/frame", saveFrame__7cReplayP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Writes the whole game state into the block.
-void cReplay::saveFrame(cReplayFramePtr* data)
+void cReplay::saveFrame(cReplayFramePtr* framePtr)
 {
-    data->writeRewind();
+    framePtr->writeRewind();
     unsigned int seed[6];
     AIgetseed(seed);
-    data->write(reinterpret_cast<const char*>(seed), sizeof(seed));
+    framePtr->write(reinterpret_cast<const char*>(seed), sizeof(seed));
     int index = cSortObjNode::ObjNodeSortIndex;
-    data->write(reinterpret_cast<const char*>(&index), sizeof(index));
+    framePtr->write(reinterpret_cast<const char*>(&index), sizeof(index));
     index = cSortObjNode::ObjNodeNoSortIndex;
-    data->write(reinterpret_cast<const char*>(&index), sizeof(index));
-    cBE::getBE()->writeToReplayFrame(data);
-    SSXApp->getGame()->writeToReplayFrame(data);
-    SSXApp->getGame()->getAI()->writeToReplayFrame(data);
-    cAvalanche::writeToReplayFrame(data);
-    cWScriptMan::TheWScriptMan->writeToReplayFrame(data);
-    TheCrowdMan2d->writeToReplayFrame(data);
-    TheCrowdMan3d->writeToReplayFrame(data);
-    cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(data);
-    saveBucket(data, 1);
-    saveDeadBucket(data);
-    SSXApp->getGame()->getAI()->getFocusMan()->writeToReplayFrame(data);
+    framePtr->write(reinterpret_cast<const char*>(&index), sizeof(index));
+    cBE::getBE()->writeToReplayFrame(framePtr);
+    SSXApp->getGame()->writeToReplayFrame(framePtr);
+    SSXApp->getGame()->getAI()->writeToReplayFrame(framePtr);
+    cAvalanche::writeToReplayFrame(framePtr);
+    cWScriptMan::TheWScriptMan->writeToReplayFrame(framePtr);
+    TheCrowdMan2d->writeToReplayFrame(framePtr);
+    TheCrowdMan3d->writeToReplayFrame(framePtr);
+    cMultiParticleMan::TheMultiParticleMan->writeToReplayFrame(framePtr);
+    saveBucket(framePtr, 1);
+    saveDeadBucket(framePtr);
+    SSXApp->getGame()->getAI()->getFocusMan()->writeToReplayFrame(framePtr);
 }
 #endif
 
@@ -171,16 +171,16 @@ INCLUDE_ASM("replay/frame", saveBucket__7cReplayP15cReplayFramePtri);
 // Saves how many object nodes the bucket holds, then each node's state.
 void cReplay::saveBucket(cReplayFramePtr* data, const int bucket)
 {
-    tNumObj num;
-    num.clear();
-    cObjNode* node = gBucketMan.first(bucket);
-    for (; node; node = gBucketMan.next(node, bucket)) {
-        num.Count++;
+    tNumObj numobj;
+    numobj.clear();
+    cObjNode* pObjNode = gBucketMan.first(bucket);
+    for (; pObjNode; pObjNode = gBucketMan.next(pObjNode, bucket)) {
+        numobj.Count++;
     }
-    data->write(reinterpret_cast<const char*>(&num), sizeof(num));
-    if (num.Count > 0) {
-        for (node = gBucketMan.first(bucket); node; node = gBucketMan.next(node, bucket)) {
-            node->writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&numobj), sizeof(numobj));
+    if (numobj.Count > 0) {
+        for (pObjNode = gBucketMan.first(bucket); pObjNode; pObjNode = gBucketMan.next(pObjNode, bucket)) {
+            pObjNode->writeToReplayFrame(data);
         }
     }
 }
@@ -218,42 +218,42 @@ void cReplay::restoreReplayFrame(cReplayFrame* frame)
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP12cReplayFrame);
 #ifdef SKIP_ASM
-void cReplay::restoreFrame(cReplayFrame* frame)
+void cReplay::restoreFrame(cReplayFrame* framePtr)
 {
-    restoreFrame((cReplayFramePtr*)frame);
+    restoreFrame((cReplayFramePtr*)framePtr);
 }
 #endif
 
 INCLUDE_ASM("replay/frame", restoreFrame__7cReplayP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Puts the game back to the state saveFrame wrote into the block.
-void cReplay::restoreFrame(cReplayFramePtr* data)
+void cReplay::restoreFrame(cReplayFramePtr* framePtr)
 {
     gBucketMan.mergeBucket(1);
     gBucketMan.purgeBucket(1);
     gBucketMan.purgeBucket(8);
     cWorld::m_pTheWorld->resetMap();
-    data->readRewind();
+    framePtr->readRewind();
     unsigned int seed[6];
-    data->read(reinterpret_cast<char*>(seed), sizeof(seed));
+    framePtr->read(reinterpret_cast<char*>(seed), sizeof(seed));
     AIsetseed(seed);
     int index;
-    data->read(reinterpret_cast<char*>(&index), sizeof(index));
+    framePtr->read(reinterpret_cast<char*>(&index), sizeof(index));
     cSortObjNode::ObjNodeSortIndex = index;
-    data->read(reinterpret_cast<char*>(&index), sizeof(index));
+    framePtr->read(reinterpret_cast<char*>(&index), sizeof(index));
     cSortObjNode::ObjNodeNoSortIndex = index;
     cWorldPainterMan::reset();
-    cBE::getBE()->readFromReplayFrame(data);
-    SSXApp->getGame()->readFromReplayFrame(data);
-    SSXApp->getGame()->getAI()->readFromReplayFrame(data);
-    cAvalanche::readFromReplayFrame(data);
-    cWScriptMan::TheWScriptMan->readFromReplayFrame(data);
-    TheCrowdMan2d->readFromReplayFrame(data);
-    TheCrowdMan3d->readFromReplayFrame(data);
-    cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(data);
-    restoreBucket(1, data);
-    restoreDeadBucket(data);
-    SSXApp->getGame()->getAI()->getFocusMan()->readFromReplayFrame(data);
+    cBE::getBE()->readFromReplayFrame(framePtr);
+    SSXApp->getGame()->readFromReplayFrame(framePtr);
+    SSXApp->getGame()->getAI()->readFromReplayFrame(framePtr);
+    cAvalanche::readFromReplayFrame(framePtr);
+    cWScriptMan::TheWScriptMan->readFromReplayFrame(framePtr);
+    TheCrowdMan2d->readFromReplayFrame(framePtr);
+    TheCrowdMan3d->readFromReplayFrame(framePtr);
+    cMultiParticleMan::TheMultiParticleMan->readFromReplayFrame(framePtr);
+    restoreBucket(1, framePtr);
+    restoreDeadBucket(framePtr);
+    SSXApp->getGame()->getAI()->getFocusMan()->readFromReplayFrame(framePtr);
     applyBucket(1);
     SSXApp->getGame()->getAI()->updateOverlapList();
     SSXApp->getGame()->getViewMan()->updateAll();
@@ -600,9 +600,9 @@ INCLUDE_ASM("replay/frame", setRanking__16cReplayHighlightPC11tRiderStatsb);
 #ifdef SKIP_ASM
 // A landing ranks by the points gained (1000 or more), else by a long air time; otherwise the points
 // lost to wipeouts rank it negatively.
-bool cReplayHighlight::setRanking(const tRiderStats* stats, bool landed)
+bool cReplayHighlight::setRanking(const tRiderStats* stats, bool land)
 {
-    if (landed) {
+    if (land) {
         int gained = stats->TotalPoints - Stats.TotalPoints;
         if (gained == 0) {
             return false;
@@ -616,11 +616,11 @@ bool cReplayHighlight::setRanking(const tRiderStats* stats, bool landed)
             return true;
         }
     }
-    int lost = stats->TotalPointsLostToWipeouts - Stats.TotalPointsLostToWipeouts;
-    if (lost == 0) {
+    int ranking = stats->TotalPointsLostToWipeouts - Stats.TotalPointsLostToWipeouts;
+    if (ranking == 0) {
         return false;
     }
-    Frame->setRanking(PlayerId, -lost);
+    Frame->setRanking(PlayerId, -ranking);
     return true;
 }
 #endif

@@ -14,10 +14,10 @@ struct tScriptSoundBankInfo {
 class cScriptSoundBankManager {
 public:
     // Room for maxBanks banks, numbered from firstBankNum.
-    cScriptSoundBankManager(int memFlags, int maxBanks, int firstBankNum);
+    cScriptSoundBankManager(int memFlags, int maxBanks, int startBankNum);
     virtual ~cScriptSoundBankManager();
-    virtual void UnlinkBank(tScriptSoundBankInfo* bankInfo);
-    int LinkBank(int userID, char* pData, int size);
+    virtual void UnlinkBank(tScriptSoundBankInfo* pBankInfo);
+    int LinkBank(int userID, char* pData, int dataSize);
     void UnlinkBank(int userID);
     tScriptSoundBankInfo* GetBankInfo(int userID);
     tScriptSoundBankInfo* GetEmptyBankInfo();

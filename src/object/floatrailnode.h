@@ -33,15 +33,15 @@ public:
 // A floating rail. Only what decompiled code uses is declared. Vtable 0x0048FF30.
 class cFloatRailNode : public cFlexRailNode, public cFloatRailNodeState {
 public:
-    cFloatRailNode(tInstanceRecord* instance, const tMakeFloatRailData* data);
-    cFloatRailNode(const int id, cBxReplayFrame* data);
+    cFloatRailNode(tInstanceRecord* pInst, const tMakeFloatRailData* data);
+    cFloatRailNode(const int bucket, cBxReplayFrame* data);
     virtual ~cFloatRailNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
     virtual void updateNodes();
     virtual void updateMats();
-    virtual int getMesh(int index);
+    virtual int getMesh(int seg);
     virtual void updateBoundBox();
     void getPosition(tFloatRailNode& node) const;
 
@@ -49,9 +49,9 @@ public:
 };
 
 // Inline bodies (their out-of-line copies are in inline/floatrailnode_3615A8).
-inline int cFloatRailNode::getMesh(int index)
+inline int cFloatRailNode::getMesh(int seg)
 {
-    return Nodes[index].Mesh;
+    return Nodes[seg].Mesh;
 }
 
 #endif /* OBJECT_FLOATRAILNODE_H */

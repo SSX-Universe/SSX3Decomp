@@ -52,13 +52,13 @@ struct HuffEncodeContext
 INCLUDE_ASM("util/huffwrite", HUFF_deltabytes__FPUcT0i);
 #ifdef SKIP_ASM
 // Replaces each byte by its difference from the previous one (the first is kept as is).
-void HUFF_deltabytes(unsigned char* src, unsigned char* dst, int len)
+void HUFF_deltabytes(unsigned char* s, unsigned char* d, int len)
 {
-    unsigned char* end = src + len;
+    unsigned char* end = s + len;
     int prev = 0;
-    while (src < end) {
-        int c = *src++;
-        *dst++ = c - prev;
+    while (s < end) {
+        int c = *s++;
+        *d++ = c - prev;
         prev = c;
     }
 }

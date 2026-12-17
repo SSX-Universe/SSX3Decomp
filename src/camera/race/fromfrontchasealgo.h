@@ -10,10 +10,10 @@ class cDEFAULT_3ChaseAlgorithm : public cLookAtChaseAlgorithm {
 public:
     cDEFAULT_3ChaseAlgorithm();
     virtual ~cDEFAULT_3ChaseAlgorithm();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void update();
     virtual float getRestDrop();
-    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data);
+    virtual void getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg);
 };
 
 #endif /* CAMERA_RACE_FROMFRONTCHASEALGO_H */

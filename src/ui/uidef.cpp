@@ -39,17 +39,17 @@ void cListNode::removeFromList()
 
 INCLUDE_ASM("ui/uidef", traverseFlat__9cListNodeP13cListOperator);
 #ifdef SKIP_ASM
-void* cListNode::traverseFlat(cListOperator* op)
+void* cListNode::traverseFlat(cListOperator* pOperator)
 {
-    return op->onListNode(this);
+    return pOperator->onListNode(this);
 }
 #endif
 
 INCLUDE_ASM("ui/uidef", traverseRecurse__9cListNodeP13cListOperator);
 #ifdef SKIP_ASM
-void* cListNode::traverseRecurse(cListOperator* op)
+void* cListNode::traverseRecurse(cListOperator* pOperator)
 {
-    return op->onListNode(this);
+    return pOperator->onListNode(this);
 }
 #endif
 
@@ -65,12 +65,12 @@ INCLUDE_ASM("ui/uidef", first__5cList);
 #ifdef SKIP_ASM
 cListNode* cList::first()
 {
-    cListNode* node = mStart.mpNext;
-    if (node->next() == node)
+    cListNode* pNode = mStart.mpNext;
+    if (pNode->next() == pNode)
     {
         return 0;
     }
-    return node;
+    return pNode;
 }
 #endif
 
@@ -93,19 +93,19 @@ INCLUDE_ASM("ui/uidef", getByIndex__5cListi);
 // The node at a position in the list, or 0 if the list is shorter.
 cListNode* cList::getByIndex(int index)
 {
-    cListNode* node = first();
+    cListNode* pNode = first();
     while (index > 0) {
-        if (node == 0) {
+        if (pNode == 0) {
             return 0;
         }
-        if (node->isSentinel()) {
+        if (pNode->isSentinel()) {
             break;
         }
-        node = node->next();
+        pNode = pNode->next();
         index--;
     }
-    if (node != 0 && !node->isSentinel()) {
-        return node;
+    if (pNode != 0 && !pNode->isSentinel()) {
+        return pNode;
     }
     return 0;
 }
@@ -122,25 +122,25 @@ cListNode* cList::getByID(int id)
 
 INCLUDE_ASM("ui/uidef", addToFront__5cListP9cListNode);
 #ifdef SKIP_ASM
-void cList::addToFront(cListNode* node)
+void cList::addToFront(cListNode* pNode)
 {
-    cListNode* next = mStart.mpNext;
-    node->mpNext = next;
-    node->mpPrev = next->mpPrev;
-    next->mpPrev = node;
-    mStart.mpNext = node;
+    cListNode* pFirstNode = mStart.mpNext;
+    pNode->mpNext = pFirstNode;
+    pNode->mpPrev = pFirstNode->mpPrev;
+    pFirstNode->mpPrev = pNode;
+    mStart.mpNext = pNode;
 }
 #endif
 
 INCLUDE_ASM("ui/uidef", addToEnd__5cListP9cListNode);
 #ifdef SKIP_ASM
-void cList::addToEnd(cListNode* node)
+void cList::addToEnd(cListNode* pNode)
 {
-    cListNode* prev = mEnd.mpPrev;
-    node->mpPrev = prev;
-    node->mpNext = prev->mpNext;
-    prev->mpNext = node;
-    mEnd.mpPrev = node;
+    cListNode* pLastNode = mEnd.mpPrev;
+    pNode->mpPrev = pLastNode;
+    pNode->mpNext = pLastNode->mpNext;
+    pLastNode->mpNext = pNode;
+    mEnd.mpPrev = pNode;
 }
 #endif
 
@@ -185,16 +185,16 @@ int cList::size()
 INCLUDE_ASM("ui/uidef", traverseFlat__5cListP13cListOperator);
 #ifdef SKIP_ASM
 // Visits the nodes until one returns a result. The next node is read first, so a node may remove itself.
-void* cList::traverseFlat(cListOperator* op)
+void* cList::traverseFlat(cListOperator* pOperator)
 {
-    cListNode* node = mStart.next();
-    while (node->next() != node) {
-        cListNode* nextNode = node->next();
-        void* result = node->traverseFlat(op);
+    cListNode* pCurrNode = mStart.next();
+    while (pCurrNode->next() != pCurrNode) {
+        cListNode* nextNode = pCurrNode->next();
+        void* result = pCurrNode->traverseFlat(pOperator);
         if (result) {
             return result;
         }
-        node = nextNode;
+        pCurrNode = nextNode;
     }
     return 0;
 }
@@ -202,16 +202,16 @@ void* cList::traverseFlat(cListOperator* op)
 
 INCLUDE_ASM("ui/uidef", traverseRecurse__5cListP13cListOperator);
 #ifdef SKIP_ASM
-void* cList::traverseRecurse(cListOperator* op)
+void* cList::traverseRecurse(cListOperator* pOperator)
 {
-    cListNode* node = mStart.next();
-    while (node->next() != node) {
-        cListNode* nextNode = node->next();
-        void* result = node->traverseRecurse(op);
+    cListNode* pCurrNode = mStart.next();
+    while (pCurrNode->next() != pCurrNode) {
+        cListNode* nextNode = pCurrNode->next();
+        void* result = pCurrNode->traverseRecurse(pOperator);
         if (result) {
             return result;
         }
-        node = nextNode;
+        pCurrNode = nextNode;
     }
     return 0;
 }

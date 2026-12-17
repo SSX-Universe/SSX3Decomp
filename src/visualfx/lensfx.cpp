@@ -99,7 +99,7 @@ INCLUDE_ASM("visualfx/lensfx", Process__10cLightHaloR9tViewInfo);
 #ifdef SKIP_ASM
 // Projects the halo: off-screen halos are dropped, near ones get a box around them to sample the Z buffer in, and
 // its depth is taken a radius towards the camera.
-void cLightHalo::Process(tViewInfo& viewInfo)
+void cLightHalo::Process(tViewInfo& ViewInfo)
 {
     cGraphicsMan* graphics = GrMan;
     t4Vector pos(mpHalo->m_fvWorldPos, 1.0f);
@@ -127,15 +127,15 @@ void cLightHalo::Process(tViewInfo& viewInfo)
     mZSRect.Y = screen.y - 4.0f;
     mZSRect.W = 16.0f;
     mZSRect.H = 8.0f;
-    mZSRect.X = bracket(0.0f, mZSRect.X, viewInfo.mViewRect.X + viewInfo.mViewRect.W - 16.0f);
-    mZSRect.Y = bracket(0.0f, mZSRect.Y, viewInfo.mViewRect.Y + viewInfo.mViewRect.H - 8.0f);
+    mZSRect.X = bracket(0.0f, mZSRect.X, ViewInfo.mViewRect.X + ViewInfo.mViewRect.W - 16.0f);
+    mZSRect.Y = bracket(0.0f, mZSRect.Y, ViewInfo.mViewRect.Y + ViewInfo.mViewRect.H - 8.0f);
     float radius = cLensFxMan::getHaloRadius(mpHalo->m_iFlags & 0x70);
-    t3Vector toCamera(viewInfo.mViewMat.Matrix.M[0][2], viewInfo.mViewMat.Matrix.M[1][2],
-                      viewInfo.mViewMat.Matrix.M[2][2]);
+    t3Vector toCamera(ViewInfo.mViewMat.Matrix.M[0][2], ViewInfo.mViewMat.Matrix.M[1][2],
+                      ViewInfo.mViewMat.Matrix.M[2][2]);
     t4Vector front = pos - t4Vector(toCamera * radius, 0.0f);
     mZDist = graphics->GetScreenCoord(front).z;
-    float frac = screen.x - viewInfo.mViewRect.X;
-    frac = (frac + frac) / viewInfo.mViewRect.W - 1.0f;
+    float frac = screen.x - ViewInfo.mViewRect.X;
+    frac = (frac + frac) / ViewInfo.mViewRect.W - 1.0f;
     mAngle = frac * 1.5707964f;
 }
 #endif
@@ -157,9 +157,9 @@ cLensFxMan::cLensFxMan()
 
 INCLUDE_ASM("visualfx/lensfx", Reset__10cLensFxMani);
 #ifdef SKIP_ASM
-void cLensFxMan::Reset(int view)
+void cLensFxMan::Reset(int ViewID)
 {
-    mNumHalo[0][view] = 0;
+    mNumHalo[0][ViewID] = 0;
 }
 #endif
 
@@ -198,10 +198,10 @@ cLensFxMan::~cLensFxMan()
 
 INCLUDE_ASM("visualfx/lensfx", render__10cLensFxMani);
 #ifdef SKIP_ASM
-void cLensFxMan::render(int view)
+void cLensFxMan::render(int ViewID)
 {
-    ProcessLens(view);
-    DrawLens(view);
+    ProcessLens(ViewID);
+    DrawLens(ViewID);
 }
 #endif
 
@@ -255,16 +255,16 @@ void cLensFxMan::SampleLens()
 INCLUDE_ASM("visualfx/lensfx", ProcessLens__10cLensFxMani);
 #ifdef SKIP_ASM
 // Takes the viewport's camera, then projects the view's halos with it.
-void cLensFxMan::ProcessLens(int view)
+void cLensFxMan::ProcessLens(int ViewID)
 {
     int buffer = 0;
     cGraphicsMan* graphics = GrMan;
     mViewInfo.mViewRect = graphics->GetViewportWindow();
     mViewInfo.mViewMat = graphics->GetView();
     graphics->GetViewportPerspective(mViewInfo.mFOV, mViewInfo.mZNear, mViewInfo.mZFar);
-    mSunHalo[buffer][view].Process(mViewInfo, view);
-    for (int i = 0; i < mNumHalo[buffer][view]; i++) {
-        mLightHalo[buffer][view][i].Process(mViewInfo);
+    mSunHalo[buffer][ViewID].Process(mViewInfo, ViewID);
+    for (int i = 0; i < mNumHalo[buffer][ViewID]; i++) {
+        mLightHalo[buffer][ViewID][i].Process(mViewInfo);
     }
 }
 #endif

@@ -15,17 +15,17 @@ class cRider;
 class cScriptObjRider : public cScriptEntity, public cScriptObject {
 public:
     // The anim or sound at a script index, and the number of the bank it comes from (PSP names).
-    void ScriptAnimIDToGameAnimInfo(int scriptAnim, int& anim, int& bankNum);
-    void ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum);
+    void ScriptAnimIDToGameAnimInfo(int scriptAnimID, int& gameAnimIndex, int& gameAnimBankID);
+    void ScriptSoundIDToGameSoundInfo(int scriptSoundID, int& gameSoundIndex, int& gameSoundBankID);
     // Whether the rider fits an actor role: 0 is anyone, 1 to 21 name one of the script's subject riders.
-    bool IsSuitableRole(cRider* rider, int role, cScriptPlayerMain* player);
+    bool IsSuitableRole(cRider* pRider, int role, cScriptPlayerMain* pPlayerMain);
     // Slot 6 (+0x30) of the cScriptEntity vtable (PSP name); cRider overrides it.
     virtual cRider* GetAttachedRider() = 0;
     virtual bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     cScriptObjRider();
     // Inline (~cRider inlines it); its out-of-line copy is inline/scriptobjrider_284AE8 (#pragma implementation).
     virtual ~cScriptObjRider() {}
-    virtual void OnStartObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
     // Out-of-line copies in inline/scriptobjrider_284AE8, in this order (PSP names).
     virtual int GetNumScriptEntities() { return 1; }
     virtual cScriptEntity* GetScriptEntity(int index) { return this; }
@@ -33,7 +33,7 @@ public:
     float GetBaseRotX() { return mBaseRotX; }
     float GetBaseRotY() { return mBaseRotY; }
     float GetBaseRotZ() { return mBaseRotZ; }
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnEndObjectUse(int playerID);
 
     /* 0x1C */ tScriptAnimBankInfo* mpAnimBankInfo;
     /* 0x20 */ tScriptSoundBankInfo* mpSoundBankInfo;
@@ -48,7 +48,7 @@ public:
 // out-of-line copies are in inline/scriptobjrider_284878 (#pragma implementation), next to cScriptObjRider's code
 // in the PSP build as well.
 
-inline void cScriptEntity::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key)
+inline void cScriptEntity::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits)
 {
 }
 

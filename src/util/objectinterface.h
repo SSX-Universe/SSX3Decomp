@@ -18,7 +18,7 @@ struct tInstanceRecord;
 struct tMakeDeadData;
 
 // Kills an instance (not decompiled yet).
-void makeDead(tInstanceRecord* instance, const tMakeDeadData* data);
+void makeDead(tInstanceRecord* inst, const tMakeDeadData* data);
 
 // Static accessors that game objects use to reach the game's managers.
 class cObjectInterface {

@@ -178,7 +178,7 @@ void cPrewindControl::setupPrewind(const tAIAnimID* animTable)
 INCLUDE_ASM("ai/control/prewindcontrol", getFlipSpinInputAng__C15cPrewindControlRb);
 #ifdef SKIP_ASM
 // The direction of the prewind stick; inputs under a tenth count as centred.
-float cPrewindControl::getFlipSpinInputAng(bool& noInput) const
+float cPrewindControl::getFlipSpinInputAng(bool& isNull) const
 {
     float flip = PrewindFlip.Value;
     float spin = PrewindSpin.Value;
@@ -188,8 +188,8 @@ float cPrewindControl::getFlipSpinInputAng(bool& noInput) const
     if (EA::Math::fAbs(spin) < 0.1f) {
         spin = 0.0f;
     }
-    noInput = flip == 0.0f && spin == 0.0f;
-    return noInput ? 0.0f : EA::Math::fATan2(flip, spin);
+    isNull = flip == 0.0f && spin == 0.0f;
+    return isNull ? 0.0f : EA::Math::fATan2(flip, spin);
 }
 #endif
 

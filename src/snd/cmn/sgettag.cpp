@@ -3,33 +3,33 @@
 
 INCLUDE_ASM("snd/cmn/sgettag", SNDI_gettag__FP10SNDTAGINFO);
 #ifdef SKIP_ASM
-int SNDI_gettag(SNDTAGINFO* info)
+int SNDI_gettag(SNDTAGINFO* psti)
 {
-    while (*info->ptag == 0xFC) {
-        info->ptag++;
+    while (*psti->ptag == 0xFC) {
+        psti->ptag++;
     }
-    info->tagtype = *info->ptag;
-    if (info->tagtype == 0xFF) {
+    psti->tagtype = *psti->ptag;
+    if (psti->tagtype == 0xFF) {
         return 0;
     }
-    info->ptag++;
-    if (info->tagtype == 0xFD) {
+    psti->ptag++;
+    if (psti->tagtype == 0xFD) {
         return 1;
     }
-    if (info->tagtype == 0xFE) {
+    if (psti->tagtype == 0xFE) {
         return 1;
     }
-    info->tagsize = *info->ptag;
-    if (info->tagsize == 0xFF) {
-        info->tagsize = SNDI_getb(info->ptag + 1, 4);
-        info->ptag += 4;
+    psti->tagsize = *psti->ptag;
+    if (psti->tagsize == 0xFF) {
+        psti->tagsize = SNDI_getb(psti->ptag + 1, 4);
+        psti->ptag += 4;
     }
-    info->ptag++;
-    info->tagptr = info->ptag;
-    if (info->tagsize <= 4) {
-        info->tagval = SNDI_getb(info->ptag, info->tagsize);
+    psti->ptag++;
+    psti->tagptr = psti->ptag;
+    if (psti->tagsize <= 4) {
+        psti->tagval = SNDI_getb(psti->ptag, psti->tagsize);
     }
-    info->ptag += info->tagsize;
+    psti->ptag += psti->tagsize;
     return 1;
 }
 #endif

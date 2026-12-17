@@ -144,9 +144,9 @@ INCLUDE_ASM("main/aivisualeffectsmenu", func_00250CB0);
 
 INCLUDE_ASM("main/aivisualeffectsmenu", onGainFocus__14cAvalancheMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cAvalancheMenu::onGainFocus(cMenuSys* menuSys)
+void cAvalancheMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 

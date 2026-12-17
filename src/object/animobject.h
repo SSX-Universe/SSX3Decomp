@@ -80,18 +80,18 @@ struct tMakeAnimObjectData {
 // An animated node driven by an object animation. Only what decompiled code uses is declared.
 class cAnimObjectNode : public cAnimObjectNodeState, public cAnimNode {
 public:
-    cAnimObjectNode(int id, tObjNodeType type, tInstanceRecord* instance, const tMakeAnimObjectData* data);
-    cAnimObjectNode(const int id, cBxReplayFrame* data);
+    cAnimObjectNode(int bucket, tObjNodeType type, tInstanceRecord* pInstance, const tMakeAnimObjectData* adata);
+    cAnimObjectNode(const int bucket, cBxReplayFrame* data);
     virtual ~cAnimObjectNode();
     virtual void* getNodeState();
     virtual int getAnimDir() const;
     // 0 once the animation is complete. A virtual in retail (slot 53); the slots before it aren't declared yet.
     float getAnimSpeed();
-    virtual void expire(const bool runScript);
+    virtual void expire(const bool runscript);
     virtual bool isComplete();
     virtual bool updateNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     void updateCycle();
     void updateOscillate();
     void updateOnce();

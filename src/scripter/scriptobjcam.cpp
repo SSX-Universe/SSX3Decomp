@@ -29,22 +29,22 @@ cScriptObjCamera::cScriptObjCamera(int viewIndex) : cScriptObject(1)
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraManager__16cScriptObjCameraP23cScriptObjCameraManager);
 #ifdef SKIP_ASM
-void cScriptObjCamera::SetCameraManager(cScriptObjCameraManager* manager)
+void cScriptObjCamera::SetCameraManager(cScriptObjCameraManager* pManager)
 {
-    mpCameraManager = manager;
+    mpCameraManager = pManager;
 }
 #endif
 
 INCLUDE_ASM("scripter/scriptobjcam", SetCameraEntity__16cScriptObjCameraP19cScriptEntityCamera);
 #ifdef SKIP_ASM
-void cScriptObjCamera::SetCameraEntity(cScriptEntityCamera* entity)
+void cScriptObjCamera::SetCameraEntity(cScriptEntityCamera* pCameraEntity)
 {
-    if (entity) {
-        int playerId = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(entity);
+    if (pCameraEntity) {
+        int playerId = cScriptDatabaseObject::GetDatabaseObject()->GetPlayerIDByEntity(pCameraEntity);
         if (mpCameraEntity) {
             OnEndObjectUse(mPlayerID);
         }
-        mpCameraEntity = entity;
+        mpCameraEntity = pCameraEntity;
         mPlayerID = playerId;
         OnStartObjectUse(playerId);
     } else if (mpCameraEntity) {
@@ -97,9 +97,9 @@ void cScriptObjCamera::ResumeObjScript()
 INCLUDE_ASM("scripter/scriptobjcam", OnStartObjectUse__16cScriptObjCamerai);
 #ifdef SKIP_ASM
 // In game, gives the camera to its view's script camera controller and switches to it if it is running.
-void cScriptObjCamera::OnStartObjectUse(int playerId)
+void cScriptObjCamera::OnStartObjectUse(int playerID)
 {
-    cScriptObject::OnStartObjectUse(playerId);
+    cScriptObject::OnStartObjectUse(playerID);
     if (SSXApp->Game != 0) {
         mWeight = 1.0f;
         CalculateBaseTransform(mpCameraEntity);
@@ -115,9 +115,9 @@ void cScriptObjCamera::OnStartObjectUse(int playerId)
 INCLUDE_ASM("scripter/scriptobjcam", OnEndObjectUse__16cScriptObjCamerai);
 #ifdef SKIP_ASM
 // Takes the camera off its view's script controller, going back to the chase camera if none are left.
-void cScriptObjCamera::OnEndObjectUse(int playerId)
+void cScriptObjCamera::OnEndObjectUse(int playerID)
 {
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
     if (SSXApp->Game != 0) {
         mWeight = 0.0f;
         cCamera* camera = SSXApp->Game->getGameView(mViewIndex);
@@ -136,9 +136,9 @@ INCLUDE_ASM("scripter/scriptobjcam", CalculateBaseTransform__16cScriptObjCameraP
 // Places the camera's base transform from its entity's header. The manual, target and subject cameras take their
 // own offset and rotation, then the anchor they are attached to; the algorithmic camera takes only its rotation.
 // Any other entity type keeps the identity.
-void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* camera)
+void cScriptObjCamera::CalculateBaseTransform(cScriptEntityCamera* pCameraEntity)
 {
-    cScriptPlayerEntity* entity = camera->mpEntity;
+    cScriptPlayerEntity* entity = pCameraEntity->mpEntity;
     mBaseTransform.setIdentity();
     mBaseRotX = 0.0f;
     mBaseRotY = 0.0f;

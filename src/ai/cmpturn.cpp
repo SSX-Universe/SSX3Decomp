@@ -31,7 +31,7 @@ INCLUDE_ASM("ai/cmpturn", calcTurn__9cComputerRC8t4Vector);
 #ifdef SKIP_ASM
 // The stick value that turns towards the target: the target's angle from the velocity, in the plane across the
 // rider's up axis (world up when the rider is upside down), scaled, with a small dead zone and capped at 0.98.
-float cComputer::calcTurn(const t4Vector& target)
+float cComputer::calcTurn(const t4Vector& desiredPos)
 {
     t4Vector up = getUp();
     if (up.z <= 0.0f) {
@@ -39,7 +39,7 @@ float cComputer::calcTurn(const t4Vector& target)
     }
     t4Vector velocity = getVelocity();
     t4Vector right = velocity % up;
-    t4Vector dir = target - getPosition();
+    t4Vector dir = desiredPos - getPosition();
     dir.z = 0.0f;
     dir = !dir;
     dir = !(dir - up * (dir * up));

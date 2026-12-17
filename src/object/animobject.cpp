@@ -7,40 +7,40 @@
 
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodei12tObjNodeTypeP15tInstanceRecordPC19tMakeAnimObjectData);
 #ifdef SKIP_ASM
-cAnimObjectNode::cAnimObjectNode(const int id, tObjNodeType type, tInstanceRecord* instance,
-                                 const tMakeAnimObjectData* data)
-    : cAnimNode(id, type, instance, data->ForceVisible != 0)
+cAnimObjectNode::cAnimObjectNode(const int bucket, tObjNodeType type, tInstanceRecord* pInstance,
+                                 const tMakeAnimObjectData* adata)
+    : cAnimNode(bucket, type, pInstance, adata->ForceVisible != 0)
 {
-    tModelRecord* model = instance->m_Model.m_pModel;
+    tModelRecord* model = pInstance->m_Model.m_pModel;
     float time = 0.0f;
     if (AnimFrames) {
         time = AnimFrames->getStartTime();
     }
 
-    AnimType = data->Type;
+    AnimType = adata->Type;
     float& fromTime = FromTime;
-    fromTime = data->FromTime >= 0.0f ? data->FromTime * (1.0f / 30.0f) : time;
+    fromTime = adata->FromTime >= 0.0f ? adata->FromTime * (1.0f / 30.0f) : time;
     float& toTime = ToTime;
-    toTime = data->ToTime < 0.0f ? model->m_fAnimTime : data->ToTime * (1.0f / 30.0f);
+    toTime = adata->ToTime < 0.0f ? model->m_fAnimTime : adata->ToTime * (1.0f / 30.0f);
 
-    time = data->StartTime < 0.0f ? FromTime : data->StartTime * (1.0f / 30.0f);
+    time = adata->StartTime < 0.0f ? FromTime : adata->StartTime * (1.0f / 30.0f);
     if (time < FromTime) {
         time = FromTime;
     }
     if (ToTime < time) {
         time = ToTime;
     }
-    if (data->RandomStart) {
+    if (adata->RandomStart) {
         time = AIfrand(FromTime, ToTime);
     }
     CurrTime = time;
 
-    if (data->SpeedRange != 0.0f) {
-        AnimSpeed = ticks2secs(AIrangernd(data->Speed * (1.0f / 30.0f), data->SpeedRange * (1.0f / 30.0f)));
+    if (adata->SpeedRange != 0.0f) {
+        AnimSpeed = ticks2secs(AIrangernd(adata->Speed * (1.0f / 30.0f), adata->SpeedRange * (1.0f / 30.0f)));
     } else {
-        AnimSpeed = ticks2secs(data->Speed * (1.0f / 30.0f));
+        AnimSpeed = ticks2secs(adata->Speed * (1.0f / 30.0f));
     }
-    if (data->Dir == 1) {
+    if (adata->Dir == 1) {
         AnimSpeed = -AnimSpeed;
     }
 
@@ -54,7 +54,7 @@ cAnimObjectNode::cAnimObjectNode(const int id, tObjNodeType type, tInstanceRecor
 
 INCLUDE_ASM("object/animobject", __15cAnimObjectNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimObjectNode::cAnimObjectNode(const int id, cBxReplayFrame* data) : cAnimNode(id, data)
+cAnimObjectNode::cAnimObjectNode(const int bucket, cBxReplayFrame* data) : cAnimNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimObjectNodeState*>(this)), sizeof(cAnimObjectNodeState));
     Flags |= 1;
@@ -177,9 +177,9 @@ void cAnimObjectNode::updateOnce()
 
 INCLUDE_ASM("object/animobject", expire__15cAnimObjectNodeb);
 #ifdef SKIP_ASM
-void cAnimObjectNode::expire(const bool runScript)
+void cAnimObjectNode::expire(const bool runscript)
 {
-    if (runScript) {
+    if (runscript) {
         runExpireScript();
     }
 }
@@ -188,46 +188,46 @@ void cAnimObjectNode::expire(const bool runScript)
 INCLUDE_ASM("object/animobject", signal__15cAnimObjectNodeif);
 #ifdef SKIP_ASM
 // Signals 100-105 control the animation (times are in frames at 30 a second); the rest go to cMoveNode.
-void cAnimObjectNode::signal(int signal, float value)
+void cAnimObjectNode::signal(int signal, float arg)
 {
     if (signal == 100) {
-        Delay = static_cast<int>(value * cAppMan::TheAppMan->TimerHz);
+        Delay = static_cast<int>(arg * cAppMan::TheAppMan->TimerHz);
     } else if (signal == 101) {
-        value *= 1.0f / 30.0f;
-        if (value >= FromTime && value <= ToTime) {
-            CurrTime = value;
+        arg *= 1.0f / 30.0f;
+        if (arg >= FromTime && arg <= ToTime) {
+            CurrTime = arg;
         }
     } else if (signal == 102) {
-        value *= 1.0f / 30.0f;
-        AnimSpeed = ticks2secs(value);
+        arg *= 1.0f / 30.0f;
+        AnimSpeed = ticks2secs(arg);
     } else if (signal == 103) {
-        value *= 1.0f / 30.0f;
-        if (value > Instance->m_Model.m_pModel->m_fAnimTime) {
-            value = Instance->m_Model.m_pModel->m_fAnimTime;
+        arg *= 1.0f / 30.0f;
+        if (arg > Instance->m_Model.m_pModel->m_fAnimTime) {
+            arg = Instance->m_Model.m_pModel->m_fAnimTime;
         }
-        if (value < 0.0f) {
-            value = 0.0f;
+        if (arg < 0.0f) {
+            arg = 0.0f;
         }
-        ToTime = value;
-        if (value < CurrTime) {
-            CurrTime = value;
+        ToTime = arg;
+        if (arg < CurrTime) {
+            CurrTime = arg;
         }
     } else if (signal == 104) {
-        value *= 1.0f / 30.0f;
-        if (value > Instance->m_Model.m_pModel->m_fAnimTime) {
-            value = Instance->m_Model.m_pModel->m_fAnimTime;
+        arg *= 1.0f / 30.0f;
+        if (arg > Instance->m_Model.m_pModel->m_fAnimTime) {
+            arg = Instance->m_Model.m_pModel->m_fAnimTime;
         }
-        if (value < 0.0f) {
-            value = 0.0f;
+        if (arg < 0.0f) {
+            arg = 0.0f;
         }
-        FromTime = value;
-        if (CurrTime < value) {
-            CurrTime = value;
+        FromTime = arg;
+        if (CurrTime < arg) {
+            CurrTime = arg;
         }
     } else if (signal == 105) {
         AnimType = 0;
     } else {
-        cMoveNode::signal(signal, value);
+        cMoveNode::signal(signal, arg);
     }
 }
 #endif

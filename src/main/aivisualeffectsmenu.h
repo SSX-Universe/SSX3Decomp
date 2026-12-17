@@ -44,7 +44,7 @@ public:
     };
 
     cAvalancheMenu();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
 
     /* 0x130 */ cNullMenuItem TitleItem;

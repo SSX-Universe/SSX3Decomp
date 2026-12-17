@@ -40,12 +40,12 @@ public:
     void resolve();
     void checkTerrainCollisions();
     // The up direction on a rail running along railNorm, leaned by RailLeanAngle unless the rail is steep.
-    t4Vector getRailUpNorm(const t4Vector& railNorm);
+    t4Vector getRailUpNorm(const t4Vector& railnorm);
     // Sets CrookedSlideAngle, the angle between the rider's front and the rail, held within 45 degrees.
-    void setCrookedAngle(const t4Vector& railNorm);
+    void setCrookedAngle(const t4Vector& railnorm);
     float getOffCenter() const { return RailOffCenter; }
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_MOTION_RAILSLIDEMOTION_H */

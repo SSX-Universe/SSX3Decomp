@@ -28,16 +28,16 @@ void SNDSYSI_variabletimerservice()
 INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_timerservice__Fi);
 #ifdef SKIP_ASM
 // Runs the 100 Hz server as often as needed to keep up with a timer calling this at hz.
-void SNDSYSI_timerservice(int hz)
+void SNDSYSI_timerservice(int timerhertz)
 {
     if (sndgs.installed) {
-        if (hz != sndgs.currenttimerhz) {
-            sndgs.currenttimerhz = hz;
+        if (timerhertz != sndgs.currenttimerhz) {
+            sndgs.currenttimerhz = timerhertz;
             sndgs.audiotick = 0;
             sndgs.servertick = 0;
         }
         sndgs.servertick++;
-        unsigned int target = sndgs.servertick * 100 / hz;
+        unsigned int target = sndgs.servertick * 100 / timerhertz;
         while (target >= sndgs.audiotick) {
             SNDSYSI_100hzserver();
         }

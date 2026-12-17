@@ -43,16 +43,16 @@ public:
     int getSyncDataSize() const;
     void getSyncData(int player, void* data) const;
     void setSyncData(int player, void* data);
-    void copyProfile(int source, int destination);
+    void copyProfile(int srcProfile, int destProfile);
     static void purgeInterface();
     void setIsNetworkGame(bool value);
     void setIsRankedGame(bool value);
-    void setIsHost(bool value);
-    void setPort(int port);
+    void setIsHost(bool var);
+    void setPort(int var);
     int getPort() const;
-    void setLatency(float latency);
+    void setLatency(float var);
     float getLatency() const;
-    void setPlayerID(int id);
+    void setPlayerID(int var);
     int getPlayerID() const;
     void setHostName(const char* text);
     const char* getHostName() const;
@@ -106,14 +106,14 @@ inline void cBENetworkInterface::setIsRankedGame(bool value)
     networkOpt.bIsRankedGame = value;
 }
 
-inline void cBENetworkInterface::setIsHost(bool value)
+inline void cBENetworkInterface::setIsHost(bool var)
 {
-    networkOpt.bIsHost = value;
+    networkOpt.bIsHost = var;
 }
 
-inline void cBENetworkInterface::setPort(int port)
+inline void cBENetworkInterface::setPort(int var)
 {
-    networkOpt.iPort = port;
+    networkOpt.iPort = var;
 }
 
 inline int cBENetworkInterface::getPort() const
@@ -121,9 +121,9 @@ inline int cBENetworkInterface::getPort() const
     return networkOpt.iPort;
 }
 
-inline void cBENetworkInterface::setLatency(float latency)
+inline void cBENetworkInterface::setLatency(float var)
 {
-    networkOpt.fLatency = latency;
+    networkOpt.fLatency = var;
 }
 
 inline float cBENetworkInterface::getLatency() const
@@ -131,9 +131,9 @@ inline float cBENetworkInterface::getLatency() const
     return networkOpt.fLatency;
 }
 
-inline void cBENetworkInterface::setPlayerID(int id)
+inline void cBENetworkInterface::setPlayerID(int var)
 {
-    networkOpt.nPlayerID = id;
+    networkOpt.nPlayerID = var;
 }
 
 inline int cBENetworkInterface::getPlayerID() const

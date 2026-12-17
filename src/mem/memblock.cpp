@@ -3,14 +3,14 @@
 
 INCLUDE_ASM("mem/memblock", MEM_initblock);
 #ifdef SKIP_ASM
-int MEM_initblock(MEMBLOCK* block, const char* name, int size, int unknown, int type, MEMBLOCK* prev, MEMBLOCK* next)
+int MEM_initblock(MEMBLOCK* memblk, const char* name, int datasize, int infosize, int memtype, MEMBLOCK* prev, MEMBLOCK* next)
 {
-    block->signature = 0x424D;
-    block->type = type;
-    block->size = size;
-    block->next = next;
-    block->prev = prev;
-    return size + sizeof(MEMBLOCK);
+    memblk->signature = 0x424D;
+    memblk->type = memtype;
+    memblk->size = datasize;
+    memblk->next = next;
+    memblk->prev = prev;
+    return datasize + sizeof(MEMBLOCK);
 }
 #endif
 

@@ -11,7 +11,7 @@
 class cOVState_PROFILE : public cFEMemCard {
 public:
     cOVState_PROFILE(); // the default constructor (never called)
-    cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tOVStateEnum parentOV);
+    cOVState_PROFILE(cUIEngine* pEngine, unsigned char ucActiveControl, tOVStateEnum ov);
     virtual ~cOVState_PROFILE();
     void onCreateScreen();
     virtual void onDestroyScreen();
@@ -20,11 +20,11 @@ public:
     void displayOn();
     void displayOff();
     virtual void updateDone(); // cFEMemCard slot 33
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual void hideActionButtons(bool hide); // cFEMemCard slot 37
-    virtual void hideDeleteButton(bool hide); // cFEMemCard slot 38
-    virtual void hideMainButton(bool hide, bool other); // cFEMemCard slot 39
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual void hideActionButtons(bool bHide); // cFEMemCard slot 37
+    virtual void hideDeleteButton(bool bHide); // cFEMemCard slot 38
+    virtual void hideMainButton(bool bLoadHide, bool bSaveHide); // cFEMemCard slot 39
 
     /* 0x22C */ bool mIsOn;
     /* 0x230 */ bool mIsHidden;

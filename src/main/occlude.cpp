@@ -25,30 +25,30 @@ cOcclusionMan::~cOcclusionMan()
 
 INCLUDE_ASM("main/occlude", addVisCurtain__13cOcclusionManP17tVisCurtainRecord);
 #ifdef SKIP_ASM
-void cOcclusionMan::addVisCurtain(tVisCurtainRecord* pRecord)
+void cOcclusionMan::addVisCurtain(tVisCurtainRecord* pVisCurtain)
 {
-    pRecord->m_pNext = m_pPlanes;
-    pRecord->m_pPrev = 0;
+    pVisCurtain->m_pNext = m_pPlanes;
+    pVisCurtain->m_pPrev = 0;
     if (m_pPlanes) {
-        m_pPlanes->m_pPrev = pRecord;
+        m_pPlanes->m_pPrev = pVisCurtain;
     }
-    m_pPlanes = pRecord;
+    m_pPlanes = pVisCurtain;
     m_iNumPlanes++;
 }
 #endif
 
 INCLUDE_ASM("main/occlude", removeVisCurtain__13cOcclusionManP17tVisCurtainRecord);
 #ifdef SKIP_ASM
-void cOcclusionMan::removeVisCurtain(tVisCurtainRecord* pRecord)
+void cOcclusionMan::removeVisCurtain(tVisCurtainRecord* pVisCurtain)
 {
-    if (pRecord->m_pPrev) {
-        pRecord->m_pPrev->m_pNext = pRecord->m_pNext;
+    if (pVisCurtain->m_pPrev) {
+        pVisCurtain->m_pPrev->m_pNext = pVisCurtain->m_pNext;
     }
-    if (pRecord->m_pNext) {
-        pRecord->m_pNext->m_pPrev = pRecord->m_pPrev;
+    if (pVisCurtain->m_pNext) {
+        pVisCurtain->m_pNext->m_pPrev = pVisCurtain->m_pPrev;
     }
-    if (pRecord == m_pPlanes) {
-        m_pPlanes = pRecord->m_pNext;
+    if (pVisCurtain == m_pPlanes) {
+        m_pPlanes = pVisCurtain->m_pNext;
     }
     m_iNumPlanes--;
 }
@@ -83,7 +83,7 @@ static inline float distanceSquared(const t4Vector& a, const t4Vector& b)
 
 // Sets up the (at most two) nearest vis curtains in view of the camera box: those whose bounds overlap the box and
 // are not clipped by the net matrix, with the camera in front of the curtain's plane.
-void cOcclusionMan::updateView(const tBoundBox& box)
+void cOcclusionMan::updateView(const tBoundBox& camerabox)
 {
     m_iNumActive = 0;
     m_uiVisMask = 0;
@@ -114,9 +114,9 @@ void cOcclusionMan::updateView(const tBoundBox& box)
         bb.MaxPoint.y = bounds[4];
         bb.MaxPoint.z = bounds[5];
         bb.MaxPoint.w = 1.0f;
-        int overlap = box.MinPoint.x <= bb.MaxPoint.x && bb.MinPoint.x <= box.MaxPoint.x
-                   && box.MinPoint.y <= bb.MaxPoint.y && bb.MinPoint.y <= box.MaxPoint.y
-                   && box.MinPoint.z <= bb.MaxPoint.z && bb.MinPoint.z <= box.MaxPoint.z;
+        int overlap = camerabox.MinPoint.x <= bb.MaxPoint.x && bb.MinPoint.x <= camerabox.MaxPoint.x
+                   && camerabox.MinPoint.y <= bb.MaxPoint.y && bb.MinPoint.y <= camerabox.MaxPoint.y
+                   && camerabox.MinPoint.z <= bb.MaxPoint.z && bb.MinPoint.z <= camerabox.MaxPoint.z;
         if (overlap) {
             bool visible = cGraphicsMan::TheGraphicsMan->ClipBoundBox(bb.MinPoint, bb.MaxPoint, net) ^ 1;
             if (visible) {
@@ -183,12 +183,12 @@ static inline void func_unknownEdgePlane(t4Vector& plane, const t4Vector& eye, c
 }
 
 // The four planes through the eye and the curtain's edges (Unknown50[1] to [4]).
-void cOcclusionMan::updateVisPlane(const t4Vector& eye, tVisCurtainRecord* pVis)
+void cOcclusionMan::updateVisPlane(const t4Vector& campos, tVisCurtainRecord* pVis)
 {
-    func_unknownEdgePlane(pVis->Unknown50[1], eye, pVis->Unknown10[1], pVis->Unknown10[0]);
-    func_unknownEdgePlane(pVis->Unknown50[2], eye, pVis->Unknown10[2], pVis->Unknown10[1]);
-    func_unknownEdgePlane(pVis->Unknown50[3], eye, pVis->Unknown10[3], pVis->Unknown10[2]);
-    func_unknownEdgePlane(pVis->Unknown50[4], eye, pVis->Unknown10[0], pVis->Unknown10[3]);
+    func_unknownEdgePlane(pVis->Unknown50[1], campos, pVis->Unknown10[1], pVis->Unknown10[0]);
+    func_unknownEdgePlane(pVis->Unknown50[2], campos, pVis->Unknown10[2], pVis->Unknown10[1]);
+    func_unknownEdgePlane(pVis->Unknown50[3], campos, pVis->Unknown10[3], pVis->Unknown10[2]);
+    func_unknownEdgePlane(pVis->Unknown50[4], campos, pVis->Unknown10[0], pVis->Unknown10[3]);
 }
 #endif
 

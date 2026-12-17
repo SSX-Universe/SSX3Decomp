@@ -39,9 +39,9 @@ public:
     virtual cScriptPlayerEntity* GetOwner();
     virtual bool IsPlaying();
     // Fires the keys reached by currFrame; returns whether keys are left.
-    bool Update(float currFrame, float frameDelta, int& eventBits);
+    bool Update(float currFrameNum, float frameDelta, int& events);
     int GetNextKeyFrame();
-    tEventEntry* AddActiveKey(tInSeqEventChannelKey* key);
+    tEventEntry* AddActiveKey(tInSeqEventChannelKey* pKey);
     void LoadNextScriptKey();
 
     /* 0x08 */ const char* mpData;

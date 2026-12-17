@@ -45,23 +45,23 @@ public:
 class cFloatingNode : public cMoveNode, public cFloatingNodeState {
 public:
     virtual bool updateNode();
-    cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data);
-    cFloatingNode(const int id, cBxReplayFrame* data);
+    cFloatingNode(const int bucket, tInstanceRecord* pInst, tMakeFloatingData* tdata);
+    cFloatingNode(const int bucket, cBxReplayFrame* data);
     virtual ~cFloatingNode();
 
     void initInfo();
     void purgeInfo();
     virtual void restoreOverlapSystem();
     virtual void updateOverlapSystem();
-    virtual void updateIntersectInfo(tIntersectInfo& info);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
-    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
+    virtual void updateIntersectInfo(tIntersectInfo& intInfo);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* animMats);
     void* getNodeState();
     bool hasBoundBox();
     bool hasAnimMats() const;
     const tBoundBox* getBoundBox() const;
     const t4Matrix* getAnimMats();
-    const t4Matrix* getAnimMat(int index);
+    const t4Matrix* getAnimMat(int i);
     void writeToReplayFrame(cBxReplayFrame* data);
     void updateRootTransform();
 
@@ -101,12 +101,12 @@ inline const t4Matrix* cFloatingNode::getAnimMats()
     return AnimMats;
 }
 
-inline const t4Matrix* cFloatingNode::getAnimMat(int index)
+inline const t4Matrix* cFloatingNode::getAnimMat(int i)
 {
     if (isRootTransformDirty()) {
         updateRootTransform();
     }
-    return &AnimMats[index];
+    return &AnimMats[i];
 }
 
 inline void cFloatingNode::updateRootTransform()

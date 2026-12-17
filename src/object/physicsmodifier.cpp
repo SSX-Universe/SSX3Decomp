@@ -15,8 +15,8 @@ cPhysicsModifier::cPhysicsModifier(cBxReplayFrame* frame)
 
 INCLUDE_ASM("object/physicsmodifier", writeToReplayFrame__16cPhysicsModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cPhysicsModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cPhysicsModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(&Active), sizeof(Active));
+    data->write(reinterpret_cast<const char*>(&Active), sizeof(Active));
 }
 #endif

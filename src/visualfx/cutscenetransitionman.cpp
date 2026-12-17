@@ -5,7 +5,7 @@
 
 INCLUDE_ASM("visualfx/cutscenetransitionman", __22cCutSceneTransitionMani);
 #ifdef SKIP_ASM
-cCutSceneTransitionMan::cCutSceneTransitionMan(const int id) : cObjNode(id)
+cCutSceneTransitionMan::cCutSceneTransitionMan(const int bucket) : cObjNode(bucket)
 {
     mCurrentState = kRegularMode;
     mNumPause = 0;
@@ -93,13 +93,13 @@ void cCutSceneTransitionMan::ForceToCutSceneMode()
 INCLUDE_ASM("visualfx/cutscenetransitionman", Pause__22cCutSceneTransitionManb);
 #ifdef SKIP_ASM
 // Pausing is counted; a transition in progress can't be paused.
-void cCutSceneTransitionMan::Pause(bool pause)
+void cCutSceneTransitionMan::Pause(bool doPause)
 {
     if (mCurrentState == kTransitionToRegularMode || mCurrentState == kTransitionToCutSceneMode)
     {
         mNumPause = 0;
     }
-    else if (pause)
+    else if (doPause)
     {
         mNumPause++;
     }

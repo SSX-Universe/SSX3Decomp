@@ -25,8 +25,8 @@
 
 INCLUDE_ASM("object/movenode", __9cMoveNodei12tObjNodeTypeP15tInstanceRecord);
 #ifdef SKIP_ASM
-cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
-    : cInstanceNode(id, type, instance)
+cMoveNode::cMoveNode(const int bucket, tObjNodeType type, tInstanceRecord* inst)
+    : cInstanceNode(bucket, type, inst)
 {
     ModifierBlock = 0;
     Debounce = 0;
@@ -38,8 +38,8 @@ cMoveNode::cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance)
 
 INCLUDE_ASM("object/movenode", __9cMoveNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cMoveNode::cMoveNode(const int id, cBxReplayFrame* data)
-    : cInstanceNode(id, data)
+cMoveNode::cMoveNode(const int bucket, cBxReplayFrame* data)
+    : cInstanceNode(bucket, data)
 {
     ModifierBlock = 0;
     data->read(reinterpret_cast<char*>(&Debounce), 4);
@@ -196,18 +196,18 @@ INCLUDE_ASM("object/movenode", onCollide__9cMoveNodePC12tCollideInfoPC14tInterse
 #ifdef SKIP_ASM
 // The transform modifier takes the hit first and can reject the rider; the script then runs at most once
 // per half second.
-void cMoveNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being)
+void cMoveNode::onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing)
 {
     if (ModifierBlock && ModifierBlock->getTransformModifier()) {
-        ModifierBlock->getTransformModifier()->collide(collide, intersect);
+        ModifierBlock->getTransformModifier()->collide(tc, ti);
         cTransformModifier* modifier = ModifierBlock->getTransformModifier();
-        if (!modifier->runCollide(cObjectInterface::getAIIndex(being))) {
+        if (!modifier->runCollide(cObjectInterface::getAIIndex(pBeing))) {
             return;
         }
     }
     if (Debounce <= 0) {
         Debounce = cAppMan::getAppMan()->getTimerHz() / 2;
-        runCollideScript(collide, intersect, being);
+        runCollideScript(tc, ti, pBeing);
     }
 }
 #endif
@@ -215,9 +215,9 @@ void cMoveNode::onCollide(const tCollideInfo* collide, const tIntersectInfo* int
 INCLUDE_ASM("object/movenode", setDebounce__9cMoveNodef);
 #ifdef SKIP_ASM
 // Debounce is kept in timer ticks.
-void cMoveNode::setDebounce(float time)
+void cMoveNode::setDebounce(float seconds)
 {
-    Debounce = static_cast<int>(cAppMan::TheAppMan->TimerHz * time);
+    Debounce = static_cast<int>(cAppMan::TheAppMan->TimerHz * seconds);
 }
 #endif
 
@@ -239,33 +239,33 @@ void cMoveNode::addDebounce(const tAddDebounceData& data)
 
 INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Vector);
 #ifdef SKIP_ASM
-void cMoveNode::addPosition(const t4Vector& position)
+void cMoveNode::addPosition(const t4Vector& offset)
 {
-    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(position));
+    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(offset));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addPosition__9cMoveNodeRC8t4Matrix);
 #ifdef SKIP_ASM
-void cMoveNode::addPosition(const t4Matrix& transform)
+void cMoveNode::addPosition(const t4Matrix& mat)
 {
-    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(transform));
+    addTransformModifier(new ("PositionModifier", 0x20000000, 0) cPositionModifier(mat));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addParent__9cMoveNodeP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM
-void cMoveNode::addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset)
+void cMoveNode::addParent(tInstanceRecord* parentinst, int mesh, const t4Vector& offset)
 {
-    addTransformModifier(new ("ParentModifier", 0x20000000, 0) cParentModifier(parent, mesh, offset));
+    addTransformModifier(new ("ParentModifier", 0x20000000, 0) cParentModifier(parentinst, mesh, offset));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addMagnet__9cMoveNodeRC8t4Matrixff);
 #ifdef SKIP_ASM
-void cMoveNode::addMagnet(const t4Matrix& transform, float radius, float strength)
+void cMoveNode::addMagnet(const t4Matrix& mat, float radius, float speed)
 {
-    addTransformModifier(new ("MagnetModifier", 0x20000000, 0) cMagnetModifier(Instance, transform, radius, strength));
+    addTransformModifier(new ("MagnetModifier", 0x20000000, 0) cMagnetModifier(Instance, mat, radius, speed));
 }
 #endif
 
@@ -282,50 +282,50 @@ void cMoveNode::addAvaSpline(tInstanceRecord* instance)
 
 INCLUDE_ASM("object/movenode", addSpline__9cMoveNodeRC14tAddSplineData);
 #ifdef SKIP_ASM
-void cMoveNode::addSpline(const tAddSplineData& data)
+void cMoveNode::addSpline(const tAddSplineData& sdata)
 {
-    addTransformModifier(new ("SplineModifier", 0x20000000, 0) cSplineModifier(data));
+    addTransformModifier(new ("SplineModifier", 0x20000000, 0) cSplineModifier(sdata));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addSpline__9cMoveNodeRC19tAddMultiSplineData);
 #ifdef SKIP_ASM
-void cMoveNode::addSpline(const tAddMultiSplineData& data)
+void cMoveNode::addSpline(const tAddMultiSplineData& sdata)
 {
-    addTransformModifier(new ("MultiSplineModifier", 0x20000000, 0) cMultiSplineModifier(data, Instance));
+    addTransformModifier(new ("MultiSplineModifier", 0x20000000, 0) cMultiSplineModifier(sdata, Instance));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addUVScroll__9cMoveNodeRC16tAddUVScrollData);
 #ifdef SKIP_ASM
-void cMoveNode::addUVScroll(const tAddUVScrollData& data)
+void cMoveNode::addUVScroll(const tAddUVScrollData& udata)
 {
-    addUVScrollModifier(new ("UVScrollModifier", 0x20000000, 0) cUVScrollModifier(data));
+    addUVScrollModifier(new ("UVScrollModifier", 0x20000000, 0) cUVScrollModifier(udata));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addTexFlip__9cMoveNodeRC15tAddTexFlipData);
 #ifdef SKIP_ASM
-void cMoveNode::addTexFlip(const tAddTexFlipData& data)
+void cMoveNode::addTexFlip(const tAddTexFlipData& tdata)
 {
-    addTexFlipModifier(new ("TexFlipModifier", 0x20000000, 0) cTexFlipModifier(data, Instance));
+    addTexFlipModifier(new ("TexFlipModifier", 0x20000000, 0) cTexFlipModifier(tdata, Instance));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addBoost__9cMoveNodeRC13tAddBoostData);
 #ifdef SKIP_ASM
-void cMoveNode::addBoost(const tAddBoostData& data)
+void cMoveNode::addBoost(const tAddBoostData& adata)
 {
-    addPhysicsModifier(new ("BoostModifier", 0x20000000, 0) cBoostModifier(data, Instance));
+    addPhysicsModifier(new ("BoostModifier", 0x20000000, 0) cBoostModifier(adata, Instance));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addParticle__9cMoveNodeP16tAddParticleData);
 #ifdef SKIP_ASM
 // tAddParticleData starts with the fields of tParticleData (PSP layouts), and the modifier takes it as one.
-void cMoveNode::addParticle(tAddParticleData* data)
+void cMoveNode::addParticle(tAddParticleData* pdata)
 {
-    addEffectModifier(new ("ParticleModifier", 0x20000000, 0) cParticleModifier(reinterpret_cast<tParticleData*>(data), Instance));
+    addEffectModifier(new ("ParticleModifier", 0x20000000, 0) cParticleModifier(reinterpret_cast<tParticleData*>(pdata), Instance));
 }
 #endif
 
@@ -345,30 +345,30 @@ void cMoveNode::addDynamicParticle(tParticleData* data, int mesh, const t4Vector
 
 INCLUDE_ASM("object/movenode", addRoller__9cMoveNodeRC14tAddRollerDataPC14tIntersectInfoPC12tCollideInfo);
 #ifdef SKIP_ASM
-void cMoveNode::addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide)
+void cMoveNode::addRoller(const tAddRollerData& rdata, const tIntersectInfo* ii, const tCollideInfo* ci)
 {
-    addTransformModifier(new ("RollerModifier", 0x20000000, 0) cRollerModifier(data, intersect, collide));
+    addTransformModifier(new ("RollerModifier", 0x20000000, 0) cRollerModifier(rdata, ii, ci));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addRail__9cMoveNodeRC12tAddRailData);
 #ifdef SKIP_ASM
 // A rail already attached from the same spline isn't added again.
-void cMoveNode::addRail(const tAddRailData& data)
+void cMoveNode::addRail(const tAddRailData& rdata)
 {
-    if (ModifierBlock && ModifierBlock->findRail(data.SplineId))
+    if (ModifierBlock && ModifierBlock->findRail(rdata.SplineId))
     {
         return;
     }
-    addRailModifier(new ("RailModifier", 0x20000000, 0) cRailModifier(data, Instance));
+    addRailModifier(new ("RailModifier", 0x20000000, 0) cRailModifier(rdata, Instance));
 }
 #endif
 
 INCLUDE_ASM("object/movenode", addHalo__9cMoveNodeRC12tAddHaloData);
 #ifdef SKIP_ASM
-void cMoveNode::addHalo(const tAddHaloData& data)
+void cMoveNode::addHalo(const tAddHaloData& hdata)
 {
-    addEffectModifier(new ("HaloModifier", 0x20000000, 0) cHaloModifier(data, Instance));
+    addEffectModifier(new ("HaloModifier", 0x20000000, 0) cHaloModifier(hdata, Instance));
 }
 #endif
 
@@ -376,21 +376,21 @@ INCLUDE_ASM("object/movenode", transferFromOld__9cMoveNodeP13cInstanceNode);
 #ifdef SKIP_ASM
 // Takes over from the instance's old node. Unless that node never moved the instance, its current transform
 // is kept as a fixed position. Deleting the old node must not change the instance's flags.
-void cMoveNode::transferFromOld(cInstanceNode* oldNode)
+void cMoveNode::transferFromOld(cInstanceNode* pOldNode)
 {
-    if (oldNode) {
-        if (oldNode->isMoveNode()) {
-            transferEffectModifier(static_cast<cMoveNode*>(oldNode));
+    if (pOldNode) {
+        if (pOldNode->isMoveNode()) {
+            transferEffectModifier(static_cast<cMoveNode*>(pOldNode));
         }
-        const t4Matrix* root = oldNode->getRootTransform();
+        const t4Matrix* root = pOldNode->getRootTransform();
         if (root == &Instance->m_fmTransform) {
-            delete oldNode;
+            delete pOldNode;
             return;
         }
         t4Matrix transform;
         transform = *root;
         int flags = Instance->m_iFlags;
-        delete oldNode;
+        delete pOldNode;
         Instance->m_iFlags = flags;
         addPosition(transform);
         TransferHack = true;
@@ -402,13 +402,13 @@ void cMoveNode::transferFromOld(cInstanceNode* oldNode)
 INCLUDE_ASM("object/movenode", transferEffectModifier__9cMoveNodeP9cMoveNode);
 #ifdef SKIP_ASM
 // Moves the other node's effect modifiers to this node.
-void cMoveNode::transferEffectModifier(cMoveNode* node)
+void cMoveNode::transferEffectModifier(cMoveNode* oldNode)
 {
-    if (node->ModifierBlock) {
+    if (oldNode->ModifierBlock) {
         if (!ModifierBlock) {
             addModifierBlock();
         }
-        ModifierBlock->transferEffectModifier(node->ModifierBlock->Effect);
+        ModifierBlock->transferEffectModifier(oldNode->ModifierBlock->Effect);
     }
 }
 #endif
@@ -418,9 +418,9 @@ INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNode);
 // The transform modifier's root transform if there is one, else the instance's own.
 const t4Matrix* cMoveNode::getRootTransform()
 {
-    cTransformModifier* modifier = getTransformModifier();
-    if (modifier) {
-        return modifier->getRootTransform();
+    cTransformModifier* m = getTransformModifier();
+    if (m) {
+        return m->getRootTransform();
     }
     return &Instance->m_fmTransform;
 }
@@ -429,12 +429,12 @@ const t4Matrix* cMoveNode::getRootTransform()
 INCLUDE_ASM("object/movenode", getInstAnimMats__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
 // The transform modifier's matrices if it has any for this instance, else the node's own.
-const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
+const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* inst)
 {
-    cTransformModifier* modifier = getTransformModifier();
-    if (modifier)
+    cTransformModifier* m = getTransformModifier();
+    if (m)
     {
-        const t4Matrix* mats = modifier->getAnimMats(instance);
+        const t4Matrix* mats = m->getAnimMats(inst);
         if (mats)
         {
             return mats;
@@ -447,15 +447,15 @@ const t4Matrix* cMoveNode::getInstAnimMats(tInstanceRecord* instance)
 INCLUDE_ASM("object/movenode", getRootTransform__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
 // The transform modifier's transform for this instance, or its own root transform; else the instance's own.
-const t4Matrix* cMoveNode::getRootTransform(tInstanceRecord* instance)
+const t4Matrix* cMoveNode::getRootTransform(tInstanceRecord* inst)
 {
-    cTransformModifier* modifier = getTransformModifier();
-    if (modifier) {
-        const t4Matrix* transform = modifier->getRootTransform(instance);
+    cTransformModifier* m = getTransformModifier();
+    if (m) {
+        const t4Matrix* transform = m->getRootTransform(inst);
         if (transform) {
             return transform;
         }
-        return modifier->getRootTransform();
+        return m->getRootTransform();
     }
     return &Instance->m_fmTransform;
 }
@@ -557,17 +557,17 @@ void cMoveNode::renderModel(const t4Matrix* animMats, int flags)
     if (!cWorld::getTheWorld()->isValid(Instance)) {
         return;
     }
-    const t4Matrix* textureMat = 0;
-    cGraphicsMan* graphics = GrMan;
+    const t4Matrix* texturemat = 0;
+    cGraphicsMan* grMan = GrMan;
     t4Matrix mat;
     if (hasTextureMat()) {
-        textureMat = getTextureMat(mat);
+        texturemat = getTextureMat(mat);
         flags |= 2;
     }
-    const tMaterialBlockRecord* materials = hasMaterialBlock()
+    const tMaterialBlockRecord* materialblock = hasMaterialBlock()
         ? getMaterialBlock()
         : reinterpret_cast<const tMaterialBlockRecord*>(Instance->m_MaterialBlock);
-    graphics->RenderModel(Instance, materials, t4Matrix::Identity, Fade, animMats, textureMat, flags);
+    grMan->RenderModel(Instance, materialblock, t4Matrix::Identity, Fade, animMats, texturemat, flags);
 }
 #endif
 
@@ -618,8 +618,8 @@ INCLUDE_ASM("object/movenode", updateOverlapSystem__9cMoveNode);
 // instance to match in the collision octree and lets the modifier update.
 void cMoveNode::updateOverlapSystem()
 {
-    cTransformModifier* transform = getTransformModifier();
-    if (transform) {
+    cTransformModifier* m = getTransformModifier();
+    if (m) {
         tBoundBox box;
         tBoundBox oldBox = *ModifierBlock->getBoundBox();
         float radius = ModifierBlock->getRadius();
@@ -633,7 +633,7 @@ void cMoveNode::updateOverlapSystem()
         ModifierBlock->setBoundBox(box);
         nash::Node* node = reinterpret_cast<nash::Node*>(Instance); // starts with the node's links
         cObjectInterface::getNash()->movenode(nash::instance, node, box, oldBox);
-        transform->updateOverlapSystem();
+        m->updateOverlapSystem();
     }
 }
 #endif
@@ -676,12 +676,12 @@ bool cMoveNode::hasIntersect() const
 
 INCLUDE_ASM("object/movenode", intersect__9cMoveNodeR19cWorldIntersectTypeP14tIntersectInfoii);
 #ifdef SKIP_ASM
-int cMoveNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags)
+int cMoveNode::intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags)
 {
     if (ModifierBlock) {
         cTransformModifier* transform = ModifierBlock->getTransformModifier();
         if (transform) {
-            return transform->intersect(type, info, mesh, flags);
+            return transform->intersect(w, intInfo, num, flags);
         }
     }
     return 0;
@@ -690,20 +690,20 @@ int cMoveNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int me
 
 INCLUDE_ASM("object/movenode", applyForce__9cMoveNodeRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
-void cMoveNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cMoveNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
     if (ModifierBlock != 0) {
-        ModifierBlock->applyForce(info, force);
+        ModifierBlock->applyForce(intInfo, force);
     }
 }
 #endif
 
 INCLUDE_ASM("object/movenode", updateIntersectInfo__9cMoveNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
-void cMoveNode::updateIntersectInfo(tIntersectInfo& info)
+void cMoveNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
     if (ModifierBlock) {
-        ModifierBlock->updateIntersectInfo(info);
+        ModifierBlock->updateIntersectInfo(intInfo);
     }
 }
 #endif
@@ -711,10 +711,10 @@ void cMoveNode::updateIntersectInfo(tIntersectInfo& info)
 INCLUDE_ASM("object/movenode", signal__9cMoveNodeif);
 #ifdef SKIP_ASM
 // Passes the signal on to the modifiers (the PSP build also calls cInstanceNode::signal).
-void cMoveNode::signal(int signal, float value)
+void cMoveNode::signal(int signal, float arg)
 {
     if (ModifierBlock != 0) {
-        ModifierBlock->signal(signal, value);
+        ModifierBlock->signal(signal, arg);
     }
 }
 #endif
@@ -751,12 +751,12 @@ bool cMoveNode::hasFocusCount() const
 INCLUDE_ASM("object/movenode", incFocusCount__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Only a node moved along several splines counts focus.
-int cMoveNode::incFocusCount(tInstanceRecord* instance)
+int cMoveNode::incFocusCount(tInstanceRecord* pInst)
 {
     if (ModifierBlock) {
         cTransformModifier* transform = ModifierBlock->getTransformModifier();
         if (transform && transform->getTransformType() == 2) { // a multi-spline modifier
-            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->incFocusCount(instance);
+            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->incFocusCount(pInst);
         }
     }
     return 0;
@@ -766,12 +766,12 @@ int cMoveNode::incFocusCount(tInstanceRecord* instance)
 INCLUDE_ASM("object/movenode", decFocusCount__9cMoveNodeP15tInstanceRecord);
 #ifdef SKIP_ASM
 // The new count of a multi-spline modifier, or 0 for any other node.
-int cMoveNode::decFocusCount(tInstanceRecord* instance)
+int cMoveNode::decFocusCount(tInstanceRecord* pInst)
 {
     if (ModifierBlock) {
         cTransformModifier* transform = ModifierBlock->getTransformModifier();
         if (transform && transform->getTransformType() == 2) { // a multi-spline modifier
-            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->decFocusCount(instance);
+            return static_cast<cMultiSplineModifier*>(ModifierBlock->getTransformModifier())->decFocusCount(pInst);
         }
     }
     return 0;
@@ -793,8 +793,8 @@ int cMoveNode::getFocusCount() const
 
 INCLUDE_ASM("object/movenode", __11cObjectNodeiP15tInstanceRecordib);
 #ifdef SKIP_ASM
-cObjectNode::cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible)
-    : cMoveNode(id, ATYPE_OBJECT, instance)
+cObjectNode::cObjectNode(const int bucket, tInstanceRecord* pInst, int solid, bool forceVisible)
+    : cMoveNode(bucket, ATYPE_OBJECT, pInst)
 {
     // forceVisible, or both low flags set, makes the instance visible (flag 4 instead of 2).
     if (forceVisible || (Instance->m_iFlags & 3) == 3) {
@@ -808,8 +808,8 @@ cObjectNode::cObjectNode(const int id, tInstanceRecord* instance, int solid, boo
 
 INCLUDE_ASM("object/movenode", __11cObjectNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cObjectNode::cObjectNode(const int id, cBxReplayFrame* data)
-    : cMoveNode(id, data)
+cObjectNode::cObjectNode(const int bucket, cBxReplayFrame* data)
+    : cMoveNode(bucket, data)
 {
 }
 #endif
@@ -824,9 +824,9 @@ void cObjectNode::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Vector);
 #ifdef SKIP_ASM
-cPositionModifier::cPositionModifier(const t4Vector& position)
+cPositionModifier::cPositionModifier(const t4Vector& offset)
 {
-    Offset = position;
+    Offset = offset;
     Transform.setIdentity();
     // t4mat::setOffset in the PSP build: the translation row. As a t4Matrix method it stops matching.
     Transform.Rows.Offset = Offset;
@@ -836,11 +836,11 @@ cPositionModifier::cPositionModifier(const t4Vector& position)
 
 INCLUDE_ASM("object/movenode", __17cPositionModifierRC8t4Matrix);
 #ifdef SKIP_ASM
-cPositionModifier::cPositionModifier(const t4Matrix& transform)
+cPositionModifier::cPositionModifier(const t4Matrix& mat)
 {
-    t4Vector offset = static_cast<const t4Vector&>(transform.Rows.Offset);
+    t4Vector offset = static_cast<const t4Vector&>(mat.Rows.Offset);
     Offset = offset;
-    Transform = transform;
+    Transform = mat;
     RootTransformDirty = true;
 }
 #endif
@@ -872,9 +872,9 @@ void cPositionModifier::updateRootTransform()
 
 INCLUDE_ASM("object/movenode", writeToReplayFrame__17cPositionModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cPositionModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cPositionModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cPositionModifierState*>(this)),
+    data->write(reinterpret_cast<const char*>(static_cast<cPositionModifierState*>(this)),
                  sizeof(cPositionModifierState));
 }
 #endif

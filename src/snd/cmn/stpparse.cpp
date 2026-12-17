@@ -7,7 +7,7 @@ signed char snddefaultenvelope[8] = { -1, -1, -1, 127, 127, 0, 0, 0 };
 INCLUDE_ASM("snd/cmn/stpparse", SNDI_parsetimbre__FPPvP15SNDIPATCHHEADER);
 #ifdef SKIP_ASM
 // Unpacks the next timbre's tags into patch; returns whether another one follows.
-int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
+int SNDI_parsetimbre(void** pptp, SNDIPATCHHEADER* pph)
 {
     int val[43];    // the values of the common tags
     void* ptr[43];  // and where their data is
@@ -18,7 +18,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     int i;
 
     memset(azimuth, 0, sizeof(azimuth));
-    patch->ptimbre = info.ptag = static_cast<unsigned char*>(*cursor);
+    pph->ptimbre = info.ptag = static_cast<unsigned char*>(*pptp);
     for (i = 0; i < 43; i++) {
         ptr[i] = 0;
     }
@@ -26,8 +26,8 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
         platptr[i] = 0;
     }
     for (i = 0; i < 6; i++) {
-        patch->ptimestretchdata[i] = 0;
-        patch->timestretchsize[i] = 0;
+        pph->ptimestretchdata[i] = 0;
+        pph->timestretchsize[i] = 0;
     }
     int more = 0;
     val[1] = 0;
@@ -47,7 +47,7 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
     val[17] = 0;
     val[18] = 0;
     val[19] = 0;
-    patch->numuserdata = 0;
+    pph->numuserdata = 0;
     val[23] = 0;
     val[25] = reinterpret_cast<int>(snddefaultenvelope);
     val[26] = 0;
@@ -92,31 +92,31 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
             val[info.tagtype] = info.tagval;
             ptr[info.tagtype] = info.tagptr;
             if (info.tagtype == 20) {
-                patch->puserdata[patch->numuserdata] = info.tagptr;
-                patch->userdatasize[patch->numuserdata] = info.tagsize;
-                patch->numuserdata++;
+                pph->puserdata[pph->numuserdata] = info.tagptr;
+                pph->userdatasize[pph->numuserdata] = info.tagsize;
+                pph->numuserdata++;
             }
         } else if (static_cast<unsigned int>(info.tagtype - 0x80) < 46) {
             platval[info.tagtype - 0x80] = info.tagval;
             platptr[info.tagtype - 0x80] = info.tagptr;
             if (info.tagtype == 0x98) {
-                patch->ptimestretchdata[0] = info.tagptr;
-                patch->timestretchsize[0] = info.tagsize;
+                pph->ptimestretchdata[0] = info.tagptr;
+                pph->timestretchsize[0] = info.tagsize;
             } else if (info.tagtype == 0x99) {
-                patch->ptimestretchdata[1] = info.tagptr;
-                patch->timestretchsize[1] = info.tagsize;
+                pph->ptimestretchdata[1] = info.tagptr;
+                pph->timestretchsize[1] = info.tagsize;
             } else if (info.tagtype == 0x9A) {
-                patch->ptimestretchdata[2] = info.tagptr;
-                patch->timestretchsize[2] = info.tagsize;
+                pph->ptimestretchdata[2] = info.tagptr;
+                pph->timestretchsize[2] = info.tagsize;
             } else if (info.tagtype == 0x9B) {
-                patch->ptimestretchdata[3] = info.tagptr;
-                patch->timestretchsize[3] = info.tagsize;
+                pph->ptimestretchdata[3] = info.tagptr;
+                pph->timestretchsize[3] = info.tagsize;
             } else if (info.tagtype == 0xA4) {
-                patch->ptimestretchdata[4] = info.tagptr;
-                patch->timestretchsize[4] = info.tagsize;
+                pph->ptimestretchdata[4] = info.tagptr;
+                pph->timestretchsize[4] = info.tagsize;
             } else if (info.tagtype == 0xA5) {
-                patch->ptimestretchdata[5] = info.tagptr;
-                patch->timestretchsize[5] = info.tagsize;
+                pph->ptimestretchdata[5] = info.tagptr;
+                pph->timestretchsize[5] = info.tagsize;
             }
         } else if (info.tagtype == 0xFE) {
             more = 1;
@@ -124,70 +124,70 @@ int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch)
         }
     }
 
-    patch->velmin = val[1];
-    patch->velmax = val[2];
-    patch->keymin = val[3];
-    patch->keymax = val[4];
-    patch->priority = val[6];
-    patch->basekey = val[7];
-    patch->releaseenvelope = val[8];
-    patch->numenvelopes = val[9];
-    patch->bendrange = val[10];
-    patch->pan = val[12];
-    patch->randpan = val[13];
-    patch->vol = val[14];
-    patch->randvol = val[15];
-    patch->detune = val[16];
-    patch->randdetune = val[17];
-    patch->pvoltable = static_cast<signed char*>(ptr[18]) + val[18];
-    patch->fxlevel0 = val[19];
-    patch->pbendtable = static_cast<signed char*>(ptr[23]) + val[23];
-    patch->penvelope = reinterpret_cast<ENVELOPE*>(static_cast<char*>(ptr[25]) + val[25]);
-    patch->loopoffset[0] = val[26];
-    patch->loopoffset[1] = val[38];
-    patch->loopoffset[2] = val[39];
-    patch->loopoffset[3] = val[40];
-    patch->loopoffset[4] = val[41];
-    patch->loopoffset[5] = val[42];
-    patch->initialenvvol = val[28];
-    patch->plfovol = static_cast<signed char*>(ptr[29]) + val[29];
-    patch->lfovollength = val[30];
-    patch->lfovolrand = val[31];
-    patch->plfopitch = static_cast<signed char*>(ptr[32]) + val[32];
-    patch->lfopitchlength = val[33];
-    patch->lfopitchdepth = val[34];
-    patch->lfopitchrand = val[35];
-    patch->masterranddetune = val[36];
-    patch->panmult = val[37];
-    patch->platformver = platval[0];
-    patch->numchan = platval[2];
-    patch->samplerep = platval[32];
-    patch->samplerate = platval[4];
-    patch->totalframes = platval[5];
-    patch->sustainstart = platval[6];
-    patch->sustainend = platval[7];
-    patch->rendermode = platval[12];
-    patch->paudioramaddr = static_cast<int*>(platptr[10]);
-    patch->sampleoffset[0] = platval[8];
+    pph->velmin = val[1];
+    pph->velmax = val[2];
+    pph->keymin = val[3];
+    pph->keymax = val[4];
+    pph->priority = val[6];
+    pph->basekey = val[7];
+    pph->releaseenvelope = val[8];
+    pph->numenvelopes = val[9];
+    pph->bendrange = val[10];
+    pph->pan = val[12];
+    pph->randpan = val[13];
+    pph->vol = val[14];
+    pph->randvol = val[15];
+    pph->detune = val[16];
+    pph->randdetune = val[17];
+    pph->pvoltable = static_cast<signed char*>(ptr[18]) + val[18];
+    pph->fxlevel0 = val[19];
+    pph->pbendtable = static_cast<signed char*>(ptr[23]) + val[23];
+    pph->penvelope = reinterpret_cast<ENVELOPE*>(static_cast<char*>(ptr[25]) + val[25]);
+    pph->loopoffset[0] = val[26];
+    pph->loopoffset[1] = val[38];
+    pph->loopoffset[2] = val[39];
+    pph->loopoffset[3] = val[40];
+    pph->loopoffset[4] = val[41];
+    pph->loopoffset[5] = val[42];
+    pph->initialenvvol = val[28];
+    pph->plfovol = static_cast<signed char*>(ptr[29]) + val[29];
+    pph->lfovollength = val[30];
+    pph->lfovolrand = val[31];
+    pph->plfopitch = static_cast<signed char*>(ptr[32]) + val[32];
+    pph->lfopitchlength = val[33];
+    pph->lfopitchdepth = val[34];
+    pph->lfopitchrand = val[35];
+    pph->masterranddetune = val[36];
+    pph->panmult = val[37];
+    pph->platformver = platval[0];
+    pph->numchan = platval[2];
+    pph->samplerep = platval[32];
+    pph->samplerate = platval[4];
+    pph->totalframes = platval[5];
+    pph->sustainstart = platval[6];
+    pph->sustainend = platval[7];
+    pph->rendermode = platval[12];
+    pph->paudioramaddr = static_cast<int*>(platptr[10]);
+    pph->sampleoffset[0] = platval[8];
     azimuth[0] = platval[28];
-    patch->sampleoffset[1] = platval[9];
+    pph->sampleoffset[1] = platval[9];
     azimuth[1] = platval[29];
-    patch->sampleoffset[2] = platval[20];
+    pph->sampleoffset[2] = platval[20];
     azimuth[2] = platval[30];
-    patch->sampleoffset[3] = platval[21];
+    pph->sampleoffset[3] = platval[21];
     azimuth[3] = platval[31];
-    patch->sampleoffset[4] = platval[34];
+    pph->sampleoffset[4] = platval[34];
     azimuth[4] = platval[38];
-    patch->sampleoffset[5] = platval[35];
+    pph->sampleoffset[5] = platval[35];
     azimuth[5] = platval[39];
 
-    for (i = 0; i < patch->numchan; i++) {
-        if (sndgs.sso.set.outputchannels == 2 && patch->numchan == 2) {
+    for (i = 0; i < pph->numchan; i++) {
+        if (sndgs.sso.set.outputchannels == 2 && pph->numchan == 2) {
             azimuth[i] = 0;
         }
-        patch->azimuth[i] = sndgs.srcchancfg3d[patch->numchan - 1][i] + azimuth[i];
+        pph->azimuth[i] = sndgs.srcchancfg3d[pph->numchan - 1][i] + azimuth[i];
     }
-    *cursor = info.ptag;
+    *pptp = info.ptag;
     return more;
 }
 #endif

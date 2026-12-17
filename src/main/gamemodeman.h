@@ -21,24 +21,24 @@ public:
     virtual void purge();
     virtual void cleanRiderRanksPoints(); // PSP name, from the call in cGMFreerideHandler::init
     virtual void cleanRiderRanksTime(); // PSP name
-    virtual bool riderCheckpointHit(int aiIndex, int checkpoint); // slot 6
+    virtual bool riderCheckpointHit(int iRider, int iSecsAdded); // slot 6
     // Slots 7-11 (PSP names and order; the PS2 has no getEventGoal and later slots).
-    virtual void riderGateHit(int aiIndex, int gate);
-    virtual void raceFinish(int aiIndex);
-    virtual int getHeatScore(int aiIndex, int heat);
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void riderGateHit(int iRider, int iGateID);
+    virtual void raceFinish(int iRider);
+    virtual int getHeatScore(int iRider, int iHeat);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 // Freestyle events (slopestyle, big air, superpipe). Size 0x7C.
 class cGMFreestyleHandler : public cGameModeHandler {
 public:
     virtual ~cGMFreestyleHandler();
-    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual bool riderCheckpointHit(int iRider, int iSecsAdded);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
 
-    virtual int getHeatScore(int aiIndex, int heat);
+    virtual int getHeatScore(int iRider, int iHeat);
     virtual void init();
     virtual void raceFinish(int aiIndex);
     // Unnamed: called by init for a new event (see docs/unnamed_symbols.md).
@@ -55,7 +55,7 @@ public:
     virtual ~cGMRaceHandler();
     virtual void raceFinish(int aiIndex);
     virtual void riderGateHit(int aiIndex, int gate);
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
     virtual void readFromReplayFrame(cReplayFramePtr* frame);
 
     // Builds the computer riders' heat rosters: the player's character, two of the characters 10 to 16 and the
@@ -79,7 +79,7 @@ public:
 // The base of the timed race modes (PSP name). Only what decompiled code uses is declared.
 class cGMCommonBase : public cGameModeHandler {
 public:
-    virtual void raceFinish(int aiIndex);
+    virtual void raceFinish(int iRider);
 
     /* 0x4 */ unsigned int uiTime[10]; // PSP keeps it in the derived classes
 };
@@ -122,8 +122,8 @@ class cGMPointHandler : public cGameModeHandler {
 public:
     virtual ~cGMPointHandler();
     virtual void init();
-    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
-    virtual void raceFinish(int aiIndex);
+    virtual bool riderCheckpointHit(int iRider, int iSecsAdded);
+    virtual void raceFinish(int iRider);
 
     /* 0x4 */ int uiScoreToBeat;               // PSP 0x2F4
     /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
@@ -142,7 +142,7 @@ class cGMRivalPointHandler : public cGameModeHandler {
 public:
     virtual ~cGMRivalPointHandler();
     virtual void init();
-    virtual void raceFinish(int aiIndex);
+    virtual void raceFinish(int iRider);
 };
 
 // The rival time event rules. Only the destructor is declared.
@@ -150,7 +150,7 @@ class cGMRivalTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMRivalTimeHandler();
     virtual void init();
-    virtual void raceFinish(int aiIndex);
+    virtual void raceFinish(int iRider);
 };
 
 class cGameModeMan;
@@ -161,8 +161,8 @@ class cGMTimeHandler : public cGameModeHandler {
 public:
     virtual ~cGMTimeHandler();
     virtual void init();
-    virtual bool riderCheckpointHit(int aiIndex, int checkpoint);
-    virtual void raceFinish(int aiIndex);
+    virtual bool riderCheckpointHit(int iRider, int iSecsAdded);
+    virtual void raceFinish(int iRider);
 
     /* 0x4 */ unsigned int uiTimeToBeat;       // PSP 0x2F4
     /* 0x8 */ unsigned short uiTrackProgress;  // checkpoints passed (PSP 0x2F8)
@@ -183,16 +183,16 @@ public:
     void riderDNF(int rider);
     void restartHeat();
     // Switches to the mode handler for a game event.
-    void initGameMode(int gameEvent);
-    bool riderCheckpointHit(int aiIndex, int checkpoint);
+    void initGameMode(int iBEGameEvent);
+    bool riderCheckpointHit(int iRider, int iSecsAdded);
     void restorePreviousHeat();
-    void riderGateHit(int aiIndex, int gate);
-    void raceFinish(int aiIndex, const tRiderStats* stats);
-    int getHeatScore(int aiIndex, int heat);
+    void riderGateHit(int iRider, int iGateID);
+    void raceFinish(int iRider, const tRiderStats* pRiderStats);
+    int getHeatScore(int iRider, int iHeat);
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
-    void sortScores(int count);
-    void sortTimes(int count);
+    void sortScores(int NumberOfRiders);
+    void sortTimes(int NumberOfRiders);
     // Higher final score first.
     static int cmpScores(const void* a, const void* b)
     {
@@ -225,12 +225,12 @@ public:
     }
 
     bool isTimed() const { return bIsTimedEvent; } // PSP name
-    bool getDidNotFinish(int rider) const { return bDidNotFinish[rider]; } // PSP name
+    bool getDidNotFinish(int iRider) const { return bDidNotFinish[iRider]; } // PSP name
     int getRankedChar(int rank) const { return iCharRank[rank]; } // PSP name
     int getMedalRank(int rider) const { return iRanking[rider]; } // PSP name
     unsigned int getScore(int rider) const { return uiFinalScores[rider]; } // PSP name
     int getAIRiderChar(int rider) const { return iCharacters[rider]; } // PSP name
-    int getAIRiderCheatChar(int rider) const { return iCheatCharacters[rider]; } // PSP name
+    int getAIRiderCheatChar(int iRider) const { return iCheatCharacters[iRider]; } // PSP name
     int getTimeLimitSec() const { return (unsigned int)(uiTimeLimit * (1.0f / 60.0f)); } // PSP name
 
     static cGameModeMan* instance;
@@ -267,7 +267,7 @@ public:
 };
 
 // Shuffles an array of ints with GMrand.
-void mixArray(int* values, int count);
+void mixArray(int* iArray, int iSize);
 
 
 // Out-of-line copies in inline/game_244240 (#pragma implementation).
@@ -276,29 +276,29 @@ inline void cGameModeHandler::init()
 {
 }
 
-inline bool cGameModeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+inline bool cGameModeHandler::riderCheckpointHit(int iRider, int iSecsAdded)
 {
     return true;
 }
 
-inline void cGameModeHandler::riderGateHit(int aiIndex, int gate)
+inline void cGameModeHandler::riderGateHit(int iRider, int iGateID)
 {
 }
 
-inline void cGameModeHandler::raceFinish(int aiIndex)
+inline void cGameModeHandler::raceFinish(int iRider)
 {
 }
 
-inline int cGameModeHandler::getHeatScore(int aiIndex, int heat)
+inline int cGameModeHandler::getHeatScore(int iRider, int iHeat)
 {
     return 0;
 }
 
-inline void cGameModeHandler::writeToReplayFrame(cReplayFramePtr* frame)
+inline void cGameModeHandler::writeToReplayFrame(cReplayFramePtr* data)
 {
 }
 
-inline void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* frame)
+inline void cGameModeHandler::readFromReplayFrame(cReplayFramePtr* data)
 {
 }
 

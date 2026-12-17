@@ -176,11 +176,11 @@ void cIrradiance::Scale(const t4Vector& colour, float scale)
 
 INCLUDE_ASM("render/irradiance", __pl__FRC11cIrradianceT0);
 #ifdef SKIP_ASM
-cIrradiance operator+(const cIrradiance& a, const cIrradiance& b)
+cIrradiance operator+(const cIrradiance& lhs, const cIrradiance& rhs)
 {
     cIrradiance result;
     for (int i = 0; i < 10; i++) {
-        result.Row(i) = a.Row(i) + b.Row(i);
+        result.Row(i) = lhs.Row(i) + rhs.Row(i);
     }
     return result;
 }
@@ -188,13 +188,13 @@ cIrradiance operator+(const cIrradiance& a, const cIrradiance& b)
 
 INCLUDE_ASM("render/irradiance", __ml__FRC11cIrradiancef);
 #ifdef SKIP_ASM
-cIrradiance operator*(const cIrradiance& irradiance, float scale)
+cIrradiance operator*(const cIrradiance& lhs, float scale)
 {
-    cIrradiance result;
+    cIrradiance ret;
     for (int i = 0; i < 10; i++) {
-        result.Row(i) = irradiance.Row(i) * scale;
+        ret.Row(i) = lhs.Row(i) * scale;
     }
-    return result;
+    return ret;
 }
 #endif
 

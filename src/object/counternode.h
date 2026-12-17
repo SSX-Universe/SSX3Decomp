@@ -19,12 +19,12 @@ public:
 // An instance that counts its collisions (PSP name). Only what decompiled code uses is declared.
 class cCounterNode : public cInstanceNode, public cCounterNodeState {
 public:
-    cCounterNode(const int id, tInstanceRecord* instance, tMakeCounterData* data);
-    cCounterNode(const int id, cBxReplayFrame* data);
+    cCounterNode(const int bucket, tInstanceRecord* pInst, tMakeCounterData* cdata);
+    cCounterNode(const int bucket, cBxReplayFrame* data);
     virtual ~cCounterNode();
     virtual void update();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
 };
 
 // Inline bodies (their out-of-line copies are in inline/counternode_361530).

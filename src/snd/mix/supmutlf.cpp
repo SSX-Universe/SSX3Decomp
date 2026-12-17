@@ -24,10 +24,10 @@ int SFILTER_unpackgetframemtlf(void* pstate)
 INCLUDE_ASM("snd/mix/supmutlf", SFILTER_unpackmtlf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Decodes framestoup frames, refeeding the loop each time the decoder runs dry.
-int SFILTER_unpackmtlf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackmtlf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKMTLFSTATE* pups = (UNPACKMTLFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     while (framestoup > 0) {
         int framesdecoded = pups->pDecoder->Decode(&pdst, framestoup);
         pdst += framesdecoded;

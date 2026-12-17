@@ -40,10 +40,10 @@ public:
     void step();
     void resolve();
     bool calcExitVel();
-    void init(float enterSec, const tIntersectInfo& info);
+    void init(float enterSec, const tIntersectInfo& ti);
     bool isToeside() const { return IsToeside; } // PSP inline
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 

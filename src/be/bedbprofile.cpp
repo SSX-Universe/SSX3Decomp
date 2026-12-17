@@ -406,9 +406,9 @@ int cBEProfileLib::hasSlotFlags(int id, int mask)
 
 INCLUDE_ASM("be/bedbprofile", getScoreStats__16cBECharProfileDB13eBELocationID12eBEGameEvent);
 #ifdef SKIP_ASM
-tBETrackScore* cBECharProfileDB::getScoreStats(eBELocationID location, eBEGameEvent event)
+tBETrackScore* cBECharProfileDB::getScoreStats(eBELocationID locID, eBEGameEvent event)
 {
-    int type = cBELibrary::getScoreType(location, event);
+    int type = cBELibrary::getScoreType(locID, event);
     return type != 26 ? &mScoreStats[type] : 0;
 }
 #endif

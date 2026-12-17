@@ -23,9 +23,9 @@ public:
     float evaluate(float x); // PSP name
     void addPoint(float x, float y); // PSP name
     ~cCubicSplineInterpolant();
-    void initCommon(int numSplines);
-    void initAsNatural(int numSplines);
-    void initAsClamped(int numSplines, float minX, float maxX);
+    void initCommon(int numPoints);
+    void initAsNatural(int numPoints);
+    void initAsClamped(int numPoints, float startSlope, float endSlope);
     void purge();
     void SpewSplineNumbers();
     void SpewGraphPoints();

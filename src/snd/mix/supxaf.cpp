@@ -15,10 +15,10 @@ typedef struct UNPACKXAFSTATE {
 INCLUDE_ASM("snd/mix/supxaf", SFILTER_unpackxaf__FPviT0T0i);
 #ifdef SKIP_ASM
 // Decodes framestoup frames, zero-filling past the end of the sample; -1 once it has ended.
-int SFILTER_unpackxaf(void* pstate, int framestoup, void* psrcp, void* pdstv, int requester)
+int SFILTER_unpackxaf(void* pstate, int framestoup, void* psrcp, void* pdstp, int requester)
 {
     UNPACKXAFSTATE* pups = (UNPACKXAFSTATE*)pstate;
-    float* pdst = (float*)pdstv;
+    float* pdst = (float*)pdstp;
     int framesdecoded;
     if (pups->curframe >= pups->totalframes) {
         return -1;

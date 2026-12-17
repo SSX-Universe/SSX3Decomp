@@ -28,21 +28,21 @@ cDataManager::~cDataManager()
 INCLUDE_ASM("scripter/datamanager", AttachData__12cDataManagerPCcPvi);
 #ifdef SKIP_ASM
 // A BIG file is attached whole and then its members are attached too.
-void* cDataManager::AttachData(const char* name, void* data, int size)
+void* cDataManager::AttachData(const char* pName, void* pData, int dataSize)
 {
     tDataInstanceInfo* instance = GetEmptyInstance();
     int saved = REALabortflag[0];
-    instance->pData = data;
-    instance->dataSize = size;
+    instance->pData = pData;
+    instance->dataSize = dataSize;
     instance->isRoot = true;
     REALabortflag[0] = 0;
-    int headerSize = BIG_sizeofheader(data);
+    int headerSize = BIG_sizeofheader(pData);
     REALabortflag[0] = saved;
     if (headerSize) {
-        OnAttachDataBigFile(name, data, size, instance->pUserData1, instance->pUserData2);
-        AttachDataFromBigfile(data, instance);
+        OnAttachDataBigFile(pName, pData, dataSize, instance->pUserData1, instance->pUserData2);
+        AttachDataFromBigfile(pData, instance);
     } else {
-        OnAttachData(name, data, size, instance->pUserData1, instance->pUserData2);
+        OnAttachData(pName, pData, dataSize, instance->pUserData1, instance->pUserData2);
     }
     return instance;
 }
@@ -51,9 +51,9 @@ void* cDataManager::AttachData(const char* name, void* data, int size)
 INCLUDE_ASM("scripter/datamanager", DetachData__12cDataManagerPv);
 #ifdef SKIP_ASM
 // data is the instance AttachData returned. A BIG file detaches its members first. Returns the data block.
-void* cDataManager::DetachData(void* data)
+void* cDataManager::DetachData(void* pDataHandle)
 {
-    tDataInstanceInfo* instance = static_cast<tDataInstanceInfo*>(data);
+    tDataInstanceInfo* instance = static_cast<tDataInstanceInfo*>(pDataHandle);
     if (instance->pNext) {
         tDataInstanceInfo* member = instance->pNext;
         while (member) {
@@ -106,47 +106,47 @@ void cDataManager::GetDataUserData(void* handle, void*& userData1, void*& userDa
 INCLUDE_ASM("scripter/datamanager", AttachDataFromBigfile__12cDataManagerPvP17tDataInstanceInfo);
 #ifdef SKIP_ASM
 // Attaches every member of a BIG file, chaining the instances after instance. Returns the last one.
-tDataInstanceInfo* cDataManager::AttachDataFromBigfile(void* data, tDataInstanceInfo* instance)
+tDataInstanceInfo* cDataManager::AttachDataFromBigfile(void* pBigfile, tDataInstanceInfo* pStartInstance)
 {
     int offset = 0;
     int size = 0;
-    char* name = BIG_locateentryz(data, 0, 0, &offset, &size);
+    char* name = BIG_locateentryz(pBigfile, 0, 0, &offset, &size);
     int index = 1;
     while (name) {
-        char* member = static_cast<char*>(data) + offset;
+        char* member = static_cast<char*>(pBigfile) + offset;
         int saved = REALabortflag[0];
         REALabortflag[0] = 0;
         int headerSize = BIG_sizeofheader(member);
         REALabortflag[0] = saved;
         if (headerSize) {
-            instance = AttachDataFromBigfile(member, instance);
+            pStartInstance = AttachDataFromBigfile(member, pStartInstance);
         } else {
             tDataInstanceInfo* next = GetEmptyInstance();
             next->pData = member;
             next->dataSize = size;
-            instance->pNext = next;
-            instance = next;
-            OnAttachData(name, member, size, instance->pUserData1, instance->pUserData2);
+            pStartInstance->pNext = next;
+            pStartInstance = next;
+            OnAttachData(name, member, size, pStartInstance->pUserData1, pStartInstance->pUserData2);
         }
         // Only the first call asks for the size, so every member gets the first one.
-        name = BIG_locateentryz(data, 0, index++, &offset, 0);
+        name = BIG_locateentryz(pBigfile, 0, index++, &offset, 0);
     }
-    return instance;
+    return pStartInstance;
 }
 #endif
 
 INCLUDE_ASM("scripter/datamanager", AddToEmptyInstanceList__12cDataManagerP17tDataInstanceInfo);
 #ifdef SKIP_ASM
 // Clears the record and puts it at the front of the empty list.
-void cDataManager::AddToEmptyInstanceList(tDataInstanceInfo* instance)
+void cDataManager::AddToEmptyInstanceList(tDataInstanceInfo* pInstance)
 {
-    instance->pData = 0;
-    instance->dataSize = 0;
-    instance->isRoot = false;
-    instance->pUserData1 = 0;
-    instance->pUserData2 = 0;
-    instance->pNext = mpEmptyDataInstanceList;
-    mpEmptyDataInstanceList = instance;
+    pInstance->pData = 0;
+    pInstance->dataSize = 0;
+    pInstance->isRoot = false;
+    pInstance->pUserData1 = 0;
+    pInstance->pUserData2 = 0;
+    pInstance->pNext = mpEmptyDataInstanceList;
+    mpEmptyDataInstanceList = pInstance;
 }
 #endif
 

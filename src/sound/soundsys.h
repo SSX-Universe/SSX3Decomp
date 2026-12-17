@@ -42,7 +42,7 @@ public:
 // (0x483C00): the destructor, then SetMode.
 class cSoundSys {
 public:
-    cSoundSys(eSOUNDDEF_MODE mode);
+    cSoundSys(eSOUNDDEF_MODE audioMode);
     virtual ~cSoundSys();
     virtual eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
     cSoundManager* GetSoundManager() { return pManager; }

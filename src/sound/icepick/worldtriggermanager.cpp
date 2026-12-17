@@ -66,9 +66,9 @@ cWorldTriggerInstance::~cWorldTriggerInstance()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SameTriggerInstance__21cWorldTriggerInstanceiii);
 #ifdef SKIP_ASM
-bool cWorldTriggerInstance::SameTriggerInstance(int objectRef, int volNum, int viewPort)
+bool cWorldTriggerInstance::SameTriggerInstance(int ObjectRef, int VolNum, int ViewPort)
 {
-    if (objectRef == m_iObjectRef && volNum == m_iVolNum && viewPort == m_iViewPort) {
+    if (ObjectRef == m_iObjectRef && VolNum == m_iVolNum && ViewPort == m_iViewPort) {
         return true;
     }
     return false;
@@ -213,10 +213,10 @@ void cWorldTriggerInstance::Stop()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__21cWorldTriggerInstanceiRiT2Rbi20eTriggerToPatchCheck);
 #ifdef SKIP_ASM
-bool cWorldTriggerInstance::TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index,
+bool cWorldTriggerInstance::TriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport,
                                            eTriggerToPatchCheck check)
 {
-    return gWorldTriggerManager->TriggerToPatch(trigger, patch, instance, flag, index, check);
+    return gWorldTriggerManager->TriggerToPatch(trigger, bank, patch, noaudio, viewport, check);
 }
 #endif
 
@@ -234,9 +234,9 @@ bool cWorldTriggerInstance::CrowdTrigger(int trigger)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__21cWorldTriggerInstanceiPc);
 #ifdef SKIP_ASM
-bool cWorldTriggerInstance::SwapTriggerToString(int type, char* text)
+bool cWorldTriggerInstance::SwapTriggerToString(int trigger, char* string)
 {
-    return gWorldTriggerManager->SwapTriggerToString(type, text);
+    return gWorldTriggerManager->SwapTriggerToString(trigger, string);
 }
 #endif
 
@@ -351,11 +351,11 @@ cWorldTriggerInstance* cWorldTriggerManager::GetFreeInstance()
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", GetTriggerInstance__20cWorldTriggerManageriii);
 #ifdef SKIP_ASM
-cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int objectRef, int volNum, int viewPort)
+cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int ObjectRef, int VolNum, int ViewPort)
 {
     for (int i = 0; i < 40; i++) {
         if (m_aWorldTriggerInstances[i].InUse() &&
-            m_aWorldTriggerInstances[i].SameTriggerInstance(objectRef, volNum, viewPort)) {
+            m_aWorldTriggerInstances[i].SameTriggerInstance(ObjectRef, VolNum, ViewPort)) {
             return &m_aWorldTriggerInstances[i];
         }
     }
@@ -366,25 +366,25 @@ cWorldTriggerInstance* cWorldTriggerManager::GetTriggerInstance(int objectRef, i
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleTrigger__20cWorldTriggerManageriiiifbG8t3Vector);
 #ifdef SKIP_ASM
 // Keeps the trigger's sound instance up to date, starting one for a new trigger.
-void cWorldTriggerManager::HandleTrigger(int objectRef, int volNum, int viewPort, int audioTrigger, float volume,
-                                         bool positional, t3Vector position)
+void cWorldTriggerManager::HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume,
+                                         bool Positional, t3Vector Position)
 {
     if (mMonitorTriggers) {
-        cWorldTriggerInstance* instance = GetTriggerInstance(objectRef, volNum, viewPort);
+        cWorldTriggerInstance* instance = GetTriggerInstance(ObjectRef, VolNum, ViewPort);
         if (instance == 0) {
             t4Vector start;
-            start = t4Vector(position.x, position.y, position.z, 1.0f);
+            start = t4Vector(Position.x, Position.y, Position.z, 1.0f);
             instance = GetFreeInstance();
             instance->m_bInUse = true;
-            instance->m_iObjectRef = objectRef;
-            instance->m_iVolNum = volNum;
-            instance->m_iViewPort = viewPort;
-            instance->m_eAudioTrigger = audioTrigger;
-            instance->m_fVolume = volume;
-            instance->m_bPositional = positional;
+            instance->m_iObjectRef = ObjectRef;
+            instance->m_iVolNum = VolNum;
+            instance->m_iViewPort = ViewPort;
+            instance->m_eAudioTrigger = AudioTrigger;
+            instance->m_fVolume = Volume;
+            instance->m_bPositional = Positional;
             instance->m_vPosition = start;
         } else {
-            instance->m_fVolume = volume;
+            instance->m_fVolume = Volume;
         }
         instance->Touch(true);
     }
@@ -449,33 +449,33 @@ void cWorldTriggerManager::StopTrigger(int audioTrigger)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HandleCollision__20cWorldTriggerManageriiPC6cRideri);
 #ifdef SKIP_ASM
 // The bank and patch are copied before OPTS_Open (its stores could reach them through the references).
-int cWorldTriggerManager::HandleCollision(int instance, int sound, const cRider* rider, int vol)
+int cWorldTriggerManager::HandleCollision(int Inst, int AudioTrigger, const cRider* Rider, int Vol)
 {
-    if (m_aTriggerInfo[sound].m_TriggerType == eTRIGGERTYPE_Swap) {
+    if (m_aTriggerInfo[AudioTrigger].m_TriggerType == eTRIGGERTYPE_Swap) {
         return -1;
     }
-    if (instance) {
-        if (instance != mLastHitObject && HasAfterCollisionTrigger(instance)) {
-            AddHitObject(instance);
+    if (Inst) {
+        if (Inst != mLastHitObject && HasAfterCollisionTrigger(Inst)) {
+            AddHitObject(Inst);
         }
-        mLastHitObject = instance;
+        mLastHitObject = Inst;
     }
     int bank;
     int patch;
     bool flag;
-    if (TriggerToPatch(sound, bank, patch, flag, 1, eTriggerToPatchCheck_General) && !flag) {
+    if (TriggerToPatch(AudioTrigger, bank, patch, flag, 1, eTriggerToPatchCheck_General) && !flag) {
         cSSXAudio* audio = cAudioInterface::bxAudio();
         int b = bank;
         int p = patch;
         static_cast<cBankSys*>(audio)->OPTS_Open();
         audio->cBankSys::mBank[static_cast<cBankSys*>(audio)->mInst] = b;
         audio->cBankSys::mPatch[static_cast<cBankSys*>(audio)->mInst] = p;
-        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(vol);
+        cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Vol(Vol);
         cAudioInterface::bxAudio()->GetStreamSys()->OPTS_VolControl(
             cAudioInterface::bxAudio()->GetCurrAppliedVolumePtr(keVolumeControl_Collision, 0));
-        if (rider) {
-            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&rider->Orientation.P);
-            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(cAudioInterface::bxAudio()->GetClosestCamera(rider));
+        if (Rider) {
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Position(&Rider->Orientation.P);
+            cAudioInterface::bxAudio()->GetStreamSys()->OPTS_Viewport(cAudioInterface::bxAudio()->GetClosestCamera(Rider));
             cAudioInterface::bxAudio()->GetStreamSys()->OPTS_StaticPos();
         }
         return cAudioInterface::bxAudio()->SFX_End();
@@ -488,39 +488,39 @@ INCLUDE_ASM("sound/icepick/worldtriggermanager", TriggerToPatch__20cWorldTrigger
 #ifdef SKIP_ASM
 // Gives the patch and instance a trigger plays; false for an unknown trigger. Advanced (and other) triggers
 // are only resolved for the general check.
-bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index,
+bool cWorldTriggerManager::TriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport,
                                           eTriggerToPatchCheck check)
 {
-    flag = false;
+    noaudio = false;
     if (trigger >= m_iNumTriggers) {
+        bank = 0;
         patch = 0;
-        instance = 0;
         return false;
     }
     bool result = true;
     if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Swap) {
-        patch = 3;
-        instance = 0;
+        bank = 3;
+        patch = 0;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Banked) {
-        patch = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
-        instance = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
+        bank = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        patch = static_cast<tBankedTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Instance;
     } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Random) {
-        patch = static_cast<tRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
+        bank = static_cast<tRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct)->Patch;
         int random = cAudioInterface::bxAudio()->GetStreamSys()->SndRand() & 0x7FFF;
         tRandomTriggerType* type =
             static_cast<tRandomTriggerType*>(m_aTriggerInfo[trigger].m_pTriggerTypeStruct);
         int roll = random * type->WeightRange / 0x7FFFu;
         if (roll < type->Weight[0]) {
-            instance = type->Instance[0];
+            patch = type->Instance[0];
         } else if (roll < type->Weight[1] + type->Weight[0]) {
-            instance = type->Instance[1];
+            patch = type->Instance[1];
         } else if (roll < type->Weight[2] + type->Weight[1] + type->Weight[0]) {
-            instance = type->Instance[2];
+            patch = type->Instance[2];
         } else {
-            instance = type->Instance[3];
+            patch = type->Instance[3];
         }
     } else if (check == eTriggerToPatchCheck_General) {
-        result = AdvancedTriggerToPatch(trigger, patch, instance, flag, index);
+        result = AdvancedTriggerToPatch(trigger, bank, patch, noaudio, viewport);
     }
     return result;
 }
@@ -528,15 +528,15 @@ bool cWorldTriggerManager::TriggerToPatch(int trigger, int& patch, int& instance
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToPatch__20cWorldTriggerManageriRiT2Rbi);
 #ifdef SKIP_ASM
-bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort)
+bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport)
 {
     bool result = false;
+    bank = 0;
     patch = 0;
-    instance = 0;
-    flag = false;
+    noaudio = false;
     if (trigger == kAUDIO_TRIGGER_PA_Trigger) {
-        flag = true;
-        result = cAudioInterface::bxAudio()->FinishPASpeech(0, true, viewPort);
+        noaudio = true;
+        result = cAudioInterface::bxAudio()->FinishPASpeech(0, true, viewport);
     }
     return result;
 }
@@ -545,14 +545,14 @@ bool cWorldTriggerManager::AdvancedTriggerToPatch(int trigger, int& patch, int& 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerToString__20cWorldTriggerManageriPc);
 #ifdef SKIP_ASM
 // Writes the string a swap or advanced trigger stands for; false for other triggers.
-bool cWorldTriggerManager::SwapTriggerToString(int type, char* text)
+bool cWorldTriggerManager::SwapTriggerToString(int trigger, char* string)
 {
-    if (type < m_iNumTriggers) {
-        if (m_aTriggerInfo[type].m_TriggerType == eTRIGGERTYPE_Swap) {
-            strcpy(text, m_aTriggerInfo[type].m_pTriggerTypeStruct->getSwapString());
+    if (trigger < m_iNumTriggers) {
+        if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Swap) {
+            strcpy(string, m_aTriggerInfo[trigger].m_pTriggerTypeStruct->getSwapString());
             return true;
-        } else if (m_aTriggerInfo[type].m_TriggerType == eTRIGGERTYPE_Advanced) {
-            return AdvancedTriggerToString(type, text);
+        } else if (m_aTriggerInfo[trigger].m_TriggerType == eTRIGGERTYPE_Advanced) {
+            return AdvancedTriggerToString(trigger, string);
         }
     }
     return false;
@@ -562,7 +562,7 @@ bool cWorldTriggerManager::SwapTriggerToString(int type, char* text)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AdvancedTriggerToString__20cWorldTriggerManageriPc);
 #ifdef SKIP_ASM
 // No advanced trigger has a text form (the PSP build only asserts on the buffer).
-bool cWorldTriggerManager::AdvancedTriggerToString(int type, char* text)
+bool cWorldTriggerManager::AdvancedTriggerToString(int trigger, char* string)
 {
     return false;
 }
@@ -570,13 +570,13 @@ bool cWorldTriggerManager::AdvancedTriggerToString(int type, char* text)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SwapTriggerPlaying__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-int cWorldTriggerManager::SwapTriggerPlaying(int trigger)
+int cWorldTriggerManager::SwapTriggerPlaying(int OtherThan)
 {
     int count = 0;
     for (int i = 0; i < 40; i++) {
         if (m_aWorldTriggerInstances[i].InUse() == true
             && strcmp(m_aWorldTriggerInstances[i].GetSwapString(), "") != 0
-            && m_aWorldTriggerInstances[i].GetAudioTrigger() != trigger) {
+            && m_aWorldTriggerInstances[i].GetAudioTrigger() != OtherThan) {
             count++;
         }
     }
@@ -587,12 +587,12 @@ int cWorldTriggerManager::SwapTriggerPlaying(int trigger)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", PlayingTriggerInstance__20cWorldTriggerManageriiP21cWorldTriggerInstance);
 #ifdef SKIP_ASM
 // Whether another instance than the skipped one is in use for the same object and volume.
-bool cWorldTriggerManager::PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip)
+bool cWorldTriggerManager::PlayingTriggerInstance(int ObjectRef, int VolNum, cWorldTriggerInstance* Inst)
 {
     for (int i = 0; i < 40; i++) {
-        if (m_aWorldTriggerInstances[i].InUse() == true && &m_aWorldTriggerInstances[i] != skip
-            && m_aWorldTriggerInstances[i].GetObjectRef() == objectRef
-            && m_aWorldTriggerInstances[i].GetVolNum() == volNum) {
+        if (m_aWorldTriggerInstances[i].InUse() == true && &m_aWorldTriggerInstances[i] != Inst
+            && m_aWorldTriggerInstances[i].GetObjectRef() == ObjectRef
+            && m_aWorldTriggerInstances[i].GetVolNum() == VolNum) {
             return true;
         }
     }
@@ -603,11 +603,11 @@ bool cWorldTriggerManager::PlayingTriggerInstance(int objectRef, int volNum, cWo
 INCLUDE_ASM("sound/icepick/worldtriggermanager", HasAfterCollisionTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
 // Whether any of the object's four volume triggers waits for the object to be hit.
-bool cWorldTriggerManager::HasAfterCollisionTrigger(int objectRef)
+bool cWorldTriggerManager::HasAfterCollisionTrigger(int pInst)
 {
     int triggers[4];
     cAudioInterface::getGame()->getWorldSound()->GetAudioVolumeTriggers(
-        reinterpret_cast<tInstanceRecord*>(objectRef), triggers[0], triggers[1], triggers[2], triggers[3]);
+        reinterpret_cast<tInstanceRecord*>(pInst), triggers[0], triggers[1], triggers[2], triggers[3]);
     if (AfterCollisionTrigger(triggers[0])) {
         return true;
     }
@@ -639,14 +639,14 @@ bool cWorldTriggerManager::AfterCollisionTrigger(int trigger)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectHit__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
 // Whether an object has been hit. The last answer is cached.
-bool cWorldTriggerManager::ObjectHit(int objectRef)
+bool cWorldTriggerManager::ObjectHit(int Inst)
 {
-    if (objectRef == mLastHitObjectChecked) {
+    if (Inst == mLastHitObjectChecked) {
         return mLastHitObjectResult;
     }
-    mLastHitObjectChecked = objectRef;
+    mLastHitObjectChecked = Inst;
     for (int i = mNumHitObjects - 1; i >= 0; i--) {
-        if (mHitObjects[i] == objectRef) {
+        if (mHitObjects[i] == Inst) {
             mLastHitObjectResult = true;
             return true;
         }
@@ -659,11 +659,11 @@ bool cWorldTriggerManager::ObjectHit(int objectRef)
 INCLUDE_ASM("sound/icepick/worldtriggermanager", AddHitObject__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
 // Remembers an object that has been hit (once; the list holds 200).
-void cWorldTriggerManager::AddHitObject(int objectRef)
+void cWorldTriggerManager::AddHitObject(int Inst)
 {
-    if (!ObjectHit(objectRef)) {
+    if (!ObjectHit(Inst)) {
         if (mNumHitObjects < 200) {
-            mHitObjects[mNumHitObjects] = objectRef;
+            mHitObjects[mNumHitObjects] = Inst;
             mNumHitObjects++;
         }
         mLastHitObjectChecked = -1;
@@ -718,29 +718,29 @@ void cWorldTriggerManager::MonitorTriggers(bool monitor, bool delayed)
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", SyncToAnimationTrigger__20cWorldTriggerManageri);
 #ifdef SKIP_ASM
-bool cWorldTriggerManager::SyncToAnimationTrigger(int type)
+bool cWorldTriggerManager::SyncToAnimationTrigger(int trigger)
 {
-    if (type == 0 || type == 1) {
+    if (trigger == 0 || trigger == 1) {
         return false;
     }
-    return m_aTriggerInfo[type].m_pTriggerTypeStruct->m_SyncToAnimation == 1;
+    return m_aTriggerInfo[trigger].m_pTriggerTypeStruct->m_SyncToAnimation == 1;
 }
 #endif
 
 INCLUDE_ASM("sound/icepick/worldtriggermanager", ObjectRefFirstFrame__20cWorldTriggerManageriP21cWorldTriggerInstance);
 #ifdef SKIP_ASM
-bool cWorldTriggerManager::ObjectRefFirstFrame(int objectRef, cWorldTriggerInstance* instance)
+bool cWorldTriggerManager::ObjectRefFirstFrame(int ObjectRef, cWorldTriggerInstance* Inst)
 {
-    cInstanceNode* node = reinterpret_cast<tInstanceRecord*>(objectRef)->m_pActiveNode;
+    cInstanceNode* node = reinterpret_cast<tInstanceRecord*>(ObjectRef)->m_pActiveNode;
     if (node == 0) {
         return false;
     }
-    float lastFrame = instance->m_iLastAnimFrame;
+    float lastFrame = Inst->m_iLastAnimFrame;
     float frame = node->getAnimFrame();
     bool decreasing = frame < lastFrame;
-    bool result = instance->m_bLastAnimFrameDecrease && !decreasing;
-    instance->m_iLastAnimFrame = frame;
-    instance->m_bLastAnimFrameDecrease = decreasing;
+    bool result = Inst->m_bLastAnimFrameDecrease && !decreasing;
+    Inst->m_iLastAnimFrame = frame;
+    Inst->m_bLastAnimFrameDecrease = decreasing;
     return result;
 }
 #endif

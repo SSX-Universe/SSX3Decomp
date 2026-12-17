@@ -61,13 +61,13 @@ struct tCameraShakeData {
     {
         InstId.m_uiRID = 0xFFFFFFFF;
     }
-    tCameraShakeData(int type, int proximity, tResourceID instId, float scale, const WScriptNullType& null)
+    tCameraShakeData(int _Type, int _Proximity, tResourceID _InstId, float _Scale, const WScriptNullType& _null)
     {
-        Type = type;
-        Proximity = proximity;
-        InstId = instId;
-        Scale = scale;
-        Null = null;
+        Type = _Type;
+        Proximity = _Proximity;
+        InstId = _InstId;
+        Scale = _Scale;
+        Null = _null;
     }
 
     /* 0x0 */ int Type;
@@ -405,12 +405,12 @@ struct tSetGameModeData {
 // SectionFunc's arguments (PSP layout). Size 0x10.
 struct tSectionData {
     tSectionData() {}
-    tSectionData(int location, int cmd, int mode, const WScriptNullType& null)
+    tSectionData(int _Location, int _Cmd, int _Mode, const WScriptNullType& _null)
     {
-        Location = location;
-        Cmd = cmd;
-        Mode = mode;
-        Null = null;
+        Location = _Location;
+        Cmd = _Cmd;
+        Mode = _Mode;
+        Null = _null;
     }
 
     /* 0x0 */ int Location;
@@ -422,10 +422,10 @@ struct tSectionData {
 // IsGamePathFunc's arguments (PSP layout). Size 0x8.
 struct tIsGamePathData {
     tIsGamePathData() {}
-    tIsGamePathData(int value, const WScriptNullType& null)
+    tIsGamePathData(int _Path, const WScriptNullType& _null)
     {
-        Path = value;
-        Null = null;
+        Path = _Path;
+        Null = _null;
     }
 
     /* 0x0 */ int Path;
@@ -435,10 +435,10 @@ struct tIsGamePathData {
 // IsGameModeFunc's arguments (PSP layout). Size 0x8.
 struct tIsGameModeData {
     tIsGameModeData() {}
-    tIsGameModeData(int value, const WScriptNullType& null)
+    tIsGameModeData(int _Mode, const WScriptNullType& _null)
     {
-        Mode = value;
-        Null = null;
+        Mode = _Mode;
+        Null = _null;
     }
 
     /* 0x0 */ int Mode;
@@ -448,10 +448,10 @@ struct tIsGameModeData {
 // IsGameEventFunc's arguments (PSP layout). Size 0x8.
 struct tIsGameEventData {
     tIsGameEventData() {}
-    tIsGameEventData(int value, const WScriptNullType& null)
+    tIsGameEventData(int _Event, const WScriptNullType& _null)
     {
-        Event = value;
-        Null = null;
+        Event = _Event;
+        Null = _null;
     }
 
     /* 0x0 */ int Event;
@@ -988,26 +988,26 @@ struct tHideInstanceData {
 // UpdateDisplayTrickFunc's arguments (PSP layout): the parts of a trick name. Size 0x44.
 struct tUpdateDisplayTrickData {
     tUpdateDisplayTrickData() {}
-    tUpdateDisplayTrickData(int rail, int railSpin, int takeOff, int orient, int spin, int reps, int flip, int special, int postSpin, int uberGrind, int grab, int toLate, int lateGrab, int handPlant, int land, int press,
-                            const WScriptNullType& null)
+    tUpdateDisplayTrickData(int _Rail, int _RailSpin, int _TakeOff, int _Orient, int _Spin, int _Reps, int _Flip, int _Special, int _PostSpin, int _UberGrind, int _Grab, int _ToLate, int _LateGrab, int _HandPlant, int _Land, int _Press,
+                            const WScriptNullType& _null)
     {
-        Rail = rail;
-        RailSpin = railSpin;
-        TakeOff = takeOff;
-        Orient = orient;
-        Spin = spin;
-        Reps = reps;
-        Flip = flip;
-        Special = special;
-        PostSpin = postSpin;
-        UberGrind = uberGrind;
-        Grab = grab;
-        ToLate = toLate;
-        LateGrab = lateGrab;
-        HandPlant = handPlant;
-        Land = land;
-        Press = press;
-        Null = null;
+        Rail = _Rail;
+        RailSpin = _RailSpin;
+        TakeOff = _TakeOff;
+        Orient = _Orient;
+        Spin = _Spin;
+        Reps = _Reps;
+        Flip = _Flip;
+        Special = _Special;
+        PostSpin = _PostSpin;
+        UberGrind = _UberGrind;
+        Grab = _Grab;
+        ToLate = _ToLate;
+        LateGrab = _LateGrab;
+        HandPlant = _HandPlant;
+        Land = _Land;
+        Press = _Press;
+        Null = _null;
     }
 
     /* 0x0 */ int Rail;

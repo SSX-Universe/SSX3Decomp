@@ -11,7 +11,7 @@ class cOVSound : public cUISoundInterface {
 public:
     cOVSound();
     virtual ~cOVSound();
-    virtual void playSound(int sound);
+    virtual void playSound(int e);
     virtual void soundInitialize(); // PSP names (empty on the PS2)
     virtual void soundShutdown();
 

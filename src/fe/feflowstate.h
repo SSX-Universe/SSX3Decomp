@@ -11,8 +11,8 @@ public:
     void purge();
     // Unnamed (see docs/unnamed_symbols.md): reallocates the values for numStates states and zeroes them.
     void setNumStates(char numStates);
-    char getValue(char state);
-    void setValue(char state, char value);
+    char getValue(char State);
+    void setValue(char State, char Value);
 
     /* 0x0 */ char mNumStates;
     /* 0x4 */ char* mpValues;

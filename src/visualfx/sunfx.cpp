@@ -94,7 +94,7 @@ INCLUDE_ASM("visualfx/sunfx", RenderLens__8cSunHaloR9tViewInfo);
 #ifdef SKIP_ASM
 // Draws the flares along the line from the screen centre through the sun, each from one quarter of the flare
 // texture, faded by the occlusion and the lens intensity.
-void cSunHalo::RenderLens(tViewInfo& viewInfo)
+void cSunHalo::RenderLens(tViewInfo& ViewInfo)
 {
     t2Vector center(cGraphicsMan::TheGraphicsMan->GetScreenWidth() * 0.5f,
                     cGraphicsMan::TheGraphicsMan->GetScreenHeight() * 0.5f);
@@ -138,12 +138,12 @@ void cSunHalo::RenderLens(tViewInfo& viewInfo)
 INCLUDE_ASM("visualfx/sunfx", Render__8cSunHaloR9tViewInfoi);
 #ifdef SKIP_ASM
 // Draws the sun sprite in the view's sun colour, faded by the occlusion, in screen space, then its flares.
-void cSunHalo::Render(tViewInfo& viewInfo, int view)
+void cSunHalo::Render(tViewInfo& ViewInfo, int ViewID)
 {
     if (!mbOnScreen) {
         return;
     }
-    eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
+    eRenderStateQueryId id = ViewID == 0 ? eRSCamera0 : eRSCamera1;
     tARGB colour;
     colour = tARGB(1.0f, cRenderStateMan::SunColorR(id), cRenderStateMan::SunColorG(id),
                    cRenderStateMan::SunColorB(id));
@@ -160,8 +160,8 @@ void cSunHalo::Render(tViewInfo& viewInfo, int view)
     graphics->PushDrawState();
     graphics->SetDefaultDrawState();
     graphics->PushViewport();
-    graphics->SetViewportOrthographic(viewInfo.mViewRect.X, viewInfo.mViewRect.Y, viewInfo.mViewRect.W,
-                                      viewInfo.mViewRect.H, 0.0f, 1.0f, true, false);
+    graphics->SetViewportOrthographic(ViewInfo.mViewRect.X, ViewInfo.mViewRect.Y, ViewInfo.mViewRect.W,
+                                      ViewInfo.mViewRect.H, 0.0f, 1.0f, true, false);
     graphics->PushView();
     graphics->SetView(t4Matrix::Identity);
     graphics->SetDepthMask(1);
@@ -172,7 +172,7 @@ void cSunHalo::Render(tViewInfo& viewInfo, int view)
     graphics->SetTexture(graphics->getEffectTexMap(type + 51), 0);
     t4Vector position(mScreenPosition.x, mScreenPosition.y, 0.0f, 1.0f);
     graphics->DrawSprite(position, t2Vector(radius, radius), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), colour);
-    RenderLens(viewInfo);
+    RenderLens(ViewInfo);
     graphics->PopDrawState();
     graphics->PopView();
     graphics->PopViewport();
@@ -183,7 +183,7 @@ INCLUDE_ASM("visualfx/sunfx", Process__8cSunHaloR9tViewInfoi);
 #ifdef SKIP_ASM
 // Places the sun far along the view's sun direction from the camera and projects it: off screen, the halo is
 // hidden; on screen, it asks for a Z buffer sample around the sun's screen position.
-void cSunHalo::Process(tViewInfo& viewInfo, int view)
+void cSunHalo::Process(tViewInfo& ViewInfo, int ViewID)
 {
     cGraphicsMan* graphics = GrMan;
     if (cRenderStateMan::SunType(eRSCamera0) == -1) {
@@ -191,8 +191,8 @@ void cSunHalo::Process(tViewInfo& viewInfo, int view)
         mbRequestZSample = 0;
         return;
     }
-    float distance = viewInfo.mZFar - 500.0f;
-    eRenderStateQueryId id = view == 0 ? eRSCamera0 : eRSCamera1;
+    float distance = ViewInfo.mZFar - 500.0f;
+    eRenderStateQueryId id = ViewID == 0 ? eRSCamera0 : eRSCamera1;
     float yaw = deg2rad(cRenderStateMan::SunYawOffset(id));
     float pitch = deg2rad(cRenderStateMan::SunPitchOffset(id));
     float sinYaw;
@@ -206,7 +206,7 @@ void cSunHalo::Process(tViewInfo& viewInfo, int view)
         EA::Math::fSinCos(yaw, sinYaw, cosYaw);
         EA::Math::fSinCos(pitch, sinPitch, cosPitch);
     }
-    const t4Matrix& m = viewInfo.mViewMat;
+    const t4Matrix& m = ViewInfo.mViewMat;
     t4Vector camPos;
     {
         // Transform the negated view offset back to world space.
@@ -240,8 +240,8 @@ void cSunHalo::Process(tViewInfo& viewInfo, int view)
     mZRect.W = 16.0f;
     mZRect.H = 16.0f;
     mZSRect = mZRect;
-    mZSRect.X = bracket(0.0f, mZSRect.X, viewInfo.mViewRect.X + viewInfo.mViewRect.W - 16.0f);
-    mZSRect.Y = bracket(0.0f, mZSRect.Y, viewInfo.mViewRect.X + viewInfo.mViewRect.H - 16.0f); // retail adds X here
+    mZSRect.X = bracket(0.0f, mZSRect.X, ViewInfo.mViewRect.X + ViewInfo.mViewRect.W - 16.0f);
+    mZSRect.Y = bracket(0.0f, mZSRect.Y, ViewInfo.mViewRect.X + ViewInfo.mViewRect.H - 16.0f); // retail adds X here
     mZDist = mScreenPosition.z;
 }
 #endif

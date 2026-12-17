@@ -14,67 +14,67 @@ INCLUDE_ASM("path/basepath", initPath__5cPathPc);
 #ifdef SKIP_ASM
 // The data starts with a list of extra blocks (type, size, contents), then the counts, the start point and
 // bounds, and the nodes and events.
-int cPath::initPath(char* data)
+int cPath::initPath(char* p)
 {
-    char* start = data;
+    char* start = p;
     populateDataWithDefaults();
     int numBlocks;
-    pathREAD_tInt32(&numBlocks, data);
-    data += 4;
+    pathREAD_tInt32(&numBlocks, p);
+    p += 4;
     for (int i = 0; i < numBlocks; i++) {
         int type;
         int size;
-        pathREAD_tInt32(&type, data);
-        data += 4;
-        pathREAD_tInt32(&size, data);
-        data += 4;
-        populateData(data, type, size);
-        data += size;
+        pathREAD_tInt32(&type, p);
+        p += 4;
+        pathREAD_tInt32(&size, p);
+        p += 4;
+        populateData(p, type, size);
+        p += size;
     }
     int value;
-    pathREAD_tInt32(&value, data);
-    data += 4;
+    pathREAD_tInt32(&value, p);
+    p += 4;
     NumNodes = value;
-    pathREAD_tInt32(&value, data);
-    data += 4;
+    pathREAD_tInt32(&value, p);
+    p += 4;
     NumEvents = value;
-    pathREAD_t3Vector(&Start, data);
-    data += sizeof(t3Vector);
-    pathREAD_t3Vector(&MinBound, data);
-    data += sizeof(t3Vector);
-    pathREAD_t3Vector(&MaxBound, data);
-    data += sizeof(t3Vector);
-    Nodes = reinterpret_cast<tPathNode*>(data);
+    pathREAD_t3Vector(&Start, p);
+    p += sizeof(t3Vector);
+    pathREAD_t3Vector(&MinBound, p);
+    p += sizeof(t3Vector);
+    pathREAD_t3Vector(&MaxBound, p);
+    p += sizeof(t3Vector);
+    Nodes = reinterpret_cast<tPathNode*>(p);
     for (int i = 0; i < NumNodes; i++) {
-        populateNode(data, &Nodes[i]);
-        data += sizeof(tPathNode);
+        populateNode(p, &Nodes[i]);
+        p += sizeof(tPathNode);
     }
-    Events = reinterpret_cast<tPathEventNode*>(data);
+    Events = reinterpret_cast<tPathEventNode*>(p);
     for (int i = 0; i < NumEvents; i++) {
-        populateEvent(data, &Events[i]);
-        data += sizeof(tPathEventNode);
+        populateEvent(p, &Events[i]);
+        p += sizeof(tPathEventNode);
     }
-    return data - start;
+    return p - start;
 }
 #endif
 
 INCLUDE_ASM("path/basepath", populateNode__5cPathPcPQ25cPath9tPathNode);
 #ifdef SKIP_ASM
-void cPath::populateNode(char* data, tPathNode* node)
+void cPath::populateNode(char* p, tPathNode* node)
 {
-    pathREAD_t3Vector(&node->Dir, data);
-    pathREAD_float(&node->Len, data + 0xC);
+    pathREAD_t3Vector(&node->Dir, p);
+    pathREAD_float(&node->Len, p + 0xC);
 }
 #endif
 
 INCLUDE_ASM("path/basepath", populateEvent__5cPathPcP14tPathEventNode);
 #ifdef SKIP_ASM
 // Reads an event: its type's ID, argument, and the stretch of the path it covers.
-void cPath::populateEvent(char* data, tPathEventNode* node)
+void cPath::populateEvent(char* p, tPathEventNode* node)
 {
     int uid;
-    pathREAD_tInt32(&uid, data);
-    data += 4;
+    pathREAD_tInt32(&uid, p);
+    p += 4;
     node->Type = PE_Null;
     for (int i = 0; i < PE_Num; i++) {
         if (kEventTypeToUID[i] == uid) {
@@ -82,11 +82,11 @@ void cPath::populateEvent(char* data, tPathEventNode* node)
             break;
         }
     }
-    pathREAD_tInt32(&node->Arg, data);
-    data += 4;
-    pathREAD_float(&node->ParamStart, data);
-    data += 4;
-    pathREAD_float(&node->ParamEnd, data);
+    pathREAD_tInt32(&node->Arg, p);
+    p += 4;
+    pathREAD_float(&node->ParamStart, p);
+    p += 4;
+    pathREAD_float(&node->ParamEnd, p);
 }
 #endif
 
@@ -95,7 +95,7 @@ INCLUDE_ASM("path/basepath", intersectPath__C5cPathRC8t4VectorR8t4VectorRfb);
 #ifdef SKIP_ASM
 // The distance along the path of the point on it nearest pos. point gets that point and dist its distance from pos
 // in x and y. With xyOnly set the search measures in x and y only.
-float cPath::intersectPath(const t4Vector& pos, t4Vector& point, float& dist, bool xyOnly) const
+float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistXY, bool is2D) const
 {
     t4Vector cur(Start, 1.0f);
     float bestDistSq = 1e37f;
@@ -105,36 +105,36 @@ float cPath::intersectPath(const t4Vector& pos, t4Vector& point, float& dist, bo
     for (int i = 0; i < NumNodes; i++) {
         t4Vector dir(Nodes[i].Dir, 0.0f);
         float len = Nodes[i].Len;
-        t4Vector diff = pos - cur;
+        t4Vector diff = cursor - cur;
         float along;
-        if (xyOnly) {
+        if (is2D) {
             along = diff.x * dir.x + diff.y * dir.y;
         } else {
             along = diff * dir;
         }
         float t = bracket(0.0f, along, len);
         t4Vector nearest = cur + dir * t;
-        diff = pos - nearest;
+        diff = cursor - nearest;
         float sq;
-        if (xyOnly) {
+        if (is2D) {
             sq = diff.x * diff.x + diff.y * diff.y;
         } else {
             sq = diff * diff;
         }
         if (sq < bestDistSq) {
             bestDistSq = sq;
-            if (xyOnly) {
+            if (is2D) {
                 distSq = sq;
             } else {
                 distSq = diff.x * diff.x + diff.y * diff.y;
             }
             param = total + t;
-            point = nearest;
+            iPos = nearest;
         }
         cur += dir * len;
         total += len;
     }
-    dist = EA::Math::fSqrt(distSq);
+    iDistXY = EA::Math::fSqrt(distSq);
     return param;
 }
 #endif
@@ -145,21 +145,21 @@ INCLUDE_ASM("path/basepath", intersectPath__C5cPathRC8t4VectorR8t4VectorRfR18tPa
 // As the other intersectPath, but resumes from info (the last result) when it holds a node, and stores the
 // segment the nearest point is on back into it. A resumed search stops at the first segment whose nearest point
 // is inside it, or once it is more than 3000 units past where it started.
-float cPath::intersectPath(const t4Vector& pos, t4Vector& point, float& dist, tPathIntersectInfo& info,
-                           bool xyOnly) const
+float cPath::intersectPath(const t4Vector& cursor, t4Vector& iPos, float& iDistXY, tPathIntersectInfo& pi,
+                           bool is2D) const
 {
     float bestDistSq = 1e37f;
     float param = 0.0f;
     float distSq = 0.0f;
-    bool resume = info.NodeID >= 0;
+    bool resume = pi.NodeID >= 0;
     t4Vector cur;
     float total;
     float limit;
     int i;
     if (resume) {
-        total = info.Param;
-        i = info.NodeID;
-        cur = info.Pos;
+        total = pi.Param;
+        i = pi.NodeID;
+        cur = pi.Pos;
         limit = total + 3000.0f;
     } else {
         i = 0;
@@ -170,34 +170,34 @@ float cPath::intersectPath(const t4Vector& pos, t4Vector& point, float& dist, tP
     for (; i < NumNodes; i++) {
         t4Vector dir(Nodes[i].Dir, 0.0f);
         float len = Nodes[i].Len;
-        t4Vector diff = pos - cur;
+        t4Vector diff = cursor - cur;
         float along;
-        if (xyOnly) {
+        if (is2D) {
             along = diff.x * dir.x + diff.y * dir.y;
         } else {
             along = diff * dir;
         }
         float t = bracket(0.0f, along, len);
         t4Vector nearest = cur + dir * t;
-        diff = pos - nearest;
+        diff = cursor - nearest;
         float sq;
-        if (xyOnly) {
+        if (is2D) {
             sq = diff.x * diff.x + diff.y * diff.y;
         } else {
             sq = diff * diff;
         }
         if (sq < bestDistSq) {
             bestDistSq = sq;
-            if (xyOnly) {
+            if (is2D) {
                 distSq = sq;
             } else {
                 distSq = diff.x * diff.x + diff.y * diff.y;
             }
             param = total + t;
-            point = nearest;
-            info.Pos = cur;
-            info.Param = total;
-            info.NodeID = i;
+            iPos = nearest;
+            pi.Pos = cur;
+            pi.Param = total;
+            pi.NodeID = i;
             if (resume && t == along) {
                 break;
             }
@@ -208,7 +208,7 @@ float cPath::intersectPath(const t4Vector& pos, t4Vector& point, float& dist, tP
         cur += dir * len;
         total += len;
     }
-    dist = EA::Math::fSqrt(distSq);
+    iDistXY = EA::Math::fSqrt(distSq);
     return param;
 }
 #endif

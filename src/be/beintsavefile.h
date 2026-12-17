@@ -17,8 +17,8 @@ public:
     char* generateSaveGame();
     char* generateSaveProfile(int player);
     // Both return false when the data fails its CRC check.
-    bool loadSaveGame(char* data);
-    bool loadSaveProfile(char* data, int player);
+    bool loadSaveGame(char* buffer);
+    bool loadSaveProfile(char* buffer, int iProfile);
     void releaseBuffer();
     void releaseReplayBuffer();
     char* getReplayBuffer();

@@ -76,35 +76,35 @@ void cFEAsyncManager::UnloadAll()
 INCLUDE_ASM("fe/feasyncfile", Load3PeakPic__15cFEAsyncManagerib);
 #ifdef SKIP_ASM
 // Asks for the picture of the three peaks.
-void cFEAsyncManager::Load3PeakPic(int fileNum, bool isAsync)
+void cFEAsyncManager::Load3PeakPic(int pos, bool useAsync)
 {
-    sprintf(fileList[fileNum].fileName, "%s%s", gMap_3PeakFilename, ".ssh");
-    fileList[fileNum].useAsync = isAsync;
-    SetFileStatus(fileNum, 1);
+    sprintf(fileList[pos].fileName, "%s%s", gMap_3PeakFilename, ".ssh");
+    fileList[pos].useAsync = useAsync;
+    SetFileStatus(pos, 1);
 }
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", Load1PeakPic__15cFEAsyncManageriib);
 #ifdef SKIP_ASM
 // Asks for the picture of one peak.
-void cFEAsyncManager::Load1PeakPic(int peak, int fileNum, bool isAsync)
+void cFEAsyncManager::Load1PeakPic(int peak, int pos, bool useAsync)
 {
-    sprintf(fileList[fileNum].fileName, "%s%s", gMap_1PeakFilenames[peak], ".ssh");
-    fileList[fileNum].useAsync = isAsync;
-    SetFileStatus(fileNum, 1);
+    sprintf(fileList[pos].fileName, "%s%s", gMap_1PeakFilenames[peak], ".ssh");
+    fileList[pos].useAsync = useAsync;
+    SetFileStatus(pos, 1);
 }
 #endif
 
 INCLUDE_ASM("fe/feasyncfile", LoadLocationPic__15cFEAsyncManager13eBELocationIDib);
 #ifdef SKIP_ASM
 // Asks for the map picture of a location; a negative location does nothing.
-void cFEAsyncManager::LoadLocationPic(eBELocationID location, int fileNum, bool isAsync)
+void cFEAsyncManager::LoadLocationPic(eBELocationID locID, int pos, bool useAsync)
 {
-    if (location >= 0) {
+    if (locID >= 0) {
         cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
-        sprintf(fileList[fileNum].fileName, "%s%s%s", "|", mission->getPictureFileName(location), ".ssh");
-        fileList[fileNum].useAsync = isAsync;
-        SetFileStatus(fileNum, 1);
+        sprintf(fileList[pos].fileName, "%s%s%s", "|", mission->getPictureFileName(locID), ".ssh");
+        fileList[pos].useAsync = useAsync;
+        SetFileStatus(pos, 1);
     }
 }
 #endif

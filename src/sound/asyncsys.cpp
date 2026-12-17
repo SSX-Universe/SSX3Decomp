@@ -11,7 +11,7 @@ INCLUDE_ASM("sound/asyncsys", DoCancel__9cAsyncSysb);
 #ifdef SKIP_ASM
 // Takes the current request off the queues and cancels its file operation if one is running; with bAll the
 // waiting requests are dropped too. Then the next load is started.
-void cAsyncSys::DoCancel(bool bAll)
+void cAsyncSys::DoCancel(bool cancelAll)
 {
     // The first pop is written out (retail does not lay it out like the inline Pop used for the other three).
     int userHandle = -1;
@@ -51,7 +51,7 @@ void cAsyncSys::DoCancel(bool bAll)
         }
         }
     }
-    if (bAll) {
+    if (cancelAll) {
         mUserHandle.Clear();
         mFilenameIndex.Clear();
         mMemType.Clear();
@@ -83,11 +83,11 @@ cAsyncSys::~cAsyncSys()
 
 INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Init__9cAsyncSysUii);
 #ifdef SKIP_ASM
-void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memFlags)
+void cAsyncSys::ASYNCSYS_Init(unsigned int bufferSize, int memType)
 {
     if (bufferSize) {
         mBufferSize = bufferSize;
-        mpBuffer = new ("AsyncSysBuffer", memFlags, 0) char[bufferSize];
+        mpBuffer = new ("AsyncSysBuffer", memType, 0) char[bufferSize];
     }
 }
 #endif
@@ -168,16 +168,16 @@ INCLUDE_ASM("sound/asyncsys", ASYNCSYS_Cancel__9cAsyncSysi);
 #ifdef SKIP_ASM
 // Cancels every request of userHandle: the running one through DoCancel, the waiting ones by cycling the queues
 // once and dropping their entries.
-void cAsyncSys::ASYNCSYS_Cancel(int userHandle)
+void cAsyncSys::ASYNCSYS_Cancel(int bankID)
 {
-    if (mBusy && mUserHandle.Peek() == userHandle) {
+    if (mBusy && mUserHandle.Peek() == bankID) {
         DoCancel(false);
         return;
     }
     int count = mUserHandle.Used();
     for (int i = 0; i < count; i++) {
         int handle = mUserHandle.Pop();
-        if (handle == userHandle) {
+        if (handle == bankID) {
             mFilenameIndex.Pop();
             mMemType.Pop();
             mMainMemFlags.Pop();

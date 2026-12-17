@@ -40,7 +40,7 @@ struct tLightCacheEntry {
 // are declared.
 class cWorldLightMan {
 public:
-    cWorldLightMan(cBXNash* nash);
+    cWorldLightMan(cBXNash* pNash);
     ~cWorldLightMan();
     void initLightCache();
     void purgeLightCache();
@@ -49,15 +49,15 @@ public:
     tLightCacheEntry* evictHashTableEntry(int tick);
     // False when position is out of the light's range. cosAngle, if wanted, is the cosine between the
     // light's direction and the direction from the light to position.
-    bool CalcLightDist(const t4Vector* position, const tLightRecord* light, float* distance,
-                       float* invDistance, float* cosAngle);
+    bool CalcLightDist(const t4Vector* pPos, const tLightRecord* pLight, float* pfDist,
+                       float* pfInvDist, float* pfCosAngle);
     // A free overlap node, else the one last used before tick (PSP name; inlined there, so not in its map).
     tOverlapListNode* evictOverlapNode(int tick);
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, cIrradiance* irradiance, int maxLights);
     // The lighting of an instance, cached by its resource ID: the entry is made or refreshed when the instance has
     // moved (refresh), then the lights near it are added to its irradiance. Unnamed on the PSP.
     cIrradiance* getRealTimeLights(tInstanceRecord* instance, bool refresh);
-    float GetIntensity(const t4Vector& position, const tLightRecord& light);
+    float GetIntensity(const t4Vector& P, const tLightRecord& Light);
     // Fills lights with the maxLights (at most 32) strongest lights at position, strongest first.
     void IntersectLights(const t4Vector& position, cOverlapList* overlapList, tLightRecord** lights, int maxLights);
 

@@ -195,29 +195,29 @@ struct tParticleData;
 struct tCollideInfo;
 class cMoveNode : public cInstanceNode {
 public:
-    cMoveNode(const int id, tObjNodeType type, tInstanceRecord* instance);
-    cMoveNode(const int id, cBxReplayFrame* data);
+    cMoveNode(const int bucket, tObjNodeType type, tInstanceRecord* inst);
+    cMoveNode(const int bucket, cBxReplayFrame* data);
     virtual ~cMoveNode();
 
-    void addParticle(tAddParticleData* data);
-    void addPosition(const t4Vector& position);
-    void addSpline(const tAddSplineData& data);
+    void addParticle(tAddParticleData* pdata);
+    void addPosition(const t4Vector& offset);
+    void addSpline(const tAddSplineData& sdata);
     void addDynamicParticle(tParticleData* data, int mesh, const t4Vector& offset);
-    void addMagnet(const t4Matrix& transform, float radius, float strength);
-    void addParent(tInstanceRecord* parent, int mesh, const t4Vector& offset);
-    void addUVScroll(const tAddUVScrollData& data);
-    void addTexFlip(const tAddTexFlipData& data);
-    void addBoost(const tAddBoostData& data);
-    void addHalo(const tAddHaloData& data);
+    void addMagnet(const t4Matrix& mat, float radius, float speed);
+    void addParent(tInstanceRecord* parentinst, int mesh, const t4Vector& offset);
+    void addUVScroll(const tAddUVScrollData& udata);
+    void addTexFlip(const tAddTexFlipData& tdata);
+    void addBoost(const tAddBoostData& adata);
+    void addHalo(const tAddHaloData& hdata);
     void addRailModifier(cRailModifier* modifier);
-    void addRail(const tAddRailData& data);
+    void addRail(const tAddRailData& rdata);
     void addAvaSpline(tInstanceRecord* instance); // the argument is unused
-    void addRoller(const tAddRollerData& data, const tIntersectInfo* intersect, const tCollideInfo* collide);
-    void transferFromOld(cInstanceNode* oldNode);
-    void addPosition(const t4Matrix& transform);
-    void onCollide(const tCollideInfo* collide, const tIntersectInfo* intersect, cBeing* being);
-    virtual int incFocusCount(tInstanceRecord* instance);
-    virtual int decFocusCount(tInstanceRecord* instance);
+    void addRoller(const tAddRollerData& rdata, const tIntersectInfo* ii, const tCollideInfo* ci);
+    void transferFromOld(cInstanceNode* pOldNode);
+    void addPosition(const t4Matrix& mat);
+    void onCollide(const tCollideInfo* tc, const tIntersectInfo* ti, cBeing* pBeing);
+    virtual int incFocusCount(tInstanceRecord* pInst);
+    virtual int decFocusCount(tInstanceRecord* pInst);
     void addFade(const tAddFadeData& data);
     void addDebounce(const tAddDebounceData& data);
     void addModifierBlock();
@@ -239,15 +239,15 @@ public:
     void remHaloModifier();
     void remEffectModifier();
     void fadeEffectModifier();
-    int intersect(cWorldIntersectType& type, tIntersectInfo* info, int mesh, int flags);
-    void transferEffectModifier(cMoveNode* node);
+    int intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags);
+    void transferEffectModifier(cMoveNode* oldNode);
     bool shouldRebound();
     bool hasFocusCount() const;
     int getFocusCount() const;
     void postUpdateModifierBlock();
-    void updateIntersectInfo(tIntersectInfo& info);
-    void setDebounce(float time);
-    void addSpline(const tAddMultiSplineData& data);
+    void updateIntersectInfo(tIntersectInfo& intInfo);
+    void setDebounce(float seconds);
+    void addSpline(const tAddMultiSplineData& sdata);
     void addUVScrollModifier(cUVScrollModifier* modifier);
     void addTexFlipModifier(cTexFlipModifier* modifier);
     void addPhysicsModifier(cPhysicsModifier* modifier);
@@ -256,9 +256,9 @@ public:
 
     // cInstanceNode slots 24 and 25.
     virtual const t4Matrix* getRootTransform();
-    virtual const t4Matrix* getRootTransform(tInstanceRecord* instance);
-    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* instance);
-    virtual void signal(int signal, float value);
+    virtual const t4Matrix* getRootTransform(tInstanceRecord* inst);
+    virtual const t4Matrix* getInstAnimMats(tInstanceRecord* inst);
+    virtual void signal(int signal, float arg);
     virtual void update();
     virtual void render();
     virtual bool hasBoundBox();
@@ -271,7 +271,7 @@ public:
     virtual void updateRootTransform();
     virtual bool isMoveNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
-    virtual void applyForce(const tIntersectInfo& info, const t4Vector& force);
+    virtual void applyForce(const tIntersectInfo& intInfo, const t4Vector& force);
 
     /* 0x1C */ tModifierBlock* ModifierBlock;
     /* 0x20 */ int Debounce;
@@ -283,8 +283,8 @@ public:
 class cObjectNode : public cMoveNode {
 public:
     virtual ~cObjectNode();
-    cObjectNode(const int id, tInstanceRecord* instance, int solid, bool forceVisible);
-    cObjectNode(const int id, cBxReplayFrame* data);
+    cObjectNode(const int bucket, tInstanceRecord* pInst, int solid, bool forceVisible);
+    cObjectNode(const int bucket, cBxReplayFrame* data);
     virtual void writeToReplayFrame(cBxReplayFrame* data);
 };
 

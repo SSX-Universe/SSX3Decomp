@@ -6,10 +6,10 @@
 INCLUDE_ASM("inline/wscriptcache_3ADC50", getWScriptScript__C18cWScriptCacheEntryUi);
 #ifdef SKIP_ASM
 // The script at index in the script table, once the data is resolved (the PSP asserts on the header and the index).
-const char* cWScriptCacheEntry::getWScriptScript(unsigned int index) const
+const char* cWScriptCacheEntry::getWScriptScript(unsigned int scriptIndex) const
 {
     if (mState == 3) {
-        return mpScriptHeader->WScriptScriptHeaders[index];
+        return mpScriptHeader->WScriptScriptHeaders[scriptIndex];
     }
     return 0;
 }

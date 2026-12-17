@@ -9,9 +9,9 @@ INCLUDE_ASM("intersect/worldinttypes", gIsPointInsideTri__FRC8t4VectorN30f);
 #ifdef SKIP_ASM
 // Whether point lies inside the triangle a, b, c (VU0 micro subroutine 0x6E0). epsilon isn't passed to the micro
 // code.
-bool gIsPointInsideTri(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& point, float epsilon)
+bool gIsPointInsideTri(const t4Vector& p1, const t4Vector& p2, const t4Vector& p3, const t4Vector& cen, float eps)
 {
-    return vu0Micro6E0(a, b, c, point) != 0;
+    return vu0Micro6E0(p1, p2, p3, cen) != 0;
 }
 #endif
 
@@ -20,10 +20,10 @@ INCLUDE_ASM("intersect/worldinttypes", IsPatchInt__19cWorldIntersectTypePC12tPat
 // Sets a cell's bounding box from its four corners on first use (1.0e10 = not built), as a VU0 componentwise max and
 // min (gGenPatchMinMax in the PSP build). The box is written through two "=m" outputs: with two outputs the corner
 // pointers count as used twice, which is what gives retail's register allocation in IsPatchInt.
-static inline void gGenPatchMinMax(tAIFwdInfo* cell, const t4Vector* v00, const t4Vector* v10, const t4Vector* v01,
-                                   const t4Vector* v11)
+static inline void gGenPatchMinMax(tAIFwdInfo* info, const t4Vector* v0, const t4Vector* v1, const t4Vector* v2,
+                                   const t4Vector* v3)
 {
-    if (cell->mMin.x != 1.0e10f) {
+    if (info->mMin.x != 1.0e10f) {
         return;
     }
     asm("lqc2 $vf2, 0x0(%2)\n"
@@ -38,8 +38,8 @@ static inline void gGenPatchMinMax(tAIFwdInfo* cell, const t4Vector* v00, const 
         "vmini.xyzw $vf7, $vf7, $vf9\n"
         "sqc2 $vf6, %0\n"
         "sqc2 $vf7, %1"
-        : "=m"(cell->mMax), "=m"(cell->mMin)
-        : "r"(v00), "r"(v10), "r"(v01), "r"(v11)
+        : "=m"(info->mMax), "=m"(info->mMin)
+        : "r"(v0), "r"(v1), "r"(v2), "r"(v3)
         : "memory");
 }
 
@@ -78,19 +78,19 @@ static inline float TriangleNormal(t4Vector* out, const t4Vector* a, const t4Vec
 
 // Builds a cell's triangle normal on first use (1.0e10 = not built); 1.0e11 marks a degenerate triangle
 // (gGenPatchNormal in the PSP build).
-static inline void gGenPatchNormal(t4Vector& n, const t4Vector* a, const t4Vector* b, const t4Vector* c)
+static inline void gGenPatchNormal(t4Vector& norm, const t4Vector* v0, const t4Vector* v1, const t4Vector* v2)
 {
-    if (n.x == 1.0e10f) {
-        if (10.0f < TriangleNormal(&n, a, b, c)) {
-            n.x = 1.0e11f;
+    if (norm.x == 1.0e10f) {
+        if (10.0f < TriangleNormal(&norm, v0, v1, v2)) {
+            norm.x = 1.0e11f;
         }
     }
 }
 
 // Intersects the test with a patch's cached triangles, trying the hint's cell first; fills in the hit point,
 // normal, distance and the patch's (u, v) at the hit.
-bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff, t4Vector& point, t4Vector& normal,
-                                     float& dist, t2Vector& uv, tIntHint* hint)
+bool cWorldIntersectType::IsPatchInt(const tPatchRecord* pPatch, tAIFwdDiff* pFwdDiff, t4Vector& ipos, t4Vector& inorm,
+                                     float& param, t2Vector& uv, tIntHint* hint)
 {
     int rowStep;
     int step;
@@ -106,7 +106,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         cells = 3;
         uvScale = 0.33333334f;
         uvOffset = 0.16666667f;
-        cell = &diff->mLowInfo[0][0];
+        cell = &pFwdDiff->mLowInfo[0][0];
     } else {
         step = 1;
         rowStep = 1;
@@ -114,16 +114,16 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         cells = 9;
         uvScale = 0.11111111f;
         uvOffset = 0.055555556f;
-        cell = &diff->mInfo[0][0];
+        cell = &pFwdDiff->mInfo[0][0];
     }
-    if (hint && hint->mPatch == patch && hint->mPrecision == mPrecision) {
+    if (hint && hint->mPatch == pPatch && hint->mPrecision == mPrecision) {
         tAIFwdInfo* cachedCell;
         if (hint->mPrecision == kIntPrecision_Low) {
-            cachedCell = &diff->mLowInfo[hint->mU][hint->mV];
+            cachedCell = &pFwdDiff->mLowInfo[hint->mU][hint->mV];
         } else {
-            cachedCell = &diff->mInfo[hint->mU][hint->mV];
+            cachedCell = &pFwdDiff->mInfo[hint->mU][hint->mV];
         }
-        const t4Vector* v00 = &diff->mVertex[hint->mU * rowStep][hint->mV * step];
+        const t4Vector* v00 = &pFwdDiff->mVertex[hint->mU * rowStep][hint->mV * step];
         const t4Vector* v10 = v00 + step * 10;
         const t4Vector* v01 = v00 + step;
         const t4Vector* v11 = v10 + step;
@@ -132,11 +132,11 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
             gGenPatchNormal(cachedCell->mNorm0, v11, v10, v01);
             if (cachedCell->mNorm0.x != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm0 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, point, normal, dist)) {
+                    IsTriInt(*v11, *v10, *v01, cachedCell->mNorm0, ipos, inorm, param)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
-                        IntersectSubPatch(patch, u, v, point, normal, dist);
+                        IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                     }
                     uv.x = u;
                     uv.y = v;
@@ -147,11 +147,11 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
             gGenPatchNormal(cachedCell->mNorm1, v01, v10, v00);
             if (cachedCell->mNorm1.x != 1.0e11f) {
                 if ((!useRejectNormal || cachedCell->mNorm1 * rejectNormal <= 0.8f) &&
-                    IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, point, normal, dist)) {
+                    IsTriInt(*v01, *v10, *v00, cachedCell->mNorm1, ipos, inorm, param)) {
                     float u = hint->mU * uvScale + uvOffset;
                     float v = hint->mV * uvScale + uvOffset;
                     if (mPrecision == kIntPrecision_High) {
-                        IntersectSubPatch(patch, u, v, point, normal, dist);
+                        IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                     }
                     uv.x = u;
                     uv.y = v;
@@ -161,7 +161,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
         }
         hint->Clear();
     }
-    const t4Vector* v00 = &diff->mVertex[0][0];
+    const t4Vector* v00 = &pFwdDiff->mVertex[0][0];
     for (int i = 0; i < cells; i++) {
         const t4Vector* v10 = v00 + step * 10;
         const t4Vector* v01 = v00 + step;
@@ -172,16 +172,16 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 gGenPatchNormal(cell->mNorm0, v11, v10, v01);
                 if (cell->mNorm0.x != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm0 * rejectNormal <= 0.8f) &&
-                        IsTriInt(*v11, *v10, *v01, cell->mNorm0, point, normal, dist)) {
+                        IsTriInt(*v11, *v10, *v01, cell->mNorm0, ipos, inorm, param)) {
                         float u = i * uvScale + uvOffset;
                         float v = j * uvScale + uvOffset;
                         if (mPrecision == kIntPrecision_High) {
-                            IntersectSubPatch(patch, u, v, point, normal, dist);
+                            IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                         }
                         uv.x = u;
                         uv.y = v;
                         if (hint) {
-                            hint->mPatch = patch;
+                            hint->mPatch = pPatch;
                             hint->mU = i;
                             hint->mV = j;
                             hint->mFirstTri = true;
@@ -193,16 +193,16 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
                 gGenPatchNormal(cell->mNorm1, v01, v10, v00);
                 if (cell->mNorm1.x != 1.0e11f) {
                     if ((!useRejectNormal || cell->mNorm1 * rejectNormal <= 0.8f) &&
-                        IsTriInt(*v01, *v10, *v00, cell->mNorm1, point, normal, dist)) {
+                        IsTriInt(*v01, *v10, *v00, cell->mNorm1, ipos, inorm, param)) {
                         float u = i * uvScale + uvOffset;
                         float v = j * uvScale + uvOffset;
                         if (mPrecision == kIntPrecision_High) {
-                            IntersectSubPatch(patch, u, v, point, normal, dist);
+                            IntersectSubPatch(pPatch, u, v, ipos, inorm, param);
                         }
                         uv.x = u;
                         uv.y = v;
                         if (hint) {
-                            hint->mPatch = patch;
+                            hint->mPatch = pPatch;
                             hint->mU = i;
                             hint->mV = j;
                             hint->mFirstTri = false;
@@ -227,7 +227,7 @@ bool cWorldIntersectType::IsPatchInt(const tPatchRecord* patch, tAIFwdDiff* diff
 INCLUDE_ASM("intersect/worldinttypes", IsMeshInt__19cWorldIntersectTypeP14tPolyModelMeshbP14tIntersectInfoi);
 #ifdef SKIP_ASM
 // Tests a mesh's faces (directly up to ten, else by ten-face bound boxes) and records each hit.
-int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectInfo* info, int max)
+int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool is2Sided, tIntersectInfo* ti, int num)
 {
     int numHits = 0;
     float t;
@@ -241,13 +241,13 @@ int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectIn
                 t4Vector point;
                 t4Vector hitNormal;
                 bool hit;
-                if (flag) {
+                if (is2Sided) {
                     hit = Is2SidedTriInt(v0, v1, v2, normal, point, hitNormal, t);
                 } else {
                     hit = IsTriInt(v0, v1, v2, normal, point, hitNormal, t);
                 }
                 if (hit) {
-                    tIntersectInfo* out = &info[numHits];
+                    tIntersectInfo* out = &ti[numHits];
                     out->Init();
                     out->Ipos = point;
                     out->Inorm = hitNormal;
@@ -275,13 +275,13 @@ int cWorldIntersectType::IsMeshInt(tPolyModelMesh* mesh, bool flag, tIntersectIn
                     t4Vector point;
                     t4Vector hitNormal;
                     bool hit;
-                    if (flag) {
+                    if (is2Sided) {
                         hit = Is2SidedTriInt(v0, v1, v2, normal, point, hitNormal, t);
                     } else {
                         hit = IsTriInt(v0, v1, v2, normal, point, hitNormal, t);
                     }
                     if (hit) {
-                        tIntersectInfo* out = &info[numHits];
+                        tIntersectInfo* out = &ti[numHits];
                         out->Init();
                         out->Ipos = point;
                         out->Inorm = hitNormal;

@@ -13,7 +13,7 @@ char D_004A3768[] = "mDelay";
 INCLUDE_ASM("sound/sndplayopts", __12cSndPlayOptsi14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 // Allocates the four levels of every option, then fills the default options from the sound library's defaults.
-cSndPlayOpts::cSndPlayOpts(eSOUNDDEF_MODE mode) : cSoundSys(mode)
+cSndPlayOpts::cSndPlayOpts(eSOUNDDEF_MODE audioMode) : cSoundSys(audioMode)
 {
     mInst = -1;
     mCurrent = new ("mCurrent", 0, 0) SNDPLAYOPTS[4];
@@ -88,13 +88,13 @@ cSndPlayOpts::~cSndPlayOpts()
 
 INCLUDE_ASM("sound/sndplayopts", OPTS_Radius__12cSndPlayOptsff);
 #ifdef SKIP_ASM
-void cSndPlayOpts::OPTS_Radius(float radius, float vanish)
+void cSndPlayOpts::OPTS_Radius(float Dist, float Vanish)
 {
-    mRadius[mInst] = radius;
-    if (vanish < 0.0f) {
-        mVanish[mInst] = radius;
+    mRadius[mInst] = Dist;
+    if (Vanish < 0.0f) {
+        mVanish[mInst] = Dist;
     } else {
-        mVanish[mInst] = vanish;
+        mVanish[mInst] = Vanish;
     }
 }
 #endif

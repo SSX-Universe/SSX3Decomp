@@ -14,31 +14,31 @@
 
 INCLUDE_ASM("object/splinemodifier", __15cSplineModifierRC14tAddSplineData);
 #ifdef SKIP_ASM
-cSplineModifier::cSplineModifier(const tAddSplineData& data)
+cSplineModifier::cSplineModifier(const tAddSplineData& sdata)
 {
     Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
     State.Radius = 0.0f;
-    State.SequenceType = data.Sequence;
-    State.OrientType = data.Orient;
-    State.HeadTweak = deg2rad(data.Heading);
-    State.Force = data.Force * 100.0f;
-    State.ForceTime = data.ForceTime;
-    Spline.init(data.SplineId);
-    setSpeed(data.Speed);
-    if (data.Speed >= 0.0f) {
+    State.SequenceType = sdata.Sequence;
+    State.OrientType = sdata.Orient;
+    State.HeadTweak = deg2rad(sdata.Heading);
+    State.Force = sdata.Force * 100.0f;
+    State.ForceTime = sdata.ForceTime;
+    Spline.init(sdata.SplineId);
+    setSpeed(sdata.Speed);
+    if (sdata.Speed >= 0.0f) {
         State.OffsetDistance = 0.0f;
     } else {
         State.OffsetDistance = Spline.getLength();
     }
-    State.Start = data.Start != 0;
+    State.Start = sdata.Start != 0;
     State.Complete = false;
-    if (data.StartDistance != 0.0f) {
-        State.OffsetDistance = data.StartDistance;
+    if (sdata.StartDistance != 0.0f) {
+        State.OffsetDistance = sdata.StartDistance;
     }
-    State.OffsetDistance += AIfrand(-1.0f, 1.0f) * data.RandomDistance;
+    State.OffsetDistance += AIfrand(-1.0f, 1.0f) * sdata.RandomDistance;
     if (State.OffsetDistance < 0.0f || State.OffsetDistance > Spline.getLength()) {
         State.OffsetDistance = 0.0f;
     }
@@ -167,7 +167,7 @@ INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__15cSplineModifierR14tI
 #ifdef SKIP_ASM
 // 99.08%: one vector copy pair in the other order (see docs/problematic_functions.md).
 // Adds the motion of the spline at the hit point to the hit's velocity and spin.
-void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
+void cSplineModifier::updateIntersectInfo(tIntersectInfo& intInfo)
 {
     cSplineModifierState& state = State;
     if (state.Start && !state.Complete) {
@@ -185,9 +185,9 @@ void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
         angVel.y = pitch * State.Velocity;
         angVel.w = 0.0f;
         angVel = Transform * angVel;
-        t4Vector offset = info.Ipos - Pos;
-        info.Ivel += velocity + offset % angVel;
-        info.Iangvel += angVel;
+        t4Vector offset = intInfo.Ipos - Pos;
+        intInfo.Ivel += velocity + offset % angVel;
+        intInfo.Iangvel += angVel;
     }
 }
 #endif
@@ -195,10 +195,10 @@ void cSplineModifier::updateIntersectInfo(tIntersectInfo& info)
 INCLUDE_ASM("object/splinemodifier", signal__15cSplineModifierif);
 #ifdef SKIP_ASM
 // Signal 400 sets the speed, 401 restarts the spline, 402 reverses the direction; each one restarts it.
-void cSplineModifier::signal(int signal, float value)
+void cSplineModifier::signal(int signal, float arg)
 {
     if (signal == 400) {
-        setSpeed(value);
+        setSpeed(arg);
         State.Complete = false;
         State.Start = true;
     } else if (signal == 401) {
@@ -223,29 +223,29 @@ void cSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/splinemodifier", __20cMultiSplineModifierRC19tAddMultiSplineDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-cMultiSplineModifier::cMultiSplineModifier(const tAddMultiSplineData& data, tInstanceRecord* instance)
+cMultiSplineModifier::cMultiSplineModifier(const tAddMultiSplineData& sdata, tInstanceRecord* inst)
 {
-    Instance = instance;
+    Instance = inst;
     Spline.SplineId.m_uiRID = 0xFFFFFFFF;
     Spline.Seg = 0;
     Spline.SegNum = 0;
     Spline.Length = 0.0f;
     Radius = 0.0f;
-    NumModels = data.NumModels;
-    OrientType = data.Orient;
-    HeadTweak = deg2rad(data.Heading);
-    Spline.init(data.SplineId);
-    setSpeed(data.Speed);
+    NumModels = sdata.NumModels;
+    OrientType = sdata.Orient;
+    HeadTweak = deg2rad(sdata.Heading);
+    Spline.init(sdata.SplineId);
+    setSpeed(sdata.Speed);
     // Backwards movement starts at the far end.
-    if (data.Speed >= 0.0f) {
+    if (sdata.Speed >= 0.0f) {
         OffsetDistance = 0.0f;
     } else {
         OffsetDistance = Spline.Length;
     }
-    DrawPath = data.DrawSpline != 0;
-    Colour = tARGB(data.ColourA, data.ColourR, data.ColourG, data.ColourB);
-    if (data.StartDistance != 0.0f) {
-        OffsetDistance = data.StartDistance;
+    DrawPath = sdata.DrawSpline != 0;
+    Colour = tARGB(sdata.ColourA, sdata.ColourR, sdata.ColourG, sdata.ColourB);
+    if (sdata.StartDistance != 0.0f) {
+        OffsetDistance = sdata.StartDistance;
     }
     if (OffsetDistance < 0.0f || OffsetDistance > Spline.Length) {
         OffsetDistance = 0.0f;
@@ -443,7 +443,7 @@ void cMultiSplineModifier::updateOverlapSystem()
 
 INCLUDE_ASM("object/splinemodifier", incFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
-int cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
+int cMultiSplineModifier::incFocusCount(tInstanceRecord* inst)
 {
     return ++FocusCount;
 }
@@ -451,7 +451,7 @@ int cMultiSplineModifier::incFocusCount(tInstanceRecord* instance)
 
 INCLUDE_ASM("object/splinemodifier", decFocusCount__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
-int cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
+int cMultiSplineModifier::decFocusCount(tInstanceRecord* inst)
 {
     return --FocusCount;
 }
@@ -460,15 +460,15 @@ int cMultiSplineModifier::decFocusCount(tInstanceRecord* instance)
 INCLUDE_ASM("object/splinemodifier", getRootTransform__20cMultiSplineModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
 // The modifier's own instance takes its node's root transform; the other instances keep their placed one.
-const t4Matrix* cMultiSplineModifier::getRootTransform(tInstanceRecord* instance)
+const t4Matrix* cMultiSplineModifier::getRootTransform(tInstanceRecord* inst)
 {
     if (RootTransformDirty) {
         updateRootTransform();
     }
-    if (instance == Instance) {
-        return instance->m_pActiveNode->getRootTransform();
+    if (inst == Instance) {
+        return inst->m_pActiveNode->getRootTransform();
     }
-    return &instance->m_fmTransform;
+    return &inst->m_fmTransform;
 }
 #endif
 
@@ -476,15 +476,15 @@ INCLUDE_ASM("object/splinemodifier", getAnimMats__20cMultiSplineModifierP15tInst
 #ifdef SKIP_ASM
 // The modifier's own instance uses its node's animation matrices, if it has any; for the other instances the
 // node makes them from the instance's transform.
-const t4Matrix* cMultiSplineModifier::getAnimMats(tInstanceRecord* instance)
+const t4Matrix* cMultiSplineModifier::getAnimMats(tInstanceRecord* inst)
 {
-    if (instance == Instance) {
+    if (inst == Instance) {
         if (Instance->m_pActiveNode->hasAnimMats()) {
             return Instance->m_pActiveNode->getAnimMats();
         }
         return 0;
     }
-    Instance->m_pActiveNode->makeAnimMats(&instance->m_fmTransform, AnimMats);
+    Instance->m_pActiveNode->makeAnimMats(&inst->m_fmTransform, AnimMats);
     return AnimMats;
 }
 #endif
@@ -552,16 +552,16 @@ INCLUDE_ASM("object/splinemodifier", updateIntersectInfo__20cMultiSplineModifier
 // 99.98%: one vector copy pair in the other order (see docs/problematic_functions.md).
 // Adds the motion of the copy that was hit (found by its instance) to the hit's velocity and spin, the same way
 // as cSplineModifier::updateIntersectInfo.
-void cMultiSplineModifier::updateIntersectInfo(tIntersectInfo& info)
+void cMultiSplineModifier::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    int i;
-    for (i = 0; i < NumModels; i++) {
-        if (NodeInst[i] == info.Inst) {
+    int nodeNum;
+    for (nodeNum = 0; nodeNum < NumModels; nodeNum++) {
+        if (NodeInst[nodeNum] == intInfo.Inst) {
             break;
         }
     }
-    if (i < NumModels) {
-        tMultiNode* node = &Nodes[i];
+    if (nodeNum < NumModels) {
+        tMultiNode* node = &Nodes[nodeNum];
         float pitch, yaw;
         yaw = pitch = 0.0f;
         if (EA::Math::fAbs(node->Dir.x) > 0.00001f) {
@@ -576,10 +576,10 @@ void cMultiSplineModifier::updateIntersectInfo(tIntersectInfo& info)
         angVel.z = yaw * Velocity;
         angVel.y = pitch * Velocity;
         angVel.w = 0.0f;
-        angVel = NodeInst[i]->m_fmTransform * angVel;
-        t4Vector offset = info.Ipos - node->Pos;
-        info.Ivel += velocity + offset % angVel;
-        info.Iangvel += angVel;
+        angVel = NodeInst[nodeNum]->m_fmTransform * angVel;
+        t4Vector offset = intInfo.Ipos - node->Pos;
+        intInfo.Ivel += velocity + offset % angVel;
+        intInfo.Iangvel += angVel;
     }
 }
 #endif

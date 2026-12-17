@@ -44,7 +44,7 @@ void cRigidBody::updateImplicit()
 
 INCLUDE_ASM("object/rollermodifier", stepMotion__10cRigidBodyfRC8t4VectorT2);
 #ifdef SKIP_ASM
-void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& torque)
+void cRigidBody::stepMotion(float dt, const t4Vector& f, const t4Vector& t)
 {
     Pose.P += V * dt;
     {
@@ -56,8 +56,8 @@ void cRigidBody::stepMotion(float dt, const t4Vector& force, const t4Vector& tor
         q.w += step.w;
     }
     reinterpret_cast<tquat&>(Pose.Q).normalize();
-    P += force * dt;
-    L += torque * dt;
+    P += f * dt;
+    L += t * dt;
 }
 #endif
 
@@ -98,10 +98,10 @@ INCLUDE_ASM("object/rollermodifier", applyImpulse__10cRigidBodyRC8t4VectorT1);
 #ifdef SKIP_ASM
 // Adds an impulse at pos (relative to the centre of mass) to the momentum and angular momentum, and brings the
 // velocities up to date (PSP name).
-void cRigidBody::applyImpulse(const t4Vector& pos, const t4Vector& impulse)
+void cRigidBody::applyImpulse(const t4Vector& r, const t4Vector& f)
 {
-    P += impulse;
-    L += pos % impulse;
+    P += f;
+    L += r % f;
     V = InvM * P;
     W = InvMOI * L;
 }
@@ -129,14 +129,14 @@ INCLUDE_ASM("object/rollermodifier", __15cRollerModifierRC14tAddRollerDataPC14tI
 #ifdef SKIP_ASM
 // Turns a hit instance into a loose roller: takes over the instance and its sphere tree, sets up the rigid body
 // about the tree's centre of mass, flags the instance as moving and gives it the collision's kick (PSP build).
-cRollerModifier::cRollerModifier(const tAddRollerData& data, const tIntersectInfo* intersect,
-                                 const tCollideInfo* collide)
+cRollerModifier::cRollerModifier(const tAddRollerData& rdata, const tIntersectInfo* ii,
+                                 const tCollideInfo* ci)
 {
     Life = 0.0f;
-    m_pInstance = intersect->Inst;
-    SphTree = *intersect->SphTree;
-    mMass = data.Mass;
-    mElast = data.Elast;
+    m_pInstance = ii->Inst;
+    SphTree = *ii->SphTree;
+    mMass = rdata.Mass;
+    mElast = rdata.Elast;
     setM(mMass);
     COMOffset = t4Vector(SphTree.treeInfo->centerOfMass, 0.0f);
     __builtin_memcpy(&InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
@@ -154,7 +154,7 @@ cRollerModifier::cRollerModifier(const tAddRollerData& data, const tIntersectInf
     m_pInstance->m_iFlags = (m_pInstance->m_iFlags & 0xFFFFFFDF) | 0x40;
     m_pInstance->m_iFlags = (m_pInstance->m_iFlags & 0xFFFFFFFD) | 0x4;
     m_pInstance->m_iFlags |= 0x1;
-    Collision(collide, intersect);
+    Collision(ci, ii);
 }
 #endif
 
@@ -163,15 +163,15 @@ INCLUDE_ASM("object/rollermodifier", Collision__15cRollerModifierPC12tCollideInf
 // Knocks the roller away from a collision: half the hit's velocity plus an upward kick that is larger for light
 // rollers, spinning about the reflected direction (PSP name).
 // 88.83%, same behaviour: see docs/problematic_functions.md.
-void cRollerModifier::Collision(const tCollideInfo* info, const tIntersectInfo* intersect)
+void cRollerModifier::Collision(const tCollideInfo* tc, const tIntersectInfo* ti)
 {
     HitFrequency = 0.0f;
     float addZ = 5000.0f / mMass + 100.0f;
     if (addZ > 600.0f) {
         addZ = 600.0f;
     }
-    setV(info->Vel * info->Direct / 2.0f + t4Vector(0.0f, 0.0f, addZ, 0.0f));
-    setW(info->Reflect * 10.0f);
+    setV(tc->Vel * tc->Direct / 2.0f + t4Vector(0.0f, 0.0f, addZ, 0.0f));
+    setW(tc->Reflect * 10.0f);
     mKineticEnergy = getKineticEnergy();
 }
 #endif
@@ -180,12 +180,12 @@ INCLUDE_ASM("object/rollermodifier", __15cRollerModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
 // Rebuilds a roller from a replay frame: the rigid body, the node state and the instance, then the instance
 // mesh sphere tree and the body values taken from it (PSP build).
-cRollerModifier::cRollerModifier(cBxReplayFrame* frame)
+cRollerModifier::cRollerModifier(cBxReplayFrame* data)
 {
-    cRigidBody::readFromReplayFrame(frame);
+    cRigidBody::readFromReplayFrame(data);
     cRollerNodeState* state = this;
-    frame->read(reinterpret_cast<char*>(state), sizeof(cRollerNodeState));
-    m_pInstance = frame->readReplayInstance();
+    data->read(reinterpret_cast<char*>(state), sizeof(cRollerNodeState));
+    m_pInstance = data->readReplayInstance();
     SphTree = *cObjectInterface::getWorld()->getSphereTreeInfo(m_pInstance)->getMeshTree(0);
     COMOffset = t4Vector(SphTree.treeInfo->centerOfMass, 0.0f);
     __builtin_memcpy(&InvBodyMOI, SphTree.treeInfo->invMomentOfInertia, sizeof(InvBodyMOI));
@@ -279,10 +279,10 @@ void cRollerModifier::updateRootTransform() {}
 
 INCLUDE_ASM("object/rollermodifier", translateMe__15cRollerModifierRC8t4Vector);
 #ifdef SKIP_ASM
-void cRollerModifier::translateMe(const t4Vector& offset)
+void cRollerModifier::translateMe(const t4Vector& off)
 {
-    Pose.P += offset;
-    SphTree.MoveOffset(offset);
+    Pose.P += off;
+    SphTree.MoveOffset(off);
 }
 #endif
 

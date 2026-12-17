@@ -12,7 +12,7 @@
 class cUISlider : public cUIThing {
 public:
     cUISlider() : cUIThing(0, 0) {}
-    cUISlider(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    cUISlider(cUIScreen* pScreen, cUIThing* pParent) : cUIThing(pScreen, pParent) // PSP name
     {
         mValue = 0;
         mNumValues = 0;
@@ -21,12 +21,12 @@ public:
         mpObjBackground = 0;
         mpObjKnob = 0;
     }
-    void setBackgroundObject(cUIThing* object) { mpObjBackground = object; } // PSP name
-    void setKnobObject(cUIThing* object) { mpObjKnob = object; }             // PSP name
+    void setBackgroundObject(cUIThing* pObject) { mpObjBackground = pObject; } // PSP name
+    void setKnobObject(cUIThing* pObject) { mpObjKnob = pObject; }             // PSP name
     virtual ~cUISlider();
     virtual char getType() { return 0x16; }
-    virtual void setUIData(tUIBaseObject* data);
-    virtual bool onInput(const cUIInput* input);
+    virtual void setUIData(tUIBaseObject* pUIBase);
+    virtual bool onInput(const cUIInput* pInput);
     virtual void render2D(float x, float y);
 
     int getValue() const { return mValue; } // PSP name

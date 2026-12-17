@@ -39,15 +39,15 @@
 INCLUDE_ASM("ai/riderevent", flagEventReaction__6cRider13eReactionTypef);
 #ifdef SKIP_ASM
 // Schedules a reaction delay seconds from now (60 ticks a second); none clears it.
-void cRider::flagEventReaction(eReactionType type, float delay)
+void cRider::flagEventReaction(eReactionType react, float forceDelaySec)
 {
-    if (type == kREACT_None) {
+    if (react == kREACT_None) {
         ReactionEventType = kREACT_None;
         ReactionEventTick = -1;
     } else {
-        int ticks = static_cast<int>(delay * 60.0f);
+        int ticks = static_cast<int>(forceDelaySec * 60.0f);
         int now = AITick();
-        ReactionEventType = type;
+        ReactionEventType = react;
         ReactionEventTick = now + ticks;
     }
 }
@@ -56,23 +56,23 @@ void cRider::flagEventReaction(eReactionType type, float delay)
 INCLUDE_ASM("ai/riderevent", flagEventBoostPowerUp__6cRiderfi);
 #ifdef SKIP_ASM
 // Fills (or drains) the boost bar from an allowed source. Filling it with ubers allowed starts the uber state.
-void cRider::flagEventBoostPowerUp(float amount, int source)
+void cRider::flagEventBoostPowerUp(float powerUp, int powerSourceFlags)
 {
     if (mBoostMode == kBOOST_Off) {
         return;
     }
-    if (amount == 0.0f) {
+    if (powerUp == 0.0f) {
         return;
     }
-    if (amount > 0.0f) {
+    if (powerUp > 0.0f) {
         static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getTrickAttrib(AIIndex, mForcedAttribLevel);
-        if ((source & mAllowedBoostPowerSources) == 0) {
+        if ((powerSourceFlags & mAllowedBoostPowerSources) == 0) {
             return;
         }
     }
-    cAudioInterface::bxAudio()->BoostBar(this, BoostPowerBar, amount);
-    BoostPowerBar = bracket(0.0f, BoostPowerBar + amount, 1.0f);
-    if (BoostPowerBar == 1.0f && amount > 0.0f && UbersAllowed) {
+    cAudioInterface::bxAudio()->BoostBar(this, BoostPowerBar, powerUp);
+    BoostPowerBar = bracket(0.0f, BoostPowerBar + powerUp, 1.0f);
+    if (BoostPowerBar == 1.0f && powerUp > 0.0f && UbersAllowed) {
         if (UberStateSec == 0.0f) {
             flagEventReaction(kREACT_UberOn, 0.0f);
         }
@@ -82,7 +82,7 @@ void cRider::flagEventBoostPowerUp(float amount, int source)
         if (UberState >= eUS_UberCapable && UberState <= eUS_SuperUberFour) {
             UberStateSec = UberStateSec >? 20.0f; // g++ max operator; fMax doesn't match here
         }
-    } else if (amount < 0.0f && UberState < eUS_SuperUberMax) {
+    } else if (powerUp < 0.0f && UberState < eUS_SuperUberMax) {
         UberStateSec = 0.0f;
     }
 }
@@ -91,57 +91,57 @@ void cRider::flagEventBoostPowerUp(float amount, int source)
 INCLUDE_ASM("ai/riderevent", flagEventBump__6cRiderP6cRider);
 #ifdef SKIP_ASM
 // This rider was bumped by other.
-void cRider::flagEventBump(cRider* other)
+void cRider::flagEventBump(cRider* attacker)
 {
-    cAudioInterface::bxAudio()->RiderCollision(this, other);
-    cAudioInterface::bxAudio()->PlayBumpSpeech(other, this, 1, 0);
-    cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MILDCONTACT);
+    cAudioInterface::bxAudio()->RiderCollision(this, attacker);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(attacker, this, 1, 0);
+    cBEAggressionInterface::getThis()->applyAggression(attacker->getAIIndex(), getAIIndex(), kAGG_MILDCONTACT);
 }
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventBumpKnockdown__6cRiderP6cRider);
 #ifdef SKIP_ASM
-void cRider::flagEventBumpKnockdown(cRider* other)
+void cRider::flagEventBumpKnockdown(cRider* attacker)
 {
-    cAudioInterface::bxAudio()->RiderCollision(this, other);
-    cAudioInterface::bxAudio()->PlayBumpSpeech(other, this, 1, 1);
-    cBEAggressionInterface::getThis()->applyAggression(other->getAIIndex(), getAIIndex(), kAGG_MODCONTACT);
+    cAudioInterface::bxAudio()->RiderCollision(this, attacker);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(attacker, this, 1, 1);
+    cBEAggressionInterface::getThis()->applyAggression(attacker->getAIIndex(), getAIIndex(), kAGG_MODCONTACT);
 }
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventPunch__6cRiderP6cRider);
 #ifdef SKIP_ASM
 // This rider was punched by puncher.
-void cRider::flagEventPunch(cRider* puncher)
+void cRider::flagEventPunch(cRider* attacker)
 {
-    cAudioInterface::bxAudio()->Punch(puncher, this);
-    cAudioInterface::bxAudio()->PlayBumpSpeech(puncher, this, 0, 0);
-    cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_HARDCONTACT);
+    cAudioInterface::bxAudio()->Punch(attacker, this);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(attacker, this, 0, 0);
+    cBEAggressionInterface::getThis()->applyAggression(attacker->getAIIndex(), getAIIndex(), kAGG_HARDCONTACT);
 }
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventPunchKnockdown__6cRiderP6cRider);
 #ifdef SKIP_ASM
 // This rider was knocked down by puncher, who scores a frag and the boost that comes with it.
-void cRider::flagEventPunchKnockdown(cRider* puncher)
+void cRider::flagEventPunchKnockdown(cRider* attacker)
 {
-    cAudioInterface::bxAudio()->Punch(puncher, this);
-    cAudioInterface::bxAudio()->PlayBumpSpeech(puncher, this, 0, 1);
-    cAudioInterface::bxAudio()->KnockdownSFX(puncher);
-    cBEAggressionInterface::getThis()->applyAggression(puncher->getAIIndex(), getAIIndex(), kAGG_BERTUZZI);
-    puncher->flagEventBoostPowerUp(puncher->RiderMetrix->evFrag(), 2);
+    cAudioInterface::bxAudio()->Punch(attacker, this);
+    cAudioInterface::bxAudio()->PlayBumpSpeech(attacker, this, 0, 1);
+    cAudioInterface::bxAudio()->KnockdownSFX(attacker);
+    cBEAggressionInterface::getThis()->applyAggression(attacker->getAIIndex(), getAIIndex(), kAGG_BERTUZZI);
+    attacker->flagEventBoostPowerUp(attacker->RiderMetrix->evFrag(), 2);
 }
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventPathCheckpoint__6cRiderPC15tPathCheckpoint);
 #ifdef SKIP_ASM
-void cRider::flagEventPathCheckpoint(const tPathCheckpoint* checkpoint)
+void cRider::flagEventPathCheckpoint(const tPathCheckpoint* cp)
 {
     PrevRanking = RaceRanking;
     if (!cBERules::getNoCheckPoints()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGameEvent() == kGAMEEVENT_SLOPESTYLE) {
-            RiderMetrix->evCheckpoint(checkpoint->TimeBonusSec);
+            RiderMetrix->evCheckpoint(cp->TimeBonusSec);
         }
     }
 }
@@ -150,7 +150,7 @@ void cRider::flagEventPathCheckpoint(const tPathCheckpoint* checkpoint)
 INCLUDE_ASM("ai/riderevent", flagEventPathEvent__6cRiderPC14tPathEventNodebT2);
 #ifdef SKIP_ASM
 // A finish line ends the rider's race when this mode or location uses it; a chapter event marks the replay.
-void cRider::flagEventPathEvent(const tPathEventNode* event, bool, bool)
+void cRider::flagEventPathEvent(const tPathEventNode* ev, bool, bool)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cGameModeMan* gameModeMan = SSXApp->getGameManager();
@@ -166,22 +166,22 @@ void cRider::flagEventPathEvent(const tPathEventNode* event, bool, bool)
         || location == kLOCATION_BRA2 || race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
         isFinish = true;
     }
-    if (event->Type == PE_FinishLine && isFinish) {
+    if (ev->Type == PE_FinishLine && isFinish) {
         if (!isPastFinishLine()) {
             doFinishEvent();
         }
     }
-    if (event->Type == PE_Chapter) {
-        SSXApp->getGame()->getReplay()->eventChapter(getAIIndex(), event->Arg);
+    if (ev->Type == PE_Chapter) {
+        SSXApp->getGame()->getReplay()->eventChapter(getAIIndex(), ev->Arg);
     }
 }
 #endif
 
 INCLUDE_ASM("ai/riderevent", flagEventSpeedBoost__6cRiderf);
 #ifdef SKIP_ASM
-void cRider::flagEventSpeedBoost(float seconds)
+void cRider::flagEventSpeedBoost(float sec)
 {
-    SpeedBoostSec += seconds;
+    SpeedBoostSec += sec;
     cAudioInterface::bxAudio()->PlayIconSound(keIcon_SpeedBoost, this, 1.0f);
     cAudioInterface::bxAudio()->PlayBoostSpeech(this, 1);
 }
@@ -189,9 +189,9 @@ void cRider::flagEventSpeedBoost(float seconds)
 
 INCLUDE_ASM("ai/riderevent", flagEventTrickBoost__6cRiderf);
 #ifdef SKIP_ASM
-void cRider::flagEventTrickBoost(float seconds)
+void cRider::flagEventTrickBoost(float sec)
 {
-    TrickBoostSec += seconds;
+    TrickBoostSec += sec;
     cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickBoost, this, 1.0f);
     cAudioInterface::bxAudio()->PlayBoostSpeech(this, 2);
 }
@@ -199,11 +199,11 @@ void cRider::flagEventTrickBoost(float seconds)
 
 INCLUDE_ASM("ai/riderevent", flagEventTrickMultiplier__6cRiderf);
 #ifdef SKIP_ASM
-void cRider::flagEventTrickMultiplier(float multiplier)
+void cRider::flagEventTrickMultiplier(float mult)
 {
     if (getMotionState() == 1 || getMotionState() == 4) {
-        flagEventBoostPowerUp(getMetrix()->evCollectMultiplier(multiplier), 4);
-        cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickMultiplier, this, multiplier);
+        flagEventBoostPowerUp(getMetrix()->evCollectMultiplier(mult), 4);
+        cAudioInterface::bxAudio()->PlayIconSound(keIcon_TrickMultiplier, this, mult);
     }
 }
 #endif
@@ -221,13 +221,13 @@ INCLUDE_ASM("ai/riderevent", flagEventLand__6cRiderb14eRailslideMode10ePressMode
 #ifdef SKIP_ASM
 // Scores the landing and logs it to the replay; landed uber tricks fill the uber meter. Sprays snow, has a human
 // rider react to a combo, an uber trick or a trick worth celebrating, then boosts, rumbles and plays the sound.
-void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
+void cRider::flagEventLand(bool isPipe, eRailslideMode rsm, ePressMode pressMode, const tIntersectInfo& ti,
                            float speed)
 {
     int prevUberTricks = RiderMetrix->getTotals().NumUberTricks;
     int prevComboLinks = RiderMetrix->getTotals().NumComboChainLinks;
     int prevPoints = RiderMetrix->getTotals().TotalPoints;
-    float boost = RiderMetrix->evLand(IsRidingFakie != IsGoofyStance, isPipe, railMode, pressMode);
+    float boost = RiderMetrix->evLand(IsRidingFakie != IsGoofyStance, isPipe, rsm, pressMode);
     int uberTricks = RiderMetrix->getTotals().NumUberTricks;
     int comboLinks = RiderMetrix->getTotals().NumComboChainLinks;
     int points = RiderMetrix->getTotals().TotalPoints;
@@ -240,7 +240,7 @@ void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pres
             UberStateSec = 60.0f;
         }
     }
-    RiderHandler->addLandingSpray(info.Ipos, info.Inorm, info.Stype, speed);
+    RiderHandler->addLandingSpray(ti.Ipos, ti.Inorm, ti.Stype, speed);
     if (isHuman()) {
         if (prevComboLinks < comboLinks) {
             flagEventReaction(kREACT_EarnComboPos, 0.0f);
@@ -267,15 +267,15 @@ INCLUDE_ASM("ai/riderevent", flagEventWipeout__6cRider9tAIAnimIDb12eSurfaceTypeR
 // Rumbles, scores and sounds the wipeout and sprays snow where the rider hit. A rider in a front-side or back-side
 // rail stance is turned back a quarter turn first; then the leans are cleared and the wipeout animation plays,
 // with its root moved so the hips stay where they are.
-void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, const tCollideInfo& collide)
+void cRider::flagEventWipeout(tAIAnimID wipeoutAnim, bool isPunch, eSurfaceType surf, const tCollideInfo& ci)
 {
-    vibrationBump(collide.Vel * 5.0f);
-    float boost = RiderMetrix->evWipeout(death);
+    vibrationBump(ci.Vel * 5.0f);
+    float boost = RiderMetrix->evWipeout(isPunch);
     flagEventBoostPowerUp(boost, 1);
     cAudioInterface::bxAudio()->WipeoutHit(this);
     cAudioInterface::bxAudio()->PlayGrunt(this, keCharGruntLength_Short, 0);
     cAudioInterface::bxAudio()->Wipeout(this, boost);
-    RiderHandler->addLandingSpray(collide.Pos, collide.Reflect, surface, collide.Vel);
+    RiderHandler->addLandingSpray(ci.Pos, ci.Reflect, surf, ci.Vel);
     setControlState(CS_Void);
     if (RailslideMode == kRSM_FS) {
         float turn = EA::Math::kPi * 0.5f;
@@ -296,7 +296,7 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
     TiltBwd.Set(0.0f);
     HandplantTilt.Set(0.0f);
     PressMode = kPM_None;
-    tAnimBlendFrame frame = RiderAnim->getAIAnimFrame(anim, 0.0f, D_004A4C08);
+    tAnimBlendFrame frame = RiderAnim->getAIAnimFrame(wipeoutAnim, 0.0f, D_004A4C08);
     tPose root = AnimModel->getFrameRoot(frame, 0);
     tPose hip;
     hip.P = AnimModel->getBoneOffset(HipSkelIndex);
@@ -305,7 +305,7 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
     Orientation = Orientation * offset;
     updateOrientationImplicit();
     RiderAnim->changeOrientationOffset(offset.invert());
-    RiderAnim->play(anim, false, -1.0f);
+    RiderAnim->play(wipeoutAnim, false, -1.0f);
     setControlState(CS_Wipeout);
     setMotionState(MS_Wipeout);
 }
@@ -314,23 +314,23 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
 INCLUDE_ASM("ai/riderevent", flagEventWorld__6cRiderif);
 #ifdef SKIP_ASM
 // A world trigger's effect on the rider; amount's meaning depends on the event.
-void cRider::flagEventWorld(int event, float amount)
+void cRider::flagEventWorld(int eventId, float arg)
 {
-    switch (event) {
+    switch (eventId) {
     case 1:
-        flagEventSpeedBoost(amount);
+        flagEventSpeedBoost(arg);
         break;
     case 2:
-        flagEventTrickBoost(amount);
+        flagEventTrickBoost(arg);
         break;
     case 3:
-        flagEventTrickMultiplier(amount);
+        flagEventTrickMultiplier(arg);
         break;
     case 4:
-        flagEventBoostPowerUp(amount, 8);
+        flagEventBoostPowerUp(arg, 8);
         break;
     case 6:
-        flagEventAddPoints(static_cast<int>(amount));
+        flagEventAddPoints(static_cast<int>(arg));
         break;
     case 5:
         checkForReset(false, eAR_Scripted);
@@ -345,9 +345,9 @@ void cRider::flagEventWorld(int event, float amount)
 INCLUDE_ASM("ai/riderevent", flagEventWipeoutRecover__6cRiderb);
 #ifdef SKIP_ASM
 // The boost the metrics award for the recovery goes in as a power-up from source 1.
-void cRider::flagEventWipeoutRecover(bool forced)
+void cRider::flagEventWipeoutRecover(bool isUserRecover)
 {
-    flagEventBoostPowerUp(RiderMetrix->evWipeoutRecover(forced), 1);
+    flagEventBoostPowerUp(RiderMetrix->evWipeoutRecover(isUserRecover), 1);
 }
 #endif
 
@@ -371,11 +371,11 @@ void cRider::flagEventMissionSuccess(int peak, int cash)
 INCLUDE_ASM("ai/riderevent", flagEventAddCollectible__6cRiderii);
 #ifdef SKIP_ASM
 // Adds the collectible's cash to the rider's metrics and awards it.
-void cRider::flagEventAddCollectible(int collectible, int cash)
+void cRider::flagEventAddCollectible(int peakID, int money)
 {
-    RiderMetrix->evAddCash(kCashSource_Collectible, cash);
+    RiderMetrix->evAddCash(kCashSource_Collectible, money);
     static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward))
-        ->awardUserCollectible(AIIndex, collectible);
+        ->awardUserCollectible(AIIndex, peakID);
 }
 #endif
 

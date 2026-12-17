@@ -16,29 +16,29 @@
 INCLUDE_ASM("object/railmodifier", add__9cRailLinkP9cRailLink);
 #ifdef SKIP_ASM
 // Inserts the link directly after this one.
-void cRailLink::add(cRailLink* link)
+void cRailLink::add(cRailLink* effect)
 {
     if (Next) {
-        Next->Prev = link;
+        Next->Prev = effect;
     }
-    link->Prev = this;
-    link->Next = Next;
-    Next = link;
+    effect->Prev = this;
+    effect->Next = Next;
+    Next = effect;
 }
 #endif
 
 INCLUDE_ASM("object/railmodifier", append__9cRailLinkP9cRailLink);
 #ifdef SKIP_ASM
 // Links link in at the end of this list.
-void cRailLink::append(cRailLink* link)
+void cRailLink::append(cRailLink* rail)
 {
-    cRailLink* last = this;
-    while (last->Next) {
-        last = last->Next;
+    cRailLink* link = this;
+    while (link->Next) {
+        link = link->Next;
     }
-    link->Next = 0;
-    link->Prev = last;
-    last->Next = link;
+    rail->Next = 0;
+    rail->Prev = link;
+    link->Next = rail;
 }
 #endif
 
@@ -60,13 +60,13 @@ void cRailLink::unlink()
 INCLUDE_ASM("object/railmodifier", __13cRailModifierRC12tAddRailDataP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Attaches the rail to the instance and takes its spline's segments out of the collision tree.
-cRailModifier::cRailModifier(const tAddRailData& data, tInstanceRecord* instance)
+cRailModifier::cRailModifier(const tAddRailData& rdata, tInstanceRecord* inst)
 {
     Next = 0;
     Prev = 0;
-    Instance = instance;
-    SplineId = data.SplineId;
-    Mesh = data.Mesh;
+    Instance = inst;
+    SplineId = rdata.SplineId;
+    Mesh = rdata.Mesh;
     if (!Instance->m_pActiveNode->hasBoundBox()) {
         tBoundBox box(Instance->m_fvMin, Instance->m_fvMax);
         BoundBox = tBoundBox(box);
@@ -137,20 +137,20 @@ void cRailModifier::updateBoundBox()
 }
 #endif
 
-static inline t4Matrix animscalemult(const t4Matrix& local, const t4Vector& scale, const t4Matrix& parent)
+static inline t4Matrix animscalemult(const t4Matrix& r, const t4Vector& s, const t4Matrix& l)
 {
     t4Matrix scaled;
-    scaled.Rows.XAxis = parent.getXAxis();
-    scaled.Rows.YAxis = parent.getYAxis();
-    scaled.Rows.ZAxis = parent.getZAxis();
+    scaled.Rows.XAxis = l.getXAxis();
+    scaled.Rows.YAxis = l.getYAxis();
+    scaled.Rows.ZAxis = l.getZAxis();
     t4Vector scaledOffset;
-    t4Vector offset = parent.getOffset();
-    scaledOffset.x = offset.x * scale.x;
-    scaledOffset.y = offset.y * scale.y;
-    scaledOffset.z = offset.z * scale.z;
-    scaledOffset.w = offset.w * scale.w;
+    t4Vector offset = l.getOffset();
+    scaledOffset.x = offset.x * s.x;
+    scaledOffset.y = offset.y * s.y;
+    scaledOffset.z = offset.z * s.z;
+    scaledOffset.w = offset.w * s.w;
     scaled.setOffset(scaledOffset);
-    return local * scaled;
+    return r * scaled;
 }
 
 INCLUDE_ASM("object/railmodifier", buildXform__13cRailModifier);
@@ -229,11 +229,11 @@ INCLUDE_ASM("object/railmodifier", splineIntersect__13cRailModifierRC8t4VectorN2
 // sampled at five points (the nearest point on each chord between them), then narrowed by a golden-section search
 // around the best sample. A hit closer than dist (or the first one) is recorded in info. minPos and maxPos are not
 // used.
-void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxPos, const t4Vector& point,
-                                    unsigned int flags, bool& hit, float& dist, tIntersectInfo* info)
+void cRailModifier::splineIntersect(const t4Vector& minBpos, const t4Vector& maxBpos, const t4Vector& bpos,
+                                    unsigned int splineFilterMask, bool& hit, float& dist, tIntersectInfo* intInfo)
 {
     tSplineRecord* spline = cObjectInterface::getWorld()->getSplineResource(SplineId);
-    if (!(spline->m_iFlags & flags)) {
+    if (!(spline->m_iFlags & splineFilterMask)) {
         return;
     }
     t4Matrix invMat;
@@ -249,15 +249,15 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
 
         // The chord samples.
         pos = splineEval(segMat, tLo);
-        float best = ~(point - pos);
+        float best = ~(bpos - pos);
         int bestIdx = 0;
         int k;
         for (k = 1; k < 5; k++) {
             next = splineEval(segMat, k * 0.25f);
             chord = next - pos;
-            float s = bracket(0.0f, ((point - pos) * chord) / (chord * chord), 1.0f);
+            float s = bracket(0.0f, ((bpos - pos) * chord) / (chord * chord), 1.0f);
             chord = pos + s * chord;
-            float d = ~(point - chord);
+            float d = ~(bpos - chord);
             if (d < best) {
                 best = d;
                 bestIdx = k;
@@ -273,15 +273,15 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
         float tc = tLo + (tHi - tLo) * 0.381966f;
         float td = tLo + (tHi - tLo) * 0.618034f;
         pos = splineEval(segMat, tLo);
-        float fa = ~(pos - point);
+        float fa = ~(pos - bpos);
         pos = splineEval(segMat, tc);
-        float fc = ~(pos - point);
+        float fc = ~(pos - bpos);
         pos = splineEval(segMat, td);
-        float fd = ~(pos - point);
+        float fd = ~(pos - bpos);
         float t = td;
         float d = fd;
         pos = splineEval(segMat, tHi);
-        float fb = ~(pos - point);
+        float fb = ~(pos - bpos);
         for (k = 0; k < 24; k++) {
             if (EA::Math::fAbs(tHi - tLo) <= 0.0005f) {
                 break;
@@ -291,7 +291,7 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
                 tc = td;
                 td = tc * 0.618034f + tHi * 0.381966f;
                 pos = splineEval(segMat, td);
-                float probe = ~(pos - point);
+                float probe = ~(pos - bpos);
                 fc = fd;
                 fd = probe;
                 t = td;
@@ -301,7 +301,7 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
                 td = tc;
                 tc = td * 0.618034f + tLo * 0.381966f;
                 pos = splineEval(segMat, tc);
-                float probe = ~(pos - point);
+                float probe = ~(pos - bpos);
                 fd = fc;
                 fc = probe;
                 t = tc;
@@ -312,15 +312,15 @@ void cRailModifier::splineIntersect(const t4Vector& minPos, const t4Vector& maxP
         if (!hit || d < dist) {
             hit = true;
             dist = d;
-            info->Init();
-            info->Ipos = pos;
-            info->Inorm = !splineSlope(segMat, t);
-            info->Stype = spline->m_eSurfaceType;
-            info->Inst = Instance;
-            info->Mesh = Mesh;
-            info->T = t;
-            info->Spline = spline;
-            info->Patch = 0;
+            intInfo->Init();
+            intInfo->Ipos = pos;
+            intInfo->Inorm = !splineSlope(segMat, t);
+            intInfo->Stype = spline->m_eSurfaceType;
+            intInfo->Inst = Instance;
+            intInfo->Mesh = Mesh;
+            intInfo->T = t;
+            intInfo->Spline = spline;
+            intInfo->Patch = 0;
         }
         seg = seg->m_NextSeg;
     }

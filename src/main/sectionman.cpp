@@ -92,9 +92,9 @@ char D_004A2A40[] = "EPBR1";
 
 INCLUDE_ASM("main/sectionman", __11cSectionManP5cGame);
 #ifdef SKIP_ASM
-cSectionMan::cSectionMan(cGame* game)
+cSectionMan::cSectionMan(cGame* Game)
 {
-    mpGame = game;
+    mpGame = Game;
     init();
 }
 #endif
@@ -151,17 +151,17 @@ static inline bool func_unknownIsSame(int value, const int& other)
 // Unloads every section the location does not use (the transport section 43 and the skies 44-48 stay),
 // then queues the location's sections, its sky (49, the first section past the loop, means none) and its
 // transport section, and loads the mode. The PS2 section IDs end before the PSP's, so they are numbers here.
-void cSectionMan::load(eBELocationID location, eSectionManMode mode)
+void cSectionMan::load(eBELocationID LocationID, eSectionManMode Mode)
 {
-    eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
+    eSectionManMode newMode = Mode == kSMMode_Default ? mLocationModeMap[LocationID].Mode : Mode;
     int sky = 49;
-    if (mLocationMap[location].iBESkySectionID >= 0) {
-        sky = mLocationMap[location].iBESkySectionID;
+    if (mLocationMap[LocationID].iBESkySectionID >= 0) {
+        sky = mLocationMap[LocationID].iBESkySectionID;
     }
     for (int id = 0; id < 50; id++) {
         bool unload = true;
-        for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
-            if (id == mLocationMap[location].iBESectionID[i]) {
+        for (int i = 0; i < mLocationMap[LocationID].iNumSection; i++) {
+            if (id == mLocationMap[LocationID].iBESectionID[i]) {
                 unload = false;
                 break;
             }
@@ -176,17 +176,17 @@ void cSectionMan::load(eBELocationID location, eSectionManMode mode)
             unloadSection(static_cast<eBESectionID>(id));
         }
     }
-    mBELocationID = location;
+    mBELocationID = LocationID;
     mbLocationIsActivated = false;
-    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
-        loadSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
+    for (int i = 0; i < mLocationMap[LocationID].iNumSection; i++) {
+        loadSection(static_cast<eBESectionID>(mLocationMap[LocationID].iBESectionID[i]));
     }
     if (!func_unknownIsSame(sky, 49)) {
         m_bTriggerSkySwap = false;
         loadSection(static_cast<eBESectionID>(sky));
     }
-    if (mLocationMap[location].iBETransportSectionID >= 0) {
-        loadSection(static_cast<eBESectionID>(mLocationMap[location].iBETransportSectionID));
+    if (mLocationMap[LocationID].iBETransportSectionID >= 0) {
+        loadSection(static_cast<eBESectionID>(mLocationMap[LocationID].iBETransportSectionID));
     }
     loadMode(newMode);
 }
@@ -194,17 +194,17 @@ void cSectionMan::load(eBELocationID location, eSectionManMode mode)
 
 INCLUDE_ASM("main/sectionman", activate__11cSectionMan13eBELocationID15eSectionManMode);
 #ifdef SKIP_ASM
-void cSectionMan::activate(eBELocationID location, eSectionManMode mode)
+void cSectionMan::activate(eBELocationID LocationID, eSectionManMode Mode)
 {
-    eSectionManMode newMode = mode == kSMMode_Default ? mLocationModeMap[location].Mode : mode;
+    eSectionManMode newMode = Mode == kSMMode_Default ? mLocationModeMap[LocationID].Mode : Mode;
     int sky = 49;
-    if (mLocationMap[location].iBESkySectionID >= 0) {
-        sky = mLocationMap[location].iBESkySectionID;
+    if (mLocationMap[LocationID].iBESkySectionID >= 0) {
+        sky = mLocationMap[LocationID].iBESkySectionID;
     }
     for (int id = 0; id < 50; id++) {
         bool unload = true;
-        for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
-            if (id == mLocationMap[location].iBESectionID[i]) {
+        for (int i = 0; i < mLocationMap[LocationID].iNumSection; i++) {
+            if (id == mLocationMap[LocationID].iBESectionID[i]) {
                 unload = false;
                 break;
             }
@@ -219,17 +219,17 @@ void cSectionMan::activate(eBELocationID location, eSectionManMode mode)
             unloadSection(static_cast<eBESectionID>(id));
         }
     }
-    mBELocationID = location;
+    mBELocationID = LocationID;
     mbLocationIsActivated = true;
-    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
-        activateSection(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]));
+    for (int i = 0; i < mLocationMap[LocationID].iNumSection; i++) {
+        activateSection(static_cast<eBESectionID>(mLocationMap[LocationID].iBESectionID[i]));
     }
-    setSky(location);
+    setSky(LocationID);
     if (!func_unknownIsSame(sky, 49)) {
         activateSection(static_cast<eBESectionID>(sky));
     }
-    if (mLocationMap[location].iBETransportSectionID >= 0) {
-        activateSection(static_cast<eBESectionID>(mLocationMap[location].iBETransportSectionID));
+    if (mLocationMap[LocationID].iBETransportSectionID >= 0) {
+        activateSection(static_cast<eBESectionID>(mLocationMap[LocationID].iBETransportSectionID));
     }
     activateMode(newMode);
 }
@@ -238,22 +238,22 @@ void cSectionMan::activate(eBELocationID location, eSectionManMode mode)
 INCLUDE_ASM("main/sectionman", isLoaded__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
 // Whether every section of a location is loaded, including its sky and transport sections.
-bool cSectionMan::isLoaded(eBELocationID location)
+bool cSectionMan::isLoaded(eBELocationID LocationID)
 {
     bool loaded = true;
-    for (int i = 0; i < mLocationMap[location].iNumSection; i++) {
-        if (!isSectionLoaded(static_cast<eBESectionID>(mLocationMap[location].iBESectionID[i]))) {
+    for (int i = 0; i < mLocationMap[LocationID].iNumSection; i++) {
+        if (!isSectionLoaded(static_cast<eBESectionID>(mLocationMap[LocationID].iBESectionID[i]))) {
             loaded = false;
             break;
         }
     }
-    int skySection = mLocationMap[location].iBESkySectionID;
+    int skySection = mLocationMap[LocationID].iBESkySectionID;
     if (skySection >= 0 && mSectionMap[skySection].iWorldSectionID >= 0) {
         if (!isSectionLoaded(static_cast<eBESectionID>(skySection))) {
             loaded = false;
         }
     }
-    int transportSection = mLocationMap[location].iBETransportSectionID;
+    int transportSection = mLocationMap[LocationID].iBETransportSectionID;
     if (transportSection >= 0 && mSectionMap[transportSection].iWorldSectionID >= 0) {
         if (!isSectionLoaded(static_cast<eBESectionID>(transportSection))) {
             loaded = false;
@@ -279,18 +279,18 @@ INCLUDE_ASM("main/sectionman", loadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Queues a section to load. The PS2 has nine section states and the PSP names fit only seven, so the states
 // are numbers here: 5 goes back to 1 (an unload not started yet is cancelled), 0 and 7 go to 3.
-void cSectionMan::loadSection(eBESectionID id)
+void cSectionMan::loadSection(eBESectionID SectionID)
 {
-    if (mSectionMap[id].iWorldSectionID >= 0) {
+    if (mSectionMap[SectionID].iWorldSectionID >= 0) {
         bool changed = false;
-        switch (mSectionMap[id].State) {
+        switch (mSectionMap[SectionID].State) {
         case 5:
-            mSectionMap[id].State = 1;
+            mSectionMap[SectionID].State = 1;
             changed = true;
             break;
         case 0:
         case 7:
-            mSectionMap[id].State = 3;
+            mSectionMap[SectionID].State = 3;
             changed = true;
             break;
         case 1:
@@ -302,7 +302,7 @@ void cSectionMan::loadSection(eBESectionID id)
             break;
         }
         if (changed) {
-            addActiveEvent(id);
+            addActiveEvent(SectionID);
         }
     }
 }
@@ -312,31 +312,31 @@ INCLUDE_ASM("main/sectionman", activateSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Makes a section active, or queues it to be (state numbers as in loadSection). Retail keeps the three
 // cases that set 4 as separate blocks, in this order.
-void cSectionMan::activateSection(eBESectionID id)
+void cSectionMan::activateSection(eBESectionID SectionID)
 {
-    if (mSectionMap[id].iWorldSectionID >= 0) {
+    if (mSectionMap[SectionID].iWorldSectionID >= 0) {
         bool changed = false;
-        switch (mSectionMap[id].State) {
+        switch (mSectionMap[SectionID].State) {
         case 0:
-            mSectionMap[id].State = 4;
+            mSectionMap[SectionID].State = 4;
             changed = true;
             break;
         case 7:
-            mSectionMap[id].State = 4;
+            mSectionMap[SectionID].State = 4;
             changed = true;
             break;
         case 3:
-            mSectionMap[id].State = 4;
+            mSectionMap[SectionID].State = 4;
             changed = true;
             break;
         case 6:
-            mSectionMap[id].State = 8;
+            mSectionMap[SectionID].State = 8;
             changed = true;
             break;
         case 1:
         case 5:
-            mSectionMap[id].State = 2;
-            mpGame->getWorld()->activateSection(mSectionMap[id].iWorldSectionID);
+            mSectionMap[SectionID].State = 2;
+            mpGame->getWorld()->activateSection(mSectionMap[SectionID].iWorldSectionID);
             changed = true;
             break;
         case 2:
@@ -345,7 +345,7 @@ void cSectionMan::activateSection(eBESectionID id)
             break;
         }
         if (changed) {
-            addActiveEvent(id);
+            addActiveEvent(SectionID);
         }
     }
 }
@@ -354,19 +354,19 @@ void cSectionMan::activateSection(eBESectionID id)
 INCLUDE_ASM("main/sectionman", unloadSection__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Queues a section to unload: 3 (load not started) goes back to 0; 1, 2 and 6 go to 5. See loadSection.
-void cSectionMan::unloadSection(eBESectionID id)
+void cSectionMan::unloadSection(eBESectionID SectionID)
 {
-    if (mSectionMap[id].iWorldSectionID >= 0) {
+    if (mSectionMap[SectionID].iWorldSectionID >= 0) {
         bool changed = false;
-        switch (mSectionMap[id].State) {
+        switch (mSectionMap[SectionID].State) {
         case 3:
-            mSectionMap[id].State = 0;
+            mSectionMap[SectionID].State = 0;
             changed = true;
             break;
         case 1:
         case 2:
         case 6:
-            mSectionMap[id].State = 5;
+            mSectionMap[SectionID].State = 5;
             changed = true;
             break;
         case 0:
@@ -377,7 +377,7 @@ void cSectionMan::unloadSection(eBESectionID id)
             break;
         }
         if (changed) {
-            addActiveEvent(id);
+            addActiveEvent(SectionID);
         }
     }
 }
@@ -386,10 +386,10 @@ void cSectionMan::unloadSection(eBESectionID id)
 INCLUDE_ASM("main/sectionman", loadMode__11cSectionMan15eSectionManMode);
 #ifdef SKIP_ASM
 // Queues the pre-load of a game mode's sections, unless one is already in progress.
-void cSectionMan::loadMode(eSectionManMode mode)
+void cSectionMan::loadMode(eSectionManMode Mode)
 {
-    if (mode != kSMMode_None && mModeState == kSectionM_Idle) {
-        mMode = mode;
+    if (Mode != kSMMode_None && mModeState == kSectionM_Idle) {
+        mMode = Mode;
         mModeState = kSectionM_PreLoadQueue;
     }
 }
@@ -398,15 +398,15 @@ void cSectionMan::loadMode(eSectionManMode mode)
 INCLUDE_ASM("main/sectionman", activateMode__11cSectionMan15eSectionManMode);
 #ifdef SKIP_ASM
 // Marks the preloaded (or still preloading) mode as the one to switch to.
-void cSectionMan::activateMode(eSectionManMode mode)
+void cSectionMan::activateMode(eSectionManMode Mode)
 {
-    if (mode == kSMMode_None) {
+    if (Mode == kSMMode_None) {
         return;
     }
     switch (mModeState) {
     case kSectionM_Idle:
         mModeState = kSectionM_PreLoadQueueWait;
-        mMode = mode;
+        mMode = Mode;
         break;
     case kSectionM_PreLoadQueue:
         mModeState = kSectionM_PreLoadQueueWait;
@@ -424,11 +424,11 @@ void cSectionMan::activateMode(eSectionManMode mode)
 INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 #ifdef SKIP_ASM
 // Sets up the back end's game mode and event for the section mode and starts the game.
-void cSectionMan::eventbegin(eSectionManMode mode)
+void cSectionMan::eventbegin(eSectionManMode Mode)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     bool skip = race->getGamePath() != kGAMEPATH_WORLDCIRCUIT || !func_unknownIsSame(race->getGameMode(), kGAMEMODE_FREERIDE) || isBackCountry()
-        || mode == kSMMode_Freeride;
+        || Mode == kSMMode_Freeride;
     if (skip) {
         return;
     }
@@ -442,7 +442,7 @@ void cSectionMan::eventbegin(eSectionManMode mode)
         race->setGameMode(kGAMEMODE_FREERIDE);
         race->setGameEvent(kGAMEEVENT_FREERIDE);
     } else {
-        switch (mode) {
+        switch (Mode) {
         case kSMMode_None:
         case kSMMode_Freeride:
             break;
@@ -651,11 +651,11 @@ void cSectionMan::update()
 INCLUDE_ASM("main/sectionman", skyLoadComplete__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // A new sky has streamed in: activates it and leaves the swap pending.
-void cSectionMan::skyLoadComplete(eBESectionID id)
+void cSectionMan::skyLoadComplete(eBESectionID SectionID)
 {
-    if (m_iNextSkySectionID != id) {
-        m_iNextSkySectionID = id;
-        activateSection(id);
+    if (m_iNextSkySectionID != SectionID) {
+        m_iNextSkySectionID = SectionID;
+        activateSection(SectionID);
         m_bSkySwapPending = true;
     }
 }
@@ -724,37 +724,37 @@ void cSectionMan::changeMode()
 
 INCLUDE_ASM("main/sectionman", isSectionLoaded__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
-bool cSectionMan::isSectionLoaded(eBESectionID id)
+bool cSectionMan::isSectionLoaded(eBESectionID SectionID)
 {
     // States 1 and 2 are kSection_LoadQueue and kSection_Loading in the PSP enum.
-    return mSectionMap[id].State == 1 || mSectionMap[id].State == 2;
+    return mSectionMap[SectionID].State == 1 || mSectionMap[SectionID].State == 2;
 }
 #endif
 
 INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBELocationID__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
 // The world section of a location's first section.
-int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID location)
+int cSectionMan::getWorldSectionIDFromBELocationID(eBELocationID LocationID)
 {
-    return mSectionMap[mLocationMap[location].iBESectionID[0]].iWorldSectionID;
+    return mSectionMap[mLocationMap[LocationID].iBESectionID[0]].iWorldSectionID;
 }
 #endif
 
 INCLUDE_ASM("main/sectionman", getWorldSectionIDFromBESectionID__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
-int cSectionMan::getWorldSectionIDFromBESectionID(eBESectionID id)
+int cSectionMan::getWorldSectionIDFromBESectionID(eBESectionID SectionID)
 {
-    return mSectionMap[id].iWorldSectionID;
+    return mSectionMap[SectionID].iWorldSectionID;
 }
 #endif
 
 INCLUDE_ASM("main/sectionman", getBESectionIDFromWorldSectionID__11cSectionMani);
 #ifdef SKIP_ASM
 // Returns the number of sections (50) when no section maps to the world section.
-int cSectionMan::getBESectionIDFromWorldSectionID(int worldSectionID)
+int cSectionMan::getBESectionIDFromWorldSectionID(int WorldSectionID)
 {
     for (int i = 0; i < 50; i++) {
-        if (worldSectionID == mSectionMap[i].iWorldSectionID) {
+        if (WorldSectionID == mSectionMap[i].iWorldSectionID) {
             return i;
         }
     }
@@ -777,9 +777,9 @@ void cSectionMan::gotoLocation(eBELocationID location)
 INCLUDE_ASM("main/sectionman", setSky__11cSectionMan13eBELocationID);
 #ifdef SKIP_ASM
 // Lights the world with the irradiance set of the location's peak.
-void cSectionMan::setSky(eBELocationID location)
+void cSectionMan::setSky(eBELocationID iLocationID)
 {
-    switch (location) {
+    switch (iLocationID) {
     case kLOCATION_ARA1:
     case kLOCATION_ASS1:
     case kLOCATION_ABA1:
@@ -849,22 +849,22 @@ tSectionManEvent* cSectionMan::allocEvent()
 
 INCLUDE_ASM("main/sectionman", freeEvent__11cSectionManP16tSectionManEvent);
 #ifdef SKIP_ASM
-void cSectionMan::freeEvent(tSectionManEvent* event)
+void cSectionMan::freeEvent(tSectionManEvent* pEvent)
 {
-    event->pNext = m_pFreeEventList;
-    m_pFreeEventList = event;
+    pEvent->pNext = m_pFreeEventList;
+    m_pFreeEventList = pEvent;
 }
 #endif
 
 INCLUDE_ASM("main/sectionman", addActiveEvent__11cSectionMan12eBESectionID);
 #ifdef SKIP_ASM
 // Moves the section's event to the end of the active list, dropping any queued one for it.
-void cSectionMan::addActiveEvent(eBESectionID id)
+void cSectionMan::addActiveEvent(eBESectionID SectionID)
 {
     tSectionManEvent* event = m_pActiveEventList;
     tSectionManEvent* previous = 0;
     while (event) {
-        if (event->SectionID == id) {
+        if (event->SectionID == SectionID) {
             tSectionManEvent* next = event->pNext;
             removeActiveEvent(previous, event);
             event = next;
@@ -874,7 +874,7 @@ void cSectionMan::addActiveEvent(eBESectionID id)
         }
     }
     event = allocEvent();
-    event->SectionID = id;
+    event->SectionID = SectionID;
     event->pNext = 0;
     if (previous) {
         previous->pNext = event;
@@ -888,10 +888,10 @@ void cSectionMan::addActiveEvent(eBESectionID id)
 INCLUDE_ASM("main/sectionman", getNextActiveEvent__11cSectionManP16tSectionManEvent);
 #ifdef SKIP_ASM
 // Walks the active event list: pass 0 to get the first event.
-tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* event)
+tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* pPrevEvent)
 {
-    if (event) {
-        return event->pNext;
+    if (pPrevEvent) {
+        return pPrevEvent->pNext;
     }
     return m_pActiveEventList;
 }
@@ -900,14 +900,14 @@ tSectionManEvent* cSectionMan::getNextActiveEvent(tSectionManEvent* event)
 INCLUDE_ASM("main/sectionman", removeActiveEvent__11cSectionManP16tSectionManEventT1);
 #ifdef SKIP_ASM
 // The previous event is 0 when the event is the first one.
-void cSectionMan::removeActiveEvent(tSectionManEvent* previous, tSectionManEvent* event)
+void cSectionMan::removeActiveEvent(tSectionManEvent* pPrevEvent, tSectionManEvent* pEvent)
 {
-    if (previous == 0) {
-        m_pActiveEventList = event->pNext;
+    if (pPrevEvent == 0) {
+        m_pActiveEventList = pEvent->pNext;
     } else {
-        previous->pNext = event->pNext;
+        pPrevEvent->pNext = pEvent->pNext;
     }
-    freeEvent(event);
+    freeEvent(pEvent);
     m_iNumActiveEvent--;
 }
 #endif

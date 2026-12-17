@@ -147,8 +147,8 @@ class cBERewardDB {
 public:
     cBERewardDB();
     ~cBERewardDB();
-    void init(bool bAsync);
-    void initRewards(char* data);
+    void init(bool async);
+    void initRewards(char* pFileData);
     void purge();
     // Unnamed (see docs/unnamed_symbols.md): once the front end's file manager has loaded the rewards file
     // that init(true) queued, reads it and frees the slot.

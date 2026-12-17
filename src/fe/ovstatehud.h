@@ -232,15 +232,15 @@ public:
     cOVStateHUD1P();
     cOVStateHUD1P(cUIEngine* engine, int unknown);
     virtual ~cOVStateHUD1P();
-    virtual int handleEvent(int event, void* data);
+    virtual int handleEvent(int msg, void* pParam);
     virtual void onCreateScreen();
     virtual void onUpdate();
     virtual void onRender2D();
     // The left edge of an element of the given width (July 17 name; retail takes int where July 17 has char, as no
     // sign extension is made, and has no trailing bool: neither caller sets a3). align is 0 for centred and positive
     // for right aligned; flags bit 0 mirrors the position, and bit 1 then keeps the alignment.
-    float calcElemPosX(float x, float width, float scale, int align, int flags);
-    float calcElemPosY(float y, float height, float scale, int align);
+    float calcElemPosX(float posX, float sizeX, float scaleX, int pivotX, int reflect);
+    float calcElemPosY(float posY, float sizeY, float scaleY, int pivotY);
     // Unnamed (see docs/unnamed_symbols.md): draws the glow texture as a pulsing nine-slice halo around a box.
     void renderGlow(tARGB colour, t2Vector pos, t2Vector size, float phase, float sx, float sy,
                        float alphaMin, float alphaMax);
@@ -251,21 +251,21 @@ public:
     // Unnamed (no PSP equivalent; the PSP draws it inside onRender2D): the big radio box, HUD element 60's
     // background in three pieces and then its text lines. sideways: it slides in from the left, else from below.
     void renderBigRadio(const tHUDDef* defs, bool sideways);
-    void calcElemPos(t2Vector& out, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int alignX,
-                     int alignY, int flags);
-    void renderBitmap(cTextureElement* texture, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
-                      const tARGB& colour);
+    void calcElemPos(t2Vector& result, const t2Vector& pos, const t2Vector& size, const t2Vector& scale, int pivotX,
+                     int pivotY, int reflect);
+    void renderBitmap(cTextureElement* pElement, const t2Vector& pos, const t2Vector& size, const t2Vector& scale,
+                      const tARGB& clr);
     // Unnamed: draws boost gauge set `set` as a bottom piece, numMidSegments middle pieces and a top piece, filled
     // from the bottom by fill (1.0 draws it all); rect, if given, receives the drawn area.
     void renderBar(float fill, float sx, float sy, const tHUDDef* defs, char element, int set, // descriptive name
                        const tBarConfig* bar, const tARGB& colour, int flags, tRect* rect);
-    void renderFinishMessage(const tHUDDef* defs, tHUDRiderInfo* info, int flags, bool timeUp);
+    void renderFinishMessage(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo, int reflect, bool outOfTime);
     // One letter of "UBERSUPER" (PSP name): letter idx in the HUD font, with kind 1 or 2 also its background, and
     // with kind 2 the element colours and the glow. scale is the letter's scale (overwritten with the font scale).
     void renderUberChar(const tHUDDef* defs, tHUDRiderInfo* info, int mode, int idx, t2Vector& scale,
                         const t2Vector& bkgdScale, int kind, int layer);
     // The rider's place (PSP name): the digit and its ordinal suffix, with "/ <number of riders>" under the suffix.
-    void renderRank(const tHUDDef* defs, tHUDRiderInfo* info, int flags);
+    void renderRank(const tHUDDef* pHUDDef, tHUDRiderInfo* pRiderInfo, int reflect);
     // Draws a time as three two-digit pairs (with flags bit 0 a fourth, ".ff") between dividers, signed with flags
     // bit 1 ('-') or bit 2 ('+'), placed by calcElemPos with the last three arguments (PSP name and signature).
     void renderTime(int hour, int min, int sec, int frac, int flags, const t2Vector& pos, const t2Vector& scale,
@@ -276,47 +276,47 @@ public:
                        const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color);
     // The wipeout recovery meter (PSP name): the square button icon, the capped bar and its fill, and with help the
     // RECOVER line. idx is the panel (its rider's controller mapping picks the icon) and the reflect flags.
-    void renderWipeoutMeter(const tHUDDef* defs, const tBarConfig* bar, float fill, int idx, bool help, t2Vector& scale,
-                            float alpha);
+    void renderWipeoutMeter(const tHUDDef* pHUDDef, const tBarConfig* pConfig, float pct, int reflect, bool showHelpText, t2Vector& scaleMult,
+                            float alphaMult);
     // Draws an untextured quad of size times scale at pos in colour (PSP name and signature).
-    void renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& colour);
+    void renderQuad(const t2Vector& pos, const t2Vector& size, const t2Vector& scale, const tARGB& clr);
     // Draws text blended between two elements by blend (PSP name and signature); 127 for alignX or alignY takes the
     // element pivots.
-    void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const char* str, int reflect,
-                    const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect, int alignX,
-                    int alignY);
+    void renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElemStart, int hudElemEnd, float pct, const char* pText, int reflect,
+                    const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour, tRect* pDrawDim, int overridePivotX,
+                    int overridePivotY);
     // The same with a 16-bit string (unnamed form of the PSP overload; nothing in retail calls it).
-    void renderText(cFont* font, const tHUDDef* defs, int idx1, int idx2, float blend, const unsigned short* str,
-                    int reflect, const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color, tRect* rect,
-                    int alignX, int alignY);
+    void renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElemStart, int hudElemEnd, float pct, const unsigned short* pText,
+                    int reflect, const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour, tRect* pDrawDim,
+                    int overridePivotX, int overridePivotY);
     // Draws text at element idx (PSP name and signature): its position plus posOff, its scale times scaleMul, and
     // color or the element's colour, with the alpha as the shadow; rect gets the placed extent. 127 for alignX or
     // alignY takes the element pivots.
-    void renderText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, const t2Vector* scaleMul,
-                    const t2Vector* posOff, const tARGB* color = 0, tRect* rect = 0, int alignX = 127,
-                    int alignY = 127);
+    void renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const char* pText, int reflect, const t2Vector* pScaleMult,
+                    const t2Vector* pPosOffset, const tARGB* pOverrideColour = 0, tRect* pDrawDim = 0, int overridePivotX = 127,
+                    int overridePivotY = 127);
     // The same with a 16-bit string (PSP name and signature).
-    void renderText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
-                    const t2Vector* scaleMul, const t2Vector* posOff, const tARGB* color = 0, tRect* rect = 0,
-                    int alignX = 127, int alignY = 127);
+    void renderText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const unsigned short* pText, int reflect,
+                    const t2Vector* pScaleMult, const t2Vector* pPosOffset, const tARGB* pOverrideColour = 0, tRect* pDrawDim = 0,
+                    int overridePivotX = 127, int overridePivotY = 127);
     // Draws the rider's speed: the units, then the number centred over them (PSP name and signature).
-    void renderSpeed(const tHUDDef* defs, cRider* rider, int flags);
+    void renderSpeed(const tHUDDef* pHUDDef, cRider* pRider, int reflect);
     // Unnamed (PS2 only): the collectible count of the current section (element 57 and its icon), grown while
     // alpha is under 0.44.
     void renderSectionStatus(float alpha, const tHUDDef* defs, cRider* rider, int flags);
     // The current mission's icon and number (PSP name; inlined in the PSP build).
     void renderMissionIndicator(const tHUDDef* defs);
     // Draws text whose characters fly apart from its middle as t grows (PSP name and signature).
-    void renderExplodeText(const char* text, float t, cFont* font, float x, float y);
+    void renderExplodeText(const char* pText, float animFrame, cFont* pFont, float leftPosX, float topPosY);
     // Unnamed: draws count copies of the icon at defs[16] side by side, centred on pos or at the element place.
-    void renderTrickLevel(const tHUDDef* defs, int count, int flags, const t2Vector* pos, const t2Vector* scaleMul,
-                       float alpha);
+    void renderTrickLevel(const tHUDDef* pHUDDef, int trickLevel, int reflect, const t2Vector* pOverrideCenterPos, const t2Vector* pScaleMult,
+                       float alphaMult);
     // Draws text at element idx wrapped to the element width (PSP names and signatures); rect gets the extent.
-    void renderMultiText(cFont* font, const tHUDDef* defs, int idx, const char* str, int reflect, tRect* rect);
-    void renderMultiText(cFont* font, const tHUDDef* defs, int idx, const unsigned short* str, int reflect,
-                         tRect* rect);
+    void renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const char* pText, int reflect, tRect* pDrawDim);
+    void renderMultiText(cFont* pFont, const tHUDDef* pHUDDef, int hudElem, const unsigned short* pText, int reflect,
+                         tRect* pDrawDim);
     // Draws the NIS skip message (PSP name and signature).
-    void renderNISSkipMessage(const tHUDDef* defs, float frame);
+    void renderNISSkipMessage(const tHUDDef* pHUDDef, float animFrame);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
     /* 0x160 */ int mMailAlertActive; // descriptive name; set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)

@@ -64,20 +64,20 @@ class cDynamicMemMan {
 public:
     cDynamicMemMan();
     ~cDynamicMemMan();
-    unsigned int dlmalloc_usable_size(void* ptr);
+    unsigned int dlmalloc_usable_size(void* mem);
     void init(void* heap, unsigned int size);
-    void free(void* ptr);
+    void free(void* buf);
     void* alloc(unsigned int size);
     bool isBlock(void* ptr); // whether the pointer lies inside the heap
     void validate(); // PSP name; empty in retail
-    void dlfree(void* ptr);
+    void dlfree(void* mem);
     // Gives memory above the top chunk's first pad bytes back to the heap; returns 1 if any was released.
     // Gets more memory from dlmorecore for a request of nb bytes that the heap can't satisfy.
     void* sYSMALLOc(unsigned int nb, malloc_state* av);
     int sYSTRIm(unsigned int pad, malloc_state* av);
     void malloc_consolidate(malloc_state* av);
     // Moves the top of the used heap, like sbrk.
-    void* dlmorecore(long increment);
+    void* dlmorecore(long size);
     void* dlmemalign(unsigned int alignment, unsigned int size);
     // dlmalloc 2.7 names (the public API is prefixed dl; iALLOc is its internal helper).
     void* dlmalloc(unsigned int bytes);
@@ -93,9 +93,9 @@ public:
     struct mallinfo dlmallinfo();
     void dlmalloc_stats(); // PSP name; empty in retail
     int dlmallopt(int param, int value);
-    void* allocAlign(unsigned int alignment, unsigned int size);
-    void* dlmemalignhdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
-    void* allocAlignHdr(unsigned int alignment, unsigned int size, unsigned int headerSize);
+    void* allocAlign(unsigned int align, unsigned int size);
+    void* dlmemalignhdr(unsigned int alignment, unsigned int bytes, unsigned int headersize);
+    void* allocAlignHdr(unsigned int align, unsigned int size, unsigned int headersize);
 
     /* 0x0 */ void* MallocState; // malloc_state* in the PSP build
     /* 0x4 */ char* Heap;

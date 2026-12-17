@@ -38,9 +38,9 @@ float cLazyChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/lazychasealgo", getRaceCamFinalPhaseData__19cLazyChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cLazyChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -76,11 +76,11 @@ void cLazyChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/race/lazychasealgo", snap__19cLazyChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cLazyChaseAlgorithm::snap(int viewIndex)
+void cLazyChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
+    if (subjectID == Target->getRider()->getAIIndex()) {
         Position = Target->getPosition() + t4Vector::ZAxis * 100.0f - Target->getFront() * 200.0f;
-        cLookAtChaseAlgorithm::snap(viewIndex);
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(100.0f, 100.0f);
         update();
     }

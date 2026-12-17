@@ -35,18 +35,18 @@ static inline tquat conjugate(const t4Vector& q)
 
 // Starts a handplant at the intersection point: records the approach, picks toeside or heelside, and works out
 // the rotation that stands the rider up across the spline, as a rate over the entry time.
-void cHandplantMotion::init(float enterSec, const tIntersectInfo& info)
+void cHandplantMotion::init(float enterSec, const tIntersectInfo& ti)
 {
     InitPos = Orientation.P;
     ExitVel = t4Vector::Zero;
-    SplineDir = info.Inorm;
-    SplinePos = info.Ipos;
+    SplineDir = ti.Inorm;
+    SplinePos = ti.Ipos;
     tPose* head = &AnimModel->getSkelPose()[HeadSkelIndex];
     ApproachDir = !(SplinePos - head->P);
     EnterSec = enterSec;
     ElapsedSec = 0.0f;
     InitTangentSpeed = Velocity * SplineDir;
-    IsRailSpline = info.Spline != 0 && (info.Spline->m_iFlags & 1);
+    IsRailSpline = ti.Spline != 0 && (ti.Spline->m_iFlags & 1);
 
     // Stand the rider up (PSP: tquat::setAxisAngle, then a multiply).
     tquat target;
@@ -203,16 +203,16 @@ bool cHandplantMotion::calcExitVel()
 
 INCLUDE_ASM("ai/motion/handplantmotion", writeToReplayFrame__16cHandplantMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cHandplantMotion::writeToReplayFrame(cReplayFramePtr* frame)
+void cHandplantMotion::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cHandplantMotionState*>(this)), sizeof(cHandplantMotionState));
+    data->write(reinterpret_cast<const char*>(static_cast<cHandplantMotionState*>(this)), sizeof(cHandplantMotionState));
 }
 #endif
 
 INCLUDE_ASM("ai/motion/handplantmotion", readFromReplayFrame__16cHandplantMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cHandplantMotion::readFromReplayFrame(cReplayFramePtr* frame)
+void cHandplantMotion::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cHandplantMotionState*>(this)), sizeof(cHandplantMotionState));
+    data->read(reinterpret_cast<char*>(static_cast<cHandplantMotionState*>(this)), sizeof(cHandplantMotionState));
 }
 #endif

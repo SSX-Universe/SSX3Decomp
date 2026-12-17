@@ -23,16 +23,16 @@ cSpring::~cSpring()
 INCLUDE_ASM("object/spring", setupSpring__7cSpringP11tSpringDataf);
 #ifdef SKIP_ASM
 // Takes the spring settings from the world data and allocates the nodes; length is the strip's full length.
-void cSpring::setupSpring(tSpringData* data, float length)
+void cSpring::setupSpring(tSpringData* sdata, float length)
 {
-    Width = data->Width;
-    LSpring = data->LSpring;
-    LDamp = data->LDamp;
-    ASpring = data->ASpring;
-    ADamp = data->ADamp;
-    ForceScale = data->ForceScale;
-    TorqueScale = data->TorqueScale * 1.0e-6f;
-    Length = data->LengthScale;
+    Width = sdata->Width;
+    LSpring = sdata->LSpring;
+    LDamp = sdata->LDamp;
+    ASpring = sdata->ASpring;
+    ADamp = sdata->ADamp;
+    ForceScale = sdata->ForceScale;
+    TorqueScale = sdata->TorqueScale * 1.0e-6f;
+    Length = sdata->LengthScale;
     SegLen = length / (Width - 1);
     setupNodes();
 }

@@ -40,12 +40,12 @@ cCubicSplineInterpolant::~cCubicSplineInterpolant()
 INCLUDE_ASM("bx/cubicspline", initCommon__23cCubicSplineInterpolanti);
 #ifdef SKIP_ASM
 // Allocates the splines between numSplines points.
-void cCubicSplineInterpolant::initCommon(int numSplines)
+void cCubicSplineInterpolant::initCommon(int numPoints)
 {
     if (CubicSplines) {
         purge();
     }
-    NumSplines = numSplines - 1;
+    NumSplines = numPoints - 1;
     CubicSplines = new ("cCSICubicSpline", 0, 0) cCSICubicSpline[NumSplines];
     Initialized = 1;
     LoadingIndex = 0;
@@ -54,21 +54,21 @@ void cCubicSplineInterpolant::initCommon(int numSplines)
 
 INCLUDE_ASM("bx/cubicspline", initAsNatural__23cCubicSplineInterpolanti);
 #ifdef SKIP_ASM
-void cCubicSplineInterpolant::initAsNatural(int numSplines)
+void cCubicSplineInterpolant::initAsNatural(int numPoints)
 {
-    initCommon(numSplines);
+    initCommon(numPoints);
     Type = 0;
 }
 #endif
 
 INCLUDE_ASM("bx/cubicspline", initAsClamped__23cCubicSplineInterpolantiff);
 #ifdef SKIP_ASM
-void cCubicSplineInterpolant::initAsClamped(int numSplines, float minX, float maxX)
+void cCubicSplineInterpolant::initAsClamped(int numPoints, float startSlope, float endSlope)
 {
-    initCommon(numSplines);
+    initCommon(numPoints);
     Type = 1;
-    CubicSplines[0].X0 = minX;
-    MaxX = maxX;
+    CubicSplines[0].X0 = startSlope;
+    MaxX = endSlope;
 }
 #endif
 

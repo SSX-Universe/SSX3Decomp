@@ -273,17 +273,17 @@ void cAirMotion::resolve()
 INCLUDE_ASM("ai/motion/airmotion", intersectBoard__10cAirMotionR14tIntersectInfo);
 #ifdef SKIP_ASM
 // 84.45%, see docs/problematic_functions.md.
-float cAirMotion::intersectBoard(tIntersectInfo& info)
+float cAirMotion::intersectBoard(tIntersectInfo& ti)
 {
     tPose& board = AnimModel->getSkelPose()[BoardRootSkelIndex];
     t4Vector axis = zAxis(RiderRoot);
     cWorldLine line(board.P - axis * 200.0f, board.P + axis * 200.0f, (30.0f + 200.0f) * 0.5f / 200.0f,
                     kIntPrecision_High);
-    float depth = OverlapList->terrainIntersect(line, info, LineHint);
-    if (depth >= 0.0f && info.Inst) {
-        cInstanceNode* node = info.Inst->m_pActiveNode;
+    float depth = OverlapList->terrainIntersect(line, ti, LineHint);
+    if (depth >= 0.0f && ti.Inst) {
+        cInstanceNode* node = ti.Inst->m_pActiveNode;
         if (node) {
-            node->updateIntersectInfo(info);
+            node->updateIntersectInfo(ti);
         }
     }
     return depth;
@@ -292,9 +292,9 @@ float cAirMotion::intersectBoard(tIntersectInfo& info)
 
 INCLUDE_ASM("ai/motion/airmotion", chooseFakieLandAnim__10cAirMotionf);
 #ifdef SKIP_ASM
-void cAirMotion::chooseFakieLandAnim(float spinSpeed)
+void cAirMotion::chooseFakieLandAnim(float normSpeed)
 {
-    if (spinSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
+    if (normSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
         RiderAnim->play(kAID_LandChangeFakieHard, false, -1.0f);
         SpinAngVel = 0.0f;
     } else {
@@ -305,16 +305,16 @@ void cAirMotion::chooseFakieLandAnim(float spinSpeed)
 
 INCLUDE_ASM("ai/motion/airmotion", chooseLandAnim__10cAirMotionf);
 #ifdef SKIP_ASM
-void cAirMotion::chooseLandAnim(float spinSpeed)
+void cAirMotion::chooseLandAnim(float normSpeed)
 {
-    if (spinSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
+    if (normSpeed < -(80.0f * (100000.0f / 3600.0f))) { // 80 km/h
         RiderAnim->play(kAID_LandHard, false, -1.0f);
         SpinAngVel = 0.0f;
     } else if (SpinAngVel < -deg2rad(180.0f)) {
         RiderAnim->play(kAID_LandSpin180CCW, false, -1.0f);
     } else if (SpinAngVel > deg2rad(180.0f)) {
         RiderAnim->play(kAID_LandSpin180CW, false, -1.0f);
-    } else if (spinSpeed < -(45.0f * (100000.0f / 3600.0f))) { // 45 km/h
+    } else if (normSpeed < -(45.0f * (100000.0f / 3600.0f))) { // 45 km/h
         RiderAnim->play(kAID_LandMedium, false, -1.0f);
     } else {
         RiderAnim->play(kAID_LandNormal, false, -1.0f);
@@ -326,7 +326,7 @@ INCLUDE_ASM("ai/motion/airmotion", checkTerrainCollisions__10cAirMotionR8t4Vecto
 #ifdef SKIP_ASM
 // Like cGroundMotion::checkWallCollisions for an airborne rider: pushes the rider out of terrain it flies into
 // and bounces its velocity off it. Gives the surface normal in normal.
-bool cAirMotion::checkTerrainCollisions(t4Vector& normal)
+bool cAirMotion::checkTerrainCollisions(t4Vector& terrainNorm)
 {
     if (getControlState() == CS_Reset) {
         return false;
@@ -355,23 +355,23 @@ bool cAirMotion::checkTerrainCollisions(t4Vector& normal)
     collide.Reflect = info.Inorm;
     collide.Vel = speed;
     reactToCollision(collide, static_cast<eSurfaceType>(info.Stype));
-    normal = info.Inorm;
+    terrainNorm = info.Inorm;
     return true;
 }
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", writeToReplayFrame__10cAirMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAirMotion::writeToReplayFrame(cReplayFramePtr* frame)
+void cAirMotion::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cAirMotionState*>(this)), sizeof(cAirMotionState));
+    data->write(reinterpret_cast<const char*>(static_cast<cAirMotionState*>(this)), sizeof(cAirMotionState));
 }
 #endif
 
 INCLUDE_ASM("ai/motion/airmotion", readFromReplayFrame__10cAirMotionP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cAirMotion::readFromReplayFrame(cReplayFramePtr* frame)
+void cAirMotion::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cAirMotionState*>(this)), sizeof(cAirMotionState));
+    data->read(reinterpret_cast<char*>(static_cast<cAirMotionState*>(this)), sizeof(cAirMotionState));
 }
 #endif

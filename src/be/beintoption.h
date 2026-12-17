@@ -26,10 +26,10 @@ public:
     void setReplayOption(unsigned char option);
     void setSoundMode(unsigned char mode);
     void setAudioMix(unsigned char mix);
-    void setRadioBigVolume(unsigned char volume);
+    void setRadioBigVolume(unsigned char var);
     void setCharacterVolume(unsigned char volume);
     void setSFXVolume(unsigned char volume);
-    void setUseArcadeSFX(bool use);
+    void setUseArcadeSFX(bool var);
     void setUseDJSpeechSFX(bool use);
     void setUseVOIP(bool use);
     void setQuickKeyMessage(int message, const char* text);
@@ -44,8 +44,8 @@ public:
 
     static cBEOptionInterface* instance;
     static tBEOptionDB mOption;
-    unsigned int getDefaultQuickKeyMessageHashValue(int message);
-    char* getQuickKeyMessage(int message);
+    unsigned int getDefaultQuickKeyMessageHashValue(int iEntryNum);
+    char* getQuickKeyMessage(int iEntryNum);
     static void purgeInterface();
     static void setOptionActive(bool value);
     bool getUseAutoLoad();
@@ -118,9 +118,9 @@ inline void cBEOptionInterface::setAudioMix(unsigned char mix)
     mOption.iAudioMix = mix;
 }
 
-inline void cBEOptionInterface::setRadioBigVolume(unsigned char volume)
+inline void cBEOptionInterface::setRadioBigVolume(unsigned char var)
 {
-    mOption.iRadioBigVolume = volume;
+    mOption.iRadioBigVolume = var;
 }
 
 inline void cBEOptionInterface::setCharacterVolume(unsigned char volume)
@@ -133,9 +133,9 @@ inline void cBEOptionInterface::setSFXVolume(unsigned char volume)
     mOption.iSFXVolume = volume;
 }
 
-inline void cBEOptionInterface::setUseArcadeSFX(bool use)
+inline void cBEOptionInterface::setUseArcadeSFX(bool var)
 {
-    mOption.iUseArcadeSFX = use != 0;
+    mOption.iUseArcadeSFX = var != 0;
 }
 
 inline void cBEOptionInterface::setUseDJSpeechSFX(bool use)

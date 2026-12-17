@@ -101,7 +101,7 @@ public:
         Unknown090 = 1;
     }
     void gameEnded();
-    void freePacket(tGameCommPacket* pPacket);
+    void freePacket(tGameCommPacket* packet);
     void updateWriteQueue();
     void updateCmdQueue();
     bool asyncReadComplete() const;
@@ -142,7 +142,7 @@ public:
     void sendUnplugCmd();
     void sendControllerUnpluggedCmd(); // see docs/unnamed_symbols.md
     void sendChat(const char* text);
-    void updateSyncPacket(int tick, unsigned int checkSum); // see docs/unnamed_symbols.md
+    void updateSyncPacket(int aitick, unsigned int checksum); // see docs/unnamed_symbols.md
     void updateMessageDisplay(); // see docs/unnamed_symbols.md
     void startOverlayTimeout(int seconds) { mOverlayTimeout = seconds * 60; } // PSP name
     bool isOverlayTimeout() const { return mOverlayTimeout == 0; }

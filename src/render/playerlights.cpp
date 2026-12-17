@@ -42,9 +42,9 @@ void cPlayerLights::PlayerIsAdditive(bool additive)
 
 INCLUDE_ASM("render/playerlights", BoardIsAdditive__13cPlayerLightsb);
 #ifdef SKIP_ASM
-void cPlayerLights::BoardIsAdditive(bool additive)
+void cPlayerLights::BoardIsAdditive(bool value)
 {
-    mBoardIsAdditive = additive;
+    mBoardIsAdditive = value;
 }
 #endif
 

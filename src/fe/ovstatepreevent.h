@@ -13,10 +13,10 @@
 class cOVState_HEAT_PREEVENT : public cOVTemplate_Simple {
 public:
     virtual ~cOVState_HEAT_PREEVENT();
-    cOVState_HEAT_PREEVENT(cUIEngine* engine, tOVStateEnum id) : cOVTemplate_Simple(engine, id) {}
+    cOVState_HEAT_PREEVENT(cUIEngine* pEngine, tOVStateEnum id) : cOVTemplate_Simple(pEngine, id) {}
     virtual void onCreateScreen();
-    virtual void onGainFocus(cUIState* previous);
-    virtual void onLoseFocus(cUIState* next);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual void onLoseFocus(cUIState* pPrevState);
     virtual void onUpdate();
 };
 

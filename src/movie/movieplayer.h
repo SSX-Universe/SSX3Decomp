@@ -286,7 +286,7 @@ public:
     cMoviePlayer();
     ~cMoviePlayer();
     // Opens the movie; false if it can't be played.
-    bool init(tMoviePlayOptions& options);
+    bool init(tMoviePlayOptions& playOp);
     bool init(const char* videoFile); // with the default options
     void purge();
     static void* SSXAllocMemFunc(const char* name, int size, int align, int offset, int flags);
@@ -297,7 +297,7 @@ public:
     void asyncUpdate();
     void asyncPause();
     void asyncResume();
-    void asyncRender(bool skip);
+    void asyncRender(bool redraw);
     bool isAsyncPaused() const { return mbPaused; }
     void SetSSXREALDefaults();
 

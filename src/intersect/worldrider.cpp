@@ -7,12 +7,12 @@
 INCLUDE_ASM("intersect/worldrider", __11cWorldRiderP16cRiderSphereTreeb);
 #ifdef SKIP_ASM
 // The test's box is the tree's masked bounds; low precision for the low-detail test.
-cWorldRider::cWorldRider(cRiderSphereTree* tree, bool isLow)
+cWorldRider::cWorldRider(cRiderSphereTree* ast, bool isLow)
 {
-    origSt = tree;
-    st = tree;
+    origSt = ast;
+    st = ast;
     mPrecision = isLow ? kIntPrecision_Low : kIntPrecision_Med;
-    tree->GetMaskBoundBox(boxMin, boxMax);
+    ast->GetMaskBoundBox(boxMin, boxMax);
     boxCenter = (boxMin + boxMax) * 0.5f;
 }
 #endif
@@ -26,22 +26,22 @@ cWorldRider::~cWorldRider()
 
 INCLUDE_ASM("intersect/worldrider", IsInBoxTransformed__C11cWorldRiderRC8t3VectorT1);
 #ifdef SKIP_ASM
-bool cWorldRider::IsInBoxTransformed(const t3Vector& min, const t3Vector& max) const
+bool cWorldRider::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
 {
     t4Vector r(st->boundRad, st->boundRad, st->boundRad, 0.0f);
     t4Vector lo = st->boundCen - r;
     t4Vector hi = st->boundCen + r;
-    return max.x >= lo.x && min.x <= hi.x && max.y >= lo.y && min.y <= hi.y && max.z >= lo.z && min.z <= hi.z;
+    return bMax.x >= lo.x && bMin.x <= hi.x && bMax.y >= lo.y && bMin.y <= hi.y && bMax.z >= lo.z && bMin.z <= hi.z;
 }
 #endif
 
 INCLUDE_ASM("intersect/worldrider", Transform__11cWorldRiderRC8t4Matrixf);
 #ifdef SKIP_ASM
-void cWorldRider::Transform(const t4Matrix& matrix, float scale)
+void cWorldRider::Transform(const t4Matrix& mat, float scale)
 {
     localTree = *st;
     st = &localTree;
-    localTree.ApplyTransform(matrix, scale);
+    localTree.ApplyTransform(mat, scale);
     isTransformed = true;
 }
 #endif

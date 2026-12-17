@@ -15,15 +15,15 @@ struct tScriptAnimBankInfo {
 // Size 0x10 in the PSP build.
 class cScriptAnimBankManager {
 public:
-    cScriptAnimBankManager(int memFlags, int maxBanks, int firstBankNum);
+    cScriptAnimBankManager(int memFlags, int maxBanks, int startBankNum);
     virtual ~cScriptAnimBankManager();
-    virtual void UnlinkBank(tScriptAnimBankInfo* info); // slot 1 (UnlinkBanksAll calls it)
+    virtual void UnlinkBank(tScriptAnimBankInfo* pBankInfo); // slot 1 (UnlinkBanksAll calls it)
     tScriptAnimBankInfo* GetEmptyBankInfo();
-    tScriptAnimBankInfo* GetBankInfo(int bankID);
+    tScriptAnimBankInfo* GetBankInfo(int userID);
     void UnlinkBanksAll();
-    void UnlinkBank(int bankID);
+    void UnlinkBank(int userID);
     // Links a loaded .adf file as bank bankID, once; returns its source number.
-    int LinkBank(int bankID, char* data);
+    int LinkBank(int userID, char* pData);
 
     /* 0x00 */ int mMemFlags;
     /* 0x04 */ int mMaxBanks;

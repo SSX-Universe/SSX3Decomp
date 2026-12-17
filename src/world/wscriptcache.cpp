@@ -147,12 +147,12 @@ void cWScriptCacheEntry::load(const cBXString& name)
 
 INCLUDE_ASM("world/wscriptcache", load__18cWScriptCacheEntryUiP17tScriptFileHeader);
 #ifdef SKIP_ASM
-void cWScriptCacheEntry::load(unsigned int section, tScriptFileHeader* header)
+void cWScriptCacheEntry::load(unsigned int sectionId, tScriptFileHeader* pData)
 {
-    mpScriptHeader = header;
+    mpScriptHeader = pData;
     mStreamed = 1;
     mState = 2;
-    resolve(cWorld::getTheWorld(), section);
+    resolve(cWorld::getTheWorld(), sectionId);
 }
 #endif
 
@@ -181,7 +181,7 @@ template <class T> inline void resolveOffset(T*& pointer, const void* base)
 
 // Makes a loaded script file usable: drops it when its cookie or world checksum is wrong, turns its offsets into
 // pointers, and hands the section's instances, collide records and splines their script settings (PSP name).
-void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
+void cWScriptCacheEntry::resolve(cWorld* world, unsigned int sectionId)
 {
     if (mpScriptHeader != 0 &&
         (*reinterpret_cast<const unsigned short*>(mpScriptHeader->Cookie) != 0x1000 ||
@@ -214,7 +214,7 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
     }
     tResourceID RID;
     RID.m_uiRID = 0xFFFFFFFF;
-    RID.m_bfRID.m_uiSectionID = section;
+    RID.m_bfRID.m_uiSectionID = sectionId;
     for (int i = 0; i < mpScriptHeader->NumCollideHandleTable; i++) {
         RID.m_bfRID.m_uiUID = i;
         tInstanceRecord* inst = world->getInstanceResource(RID);
@@ -260,16 +260,16 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int section)
 INCLUDE_ASM("world/wscriptcache", getWScriptHeaderId__C18cWScriptCacheEntryPC15tInstanceRecordi);
 #ifdef SKIP_ASM
 // The id of script number index of the instance's script header, or the invalid id.
-tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* instance, int index) const
+tResourceID cWScriptCacheEntry::getWScriptHeaderId(const tInstanceRecord* inst, int entry) const
 {
-    if (instance->m_pCollideRecord == 0 || mpScriptHeader == 0) {
+    if (inst->m_pCollideRecord == 0 || mpScriptHeader == 0) {
         return tResourceID::Invalid();
     }
-    tResourceID id = instance->m_pCollideRecord->InstanceScriptId;
-    if (id == tResourceID::Invalid()) {
+    tResourceID scriptId = inst->m_pCollideRecord->InstanceScriptId;
+    if (scriptId == tResourceID::Invalid()) {
         return tResourceID::Invalid();
     }
-    return mpScriptHeader->InstanceScriptData[id.m_uiRID >> 8].Ids[index];
+    return mpScriptHeader->InstanceScriptData[scriptId.m_uiRID >> 8].Ids[entry];
 }
 #endif
 

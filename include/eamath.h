@@ -123,20 +123,20 @@ inline float fATan2(float y, float x)
 // floor(log2(x)) for x > 0. PSP name (INLINE_intlog2(int), which takes the float exponent); on the PS2 retail has the
 // MMI plzcw (count leading sign bits) sequence inlined, with the xori and the -1 kept apart from the caller's
 // arithmetic (texture memory size classes in render/bxps2tex).
-inline int INLINE_intlog2(int x)
+inline int INLINE_intlog2(int val)
 {
     long r;
-    asm volatile("plzcw %0, %1\n\txori %0, %0, 0x1f\n\taddiu %0, %0, -1" : "=r"(r) : "r"(static_cast<long>(x)));
+    asm volatile("plzcw %0, %1\n\txori %0, %0, 0x1f\n\taddiu %0, %0, -1" : "=r"(r) : "r"(static_cast<long>(val)));
     return r;
 }
 
 // The same for an unsigned argument, which retail zero-extends (cPS2TexMan::AddTexture).
-inline int INLINE_intlog2(unsigned int x)
+inline int INLINE_intlog2(unsigned int val)
 {
     long r;
     asm volatile("plzcw %0, %1\n\txori %0, %0, 0x1f\n\taddiu %0, %0, -1"
                  : "=r"(r)
-                 : "r"(static_cast<unsigned long>(x)));
+                 : "r"(static_cast<unsigned long>(val)));
     return r;
 }
 
@@ -204,7 +204,7 @@ inline t3Vector t3Vector::operator!() const return result
 
 // Degrees to radians (a global helper in the PSP build). Its pi has six digits, not kPi: retail's factor is
 // 0x3C8EFA36 (36 copies in .lit4) and deg2rad(180) is 0x40490FDC, one ulp above kPi.
-inline float deg2rad(float degrees) { return degrees * (3.141593f / 180.0f); }
+inline float deg2rad(float deg) { return deg * (3.141593f / 180.0f); }
 
 // Table sine and cosine (PSP name; the PSP build's sincos is out of line, the PS2's is inline).
 // Fills a table of 640 sine values, 512 steps to a turn, and returns it (unnamed; render/vifpacket).
@@ -227,41 +227,41 @@ public:
 
 // The grow of a confirm pulse: a sine wobble of the given amplitude that settles as t reaches 1 (a global helper in
 // the PSP build).
-inline float getConfirmScaleMult(float t, float amp)
+inline float getConfirmScaleMult(float frameVar, float scaleMultChangeMax)
 {
-    return cSinCosTable::use_fsin(t * 12.566371f) * amp * (1.0f - t * t) + 1.0f;
+    return cSinCosTable::use_fsin(frameVar * 12.566371f) * scaleMultChangeMax * (1.0f - frameVar * frameVar) + 1.0f;
 }
 
 // Wraps an angle in radians into [-pi, pi).
-inline float minradian(float angle)
+inline float minradian(float a)
 {
-    return angle - EA::Math::fFloor(angle * 0.15915494f + 0.5f) * 6.2831855f;
+    return a - EA::Math::fFloor(a * 0.15915494f + 0.5f) * 6.2831855f;
 }
 
 // Moves cur towards target by at most rate (a global helper in the PSP build).
-inline float rateslide(float cur, float target, float rate)
+inline float rateslide(float val, float des, float step)
 {
     float result;
-    if (target + rate < cur) {
-        result = cur - rate;
-    } else if (cur < target - rate) {
-        result = cur + rate;
+    if (des + step < val) {
+        result = val - step;
+    } else if (val < des - step) {
+        result = val + step;
     } else {
-        result = target;
+        result = des;
     }
     return result;
 }
 
 // The int overload (rateslide(int, int, int) in the PSP build).
-inline int rateslide(int cur, int target, int rate)
+inline int rateslide(int val, int des, int step)
 {
     int result;
-    if (target + rate < cur) {
-        result = cur - rate;
-    } else if (cur < target - rate) {
-        result = cur + rate;
+    if (des + step < val) {
+        result = val - step;
+    } else if (val < des - step) {
+        result = val + step;
     } else {
-        result = target;
+        result = des;
     }
     return result;
 }
@@ -269,11 +269,11 @@ inline int rateslide(int cur, int target, int rate)
 // Clamps x to [lo, hi] (a global helper in the PSP build). The upper clamp is the g++ minimum operator, which
 // compiles to min.s. Written as an if with one result local (not a conditional expression): retail loads hi
 // before the lo test, e.g. cRailslideMotion::setCrookedAngle.
-inline float bracket(float lo, float x, float hi)
+inline float bracket(float lo, float v, float hi)
 {
     float result;
-    if (lo <= x) {
-        result = x <? hi;
+    if (lo <= v) {
+        result = v <? hi;
     } else {
         result = lo;
     }
@@ -281,15 +281,15 @@ inline float bracket(float lo, float x, float hi)
 }
 
 // The int overload (bracket(int, int, int) in the PSP build): a conditional expression with the g++ minimum.
-inline int bracket(int lo, int x, int hi) { return lo <= x ? (x <? hi) : lo; }
+inline int bracket(int lo, int v, int hi) { return lo <= v ? (v <? hi) : lo; }
 
 // 0 below lo, 1 above hi, and the fraction of the way from lo to hi in between (a global helper in the PSP build).
-inline float rampStep(const float lo, const float hi, const float x)
+inline float rampStep(const float minX, const float maxX, const float x)
 {
     float result;
-    if (lo <= x) {
-        if (x <= hi) {
-            result = (x - lo) / (hi - lo);
+    if (minX <= x) {
+        if (x <= maxX) {
+            result = (x - minX) / (maxX - minX);
         } else {
             result = 1.0f;
         }
@@ -301,10 +301,10 @@ inline float rampStep(const float lo, const float hi, const float x)
 
 // Moves current part of the way towards target, keeping the fraction smoothness of the old value, and puts the
 // result in both result and current (a global helper in the PSP build).
-inline void asymptote(t4Vector& result, t4Vector& current, const t4Vector& target, float smoothness)
+inline void asymptote(t4Vector& newVal_outArg, t4Vector& lastVal_outArg, const t4Vector& target, float smoothness)
 {
-    result = smoothness * current + (1.0f - smoothness) * target;
-    current = result;
+    newVal_outArg = smoothness * lastVal_outArg + (1.0f - smoothness) * target;
+    lastVal_outArg = newVal_outArg;
 }
 
 // The point at w on the cubic whose coefficient rows are emat: (w^3, w^2, w, 1) times emat (a global helper in the

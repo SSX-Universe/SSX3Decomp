@@ -1053,9 +1053,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_22cVisualEffectsMainMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cRenderTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cRenderTogglesMenu::onGainFocus(cMenuSys* menuSys)
+void cRenderTogglesMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1069,9 +1069,9 @@ void cRenderTogglesMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__22cVisualEffectsTestMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cVisualEffectsTestMenu::onGainFocus(cMenuSys* menuSys)
+void cVisualEffectsTestMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1090,9 +1090,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_11cPlantsMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cPlantsMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cPlantsMenu::onGainFocus(cMenuSys* menuSys)
+void cPlantsMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1106,9 +1106,9 @@ void cPlantsMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cLightGlowMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cLightGlowMenu::onGainFocus(cMenuSys* menuSys)
+void cLightGlowMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1122,9 +1122,9 @@ void cLightGlowMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__13cDepthFogMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cDepthFogMenu::onGainFocus(cMenuSys* menuSys)
+void cDepthFogMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1143,9 +1143,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_14cHeightFogMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cHeightFogMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cHeightFogMenu::onGainFocus(cMenuSys* menuSys)
+void cHeightFogMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1164,9 +1164,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_17cDetailSystemMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__17cDetailSystemMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cDetailSystemMenu::onGainFocus(cMenuSys* menuSys)
+void cDetailSystemMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1201,9 +1201,9 @@ void cShellRendererMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__15cScreenTintMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cScreenTintMenu::onGainFocus(cMenuSys* menuSys)
+void cScreenTintMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1222,9 +1222,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_11cShadowMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__11cShadowMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cShadowMenu::onGainFocus(cMenuSys* menuSys)
+void cShadowMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1243,9 +1243,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_16cSnowSurfaceMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__16cSnowSurfaceMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cSnowSurfaceMenu::onGainFocus(cMenuSys* menuSys)
+void cSnowSurfaceMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1259,9 +1259,9 @@ void cSnowSurfaceMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__15cBoardTrailMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cBoardTrailMenu::onGainFocus(cMenuSys* menuSys)
+void cBoardTrailMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1280,9 +1280,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_10cFlagsMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__10cFlagsMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cFlagsMenu::onGainFocus(cMenuSys* menuSys)
+void cFlagsMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1296,9 +1296,9 @@ void cFlagsMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__21cPowerUpFXTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cPowerUpFXTogglesMenu::onGainFocus(cMenuSys* menuSys)
+void cPowerUpFXTogglesMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1312,9 +1312,9 @@ void cPowerUpFXTogglesMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__20cSnowfallTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cSnowfallTogglesMenu::onGainFocus(cMenuSys* menuSys)
+void cSnowfallTogglesMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1328,9 +1328,9 @@ void cSnowfallTogglesMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__18cSplashTogglesMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cSplashTogglesMenu::onGainFocus(cMenuSys* menuSys)
+void cSplashTogglesMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1349,9 +1349,9 @@ INCLUDE_ASM("main/visualeffectsmenu", _$_9cTubeMenu);
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__9cTubeMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cTubeMenu::onGainFocus(cMenuSys* menuSys)
+void cTubeMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 
@@ -1365,9 +1365,9 @@ void cTubeMenu::onLoseFocus()
 
 INCLUDE_ASM("main/visualeffectsmenu", onGainFocus__14cPathArrowMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cPathArrowMenu::onGainFocus(cMenuSys* menuSys)
+void cPathArrowMenu::onGainFocus(cMenuSys* parent)
 {
-    cMenu::onGainFocus(menuSys);
+    cMenu::onGainFocus(parent);
 }
 #endif
 

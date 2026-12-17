@@ -31,19 +31,19 @@ public:
 protected:
 
 public:
-    cFEMemCard(cUIEngine* engine, int type);
-    cFEMemCard(cUIEngine* engine, int type, tOVStateEnum state);
-    void initFEMemCard(int type);
-    void createReadBuffer(int size);
+    cFEMemCard(cUIEngine* pEngine, int iType);
+    cFEMemCard(cUIEngine* pEngine, int iType, tOVStateEnum eOVState);
+    void initFEMemCard(int iType);
+    void createReadBuffer(int iSize);
     virtual ~cFEMemCard();
     virtual void onCreateScreen();
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onPopupEvent(cUIState* pPopup, unsigned int Event);
     virtual void onDestroyScreen();
-    virtual void onWidgetEvent(cUIThing* thing, unsigned int event);
-    virtual void onGainFocus(cUIState* pPrevState);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual void onGainFocus(cUIState* pPreState);
     virtual void onLoseFocus(cUIState* pNextState);
-    virtual void onMenuGainFocus(cUIGroup* group);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void onMenuGainFocus(cUIGroup* pRootGroup);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 
     // Slots 26-47 of the retail vtable (0x46C980); slot 25 is cOVState::allowPauseMenu. Slots whose signature
     // isn't needed yet are placeholders; the comment gives the retail function where it has a name.
@@ -55,12 +55,12 @@ public:
     virtual void updateStart();
     virtual void updateSkip();
     virtual void updateDone(); // slot 33
-    virtual void triggerArrowPulse(const char* pName, const char* pTarget);
-    virtual void triggerDisplayState(int state);
-    virtual void getPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
-    virtual void hideActionButtons(bool hide); // slot 37
-    virtual void hideDeleteButton(bool hide); // slot 38
-    virtual void hideMainButton(bool hide, bool other); // slot 39
+    virtual void triggerArrowPulse(const char* strArrowName, const char* strAnimName);
+    virtual void triggerDisplayState(int gotoScreenState);
+    virtual void getPopup(unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons, int layerOffset, bool passUpdate, bool bSnowFlake);
+    virtual void hideActionButtons(bool bHide); // slot 37
+    virtual void hideDeleteButton(bool bHide); // slot 38
+    virtual void hideMainButton(bool bLoadHide, bool bSaveHide); // slot 39
     virtual void exit();
     virtual void cancel();
     virtual bool displayFileOK();
@@ -114,10 +114,10 @@ public:
     static void callbackConfirmNoFreeBlocks();
     static bool callbackWriteUpdate(int size);
     bool onLoseTransition();
-    bool onInputBegin(cUIInput* input);
+    bool onInputBegin(cUIInput* pInput);
     void exitSave();
-    int checkNextAvailableDevice(cMCOverlayManager* manager, int device, bool previous);
-    void SetLoadPressed(bool pressed);
+    int checkNextAvailableDevice(cMCOverlayManager* pMC, int currentDeviceIndex, bool leftOrRight);
+    void SetLoadPressed(bool isPressed);
     static void callbackConfirmDelete();
 
     static cFEMemCard* mInstance; // gp-0x10C8
@@ -233,11 +233,11 @@ inline void cFEMemCard::onCreateScreen()
 {
 }
 
-inline void cFEMemCard::onMenuGainFocus(cUIGroup* group)
+inline void cFEMemCard::onMenuGainFocus(cUIGroup* pRootGroup)
 {
 }
 
-inline void cFEMemCard::onWidgetEvent(cUIThing* thing, unsigned int event)
+inline void cFEMemCard::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
 }
 
@@ -249,15 +249,15 @@ inline void cFEMemCard::updateDone()
 {
 }
 
-inline void cFEMemCard::hideActionButtons(bool hide)
+inline void cFEMemCard::hideActionButtons(bool bHide)
 {
 }
 
-inline void cFEMemCard::hideDeleteButton(bool hide)
+inline void cFEMemCard::hideDeleteButton(bool bHide)
 {
 }
 
-inline void cFEMemCard::hideMainButton(bool hide, bool other)
+inline void cFEMemCard::hideMainButton(bool bLoadHide, bool bSaveHide)
 {
 }
 

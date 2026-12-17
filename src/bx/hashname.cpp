@@ -7,13 +7,13 @@
 //https://decomp.me/scratch/YWMcE
 INCLUDE_ASM("bx/hashname", getHashValue__11tHashName32PCc);
 #ifdef SKIP_ASM
-unsigned int tHashName32::getHashValue(const char* name)
+unsigned int tHashName32::getHashValue(const char* pString)
 {
     unsigned int hash = 0;
     unsigned int top;
 
-    while (*name) {
-        hash = (hash << 4) + *name++;
+    while (*pString) {
+        hash = (hash << 4) + *pString++;
         top = hash & 0xF0000000;
         if (top != 0) {
             hash = (hash ^ (top >> 23)) ^ top;
@@ -29,10 +29,10 @@ unsigned int tHashName32::getHashValue(const char* name)
 //https://decomp.me/scratch/VD967
 INCLUDE_ASM("bx/hashname", GetHashValue32__FPCc);
 #ifdef SKIP_ASM
-unsigned int GetHashValue32(const char* name)
+unsigned int GetHashValue32(const char* pString)
 {
     tHashName32 hash;
-    return hash.getHashValue(name);
+    return hash.getHashValue(pString);
 }
 #endif
 
@@ -56,10 +56,10 @@ unsigned long tHashName64::getHashValue(const char* name)
 //https://decomp.me/scratch/I4NLb
 INCLUDE_ASM("bx/hashname", GetHashValue64__FPCc);
 #ifdef SKIP_ASM
-unsigned long GetHashValue64(const char* name)
+unsigned long GetHashValue64(const char* pString)
 {
     tHashName64 hash;
-    return hash.getHashValue(name);
+    return hash.getHashValue(pString);
 }
 #endif
 

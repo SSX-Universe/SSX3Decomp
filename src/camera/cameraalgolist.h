@@ -45,7 +45,7 @@ public:
     int length() const { return Length; }
     // Unlinks and deletes the node; returns the one after it.
     cCameraAlgoListNode* remove(cCameraAlgoListNode* node);
-    void insert(cCameraAlgorithm* algorithm, float blendTime, bool replace);
+    void insert(cCameraAlgorithm* algo, float blendRate, bool deleteAlgorithmOnDestruction);
     void removeAll();
 
     /* 0x0 */ cCameraAlgoListNode* Head;

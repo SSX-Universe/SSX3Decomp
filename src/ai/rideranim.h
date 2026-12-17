@@ -1127,7 +1127,7 @@ public:
     static float getEmptySeqrBlendInTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->EmptySeqrBlendInTime; }
     static float getBlendOutTime(tAIAnimID anim) { return getAnimPlayAttr(anim)->BlendOutTime; }
     void initMaps();
-    tGameAnimDataID mapAIDToGAD(tAIAnimID anim, unsigned int filterMask) const;
+    tGameAnimDataID mapAIDToGAD(tAIAnimID anid, unsigned int filterMask) const;
 
     static tAIAnimPlayAttr AnimPlayAttr[];
     static tAnimProbVariant AnimProbVar[];
@@ -1142,24 +1142,24 @@ public:
     cRiderAnimBase();
     void reset();
     void clearGraftingMask() { GraftingMask = ~0ul; }
-    void setIsFlipped(bool flipped) { IsFlipped = flipped; }
-    void setHeadingOffset(float heading)
+    void setIsFlipped(bool isFlipped) { IsFlipped = isFlipped; }
+    void setHeadingOffset(float off)
     {
         OrientationOffset.P = t4Vector::Origin;
         tquat rotation;
-        rotation.setAxisAngle(t4Vector::ZAxis, -heading);
+        rotation.setAxisAngle(t4Vector::ZAxis, -off);
         OrientationOffset.Q = rotation;
     }
     float getFrameRateFactor() const;
     unsigned long getGraftingMask() const;
     const tPose& getOrientationOffset() const;
     bool isFlipped() const;
-    void setFrameRateFactor(float factor) { FrameRateFactor = factor; } // PSP name; inline on the PS2
-    void setGraftingMask(unsigned long mask);
-    void updateAnimation(float timeWarp, bool minimalOnly);
-    void setupAnimation(bool minimalOnly);
+    void setFrameRateFactor(float frf) { FrameRateFactor = frf; } // PSP name; inline on the PS2
+    void setGraftingMask(unsigned long gm);
+    void updateAnimation(float timescale, bool animMinParts);
+    void setupAnimation(bool animMinParts);
     void expireAnimation();
-    void blendOutAll(tAIAnimSequencerID sequencer, float blendTime);
+    void blendOutAll(tAIAnimSequencerID sid, float blendOut);
     static void initAIAnimEventMap();
     static void purgeAIAnimEventMap();
     cAnimSequencer* getSequencer(tAIAnimSequencerID sequencer);
@@ -1167,20 +1167,20 @@ public:
     const char* getAIAnimName(tAIAnimID anim) const;
     void changeIsFlipped(bool flipped);
     void removeAll(tAIAnimSequencerID sequencer);
-    cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sequencer);
-    tAIAnimID playInto(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
-    tAIAnimID play(tAIAnimID anim, bool restart, float blendTime);
-    bool isCurrentAnimEndFlag(tAIAnimSequencerID sequencer) const;
-    tAIAnimID getCurrentAnimID(tAIAnimSequencerID sequencer) const;
-    float getCurrentAnimFramePercent(tAIAnimSequencerID sequencer) const;
-    void playFromAnimID(tAIAnimID anim, tAnimID animID, float blendIn);
+    cAnimSequence* getCurrentAnimSequence(tAIAnimSequencerID sid);
+    tAIAnimID playInto(cAnimSequencer* pSeqr, cAnimSequence* pSeq, tAIAnimID intoAnim);
+    tAIAnimID play(tAIAnimID anid, bool isDupSeqAllowed, float blendIn);
+    bool isCurrentAnimEndFlag(tAIAnimSequencerID sid) const;
+    tAIAnimID getCurrentAnimID(tAIAnimSequencerID sid) const;
+    float getCurrentAnimFramePercent(tAIAnimSequencerID sid) const;
+    void playFromAnimID(tAIAnimID anid, tAnimID animid, float blendIn);
     // Starts anim on sequencer; returns the AI anim now playing there.
-    tAIAnimID onInput(cAnimSequencer* sequencer, tAIAnimID anim, tAnimID animID, bool restart, float blendIn,
+    tAIAnimID onInput(cAnimSequencer* pSeqr, tAIAnimID anid, tAnimID animid, bool isDupSeqAllowed, float blendIn,
                       int priority);
     // The first blend frame of anim at the given time (animID invalid: the game's map picks the animation).
-    tAnimBlendFrame getAIAnimFrame(tAIAnimID anim, float time, tAnimID animID);
-    tAIAnimID playBlendIn(cAnimSequencer* sequencer, cAnimSequence* sequence, tAIAnimID anim);
-    tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sequencer) const;
+    tAnimBlendFrame getAIAnimFrame(tAIAnimID anid, float startFrameTime, tAnimID animid);
+    tAIAnimID playBlendIn(cAnimSequencer* pSeqr, cAnimSequence* pSeq, tAIAnimID intoAnim);
+    tAIAnimCategoryID getCurrentAnimCategory(tAIAnimSequencerID sid) const;
 
     /* 0x00 */ tAIAnimID CurrentAnimID[kSEQR_Num];
     /* 0x18 */ bool IsFlipped;
@@ -1197,10 +1197,10 @@ public:
     // Reacts to a sequence that has reached its end (the PSP name; cRiderAnim overrides it).
     virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence) = 0;
     virtual tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const = 0;
-    float getAIAnimDuration(tAIAnimID anim) const;
-    float getAIAnimEventTime(tAIAnimID anim, int tag) const;
-    void changeHeadingOffset(float heading);
-    void changeOrientationOffset(const tPose& offset);
+    float getAIAnimDuration(tAIAnimID aid) const;
+    float getAIAnimEventTime(tAIAnimID aid, int eventID) const;
+    void changeHeadingOffset(float angle);
+    void changeOrientationOffset(const tPose& delta);
     void setOrientationOffset(const tPose& offset);
 
     // The one map from AI animations to events (small data).
@@ -1210,52 +1210,52 @@ public:
 // Drives a rider's animations, linked either to an in-game cRider or to a front-end cFERider.
 class cRiderAnim : public cRiderAnimBase {
 public:
-    void checkForSoundEvents(cAnimSequence* sequence); // PSP name
+    void checkForSoundEvents(cAnimSequence* pSeq); // PSP name
     cRiderAnim();
     void linkToRider(cRider* rider);
     void linkToFERider(cFERider* rider);
-    virtual void updateRule(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    virtual void expireRule(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
-    tGameAnimDataID mapAIDToGAD(tAIAnimID anim) const;
-    void triggerAnimSound(unsigned short tag);
-    tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireINTO_FL_STAND(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireINTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireINTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireBLENDTO_AIR(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireBLENDTO_CRUISE(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireBLENDTO_GEAR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireBLENDTO_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireINTO_RSFS(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireINTO_PRESS(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    tAIAnimID onExpireNOP(cAnimSequencer* sequencer, cAnimSequence* sequence);
-    int updateIntoCycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
-                         tGameAnimDataID second);
-    int updatePosNegSlider(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
-                            tGameAnimDataID second, float slider);
-    int onUpdateCYCLE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_GATEROCK(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_PREWIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateFWD(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateHOLD_LAST(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_HANDPLANT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int update3Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
-                      tGameAnimDataID second, tGameAnimDataID third, float value);
-    int onUpdateASYNC_UBERGRIND(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_AIR_ADJ(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_CRUISE3(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_CRUISE5(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int update5Cycle(cAnimSequencer* sequencer, cAnimSequence* sequence, float time, tGameAnimDataID first,
-                      tGameAnimDataID second, tGameAnimDataID third, tGameAnimDataID fourth, tGameAnimDataID fifth,
-                      float value);
-    int onUpdateASYNC_BRAKE(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_RAIL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_AIR_CYC(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_BP_BAL(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_BP_INTO(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
-    int onUpdateASYNC_BP_PIVOT(cAnimSequencer* sequencer, cAnimSequence* sequence, float time);
+    virtual void updateRule(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    virtual void expireRule(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
+    tGameAnimDataID mapAIDToGAD(tAIAnimID aid) const;
+    void triggerAnimSound(unsigned short soundID);
+    tAIAnimID onExpireINTO_SPIN_CYC(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireINTO_FL_STAND(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireINTO_AIR(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireINTO_CRUISE(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireBLENDTO_AIR(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireBLENDTO_CRUISE(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireBLENDTO_GEAR_CYC(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireBLENDTO_RAIL(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireINTO_RSFS(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireINTO_PRESS(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    tAIAnimID onExpireNOP(cAnimSequencer* pSeqr, cAnimSequence* pSeq);
+    int updateIntoCycle(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts, tGameAnimDataID intoAnim,
+                         tGameAnimDataID cycleAnim);
+    int updatePosNegSlider(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts, tGameAnimDataID posAnim,
+                            tGameAnimDataID negAnim, float w);
+    int onUpdateCYCLE(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_GATEROCK(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_PREWIND(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateFWD(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateHOLD_LAST(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_HANDPLANT(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int update3Cycle(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts, tGameAnimDataID negAnim,
+                      tGameAnimDataID cenAnim, tGameAnimDataID posAnim, float w);
+    int onUpdateASYNC_UBERGRIND(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_AIR_ADJ(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_CRUISE3(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_CRUISE5(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int update5Cycle(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts, tGameAnimDataID negEndAnim,
+                      tGameAnimDataID negMidAnim, tGameAnimDataID cenAnim, tGameAnimDataID posMidAnim, tGameAnimDataID posEndAnim,
+                      float w);
+    int onUpdateASYNC_BRAKE(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_RAIL(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_AIR_CYC(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_BP_BAL(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_BP_INTO(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
+    int onUpdateASYNC_BP_PIVOT(cAnimSequencer* pSeqr, cAnimSequence* pSeq, float ts);
 
     /* 0x60 */ cRider* Rider;
     /* 0x64 */ cFERider* FERider;

@@ -11,7 +11,7 @@ struct tARGB {
     // the cfm_sav.h statics). cResetControl::gainFocus matches either way.
     tARGB(float a, float r, float g, float b) : A(a), R(r), G(g), B(b) {}
     inline tARGB(const tRGB& rgb); // alpha 1
-    float& operator[](int channel) { return (&A)[channel]; }  // 0 alpha, 1 red, 2 green, 3 blue
+    float& operator[](int i) { return (&A)[i]; }  // 0 alpha, 1 red, 2 green, 3 blue
     void set(float a, float r, float g, float b)
     {
         A = a;
@@ -31,7 +31,7 @@ struct tARGB {
 struct tRGB {
     tRGB() {}
     tRGB(float r, float g, float b) : R(r), G(g), B(b) {}
-    inline tRGB(const tARGB& argb); // drops the alpha
+    inline tRGB(const tARGB& c); // drops the alpha
 
     // Named colours (PSP tRGB::k*).
     static const tRGB kRed;
@@ -58,32 +58,32 @@ inline tARGB::tARGB(const tRGB& rgb)
 }
 
 // Channel-wise scale and sum (the PSP build's operators).
-inline tARGB operator*(const tARGB& colour, float scale)
+inline tARGB operator*(const tARGB& lhs, float s)
 {
-    return tARGB(colour.A * scale, colour.R * scale, colour.G * scale, colour.B * scale);
+    return tARGB(lhs.A * s, lhs.R * s, lhs.G * s, lhs.B * s);
 }
 
 // Channel-wise product (the PSP build's operator*(const tARGB&, const tARGB&)).
-inline tARGB operator*(const tARGB& a, const tARGB& b)
+inline tARGB operator*(const tARGB& lhs, const tARGB& rhs)
 {
-    return tARGB(a.A * b.A, a.R * b.R, a.G * b.G, a.B * b.B);
+    return tARGB(lhs.A * rhs.A, lhs.R * rhs.R, lhs.G * rhs.G, lhs.B * rhs.B);
 }
 
-inline tARGB operator+(const tARGB& a, const tARGB& b)
+inline tARGB operator+(const tARGB& lhs, const tARGB& rhs)
 {
-    return tARGB(a.A + b.A, a.R + b.R, a.G + b.G, a.B + b.B);
+    return tARGB(lhs.A + rhs.A, lhs.R + rhs.R, lhs.G + rhs.G, lhs.B + rhs.B);
 }
 
-inline tARGB operator-(const tARGB& a, const tARGB& b)
+inline tARGB operator-(const tARGB& lhs, const tARGB& rhs)
 {
-    return tARGB(a.A - b.A, a.R - b.R, a.G - b.G, a.B - b.B);
+    return tARGB(lhs.A - rhs.A, lhs.R - rhs.R, lhs.G - rhs.G, lhs.B - rhs.B);
 }
 
-inline tRGB::tRGB(const tARGB& argb)
+inline tRGB::tRGB(const tARGB& c)
 {
-    R = argb.R;
-    G = argb.G;
-    B = argb.B;
+    R = c.R;
+    G = c.G;
+    B = c.B;
 }
 
 #endif /* ARGB_H */

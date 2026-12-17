@@ -14,5 +14,5 @@ int cPadDevice::numActuators()
 
 INCLUDE_ASM("inline/padcache_327800", setActuator__10cPadDeviceif);
 #ifdef SKIP_ASM
-void cPadDevice::setActuator(int actuator, float strength) {}
+void cPadDevice::setActuator(int act, float frequency) {}
 #endif

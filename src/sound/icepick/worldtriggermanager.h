@@ -72,7 +72,7 @@ class cWorldTriggerInstance {
 public:
     cWorldTriggerInstance();
     ~cWorldTriggerInstance();
-    bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
+    bool TriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport, eTriggerToPatchCheck check);
     bool InUse() const { return m_bInUse; }
     char* GetSwapString() { return m_iSwapString; }
     bool Touched() const { return m_bTouch; }
@@ -81,12 +81,12 @@ public:
     int GetObjectRef() const { return m_iObjectRef; }
     int GetVolNum() const { return m_iVolNum; }
     bool CrowdTrigger(int trigger);
-    void SetInUse(bool inUse) { m_bInUse = inUse; }
-    void Touch(bool touch) { m_bTouch = touch; }
+    void SetInUse(bool value) { m_bInUse = value; }
+    void Touch(bool value) { m_bTouch = value; }
     void Reset();
     void Stop();
-    bool SwapTriggerToString(int type, char* text);
-    bool SameTriggerInstance(int objectRef, int volNum, int viewPort);
+    bool SwapTriggerToString(int trigger, char* string);
+    bool SameTriggerInstance(int ObjectRef, int VolNum, int ViewPort);
 
     /* 0x00 */ bool m_bInUse;
     /* 0x04 */ int m_iObjectRef;
@@ -110,27 +110,27 @@ public:
 // Only the members used by decompiled code are named.
 class cWorldTriggerManager {
 public:
-    bool TriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int index, eTriggerToPatchCheck check);
+    bool TriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport, eTriggerToPatchCheck check);
     cWorldTriggerManager();
     ~cWorldTriggerManager();
     bool LoadTriggerInfo();
-    bool AdvancedTriggerToPatch(int trigger, int& patch, int& instance, bool& flag, int viewPort);
+    bool AdvancedTriggerToPatch(int trigger, int& bank, int& patch, bool& noaudio, int viewport);
     cWorldTriggerInstance* GetFreeInstance();
-    cWorldTriggerInstance* GetTriggerInstance(int objectRef, int volNum, int viewPort);
-    bool PlayingTriggerInstance(int objectRef, int volNum, cWorldTriggerInstance* skip);
-    void HandleTrigger(int objectRef, int volNum, int viewPort, int audioTrigger, float volume, bool positional,
-                       t3Vector position);
+    cWorldTriggerInstance* GetTriggerInstance(int ObjectRef, int VolNum, int ViewPort);
+    bool PlayingTriggerInstance(int ObjectRef, int VolNum, cWorldTriggerInstance* Inst);
+    void HandleTrigger(int ObjectRef, int VolNum, int ViewPort, int AudioTrigger, float Volume, bool Positional,
+                       t3Vector Position);
     bool AfterCollisionTrigger(int trigger);
-    bool HasAfterCollisionTrigger(int objectRef);
-    bool ObjectHit(int objectRef);
-    void AddHitObject(int objectRef);
+    bool HasAfterCollisionTrigger(int pInst);
+    bool ObjectHit(int Inst);
+    void AddHitObject(int Inst);
     void Reset();
     void Update();
     void StopAllTriggers();
     void TouchAllUsed();
     void ResetStates();
     // Plays a collision sound for an instance; returns its handle, or a negative value (PSP name).
-    int HandleCollision(int instance, int sound, const class cRider* rider, int vol);
+    int HandleCollision(int Inst, int AudioTrigger, const class cRider* Rider, int Vol);
     void UnloadTriggerInfo();
     void StopTrigger(int audioTrigger);
     // Whether a trigger swaps a sound bank.
@@ -138,13 +138,13 @@ public:
     // Turning monitoring on can be delayed (see cSSXAudio::DelayMonitorTriggers).
     void MonitorTriggers(bool monitor, bool delayed);
     bool DuckAmbientAudioTrigger(int trigger);
-    bool AdvancedTriggerToString(int type, char* text);
-    bool SyncToAnimationTrigger(int type);
-    bool SwapTriggerToString(int type, char* text);
+    bool AdvancedTriggerToString(int trigger, char* string);
+    bool SyncToAnimationTrigger(int trigger);
+    bool SwapTriggerToString(int trigger, char* string);
     // How many playing swap sounds belong to another audio trigger.
-    int SwapTriggerPlaying(int trigger);
+    int SwapTriggerPlaying(int OtherThan);
     // objectRef is the instance record's address. True when its animation stops running backwards.
-    bool ObjectRefFirstFrame(int objectRef, cWorldTriggerInstance* instance);
+    bool ObjectRefFirstFrame(int ObjectRef, cWorldTriggerInstance* Inst);
 
     /* 0x000 */ cWorldTriggerInstance* m_aWorldTriggerInstances;
     /* 0x004 */ int mHitObjects[200];

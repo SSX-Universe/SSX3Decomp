@@ -26,12 +26,12 @@ public:
     void destroyStates();
     void purgeNormalStates();
     cUIState* findState(unsigned int hashName);
-    void setVisibleToChain(cUIState* state, bool visible, bool includeLast);
-    void push(cUIState* state);
-    void pushSpecial(cUIState* state, bool enabled, bool pendingDelete);
-    void pushCheck(cUIState* state);
-    void pushExplicit(cUIState* state);
-    void pushPopup(cUIState* state);
+    void setVisibleToChain(cUIState* pStartState, bool bVisible, bool bIncludeReal);
+    void push(cUIState* pPushState);
+    void pushSpecial(cUIState* pPushState, bool bEnable, bool bDestroyCurrent);
+    void pushCheck(cUIState* pPushState);
+    void pushExplicit(cUIState* pPushState);
+    void pushPopup(cUIState* pPushState);
     // Unnamed (see docs/unnamed_symbols.md): walks back from the top of the stack.
     cUIState* popToState();
     cUIState* getTopState(); // unnamed

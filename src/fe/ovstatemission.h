@@ -12,12 +12,12 @@ class cUIThing;
 class cOVState_BIGCHALLENGE_START : public cOVState {
 public:
     cOVState_BIGCHALLENGE_START() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cOVState_BIGCHALLENGE_START(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
+    cOVState_BIGCHALLENGE_START(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) { getChallengeData(); }
     // Reads the mission id of the queued (or current) big challenge (PSP name; the PSP constructor calls it).
     void getChallengeData();
     void onCreateScreen();
-    void onWidgetCreate(cUIThing* thing);
-    void onWidgetEvent(cUIThing* thing, unsigned int event);
+    void onWidgetCreate(cUIThing* pWidget);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     virtual bool onGainTransition(bool bFirstTime);
     virtual ~cOVState_BIGCHALLENGE_START();
@@ -29,11 +29,11 @@ public:
 class cOVState_BIGCHALLENGE_FAIL : public cOVState {
 public:
     cOVState_BIGCHALLENGE_FAIL() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cOVState_BIGCHALLENGE_FAIL(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) { getChallengeData(); }
+    cOVState_BIGCHALLENGE_FAIL(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) { getChallengeData(); }
     void getChallengeData(); // PSP name; the PSP constructor calls it
     void onCreateScreen();
-    void onWidgetCreate(cUIThing* thing);
-    void onWidgetEvent(cUIThing* thing, unsigned int event);
+    void onWidgetCreate(cUIThing* pWidget);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     virtual ~cOVState_BIGCHALLENGE_FAIL();
 

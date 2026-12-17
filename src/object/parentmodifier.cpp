@@ -11,10 +11,10 @@
 
 INCLUDE_ASM("object/parentmodifier", __15cParentModifierP15tInstanceRecordiRC8t4Vector);
 #ifdef SKIP_ASM
-cParentModifier::cParentModifier(tInstanceRecord* parent, int mesh, const t4Vector& offset)
+cParentModifier::cParentModifier(tInstanceRecord* parentinst, int mesh, const t4Vector& offset)
     : cPositionModifier(offset)
 {
-    ParentInst = parent;
+    ParentInst = parentinst;
     Mesh = mesh;
 }
 #endif
@@ -52,15 +52,15 @@ void cParentModifier::updateRootTransform()
 INCLUDE_ASM("object/parentmodifier", updateIntersectInfo__15cParentModifierR14tIntersectInfo);
 #ifdef SKIP_ASM
 // Lets the parent's node fill in the hit, as a hit on the parent's mesh.
-void cParentModifier::updateIntersectInfo(tIntersectInfo& info)
+void cParentModifier::updateIntersectInfo(tIntersectInfo& intInfo)
 {
     if (ParentInst != 0) {
         cInstanceNode* node = ParentInst->m_pActiveNode;
         if (node != 0) {
-            int mesh = info.Mesh;
-            info.Mesh = Mesh;
-            node->updateIntersectInfo(info);
-            info.Mesh = mesh;
+            int mesh = intInfo.Mesh;
+            intInfo.Mesh = Mesh;
+            node->updateIntersectInfo(intInfo);
+            intInfo.Mesh = mesh;
         }
     }
 }
@@ -68,26 +68,26 @@ void cParentModifier::updateIntersectInfo(tIntersectInfo& info)
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cParentModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cParentModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cParentModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    cPositionModifier::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&Mesh), sizeof(Mesh));
-    frame->writeReplayInstance(ParentInst);
+    cPositionModifier::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&Mesh), sizeof(Mesh));
+    data->writeReplayInstance(ParentInst);
 }
 #endif
 
 INCLUDE_ASM("object/parentmodifier", __15cMagnetModifierP15tInstanceRecordRC8t4Matrixff);
 #ifdef SKIP_ASM
-cMagnetModifier::cMagnetModifier(tInstanceRecord* instance, const t4Matrix& transform, float radius,
-                                 float strength)
+cMagnetModifier::cMagnetModifier(tInstanceRecord* inst, const t4Matrix& mat, float radius,
+                                 float speed)
 {
-    Instance = instance;
+    Instance = inst;
     Radius = radius;
-    Speed = strength * (100.0f / 3.6f); // km/h to cm/s
+    Speed = speed * (100.0f / 3.6f); // km/h to cm/s
     Being = -1;
     Time = 0.0f;
     AllowCollide = false;
-    Transform = transform;
+    Transform = mat;
     // The translation row; getOffset() itself loads through a different base register here.
     t4Vector offset = static_cast<const t4Vector&>(Transform.Rows.Offset);
     Offset = offset;
@@ -144,13 +144,13 @@ INCLUDE_ASM("object/parentmodifier", intersect__15cMagnetModifierR19cWorldInters
 #ifdef SKIP_ASM
 // Hits against the magnet's bounding box, reported as hits on its instance.
 // 97.43%: loop registers differ (see docs/problematic_functions.md).
-int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, int maxHits, int flags)
+int cMagnetModifier::intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags)
 {
-    int count = 0;
+    int inum = 0;
     if (flags & 1) {
-        count = type.IsBoxInt(t3Vector(BoundBox.MinPoint), t3Vector(BoundBox.MaxPoint), info, maxHits);
-        for (int i = 0; i < count; i++) {
-            tIntersectInfo& hit = info[i];
+        inum = w.IsBoxInt(t3Vector(BoundBox.MinPoint), t3Vector(BoundBox.MaxPoint), intInfo, num);
+        for (int i = 0; i < inum; i++) {
+            tIntersectInfo& hit = intInfo[i];
             hit.Init();
             hit.HitType = kHITTYPE_MODEL;
             hit.Inst = Instance;
@@ -160,20 +160,20 @@ int cMagnetModifier::intersect(cWorldIntersectType& type, tIntersectInfo* info, 
             hit.Iangvel = t4Vector::Zero;
         }
     }
-    return count;
+    return inum;
 }
 #endif
 
 INCLUDE_ASM("object/parentmodifier", runCollide__15cMagnetModifieri);
 #ifdef SKIP_ASM
 // The first human to collide takes the magnet; only that being collides with it afterwards.
-bool cMagnetModifier::runCollide(int index)
+bool cMagnetModifier::runCollide(int being)
 {
     if (Being < 0) {
-        if (cObjectInterface::getBeing(index)->isHuman()) {
-            Being = index;
+        if (cObjectInterface::getBeing(being)->isHuman()) {
+            Being = being;
         }
-    } else if (Being == index) {
+    } else if (Being == being) {
         return AllowCollide;
     }
     return false;
@@ -182,12 +182,12 @@ bool cMagnetModifier::runCollide(int index)
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__15cMagnetModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cMagnetModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cMagnetModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->writeReplayInstance(Instance);
-    frame->write(reinterpret_cast<const char*>(static_cast<cMagnetModifierState*>(this)),
+    data->writeReplayInstance(Instance);
+    data->write(reinterpret_cast<const char*>(static_cast<cMagnetModifierState*>(this)),
                  sizeof(cMagnetModifierState));
-    frame->write(reinterpret_cast<const char*>(&Transform), sizeof(Transform));
+    data->write(reinterpret_cast<const char*>(&Transform), sizeof(Transform));
 }
 #endif
 
@@ -203,11 +203,11 @@ cAvaSplineModifier::cAvaSplineModifier(tInstanceRecord* instance)
 
 INCLUDE_ASM("object/parentmodifier", __18cAvaSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame* frame)
+cAvaSplineModifier::cAvaSplineModifier(cBxReplayFrame* data)
 {
-    Instance = frame->readReplayInstance();
+    Instance = data->readReplayInstance();
     // The saved state: BoundBox, Radius and Unknown34 (the PSP's cAvaSplineModifierState).
-    frame->read(reinterpret_cast<char*>(&BoundBox), 0x30);
+    data->read(reinterpret_cast<char*>(&BoundBox), 0x30);
     cObjectInterface::getAvaSplineTransform(Instance, Transform);
 }
 #endif
@@ -222,9 +222,9 @@ void cAvaSplineModifier::update()
 
 INCLUDE_ASM("object/parentmodifier", writeToReplayFrame__18cAvaSplineModifierP14cBxReplayFrame);
 #ifdef SKIP_ASM
-void cAvaSplineModifier::writeToReplayFrame(cBxReplayFrame* frame)
+void cAvaSplineModifier::writeToReplayFrame(cBxReplayFrame* data)
 {
-    frame->writeReplayInstance(Instance);
-    frame->write(reinterpret_cast<const char*>(&BoundBox), 0x30);
+    data->writeReplayInstance(Instance);
+    data->write(reinterpret_cast<const char*>(&BoundBox), 0x30);
 }
 #endif

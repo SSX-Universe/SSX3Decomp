@@ -74,7 +74,7 @@ int cMenuItem::canHaveFocus()
 
 INCLUDE_ASM("util/menu", gainFocus__9cMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
-void cMenuItem::gainFocus(tMIGainFocus from)
+void cMenuItem::gainFocus(tMIGainFocus whence)
 {
 }
 #endif
@@ -204,7 +204,7 @@ static inline float textWidthOrZero(cMenuItem* item, const char* text)
 
 // Measures a row of up to three texts (left, centred, right) in the menu font and returns its rect at (0, 0),
 // padded and at least 100 wide.
-tRect cMenuItem::textPreRender(const char* caption, const char* value, const char* widest)
+tRect cMenuItem::textPreRender(const char* left, const char* center, const char* right)
 {
     tRect rect;
     t2Vector scale;
@@ -218,23 +218,23 @@ tRect cMenuItem::textPreRender(const char* caption, const char* value, const cha
     scale.x = sx;
     scale.y = sy;
     rect.H = height * sy;
-    if (caption && value && widest) {
-        rect.W = Menu->getMenuSys()->getFont()->textExtent(value, 0, false) +
-                 (Menu->getMenuSys()->getFont()->textExtent(caption, 0, false) >
-                          Menu->getMenuSys()->getFont()->textExtent(widest, 0, false)
-                      ? Menu->getMenuSys()->getFont()->textExtent(caption, 0, false)
-                      : Menu->getMenuSys()->getFont()->textExtent(widest, 0, false)) * 2.0f +
+    if (left && center && right) {
+        rect.W = Menu->getMenuSys()->getFont()->textExtent(center, 0, false) +
+                 (Menu->getMenuSys()->getFont()->textExtent(left, 0, false) >
+                          Menu->getMenuSys()->getFont()->textExtent(right, 0, false)
+                      ? Menu->getMenuSys()->getFont()->textExtent(left, 0, false)
+                      : Menu->getMenuSys()->getFont()->textExtent(right, 0, false)) * 2.0f +
                  32.0f;
     } else {
-        float width = textWidthOrZero(this, caption);
-        if (value) {
-            width += Menu->getMenuSys()->getFont()->textExtent(value, 0, false);
+        float width = textWidthOrZero(this, left);
+        if (center) {
+            width += Menu->getMenuSys()->getFont()->textExtent(center, 0, false);
         }
-        if (widest) {
-            width += Menu->getMenuSys()->getFont()->textExtent(widest, 0, false);
+        if (right) {
+            width += Menu->getMenuSys()->getFont()->textExtent(right, 0, false);
         }
         rect.W = width;
-        if ((caption && (value || widest)) || (value && widest)) {
+        if ((left && (center || right)) || (center && right)) {
             rect.W += 16.0f;
         }
     }
@@ -247,22 +247,22 @@ tRect cMenuItem::textPreRender(const char* caption, const char* value, const cha
 INCLUDE_ASM("util/menu", textRender__9cMenuItemRC5tRectPCcN22RC5tARGBT5);
 #ifdef SKIP_ASM
 // Draws the item box, then the caption on the left, the value in the middle and the widest text on the right.
-void cMenuItem::textRender(const tRect& rect, const char* caption, const char* value, const char* widest,
-                           const tARGB& captionColour, const tARGB& valueColour)
+void cMenuItem::textRender(const tRect& rect, const char* left, const char* center, const char* right,
+                           const tARGB& boxClr, const tARGB& textClr)
 {
-    Menu->drawBox(rect, captionColour);
-    Menu->getMenuSys()->getFont()->Color = valueColour;
+    Menu->drawBox(rect, boxClr);
+    Menu->getMenuSys()->getFont()->Color = textClr;
     Menu->getMenuSys()->getFont()->setShadowOffset(t2Vector(2.0f, 2.0f));
-    if (caption != 0) {
-        Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, caption);
+    if (left != 0) {
+        Menu->getMenuSys()->getFont()->text(rect.X + 16.0f, rect.Y + 6.0f - 1.0f, left);
     }
-    if (value != 0) {
-        float width = Menu->getMenuSys()->getFont()->textExtent(value, 0, false);
-        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) * 0.5f, rect.Y + 6.0f - 1.0f, value);
+    if (center != 0) {
+        float width = Menu->getMenuSys()->getFont()->textExtent(center, 0, false);
+        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) * 0.5f, rect.Y + 6.0f - 1.0f, center);
     }
-    if (widest != 0) {
-        float width = Menu->getMenuSys()->getFont()->textExtent(widest, 0, false);
-        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) - 16.0f, rect.Y + 6.0f - 1.0f, widest);
+    if (right != 0) {
+        float width = Menu->getMenuSys()->getFont()->textExtent(right, 0, false);
+        Menu->getMenuSys()->getFont()->text(rect.X + (rect.W - width) - 16.0f, rect.Y + 6.0f - 1.0f, right);
     }
     Menu->getMenuSys()->getFont()->clearShadowOffset();
 }
@@ -276,10 +276,10 @@ extern const tARGB kBoxUnselectedColor;
 extern const tRGB kTextSelectedColor;
 extern const tRGB kTextUnselectedColor;
 
-void cMenuItem::textRender(const tRect& rect, const char* caption, const char* value, const char* widest)
+void cMenuItem::textRender(const tRect& rect, const char* left, const char* center, const char* right)
 {
     bool focused = this == Menu->getFocusItem();
-    textRender(rect, caption, value, widest, focused ? kBoxSelectedColor : kBoxUnselectedColor,
+    textRender(rect, left, center, right, focused ? kBoxSelectedColor : kBoxUnselectedColor,
                focused ? kTextSelectedColor : kTextUnselectedColor);
 }
 #endif
@@ -370,7 +370,7 @@ tMIR cMenu::input()
 
 INCLUDE_ASM("util/menu", onCommand__5cMenuP9cMenuItemi);
 #ifdef SKIP_ASM
-tMIR cMenu::onCommand(cMenuItem* item, int command)
+tMIR cMenu::onCommand(cMenuItem* item, int arg)
 {
     return MIR_Null;
 }
@@ -478,21 +478,21 @@ void cMenu::postRender()
 
 INCLUDE_ASM("util/menu", drawRect__FP9tBxVertexRC5tRectT1);
 #ifdef SKIP_ASM
-void drawRect(tBxVertex* vertices, const tRect& rect, const tRect& uv)
+void drawRect(tBxVertex* v, const tRect& rect, const tRect& uv)
 {
-    vertices[0].p = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
-    vertices[0].u = uv.X;
-    vertices[0].v = uv.Y;
-    vertices[1].p = t4Vector(rect.X + rect.W, rect.Y, 0.0f, 1.0f);
-    vertices[1].u = uv.X + uv.W;
-    vertices[1].v = uv.Y;
-    vertices[2].p = t4Vector(rect.X, rect.Y + rect.H, 0.0f, 1.0f);
-    vertices[2].u = uv.X;
-    vertices[2].v = uv.Y + uv.H;
-    vertices[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
-    vertices[3].u = uv.X + uv.W;
-    vertices[3].v = uv.Y + uv.H;
-    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, vertices, 0);
+    v[0].p = t4Vector(rect.X, rect.Y, 0.0f, 1.0f);
+    v[0].u = uv.X;
+    v[0].v = uv.Y;
+    v[1].p = t4Vector(rect.X + rect.W, rect.Y, 0.0f, 1.0f);
+    v[1].u = uv.X + uv.W;
+    v[1].v = uv.Y;
+    v[2].p = t4Vector(rect.X, rect.Y + rect.H, 0.0f, 1.0f);
+    v[2].u = uv.X;
+    v[2].v = uv.Y + uv.H;
+    v[3].p = t4Vector(rect.X + rect.W, rect.Y + rect.H, 0.0f, 1.0f);
+    v[3].u = uv.X + uv.W;
+    v[3].v = uv.Y + uv.H;
+    cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, v, 0);
 }
 #endif
 
@@ -500,14 +500,14 @@ INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectRC5tARGB);
 #ifdef SKIP_ASM
 // Draws the box as nine textured quads: four 5-pixel corners, four edges and the middle. It draws two layers
 // below the current one.
-void cMenu::drawBox(const tRect& rect, const tARGB& colour)
+void cMenu::drawBox(const tRect& rect, const tARGB& color)
 {
     tBxVertex vertices[4];
     for (int i = 0; i < 4; i++) {
-        vertices[i].a = static_cast<int>(colour.A * 128.0f);
-        vertices[i].r = static_cast<int>(colour.R * 128.0f);
-        vertices[i].g = static_cast<int>(colour.G * 128.0f);
-        vertices[i].b = static_cast<int>(colour.B * 128.0f);
+        vertices[i].a = static_cast<int>(color.A * 128.0f);
+        vertices[i].r = static_cast<int>(color.R * 128.0f);
+        vertices[i].g = static_cast<int>(color.G * 128.0f);
+        vertices[i].b = static_cast<int>(color.B * 128.0f);
         vertices[i].one = 1.0f;
     }
 
@@ -563,9 +563,9 @@ INCLUDE_ASM("util/menu", drawBox__5cMenuRC5tRectb);
 extern const tARGB kBoxSelectedColor;
 extern const tARGB kBoxUnselectedColor;
 
-void cMenu::drawBox(const tRect& rect, bool focused)
+void cMenu::drawBox(const tRect& rect, bool isSelected)
 {
-    drawBox(rect, focused ? kBoxSelectedColor : kBoxUnselectedColor);
+    drawBox(rect, isSelected ? kBoxSelectedColor : kBoxUnselectedColor);
 }
 #endif
 
@@ -635,19 +635,19 @@ void cMenu::renderDownArrow(const tRect& rect)
 
 INCLUDE_ASM("util/menu", addItem__5cMenuP9cMenuItemi);
 #ifdef SKIP_ASM
-void cMenu::addItem(cMenuItem* item, int position)
+void cMenu::addItem(cMenuItem* p, int pos)
 {
-    item->Menu = this;
-    if (position < 0)
+    p->Menu = this;
+    if (pos < 0)
     {
-        position = NumItems;
+        pos = NumItems;
     }
-    for (int i = NumItems; i > position; i--)
+    for (int i = NumItems; i > pos; i--)
     {
         Items[i] = Items[i - 1];
     }
-    Items[position] = item;
-    if (MenuSys && FocusItem >= position && NumItems)
+    Items[pos] = p;
+    if (MenuSys && FocusItem >= pos && NumItems)
     {
         FocusItem++;
     }
@@ -737,9 +737,9 @@ cMenuItem* cMenu::getFocusItem()
 
 INCLUDE_ASM("util/menu", onGainFocus__5cMenuP8cMenuSys);
 #ifdef SKIP_ASM
-void cMenu::onGainFocus(cMenuSys* menuSys)
+void cMenu::onGainFocus(cMenuSys* parent)
 {
-    MenuSys = menuSys;
+    MenuSys = parent;
 
     // Items may have been removed since this menu was last open.
     if (FocusItem >= NumItems) {
@@ -990,12 +990,12 @@ void cMenuSys::popMenu()
 
 INCLUDE_ASM("util/menu", __13cBoolMenuItemiPbPCcN23);
 #ifdef SKIP_ASM
-cBoolMenuItem::cBoolMenuItem(int id, bool* flag, const char* caption, const char* onText, const char* offText)
+cBoolMenuItem::cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off)
     : cMenuItem(id)
 {
-    Caption = caption;
-    OnText = onText;
-    OffText = offText;
+    Caption = cap;
+    OnText = on;
+    OffText = off;
     Flag = flag;
 }
 #endif
@@ -1005,10 +1005,10 @@ INCLUDE_ASM("util/menu", input__13cBoolMenuItem);
 // Left/right (when there are on/off texts) or select toggles the flag.
 tMIR cBoolMenuItem::input()
 {
-    tMIR result = cMenuItem::input();
+    tMIR ret = cMenuItem::input();
 
-    if (isLocked() || result != MIR_Null) {
-        return result;
+    if (isLocked() || ret != MIR_Null) {
+        return ret;
     }
 
     if ((OnText && OffText && (getKey() == kMenuKeyLeft || getKey() == kMenuKeyRight)) ||
@@ -1016,7 +1016,7 @@ tMIR cBoolMenuItem::input()
         *Flag = !*Flag;
         Menu->onChange(this);
     }
-    return result;
+    return ret;
 }
 #endif
 
@@ -1099,14 +1099,14 @@ INCLUDE_ASM("util/menu", input__13cEnumMenuItem);
 // jumps to the first or last tag.
 tMIR cEnumMenuItem::input()
 {
-    tMIR result = cMenuItem::input();
+    tMIR ret = cMenuItem::input();
 
-    if (isLocked() || result != MIR_Null) {
-        return result;
+    if (isLocked() || ret != MIR_Null) {
+        return ret;
     }
 
     if (getKey() == kMenuKeySelect) {
-        result = Menu->onCommand(this, 0);
+        ret = Menu->onCommand(this, 0);
     } else {
         int i = 0;
         while (true) {
@@ -1132,7 +1132,7 @@ tMIR cEnumMenuItem::input()
             i++;
         }
     }
-    return result;
+    return ret;
 }
 #endif
 
@@ -1214,9 +1214,9 @@ void cSubMenuItem::render(const tRect& rect)
 
 INCLUDE_ASM("util/menu", __12cPopMenuItemPCc);
 #ifdef SKIP_ASM
-cPopMenuItem::cPopMenuItem(const char* caption) : cMenuItem(-1)
+cPopMenuItem::cPopMenuItem(const char* cap) : cMenuItem(-1)
 {
-    Caption = caption;
+    Caption = cap;
 }
 #endif
 
@@ -1224,12 +1224,12 @@ INCLUDE_ASM("util/menu", input__12cPopMenuItem);
 #ifdef SKIP_ASM
 tMIR cPopMenuItem::input()
 {
-    tMIR result = cMenuItem::input();
+    tMIR ret = cMenuItem::input();
 
-    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
+    if (!isLocked() && ret == MIR_Null && getKey() == kMenuKeySelect) {
         getMenu().getMenuSys()->popMenu();
     }
-    return result;
+    return ret;
 }
 #endif
 
@@ -1273,9 +1273,9 @@ cCommandMenuItem::cCommandMenuItem(int id) : cMenuItem(id)
 
 INCLUDE_ASM("util/menu", __16cCommandMenuItemiPCci);
 #ifdef SKIP_ASM
-cCommandMenuItem::cCommandMenuItem(int id, const char* caption, int arg) : cMenuItem(id)
+cCommandMenuItem::cCommandMenuItem(int id, const char* cap, int arg) : cMenuItem(id)
 {
-    Caption = caption;
+    Caption = cap;
     Arg = arg;
     Data = 0;
     State = 0;
@@ -1296,12 +1296,12 @@ INCLUDE_ASM("util/menu", input__16cCommandMenuItem);
 #ifdef SKIP_ASM
 tMIR cCommandMenuItem::input()
 {
-    tMIR result = cMenuItem::input();
+    tMIR ret = cMenuItem::input();
 
-    if (!isLocked() && result == MIR_Null && getKey() == kMenuKeySelect) {
-        result = getMenu().onCommand(this, Arg);
+    if (!isLocked() && ret == MIR_Null && getKey() == kMenuKeySelect) {
+        ret = getMenu().onCommand(this, Arg);
     }
-    return result;
+    return ret;
 }
 #endif
 
@@ -1386,9 +1386,9 @@ void cCallbackMenuItem::render(const tRect& rect)
 
 INCLUDE_ASM("util/menu", __13cNullMenuItemPCc);
 #ifdef SKIP_ASM
-cNullMenuItem::cNullMenuItem(const char* caption) : cMenuItem(-1)
+cNullMenuItem::cNullMenuItem(const char* cap) : cMenuItem(-1)
 {
-    Caption = caption;
+    Caption = cap;
 }
 #endif
 
@@ -1436,10 +1436,10 @@ INCLUDE_ASM("util/menu", preRender__14cSpaceMenuItem);
 #ifdef SKIP_ASM
 tRect cSpaceMenuItem::preRender()
 {
-    tRect rect;
-    rect.X = rect.Y = rect.W = 0.0f;
-    rect.H = Space;
-    return rect;
+    tRect t;
+    t.X = t.Y = t.W = 0.0f;
+    t.H = Space;
+    return t;
 }
 #endif
 
@@ -1627,12 +1627,12 @@ cIntMenuItem::cIntMenuItem(int id) : cMenuItem(id)
 
 INCLUDE_ASM("util/menu", __12cIntMenuItemiPiiiPCc);
 #ifdef SKIP_ASM
-cIntMenuItem::cIntMenuItem(int id, int* value, int min, int max, const char* caption) : cMenuItem(id)
+cIntMenuItem::cIntMenuItem(int id, int* value, int mini, int maxi, const char* cap) : cMenuItem(id)
 {
-    Caption = caption;
+    Caption = cap;
     Value = value;
-    Min = min;
-    Max = max;
+    Min = mini;
+    Max = maxi;
     AccelDir = 0;
     AccelCount = 0;
     Fraction = 0.0f;
@@ -1761,12 +1761,12 @@ cFloatMenuItem::cFloatMenuItem() : cMenuItem(-1)
 
 INCLUDE_ASM("util/menu", __14cFloatMenuItemiPfffPCc);
 #ifdef SKIP_ASM
-cFloatMenuItem::cFloatMenuItem(int id, float* value, float min, float max, const char* caption) : cMenuItem(id)
+cFloatMenuItem::cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap) : cMenuItem(id)
 {
-    Caption = caption;
+    Caption = cap;
     Value = value;
-    Min = min;
-    Max = max;
+    Min = minf;
+    Max = maxf;
     ValueScale = 1.0f;
     AccelDir = 0;
     AccelCount = 0;
@@ -1852,26 +1852,26 @@ INCLUDE_ASM("util/menu", prettyFloat__Ff);
 // Formats value with fewer decimals the more digits it has before the point.
 cBXString prettyFloat(float value)
 {
-    int digits = (int)EA::Math::fFloor(EA::Math::fLog(value) / EA::Math::fLog(10.0f) + 4.3431621e-5f);
-    const char* format;
+    int log10 = (int)EA::Math::fFloor(EA::Math::fLog(value) / EA::Math::fLog(10.0f) + 4.3431621e-5f);
+    const char* fmt;
 
-    if (digits < 0) {
-        format = "%.4f";
-    } else if (digits <= 0) {
-        format = "%.3f";
-    } else if (digits < 2) {
-        format = "%.2f";
-    } else if (digits < 3) {
-        format = "%.1f";
-    } else if (digits < 7) {
-        format = "%.0f";
+    if (log10 < 0) {
+        fmt = "%.4f";
+    } else if (log10 <= 0) {
+        fmt = "%.3f";
+    } else if (log10 < 2) {
+        fmt = "%.2f";
+    } else if (log10 < 3) {
+        fmt = "%.1f";
+    } else if (log10 < 7) {
+        fmt = "%.0f";
     } else {
-        format = "%.3g";
+        fmt = "%.3g";
     }
 
-    cBXString text;
-    text.printf(format, value);
-    return text;
+    cBXString ret;
+    ret.printf(fmt, value);
+    return ret;
 }
 #endif
 
@@ -2340,9 +2340,9 @@ void cColorMenuItem::render(const tRect& rect)
 
 INCLUDE_ASM("util/menu", onCommand__19cExpandMenuItemMenuP9cMenuItemi);
 #ifdef SKIP_ASM
-tMIR cExpandMenuItemMenu::onCommand(cMenuItem* item, int command)
+tMIR cExpandMenuItemMenu::onCommand(cMenuItem* item, int arg)
 {
-    return Item->onCommand(item, command);
+    return Item->onCommand(item, arg);
 }
 #endif
 
@@ -2383,9 +2383,9 @@ void cExpandMenuItem::zeroValue()
 
 INCLUDE_ASM("util/menu", addItem__15cExpandMenuItemP9cMenuItemi);
 #ifdef SKIP_ASM
-void cExpandMenuItem::addItem(cMenuItem* item, int position)
+void cExpandMenuItem::addItem(cMenuItem* p, int pos)
 {
-    ExpandMenu.addItem(item, position);
+    ExpandMenu.addItem(p, pos);
 }
 #endif
 
@@ -2432,39 +2432,39 @@ INCLUDE_ASM("util/menu", input__15cExpandMenuItem);
 tMIR cExpandMenuItem::input()
 {
     ExpandMenu.checkFocus();
-    int focus = ExpandMenu.FocusItem;
-    tMIR result = ExpandMenu.Items[focus]->input();
+    int oldFocus = ExpandMenu.FocusItem;
+    tMIR mir = ExpandMenu.Items[oldFocus]->input();
 
     if (isLocked()) {
-        return result;
+        return mir;
     }
 
-    switch (result) {
+    switch (mir) {
     case MIR_NextItem:
         ExpandMenu.nextFocus();
-        if (focus < ExpandMenu.FocusItem) {
+        if (oldFocus < ExpandMenu.FocusItem) {
             return MIR_Null;
         }
-        ExpandMenu.setFocus(focus);
+        ExpandMenu.setFocus(oldFocus);
         return MIR_NextItem;
 
     case MIR_PrevItem:
         ExpandMenu.prevFocus();
-        if (ExpandMenu.FocusItem < focus) {
+        if (ExpandMenu.FocusItem < oldFocus) {
             return MIR_Null;
         }
-        ExpandMenu.setFocus(focus);
+        ExpandMenu.setFocus(oldFocus);
         return MIR_PrevItem;
     }
-    return result;
+    return mir;
 }
 #endif
 
 INCLUDE_ASM("util/menu", onCommand__15cExpandMenuItemP9cMenuItemi);
 #ifdef SKIP_ASM
-tMIR cExpandMenuItem::onCommand(cMenuItem* item, int command)
+tMIR cExpandMenuItem::onCommand(cMenuItem* item, int arg)
 {
-    return Menu->onCommand(item, command);
+    return Menu->onCommand(item, arg);
 }
 #endif
 
@@ -2510,18 +2510,18 @@ tRect cExpandMenuItem::preRender()
 INCLUDE_ASM("util/menu", render__15cExpandMenuItemRC5tRect);
 #ifdef SKIP_ASM
 // Stacks the lines of the list: the title always, and all of them (indented) while the item has the focus.
-void cExpandMenuItem::render(const tRect& rect)
+void cExpandMenuItem::render(const tRect& irect)
 {
-    tRect line = rect;
+    tRect rect = irect;
     for (int i = 0; i < ExpandMenu.NumItems; i++) {
         if (ExpandMenu.Items[i]->isActive()) {
             if (this == getMenu().getFocusItem() || ExpandMenu.Items[i] == Title) {
                 int indent = ExpandMenu.Items[i] == Title ? 0 : 20;
-                ItemRect[i].X = line.X + indent;
-                ItemRect[i].Y = line.Y;
-                ItemRect[i].W = line.W - indent;
+                ItemRect[i].X = rect.X + indent;
+                ItemRect[i].Y = rect.Y;
+                ItemRect[i].W = rect.W - indent;
                 ExpandMenu.Items[i]->render(ItemRect[i]);
-                line.Y += ItemRect[i].H;
+                rect.Y += ItemRect[i].H;
             }
         }
     }
@@ -2531,11 +2531,11 @@ void cExpandMenuItem::render(const tRect& rect)
 INCLUDE_ASM("util/menu", gainFocus__15cExpandMenuItem12tMIGainFocus);
 #ifdef SKIP_ASM
 // Entering from above focuses the first item of the list, from below the last.
-void cExpandMenuItem::gainFocus(tMIGainFocus from)
+void cExpandMenuItem::gainFocus(tMIGainFocus whence)
 {
-    cMenuItem::gainFocus(from);
+    cMenuItem::gainFocus(whence);
 
-    switch (from) {
+    switch (whence) {
     case MIGF_FromAbove:
         ExpandMenu.setFocus(0);
         break;
@@ -2558,10 +2558,10 @@ void cExpandMenuItem::loseFocus()
 
 INCLUDE_ASM("util/menu", __17cRGBTitleMenuItemPCcP5tARGB);
 #ifdef SKIP_ASM
-cRGBTitleMenuItem::cRGBTitleMenuItem(const char* caption, tARGB* color) : cMenuItem(-1)
+cRGBTitleMenuItem::cRGBTitleMenuItem(const char* cap, tARGB* c) : cMenuItem(-1)
 {
-    Color = color;
-    Caption = caption;
+    Color = c;
+    Caption = cap;
 }
 #endif
 
@@ -2578,10 +2578,10 @@ INCLUDE_ASM("util/menu", preRender__17cRGBTitleMenuItem);
 // The caption plus room for the colour swatch: 36 wider and at least 29 high.
 tRect cRGBTitleMenuItem::preRender()
 {
-    tRect rect = textPreRender(Caption, 0, 0);
-    rect.W += 36.0f;
-    rect.H = rect.H >? 29.0f;
-    return rect;
+    tRect r = textPreRender(Caption, 0, 0);
+    r.W += 36.0f;
+    r.H = r.H >? 29.0f;
+    return r;
 }
 #endif
 
@@ -2656,10 +2656,10 @@ tMIR cARGBMenuItem::input()
 
 INCLUDE_ASM("util/menu", __20cVectorTitleMenuItemPCcP8t3Vector);
 #ifdef SKIP_ASM
-cVectorTitleMenuItem::cVectorTitleMenuItem(const char* caption, t3Vector* vector) : cMenuItem(-1)
+cVectorTitleMenuItem::cVectorTitleMenuItem(const char* cap, t3Vector* v) : cMenuItem(-1)
 {
-    Vector = vector;
-    Caption = caption;
+    Vector = v;
+    Caption = cap;
 }
 #endif
 

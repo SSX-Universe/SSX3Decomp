@@ -17,10 +17,10 @@ public:
     virtual ~cPhysicsModifier() {} // out-of-line copy in inline/physicsmodifier_360C08
     // Slots 2-4, in the PSP declaration order.
     virtual void update();
-    virtual void signal(int signal, float value);
+    virtual void signal(int signal, float arg);
     virtual bool isActive() const;
     virtual int getPhysicsType() const;
-    virtual void writeToReplayFrame(class cBxReplayFrame* frame);
+    virtual void writeToReplayFrame(class cBxReplayFrame* data);
 
     /* 0x0 */ bool Active;
     // vtable pointer at 0x4
@@ -75,15 +75,15 @@ class cBeing;
 class cBoostModifier : public cPhysicsModifier, public cBoostModifierState {
 public:
     virtual ~cBoostModifier() {}
-    cBoostModifier(const tAddBoostData& data, tInstanceRecord* instance);
-    cBoostModifier(class cBxReplayFrame* frame);
+    cBoostModifier(const tAddBoostData& cdata, tInstanceRecord* pInst);
+    cBoostModifier(class cBxReplayFrame* data);
     virtual void update();
-    virtual void signal(int signal, float value);
-    virtual void writeToReplayFrame(class cBxReplayFrame* frame);
+    virtual void signal(int signal, float arg);
+    virtual void writeToReplayFrame(class cBxReplayFrame* data);
     int getPhysicsType() const { return 1; }
     // Slots 7-10, in the PSP order.
-    virtual void applyBoost(cBeing* being);
-    virtual void applyDrag(cBeing* being);
+    virtual void applyBoost(cBeing* pBeing);
+    virtual void applyDrag(cBeing* pBeing);
     virtual void boostStart() {}
     virtual void boostEnd() {}
 
@@ -94,7 +94,7 @@ public:
 
 inline void cPhysicsModifier::update() {}
 
-inline void cPhysicsModifier::signal(int signal, float value) {}
+inline void cPhysicsModifier::signal(int signal, float arg) {}
 
 inline bool cPhysicsModifier::isActive() const
 {

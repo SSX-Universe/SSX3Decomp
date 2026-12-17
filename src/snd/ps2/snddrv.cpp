@@ -402,17 +402,17 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getvoicerange__FiPiT1);
 extern unsigned char D_0050A918[];
 
 // Gives the first voice and the end of the voice range for a rendermode bit: 8, 0x100 or 4.
-void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end)
+void SNDPLATFORM_getvoicerange(int playloc, int* minvoicerange, int* maxvoicerange)
 {
-    if (rendermode & 0x8) {
-        *first = 0;
-        *end = D_0050A918[0];
-    } else if (rendermode & 0x100) {
-        *first = sndgs.sso.set.voicesspu;
-        *end = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
-    } else if (rendermode & 0x4) {
-        *first = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
-        *end = sndgs.voicestotal;
+    if (playloc & 0x8) {
+        *minvoicerange = 0;
+        *maxvoicerange = D_0050A918[0];
+    } else if (playloc & 0x100) {
+        *minvoicerange = sndgs.sso.set.voicesspu;
+        *maxvoicerange = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
+    } else if (playloc & 0x4) {
+        *minvoicerange = sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu;
+        *maxvoicerange = sndgs.voicestotal;
     }
 }
 #endif
@@ -1053,28 +1053,28 @@ void iSNDserve() {}
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_stop__Fi);
 #ifdef SKIP_ASM
-int SNDPLATFORM_stop(int key)
+int SNDPLATFORM_stop(int voice)
 {
-    CHANPUB* chan = &sndgs.chan[key];
+    CHANPUB* ppubv = &sndgs.chan[voice];
     int i;
 
-    if (chan->rendermode & 0x8) {
-        for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.pvoicetable->Unknown020[chan->voices[i]].Unknown0 = 0;
-            SNDVOICEI_free(chan->voices[i]);
+    if (ppubv->rendermode & 0x8) {
+        for (i = 0; i < ppubv->numchan; i++) {
+            SndDrvPs2.pvoicetable->Unknown020[ppubv->voices[i]].Unknown0 = 0;
+            SNDVOICEI_free(ppubv->voices[i]);
             if (sndgs.sso.set.outputspdifmode == 2) {
-                SndDrvPs2.pvoicetable->Unknown020[chan->voices[i] + 24].Unknown0 = 0;
+                SndDrvPs2.pvoicetable->Unknown020[ppubv->voices[i] + 24].Unknown0 = 0;
             }
         }
-    } else if (chan->rendermode & 0x100) {
-        for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.pvoicetable->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown0 = 0;
-            SNDVOICEI_free(chan->voices[i]);
+    } else if (ppubv->rendermode & 0x100) {
+        for (i = 0; i < ppubv->numchan; i++) {
+            SndDrvPs2.pvoicetable->Unknown1A0[ppubv->voices[i] - sndgs.sso.set.voicesspu].Unknown0 = 0;
+            SNDVOICEI_free(ppubv->voices[i]);
         }
     } else {
-        for (i = 0; i < chan->numchan; i++) {
-            MIX_stop(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
-            SNDVOICEI_free(chan->voices[i]);
+        for (i = 0; i < ppubv->numchan; i++) {
+            MIX_stop(ppubv->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
+            SNDVOICEI_free(ppubv->voices[i]);
         }
     }
     return 0;
@@ -1087,32 +1087,32 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_setpitch__Fi);
 // at 48000 Hz, clamped to 0x3FFF; the second core's copy too when outputspdifmode is 2) and rendermode 0x100 voices
 // (at outputrateiopcpu) are written straight into the voice table; the rest (at outputrate) go through
 // MIX_setpitch.
-int SNDPLATFORM_setpitch(int key)
+int SNDPLATFORM_setpitch(int voice)
 {
-    CHANPUB* chan = &sndgs.chan[key];
+    CHANPUB* ppubv = &sndgs.chan[voice];
     unsigned int pitch;
     int i;
 
-    if (chan->rendermode & 8) {
-        pitch = (unsigned int)((chan->samplerate << 12) / 48000 * chan->finalpitch) >> 12;
+    if (ppubv->rendermode & 8) {
+        pitch = (unsigned int)((ppubv->samplerate << 12) / 48000 * ppubv->finalpitch) >> 12;
         if (pitch >= 0x4000) {
             pitch = 0x3FFF;
         }
-        for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.pvoicetable->Unknown020[chan->voices[i]].Unknown4 = pitch;
+        for (i = 0; i < ppubv->numchan; i++) {
+            SndDrvPs2.pvoicetable->Unknown020[ppubv->voices[i]].Unknown4 = pitch;
             if (sndgs.sso.set.outputspdifmode == 2) {
-                SndDrvPs2.pvoicetable->Unknown020[chan->voices[i] + 24].Unknown4 = pitch;
+                SndDrvPs2.pvoicetable->Unknown020[ppubv->voices[i] + 24].Unknown4 = pitch;
             }
         }
-    } else if (chan->rendermode & 0x100) {
-        pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrateiopcpu * chan->finalpitch) >> 12;
-        for (i = 0; i < chan->numchan; i++) {
-            SndDrvPs2.pvoicetable->Unknown1A0[chan->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = pitch;
+    } else if (ppubv->rendermode & 0x100) {
+        pitch = (unsigned int)((ppubv->samplerate << 12) / sndgs.sso.set.outputrateiopcpu * ppubv->finalpitch) >> 12;
+        for (i = 0; i < ppubv->numchan; i++) {
+            SndDrvPs2.pvoicetable->Unknown1A0[ppubv->voices[i] - sndgs.sso.set.voicesspu].Unknown4 = pitch;
         }
     } else {
-        pitch = (unsigned int)((chan->samplerate << 12) / sndgs.sso.set.outputrate * chan->finalpitch) >> 8;
-        for (i = 0; i < chan->numchan; i++) {
-            MIX_setpitch(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), pitch);
+        pitch = (unsigned int)((ppubv->samplerate << 12) / sndgs.sso.set.outputrate * ppubv->finalpitch) >> 8;
+        for (i = 0; i < ppubv->numchan; i++) {
+            MIX_setpitch(ppubv->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), pitch);
         }
     }
     return 0;
@@ -1131,9 +1131,9 @@ typedef struct {
    8) only have the send switched on or off in the voice mask (the second cores copy too when outputspdifmode is 2);
    rendermode 0x100 voices get a byte level (finalvol * level scaled to 127) in the voice table; the rest go to the
    mixer as a 0 to 1 level. */
-int SNDPLATFORM_setfxlevel(int key, int bus)
+int SNDPLATFORM_setfxlevel(int voice, int bus)
 {
-    CHANPUB* chan = &sndgs.chan[key];
+    CHANPUB* chan = &sndgs.chan[voice];
     int i;
 
     if (chan->rendermode & 8) {
@@ -1261,14 +1261,14 @@ void SNDPLATFORM_setdrylevel(int idx)
 
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_timemult__Fii);
 #ifdef SKIP_ASM
-int SNDPLATFORM_timemult(int key, int timemult)
+int SNDPLATFORM_timemult(int voice, int timemult)
 {
-    CHANPUB* chan = &sndgs.chan[key];
+    CHANPUB* ppubv = &sndgs.chan[voice];
     int i;
 
-    if (chan->rendermode & 4) {
-        for (i = 0; i < chan->numchan; i++) {
-            MIX_settimemult(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), timemult);
+    if (ppubv->rendermode & 4) {
+        for (i = 0; i < ppubv->numchan; i++) {
+            MIX_settimemult(ppubv->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), timemult);
         }
     }
     return 0;
@@ -1295,13 +1295,13 @@ void SNDDRV_setcliplevel(int channelIndex, int amount)
 INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_lowpass__Fii);
 #ifdef SKIP_ASM
 // Sets the low-pass cutoff of each of a channel's voices, as a fraction of half the output rate.
-void SNDPLATFORM_lowpass(int key, int cutoff)
+void SNDPLATFORM_lowpass(int voice, int cutofffreq)
 {
-    CHANPUB* chan = &sndgs.chan[key];
+    CHANPUB* chan = &sndgs.chan[voice];
     int i;
 
     if (chan->rendermode & 4) {
-        float ratio = cutoff * (1.0f / (sndgs.sso.set.outputrate * 0.5f));
+        float ratio = cutofffreq * (1.0f / (sndgs.sso.set.outputrate * 0.5f));
 
         for (i = 0; i < chan->numchan; i++) {
             MIX_setlowpass(chan->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), ratio);
@@ -1314,14 +1314,14 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_highpass);
 #ifdef SKIP_ASM
 // Sets the high-pass cutoff of a channel's software-mixer voices (SNDPLATFORM_highpass in DevvyDont's decomp). Only
 // render kind 4 channels are affected.
-void SNDPLATFORM_highpass(int channelIndex, int cutoff)
+void SNDPLATFORM_highpass(int voice, int highpasscutoff)
 {
     CHANPUB* channel;
     int i;
-    channel = &sndgs.chan[channelIndex];
+    channel = &sndgs.chan[voice];
     if (channel->rendermode & 4) {
         for (i = 0; i < channel->numchan; i++) {
-            MIX_sethighpass(channel->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), cutoff);
+            MIX_sethighpass(channel->voices[i] - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu), highpasscutoff);
         }
     }
 }
@@ -1766,18 +1766,18 @@ INCLUDE_ASM("snd/ps2/snddrv", SNDPLATFORM_getcurframe__Fi);
 #ifdef SKIP_ASM
 // The frame a voice has reached: the rendermode picks which kind of voice it is (SPU, IOP CPU or main CPU). The
 // IOP's positions (SndDrvPs2.Unknown83C and Unknown9BC) are reached from D_0050BB98 back, as the retail code does.
-int SNDPLATFORM_getcurframe(int key)
+int SNDPLATFORM_getcurframe(int voice)
 {
-    CHANPUB* channel = &sndgs.chan[key];
-    SNDDRVVOICE* rec = &D_0050BB98[key];
+    CHANPUB* channel = &sndgs.chan[voice];
+    SNDDRVVOICE* rec = &D_0050BB98[voice];
     unsigned int mode = channel->rendermode;
     if (mode & 0x8) {
-        return (unsigned int)((((SNDDRVKEY*)D_0050BB98)[key - 0xCB].Unknown0 - rec->Unknown18) * 0x1C) >> 4;
+        return (unsigned int)((((SNDDRVKEY*)D_0050BB98)[voice - 0xCB].Unknown0 - rec->Unknown18) * 0x1C) >> 4;
     }
     if (mode & 0x100) {
-        return ((SNDDRVKEY*)D_0050BB98)[key - sndgs.sso.set.voicesspu - 0x9B].Unknown0;
+        return ((SNDDRVKEY*)D_0050BB98)[voice - sndgs.sso.set.voicesspu - 0x9B].Unknown0;
     }
-    return MIX_getframe(key - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
+    return MIX_getframe(voice - (sndgs.sso.set.voicesspu + sndgs.sso.set.voicesiopcpu));
 }
 #endif
 

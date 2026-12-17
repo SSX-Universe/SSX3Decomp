@@ -33,7 +33,7 @@ class cScriptPlayerMain {
 public:
     cScriptPlayerMain();
     ~cScriptPlayerMain();
-    unsigned int Init(const char* script, cInSeq* inSeq, int index); // returns the script size
+    unsigned int Init(const char* pScriptData, cInSeq* pManager, int ID); // returns the script size
     // The script's own header inside raw script data, or null if the sequence header is shorter than 13 bytes.
     static const char* GetHeader(const char* pData);
     static int GetNumEntities(const char* pData);
@@ -49,7 +49,7 @@ public:
     void StepNextFrame();
     void DeInit();
     void Pause();
-    void SetPlaySpeed(float speed);
+    void SetPlaySpeed(float playSpeed);
     void Resume();
     int GetID() { return mID; }
     bool IsLoopingScript() { return mLoopScript; }
@@ -65,9 +65,9 @@ public:
     void Stop();
     void DoUpdateFrame();
     // Replaces the user data and returns the previous one.
-    void* SetUserData(void* userData);
+    void* SetUserData(void* pUserData);
     void* GetUserData() { return mpUserData; }
-    cScriptPlayerEntity* GetEntity(int index);
+    cScriptPlayerEntity* GetEntity(int entityIndex);
     // The preview interface if one is set, otherwise the sequencer's.
     cInSeqComm* GetInSeqCommInterface();
     // Moves every entity to a frame. True while any of them is still playing.

@@ -30,9 +30,9 @@ float cIdleChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/race/idlechasealgo", getRaceCamFinalPhaseData__19cIdleChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cIdleChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cIdleChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -55,11 +55,11 @@ void cIdleChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/race/idlechasealgo", snap__19cIdleChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cIdleChaseAlgorithm::snap(int viewIndex)
+void cIdleChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
+    if (subjectID == Target->getRider()->getAIIndex()) {
         Position = Target->getPosition() + t4Vector::ZAxis * cfm_sav::Camera_Chase_Idle_Idle_kIdleHeight_IDLE + t4Vector::XAxis;
-        cLookAtChaseAlgorithm::snap(viewIndex);
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(559.744f, 300.0f);
         update();
     }

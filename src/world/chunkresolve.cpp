@@ -55,11 +55,11 @@ cChunkResolve::cChunkResolve()
 
 INCLUDE_ASM("world/chunkresolve", resolveModel__13cChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
-bool cChunkResolve::resolveModel(tModelRecord* model)
+bool cChunkResolve::resolveModel(tModelRecord* pModel)
 {
-    model->m_MeshHeirarchy += (int)model;
-    model->m_MaterialBlock += (int)model;
-    resolveModelHeirarchy(model);
+    pModel->m_MeshHeirarchy += (int)pModel;
+    pModel->m_MaterialBlock += (int)pModel;
+    resolveModelHeirarchy(pModel);
     return true;
 }
 #endif
@@ -67,23 +67,23 @@ bool cChunkResolve::resolveModel(tModelRecord* model)
 INCLUDE_ASM("world/chunkresolve", resolveModelHeirarchy__13cChunkResolveP12tModelRecord);
 #ifdef SKIP_ASM
 // Resolves each node's mesh, animation and matrix; the meshes are offsets from the start of the model.
-bool cChunkResolve::resolveModelHeirarchy(tModelRecord* model)
+bool cChunkResolve::resolveModelHeirarchy(tModelRecord* pModel)
 {
-    int numMeshes = model->m_iNumMeshes;
-    tMeshHeirarchyRecord* node = reinterpret_cast<tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
-    for (int i = 0; i < numMeshes; i++, node++) {
-        if (node->m_Mesh.m_iMesh != 0) {
-            node->m_Mesh.m_iMesh += reinterpret_cast<int>(model);
-            resolveMesh(node->m_Mesh.m_pMesh, model);
+    int iNum = pModel->m_iNumMeshes;
+    tMeshHeirarchyRecord* pMeshHeirarchy = reinterpret_cast<tMeshHeirarchyRecord*>(pModel->m_MeshHeirarchy);
+    for (int i = 0; i < iNum; i++, pMeshHeirarchy++) {
+        if (pMeshHeirarchy->m_Mesh.m_iMesh != 0) {
+            pMeshHeirarchy->m_Mesh.m_iMesh += reinterpret_cast<int>(pModel);
+            resolveMesh(pMeshHeirarchy->m_Mesh.m_pMesh, pModel);
         }
-        if (node->m_MeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
-            node->m_MeshMatrix.m_pMatrix = &t4Matrix::Identity;
+        if (pMeshHeirarchy->m_MeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
+            pMeshHeirarchy->m_MeshMatrix.m_pMatrix = &t4Matrix::Identity;
         } else {
-            node->m_MeshMatrix.m_uiMatrix += reinterpret_cast<int>(model);
+            pMeshHeirarchy->m_MeshMatrix.m_uiMatrix += reinterpret_cast<int>(pModel);
         }
-        if (node->m_MeshAnim.m_iAnim != 0) {
-            node->m_MeshAnim.m_iAnim += reinterpret_cast<int>(model);
-            resolveAnimation(node->m_MeshAnim.m_pAnim, model);
+        if (pMeshHeirarchy->m_MeshAnim.m_iAnim != 0) {
+            pMeshHeirarchy->m_MeshAnim.m_iAnim += reinterpret_cast<int>(pModel);
+            resolveAnimation(pMeshHeirarchy->m_MeshAnim.m_pAnim, pModel);
         }
     }
     return true;
@@ -93,13 +93,13 @@ bool cChunkResolve::resolveModelHeirarchy(tModelRecord* model)
 INCLUDE_ASM("world/chunkresolve", resolveMesh__13cChunkResolveP11tMeshRecordP12tModelRecord);
 #ifdef SKIP_ASM
 // The context list and each of its contexts are stored as offsets from the start of the model.
-bool cChunkResolve::resolveMesh(tMeshRecord* mesh, tModelRecord* model)
+bool cChunkResolve::resolveMesh(tMeshRecord* pMesh, tModelRecord* pModel)
 {
-    mesh->m_iContexts += reinterpret_cast<int>(model);
-    tMeshContextID* context = mesh->m_pContexts;
-    for (int i = 0; i < mesh->m_iNumContexts; i++) {
-        context->m_iContext += reinterpret_cast<int>(model);
-        resolveMeshContext(context->m_pContext, model);
+    pMesh->m_iContexts += reinterpret_cast<int>(pModel);
+    tMeshContextID* context = pMesh->m_pContexts;
+    for (int i = 0; i < pMesh->m_iNumContexts; i++) {
+        context->m_iContext += reinterpret_cast<int>(pModel);
+        resolveMeshContext(context->m_pContext, pModel);
         context++;
     }
     return true;
@@ -108,10 +108,10 @@ bool cChunkResolve::resolveMesh(tMeshRecord* mesh, tModelRecord* model)
 
 INCLUDE_ASM("world/chunkresolve", resolveParticleModel__13cChunkResolveP20tParticleModelRecord);
 #ifdef SKIP_ASM
-bool cChunkResolve::resolveParticleModel(tParticleModelRecord* model)
+bool cChunkResolve::resolveParticleModel(tParticleModelRecord* pModel)
 {
-    model->m_ParticleMeshHeirarchy.m_iMeshHeirarchy += (int)model;
-    resolveParticleModelHeirarchy(model);
+    pModel->m_ParticleMeshHeirarchy.m_iMeshHeirarchy += (int)pModel;
+    resolveParticleModelHeirarchy(pModel);
     return true;
 }
 #endif
@@ -119,23 +119,23 @@ bool cChunkResolve::resolveParticleModel(tParticleModelRecord* model)
 INCLUDE_ASM("world/chunkresolve", resolveParticleModelHeirarchy__13cChunkResolveP20tParticleModelRecord);
 #ifdef SKIP_ASM
 // Resolves each node of the hierarchy; a node without its own matrix gets the identity.
-bool cChunkResolve::resolveParticleModelHeirarchy(tParticleModelRecord* model)
+bool cChunkResolve::resolveParticleModelHeirarchy(tParticleModelRecord* pModel)
 {
-    int numMeshes = model->m_iNumParticleMeshes;
-    tParticleMeshHeirarchyRecord* node = model->m_ParticleMeshHeirarchy.m_pMeshHeirarchy;
-    for (int i = 0; i < numMeshes; i++, node++) {
-        if (node->m_ParticleMesh.m_iParticleMesh != 0) {
-            node->m_ParticleMesh.m_iParticleMesh += reinterpret_cast<int>(model);
-            resolveParticleMesh(node->m_ParticleMesh.m_pParticleMesh);
+    int iNum = pModel->m_iNumParticleMeshes;
+    tParticleMeshHeirarchyRecord* pMeshHeirarchy = pModel->m_ParticleMeshHeirarchy.m_pMeshHeirarchy;
+    for (int i = 0; i < iNum; i++, pMeshHeirarchy++) {
+        if (pMeshHeirarchy->m_ParticleMesh.m_iParticleMesh != 0) {
+            pMeshHeirarchy->m_ParticleMesh.m_iParticleMesh += reinterpret_cast<int>(pModel);
+            resolveParticleMesh(pMeshHeirarchy->m_ParticleMesh.m_pParticleMesh);
         }
-        if (node->m_ParticleMeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
-            node->m_ParticleMeshMatrix.m_pMatrix = &t4Matrix::Identity;
+        if (pMeshHeirarchy->m_ParticleMeshMatrix.m_uiMatrix == 0xFFFFFFFF) {
+            pMeshHeirarchy->m_ParticleMeshMatrix.m_pMatrix = &t4Matrix::Identity;
         } else {
-            node->m_ParticleMeshMatrix.m_uiMatrix += reinterpret_cast<int>(model);
+            pMeshHeirarchy->m_ParticleMeshMatrix.m_uiMatrix += reinterpret_cast<int>(pModel);
         }
-        if (node->m_ParticleMeshAnim.m_iAnim != 0) {
-            node->m_ParticleMeshAnim.m_iAnim += reinterpret_cast<int>(model);
-            resolveAnimation(node->m_ParticleMeshAnim.m_pAnim, 0);
+        if (pMeshHeirarchy->m_ParticleMeshAnim.m_iAnim != 0) {
+            pMeshHeirarchy->m_ParticleMeshAnim.m_iAnim += reinterpret_cast<int>(pModel);
+            resolveAnimation(pMeshHeirarchy->m_ParticleMeshAnim.m_pAnim, 0);
         }
     }
     return true;
@@ -145,9 +145,9 @@ bool cChunkResolve::resolveParticleModelHeirarchy(tParticleModelRecord* model)
 INCLUDE_ASM("world/chunkresolve", resolveParticleMesh__13cChunkResolveP19tParticleMeshRecord);
 #ifdef SKIP_ASM
 // The volume list is stored as an offset from the start of the mesh record.
-bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
+bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* pMesh)
 {
-    mesh->m_ParticleVolumes.m_iVolume += (int)mesh;
+    pMesh->m_ParticleVolumes.m_iVolume += (int)pMesh;
     return true;
 }
 #endif
@@ -155,25 +155,25 @@ bool cChunkResolve::resolveParticleMesh(tParticleMeshRecord* mesh)
 INCLUDE_ASM("world/chunkresolve", resolveParticleInstance__13cChunkResolveP23tParticleInstanceRecord);
 #ifdef SKIP_ASM
 // Swaps the instance's model ID for the loaded particle model.
-bool cChunkResolve::resolveParticleInstance(tParticleInstanceRecord* instance)
+bool cChunkResolve::resolveParticleInstance(tParticleInstanceRecord* pInstance)
 {
-    instance->m_pModel = mp_World->getParticleModelResource(instance->m_ModelRID);
-    instance->m_pInstanceAudio = 0;
+    pInstance->m_pModel = mp_World->getParticleModelResource(pInstance->m_ModelRID);
+    pInstance->m_pInstanceAudio = 0;
     return true;
 }
 #endif
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterial__13cChunkResolveP15tMaterialRecord);
 #ifdef SKIP_ASM
-bool cChunkResolve::resolveMaterial(tMaterialRecord* material)
+bool cChunkResolve::resolveMaterial(tMaterialRecord* pMaterial)
 {
-    if (material->m_TextureFlip.m_iTextureFlip == -1)
+    if (pMaterial->m_TextureFlip.m_iTextureFlip == -1)
     {
-        material->m_TextureFlip.m_pTextureFlip = 0;
+        pMaterial->m_TextureFlip.m_pTextureFlip = 0;
     }
     else
     {
-        material->m_TextureFlip.m_pTextureFlip = (tTextureFlipRecord*)(material + 1);
+        pMaterial->m_TextureFlip.m_pTextureFlip = (tTextureFlipRecord*)(pMaterial + 1);
     }
     return true;
 }
@@ -181,16 +181,16 @@ bool cChunkResolve::resolveMaterial(tMaterialRecord* material)
 
 INCLUDE_ASM("world/chunkresolve", resolveMaterialBlocks__13cChunkResolveiP20tMaterialBlockRecord);
 #ifdef SKIP_ASM
-bool cChunkResolve::resolveMaterialBlocks(int count, tMaterialBlockRecord* blocks)
+bool cChunkResolve::resolveMaterialBlocks(int iNumBlocks, tMaterialBlockRecord* pMaterialBlocks)
 {
-    for (int i = 0; i < count; i++) {
-        tMaterialID* material = blocks->m_Materials;
-        for (int j = 0; j < blocks->m_iNumMaterials; j++, material++) {
+    for (int i = 0; i < iNumBlocks; i++) {
+        tMaterialID* material = pMaterialBlocks->m_Materials;
+        for (int j = 0; j < pMaterialBlocks->m_iNumMaterials; j++, material++) {
             tResourceID id;
             id.m_uiRID = material->m_uiID;
             material->m_pMaterial = mp_World->getMaterialResource(id);
         }
-        blocks = reinterpret_cast<tMaterialBlockRecord*>(&blocks->m_Materials[blocks->m_iNumMaterials]);
+        pMaterialBlocks = reinterpret_cast<tMaterialBlockRecord*>(&pMaterialBlocks->m_Materials[pMaterialBlocks->m_iNumMaterials]);
     }
     return true;
 }
@@ -199,14 +199,14 @@ bool cChunkResolve::resolveMaterialBlocks(int count, tMaterialBlockRecord* block
 INCLUDE_ASM("world/chunkresolve", resolveAnimation__13cChunkResolveP11tAnimRecordPv);
 #ifdef SKIP_ASM
 // The channel list and each of its channels are stored as offsets from the start of the chunk.
-bool cChunkResolve::resolveAnimation(tAnimRecord* anim, void* base)
+bool cChunkResolve::resolveAnimation(tAnimRecord* pAnimation, void* pBase)
 {
-    anim->m_iChannels += reinterpret_cast<int>(base);
-    tChannelID* channel = anim->m_pChannels;
-    for (int i = 0; i < anim->m_NumChannels; i++) {
-        channel->m_iChannel += reinterpret_cast<int>(base);
-        resolveChannel(channel->m_pChannel, base);
-        channel++;
+    pAnimation->m_iChannels += reinterpret_cast<int>(pBase);
+    tChannelID* pChannelID = pAnimation->m_pChannels;
+    for (int i = 0; i < pAnimation->m_NumChannels; i++) {
+        pChannelID->m_iChannel += reinterpret_cast<int>(pBase);
+        resolveChannel(pChannelID->m_pChannel, pBase);
+        pChannelID++;
     }
     return true;
 }
@@ -215,9 +215,9 @@ bool cChunkResolve::resolveAnimation(tAnimRecord* anim, void* base)
 INCLUDE_ASM("world/chunkresolve", resolveChannel__13cChunkResolveP14tChannelRecordPv);
 #ifdef SKIP_ASM
 // The segment list is stored as an offset from the start of the chunk.
-bool cChunkResolve::resolveChannel(tChannelRecord* channel, void* base)
+bool cChunkResolve::resolveChannel(tChannelRecord* pChannel, void* pBase)
 {
-    channel->m_Segments.m_iSegment += (int)base;
+    pChannel->m_Segments.m_iSegment += (int)pBase;
     return true;
 }
 #endif
@@ -225,11 +225,11 @@ bool cChunkResolve::resolveChannel(tChannelRecord* channel, void* base)
 INCLUDE_ASM("world/chunkresolve", resolveInstance__13cChunkResolveP15tInstanceRecord);
 #ifdef SKIP_ASM
 // Swaps the instance's model ID for the loaded model and takes its material block.
-bool cChunkResolve::resolveInstance(tInstanceRecord* instance)
+bool cChunkResolve::resolveInstance(tInstanceRecord* pInstance)
 {
-    instance->m_Model.m_pModel = mp_World->getModelResource(instance->m_Model.m_ModelRID);
-    instance->m_MaterialBlock = instance->m_Model.m_pModel->m_MaterialBlock;
-    instance->m_pInstanceAudio = 0;
+    pInstance->m_Model.m_pModel = mp_World->getModelResource(pInstance->m_Model.m_ModelRID);
+    pInstance->m_MaterialBlock = pInstance->m_Model.m_pModel->m_MaterialBlock;
+    pInstance->m_pInstanceAudio = 0;
     return true;
 }
 #endif
@@ -237,13 +237,13 @@ bool cChunkResolve::resolveInstance(tInstanceRecord* instance)
 INCLUDE_ASM("world/chunkresolve", resolveSpline__13cChunkResolveP13tSplineRecord);
 #ifdef SKIP_ASM
 // The segments follow the record. A link that isn't -1 becomes the neighbouring segment (wrapping at both ends).
-bool cChunkResolve::resolveSpline(tSplineRecord* spline)
+bool cChunkResolve::resolveSpline(tSplineRecord* pSpline)
 {
-    cSplineSegment* segments = reinterpret_cast<cSplineSegment*>(spline + 1);
-    spline->mpStartSegment = segments;
-    int previous = spline->mNumSegments - 1;
+    cSplineSegment* segments = reinterpret_cast<cSplineSegment*>(pSpline + 1);
+    pSpline->mpStartSegment = segments;
+    int previous = pSpline->mNumSegments - 1;
     int next = 1;
-    for (int i = 0; i < spline->mNumSegments; i++) {
+    for (int i = 0; i < pSpline->mNumSegments; i++) {
         if (reinterpret_cast<int>(segments[i].mpPrevious) != -1) {
             segments[i].mpPrevious = &segments[previous];
         } else {
@@ -255,14 +255,14 @@ bool cChunkResolve::resolveSpline(tSplineRecord* spline)
             segments[i].mpNext = 0;
         }
         previous++;
-        if (previous >= spline->mNumSegments) {
+        if (previous >= pSpline->mNumSegments) {
             previous = 0;
         }
         next++;
-        if (next >= spline->mNumSegments) {
+        if (next >= pSpline->mNumSegments) {
             next = 0;
         }
-        segments[i].mpSpline = spline;
+        segments[i].mpSpline = pSpline;
     }
     return true;
 }
@@ -324,17 +324,17 @@ bool cChunkResolve::resolveCollideModel(tResourceID RID, tCollideModelRecord* pC
 INCLUDE_ASM("world/chunkresolve", resolveHalo__13cChunkResolveP11tHaloRecord);
 #ifdef SKIP_ASM
 // Gives the halo its bounding box from its radius.
-bool cChunkResolve::resolveHalo(tHaloRecord* halo)
+bool cChunkResolve::resolveHalo(tHaloRecord* pLightHalo)
 {
-    float radius = cWorldInterface::getHaloRadius(halo->m_iFlags & 0x70);
-    halo->m_fvMin.x = halo->m_fvWorldPos.x - radius;
-    halo->m_fvMin.y = halo->m_fvWorldPos.y - radius;
-    halo->m_fvMin.z = halo->m_fvWorldPos.z - radius;
-    halo->m_fvMax.x = halo->m_fvWorldPos.x + radius;
-    halo->m_fvMax.y = halo->m_fvWorldPos.y + radius;
-    halo->m_fvMax.z = halo->m_fvWorldPos.z + radius;
-    halo->m_fOcclude[0] = 0.0f;
-    halo->m_fOcclude[1] = 0.0f;
+    float fHaloRadius = cWorldInterface::getHaloRadius(pLightHalo->m_iFlags & 0x70);
+    pLightHalo->m_fvMin.x = pLightHalo->m_fvWorldPos.x - fHaloRadius;
+    pLightHalo->m_fvMin.y = pLightHalo->m_fvWorldPos.y - fHaloRadius;
+    pLightHalo->m_fvMin.z = pLightHalo->m_fvWorldPos.z - fHaloRadius;
+    pLightHalo->m_fvMax.x = pLightHalo->m_fvWorldPos.x + fHaloRadius;
+    pLightHalo->m_fvMax.y = pLightHalo->m_fvWorldPos.y + fHaloRadius;
+    pLightHalo->m_fvMax.z = pLightHalo->m_fvWorldPos.z + fHaloRadius;
+    pLightHalo->m_fOcclude[0] = 0.0f;
+    pLightHalo->m_fOcclude[1] = 0.0f;
     return true;
 }
 #endif
@@ -342,20 +342,20 @@ bool cChunkResolve::resolveHalo(tHaloRecord* halo)
 INCLUDE_ASM("world/chunkresolve", resolveLight__13cChunkResolveP12tLightRecord);
 #ifdef SKIP_ASM
 // Only spot and point lights are used; their range is capped.
-bool cChunkResolve::resolveLight(tLightRecord* light)
+bool cChunkResolve::resolveLight(tLightRecord* pRTLight)
 {
-    const float maxDistance = 5000.0f;
-    if (light->m_iFlags & 0x100)
+    const float _fLightMaxDistance = 5000.0f;
+    if (pRTLight->m_iFlags & 0x100)
     {
         return false;
     }
-    switch (light->m_eLightType)
+    switch (pRTLight->m_eLightType)
     {
     case eNEWLight_Spot:
     case eNEWLight_Point:
-        if (light->m_fMaxDistance > maxDistance)
+        if (pRTLight->m_fMaxDistance > _fLightMaxDistance)
         {
-            light->m_fMaxDistance = maxDistance;
+            pRTLight->m_fMaxDistance = _fLightMaxDistance;
         }
         return true;
     }
@@ -365,13 +365,13 @@ bool cChunkResolve::resolveLight(tLightRecord* light)
 
 INCLUDE_ASM("world/chunkresolve", unresolveLight__13cChunkResolveP12tLightRecord);
 #ifdef SKIP_ASM
-bool cChunkResolve::unresolveLight(tLightRecord* light)
+bool cChunkResolve::unresolveLight(tLightRecord* pRTLight)
 {
-    if (light->m_iFlags & 0x100)
+    if (pRTLight->m_iFlags & 0x100)
     {
         return false;
     }
-    switch (light->m_eLightType)
+    switch (pRTLight->m_eLightType)
     {
     case eNEWLight_Spot:
     case eNEWLight_Point:

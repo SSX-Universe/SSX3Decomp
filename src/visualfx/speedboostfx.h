@@ -36,7 +36,7 @@ public:
     ~cSpeedBoostFX();
     void reset();
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void writeToReplayFrame(cReplayFramePtr* data) {}
     void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
 
     // virtual base pointer (cRider) at 0x0

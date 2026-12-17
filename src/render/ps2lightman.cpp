@@ -46,22 +46,22 @@ void cLightInst::CreateAmbient(const tARGB& colour, float intensity)
 
 INCLUDE_ASM("render/ps2lightman", CreateDirectional__10cLightInstRC5tARGBRC8t3Vectorf);
 #ifdef SKIP_ASM
-void cLightInst::CreateDirectional(const tARGB& colour, const t3Vector& direction, float intensity)
+void cLightInst::CreateDirectional(const tARGB& colour, const t3Vector& dir, float Intensity)
 {
 }
 #endif
 
 INCLUDE_ASM("render/ps2lightman", CreatePoint__10cLightInstRC5tARGBRC8t3Vectorfi);
 #ifdef SKIP_ASM
-void cLightInst::CreatePoint(const tARGB& colour, const t3Vector& position, float radius, int flags)
+void cLightInst::CreatePoint(const tARGB& colour, const t3Vector& pos, float intensity, int decay)
 {
 }
 #endif
 
 INCLUDE_ASM("render/ps2lightman", CreateSpot__10cLightInstRC5tARGBRC8t3VectorT2ffif);
 #ifdef SKIP_ASM
-void cLightInst::CreateSpot(const tARGB& colour, const t3Vector& position, const t3Vector& direction,
-                            float innerAngle, float outerAngle, int flags, float radius)
+void cLightInst::CreateSpot(const tARGB& colour, const t3Vector& pos, const t3Vector& dir,
+                            float ang, float intensity, int decay, float dropoff)
 {
 }
 #endif

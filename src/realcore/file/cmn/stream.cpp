@@ -7,36 +7,36 @@
 #include "synctask.h"
 #include "realmem.h"
 
-int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap);
+int validatehandle(int handle, STREAMHEADERtag** strmptr, TAPSTRUCTtag** tapptr);
 
 #ifdef SKIP_ASM
-int inbetween(char* start, char* end, char* ptr);
-void decbufferusage(STREAMHEADERtag* stream, int size);
-REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream);
-void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req);
-REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id);
-void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req);
-void startnextrequest(STREAMHEADERtag* stream, int priority);
-int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk);
+int inbetween(char* startptr, char* endptr, char* ptr);
+void decbufferusage(STREAMHEADERtag* strm, int amount);
+REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* strm);
+void queuerequest(STREAMHEADERtag* strm, REQUESTSTRUCTtag* req);
+REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* strm, int requestid);
+void freerequest(STREAMHEADERtag* strm, REQUESTSTRUCTtag* req);
+void startnextrequest(STREAMHEADERtag* strm, int priority);
+int filterchunk(STREAMHEADERtag* strm, STREAMCHUNKHDR* chunk);
 void readcallback(int op, int result, void* data);
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", validatehandle__FiPP15STREAMHEADERtagPP12TAPSTRUCTtag);
 #ifdef SKIP_ASM
 // A stream handle is its tap's address; returns nonzero when the handle is bad.
-int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap)
+int validatehandle(int handle, STREAMHEADERtag** strmptr, TAPSTRUCTtag** tapptr)
 {
-    TAPSTRUCTtag* t = (TAPSTRUCTtag*)handle;
-    STREAMHEADERtag* s;
-    if (t == 0) {
+    TAPSTRUCTtag* tap = (TAPSTRUCTtag*)handle;
+    STREAMHEADERtag* strm;
+    if (tap == 0) {
         return 1;
     }
-    s = t->stream;
-    if (s->id != 0x4D525453) {
+    strm = tap->stream;
+    if (strm->id != 0x4D525453) {
         return 1;
     }
-    *tap = t;
-    *stream = s;
+    *tapptr = tap;
+    *strmptr = strm;
     return 0;
 }
 #endif
@@ -44,12 +44,12 @@ int validatehandle(int handle, STREAMHEADERtag** stream, TAPSTRUCTtag** tap)
 INCLUDE_ASM("realcore/file/cmn/stream", inbetween__FPcN20);
 #ifdef SKIP_ASM
 // Whether ptr lies in [start, end) of a circular buffer; end may have wrapped below start.
-int inbetween(char* start, char* end, char* ptr)
+int inbetween(char* startptr, char* endptr, char* ptr)
 {
-    if (start <= end) {
-        return ptr >= start && ptr < end;
+    if (startptr <= endptr) {
+        return ptr >= startptr && ptr < endptr;
     }
-    return ptr >= start || ptr < end;
+    return ptr >= startptr || ptr < endptr;
 }
 #endif
 
@@ -57,20 +57,20 @@ INCLUDE_ASM("realcore/file/cmn/stream", decbufferusage__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
 // Takes size bytes off the stream's buffer usage. When that drops it below the greedy level, the stream turns
 // greedy again and a running read (state 1) goes back to the high priority.
-void decbufferusage(STREAMHEADERtag* stream, int size)
+void decbufferusage(STREAMHEADERtag* strm, int amount)
 {
     int oldusage;
     int usage;
 
-    MUTEX_lock(&stream->mutex);
-    oldusage = stream->bufferusage;
-    usage = oldusage - size;
-    stream->bufferusage = usage;
-    MUTEX_unlock(&stream->mutex);
-    if (oldusage >= stream->greedylevel && usage < stream->greedylevel) {
-        stream->greedystate = 1;
-        if (stream->state == 1) {
-            FILESYS_priorityop(stream->fop, stream->priorityhigh);
+    MUTEX_lock(&strm->mutex);
+    oldusage = strm->bufferusage;
+    usage = oldusage - amount;
+    strm->bufferusage = usage;
+    MUTEX_unlock(&strm->mutex);
+    if (oldusage >= strm->greedylevel && usage < strm->greedylevel) {
+        strm->greedystate = 1;
+        if (strm->state == 1) {
+            FILESYS_priorityop(strm->fop, strm->priorityhigh);
         }
     }
 }
@@ -81,21 +81,21 @@ INCLUDE_ASM("realcore/file/cmn/stream", getfreerequest__FP15STREAMHEADERtag);
 static int requestidcounter; // PSP name
 
 // Takes a request off the stream's free list and gives it a new id (the index byte is kept).
-REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream)
+REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* strm)
 {
     REQUESTSTRUCTtag* req;
-    MUTEX_lock(&stream->mutex);
+    MUTEX_lock(&strm->mutex);
     req = 0;
-    if (stream->freereq != 0) {
-        req = stream->freereq;
-        stream->freereq = req->nextreq;
+    if (strm->freereq != 0) {
+        req = strm->freereq;
+        strm->freereq = req->nextreq;
         requestidcounter += 0x100;
         if (requestidcounter == 0) {
             requestidcounter = 0x100;
         }
         req->id = (req->id & 0xFF) | requestidcounter;
     }
-    MUTEX_unlock(&stream->mutex);
+    MUTEX_unlock(&strm->mutex);
     return req;
 }
 #endif
@@ -103,36 +103,36 @@ REQUESTSTRUCTtag* getfreerequest(STREAMHEADERtag* stream)
 INCLUDE_ASM("realcore/file/cmn/stream", queuerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
 // Appends a request to the stream's request list.
-void queuerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
+void queuerequest(STREAMHEADERtag* strm, REQUESTSTRUCTtag* req)
 {
     req->nextreq = 0;
     req->active = 1;
-    MUTEX_lock(&stream->mutex);
-    if (stream->lastreq == 0) {
+    MUTEX_lock(&strm->mutex);
+    if (strm->lastreq == 0) {
         req->prevreq = 0;
-        stream->firstreq = req;
-        stream->curreq = req;
-        stream->lastreq = req;
+        strm->firstreq = req;
+        strm->curreq = req;
+        strm->lastreq = req;
     } else {
-        req->prevreq = stream->lastreq;
-        stream->lastreq->nextreq = req;
-        stream->lastreq = req;
+        req->prevreq = strm->lastreq;
+        strm->lastreq->nextreq = req;
+        strm->lastreq = req;
     }
-    MUTEX_unlock(&stream->mutex);
+    MUTEX_unlock(&strm->mutex);
 }
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", locaterequest__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
-REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id)
+REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* strm, int requestid)
 {
-    int index = id & 0xFF;
+    int index = requestid & 0xFF;
     REQUESTSTRUCTtag* req;
-    if (index >= stream->requests) {
+    if (index >= strm->requests) {
         return 0;
     }
-    req = &stream->request[index];
-    if (id != req->id) {
+    req = &strm->request[index];
+    if (requestid != req->id) {
         return 0;
     }
     if (req->active == 0) {
@@ -145,36 +145,36 @@ REQUESTSTRUCTtag* locaterequest(STREAMHEADERtag* stream, int id)
 INCLUDE_ASM("realcore/file/cmn/stream", freerequest__FP15STREAMHEADERtagP16REQUESTSTRUCTtag);
 #ifdef SKIP_ASM
 // Unlinks a request from the stream's request list and puts it on the free list.
-void freerequest(STREAMHEADERtag* stream, REQUESTSTRUCTtag* req)
+void freerequest(STREAMHEADERtag* strm, REQUESTSTRUCTtag* req)
 {
-    if (req == stream->firstreq) {
-        stream->firstreq = req->nextreq;
+    if (req == strm->firstreq) {
+        strm->firstreq = req->nextreq;
     } else {
         req->prevreq->nextreq = req->nextreq;
     }
-    if (req == stream->lastreq) {
-        stream->lastreq = req->prevreq;
+    if (req == strm->lastreq) {
+        strm->lastreq = req->prevreq;
     } else {
         req->nextreq->prevreq = req->prevreq;
     }
-    if (req == stream->curreq) {
-        stream->curreq = req->nextreq ? req->nextreq : req->prevreq;
+    if (req == strm->curreq) {
+        strm->curreq = req->nextreq ? req->nextreq : req->prevreq;
     }
     req->active = 0;
-    req->nextreq = stream->freereq;
-    stream->freereq = req;
+    req->nextreq = strm->freereq;
+    strm->freereq = req;
 }
 #endif
 
 INCLUDE_ASM("realcore/file/cmn/stream", filterchunk__FP15STREAMHEADERtagP14STREAMCHUNKHDR);
 #ifdef SKIP_ASM
 // The tap a chunk goes to: the first filter whose mask and value match its type, or -2 for none.
-int filterchunk(STREAMHEADERtag* stream, STREAMCHUNKHDR* chunk)
+int filterchunk(STREAMHEADERtag* strm, STREAMCHUNKHDR* chunk)
 {
     int i = 0;
     int type = chunk->type;
-    while (i < stream->filters) {
-        FILTERSTRUCTtag* filter = &stream->filter[i];
+    while (i < strm->filters) {
+        FILTERSTRUCTtag* filter = &strm->filter[i];
         if ((type & filter->mask) == filter->value) {
             return filter->tapnum;
         }
@@ -188,63 +188,63 @@ INCLUDE_ASM("realcore/file/cmn/stream", parsechunks__FP15STREAMHEADERtag);
 #ifdef SKIP_ASM
 // Hands the complete chunks that have been read to their taps. Returns 1 after the chunk that ends the current
 // request (its type is the request's Unknown11C); 0 when more data is needed or the request was cancelled.
-int parsechunks(STREAMHEADERtag* stream)
+int parsechunks(STREAMHEADERtag* strm)
 {
-    REQUESTSTRUCTtag* req = stream->curreq;
+    REQUESTSTRUCTtag* req = strm->curreq;
     STREAMCHUNKHDR* chunk;
     int size;
     int tapnum;
     int cancelled;
 
-    while (stream->dataend - stream->datatail >= 8) {
-        chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+    while (strm->dataend - strm->datatail >= 8) {
+        chunk = reinterpret_cast<STREAMCHUNKHDR*>(strm->datatail);
         size = chunk->size;
         if ((size & 0xFF000000) != 0) {
             chunk->type = req->Unknown11C;
             size = 8;
             chunk->size = size;
         }
-        if (stream->datatail + size > stream->dataend) {
+        if (strm->datatail + size > strm->dataend) {
             break;
         }
         if (chunk->type == req->Unknown11C) {
-            int offset = reinterpret_cast<int>(stream->datatail) & 0x3F;
+            int offset = reinterpret_cast<int>(strm->datatail) & 0x3F;
             size = ((size + offset + 0x3F) & ~0x3F) - offset;
         }
-        tapnum = filterchunk(stream, chunk);
+        tapnum = filterchunk(strm, chunk);
         if (tapnum < 0) {
-            MUTEX_lock(&stream->mutex);
+            MUTEX_lock(&strm->mutex);
             cancelled = req->active == 4;
             if (!cancelled) {
                 chunk->type = -2;
-                stream->datatail += size;
+                strm->datatail += size;
             }
-            MUTEX_unlock(&stream->mutex);
+            MUTEX_unlock(&strm->mutex);
         } else {
             chunk->size = size | (tapnum << 24);
-            MUTEX_lock(&stream->mutex);
+            MUTEX_lock(&strm->mutex);
             cancelled = req->active == 4;
             if (!cancelled) {
-                TAPSTRUCTtag* tap = &stream->tap[tapnum - 1];
+                TAPSTRUCTtag* tap = &strm->tap[tapnum - 1];
                 int oldusage;
                 int usage;
                 tap->gettable += size;
                 if (tap->gettable == size) {
                     tap->getptr = reinterpret_cast<char*>(chunk);
                 }
-                oldusage = stream->bufferusage;
+                oldusage = strm->bufferusage;
                 usage = oldusage + size;
-                stream->bufferusage = usage;
-                stream->datatail += size;
-                if (oldusage < stream->greedylevel && usage >= stream->greedylevel) {
-                    stream->greedystate = 0;
+                strm->bufferusage = usage;
+                strm->datatail += size;
+                if (oldusage < strm->greedylevel && usage >= strm->greedylevel) {
+                    strm->greedystate = 0;
                 }
             }
-            MUTEX_unlock(&stream->mutex);
+            MUTEX_unlock(&strm->mutex);
         }
         if (cancelled) {
             if (chunk->type != req->Unknown11C) {
-                int offset = reinterpret_cast<int>(stream->datatail) & 0x3F;
+                int offset = reinterpret_cast<int>(strm->datatail) & 0x3F;
                 size = ((size + offset + 0x3F) & ~0x3F) - offset;
                 chunk->size = size | (tapnum << 24);
             }
@@ -288,8 +288,8 @@ void closecallback(int op, int result, void* data)
 
 INCLUDE_ASM("realcore/file/cmn/stream", readcallback__FiiPv);
 #ifdef SKIP_ASM
-int parsechunks(STREAMHEADERtag* stream);
-void startnextrequest(STREAMHEADERtag* stream, int priority);
+int parsechunks(STREAMHEADERtag* strm);
+void startnextrequest(STREAMHEADERtag* strm, int priority);
 
 // A read finished: account for the bytes, parse the chunks, then either read more or move to the next request.
 void readcallback(int op, int result, void* data)
@@ -330,14 +330,14 @@ INCLUDE_ASM("realcore/file/cmn/stream", startnextrequest__FP15STREAMHEADERtagi);
 // (state 0). The new request becomes active (2). A request with Unknown10 set restarts the stream at offset 0. Any
 // other request starts at its offset; the stream restarts at once if its file is already open, and otherwise
 // opens it (or closes the old file first).
-void startnextrequest(STREAMHEADERtag* stream, int priority)
+void startnextrequest(STREAMHEADERtag* strm, int priority)
 {
     REQUESTSTRUCTtag* req = 0;
     REQUESTSTRUCTtag* cur;
     int done;
 
-    MUTEX_lock(&stream->mutex);
-    cur = stream->curreq;
+    MUTEX_lock(&strm->mutex);
+    cur = strm->curreq;
     do {
         if (cur != 0) {
             done = 0;
@@ -345,45 +345,45 @@ void startnextrequest(STREAMHEADERtag* stream, int priority)
                 break;
             }
             if (cur->nextreq != 0) {
-                stream->curreq = cur->nextreq;
+                strm->curreq = cur->nextreq;
                 break;
             }
         }
         done = 1;
     } while (0);
     if (done != 0) {
-        stream->state = 0;
+        strm->state = 0;
     } else {
-        req = stream->curreq;
-        req->Unknown120 = stream->datatail;
+        req = strm->curreq;
+        req->Unknown120 = strm->datatail;
         req->active = 2;
     }
-    MUTEX_unlock(&stream->mutex);
+    MUTEX_unlock(&strm->mutex);
     if (done != 0) {
         return;
     }
-    stream->dataend = stream->datatail;
+    strm->dataend = strm->datatail;
     if (req->Unknown10 == 1) {
-        stream->foffset = 0;
+        strm->foffset = 0;
     } else {
-        stream->foffset = req->Unknown118;
-        if (strcmp(req->Unknown14, stream->fname) != 0) {
-            strcpy(stream->fname, req->Unknown14);
-            if (stream->fhandle == 0) {
-                stream->fop = FILESYS_open(stream->fname, 1, priority, stream);
-                if (stream->fop != 0) {
-                    FILESYS_callbackop(stream->fop, opencallback);
+        strm->foffset = req->Unknown118;
+        if (strcmp(req->Unknown14, strm->fname) != 0) {
+            strcpy(strm->fname, req->Unknown14);
+            if (strm->fhandle == 0) {
+                strm->fop = FILESYS_open(strm->fname, 1, priority, strm);
+                if (strm->fop != 0) {
+                    FILESYS_callbackop(strm->fop, opencallback);
                 }
             } else {
-                stream->fop = FILESYS_close(stream->fhandle, priority, stream);
-                if (stream->fop != 0) {
-                    FILESYS_callbackop(stream->fop, closecallback);
+                strm->fop = FILESYS_close(strm->fhandle, priority, strm);
+                if (strm->fop != 0) {
+                    FILESYS_callbackop(strm->fop, closecallback);
                 }
             }
             return;
         }
     }
-    restartstream(stream, priority);
+    restartstream(strm, priority);
 }
 #endif
 
@@ -391,7 +391,7 @@ INCLUDE_ASM("realcore/file/cmn/stream", restartstream__FP15STREAMHEADERtagi);
 #ifdef SKIP_ASM
 // Reclaims the released chunks and the requests behind them, then reads the next block. When too little is left at
 // the end of the buffer, the unparsed bytes move back to its start. With no room the stream stops (state 2).
-void restartstream(STREAMHEADERtag* stream, int priority)
+void restartstream(STREAMHEADERtag* strm, int priority)
 {
     REQUESTSTRUCTtag* req;
     REQUESTSTRUCTtag* next;
@@ -399,83 +399,83 @@ void restartstream(STREAMHEADERtag* stream, int priority)
     int partial;
     STREAMCHUNKHDR* chunk;
 
-    while (stream->datastart != stream->datatail) {
-        chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart);
+    while (strm->datastart != strm->datatail) {
+        chunk = reinterpret_cast<STREAMCHUNKHDR*>(strm->datastart);
         if (chunk->type == -1) {
-            stream->datastart = stream->bufferstart;
+            strm->datastart = strm->bufferstart;
         } else if (chunk->type == -2) {
-            stream->datastart += chunk->size;
+            strm->datastart += chunk->size;
         } else {
             break;
         }
     }
-    MUTEX_lock(&stream->mutex);
+    MUTEX_lock(&strm->mutex);
     for (;;) {
-        req = stream->firstreq;
+        req = strm->firstreq;
         next = req->nextreq;
         if (next == 0 || next->active == 1
-            || inbetween(stream->datastart, stream->dataend, next->Unknown120 - 1)) {
+            || inbetween(strm->datastart, strm->dataend, next->Unknown120 - 1)) {
             break;
         }
-        freerequest(stream, req);
+        freerequest(strm, req);
     }
-    MUTEX_unlock(&stream->mutex);
-    if (stream->datastart > stream->dataend) {
-        space = stream->datastart - stream->dataend - 0x41;
+    MUTEX_unlock(&strm->mutex);
+    if (strm->datastart > strm->dataend) {
+        space = strm->datastart - strm->dataend - 0x41;
     } else {
-        space = stream->bufferend - stream->dataend - 0x40;
-        if (space < stream->readblocksize) {
-            partial = stream->dataend - stream->datatail;
-            if (stream->curreq->Unknown10 == 1) {
-                if (stream->datastart - stream->bufferstart < partial + 1) {
-                    stream->state = 2;
+        space = strm->bufferend - strm->dataend - 0x40;
+        if (space < strm->readblocksize) {
+            partial = strm->dataend - strm->datatail;
+            if (strm->curreq->Unknown10 == 1) {
+                if (strm->datastart - strm->bufferstart < partial + 1) {
+                    strm->state = 2;
                     return;
                 }
             } else {
-                if (stream->datastart - stream->bufferstart - 0x40 < partial + 1) {
-                    stream->state = 2;
+                if (strm->datastart - strm->bufferstart - 0x40 < partial + 1) {
+                    strm->state = 2;
                     return;
                 }
             }
-            if (partial % 0x40 == 0 || stream->curreq->Unknown10 == 1) {
-                stream->bufferstart = stream->actualbufferstart;
+            if (partial % 0x40 == 0 || strm->curreq->Unknown10 == 1) {
+                strm->bufferstart = strm->actualbufferstart;
             } else {
-                stream->bufferstart = stream->actualbufferstart + 0x40 - partial % 0x40;
+                strm->bufferstart = strm->actualbufferstart + 0x40 - partial % 0x40;
             }
-            MEM_copy(stream->bufferstart, stream->datatail, partial);
-            chunk = reinterpret_cast<STREAMCHUNKHDR*>(stream->datatail);
+            MEM_copy(strm->bufferstart, strm->datatail, partial);
+            chunk = reinterpret_cast<STREAMCHUNKHDR*>(strm->datatail);
             chunk->type = -1;
             chunk->size = 8;
-            stream->datatail = stream->bufferstart;
-            stream->dataend = stream->datatail + partial;
-            if (reinterpret_cast<STREAMCHUNKHDR*>(stream->datastart)->type == -1) {
-                stream->datastart = stream->bufferstart;
-                space = stream->bufferend - stream->dataend - 0x40;
+            strm->datatail = strm->bufferstart;
+            strm->dataend = strm->datatail + partial;
+            if (reinterpret_cast<STREAMCHUNKHDR*>(strm->datastart)->type == -1) {
+                strm->datastart = strm->bufferstart;
+                space = strm->bufferend - strm->dataend - 0x40;
             } else {
-                space = stream->datastart - stream->dataend - 1;
+                space = strm->datastart - strm->dataend - 1;
             }
         }
     }
-    if (space < stream->readblocksize) {
-        stream->state = 2;
+    if (space < strm->readblocksize) {
+        strm->state = 2;
         return;
     }
-    req = stream->curreq;
+    req = strm->curreq;
     if (req->Unknown10 == 1) {
-        if (req->Unknown118 < stream->foffset + space) {
-            stream->readsize = req->Unknown118 - stream->foffset;
+        if (req->Unknown118 < strm->foffset + space) {
+            strm->readsize = req->Unknown118 - strm->foffset;
         } else {
-            stream->readsize = space;
+            strm->readsize = space;
         }
-        MEM_copy(stream->dataend, req->Unknown114, stream->readsize);
-        req->Unknown114 += stream->readsize;
-        readcallback(0, 0, stream);
+        MEM_copy(strm->dataend, req->Unknown114, strm->readsize);
+        req->Unknown114 += strm->readsize;
+        readcallback(0, 0, strm);
     } else {
-        stream->readsize = stream->readblocksize;
-        stream->fop = FILESYS_read(stream->fhandle, stream->foffset, stream->dataend, stream->readsize, priority,
-                                   stream);
-        if (stream->fop != 0) {
-            FILESYS_callbackop(stream->fop, readcallback);
+        strm->readsize = strm->readblocksize;
+        strm->fop = FILESYS_read(strm->fhandle, strm->foffset, strm->dataend, strm->readsize, priority,
+                                   strm);
+        if (strm->fop != 0) {
+            FILESYS_callbackop(strm->fop, readcallback);
         }
     }
 }

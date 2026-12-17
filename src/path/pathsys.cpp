@@ -45,25 +45,25 @@ const char* kPlaybackBigFmt = D_00481478 + 0xC0;
 
 INCLUDE_ASM("path/pathsys", getProximity__C5cPathRC8t4Vector);
 #ifdef SKIP_ASM
-float cPath::getProximity(const t4Vector& position) const
+float cPath::getProximity(const t4Vector& pos) const
 {
     float dx = 0.0f;
     float dy = 0.0f;
     float dz = 0.0f;
-    if (position.x < MinBound.x) {
-        dx = MinBound.x - position.x;
-    } else if (position.x > MaxBound.x) {
-        dx = position.x - MaxBound.x;
+    if (pos.x < MinBound.x) {
+        dx = MinBound.x - pos.x;
+    } else if (pos.x > MaxBound.x) {
+        dx = pos.x - MaxBound.x;
     }
-    if (position.y < MinBound.y) {
-        dy = MinBound.y - position.y;
-    } else if (position.y > MaxBound.y) {
-        dy = position.y - MaxBound.y;
+    if (pos.y < MinBound.y) {
+        dy = MinBound.y - pos.y;
+    } else if (pos.y > MaxBound.y) {
+        dy = pos.y - MaxBound.y;
     }
-    if (position.z < MinBound.z) {
-        dz = MinBound.z - position.z;
-    } else if (position.z > MaxBound.z) {
-        dz = position.z - MaxBound.z;
+    if (pos.z < MinBound.z) {
+        dz = MinBound.z - pos.z;
+    } else if (pos.z > MaxBound.z) {
+        dz = pos.z - MaxBound.z;
     }
     if (dx > dy) {
         if (dx < dz) {
@@ -80,21 +80,21 @@ float cPath::getProximity(const t4Vector& position) const
 
 INCLUDE_ASM("path/pathsys", getEventsInRange__5cPathffP14tPathEventNodei);
 #ifdef SKIP_ASM
-int cPath::getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents)
+int cPath::getEventsInRange(float l, float h, tPathEventNode* events, int maxEvents)
 {
-    if (end < start) {
+    if (h < l) {
         return 0;
     }
-    int count = 0;
+    int n = 0;
     for (int i = 0; i < NumEvents; i++) {
-        if (!(end < Events[i].ParamStart) && !(Events[i].ParamEnd < start)) {
-            events[count++] = Events[i];
-            if (count == maxEvents) {
+        if (!(h < Events[i].ParamStart) && !(Events[i].ParamEnd < l)) {
+            events[n++] = Events[i];
+            if (n == maxEvents) {
                 break;
             }
         }
     }
-    return count;
+    return n;
 }
 #endif
 
@@ -102,25 +102,25 @@ INCLUDE_ASM("path/pathsys", getPathPos__C5cPathfPb);
 #ifdef SKIP_ASM
 // Walks the segments until the distance falls inside one. Past the end it returns the last point, and clears
 // the flag.
-t4Vector cPath::getPathPos(float distance, bool* flag) const
+t4Vector cPath::getPathPos(float param, bool* isOnPath) const
 {
     t4Vector pos(Start, 1.0f);
-    if (flag) {
-        *flag = true;
+    if (isOnPath) {
+        *isOnPath = true;
     }
     for (int i = 0;; i++) {
         const tPathNode* node = &Nodes[i];
         if (i == NumNodes) {
-            if (flag) {
-                *flag = false;
+            if (isOnPath) {
+                *isOnPath = false;
             }
             return pos;
         }
         float len = node->Len;
-        if (distance < len) {
-            return pos + t4Vector(node->Dir, 0.0f) * distance;
+        if (param < len) {
+            return pos + t4Vector(node->Dir, 0.0f) * param;
         }
-        distance -= len;
+        param -= len;
         pos += t4Vector(node->Dir, 0.0f) * len;
     }
 }
@@ -130,20 +130,20 @@ INCLUDE_ASM("path/pathsys", getLength__C5cPath);
 #ifdef SKIP_ASM
 float cPath::getLength() const
 {
-    float length = 0.0f;
+    float len = 0.0f;
     for (int i = 0; i < NumNodes; i++) {
-        length += Nodes[i].Len;
+        len += Nodes[i].Len;
     }
-    return length;
+    return len;
 }
 #endif
 
 INCLUDE_ASM("path/pathsys", isForkInPath__5cPathff);
 #ifdef SKIP_ASM
-bool cPath::isForkInPath(float start, float end)
+bool cPath::isForkInPath(float l, float h)
 {
     for (int i = 0; i < NumEvents; i++) {
-        if (!(end < Events[i].ParamStart) && !(Events[i].ParamEnd < start)) {
+        if (!(h < Events[i].ParamStart) && !(Events[i].ParamEnd < l)) {
             if (Events[i].Type == PE_Fork || Events[i].Type == PE_UserFork) {
                 return true;
             }
@@ -176,9 +176,9 @@ bool cPath::isPathInBox(const t3Vector& boxMin, const t3Vector& boxMax) const
 INCLUDE_ASM("path/pathsys", loadInjectedPaths__8cPathSysPc);
 #ifdef SKIP_ASM
 // Uses path data that is already in memory.
-bool cPathSys::loadInjectedPaths(char* data)
+bool cPathSys::loadInjectedPaths(char* p)
 {
-    Data = data;
+    Data = p;
     m_bIsFileLoaded = true;
     resolvePaths();
     return true;
@@ -192,9 +192,9 @@ void cPathSys::removeInjectedPathFile() {}
 
 INCLUDE_ASM("path/pathsys", loadPaths__8cPathSysPCc);
 #ifdef SKIP_ASM
-void cPathSys::loadPaths(const char* fileName)
+void cPathSys::loadPaths(const char* fn)
 {
-    Data = FILE_loadpack(fileName, 0);
+    Data = FILE_loadpack(fn, 0);
     m_bIsFileLoaded = true;
     resolvePaths();
 }
@@ -283,9 +283,9 @@ cAIPath* cPathSys::getAIPath(int index)
 
 INCLUDE_ASM("path/pathsys", getNearResetPaths__C8cPathSysRC8t4VectorPP7cAIPathi);
 #ifdef SKIP_ASM
-int cPathSys::getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxListLen) const
+int cPathSys::getNearResetPaths(const t4Vector& pos, cAIPath** pathList, int maxListLen) const
 {
-    return getNearAIPaths(position, paths, maxListLen, true);
+    return getNearAIPaths(pos, pathList, maxListLen, true);
 }
 #endif
 
@@ -293,7 +293,7 @@ INCLUDE_ASM("path/pathsys", getNearAIPaths__C8cPathSysRC8t4VectorPP7cAIPathib);
 #ifdef SKIP_ASM
 // Fills paths with up to maxListLen AI paths: first those position is within, then the nearest others.
 // With resetOnly, paths that aren't reset paths are left out of the first pass and ranked as taken.
-int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxListLen, bool resetOnly) const
+int cPathSys::getNearAIPaths(const t4Vector& pos, cAIPath** pathList, int maxListLen, bool onlyResetPaths) const
 {
     if (NumAIPaths < maxListLen) {
         maxListLen = NumAIPaths;
@@ -303,13 +303,13 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxL
     int i;
 
     for (i = 0; i < NumAIPaths; i++) {
-        distances[i] = AIPaths[i].getProximity(position);
-        if (resetOnly && !AIPaths[i].IsResetPath) {
+        distances[i] = AIPaths[i].getProximity(pos);
+        if (onlyResetPaths && !AIPaths[i].IsResetPath) {
             distances[i] = 1.0e37f; // taken
         }
         if (distances[i] == 0.0f) {
             distances[i] = 1.0e37f;
-            paths[count] = &AIPaths[i];
+            pathList[count] = &AIPaths[i];
             count++;
             if (count == maxListLen) {
                 break;
@@ -327,7 +327,7 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxL
             }
         }
         distances[nearest] = 1.0e37f;
-        paths[count] = &AIPaths[nearest];
+        pathList[count] = &AIPaths[nearest];
     }
     return count;
 }
@@ -335,7 +335,7 @@ int cPathSys::getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxL
 
 INCLUDE_ASM("path/pathsys", getNearTrackPaths__C8cPathSysRC8t4VectorPP10cTrackPathi);
 #ifdef SKIP_ASM
-int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxListLen) const
+int cPathSys::getNearTrackPaths(const t4Vector& pos, cTrackPath** pathList, int maxListLen) const
 {
     int numWanted = maxListLen;
     if (NumTrackPaths < maxListLen) {
@@ -346,10 +346,10 @@ int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, in
     int i;
 
     for (i = 0; i < NumTrackPaths; i++) {
-        distances[i] = TrackPaths[i].getProximity(position);
+        distances[i] = TrackPaths[i].getProximity(pos);
         if (distances[i] == 0.0f) {
             distances[i] = 1.0e37f; // taken
-            paths[count] = &TrackPaths[i];
+            pathList[count] = &TrackPaths[i];
             count++;
             if (count == numWanted) {
                 break;
@@ -367,7 +367,7 @@ int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, in
             }
         }
         distances[nearest] = 1.0e37f;
-        paths[count] = &TrackPaths[nearest];
+        pathList[count] = &TrackPaths[nearest];
     }
     return count;
 }
@@ -375,37 +375,37 @@ int cPathSys::getNearTrackPaths(const t4Vector& position, cTrackPath** paths, in
 
 INCLUDE_ASM("path/pathsys", loadTrackPaths__8cPathSysPc);
 #ifdef SKIP_ASM
-int cPathSys::loadTrackPaths(char* data)
+int cPathSys::loadTrackPaths(char* p)
 {
-    char* start = data;
+    char* start = p;
     cTrackPath*& paths = TrackPaths;
     int count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
+    pathREAD_tInt32(&count, p);
+    p += 4;
     NumTrackPaths = count;
     paths = new ("TrackPaths", 0, 0) cTrackPath[count];
     for (int i = 0; i < NumTrackPaths; i++) {
-        data += TrackPaths[i].initPath(data);
+        p += TrackPaths[i].initPath(p);
     }
-    return data - start;
+    return p - start;
 }
 #endif
 
 INCLUDE_ASM("path/pathsys", loadAIPaths__8cPathSysPc);
 #ifdef SKIP_ASM
-int cPathSys::loadAIPaths(char* data)
+int cPathSys::loadAIPaths(char* p)
 {
-    char* start = data;
+    char* start = p;
     cAIPath*& paths = AIPaths;
     int count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
+    pathREAD_tInt32(&count, p);
+    p += 4;
     NumAIPaths = count;
     paths = new ("AIPaths", 0, 0) cAIPath[count];
     for (int i = 0; i < NumAIPaths; i++) {
-        data += AIPaths[i].initPath(data);
+        p += AIPaths[i].initPath(p);
     }
-    return data - start;
+    return p - start;
 }
 #endif
 
@@ -478,18 +478,18 @@ tPathStartpoint* cPathSys::getStartpoint(tPathStartType type, int arg) const
 
 INCLUDE_ASM("path/pathsys", getStartpointByIndex__8cPathSysi);
 #ifdef SKIP_ASM
-tPathStartpoint* cPathSys::getStartpointByIndex(int index)
+tPathStartpoint* cPathSys::getStartpointByIndex(int arg)
 {
-    if (NumStartpoints <= 0 || index >= NumStartpoints || index < 0) {
+    if (NumStartpoints <= 0 || arg >= NumStartpoints || arg < 0) {
         return 0;
     }
-    return &Startpoints[index];
+    return &Startpoints[arg];
 }
 #endif
 
 INCLUDE_ASM("path/pathsys", getNearestSessionPoint__C8cPathSysR8t3Vector);
 #ifdef SKIP_ASM
-int cPathSys::getNearestSessionPoint(t3Vector& position) const
+int cPathSys::getNearestSessionPoint(t3Vector& pos) const
 {
     float nearest = 10000000.0f;
     int sessionPoint = -1;
@@ -499,7 +499,7 @@ int cPathSys::getNearestSessionPoint(t3Vector& position) const
                 static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
             if (mission->isSessionPoint(Startpoints[i].Arg,
                     SSXApp->getGame()->getSectionMan()->mBELocationID)) {
-                t3Vector difference = Startpoints[i].Pos - position;
+                t3Vector difference = Startpoints[i].Pos - pos;
                 float distance = EA::Math::fSqrt(difference.x * difference.x + difference.y * difference.y
                     + difference.z * difference.z);
                 if (distance < nearest) {
@@ -516,49 +516,49 @@ int cPathSys::getNearestSessionPoint(t3Vector& position) const
 INCLUDE_ASM("path/pathsys", loadCheckpoints__8cPathSysPc);
 #ifdef SKIP_ASM
 // Reads a count, then each checkpoint's distance and time bonus; returns the bytes used.
-int cPathSys::loadCheckpoints(char* data)
+int cPathSys::loadCheckpoints(char* p)
 {
-    char* start = data;
+    char* start = p;
     cAIPath*& paths = AIPaths;
     int count;
-    pathREAD_tInt32(&count, data);
-    data += 4;
+    pathREAD_tInt32(&count, p);
+    p += 4;
     for (int i = 0; i < count; i++) {
-        pathREAD_float(&CheckpointList[i].DistanceLeft, data);
-        data += 4;
-        pathREAD_tInt32(&CheckpointList[i].TimeBonusSec, data);
-        data += 4;
+        pathREAD_float(&CheckpointList[i].DistanceLeft, p);
+        p += 4;
+        pathREAD_tInt32(&CheckpointList[i].TimeBonusSec, p);
+        p += 4;
     }
-    return data - start;
+    return p - start;
 }
 #endif
 
 INCLUDE_ASM("path/pathsys", loadStartpoints__8cPathSysPc);
 #ifdef SKIP_ASM
 // Reads the start points, which stay in the file's data; returns the bytes used.
-int cPathSys::loadStartpoints(char* data)
+int cPathSys::loadStartpoints(char* p)
 {
-    char* start = data;
+    char* start = p;
     int value;
-    pathREAD_tInt32(&value, data);
-    data += 4;
-    Startpoints = reinterpret_cast<tPathStartpoint*>(data);
+    pathREAD_tInt32(&value, p);
+    p += 4;
+    Startpoints = reinterpret_cast<tPathStartpoint*>(p);
     NumStartpoints = value;
     for (int i = 0; i < NumStartpoints; i++) {
-        pathREAD_tInt32(&Startpoints[i].Arg, data);
-        data += 4;
-        pathREAD_tInt32(&value, data);
-        data += 4;
-        pathREAD_t3Vector(&Startpoints[i].Pos, data);
-        data += 0xC;
-        pathREAD_t3Vector(&Startpoints[i].Dir, data);
-        data += 0xC;
+        pathREAD_tInt32(&Startpoints[i].Arg, p);
+        p += 4;
+        pathREAD_tInt32(&value, p);
+        p += 4;
+        pathREAD_t3Vector(&Startpoints[i].Pos, p);
+        p += 0xC;
+        pathREAD_t3Vector(&Startpoints[i].Dir, p);
+        p += 0xC;
         int aiPathIndex;
         int trackPathIndex;
-        pathREAD_tInt32(&aiPathIndex, data);
-        data += 4;
-        pathREAD_tInt32(&trackPathIndex, data);
-        data += 4;
+        pathREAD_tInt32(&aiPathIndex, p);
+        p += 4;
+        pathREAD_tInt32(&trackPathIndex, p);
+        p += 4;
         Startpoints[i].Type = kPATH_START_Null;
         for (int type = 0; type < kPATH_START_Num; type++) {
             if (kPathStartToUID[type] == value) {
@@ -569,7 +569,7 @@ int cPathSys::loadStartpoints(char* data)
         Startpoints[i].InitAIPath = &AIPaths[aiPathIndex];
         Startpoints[i].InitTrackPath = &TrackPaths[trackPathIndex];
     }
-    return data - start;
+    return p - start;
 }
 #endif
 
@@ -585,11 +585,11 @@ INCLUDE_RODATA("path/pathsys", D_00481478);
 
 INCLUDE_ASM("path/pathsys", pathREAD_t3Vector__FP8t3VectorPCc);
 #ifdef SKIP_ASM
-void pathREAD_t3Vector(t3Vector* dest, const char* src)
+void pathREAD_t3Vector(t3Vector* dest, const char* srcVect)
 {
-    if ((const char*)dest != src)
+    if ((const char*)dest != srcVect)
     {
-        MEM_copy(dest, src, sizeof(t3Vector));
+        MEM_copy(dest, srcVect, sizeof(t3Vector));
     }
 }
 #endif
@@ -664,7 +664,7 @@ void cPath::populateDataWithDefaults() {}
 
 INCLUDE_ASM("path/pathsys", populateData__5cPathPcii);
 #ifdef SKIP_ASM
-void cPath::populateData(char* data, int type, int size) {}
+void cPath::populateData(char* p, int id, int size) {}
 #endif
 
 INCLUDE_ASM("path/pathsys", getPathAttributes__C7cAIPath);

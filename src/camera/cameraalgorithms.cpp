@@ -34,11 +34,11 @@ INCLUDE_ASM("camera/cameraalgorithms", getPose__21cBasicCameraAlgorithm);
 #ifdef SKIP_ASM
 tPose cBasicCameraAlgorithm::getPose()
 {
-    t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position);
-    matrix.rotate(t4Vector::YAxis, -Pitch);
-    matrix.rotate(t4Vector::ZAxis, Heading);
-    return tPose(matrix);
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(Position);
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 
@@ -114,10 +114,10 @@ cCameraJitterer::cCameraJitterer()
 
 INCLUDE_ASM("camera/cameraalgorithms", updatePositionalJitter__15cCameraJittererf);
 #ifdef SKIP_ASM
-void cCameraJitterer::updatePositionalJitter(float focusJitter)
+void cCameraJitterer::updatePositionalJitter(float posJitter)
 {
-    FocusJitterFactor = focusJitter;
-    if (focusJitter != 0.0f) {
+    FocusJitterFactor = posJitter;
+    if (posJitter != 0.0f) {
         if (CurrFocusJitterTime > FocusJitterTime) {
             OldRandomSideJitter = RandomSideJitter;
             OldRandomUpJitter = RandomUpJitter;
@@ -217,9 +217,9 @@ float cManualChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__21cManualChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cManualChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -261,10 +261,10 @@ void cManualChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__21cManualChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cManualChaseAlgorithm::snap(int viewIndex)
+void cManualChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(100.0f, 100.0f);
         update();
     }
@@ -297,9 +297,9 @@ float cMatrixChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__21cMatrixChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cMatrixChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cMatrixChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -336,10 +336,10 @@ void cMatrixChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__21cMatrixChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cMatrixChaseAlgorithm::snap(int viewIndex)
+void cMatrixChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(100.0f, 100.0f);
         update();
     }
@@ -372,9 +372,9 @@ float cRelativeChaseAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__23cRelativeChaseAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cRelativeChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cRelativeChaseAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -420,10 +420,10 @@ void cRelativeChaseAlgorithm::update()
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__23cRelativeChaseAlgorithmi);
 #ifdef SKIP_ASM
-void cRelativeChaseAlgorithm::snap(int viewIndex)
+void cRelativeChaseAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         setupInitialCamDir(100.0f, 100.0f);
         Initialized = false;
         update();
@@ -433,31 +433,31 @@ void cRelativeChaseAlgorithm::snap(int viewIndex)
 
 INCLUDE_ASM("camera/cameraalgorithms", __19cSplineCamAlgorithmRC8t4VectorN31ffff);
 #ifdef SKIP_ASM
-cSplineCamAlgorithm::cSplineCamAlgorithm(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2,
-                                         const t4Vector& p3, const float totalTime, const float leadDistance,
-                                         const float heightOffset, const float view)
+cSplineCamAlgorithm::cSplineCamAlgorithm(const t4Vector& point1, const t4Vector& point2, const t4Vector& point3,
+                                         const t4Vector& point4, const float totalTime, const float leadDistance,
+                                         const float heightOffset, const float fov)
 {
     LeadDistance = leadDistance;
     HeightOffset = heightOffset;
-    View = view;
+    View = fov;
     AlgorithmType = CAMERA_ALGORITHM_SPLINE;
     XOfT.initAsNatural(4);
     YOfT.initAsNatural(4);
     ZOfT.initAsNatural(4);
     float time1 = totalTime * 0.333333f;
     float time2 = totalTime * 0.666667f;
-    XOfT.addPoint(0.0f, p0.x);
-    XOfT.addPoint(time1, p1.x);
-    XOfT.addPoint(time2, p2.x);
-    XOfT.addPoint(totalTime, p3.x);
-    YOfT.addPoint(0.0f, p0.y);
-    YOfT.addPoint(time1, p1.y);
-    YOfT.addPoint(time2, p2.y);
-    YOfT.addPoint(totalTime, p3.y);
-    ZOfT.addPoint(0.0f, p0.z);
-    ZOfT.addPoint(time1, p1.z);
-    ZOfT.addPoint(time2, p2.z);
-    ZOfT.addPoint(totalTime, p3.z);
+    XOfT.addPoint(0.0f, point1.x);
+    XOfT.addPoint(time1, point2.x);
+    XOfT.addPoint(time2, point3.x);
+    XOfT.addPoint(totalTime, point4.x);
+    YOfT.addPoint(0.0f, point1.y);
+    YOfT.addPoint(time1, point2.y);
+    YOfT.addPoint(time2, point3.y);
+    YOfT.addPoint(totalTime, point4.y);
+    ZOfT.addPoint(0.0f, point1.z);
+    ZOfT.addPoint(time1, point2.z);
+    ZOfT.addPoint(time2, point3.z);
+    ZOfT.addPoint(totalTime, point4.z);
     TotalTime = totalTime;
     LastEvaluatedTime = 0.0f;
     float length = 0.0f;
@@ -489,9 +489,9 @@ float cSplineCamAlgorithm::getRestDrop()
 
 INCLUDE_ASM("camera/cameraalgorithms", getRaceCamFinalPhaseData__19cSplineCamAlgorithmP22cRaceCamFinalPhaseData);
 #ifdef SKIP_ASM
-void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data)
+void cSplineCamAlgorithm::getRaceCamFinalPhaseData(cRaceCamFinalPhaseData* data_outArg)
 {
-    data->DoPitchBlending = false;
+    data_outArg->DoPitchBlending = false;
 }
 #endif
 
@@ -519,10 +519,10 @@ void cSplineCamAlgorithm::update()
 
 INCLUDE_ASM("camera/cameraalgorithms", snap__19cSplineCamAlgorithmi);
 #ifdef SKIP_ASM
-void cSplineCamAlgorithm::snap(int viewIndex)
+void cSplineCamAlgorithm::snap(int subjectID)
 {
-    if (viewIndex == Target->getRider()->getAIIndex()) {
-        cLookAtChaseAlgorithm::snap(viewIndex);
+    if (subjectID == Target->getRider()->getAIIndex()) {
+        cLookAtChaseAlgorithm::snap(subjectID);
         update();
     }
 }

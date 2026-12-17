@@ -6,71 +6,71 @@
 INCLUDE_ASM("realcore/std/cmn/ustrspf", format_uint);
 #ifdef SKIP_ASM
 // Writes value in the given base backwards from end, using digits; returns the first character.
-unsigned short* format_uint(unsigned short* end, unsigned int value, unsigned int base,
+unsigned short* format_uint(unsigned short* t, unsigned int value, unsigned int base,
                               const unsigned short* digits)
 {
     if (value == 0) {
-        *--end = digits[0];
+        *--t = digits[0];
     } else {
         do {
-            *--end = digits[value % base];
+            *--t = digits[value % base];
             value /= base;
         } while (value);
     }
-    return end;
+    return t;
 }
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", format_int);
 #ifdef SKIP_ASM
 // Writes the digits of value's magnitude backwards from end.
-unsigned short* format_int(unsigned short* end, int value, unsigned int base, const unsigned short* digits)
+unsigned short* format_int(unsigned short* t, int value, unsigned int base, const unsigned short* digits)
 {
     if (value < 0) {
         value = -value;
     }
-    return format_uint(end, value, base, digits);
+    return format_uint(t, value, base, digits);
 }
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", format_double);
 #ifdef SKIP_ASM
 // Writes the number backwards from end as wide characters.
-unsigned short* format_double(unsigned short* end, double value, int decimals)
+unsigned short* format_double(unsigned short* t, double value, int precision)
 {
     int point;
     int sign;
     int i = 0;
     int used = 0;
-    char* digits = func_00418D48(value, decimals, &point, &sign);
+    char* digits = func_00418D48(value, precision, &point, &sign);
     int length = strlen(digits);
-    int total = point + decimals;
+    int total = point + precision;
     for (; i != total + 1; i++) {
-        if (i == decimals) {
-            *--end = '.';
+        if (i == precision) {
+            *--t = '.';
         } else {
             int index = total - used;
             if (length < index) {
-                *--end = '0';
+                *--t = '0';
             } else {
-                *--end = (signed char)digits[index - 1];
+                *--t = (signed char)digits[index - 1];
             }
             used++;
         }
     }
-    return end;
+    return t;
 }
 #endif
 
 INCLUDE_ASM("realcore/std/cmn/ustrspf", output_number__FPPUsdiiiiPCUs);
 #ifdef SKIP_ASM
 // Formats one number at *out and advances it; returns the field's length.
-int output_number(unsigned short** out, double value, int base, int flags, int width, int precision,
+int output_number(unsigned short** pdst, double value, int base, int flags, int size, int precision,
                   const unsigned short* digits)
 {
     unsigned short buffer[128];
     unsigned short* s = &buffer[127];
-    unsigned short* dest = *out;
+    unsigned short* dest = *pdst;
     int left;
     int length;
 
@@ -93,7 +93,7 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
     if ((flags & 0x18) == 8) {
         unsigned short zero = '0';
 
-        for (int n = USTR_length(s); n < width; n++) {
+        for (int n = USTR_length(s); n < size; n++) {
             *--s = zero;
         }
     }
@@ -124,7 +124,7 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
     if (!left) {
         unsigned short pad = (flags & 8) ? '0' : ' ';
 
-        for (int n = USTR_length(s); n < width; n++) {
+        for (int n = USTR_length(s); n < size; n++) {
             *--s = pad;
         }
     }
@@ -135,11 +135,11 @@ int output_number(unsigned short** out, double value, int base, int flags, int w
     if (left) {
         int space = ' ';
 
-        for (; length < width; length++) {
+        for (; length < size; length++) {
             *dest++ = space;
         }
     }
-    *out = dest;
+    *pdst = dest;
     return length;
 }
 #endif

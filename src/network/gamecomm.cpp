@@ -811,9 +811,9 @@ tGameCommPacket* cGameComm::allocPacket()
 
 INCLUDE_ASM("network/gamecomm", freePacket__9cGameCommP15tGameCommPacket);
 #ifdef SKIP_ASM
-void cGameComm::freePacket(tGameCommPacket* pPacket)
+void cGameComm::freePacket(tGameCommPacket* packet)
 {
-    delete pPacket;
+    delete packet;
 }
 #endif
 
@@ -1285,13 +1285,13 @@ INCLUDE_ASM("network/gamecomm", updateSyncPacket__9cGameCommiUi);
 #ifdef SKIP_ASM
 // Called once a second by cAI::onlineAICheck: records and sends the local checksum, and compares it with
 // the one received for the same second (PSP name: updateSyncPacket).
-void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
+void cGameComm::updateSyncPacket(int aitick, unsigned int checksum)
 {
     tAIState aiState = SSXApp->getGame()->getAI()->getAIState();
     if (aiState == AIS_Race || (aiState == AIS_PreRace && SSXApp->getGame()->getCurrentState() == 3)) {
         if (m_bInGame && !mError && mConnected && !mDesync) {
-            mCheckSumBuffer[0][(tick / 60) % 60] = checkSum;
-            mAITick[0] = tick;
+            mCheckSumBuffer[0][(aitick / 60) % 60] = checksum;
+            mAITick[0] = aitick;
             if (mCheckSumSent) {
                 if (mCheckSumReceived) {
                     mCheckSumReceived = 0;
@@ -1300,8 +1300,8 @@ void cGameComm::updateSyncPacket(int tick, unsigned int checkSum)
             } else {
                 tGameCmdPacket packet;
                 packet.Cmd = 4;
-                packet.AITick = tick;
-                packet.CheckSum = checkSum;
+                packet.AITick = aitick;
+                packet.CheckSum = checksum;
                 writePacket(3, &packet, sizeof(packet));
                 mCheckSumSent = 1;
             }

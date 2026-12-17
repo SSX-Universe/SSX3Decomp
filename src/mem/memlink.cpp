@@ -11,15 +11,15 @@ INCLUDE_ASM("mem/memlink", MEMCLASS_link);
 #ifdef SKIP_ASM
 // Links a free block into the free list, which is kept in address order, searching from the nearer end (PSP name;
 // inlined here).
-inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+inline void FREE_add(MEMCLASS* mc, MEMBLOCK* memblk)
 {
-    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
-    FREEBLOCK* next = &mem->freehead;
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(memblk);
+    FREEBLOCK* next = &mc->freehead;
     FREEBLOCK* prev = next;
-    int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
-    if (reinterpret_cast<char*>(mem->freehead.nextfree) +
-            (reinterpret_cast<char*>(mem->freehead.prevfree) - reinterpret_cast<char*>(mem->freehead.nextfree)) / 2 <
-        reinterpret_cast<char*>(block)) {
+    int size = reinterpret_cast<char*>(memblk->next) - reinterpret_cast<char*>(memblk);
+    if (reinterpret_cast<char*>(mc->freehead.nextfree) +
+            (reinterpret_cast<char*>(mc->freehead.prevfree) - reinterpret_cast<char*>(mc->freehead.nextfree)) / 2 <
+        reinterpret_cast<char*>(memblk)) {
         do {
             prev = prev->prevfree;
         } while (free < prev);

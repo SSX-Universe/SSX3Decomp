@@ -300,12 +300,12 @@ INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__19cGMFreestyleHandlerii)
 #ifdef SKIP_ASM
 // In timed freestyle events a checkpoint adds checkpoint seconds to the time limit; false once the limit has
 // run out. The PSP reads the AI tick first too (and asserts it is not negative).
-bool cGMFreestyleHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+bool cGMFreestyleHandler::riderCheckpointHit(int iRider, int iSecsAdded)
 {
     cGameModeMan* gm = cGameModeHandler::pManager;
     if (gm->iCurrentGameEvent == 1) {
         int tick = SSXApp->getGame()->getAI()->getAITick();
-        gm->uiTimeLimit += checkpoint * 60;
+        gm->uiTimeLimit += iSecsAdded * 60;
         if (gm->uiTimeLimit < tick) {
             return false;
         }
@@ -386,28 +386,28 @@ void cGMFreestyleHandler::fillScoreTable()
 INCLUDE_ASM("main/gamemodehandler", getHeatScore__19cGMFreestyleHandlerii);
 #ifdef SKIP_ASM
 // Heats that haven't been run yet score 0.
-int cGMFreestyleHandler::getHeatScore(int aiIndex, int heat)
+int cGMFreestyleHandler::getHeatScore(int iRider, int iHeat)
 {
-    if (cGameModeHandler::pManager->iHeatNum < heat) {
+    if (cGameModeHandler::pManager->iHeatNum < iHeat) {
         return 0;
     }
-    return uiScore[heat][aiIndex];
+    return uiScore[iHeat][iRider];
 }
 #endif
 
 INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__19cGMFreestyleHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGMFreestyleHandler::writeToReplayFrame(cReplayFramePtr* frame)
+void cGMFreestyleHandler::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(uiScore), 0xA0);
+    data->write(reinterpret_cast<const char*>(uiScore), 0xA0);
 }
 #endif
 
 INCLUDE_ASM("main/gamemodehandler", readFromReplayFrame__19cGMFreestyleHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGMFreestyleHandler::readFromReplayFrame(cReplayFramePtr* frame)
+void cGMFreestyleHandler::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(uiScore), 0xA0);
+    data->read(reinterpret_cast<char*>(uiScore), 0xA0);
 }
 #endif
 
@@ -770,9 +770,9 @@ void cGMRaceHandler::riderGateHit(int aiIndex, int gate)
 INCLUDE_ASM("main/gamemodehandler", writeToReplayFrame__14cGMRaceHandlerP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Saves the whole object, vtable pointer included.
-void cGMRaceHandler::writeToReplayFrame(cReplayFramePtr* frame)
+void cGMRaceHandler::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write((const char*)this, sizeof(cGMRaceHandler));
+    data->write((const char*)this, sizeof(cGMRaceHandler));
 }
 #endif
 
@@ -828,31 +828,31 @@ INCLUDE_ASM("main/gamemodehandler", raceFinish__13cGMCommonBasei);
 #ifdef SKIP_ASM
 // A rider who didn't finish gets 100 minutes (in ticks). Once the race is over, the riders still on the course
 // get estimated times.
-void cGMCommonBase::raceFinish(int aiIndex)
+void cGMCommonBase::raceFinish(int iRider)
 {
     cAI* ai = SSXApp->Game->getAI();
-    if (!ai->isRaceFinished() || !ai->getRider(aiIndex)->isComputer()) {
-        if (SSXApp->Game->getAI()->getRider(aiIndex)->getDidNotFinish()) {
-            cGameModeMan::uiFinalScores[aiIndex] = uiTime[aiIndex] = 360000;
-            cGameModeMan::bDidNotFinish[aiIndex] = 1;
+    if (!ai->isRaceFinished() || !ai->getRider(iRider)->isComputer()) {
+        if (SSXApp->Game->getAI()->getRider(iRider)->getDidNotFinish()) {
+            cGameModeMan::uiFinalScores[iRider] = uiTime[iRider] = 360000;
+            cGameModeMan::bDidNotFinish[iRider] = 1;
         } else {
-            int finishTick = ai->getRider(aiIndex)->FinishTick;
-            uiTime[aiIndex] = finishTick;
-            cGameModeMan::uiFinalScores[aiIndex] = finishTick;
-            cGameModeMan::bDidNotFinish[aiIndex] = 0;
+            int finishTick = ai->getRider(iRider)->FinishTick;
+            uiTime[iRider] = finishTick;
+            cGameModeMan::uiFinalScores[iRider] = finishTick;
+            cGameModeMan::bDidNotFinish[iRider] = 0;
         }
     }
     if (ai->isRaceFinished()) {
         for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 2; i++) {
             bool finished = ai->getRider(i)->PostFinishSec >= 0.0f;
-            if (!finished && i != aiIndex) {
+            if (!finished && i != iRider) {
                 uiTime[i] = ai->getRider(i)->estimateFinishTick();
             }
             cGameModeMan::uiFinalScores[i] = uiTime[i];
         }
         cGameModeHandler::pManager->sortTimes(10);
-        if (cGameModeMan::iRanking[aiIndex] >= 3) {
-            SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+        if (cGameModeMan::iRanking[iRider] >= 3) {
+            SSXApp->Game->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
         }
         cGameModeHandler::pManager->bAreResultsLocked = true;
     }
@@ -986,31 +986,31 @@ INCLUDE_ASM("main/gamemodehandler", raceFinish__14cGMTimeHandleri);
 // 1 for a rider who didn't finish.
 // A finisher's medal: 0, 1 or 2.
 
-void cGMTimeHandler::raceFinish(int aiIndex)
+void cGMTimeHandler::raceFinish(int iRider)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    cGameModeMan::uiFinalScores[aiIndex] = SSXApp->getGame()->getAI()->getRider(aiIndex)->FinishTick;
+    cGameModeMan::uiFinalScores[iRider] = SSXApp->getGame()->getAI()->getRider(iRider)->FinishTick;
     cGameModeHandler::pManager->bAreResultsLocked = true;
-    if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-        cGameModeMan::uiFinalScores[aiIndex] = 360000;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+    if (SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+        cGameModeMan::uiFinalScores[iRider] = 360000;
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
-        cGameModeMan::bDidNotFinish[aiIndex] = 1;
-    } else if (cGameModeMan::uiFinalScores[aiIndex] > uiTimeToBeat) {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+        cGameModeMan::bDidNotFinish[iRider] = 1;
+    } else if (cGameModeMan::uiFinalScores[iRider] > uiTimeToBeat) {
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
-        cGameModeMan::bDidNotFinish[aiIndex] = 0;
+        cGameModeMan::bDidNotFinish[iRider] = 0;
     } else {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 1;
         cGameModeHandler::pManager->Unknown84 = 1;
         unsigned int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 60;
         unsigned int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 60;
-        if (cGameModeMan::uiFinalScores[aiIndex] <= gold) {
-            cGameModeMan::iRanking[aiIndex] = 0;
-        } else if (cGameModeMan::uiFinalScores[aiIndex] <= silver) {
-            cGameModeMan::iRanking[aiIndex] = 1;
+        if (cGameModeMan::uiFinalScores[iRider] <= gold) {
+            cGameModeMan::iRanking[iRider] = 0;
+        } else if (cGameModeMan::uiFinalScores[iRider] <= silver) {
+            cGameModeMan::iRanking[iRider] = 1;
         } else {
-            cGameModeMan::iRanking[aiIndex] = 2;
+            cGameModeMan::iRanking[iRider] = 2;
         }
     }
 }
@@ -1026,7 +1026,7 @@ static inline bool hasSplitPoints(int location)
     return isFrom17(location) && isBefore22(location);
 }
 
-bool cGMTimeHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+bool cGMTimeHandler::riderCheckpointHit(int iRider, int iSecsAdded)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (hasSplitPoints(race->getLocationID())) {
@@ -1090,18 +1090,18 @@ INCLUDE_ASM("main/gamemodehandler", raceFinish__19cGMRivalTimeHandleri);
 
 // Records the rider's time (360000 for a rider who didn't finish), then, once the race is over and a human has
 // finished, sorts the times and decides whether the rider celebrates.
-void cGMRivalTimeHandler::raceFinish(int aiIndex)
+void cGMRivalTimeHandler::raceFinish(int iRider)
 {
-    if (!SSXApp->getGame()->getAI()->isRaceFinished() || !SSXApp->getGame()->getAI()->getRider(aiIndex)->isComputer()) {
-        if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-            cGameModeMan::uiFinalScores[aiIndex] = 360000;
-            cGameModeMan::bDidNotFinish[aiIndex] = 1;
+    if (!SSXApp->getGame()->getAI()->isRaceFinished() || !SSXApp->getGame()->getAI()->getRider(iRider)->isComputer()) {
+        if (SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+            cGameModeMan::uiFinalScores[iRider] = 360000;
+            cGameModeMan::bDidNotFinish[iRider] = 1;
         } else {
-            cGameModeMan::uiFinalScores[aiIndex] = SSXApp->getGame()->getAI()->getRider(aiIndex)->FinishTick;
-            cGameModeMan::bDidNotFinish[aiIndex] = 0;
+            cGameModeMan::uiFinalScores[iRider] = SSXApp->getGame()->getAI()->getRider(iRider)->FinishTick;
+            cGameModeMan::bDidNotFinish[iRider] = 0;
         }
     }
-    if (SSXApp->getGame()->getAI()->isRaceFinished() && SSXApp->getGame()->getAI()->getRider(aiIndex)->isHuman()) {
+    if (SSXApp->getGame()->getAI()->isRaceFinished() && SSXApp->getGame()->getAI()->getRider(iRider)->isHuman()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
         if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             cGameModeHandler::pManager->sortTimes(10);
@@ -1110,8 +1110,8 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
             if (cGameModeMan::uiFinalScores[0] < cGameModeMan::uiFinalScores[1]) {
                 winner = 0;
             }
-            if (aiIndex != winner) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+            if (iRider != winner) {
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
             }
         } else {
             for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -1123,13 +1123,13 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
                             ->getHumanRider(false);
             cGameModeHandler::pManager->bAreResultsLocked = true;
             cGameModeHandler::pManager->sortTimes(10);
-            if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
+            if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 1;
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
                 cGameModeHandler::pManager->iNextHeat = 0;
             } else {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
             }
         }
     }
@@ -1182,15 +1182,15 @@ INCLUDE_ASM("main/gamemodehandler", raceFinish__20cGMRivalPointHandleri);
 // 1 for a rider who didn't finish.
 // A finisher's medal: 0, 1 or 2.
 
-void cGMRivalPointHandler::raceFinish(int aiIndex)
+void cGMRivalPointHandler::raceFinish(int iRider)
 {
-    if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-        cGameModeMan::uiFinalScores[aiIndex] = 0;
-        cGameModeMan::bDidNotFinish[aiIndex] = 1;
+    if (SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+        cGameModeMan::uiFinalScores[iRider] = 0;
+        cGameModeMan::bDidNotFinish[iRider] = 1;
     } else {
-        tRiderStats totals = SSXApp->getGame()->getAI()->getRider(aiIndex)->getMetrix()->getTotals();
-        cGameModeMan::bDidNotFinish[aiIndex] = 0;
-        cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
+        tRiderStats totals = SSXApp->getGame()->getAI()->getRider(iRider)->getMetrix()->getTotals();
+        cGameModeMan::bDidNotFinish[iRider] = 0;
+        cGameModeMan::uiFinalScores[iRider] = totals.TotalPoints;
     }
     if (SSXApp->getGame()->getAI()->isRaceFinished()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -1201,8 +1201,8 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
             if (cGameModeMan::uiFinalScores[0] > cGameModeMan::uiFinalScores[1]) {
                 winner = 0;
             }
-            if (aiIndex != winner) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+            if (iRider != winner) {
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
             }
         } else {
             for (int i = 0; i < cGameModeHandler::pManager->iNumberAI + 1; i++) {
@@ -1214,13 +1214,13 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
                             ->getHumanRider(false);
             cGameModeHandler::pManager->bAreResultsLocked = true;
             cGameModeHandler::pManager->sortScores(2);
-            if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
+            if (cGameModeMan::iRanking[human] == 0 && !SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 1;
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iRestoreHeat = cGameModeHandler::pManager->iNextHeat;
                 cGameModeHandler::pManager->iNextHeat = 0;
             } else {
-                SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
+                SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
             }
         }
     }
@@ -1287,32 +1287,32 @@ INCLUDE_ASM("main/gamemodehandler", raceFinish__15cGMPointHandleri);
 // 1 for a rider who didn't finish.
 // A finisher's medal: 0, 1 or 2.
 
-void cGMPointHandler::raceFinish(int aiIndex)
+void cGMPointHandler::raceFinish(int iRider)
 {
-    tRiderStats totals = SSXApp->getGame()->getAI()->getRider(aiIndex)->getMetrix()->getTotals();
-    cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (SSXApp->getGame()->getAI()->getRider(aiIndex)->DidNotFinish) {
-        cGameModeMan::uiFinalScores[aiIndex] = 0;
+    tRiderStats riderStats = SSXApp->getGame()->getAI()->getRider(iRider)->getMetrix()->getTotals();
+    cBENewRaceInterface* intRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
+    if (SSXApp->getGame()->getAI()->getRider(iRider)->DidNotFinish) {
+        cGameModeMan::uiFinalScores[iRider] = 0;
         cGameModeHandler::pManager->iNextHeat = 1;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
-        cGameModeMan::bDidNotFinish[aiIndex] = 1;
-    } else if (totals.TotalPoints < static_cast<int>(cGameModeHandler::pManager->uiPointTarget)) {
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
-        cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
+        cGameModeMan::bDidNotFinish[iRider] = 1;
+    } else if (riderStats.TotalPoints < static_cast<int>(cGameModeHandler::pManager->uiPointTarget)) {
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 0;
+        cGameModeMan::uiFinalScores[iRider] = riderStats.TotalPoints;
         cGameModeHandler::pManager->iNextHeat = 1;
-        cGameModeMan::bDidNotFinish[aiIndex] = 0;
+        cGameModeMan::bDidNotFinish[iRider] = 0;
     } else {
-        int gold = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 100;
-        int silver = race->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 100;
-        SSXApp->getGame()->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 1;
-        cGameModeMan::uiFinalScores[aiIndex] = totals.TotalPoints;
+        int gold = intRace->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 2) * 100;
+        int silver = intRace->getPeakGoal(static_cast<eBEGameEvent>(cGameModeHandler::pManager->iCurrentGameEvent), 1) * 100;
+        SSXApp->getGame()->getAI()->getRider(iRider)->ShouldCelebrateAtFinish = 1;
+        cGameModeMan::uiFinalScores[iRider] = riderStats.TotalPoints;
         cGameModeHandler::pManager->Unknown84 = 1;
-        if (totals.TotalPoints >= gold) {
-            cGameModeMan::iRanking[aiIndex] = 0;
-        } else if (totals.TotalPoints >= silver) {
-            cGameModeMan::iRanking[aiIndex] = 1;
+        if (riderStats.TotalPoints >= gold) {
+            cGameModeMan::iRanking[iRider] = 0;
+        } else if (riderStats.TotalPoints >= silver) {
+            cGameModeMan::iRanking[iRider] = 1;
         } else {
-            cGameModeMan::iRanking[aiIndex] = 2;
+            cGameModeMan::iRanking[iRider] = 2;
         }
     }
     cGameModeHandler::pManager->bAreResultsLocked = true;
@@ -1322,7 +1322,7 @@ void cGMPointHandler::raceFinish(int aiIndex)
 INCLUDE_ASM("main/gamemodehandler", riderCheckpointHit__15cGMPointHandlerii);
 #ifdef SKIP_ASM
 // hasSplitPoints is defined above riderCheckpointHit__14cGMTimeHandlerii.
-bool cGMPointHandler::riderCheckpointHit(int aiIndex, int checkpoint)
+bool cGMPointHandler::riderCheckpointHit(int iRider, int iSecsAdded)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (hasSplitPoints(race->getLocationID())) {

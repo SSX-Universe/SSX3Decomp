@@ -6,32 +6,32 @@
 INCLUDE_ASM("intersect/worldline", __10cWorldLineRC8t4VectorT1f13tIntPrecision);
 #ifdef SKIP_ASM
 // The box is the segment's bounds.
-cWorldLine::cWorldLine(const t4Vector& start, const t4Vector& end, float ideal, tIntPrecision precision)
+cWorldLine::cWorldLine(const t4Vector& ap0, const t4Vector& ap1, float aIdealParam, tIntPrecision precision)
 {
     mPrecision = precision;
-    p0 = origP0 = start;
-    dp = origDp = end - start;
-    idealParam = ideal;
-    boxMax = t4Vector(end.x < start.x ? start.x : end.x, end.y < start.y ? start.y : end.y,
-                      end.z < start.z ? start.z : end.z, 1.0f);
-    boxMin = t4Vector(start.x < end.x ? start.x : end.x, start.y < end.y ? start.y : end.y,
-                      start.z < end.z ? start.z : end.z, 1.0f);
+    p0 = origP0 = ap0;
+    dp = origDp = ap1 - ap0;
+    idealParam = aIdealParam;
+    boxMax = t4Vector(ap1.x < ap0.x ? ap0.x : ap1.x, ap1.y < ap0.y ? ap0.y : ap1.y,
+                      ap1.z < ap0.z ? ap0.z : ap1.z, 1.0f);
+    boxMin = t4Vector(ap0.x < ap1.x ? ap0.x : ap1.x, ap0.y < ap1.y ? ap0.y : ap1.y,
+                      ap0.z < ap1.z ? ap0.z : ap1.z, 1.0f);
     boxCenter = (boxMin + boxMax) / 2.0f;
 }
 #endif
 
 INCLUDE_ASM("intersect/worldline", IsInBoxTransformed__C10cWorldLineRC8t3VectorT1);
 #ifdef SKIP_ASM
-bool cWorldLine::IsInBoxTransformed(const t3Vector& min, const t3Vector& max) const
+bool cWorldLine::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
 {
-    t4Vector end = p0 + dp;
-    if ((p0.x < min.x && end.x < min.x) || (p0.x > max.x && end.x > max.x)) {
+    t4Vector p1 = p0 + dp;
+    if ((p0.x < bMin.x && p1.x < bMin.x) || (p0.x > bMax.x && p1.x > bMax.x)) {
         return false;
     }
-    if ((p0.y < min.y && end.y < min.y) || (p0.y > max.y && end.y > max.y)) {
+    if ((p0.y < bMin.y && p1.y < bMin.y) || (p0.y > bMax.y && p1.y > bMax.y)) {
         return false;
     }
-    if ((p0.z < min.z && end.z < min.z) || (p0.z > max.z && end.z > max.z)) {
+    if ((p0.z < bMin.z && p1.z < bMin.z) || (p0.z > bMax.z && p1.z > bMax.z)) {
         return false;
     }
     return true;
@@ -40,11 +40,11 @@ bool cWorldLine::IsInBoxTransformed(const t3Vector& min, const t3Vector& max) co
 
 INCLUDE_ASM("intersect/worldline", Transform__10cWorldLineRC8t4Matrixf);
 #ifdef SKIP_ASM
-void cWorldLine::Transform(const t4Matrix& matrix, float scale)
+void cWorldLine::Transform(const t4Matrix& mat, float scale)
 {
     t4Vector scales(scale, scale, scale, 1.0f);
-    p0 = (matrix * origP0).scale(scales);
-    dp = (matrix * origDp).scale(scales);
+    p0 = (mat * origP0).scale(scales);
+    dp = (mat * origDp).scale(scales);
     isTransformed = true;
 }
 #endif
@@ -61,39 +61,39 @@ void cWorldLine::UnTransform()
 
 INCLUDE_ASM("intersect/worldline", IsTriInt__C10cWorldLineRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldLine::IsTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2, const t4Vector& normal,
-                          t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldLine::IsTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                          t4Vector& ipos, t4Vector& inorm, float& param) const
 {
-    float approach = dp * normal;
+    float approach = dp * n;
     if (fabsf(approach) < 1.0e-10f) {
         return false;
     }
-    t = ((v0 - p0) * normal) / approach;
-    if (t < 0.0f || t > 1.0f) {
+    param = ((a - p0) * n) / approach;
+    if (param < 0.0f || param > 1.0f) {
         return false;
     }
-    point = p0 + dp * t;
-    hitNormal = normal;
-    return gIsPointInsideTri(v0, v1, v2, point, 0.0001f);
+    ipos = p0 + dp * param;
+    inorm = n;
+    return gIsPointInsideTri(a, b, c, ipos, 0.0001f);
 }
 #endif
 
 INCLUDE_ASM("intersect/worldline", Is2SidedTriInt__C10cWorldLineRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldLine::Is2SidedTriInt(const t4Vector& v0, const t4Vector& v1, const t4Vector& v2, const t4Vector& normal,
-                                t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldLine::Is2SidedTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                                t4Vector& ipos, t4Vector& inorm, float& param) const
 {
-    if (dp * normal < 0.0f) {
-        return IsTriInt(v0, v1, v2, -normal, point, hitNormal, t);
+    if (dp * n < 0.0f) {
+        return IsTriInt(a, b, c, -n, ipos, inorm, param);
     }
-    return IsTriInt(v0, v1, v2, normal, point, hitNormal, t);
+    return IsTriInt(a, b, c, n, ipos, inorm, param);
 }
 #endif
 
 INCLUDE_ASM("intersect/worldline", IsSphTreeInt__C10cWorldLineP12bxSphereTreeP14tIntersectInfoi);
 #ifdef SKIP_ASM
 // Line tests don't hit sphere trees.
-int cWorldLine::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* info, int max) const
+int cWorldLine::IsSphTreeInt(bxSphereTree* tree, tIntersectInfo* ti, int num) const
 {
     return 0;
 }
@@ -171,29 +171,29 @@ static inline t4Vector SubPatchColumn(const t4Matrix& rows, int k)
 // Refines (u, v) by four Newton steps on the patch towards the line. Each step solves [dP/du dP/dv -dp] * delta =
 // p0 - P(u, v); if u or v leaves [0, 1] it returns without a hit, else it writes P(u, v) and the surface normal.
 // The line parameter isn't kept (DevvyDont's port).
-void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v, t4Vector& point, t4Vector& normal,
+void cWorldLine::IntersectSubPatch(const tPatchRecord* pPatch, float& s, float& t, t4Vector& ipos, t4Vector& inorm,
                                    float&) const
 {
-    const t4Matrix& mat0 = patch->m_fBm0;
-    const t4Matrix& mat1 = patch->m_fBm1;
-    const t4Matrix& mat2 = patch->m_fBm2;
-    const t4Matrix& mat3 = patch->m_fBm3;
+    const t4Matrix& mat0 = pPatch->m_fBm0;
+    const t4Matrix& mat1 = pPatch->m_fBm1;
+    const t4Matrix& mat2 = pPatch->m_fBm2;
+    const t4Matrix& mat3 = pPatch->m_fBm3;
     t4Vector surface;
     t4Matrix rows;
-    float v2 = v * v;
-    float v3 = v * v2;
-    float u2 = u * u;
-    float u3 = u * u2;
-    t4Vector vPowers(v3, v2, v, 1.0f);
-    t4Vector uPowers(u3, u2, u, 1.0f);
+    float v2 = t * t;
+    float v3 = t * v2;
+    float u2 = s * s;
+    float u3 = s * u2;
+    t4Vector vPowers(v3, v2, t, 1.0f);
+    t4Vector uPowers(u3, u2, s, 1.0f);
     rows.setXAxis(mat0 * uPowers);
     rows.setYAxis(mat1 * uPowers);
     rows.setZAxis(mat2 * uPowers);
     rows.setOffset(mat3 * uPowers);
     surface = t4Vector(SubPatchColumn(rows, 0) * vPowers, SubPatchColumn(rows, 1) * vPowers,
                        SubPatchColumn(rows, 2) * vPowers, 1.0f);
-    t4Vector vSlope(3.0f * v2, 2.0f * v, 1.0f, 0.0f);
-    t4Vector uSlope(3.0f * u2, 2.0f * u, 1.0f, 0.0f);
+    t4Vector vSlope(3.0f * v2, 2.0f * t, 1.0f, 0.0f);
+    t4Vector uSlope(3.0f * u2, 2.0f * s, 1.0f, 0.0f);
     float dvx = vSlope * SubPatchColumn(rows, 0);
     float dvy = vSlope * SubPatchColumn(rows, 1);
     float dvz = vSlope * SubPatchColumn(rows, 2);
@@ -218,25 +218,25 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v
         jacobian.Matrix.M[2][2] = -dp.z;
         jacobian.invert();
         t3Vector delta = jacobian * offset;
-        u += delta.x;
-        v += delta.y;
-        if (u < 0.0f || 1.0f < u || v < 0.0f || 1.0f < v) {
+        s += delta.x;
+        t += delta.y;
+        if (s < 0.0f || 1.0f < s || t < 0.0f || 1.0f < t) {
             return;
         }
-        v2 = v * v;
-        v3 = v * v2;
-        u2 = u * u;
-        u3 = u * u2;
-        vPowers = t4Vector(v3, v2, v, 1.0f);
-        uPowers = t4Vector(u3, u2, u, 1.0f);
+        v2 = t * t;
+        v3 = t * v2;
+        u2 = s * s;
+        u3 = s * u2;
+        vPowers = t4Vector(v3, v2, t, 1.0f);
+        uPowers = t4Vector(u3, u2, s, 1.0f);
         rows.setXAxis(mat0 * uPowers);
         rows.setYAxis(mat1 * uPowers);
         rows.setZAxis(mat2 * uPowers);
         rows.setOffset(mat3 * uPowers);
         surface = t4Vector(SubPatchColumn(rows, 0) * vPowers, SubPatchColumn(rows, 1) * vPowers,
                            SubPatchColumn(rows, 2) * vPowers, 1.0f);
-        vSlope = t4Vector(3.0f * v2, 2.0f * v, 1.0f, 0.0f);
-        uSlope = t4Vector(3.0f * u2, 2.0f * u, 1.0f, 0.0f);
+        vSlope = t4Vector(3.0f * v2, 2.0f * t, 1.0f, 0.0f);
+        uSlope = t4Vector(3.0f * u2, 2.0f * s, 1.0f, 0.0f);
         dvx = vSlope * SubPatchColumn(rows, 0);
         dvy = vSlope * SubPatchColumn(rows, 1);
         dvz = vSlope * SubPatchColumn(rows, 2);
@@ -251,8 +251,8 @@ void cWorldLine::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v
     t4Vector du(dux, duy, duz, 0.0f);
     t4Vector dv(dvx, dvy, dvz, 0.0f);
     t4Vector hitNormal = !(dv % du);
-    point = surface;
-    normal = hitNormal;
+    ipos = surface;
+    inorm = hitNormal;
 }
 #endif
 

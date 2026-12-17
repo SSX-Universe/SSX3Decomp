@@ -270,14 +270,14 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
 #endif
 
 // Fills one strip vertex (PSP name, from cPlayerIndicatorFX's beam; the alpha is scaled by 128 on the PS2).
-static inline void makebxvert(tBxVertex& vert, const t4Vector& pos, const tARGB& colour, float u, float v)
+static inline void makebxvert(tBxVertex& vert, const t4Vector& l, const tARGB& col, float u, float v)
 {
-    vert.r = (int)(colour.R * 255.0f);
-    vert.g = (int)(colour.G * 255.0f);
-    vert.b = (int)(colour.B * 255.0f);
-    vert.a = (int)(colour.A * 128.0f);
+    vert.r = (int)(col.R * 255.0f);
+    vert.g = (int)(col.G * 255.0f);
+    vert.b = (int)(col.B * 255.0f);
+    vert.a = (int)(col.A * 128.0f);
     vert.one = 1.0f;
-    vert.p = pos;
+    vert.p = l;
     vert.u = u;
     vert.v = v;
 }

@@ -24,8 +24,8 @@ int SHAPE_depth(const SHAPE* shape)
 INCLUDE_ASM("shape/cmn/shpdepth", SHAPE_depth__Fi);
 #ifdef SKIP_ASM
 // The bit depth of a shape pixel type (the low 7 bits of the type byte).
-int SHAPE_depth(int type)
+int SHAPE_depth(int shptype)
 {
-    return shapetypetobpp[type & 0x7F];
+    return shapetypetobpp[shptype & 0x7F];
 }
 #endif

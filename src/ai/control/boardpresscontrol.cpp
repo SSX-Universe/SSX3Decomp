@@ -249,10 +249,10 @@ INCLUDE_ASM("ai/control/boardpresscontrol", handleExitState__18cBoardPressContro
 // press ends, returning to the rail or to normal control. The raw animation IDs have no PSP name.
 void cBoardPressControl::handleExitState(const tBoardPressCmd& cmd)
 {
-    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if ((anim == kAID_TailOutof || anim == kAID_NoseOutof) && BoardPressInto.Value > 0.0f) {
+    tAIAnimID curID = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if ((curID == kAID_TailOutof || curID == kAID_NoseOutof) && BoardPressInto.Value > 0.0f) {
         float press = cmd.getBoardPress();
-        if ((press < -0.5f && anim == kAID_TailOutof) || (press > 0.5f && anim == kAID_NoseOutof)) {
+        if ((press < -0.5f && curID == kAID_TailOutof) || (press > 0.5f && curID == kAID_NoseOutof)) {
             if (press < 0.0f) {
                 RiderAnim->play(kAID_TailInto, false, -1.0f);
                 PressMode = kPM_Tail;
@@ -289,11 +289,11 @@ bool cBoardPressControl::checkForFakie()
 {
     // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
     // 0x24 are what plays after them.
-    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if (anim == kAID_NoseChangeFakie || anim == kAID_TailChangeFakie) {
+    tAIAnimID curID = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if (curID == kAID_NoseChangeFakie || curID == kAID_TailChangeFakie) {
         return true;
     }
-    if (anim == kAID_TailPivotL || anim == kAID_TailPivotR || anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
+    if (curID == kAID_TailPivotL || curID == kAID_TailPivotR || curID == kAID_NosePivotL || curID == kAID_NosePivotR) {
         return false;
     }
     if (getMotionState() == MS_Ground && SpinAngVel == 0.0f && isChangeFakieGround()) {
@@ -574,8 +574,8 @@ void cBoardPressControl::blendOutOfPivot()
 {
     // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
     // 0x24 are what plays after them.
-    tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if (anim == kAID_TailPivotL || anim == kAID_TailPivotR) {
+    tAIAnimID curID = RiderAnim->getCurrentAnimID(kSEQR_Body);
+    if (curID == kAID_TailPivotL || curID == kAID_TailPivotR) {
         if (EA::Math::fAbs(BoardPressPivot.Value) <= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
             RiderAnim->play(kAID_NoseBalance, false, -1.0f);
@@ -584,7 +584,7 @@ void cBoardPressControl::blendOutOfPivot()
             changeFakieBoardPress();
             RiderAnim->play(kAID_TailBalance, false, -1.0f);
         }
-    } else if (anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
+    } else if (curID == kAID_NosePivotL || curID == kAID_NosePivotR) {
         if (EA::Math::fAbs(BoardPressPivot.Value) >= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
             RiderAnim->play(kAID_TailBalance, false, -1.0f);
@@ -599,16 +599,16 @@ void cBoardPressControl::blendOutOfPivot()
 
 INCLUDE_ASM("ai/control/boardpresscontrol", writeToReplayFrame__18cBoardPressControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cBoardPressControl::writeToReplayFrame(cReplayFramePtr* frame)
+void cBoardPressControl::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
+    data->write(reinterpret_cast<const char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
 }
 #endif
 
 INCLUDE_ASM("ai/control/boardpresscontrol", readFromReplayFrame__18cBoardPressControlP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cBoardPressControl::readFromReplayFrame(cReplayFramePtr* frame)
+void cBoardPressControl::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
+    data->read(reinterpret_cast<char*>(static_cast<cBoardPressControlState*>(this)), sizeof(cBoardPressControlState));
 }
 #endif

@@ -129,27 +129,27 @@ int put_data(char** stream, tCommDataBlock*& data)
 INCLUDE_ASM("util/comm/commendian", get_float__FPPcRf);
 #ifdef SKIP_ASM
 // Reads a little-endian float from the byte stream and advances the cursor. Returns the bytes read.
-int get_float(char** stream, float& value)
+int get_float(char** src, float& data)
 {
-    const unsigned char* bytes = (const unsigned char*)*stream;
+    const unsigned char* bytes = (const unsigned char*)*src;
     union {
         unsigned int bits;
         float number;
     } word;
     word.bits = (bytes[3] << 24) | (bytes[2] << 16) | (bytes[1] << 8) | bytes[0];
-    value = word.number;
-    *stream += 4;
+    data = word.number;
+    *src += 4;
     return 4;
 }
 #endif
 
 INCLUDE_ASM("util/comm/commendian", get_uint__FPPcRUi);
 #ifdef SKIP_ASM
-int get_uint(char** cursor, unsigned int& value)
+int get_uint(char** src, unsigned int& data)
 {
-    unsigned char* bytes = (unsigned char*)*cursor;
-    value = (bytes[3] << 24) | (bytes[2] << 16) | (bytes[1] << 8) | bytes[0];
-    *cursor += 4;
+    unsigned char* bytes = (unsigned char*)*src;
+    data = (bytes[3] << 24) | (bytes[2] << 16) | (bytes[1] << 8) | bytes[0];
+    *src += 4;
     return 4;
 }
 #endif
@@ -157,14 +157,14 @@ int get_uint(char** cursor, unsigned int& value)
 INCLUDE_ASM("util/comm/commendian", get_t3Vector__FPPcR8t3Vector);
 #ifdef SKIP_ASM
 // Reads the three components of a vector. Returns the bytes read.
-int get_t3Vector(char** stream, t3Vector& value)
+int get_t3Vector(char** src, t3Vector& data)
 {
     t3Vector result;
     int size = 0;
     for (int i = 0; i < 3; i++) {
-        size += get_float(stream, (&result.x)[i]);
+        size += get_float(src, (&result.x)[i]);
     }
-    value = result;
+    data = result;
     return size;
 }
 #endif

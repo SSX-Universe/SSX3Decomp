@@ -81,16 +81,16 @@ class cBE {
 public:
     static cBE* getBE();
     static bool IsBEInitialized(); // PSP name
-    cBEInterface* getInterface(eBE_Interface kind);
+    cBEInterface* getInterface(eBE_Interface interfaceType);
     unsigned int getDataSize();
     void writeToData(void* data);
     void readFromData(void* data);
-    void newProfile(char profile);
+    void newProfile(char index);
     static void setState(int state);
     void reloadData(); // PSP name
     void purgeBE();
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 
     static cBELibrary* library;
     static cBE* instance;

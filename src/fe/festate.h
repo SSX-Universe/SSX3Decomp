@@ -15,11 +15,11 @@ protected:
     cFEState() : cUIState(0) {}
 
 public:
-    cFEState(cUIEngine* engine) : cUIState(engine) {}
+    cFEState(cUIEngine* pEngine) : cUIState(pEngine) {}
     virtual ~cFEState() {} // inline: derived destructors expand it
-    cFEState(cUIEngine* engine, cUIState* parentState) : cUIState(engine, parentState) {}
-    virtual void onGainFocus(cUIState* state);
-    virtual void onLoseFocus(cUIState* state);
+    cFEState(cUIEngine* pEngine, cUIState* pParentState) : cUIState(pEngine, pParentState) {}
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual void onLoseFocus(cUIState* pNextState);
 
     // PSP name (inline there too): listens only to the controllers none of the first numUsers users has.
     void setControllerFilter(char numUsers)

@@ -13,17 +13,17 @@
 // otherwise reuses its bases' own tables. See docs/notes/ssxaudio_layout.md.
 class cController : public cCrowdSys, public cMusicSys, public cSpeechSys {
 public:
-    cController(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
+    cController(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode);
 
     /* 0x5720 */ int Unknown5720; // cleared by the constructor
 
     // The overrides of cBankMonitor's slots 1 and 5 (in cSSXAudio's cBankMonitor vtable, 0x483648): MONITOR_Update
     // (0x2AB8E8) and BANKMONITOR_Update (0x2AB7A0), PSP names.
     void MONITOR_Update();
-    void BANKMONITOR_Update(float dt);
+    void BANKMONITOR_Update(float Time);
     // PSP name (cSSXAudio::Update's fourth call on both builds): updates the async loader, the crowd, the bank
     // monitors, the music, the speech and the streams.
-    void Update(float elapsed);
+    void Update(float Time);
 };
 
 #endif /* SOUND_CONTROLLER_H */

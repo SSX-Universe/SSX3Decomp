@@ -17,8 +17,8 @@ INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP15tInstanceRecordP19tM
 #ifdef SKIP_ASM
 // Sizes the spring strip from the first edge of the instance's first quad, builds the grid and lays the
 // spring nodes along it.
-cFlexBridgeNode::cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeFlexBridgeData* data)
-    : cInstanceNode(id, ATYPE_FLEXBRIDGE, instance)
+cFlexBridgeNode::cFlexBridgeNode(const int bucket, tInstanceRecord* pInst, tMakeFlexBridgeData* tdata)
+    : cInstanceNode(bucket, ATYPE_FLEXBRIDGE, pInst)
 {
     TextureId = 12;
     RailHeight = 100.0f;
@@ -27,7 +27,7 @@ cFlexBridgeNode::cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeF
     tARGB colours[4];
     GrMan->GetMeshQuad(Instance, 0, verts, uvs, colours);
     t3Vector edge = verts[1] - verts[0];
-    Mesh.setupSpring(data, ~edge);
+    Mesh.setupSpring(tdata, ~edge);
     setupGrid();
     initSpringNodes();
     updateGrid();
@@ -38,7 +38,7 @@ cFlexBridgeNode::cFlexBridgeNode(const int id, tInstanceRecord* instance, tMakeF
 
 INCLUDE_ASM("object/flexbridgenode", __15cFlexBridgeNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFlexBridgeNode::cFlexBridgeNode(const int id, cBxReplayFrame* data) : cInstanceNode(id, data), Mesh(data)
+cFlexBridgeNode::cFlexBridgeNode(const int bucket, cBxReplayFrame* data) : cInstanceNode(bucket, data), Mesh(data)
 {
     setupGrid();
     data->read(reinterpret_cast<char*>(static_cast<cFlexBridgeNodeState*>(this)), sizeof(cFlexBridgeNodeState));
@@ -150,15 +150,15 @@ INCLUDE_ASM("object/flexbridgenode", applyForce__15cFlexBridgeNodeRC14tIntersect
 #ifdef SKIP_ASM
 // Pushes the spring node under the hit face (one node per two faces): the force, in the bridge's own space,
 // moves it, and the force along the face normal twists it by the hit's distance across the bridge.
-void cFlexBridgeNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cFlexBridgeNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
-    if (info.Face >= 0) {
+    if (intInfo.Face >= 0) {
         const t4Matrix& xform = *getRootTransform();
-        t4Vector relPos = info.Ipos - xform.getOffset();
+        t4Vector relPos = intInfo.Ipos - xform.getOffset();
         t4Vector across = xform * !BottomRightOffset;
-        t4Vector normal = xform * FaceNorms[info.Face];
+        t4Vector normal = xform * FaceNorms[intInfo.Face];
         float offset = relPos * across;
-        int index = info.Face / 2;
+        int index = intInfo.Face / 2;
         // The node addresses are added up as integers to steer codegen (index first, then the array; one for each
         // statement): plain indexing computes the address once. To clean up later.
         tSpringNode* nodes = Mesh.Nodes;
@@ -172,10 +172,10 @@ INCLUDE_ASM("object/flexbridgenode", updateIntersectInfo__15cFlexBridgeNodeR14tI
 #ifdef SKIP_ASM
 // Adds the motion of the bridge at the point that was hit: each spring node (one per two faces) turns about
 // the bridge's x axis.
-void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& info)
+void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    if (info.Face >= 0) {
-        int index = info.Face / 2;
+    if (intInfo.Face >= 0) {
+        int index = intInfo.Face / 2;
         const tSpringNode* nodes = Mesh.Nodes;
         const t4Matrix& xform = *getRootTransform();
         // The address is added up as an integer to steer codegen (index first, then the array); nodes[index]
@@ -183,10 +183,10 @@ void cFlexBridgeNode::updateIntersectInfo(tIntersectInfo& info)
         const tSpringNode& node =
             *reinterpret_cast<const tSpringNode*>(index * sizeof(tSpringNode) + reinterpret_cast<int>(nodes));
         t4Vector angVel = xform * (t4Vector::XAxis * node.W);
-        t4Vector arm = info.Ipos - xform * node.P;
+        t4Vector arm = intInfo.Ipos - xform * node.P;
         t4Vector velocity = xform * node.V + arm % angVel;
-        info.Ivel += velocity;
-        info.Iangvel += angVel;
+        intInfo.Ivel += velocity;
+        intInfo.Iangvel += angVel;
     }
 }
 #endif
@@ -204,7 +204,7 @@ INCLUDE_RODATA("object/flexbridgenode", D_0048E7B8);
 INCLUDE_ASM("object/flexbridgenode", intersect__15cFlexBridgeNodeR19cWorldIntersectTypeP14tIntersectInfoii);
 #ifdef SKIP_ASM
 // Tests the grid as a collision mesh in the bridge's own space, then moves the hits back into the world.
-int cFlexBridgeNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, int max, int flags)
+int cFlexBridgeNode::intersect(cWorldIntersectType& w, tIntersectInfo* intInfo, int num, int flags)
 {
     if (!(flags & 2)) {
         return 0;
@@ -219,21 +219,21 @@ int cFlexBridgeNode::intersect(cWorldIntersectType& type, tIntersectInfo* info, 
     const t4Matrix* xform = getRootTransform();
     t4Matrix inverse(*xform);
     inverse.transposeInverse();
-    type.Transform(inverse, 1.0f / Instance->m_fScale);
-    int numHits = type.IsMeshInt(&mesh, true, info, max);
-    type.UnTransform();
+    w.Transform(inverse, 1.0f / Instance->m_fScale);
+    int numHits = w.IsMeshInt(&mesh, true, intInfo, num);
+    w.UnTransform();
     for (int i = 0; i < numHits; i++) {
-        info[i].Init();
+        intInfo[i].Init();
         float scale = Instance->m_fScale;
-        info[i].Ipos = *xform * info[i].Ipos.scale(t4Vector(scale, scale, scale, 1.0f));
-        info[i].Inorm = *xform * info[i].Inorm;
-        info[i].HitType = kHITTYPE_MODEL;
-        info[i].Inst = Instance;
-        info[i].Mesh = Instance->m_Model.m_pModel->m_iNumMeshes - 1;
-        info[i].SphTree = 0;
-        info[i].Ivel = t4Vector::Zero;
-        info[i].Iangvel = t4Vector::Zero;
-        info[i].Stype = Instance->m_pCollideRecord->meshCollide(info[i].Mesh).SurfaceType;
+        intInfo[i].Ipos = *xform * intInfo[i].Ipos.scale(t4Vector(scale, scale, scale, 1.0f));
+        intInfo[i].Inorm = *xform * intInfo[i].Inorm;
+        intInfo[i].HitType = kHITTYPE_MODEL;
+        intInfo[i].Inst = Instance;
+        intInfo[i].Mesh = Instance->m_Model.m_pModel->m_iNumMeshes - 1;
+        intInfo[i].SphTree = 0;
+        intInfo[i].Ivel = t4Vector::Zero;
+        intInfo[i].Iangvel = t4Vector::Zero;
+        intInfo[i].Stype = Instance->m_pCollideRecord->meshCollide(intInfo[i].Mesh).SurfaceType;
     }
     return numHits;
 }

@@ -195,18 +195,18 @@ public:
 struct tCameraTrigger;
 
 // Each reads one object from a buffer and advances it; the read functions return 0 on success.
-int get_cCTActionNone(char** buffer, cCTActionNone& action);
-int get_cCTActionSwitchCam(char** buffer, cCTActionSwitchCam& action);
-int get_cCTActionBoundedCam(char** buffer, cCTActionBoundedCam& action);
-int get_cCTActionSpline(char** buffer, cCTActionSpline& action);
-int readTrigger(char** buffer, tCameraTrigger*& trigger, int version);
-int readVolume(char** buffer, cCTVolume*& volume, int version);
-int get_camaction(char** buffer, cCTAction*& action);
+int get_cCTActionNone(char** src, cCTActionNone& action);
+int get_cCTActionSwitchCam(char** src, cCTActionSwitchCam& action);
+int get_cCTActionBoundedCam(char** src, cCTActionBoundedCam& action);
+int get_cCTActionSpline(char** src, cCTActionSpline& action);
+int readTrigger(char** p, tCameraTrigger*& trigger, int cookie);
+int readVolume(char** p, cCTVolume*& volume, int cookie);
+int get_camaction(char** src, cCTAction*& action);
 // Reads a spline, allocating it, and returns the bytes read.
-int get_camspline(char** buffer, cCTSpline*& spline);
-int readBoundObj(char** buffer, cCTBoundObj*& boundObj, int version);
+int get_camspline(char** src, cCTSpline*& spline);
+int readBoundObj(char** p, cCTBoundObj*& boundObj, int cookie);
 int get_camboundobj(char** buffer, cCTBoundObj*& boundObj); // still in an asm segment (0x171690)
-int readAction(char** buffer, cCTAction*& action, int version);
+int readAction(char** p, cCTAction*& action, int cookie);
 
 // A trigger's node in the spatial tree (a cTypedSpaceNode in the PSP build). Size 0x10.
 class cCTNode : public cTypedSpaceNode {
@@ -246,11 +246,11 @@ public:
     void reset();
     void purge();
     int loadFromFile(const char* fileName);
-    int loadFromBuffer(char* buffer);
+    int loadFromBuffer(char* readBuffer);
     bool insert(tCameraTrigger* trigger, int index);
     tCameraTrigger* findTrigger(unsigned int id);
-    void readCookie(char** buffer);
-    int readHeader(char** buffer, int version);
+    void readCookie(char** readBuffer);
+    int readHeader(char** readBuffer, int cookie);
     void initHeader();
     int headerSize();
 

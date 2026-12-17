@@ -83,7 +83,7 @@ public:
         void clear(int event);
         void clearJustChanged() { IsJustChanged = 0; }
         bool isSet(int event);
-        bool isJustChanged(int event);
+        bool isJustChanged(int bit);
 
         /* 0x0 */ unsigned long IsSet; // 64-bit on the EE
         /* 0x8 */ unsigned long IsJustChanged; // 64-bit on the EE
@@ -96,10 +96,10 @@ public:
     void writeToReplayFrame(cBxReplayFrame* data);
     ~cAnimSequence() { removeAllTriggers(); }
     void clearEvent(int event) { EventFlags.clear(event); }
-    bool isEventJustSet(int event)
+    bool isEventJustSet(int id)
     {
         bool result = false;
-        if (EventFlags.isSet(event) && EventFlags.isJustChanged(event)) {
+        if (EventFlags.isSet(id) && EventFlags.isJustChanged(id)) {
             result = true;
         }
         return result;
@@ -107,24 +107,24 @@ public:
     tAnimID getAnimID(int sub) { return SubAnims[sub].AnimID; }
     bool isEventSet(int event) { return EventFlags.isSet(event); }
     void removeAllTriggers();
-    void fadeWeight(float target, float time);
+    void fadeWeight(float targetWeight, float time);
     void fadeOutAndExpire(float time);
     void setEndTriggers();
-    void checkTriggers(float from, float to);
-    void checkTriggersAtTime(float time);
-    void addTrigger(float time, int trigger);
-    void addEndTrigger(int trigger);
-    void removeEndTrigger(int trigger);
+    void checkTriggers(float start, float end);
+    void checkTriggersAtTime(float curTime);
+    void addTrigger(float time, int id);
+    void addEndTrigger(int id);
+    void removeEndTrigger(int id);
     void removeTrigger(float time, int trigger);
-    bool updateWeight(float timeStep);
-    bool updateSubAnim(int index, float timeStep);
+    bool updateWeight(float dt);
+    bool updateSubAnim(int idx, float dt);
     // True when the sequence has finished and should expire.
-    bool update(float timeStep)
+    bool update(float dt)
     {
-        if (updateSubAnim(0, timeStep)) {
+        if (updateSubAnim(0, dt)) {
             return true;
         }
-        return updateWeight(timeStep);
+        return updateWeight(dt);
     }
     float getNetWeight(int sub);
     void setSubAnim(int sub, tAnimID animID);
@@ -165,27 +165,27 @@ public:
     void init();
     // Writes up to maxFrames blend frames for the sequences; returns how many.
     int getAnimBlendFrames(tAnimBlendFrame* frames, int maxFrames);
-    cAnimSequence* playAndHold(int priority, tAnimID anim, float time);
-    cAnimSequence* playAndLoop(int priority, tAnimID anim, float time);
-    void expire(cAnimSequence* sequence);
+    cAnimSequence* playAndHold(int sequenceID, tAnimID anim, float starttime);
+    cAnimSequence* playAndLoop(int sequenceID, tAnimID anim, float starttime);
+    void expire(cAnimSequence* seq);
     // Advances one sequence, expiring it when it finishes.
-    bool update(float timeStep, cAnimSequence* sequence)
+    bool update(float dt, cAnimSequence* seq)
     {
-        if (sequence->update(timeStep)) {
-            expire(sequence);
+        if (seq->update(dt)) {
+            expire(seq);
             return true;
         }
         return false;
     }
     void expireAll();
     cAnimSequence* newSequence(int sequenceID);
-    void appendSequence(cAnimSequence* sequence);
+    void appendSequence(cAnimSequence* seq);
     void removeSequence(cAnimSequence* sequence);
     bool isPlaying(int sequenceID);
     int getPosition(int sequenceID);
-    cAnimSequence* getSequence(int index);
+    cAnimSequence* getSequence(int position);
     void fadeOutAndExpireAll(float time);
-    void removeAllEndTriggers(int trigger);
+    void removeAllEndTriggers(int trig);
     void writeToReplayFrame(cBxReplayFrame* data);
     void readFromReplayFrame(cBxReplayFrame* data);
 
@@ -210,9 +210,9 @@ inline bool cAnimSequence::tEventFlags::isSet(int event)
     return (IsSet & mask) != 0;
 }
 
-inline bool cAnimSequence::tEventFlags::isJustChanged(int event)
+inline bool cAnimSequence::tEventFlags::isJustChanged(int bit)
 {
-    unsigned long mask = 1UL << event;
+    unsigned long mask = 1UL << bit;
     return (IsJustChanged & mask) != 0;
 }
 

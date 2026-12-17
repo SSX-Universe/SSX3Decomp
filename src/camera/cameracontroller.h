@@ -63,11 +63,11 @@ public:
     virtual ~cManualCameraController();
     cManualCameraAlgorithm* getManualAlgo() { return ManualAlgo; }
     cEditorCameraAlgorithm* getEditorAlgo() { return EditorAlgo; }
-    void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
+    void addAlgorithm(cCameraAlgorithm* algo, bool deleteAlgorithmOnDestruction);
     void setCurrentAlgorithmType(eCamAlgoType type);
     eCamAlgoType getCurrentAlgorithmType();
     virtual void update();
-    virtual void snap(int viewIndex);
+    virtual void snap(int subjectID);
     virtual void snapCurrent();
 
     /* 0x18 */ cManualCameraAlgorithm* ManualAlgo;
@@ -80,9 +80,9 @@ class cScriptObjCamera;
 class cScriptCameraController : public cCameraController {
 public:
     cScriptCameraController(int viewIndex, cCamera* camera);
-    void addAlgorithm(cCameraAlgorithm* algorithm, bool replace);
-    void addCamera(cScriptObjCamera* scriptCamera);
-    void removeCamera(cScriptObjCamera* scriptCamera);
+    void addAlgorithm(cCameraAlgorithm* algorithm, bool deleteAlgorithmOnDestruction);
+    void addCamera(cScriptObjCamera* scriptObj);
+    void removeCamera(cScriptObjCamera* scriptObj);
     virtual ~cScriptCameraController();
     virtual void update();
     bool IsControllerActive() const { return IsActive; }
@@ -106,7 +106,7 @@ public:
     void switchCamera_EndInstantReplay() {}
     void switchCamera_InstantReplay(eCamAlgoType type) {}
     void switchCamera_EndScript() {}
-    void switchCamera_Script(eCamAlgoType type, float blendTime) {}
+    void switchCamera_Script(eCamAlgoType type, float blendTimeSeconds) {}
     cRider* getRider();
     void setTarget(cRiderCameraTarget* target);
     void switchCamera_Restart();
@@ -118,13 +118,13 @@ public:
     void switchCamera_EndSlow();
     void processInput();
     void switchCamera_Chapter();
-    void switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendTime);
+    void switchCamera_Volume(eCamAlgoType type, cCTAction* action, float blendRate);
     void switchCamera_UserChange(eCamAlgoType type);
     void switchCamera_ReplayToggle(eCamAlgoType type);
     bool shouldDoExtraGroundTest();
     void createChaseAlgorithmCut(eCamAlgoType type, cCTAction* action);
-    void addAlgorithm(cCameraAlgorithm* algorithm, float blendTime);
-    void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime);
+    void addAlgorithm(cCameraAlgorithm* algorithm, float blendRate);
+    void createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendRate);
 
     /* 0x18 */ eCamAlgoType LatestAlgoType;
     /* 0x1C */ eCamAlgoType PreferredChaseAlgoLastFrame;

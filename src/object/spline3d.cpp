@@ -8,15 +8,15 @@
 
 INCLUDE_ASM("object/spline3d", getPos__C14cSplineSegmentfR8t4VectorN22);
 #ifdef SKIP_ASM
-void cSplineSegment::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir) const
+void cSplineSegment::getPos(float dist, t4Vector& pos, t4Vector& dir, t4Vector& dDir) const
 {
-    float s = distance - mDistance; // the distance into the segment
+    float s = dist - mDistance; // the distance into the segment
     float t = ((mInv.x * s + mInv.y) * s + mInv.z) * s + mInv.w;
     float t2 = t * t;
     float t3 = t2 * t;
     float dt = (mInv.x * (s * 3.0f) + 2.0f * mInv.y) * s + mInv.z;
     t4Vector accel(6.0f * t, 2.0f, 0.0f, 0.0f);
-    ddir = (mBasisMat * accel) * dt;
+    dDir = (mBasisMat * accel) * dt;
     t4Vector point(t3, t2, t, 1.0f);
     pos = mBasisMat * point;
     t4Vector tangent(3.0f * t2, 2.0f * t, 1.0f, 0.0f);
@@ -38,7 +38,7 @@ void cSpline::init(tResourceID splineId)
 INCLUDE_ASM("object/spline3d", getPos__7cSplinefR8t4VectorN22);
 #ifdef SKIP_ASM
 // Wraps distance into the spline's length, walks to the segment holding it and evaluates that segment.
-void cSpline::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddir)
+void cSpline::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& dDir)
 {
     distance -= EA::Math::fFloor(distance / Length) * Length;
     while (distance < Seg->getDistance() && Seg->getPrevSegment()) {
@@ -49,7 +49,7 @@ void cSpline::getPos(float distance, t4Vector& pos, t4Vector& dir, t4Vector& ddi
         Seg = Seg->getNextSegment();
         SegNum++;
     }
-    Seg->getPos(distance, pos, dir, ddir);
+    Seg->getPos(distance, pos, dir, dDir);
 }
 #endif
 
@@ -67,7 +67,7 @@ bool cSpline::isVisible() const
 INCLUDE_ASM("object/spline3d", draw__7cSplineRC5tARGB);
 #ifdef SKIP_ASM
 // Draws the visible segments, ten lines each.
-void cSpline::draw(const tARGB& colour)
+void cSpline::draw(const tARGB& col)
 {
     cSplineSegment* segment = getStartSegment();
     int numSegments = getNumSegments();
@@ -76,7 +76,7 @@ void cSpline::draw(const tARGB& colour)
     graphics->SetBlendMode(1);
     for (int i = 0; i < numSegments; i++) {
         if (segment->isVisible()) {
-            graphics->RenderSpline(segment->mBasisMat, colour, 10);
+            graphics->RenderSpline(segment->mBasisMat, col, 10);
         }
         segment = segment->getNextSegment();
     }
@@ -88,12 +88,12 @@ INCLUDE_ASM("object/spline3d", calcLength__7cSpline);
 // The spline's length: where its last segment starts, plus that segment's length.
 float cSpline::calcLength()
 {
-    cSplineSegment* segment = getStartSegment();
+    cSplineSegment* pSeg = getStartSegment();
     int numSegments = getNumSegments();
     for (int i = 1; i < numSegments; i++) {
-        segment = segment->getNextSegment();
+        pSeg = pSeg->getNextSegment();
     }
-    return segment->getDistance() + segment->getLength();
+    return pSeg->getDistance() + pSeg->getLength();
 }
 #endif
 

@@ -246,10 +246,10 @@ INCLUDE_ASM("sound/ssxSpeech", PlayGrunt__9cSSXAudioP6cRiderii);
 #ifdef SKIP_ASM
 // A rider says one line of the given kind (unnamed): picks the grunt bank and patch, sets up the play options and
 // plays it. Unless forced, someone other than a local human stays quiet while already speaking.
-void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
+void cSSXAudio::PlayGrunt(cRider* rider, int length, int allowAI)
 {
     if (IsCharacterSpeechOn() && !ReplayMode()) {
-        if (!rider->isLocalHuman() && !force) {
+        if (!rider->isLocalHuman() && !allowAI) {
             if (IsSpeechPlaying(rider->getIdentity())) {
                 return;
             }
@@ -265,9 +265,9 @@ void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
         int bank = GetGruntBank(rider);
         int patch;
         if (bank == 0xE) {
-            if (kind == 1) {
+            if (length == 1) {
                 patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu;
-            } else if (kind == 0) {
+            } else if (length == 0) {
                 patch = (GetStreamSys()->SndRand() & 0x7FFF) * 3 / 0x7FFFu + 3;
             } else {
                 patch = Unknown5734;
@@ -276,7 +276,7 @@ void cSSXAudio::PlayGrunt(cRider* rider, int kind, int force)
                     Unknown5734 = 0;
                 }
             }
-        } else if (kind == 1) {
+        } else if (length == 1) {
             patch = GetGruntIdentity(rider) * 2 + 1;
         } else {
             patch = GetGruntIdentity(rider) * 2;

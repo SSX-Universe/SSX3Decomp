@@ -24,13 +24,13 @@ float noiseValue(float x);
 
 // Sums octaves of noiseValue, doubling the frequency and halving the amplitude each time; the last octave is
 // added twice.
-float perlinNoise(float x, int octaves)
+float perlinNoise(float x, int numOctaves)
 {
     float total = 0.0f;
     float amplitude = 1.0f;
     float frequency = 1.0f;
     float value = 0.0f;
-    for (int i = 0; i < octaves; i++) {
+    for (int i = 0; i < numOctaves; i++) {
         value = noiseValue(x * frequency) * amplitude;
         frequency += frequency;
         amplitude *= 0.5f;

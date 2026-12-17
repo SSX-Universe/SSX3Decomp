@@ -44,8 +44,8 @@ class cUberGrindControl : public cUberGrindControlState, virtual public cRider {
 public:
     void update(const tUberGrindCmd& cmd);
     void gainFocus(eControlState prev);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_UBERGRINDCONTROL_H */

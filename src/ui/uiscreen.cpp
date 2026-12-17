@@ -47,17 +47,17 @@ cUIScreen::~cUIScreen()
 INCLUDE_ASM("ui/uiscreen", setData__9cUIScreenP15tUIScreenHeader);
 #ifdef SKIP_ASM
 // Takes the screen's data, unpacking it into a buffer of its own if it is packed.
-void cUIScreen::setData(tUIScreenHeader* pHeader)
+void cUIScreen::setData(tUIScreenHeader* pScreenHeader)
 {
     char* data;
-    int size = unpacksizez(pHeader);
+    int size = unpacksizez(pScreenHeader);
     if (size) {
         mpBuffer = new ("UIScreenData", 0x100, 0) char[size];
         data = mpBuffer;
-        unpack(pHeader, data);
+        unpack(pScreenHeader, data);
         mAttrScreen.mBufferAlloc = true;
     } else {
-        data = reinterpret_cast<char*>(pHeader);
+        data = reinterpret_cast<char*>(pScreenHeader);
         mAttrScreen.mBufferAlloc = false;
     }
     mpScreenHeader = reinterpret_cast<tUIScreenHeader*>(data);
@@ -68,12 +68,12 @@ void cUIScreen::setData(tUIScreenHeader* pHeader)
 
 INCLUDE_ASM("ui/uiscreen", getFrameByIndex__9cUIScreenUs);
 #ifdef SKIP_ASM
-tUIFrameHeader* cUIScreen::getFrameByIndex(unsigned short frameNumber)
+tUIFrameHeader* cUIScreen::getFrameByIndex(unsigned short index)
 {
     tUIKeyframeBlock* block = mpKeyframeBlock;
     tUIFrameHeader* frame = reinterpret_cast<tUIFrameHeader*>(block + 1);
     for (unsigned int i = 0; i < block->mNumFrames; i++) {
-        if (frame->mFrameNumber == frameNumber) {
+        if (frame->mFrameNumber == index) {
             return frame;
         }
         frame = reinterpret_cast<tUIFrameHeader*>(reinterpret_cast<char*>(frame) + frame->mByteSize);
@@ -131,23 +131,23 @@ void cUIScreen::jumpToFrame(unsigned short frame)
 INCLUDE_ASM("ui/uiscreen", playFrame__9cUIScreenUsQ29cUIThread5tType);
 #ifdef SKIP_ASM
 // Starts a thread playing from a frame. A new primary thread replaces the old one.
-cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType type)
+cUIThread* cUIScreen::playFrame(unsigned short frame, cUIThread::tType ThreadType)
 {
-    if (type == cUIThread::kTHREAD_PRIMARY) {
+    if (ThreadType == cUIThread::kTHREAD_PRIMARY) {
         cUIThread* primary = getPrimaryThread();
         if (primary != 0) {
             primary->deleteThread();
         }
     }
-    cUIThread* thread = new ("UIThread", 0x100, 0) cUIThread;
-    thread->setFrameIncrement(1);
-    thread->setCurrentFrameNumber(frame);
-    thread->setLastFrameNumber(0xFFFF);
-    thread->setStopFrameNumber(0xFFFF);
-    thread->setActive(true);
-    thread->setPrimary(type == cUIThread::kTHREAD_PRIMARY);
-    mThreads.addToEnd(thread);
-    return thread;
+    cUIThread* pNewThread = new ("UIThread", 0x100, 0) cUIThread;
+    pNewThread->setFrameIncrement(1);
+    pNewThread->setCurrentFrameNumber(frame);
+    pNewThread->setLastFrameNumber(0xFFFF);
+    pNewThread->setStopFrameNumber(0xFFFF);
+    pNewThread->setActive(true);
+    pNewThread->setPrimary(ThreadType == cUIThread::kTHREAD_PRIMARY);
+    mThreads.addToEnd(pNewThread);
+    return pNewThread;
 }
 #endif
 
@@ -158,22 +158,22 @@ INCLUDE_RODATA("ui/uiscreen", D_00493E10);
 INCLUDE_ASM("ui/uiscreen", playFrameByThread__9cUIScreenP9cUIThread);
 #ifdef SKIP_ASM
 // Steps the thread towards its stop frame (or on, without one) and runs the packets of the frame it was on.
-void cUIScreen::playFrameByThread(cUIThread* thread)
+void cUIScreen::playFrameByThread(cUIThread* pThread)
 {
-    unsigned short frameNumber = thread->getCurrentFrameNumber();
-    thread->setLastFrameNumber(thread->getCurrentFrameNumber());
-    if (thread->getStopFrameNumber() != 0xFFFF) {
-        if (thread->getFrameIncrement() > 0) {
-            if (thread->getCurrentFrameNumber() < thread->getStopFrameNumber()) {
-                thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+    unsigned short frameNumber = pThread->getCurrentFrameNumber();
+    pThread->setLastFrameNumber(pThread->getCurrentFrameNumber());
+    if (pThread->getStopFrameNumber() != 0xFFFF) {
+        if (pThread->getFrameIncrement() > 0) {
+            if (pThread->getCurrentFrameNumber() < pThread->getStopFrameNumber()) {
+                pThread->setCurrentFrameNumber(pThread->getCurrentFrameNumber() + pThread->getFrameIncrement());
             }
-        } else if (thread->getFrameIncrement() < 0) {
-            if (thread->getCurrentFrameNumber() > thread->getStopFrameNumber()) {
-                thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+        } else if (pThread->getFrameIncrement() < 0) {
+            if (pThread->getCurrentFrameNumber() > pThread->getStopFrameNumber()) {
+                pThread->setCurrentFrameNumber(pThread->getCurrentFrameNumber() + pThread->getFrameIncrement());
             }
         }
     } else {
-        thread->setCurrentFrameNumber(thread->getCurrentFrameNumber() + thread->getFrameIncrement());
+        pThread->setCurrentFrameNumber(pThread->getCurrentFrameNumber() + pThread->getFrameIncrement());
     }
     tUIFrameHeader* frame = getFrameByIndex(frameNumber);
     if (frame) {
@@ -182,40 +182,40 @@ void cUIScreen::playFrameByThread(cUIThread* thread)
             // The packet tags have no names in the PSP build; each is named by its parser.
             switch (packet->mTag) {
             case 0x10:
-                parseKeyframePause(frame, packet, thread);
+                parseKeyframePause(frame, packet, pThread);
                 break;
             case 0x11:
-                parseKeyframeJump(frame, packet, thread);
+                parseKeyframeJump(frame, packet, pThread);
                 break;
             case 0x12:
-                parseKeyframeSpawn(frame, packet, thread);
+                parseKeyframeSpawn(frame, packet, pThread);
                 break;
             case 0x20:
-                parseObjectAnim(frame, packet, thread);
+                parseObjectAnim(frame, packet, pThread);
                 break;
             case 0x21:
-                parseObjectSetPos(frame, packet, thread);
+                parseObjectSetPos(frame, packet, pThread);
                 break;
             case 0x22:
-                parseObjectVisible(frame, packet, thread);
+                parseObjectVisible(frame, packet, pThread);
                 break;
             case 0x30:
-                parseEventTrigger(frame, packet, thread);
+                parseEventTrigger(frame, packet, pThread);
                 break;
             case 0x31:
-                parseEventAudio(frame, packet, thread);
+                parseEventAudio(frame, packet, pThread);
                 break;
             case 0x40:
-                parseScreenStart(frame, packet, thread);
+                parseScreenStart(frame, packet, pThread);
                 break;
             case 0x41:
-                parseScreenEnd(frame, packet, thread);
+                parseScreenEnd(frame, packet, pThread);
                 break;
             case 0x42:
-                parseScreenFocusGain(frame, packet, thread);
+                parseScreenFocusGain(frame, packet, pThread);
                 break;
             case 0x43:
-                parseScreenFocusLose(frame, packet, thread);
+                parseScreenFocusLose(frame, packet, pThread);
                 break;
             }
             packet = reinterpret_cast<tUIKCPBase*>(reinterpret_cast<char*>(packet) + packet->mPacketSize);
@@ -227,7 +227,7 @@ void cUIScreen::playFrameByThread(cUIThread* thread)
 INCLUDE_ASM("ui/uiscreen", parseKeyframePause__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // A pause keyframe stops the thread that reached it.
-void cUIScreen::parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseKeyframePause(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     pThread->setActive(false);
 }
@@ -236,16 +236,16 @@ void cUIScreen::parseKeyframePause(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 INCLUDE_ASM("ui/uiscreen", parseKeyframeJump__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // A jump keyframe sends the thread to the frame with the packet's label.
-void cUIScreen::parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseKeyframeJump(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
-    tUIKCPKeyframeJump* jump = static_cast<tUIKCPKeyframeJump*>(pKCP);
-    tUIFrameHeader* frame = reinterpret_cast<tUIFrameHeader*>(mpKeyframeBlock + 1);
+    tUIKCPKeyframeJump* pPacket = static_cast<tUIKCPKeyframeJump*>(pKCP);
+    tUIFrameHeader* pFindFrame = reinterpret_cast<tUIFrameHeader*>(mpKeyframeBlock + 1);
     for (unsigned int i = 0; i < mpKeyframeBlock->mNumFrames; i++) {
-        if (frame->mHashID == jump->mFrameHashName) {
-            pThread->setCurrentFrameNumber(frame->mFrameNumber);
+        if (pFindFrame->mHashID == pPacket->mFrameHashName) {
+            pThread->setCurrentFrameNumber(pFindFrame->mFrameNumber);
             return;
         }
-        frame = reinterpret_cast<tUIFrameHeader*>(reinterpret_cast<char*>(frame) + frame->mByteSize);
+        pFindFrame = reinterpret_cast<tUIFrameHeader*>(reinterpret_cast<char*>(pFindFrame) + pFindFrame->mByteSize);
     }
 }
 #endif
@@ -253,7 +253,7 @@ void cUIScreen::parseKeyframeJump(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUI
 INCLUDE_ASM("ui/uiscreen", parseKeyframeSpawn__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // A spawn keyframe starts a new thread at the frame with the packet's label.
-void cUIScreen::parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseKeyframeSpawn(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     tUIKCPKeyframeSpawn* spawn = static_cast<tUIKCPKeyframeSpawn*>(pKCP);
     tUIFrameHeader* frame = reinterpret_cast<tUIFrameHeader*>(mpKeyframeBlock + 1);
@@ -270,14 +270,14 @@ void cUIScreen::parseKeyframeSpawn(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 INCLUDE_ASM("ui/uiscreen", parseObjectAnim__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // Starts the packet's animation on its object from the keyframe's frame.
-void cUIScreen::parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseObjectAnim(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     tUIKCPObjectAnim* objectAnim = static_cast<tUIKCPObjectAnim*>(pKCP);
     cUIThing* thing = getObjectByHashName(objectAnim->mObjectHashID);
     if (thing) {
         cUIAnimation* anim = getEngine()->getAnimBank()->getAnimationByHashName(objectAnim->mAnimHashID);
         if (anim) {
-            thing->playAnimation(anim, objectAnim->mPlayback, pHeader->mFrameNumber, false);
+            thing->playAnimation(anim, objectAnim->mPlayback, pFrame->mFrameNumber, false);
         }
     }
 }
@@ -285,7 +285,7 @@ void cUIScreen::parseObjectAnim(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUITh
 
 INCLUDE_ASM("ui/uiscreen", parseObjectSetPos__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
-void cUIScreen::parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseObjectSetPos(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     tUIKCPObjectSetPos* setPos = static_cast<tUIKCPObjectSetPos*>(pKCP);
     cUIThing* thing = getObjectByHashName(setPos->mObjectHashID);
@@ -299,7 +299,7 @@ void cUIScreen::parseObjectSetPos(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUI
 INCLUDE_ASM("ui/uiscreen", parseObjectVisible__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // Not used on the PS2.
-void cUIScreen::parseObjectVisible(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseObjectVisible(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
 }
 #endif
@@ -307,7 +307,7 @@ void cUIScreen::parseObjectVisible(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cU
 INCLUDE_ASM("ui/uiscreen", parseEventAudio__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // Not used on the PS2.
-void cUIScreen::parseEventAudio(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseEventAudio(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
 }
 #endif
@@ -315,7 +315,7 @@ void cUIScreen::parseEventAudio(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUITh
 INCLUDE_ASM("ui/uiscreen", parseEventTrigger__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // Offers the event to the parent state first, then to the game's custom interface.
-void cUIScreen::parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseEventTrigger(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     tUIKCPEventTrigger* trigger = static_cast<tUIKCPEventTrigger*>(pKCP);
     if (!getParentState()->onScreenEvent(this, trigger->mEvent)) {
@@ -329,7 +329,7 @@ void cUIScreen::parseEventTrigger(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUI
 
 INCLUDE_ASM("ui/uiscreen", parseScreenFocusGain__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
-void cUIScreen::parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseScreenFocusGain(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     if (mpState) {
         mpState->setMode(cUIState::kGAINFOCUS);
@@ -339,7 +339,7 @@ void cUIScreen::parseScreenFocusGain(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, 
 
 INCLUDE_ASM("ui/uiscreen", parseScreenFocusLose__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
-void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     mRootGroup.setFocus(false);
     if (mpState) {
@@ -351,14 +351,14 @@ void cUIScreen::parseScreenFocusLose(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, 
 INCLUDE_ASM("ui/uiscreen", parseScreenStart__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
 // Not used on the PS2.
-void cUIScreen::parseScreenStart(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseScreenStart(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
 }
 #endif
 
 INCLUDE_ASM("ui/uiscreen", parseScreenEnd__9cUIScreenP14tUIFrameHeaderP10tUIKCPBaseP9cUIThread);
 #ifdef SKIP_ASM
-void cUIScreen::parseScreenEnd(tUIFrameHeader* pHeader, tUIKCPBase* pKCP, cUIThread* pThread)
+void cUIScreen::parseScreenEnd(tUIFrameHeader* pFrame, tUIKCPBase* pKCP, cUIThread* pThread)
 {
     pThread->setActive(false);
     if (mpState) {
@@ -372,21 +372,21 @@ INCLUDE_ASM("ui/uiscreen", createAllObjects__9cUIScreen);
 // Makes the screen's objects from its object block (records of varying size), then tells the state about each.
 void cUIScreen::createAllObjects()
 {
-    tUIBaseObject* data = reinterpret_cast<tUIBaseObject*>(mpObjectBlock + 1);
+    tUIBaseObject* pObject = reinterpret_cast<tUIBaseObject*>(mpObjectBlock + 1);
     if (mpObjectBlock->mNumObjects) {
         mppObjectList = new ("UIScreenObjs", 0x20000000, 0) cUIThing*[mpObjectBlock->mNumObjects];
         MEM_fill(mppObjectList, 0, mpObjectBlock->mNumObjects * sizeof(cUIThing*));
     }
 
-    cUIThing** list = mppObjectList;
+    cUIThing** pObjectPtr = mppObjectList;
     for (unsigned int i = 0; i < mpObjectBlock->mNumObjects; i++) {
-        cUIThing* thing = createObjectByStruct(data);
+        cUIThing* thing = createObjectByStruct(pObject);
         if (thing) {
-            *list++ = thing;
-            thing->setHashName(data->mHashID);
+            *pObjectPtr++ = thing;
+            thing->setHashName(pObject->mHashID);
             rootGroupPushBack(thing);
         }
-        data = reinterpret_cast<tUIBaseObject*>(reinterpret_cast<char*>(data) + data->mByteSize);
+        pObject = reinterpret_cast<tUIBaseObject*>(reinterpret_cast<char*>(pObject) + pObject->mByteSize);
     }
 
     for (unsigned int j = 0; j < mpObjectBlock->mNumObjects; j++) {
@@ -435,18 +435,18 @@ INCLUDE_ASM("ui/uiscreen", createObjectByStruct__9cUIScreenP13tUIBaseObject);
 #ifdef SKIP_ASM
 // Creates the UI thing a screen-data record describes. Groups, menus and text scrolls take the things their records
 // name as children; pairs, progress bars, scroll bars and sliders take theirs as parts.
-cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
+cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pObject)
 {
-    switch (pData->mTag) {
+    switch (pObject->mTag) {
     case 0x11: {
         cUIIcon* icon = new ("UIIcon", 0x20000000, 0) cUIIcon(this, 0);
-        icon->setUIData(pData);
+        icon->setUIData(pObject);
         return icon;
     }
     case 0x10: {
         cUIGroup* group = new ("cUIGroup", 0x20000000, 0) cUIGroup(this, 0);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
-        for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20); i++) {
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x24);
+        for (unsigned int i = 0; i < *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x20); i++) {
             cUIThing* thing = getObjectByHashName(*pHash);
             if (thing) {
                 thing->removeFromList();
@@ -455,18 +455,18 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
             }
             pHash++;
         }
-        group->setUIData(pData);
+        group->setUIData(pObject);
         return group;
     }
     case 0x12: {
         cUIListBox* listBox = new ("UIListBox", 0x20000000, 0) cUIListBox(this, 0);
-        listBox->setUIData(pData);
+        listBox->setUIData(pObject);
         return listBox;
     }
     case 0x13: {
         cUIMenu* menu = new ("UIMenu", 0x20000000, 0) cUIMenu(this, 0);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
-        for (unsigned int i = 0; i < *(reinterpret_cast<unsigned char*>(pData) + 0x20); i++) {
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x24);
+        for (unsigned int i = 0; i < *(reinterpret_cast<unsigned char*>(pObject) + 0x20); i++) {
             cUIThing* thing = getObjectByHashName(*pHash);
             if (thing) {
                 thing->removeFromList();
@@ -475,13 +475,13 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
             }
             pHash++;
         }
-        menu->setUIData(pData);
+        menu->setUIData(pObject);
         return menu;
     }
     case 0x15: {
         cUIPair* pair = new ("UIPair", 0x20000000, 0) cUIPair(this, 0);
-        pair->setUIData(pData);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        pair->setUIData(pObject);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x20);
         cUIThing* entry = getObjectByHashName(*pHash);
         if (entry) {
             entry->removeFromList();
@@ -500,8 +500,8 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
     }
     case 0x19: {
         cUIProgress* progress = new ("cUIProgress", 0x20000000, 0) cUIProgress(this, 0);
-        progress->setUIData(pData);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        progress->setUIData(pObject);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x20);
         cUIThing* background = getObjectByHashName(pHash[0]);
         if (background) {
             background->removeFromList();
@@ -518,8 +518,8 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
     }
     case 0x21: {
         cUIScrollBar* scrollBar = new ("cUIScroll", 0x20000000, 0) cUIScrollBar(this, 0);
-        scrollBar->setUIData(pData);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x20);
+        scrollBar->setUIData(pObject);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x20);
         cUIThing* background = getObjectByHashName(pHash[0]);
         if (background) {
             background->removeFromList();
@@ -536,8 +536,8 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
     }
     case 0x16: {
         cUISlider* slider = new ("cUISlider", 0x20000000, 0) cUISlider(this, 0);
-        slider->setUIData(pData);
-        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pData) + 0x24);
+        slider->setUIData(pObject);
+        unsigned int* pHash = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x24);
         cUIThing* background = getObjectByHashName(pHash[0]);
         if (background) {
             background->removeFromList();
@@ -554,11 +554,11 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
     }
     case 0x17: {
         cUIText* text = new ("UIText", 0x20000000, 0) cUIText(this, 0);
-        text->setUIData(pData);
+        text->setUIData(pObject);
         return text;
     }
     case 0x20: {
-        tUITextScroll* pScrollData = reinterpret_cast<tUITextScroll*>(pData);
+        tUITextScroll* pScrollData = reinterpret_cast<tUITextScroll*>(pObject);
         cUITextScroll* textScroll = new ("cUITextScroll", 0x20000000, 0) cUITextScroll(this, 0);
         unsigned int* pHash = reinterpret_cast<unsigned int*>(pScrollData + 1);
         for (unsigned int i = 0; i < pScrollData->mNumItems; i++) {
@@ -570,12 +570,12 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
             }
             pHash++;
         }
-        textScroll->setUIData(pData);
+        textScroll->setUIData(pObject);
         return textScroll;
     }
     case 0x18: {
         cUIVector* vector = new ("UIVector", 0x20000000, 0) cUIVector(this, 0);
-        vector->setUIData(pData);
+        vector->setUIData(pObject);
         return vector;
     }
     }
@@ -585,9 +585,9 @@ cUIThing* cUIScreen::createObjectByStruct(tUIBaseObject* pData)
 
 INCLUDE_ASM("ui/uiscreen", onInput__9cUIScreenPC8cUIInput);
 #ifdef SKIP_ASM
-bool cUIScreen::onInput(const cUIInput* input)
+bool cUIScreen::onInput(const cUIInput* pInput)
 {
-    return mRootGroup.cUIGroup::onInput(input);
+    return mRootGroup.cUIGroup::onInput(pInput);
 }
 #endif
 

@@ -29,8 +29,8 @@ public:
 // An animated moving object. Size 0x50 on the PS2; only the members used by decompiled code are declared.
 class cAnimNode : public cAnimNodeState, public cMoveNode {
 public:
-    cAnimNode(const int id, tObjNodeType type, tInstanceRecord* instance, bool forceVisible);
-    cAnimNode(const int id, cBxReplayFrame* data);
+    cAnimNode(const int bucket, tObjNodeType type, tInstanceRecord* pInstance, bool forceVisible);
+    cAnimNode(const int bucket, cBxReplayFrame* data);
     virtual ~cAnimNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual int frameUpdateEvent(float frame);
@@ -38,7 +38,7 @@ public:
     virtual bool hasAnimMats() const;
     virtual const t4Matrix* getAnimMats();
     virtual float getAnimFrame() const;
-    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* mats);
+    virtual void makeAnimMats(const t4Matrix* root, t4Matrix* animMats);
 
     // PSP inline.
     void clearFrameEvent()
@@ -49,12 +49,12 @@ public:
     virtual void updateRootTransform();
     virtual void cacheFrame(); // vtable slot 52
     virtual float getAnimSpeed(); // vtable slot 53
-    t4Matrix* getAnimMat(int index);
+    t4Matrix* getAnimMat(int i);
     void setAnimMeshCache();
-    void calcPosition(tInstanceRecord* instance, int mesh, t4Vector& position);
+    void calcPosition(tInstanceRecord* inst, int mesh, t4Vector& pos);
     void updateMeshVelocity();
-    const t4Matrix* getFrameMat(int index) const; // PSP name
-    void updateIntersectInfo(tIntersectInfo& info);
+    const t4Matrix* getFrameMat(int animmat) const; // PSP name
+    void updateIntersectInfo(tIntersectInfo& intInfo);
     bool frameUpdate();
 
     /* 0x40 */ int NumAnimMeshes;
@@ -93,12 +93,12 @@ inline const t4Matrix* cAnimNode::getAnimMats()
     return AnimMats;
 }
 
-inline t4Matrix* cAnimNode::getAnimMat(int index)
+inline t4Matrix* cAnimNode::getAnimMat(int i)
 {
     if (isRootTransformDirty()) {
         updateRootTransform();
     }
-    return &AnimMats[index];
+    return &AnimMats[i];
 }
 
 #endif /* OBJECT_ANIMNODE_H */

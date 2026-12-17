@@ -16,9 +16,9 @@ struct tFreeBlock {
 // Script memory, carved into free blocks.
 class cScriptHeap {
 public:
-    cScriptHeap(char* heap, int heapSize);
+    cScriptHeap(char* pHeap, int heapSize);
     char* AllocMem(unsigned int size);
-    void FreeMem(char* memory);
+    void FreeMem(char* pMem);
 
     /* 0x0 */ char* mpHeap;
     /* 0x4 */ int mHeapSize;
@@ -53,9 +53,9 @@ struct tScriptMainNode : public cScriptMemOp {
 // The in-game sequencer that runs script players. Only what decompiled code uses is declared.
 class cInSeq {
 public:
-    cInSeq(char* heap, unsigned int heapSize, int maxScripts, cInSeqComm* comm);
+    cInSeq(char* pHeap, unsigned int heapSize, int maxScripts, cInSeqComm* pCommInterface);
     ~cInSeq();
-    int ReadyPlayer(const char* script);
+    int ReadyPlayer(const char* pScriptData);
     void RecyclePlayer(int playerID);
     void UpdateFrame();
     void Play(int playerID, bool loopScript);

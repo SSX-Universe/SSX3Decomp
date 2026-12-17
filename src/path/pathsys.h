@@ -39,8 +39,8 @@ struct tPathStartpoint {
 class cAIPath : public cPath {
 public:
     virtual void populateDataWithDefaults();
-    virtual void populateData(char* data, int type, int size);
-    t4Vector getResetPos(float& dist) const; // PSP name
+    virtual void populateData(char* p, int id, int size);
+    t4Vector getResetPos(float& param) const; // PSP name
     bool isResetPermitted(float dist) const; // PSP name (psp_class order: right after getResetPos)
     int getPathAttributes() const;
     int getIsResetPath() const;
@@ -76,18 +76,18 @@ inline int SpeedLimitConvert(int limit)
 
 // Unpacks an AI path's attribute word (PSP inline): a speed (bits 10 up, in tens), the speed rule (bits 4-6),
 // the speed limit code (bits 7-9) and the easy, medium, hard and shortcut flags (bits 3 to 0).
-inline void decodePathAttributes(int attributes, int& speed, int& speedRule, int& speedLimit, bool& isEasy,
+inline void decodePathAttributes(int arg, int& score, int& speedtype, int& speedlimit, bool& isEasy,
                                  bool& isMedium, bool& isHard, bool& isShortcut)
 {
-    speed = (attributes >> 10) * 10;
-    speedLimit = (attributes >> 7) & 7;
-    speedRule = (attributes >> 4) & 7;
-    isEasy = (attributes >> 3) & 1;
-    isMedium = (attributes >> 2) & 1;
-    isHard = (attributes >> 1) & 1;
-    isShortcut = attributes & 1;
-    if (speedLimit >= 9) {
-        speedLimit = 0;
+    score = (arg >> 10) * 10;
+    speedlimit = (arg >> 7) & 7;
+    speedtype = (arg >> 4) & 7;
+    isEasy = (arg >> 3) & 1;
+    isMedium = (arg >> 2) & 1;
+    isHard = (arg >> 1) & 1;
+    isShortcut = arg & 1;
+    if (speedlimit >= 9) {
+        speedlimit = 0;
     }
 }
 
@@ -95,10 +95,10 @@ inline void decodePathAttributes(int attributes, int& speed, int& speedRule, int
 class cTrackPath : public cPath {
 public:
     // Distances on the track path run back from the finish (BaseDistanceLeft); these overrides turn them around.
-    virtual int getEventsInRange(float start, float end, tPathEventNode* events, int maxEvents);
-    virtual bool isForkInPath(float start, float end);
+    virtual int getEventsInRange(float ldist, float hdist, tPathEventNode* events, int maxEvents);
+    virtual bool isForkInPath(float ldist, float hdist);
     virtual void populateDataWithDefaults();
-    virtual void populateData(char* data, int type, int size);
+    virtual void populateData(char* p, int id, int size);
     float getBaseDistanceLeft() const;
     float getFinishLineParam(); // PSP name; -1 when the path has no finish line
 
@@ -118,28 +118,28 @@ public:
     tPathStartpoint* getStartpoint(tPathStartType type, int arg) const;
     bool isStartpoint(tPathStartType type, int arg) const;
     void purgePaths();
-    void loadPaths(const char* fileName);
+    void loadPaths(const char* fn);
     void removeInjectedPathFile();
     bool isPathfileLoaded();
     // Loads the AI and track paths of another path file over the current ones.
     void appendPaths(const char* fileName);
-    tPathStartpoint* getStartpointByIndex(int index);
+    tPathStartpoint* getStartpointByIndex(int arg);
     // The nearest session start point offered at the current location: its argument, or -1.
-    int getNearestSessionPoint(t3Vector& position) const;
-    bool loadInjectedPaths(char* data);
+    int getNearestSessionPoint(t3Vector& pos) const;
+    bool loadInjectedPaths(char* p);
     void resolvePaths();
-    int loadStartpoints(char* data);
-    int loadCheckpoints(char* data);
-    int loadTrackPaths(char* data);
-    int loadAIPaths(char* data);
+    int loadStartpoints(char* p);
+    int loadCheckpoints(char* p);
+    int loadTrackPaths(char* p);
+    int loadAIPaths(char* p);
     cAIPath* getAIPath(int index);
     cTrackPath* getTrackPath(int index);
     int getTrackPathIndex(const cTrackPath* path) const;
     int getAIPathIndex(const cAIPath* path) const;
-    int getNearAIPaths(const t4Vector& position, cAIPath** paths, int maxListLen, bool resetOnly) const;
-    int getNearResetPaths(const t4Vector& position, cAIPath** paths, int maxListLen) const;
+    int getNearAIPaths(const t4Vector& pos, cAIPath** pathList, int maxListLen, bool onlyResetPaths) const;
+    int getNearResetPaths(const t4Vector& pos, cAIPath** pathList, int maxListLen) const;
     // Fills paths with up to maxListLen track paths: first those position is within, then the nearest others.
-    int getNearTrackPaths(const t4Vector& position, cTrackPath** paths, int maxListLen) const;
+    int getNearTrackPaths(const t4Vector& pos, cTrackPath** pathList, int maxListLen) const;
 
     /* 0x00 */ int NumStartpoints;
     /* 0x04 */ tPathStartpoint* Startpoints;
@@ -158,7 +158,7 @@ extern cPathSys gPaths;
 struct t3Vector;
 
 // Copy a value out of path data.
-void pathREAD_t3Vector(t3Vector* dest, const char* src);
+void pathREAD_t3Vector(t3Vector* dest, const char* srcVect);
 void pathREAD_tInt32(int* dest, const char* src);
 void pathREAD_float(float* dest, const char* src);
 

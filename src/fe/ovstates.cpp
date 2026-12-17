@@ -172,13 +172,13 @@ bool cOVState::onUpdate_HandleIncomingChat()
 INCLUDE_ASM("fe/ovstates", onWidgetEvent__8cOVStateP8cUIThingUi);
 #ifdef SKIP_ASM
 // Passes the widget event on to the game's current state.
-void cOVState::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVState::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     cGame* game = SSXApp->getGame();
     if (game) {
         cGameState* state = game->getCurrentStateInstance();
         if (state) {
-            state->onWidgetEvent(widget, event);
+            state->onWidgetEvent(pWidget, Event);
         }
     }
 }
@@ -187,11 +187,11 @@ void cOVState::onWidgetEvent(cUIThing* widget, unsigned int event)
 INCLUDE_ASM("fe/ovstates", triggerTextFade__8cOVStatePcT1);
 #ifdef SKIP_ASM
 // Plays the named animation once on the named screen object.
-void cOVState::triggerTextFade(char* pTextName, char* pAnimName)
+void cOVState::triggerTextFade(char* objName, char* animName)
 {
-    cUIThing* pThing = mpScreen->getObjectByHashName(GetHashValue32(pTextName));
+    cUIThing* pThing = mpScreen->getObjectByHashName(GetHashValue32(objName));
     if (pThing) {
-        cUIAnimation* pAnim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(pAnimName));
+        cUIAnimation* pAnim = getEngine()->getAnimBank()->getAnimationByHashName(GetHashValue32(animName));
         if (pAnim) {
             pThing->playAnimation(pAnim, 3, 0, false);
         }
@@ -963,14 +963,14 @@ void cOVTemplate_Dialog::onCreateScreen()
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__18cOVTemplate_DialogP8cUIThing);
 #ifdef SKIP_ASM
 // Selects the second choice of the dialog's menu, or the first for dialog type 6.
-void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
+void cOVTemplate_Dialog::onWidgetCreate(cUIThing* pWidget)
 {
-    unsigned int hashName = widget->mHashName;
+    unsigned int hashName = pWidget->mHashName;
     if (hashName == GetHashValue32("Menu0000")) {
         if (mDialogType == 6) {
-            static_cast<cUIMenu*>(widget)->setSelectedByIndex(0);
+            static_cast<cUIMenu*>(pWidget)->setSelectedByIndex(0);
         } else {
-            static_cast<cUIMenu*>(widget)->setSelectedByIndex(1);
+            static_cast<cUIMenu*>(pWidget)->setSelectedByIndex(1);
         }
     }
 }
@@ -979,9 +979,9 @@ void cOVTemplate_Dialog::onWidgetCreate(cUIThing* widget)
 INCLUDE_ASM("fe/ovstates", onWidgetMenu__18cOVTemplate_DialogP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Events 8 and 9 are handled (0x100); the others get cUIState::onWidgetMenu's result (inline).
-int cOVTemplate_Dialog::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVTemplate_Dialog::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    switch (event) {
+    switch (Event) {
     case cUIMenu::kONOPTION:
     case cUIMenu::kONMISC:
         return cUIThing::kDEFAULTFRAMEJUMP;
@@ -997,19 +997,19 @@ INCLUDE_ASM("fe/ovstates", onWidgetEvent__18cOVTemplate_DialogP8cUIThingUi);
 // 0x1D, 3 quits the local mission, 4 switches to free ride at the start point, 5 makes the rider quit the event
 // and 6 opens the profile save. No (misc data 1) closes the dialog, or quits without saving for type 6; back
 // closes it unless it is type 6.
-void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
+void cOVTemplate_Dialog::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
     cBE::getBE()->getInterface(kInt_Newrace);
-    if (widget == 0) {
+    if (pWidget == 0) {
         return;
     }
-    switch (event) {
+    switch (Event) {
     case 5: {
         int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
         if (frame != 0xFFFF) {
             mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
         }
-        switch (widget->getMiscData()) {
+        switch (pWidget->getMiscData()) {
         case 0:
             mRemovePDA = true;
             switch (mDialogType) {
@@ -1134,7 +1134,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
         break;
     }
     case 6:
-        if (mDialogType != event) {
+        if (mDialogType != Event) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("TransitionOut"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1212,19 +1212,19 @@ void cOVState_REPLAY::onCreateScreen()
 INCLUDE_ASM("fe/ovstates", onWidgetCreate__15cOVState_REPLAYP8cUIThing);
 #ifdef SKIP_ASM
 // Tags the three replay widgets; a loaded replay's first one is also turned off and hidden.
-void cOVState_REPLAY::onWidgetCreate(cUIThing* thing)
+void cOVState_REPLAY::onWidgetCreate(cUIThing* pWidget)
 {
-    if (thing->getHashName() == GetHashValue32("option_savereplay")) {
-        thing->setMiscData(0);
+    if (pWidget->getHashName() == GetHashValue32("option_savereplay")) {
+        pWidget->setMiscData(0);
         if (SSXApp->getGame()->getReplay()->Loaded) {
-            thing->setEnabled(false);
-            thing->setStatic(true);
-            thing->setVisible(false);
+            pWidget->setEnabled(false);
+            pWidget->setStatic(true);
+            pWidget->setVisible(false);
         }
-    } else if (thing->getHashName() == GetHashValue32("option_exitreplay")) {
-        thing->setMiscData(1);
-    } else if (thing->getHashName() == GetHashValue32("option_continue")) {
-        thing->setMiscData(2);
+    } else if (pWidget->getHashName() == GetHashValue32("option_exitreplay")) {
+        pWidget->setMiscData(1);
+    } else if (pWidget->getHashName() == GetHashValue32("option_continue")) {
+        pWidget->setMiscData(2);
     }
 }
 #endif
@@ -1233,10 +1233,10 @@ INCLUDE_ASM("fe/ovstates", onWidgetMenu__15cOVState_REPLAYP7cUIMenuUiUi);
 #ifdef SKIP_ASM
 // Menu events 2-5 get cUIState::onWidgetMenu's result while the popup menu is up. The PSP build calls it;
 // retail has it inlined (it only returns 0x101).
-int cOVState_REPLAY::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value)
+int cOVState_REPLAY::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
     if (mShowPopupMenu) {
-        if (event >= 2 && event <= 5) {
+        if (Event >= 2 && Event <= 5) {
             return defaultWidgetMenuResult();
         }
     }
@@ -1251,31 +1251,31 @@ INCLUDE_ASM("fe/ovstates", onInputBegin__15cOVState_REPLAYP8cUIInput);
 // line button shows or hides the time line, and Start opens the popup menu. With it open, Cross runs the selected
 // entry (0 save the replay, 1 exit, 2 continue) and Triangle closes it. A loaded replay's menu can't reach the
 // (hidden) save entry. Returns true when handled here, false while the menu is open, else the replay's input.
-bool cOVState_REPLAY::onInputBegin(cUIInput* input)
+bool cOVState_REPLAY::onInputBegin(cUIInput* pInput)
 {
     cUISoundInterface* sound = &gUISoundNull;
     cUISoundInterface* engineSound = getEngine()->mpSound;
     if (engineSound) {
         sound = engineSound;
     }
-    if (input->getPadNum() != SSXApp->getGame()->getReplay()->PadNum) {
+    if (pInput->getPadNum() != SSXApp->getGame()->getReplay()->PadNum) {
         return true;
     }
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayMenuUp)) {
+    if (!mShowPopupMenu && SSXApp->getInput(pInput->getPadNum())->getState(kIS_ReplayMenuUp)) {
         if (mBottom_y == mMaxBottom_y || mBottom_ydiff == 4) {
             sound->playSound(2);
         }
         mBottom_ydiff = -4;
         return true;
     }
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayMenuDown)) {
+    if (!mShowPopupMenu && SSXApp->getInput(pInput->getPadNum())->getState(kIS_ReplayMenuDown)) {
         if (mBottom_y == mMinBottom_y || mBottom_ydiff == -4) {
             sound->playSound(2);
         }
         mBottom_ydiff = 4;
         return true;
     }
-    if (input->isStart() && !mShowPopupMenu) {
+    if (pInput->isStart() && !mShowPopupMenu) {
         sound->playSound(6);
         cPauseState::push(kPauseState_Menu);
         mShowPopupMenu = true;
@@ -1283,7 +1283,7 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         menu->mDisableDirSound = false;
         return true;
     }
-    if (mShowPopupMenu && input->isNext()) {
+    if (mShowPopupMenu && pInput->isNext()) {
         sound->playSound(6);
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
         switch (menu->getSelected()->getMiscData()) {
@@ -1315,7 +1315,7 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         }
         return true;
     }
-    if (mShowPopupMenu && input->isPrevious()) {
+    if (mShowPopupMenu && pInput->isPrevious()) {
         sound->playSound(3);
         cPauseState::pop();
         mShowPopupMenu = false;
@@ -1323,7 +1323,7 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         menu->mDisableDirSound = true;
         return true;
     }
-    if (!mShowPopupMenu && SSXApp->getInput(input->getPadNum())->getState(kIS_ReplayTimeLine)) {
+    if (!mShowPopupMenu && SSXApp->getInput(pInput->getPadNum())->getState(kIS_ReplayTimeLine)) {
         sound->playSound(6);
         mTimeLineHidden = !mTimeLineHidden;
         if (mTimeLineHidden) {
@@ -1337,12 +1337,12 @@ bool cOVState_REPLAY::onInputBegin(cUIInput* input)
         }
         return true;
     }
-    if (input->isUp()) {
+    if (pInput->isUp()) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
         if (menu && mLoaded && menu->mScrollItemCurrent == 1) {
             return true;
         }
-    } else if (input->isDown()) {
+    } else if (pInput->isDown()) {
         cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("ReplayMenu")));
         if (menu && mLoaded && menu->mScrollItemCurrent == 2) {
             return true;
@@ -1432,8 +1432,8 @@ INCLUDE_ASM("fe/ovstates", setupCameraName__15cOVState_REPLAY);
 // Labels the replay camera in use.
 void cOVState_REPLAY::setupCameraName()
 {
-    cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("camera")));
-    if (text != 0) {
+    cUIText* pText = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("camera")));
+    if (pText != 0) {
         char name[16];
         switch (SSXApp->getGame()->getReplay()->CurrentReplayCamIndex) {
         case 0:
@@ -1467,7 +1467,7 @@ void cOVState_REPLAY::setupCameraName()
             sprintf(name, "%d", SSXApp->getGame()->getReplay()->CurrentReplayCamIndex + 1);
             break;
         }
-        text->setAsciiString(name);
+        pText->setAsciiString(name);
     }
 }
 #endif
@@ -1477,12 +1477,12 @@ INCLUDE_ASM("fe/ovstates", setupTicker__15cOVState_REPLAY);
 // Slides the "percentcomplete" marker along with replay playback.
 void cOVState_REPLAY::setupTicker()
 {
-    cUIThing* ticker = mpScreen->getObjectByHashName(GetHashValue32("percentcomplete"));
-    if (ticker != 0) {
+    cUIThing* pThing = mpScreen->getObjectByHashName(GetHashValue32("percentcomplete"));
+    if (pThing != 0) {
         t3Vector pos;
-        ticker->getPosition(pos);
+        pThing->getPosition(pos);
         pos.x = SSXApp->getGame()->getReplay()->getPlaybackPercent() * 315.0f + 170.0f;
-        ticker->setPosition(pos);
+        pThing->setPosition(pos);
     }
 }
 #endif

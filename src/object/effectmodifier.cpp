@@ -13,29 +13,29 @@ int cHaloModifier::HaloCount = 0;
 INCLUDE_ASM("object/effectmodifier", add__11cEffectLinkP11cEffectLink);
 #ifdef SKIP_ASM
 // Inserts link right after this one.
-void cEffectLink::add(cEffectLink* link)
+void cEffectLink::add(cEffectLink* effect)
 {
     if (Next) {
-        Next->Prev = link;
+        Next->Prev = effect;
     }
-    link->Prev = this;
-    link->Next = Next;
-    Next = link;
+    effect->Prev = this;
+    effect->Next = Next;
+    Next = effect;
 }
 #endif
 
 INCLUDE_ASM("object/effectmodifier", append__11cEffectLinkP11cEffectLink);
 #ifdef SKIP_ASM
 // Adds the link at the end of the list.
-void cEffectLink::append(cEffectLink* link)
+void cEffectLink::append(cEffectLink* effect)
 {
-    cEffectLink* last = this;
-    while (last->Next) {
-        last = last->Next;
+    cEffectLink* link = this;
+    while (link->Next) {
+        link = link->Next;
     }
-    link->Next = 0;
-    link->Prev = last;
-    last->Next = link;
+    effect->Next = 0;
+    effect->Prev = link;
+    link->Next = effect;
 }
 #endif
 
@@ -56,11 +56,11 @@ void cEffectLink::unlink()
 
 INCLUDE_ASM("object/effectmodifier", __15cEffectModifierP15tInstanceRecord);
 #ifdef SKIP_ASM
-cEffectModifier::cEffectModifier(tInstanceRecord* instance)
+cEffectModifier::cEffectModifier(tInstanceRecord* inst)
 {
     Next = 0;
     Prev = 0;
-    Instance = instance;
+    Instance = inst;
     EffectCount++;
 }
 #endif
@@ -94,9 +94,9 @@ void cEffectModifier::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/effectmodifier", __17cParticleModifierP13tParticleDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-cParticleModifier::cParticleModifier(tParticleData* data, tInstanceRecord* instance) : cEffectModifier(instance)
+cParticleModifier::cParticleModifier(tParticleData* pdata, tInstanceRecord* inst) : cEffectModifier(inst)
 {
-    ParticleData = data;
+    ParticleData = pdata;
     if (Instance->m_pActiveNode) {
         Transform = *Instance->m_pActiveNode->getRootTransform();
     } else {
@@ -308,13 +308,13 @@ void cDynamicParticleModifier::writeToReplayFrame(cBxReplayFrame* data)
 
 INCLUDE_ASM("object/effectmodifier", __13cHaloModifierRC12tAddHaloDataP15tInstanceRecord);
 #ifdef SKIP_ASM
-cHaloModifier::cHaloModifier(const tAddHaloData& data, tInstanceRecord* instance) : cEffectModifier(instance)
+cHaloModifier::cHaloModifier(const tAddHaloData& hdata, tInstanceRecord* inst) : cEffectModifier(inst)
 {
-    Type = data.Type;
-    Mesh = data.Mesh;
-    Color = t4Vector(data.ColourR, data.ColourG, data.ColourB, data.ColourA);
-    Radius = data.Radius;
-    Speed = data.Speed;
+    Type = hdata.Type;
+    Mesh = hdata.Mesh;
+    Color = t4Vector(hdata.ColourR, hdata.ColourG, hdata.ColourB, hdata.ColourA);
+    Radius = hdata.Radius;
+    Speed = hdata.Speed;
     Angle = 0.0f;
     HaloCount++;
 }

@@ -22,7 +22,7 @@ public:
     // Retail emits these and the vtable (0x0047D0E8) with main/gamerender (the end of the original game.cpp
     // unit), so they're defined there.
     virtual ~cGenericStreamPause();
-    virtual bool StreamFocusRender(bool render);
+    virtual bool StreamFocusRender(bool bStreamReady);
     virtual bool Flush();
 };
 
@@ -34,9 +34,9 @@ inline cGenericStreamPause::~cGenericStreamPause()
 {
 }
 
-inline bool cGenericStreamPause::StreamFocusRender(bool render)
+inline bool cGenericStreamPause::StreamFocusRender(bool bStreamReady)
 {
-    return render;
+    return bStreamReady;
 }
 
 inline bool cGenericStreamPause::Flush()

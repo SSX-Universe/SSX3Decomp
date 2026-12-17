@@ -25,16 +25,16 @@ INCLUDE_ASM("snd/cmn/stagpat", SNDBANKI_playtimbre__FiiPvP11SNDPLAYOPTSP15SNDIPA
 #ifdef SKIP_ASM
 // Sets a channel up for one timbre and starts it, trying each render mode of the patch until one plays.
 // Returns the handle, or -9.
-int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch,
-                        int keynum, int velocity, int detune)
+int SNDBANKI_playtimbre(int bhandle, int patnum, void* psampledata, SNDPLAYOPTS* pspo, SNDIPATCHHEADER* pph,
+                        int keynum, int velocity, int masterranddetune)
 {
     int first;
     int end;
     int handle = -9;
     int index = 0;
-    int vol = options->vol;
-    int bend = options->bend;
-    int fxlevel = options->fxlevel0;
+    int vol = pspo->vol;
+    int bend = pspo->bend;
+    int fxlevel = pspo->fxlevel0;
     int rendermode;
     int i;
     int done = 0;
@@ -42,17 +42,17 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
     // The PSP debug build has this loop: a done flag that nothing sets, left by break or return. It keeps
     // retail's registers (0x7F in a saved register, &index formed at each call).
     while (!done) {
-        rendermode = SNDI_validrendermode(&index, patch);
+        rendermode = SNDI_validrendermode(&index, pph);
         if (rendermode == 0) {
             break;
         }
         SNDPLATFORM_getvoicerange(rendermode, &first, &end);
-        int voice = SNDVOICEI_alloc(patch->numchan, patch->priority, &handle, first, end);
+        int voice = SNDVOICEI_alloc(pph->numchan, pph->priority, &handle, first, end);
         if (voice >= 0) {
             CHANPUB* chan = &sndgs.chan[voice];
-            int pan = patch->pan;
-            if (patch->randpan != 0) {
-                pan += randrange(patch->randpan);
+            int pan = pph->pan;
+            if (pph->randpan != 0) {
+                pan += randrange(pph->randpan);
                 if (pan < 0) {
                     pan = 0;
                 } else if (pan > 0x7F) {
@@ -60,21 +60,21 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
                 }
             }
             chan->builtinazimuth = SNDI_pantoazimuth(pan);
-            chan->initialdetune = patch->detune;
-            chan->initialdetune -= (patch->basekey - keynum) * 100;
-            if (detune != 0) {
-                chan->initialdetune += detune;
+            chan->initialdetune = pph->detune;
+            chan->initialdetune -= (pph->basekey - keynum) * 100;
+            if (masterranddetune != 0) {
+                chan->initialdetune += masterranddetune;
             }
-            if (patch->randdetune != 0) {
-                chan->initialdetune += randrange(patch->randdetune);
+            if (pph->randdetune != 0) {
+                chan->initialdetune += randrange(pph->randdetune);
             }
-            chan->pvoltable = patch->pvoltable;
-            chan->pbendtable = patch->pbendtable;
+            chan->pvoltable = pph->pvoltable;
+            chan->pbendtable = pph->pbendtable;
             chan->programmedVol = vol << 16;
             chan->fadePer100Hz = 0;
-            int level = patch->vol;
-            if (patch->randvol != 0) {
-                level += randrange(patch->randvol);
+            int level = pph->vol;
+            if (pph->randvol != 0) {
+                level += randrange(pph->randvol);
             }
             if (level > 0x7F) {
                 level = 0x7F;
@@ -83,60 +83,60 @@ int SNDBANKI_playtimbre(int bhandle, int patnum, void* bank, SNDPLAYOPTS* option
                 level = 0;
             }
             chan->builtinvol = level * velocity / 127;
-            chan->bendrange = patch->bendrange * 100;
+            chan->bendrange = pph->bendrange * 100;
             chan->pitchbend = bend;
-            chan->paenvelope = patch->penvelope;
-            chan->envvol = patch->initialenvvol << 16;
+            chan->paenvelope = pph->penvelope;
+            chan->envvol = pph->initialenvvol << 16;
             chan->curenvelope = 0;
-            chan->numenvelopes = patch->numenvelopes;
-            chan->releaseenvelope = patch->releaseenvelope;
+            chan->numenvelopes = pph->numenvelopes;
+            chan->releaseenvelope = pph->releaseenvelope;
             chan->envduration = chan->paenvelope->duration;
             if (chan->envduration < 0) {
                 chan->envduration = 0x7FFFFFFF;
             }
             chan->envpertick = ((chan->paenvelope->targetvol << 16) - chan->envvol) / chan->envduration;
-            chan->pvollfo = patch->plfovol;
-            chan->ppitchlfo = patch->plfopitch;
-            chan->vollfolength = patch->lfovollength;
-            chan->pitchlfolength = patch->lfopitchlength;
-            chan->pitchlfodepth = patch->lfopitchdepth;
-            if (patch->lfovolrand != 0) {
-                chan->curvollfoentry = iSNDrandom() % patch->lfovolrand;
+            chan->pvollfo = pph->plfovol;
+            chan->ppitchlfo = pph->plfopitch;
+            chan->vollfolength = pph->lfovollength;
+            chan->pitchlfolength = pph->lfopitchlength;
+            chan->pitchlfodepth = pph->lfopitchdepth;
+            if (pph->lfovolrand != 0) {
+                chan->curvollfoentry = iSNDrandom() % pph->lfovolrand;
             } else {
                 chan->curvollfoentry = 0;
             }
-            if (patch->lfopitchrand != 0) {
-                chan->curpitchlfoentry = iSNDrandom() % patch->lfopitchlength;
+            if (pph->lfopitchrand != 0) {
+                chan->curpitchlfoentry = iSNDrandom() % pph->lfopitchlength;
             } else {
                 chan->curpitchlfoentry = 0;
             }
-            chan->timemult = options->timemult;
-            chan->progpitch = options->pitchmult;
+            chan->timemult = pspo->timemult;
+            chan->progpitch = pspo->pitchmult;
             chan->detunepitch = 0;
             iSNDcalcpitch(voice);
             chan->bhandle = bhandle;
             chan->patnum = patnum;
-            chan->azimuth = chan->builtinazimuth + options->azimuth;
-            chan->elevation = options->elevation;
-            chan->sustainend = patch->sustainend;
-            chan->frames = patch->totalframes;
-            chan->samplerate = patch->samplerate;
-            chan->samplerep = patch->samplerep;
-            chan->numchan = patch->numchan;
+            chan->azimuth = chan->builtinazimuth + pspo->azimuth;
+            chan->elevation = pspo->elevation;
+            chan->sustainend = pph->sustainend;
+            chan->frames = pph->totalframes;
+            chan->samplerate = pph->samplerate;
+            chan->samplerep = pph->samplerep;
+            chan->numchan = pph->numchan;
             chan->rendermode = rendermode;
-            for (i = 0; i < patch->numchan; i++) {
-                chan->azimuthOffsets[i] = patch->azimuth[i];
+            for (i = 0; i < pph->numchan; i++) {
+                chan->azimuthOffsets[i] = pph->azimuth[i];
             }
-            chan->drylevel = options->drylevel;
-            chan->Unknown60[0] = patch->fxlevel0;
+            chan->drylevel = pspo->drylevel;
+            chan->Unknown60[0] = pph->fxlevel0;
             chan->progfxlevel[0] = fxlevel;
             SNDI_calcfxlevel(0, voice);
             iSNDcalcvol(voice);
-            if (SNDPLATFORM_playtimbre(patch, bank, voice, options->timemult, options->pad2, options->lowpasscutoff,
-                                       options->highpasscutoff) >= 0) {
+            if (SNDPLATFORM_playtimbre(pph, psampledata, voice, pspo->timemult, pspo->pad2, pspo->lowpasscutoff,
+                                       pspo->highpasscutoff) >= 0) {
                 return handle;
             }
-            for (i = 0; i < patch->numchan; i++) {
+            for (i = 0; i < pph->numchan; i++) {
                 SNDVOICEI_free(sndgs.chan[voice].voices[i]);
             }
             handle = -9;
@@ -150,7 +150,7 @@ INCLUDE_ASM("snd/cmn/stagpat", SNDBANKI_playpatch__FPvP11TAGGEDPATCHiiP11SNDPLAY
 #ifdef SKIP_ASM
 // Plays every timbre of a patch that takes the key and velocity. The ones still playing share a patch key,
 // the last being the master. Returns the last handle, or a negative error.
-int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options)
+int SNDBANKI_playpatch(void* psampledata, TAGGEDPATCH* ptp, int bhandle, int patnum, SNDPLAYOPTS* pspo)
 {
     SNDIPATCHHEADER header;
     int handles[12];
@@ -163,18 +163,18 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS
     int more;
     int voice;
 
-    if (patch == 0) {
+    if (ptp == 0) {
         return -8;
     }
-    if (bank == 0) {
-        bank = patch;
+    if (psampledata == 0) {
+        psampledata = ptp;
     }
-    patch++; // from here on the cursor over the timbres
-    int keynum = options->keynum;
-    int velocity = options->velocity;
+    ptp++; // from here on the cursor over the timbres
+    int keynum = pspo->keynum;
+    int velocity = pspo->velocity;
     int patchkey = SNDBANKI_findfreekey();
     do {
-        more = SNDI_parsetimbre(reinterpret_cast<void**>(&patch), &header);
+        more = SNDI_parsetimbre(reinterpret_cast<void**>(&ptp), &header);
         if (!randomized) {
             if (header.masterranddetune != 0) {
                 detune = randrange(header.masterranddetune);
@@ -183,7 +183,7 @@ int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS
         }
         if (velocity >= header.velmin && velocity <= header.velmax && keynum >= header.keymin &&
             keynum <= header.keymax) {
-            result = SNDBANKI_playtimbre(a, b, bank, options, &header, keynum, velocity, detune);
+            result = SNDBANKI_playtimbre(bhandle, patnum, psampledata, pspo, &header, keynum, velocity, detune);
             if (result < 0) {
                 goto stop;
             }

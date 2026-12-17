@@ -5,9 +5,9 @@ int lasthandle = 0;
 
 INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_isreserved__Fii);
 #ifdef SKIP_ASM
-int SNDVOICEI_isreserved(int voice, int count)
+int SNDVOICEI_isreserved(int voice, int voicesallocated)
 {
-    for (int i = 0; i < count; i++) {
+    for (int i = 0; i < voicesallocated; i++) {
         if (sndvoicereserved[i] == voice) {
             return 1;
         }
@@ -20,7 +20,7 @@ INCLUDE_ASM("snd/cmn/salloc", SNDVOICEI_alloc__FiiPiii);
 #ifdef SKIP_ASM
 // Takes numchan channels out of [first, end): free ones first, longest free first, then the lowest priority
 // ones. Returns the first channel and its new handle, or -9.
-int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
+int SNDVOICEI_alloc(int voicesneeded, int priority, int* phandle, int minvoicerange, int maxvoicerange)
 {
     int i;
     int found = 0;
@@ -30,17 +30,17 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
     int best;
     unsigned int oldest;
 
-    for (i = 0; i < numchan; i++) {
+    for (i = 0; i < voicesneeded; i++) {
         sndvoicereserved[i] = -1;
     }
     lasthandle += 0x100;
     if (lasthandle < 0) {
         lasthandle = 0;
     }
-    for (i = 0; i < numchan; i++) {
+    for (i = 0; i < voicesneeded; i++) {
         best = -1;
         oldest = 0xFFFFFFFF;
-        for (voice = first; voice < end; voice++) {
+        for (voice = minvoicerange; voice < maxvoicerange; voice++) {
             chan = &sndgs.chan[voice];
             if (chan->status == 0 && !SNDVOICEI_isreserved(voice, found)) {
                 if (chan->timestamp < oldest) {
@@ -53,14 +53,14 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
             sndvoicereserved[found++] = best;
         }
     }
-    for (i = found; i < numchan; i++) {
+    for (i = found; i < voicesneeded; i++) {
         int lowest = priority;
         if (!sndgs.sso.set.stealequalpriorityvoices) {
             lowest--;
         }
         best = -1;
         oldest = 0xFFFFFFFF;
-        for (voice = first; voice < end; voice++) {
+        for (voice = minvoicerange; voice < maxvoicerange; voice++) {
             if (!SNDVOICEI_isreserved(voice, found)) {
                 chan = &sndgs.chan[voice];
                 if (chan->priority <= 100) {
@@ -77,12 +77,12 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
         }
         if (best >= 0) {
             sndvoicereserved[found++] = best;
-            if (found >= numchan) {
+            if (found >= voicesneeded) {
                 break;
             }
         }
     }
-    if (found == numchan) {
+    if (found == voicesneeded) {
         int sorted;
         do {
             sorted = 1;
@@ -95,7 +95,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
                 }
             }
         } while (!sorted);
-        *handle = lasthandle | sndvoicereserved[0];
+        *phandle = lasthandle | sndvoicereserved[0];
         result = sndvoicereserved[0];
         for (i = 0; i < found; i++) {
             chan = &sndgs.chan[sndvoicereserved[i]];
@@ -110,7 +110,7 @@ int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end)
             chan->timestamp = sndgs.audiotick;
             chan->priority = priority;
         }
-        sndgs.chan[sndvoicereserved[0]].handle = *handle;
+        sndgs.chan[sndvoicereserved[0]].handle = *phandle;
         sndgs.chan[sndvoicereserved[0]].voices[0] = sndvoicereserved[0];
         sndgs.chan[sndvoicereserved[0]].masterchan = -1;
         for (i = 1; i < found; i++) {
@@ -182,8 +182,8 @@ int SNDVOICEI_get(int handle)
     if (handle < 0 || (voice = handle & 0xFF) >= sndgs.voicestotal) {
         return -8;
     }
-    CHANPUB* chan = &sndgs.chan[voice];
-    if (chan->status == 0 || chan->handle != handle) {
+    CHANPUB* pv = &sndgs.chan[voice];
+    if (pv->status == 0 || pv->handle != handle) {
         voice = -8;
     }
     return voice;

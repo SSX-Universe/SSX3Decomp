@@ -90,14 +90,14 @@ float cDetailSystem::m_XBoxMaxSize = 3.0f;
 
 INCLUDE_ASM("render/bxshadow", InitBones__13cPlayerShadowiiiiii);
 #ifdef SKIP_ASM
-void cPlayerShadow::InitBones(int bone0, int bone1, int bone2, int bone3, int bone4, int bone5)
+void cPlayerShadow::InitBones(int Head, int LHand, int RHand, int LFoot, int RFoot, int Hips)
 {
-    ShadowBone[0] = bone0;
-    ShadowBone[1] = bone1;
-    ShadowBone[2] = bone2;
-    ShadowBone[3] = bone3;
-    ShadowBone[4] = bone4;
-    ShadowBone[5] = bone5;
+    ShadowBone[0] = Head;
+    ShadowBone[1] = LHand;
+    ShadowBone[2] = RHand;
+    ShadowBone[3] = LFoot;
+    ShadowBone[4] = RFoot;
+    ShadowBone[5] = Hips;
 }
 #endif
 
@@ -131,14 +131,14 @@ static inline t4Vector rotate(const t4Matrix& m, const t4Vector& v)
 // asm-only kShadowBoundsMin/Max exception above (REVISIT).
 // Projects the shadow along lightDir onto a plane through pos: builds the light's view (mProjMat), fits it to the
 // tracked bones (ShadowBone) with a 70-unit margin, and builds the clip, UV and texel projections from it.
-void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
-                                              const t4Matrix* skelMatrices, const t4Vector* unknown)
+void cPlayerShadow::CalculateShadowProjection(const t3Vector& objPos, const t3Vector& objUp, const t3Vector& lightNorm,
+                                              const t4Matrix* pBones, const t4Vector* pHotSpot)
 {
-    mObjUp = !up;
-    mProjNorm = !lightDir;
+    mObjUp = !objUp;
+    mProjNorm = !lightNorm;
     // The PSP build moves the plane along the normal by a local distance that is always 0 (pos - norm * 0).
     float distance = 0.0f;
-    mProjPos = pos - t3Vector(distance, distance, distance);
+    mProjPos = objPos - t3Vector(distance, distance, distance);
     mProjD = -mProjNorm * mProjPos;
     if (mObjUp == mProjNorm || mObjUp == -mProjNorm) {
         mObjUp.x += 0.01f;
@@ -171,7 +171,7 @@ void cPlayerShadow::CalculateShadowProjection(const t3Vector& pos, const t3Vecto
     float maxY = -3.4028235e+38f;
     float maxZ = -3.4028235e+38f;
     for (int i = 0; i < 6; i++) {
-        t4Vector p = transform(mProjMat, skelMatrices[ShadowBone[i]].getOffset());
+        t4Vector p = transform(mProjMat, pBones[ShadowBone[i]].getOffset());
         if (p.x < minX) {
             minX = p.x;
         }

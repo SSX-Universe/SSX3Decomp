@@ -168,9 +168,9 @@ INCLUDE_ASM("sound/ssxAudio", __9cSSXAudioiii14eSOUNDDEF_MODE);
 // "CHAR", the character speech stream's name (small data, unnamed).
 extern char D_004A3568[];
 
-cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
-    : cSoundSys(mode), cBankManager(maxBanks, mode), cStreamSys(maxBanks, numStreams, mode),
-      cController(maxBanks, numStreams, mode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
+cSSXAudio::cSSXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode)
+    : cSoundSys(audioMode), cBankManager(MaxBanks, audioMode), cStreamSys(MaxBanks, MaxStreams, audioMode),
+      cController(MaxBanks, MaxStreams, audioMode), Unknown5728(0), Unknown572C(-1), Unknown5730(1.0f),
       Unknown5734(0), Unknown5740(0), Unknown5744(0), Unknown574C(0), Unknown5750(0), Unknown5754(0), Unknown5758(0),
       Unknown5764(-1), Unknown5768(0), Unknown576C(0), Unknown5770(0), Unknown5774(0), Unknown577C(0), Unknown5780(1),
       Unknown5784(0), Unknown5788(0), Unknown578C(0), mFirstTimeOnPeak(1), Unknown5794(1), Unknown5798(-1), Unknown5818(0),
@@ -182,7 +182,7 @@ cSSXAudio::cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode)
       mLastMix(-1), mAudioUpdateState(DEFAULT_UPDATE), mRMSDataFrameRate(60), mValidRMSData(0), mRMSStepFrame(1),
       mPlayIntroMovieWithDJ(1)
 {
-    mAudioMode = mode;
+    mAudioMode = audioMode;
     Unknown6250 = 0;
     for (int i = 0; i < keVolumeControl_Num; i++) {
         mDuckLevel[i] = 1.0f;
@@ -241,11 +241,11 @@ INCLUDE_ASM("sound/ssxAudio", SetMode__9cSSXAudio14eSOUNDDEF_MODE);
 #ifdef SKIP_ASM
 eSOUNDMANAGER_SETMODE cSSXAudio::SetMode(eSOUNDDEF_MODE mode)
 {
-    eSOUNDMANAGER_SETMODE result = GetStreamSys()->cSoundSys::SetMode(mode);
-    if (result == keSOUNDMANAGER_SETMODE_SUCCESS) {
+    eSOUNDMANAGER_SETMODE retVal = GetStreamSys()->cSoundSys::SetMode(mode);
+    if (retVal == keSOUNDMANAGER_SETMODE_SUCCESS) {
         mAudioMode = mode;
     }
-    return result;
+    return retVal;
 }
 #endif
 
@@ -293,33 +293,33 @@ INCLUDE_ASM("sound/ssxAudio", Calc3DPos__9cSSXAudioPC20cBankMonitorInstanceP11SN
 #ifdef SKIP_ASM
 // Sets a sound's azimuth and elevation from where it is relative to its viewport's camera, and returns its
 // squared distance in metres.
-float cSSXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts)
+float cSSXAudio::Calc3DPos(const cBankMonitorInstance* Inst, SNDPLAYOPTS* Opts)
 {
     if (!cAudioInterface::getApp()->InGame()) {
         return 1.0f;
     }
     cGame* game = cAudioInterface::getGame();
-    const t4Vector* pos = instance->mPosition;
-    t3Vector rel(game->getGameView(instance->mViewport)->CamMat * t4Vector(pos->x, pos->y, pos->z, 1.0f));
+    const t4Vector* pos = Inst->mPosition;
+    t3Vector rel(game->getGameView(Inst->mViewport)->CamMat * t4Vector(pos->x, pos->y, pos->z, 1.0f));
     rel.z += -100.0f;
     rel.y += 25.0f;
     rel.x *= 0.01f;
     rel.y *= 0.01f;
     rel.z *= 0.01f;
     if (mAudioMode == 0) {
-        opts->azimuth = 0;
-        opts->elevation = 0;
+        Opts->azimuth = 0;
+        Opts->elevation = 0;
     } else {
-        if (instance->mTwoPlayerPan) {
-            if (instance->mTwoPlayerSide) {
-                opts->azimuth = 0x4000;
+        if (Inst->mTwoPlayerPan) {
+            if (Inst->mTwoPlayerSide) {
+                Opts->azimuth = 0x4000;
             } else {
-                opts->azimuth = 0xC000;
+                Opts->azimuth = 0xC000;
             }
         } else {
-            opts->azimuth = static_cast<int>(EA::Math::fATan2(rel.x, rel.z) * (32768.0f / EA::Math::kPi));
+            Opts->azimuth = static_cast<int>(EA::Math::fATan2(rel.x, rel.z) * (32768.0f / EA::Math::kPi));
         }
-        opts->elevation = static_cast<int>(
+        Opts->elevation = static_cast<int>(
             EA::Math::fATan2(rel.y, EA::Math::fSqrt(rel.x * rel.x + rel.z * rel.z)) * (32768.0f / EA::Math::kPi));
     }
     return rel.x * rel.x + rel.y * rel.y + rel.z * rel.z;
@@ -328,23 +328,23 @@ float cSSXAudio::Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* op
 
 INCLUDE_ASM("sound/ssxAudio", SetAudioUpdateState__9cSSXAudio12eUpdateState);
 #ifdef SKIP_ASM
-void cSSXAudio::SetAudioUpdateState(eUpdateState state)
+void cSSXAudio::SetAudioUpdateState(eUpdateState State)
 {
-    if (mAudioUpdateState != state) {
-        mAudioUpdateState = state;
+    if (mAudioUpdateState != State) {
+        mAudioUpdateState = State;
     }
 }
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", Update__9cSSXAudiofb);
 #ifdef SKIP_ASM
-void cSSXAudio::Update(float elapsed, bool unused)
+void cSSXAudio::Update(float Time, bool inGame)
 {
     // Retail's name for this one is doubtful: it reads two small data flags and answers once.
     if (cScreenTint::PlayThunder()) {
         cAudioInterface::bxAudio()->PlayThunder(0.0f);
     }
-    cController::Update(elapsed);
+    cController::Update(Time);
     if (mDuckStream != 3) {
         if (!mDuckedStreamHasStarted) {
             if (GetStreamSys()->STREAM_Playing(mDuckStream)) {
@@ -388,12 +388,12 @@ INCLUDE_ASM("sound/ssxAudio", GetFocusRider__9cSSXAudioi);
 #ifdef SKIP_ASM
 // The rider the sounds follow. view -1: the local human with the best race ranking; -2: the first local
 // human; otherwise the rider in that view.
-cRider* cSSXAudio::GetFocusRider(int view)
+cRider* cSSXAudio::GetFocusRider(int viewport)
 {
     if (ReplayMode()) {
         return cAudioInterface::getAI()->getPlayer(0);
     }
-    if (view == -1) {
+    if (viewport == -1) {
         int focus = 0;
         int bestRanking = 30000;
         for (int i = 0; i < cAudioInterface::getAI()->getNumPlayers(); i++) {
@@ -405,7 +405,7 @@ cRider* cSSXAudio::GetFocusRider(int view)
         }
         return cAudioInterface::getAI()->getRider(focus);
     }
-    if (view == -2) {
+    if (viewport == -2) {
         for (int i = 0; i < cAudioInterface::getAI()->getNumRiders(); i++) {
             cRider* rider = cAudioInterface::getAI()->getRider(i);
             if (rider->isLocalHuman()) {
@@ -415,7 +415,7 @@ cRider* cSSXAudio::GetFocusRider(int view)
     } else {
         for (int i = 0; i < cAudioInterface::getAI()->getNumRiders(); i++) {
             cRider* rider = cAudioInterface::getAI()->getRider(i);
-            if (rider->ViewIndex == view) {
+            if (rider->ViewIndex == viewport) {
                 return rider;
             }
         }
@@ -435,9 +435,9 @@ void cSSXAudio::BANKMONITOR_DestroyAll()
 
 INCLUDE_ASM("sound/ssxAudio", BANKMONITOR_DestroyAll__9cSSXAudioPM11cControllerFP11cControllerP20cBankMonitorInstancef_v);
 #ifdef SKIP_ASM
-void cSSXAudio::BANKMONITOR_DestroyAll(tSndPlayCallback callback)
+void cSSXAudio::BANKMONITOR_DestroyAll(tSndPlayCallback Callback)
 {
-    GetStreamSys()->cBankMonitor::BANKMONITOR_DestroyAll(callback);
+    GetStreamSys()->cBankMonitor::BANKMONITOR_DestroyAll(Callback);
 }
 #endif
 
@@ -700,13 +700,13 @@ void cSSXAudio::InGamePurge()
 INCLUDE_ASM("sound/ssxAudio", AttachAudioBank__9cSSXAudioG11tResourceIDPc);
 #ifdef SKIP_ASM
 // Banks 8 and 9 hold the sounds that come with a track section.
-void cSSXAudio::AttachAudioBank(tResourceID rid, char* data)
+void cSSXAudio::AttachAudioBank(tResourceID RID, char* pData)
 {
-    int bank = rid.m_bfRID.m_uiUID;
-    if (data) {
-        GetStreamSys()->BANK_Attach(bank + 8, data, 0x20000);
+    int bank = RID.m_bfRID.m_uiUID;
+    if (pData) {
+        GetStreamSys()->BANK_Attach(bank + 8, pData, 0x20000);
         mTrackBankLoaded[bank] = 1;
-        mTrackBankLoadedSection[bank] = rid.m_bfRID.m_uiSectionID;
+        mTrackBankLoadedSection[bank] = RID.m_bfRID.m_uiSectionID;
     }
 }
 #endif
@@ -714,11 +714,11 @@ void cSSXAudio::AttachAudioBank(tResourceID rid, char* data)
 INCLUDE_ASM("sound/ssxAudio", UnAttachAudioBank__9cSSXAudioG11tResourceIDPc);
 #ifdef SKIP_ASM
 // Stops the section's sounds and detaches its bank.
-void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
+void cSSXAudio::UnAttachAudioBank(tResourceID RID, char* pData)
 {
-    int bank = rid.m_bfRID.m_uiUID;
-    if (mTrackBankLoadedSection[bank] == rid.m_bfRID.m_uiSectionID) {
-        switch (bank) {
+    int Bank = RID.m_bfRID.m_uiUID;
+    if (mTrackBankLoadedSection[Bank] == RID.m_bfRID.m_uiSectionID) {
+        switch (Bank) {
         case 0:
             GetStreamSys()->stopBankSounds(8, 0.0f);
             break;
@@ -727,10 +727,10 @@ void cSSXAudio::UnAttachAudioBank(tResourceID rid, char* data)
             GetStreamSys()->stopBankSounds(9, 0.0f);
             break;
         }
-        if (mTrackBankLoaded[bank]) {
-            GetStreamSys()->BANK_UnAttach(bank + 8);
-            mTrackBankLoaded[bank] = 0;
-            mTrackBankLoadedSection[bank] = -1;
+        if (mTrackBankLoaded[Bank]) {
+            GetStreamSys()->BANK_UnAttach(Bank + 8);
+            mTrackBankLoaded[Bank] = 0;
+            mTrackBankLoadedSection[Bank] = -1;
         }
     }
 }
@@ -754,16 +754,16 @@ void cSSXAudio::StartEvent()
 INCLUDE_ASM("sound/ssxAudio", OnFinishEvent__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
 // A rider finished: ends their sounds and, for the focus rider, starts the finish music and speech.
-void cSSXAudio::OnFinishEvent(cRider* rider)
+void cSSXAudio::OnFinishEvent(cRider* Rider)
 {
-    if (rider == GetFocusRider(rider->ViewIndex)) {
+    if (Rider == GetFocusRider(Rider->ViewIndex)) {
         // The cast is a stand-in, as in sound/crowdsys: cSSXAudio holds the crowd system's members at the same
         // offsets (probably its base class), and the cSSXAudio bases aren't declared yet.
-        reinterpret_cast<cCrowdSys*>(gSSXAudio)->CROWD_PlayTrick(2, ReplayMode() ? 0 : rider->ViewIndex);
+        reinterpret_cast<cCrowdSys*>(gSSXAudio)->CROWD_PlayTrick(2, ReplayMode() ? 0 : Rider->ViewIndex);
         bool plainFinish = true;
-        WipeoutSlideEnd(rider);
-        WipeoutTumbleEnd(rider);
-        EndUberSpin(rider);
+        WipeoutSlideEnd(Rider);
+        WipeoutTumbleEnd(Rider);
+        EndUberSpin(Rider);
         int nextHeat = SSXApp->getGameManager()->iNextHeat;
         int heat = SSXApp->getGameManager()->iHeatNum;
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
@@ -780,19 +780,19 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
             }
         }
         race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (!rider->DidNotFinish) {
+        if (!Rider->DidNotFinish) {
             if (IsRaceEvent()) {
-                PlayPAFinishLine(rider);
+                PlayPAFinishLine(Rider);
             } else if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
                 if (cAudioInterface::getAI()->isRaceFinished()) {
-                    PlayPAFinishLine(rider);
+                    PlayPAFinishLine(Rider);
                 } else {
-                    FinishPASpeech(rider, false, -1);
+                    FinishPASpeech(Rider, false, -1);
                 }
             } else if (heat < 3) {
-                FinishPASpeech(rider, false, -1);
+                FinishPASpeech(Rider, false, -1);
             } else {
-                PlayPAFinishLine(rider);
+                PlayPAFinishLine(Rider);
             }
         }
         if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
@@ -888,9 +888,9 @@ void cSSXAudio::StartChallengeMusic()
 
 INCLUDE_ASM("sound/ssxAudio", Volume2Float__9cSSXAudioi);
 #ifdef SKIP_ASM
-float cSSXAudio::Volume2Float(int volume)
+float cSSXAudio::Volume2Float(int v)
 {
-    return bracket(0.0f, volume * (1.0f / 11.0f), 1.0f);
+    return bracket(0.0f, v * (1.0f / 11.0f), 1.0f);
 }
 #endif
 
@@ -911,9 +911,9 @@ void cSSXAudio::SetMusicVolume(int volume)
 INCLUDE_ASM("sound/ssxAudio", SetSFXVolume__9cSSXAudioi);
 #ifdef SKIP_ASM
 // Applies a menu slider step to every effects control; the arcade ones only follow with arcade effects on.
-void cSSXAudio::SetSFXVolume(int volume)
+void cSSXAudio::SetSFXVolume(int iVolume)
 {
-    float level = Volume2Float(volume);
+    float level = Volume2Float(iVolume);
     SetCurrVolume(keVolumeControl_SFX, level);
     SetCurrVolume(keVolumeControl_PA, level);
     SetCurrVolume(keVolumeControl_Board, level);
@@ -951,16 +951,16 @@ void cSSXAudio::SetUseDJSpeech(bool useDJSpeech)
 INCLUDE_ASM("sound/ssxAudio", SetArcadeSFX__9cSSXAudiob);
 #ifdef SKIP_ASM
 // With arcade effects on, the arcade controls follow the effects volume; otherwise they are muted.
-void cSSXAudio::SetArcadeSFX(bool arcade)
+void cSSXAudio::SetArcadeSFX(bool bOn)
 {
-    if (arcade) {
+    if (bOn) {
         SetCurrVolume(keVolumeControl_ArcadeSFX, GetCurrSetVolume(keVolumeControl_SFX));
         SetCurrVolume(keVolumeControl_ArcadeSpeech, GetCurrSetVolume(keVolumeControl_SFX));
     } else {
         SetCurrVolume(keVolumeControl_ArcadeSFX, 0.0f);
         SetCurrVolume(keVolumeControl_ArcadeSpeech, 0.0f);
     }
-    mArcadeSFX = arcade;
+    mArcadeSFX = bOn;
 }
 #endif
 
@@ -1039,77 +1039,77 @@ INCLUDE_RODATA("sound/ssxAudio", D_004828F0);
 INCLUDE_ASM("sound/ssxAudio", SetCurrVolume__9cSSXAudio14eVolumeControlf);
 #ifdef SKIP_ASM
 // Sets a control's volume (0 to 1) and reapplies it.
-void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
+void cSSXAudio::SetCurrVolume(eVolumeControl volumeControl, float v)
 {
-    volume = (volume <? 1.0f) >? 0.0f; // g++ min/max operators; fMin/fMax do not match here
-    tSoundVolume& info = mSoundVolume[control];
-    switch (control) {
+    v = (v <? 1.0f) >? 0.0f; // g++ min/max operators; fMin/fMax do not match here
+    tSoundVolume& pCurrVolume = mSoundVolume[volumeControl];
+    switch (volumeControl) {
     case keVolumeControl_Master:
-        info.setVolume = volume;
-        info.curVolume = volume;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v;
         break;
     case keVolumeControl_Music:
-        info.setVolume = volume;
-        info.curVolume = volume * gMusicScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gMusicScaling;
         GetMusicSys()->MUSIC_Update();
         break;
     case keVolumeControl_DJ:
-        info.setVolume = volume;
-        info.curVolume = volume * gDJSpchScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gDJSpchScaling;
         break;
     case keVolumeControl_PA:
-        info.setVolume = volume;
-        info.curVolume = volume * gPASpchScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gPASpchScaling;
         break;
     case keVolumeControl_Character:
-        info.setVolume = volume;
-        info.curVolume = volume * gCharSpchScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gCharSpchScaling;
         break;
     case keVolumeControl_SFX:
-        info.setVolume = volume;
-        info.curVolume = volume * gSFXScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gSFXScaling;
         break;
     case keVolumeControl_Board:
-        info.setVolume = volume;
-        info.curVolume = volume * gBoardScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gBoardScaling;
         break;
     case keVolumeControl_Collision:
-        info.setVolume = volume;
-        info.curVolume = volume * gCollisionScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gCollisionScaling;
         break;
     case keVolumeControl_Ambient:
-        info.setVolume = volume;
-        info.curVolume = volume * gAmbientScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gAmbientScaling;
         break;
     case keVolumeControl_ArcadeSFX:
-        info.setVolume = volume;
-        info.curVolume = volume * gArcadeSFXScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gArcadeSFXScaling;
         break;
     case keVolumeControl_ArcadeSpeech:
-        info.setVolume = volume;
-        info.curVolume = volume * gArcadeSpeechScaling;
+        pCurrVolume.setVolume = v;
+        pCurrVolume.curVolume = v * gArcadeSpeechScaling;
         break;
     }
-    info.duckedVolume = info.curVolume * mDuckLevel[control];
-    info.appliedVolume = info.duckedVolume * mMixLevel[control];
-    switch (control) {
+    pCurrVolume.duckedVolume = pCurrVolume.curVolume * mDuckLevel[volumeControl];
+    pCurrVolume.appliedVolume = pCurrVolume.duckedVolume * mMixLevel[volumeControl];
+    switch (volumeControl) {
     case keVolumeControl_Master:
-        SNDmastervol(static_cast<char>(info.appliedVolume * 127.0f));
+        SNDmastervol(static_cast<char>(pCurrVolume.appliedVolume * 127.0f));
         break;
     case keVolumeControl_Music:
         GetMusicSys()->MUSIC_Update();
         break;
     case keVolumeControl_Character:
-        mCharacterAppliedVolume[0] = info.appliedVolume * gMobyScaling;
-        mCharacterAppliedVolume[1] = info.appliedVolume * gKaoriScaling;
-        mCharacterAppliedVolume[2] = info.appliedVolume * gAerielScaling;
-        mCharacterAppliedVolume[3] = info.appliedVolume * gMacScaling;
-        mCharacterAppliedVolume[4] = info.appliedVolume * gZoeScaling;
-        mCharacterAppliedVolume[5] = info.appliedVolume * gGrommetScaling;
-        mCharacterAppliedVolume[6] = info.appliedVolume * gEliseScaling;
-        mCharacterAppliedVolume[7] = info.appliedVolume * gRocoScaling;
-        mCharacterAppliedVolume[8] = info.appliedVolume * gPsymonScaling;
-        mCharacterAppliedVolume[9] = info.appliedVolume * gDeiterScaling;
+        mCharacterAppliedVolume[0] = pCurrVolume.appliedVolume * gMobyScaling;
+        mCharacterAppliedVolume[1] = pCurrVolume.appliedVolume * gKaoriScaling;
+        mCharacterAppliedVolume[2] = pCurrVolume.appliedVolume * gAerielScaling;
+        mCharacterAppliedVolume[3] = pCurrVolume.appliedVolume * gMacScaling;
+        mCharacterAppliedVolume[4] = pCurrVolume.appliedVolume * gZoeScaling;
+        mCharacterAppliedVolume[5] = pCurrVolume.appliedVolume * gGrommetScaling;
+        mCharacterAppliedVolume[6] = pCurrVolume.appliedVolume * gEliseScaling;
+        mCharacterAppliedVolume[7] = pCurrVolume.appliedVolume * gRocoScaling;
+        mCharacterAppliedVolume[8] = pCurrVolume.appliedVolume * gPsymonScaling;
+        mCharacterAppliedVolume[9] = pCurrVolume.appliedVolume * gDeiterScaling;
         break;
     }
 }
@@ -1117,9 +1117,9 @@ void cSSXAudio::SetCurrVolume(eVolumeControl control, float volume)
 
 INCLUDE_ASM("sound/ssxAudio", GetCurrSetVolume__9cSSXAudio14eVolumeControl);
 #ifdef SKIP_ASM
-float cSSXAudio::GetCurrSetVolume(eVolumeControl control)
+float cSSXAudio::GetCurrSetVolume(eVolumeControl volumeControl)
 {
-    return mSoundVolume[control].setVolume;
+    return mSoundVolume[volumeControl].setVolume;
 }
 #endif
 
@@ -1137,12 +1137,12 @@ float cSSXAudio::GetCurrAppliedVolume(eVolumeControl control, int channel)
 INCLUDE_ASM("sound/ssxAudio", GetCurrAppliedVolumePtr__9cSSXAudio14eVolumeControli);
 #ifdef SKIP_ASM
 // The applied volume a sound should follow; the first ten character channels have their own.
-float* cSSXAudio::GetCurrAppliedVolumePtr(eVolumeControl control, int channel)
+float* cSSXAudio::GetCurrAppliedVolumePtr(eVolumeControl volumeControl, int character)
 {
-    if (control != keVolumeControl_Character || channel >= 10) {
-        return &mSoundVolume[control].appliedVolume;
+    if (volumeControl != keVolumeControl_Character || character >= 10) {
+        return &mSoundVolume[volumeControl].appliedVolume;
     }
-    return &mCharacterAppliedVolume[channel];
+    return &mCharacterAppliedVolume[character];
 }
 #endif
 
@@ -1173,19 +1173,19 @@ void cSSXAudio::DecCurrVolume(eVolumeControl control)
 INCLUDE_ASM("sound/ssxAudio", DuckVolume__9cSSXAudioUiff);
 #ifdef SKIP_ASM
 // Ducks the controls named by duck's bits to level, at once or over time seconds.
-void cSSXAudio::DuckVolume(unsigned int duck, float level, float time)
+void cSSXAudio::DuckVolume(unsigned int duck, float finalLevel, float time)
 {
     if (time == 0.0f) {
         if (duck & 0x1) {
-            ApplyDuck(keVolumeControl_Music, level);
+            ApplyDuck(keVolumeControl_Music, finalLevel);
         }
         if (duck & 0x2) {
-            ApplyDuck(keVolumeControl_SFX, level);
+            ApplyDuck(keVolumeControl_SFX, finalLevel);
         }
         if (duck & 0x4) {
             tSoundVolume& info = mSoundVolume[keVolumeControl_Character];
-            mDuckLevel[keVolumeControl_Character] = level;
-            info.duckedVolume = info.curVolume * level;
+            mDuckLevel[keVolumeControl_Character] = finalLevel;
+            info.duckedVolume = info.curVolume * finalLevel;
             info.appliedVolume = info.duckedVolume * mMixLevel[keVolumeControl_Character];
             mCharacterAppliedVolume[0] = info.appliedVolume * gMobyScaling;
             mCharacterAppliedVolume[1] = info.appliedVolume * gKaoriScaling;
@@ -1199,30 +1199,30 @@ void cSSXAudio::DuckVolume(unsigned int duck, float level, float time)
             mCharacterAppliedVolume[9] = info.appliedVolume * gDeiterScaling;
         }
         if (duck & 0x8) {
-            ApplyDuck(keVolumeControl_DJ, level);
+            ApplyDuck(keVolumeControl_DJ, finalLevel);
         }
         if (duck & 0x80) {
-            ApplyDuck(keVolumeControl_PA, level);
+            ApplyDuck(keVolumeControl_PA, finalLevel);
         }
         if (duck & 0x20) {
-            ApplyDuck(keVolumeControl_Board, level);
+            ApplyDuck(keVolumeControl_Board, finalLevel);
         }
         if (duck & 0x40) {
-            ApplyDuck(keVolumeControl_Collision, level);
+            ApplyDuck(keVolumeControl_Collision, finalLevel);
         }
         if (duck & 0x10) {
-            ApplyDuck(keVolumeControl_Ambient, level);
+            ApplyDuck(keVolumeControl_Ambient, finalLevel);
         }
         if (duck & 0x100) {
-            ApplyDuck(keVolumeControl_ArcadeSFX, level);
+            ApplyDuck(keVolumeControl_ArcadeSFX, finalLevel);
         }
         if (duck & 0x200) {
-            ApplyDuck(keVolumeControl_ArcadeSpeech, level);
+            ApplyDuck(keVolumeControl_ArcadeSpeech, finalLevel);
         }
     } else {
         mCurDuck = duck;
-        mDuckFinalValue = level;
-        mDuckStep = (level - mDuckCurValue) / time * (1.0f / 60.0f);
+        mDuckFinalValue = finalLevel;
+        mDuckStep = (finalLevel - mDuckCurValue) / time * (1.0f / 60.0f);
         if (mDuckStep != 0.0f) {
             mDucking = true;
         }
@@ -1298,20 +1298,20 @@ void cSSXAudio::UpdateDuck()
 INCLUDE_ASM("sound/ssxAudio", DuckToStream__9cSSXAudioiff);
 #ifdef SKIP_ASM
 // Ducks the other volumes under a stream, or (stream 3, none) brings them back up.
-void cSSXAudio::DuckToStream(int stream, float time, float scale)
+void cSSXAudio::DuckToStream(int stream, float duckTime, float duckScale)
 {
     if (stream == 3) {
         if (mStreamIsDucked) {
-            DuckVolume(StreamToDuckVolumeControl(mDuckStream), 1.0f, time);
-            mDuckScale = scale;
+            DuckVolume(StreamToDuckVolumeControl(mDuckStream), 1.0f, duckTime);
+            mDuckScale = duckScale;
             mDuckStream = stream;
             mStreamIsDucked = false;
         }
     } else if (!mStreamIsDucked) {
-        DuckVolume(StreamToDuckVolumeControl(stream), scale, time);
+        DuckVolume(StreamToDuckVolumeControl(stream), duckScale, duckTime);
         mDuckStream = stream;
         mStreamIsDucked = true;
-        mDuckScale = scale;
+        mDuckScale = duckScale;
         mDuckedStreamHasStarted = false;
     }
 }
@@ -1381,40 +1381,40 @@ void cSSXAudio::LoadMixes()
 
 INCLUDE_ASM("sound/ssxAudio", MixIntToFloat__9cSSXAudioii);
 #ifdef SKIP_ASM
-float cSSXAudio::MixIntToFloat(int control, int value)
+float cSSXAudio::MixIntToFloat(int MixControl, int MixValue)
 {
-    if (value >= 0) {
-        return value * 0.01f;
+    if (MixValue >= 0) {
+        return MixValue * 0.01f;
     }
     if (mMixing) {
-        return mMixFinalValue[control];
+        return mMixFinalValue[MixControl];
     }
-    return mMixLevel[control];
+    return mMixLevel[MixControl];
 }
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", MixVolume__9cSSXAudioi);
 #ifdef SKIP_ASM
 // Moves the mix levels to audio mix preset `mix`: at once when its time is 0, else stepped over that time.
-void cSSXAudio::MixVolume(int mix)
+void cSSXAudio::MixVolume(int Parm)
 {
-    if (mix < 0) {
-        mix = 0;
+    if (Parm < 0) {
+        Parm = 0;
     }
-    if (mix == mLastMix) {
+    if (Parm == mLastMix) {
         return;
     }
-    mLastMix = mix;
-    float music = MixIntToFloat(keVolumeControl_Music, mAudioMixes[mix].musicLevel);
-    float dj = MixIntToFloat(keVolumeControl_DJ, mAudioMixes[mix].djLevel);
-    float pa = MixIntToFloat(keVolumeControl_PA, mAudioMixes[mix].paLevel);
-    float character = MixIntToFloat(keVolumeControl_Character, mAudioMixes[mix].characterLevel);
-    float board = MixIntToFloat(keVolumeControl_Board, mAudioMixes[mix].boardLevel);
-    float collision = MixIntToFloat(keVolumeControl_Collision, mAudioMixes[mix].collisionLevel);
-    float ambient = MixIntToFloat(keVolumeControl_Ambient, mAudioMixes[mix].ambientLevel);
-    float arcadeSFX = MixIntToFloat(keVolumeControl_ArcadeSFX, mAudioMixes[mix].arcadeSFXLevel);
-    float arcadeSpeech = MixIntToFloat(keVolumeControl_ArcadeSpeech, mAudioMixes[mix].arcadeSpeechLevel);
-    float time = mAudioMixes[mix].time;
+    mLastMix = Parm;
+    float music = MixIntToFloat(keVolumeControl_Music, mAudioMixes[Parm].musicLevel);
+    float dj = MixIntToFloat(keVolumeControl_DJ, mAudioMixes[Parm].djLevel);
+    float pa = MixIntToFloat(keVolumeControl_PA, mAudioMixes[Parm].paLevel);
+    float character = MixIntToFloat(keVolumeControl_Character, mAudioMixes[Parm].characterLevel);
+    float board = MixIntToFloat(keVolumeControl_Board, mAudioMixes[Parm].boardLevel);
+    float collision = MixIntToFloat(keVolumeControl_Collision, mAudioMixes[Parm].collisionLevel);
+    float ambient = MixIntToFloat(keVolumeControl_Ambient, mAudioMixes[Parm].ambientLevel);
+    float arcadeSFX = MixIntToFloat(keVolumeControl_ArcadeSFX, mAudioMixes[Parm].arcadeSFXLevel);
+    float arcadeSpeech = MixIntToFloat(keVolumeControl_ArcadeSpeech, mAudioMixes[Parm].arcadeSpeechLevel);
+    float time = mAudioMixes[Parm].time;
     if (time == 0.0f) {
         mMixLevel[keVolumeControl_Music] = music;
         mMixLevel[keVolumeControl_DJ] = dj;
@@ -1441,16 +1441,16 @@ void cSSXAudio::MixVolume(int mix)
         mCharacterAppliedVolume[9] = applied * gDeiterScaling;
     } else {
         // A level of -1 means "leave this control alone": it is stepped without a final value.
-        ChangeMixFinalAndStepValues(keVolumeControl_Music, music, time, mAudioMixes[mix].musicLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_DJ, dj, time, mAudioMixes[mix].djLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_PA, pa, time, mAudioMixes[mix].paLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_Character, character, time, mAudioMixes[mix].characterLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_Board, board, time, mAudioMixes[mix].boardLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_Collision, collision, time, mAudioMixes[mix].collisionLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_Ambient, ambient, time, mAudioMixes[mix].ambientLevel != -1);
-        ChangeMixFinalAndStepValues(keVolumeControl_ArcadeSFX, arcadeSFX, time, mAudioMixes[mix].arcadeSFXLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Music, music, time, mAudioMixes[Parm].musicLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_DJ, dj, time, mAudioMixes[Parm].djLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_PA, pa, time, mAudioMixes[Parm].paLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Character, character, time, mAudioMixes[Parm].characterLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Board, board, time, mAudioMixes[Parm].boardLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Collision, collision, time, mAudioMixes[Parm].collisionLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_Ambient, ambient, time, mAudioMixes[Parm].ambientLevel != -1);
+        ChangeMixFinalAndStepValues(keVolumeControl_ArcadeSFX, arcadeSFX, time, mAudioMixes[Parm].arcadeSFXLevel != -1);
         ChangeMixFinalAndStepValues(keVolumeControl_ArcadeSpeech, arcadeSpeech, time,
-                                    mAudioMixes[mix].arcadeSpeechLevel != -1);
+                                    mAudioMixes[Parm].arcadeSpeechLevel != -1);
         mMixing = true;
     }
 }
@@ -1458,15 +1458,15 @@ void cSSXAudio::MixVolume(int mix)
 
 INCLUDE_ASM("sound/ssxAudio", ChangeMixFinalAndStepValues__9cSSXAudioiffb);
 #ifdef SKIP_ASM
-void cSSXAudio::ChangeMixFinalAndStepValues(int control, float value, float time, bool step)
+void cSSXAudio::ChangeMixFinalAndStepValues(int MixControl, float MixValue, float time, bool ChangeStep)
 {
-    mMixFinalValue[control] = value;
-    if (mMixFinalValue[control] != mMixLevel[control]) {
-        if (step) {
-            mMixStep[control] = (mMixFinalValue[control] - mMixLevel[control]) / time * (1.0f / 60.0f);
+    mMixFinalValue[MixControl] = MixValue;
+    if (mMixFinalValue[MixControl] != mMixLevel[MixControl]) {
+        if (ChangeStep) {
+            mMixStep[MixControl] = (mMixFinalValue[MixControl] - mMixLevel[MixControl]) / time * (1.0f / 60.0f);
         }
     } else {
-        mMixStep[control] = 0.0f;
+        mMixStep[MixControl] = 0.0f;
     }
 }
 #endif
@@ -1517,11 +1517,11 @@ void cSSXAudio::UpdateMix()
 INCLUDE_ASM("sound/ssxAudio", GetClosestCamera__9cSSXAudioP8t4Vector);
 #ifdef SKIP_ASM
 // The view whose camera is nearer to position.
-int cSSXAudio::GetClosestCamera(t4Vector* position)
+int cSSXAudio::GetClosestCamera(t4Vector* Pos)
 {
     if (GetNumViews() >= 2) {
-        t4Vector toFirst = GetCameraPos(0) - *position;
-        t4Vector toSecond = GetCameraPos(1) - *position;
+        t4Vector toFirst = GetCameraPos(0) - *Pos;
+        t4Vector toSecond = GetCameraPos(1) - *Pos;
         if (toFirst * toFirst < toSecond * toSecond) {
             return 0;
         }
@@ -1535,15 +1535,15 @@ INCLUDE_ASM("sound/ssxAudio", GetClosestCamera__9cSSXAudioPC6cRider);
 #ifdef SKIP_ASM
 // A local human rider's own view, else the camera closest to the rider. The casts: the PSP signature takes a
 // const rider, but cBeing's getters aren't const.
-int cSSXAudio::GetClosestCamera(const cRider* rider)
+int cSSXAudio::GetClosestCamera(const cRider* Rider)
 {
     if (cAudioInterface::isInGame()) {
-        bool localHuman = rider->Human && rider->Local;
+        bool localHuman = Rider->Human && Rider->Local;
         if (localHuman) {
-            return rider->ViewIndex;
+            return Rider->ViewIndex;
         }
         if (GetNumViews() != 1) {
-            return GetClosestCamera(const_cast<t4Vector*>(&const_cast<cRider*>(rider)->getPosition()));
+            return GetClosestCamera(const_cast<t4Vector*>(&const_cast<cRider*>(Rider)->getPosition()));
         }
     }
     return 0;
@@ -1552,9 +1552,9 @@ int cSSXAudio::GetClosestCamera(const cRider* rider)
 
 INCLUDE_ASM("sound/ssxAudio", GetCameraPos__9cSSXAudioi);
 #ifdef SKIP_ASM
-const t4Vector& cSSXAudio::GetCameraPos(int view)
+const t4Vector& cSSXAudio::GetCameraPos(int viewport)
 {
-    return cAudioInterface::getGameView(view)->getPosition();
+    return cAudioInterface::getGameView(viewport)->getPosition();
 }
 #endif
 
@@ -1573,12 +1573,12 @@ bool cSSXAudio::ReplayMode()
 INCLUDE_ASM("sound/ssxAudio", CameraInRange__9cSSXAudioRC8t4Vectorf);
 #ifdef SKIP_ASM
 // The first view whose camera is within range (in metres) of position, or -1.
-int cSSXAudio::CameraInRange(const t4Vector& position, float range)
+int cSSXAudio::CameraInRange(const t4Vector& Pos, float Dist)
 {
-    float rangeSq = range * 100.0f;
+    float rangeSq = Dist * 100.0f;
     rangeSq *= rangeSq;
     for (int view = 0; view < GetNumViews(); view++) {
-        t4Vector offset = GetCameraPos(view) - position;
+        t4Vector offset = GetCameraPos(view) - Pos;
         if (offset * offset < rangeSq) {
             return view;
         }
@@ -1590,12 +1590,12 @@ int cSSXAudio::CameraInRange(const t4Vector& position, float range)
 INCLUDE_ASM("sound/ssxAudio", InCameraView__9cSSXAudioRC8t4Vectorf);
 #ifdef SKIP_ASM
 // Whether some view's camera is within range (in metres) of position with position below it.
-bool cSSXAudio::InCameraView(const t4Vector& position, float range)
+bool cSSXAudio::InCameraView(const t4Vector& Pos, float Dist)
 {
-    float rangeSq = range * 100.0f;
+    float rangeSq = Dist * 100.0f;
     rangeSq *= rangeSq;
     for (int view = 0; view < GetNumViews(); view++) {
-        t4Vector offset = GetCameraPos(view) - position;
+        t4Vector offset = GetCameraPos(view) - Pos;
         if (offset * offset < rangeSq && offset.z > 0.0f) {
             return true;
         }
@@ -1689,11 +1689,11 @@ INCLUDE_RODATA("sound/ssxAudio", D_00482960);
 INCLUDE_ASM("sound/ssxAudio", SetPreset__9cSSXAudioi);
 #ifdef SKIP_ASM
 // Applies one of the six fixed volume presets (each control at 10/11 or off) and remembers it.
-void cSSXAudio::SetPreset(int preset)
+void cSSXAudio::SetPreset(int Preset)
 {
     const float kLevel = 10.0f / 11.0f;
-    mPreset = preset;
-    switch (preset) {
+    mPreset = Preset;
+    switch (Preset) {
     case 0:
         SetCurrVolume(keVolumeControl_Music, kLevel);
         SetCurrVolume(keVolumeControl_SFX, kLevel);
@@ -1874,7 +1874,7 @@ void cSSXAudio::HandleUserChunk(SNDUSERDATACBINFO* info)
 
 INCLUDE_ASM("sound/ssxAudio", HandleStreamChunk__9cSSXAudioP17SNDUSERDATACBINFO);
 #ifdef SKIP_ASM
-void cSSXAudio::HandleStreamChunk(SNDUSERDATACBINFO* info)
+void cSSXAudio::HandleStreamChunk(SNDUSERDATACBINFO* userchunk)
 {
 }
 #endif
@@ -1958,11 +1958,11 @@ void cSSXAudio::ApplyRMSData()
 INCLUDE_ASM("sound/ssxAudio", DuckByRMS__9cSSXAudiof);
 #ifdef SKIP_ASM
 // Ducks by the level read from the voice's RMS data, when it changes.
-void cSSXAudio::DuckByRMS(float level)
+void cSSXAudio::DuckByRMS(float value)
 {
-    if (mLastRMSDuckLevel != level) {
-        DuckVolume(1, level, 0.0f);
-        mLastRMSDuckLevel = level;
+    if (mLastRMSDuckLevel != value) {
+        DuckVolume(1, value, 0.0f);
+        mLastRMSDuckLevel = value;
     }
 }
 #endif
@@ -1981,18 +1981,18 @@ void cSSXAudio::CancelRMSData()
 
 INCLUDE_ASM("sound/ssxAudio", UpdateAudioWorldPainter__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void cSSXAudio::UpdateAudioWorldPainter(cRider* rider)
+void cSSXAudio::UpdateAudioWorldPainter(cRider* pRider)
 {
-    unsigned int view = rider->getViewIndex();
+    unsigned int view = pRider->getViewIndex();
     if (view < 2) {
-        t4Vector position = rider->getPosition();
+        t4Vector position = pRider->getPosition();
         if (IsMusicModeOn()) {
             float travel = -99999.0f;
-            ReactToWPMusicEvent(rider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
-            ReactToWPMixEvent(rider, mpMixQuery[view]->queryPosition(position.x, position.y, travel));
+            ReactToWPMusicEvent(pRider, Unknown625C[view]->queryPosition(position.x, position.y, travel));
+            ReactToWPMixEvent(pRider, mpMixQuery[view]->queryPosition(position.x, position.y, travel));
         }
         if (NeedWPAmbience()) {
-            ReactToWPAmbienceEvent(rider, mpAmbienceQuery[view]->queryPosition(position.x, position.y, -99999.0f));
+            ReactToWPAmbienceEvent(pRider, mpAmbienceQuery[view]->queryPosition(position.x, position.y, -99999.0f));
         }
     }
 }
@@ -2008,10 +2008,10 @@ bool cSSXAudio::NeedWPAmbience()
 
 INCLUDE_ASM("sound/ssxAudio", ReactToWPAmbienceEvent__9cSSXAudioP6cRiderPC13tWPInGameData);
 #ifdef SKIP_ASM
-void cSSXAudio::ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data)
+void cSSXAudio::ReactToWPAmbienceEvent(cRider* pRider, const tWPInGameData* wpdata)
 {
-    if (rider == GetFocusRider(-1) && data) {
-        int event = const_cast<tWPInGameData*>(data)->BankID();
+    if (pRider == GetFocusRider(-1) && wpdata) {
+        int event = const_cast<tWPInGameData*>(wpdata)->BankID();
         if (event != -1) {
             if (event == 31) {
                 if (GetMusicSys()->MUSIC_GetState() != 101) {
@@ -2031,30 +2031,30 @@ void cSSXAudio::ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data)
 
 INCLUDE_ASM("sound/ssxAudio", RiderCreated__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void cSSXAudio::RiderCreated(cRider* rider)
+void cSSXAudio::RiderCreated(cRider* pRider)
 {
 }
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", RiderDeleted__9cSSXAudioP6cRider);
 #ifdef SKIP_ASM
-void cSSXAudio::RiderDeleted(cRider* rider)
+void cSSXAudio::RiderDeleted(cRider* pRider)
 {
-    StopRiderSound(rider);
+    StopRiderSound(pRider);
 }
 #endif
 
 INCLUDE_ASM("sound/ssxAudio", PlayAniTag__9cSSXAudioP6cRideri);
 #ifdef SKIP_ASM
 // The sounds that animation tags 80-82 ask for.
-void cSSXAudio::PlayAniTag(cRider* rider, int tag)
+void cSSXAudio::PlayAniTag(cRider* Rider, int Patch)
 {
-    if (tag == 80) {
-        BindingsOff(rider);
-    } else if (tag == 81) {
-        BindingsOn(rider);
-    } else if (tag == 82) {
-        UndoBindings(rider);
+    if (Patch == 80) {
+        BindingsOff(Rider);
+    } else if (Patch == 81) {
+        BindingsOn(Rider);
+    } else if (Patch == 82) {
+        UndoBindings(Rider);
     }
 }
 #endif
@@ -2118,10 +2118,10 @@ void cSSXAudio::ReactToWPMixEvent(cRider* rider, tWPInGameData* data)
 INCLUDE_ASM("sound/ssxAudio", BEAudioModeToAudioMode__9cSSXAudioUc);
 #ifdef SKIP_ASM
 // Maps the back end's audio option to the sound library's speaker mode.
-int cSSXAudio::BEAudioModeToAudioMode(unsigned char mode)
+int cSSXAudio::BEAudioModeToAudioMode(unsigned char value)
 {
     int audioMode = 1;
-    switch (mode)
+    switch (value)
     {
     case 0:
         break;

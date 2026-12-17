@@ -29,7 +29,7 @@ struct tWPNameField {
     }
 };
 
-bool operator!=(const tWPNameField& a, const tWPNameField& b);
+bool operator!=(const tWPNameField& lhs, const tWPNameField& rhs);
 
 struct tWPData;
 
@@ -123,8 +123,8 @@ struct tWorldPainterQuery {
     // Slot 2: pure here; cWorldPainterQuery answers it.
     virtual tWPInGameData* queryPosition(float x, float y, float travelDistance) = 0;
 
-    void writeToReplayFrame(cReplayFramePtr* frame) const { m_data->writeToReplayFrame(frame); }
-    void readFromReplayFrame(cReplayFramePtr* frame) { m_data->readFromReplayFrame(frame); }
+    void writeToReplayFrame(cReplayFramePtr* data) const { m_data->writeToReplayFrame(data); }
+    void readFromReplayFrame(cReplayFramePtr* data) { m_data->readFromReplayFrame(data); }
 
     /* 0x0 */ tWPInGameData* m_data;
     // vtable pointer at 0x4
@@ -141,8 +141,8 @@ struct tRenderState {
     /* 0x50 */ cIrradiance m_irradiance;
 
     // Moves both colours towards the new ones: all the way when snap is set, otherwise by 0.9.
-    void blendToColour(const tARGB& colour, const tARGB& lightMapColour, bool snap);
-    void blendToColour(const tARGB& colour, const tARGB& lightMapColour, float t);
+    void blendToColour(const tARGB& baseColour, const tARGB& lightmapColour, bool resetcolour);
+    void blendToColour(const tARGB& baseColour, const tARGB& lightmapColour, float blendRate);
 };
 
 

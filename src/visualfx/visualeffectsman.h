@@ -34,7 +34,7 @@ public:
     virtual void update() = 0;
     virtual void render() = 0;
     // Copies the render state settings into the effect statics and the graphics manager.
-    void commonUpdate(eRenderStateQueryId id);
+    void commonUpdate(eRenderStateQueryId cameraId);
 
     /* 0x00 */ cRenderToggles* m_RenderToggles;
     /* 0x04 */ cVisualEffectsTest* m_VisualEffectsTest;

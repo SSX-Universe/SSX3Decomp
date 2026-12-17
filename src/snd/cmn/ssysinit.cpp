@@ -8,7 +8,7 @@ int ret = 0; // ret: a static of SNDSYS_getopts in the MOH and GoldenEye GameCub
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_getopts);
 #ifdef SKIP_ASM
-int SNDSYS_getopts(SNDSYSOPTS* options)
+int SNDSYS_getopts(SNDSYSOPTS* psso)
 {
     if (gotcaps == 0) {
         ret = SNDPLATFORM_outputcaps();
@@ -19,7 +19,7 @@ int SNDSYS_getopts(SNDSYSOPTS* options)
         sndgs.sso.set.updateperiod = -1.0f;
         sndgs.prevset = sndgs.sso.set;
     }
-    *options = sndgs.sso;
+    *psso = sndgs.sso;
     return ret;
 }
 #endif
@@ -27,10 +27,10 @@ int SNDSYS_getopts(SNDSYSOPTS* options)
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYS_setopts);
 #ifdef SKIP_ASM
 // Applies the caller's settings and callbacks, sets the output up from them, and keeps a copy of the settings.
-int SNDSYS_setopts(SNDSYSOPTS* options)
+int SNDSYS_setopts(SNDSYSOPTS* psso)
 {
-    sndgs.sso.set = options->set;
-    sndgs.sso.vec = options->vec;
+    sndgs.sso.set = psso->set;
+    sndgs.sso.vec = psso->vec;
     SNDPLATFORM_outputset();
     sndgs.prevset = sndgs.sso.set;
     return 0;
@@ -39,7 +39,7 @@ int SNDSYS_setopts(SNDSYSOPTS* options)
 
 INCLUDE_ASM("snd/cmn/ssysinit", SNDSYSI_init__FPvii);
 #ifdef SKIP_ASM
-int SNDSYSI_init(void* heap, int size, int flags)
+int SNDSYSI_init(void* psndheap, int heapsize, int headerversion)
 {
     int result;
 
@@ -47,8 +47,8 @@ int SNDSYSI_init(void* heap, int size, int flags)
     if (sndgs.installed) {
         return 0;
     }
-    memset(heap, 0, size);
-    SNDMEMI_init(heap, size);
+    memset(psndheap, 0, heapsize);
+    SNDMEMI_init(psndheap, heapsize);
     if (sndgs.voicestotal == 0) {
         result = SNDSYS_getopts(&sndgs.sso);
         if (result < 0) {

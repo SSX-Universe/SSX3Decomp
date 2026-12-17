@@ -39,10 +39,10 @@ void cMdfArchive::purge()
 
 INCLUDE_ASM("animation/mdfarchive", attachArchive__11cMdfArchivePv);
 #ifdef SKIP_ASM
-void cMdfArchive::attachArchive(void* archive)
+void cMdfArchive::attachArchive(void* ArchivePointer)
 {
-    Archive = archive;
-    linkArchive(static_cast<tMdfArchive*>(archive));
+    Archive = ArchivePointer;
+    linkArchive(static_cast<tMdfArchive*>(ArchivePointer));
 }
 #endif
 
@@ -117,10 +117,10 @@ const tMdfModelHeader* cMdfArchive::getModelPartPtr(const char* name) const
 INCLUDE_ASM("animation/mdfarchive", getModelPart__C11cMdfArchivePCc);
 #ifdef SKIP_ASM
 // A new copy of the model with the given name (case ignored), or 0.
-tMdfModelHeader* cMdfArchive::getModelPart(const char* name) const
+tMdfModelHeader* cMdfArchive::getModelPart(const char* modelName) const
 {
     for (int i = 0; i < ArchiveHeader->mNumModels; i++) {
-        if (strcasecmp(name, ModelHeaders[i].mName) == 0) {
+        if (strcasecmp(modelName, ModelHeaders[i].mName) == 0) {
             return getModelPartByIndex(i);
         }
     }

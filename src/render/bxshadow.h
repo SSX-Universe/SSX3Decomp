@@ -29,9 +29,9 @@ public:
     
     cPlayerShadow();
     ~cPlayerShadow(); // frees the lock texture (0x375918; the PSP ~cRider calls it here)
-    void CalculateShadowProjection(const t3Vector& pos, const t3Vector& up, const t3Vector& lightDir,
-                                   const t4Matrix* skelMatrices, const t4Vector* unknown);
-    void InitBones(int bone0, int bone1, int bone2, int bone3, int bone4, int bone5);
+    void CalculateShadowProjection(const t3Vector& objPos, const t3Vector& objUp, const t3Vector& lightNorm,
+                                   const t4Matrix* pBones, const t4Vector* pHotSpot);
+    void InitBones(int Head, int LHand, int RHand, int LFoot, int RFoot, int Hips);
     void AddShadow();
     void LockShadowTexture(); // PSP name
     int GetShadowLockTID() const { return mLockTexture; } // PSP name

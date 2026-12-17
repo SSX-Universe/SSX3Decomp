@@ -18,7 +18,7 @@ struct tButton {
 class cInputPad {
 public:
     cInputPad() { NumButtons = 0; }
-    void update(int numButtons, const float* values);
+    void update(int numbuttons, const float* values);
     int getNumButtons() const { return NumButtons; }
 
     float getButtonValue(int button) const
@@ -35,24 +35,24 @@ public:
         }
         return false;
     }
-    bool isButtonPressed(int button) const
+    bool isButtonPressed(int btn) const
     {
-        if (button < NumButtons) {
-            return Buttons[button].IsPressed;
+        if (btn < NumButtons) {
+            return Buttons[btn].IsPressed;
         }
         return false;
     }
-    bool isButtonReleased(int button) const
+    bool isButtonReleased(int btn) const
     {
-        if (button < NumButtons) {
-            return Buttons[button].IsReleased;
+        if (btn < NumButtons) {
+            return Buttons[btn].IsReleased;
         }
         return false;
     }
-    bool isButtonRepeated(int button) const
+    bool isButtonRepeated(int btn) const
     {
-        if (button < NumButtons) {
-            return Buttons[button].IsRepeated;
+        if (btn < NumButtons) {
+            return Buttons[btn].IsRepeated;
         }
         return false;
     }

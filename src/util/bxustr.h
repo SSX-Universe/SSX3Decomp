@@ -4,17 +4,17 @@
 #include "common.h"
 
 // UTF-16 string helpers (util/bxustr.cpp in the PSP build). C++ overloads of the C library names.
-int strlen(const unsigned short* string);
-unsigned short* strcpy(unsigned short* dest, const unsigned short* src);
-unsigned short* strcpy(unsigned short* dest, const char* src);
-char* strcpy(char* dest, const unsigned short* src);
-void sprintf(unsigned short* dest, const unsigned short* format, ...);
-void sprintf(unsigned short* dest, const char* format, ...);
-void usprintf(unsigned short* dest, const char* format, ...);
+int strlen(const unsigned short* s);
+unsigned short* strcpy(unsigned short* d, const unsigned short* s);
+unsigned short* strcpy(unsigned short* d, const char* s);
+char* strcpy(char* d, const unsigned short* s);
+void sprintf(unsigned short* s, const unsigned short* fmt, ...);
+void sprintf(unsigned short* s, const char* fmt, ...);
+void usprintf(unsigned short* s, const char* fmt, ...);
 // Copies at most size units (unnamed; see docs/unnamed_symbols.md).
 unsigned short* strncpy(unsigned short* dest, const unsigned short* src, int size);
 
 // Appends src to dest (unnamed; see docs/unnamed_symbols.md).
-unsigned short* strcat(unsigned short* dest, const unsigned short* src); // PSP name
+unsigned short* strcat(unsigned short* d, const unsigned short* s); // PSP name
 
 #endif /* UTIL_BXUSTR_H */

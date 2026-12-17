@@ -58,12 +58,12 @@ struct tSnowBoxData {
 // One box of falling snow (PSP layout). Size 0xC0.
 class cSnowBox {
 public:
-    cSnowBox(int viewNum, eSnowBoxType type, float boxScale, float flakeSize, float opacity, float gravity);
+    cSnowBox(int viewNum, eSnowBoxType snowBoxType, float boxScale, float flakeSize, float opacity, float gravity);
     ~cSnowBox();
     void update(const tWorldPainterSnowfallParameters& params);
-    void render(t4Matrix& view, float unknown1, float unknown2, float unknown3);
+    void render(t4Matrix& snowMatrix, float minX, float minY, float minZ);
     void resetWind();
-    void updateForCameraPosition(const t4Vector& cameraPos);
+    void updateForCameraPosition(const t4Vector& cameraDifference);
 
     /* 0x00 */ int mViewNum;
     /* 0x04 */ eSnowBoxType mSnowBoxType;
@@ -90,7 +90,7 @@ public:
 
 class cSnowFall : public cObjNode {
 public:
-    cSnowFall(const int id);
+    cSnowFall(const int bucket);
     virtual ~cSnowFall();
     virtual void update();
     virtual void render();

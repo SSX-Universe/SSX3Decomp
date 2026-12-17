@@ -13,15 +13,15 @@ struct SHAPE {
 };
 
 // The image's pixels (inline in the PSP build).
-inline const void* INLINESHAPE_data(const SHAPE* shape)
+inline const void* INLINESHAPE_data(const SHAPE* shp)
 {
     // if/else, not a default overwritten by an if: the default's add then stays out of the code before the
     // branch (cFont::downloadTexture's argument order depends on it).
     const char* data;
-    if (shape->Unknown0C & 0x1000) {
-        data = reinterpret_cast<const char*>(shape) + *reinterpret_cast<const int*>(shape + 1);
+    if (shp->Unknown0C & 0x1000) {
+        data = reinterpret_cast<const char*>(shp) + *reinterpret_cast<const int*>(shp + 1);
     } else {
-        data = reinterpret_cast<const char*>(shape + 1);
+        data = reinterpret_cast<const char*>(shp + 1);
     }
     return data;
 }
@@ -42,14 +42,14 @@ struct tShapeFile {
 };
 
 // Inline in the PSP build.
-inline int INLINESHAPE_count(const void* file)
+inline int INLINESHAPE_count(const void* shpfile)
 {
-    return static_cast<const tShapeFile*>(file)->ImageCount;
+    return static_cast<const tShapeFile*>(shpfile)->ImageCount;
 }
 
-inline void* INLINESHAPE_pointer(void* file, int index)
+inline void* INLINESHAPE_pointer(void* shpfile, int shpindex)
 {
-    return static_cast<char*>(file) + static_cast<tShapeFile*>(file)->ShapeImages[index].Offset;
+    return static_cast<char*>(shpfile) + static_cast<tShapeFile*>(shpfile)->ShapeImages[shpindex].Offset;
 }
 
 #ifdef __cplusplus
@@ -114,10 +114,10 @@ int SHAPE_getpixeloffset(const SHAPE* shape, int x, int y, int level);
 }
 
 // The shape-type helpers have C++ (mangled) names in retail.
-int SHAPE_depth(int type);
+int SHAPE_depth(int shptype);
 int SHAPE_isclut(int type);
 // The size of an image of a shape type with its header (shape/cmn/shpsize).
-int SHAPE_size(int type, int width, int height, unsigned int levels, bool swizzled);
+int SHAPE_size(int shptype, int width, int height, unsigned int mipmaps, bool swizzled);
 #endif
 
 #endif /* SHAPE_H */

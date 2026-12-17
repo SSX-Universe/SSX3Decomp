@@ -28,9 +28,9 @@ cScriptAlgorithm::cScriptAlgorithm()
 
 INCLUDE_ASM("camera/script/scriptalgorithms", setScriptObj__16cScriptAlgorithmP16cScriptObjCamera);
 #ifdef SKIP_ASM
-void cScriptAlgorithm::setScriptObj(cScriptObjCamera* scriptCamera)
+void cScriptAlgorithm::setScriptObj(cScriptObjCamera* scriptObj)
 {
-    ScriptObj = scriptCamera;
+    ScriptObj = scriptObj;
 }
 #endif
 
@@ -100,13 +100,13 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__22cScriptManualAlgorithm)
 // The camera's matrix: the jittered position, then roll, pitch and heading.
 tPose cScriptManualAlgorithm::getPose()
 {
-    t4Matrix transform;
-    transform.setIdentity();
-    transform.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    transform.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
-    transform.rotate(t4Vector::YAxis, -Pitch);
-    transform.rotate(t4Vector::ZAxis, Heading);
-    return tPose(transform);
+    t4Matrix mat;
+    mat.setIdentity();
+    mat.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    mat.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 
@@ -172,12 +172,12 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__21cScriptPointAlgorithm);
 // Position plus the positional shake, turned by Roll (plus the roll shake), -Pitch and Heading.
 tPose cScriptPointAlgorithm::getPose()
 {
-    t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
-    matrix.rotate(t4Vector::YAxis, -Pitch);
-    matrix.rotate(t4Vector::ZAxis, Heading);
-    return tPose(matrix);
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    mat.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 
@@ -246,12 +246,12 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__22cScriptTargetAlgorithm)
 // Position plus the positional shake, turned by Roll (plus the roll shake), -Pitch and Heading.
 tPose cScriptTargetAlgorithm::getPose()
 {
-    t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
-    matrix.rotate(t4Vector::YAxis, -Pitch);
-    matrix.rotate(t4Vector::ZAxis, Heading);
-    return tPose(matrix);
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    mat.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 
@@ -408,12 +408,12 @@ INCLUDE_ASM("camera/script/scriptalgorithms", getPose__24cScriptRelativeAlgorith
 // Position plus the positional shake, turned by Roll (plus the roll shake), -Pitch and Heading.
 tPose cScriptRelativeAlgorithm::getPose()
 {
-    t4Matrix matrix = t4Matrix::Identity;
-    matrix.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
-    matrix.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
-    matrix.rotate(t4Vector::YAxis, -Pitch);
-    matrix.rotate(t4Vector::ZAxis, Heading);
-    return tPose(matrix);
+    t4Matrix mat = t4Matrix::Identity;
+    mat.translate(Position + Jitterer.getPositionalJitter(Heading, Pitch));
+    mat.rotate(t4Vector::XAxis, Roll + Jitterer.getRollJitter());
+    mat.rotate(t4Vector::YAxis, -Pitch);
+    mat.rotate(t4Vector::ZAxis, Heading);
+    return tPose(mat);
 }
 #endif
 

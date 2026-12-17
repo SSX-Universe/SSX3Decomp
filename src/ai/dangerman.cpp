@@ -8,9 +8,9 @@
 
 INCLUDE_ASM("ai/dangerman", __10cDangerManP3cAI);
 #ifdef SKIP_ASM
-cDangerMan::cDangerMan(cAI* ai)
+cDangerMan::cDangerMan(cAI* pAI)
 {
-    mpAI = ai;
+    mpAI = pAI;
     Reset();
 }
 #endif
@@ -112,18 +112,18 @@ void cDangerMan::Reset()
 INCLUDE_ASM("ai/dangerman", AddDangerElem__10cDangerManRC11tResourceIDff);
 #ifdef SKIP_ASM
 // Tracks an instance as a danger, in the first free element, at the instance's current position.
-void cDangerMan::AddDangerElem(const tResourceID& rID, float radius, float endDelaySecs)
+void cDangerMan::AddDangerElem(const tResourceID& instID, float radius, float onEndDelaySecs)
 {
-    cInstanceNode* node = cWorld::getTheWorld()->getInstanceResource(rID)->m_pActiveNode;
+    cInstanceNode* node = cWorld::getTheWorld()->getInstanceResource(instID)->m_pActiveNode;
     if (node != 0 && !node->isComplete()) {
-        RemoveDangerElem(rID);
+        RemoveDangerElem(instID);
         for (int i = 0; i < 64; i++) {
             tDangerElemInfo& elem = mTrackedDangerElems[i];
             if (elem.state == keDangerElemState_Dead) {
                 elem.state = keDangerElemState_Active;
-                elem.rID = rID;
+                elem.rID = instID;
                 elem.radius = radius;
-                elem.endDelaySecsLeft = endDelaySecs;
+                elem.endDelaySecsLeft = onEndDelaySecs;
                 t4Vector offset = node->getRootTransform()->getOffset();
                 elem.pos.x = offset.x;
                 elem.pos.y = offset.y;
@@ -139,17 +139,17 @@ void cDangerMan::AddDangerElem(const tResourceID& rID, float radius, float endDe
 INCLUDE_ASM("ai/dangerman", RemoveDangerElem__10cDangerManRC11tResourceID);
 #ifdef SKIP_ASM
 // Stops once every tracked element has been looked at.
-void cDangerMan::RemoveDangerElem(const tResourceID& rID)
+void cDangerMan::RemoveDangerElem(const tResourceID& instID)
 {
     if (mTrackedDangerElemNum == 0) {
         return;
     }
-    int remaining = mTrackedDangerElemNum;
-    for (int i = 0; i < 64 && remaining; i++) {
+    int numTrackedProcessed = mTrackedDangerElemNum;
+    for (int i = 0; i < 64 && numTrackedProcessed; i++) {
         tDangerElemInfo* elem = &mTrackedDangerElems[i];
         if (elem->state != keDangerElemState_Dead) {
-            remaining--;
-            if (elem->rID == rID) {
+            numTrackedProcessed--;
+            if (elem->rID == instID) {
                 DeleteTrackedDangerElemRecord(elem);
                 return;
             }
@@ -161,17 +161,17 @@ void cDangerMan::RemoveDangerElem(const tResourceID& rID)
 INCLUDE_ASM("ai/dangerman", AddDangerVolume__10cDangerManR11tResourceIDi);
 #ifdef SKIP_ASM
 // Counts another use of the zone, taking a free track for a new one.
-void cDangerMan::AddDangerVolume(tResourceID& rID, int level)
+void cDangerMan::AddDangerVolume(tResourceID& instID, int level)
 {
     for (tDangerZoneTrack* track = mpActiveList; track; track = track->pNext) {
-        if (track->rID.m_uiRID == rID.m_uiRID) {
+        if (track->rID.m_uiRID == instID.m_uiRID) {
             track->refCount++;
             return;
         }
     }
     tDangerZoneTrack* track = mpInactiveList;
     mpInactiveList = track->pNext;
-    track->rID = rID;
+    track->rID = instID;
     track->level = level;
     track->refCount = 1;
     track->pNext = mpActiveList;
@@ -182,11 +182,11 @@ void cDangerMan::AddDangerVolume(tResourceID& rID, int level)
 INCLUDE_ASM("ai/dangerman", RemoveDangerVolume__10cDangerManR11tResourceID);
 #ifdef SKIP_ASM
 // Drops one use of the zone; the last one returns its track. With no zones left, the riders' levels are cleared.
-void cDangerMan::RemoveDangerVolume(tResourceID& rID)
+void cDangerMan::RemoveDangerVolume(tResourceID& instID)
 {
     tDangerZoneTrack* prev = 0;
     for (tDangerZoneTrack* track = mpActiveList; track; prev = track, track = track->pNext) {
-        if (track->rID.m_uiRID == rID.m_uiRID) {
+        if (track->rID.m_uiRID == instID.m_uiRID) {
             if (--track->refCount == 0) {
                 if (prev) {
                     prev->pNext = track->pNext;
@@ -210,9 +210,9 @@ void cDangerMan::RemoveDangerVolume(tResourceID& rID)
 
 INCLUDE_ASM("ai/dangerman", GetRiderDangerLevel__C10cDangerMani);
 #ifdef SKIP_ASM
-int cDangerMan::GetRiderDangerLevel(int riderIndex) const
+int cDangerMan::GetRiderDangerLevel(int aiIndex) const
 {
-    return mRiderDangerTrack[riderIndex].appliedLevel;
+    return mRiderDangerTrack[aiIndex].appliedLevel;
 }
 #endif
 

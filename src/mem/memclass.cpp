@@ -20,13 +20,13 @@ INCLUDE_ASM("mem/memclass", MEMCLASS_create);
 #ifdef SKIP_ASM
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end
 // (PSP name; inlined here).
-inline void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+inline void FREE_add(MEMCLASS* mc, MEMBLOCK* memblk)
 {
-    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
-    FREEBLOCK* next = &mem->freehead;
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(memblk);
+    FREEBLOCK* next = &mc->freehead;
     FREEBLOCK* prev = next;
-    int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
-    if (&mem->freehead < free) {
+    int size = reinterpret_cast<char*>(memblk->next) - reinterpret_cast<char*>(memblk);
+    if (&mc->freehead < free) {
         do {
             prev = prev->prevfree;
         } while (free < prev);

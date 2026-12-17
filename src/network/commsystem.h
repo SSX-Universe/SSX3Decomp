@@ -31,8 +31,8 @@ public:
     void netConnConnect(int netConn);
     void netConnDisconnect();
     // Gets the local address, 0 while there is none yet.
-    void netConnLocalAddr(unsigned int* address);
-    void netConnFailed(int error);
+    void netConnLocalAddr(unsigned int* addr);
+    void netConnFailed(int ErrorCode);
     void closeChannel(int channel);
     bool isChannelOpen(int channel) const;
     tCommMsgElem* allocCommMsgElem();
@@ -42,7 +42,7 @@ public:
     bool getError(int channel) const;
     bool isChannelConnected(int channel) const;
     float getLatency(int channel) const;
-    int readPacket(int channel, void* data, int size);
+    int readPacket(int channel, void* data, int maxsize);
     int writePacket(int channel, const void* data, int size);
 
     /* 0x00 */ cCommChannel* mChannels[1]; // the PSP build has 4

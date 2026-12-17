@@ -21,7 +21,7 @@ struct tNaturalAirCmd {
 
     float getCruiseTurn() const { return CruiseTurn * (1.0f / 31.0f); } // PSP names
     float getCruiseCrouch() const { return CruiseCrouch * (1.0f / 31.0f); }
-    void setCruiseTurn(float value) { CruiseTurn = static_cast<int>(value * 31.0f); }
+    void setCruiseTurn(float v) { CruiseTurn = static_cast<int>(v * 31.0f); }
 };
 
 // The natural air control's saved state (PSP names, 4-byte bool). Size 0x14.
@@ -41,8 +41,8 @@ public:
     void update(const tNaturalAirCmd& cmd);
     void gainFocus(eControlState prev);
     void loseFocus(eControlState next);
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_CONTROL_NATURALAIRCONTROL_H */

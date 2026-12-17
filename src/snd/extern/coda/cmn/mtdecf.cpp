@@ -491,11 +491,11 @@ INCLUDE_ASM("snd/extern/coda/cmn/mtdecf", GetState__Q23Snd10CMTBLKDecf);
 #ifdef SKIP_ASM
 Snd::MTFSTATE Snd::CMTBLKDecf::GetState()
 {
-    MTFSTATE state;
-    state.shiftreg = mutstate.shiftreg;
-    state.doWholeInit = mdoWholeInit;
-    state.bufframes = mbufframes;
-    return state;
+    MTFSTATE mts;
+    mts.shiftreg = mutstate.shiftreg;
+    mts.doWholeInit = mdoWholeInit;
+    mts.bufframes = mbufframes;
+    return mts;
 }
 #endif
 

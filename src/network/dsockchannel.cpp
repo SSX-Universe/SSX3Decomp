@@ -29,13 +29,13 @@ cDSockChannel::~cDSockChannel()
 INCLUDE_ASM("network/dsockchannel", readPacket__13cDSockChannelPvi);
 #ifdef SKIP_ASM
 // Takes the next data packet (kind 5) that fits; any other kind marks a packet error.
-int cDSockChannel::readPacket(void* data, int size)
+int cDSockChannel::readPacket(void* data, int maxsize)
 {
     unsigned char packet[0x104];
     if (mState == 2) {
         while (NetGameLinkRecv(mGameLink, packet, 1) > 0) {
             if (packet[2] == 5) {
-                if (packet[3] != 0 && packet[3] <= size) {
+                if (packet[3] != 0 && packet[3] <= maxsize) {
                     MEM_copy(data, &packet[4], packet[3]);
                     return packet[3];
                 }
@@ -72,14 +72,14 @@ int cDSockChannel::writePacket(const void* data, int size)
 
 INCLUDE_ASM("network/dsockchannel", listen__13cDSockChannelPcUs);
 #ifdef SKIP_ASM
-void cDSockChannel::listen(char* host, unsigned short port)
+void cDSockChannel::listen(char* addr, unsigned short port)
 {
     disconnect();
     channelOpen();
     mGameUtil = NetGameUtilCreate();
     if (mGameUtil) {
         char address[256];
-        sprintf(address, "%s:%d:%d", host, port, port);
+        sprintf(address, "%s:%d:%d", addr, port, port);
         NetGameUtilConnect(mGameUtil, 0x101, address);
         mState = 1;
     }
@@ -88,7 +88,7 @@ void cDSockChannel::listen(char* host, unsigned short port)
 
 INCLUDE_ASM("network/dsockchannel", connect__13cDSockChannelPcUs);
 #ifdef SKIP_ASM
-void cDSockChannel::connect(char* host, unsigned short port)
+void cDSockChannel::connect(char* addr, unsigned short port)
 {
     mError = false;
     disconnect();
@@ -96,7 +96,7 @@ void cDSockChannel::connect(char* host, unsigned short port)
     mGameUtil = NetGameUtilCreate();
     if (mGameUtil) {
         char address[256];
-        sprintf(address, "%s:%d:%d", host, port, port);
+        sprintf(address, "%s:%d:%d", addr, port, port);
         NetGameUtilConnect(mGameUtil, 0x102, address);
         mState = 1;
     }
@@ -159,19 +159,19 @@ INCLUDE_ASM("network/dsockchannel", updateConnected__13cDSockChannel);
 #ifdef SKIP_ASM
 void cDSockChannel::updateConnected()
 {
-    NetGameLinkStatT* stat = NetGameLinkStatus(mGameLink);
-    if (stat) {
-        if ((int)(stat->tick - stat->rcvdlast) > 30000) {
+    NetGameLinkStatT* status = NetGameLinkStatus(mGameLink);
+    if (status) {
+        if ((int)(status->tick - status->rcvdlast) > 30000) {
             mState = 3;
             mError = true;
             return;
         }
-        if (!stat->isconn) {
+        if (!status->isconn) {
             disconnect();
             mError = true;
             return;
         }
-        float late = stat->late * 0.001f;
+        float late = status->late * 0.001f;
         if (late > 1.0f) {
             late = 1.0f;
         }

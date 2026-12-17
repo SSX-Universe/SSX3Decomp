@@ -31,25 +31,25 @@ public:
     };
 
     cUITextScroll(); // no screen or parent (out of line)
-    cUITextScroll(cUIScreen* screen, cUIThing* parent);
+    cUITextScroll(cUIScreen* pState, cUIThing* pParent);
     virtual ~cUITextScroll();
-    void addUnicodeStringByID(unsigned int stringID);
+    void addUnicodeStringByID(unsigned int hashname);
     void addAsciiString(const char* text);
     void setAsciiString(const char* text);
     void deleteLineByIndex(int index);
     unsigned short* getStringByIndex(int index); // PSP name; out of line in an _Unknown unit
     virtual void updateLocale();
-    virtual void setUIData(tUIBaseObject* data);
-    void setFontIndex(unsigned char font);
+    virtual void setUIData(tUIBaseObject* pUIBase);
+    void setFontIndex(unsigned char f);
     bool isUnicode() const;
-    void setShadowColour(tARGB* colour);
+    void setShadowColour(tARGB* pSColour);
     cFont* getFont();
-    void setInputMap(char map);
+    void setInputMap(char value);
     void clearBuffer();
     unsigned short allocLine();
-    void addUnicodeString(const unsigned short* text);
-    void setUnicodeStringWrap(const unsigned short* text);
-    void addUnicodeStringWrap(const unsigned short* text);
+    void addUnicodeString(const unsigned short* pString);
+    void setUnicodeStringWrap(const unsigned short* pString);
+    void addUnicodeStringWrap(const unsigned short* pString);
 
     // PSP names. One byte; the next member starts at 0x78.
     struct tAttrTextScroll {
@@ -65,7 +65,7 @@ public:
     // PSP inlines.
     bool isChatWindowMode() const { return mAttrTextScroll.mMode; }
     bool hasShadow() const { return mAttrTextScroll.mShadow; }
-    void addToEnd(cListNode* node) { mList.addToEnd(node); } // PSP name
+    void addToEnd(cListNode* pNode) { mList.addToEnd(pNode); } // PSP name
     // Descriptive names (no PSP or prototype counterpart): the other inlines of this header.
     cListNode* first() { return mList.first(); }
     cListNode* last() { return mList.last(); }
@@ -79,12 +79,12 @@ public:
     unsigned short getLineSize() const { return mLineSize; }
     void setSelectedIndex(unsigned short index) { mSelectedIndex = index; }
     unsigned short getSelectedIndex() const { return mSelectedIndex; }
-    virtual bool onInput(const cUIInput* input);
+    virtual bool onInput(const cUIInput* pInput);
     virtual void render2D(float x, float y);
     // The class's own slots, in retail vtable order (0x494278).
     virtual char getType();
-    virtual void setShadow(bool shadow);
-    virtual void setUnicode(bool unicode);
+    virtual void setShadow(bool a);
+    virtual void setUnicode(bool a);
 
     /* 0x74 */ tAttrTextScroll mAttrTextScroll;
     /* 0x78 */ tARGB mShadowColour;
@@ -111,9 +111,9 @@ inline char cUITextScroll::getType()
     return 0x20;
 }
 
-inline void cUITextScroll::setFontIndex(unsigned char font)
+inline void cUITextScroll::setFontIndex(unsigned char f)
 {
-    mAttrTextScroll.mFont = font;
+    mAttrTextScroll.mFont = f;
 }
 
 inline bool cUITextScroll::isUnicode() const
@@ -121,19 +121,19 @@ inline bool cUITextScroll::isUnicode() const
     return mAttrTextScroll.mUnicode;
 }
 
-inline void cUITextScroll::setShadow(bool shadow)
+inline void cUITextScroll::setShadow(bool a)
 {
-    mAttrTextScroll.mShadow = shadow != 0;
+    mAttrTextScroll.mShadow = a != 0;
 }
 
-inline void cUITextScroll::setUnicode(bool unicode)
+inline void cUITextScroll::setUnicode(bool a)
 {
-    mAttrTextScroll.mUnicode = unicode != 0;
+    mAttrTextScroll.mUnicode = a != 0;
 }
 
-inline void cUITextScroll::setShadowColour(tARGB* colour)
+inline void cUITextScroll::setShadowColour(tARGB* pSColour)
 {
-    mShadowColour = *colour;
+    mShadowColour = *pSColour;
 }
 
 // Inline bodies; their out-of-line copies are in inline/uitextscroll_3A6250.cpp.

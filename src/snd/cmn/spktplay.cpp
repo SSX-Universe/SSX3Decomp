@@ -57,14 +57,14 @@ extern SNDPACKETSTATE sndpps;
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_gethighchannel__Fii);
 #ifdef SKIP_ASM
 // The index of the highest-numbered voice among the first numchan of a channel.
-int SNDPKTPLAYI_gethighchannel(int key, int numchan)
+int SNDPKTPLAYI_gethighchannel(int chan, int channels)
 {
     int high = -1;
     int index = -1;
 
-    for (int i = 0; i < numchan; i++) {
-        if (sndgs.chan[key].voices[i] > high) {
-            high = sndgs.chan[key].voices[i];
+    for (int i = 0; i < channels; i++) {
+        if (sndgs.chan[chan].voices[i] > high) {
+            high = sndgs.chan[chan].voices[i];
             index = i;
         }
     }
@@ -75,9 +75,9 @@ int SNDPKTPLAYI_gethighchannel(int key, int numchan)
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_overhead__Fi);
 #ifdef SKIP_ASM
 // Bytes a packet player needs for channels channels: 0x9C of header plus 0x20 per channel.
-int SNDPKTPLAYI_overhead(int channels)
+int SNDPKTPLAYI_overhead(int maxpackets)
 {
-    return channels * 0x20 + 0x9C;
+    return maxpackets * 0x20 + 0x9C;
 }
 #endif
 
@@ -352,9 +352,9 @@ INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_get__FiiPiT2);
 // Gives the platform channel its next packet: the samples (or -1 when the packet has none), their length and whether
 // they continue the last ones. Returns 0 when nothing is queued. First releases the oldest packet once every
 // channel is past it.
-void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
+void* SNDPKTPLAYI_get(int packetinstancehandle, int chan, int* pframes, int* pcontinuation)
 {
-    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+    SNDPACKETCHAN* pc = sndpps.ppc[packetinstancehandle];
     SNDPACKETENTRY* pe;
     void* samples;
     int released = 1;
@@ -371,7 +371,7 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
         if (pc->preleasefunc != 0) {
             SNDIPACKETCALLBACK* cb = &sndpps.spcb[sndpps.callbackindex];
             cb->type = 1;
-            cb->chan = chan;
+            cb->chan = packetinstancehandle;
             cb->u.data = old->psamples[0];
             sndpps.callbackindex++;
         }
@@ -381,14 +381,14 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
             pc->releasepacket = 0;
         }
     }
-    if (pc->outstandingpackets[platchan] == 0) {
+    if (pc->outstandingpackets[chan] == 0) {
         return 0;
     }
-    pe = &pc->pe[pc->playpacket[platchan]];
-    *numframes = pe->numframes;
-    *continuation = pe->continuation;
-    pc->playpacket[platchan]++;
-    pc->numPacketsProcessed[platchan]++;
+    pe = &pc->pe[pc->playpacket[chan]];
+    *pframes = pe->numframes;
+    *pcontinuation = pe->continuation;
+    pc->playpacket[chan]++;
+    pc->numPacketsProcessed[chan]++;
     i = 0;
     do {
         if (pc->numPacketsProcessed[i] <= pc->masterCurrentPacket) {
@@ -401,11 +401,11 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
         pc->totalframes -= pe->numframes;
         pc->outstandingframes += pe->numframes;
     }
-    if (pc->playpacket[platchan] >= pc->maxpackets) {
-        pc->playpacket[platchan] = 0;
+    if (pc->playpacket[chan] >= pc->maxpackets) {
+        pc->playpacket[chan] = 0;
     }
-    pc->outstandingpackets[platchan]--;
-    samples = pe->psamples[platchan];
+    pc->outstandingpackets[chan]--;
+    samples = pe->psamples[chan];
     return samples != 0 ? samples : reinterpret_cast<void*>(-1);
 }
 #endif
@@ -413,16 +413,16 @@ void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation)
 INCLUDE_ASM("snd/cmn/spktplay", SNDPKTPLAYI_freeframes__Fiii);
 #ifdef SKIP_ASM
 // The platform played frames: counted (and queued for pframesfunc) for the master channel only.
-void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames)
+void SNDPKTPLAYI_freeframes(int packetinstancehandle, int chan, int frames)
 {
-    SNDPACKETCHAN* pc = sndpps.ppc[chan];
+    SNDPACKETCHAN* ppchan = sndpps.ppc[packetinstancehandle];
 
-    if (platchan == pc->masterpacketchan) {
-        pc->outstandingframes -= frames;
-        if (pc->pframesfunc != 0) {
+    if (chan == ppchan->masterpacketchan) {
+        ppchan->outstandingframes -= frames;
+        if (ppchan->pframesfunc != 0) {
             SNDIPACKETCALLBACK* cb = &sndpps.spcb[sndpps.callbackindex];
             cb->u.frames = frames;
-            cb->chan = chan;
+            cb->chan = packetinstancehandle;
             cb->type = 0;
             sndpps.callbackindex++;
         }

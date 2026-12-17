@@ -35,9 +35,9 @@ cBEState* cBERaceState::getState(eBE_State state)
 INCLUDE_ASM("be/bestaterace", getInterface__12cBERaceState13eBE_Interface);
 #ifdef SKIP_ASM
 // Every interface is reachable during a race; the cases follow retail's block order (the save interface last).
-cBEInterface* cBERaceState::getInterface(eBE_Interface kind)
+cBEInterface* cBERaceState::getInterface(eBE_Interface interfaceType)
 {
-    switch (kind) {
+    switch (interfaceType) {
     case kInt_Newrace:
         return cBENewRaceInterface::getThis();
     case kInt_Newplayer:

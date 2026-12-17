@@ -63,14 +63,14 @@ cInputMapParser::cInputMapParser(const char* file, int length)
 INCLUDE_ASM("input/inputparse", error__15cInputMapParserPCce);
 #ifdef SKIP_ASM
 // Builds "file(line): message" and flags the parse as failed. The text isn't printed in retail.
-void cInputMapParser::error(const char* format, ...)
+void cInputMapParser::error(const char* err, ...)
 {
     char message[1024];
     va_list args;
 
-    va_start(args, format);
+    va_start(args, err);
     int length = sprintf(message, "%s(%d): ", FileName, LineNumber);
-    vsprintf(message + length, format, args);
+    vsprintf(message + length, err, args);
     va_end(args);
     ErrorFlag = true;
 }
@@ -751,48 +751,48 @@ INCLUDE_ASM("input/inputparse", parseOr__15cInputMapParser);
 // Constant operands are folded: a true constant makes the result 1, a false one drops out.
 cInputMapParser::tParseNode* cInputMapParser::parseOr()
 {
-    tParseNode* left = parseAnd();
-    if (!left) {
+    tParseNode* op0 = parseAnd();
+    if (!op0) {
         return 0;
     }
 
-    bool alwaysTrue = false;
-    if (left->Type == kNodeConstant && left->Value != 0.0f) {
-        alwaysTrue = true;
+    bool isTrue = false;
+    if (op0->Type == kNodeConstant && op0->Value != 0.0f) {
+        isTrue = true;
     }
 
     while (CurrentToken == kTokenOr) {
         readToken();
         tParseNode* right = parseAnd();
         if (!right) {
-            freeParseNode(left);
+            freeParseNode(op0);
             return 0;
         }
 
-        if (alwaysTrue) {
-            left->Value = 1.0f;
+        if (isTrue) {
+            op0->Value = 1.0f;
             freeParseNode(right);
         } else if (right->Type == kNodeConstant) {
             if (right->Value != 0.0f) {
                 right->Value = 1.0f;
-                freeParseNode(left);
-                left = right;
-                alwaysTrue = true;
+                freeParseNode(op0);
+                op0 = right;
+                isTrue = true;
             } else {
                 freeParseNode(right);
             }
-        } else if (left->Type == kNodeConstant) {
-            freeParseNode(left);
-            left = right;
+        } else if (op0->Type == kNodeConstant) {
+            freeParseNode(op0);
+            op0 = right;
         } else {
             tParseNode* node = newParseNode();
-            node->Child[0] = left;
+            node->Child[0] = op0;
             node->Child[1] = right;
             node->Type = kNodeOr;
-            left = node;
+            op0 = node;
         }
     }
-    return left;
+    return op0;
 }
 #endif
 
@@ -802,49 +802,49 @@ INCLUDE_ASM("input/inputparse", parseAnd__15cInputMapParser);
 // Constant operands are folded: a false constant makes the result 0, a true one drops out.
 cInputMapParser::tParseNode* cInputMapParser::parseAnd()
 {
-    tParseNode* left = parseCompare();
-    if (!left) {
+    tParseNode* op0 = parseCompare();
+    if (!op0) {
         return 0;
     }
 
-    bool alwaysFalse = false;
-    if (left->Type == kNodeConstant && left->Value == 0.0f) {
-        alwaysFalse = true;
+    bool isFalse = false;
+    if (op0->Type == kNodeConstant && op0->Value == 0.0f) {
+        isFalse = true;
     }
 
     while (CurrentToken == kTokenAnd) {
         readToken();
         tParseNode* right = parseCompare();
         if (!right) {
-            freeParseNode(left);
+            freeParseNode(op0);
             return 0;
         }
 
-        if (alwaysFalse) {
+        if (isFalse) {
             freeParseNode(right);
         } else if (right->Type == kNodeConstant) {
             if (right->Value == 0.0f) {
-                freeParseNode(left);
-                left = right;
-                alwaysFalse = true;
+                freeParseNode(op0);
+                op0 = right;
+                isFalse = true;
             } else {
                 freeParseNode(right);
-                if (left->Type == kNodeConstant) {
-                    left->Value = 1.0f;
+                if (op0->Type == kNodeConstant) {
+                    op0->Value = 1.0f;
                 }
             }
-        } else if (left->Type == kNodeConstant) {
-            freeParseNode(left);
-            left = right;
+        } else if (op0->Type == kNodeConstant) {
+            freeParseNode(op0);
+            op0 = right;
         } else {
             tParseNode* node = newParseNode();
-            node->Child[0] = left;
+            node->Child[0] = op0;
             node->Child[1] = right;
             node->Type = kNodeAnd;
-            left = node;
+            op0 = node;
         }
     }
-    return left;
+    return op0;
 }
 #endif
 
@@ -884,8 +884,8 @@ INCLUDE_ASM("input/inputparse", parseCompare__15cInputMapParser);
 // Comparing two constants gives the constant 1 or 0.
 cInputMapParser::tParseNode* cInputMapParser::parseCompare()
 {
-    tParseNode* left = parseSum();
-    if (!left) {
+    tParseNode* op0 = parseSum();
+    if (!op0) {
         return 0;
     }
 
@@ -911,44 +911,44 @@ cInputMapParser::tParseNode* cInputMapParser::parseCompare()
             op = kNodeNE;
             break;
         default:
-            return left;
+            return op0;
         }
 
         readToken();
         tParseNode* right = parseSum();
         if (!right) {
-            freeParseNode(left);
+            freeParseNode(op0);
             return 0;
         }
 
-        if (left->Type == kNodeConstant && right->Type == kNodeConstant) {
+        if (op0->Type == kNodeConstant && right->Type == kNodeConstant) {
             switch (op) {
             case kNodeLS:
-                left->Value = (left->Value < right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value < right->Value) ? 1.0f : 0.0f;
                 break;
             case kNodeLE:
-                left->Value = (left->Value <= right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value <= right->Value) ? 1.0f : 0.0f;
                 break;
             case kNodeGE:
-                left->Value = (left->Value >= right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value >= right->Value) ? 1.0f : 0.0f;
                 break;
             case kNodeGR:
-                left->Value = (left->Value > right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value > right->Value) ? 1.0f : 0.0f;
                 break;
             case kNodeEQ:
-                left->Value = (left->Value == right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value == right->Value) ? 1.0f : 0.0f;
                 break;
             case kNodeNE:
-                left->Value = (left->Value != right->Value) ? 1.0f : 0.0f;
+                op0->Value = (op0->Value != right->Value) ? 1.0f : 0.0f;
                 break;
             }
             freeParseNode(right);
         } else {
             tParseNode* node = newParseNode();
-            node->Child[0] = left;
+            node->Child[0] = op0;
             node->Type = op;
             node->Child[1] = right;
-            left = node;
+            op0 = node;
         }
     }
 }
@@ -1108,7 +1108,7 @@ INCLUDE_ASM("input/inputparse", parseTerm__15cInputMapParser);
 //       | ("+" | "-" | "!") term | "(" expression ")" | function "(" arguments ")"
 cInputMapParser::tParseNode* cInputMapParser::parseTerm()
 {
-    tParseNode* node;
+    tParseNode* ex;
 
     // The unary plus loops back to the token switch (retail's control flow).
 again:
@@ -1133,20 +1133,20 @@ again:
                 }
                 readToken();
             }
-            node = newParseNode();
-            node->Type = kNodeButton;
-            node->Input.Index = button;
-            node->Input.Modifier = modifier;
-            return node;
+            ex = newParseNode();
+            ex->Type = kNodeButton;
+            ex->Input.Index = button;
+            ex->Input.Modifier = modifier;
+            return ex;
         }
 
         int config = lookupConfigName(name);
         if (config >= 0) {
             readToken();
-            node = newParseNode();
-            node->Type = kNodeConfig;
-            node->Input.Index = config;
-            return node;
+            ex = newParseNode();
+            ex->Type = kNodeConfig;
+            ex->Input.Index = config;
+            return ex;
         }
 
         tIdentifier* identifier = lookupIdentifierName(name);
@@ -1175,27 +1175,27 @@ again:
             // A reference to a constant is replaced by a copy of the constant.
             int type = identifier->Expression->Type;
             if (type == kNodeConstant) {
-                node = newParseNode();
-                node->Type = type;
-                node->Value = identifier->Expression->Value;
-                return node;
+                ex = newParseNode();
+                ex->Type = type;
+                ex->Value = identifier->Expression->Value;
+                return ex;
             }
-            node = newParseNode();
-            node->Type = kNodeReference;
-            node->Ref.Identifier = identifier;
-            node->Ref.Modifier = modifier;
-            return node;
+            ex = newParseNode();
+            ex->Type = kNodeReference;
+            ex->Ref.Identifier = identifier;
+            ex->Ref.Modifier = modifier;
+            return ex;
         }
         error("Unexpected identifier: '%s'", name);
         return 0;
     }
 
     case kTokenConstant: {
-        node = newParseNode();
-        node->Type = kNodeConstant;
-        node->Value = TokenValue;
+        ex = newParseNode();
+        ex->Type = kNodeConstant;
+        ex->Value = TokenValue;
         readToken();
-        return node;
+        return ex;
     }
 
     case kTokenPlus:
@@ -1212,10 +1212,10 @@ again:
             term->Value = -term->Value;
             return term;
         }
-        node = newParseNode();
-        node->Type = kNodeNeg;
-        node->Child[0] = term;
-        return node;
+        ex = newParseNode();
+        ex->Type = kNodeNeg;
+        ex->Child[0] = term;
+        return ex;
     }
 
     case kTokenNot: {
@@ -1228,22 +1228,22 @@ again:
             term->Value = (term->Value == 0.0f) ? 1.0f : 0.0f;
             return term;
         }
-        node = newParseNode();
-        node->Type = kNodeNot;
-        node->Child[0] = term;
-        return node;
+        ex = newParseNode();
+        ex->Type = kNodeNot;
+        ex->Child[0] = term;
+        return ex;
     }
 
     case kTokenOpenBracket: {
         readToken();
-        node = parseExpression();
+        ex = parseExpression();
         if (CurrentToken != kTokenCloseBracket) {
             error("Expected ')' in expression");
-            freeParseNode(node);
+            freeParseNode(ex);
             return 0;
         }
         readToken();
-        return node;
+        return ex;
     }
 
     case kTokenMax:
@@ -1432,26 +1432,26 @@ INCLUDE_ASM("input/inputparse", compileStatement__15cInputMapParserPCcP12tInputO
 #ifdef SKIP_ASM
 // Compiles the named expression into op codes, ending with kInputOpCodeEnd.
 // Returns the number of op codes written, or -1 on an error.
-int cInputMapParser::compileStatement(const char* name, tInputOpCode* code, int maxCodes, eButtonModifiers modifier)
+int cInputMapParser::compileStatement(const char* id, tInputOpCode* codes, int clen, eButtonModifiers defaultModifier)
 {
-    tIdentifier* identifier = lookupIdentifierName(name);
+    tIdentifier* identifier = lookupIdentifierName(id);
     if (!identifier) {
-        error("unknown identifier '%s'\n", name);
+        error("unknown identifier '%s'\n", id);
         return -1;
     }
 
     int reg = 0;
-    int count = compileParseNode(identifier->Expression, reg, code, maxCodes, modifier);
-    maxCodes -= count;
-    code += count;
+    int count = compileParseNode(identifier->Expression, reg, codes, clen, defaultModifier);
+    clen -= count;
+    codes += count;
 
-    if (maxCodes <= 0) {
+    if (clen <= 0) {
         error("opcode buffer overflow");
         return -1;
     }
 
-    code->Base.opcode = kInputOpCodeEnd;
-    code->Base.pad = 0;
+    codes->Base.opcode = kInputOpCodeEnd;
+    codes->Base.pad = 0;
     return count + 1;
 }
 #endif
@@ -1468,8 +1468,8 @@ INCLUDE_ASM("input/inputparse", compileParseNode__15cInputMapParserPQ215cInputMa
 #ifdef SKIP_ASM
 // Compiles one expression node into op codes. The value ends up in reg: if reg is -1 on entry, a button or
 // config node just sets reg to its own register and writes nothing. Returns the number of op codes, or -1.
-int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes,
-                                      eButtonModifiers modifier)
+int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen,
+                                      eButtonModifiers defaultModifier)
 {
     switch (node->Type) {
     case kNodeConstant:
@@ -1478,37 +1478,37 @@ int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* 
             error("failed to allocate temporary register");
             return -1;
         }
-        if (maxCodes < 2) {
+        if (clen < 2) {
             error("opcode buffer overflow");
             return -1;
         }
-        code[0].Load.opcode = kInputOpCodeLoad;
-        code[0].Load.dest = reg;
-        code[0].Load.pad = 0;
-        code[1].Float.value = node->Value;
+        codes[0].Load.opcode = kInputOpCodeLoad;
+        codes[0].Load.dest = reg;
+        codes[0].Load.pad = 0;
+        codes[1].Float.value = node->Value;
         return 2;
 
     case kNodeReference:
         if (node->Ref.Modifier != kButtonModifier_Default) {
-            modifier = (eButtonModifiers)node->Ref.Modifier;
+            defaultModifier = (eButtonModifiers)node->Ref.Modifier;
         }
-        return compileParseNode(node->Ref.Identifier->Expression, reg, code, maxCodes, modifier);
+        return compileParseNode(node->Ref.Identifier->Expression, reg, codes, clen, defaultModifier);
 
     case kNodeButton: {
         int input = buttonToRegister(node->Input.Index,
-                                     node->Input.Modifier == kButtonModifier_Default ? modifier : node->Input.Modifier);
+                                     node->Input.Modifier == kButtonModifier_Default ? defaultModifier : node->Input.Modifier);
         if (reg == -1) {
             reg = input;
             return 0;
         }
-        if (maxCodes <= 0) {
+        if (clen <= 0) {
             error("opcode buffer overflow");
             return -1;
         }
-        code->Unary.opcode = kInputOpCodeMove;
-        code->Unary.dest = reg;
-        code->Unary.operand = input;
-        code->Unary.pad = 0;
+        codes->Unary.opcode = kInputOpCodeMove;
+        codes->Unary.dest = reg;
+        codes->Unary.operand = input;
+        codes->Unary.pad = 0;
         return 1;
     }
 
@@ -1517,35 +1517,35 @@ int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* 
             reg = configToRegister(node->Input.Index);
             return 0;
         }
-        if (maxCodes <= 0) {
+        if (clen <= 0) {
             error("opcode buffer overflow");
             return -1;
         }
-        code->Unary.opcode = kInputOpCodeMove;
-        code->Unary.dest = reg;
-        code->Unary.operand = configToRegister(node->Input.Index);
-        code->Unary.pad = 0;
+        codes->Unary.opcode = kInputOpCodeMove;
+        codes->Unary.dest = reg;
+        codes->Unary.operand = configToRegister(node->Input.Index);
+        codes->Unary.pad = 0;
         return 1;
 
     case kNodeSelection: {
         // condition ? a : b  ->  cond; BranchFalse cond, +A; a; Branch +B; b
         int condition = -1;
-        int countCond = compileParseNode(node->Child[0], condition, code, maxCodes, modifier);
+        int countCond = compileParseNode(node->Child[0], condition, codes, clen, defaultModifier);
         if (countCond < 0) {
             return -1;
         }
-        code += countCond;
-        maxCodes -= countCond;
-        if (maxCodes <= 0) {
+        codes += countCond;
+        clen -= countCond;
+        if (clen <= 0) {
             error("opcode buffer overflow");
             return -1;
         }
-        code->Branch.opcode = kInputOpCodeBranchFalse;
-        code->Branch.operand = condition;
+        codes->Branch.opcode = kInputOpCodeBranchFalse;
+        codes->Branch.operand = condition;
         freeOutputRegister(condition);
-        maxCodes--;
+        clen--;
 
-        int countTrue = compileParseNode(node->Child[1], reg, code + 1, maxCodes, modifier);
+        int countTrue = compileParseNode(node->Child[1], reg, codes + 1, clen, defaultModifier);
         if (countTrue < 0) {
             return -1;
         }
@@ -1553,17 +1553,17 @@ int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* 
             error("branch offset overflow");
             return -1;
         }
-        code->Branch.offset = countTrue + 1;
-        code += countTrue + 1;
-        maxCodes -= countTrue;
-        if (maxCodes <= 0) {
+        codes->Branch.offset = countTrue + 1;
+        codes += countTrue + 1;
+        clen -= countTrue;
+        if (clen <= 0) {
             error("opcode buffer overflow");
             return -1;
         }
-        code->Branch.opcode = kInputOpCodeBranch;
-        code->Branch.operand = 0;
+        codes->Branch.opcode = kInputOpCodeBranch;
+        codes->Branch.operand = 0;
 
-        int countFalse = compileParseNode(node->Child[2], reg, code + 1, maxCodes - 1, modifier);
+        int countFalse = compileParseNode(node->Child[2], reg, codes + 1, clen - 1, defaultModifier);
         if (countFalse < 0) {
             return -1;
         }
@@ -1571,39 +1571,39 @@ int cInputMapParser::compileParseNode(tParseNode* node, int& reg, tInputOpCode* 
             error("branch offset overflow");
             return -1;
         }
-        code->Branch.offset = countFalse;
+        codes->Branch.offset = countFalse;
         return countCond + countTrue + countFalse + 2;
     }
 
-    case kNodeOr:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeOr, modifier);
-    case kNodeAnd:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAnd, modifier);
-    case kNodeGR:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeGR, modifier);
-    case kNodeGE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeGE, modifier);
-    case kNodeLS:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeLS, modifier);
-    case kNodeLE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeLE, modifier);
-    case kNodeEQ:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeEQ, modifier);
-    case kNodeNE:    return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeNE, modifier);
-    case kNodeAdd:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAdd, modifier);
-    case kNodeSub:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeSub, modifier);
-    case kNodeMul:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMul, modifier);
-    case kNodeDiv:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeDiv, modifier);
-    case kNodeMax:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMax, modifier);
-    case kNodeMin:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeMin, modifier);
-    case kNodePow:   return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodePow, modifier);
-    case kNodeAtan2: return compileBinaryNode(node, reg, code, maxCodes, kInputOpCodeAtan2, modifier);
+    case kNodeOr:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeOr, defaultModifier);
+    case kNodeAnd:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeAnd, defaultModifier);
+    case kNodeGR:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeGR, defaultModifier);
+    case kNodeGE:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeGE, defaultModifier);
+    case kNodeLS:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeLS, defaultModifier);
+    case kNodeLE:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeLE, defaultModifier);
+    case kNodeEQ:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeEQ, defaultModifier);
+    case kNodeNE:    return compileBinaryNode(node, reg, codes, clen, kInputOpCodeNE, defaultModifier);
+    case kNodeAdd:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeAdd, defaultModifier);
+    case kNodeSub:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeSub, defaultModifier);
+    case kNodeMul:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeMul, defaultModifier);
+    case kNodeDiv:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeDiv, defaultModifier);
+    case kNodeMax:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeMax, defaultModifier);
+    case kNodeMin:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodeMin, defaultModifier);
+    case kNodePow:   return compileBinaryNode(node, reg, codes, clen, kInputOpCodePow, defaultModifier);
+    case kNodeAtan2: return compileBinaryNode(node, reg, codes, clen, kInputOpCodeAtan2, defaultModifier);
 
-    case kNodeAtan:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeAtan, modifier);
-    case kNodeSin:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeSin, modifier);
-    case kNodeCos:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeCos, modifier);
-    case kNodeExp:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeExp, modifier);
-    case kNodeLog:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeLog, modifier);
-    case kNodeFloor:     return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeFloor, modifier);
-    case kNodeCeil:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeCeil, modifier);
-    case kNodeAbs:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeAbs, modifier);
-    case kNodeSqrt:      return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeSqrt, modifier);
-    case kNodeMinRadian: return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeMinRadian, modifier);
-    case kNodeNeg:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeNeg, modifier);
-    case kNodeNot:       return compileUnaryNode(node, reg, code, maxCodes, kInputOpCodeNot, modifier);
+    case kNodeAtan:      return compileUnaryNode(node, reg, codes, clen, kInputOpCodeAtan, defaultModifier);
+    case kNodeSin:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeSin, defaultModifier);
+    case kNodeCos:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeCos, defaultModifier);
+    case kNodeExp:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeExp, defaultModifier);
+    case kNodeLog:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeLog, defaultModifier);
+    case kNodeFloor:     return compileUnaryNode(node, reg, codes, clen, kInputOpCodeFloor, defaultModifier);
+    case kNodeCeil:      return compileUnaryNode(node, reg, codes, clen, kInputOpCodeCeil, defaultModifier);
+    case kNodeAbs:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeAbs, defaultModifier);
+    case kNodeSqrt:      return compileUnaryNode(node, reg, codes, clen, kInputOpCodeSqrt, defaultModifier);
+    case kNodeMinRadian: return compileUnaryNode(node, reg, codes, clen, kInputOpCodeMinRadian, defaultModifier);
+    case kNodeNeg:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeNeg, defaultModifier);
+    case kNodeNot:       return compileUnaryNode(node, reg, codes, clen, kInputOpCodeNot, defaultModifier);
     }
     return -1;
 }
@@ -1613,24 +1613,24 @@ INCLUDE_ASM("input/inputparse", compileBinaryNode__15cInputMapParserPQ215cInputM
 #ifdef SKIP_ASM
 // Compiles node's two operands, then one op code: reg = op(operand1, operand2).
 // Returns the number of op codes, or -1.
-int cInputMapParser::compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
-                                       eButtonModifiers modifier)
+int cInputMapParser::compileBinaryNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen, eInputOpCodes opcode,
+                                       eButtonModifiers defaultModifier)
 {
     int operand1 = -1;
-    int count1 = compileParseNode(node->Child[0], operand1, code, maxCodes, modifier);
+    int count1 = compileParseNode(node->Child[0], operand1, codes, clen, defaultModifier);
     if (count1 < 0) {
         return -1;
     }
-    code += count1;
-    maxCodes -= count1;
+    codes += count1;
+    clen -= count1;
 
     int operand2 = -1;
-    int count2 = compileParseNode(node->Child[1], operand2, code, maxCodes, modifier);
+    int count2 = compileParseNode(node->Child[1], operand2, codes, clen, defaultModifier);
     if (count2 < 0) {
         return -1;
     }
-    code += count2;
-    maxCodes -= count2;
+    codes += count2;
+    clen -= count2;
 
     freeOutputRegister(operand2);
     freeOutputRegister(operand1);
@@ -1639,15 +1639,15 @@ int cInputMapParser::compileBinaryNode(tParseNode* node, int& reg, tInputOpCode*
         error("failed to allocate temporary register");
         return -1;
     }
-    if (maxCodes <= 0) {
+    if (clen <= 0) {
         error("opcode buffer overflow");
         return -1;
     }
 
-    code->Binary.opcode = op;
-    code->Binary.dest = reg;
-    code->Binary.operand1 = operand1;
-    code->Binary.operand2 = operand2;
+    codes->Binary.opcode = opcode;
+    codes->Binary.dest = reg;
+    codes->Binary.operand1 = operand1;
+    codes->Binary.operand2 = operand2;
     return count1 + count2 + 1;
 }
 #endif
@@ -1655,16 +1655,16 @@ int cInputMapParser::compileBinaryNode(tParseNode* node, int& reg, tInputOpCode*
 INCLUDE_ASM("input/inputparse", compileUnaryNode__15cInputMapParserPQ215cInputMapParser10tParseNodeRiP12tInputOpCodei13eInputOpCodes16eButtonModifiers);
 #ifdef SKIP_ASM
 // Compiles node's operand, then one op code: reg = op(operand). Returns the number of op codes, or -1.
-int cInputMapParser::compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* code, int maxCodes, eInputOpCodes op,
-                                      eButtonModifiers modifier)
+int cInputMapParser::compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* codes, int clen, eInputOpCodes opcode,
+                                      eButtonModifiers defaultModifier)
 {
     int operand = -1;
-    int count = compileParseNode(node->Child[0], operand, code, maxCodes, modifier);
+    int count = compileParseNode(node->Child[0], operand, codes, clen, defaultModifier);
     if (count < 0) {
         return -1;
     }
-    code += count;
-    maxCodes -= count;
+    codes += count;
+    clen -= count;
 
     freeOutputRegister(operand);
     getOutputRegister(reg);
@@ -1672,15 +1672,15 @@ int cInputMapParser::compileUnaryNode(tParseNode* node, int& reg, tInputOpCode* 
         error("failed to allocate temporary register");
         return -1;
     }
-    if (maxCodes <= 0) {
+    if (clen <= 0) {
         error("opcode buffer overflow");
         return -1;
     }
 
-    code->Unary.opcode = op;
-    code->Unary.dest = reg;
-    code->Unary.operand = operand;
-    code->Unary.pad = 0;
+    codes->Unary.opcode = opcode;
+    codes->Unary.dest = reg;
+    codes->Unary.operand = operand;
+    codes->Unary.pad = 0;
     return count + 1;
 }
 #endif
@@ -1745,29 +1745,29 @@ float cInputExec::getButton(int button, eButtonModifiers modifier)
 INCLUDE_ASM("input/inputparse", getConfig__10cInputExeci);
 #ifdef SKIP_ASM
 // Config register 0 is always 0.
-float cInputExec::getConfig(int config)
+float cInputExec::getConfig(int reg)
 {
-    if (config == 0) {
+    if (reg == 0) {
         return 0.0f;
     }
-    return Config[config];
+    return Config[reg];
 }
 #endif
 
 INCLUDE_ASM("input/inputparse", execute__10cInputExecP9cInputPadP12tInputOpCode);
 #ifdef SKIP_ASM
 // Runs compiled op codes against pad until kInputOpCodeEnd. The result is left in temporary register 0.
-float cInputExec::execute(cInputPad* pad, tInputOpCode* code)
+float cInputExec::execute(cInputPad* pad, tInputOpCode* program)
 {
     int pc = 0;
     bool done = false;
     Pad = pad;
 
     while (!done) {
-        tInputOpCode* op = &code[pc++];
+        tInputOpCode* op = &program[pc++];
         switch (op->Base.opcode) {
         case kInputOpCodeLoad:
-            getTempReg(op->Load.dest) = code[pc++].Float.value;
+            getTempReg(op->Load.dest) = program[pc++].Float.value;
             break;
         case kInputOpCodeMove:
             getTempReg(op->Unary.dest) = getRegister(op->Unary.operand);
@@ -1905,7 +1905,7 @@ INCLUDE_ASM("input/inputparse", loadFileSize__18cInputPreProcessorPCcPi);
 #ifdef SKIP_ASM
 // Preprocesses fileName (and everything it includes) into one buffer. Returns a copy of the output and
 // stores its length in *size.
-char* cInputPreProcessor::loadFileSize(const char* fileName, int* size)
+char* cInputPreProcessor::loadFileSize(const char* fn, int* size)
 {
     char path[128];
     char name[32];
@@ -1914,20 +1914,20 @@ char* cInputPreProcessor::loadFileSize(const char* fileName, int* size)
     OutputLen = 0x800;
     OutputBuf = new ("PreProcBuf", 0, 0) char[0x800];
 
-    const char* slash = strrchr(fileName, '/');
+    const char* slash = strrchr(fn, '/');
     if (slash) {
         slash++;
-        int pathLength = slash - fileName;
-        strncpy(path, fileName, pathLength);
+        int pathLength = slash - fn;
+        strncpy(path, fn, pathLength);
         path[pathLength] = '\0';
         strcpy(name, slash);
     } else {
         path[0] = '\0';
-        strcpy(name, fileName);
+        strcpy(name, fn);
     }
     readFile(path, name);
 
-    char* data = new (fileName, 0x100, 0) char[OutputTop];
+    char* data = new (fn, 0x100, 0) char[OutputTop];
     memcpy(data, OutputBuf, OutputTop);
     delete[] OutputBuf;
     *size = OutputTop;
@@ -1937,18 +1937,18 @@ char* cInputPreProcessor::loadFileSize(const char* fileName, int* size)
 
 INCLUDE_ASM("input/inputparse", readFile__18cInputPreProcessorPCcT1);
 #ifdef SKIP_ASM
-void cInputPreProcessor::readFile(const char* path, const char* name)
+void cInputPreProcessor::readFile(const char* path, const char* fn)
 {
     char fileName[160];
     tInputSource source;
 
-    sprintf(fileName, "%s%s", path, name);
+    sprintf(fileName, "%s%s", path, fn);
     source.Data = FILE_loadsize(fileName, &source.DataLen, 0);
     source.ReadPtr = source.Data;
     source.LineNumber = 1;
     readChar(source);
     writeTagLine(source.LineNumber, fileName);
-    while (copyLine(source, path, name)) {
+    while (copyLine(source, path, fn)) {
     }
     delete[] source.Data;
 }
@@ -1958,11 +1958,11 @@ INCLUDE_ASM("input/inputparse", copyLine__18cInputPreProcessorRQ218cInputPreProc
 #ifdef SKIP_ASM
 // Copies one line to the output, handling a # command or a comment at its start.
 // Returns false at the end of the source.
-bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const char* name)
+bool cInputPreProcessor::copyLine(tInputSource& isrc, const char* path, const char* fn)
 {
     while (isspace(CurrentChar)) {
         writeChar(CurrentChar);
-        readChar(source);
+        readChar(isrc);
         if (CurrentChar < 0) {
             return false;
         }
@@ -1970,20 +1970,20 @@ bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const 
 
     int c = CurrentChar;
     if (c == '#') {
-        readChar(source);
-        readCmdLine(source, path, name);
+        readChar(isrc);
+        readCmdLine(isrc, path, fn);
         return CurrentChar >= 0;
     }
 
     if (c == '/') {
-        readChar(source);
+        readChar(isrc);
         if (CurrentChar == '/') {
-            skipCppComment(source, path, name);
+            skipCppComment(isrc, path, fn);
             return CurrentChar >= 0;
         }
         if (CurrentChar == '*') {
-            readChar(source);
-            skipCComment(source, path, name);
+            readChar(isrc);
+            skipCComment(isrc, path, fn);
             return CurrentChar >= 0;
         }
         writeChar('/');
@@ -1992,11 +1992,11 @@ bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const 
     while (CurrentChar >= 0) {
         writeChar(CurrentChar);
         if (CurrentChar == '\n') {
-            source.LineNumber++;
-            readChar(source);
+            isrc.LineNumber++;
+            readChar(isrc);
             break;
         }
-        readChar(source);
+        readChar(isrc);
     }
     return CurrentChar >= 0;
 }
@@ -2004,10 +2004,10 @@ bool cInputPreProcessor::copyLine(tInputSource& source, const char* path, const 
 
 INCLUDE_ASM("input/inputparse", writeString__18cInputPreProcessorPCc);
 #ifdef SKIP_ASM
-void cInputPreProcessor::writeString(const char* string)
+void cInputPreProcessor::writeString(const char* d)
 {
-    while (*string) {
-        writeChar(*string++);
+    while (*d) {
+        writeChar(*d++);
     }
 }
 #endif
@@ -2035,23 +2035,23 @@ void cInputPreProcessor::writeChar(char c)
 INCLUDE_ASM("input/inputparse", writeTagLine__18cInputPreProcessoriPCc);
 #ifdef SKIP_ASM
 // Writes a line marker so errors can be reported against the original file and line.
-void cInputPreProcessor::writeTagLine(int line, const char* file)
+void cInputPreProcessor::writeTagLine(int line, const char* name)
 {
     char text[176];
 
-    sprintf(text, "# %d \"%s\"\n", line, file);
+    sprintf(text, "# %d \"%s\"\n", line, name);
     writeString(text);
 }
 #endif
 
 INCLUDE_ASM("input/inputparse", readChar__18cInputPreProcessorRQ218cInputPreProcessor12tInputSource);
 #ifdef SKIP_ASM
-void cInputPreProcessor::readChar(tInputSource& source)
+void cInputPreProcessor::readChar(tInputSource& isrc)
 {
-    if (source.ReadPtr == source.Data + source.DataLen) {
+    if (isrc.ReadPtr == isrc.Data + isrc.DataLen) {
         CurrentChar = -1;
     } else {
-        CurrentChar = (unsigned char)*source.ReadPtr++;
+        CurrentChar = (unsigned char)*isrc.ReadPtr++;
     }
 }
 #endif
@@ -2060,30 +2060,30 @@ INCLUDE_ASM("input/inputparse", skipCComment__18cInputPreProcessorRQ218cInputPre
 #ifdef SKIP_ASM
 // Skips a /* */ comment (the opening /* has been read). Newlines are kept so line numbers stay right;
 // a comment within one line becomes a space.
-void cInputPreProcessor::skipCComment(tInputSource& source, const char* path, const char* name)
+void cInputPreProcessor::skipCComment(tInputSource& isrc, const char* path, const char* fn)
 {
-    bool singleLine = true;
+    bool isBlank = true;
 
     for (;;) {
         if (CurrentChar == '\n') {
-            source.LineNumber++;
-            singleLine = false;
+            isrc.LineNumber++;
+            isBlank = false;
             writeChar(CurrentChar);
-            readChar(source);
+            readChar(isrc);
         } else if (CurrentChar == '*') {
-            readChar(source);
+            readChar(isrc);
             if (CurrentChar == '/') {
-                readChar(source);
-                if (singleLine) {
+                readChar(isrc);
+                if (isBlank) {
                     writeChar(' ');
                 }
                 return;
             }
         } else if (CurrentChar < 0) {
-            error(source, path, name, "unexpected EOF in comment");
+            error(isrc, path, fn, "unexpected EOF in comment");
             return;
         } else {
-            readChar(source);
+            readChar(isrc);
         }
     }
 }
@@ -2092,39 +2092,39 @@ void cInputPreProcessor::skipCComment(tInputSource& source, const char* path, co
 INCLUDE_ASM("input/inputparse", skipCppComment__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcT2);
 #ifdef SKIP_ASM
 // Skips a // comment up to and including the end of the line (the newline is kept).
-void cInputPreProcessor::skipCppComment(tInputSource& source, const char* path, const char* name)
+void cInputPreProcessor::skipCppComment(tInputSource& isrc, const char* path, const char* fn)
 {
     while (true) {
         if (CurrentChar == '\n') {
-            source.LineNumber++;
+            isrc.LineNumber++;
             writeChar(CurrentChar);
-            readChar(source);
+            readChar(isrc);
             return;
         }
         if (CurrentChar >= 0) {
-            readChar(source);
+            readChar(isrc);
         } else {
             break;
         }
     }
-    error(source, path, name, "unexpected EOF in comment");
+    error(isrc, path, fn, "unexpected EOF in comment");
 }
 #endif
 
 INCLUDE_ASM("input/inputparse", skipToEOL__18cInputPreProcessorRQ218cInputPreProcessor12tInputSource);
 #ifdef SKIP_ASM
-void cInputPreProcessor::skipToEOL(tInputSource& source)
+void cInputPreProcessor::skipToEOL(tInputSource& isrc)
 {
     do {
         if (CurrentChar < 0) {
             return;
         }
-        readChar(source);
+        readChar(isrc);
     } while (CurrentChar != '\n');
 
     // Step past the newline.
-    readChar(source);
-    source.LineNumber++;
+    readChar(isrc);
+    isrc.LineNumber++;
 }
 #endif
 
@@ -2132,24 +2132,24 @@ INCLUDE_ASM("input/inputparse", readCmdLine__18cInputPreProcessorRQ218cInputPreP
 #ifdef SKIP_ASM
 // Handles a # line (the # has been read). The only command is: #include "file", which is read in place
 // relative to path, followed by a line tag to return to this file.
-void cInputPreProcessor::readCmdLine(tInputSource& source, const char* path, const char* name)
+void cInputPreProcessor::readCmdLine(tInputSource& isrc, const char* path, const char* fn)
 {
     char command[16];
     char fileName[160];
     char returnName[160];
 
     while (isspace(CurrentChar)) {
-        readChar(source);
+        readChar(isrc);
     }
     if (CurrentChar <= 0) {
-        error(source, path, name, "unexpected EOF in pre-processor command");
+        error(isrc, path, fn, "unexpected EOF in pre-processor command");
         return;
     }
 
     char* p = command;
     while (isalpha(CurrentChar)) {
         *p++ = CurrentChar;
-        readChar(source);
+        readChar(isrc);
         if (p - command >= 15) {
             break;
         }
@@ -2158,47 +2158,47 @@ void cInputPreProcessor::readCmdLine(tInputSource& source, const char* path, con
 
     if (strcmp(command, "include") == 0) {
         while (isspace(CurrentChar)) {
-            readChar(source);
+            readChar(isrc);
         }
         if (CurrentChar != '"') {
-            error(source, path, name, "illegal 'include' directive");
-            skipToEOL(source);
+            error(isrc, path, fn, "illegal 'include' directive");
+            skipToEOL(isrc);
             return;
         }
-        readChar(source);
+        readChar(isrc);
 
         int length = 0;
         while (CurrentChar != '"') {
             if (CurrentChar < 0 || CurrentChar == '\n') {
-                error(source, path, name, "illegal 'include' directive");
-                skipToEOL(source);
+                error(isrc, path, fn, "illegal 'include' directive");
+                skipToEOL(isrc);
                 return;
             }
             fileName[length++] = CurrentChar;
-            readChar(source);
+            readChar(isrc);
         }
         fileName[length] = '\0';
-        readChar(source);
+        readChar(isrc);
 
         while (isspace(CurrentChar)) {
-            readChar(source);
+            readChar(isrc);
         }
         if (CurrentChar >= 0 && CurrentChar != '\n') {
-            error(source, path, name, "illegal 'include' directive");
-            skipToEOL(source);
+            error(isrc, path, fn, "illegal 'include' directive");
+            skipToEOL(isrc);
             return;
         }
         if (CurrentChar == '\n') {
-            source.LineNumber++;
+            isrc.LineNumber++;
         }
 
         readFile(path, fileName);
-        sprintf(returnName, "%s%s", path, name);
-        writeTagLine(source.LineNumber, returnName);
-        readChar(source);
+        sprintf(returnName, "%s%s", path, fn);
+        writeTagLine(isrc.LineNumber, returnName);
+        readChar(isrc);
     } else {
-        error(source, path, name, "illegal pre-processor directive");
-        skipToEOL(source);
+        error(isrc, path, fn, "illegal pre-processor directive");
+        skipToEOL(isrc);
     }
 }
 #endif
@@ -2206,7 +2206,7 @@ void cInputPreProcessor::readCmdLine(tInputSource& source, const char* path, con
 INCLUDE_ASM("input/inputparse", error__18cInputPreProcessorRQ218cInputPreProcessor12tInputSourcePCcN22);
 #ifdef SKIP_ASM
 // Reports a preprocessor error; empty in the release build.
-void cInputPreProcessor::error(tInputSource& source, const char* path, const char* name, const char* message)
+void cInputPreProcessor::error(tInputSource& isrc, const char* path, const char* fn, const char* err)
 {
 }
 #endif

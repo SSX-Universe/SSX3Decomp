@@ -64,13 +64,13 @@ public:
     cPopupInfo(); // retail's copy is in fe/festatenetmainmenu
     virtual ~cPopupInfo(); // retail's out-of-line copy is in fe/festatenetmainmenu
     t3Vector getOffset();
-    void setOffset(t3Vector offset);
+    void setOffset(t3Vector vOffset);
     tPopupElement* getPopupTitle() { return &mtTitle; }
-    tPopupElement* getPopupOptionNames(int index);
-    tConfirmElement* getPopupConfirmation(int index);
+    tPopupElement* getPopupOptionNames(int iEntryNum);
+    tConfirmElement* getPopupConfirmation(int iEntryNum);
     void clear(); // PSP name
-    void setPopupOptionNames(int index, const char* name);
-    void setPopupOptionNames(int index, const unsigned short* name);
+    void setPopupOptionNames(int iEntryNum, const char* pustrOptionNames);
+    void setPopupOptionNames(int iEntryNum, const unsigned short* pustrOptionNames);
     void setPopupOptionNames(int index, unsigned int stringID);
     void setPopupOptionNames(int index, const tPopupElement* element);
     void setPopupConfirmation(int index, const char* message, int defaultOption);
@@ -78,20 +78,20 @@ public:
     void clearPopupConfirmation(int index);
     void setPopupConfirmation(int index, unsigned int stringID, int defaultOption);
     void setPopupConfirmation(int index, const tConfirmElement* element);
-    void setPopupType(int type) { meType = type; }
+    void setPopupType(int eType) { meType = eType; }
     int getPopupType() { return meType; } // PSP name
     int getMiscData() { return miMiscData; } // PSP name
     tPopupElement* getPopupPostPending() { return &mtPostPending; } // PSP name
-    void setDefaultOption(int option) { miDefaultOption = option; }
-    void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; }
-    void setReceivePrevCommand(bool receive) { mbReceivePrev = receive; }
-    void setLayerOffset(int offset) { miLayerOffset = offset; }
+    void setDefaultOption(int iDefaultOption) { miDefaultOption = iDefaultOption; }
+    void setPassUpdate(bool bPassUpdate) { mbPassUpdate = bPassUpdate; }
+    void setReceivePrevCommand(bool bReceivePrev) { mbReceivePrev = bReceivePrev; }
+    void setLayerOffset(int iLayerOffset) { miLayerOffset = iLayerOffset; }
     void setMiscData(int data) { miMiscData = data; }
     bool getPassUpdate() { return mbPassUpdate; }      // PSP name
     int getDefaultOption() { return miDefaultOption; } // PSP name
     bool getReceivePrevCommand() { return mbReceivePrev; } // PSP name
     int getLayerOffset() { return miLayerOffset; }     // PSP name
-    void setBackgroundType(ePopupBackground type) { meBackgroundType = type; } // PSP name
+    void setBackgroundType(ePopupBackground eBackgroundType) { meBackgroundType = eBackgroundType; } // PSP name
     ePopupBackground getBackgroundType() { return meBackgroundType; }         // PSP name
     void setMaxCharacters(int maxChars) { miMaxChars = maxChars; } // descriptive name
     int getMaxCharacters() { return miMaxChars; }                  // PSP name
@@ -107,14 +107,14 @@ public:
     tPopupElement* getPopupEntryBoxTitle() { return &mtEntryBoxTitle; }    // PSP name
     tPopupElement* getPopupEntryBoxInitial() { return &mtEntryBoxInitial; } // PSP name
     // Each sets one element to an ASCII string, a wide string or a string ID (retail linkonce names).
-    void setPopupMessage(const char* text)
+    void setPopupMessage(const char* pustrMessage)
     {
         mtMessage.eType = ePopupStringType_Ascii;
-        mtMessage.Data = reinterpret_cast<int>(text);
+        mtMessage.Data = reinterpret_cast<int>(pustrMessage);
     }
-    void setPopupMessage(const unsigned short* text)
+    void setPopupMessage(const unsigned short* pustrMessage)
     {
-        mtMessage.Data = reinterpret_cast<int>(text);
+        mtMessage.Data = reinterpret_cast<int>(pustrMessage);
         mtMessage.eType = ePopupStringType_Unicode;
     }
     void setPopupMessage(unsigned int stringID)
@@ -122,7 +122,7 @@ public:
         mtMessage.eType = ePopupStringType_ID;
         mtMessage.Data = stringID;
     }
-    void setPopupMessage(const tPopupElement* element) { mtMessage = *element; }
+    void setPopupMessage(const tPopupElement* ptMessage) { mtMessage = *ptMessage; }
     void setPopupTitle(const char* text)
     {
         mtTitle.eType = ePopupStringType_Ascii;
@@ -217,27 +217,27 @@ public:
     cBuyPopupInfo() { clear(); }
     void clear();
     void setCost(int cost) { mCost = cost; }
-    void setCash(int cash) { mMoney = cash; }
-    void setCreditsLeft(int credits) { mCreditsLeft = credits; }
+    void setCash(int money) { mMoney = money; }
+    void setCreditsLeft(int credit) { mCreditsLeft = credit; }
     void initBuyReward(int kind, const char* name, int cost, int cash); // PSP name
-    void initBuySongByCredit(const char* name, int credits);
-    void initBuySong(const char* name, int cost, int cash);
+    void initBuySongByCredit(const char* songName, int creditsLeft);
+    void initBuySong(const char* songName, int cost, int money);
     void initBuyBolt(const char* name, int cost, int cash); // buying an equipment item. PSP name by elimination: the PSP declares clear, initBuySongByCredit, initBuySong, initBuyReward, initBuyBolt as the out-of-line methods, in the same order as the PS2 addresses; the rest (ctor, getCost, set*) are header inlines
     // Element type 2 is a literal string, 3 a string ID.
-    void setItemType(unsigned int stringID)
+    void setItemType(unsigned int uiMessage)
     {
         mItemType.eType = 3;
-        mItemType.Data = stringID;
+        mItemType.Data = uiMessage;
     }
-    void setItemName(const char* name)
+    void setItemName(const char* pszMessage)
     {
-        mItemName.Data = reinterpret_cast<int>(name);
+        mItemName.Data = reinterpret_cast<int>(pszMessage);
         mItemName.eType = 2;
     }
-    void setQuestion(unsigned int stringID)
+    void setQuestion(unsigned int uiMessage)
     {
         mQuestion.eType = 3;
-        mQuestion.Data = stringID;
+        mQuestion.Data = uiMessage;
     }
     void setQuestion(const char* text)
     {
@@ -257,15 +257,15 @@ class cUIStateBuyPopup : public cFEState {
 public:
     virtual ~cUIStateBuyPopup();
     cUIStateBuyPopup(); // out-of-line copy next to the destructor's
-    cUIStateBuyPopup(cUIEngine* engine, cUIState* parentState, char userNum);
+    cUIStateBuyPopup(cUIEngine* pEngine, cUIState* pParentState, char userNum);
     virtual void onCreateScreen();
-    virtual void onWidgetCreate(cUIThing* widget);
-    void onWidgetEvent(cUIThing* widget, unsigned int event);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int item, unsigned int event);
+    virtual void onWidgetCreate(cUIThing* pWidget);
+    void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     void initBuyTrick(const char* name, int cost, int cash);
     void initBuyAttributes(int unknown, int cost, int cash); // buying attribute levels (unnamed)
-    void initBuySong(const char* name, int cost, int cash) { mInfo.initBuySong(name, cost, cash); }
-    void initBuySongByCredit(const char* name, int credits) { mInfo.initBuySongByCredit(name, credits); }
+    void initBuySong(const char* songName, int cost, int money) { mInfo.initBuySong(songName, cost, money); }
+    void initBuySongByCredit(const char* songName, int creditsLeft) { mInfo.initBuySongByCredit(songName, creditsLeft); }
     void initBuyReward(int kind, const char* name, int cost, int cash) { mInfo.initBuyReward(kind, name, cost, cash); }
     cBuyPopupInfo* getPopupInfo() { return &mInfo; } // PSP name
     bool isAccept() { return mAccept; }              // PSP name
@@ -283,10 +283,10 @@ public:
     };
 
     // PSP names and signatures.
-    void getTextBoxSize(cUIText* text, const unsigned short* string, t3Vector& size);
-    void getTextBoxSize(cUIText* text, const char* string, t3Vector& size);
+    void getTextBoxSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize);
+    void getTextBoxSize(cUIText* pText, const char* szString, t3Vector& vSize);
     cScreenPopup() : cUIState(0, 0) {}
-    cScreenPopup(cUIEngine* engine, cUIState* parentState);
+    cScreenPopup(cUIEngine* pEngine, cUIState* pParentState);
     cPopupInfo* getPopupInfo() { return &info; }           // PSP name
     void setPassUpdate(bool passUpdate) { mbPassUpdate = passUpdate; } // PSP name
     bool getPassUpdate() { return mbPassUpdate; }          // PSP name
@@ -294,64 +294,64 @@ public:
     bool isShowing() { return mbShowing; }                 // PSP name
     virtual ~cScreenPopup();
     virtual void onCreateScreen();
-    virtual void onGainFocus(cUIState* previous);
-    virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int item);
+    virtual void onGainFocus(cUIState* pPrevState);
+    virtual int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
     virtual bool onGainTransition(bool bFirstTime);
     virtual bool onLoseTransition();
     virtual void onUpdate();
     virtual void onRender2D();
     virtual void onDestroyScreen();
     virtual int handleEvent(int msg, void* pParam);
-    virtual void onPopupEvent(cUIState* popup, unsigned int event);
+    virtual void onPopupEvent(cUIState* pPopup, unsigned int Event);
     void redrawPopup();
-    void SetTextObjectsAlpha(float alpha);
+    void SetTextObjectsAlpha(float fAlpha);
     void handlePostPending(cPopupInfo* pInfo);
     void setPopupMessage(cPopupInfo* pInfo);
-    void setTextObjectSize(t3Vector& size);
+    void setTextObjectSize(t3Vector& vSize);
     void adjustMenuPosition();
     void SetTextObjectsVisibility(bool visible); // PSP name
     int getCurrentlySelected();       // PSP name
     void setStatic(int index, bool isStatic); // see docs/unnamed_symbols.md
     void getTextBoxSize(tPopupElement* element, t3Vector& size, float margin, bool flag); // see docs/unnamed_symbols.md
-    void getStringSize(cUIText* text, const char* string, tRect* rect);
-    void getStringSize(cUIText* text, const unsigned short* string, tRect* rect);
-    void getTextBoxWrapSize(tPopupElement* element, t3Vector& size, float margin, bool flag);
+    void getStringSize(cUIText* pText, const char* szString, tRect* pRect);
+    void getStringSize(cUIText* pText, const unsigned short* ustrString, tRect* pRect);
+    void getTextBoxWrapSize(tPopupElement* ptElement, t3Vector& vSize, float fGapDistance, bool bMessage);
     // Wraps a string into text and adds its height to size.
-    void getTextBoxWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);
-    void getTextBoxWrapSize(cUIText* text, const char* string, t3Vector& size);
-    void changePivot(cUIText* text, unsigned char pivot, float offset);
+    void getTextBoxWrapSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize);
+    void getTextBoxWrapSize(cUIText* pText, const char* pString, t3Vector& vSize);
+    void changePivot(cUIText* pText, unsigned char ucPivot, float fOffset);
     // Adds the wrapped size of a message to size.
-    void getMessageLineWrapSize(tPopupElement* element, t3Vector& size);
-    void getMessageLineWrapSize(cUIText* text, const unsigned short* string, t3Vector& size);
-    void getMessageLineWrapSize(cUIText* text, const char* string, t3Vector& size);
+    void getMessageLineWrapSize(tPopupElement* ptElement, t3Vector& vSize);
+    void getMessageLineWrapSize(cUIText* pText, const unsigned short* pustrString, t3Vector& vSize);
+    void getMessageLineWrapSize(cUIText* pText, const char* pString, t3Vector& vSize);
     void FillOptions(cPopupInfo* pInfo);
     bool handleEntryBox(cPopupInfo* pInfo);
     void FillObjectPointers();
-    void setupBackgroundType(ePopupBackground type);
-    void adjustLayer(int layer);
+    void setupBackgroundType(ePopupBackground eType);
+    void adjustLayer(int iLayerOffset);
     void FillTextEntryBox();
     void restoreElements();
     void initScreenPopup(cPopupInfo* pInfo);
-    void scaleBackground(t3Vector size);
+    void scaleBackground(t3Vector vScale);
     // Sets mvCurrentScale so that the background art holds a box of this size.
-    void determineAndSetScaling(t3Vector size);
-    void hideWidgetSafe(cUIThing* thing);
-    void showWidgetSafe(cUIThing* thing);
+    void determineAndSetScaling(t3Vector vSize);
+    void hideWidgetSafe(cUIThing* pWidget);
+    void showWidgetSafe(cUIThing* pWidget);
     void adjustButtonPosition();
-    void increaseBoxSize(t3Vector& size, tRect& rect);
+    void increaseBoxSize(t3Vector& vBox, tRect& rectString);
     float centerOffset();
     void centerPopup();
-    void resizeBackground(t3Vector size, float x, float y);
-    void createConfirmationPopup(int index);
-    void checkAndFixTextEntry(cUIText* text, const char* string);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
-    void getStringSize(cUIText* text, tRect* rect);
-    void getStringSize(cUIText* text, const tPopupElement* element, tRect* rect);
+    void resizeBackground(t3Vector vSize, float fXOffset, float fYOffset);
+    void createConfirmationPopup(int iEntryNum);
+    void checkAndFixTextEntry(cUIText* pText, const char* szNewString);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
+    void getStringSize(cUIText* pText, tRect* pRect);
+    void getStringSize(cUIText* pText, const tPopupElement* ptElement, tRect* pRect);
     void createTitleBar(cPopupInfo* pInfo);
-    void setPrivateDefaultOption(cUIMenu* menu, int option, ePopupType type);
-    void setTextString(cUIText* text, const tPopupElement* element);
-    void setTextString(cBXString& string, const tPopupElement* element);
-    void setTextString(cBXString& string, cUIText* text);
+    void setPrivateDefaultOption(cUIMenu* pMenu, int iDefaultOption, ePopupType eType);
+    void setTextString(cUIText* pText, const tPopupElement* ptElement);
+    void setTextString(cBXString& bxString, const tPopupElement* ptElement);
+    void setTextString(cBXString& bxString, cUIText* pText);
 
     /* 0x048 */ cUIThing* mpBackGroundWhite; // PSP cUIVector
     /* 0x04C */ cUIThing* mpBackGroundRed; // PSP cUIVector
@@ -430,14 +430,14 @@ public:
 class cFEPopupConfirm : public cScreenPopup {
 public:
     cFEPopupConfirm() : cScreenPopup(0, 0) {} // never called; only #pragma implementation emits it
-    cFEPopupConfirm(cUIEngine* engine, cUIState* parentState, unsigned short* message, bool a, bool b, int c, bool d,
-                    bool e);
+    cFEPopupConfirm(cUIEngine* pEngine, cUIState* pParentState, unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons, int layerOffset, bool passUpdate,
+                    bool bSnowFlake);
     virtual ~cFEPopupConfirm();
     // Retail vtable 0x0046C890 slots 25-27, in the PSP order (initPopup is slot 28).
-    virtual void setDefaultButton(unsigned int button);
-    virtual void setButtonText(unsigned short* text, unsigned int button);
-    virtual void setMessage(unsigned short* message);
-    virtual void initPopup(unsigned short* message, bool a, bool b, int c, bool d, bool e);
+    virtual void setDefaultButton(unsigned int uiButton);
+    virtual void setButtonText(unsigned short* ustrText, unsigned int uiButton);
+    virtual void setMessage(unsigned short* ustrText);
+    virtual void initPopup(unsigned short* ustrDisplay, bool bYesOnly, bool bNoButtons, int layerOffset, bool passUpdate, bool bSnowFlake);
     static void setUsePreFE(bool use) { mUsePreFE = use; }
 
     static bool mUsePreFE;
@@ -466,9 +466,9 @@ inline cFEPopupConfirm::~cFEPopupConfirm()
 }
 
 
-inline void cPopupInfo::setOffset(t3Vector offset)
+inline void cPopupInfo::setOffset(t3Vector vOffset)
 {
-    mvOffset = offset;
+    mvOffset = vOffset;
 }
 
 inline t3Vector cPopupInfo::getOffset()

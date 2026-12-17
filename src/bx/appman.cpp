@@ -38,13 +38,13 @@ INCLUDE_ASM("bx/appman", run__7cAppManP13cExecutionManiPPc);
 #ifdef SKIP_ASM
 // Starts the execution manager at 60 Hz, initialises the application, loads the first module (pumping the sync
 // tasks until it is loaded), runs it, then shuts everything down.
-int cAppMan::run(cExecutionMan* execMan, int argc, char** argv)
+int cAppMan::run(cExecutionMan* ex, int ac, char** av)
 {
     TimerHz = 60;
     TimerPeriod = 1.0f / 60.0f;
-    ExecutionMan = execMan;
-    execMan->init(TimerHz);
-    init(argc, argv);
+    ExecutionMan = ex;
+    ex->init(TimerHz);
+    init(ac, av);
     ExecutionMan->load(LoadingModule);
     while (!ExecutionMan->isLoadDone()) {
         ExecutionMan->prepause();
@@ -67,9 +67,9 @@ int cAppMan::run(cExecutionMan* execMan, int argc, char** argv)
 
 INCLUDE_ASM("bx/appman", setNextModule__7cAppManP10cAppModule);
 #ifdef SKIP_ASM
-void cAppMan::setNextModule(cAppModule* module)
+void cAppMan::setNextModule(cAppModule* next)
 {
-    LoadingModule = module;
+    LoadingModule = next;
 }
 #endif
 
@@ -251,9 +251,9 @@ cExecutionMan* cExecutionMan::getTheExecutionMan()
 
 INCLUDE_ASM("bx/appman", startload__10cLoadTimerf);
 #ifdef SKIP_ASM
-void cLoadTimer::startload(float time)
+void cLoadTimer::startload(float estimate)
 {
-    loadtime = time;
+    loadtime = estimate;
     loadpercent = 0.0f;
     target = 0.0f;
     offset = 0.0f;

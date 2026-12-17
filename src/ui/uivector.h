@@ -42,16 +42,16 @@ public:
         unsigned int mNumVertices : 15;
     };
 
-    cUIVector(cUIScreen* screen, cUIThing* parent);
+    cUIVector(cUIScreen* pScreen, cUIThing* pParent);
     ~cUIVector();
-    void update(unsigned short ev);
+    void update(unsigned short FrameNum);
     virtual void render2D(float x, float y);
-    virtual void setUIData(tUIBaseObject* data);
+    virtual void setUIData(tUIBaseObject* pUIBase);
     virtual void setColour(const tARGB& colour);
-    virtual void setChannelData(unsigned short channel, float value);
-    virtual void setChannelDataKCP(unsigned int numChannels, short* data);
-    virtual void getSize(t3Vector& size);
-    virtual void setSize(const t3Vector& size);
+    virtual void setChannelData(unsigned short channel, float data);
+    virtual void setChannelDataKCP(unsigned int NumChannels, short* pPtr);
+    virtual void getSize(t3Vector& Size);
+    virtual void setSize(const t3Vector& vec);
     virtual char getType();
 
     /* 0x74 */ tAttrVector mAttrVector;

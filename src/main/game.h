@@ -33,8 +33,8 @@ class FrustumIntersector;
 // members). Size 0x10.
 class FrustumCallback {
 public:
-    FrustumCallback(FrustumIntersector& fi, cOcclusionMan& om, unsigned int visMask, bool flag)
-        : frustumintersector(fi), occlusionman(om), vismask(visMask), unknown(flag)
+    FrustumCallback(FrustumIntersector& i, cOcclusionMan& om, unsigned int vm, bool insidefrustum)
+        : frustumintersector(i), occlusionman(om), vismask(vm), unknown(insidefrustum)
     {
     }
     void operator()(const nash::Cell& cell, const nash::CellKey& key) const;
@@ -52,62 +52,62 @@ public:
     FrustumIntersector(nash::Nash* nash, cOcclusionMan& occlusionMan, const tBoundBox& box,
                        cWorld* world); // PSP name and signature
     // PSP names.
-    void crossinginstance(tInstanceRecord* instance, unsigned int visMask);
-    inline bool instancetest(tInstanceRecord* instance);                         // defined where used
-    inline void insideinstance(tInstanceRecord* instance, unsigned int visMask); // defined where used
-    void crossingpatch(tPatchRecord* patch, unsigned int visMask);
-    inline void insidepatch(tPatchRecord* patch, unsigned int visMask); // defined where used
-    void crossingfogvolume(tParticleInstanceRecord* volume, unsigned int visMask);
-    inline void insidefogvolume(tParticleInstanceRecord* volume, unsigned int visMask); // defined where used
-    void AddAllInstancesCrossing(CellClipT* cells, int count);
-    void AddAllPatchesCrossing(CellClipT* cells, int count);
-    void AddAllTypedCrossing(CellClipT* cells, int count);
-    void AddAllInstancesInside(CellClipT* cells, int count);
-    void AddAllPatchesInside(CellClipT* cells, int count);
-    void AddAllTypedInside(CellClipT* cells, int count);
+    void crossinginstance(tInstanceRecord* inst, unsigned int vismask);
+    inline bool instancetest(tInstanceRecord* inst);                         // defined where used
+    inline void insideinstance(tInstanceRecord* inst, unsigned int vismask); // defined where used
+    void crossingpatch(tPatchRecord* patch, unsigned int vismask);
+    inline void insidepatch(tPatchRecord* patch, unsigned int vismask); // defined where used
+    void crossingfogvolume(tParticleInstanceRecord* fogvolume, unsigned int vismask);
+    inline void insidefogvolume(tParticleInstanceRecord* fogvolume, unsigned int vismask); // defined where used
+    void AddAllInstancesCrossing(CellClipT* pCellClip, int nCellClips);
+    void AddAllPatchesCrossing(CellClipT* pCellClip, int nCellClips);
+    void AddAllTypedCrossing(CellClipT* pCellClip, int nCellClips);
+    void AddAllInstancesInside(CellClipT* pCellClip, int nCellClips);
+    void AddAllPatchesInside(CellClipT* pCellClip, int nCellClips);
+    void AddAllTypedInside(CellClipT* pCellClip, int nCellClips);
 
     // PSP names; inline on the PS2.
     // Adds a light halo to the inside list (the PSP asserts there is room for it).
-    void crossinglighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
-    void insidelighthalo(tHaloRecord* halo) { lighthalosinside[numlighthalosinside++] = halo; }
-    tInstanceRecord* const* getinstancesinside(int& count) const
+    void crossinglighthalo(tHaloRecord* lighthalo) { lighthalosinside[numlighthalosinside++] = lighthalo; }
+    void insidelighthalo(tHaloRecord* lighthalo) { lighthalosinside[numlighthalosinside++] = lighthalo; }
+    tInstanceRecord* const* getinstancesinside(int& num) const
     {
-        count = numinstancesinside;
+        num = numinstancesinside;
         return instancesinside;
     }
-    tInstanceRecord* const* getinstancescrossing(int& count) const
+    tInstanceRecord* const* getinstancescrossing(int& num) const
     {
-        count = numinstancescrossing;
+        num = numinstancescrossing;
         return instancescrossing;
     }
-    tPatchRecord* const* getpatchesinside(int& count) const
+    tPatchRecord* const* getpatchesinside(int& num) const
     {
-        count = numpatchesinside;
+        num = numpatchesinside;
         return patchesinside;
     }
-    tPatchRecord* const* getpatchescrossing(int& count) const
+    tPatchRecord* const* getpatchescrossing(int& num) const
     {
-        count = numpatchescrossing;
+        num = numpatchescrossing;
         return patchescrossing;
     }
-    tParticleInstanceRecord* const* getfogvolumesinside(int& count) const
+    tParticleInstanceRecord* const* getfogvolumesinside(int& num) const
     {
-        count = numfogvolumesinside;
+        num = numfogvolumesinside;
         return fogvolumesinside;
     }
-    tParticleInstanceRecord* const* getfogvolumescrossing(int& count) const
+    tParticleInstanceRecord* const* getfogvolumescrossing(int& num) const
     {
-        count = numfogvolumescrossing;
+        num = numfogvolumescrossing;
         return fogvolumescrossing;
     }
-    tHaloRecord* const* gethalorecordsinside(int& count) const
+    tHaloRecord* const* gethalorecordsinside(int& num) const
     {
-        count = numlighthalosinside;
+        num = numlighthalosinside;
         return lighthalosinside;
     }
-    tHaloRecord* const* gethalorecordscrossing(int& count) const
+    tHaloRecord* const* gethalorecordscrossing(int& num) const
     {
-        count = numlighthaloscrossing;
+        num = numlighthaloscrossing;
         return lighthaloscrossing;
     }
 
@@ -262,10 +262,10 @@ class cGame : public cFadeScreen {
 public:
     void renderVideo(); // PSP name
     void updateAI(); // PSP name
-    void renderFogVolumes(const FrustumIntersector& frustum); // PSP name
-    void renderLightHalos(const FrustumIntersector& frustum, int view); // PSP name
+    void renderFogVolumes(const FrustumIntersector& fi); // PSP name
+    void renderLightHalos(const FrustumIntersector& fi, int ViewID); // PSP name
     void renderModels(const FrustumIntersector& frustum); // PSP name
-    void renderPatches(const FrustumIntersector& frustum); // PSP name
+    void renderPatches(const FrustumIntersector& fi); // PSP name
     void updateDebug(); // PSP name; empty in retail
     bool updateStreamLoading(); // PSP name
     bool updateUI(); // PSP name
@@ -282,30 +282,30 @@ public:
     virtual void gainFocus();
     virtual void update();
     virtual bool render();
-    virtual void writeToReplayFrame(cReplayFramePtr* frame);
-    virtual void readFromReplayFrame(cReplayFramePtr* frame);
+    virtual void writeToReplayFrame(cReplayFramePtr* data);
+    virtual void readFromReplayFrame(cReplayFramePtr* data);
     cCamera* getCurrentRenderView();
-    void sectionLoaded(unsigned int section);
-    void sectionUnloading(unsigned int section);
+    void sectionLoaded(unsigned int sectionId);
+    void sectionUnloading(unsigned int sectionId);
     void renderBuckets();
     unsigned int getCurrentRenderViewNum() { return ViewMan->getCurrentViewNum(); }
     cCamera* getGameView(unsigned int view) { return ViewMan->PlayerCamera[view]; }
     unsigned int getNumGameView() { return ViewMan->getNumView(); }
     bool isPreloadedStateReady();
-    void setState(int state, int startupFlag, bool update);
+    void setState(int iNextState, int startupFlag, bool bForce);
     void updateState();
     void doNextState();
     void resetWorld();
     void stopReplay();
     void partialRestart();
     void restart();
-    void exit(bool restart);
+    void exit(bool reEntry);
     cAI* getAI() { return AI; }
     cSectionMan* getSectionMan() { return SectionMan; }
     cUIEngine* getUI() { return UI; }
-    void loadWScriptManSection(unsigned int section);
+    void loadWScriptManSection(unsigned int sectionId);
     cReplay* getReplay() { return Replay; }
-    cSplashManager* getSplashManager(int player);
+    cSplashManager* getSplashManager(int viewIndex);
     cPlaybackMan* getPlaybackMan() { return PlaybackMan; }
     cSurfPropCache* getSurfPropCache() { return SurfPropCache; }
     cFont* getDebugFont() { return DebugFont; }
@@ -354,7 +354,7 @@ public:
     cFlagManager* getFlagManager() { return FlagManager; }
     void setPreloadState(int iNextState);
     bool canUserActivatePauseMenu();
-    bool activatePauseMenu(bool activate);
+    bool activatePauseMenu(bool inOverlay);
     cTransitionMan* getTransitionMan(int viewIndex);
 
     // The PSP build has AI at 0x14 and BXNash at 0x28 (8 bytes further on), the same managers up to

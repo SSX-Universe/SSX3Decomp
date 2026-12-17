@@ -16,10 +16,10 @@ static const float kPathAheadDist = 796.0f;
 INCLUDE_ASM("ai/riderpath", initPath__6cRiderb);
 #ifdef SKIP_ASM
 // Puts the rider on its default startpoint (when place is set) and finds where it is on the track and AI paths.
-void cRider::initPath(bool place)
+void cRider::initPath(bool resetPosition)
 {
     tPathStartpoint* start = gPaths.getStartpoint(kPATH_START_Default, AIIndex);
-    if (place) {
+    if (resetPosition) {
         t4Vector dir(start->Dir, 0.0f);
         t4Vector pos(start->Pos, 1.0f);
         pos += dir * getStartGateHorizOffset();
@@ -93,15 +93,15 @@ void cRider::updateTrackPath()
 
 INCLUDE_ASM("ai/riderpath", calculateAheadDist__6cRiderb);
 #ifdef SKIP_ASM
-float cRider::calculateAheadDist(bool unknown)
+float cRider::calculateAheadDist(bool UseNormalDistance)
 {
-    return !unknown ? 200.0f : 796.0f;
+    return !UseNormalDistance ? 200.0f : 796.0f;
 }
 #endif
 
 INCLUDE_ASM("ai/riderpath", setAimTarget__6cRiderb);
 #ifdef SKIP_ASM
-void cRider::setAimTarget(bool unknown)
+void cRider::setAimTarget(bool UseNormalDistance)
 {
     AimTargetPos = IntersectPos;
 }
@@ -284,14 +284,14 @@ void cRider::switchToResetPath()
 
 INCLUDE_ASM("ai/riderpath", checkTrackPathEvents__6cRiderRfT1R8t4Vector);
 #ifdef SKIP_ASM
-void cRider::checkTrackPathEvents(float& dist, float& param, t4Vector& point)
+void cRider::checkTrackPathEvents(float& pathDistXY, float& pathParam, t4Vector& pathPos)
 {
     int i;
     tPathCheckpoint* checkpoint;
     cPathSys* paths;
 
-    param = TrackPath->intersectPath(Orientation.P, point, dist, *TrackPathIntersect, true);
-    DistanceLeft = TrackPath->BaseDistanceLeft - param;
+    pathParam = TrackPath->intersectPath(Orientation.P, pathPos, pathDistXY, *TrackPathIntersect, true);
+    DistanceLeft = TrackPath->BaseDistanceLeft - pathParam;
     if (DistanceLeft < MinDistanceLeft) {
         // Flag each checkpoint passed since the last check; the list ends at a zero distance.
         paths = &gPaths; // through a pointer, as retail adds the 0x18 to &gPaths rather than to the symbol

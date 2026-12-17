@@ -37,8 +37,8 @@ public:
     /* 0x00 */ float Data[10][4] __attribute__((aligned(16)));
 };
 
-cIrradiance operator+(const cIrradiance& a, const cIrradiance& b); // PSP name
-cIrradiance operator*(const cIrradiance& irradiance, float scale); // PSP name
+cIrradiance operator+(const cIrradiance& lhs, const cIrradiance& rhs); // PSP name
+cIrradiance operator*(const cIrradiance& lhs, float scale); // PSP name
 
 // The loaded lighting sets, looked up by name. Size 0x10 (PSP names).
 class cIrradianceDataBase {

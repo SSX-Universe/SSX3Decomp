@@ -18,7 +18,7 @@ public:
     /* 0xC */ int Tail;
 
     // The array's name is the shared "CircFIFOBuff" string (no literal in a header inline).
-    cCircBuffer(int size) : ArraySize(size), Head(0), Tail(0) { Array = new (D_00482820, 0, 0) int[size]; }
+    cCircBuffer(int Size) : ArraySize(Size), Head(0), Tail(0) { Array = new (D_00482820, 0, 0) int[Size]; }
     ~cCircBuffer() { delete[] Array; }
 
     // Drops every entry.
@@ -28,25 +28,25 @@ public:
     bool Empty() const { return Head == Tail; }
     bool Full() const { return (Head + 1) % ArraySize == Tail; }
     int Used() const { return (Head - Tail + ArraySize) % ArraySize; }
-    void Push(int value)
+    void Push(int Element)
     {
         if (!Full()) {
-            Array[Head] = value;
+            Array[Head] = Element;
             if (++Head >= ArraySize) {
                 Head = 0;
             }
         }
     }
     // The entry index places after the oldest, or -1.
-    int Peek(int index) const
+    int Peek(int Offset) const
     {
         if (Empty()) {
             return -1;
         }
-        if (index >= Used()) {
+        if (Offset >= Used()) {
             return -1;
         }
-        return Array[(Tail + index) % ArraySize];
+        return Array[(Tail + Offset) % ArraySize];
     }
 
     // PSP inline: removes and returns the oldest entry, or -1 when empty.
@@ -55,11 +55,11 @@ public:
         if (Empty()) {
             return -1;
         }
-        int value = Array[Tail];
+        int RetVal = Array[Tail];
         if (++Tail >= ArraySize) {
             Tail = 0;
         }
-        return value;
+        return RetVal;
     }
 
     // PSP inline: the oldest entry, or -1 when empty.
@@ -90,10 +90,10 @@ public:
     virtual int ASYNCSYS_OnAsyncMainMemSize(int userHandle) = 0;
     virtual void ASYNCSYS_OnEndAsyncLoad(int userHandle, int handle, eAsyncSysEndState endState, char* pFilename,
                                          void* pBuffer, int size) = 0;
-    void ASYNCSYS_Init(unsigned int bufferSize, int memFlags);
+    void ASYNCSYS_Init(unsigned int bufferSize, int memType);
     void ASYNCSYS_DeInit();
     void ASYNCSYS_QueueLoad(int userHandle, char* pFilename, int allocLocation, int memflags);
-    void ASYNCSYS_Cancel(int userHandle);
+    void ASYNCSYS_Cancel(int bankID);
     int ASYNCSYS_Busy() { return mBusy; }
     // The user handle of the load in progress, or -1.
     int ASYNCSYS_GetCurrOperationUserHandle()
@@ -105,7 +105,7 @@ public:
     }
     void ASYNCSYS_CancelCurrent() { DoCancel(false); }
     void ASYNCSYS_CancelAll() { DoCancel(true); }
-    void DoCancel(bool bAll);
+    void DoCancel(bool cancelAll);
     void ASYNCSYS_StartLoad();
     void ASYNCSYS_Update();
     void* ASYNCSYS_OnCurAsyncMainMemAlloc(int size); // PSP DWARF name

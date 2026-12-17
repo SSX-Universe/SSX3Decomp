@@ -44,11 +44,11 @@ luno::cLunoTable::~cLunoTable()
 INCLUDE_ASM("luno/lunotable", constructTable__Q24luno10cLunoTablei);
 #ifdef SKIP_ASM
 // Allocates the table's data and its entry array; the hash modulus is size - 1.
-void luno::cLunoTable::constructTable(int size)
+void luno::cLunoTable::constructTable(int numEntries)
 {
     Data = new ("LunoTable", 0xA0000000, 0) cLunoTableData;
-    Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[size];
-    Data->Modulus = size - 1;
+    Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[numEntries];
+    Data->Modulus = numEntries - 1;
     Data->RefCount = 1;
 }
 #endif
@@ -74,13 +74,13 @@ void luno::cLunoTable::emptyTable()
 INCLUDE_ASM("luno/lunotable", __as__Q24luno10cLunoTableRCQ24luno10cLunoTable);
 #ifdef SKIP_ASM
 // Tables share their data by reference count; the old data goes when its last table lets go.
-luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& other)
+luno::cLunoTable& luno::cLunoTable::operator=(const luno::cLunoTable& a)
 {
-    if (Data != other.Data) {
+    if (Data != a.Data) {
         if (Data && --Data->RefCount == 0) {
             destroyTable();
         }
-        Data = other.Data;
+        Data = a.Data;
         Data->RefCount++;
     }
     return *this;
@@ -159,9 +159,9 @@ void luno::cLunoTable::set(const luno::cLunoVar& index, const luno::cLunoVar& va
 INCLUDE_ASM("luno/lunotable", writeToReplayFrame__CQ24luno10cLunoTableP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
 // Saves the table's state, the number of entries in use, then each one's key and value.
-void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scriptBase) const
+void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* data, const char* base) const
 {
-    frame->write(reinterpret_cast<const char*>(Data), 8); // cLunoTableDataState and RefCount
+    data->write(reinterpret_cast<const char*>(Data), 8); // cLunoTableDataState and RefCount
     int count = 0;
     cLunoTableEntry* entry = Data->Entries;
     for (int i = 0; i <= Data->Modulus; i++, entry++) {
@@ -174,23 +174,23 @@ void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scr
             }
         }
     }
-    frame->write(reinterpret_cast<const char*>(&count), sizeof(count));
+    data->write(reinterpret_cast<const char*>(&count), sizeof(count));
     if (count > 0) {
         cLunoTableEntry* used = Data->Entries;
         for (int i = 0; i <= Data->Modulus; i++) {
             cLunoVar& usedValue = used->Value;
             if (used->Value.Type != kLunoVarNil) {
                 count--;
-                used->Index.writeToReplayFrame(frame, scriptBase);
-                usedValue.writeToReplayFrame(frame, scriptBase);
+                used->Index.writeToReplayFrame(data, base);
+                usedValue.writeToReplayFrame(data, base);
             }
             cLunoTableEntry* following = used + 1;
             for (cLunoTableEntry* next = used->Next; next; next = next->Next) {
                 cLunoVar& nextValue = next->Value;
                 if (next->Value.Type != kLunoVarNil) {
                     count--;
-                    next->Index.writeToReplayFrame(frame, scriptBase);
-                    nextValue.writeToReplayFrame(frame, scriptBase);
+                    next->Index.writeToReplayFrame(data, base);
+                    nextValue.writeToReplayFrame(data, base);
                 }
             }
             used = following;
@@ -202,18 +202,18 @@ void luno::cLunoTable::writeToReplayFrame(cBxReplayFrame* frame, const char* scr
 INCLUDE_ASM("luno/lunotable", readFromReplayFrame__Q24luno10cLunoTableP14cBxReplayFramePCc);
 #ifdef SKIP_ASM
 // Replaces the entries with the saved ones. The first 8 bytes of the table's data are saved as they are.
-void luno::cLunoTable::readFromReplayFrame(cBxReplayFrame* frame, const char* scriptBase)
+void luno::cLunoTable::readFromReplayFrame(cBxReplayFrame* data, const char* base)
 {
     delete[] Data->Entries;
-    frame->read(reinterpret_cast<char*>(Data), 8);
+    data->read(reinterpret_cast<char*>(Data), 8);
     Data->Entries = new ("TableData", 0xA0000000, 0) cLunoTableEntry[Data->Modulus + 1];
     int count;
-    frame->read(reinterpret_cast<char*>(&count), sizeof(count));
+    data->read(reinterpret_cast<char*>(&count), sizeof(count));
     for (int i = 0; i < count; i++) {
         cLunoVar index;
-        index.readFromReplayFrame(frame, scriptBase);
+        index.readFromReplayFrame(data, base);
         cLunoVar value;
-        value.readFromReplayFrame(frame, scriptBase);
+        value.readFromReplayFrame(data, base);
         set(index, value);
     }
 }

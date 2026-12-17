@@ -90,140 +90,140 @@ tBEStatDefault cBEStatInterface::getRiderStatDefault(int rider) const
 
 INCLUDE_ASM("be/beintstat", setSpeed__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setSpeed(int rider, int value)
+void cBEStatInterface::setSpeed(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cSpeed = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cSpeed = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getSpeed__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getSpeed(int rider) const
+int cBEStatInterface::getSpeed(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cSpeed;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setAccel__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setAccel(int rider, int value)
+void cBEStatInterface::setAccel(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cAccel = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cAccel = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getAccel__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getAccel(int rider) const
+int cBEStatInterface::getAccel(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cAccel;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setTrick__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setTrick(int rider, int value)
+void cBEStatInterface::setTrick(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cTrick = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cTrick = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getTrick__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getTrick(int rider) const
+int cBEStatInterface::getTrick(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cTrick;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setEdging__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setEdging(int rider, int value)
+void cBEStatInterface::setEdging(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cEdging = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cEdging = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getEdging__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getEdging(int rider) const
+int cBEStatInterface::getEdging(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cEdging;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setSpin__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setSpin(int rider, int value)
+void cBEStatInterface::setSpin(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cSpin = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cSpin = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getSpin__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getSpin(int rider) const
+int cBEStatInterface::getSpin(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cSpin;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setToughness__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setToughness(int rider, int value)
+void cBEStatInterface::setToughness(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cToughness = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cToughness = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getToughness__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getToughness(int rider) const
+int cBEStatInterface::getToughness(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cToughness;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", setStability__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setStability(int rider, int value)
+void cBEStatInterface::setStability(int iRider, int var)
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    currentStat[profile][character].cStability = value;
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    currentStat[profile][character].cStability = var;
 }
 #endif
 
 INCLUDE_ASM("be/beintstat", getStability__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
-int cBEStatInterface::getStability(int rider) const
+int cBEStatInterface::getStability(int iRider) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
     return currentStat[profile][character].cStability;
 }
 #endif
@@ -231,15 +231,15 @@ int cBEStatInterface::getStability(int rider) const
 INCLUDE_ASM("be/beintstat", getStatLevel__C16cBEStatInterfacei);
 #ifdef SKIP_ASM
 // The average of the seven attributes, each counted in steps of 5; at least 1.
-int cBEStatInterface::getStatLevel(int rider) const
+int cBEStatInterface::getStatLevel(int iRider) const
 {
-    int total = getAccel(rider) / 5;
-    total += getEdging(rider) / 5;
-    total += getSpeed(rider) / 5;
-    total += getSpin(rider) / 5;
-    total += getToughness(rider) / 5;
-    total += getStability(rider) / 5;
-    total += getTrick(rider) / 5;
+    int total = getAccel(iRider) / 5;
+    total += getEdging(iRider) / 5;
+    total += getSpeed(iRider) / 5;
+    total += getSpin(iRider) / 5;
+    total += getToughness(iRider) / 5;
+    total += getStability(iRider) / 5;
+    total += getTrick(iRider) / 5;
     int level = total / 7;
     if (level <= 0) {
         level = 1;
@@ -250,16 +250,16 @@ int cBEStatInterface::getStatLevel(int rider) const
 
 INCLUDE_ASM("be/beintstat", setStatLevel__16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-void cBEStatInterface::setStatLevel(int rider, int level)
+void cBEStatInterface::setStatLevel(int iRider, int iLevel)
 {
-    int value = level * 5;
-    setAccel(rider, value);
-    setEdging(rider, value);
-    setSpeed(rider, value);
-    setSpin(rider, value);
-    setToughness(rider, value);
-    setStability(rider, value);
-    setTrick(rider, value);
+    int value = iLevel * 5;
+    setAccel(iRider, value);
+    setEdging(iRider, value);
+    setSpeed(iRider, value);
+    setSpin(iRider, value);
+    setToughness(iRider, value);
+    setStability(iRider, value);
+    setTrick(iRider, value);
 }
 #endif
 
@@ -377,16 +377,16 @@ int cBEStatInterface::getHumanStability(int profile, int character) const
 
 INCLUDE_ASM("be/beintstat", getBrakingAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getBrakingAttrib(int rider, int level) const
+float cBEStatInterface::getBrakingAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cEdging / 5;
     }
@@ -396,16 +396,16 @@ float cBEStatInterface::getBrakingAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getEdgingAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getEdgingAttrib(int rider, int level) const
+float cBEStatInterface::getEdgingAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cEdging / 5;
     }
@@ -415,16 +415,16 @@ float cBEStatInterface::getEdgingAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getCollisionAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getCollisionAttrib(int rider, int level) const
+float cBEStatInterface::getCollisionAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cToughness / 5;
     }
@@ -434,16 +434,16 @@ float cBEStatInterface::getCollisionAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getStrikingAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getStrikingAttrib(int rider, int level) const
+float cBEStatInterface::getStrikingAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cToughness / 5;
     }
@@ -453,16 +453,16 @@ float cBEStatInterface::getStrikingAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getLandingAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getLandingAttrib(int rider, int level) const
+float cBEStatInterface::getLandingAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cStability / 5;
     }
@@ -472,16 +472,16 @@ float cBEStatInterface::getLandingAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getBalanceAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getBalanceAttrib(int rider, int level) const
+float cBEStatInterface::getBalanceAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cStability / 5;
     }
@@ -510,16 +510,16 @@ float cBEStatInterface::getRecoveryAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getAccelerationAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getAccelerationAttrib(int rider, int level) const
+float cBEStatInterface::getAccelerationAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cAccel / 5;
     }
@@ -529,16 +529,16 @@ float cBEStatInterface::getAccelerationAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getSpeedAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getSpeedAttrib(int rider, int level) const
+float cBEStatInterface::getSpeedAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cSpeed / 5;
     }
@@ -548,16 +548,16 @@ float cBEStatInterface::getSpeedAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getSpinAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getSpinAttrib(int rider, int level) const
+float cBEStatInterface::getSpinAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cSpin / 5;
     }
@@ -567,16 +567,16 @@ float cBEStatInterface::getSpinAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", getTrickAttrib__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-float cBEStatInterface::getTrickAttrib(int rider, int level) const
+float cBEStatInterface::getTrickAttrib(int iRider, int overrideAttribLevel) const
 {
-    int profile = cBELibrary::getProfileIndex(rider);
-    int character = cBELibrary::getCharacterID(rider);
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    int profile = cBELibrary::getProfileIndex(iRider);
+    int character = cBELibrary::getCharacterID(iRider);
+    if (cBENewPlayerInterface::isMissionMan(iRider)) {
         return 0.5f;
     }
     int value;
-    if (level > 0) {
-        value = level;
+    if (overrideAttribLevel > 0) {
+        value = overrideAttribLevel;
     } else {
         value = currentStat[profile][character].cTrick / 5;
     }
@@ -586,13 +586,13 @@ float cBEStatInterface::getTrickAttrib(int rider, int level) const
 
 INCLUDE_ASM("be/beintstat", shouldCelebrateTrick__C16cBEStatInterfaceii);
 #ifdef SKIP_ASM
-bool cBEStatInterface::shouldCelebrateTrick(int rider, int trick) const
+bool cBEStatInterface::shouldCelebrateTrick(int iRider, int iPoints) const
 {
-    if (cBENewPlayerInterface::isMissionMan(rider))
+    if (cBENewPlayerInterface::isMissionMan(iRider))
         return false;
     // the trick score a rider needs to celebrate, by stat level
     int minScore[11] = { 3000, 5000, 7000, 9000, 12000, 15000, 20000, 25000, 30000, 40000, 50000 };
-    int level = getStatLevel(rider) - 1;
+    int level = getStatLevel(iRider) - 1;
     int last = 10; // the table's last index
     int index;
     if (level >= 0) {
@@ -602,7 +602,7 @@ bool cBEStatInterface::shouldCelebrateTrick(int rider, int trick) const
     } else {
         index = 0;
     }
-    return trick >= minScore[index];
+    return iPoints >= minScore[index];
 }
 #endif
 

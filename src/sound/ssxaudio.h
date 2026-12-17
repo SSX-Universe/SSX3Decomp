@@ -137,8 +137,8 @@ struct AudioTable {
     /* 0x00 */ float x[5];
     /* 0x14 */ float y[5];
 };
-float TABLE_Scale(AudioTable* table, float value); // PSP name
-float TABLE_Scale(int table, float value);         // PSP name: one of the numbered curves
+float TABLE_Scale(AudioTable* table, float input); // PSP name
+float TABLE_Scale(int tableIndex, float input);         // PSP name: one of the numbered curves
 
 // A sound attached to a world instance (PSP layout; bool is a word here). Size 0x30.
 struct tAttachSoundStruct {
@@ -172,7 +172,7 @@ enum eCharGruntLength {
 
 class cSSXAudio : public cController {
 public:
-    cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);
+    cSSXAudio(int MaxBanks, int MaxStreams, eSOUNDDEF_MODE audioMode);
     ~cSSXAudio();
     // cSpeechSys's four slots, all overridden (_vt$9cSSXAudio$10cSpeechSys; the constructor sets it at 0x571C).
     // PlayPositional starts the stream and its monitor instance with the given position, radius and two-player
@@ -188,85 +188,85 @@ public:
     virtual int MUSIC_EventIfChanged(int value); // descriptive name
 
     // Instance sounds, for the script functions (unnamed; see docs/unnamed_symbols.md).
-    void WorldSound(struct tInstanceRecord* inst, int soundId); // PSP names
-    void AttachSound(struct tInstanceRecord* inst, int soundId, int mesh);
-    void DetachSound(struct tInstanceRecord* inst, int soundId, int mesh);
+    void WorldSound(struct tInstanceRecord* pInst, int Patch); // PSP names
+    void AttachSound(struct tInstanceRecord* pInst, int Patch, int Mesh);
+    void DetachSound(struct tInstanceRecord* pInst, int Patch, int Mesh);
     // Unnamed (see docs/unnamed_symbols.md); the world map calls them as it opens and closes.
-    void PlayIconSound(eIconType type, cRider* rider, float multiplier);
-    void Lift(cRider* rider);
-    void WallCollision(cRider* rider); // PSP name
-    void CollisionSound(const cRider* rider, tInstanceRecord* inst, int mesh); // PSP name
-    void OnFinishEvent(cRider* rider); // PSP name
-    void UpdateAudioWorldPainter(cRider* rider); // PSP name
-    void BoostBar(cRider* rider, float bar, float amount);
+    void PlayIconSound(eIconType icon, cRider* pRider, float multiplier);
+    void Lift(cRider* Rider);
+    void WallCollision(cRider* Rider); // PSP name
+    void CollisionSound(const cRider* Rider, tInstanceRecord* pInst, int CollisionHull); // PSP name
+    void OnFinishEvent(cRider* Rider); // PSP name
+    void UpdateAudioWorldPainter(cRider* pRider); // PSP name
+    void BoostBar(cRider* pRider, float PreviousValue, float AddingValue);
     // A rider reaction sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::checkForReaction calls it.
     void StopMusic(); // unnamed
     void RestartFrontEndMusic(); // unnamed
     void BigAirSpeech(cRider* rider);             // long-air speech (unnamed)
     void PlayReactionSpeech(cRider* rider, int unknown);
-    int GetGruntVol(cRider* rider); // PSP name (by order); the volume of a rider's grunts
+    int GetGruntVol(cRider* pRider); // PSP name (by order); the volume of a rider's grunts
     // A rider finish sound (sound/ssxSpeech; see docs/unnamed_symbols.md). cRider::updateFinishTest calls it with 2.
     void PlayFinishSpeech(cRider* rider, int unknown);
-    void BigChallengeBegin(unsigned int missionId); // PSP name
-    void BigChallengeFailed(bool cancelled);        // PSP name
+    void BigChallengeBegin(unsigned int MissionId); // PSP name
+    void BigChallengeFailed(bool Quit);        // PSP name
     // Empty on the PS2.
-    void HandleWipeoutTumble(cBankMonitorInstance* instance, float value);
+    void HandleWipeoutTumble(cBankMonitorInstance* Inst, float Time);
     // Monitor callbacks (PSP names; StopAllRiderSounds passes them in the PSP order).
-    void HandleWind(cBankMonitorInstance* instance, float value); // empty on the PS2
-    void HandleChatter(cBankMonitorInstance* instance, float value);
-    void ChatterProgram(class cRider* rider, int& vol, int& pitch); // PSP name
-    void GlideProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
-    void AIGlideProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
-    void CarveProgram(int surface, class cRider* rider, int& vol, int& pitch); // PSP name
+    void HandleWind(cBankMonitorInstance* Inst, float Time); // empty on the PS2
+    void HandleChatter(cBankMonitorInstance* Inst, float Time);
+    void ChatterProgram(class cRider* Rider, int& Volume, int& Bend); // PSP name
+    void GlideProgram(int Surface, class cRider* Rider, int& Volume, int& Bend); // PSP name
+    void AIGlideProgram(int Surface, class cRider* Rider, int& Volume, int& Bend); // PSP name
+    void CarveProgram(int Surface, class cRider* Rider, int& Volume, int& Bend); // PSP name
     // The surface programs (PSP names): GetSurfaceProgramType picks hard, soft or rail.
-    void HardGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void SoftGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void RailGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void AIHardGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void AISoftGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void AIRailGlideProgram(class cRider* rider, int& vol, int& pitch);
-    void HardCarveProgram(class cRider* rider, int& vol, int& pitch);
-    void SoftCarveProgram(class cRider* rider, int& vol, int& pitch);
-    void RailCarveProgram(class cRider* rider, int& vol, int& pitch);
-    void HandleGlide(cBankMonitorInstance* instance, float value);
-    void HandleAIGlide(cBankMonitorInstance* instance, float value);
-    void HandleCarve(cBankMonitorInstance* instance, float value);
+    void HardGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void SoftGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void RailGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void AIHardGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void AISoftGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void AIRailGlideProgram(class cRider* Rider, int& Volume, int& Bend);
+    void HardCarveProgram(class cRider* Rider, int& Volume, int& Bend);
+    void SoftCarveProgram(class cRider* Rider, int& Volume, int& Bend);
+    void RailCarveProgram(class cRider* Rider, int& Volume, int& Bend);
+    void HandleGlide(cBankMonitorInstance* Inst, float Time);
+    void HandleAIGlide(cBankMonitorInstance* Inst, float Time);
+    void HandleCarve(cBankMonitorInstance* Inst, float Time);
     // Which glide/carve program a surface uses: 0 none, 1 soft, 2 hard (3 is hard only on a rail).
-    int GetSurfaceProgramType(int surface, class cRider* rider); // PSP name
-    int TurboUseCheck(class cMonitorInstance* instance);
+    int GetSurfaceProgramType(int Surface, class cRider* pRider); // PSP name
+    int TurboUseCheck(class cMonitorInstance* Inst);
     void EndWind(); // PSP name
     void BeginWind(); // PSP name
-    int SFX_Play2D(int bank, int patch); // PSP name; in the primary vtable on the PS2
-    void HandleWipeoutSlide(cBankMonitorInstance* instance, float value);
-    void Avalanche(bool active);
+    int SFX_Play2D(int Bank, int Patch); // PSP name; in the primary vtable on the PS2
+    void HandleWipeoutSlide(cBankMonitorInstance* Inst, float Time);
+    void Avalanche(bool bStart);
     // Empty in retail (PSP name; the PSP tActiveAvalanche::update calls it).
-    void AvalancheGroundHit(const t4Vector& pos);
+    void AvalancheGroundHit(const t4Vector& pPos);
     void AvalancheObjectHit(const t4Vector& pos); // PSP name; empty
     void BonusSFX(); // PSP name; empty
     bool GetSFXPaused() const { return mSFXPaused; }
-    void SwapBankStopped(char* swapString); // does nothing on the PS2
-    void Land(cRider* rider, float speed);
+    void SwapBankStopped(char* SwapBank); // does nothing on the PS2
+    void Land(cRider* Rider, float PowerupGained);
     bool ReplayMode();
     void StartEvent();
     void BeginAllRiderSound(); // name from the PSP call order in StartEvent
     void StopAllRiderSounds();
-    void BeginRiderSound(cRider* rider);
-    int Surface(cRider* rider);
+    void BeginRiderSound(cRider* Rider);
+    int Surface(cRider* Rider);
     // Unnamed: the bank of a surface's board sounds, 16 for surfaces 0 to 3 and 1 for the others.
-    int GetBoardBank(int surface);
-    void BeginChatter(cRider* rider);
-    void BeginGlide(cRider* rider, int surface);
-    void BeginCarve(cRider* rider, int surface);
+    int GetBoardBank(int Snow);
+    void BeginChatter(cRider* Rider);
+    void BeginGlide(cRider* Rider, int Snow);
+    void BeginCarve(cRider* Rider, int Snow);
     void PlayPAVenueIntro(); // see docs/unnamed_symbols.md
     void RestartEvent();
     void PartialRestart();
     void ResetAudioVariables();
     void ResetLift();
-    void LiftWithAirTime(class cRider* rider);   // PSP name
+    void LiftWithAirTime(class cRider* Rider);   // PSP name
     bool GetNeedLift(int index); // PSP name
-    void SetNeedLift(int index, bool needLift); // PSP name
-    void WipeoutSlideEnd(cRider* rider);
-    void WipeoutTumbleEnd(cRider* rider);
+    void SetNeedLift(int index, bool value); // PSP name
+    void WipeoutSlideEnd(cRider* Rider);
+    void WipeoutTumbleEnd(cRider* Rider);
     // Unnamed; see docs/unnamed_symbols.md.
     int IsFreeride();
     int IsBigAirEvent(); // game mode tests used by PartialRestart; see docs/unnamed_symbols.md
@@ -282,29 +282,29 @@ public:
     void ReplayMusicStart(); // see docs/unnamed_symbols.md
     void ReplayMusicStop();
     void PlayWipeoutEndSpeech(cRider* rider); // called by cWipeoutControl::loseFocus
-    void ResetWipeoutRecoverHit(cRider* rider);
-    void WipeoutHit(cRider* rider);
-    void WipeoutSlideStart(cWipeoutControl* control);
-    void WipeoutTumbleStart(cWipeoutControl* control);
-    void PlayWipeoutRecoverHit(cRider* rider, float percent);
-    void PlayWipeoutRecoverFull(cRider* rider);
-    void UberRailDeny(cRider* rider);
-    void PlayerResetEvent(cRider* rider);
-    void Tweak(cRider* rider); // PSP name
-    void RiderCollision(cRider* rider, cRider* other);
-    void Punch(cRider* puncher, cRider* victim);
-    void KnockdownSFX(cRider* rider);
+    void ResetWipeoutRecoverHit(cRider* pRider);
+    void WipeoutHit(cRider* Rider);
+    void WipeoutSlideStart(cWipeoutControl* Rider);
+    void WipeoutTumbleStart(cWipeoutControl* Rider);
+    void PlayWipeoutRecoverHit(cRider* pRider, float percent);
+    void PlayWipeoutRecoverFull(cRider* pRider);
+    void UberRailDeny(cRider* Rider);
+    void PlayerResetEvent(cRider* pRider);
+    void Tweak(cRider* Rider); // PSP name
+    void RiderCollision(cRider* Rider, cRider* Opponent);
+    void Punch(cRider* Rider, cRider* Opponent);
+    void KnockdownSFX(cRider* pRider);
     // A bump reaction in sound/ssxSpeech (no PSP counterpart; see docs/unnamed_symbols.md).
     void PlayBumpSpeech(cRider* attacker, cRider* victim, int arg3, int knockdown);
-    int PlayHistoryExists(int unknown1, int unknown2);
-    void PlayHistoryAdd(int unknown1, int unknown2, int unknown3, int unknown4, int unknown5);
+    int PlayHistoryExists(int Ptr, int Hull);
+    void PlayHistoryAdd(int Ptr, int Handle, int Time, int Looping, int Hull);
     void ResumeSFX();
     void PauseAudio();
     void ResumeAudio();
     void ResetSpeechFlags(); // clears the speech state at 0x5740-0x5788; see docs/unnamed_symbols.md
     void PauseSFX();
     void SetBigChallengeStarting(); // PSP name
-    void SetRailSurface(int surface) { mRailType = surface; } // PSP name
+    void SetRailSurface(int Type) { mRailType = Type; } // PSP name
     bool GetArcadeSFX() { return mArcadeSFX; } // PSP name
     // Descriptive names (the PSP has only the setters).
     int GetAudioMode() { return mAudioMode; }
@@ -327,7 +327,7 @@ public:
     char* GetPlayListName(int index) { return mPlayListNames[index]; }
     int GetPlayListIndex() { return mPlayListIndex; }
     int PathfinderCanChangeVolume() { return mPathfinderCanChangeVolume; }
-    void LandedMonsterCombo(class cRider* rider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
+    void LandedMonsterCombo(class cRider* pRider); // PSP name (same call in the PSP's cRiderMetrix::earnName)
     void ArcadeUberSpeech(class cRider* rider, int unknown); // see docs/unnamed_symbols.md
     void PlayCheckpointSpeech(class cRider* rider, int unknown); // plays checkpoint speech; see docs/unnamed_symbols.md
     void SetFrontEndMusicState(int state); // changes the music state (value at 0x6290); see docs/unnamed_symbols.md
@@ -352,12 +352,12 @@ public:
     void LoadTransitionBank();
     void MusicDeInit();
     void StopLoadScreenLoop(float fadeTime);
-    float Calc3DPos(const cBankMonitorInstance* instance, SNDPLAYOPTS* opts); // PSP name
+    float Calc3DPos(const cBankMonitorInstance* Inst, SNDPLAYOPTS* Opts); // PSP name
     void LoadMixes(); // PSP name
     void InitAttachedSounds(); // PSP name
-    void SetAudioUpdateState(eUpdateState state);
+    void SetAudioUpdateState(eUpdateState State);
     void CountdownStart();
-    void CountdownBeep(int count);
+    void CountdownBeep(int beep);
     void InGameInit();
     void func_0028E888(); // see docs/unnamed_symbols.md
     void OnScriptMusicEvent(int code, int unknown); // music code handler; see docs/unnamed_symbols.md
@@ -367,31 +367,31 @@ public:
     void NextMapSong(); // called when a session point on the map is confirmed
     void StartLoadScreenLoop(); // starts the load screen's looping sound
     void MenuSound(eMenuSoundType type); // PSP name
-    void TurboOn(cRider* rider, bool on); // PSP name
-    void TurboDeny(cRider* rider); // PSP name
-    void Wipeout(cRider* rider, float boost); // PSP name
+    void TurboOn(cRider* Rider, bool JustOn); // PSP name
+    void TurboDeny(cRider* Rider); // PSP name
+    void Wipeout(cRider* Rider, float PowerupLost); // PSP name
     void WipeoutStart(cRider* rider); // PSP name; empty
     void WipeoutEnd(cRider* rider); // PSP name; empty
-    void ChangePosition(cRider* rider1, cRider* rider2, cRider* rider3, int unknown1, int unknown2); // PSP name
+    void ChangePosition(cRider* Rider, cRider* pPrevPosRider, cRider* pNextPosRider, int OldPos, int NewPos); // PSP name
     // A level from 0 to 100 as a fraction. A negative value gives the current (or target) level of the control.
-    float MixIntToFloat(int control, int value);
+    float MixIntToFloat(int MixControl, int MixValue);
     // Sets the target level of a control; with step set, the level moves there over time seconds.
-    void ChangeMixFinalAndStepValues(int control, float value, float time, bool step);
-    void RiderCreated(cRider* rider);
-    void HandPlantSound(cRider* rider);
-    void RiderDeleted(cRider* rider);
-    void StopRiderSound(cRider* rider);
-    void PlayAniTag(cRider* rider, int tag);
-    void BindingsOn(cRider* rider);
-    void BindingsOff(cRider* rider);
-    void UndoBindings(cRider* rider);
-    int BEAudioModeToAudioMode(unsigned char mode);
+    void ChangeMixFinalAndStepValues(int MixControl, float MixValue, float time, bool ChangeStep);
+    void RiderCreated(cRider* pRider);
+    void HandPlantSound(cRider* pRider);
+    void RiderDeleted(cRider* pRider);
+    void StopRiderSound(cRider* Rider);
+    void PlayAniTag(cRider* Rider, int Patch);
+    void BindingsOn(cRider* Rider);
+    void BindingsOff(cRider* Rider);
+    void UndoBindings(cRider* Rider);
+    int BEAudioModeToAudioMode(unsigned char value);
     // A volume setting from 0 to 11 as a level from 0 to 1.
-    float Volume2Float(int volume);
-    float GetCurrSetVolume(eVolumeControl control);
-    void SetArcadeSFX(bool arcade);
+    float Volume2Float(int v);
+    float GetCurrSetVolume(eVolumeControl volumeControl);
+    void SetArcadeSFX(bool bOn);
     int GetSFXVolume();
-    void SetSFXVolume(int volume);
+    void SetSFXVolume(int iVolume);
     // Unnamed volume setters; see docs/unnamed_symbols.md.
     void SetMusicVolume(int volume); // descriptive name
     void SetCharacterVolume(int volume); // descriptive name
@@ -403,23 +403,23 @@ public:
     void OpenSpeechLanguage(int unknown); // called when the language changes (unnamed)
     // PSP names.
     void BANKMONITOR_DestroyAll();
-    void BANKMONITOR_DestroyAll(tSndPlayCallback callback);
+    void BANKMONITOR_DestroyAll(tSndPlayCallback Callback);
     void FrontEndFadeSong();
     float GetCurrAppliedVolume(eVolumeControl control, int channel);
     float* GetCurrSetVolumePtr(eVolumeControl control);
     void IncCurrVolume(eVolumeControl control);
     void DecCurrVolume(eVolumeControl control);
-    void SetPreset(int preset);
+    void SetPreset(int Preset);
     void PrevPreset();
     void NextPreset();
-    int GetClosestCamera(t4Vector* position);
-    int GetClosestCamera(const cRider* rider);
+    int GetClosestCamera(t4Vector* Pos);
+    int GetClosestCamera(const cRider* Rider);
     static void HandleUserChunk(SNDUSERDATACBINFO* info);
-    void HandleStreamChunk(SNDUSERDATACBINFO* info);
+    void HandleStreamChunk(SNDUSERDATACBINFO* userchunk);
     void CancelRMSData();
-    void Update(float elapsed, bool unused); // PSP name
+    void Update(float Time, bool inGame); // PSP name
     // PSP name: Update's thunder step (an empty stub in the PSP build).
-    void PlayThunder(float value);
+    void PlayThunder(float distance);
     void UpdateMusic();
     void PlayHistoryUpdate(); // PSP names (by order)
     void PlayHistoryTimeout(int instance); // PSP name (by order)
@@ -439,7 +439,7 @@ public:
     void StartTone(); // PSP name (by order)
     void InitSoundLevels(eGameAudioStates state);
     void ApplyRMSData();
-    void UnAttachAudioBank(tResourceID rid, char* data); // PSP name
+    void UnAttachAudioBank(tResourceID RID, char* pData); // PSP name
     // Attaches the named swap bank; sets bank to the bank slot it uses (3) and returns 1 once it is loaded.
     // PS2 only (formerly named AttachAudioBank, the PSP's (tResourceID, char*) one, which this is not).
     int LoadTriggerBank(char* name, int& bank);
@@ -447,27 +447,27 @@ public:
     int GetCharacterLevel(cRider* rider); // eCharacterLevel in the PSP build
     void ReactToWPMixEvent(cRider* rider, tWPInGameData* data);
     eSOUNDMANAGER_SETMODE SetMode(eSOUNDDEF_MODE mode);
-    void MixVolume(int preset);
+    void MixVolume(int Parm);
     // Attaches a track section's bank. PSP name; the PSP builds the path itself (through cBENewRaceInterface)
     // and BANK_SyncLoads it, the PS2 attaches the given one.
-    void AttachAudioBank(tResourceID rid, char* data);
+    void AttachAudioBank(tResourceID RID, char* pData);
     void FrontEndPurge();
     int TakeFEMovieRequest(); // unnamed; picks the front end's last movie (cRealFE::update)
     void FrontEndLoad();
     void InGameLoad(); // PSP name (cGame::load; it sits between FrontEndPurge and InGameInit)
-    void ReactToWPAmbienceEvent(cRider* rider, const tWPInGameData* data);
-    void SetCurrVolume(eVolumeControl control, float volume);
-    float* GetCurrAppliedVolumePtr(eVolumeControl control, int channel);
+    void ReactToWPAmbienceEvent(cRider* pRider, const tWPInGameData* wpdata);
+    void SetCurrVolume(eVolumeControl volumeControl, float v);
+    float* GetCurrAppliedVolumePtr(eVolumeControl volumeControl, int character);
     bool NeedWPAmbience();
-    void DuckVolume(unsigned int duck, float level, float time);
-    void DuckToStream(int stream, float time, float scale);
-    void DuckByRMS(float level);
+    void DuckVolume(unsigned int duck, float finalLevel, float time);
+    void DuckToStream(int stream, float duckTime, float duckScale);
+    void DuckByRMS(float value);
     void ApplyDuck(int control, float level); // sets one control's duck level (inline; no PSP name)
     void UpdateDuck();
     int GetNumViews();
-    const t4Vector& GetCameraPos(int view);
-    int CameraInRange(const t4Vector& position, float range);
-    bool InCameraView(const t4Vector& position, float range);
+    const t4Vector& GetCameraPos(int viewport);
+    int CameraInRange(const t4Vector& Pos, float Dist);
+    bool InCameraView(const t4Vector& Pos, float Dist);
 
     // cController up to 0x5728.
     /* 0x5728 */ int Unknown5728;
@@ -644,12 +644,12 @@ public:
     /* 0x6C80 */ cWorldPainterQuery* mpMixQuery[2]; // PSP name; per view
     /* 0x6C88 */ int mPlayIntroMovieWithDJ; // PSP 0x1218; TakeFEMovieRequest reads and clears it
     /* 0x6C8C */ char Unknown6C8C[0x4];
-    void SetCurTrickPower(class cRider* rider, float power); // see docs/unnamed_symbols.md
-    void LandedUberTrick(class cRider* rider, int numUbers, int totalUbers); // PSP name
-    void PointsEvent(class cRider* rider, int points); // PSP name
-    void StartUberSpin(class cRider* rider); // PSP name
-    void EndUberSpin(class cRider* rider); // PSP name (same call in the PSP's caller)
-    void MaxPowerEvent(class cRider* rider); // PSP name: the rider reached an uber state
+    void SetCurTrickPower(class cRider* pRider, float value); // see docs/unnamed_symbols.md
+    void LandedUberTrick(class cRider* pRider, int iNum, int iPrevious); // PSP name
+    void PointsEvent(class cRider* pRider, int Points); // PSP name
+    void StartUberSpin(class cRider* pRider); // PSP name
+    void EndUberSpin(class cRider* pRider); // PSP name (same call in the PSP's caller)
+    void MaxPowerEvent(class cRider* Rider); // PSP name: the rider reached an uber state
     void InGameDeInit(); // PSP name
     void PlayPauseSound(); // PSP name (after PauseAudio in cGame::updateUI)
     // Unnamed (see docs/unnamed_symbols.md): ends the riders' wipeout, uber and monitor sounds; played when the
@@ -662,9 +662,9 @@ public:
     void SetActivePlayList(const char* name);
     int DelayMonitorTriggers();
     int HandleDelayMonitorTriggers(); // the monitor callback DelayMonitorTriggers posts
-    void StopTone(float fadeTime); // sound/ssxSFX
+    void StopTone(float FadeTime); // sound/ssxSFX
     void ResetAttachedSounds();
-    void TurboOff(class cRider* rider); // PSP name
+    void TurboOff(class cRider* Rider); // PSP name
     void ReactToWPMusicEvent(cRider* rider, tWPInGameData* data); // sound/ssxMusic
     // Unnamed speech tests and state (sound/ssxSpeech); see docs/unnamed_symbols.md.
     int IsCharacterSpeechOn();
@@ -711,7 +711,7 @@ public:
     int OnInSeqKeyEvent(int event);
     void LoadGruntBank(int unused); // loads the two grunt banks (InGameLoad passes 0; the body ignores it)
     void PlayBumpGrunt(cRider* rider, int local);
-    void PlayGrunt(cRider* rider, int unknown1, int unknown2);
+    void PlayGrunt(cRider* rider, int length, int allowAI);
     int PlayResultsSpeech();
     void PlayDJBanter(int unknown);
     void PickRandomSong(); // sound/ssxMusic
@@ -727,12 +727,12 @@ public:
     int IsSpeechPlaying(int arg);
     // Unnamed (sound/crowdsys, sound/ssxSpeech); see docs/unnamed_symbols.md.
     void UnloadGruntBanks();
-    void LoseMaxPowerEvent(class cRider* rider); // PSP name: the uber state ran out
+    void LoseMaxPowerEvent(class cRider* Rider); // PSP name: the uber state ran out
     // Speech events (sound/ssxSpeech, unnamed: neither the PSP build nor July 17 names them). Each queues a request
     // in the speech system and, if it is taken, sends the event to the speech library.
     int GetSpeechLanguageMask(); // the speaker bit for the announcer option
     int GetGruntIdentity(cRider* rider);
-    cRider* GetFocusRider(int unknown); // PSP name
+    cRider* GetFocusRider(int viewport); // PSP name
     int GetCrowdTrickLevel(int view, int* pitch, int* volume); // unnamed: how far a trick is charged, for the air sounds
     int PurgeSpeechIfPlaying(int value); // ends the current speech stream if its monitor holds value
     void PlayRiderPostSelection(int identity);

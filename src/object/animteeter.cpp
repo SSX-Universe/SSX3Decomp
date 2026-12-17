@@ -13,23 +13,23 @@
 INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP15tInstanceRecordPC19tMakeAnimTeeterData);
 #ifdef SKIP_ASM
 // Times in the data are in 30ths of a second; a negative from or to time means the animation's start or end.
-cAnimTeeterNode::cAnimTeeterNode(const int id, tInstanceRecord* instance, const tMakeAnimTeeterData* data)
-    : cAnimNode(id, ATYPE_ANIMTEETER, instance, false)
+cAnimTeeterNode::cAnimTeeterNode(const int bucket, tInstanceRecord* pInstance, const tMakeAnimTeeterData* adata)
+    : cAnimNode(bucket, ATYPE_ANIMTEETER, pInstance, false)
 {
-    tModelRecord* model = instance->m_Model.m_pModel;
+    tModelRecord* model = pInstance->m_Model.m_pModel;
     float start = 0.0f;
     if (AnimFrames) {
         start = AnimFrames->getStartTime();
     }
-    FromTime = data->FromTime >= 0.0f ? data->FromTime * (1.0f / 30.0f) : start;
-    ToTime = data->ToTime < 0.0f ? model->m_fAnimTime : data->ToTime * (1.0f / 30.0f);
-    BounceFactor = data->BounceFactor;
-    TorqueScale = data->TorqueScale * 1.0e-6f;
-    MaxAnimSpeed = data->MaxSpeed * (1.0f / 30.0f) / (float)cAppMan::TheAppMan->getTimerHz();
-    AnimSign = data->AnimSign;
-    PivotTime = data->PivotTime * (1.0f / 30.0f);
-    Damp = data->Damp;
-    Spring = data->Spring;
+    FromTime = adata->FromTime >= 0.0f ? adata->FromTime * (1.0f / 30.0f) : start;
+    ToTime = adata->ToTime < 0.0f ? model->m_fAnimTime : adata->ToTime * (1.0f / 30.0f);
+    BounceFactor = adata->BounceFactor;
+    TorqueScale = adata->TorqueScale * 1.0e-6f;
+    MaxAnimSpeed = adata->MaxSpeed * (1.0f / 30.0f) / (float)cAppMan::TheAppMan->getTimerHz();
+    AnimSign = adata->AnimSign;
+    PivotTime = adata->PivotTime * (1.0f / 30.0f);
+    Damp = adata->Damp;
+    Spring = adata->Spring;
     setRootTransformDirty();
     TorqueSum = 0.0f;
     AnimSpeed = 0.0f;
@@ -39,7 +39,7 @@ cAnimTeeterNode::cAnimTeeterNode(const int id, tInstanceRecord* instance, const 
 
 INCLUDE_ASM("object/animteeter", __15cAnimTeeterNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cAnimTeeterNode::cAnimTeeterNode(const int id, cBxReplayFrame* data) : cAnimNode(id, data)
+cAnimTeeterNode::cAnimTeeterNode(const int bucket, cBxReplayFrame* data) : cAnimNode(bucket, data)
 {
     data->read(reinterpret_cast<char*>(static_cast<cAnimTeeterNodeState*>(this)), sizeof(cAnimTeeterNodeState));
     setRootTransformDirty();
@@ -116,18 +116,18 @@ INCLUDE_ASM("object/animteeter", applyForce__15cAnimTeeterNodeRC14tIntersectInfo
 #ifdef SKIP_ASM
 // Adds the torque of a push of more than 100 on one of the animated meshes: the part of r x force about the mesh's
 // y axis, with r turned round for a negative TorqueScale and for the meshes flagged in AnimSign.
-void cAnimTeeterNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cAnimTeeterNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
-    if (info.Mesh >= 0 &&
-        reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_Model.m_pModel->m_MeshHeirarchy)[info.Mesh].m_MeshAnim.m_iAnim != 0) {
-        const t4Matrix* transform = getAnimMat(info.Mesh);
+    if (intInfo.Mesh >= 0 &&
+        reinterpret_cast<tMeshHeirarchyRecord*>(Instance->m_Model.m_pModel->m_MeshHeirarchy)[intInfo.Mesh].m_MeshAnim.m_iAnim != 0) {
+        const t4Matrix* transform = getAnimMat(intInfo.Mesh);
         const t4Matrix* mat = transform; // retail keeps a second copy of the pointer for the axis
         if (~force > 100.0f) {
-            t4Vector r = info.Ipos - transform->getOffset();
+            t4Vector r = intInfo.Ipos - transform->getOffset();
             if (TorqueScale < 0.0f) {
                 r = -r;
             }
-            if ((AnimSign >> info.Mesh) & 1) {
+            if ((AnimSign >> intInfo.Mesh) & 1) {
                 r = -r;
             }
             t4Vector axis = *mat * t4Vector::YAxis;

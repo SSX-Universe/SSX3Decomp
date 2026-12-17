@@ -32,13 +32,13 @@ class cWipeoutMotion : public cWipeoutMotionState, virtual public cRider {
 public:
     cWipeoutMotion();
     ~cWipeoutMotion();
-    float intersectGround(tIntersectInfo& info, const t4Vector& axis); // PSP name
+    float intersectGround(tIntersectInfo& ti, const t4Vector& groundNorm); // PSP name
     int getWipeoutMotionState() const { return WipeoutMotionState; }
     void gainFocus(eMotionState prev);
     void loseFocus(eMotionState next);
     void step();
     void resolve();
-    void throwRider(const t4Vector& velocity, const t4Vector& angVelocity);
+    void throwRider(const t4Vector& initVel, const t4Vector& initAngVel);
     // Throws the board off (where the PSP has throwItem); see docs/unnamed_symbols.md.
     void throwItem(const t4Vector& velocity, const t4Vector& angVelocity, const tPose& orientation);
     const t4Vector& getRiderAngVel() { return RiderAngVelocity; }
@@ -53,8 +53,8 @@ public:
     /* 0x44 */ cRiderSphereTree* BoardSphereTree;
     /* 0x48 */ char Unknown48[0x8];
     /* 0x50 */ tBoundBox BoardIntersectBox; // PSP name
-    void writeToReplayFrame(cReplayFramePtr* frame);
-    void readFromReplayFrame(cReplayFramePtr* frame);
+    void writeToReplayFrame(cReplayFramePtr* data);
+    void readFromReplayFrame(cReplayFramePtr* data);
 };
 
 #endif /* AI_MOTION_WIPEOUTMOTION_H */

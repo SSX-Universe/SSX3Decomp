@@ -60,9 +60,9 @@ cScriptObjGS::cScriptObjGS() : cScriptObject(4)
 
 INCLUDE_ASM("scripter/scriptobjgs", OnEndObjectUse__12cScriptObjGSi);
 #ifdef SKIP_ASM
-void cScriptObjGS::OnEndObjectUse(int playerId)
+void cScriptObjGS::OnEndObjectUse(int playerID)
 {
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
 }
 #endif
 
@@ -77,7 +77,7 @@ bool cScriptObjGS::IsMatchingEntity(cScriptPlayerEntity* pEntity, int type)
 
 INCLUDE_ASM("scripter/scriptobjgs", OnInSeqKeyEvent__12cScriptObjGSP19cScriptPlayerEntityifi);
 #ifdef SKIP_ASM
-void cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int channel, float time, int flags)
+void cScriptObjGS::OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits)
 {
     tSSXFrameGameStateManager frame;
     GetSSXGameStateManagerFrame(pEntity, &frame);

@@ -9,12 +9,12 @@
 INCLUDE_ASM("visualfx/fxloader", __9cFXLoaderb);
 #ifdef SKIP_ASM
 // Loads the effect textures from the particle shapes and, unless particlesOnly, the effect shapes.
-cFXLoader::cFXLoader(bool particlesOnly)
+cFXLoader::cFXLoader(bool ParticlesOnly)
 {
     char* files[2];
     int textureId;
     SHAPE* shape;
-    int numFiles = particlesOnly ? 1 : 2;
+    int numFiles = ParticlesOnly ? 1 : 2;
     for (int i = 0; i < numFiles; i++) {
         switch (i) {
         case 0:
@@ -54,11 +54,11 @@ INCLUDE_ASM("visualfx/fxloader", _$_9cFXLoader);
 // Removes the effect textures that were loaded.
 cFXLoader::~cFXLoader()
 {
-    cGraphicsMan* graphicsMan = GrMan;
+    cGraphicsMan* grMan = GrMan;
     for (int i = 0; i < 81; i++) {
-        if (graphicsMan->getEffectTexMap(i) != -1) {
-            graphicsMan->RemoveTexture(graphicsMan->getEffectTexMap(i));
-            graphicsMan->setEffectTexMap(i, -1);
+        if (grMan->getEffectTexMap(i) != -1) {
+            grMan->RemoveTexture(grMan->getEffectTexMap(i));
+            grMan->setEffectTexMap(i, -1);
         }
     }
 }

@@ -28,7 +28,7 @@ public:
 
 class cAnimChannel : public tChannelRecord {
 public:
-    cAnimSegment* getSegment(int index) { return static_cast<cAnimSegment*>(&m_Segments.m_pSegment[index]); }
+    cAnimSegment* getSegment(int segnum) { return static_cast<cAnimSegment*>(&m_Segments.m_pSegment[segnum]); }
     // Steps seg to the segment holding time (the next one, else a search from the start); returns it.
     cAnimSegment* nextSegment(int& seg, const float time);
 };
@@ -42,10 +42,10 @@ public:
     virtual ~cAnimFrame() {}
     virtual void update(float time); // slot 2 (0x351538 in cAnimFrame's vtable)
     void init();
-    void setAnimRecord(const tAnimRecord* record);
-    void getDeriv(float time, t4Vector& pos, t4Vector& rot); // PSP name
+    void setAnimRecord(const tAnimRecord* animrecord);
+    void getDeriv(float time, t4Vector& dTrans, t4Vector& dAng); // PSP name
     // The animated angles are channels 3-5, negated (inline: cAnimNode::updateMeshVelocity inlines it).
-    void getAngles(t4Vector& angles) const
+    void getAngles(t4Vector& Ang) const
     {
         float x = -Vals[3];
         float y = -Vals[4];
@@ -55,7 +55,7 @@ public:
         result.y = y;
         result.z = z;
         result.w = 0.0f;
-        angles = result;
+        Ang = result;
     }
     float getStartTime() const;
     // Unnamed: write and read the segments (the cAnimFrameState part) to and from a replay frame.
@@ -76,7 +76,7 @@ public:
     void init();
     virtual ~cMeshAnimFrame();
     virtual void update(float time); // PSP name: cAnimFrame::update, then the frame matrix from the angles
-    void transform(const t4Matrix& matrix); // PSP name
+    void transform(const t4Matrix& xform); // PSP name
     const t4Matrix& getFrameMatrix() const { return FrameMatrix; } // PSP name (July 17 linkonce)
 
     /* 0x90 */ t4Matrix FrameMatrix;

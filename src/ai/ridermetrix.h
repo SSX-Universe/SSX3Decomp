@@ -117,14 +117,14 @@ class cHUDFX {
 public:
     cHUDFX();
     bool isFree() const { return ID == kHFX_Null; }
-    void set(eHUDFXID id, const char* text, float decay, int data);
-    void set(eHUDFXID id, int value, float decay, int data);
+    void set(eHUDFXID id, const char* displayStr, float decayTime, int data);
+    void set(eHUDFXID id, int displayInt, float decayTime, int data);
     void setAsync(eHUDFXID id, const char* text, float decay, int data);
-    void setAsync(eHUDFXID id, int value, float decay, int data);
+    void setAsync(eHUDFXID id, int displayInt, float animPercent, int data);
     void update();
     void expire() { ID = kHFX_Null; }
     void setSlotID(int slotID) { SlotID = slotID; }
-    void copyDispStr(const char* text);
+    void copyDispStr(const char* s);
     float getAnimPercent() const { return CurDecay / MaxDecay; } // PSP inline
     // PSP inlines.
     eHUDFXID getID() const { return ID; }
@@ -255,66 +255,66 @@ public:
         }
         return fx;
     }
-    bool hasActiveHUDfx(eHUDFXID id);
-    void removeHUDfx(eHUDFXID id);
-    int allocHUDfx(eHUDFXID id);
-    int addHUDfx(eHUDFXID id, const char* text, float decay, int data);
-    int addHUDfx(eHUDFXID id, int value, float decay, int data);
+    bool hasActiveHUDfx(eHUDFXID hudFXID);
+    void removeHUDfx(eHUDFXID hfx);
+    int allocHUDfx(eHUDFXID hfx);
+    int addHUDfx(eHUDFXID hfx, const char* displayStr, float decayTime, int data);
+    int addHUDfx(eHUDFXID hfx, int displayInt, float decayTime, int data);
     void resetCurTrick();
-    void addTrick(const tTrickNameDef* trick, bool unknown);
-    void addGrab(eTrickNameGrab grab);
-    int addToHistory(const tTrickNameDef* trick);
-    int updateBonusLevelAndCalcPoints(int& level, float value, const tHoldBonusDB* bonuses, eHUDFXID id);
-    int calcTrickLevel(int points) const;
-    float evTakeoff(bool isFakie, bool isPipe);
-    float evLand(bool isFakie, bool isPipe, int railslideMode, int pressMode);
-    float evReset(bool automatic);
-    float evWipeout(bool death);
-    float evWipeoutRecover(bool recovered);
+    void addTrick(const tTrickNameDef* td, bool isRepeat);
+    void addGrab(eTrickNameGrab grabID);
+    int addToHistory(const tTrickNameDef* tn);
+    int updateBonusLevelAndCalcPoints(int& curBonusLevel, float curMeasure, const tHoldBonusDB* pBonusDB, eHUDFXID hfxAdvance);
+    int calcTrickLevel(int trickPoints) const;
+    float evTakeoff(bool isFakieTakeoff, bool isPipeTakeoff);
+    float evLand(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand);
+    float evReset(bool isUserReset);
+    float evWipeout(bool isFrag);
+    float evWipeoutRecover(bool isUserRecover);
     float evFinishRace();
-    float evGrabHold(eTrickNameGrab grab);
-    float evReleaseGrab(eTrickNameGrab grab);
-    float evSpin(float angle);
-    float evFlip(float angle);
-    float evRailSpin(float angle, int railslideMode);
-    float evLateSpin(bool isFakie);
-    float evUberGrindStart(eTrickNameUberGrind grind, int railslideMode);
-    float evUberGrindEnd(int railslideMode);
-    float evHandplantStart(eTrickNameHandplant handplant);
+    float evGrabHold(eTrickNameGrab grabID);
+    float evReleaseGrab(eTrickNameGrab grabID);
+    float evSpin(float rad);
+    float evFlip(float rad);
+    float evRailSpin(float rad, int rsm);
+    float evLateSpin(bool isFakieInit);
+    float evUberGrindStart(eTrickNameUberGrind grindID, int rsm);
+    float evUberGrindEnd(int rsm);
+    float evHandplantStart(eTrickNameHandplant plant);
     float evHandplantEnd();
     float evPressStart(int pressMode);
     float evPressEnd();
     float evPressPivot(int pressMode);
     float evFrag();
-    float evCollectMultiplier(float multiplier);
-    float evCheckpoint(int checkpoint);
-    float evSplitTime(int time);
+    float evCollectMultiplier(float factor);
+    float evCheckpoint(int sec);
+    float evSplitTime(int sec);
     float evSplitPoints(int points);
-    float evAddPoints(int points);
-    float evAddCash(eRiderMetrixCashSource source, int amount);
+    float evAddPoints(int trickPoints);
+    float evAddCash(eRiderMetrixCashSource source, int money);
     float evAutoResetSurface();
-    float evDangerLevelChange(int level);
+    float evDangerLevelChange(int newDangerLevel);
     float evDangerFail(); // PS2 only, between evDangerLevelChange and evMissionStart; returns 0
     float evMissionStart();
-    float evMissionSuccess(int points, int cash);
-    void earnName(bool isFakie, bool isPipe, int railslideMode, int pressMode);
-    float earnNameAndPoints(bool isFakie, bool isPipe, int railslideMode, int pressMode, bool landed);
+    float evMissionSuccess(int money, int ML);
+    void earnName(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand);
+    float earnNameAndPoints(bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand, bool isTakeoff);
     int losePoints();
-    bool buildTrickName(tTrickNameDef& trick, bool isFakie, bool isPipe, int railslideMode, int pressMode);
-    int checkForMonsterTrick(tTrickNameDef& trick);
+    bool buildTrickName(tTrickNameDef& tn, bool isFakieLand, bool isPipeLand, int rsmLand, int pressLand);
+    int checkForMonsterTrick(tTrickNameDef& tn);
     void resetComboChain();
     void addToComboChain(int points);
     void cancelComboChainReset();
-    void delayComboChainReset(float delay);
+    void delayComboChainReset(float delaySec);
     void earnComboChain();
     float getCurTrickPower() const;
     int getCurTrickPoints() const;
     int getCurTrickPointsWithMult() const;
     int getCurTrickStyleSubPoints() const;
     void updateStaticHUD();
-    void writeToReplayFrame(cBxReplayFrame* frame);
-    void readFromReplayFrame(cBxReplayFrame* frame);
-    void setInitialPointsTotal(int total);
+    void writeToReplayFrame(cBxReplayFrame* data);
+    void readFromReplayFrame(cBxReplayFrame* data);
+    void setInitialPointsTotal(int pointsTotal);
 
     /* 0x1AC */ cRider* Rider;
     /* 0x1B0 */ cHUDFX* HUDfx;
@@ -340,8 +340,8 @@ static inline bool gDoCashAward()
 
 static inline int gPointsToCash(int points)
 {
-    int cash = points / 500;
-    return cash > 20 ? 20 : cash;
+    int Cash = points / 500;
+    return Cash > 20 ? 20 : Cash;
 }
 #endif
 

@@ -19,9 +19,9 @@ cUIProgress::~cUIProgress()
 
 INCLUDE_ASM("ui/uiprogress", setUIData__11cUIProgressP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIProgress::setUIData(tUIBaseObject* data)
+void cUIProgress::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
+    cUIThing::setUIData(pUIBase);
     mNumValues = 10;
     mBackWidth = 100;
 }
@@ -42,17 +42,17 @@ void cUIProgress::render2D(float x, float y)
 
 INCLUDE_ASM("ui/uiprogress", update__11cUIProgressUs);
 #ifdef SKIP_ASM
-void cUIProgress::update(unsigned short frame)
+void cUIProgress::update(unsigned short FrameNum)
 {
     if (mpAnim) {
-        mpAnim->updateThing(this, mAnimPlaybackStatus, frame);
+        mpAnim->updateThing(this, mAnimPlaybackStatus, FrameNum);
         mpAnim->updateFrame(mAnimPlaybackStatus);
     }
     if (mpObjKnob != 0) {
-        mpObjKnob->update(frame);
+        mpObjKnob->update(FrameNum);
     }
     if (mpObjBackground != 0) {
-        mpObjBackground->update(frame);
+        mpObjBackground->update(FrameNum);
     }
 }
 #endif

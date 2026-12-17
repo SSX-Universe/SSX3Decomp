@@ -30,12 +30,12 @@ struct tRect {
         W = w;
         H = h;
     }
-    void set(float x, float y, float w, float h)
+    void set(float x, float y, float iw, float ih)
     {
         X = x;
         Y = y;
-        W = w;
-        H = h;
+        W = iw;
+        H = ih;
     }
 
     float X;
@@ -45,7 +45,7 @@ struct tRect {
 };
 
 // Draws a textured quad covering rect, with the texture coordinates of uv.
-void drawRect(tBxVertex* vertices, const tRect& rect, const tRect& uv);
+void drawRect(tBxVertex* v, const tRect& rect, const tRect& uv);
 
 // Result of cMenuItem::input / cMenu::input.
 enum tMIR {
@@ -89,14 +89,14 @@ public:
     virtual int canHaveFocus();
     virtual tRect preRender() = 0;
     virtual void render(const tRect& rect) = 0;
-    virtual void gainFocus(tMIGainFocus from);
+    virtual void gainFocus(tMIGainFocus whence);
     virtual void loseFocus();
     virtual void zeroValue() {}
 
-    tRect textPreRender(const char* caption, const char* value, const char* widest);
-    void textRender(const tRect& rect, const char* caption, const char* value, const char* widest);
-    void textRender(const tRect& rect, const char* caption, const char* value, const char* widest,
-                    const tARGB& captionColour, const tARGB& valueColour);
+    tRect textPreRender(const char* left, const char* center, const char* right);
+    void textRender(const tRect& rect, const char* left, const char* center, const char* right);
+    void textRender(const tRect& rect, const char* left, const char* center, const char* right,
+                    const tARGB& boxClr, const tARGB& textClr);
 
     // Flags bit 0: active, bit 3: locked (input is ignored).
     int isActive();
@@ -130,11 +130,11 @@ public:
 // A caption-only line. Size 0x1C.
 class cNullMenuItem : public cMenuItem {
 public:
-    cNullMenuItem(const char* caption);
+    cNullMenuItem(const char* cap);
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
-    void setCaption(const char* caption) { Caption = caption; }  // PSP name
+    void setCaption(const char* cap) { Caption = cap; }  // PSP name
     void setStateText(const char* state) { State = state; } 
 
     /* 0x14 */ const char* Caption;
@@ -170,7 +170,7 @@ public:
 // Closes the current menu when selected ("back"). Size 0x18.
 class cPopMenuItem : public cMenuItem {
 public:
-    cPopMenuItem(const char* caption);
+    cPopMenuItem(const char* cap);
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
@@ -184,7 +184,7 @@ class cCommandMenuItem : public cMenuItem {
 public:
     cCommandMenuItem();
     cCommandMenuItem(int id);
-    cCommandMenuItem(int id, const char* caption, int arg);
+    cCommandMenuItem(int id, const char* cap, int arg);
     void init(const char* caption, int arg);
     tMIR input();
     tRect preRender();
@@ -226,7 +226,7 @@ public:
 // A non-selectable line showing a colour swatch and caption. Size 0x1C.
 class cRGBTitleMenuItem : public cMenuItem {
 public:
-    cRGBTitleMenuItem(const char* caption, tARGB* color);
+    cRGBTitleMenuItem(const char* cap, tARGB* c);
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
@@ -241,7 +241,7 @@ struct t3Vector;
 // A non-selectable line showing a vector's components and caption. Size 0x1C.
 class cVectorTitleMenuItem : public cMenuItem {
 public:
-    cVectorTitleMenuItem(const char* caption, t3Vector* vector);
+    cVectorTitleMenuItem(const char* cap, t3Vector* v);
     int canHaveFocus();
     tRect preRender();
     void render(const tRect& rect);
@@ -297,7 +297,7 @@ class cIntMenuItem : public cMenuItem {
 public:
     cIntMenuItem();
     cIntMenuItem(int id);
-    cIntMenuItem(int id, int* value, int min, int max, const char* caption);
+    cIntMenuItem(int id, int* value, int mini, int maxi, const char* cap);
     void setMinMax(int min, int max);
     void zeroValue();
     tMIR input();
@@ -320,7 +320,7 @@ public:
 class cFloatMenuItem : public cMenuItem {
 public:
     cFloatMenuItem();
-    cFloatMenuItem(int id, float* value, float min, float max, const char* caption);
+    cFloatMenuItem(int id, float* value, float minf, float maxf, const char* cap);
     float getValue() { return ValueScale * *Value + ValueOffset; }
     void setValue(float value) { *Value = value; }
     void setValueScale(float scale, float offset) { ValueScale = scale; ValueOffset = offset; }
@@ -384,7 +384,7 @@ cBXString prettyFloat(float value);
 // An on/off item showing OnText or OffText. Size 0x24.
 class cBoolMenuItem : public cMenuItem {
 public:
-    cBoolMenuItem(int id, bool* flag, const char* caption, const char* onText, const char* offText);
+    cBoolMenuItem(int id, bool* flag, const char* cap, const char* on, const char* off);
     tMIR input();
     tRect preRender();
     void render(const tRect& rect);
@@ -433,17 +433,17 @@ public:
     cMenu();
     virtual ~cMenu();
     virtual tMIR input();
-    virtual tMIR onCommand(cMenuItem* item, int command);
+    virtual tMIR onCommand(cMenuItem* item, int arg);
     virtual void onChange(cMenuItem* item);
     virtual void render();
-    virtual void onGainFocus(cMenuSys* menuSys);
+    virtual void onGainFocus(cMenuSys* parent);
     virtual void onLoseFocus();
-    virtual void drawBox(const tRect& rect, const tARGB& colour);
-    virtual void drawBox(const tRect& rect, bool focused);
+    virtual void drawBox(const tRect& rect, const tARGB& color);
+    virtual void drawBox(const tRect& rect, bool isSelected);
 
     void preRender();
     void postRender();
-    void addItem(cMenuItem* item, int position);
+    void addItem(cMenuItem* p, int pos);
     void remItem(int index);
     void remAllItems();
     void setFocus(int item);
@@ -498,7 +498,7 @@ public:
     void setFont(cFont* font) { Font = font; }
     cFont* getFont() { return Font; }
     void setInput(cInput* input) { Input = input; }
-    void setBoxTexture(int texture) { BoxTexture = texture; }
+    void setBoxTexture(int id) { BoxTexture = id; }
     int getBoxTexture() { return BoxTexture; }
     void setMenuYOffset(int offset) { MenuYOffset = offset; }
     int getMenuYOffset() { return MenuYOffset; }
@@ -536,7 +536,7 @@ class cExpandMenuItem;
 // The sub-menu embedded in a cExpandMenuItem; passes its events on to the item. Size 0x134.
 class cExpandMenuItemMenu : public cMenu {
 public:
-    tMIR onCommand(cMenuItem* item, int command);
+    tMIR onCommand(cMenuItem* item, int arg);
     void onChange(cMenuItem* item);
 
     /* 0x130 */ cExpandMenuItem* Item;
@@ -549,16 +549,16 @@ public:
     cExpandMenuItem();
     cExpandMenuItem(int id, cMenuItem* title);
     void setTitle(cMenuItem* title);
-    void addItem(cMenuItem* item, int position);
+    void addItem(cMenuItem* p, int pos);
     void remItem(int index);
     void remAllItems();
     tMIR input();
     tRect preRender();
-    void render(const tRect& rect);
-    void gainFocus(tMIGainFocus from);
+    void render(const tRect& irect);
+    void gainFocus(tMIGainFocus whence);
     void loseFocus();
     void zeroValue();
-    virtual tMIR onCommand(cMenuItem* item, int command);
+    virtual tMIR onCommand(cMenuItem* item, int arg);
     virtual void onChange(cMenuItem* item);
 
     /* 0x014 */ cMenuItem* Title;

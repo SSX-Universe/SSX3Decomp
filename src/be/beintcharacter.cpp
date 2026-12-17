@@ -21,23 +21,23 @@ cBECharacterInterface* cBECharacterInterface::getThis()
 
 INCLUDE_ASM("be/beintcharacter", getName__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-const char* cBECharacterInterface::getName(int rider)
+const char* cBECharacterInterface::getName(int iRiderID)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].cName;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(iRiderID)].cName;
 }
 #endif
 
 INCLUDE_ASM("be/beintcharacter", getShortName__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 // Cheat characters 10-29 have their own short names; everyone else uses the character table.
-const char* cBECharacterInterface::getShortName(int rider)
+const char* cBECharacterInterface::getShortName(int iRiderID)
 {
     static const char sCheatShortNames[20][8] = {
         "Brodi", "Eddie", "JP", "Luther", "Marisol", "Marty", "Seeiah", "Hiro", "Jurgen", "Luther",
         "Stretch", "Cudmore", "Bun San", "Churchl", "Gutless", "Snowbal", "Legend", "? Rider", "Canhuck", "Myth",
     };
-    int character = cBELibrary::getCharacterID(rider);
-    int cheat = cBELibrary::getCheatCharacterID(rider);
+    int character = cBELibrary::getCharacterID(iRiderID);
+    int cheat = cBELibrary::getCheatCharacterID(iRiderID);
     if (cheat >= 10 && cheat < 30) {
         return sCheatShortNames[cheat - 10];
     }
@@ -66,17 +66,17 @@ const char* cBECharacterInterface::getNickName(int rider)
 
 INCLUDE_ASM("be/beintcharacter", getWeight__21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-int cBECharacterInterface::getWeight(int rider)
+int cBECharacterInterface::getWeight(int iRiderID)
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].iWeight;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(iRiderID)].iWeight;
 }
 #endif
 
 INCLUDE_ASM("be/beintcharacter", getIsGoofyFoot__C21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-bool cBECharacterInterface::getIsGoofyFoot(int rider) const
+bool cBECharacterInterface::getIsGoofyFoot(int iRiderID) const
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].bIsGoofyFoot;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(iRiderID)].bIsGoofyFoot;
 }
 #endif
 
@@ -84,12 +84,12 @@ INCLUDE_ASM("be/beintcharacter", getScale__C21cBECharacterInterfacei);
 #ifdef SKIP_ASM
 // The rider's model scale. Cheat characters have their own scales (for AI riders only on a game path);
 // mission characters are 0.8.
-float cBECharacterInterface::getScale(int rider) const
+float cBECharacterInterface::getScale(int iRiderID) const
 {
-    int characterID = cBELibrary::getCharacterID(rider);
-    int cheatID = cBELibrary::getCheatCharacterID(rider);
+    int characterID = cBELibrary::getCharacterID(iRiderID);
+    int cheatID = cBELibrary::getCheatCharacterID(iRiderID);
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (cheatID != 0 && (race->getGamePath() || rider)) {
+    if (cheatID != 0 && (race->getGamePath() || iRiderID)) {
         switch (cheatID) {
         case 10:
             return 0.98f;
@@ -119,7 +119,7 @@ float cBECharacterInterface::getScale(int rider) const
             return 0.9f;
         }
     }
-    if (cBENewPlayerInterface::isMissionMan(rider)) {
+    if (cBENewPlayerInterface::isMissionMan(iRiderID)) {
         return 0.8f;
     }
     return cBELibrary::characterDB[characterID].fScale * 0.01f;
@@ -141,9 +141,9 @@ const char* cBECharacterInterface::getBloodType(int rider)
 
 INCLUDE_ASM("be/beintcharacter", getIsFemale__C21cBECharacterInterfacei);
 #ifdef SKIP_ASM
-bool cBECharacterInterface::getIsFemale(int rider) const
+bool cBECharacterInterface::getIsFemale(int iRiderID) const
 {
-    return cBELibrary::characterDB[cBELibrary::getCharacterID(rider)].bIsFemale;
+    return cBELibrary::characterDB[cBELibrary::getCharacterID(iRiderID)].bIsFemale;
 }
 #endif
 

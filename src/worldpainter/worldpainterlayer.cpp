@@ -31,9 +31,9 @@ void cWorldPainterLayer::resolve()
 
 INCLUDE_ASM("worldpainter/worldpainterlayer", getQuadTreeContents__C18cWorldPainterLayerff);
 #ifdef SKIP_ASM
-int cWorldPainterLayer::getQuadTreeContents(float x, float y) const
+int cWorldPainterLayer::getQuadTreeContents(float iGridX, float iGridY) const
 {
-    return m_pQuadTree->getLeaf(x, y)->getKey();
+    return m_pQuadTree->getLeaf(iGridX, iGridY)->getKey();
 }
 #endif
 

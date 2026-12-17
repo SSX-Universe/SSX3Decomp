@@ -55,17 +55,17 @@ class cStreamMan {
 public:
     cStreamMan();
     ~cStreamMan();
-    bool init(const char* fileName, cWorldCache* worldCache);
+    bool init(const char* baseFileName, cWorldCache* pWorldCache);
     void update();
     void purge();
     void reset();
-    void cancelStreamRequest(unsigned int hull);
+    void cancelStreamRequest(unsigned int uiHullID);
     bool isActive() { return m_bActive; }
-    bool addStreamRequest(unsigned int hull, unsigned int numHullChunk, unsigned int offset);
-    int decompressChunk(char* dst, int dstSize, const char* src);
+    bool addStreamRequest(unsigned int uiHullID, unsigned int uiNumHullChunk, unsigned int uiFileOffset);
+    int decompressChunk(char* pDst, int iSrcSize, const char* pSrc);
     // False when it ran out of memory part way; it carries on from the same place when called again.
-    bool processChunk(int& size, char*& data);
-    void setBandWidthLimit(int bytesPerSecond);
+    bool processChunk(int& iSize, char*& pData);
+    void setBandWidthLimit(int iBytesPerSecond);
     void limitBandWidth(bool limit) { m_bLimitBandWidth = limit; }
     // The marker that stands for a resource without data.
     static char* NULLCHUNK() { return reinterpret_cast<char*>(&_NULLCHUNK); }

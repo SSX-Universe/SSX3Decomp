@@ -52,12 +52,12 @@ cSimpleCamera::cSimpleCamera()
 
 INCLUDE_ASM("camera/camera", init__13cSimpleCamerafffi);
 #ifdef SKIP_ASM
-void cSimpleCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
+void cSimpleCamera::init(float v, float nearPlane, float farPlane, int riderIndex)
 {
-    MaxView = view;
+    MaxView = v;
     MinNear = nearPlane;
     MaxFar = farPlane;
-    View = view;
+    View = v;
     Near = nearPlane;
     Far = farPlane;
     {
@@ -218,18 +218,18 @@ cCamera::~cCamera()
 INCLUDE_ASM("camera/camera", init__7cCamerafffi);
 #ifdef SKIP_ASM
 // Sets the view's limits and puts its chase camera on the view's rider.
-void cCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
+void cCamera::init(float v, float nearPlane, float farPlane, int riderIndex)
 {
-    MaxView = view;
+    MaxView = v;
     MinNear = nearPlane;
     MaxFar = farPlane;
-    ViewIndex = viewIndex;
+    ViewIndex = riderIndex;
     LastGroundMove = 0.0f;
     ManualController->setInput(SSXApp->getInput(0));
     ManualController->setCurrentAlgorithmType(CAMERA_ALGORITHM_MANUAL);
-    ChaseController->setInput(SSXApp->getInput(viewIndex));
+    ChaseController->setInput(SSXApp->getInput(riderIndex));
     cRiderCameraTarget* target = new ("RiderCameraTarget", 0, 0) cRiderCameraTarget;
-    target->setRider(SSXApp->getGame()->getAI()->getRider(viewIndex));
+    target->setRider(SSXApp->getGame()->getAI()->getRider(riderIndex));
     ChaseController->setTarget(target);
     ChaseController->switchCamera_Volume(CAMERA_ALGORITHM_CHASE_PREFERRED, 0, 1.0f);
     ResultAlgorithm.setTarget(target);
@@ -237,7 +237,7 @@ void cCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
     MaxShakeVariance = 0.0f;
     DoingCamShake = false;
     DoingCamShakeLastFrame = false;
-    switch (viewIndex) {
+    switch (riderIndex) {
     case 0:
         StreamFocusID = kStreamFocus_0;
         break;
@@ -345,7 +345,7 @@ INCLUDE_ASM("camera/camera", shakeCamera__7cCamera13eCamShakeTypeff);
 #ifdef SKIP_ASM
 // Starts a shake unless a stronger one is running; during playback only the avalanche shakes. With a time
 // given, the strength fades from full at half the type's duration to nothing at all of it.
-void cCamera::shakeCamera(eCamShakeType type, float intensity, float time)
+void cCamera::shakeCamera(eCamShakeType type, float arbitraryScalar, float sourceDistance)
 {
     if (SSXApp->getGame()->getReplay()->isPlayback() &&
         (type == eCST_MinBoost || type == eCST_MedBoost || type == eCST_MaxBoost || type == eCST_Wipeout)) {
@@ -353,13 +353,13 @@ void cCamera::shakeCamera(eCamShakeType type, float intensity, float time)
     }
     float duration = kCamShakeValues[type][3];
     float scale;
-    if (time > 0.0f && duration > 0.0f) {
-        float fade = 2.0f - 2.0f * time / duration;
+    if (sourceDistance > 0.0f && duration > 0.0f) {
+        float fade = 2.0f - 2.0f * sourceDistance / duration;
         scale = (0.0f <= (fade <= 1.0f ? fade : 1.0f)) ? (fade <= 1.0f ? fade : 1.0f) : 0.0f;
     } else {
         scale = 1.0f;
     }
-    float variance = intensity * scale * kCamShakeValues[type][2];
+    float variance = arbitraryScalar * scale * kCamShakeValues[type][2];
     if (MaxShakeVariance < variance) {
         DominantCamShakeType = type;
         MaxShakeVariance = variance;

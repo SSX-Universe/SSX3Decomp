@@ -33,12 +33,12 @@ struct tAvalanchePackedFrameData {
     void setPositionOffset(float x, float y, float z);
     // Scaled by the effect brightness and clamped to 0..1.
     void setColour(float r, float g, float b);
-    void setRotation(float x, float y, float z, float w);
+    void setRotation(float x, float y, float z, float s);
 };
 
 // qsort orders for an avalanche's collision lists (PSP names).
-int compareAvalancheCollisions(const void* a, const void* b);
-int compareAvalancheGroundCollisions(const void* a, const void* b);
+int compareAvalancheCollisions(const void* larg, const void* rarg);
+int compareAvalancheGroundCollisions(const void* larg, const void* rarg);
 
 // What a node's history gives for one moment. No PSP name.
 struct tAvalancheFrameData {
@@ -82,7 +82,7 @@ struct tActiveAvalancheNode {
     bool isActive() { return m_node != 0; }
     // Starts playing node as part of avalanche (PSP name).
     inline void init(tAvalancheNode* node, struct tActiveAvalanche* avalanche);
-    void end(bool force);
+    void end(bool forceEnd);
 
     void calculateScale(float currTime);
     tAvalancheFrameData getFrameData(float currTime);
@@ -180,7 +180,7 @@ struct tAvalancheCollision {
 // One avalanche: a list of nodes. Only what decompiled code uses is declared.
 struct tAvalanche {
     void calculate();
-    void addGroundCollision(int time, tAvalancheNode* node);
+    void addGroundCollision(int time, tAvalancheNode* collidenode);
     // The node playing on instance, or 0 (PSP declares getNode; the signature is inferred).
     tAvalancheNode* getNode(tInstanceRecord* instance);
     // An empty avalanche (PSP name; the signature is inferred).

@@ -35,11 +35,11 @@ INCLUDE_ASM("intersect/intersect", instanceIntersect__9intersectR19cWorldInterse
 // An instance whose node does its own intersection hands the test to the node. Otherwise each mesh is tested in its
 // own space: by its box (method 2), its sphere tree (3) or its polygon mesh (1). flags 2 tests only the meshes with
 // a surface type, 1 only those without one.
-int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* inst, tIntersectInfo* info, int max,
+int intersect::instanceIntersect(cWorldIntersectType& w, tInstanceRecord* inst, tIntersectInfo* intInfo, int max,
                                  int flags)
 {
     if (inst->m_pActiveNode != 0 && inst->m_pActiveNode->hasIntersect()) {
-        return inst->m_pActiveNode->intersect(test, info, max, flags);
+        return inst->m_pActiveNode->intersect(w, intInfo, max, flags);
     }
     int method = inst->m_pCollideRecord->Method;
     if (method != 3 && method != 1 && method != 2) {
@@ -101,36 +101,36 @@ int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* ins
         inverse.transposeInverse();
         int numHits = 0;
         bxSphereTree* tree = 0;
-        test.Transform(inverse, 1.0f / inst->m_fScale);
+        w.Transform(inverse, 1.0f / inst->m_fScale);
         if (method == 2) {
-            numHits = test.IsBoxInt(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax, hits, 64);
+            numHits = w.IsBoxInt(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax, hits, 64);
         } else {
-            if (test.IsInBoxTransformed(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax)) {
+            if (w.IsInBoxTransformed(mesh->m_Mesh.m_pMesh->m_fvMin, mesh->m_Mesh.m_pMesh->m_fvMax)) {
                 if (method == 3) {
                     tree = cWorld::getTheWorld()->getSphereTreeInfo(inst)->getMeshTree(collideMesh);
-                    numHits = test.IsSphTreeInt(tree, hits, 64);
+                    numHits = w.IsSphTreeInt(tree, hits, 64);
                 } else {
-                    numHits = test.IsMeshInt(cWorld::getTheWorld()->getPolyModelInfo(inst)->getMeshPolyModel(collideMesh),
+                    numHits = w.IsMeshInt(cWorld::getTheWorld()->getPolyModelInfo(inst)->getMeshPolyModel(collideMesh),
                                              mesh->m_Mesh.m_pMesh->m_iFlags & 1, hits, 64);
                 }
             }
             collideMesh++;
         }
-        test.UnTransform();
+        w.UnTransform();
         for (int j = 0; j < numHits; j++) {
             hits[j].Inorm = *meshMat * hits[j].Inorm;
-            info[num] = hits[j];
-            info[num].Ipos = *meshMat * info[num].Ipos.scale(scale);
-            info[num].HitType = kHITTYPE_MODEL;
-            info[num].Inst = inst;
-            info[num].Mesh = i;
-            info[num].Stype = -1;
-            info[num].SphTree = tree;
-            info[num].Ivel = t4Vector::Zero;
-            info[num].Iangvel = t4Vector::Zero;
-            info[num].Patch = 0;
+            intInfo[num] = hits[j];
+            intInfo[num].Ipos = *meshMat * intInfo[num].Ipos.scale(scale);
+            intInfo[num].HitType = kHITTYPE_MODEL;
+            intInfo[num].Inst = inst;
+            intInfo[num].Mesh = i;
+            intInfo[num].Stype = -1;
+            intInfo[num].SphTree = tree;
+            intInfo[num].Ivel = t4Vector::Zero;
+            intInfo[num].Iangvel = t4Vector::Zero;
+            intInfo[num].Patch = 0;
             if (inst->m_pCollideRecord->meshCollide(i).SurfaceType != -1) {
-                info[num].Stype = inst->m_pCollideRecord->meshCollide(i).SurfaceType;
+                intInfo[num].Stype = inst->m_pCollideRecord->meshCollide(i).SurfaceType;
             }
             num++;
         }
@@ -143,12 +143,12 @@ INCLUDE_ASM("intersect/intersect", staticSplineSegmentIntersect__9intersectP20tS
 #ifdef SKIP_ASM
 // Samples the segment at w = 0, 0.25 .. 1 and finds the chord nearest pos, then narrows the parameter range around it
 // with a golden-section search (at most 24 steps).
-void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, const tBoundBox& box, const t4Vector& pos,
-                                             bool& hit, float& dist, tIntersectInfo* info)
+void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* pSplineSeg, const tBoundBox& box, const t4Vector& intersectpos,
+                                             bool& hit, float& intersectdist, tIntersectInfo* intersectinfo)
 {
-    if (box.MaxPoint.x < segment->m_fvMin.x || box.MinPoint.x > segment->m_fvMax.x ||
-        box.MaxPoint.y < segment->m_fvMin.y || box.MinPoint.y > segment->m_fvMax.y ||
-        box.MaxPoint.z < segment->m_fvMin.z || box.MinPoint.z > segment->m_fvMax.z) {
+    if (box.MaxPoint.x < pSplineSeg->m_fvMin.x || box.MinPoint.x > pSplineSeg->m_fvMax.x ||
+        box.MaxPoint.y < pSplineSeg->m_fvMin.y || box.MinPoint.y > pSplineSeg->m_fvMax.y ||
+        box.MaxPoint.z < pSplineSeg->m_fvMin.z || box.MinPoint.z > pSplineSeg->m_fvMax.z) {
         return;
     }
     int i;
@@ -160,16 +160,16 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
     float x3 = 1.0f;
     t4Vector nextp;
     t4Vector chord;
-    lastp = splineEval(segment->m_fmBasisMat, x0);
-    float closestDist = ~(pos - lastp);
+    lastp = splineEval(pSplineSeg->m_fmBasisMat, x0);
+    float closestDist = ~(intersectpos - lastp);
     int closest = 0;
     for (i = 1; i < 5; i++) {
-        nextp = splineEval(segment->m_fmBasisMat, i * 0.25f);
+        nextp = splineEval(pSplineSeg->m_fmBasisMat, i * 0.25f);
         chord = nextp - lastp;
-        float t = ((pos - lastp) * chord) / (chord * chord);
+        float t = ((intersectpos - lastp) * chord) / (chord * chord);
         t = bracket(0.0f, t, 1.0f);
         chord = lastp + chord * t;
-        float chordDist = ~(pos - chord);
+        float chordDist = ~(intersectpos - chord);
         if (chordDist < closestDist) {
             closest = i;
             closestDist = chordDist;
@@ -182,14 +182,14 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
     x3 = maxx[closest];
     float x1 = x0 + (x3 - x0) * kBottomSplit;
     float x2 = x0 + (x3 - x0) * kTopSplit;
-    lastp = splineEval(segment->m_fmBasisMat, x0);
-    dist0 = ~(lastp - pos);
-    lastp = splineEval(segment->m_fmBasisMat, x1);
-    dist1 = ~(lastp - pos);
-    lastp = splineEval(segment->m_fmBasisMat, x2);
-    dist2 = ~(lastp - pos);
-    lastp = splineEval(segment->m_fmBasisMat, x3);
-    dist3 = ~(lastp - pos);
+    lastp = splineEval(pSplineSeg->m_fmBasisMat, x0);
+    dist0 = ~(lastp - intersectpos);
+    lastp = splineEval(pSplineSeg->m_fmBasisMat, x1);
+    dist1 = ~(lastp - intersectpos);
+    lastp = splineEval(pSplineSeg->m_fmBasisMat, x2);
+    dist2 = ~(lastp - intersectpos);
+    lastp = splineEval(pSplineSeg->m_fmBasisMat, x3);
+    dist3 = ~(lastp - intersectpos);
     float lastd = dist2;
     float lastt = x2;
     for (i = 0; i < 24 && !(EA::Math::fAbs(x3 - x0) <= 0.0005f); i++) {
@@ -197,8 +197,8 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
             x0 = x1;
             x1 = x2;
             x2 = x1 * kTopSplit + x3 * kBottomSplit;
-            lastp = splineEval(segment->m_fmBasisMat, x2);
-            float probe = ~(lastp - pos);
+            lastp = splineEval(pSplineSeg->m_fmBasisMat, x2);
+            float probe = ~(lastp - intersectpos);
             dist0 = dist1;
             dist1 = dist2;
             dist2 = probe;
@@ -208,8 +208,8 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
             x3 = x2;
             x2 = x1;
             x1 = x2 * kTopSplit + x0 * kBottomSplit;
-            lastp = splineEval(segment->m_fmBasisMat, x1);
-            float probe = ~(lastp - pos);
+            lastp = splineEval(pSplineSeg->m_fmBasisMat, x1);
+            float probe = ~(lastp - intersectpos);
             dist3 = dist2;
             dist2 = dist1;
             dist1 = probe;
@@ -217,19 +217,19 @@ void intersect::staticSplineSegmentIntersect(tSplineSegmentRecord* segment, cons
             lastd = dist1;
         }
     }
-    if (!hit || lastd < dist) {
+    if (!hit || lastd < intersectdist) {
         hit = true;
-        dist = lastd;
-        info->Init();
-        info->Ipos = lastp;
-        info->Inorm = !splineSlope(segment->m_fmBasisMat, lastt);
-        info->Stype = segment->m_Parent->m_eSurfaceType;
-        info->Inst = 0;
-        info->Mesh = -1;
-        info->Spline = segment->m_Parent;
-        info->T = lastt;
-        info->Seg = -1;
-        info->Patch = 0;
+        intersectdist = lastd;
+        intersectinfo->Init();
+        intersectinfo->Ipos = lastp;
+        intersectinfo->Inorm = !splineSlope(pSplineSeg->m_fmBasisMat, lastt);
+        intersectinfo->Stype = pSplineSeg->m_Parent->m_eSurfaceType;
+        intersectinfo->Inst = 0;
+        intersectinfo->Mesh = -1;
+        intersectinfo->Spline = pSplineSeg->m_Parent;
+        intersectinfo->T = lastt;
+        intersectinfo->Seg = -1;
+        intersectinfo->Patch = 0;
     }
 }
 #endif
@@ -340,7 +340,7 @@ float cBXNash::terrainIntersect(cWorldIntersectType& test, tIntersectInfo& info,
 
 INCLUDE_ASM("intersect/intersect", getGroundHeight__7cBXNashRC8t4VectorR8t4VectorT2);
 #ifdef SKIP_ASM
-bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector& groundNormal)
+bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& ipos, t4Vector& inorm)
 {
     float bottom = pos.z - 100000.0f;
     float top = pos.z + 100000.0f;
@@ -371,8 +371,8 @@ bool cBXNash::getGroundHeight(const t4Vector& pos, t4Vector& groundPos, t4Vector
             }
         }
     }
-    groundPos = (hits + best)->Ipos;
-    groundNormal = (hits + best)->Inorm;
+    ipos = (hits + best)->Ipos;
+    inorm = (hits + best)->Inorm;
     return true;
 }
 #endif

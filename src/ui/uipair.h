@@ -27,7 +27,7 @@ public:
     };
 
     cUIPair() : cUIThing(0, 0) {}                       // PSP name
-    cUIPair(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent) // PSP name
+    cUIPair(cUIScreen* pScreen, cUIThing* parent) : cUIThing(pScreen, parent) // PSP name
     {
         mpEntry = 0;
         mpWidget = 0;
@@ -35,33 +35,33 @@ public:
     }
     virtual ~cUIPair() { destroyPair(); }
     virtual char getType() { return 0x15; }
-    virtual void* traverseFlat(cListOperator* op);
-    virtual void* traverseRecurse(cListOperator* op);
+    virtual void* traverseFlat(cListOperator* pOperator);
+    virtual void* traverseRecurse(cListOperator* pOperator);
     virtual void setActive(bool active);
     virtual void setFocus(bool focus);
     virtual void setVisible(bool visible);
-    virtual void setUIData(tUIBaseObject* data);
-    virtual bool onInput(const cUIInput* input);
+    virtual void setUIData(tUIBaseObject* pUIBase);
+    virtual bool onInput(const cUIInput* pInput);
     virtual void updateLocale();
     virtual void render2D(float x, float y);
     virtual void update(unsigned short FrameNum);
     void destroyPair();
     // PSP names. Setting a new entry or widget deletes the old one.
     cUIThing* getEntry() { return mpEntry; }
-    void setEntry(cUIThing* entry)
+    void setEntry(cUIThing* pWidget)
     {
         if (mpEntry) {
             delete mpEntry;
         }
-        mpEntry = entry;
+        mpEntry = pWidget;
     }
     cUIThing* getWidget() { return mpWidget; }
-    void setWidget(cUIThing* widget)
+    void setWidget(cUIThing* pWidget)
     {
         if (mpWidget) {
             delete mpWidget;
         }
-        mpWidget = widget;
+        mpWidget = pWidget;
     }
 
     /* 0x74 */ tAttrPair mAttrPair;

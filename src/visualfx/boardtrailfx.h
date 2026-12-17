@@ -98,8 +98,8 @@ public:
     void render(); // PSP name; renderRiderFX calls it
     void reset();
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
-    void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
+    void writeToReplayFrame(cReplayFramePtr* data) {}
+    void readFromReplayFrame(cReplayFramePtr* data) { reset(); }
     // PSP names; the PSP passes the rider to both, which the PS2 reaches through its virtual base. shouldSample
     // takes the cosine of the turn since the last sample.
     bool shouldSample(float cosTurn);

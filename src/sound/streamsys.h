@@ -19,8 +19,8 @@ public:
     cStreamInstance(cSndPlayOpts* opts, char* buffer, int size, int requests, int priority);
     ~cStreamInstance();
     void SetBaseVolume(int Vol);
-    void SetPitch(int pitch);
-    void Set3DPosition(int azimuth, int elevation);
+    void SetPitch(int Pitch);
+    void Set3DPosition(int Azimuth, int Elevation);
     void Purge();
     // Unnamed (no PSP counterpart found).
     void SetBigFile(const char* path);

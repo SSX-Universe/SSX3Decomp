@@ -61,8 +61,8 @@ public:
     void setMaxFOV(float maxView);
 
     void setMaxFar(float maxFar) { MaxFar = maxFar; }
-    void setPosition(const t4Vector& position) { Pose.P = position; }
-    void setOrientation(const t4Vector& orientation) { Pose.Q = orientation; }
+    void setPosition(const t4Vector& v) { Pose.P = v; }
+    void setOrientation(const t4Vector& q) { Pose.Q = q; }
 
     /* 0x00 */ float View;
     /* 0x04 */ float Near;
@@ -76,7 +76,7 @@ public:
     /* 0x80 */ t4Vector Direction;
     /* 0x90 */ // vtable pointer
     virtual ~cSimpleCamera() {}
-    virtual void init(float view, float nearPlane, float farPlane, int viewIndex);
+    virtual void init(float v, float nearPlane, float farPlane, int riderIndex);
     virtual void update();
 };
 
@@ -87,7 +87,7 @@ public:
     cCamera(int viewIndex);
     virtual ~cCamera();
     // Virtual order from the retail vtable (0x0045B888).
-    virtual void init(float view, float nearPlane, float farPlane, int viewIndex);
+    virtual void init(float v, float nearPlane, float farPlane, int riderIndex);
     virtual void update();
 
     const t4Vector& getPosition() const { return Pose.P; }
@@ -107,7 +107,7 @@ public:
     void switchChaseControllerTargetRider(cRider* rider);
     void snapResultAlgorithm();
     void updateStreamFocus();
-    void shakeCamera(eCamShakeType type, float intensity, float time);
+    void shakeCamera(eCamShakeType type, float arbitraryScalar, float sourceDistance);
     void applyCameraShake();
     void avoidGround();
     bool isStreamReady() { return bStreamIsReady; }

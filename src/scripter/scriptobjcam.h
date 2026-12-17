@@ -17,14 +17,14 @@ public:
     cScriptObjCamera(int objType);
     void PauseObjScript();
     void ResumeObjScript();
-    virtual void OnStartObjectUse(int playerId);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
+    virtual void OnEndObjectUse(int playerID);
     virtual cScriptEntity* GetScriptEntity(int index);
     virtual int GetNumScriptEntities();
-    void CalculateBaseTransform(cScriptEntityCamera* entity);
+    void CalculateBaseTransform(cScriptEntityCamera* pCameraEntity);
     // Takes a camera entity into use, or (with 0) lets the current one go.
-    void SetCameraEntity(cScriptEntityCamera* entity);
-    void SetCameraManager(cScriptObjCameraManager* manager);
+    void SetCameraEntity(cScriptEntityCamera* pCameraEntity);
+    void SetCameraManager(cScriptObjCameraManager* pManager);
     void SetCameraWeight(float weight);
     bool IsInUseByPlayer(int playerID);
 

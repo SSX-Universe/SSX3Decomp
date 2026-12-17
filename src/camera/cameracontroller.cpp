@@ -36,10 +36,10 @@ cCameraController::~cCameraController()
 INCLUDE_ASM("camera/cameracontroller", snap__17cCameraControlleri);
 #ifdef SKIP_ASM
 // Snaps every algorithm in the list, then the camera's result.
-void cCameraController::snap(int viewIndex)
+void cCameraController::snap(int subjectID)
 {
     for (cCameraAlgoListNode* node = getAlgorithmList()->begin(); node; node = node->getNext()) {
-        node->getAlgorithm()->snap(viewIndex);
+        node->getAlgorithm()->snap(subjectID);
     }
     Camera->snapResultAlgorithm();
     cSplashManager::CameraSnapped(Camera);
@@ -90,10 +90,10 @@ cManualCameraController::~cManualCameraController()
 
 INCLUDE_ASM("camera/cameracontroller", snap__23cManualCameraControlleri);
 #ifdef SKIP_ASM
-void cManualCameraController::snap(int viewIndex)
+void cManualCameraController::snap(int subjectID)
 {
-    cCameraController::snap(viewIndex);
-    ManualAlgo->snap(viewIndex);
+    cCameraController::snap(subjectID);
+    ManualAlgo->snap(subjectID);
 }
 #endif
 
@@ -109,10 +109,10 @@ void cManualCameraController::snapCurrent()
 INCLUDE_ASM("camera/cameracontroller", addAlgorithm__23cManualCameraControllerP16cCameraAlgorithmb);
 #ifdef SKIP_ASM
 // Replaces whatever is running with this algorithm, fully blended in.
-void cManualCameraController::addAlgorithm(cCameraAlgorithm* algorithm, bool replace)
+void cManualCameraController::addAlgorithm(cCameraAlgorithm* algo, bool deleteAlgorithmOnDestruction)
 {
     clearAlgorithms();
-    AlgorithmList->insert(algorithm, 1.0f, replace);
+    AlgorithmList->insert(algo, 1.0f, deleteAlgorithmOnDestruction);
 }
 #endif
 
@@ -225,11 +225,11 @@ INCLUDE_ASM("camera/cameracontroller", createChaseAlgorithmBlend__22cChaseCamera
 #ifdef SKIP_ASM
 // Makes the chase algorithm for a camera type, adds it with the blend time (no blend in a replay) and snaps it.
 // The cases are in the retail block order.
-void cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendTime)
+void cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType type, cCTAction* action, float blendRate)
 {
     cChaseAlgorithm* algorithm = 0;
     if (CamSwitchRecord.IsInReplay) {
-        blendTime = 1.0f;
+        blendRate = 1.0f;
     }
     switch (type) {
     case CAMERA_ALGORITHM_TRIGGER_BOUNDED: {
@@ -404,7 +404,7 @@ void cChaseCameraController::createChaseAlgorithmBlend(eCamAlgoType type, cCTAct
         break;
     }
     algorithm->setTarget(Target);
-    addAlgorithm(algorithm, blendTime);
+    addAlgorithm(algorithm, blendRate);
     algorithm->snapCurrent();
 }
 #endif

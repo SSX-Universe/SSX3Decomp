@@ -27,7 +27,7 @@ public:
     // trail type; on the PS2 cRider is a virtual base, and every caller passes only this.
     void reset();
     // July 17 names (.gnu.linkonce.t); nothing calls them in retail.
-    void writeToReplayFrame(cReplayFramePtr* frame) {}
+    void writeToReplayFrame(cReplayFramePtr* data) {}
     void readFromReplayFrame(cReplayFramePtr* frame) { reset(); }
     void update();
     void render();

@@ -12,15 +12,15 @@
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP15tInstanceRecordP17tMakeFloatingData);
 #ifdef SKIP_ASM
-cFloatingNode::cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloatingData* data)
-    : cMoveNode(id, ATYPE_FLOATING, instance)
+cFloatingNode::cFloatingNode(const int bucket, tInstanceRecord* pInst, tMakeFloatingData* tdata)
+    : cMoveNode(bucket, ATYPE_FLOATING, pInst)
 {
-    ZSpring = data->LSpring;
-    ZDamp = data->LDamp;
-    ForceScale = data->ForceScale;
-    ASpring = data->ASpring;
-    ADamp = data->ADamp;
-    TorqueScale = data->TorqueScale * 0.000001f;
+    ZSpring = tdata->LSpring;
+    ZDamp = tdata->LDamp;
+    ForceScale = tdata->ForceScale;
+    ASpring = tdata->ASpring;
+    ADamp = tdata->ADamp;
+    TorqueScale = tdata->TorqueScale * 0.000001f;
     t4Vector offset = Instance->m_fmTransform.getOffset();
     OX = 0.0f;
     WX = 0.0f;
@@ -42,8 +42,8 @@ cFloatingNode::cFloatingNode(const int id, tInstanceRecord* instance, tMakeFloat
 
 INCLUDE_ASM("object/floatingnode", __13cFloatingNodeiP14cBxReplayFrame);
 #ifdef SKIP_ASM
-cFloatingNode::cFloatingNode(const int id, cBxReplayFrame* data)
-    : cMoveNode(id, data)
+cFloatingNode::cFloatingNode(const int bucket, cBxReplayFrame* data)
+    : cMoveNode(bucket, data)
 {
     Info = 0;
     int hasInfo;
@@ -144,7 +144,7 @@ void cFloatingNode::restoreOverlapSystem()
 INCLUDE_ASM("object/floatingnode", makeAnimMats__13cFloatingNodePC8t4MatrixP8t4Matrix);
 #ifdef SKIP_ASM
 // As cInstanceNode::makeAnimMats, with the floating motion applied to the root.
-void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
+void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* animMats)
 {
     t4Matrix anim;
     t4Vector offset = root->getOffset();
@@ -161,9 +161,9 @@ void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
     scale.w = 1.0f;
     for (int i = 0; i < model->m_iNumMeshes; i++, mesh++) {
         if (mesh->m_iParentID != -1) {
-            mats[i] = animscalemult(mats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
+            animMats[i] = animscalemult(animMats[mesh->m_iParentID], *mesh->m_MeshMatrix.m_pMatrix, scale);
         } else {
-            mats[i] = animscalemult(anim * *root, *mesh->m_MeshMatrix.m_pMatrix, scale);
+            animMats[i] = animscalemult(anim * *root, *mesh->m_MeshMatrix.m_pMatrix, scale);
         }
     }
     resetRootTransformDirty();
@@ -172,13 +172,13 @@ void cFloatingNode::makeAnimMats(const t4Matrix* root, t4Matrix* mats)
 
 INCLUDE_ASM("object/floatingnode", applyForce__13cFloatingNodeRC14tIntersectInfoRC8t4Vector);
 #ifdef SKIP_ASM
-void cFloatingNode::applyForce(const tIntersectInfo& info, const t4Vector& force)
+void cFloatingNode::applyForce(const tIntersectInfo& intInfo, const t4Vector& force)
 {
     const t4Matrix* root = getRootTransform();
-    t4Vector arm = info.Ipos - root->getOffset();
+    t4Vector arm = intInfo.Ipos - root->getOffset();
     t4Vector xAxis = *root * t4Vector::XAxis;
     t4Vector yAxis = *root * t4Vector::YAxis;
-    Force += force * info.Inorm;
+    Force += force * intInfo.Inorm;
     t4Vector torque = force % arm;
     TX += torque * xAxis;
     TY += torque * yAxis;
@@ -187,17 +187,17 @@ void cFloatingNode::applyForce(const tIntersectInfo& info, const t4Vector& force
 
 INCLUDE_ASM("object/floatingnode", updateIntersectInfo__13cFloatingNodeR14tIntersectInfo);
 #ifdef SKIP_ASM
-void cFloatingNode::updateIntersectInfo(tIntersectInfo& info)
+void cFloatingNode::updateIntersectInfo(tIntersectInfo& intInfo)
 {
-    cMoveNode::updateIntersectInfo(info);
+    cMoveNode::updateIntersectInfo(intInfo);
     const t4Matrix* root = getRootTransform();
-    t4Vector arm = info.Ipos - root->getOffset();
+    t4Vector arm = intInfo.Ipos - root->getOffset();
     t4Vector xAxis = *root * t4Vector::XAxis;
     t4Vector yAxis = *root * t4Vector::YAxis;
     t4Vector angVel = xAxis * WX + yAxis * WY;
     t4Vector velocity = t4Vector(0.0f, 0.0f, Vel, 0.0f) + arm % angVel;
-    info.Ivel += velocity;
-    info.Iangvel += angVel;
+    intInfo.Ivel += velocity;
+    intInfo.Iangvel += angVel;
 }
 #endif
 

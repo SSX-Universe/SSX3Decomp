@@ -501,11 +501,11 @@ extern char D_0050C900[];       // the data passed to SNDDRV_sifcmdhandler
 }
 #endif
 
-int SNDPKTPLAYI_overhead(int channels);
+int SNDPKTPLAYI_overhead(int maxpackets);
 // Bank sound voices (PSP names and signatures; C++-mangled on the PS2 too).
 int SNDVOICEI_get(int handle); // the voice playing a handle, negative once the sound has finished (SNDover)
-int iSNDpatchkey(int voice, int* key); // steps key through the voice's keys; 0 when there are no more
-int SNDPLATFORM_stop(int key); // keys a channel's voices off; returns 0
+int iSNDpatchkey(int chan, int* psetchan); // steps key through the voice's keys; 0 when there are no more
+int SNDPLATFORM_stop(int voice); // keys a channel's voices off; returns 0
 int SNDPLATFORM_outputcaps(); // the output capabilities; SNDSYS_getopts keeps and returns them
 int SNDPLATFORM_init(); // starts the PS2 sound platform; 0, or -1 when an IOP module or the RPC bind fails
 int SNDPLATFORM_outputset(); // applies sso.set's output settings (SNDSYS_setopts calls it)
@@ -514,14 +514,14 @@ int iSNDdetunetolinear(int detune); // a detune in cents as a linear pitch (0x10
 // The fractional semitone steps iSNDdetunetolinear scales by (256 entries for 0 to +1200 cents, then 256 for
 // -1200 to 0; each is the pitch ratio minus one, in 256ths).
 extern unsigned char sndcents[];
-int SNDPLATFORM_setpitch(int key); // sends a channel's finalpitch to its voices; returns 0
-void SNDPLATFORM_lowpass(int key, int cutoff); // sets the cutoff of a channel's voices (rendermode 4)
-int SNDPLATFORM_timemult(int key, int timemult); // sets a channel's voices' time multiplier (rendermode 4); returns 0
+int SNDPLATFORM_setpitch(int voice); // sends a channel's finalpitch to its voices; returns 0
+void SNDPLATFORM_lowpass(int voice, int cutofffreq); // sets the cutoff of a channel's voices (rendermode 4)
+int SNDPLATFORM_timemult(int voice, int timemult); // sets a channel's voices' time multiplier (rendermode 4); returns 0
 // MIDI sequences: the slot index of a sequence handle, or -8 when the handle is invalid (PSP name and signature).
-int SNDI_midigetseqindex(int handle);
+int SNDI_midigetseqindex(int seqhandle);
 void SNDI_midiserver(); // the 100 Hz client that runs the sequences
 int SNDPLATFORM_packetoverhead();
-int SNDPLATFORM_packetplaycreate(int handle, void* mem);
+int SNDPLATFORM_packetplaycreate(int pktchan, void* pmem);
 
 // The sound system's global state (PSP type and field names; the PS2's older layout from the asm, only the
 // fields decompiled code uses). The instance is sndgs (PSP name).
@@ -968,14 +968,14 @@ void SFILTER_rsfinit(RSFSTATE* prss, int cpu, int method);
 void SFILTER_timestretchsetratio(TIMESTRETCHSTATE* ptss, int timemult);
 int SFILTER_timestretchinit(TIMESTRETCHSTATE* ptss, unsigned char* psideband, int voice);
 // Sets the sound system up on a heap of size bytes; 0, or the negative error from SNDSYS_getopts or the platform.
-int SNDSYSI_init(void* heap, int size, int flags);
+int SNDSYSI_init(void* psndheap, int heapsize, int headerversion);
 // The stream table, indexed by handle (PSP name; declared without a size so it's reached by address).
 extern SNDSTREAMCHANNEL* sndss[];
 void iSNDserveraddclient(void (*client)()); // adds a client SNDSYS_service runs
 void iSNDserverremoveclient(void (*client)());
-SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int handle); // the stream for a handle, or null when it is out of range
+SNDSTREAMCHANNEL* SNDSTRMI_getstreamptr(int sndstreamhandle); // the stream for a handle, or null when it is out of range
 // The request with this handle (the stream is its low byte), or null.
-SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int handle);
+SNDSTREAMREQUEST* SNDSTRMI_getrequestptr(int sndrequesthandle);
 
 // Named from the PSP map and other EA games' symbol tables (docs/notes/ea_symbol_sources.md).
 // One timbre of a patch as SNDI_parsetimbre unpacks it (PSP type and field names; 0xCC there, 0xD0 on the
@@ -1049,9 +1049,9 @@ void SNDI_patchtohdrgen(void* unused, Sndgendef::GENTAGGEDPATCH* patch, SNDSAMPL
 void SNDI_patchtohdr(void* bank, TAGGEDPATCH* patch, SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes,
                      SNDSAMPLEDESC* description, unsigned char* flags);
 int SNDBANKI_findfreekey(void);
-int SNDBANKI_playtimbre(int a, int b, void* bank, SNDPLAYOPTS* options, SNDIPATCHHEADER* patch, int keynum,
-                        int velocity, int detune);
-int SNDBANKI_playpatch(void* bank, TAGGEDPATCH* patch, int a, int b, SNDPLAYOPTS* options);
+int SNDBANKI_playtimbre(int bhandle, int patnum, void* psampledata, SNDPLAYOPTS* pspo, SNDIPATCHHEADER* pph, int keynum,
+                        int velocity, int masterranddetune);
+int SNDBANKI_playpatch(void* psampledata, TAGGEDPATCH* ptp, int bhandle, int patnum, SNDPLAYOPTS* pspo);
 extern "C" void SNDI_calcfxlevel(int bus, int voice);
 // The effect bus helpers of seffect (FIFA 2005 seffect.o: SNDCTRLI_getfxbus, SNDCTRLI_fxbustoplayloc, C++ there).
 SNDFXBUS* SNDI_fxlevelentry(int bus, int rendermode); // the bus record of a render mode (4, 0x100 or 8)
@@ -1059,20 +1059,20 @@ int SNDI_fxbusflags(unsigned long flags);              // the render modes that 
 int SNDI_fxpairlevel(int index, int flags, int unused, float* values); // sets a bus's level pair (flags & 8)
 int randrange(int range);
 int SNDPLATFORM_getcurframe(int voice);
-int SNDVOICEI_alloc(int numchan, int priority, int* handle, int first, int end);
+int SNDVOICEI_alloc(int voicesneeded, int priority, int* phandle, int minvoicerange, int maxvoicerange);
 // The next render mode of the patch to play, or 0; *index starts at 0.
-int SNDI_validrendermode(int* index, SNDIPATCHHEADER* patch);
-void SNDPLATFORM_getvoicerange(int rendermode, int* first, int* end);
+int SNDI_validrendermode(int* prenderindex, SNDIPATCHHEADER* pph);
+void SNDPLATFORM_getvoicerange(int playloc, int* minvoicerange, int* maxvoicerange);
 int SNDPLATFORM_playtimbre(SNDIPATCHHEADER* patch, void* bank, int voice, int timemult, int unknown, int lowpasscutoff,
                            int highpasscutoff);
 // The last patch key SNDBANKI_findfreekey gave out (the PSP's freekey, a static of that function).
 extern unsigned char freekey;
 void SNDI_mutexlock();
 void SNDI_mutexunlock();
-void* SNDBANKI_getppatch(BANKVER5* header, int patch); // a patch of a bank
+void* SNDBANKI_getppatch(BANKVER5* pb, int patnum); // a patch of a bank
 // The envelope a timbre gets when its tags give none (unnamed).
 extern signed char snddefaultenvelope[8];
-int SNDI_parsetimbre(void** cursor, SNDIPATCHHEADER* patch); // reads the next timbre; 0 after the last
+int SNDI_parsetimbre(void** pptp, SNDIPATCHHEADER* pph); // reads the next timbre; 0 after the last
 // What a user-data client is told (PSP names).
 struct SNDUSERDATACBINFO {
     /* 0x00 */ int type;
@@ -1085,19 +1085,19 @@ void SNDBANKI_userdatacallback(SNDIPATCHHEADER* patch, int event); // tells the 
 int SNDpitchbend(int handle, int bend); // returns the voice, 0 if the bend is unchanged or unused, or negative if not playing
 int SNDBANKI_alloc(void);
 void SNDPKTPLAYI_flushcallbackdata(void);
-int SNDPKTPLAYI_gethighchannel(int key, int numchan);
-void* SNDPKTPLAYI_get(int chan, int platchan, int* numframes, int* continuation);
-void SNDPKTPLAYI_freeframes(int chan, int platchan, int frames);
-int SNDPLATFORM_packetplaydestroy(int chan); // returns 0
+int SNDPKTPLAYI_gethighchannel(int chan, int channels);
+void* SNDPKTPLAYI_get(int packetinstancehandle, int chan, int* pframes, int* pcontinuation);
+void SNDPKTPLAYI_freeframes(int packetinstancehandle, int chan, int frames);
+int SNDPLATFORM_packetplaydestroy(int pktchan); // returns 0
 // Starts the voice on a packet channel; negative on failure.
 int SNDPLATFORM_packetplay(int chan, int voice, int timemult, int pad2, int lowpasscutoff, int highpasscutoff,
                            SNDSAMPLEFORMAT* format, SNDSAMPLEATTR* attributes);
-void SNDMEMI_free(void* handle); // SNDPKTPLAY_stop calls it on each of a channel's buffers
+void SNDMEMI_free(void* paddr); // SNDPKTPLAY_stop calls it on each of a channel's buffers
 void SNDPLATFORM_set3dpos(int channel); // SND3dpos calls it for each channel it moves
-void iSNDcalcvol(int channel); // SNDmastervol calls these two for each channel it updates
+void iSNDcalcvol(int voice); // SNDmastervol calls these two for each channel it updates
 void SNDPLATFORM_setvol(int channel);
-void SNDMEMI_init(void* heap, int size);
-void SNDMEMI_constrain(unsigned int* addr, int* size); // cuts a gap off at the end of the heap
+void SNDMEMI_init(void* pheap, int size);
+void SNDMEMI_constrain(unsigned int* pfreeaddr, int* pfreespace); // cuts a gap off at the end of the heap
 void* SNDMEMI_allocz(int size); // allocates from the sound heap
 void SNDI_defaultspeakers(); // sets up the default speaker layouts (C++, like the other SNDI_ functions)
 void SNDI_randomseed(unsigned int seed);
@@ -1109,7 +1109,7 @@ int SNDPLATFORM_restore(void);
 void SNDI_mutexfree(void);
 void iSNDserve(void);
 void SNDSYSI_100hzserver(void);
-void SNDSYSI_timerservice(int hz);
+void SNDSYSI_timerservice(int timerhertz);
 void SNDSYSI_variabletimerservice(void);
 int SNDMEMI_restore(void);
 void SNDI_precalcaztospkrvol(void);
@@ -1124,7 +1124,7 @@ struct SNDGAINPAIR {
 };
 // The equal-power gains for azimuth az between the speakers at az1 and az2 (65535 is a full turn).
 void SNDI_equalpower(struct SNDGAINPAIR* gains, int az1, int az2, int az);
-void SNDI_aztospkrvol(int az, float* vol); // each output channel's volume (0 to 1) for an azimuth
+void SNDI_aztospkrvol(int azimuth, float* balance); // each output channel's volume (0 to 1) for an azimuth
 // One tag of a tagged patch header; SNDI_gettag steps through them (PSP names).
 struct SNDTAGINFO {
     /* 0x00 */ unsigned char* ptag;
@@ -1134,15 +1134,15 @@ struct SNDTAGINFO {
     /* 0x10 */ unsigned int tagsize;
 };
 // A big-endian signed value of 1 to 4 bytes.
-int SNDI_getb(void* data, int size);
+int SNDI_getb(void* psrc, int bytes);
 // Reads the next tag; returns 0 at the end of the list.
-int SNDI_gettag(SNDTAGINFO* info);
+int SNDI_gettag(SNDTAGINFO* psti);
 void SNDREAL_exithandler();
 // Whether SNDSYS_vectortoreal has added its system task (systaskadded: a static of svecreal.cpp in the MOH and
 // GoldenEye GameCube symbol maps).
 extern int systaskadded;
-float SNDI_sin(float angle);
-float SNDI_cos(float angle);
+float SNDI_sin(float input);
+float SNDI_cos(float input);
 
 // Float to int conversions of the sound core (PSP names; there they are out-of-line functions using round.w.s).
 // The PS2 code converts in inline asm through a fixed $f4: retail uses $f4 as the scratch only in the units
@@ -1151,24 +1151,24 @@ float SNDI_cos(float angle);
 // REVISIT (user-approved exception, 2026-12-17): the asm hard-codes $f4, close to a register pin; review at the
 // final cleanup (docs/problematic_functions.md, "$f4 inline asm").
 // Truncates.
-static inline int SNDI_ftoifast(float value)
+static inline int SNDI_ftoifast(float val)
 {
     int result;
-    asm volatile("cvt.w.s $f4, %1\n\tmfc1 %0, $f4" : "=r"(result) : "f"(value) : "$f4");
+    asm volatile("cvt.w.s $f4, %1\n\tmfc1 %0, $f4" : "=r"(result) : "f"(val) : "$f4");
     return result;
 }
 
 // Rounds half away from zero.
-static inline int SNDI_ftoiround(float value)
+static inline int SNDI_ftoiround(float val)
 {
     float half = 0.5f;
     int result;
-    if (value < 0.0f) {
+    if (val < 0.0f) {
         half = -0.5f;
     }
     asm volatile("add.s %1, %1, %2\n\tcvt.w.s $f4, %1\n\tmfc1 %0, $f4"
                  : "=r"(result), "=f"(half)
-                 : "f"(value), "1"(half)
+                 : "f"(val), "1"(half)
                  : "$f4");
     return result;
 }

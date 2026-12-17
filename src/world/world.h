@@ -43,13 +43,13 @@ public:
     cWorld();
     ~cWorld();
     void init();
-    void load(const char* name, nash::Nash* nash);
+    void load(const char* base, nash::Nash* nash);
     bool isValidResouce(eBxStreamDataType type, tResourceID id); // PSP spelling; inline in world/worldcache.h
     tModelRecord* getModelResource(tResourceID id); // inline in world/worldcache.h
     tPatchRecord* getPatchResource(tResourceID id); // inline in world/worldcache.h
-    tMaterialRecord* getMaterialResource(tResourceID id); // inline in world/worldcache.h
-    tSplineRecord* getSplineResource(tResourceID id); // inline in world/worldcache.h
-    tCollideModelRecord* getCollideModelResource(tResourceID id); // PSP name; inline in world/worldcache.h
+    tMaterialRecord* getMaterialResource(tResourceID RID); // inline in world/worldcache.h
+    tSplineRecord* getSplineResource(tResourceID RID); // inline in world/worldcache.h
+    tCollideModelRecord* getCollideModelResource(tResourceID RID); // PSP name; inline in world/worldcache.h
     unsigned int getWorldCheckSum() const;                        // PSP name; inline in world/worldcache.h
     tInstanceRecord* getInstanceResource(tResourceID id); // inline in world/worldcache.h
     tParticleModelRecord* getParticleModelResource(tResourceID id); // inline in world/worldcache.h
@@ -57,28 +57,28 @@ public:
     unsigned int getNumSections(); // inline in world/worldcache.h
     const char* getSectionName(unsigned int section); // inline in world/worldcache.h
     bool isSectionLoaded(unsigned int section); // inline in world/worldcache.h
-    void activateSection(unsigned int section); // inline in world/worldcache.h
-    tPolyModelList* getPolyModelInfo(const tInstanceRecord* instance);
-    tSphTreeList* getSphereTreeInfo(const tInstanceRecord* instance);
+    void activateSection(unsigned int id); // inline in world/worldcache.h
+    tPolyModelList* getPolyModelInfo(const tInstanceRecord* pInst);
+    tSphTreeList* getSphereTreeInfo(const tInstanceRecord* pInst);
     void update();
     // PSP names; inline on the PS2 (defined in world/worldcache.h, which completes cWorldCache).
-    inline void limitBandWidth(bool limit);
+    inline void limitBandWidth(bool bVal);
     inline void flushInActivePages();
     bool isValid(tInstanceRecord* instance); // inline in world/worldcache.h
     bool isValid(tPatchRecord* patch); // inline in world/worldcache.h
-    tResourceID getWScriptHeaderId(const tInstanceRecord* instance, int index) const;
+    tResourceID getWScriptHeaderId(const tInstanceRecord* inst, int entry) const;
     void resetMap();
-    int getNumGlobalScripts(unsigned int section) const;
-    int getNumMissionScripts(unsigned int section) const;
-    const tWScriptGlobalData* getGlobalScripts(unsigned int section) const;
-    int getNumProcessScripts(unsigned int section) const;
-    const tWScriptProcessData* getProcessScripts(unsigned int section) const;
-    const tWScriptMissionData* getMissionScripts(unsigned int section) const;
+    int getNumGlobalScripts(unsigned int sectionId) const;
+    int getNumMissionScripts(unsigned int sectionId) const;
+    const tWScriptGlobalData* getGlobalScripts(unsigned int sectionId) const;
+    int getNumProcessScripts(unsigned int sectionId) const;
+    const tWScriptProcessData* getProcessScripts(unsigned int sectionId) const;
+    const tWScriptMissionData* getMissionScripts(unsigned int sectionId) const;
     const char* getWScriptScript(const tResourceID& scriptId);
     cWScriptCache* getWScriptCache() const { return m_pWScriptCache; }
     void enableStreamFocus(eStreamFocusID id, bool active); // inline in world/worldcache.h
     void setStreamFocus(eStreamFocusID id, const t4Vector& position, float radius); // inline in world/worldcache.h
-    bool getStreamFocus(eStreamFocusID id, t4Vector& position, float& radius); // inline in world/worldcache.h
+    bool getStreamFocus(eStreamFocusID id, t4Vector& pos, float& fsafeRadius); // inline in world/worldcache.h
 
     /* 0x0 */ cWorldCache* m_pWorldCache;
     /* 0x4 */ cWScriptCache* m_pWScriptCache;

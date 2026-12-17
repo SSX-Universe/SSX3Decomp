@@ -123,12 +123,12 @@ bool cWorld::isValidMap(const char* file, int count, tWorldSectionScan* sections
 
 INCLUDE_ASM("world/world", load__6cWorldPCcPQ24nash4Nash);
 #ifdef SKIP_ASM
-void cWorld::load(const char* name, nash::Nash* nash)
+void cWorld::load(const char* base, nash::Nash* nash)
 {
     // Not used in the PS2 build (the PSP build goes on to make a hash map from it).
-    cBXString fileName(name);
+    cBXString fileName(base);
     m_pWorldCache->reset();
-    m_pWorldCache->init(name, nash);
+    m_pWorldCache->init(base, nash);
     m_pWScriptCache->init(m_pWorldCache->getNumSections());
     m_pWorldPainterMan->init(m_pWorldCache->getNumSections());
 }
@@ -136,41 +136,41 @@ void cWorld::load(const char* name, nash::Nash* nash)
 
 INCLUDE_ASM("world/world", getWScriptHeaderId__C6cWorldPC15tInstanceRecordi);
 #ifdef SKIP_ASM
-tResourceID cWorld::getWScriptHeaderId(const tInstanceRecord* instance, int index) const
+tResourceID cWorld::getWScriptHeaderId(const tInstanceRecord* inst, int entry) const
 {
-    return m_pWScriptCache->getWScriptHeaderId(instance, index);
+    return m_pWScriptCache->getWScriptHeaderId(inst, entry);
 }
 #endif
 
 INCLUDE_ASM("world/world", getNumGlobalScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-int cWorld::getNumGlobalScripts(unsigned int section) const
+int cWorld::getNumGlobalScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getNumGlobalScripts();
+    return m_pWScriptCache->mpCache[sectionId].getNumGlobalScripts();
 }
 #endif
 
 INCLUDE_ASM("world/world", getGlobalScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-const tWScriptGlobalData* cWorld::getGlobalScripts(unsigned int section) const
+const tWScriptGlobalData* cWorld::getGlobalScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getGlobalScripts();
+    return m_pWScriptCache->mpCache[sectionId].getGlobalScripts();
 }
 #endif
 
 INCLUDE_ASM("world/world", getNumProcessScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-int cWorld::getNumProcessScripts(unsigned int section) const
+int cWorld::getNumProcessScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getNumProcessScripts();
+    return m_pWScriptCache->mpCache[sectionId].getNumProcessScripts();
 }
 #endif
 
 INCLUDE_ASM("world/world", getProcessScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-const tWScriptProcessData* cWorld::getProcessScripts(unsigned int section) const
+const tWScriptProcessData* cWorld::getProcessScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getProcessScripts();
+    return m_pWScriptCache->mpCache[sectionId].getProcessScripts();
 }
 #endif
 
@@ -182,49 +182,49 @@ INCLUDE_RODATA("world/world", D_00494D78);
 
 INCLUDE_ASM("world/world", getNumMissionScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-int cWorld::getNumMissionScripts(unsigned int section) const
+int cWorld::getNumMissionScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getNumMissionScripts();
+    return m_pWScriptCache->mpCache[sectionId].getNumMissionScripts();
 }
 #endif
 
 INCLUDE_ASM("world/world", getMissionScripts__C6cWorldUi);
 #ifdef SKIP_ASM
-const tWScriptMissionData* cWorld::getMissionScripts(unsigned int section) const
+const tWScriptMissionData* cWorld::getMissionScripts(unsigned int sectionId) const
 {
-    return m_pWScriptCache->mpCache[section].getMissionScripts();
+    return m_pWScriptCache->mpCache[sectionId].getMissionScripts();
 }
 #endif
 
 INCLUDE_ASM("world/world", getPolyModelInfo__6cWorldPC15tInstanceRecord);
 #ifdef SKIP_ASM
-tPolyModelList* cWorld::getPolyModelInfo(const tInstanceRecord* instance)
+tPolyModelList* cWorld::getPolyModelInfo(const tInstanceRecord* pInst)
 {
-    return instance->m_pCollideRecord->CollideModel->m_pPolyModelList;
+    return pInst->m_pCollideRecord->CollideModel->m_pPolyModelList;
 }
 #endif
 
 INCLUDE_ASM("world/world", getSphereTreeInfo__6cWorldPC15tInstanceRecord);
 #ifdef SKIP_ASM
-tSphTreeList* cWorld::getSphereTreeInfo(const tInstanceRecord* instance)
+tSphTreeList* cWorld::getSphereTreeInfo(const tInstanceRecord* pInst)
 {
-    return instance->m_pCollideRecord->CollideModel->m_pSphTreeList;
+    return pInst->m_pCollideRecord->CollideModel->m_pSphTreeList;
 }
 #endif
 
 INCLUDE_ASM("world/world", getMeshTree__12tSphTreeListi);
 #ifdef SKIP_ASM
-bxSphereTree* tSphTreeList::getMeshTree(int mesh)
+bxSphereTree* tSphTreeList::getMeshTree(int meshNum)
 {
-    return &MeshTree[mesh];
+    return &MeshTree[meshNum];
 }
 #endif
 
 INCLUDE_ASM("world/world", getMeshPolyModel__14tPolyModelListi);
 #ifdef SKIP_ASM
-tPolyModelMesh* tPolyModelList::getMeshPolyModel(int mesh)
+tPolyModelMesh* tPolyModelList::getMeshPolyModel(int meshNum)
 {
-    return MeshPolyModel[mesh];
+    return MeshPolyModel[meshNum];
 }
 #endif
 

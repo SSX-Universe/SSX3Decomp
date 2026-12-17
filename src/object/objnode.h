@@ -22,8 +22,8 @@ enum tObjNodeType {
 class cObjNode {
 public:
     cObjNode() { Next = 0; Prev = 0; }
-    cObjNode(const int id);
-    cObjNode(const int id, cBxReplayFrame* data);
+    cObjNode(const int bucket);
+    cObjNode(const int bucket, cBxReplayFrame* data);
 
     virtual ~cObjNode();
     virtual void update();
@@ -49,8 +49,8 @@ public:
 // the retail cTypeObjNode vtable (0x00491E80): it adds one slot (14) to cObjNode's.
 class cTypeObjNode : public cObjNode {
 public:
-    cTypeObjNode(const int id, tObjNodeType type);
-    cTypeObjNode(const int id, cBxReplayFrame* data);
+    cTypeObjNode(const int bucket, tObjNodeType type);
+    cTypeObjNode(const int bucket, cBxReplayFrame* data);
     virtual ~cTypeObjNode();
     short getType() const { return ObjNodeType; }
     virtual void update();
@@ -74,8 +74,8 @@ public:
 // adds no slots.
 class cSortObjNode : public cTypeObjNode {
 public:
-    cSortObjNode(const int id, tObjNodeType type);
-    cSortObjNode(const int id, cBxReplayFrame* data);
+    cSortObjNode(const int bucket, tObjNodeType type);
+    cSortObjNode(const int bucket, cBxReplayFrame* data);
     virtual ~cSortObjNode();
     // Sorts by ascending sort index.
     virtual bool compare(cObjNode* node) const { return SortIndex <= node->getSortIndex(); }

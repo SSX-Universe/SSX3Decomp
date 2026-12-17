@@ -361,39 +361,39 @@ const char* cWScriptProcess::getScriptCode(tResourceID scriptId) const
 INCLUDE_ASM("wscript/wscriptprocess", writeToReplayFrame__15cWScriptProcessP15cReplayFramePtr);
 #ifdef SKIP_ASM
 // Saves the state, the local table (its strings relative to the section's scripts) and each task.
-void cWScriptProcess::writeToReplayFrame(cReplayFramePtr* frame)
+void cWScriptProcess::writeToReplayFrame(cReplayFramePtr* data)
 {
     const cWScriptProcessState* state = this;
-    frame->write(reinterpret_cast<const char*>(state), sizeof(cWScriptProcessState));
+    data->write(reinterpret_cast<const char*>(state), sizeof(cWScriptProcessState));
     const tScriptFileHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
     int hasLocal = Local != 0;
-    frame->write(reinterpret_cast<const char*>(&hasLocal), sizeof(hasLocal));
+    data->write(reinterpret_cast<const char*>(&hasLocal), sizeof(hasLocal));
     if (hasLocal) {
-        Local->writeToReplayFrame(frame, reinterpret_cast<const char*>(scriptBase));
+        Local->writeToReplayFrame(data, reinterpret_cast<const char*>(scriptBase));
     }
     for (int i = 0; i < NumTasks; i++) {
-        Tasks[i].writeToReplayFrame(frame);
+        Tasks[i].writeToReplayFrame(data);
     }
 }
 #endif
 
 INCLUDE_ASM("wscript/wscriptprocess", readFromReplayFrame__15cWScriptProcessP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* frame)
+void cWScriptProcess::readFromReplayFrame(cReplayFramePtr* data)
 {
     cWScriptProcessState* state = this;
-    frame->read(reinterpret_cast<char*>(state), sizeof(cWScriptProcessState));
+    data->read(reinterpret_cast<char*>(state), sizeof(cWScriptProcessState));
     const tScriptFileHeader* scriptBase = cWorld::getTheWorld()->getWScriptCache()->getScriptBase(SectionId);
     delete Local;
     Local = 0;
     int hasLocal;
-    frame->read(reinterpret_cast<char*>(&hasLocal), sizeof(hasLocal));
+    data->read(reinterpret_cast<char*>(&hasLocal), sizeof(hasLocal));
     if (hasLocal) {
         Local = new ("ProcessLocalTable", 0x20000000, 0) luno::cLunoTable(8);
-        Local->readFromReplayFrame(frame, reinterpret_cast<const char*>(scriptBase));
+        Local->readFromReplayFrame(data, reinterpret_cast<const char*>(scriptBase));
     }
     for (int i = 0; i < NumTasks; i++) {
-        Tasks[i].readFromReplayFrame(frame);
+        Tasks[i].readFromReplayFrame(data);
     }
 }
 #endif

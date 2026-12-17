@@ -37,15 +37,15 @@ public:
     cScriptObjEvent();
     // Inline: the engine destructor expands it (linkonce in the July 17 build).
     virtual ~cScriptObjEvent() {}
-    virtual void OnStartObjectUse(int playerId);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
+    virtual void OnEndObjectUse(int playerID);
     virtual int GetNumScriptEntities() { return 1; }
     virtual cScriptEntity* GetScriptEntity(int index) { return this; } // PSP name
-    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
+    virtual void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
     void Update();
-    bool IsMatchingEntity(cScriptPlayerEntity* entity, int type);
+    bool IsMatchingEntity(cScriptPlayerEntity* pEntity, int type);
     // The sound at a script index and the number of the bank it comes from (PSP name).
-    void ScriptSoundIDToGameSoundInfo(int scriptSound, int& sound, int& bankNum);
+    void ScriptSoundIDToGameSoundInfo(int scriptSoundID, int& gameSoundIndex, int& gameSoundBankID);
 
     /* 0x1C */ tScriptObjEventWSAbort mAbortWorldScripts[20];
     /* 0xBC */ tScriptObjEventSound mSounds[4];

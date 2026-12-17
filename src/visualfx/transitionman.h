@@ -48,19 +48,19 @@ struct tScreenGrabHandle {
 // A view's screen transition manager. Only what decompiled code uses is declared.
 class cTransitionMan : public cObjNode, public cScriptObjTransition {
 public:
-    cTransitionMan(const int id, int viewIndex);
+    cTransitionMan(const int bucket, int viewIndex);
     virtual ~cTransitionMan();
-    virtual void OnStartObjectUse(int playerId);
-    virtual void OnEndObjectUse(int playerId);
+    virtual void OnStartObjectUse(int playerID);
+    virtual void OnEndObjectUse(int playerID);
     void EndTransition();
     void render();
     void update();
-    void PauseTransition(bool pause);
+    void PauseTransition(bool doPause);
     bool StartTransitionIn(eTransitionInitiator initiator, cTransitionObj* transition, float inTime, float holdTime);
-    bool StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time);
+    bool StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float outTime);
     bool StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn, cTransitionObj* transitionOut,
-                         float inTime, float holdTime, float outTime, bool screenGrab, float* pTimePercentage);
-    void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage);
+                         float inTime, float holdTime, float outTime, bool useScreenGrab, float* externalTimePercentage);
+    void StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float transitionTime, float* externalTimePercentage);
     float GetTransitionTimeLeft();
     virtual bool IsTransitionPending();
     virtual int GetViewIndex(); // out of line with inline/splashfx_2F7F90's getters (see there)

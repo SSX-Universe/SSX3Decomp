@@ -58,17 +58,17 @@ void cGameState::preloadNextState(int nextState)
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__10cGameStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGameState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGameState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    frame->write(reinterpret_cast<const char*>(&mNextState), sizeof(mNextState));
+    data->write(reinterpret_cast<const char*>(&mNextState), sizeof(mNextState));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__10cGameStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGameState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGameState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    frame->read(reinterpret_cast<char*>(&mNextState), sizeof(mNextState));
+    data->read(reinterpret_cast<char*>(&mNextState), sizeof(mNextState));
 }
 #endif
 
@@ -87,33 +87,33 @@ void cGFEndState::loseFocus() {}
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__11cGFEndStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEndState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFEndState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__11cGFEndStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEndState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFEndState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__15cGFEndWaitStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEndWaitState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFEndWaitState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__15cGFEndWaitStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEndWaitState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFEndWaitState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -231,21 +231,21 @@ void cGFFinishlineState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__18cGFFinishlineStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFFinishlineState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFFinishlineState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&mSubState), sizeof(mSubState));
-    frame->write(reinterpret_cast<const char*>(&mShowEventResultsDelay), sizeof(mShowEventResultsDelay));
+    cGameState::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&mSubState), sizeof(mSubState));
+    data->write(reinterpret_cast<const char*>(&mShowEventResultsDelay), sizeof(mShowEventResultsDelay));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__18cGFFinishlineStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFFinishlineState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFFinishlineState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&mSubState), sizeof(mSubState));
-    frame->read(reinterpret_cast<char*>(&mShowEventResultsDelay), sizeof(mShowEventResultsDelay));
+    cGameState::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&mSubState), sizeof(mSubState));
+    data->read(reinterpret_cast<char*>(&mShowEventResultsDelay), sizeof(mShowEventResultsDelay));
 }
 #endif
 
@@ -484,25 +484,25 @@ void cGFEventStartState::ReadyEvent()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__18cGFEventStartStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEventStartState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFEventStartState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&mPurgeCPURiders), sizeof(mPurgeCPURiders));
-    frame->write(reinterpret_cast<const char*>(&mHasTransitionNIS), sizeof(mHasTransitionNIS));
-    frame->write(reinterpret_cast<const char*>(&mSubState), sizeof(mSubState));
-    frame->write(reinterpret_cast<const char*>(&mOverlayDone), sizeof(mOverlayDone));
+    cGameState::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&mPurgeCPURiders), sizeof(mPurgeCPURiders));
+    data->write(reinterpret_cast<const char*>(&mHasTransitionNIS), sizeof(mHasTransitionNIS));
+    data->write(reinterpret_cast<const char*>(&mSubState), sizeof(mSubState));
+    data->write(reinterpret_cast<const char*>(&mOverlayDone), sizeof(mOverlayDone));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__18cGFEventStartStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFEventStartState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFEventStartState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&mPurgeCPURiders), sizeof(mPurgeCPURiders));
-    frame->read(reinterpret_cast<char*>(&mHasTransitionNIS), sizeof(mHasTransitionNIS));
-    frame->read(reinterpret_cast<char*>(&mSubState), sizeof(mSubState));
-    frame->read(reinterpret_cast<char*>(&mOverlayDone), sizeof(mOverlayDone));
+    cGameState::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&mPurgeCPURiders), sizeof(mPurgeCPURiders));
+    data->read(reinterpret_cast<char*>(&mHasTransitionNIS), sizeof(mHasTransitionNIS));
+    data->read(reinterpret_cast<char*>(&mSubState), sizeof(mSubState));
+    data->read(reinterpret_cast<char*>(&mOverlayDone), sizeof(mOverlayDone));
 }
 #endif
 
@@ -539,13 +539,13 @@ void cGFGateState::gainFocus(int)
 
 INCLUDE_ASM("main/gamestate", runScript__12cGFGateStateUi);
 #ifdef SKIP_ASM
-void cGFGateState::runScript(unsigned int funcId)
+void cGFGateState::runScript(unsigned int HashID)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cSectionMan* sectionMan = SSXApp->getGame()->getSectionMan();
     int section = sectionMan->getWorldSectionIDFromBELocationID(race->getLocation()->locationID);
-    if (cWScriptMan::TheWScriptMan->isFunc(section, funcId)) {
-        cWScriptMan::TheWScriptMan->runFunc(section, funcId);
+    if (cWScriptMan::TheWScriptMan->isFunc(section, HashID)) {
+        cWScriptMan::TheWScriptMan->runFunc(section, HashID);
     }
 }
 #endif
@@ -579,17 +579,17 @@ void cGFGateState::update()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__12cGFGateStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFGateState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFGateState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__12cGFGateStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFGateState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFGateState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -614,17 +614,17 @@ void cGFRidingState::gainFocus(int startupFlag)
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__14cGFRidingStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFRidingState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFRidingState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__14cGFRidingStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFRidingState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFRidingState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -936,23 +936,23 @@ void cGFTrackStartState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__18cGFTrackStartStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFTrackStartState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFTrackStartState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&mPreLoadState), sizeof(mPreLoadState));
-    frame->write(reinterpret_cast<const char*>(&mPlayFirstTimeBCVideo), sizeof(mPlayFirstTimeBCVideo));
-    frame->write(reinterpret_cast<const char*>(&mPreLoadTicks), sizeof(mPreLoadTicks));
+    cGameState::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&mPreLoadState), sizeof(mPreLoadState));
+    data->write(reinterpret_cast<const char*>(&mPlayFirstTimeBCVideo), sizeof(mPlayFirstTimeBCVideo));
+    data->write(reinterpret_cast<const char*>(&mPreLoadTicks), sizeof(mPreLoadTicks));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__18cGFTrackStartStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFTrackStartState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFTrackStartState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&mPreLoadState), sizeof(mPreLoadState));
-    frame->read(reinterpret_cast<char*>(&mPlayFirstTimeBCVideo), sizeof(mPlayFirstTimeBCVideo));
-    frame->read(reinterpret_cast<char*>(&mPreLoadTicks), sizeof(mPreLoadTicks));
+    cGameState::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&mPreLoadState), sizeof(mPreLoadState));
+    data->read(reinterpret_cast<char*>(&mPlayFirstTimeBCVideo), sizeof(mPlayFirstTimeBCVideo));
+    data->read(reinterpret_cast<char*>(&mPreLoadTicks), sizeof(mPreLoadTicks));
 }
 #endif
 
@@ -1079,23 +1079,23 @@ void cGFNextHeatState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__16cGFNextHeatStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFNextHeatState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFNextHeatState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&CurrentNextHeatState), sizeof(CurrentNextHeatState));
-    frame->write(reinterpret_cast<const char*>(&WaitTicks), sizeof(WaitTicks));
-    frame->write(reinterpret_cast<const char*>(&PlayTransport), sizeof(PlayTransport));
+    cGameState::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&CurrentNextHeatState), sizeof(CurrentNextHeatState));
+    data->write(reinterpret_cast<const char*>(&WaitTicks), sizeof(WaitTicks));
+    data->write(reinterpret_cast<const char*>(&PlayTransport), sizeof(PlayTransport));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__16cGFNextHeatStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFNextHeatState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFNextHeatState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&CurrentNextHeatState), sizeof(CurrentNextHeatState));
-    frame->read(reinterpret_cast<char*>(&WaitTicks), sizeof(WaitTicks));
-    frame->read(reinterpret_cast<char*>(&PlayTransport), sizeof(PlayTransport));
+    cGameState::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&CurrentNextHeatState), sizeof(CurrentNextHeatState));
+    data->read(reinterpret_cast<char*>(&WaitTicks), sizeof(WaitTicks));
+    data->read(reinterpret_cast<char*>(&PlayTransport), sizeof(PlayTransport));
 }
 #endif
 
@@ -1104,15 +1104,15 @@ INCLUDE_ASM("main/gamestate", gainFocus__23cGFSessionTeleportStatei);
 // Fails the running mission, restarts the session and puts the player at its start point behind a white fade.
 void cGFSessionTeleportState::gainFocus(int startupFlag)
 {
-    cGameModeMan* gameMode = SSXApp->GameModeMan;
+    cGameModeMan* pGM = SSXApp->GameModeMan;
     cWScriptMan::TheWScriptMan->failActiveLocalMission();
-    gameMode->initGameMode(12);
-    cBEMissionInterface* mission = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
+    pGM->initGameMode(12);
+    cBEMissionInterface* MissionInterface = static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission));
     SSXApp->getGame()->partialRestart();
-    SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(mission->nextSessionID, kPATH_START_Session);
+    SSXApp->getGame()->getAI()->getPlayer(0)->putAtStartpoint(MissionInterface->nextSessionID, kPATH_START_Session);
     SSXApp->getGame()->getAI()->getPlayer(0)->cleanupAfterPutAt(true);
-    cTransitionMan* transitions = SSXApp->getGame()->getTransitionMan(0);
-    transitions->StartTransition(eTransitionInitiator_Rider, 0, new cFade_TObj(tARGB(1.0f, 1.0f, 1.0f, 1.0f)), 0.0f,
+    cTransitionMan* pTransitionMan = SSXApp->getGame()->getTransitionMan(0);
+    pTransitionMan->StartTransition(eTransitionInitiator_Rider, 0, new cFade_TObj(tARGB(1.0f, 1.0f, 1.0f, 1.0f)), 0.0f,
                                  0.0f, 1.0f, false, 0);
 }
 #endif
@@ -1127,17 +1127,17 @@ void cGFSessionTeleportState::update()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__23cGFSessionTeleportStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFSessionTeleportState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFSessionTeleportState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__23cGFSessionTeleportStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFSessionTeleportState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFSessionTeleportState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -1303,25 +1303,25 @@ void cGFUserSelectState::update()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__18cGFUserSelectStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFUserSelectState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFUserSelectState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
-    frame->write(reinterpret_cast<const char*>(&mCurrState), sizeof(mCurrState));
-    frame->write(reinterpret_cast<const char*>(&mMode), sizeof(mMode));
-    frame->write(reinterpret_cast<const char*>(&mOverlayDone), sizeof(mOverlayDone));
-    frame->write(reinterpret_cast<const char*>(&mNextLocation), sizeof(mNextLocation));
+    cGameState::writeToReplayFrame(data);
+    data->write(reinterpret_cast<const char*>(&mCurrState), sizeof(mCurrState));
+    data->write(reinterpret_cast<const char*>(&mMode), sizeof(mMode));
+    data->write(reinterpret_cast<const char*>(&mOverlayDone), sizeof(mOverlayDone));
+    data->write(reinterpret_cast<const char*>(&mNextLocation), sizeof(mNextLocation));
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__18cGFUserSelectStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFUserSelectState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFUserSelectState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
-    frame->read(reinterpret_cast<char*>(&mCurrState), sizeof(mCurrState));
-    frame->read(reinterpret_cast<char*>(&mMode), sizeof(mMode));
-    frame->read(reinterpret_cast<char*>(&mOverlayDone), sizeof(mOverlayDone));
-    frame->read(reinterpret_cast<char*>(&mNextLocation), sizeof(mNextLocation));
+    cGameState::readFromReplayFrame(data);
+    data->read(reinterpret_cast<char*>(&mCurrState), sizeof(mCurrState));
+    data->read(reinterpret_cast<char*>(&mMode), sizeof(mMode));
+    data->read(reinterpret_cast<char*>(&mOverlayDone), sizeof(mOverlayDone));
+    data->read(reinterpret_cast<char*>(&mNextLocation), sizeof(mNextLocation));
 }
 #endif
 
@@ -1408,17 +1408,17 @@ void cGFSectionLoadState::loseFocus() {}
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__19cGFSectionLoadStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFSectionLoadState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFSectionLoadState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__19cGFSectionLoadStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFSectionLoadState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFSectionLoadState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -1432,17 +1432,17 @@ void cGFTransportWaitState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__21cGFTransportWaitStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFTransportWaitState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFTransportWaitState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__21cGFTransportWaitStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFTransportWaitState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFTransportWaitState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -1502,17 +1502,17 @@ void cGFPreEventState::ResetGameState()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__16cGFPreEventStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPreEventState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFPreEventState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__16cGFPreEventStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPreEventState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFPreEventState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -1555,17 +1555,17 @@ void cGFPostEventState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__17cGFPostEventStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPostEventState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFPostEventState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__17cGFPostEventStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPostEventState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFPostEventState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 
@@ -1601,17 +1601,17 @@ void cGFPodiumState::loseFocus()
 
 INCLUDE_ASM("main/gamestate", writeToReplayFrame__14cGFPodiumStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPodiumState::writeToReplayFrame(cReplayFramePtr* frame)
+void cGFPodiumState::writeToReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::writeToReplayFrame(frame);
+    cGameState::writeToReplayFrame(data);
 }
 #endif
 
 INCLUDE_ASM("main/gamestate", readFromReplayFrame__14cGFPodiumStateP15cReplayFramePtr);
 #ifdef SKIP_ASM
-void cGFPodiumState::readFromReplayFrame(cReplayFramePtr* frame)
+void cGFPodiumState::readFromReplayFrame(cReplayFramePtr* data)
 {
-    cGameState::readFromReplayFrame(frame);
+    cGameState::readFromReplayFrame(data);
 }
 #endif
 

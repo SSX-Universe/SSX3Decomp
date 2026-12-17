@@ -31,13 +31,13 @@ static inline void rotate(t4Matrix& matrix, const t4Vector& axis, float angle)
 // height, then turns about z and rises towards BranchDirection.
 void cPlants::update()
 {
-    float time = GrMan->getCurrentFrameCount();
+    float currentframecount = GrMan->getCurrentFrameCount();
     for (int i = 0; i < 8; i++) {
         float phase = i * 0.125f;
-        float sway = m_SwayAmplitude * EA::Math::fSin(phase + time * m_SwayFrequency * (1.0f / 600.0f)) + m_SwayOffset;
-        float branchPhase = EA::Math::fSin(phase + time * m_BranchFrequency * (1.0f / 600.0f));
+        float sway = m_SwayAmplitude * EA::Math::fSin(phase + currentframecount * m_SwayFrequency * (1.0f / 600.0f)) + m_SwayOffset;
+        float branchPhase = EA::Math::fSin(phase + currentframecount * m_BranchFrequency * (1.0f / 600.0f));
         float rise = m_BranchAmplitude * EA::Math::fSin(phase * m_BranchFrequency2 * (1.0f / 600.0f) + branchPhase);
-        float angle = m_RotationAmplitude * EA::Math::fSin(phase + time * m_RotationFrequency * (1.0f / 600.0f));
+        float angle = m_RotationAmplitude * EA::Math::fSin(phase + currentframecount * m_RotationFrequency * (1.0f / 600.0f));
 
         t4Matrix branch = t4Matrix::Identity;
         rotate(branch, t4Vector::ZAxis, angle);

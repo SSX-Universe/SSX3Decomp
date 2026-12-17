@@ -3,32 +3,32 @@
 #include "realmem.h"
 #include "refpack.h"
 
-void decodeRGB(unsigned int* dst, int stride, const unsigned char* src);
-void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int format);
+void decodeRGB(unsigned int* d, int rowbytes, const unsigned char* blockbuf);
+void decodeAlpha(unsigned int* d, int rowbytes, const unsigned char* blockbuf, int dxttype);
 INCLUDE_ASM("shape/cmn/unpackf", decodeAlpha__FPUiiPCUci);
 #ifdef SKIP_ASM
 // Writes the alpha of a 4x4 block of DXT3 (format 3: 4 bits a pixel) or DXT5 (8 bit endpoints and 3 bit indices)
 // into the top byte of the pixels laid out by decodeRGB.
-void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int format)
+void decodeAlpha(unsigned int* d, int rowbytes, const unsigned char* blockbuf, int dxttype)
 {
     unsigned int row;
     unsigned int col;
-    if (format == 3) {
+    if (dxttype == 3) {
         for (row = 0; row < 4; row++) {
             for (col = 0; col < 2; col++) {
-                unsigned char pair = *src++;
+                unsigned char pair = *blockbuf++;
                 unsigned int low = pair & 0xF;
                 unsigned int high = pair & 0xF0;
-                *reinterpret_cast<long*>(dst) = static_cast<int>((low | low << 4) << 24) | (*reinterpret_cast<long*>(dst) & 0xFFFFFF);
-                dst += 2;
-                *reinterpret_cast<long*>(dst) = static_cast<int>((high | high >> 4) << 24) | (*reinterpret_cast<long*>(dst) & 0xFFFFFF);
-                dst += 2;
+                *reinterpret_cast<long*>(d) = static_cast<int>((low | low << 4) << 24) | (*reinterpret_cast<long*>(d) & 0xFFFFFF);
+                d += 2;
+                *reinterpret_cast<long*>(d) = static_cast<int>((high | high >> 4) << 24) | (*reinterpret_cast<long*>(d) & 0xFFFFFF);
+                d += 2;
             }
-            dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride - 0x20);
+            d = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(d) + rowbytes - 0x20);
         }
     } else {
-        unsigned char* out = reinterpret_cast<unsigned char*>(dst) + 3;
-        const unsigned char* in = src;
+        unsigned char* out = reinterpret_cast<unsigned char*>(d) + 3;
+        const unsigned char* in = blockbuf;
         unsigned char alpha0 = *in++;
         unsigned char alpha1 = *in++;
         unsigned char alpha2;
@@ -91,7 +91,7 @@ void decodeAlpha(unsigned int* dst, int stride, const unsigned char* src, int fo
                     }
                     out += 4;
                 }
-                out += stride - 0x10;
+                out += rowbytes - 0x10;
             }
         }
     }
@@ -110,10 +110,10 @@ static inline unsigned short convertColour(unsigned short c)
 }
 
 // Writes the 4x4 pixels of a DXT colour block (two 565 endpoints, then 2-bit indices) as 64-bit pixels.
-void decodeRGB(unsigned int* dst, int stride, const unsigned char* src)
+void decodeRGB(unsigned int* d, int rowbytes, const unsigned char* blockbuf)
 {
     unsigned long pal[4];
-    unsigned long bits = *reinterpret_cast<const unsigned long*>(src);
+    unsigned long bits = *reinterpret_cast<const unsigned long*>(blockbuf);
     unsigned long c0 = ((bits & 0x1F) << 3) | ((bits & 0x7E0) << 5) | ((bits & 0xF800) << 8);
     unsigned long c1 = ((bits >> 13) & 0xF8) | ((bits >> 11) & 0xFC00) | ((bits & 0xF8000000) >> 8);
     pal[0] = c0 | 0x40204;
@@ -146,29 +146,29 @@ void decodeRGB(unsigned int* dst, int stride, const unsigned char* src)
     pal[3] = convertColour(pal[3]);
     unsigned int index;
     unsigned long* texel;
-    index = src[4];
-    texel = reinterpret_cast<unsigned long*>(dst);
+    index = blockbuf[4];
+    texel = reinterpret_cast<unsigned long*>(d);
     texel[0] = pal[index & 3];
     texel[1] = pal[(index >> 2) & 3];
     texel[2] = pal[(index >> 4) & 3];
     texel[3] = pal[index >> 6];
-    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[5];
-    texel = reinterpret_cast<unsigned long*>(dst);
+    d = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(d) + rowbytes);
+    index = blockbuf[5];
+    texel = reinterpret_cast<unsigned long*>(d);
     texel[0] = pal[index & 3];
     texel[1] = pal[(index >> 2) & 3];
     texel[2] = pal[(index >> 4) & 3];
     texel[3] = pal[index >> 6];
-    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[6];
-    texel = reinterpret_cast<unsigned long*>(dst);
+    d = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(d) + rowbytes);
+    index = blockbuf[6];
+    texel = reinterpret_cast<unsigned long*>(d);
     texel[0] = pal[index & 3];
     texel[1] = pal[(index >> 2) & 3];
     texel[2] = pal[(index >> 4) & 3];
     texel[3] = pal[index >> 6];
-    dst = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(dst) + stride);
-    index = src[7];
-    texel = reinterpret_cast<unsigned long*>(dst);
+    d = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(d) + rowbytes);
+    index = blockbuf[7];
+    texel = reinterpret_cast<unsigned long*>(d);
     texel[0] = pal[index & 3];
     texel[1] = pal[(index >> 2) & 3];
     texel[2] = pal[(index >> 4) & 3];
@@ -178,11 +178,11 @@ void decodeRGB(unsigned int* dst, int stride, const unsigned char* src)
 INCLUDE_ASM("shape/cmn/unpackf", hasAlpha__FPCvii);
 #ifdef SKIP_ASM
 // Whether any 16-byte block of the DXT3 (alpha at 0, 8 bytes per block pair) or DXT5 data has a non-opaque alpha.
-int hasAlpha(const void* data, int count, int format)
+int hasAlpha(const void* compressed, int size, int dxttype)
 {
-    if (format == 3) {
-        const unsigned long* src = static_cast<const unsigned long*>(data);
-        int blocks = count / 16;
+    if (dxttype == 3) {
+        const unsigned long* src = static_cast<const unsigned long*>(compressed);
+        int blocks = size / 16;
         int i;
         for (i = 0; i < blocks; i++) {
             if (*src++ != 0xFFFFFFFFUL) {
@@ -194,8 +194,8 @@ int hasAlpha(const void* data, int count, int format)
             src += 3;
         }
     } else {
-        const char* src = static_cast<const char*>(data);
-        int blocks = count / 16;
+        const char* src = static_cast<const char*>(compressed);
+        int blocks = size / 16;
         int i;
         for (i = 0; i < blocks; i++) {
             if (*reinterpret_cast<const unsigned short*>(src) != 0xFFFF) {
@@ -210,19 +210,19 @@ int hasAlpha(const void* data, int count, int format)
 INCLUDE_ASM("shape/cmn/unpackf", undxtpack__FPCvPviii);
 #ifdef SKIP_ASM
 // Decodes DXT1 (format 1), DXT3 (3) or DXT5 (5) blocks into the 32 bit pixel layout of the shape library.
-void undxtpack(const void* src, void* dst, int width, int height, int format)
+void undxtpack(const void* compressed, void* uncompressed, int width, int height, int dxttype)
 {
-    char* out = static_cast<char*>(dst);
-    const char* in = static_cast<const char*>(src);
+    char* out = static_cast<char*>(uncompressed);
+    const char* in = static_cast<const char*>(compressed);
     int x;
     int y;
     int pixels = width * height;
-    if (format == 3 || format == 5) {
-        if (hasAlpha(in, pixels, format)) {
+    if (dxttype == 3 || dxttype == 5) {
+        if (hasAlpha(in, pixels, dxttype)) {
             for (y = 0; y < height; y += 4) {
                 for (x = 0; x < width; x += 4) {
                     decodeRGB(reinterpret_cast<unsigned int*>(out), width << 3, reinterpret_cast<const unsigned char*>(in + 8));
-                    decodeAlpha(reinterpret_cast<unsigned int*>(out), width << 3, reinterpret_cast<const unsigned char*>(in), format);
+                    decodeAlpha(reinterpret_cast<unsigned int*>(out), width << 3, reinterpret_cast<const unsigned char*>(in), dxttype);
                     out += 0x20;
                     in += 0x10;
                 }

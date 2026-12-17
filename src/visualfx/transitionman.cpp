@@ -18,8 +18,8 @@ extern void* gTransitionObjPool;
 
 INCLUDE_ASM("visualfx/transitionman", __14cTransitionManii);
 #ifdef SKIP_ASM
-cTransitionMan::cTransitionMan(const int id, int viewIndex)
-    : cObjNode(id),
+cTransitionMan::cTransitionMan(const int bucket, int viewIndex)
+    : cObjNode(bucket),
       mNumPause(0),
       mbPlayingTransition(false),
       mTransitionIn(0),
@@ -57,14 +57,14 @@ INCLUDE_ASM("visualfx/transitionman", StartTransition__14cTransitionMan20eTransi
 // made, the transitions are deleted and nothing starts.
 bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransitionObj* transitionIn,
                                      cTransitionObj* transitionOut, float inTime, float holdTime, float outTime,
-                                     bool screenGrab, float* pTimePercentage)
+                                     bool useScreenGrab, float* externalTimePercentage)
 {
     if (mbPlayingTransition) {
         EndTransition();
     }
     mCurrentInitiator = initiator;
-    mExternalTimePercentage = pTimePercentage;
-    if (screenGrab) {
+    mExternalTimePercentage = externalTimePercentage;
+    if (useScreenGrab) {
         if (mRequestingDelete) {
             mRequestingDelete = false;
         }
@@ -84,8 +84,8 @@ bool cTransitionMan::StartTransition(eTransitionInitiator initiator, cTransition
     mfOutTime = outTime;
     mbPlayingTransition = true;
     mfCurrentTime = 0.0f;
-    mUsingScreenGrab = screenGrab;
-    if (screenGrab) {
+    mUsingScreenGrab = useScreenGrab;
+    if (useScreenGrab) {
         mRequestingScreenGrab = true;
     }
     return true;
@@ -105,13 +105,13 @@ bool cTransitionMan::StartTransitionIn(eTransitionInitiator initiator, cTransiti
 INCLUDE_ASM("visualfx/transitionman", StartTransitionOut__14cTransitionMan20eTransitionInitiatorP14cTransitionObjf);
 #ifdef SKIP_ASM
 // Gives a playing transition its way out, or starts one that only has a way out.
-bool cTransitionMan::StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float time)
+bool cTransitionMan::StartTransitionOut(eTransitionInitiator initiator, cTransitionObj* transition, float outTime)
 {
     if (!mbPlayingTransition) {
-        return StartTransition(initiator, 0, transition, 0.0f, 0.0f, time, false, 0);
+        return StartTransition(initiator, 0, transition, 0.0f, 0.0f, outTime, false, 0);
     }
     mTransitionOut = transition;
-    mfOutTime = time;
+    mfOutTime = outTime;
     return true;
 }
 #endif
@@ -119,9 +119,9 @@ bool cTransitionMan::StartTransitionOut(eTransitionInitiator initiator, cTransit
 INCLUDE_ASM("visualfx/transitionman", StartTransitionScreenGrab__14cTransitionMan20eTransitionInitiatorP14cTransitionObjfPf);
 #ifdef SKIP_ASM
 // Fades out to a grab of the screen over the given time.
-void cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float time, float* pTimePercentage)
+void cTransitionMan::StartTransitionScreenGrab(eTransitionInitiator initiator, cTransitionObj* transition, float transitionTime, float* externalTimePercentage)
 {
-    StartTransition(initiator, 0, transition, 0.0f, 0.0f, time, true, pTimePercentage);
+    StartTransition(initiator, 0, transition, 0.0f, 0.0f, transitionTime, true, externalTimePercentage);
 }
 #endif
 
@@ -152,11 +152,11 @@ void cTransitionMan::EndTransition()
 INCLUDE_ASM("visualfx/transitionman", PauseTransition__14cTransitionManb);
 #ifdef SKIP_ASM
 // Pauses nest; there is nothing to pause when no transition is playing.
-void cTransitionMan::PauseTransition(bool pause)
+void cTransitionMan::PauseTransition(bool doPause)
 {
     if (!mbPlayingTransition) {
         mNumPause = 0;
-    } else if (pause) {
+    } else if (doPause) {
         mNumPause++;
     } else if (mNumPause) {
         mNumPause--;
@@ -172,11 +172,11 @@ float cTransitionMan::GetTransitionTimeLeft()
     if (!mbPlayingTransition) {
         return 0.0f;
     }
-    float timeLeft = mfInTime + mfHoldTime + mfOutTime - mfCurrentTime;
-    if (timeLeft < 0.0f) {
+    float fTimeLeft = mfInTime + mfHoldTime + mfOutTime - mfCurrentTime;
+    if (fTimeLeft < 0.0f) {
         return 0.0f;
     }
-    return timeLeft;
+    return fTimeLeft;
 }
 #endif
 
@@ -273,9 +273,9 @@ void cTransitionMan::render()
 INCLUDE_ASM("visualfx/transitionman", OnStartObjectUse__14cTransitionMani);
 #ifdef SKIP_ASM
 // Starts the transition the script asked for.
-void cTransitionMan::OnStartObjectUse(int playerId)
+void cTransitionMan::OnStartObjectUse(int playerID)
 {
-    cScriptObjTransition::OnStartObjectUse(playerId);
+    cScriptObjTransition::OnStartObjectUse(playerID);
     tScriptObjTransitionInfo* info = GetTransitionInfo();
     if (mInfo.transition != keScriptTransition_CrossFade) {
         StartTransition(eTransitionInitiator_NIS,
@@ -293,9 +293,9 @@ void cTransitionMan::OnStartObjectUse(int playerId)
 
 INCLUDE_ASM("visualfx/transitionman", OnEndObjectUse__14cTransitionMani);
 #ifdef SKIP_ASM
-void cTransitionMan::OnEndObjectUse(int playerId)
+void cTransitionMan::OnEndObjectUse(int playerID)
 {
-    cScriptObject::OnEndObjectUse(playerId);
+    cScriptObject::OnEndObjectUse(playerID);
     EndTransition();
 }
 #endif

@@ -18,8 +18,8 @@ struct tRailInfo {
 // Only what decompiled code uses is declared.
 class cRailManNode : public cSortObjNode {
 public:
-    cRailManNode(const int id);
-    cRailManNode(const int id, cBxReplayFrame* data);
+    cRailManNode(const int bucket);
+    cRailManNode(const int bucket, cBxReplayFrame* data);
     virtual ~cRailManNode();
     virtual void writeToReplayFrame(cBxReplayFrame* data);
     virtual unsigned int getSectionId();

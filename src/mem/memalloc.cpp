@@ -9,11 +9,11 @@ int (*MEM_allocfailcallback)(const char* name, int size, int flags) = 0;
 
 INCLUDE_ASM("mem/memalloc", MEM_allocaligna__FPCciiiib);
 #ifdef SKIP_ASM
-void* MEM_allocaligna(const char* name, int size, int align, int offset, int flags, bool unknown)
+void* MEM_allocaligna(const char* name, int size, int alignment, int hdrsize, int memtype, bool abortflag)
 {
     // The alignment goes in the top byte of the flags as log2(align) - 2.
-    int alignLog = memlog2(align) - 2 < 0 ? 0 : memlog2(align) - 2;
-    return operator new[](size, name, flags | (alignLog << 24) | 0x10000000, offset);
+    int alignLog = memlog2(alignment) - 2 < 0 ? 0 : memlog2(alignment) - 2;
+    return operator new[](size, name, memtype | (alignLog << 24) | 0x10000000, hdrsize);
 }
 #endif
 
@@ -373,15 +373,15 @@ int FREE_gettotalfree(MEMCLASS* mem, int fromTop)
 INCLUDE_ASM("mem/memalloc", FREE_add__FP8MEMCLASSP8MEMBLOCK);
 #ifdef SKIP_ASM
 // Links a block into its class's free list, which is kept in address order, searching from the nearer end.
-void FREE_add(MEMCLASS* mem, MEMBLOCK* block)
+void FREE_add(MEMCLASS* mc, MEMBLOCK* memblk)
 {
-    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(block);
-    FREEBLOCK* next = &mem->freehead;
+    FREEBLOCK* free = reinterpret_cast<FREEBLOCK*>(memblk);
+    FREEBLOCK* next = &mc->freehead;
     FREEBLOCK* prev = next;
-    int size = reinterpret_cast<char*>(block->next) - reinterpret_cast<char*>(block);
-    char* first = reinterpret_cast<char*>(mem->freehead.nextfree);
-    char* last = reinterpret_cast<char*>(mem->freehead.prevfree);
-    if (first + (last - first) / 2 < reinterpret_cast<char*>(block)) {
+    int size = reinterpret_cast<char*>(memblk->next) - reinterpret_cast<char*>(memblk);
+    char* first = reinterpret_cast<char*>(mc->freehead.nextfree);
+    char* last = reinterpret_cast<char*>(mc->freehead.prevfree);
+    if (first + (last - first) / 2 < reinterpret_cast<char*>(memblk)) {
         do {
             prev = prev->prevfree;
         } while (free < prev);

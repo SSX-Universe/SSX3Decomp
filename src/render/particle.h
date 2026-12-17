@@ -14,25 +14,25 @@ class cBxReplayFrame;
 struct tParticleEmitter {
     tParticleEmitter();
     void randomize();
-    void init(int numParticles, int numBlur, float endTime, float blurStep, const t4Vector& force, float damp);
-    void setupEmitter(const t4Matrix& transform, const tParticleData* data, tBoundBox& box, float unknown);
-    void calcBoundBox(tBoundBox& box);
-    void setTime(float time);
+    void init(int num, int numblur, float duration, float blurstep, const t4Vector& force, float damp);
+    void setupEmitter(const t4Matrix& transform, const tParticleData* particleData, tBoundBox& boundBox, float seed);
+    void calcBoundBox(tBoundBox& bb);
+    void setTime(float t);
     void stopMotion();
-    void step(float time);
-    void stepContinous(float time);
-    void setLife(float minLife, float maxLife);
-    void setSize(float size, float finalSize, float sizeRandom);
-    void setPlane(const t4Vector& center, const t4Vector& axis0, const t4Vector& axis1);
-    void setColour(const t4Vector& start, const t4Vector& end, const t4Vector& range0, const t4Vector& range1,
-                   float duration);
+    void step(float dt);
+    void stepContinous(float dt);
+    void setLife(float minlife, float maxlife);
+    void setSize(float startsize, float endsize, float sizerandomness);
+    void setPlane(const t4Vector& xc, const t4Vector& d0, const t4Vector& d1);
+    void setColour(const t4Vector& cstart, const t4Vector& cend, const t4Vector& cr0, const t4Vector& cr1,
+                   float time);
     void setEternal();
     void setPoint(const t4Vector& point);
     void setLine(const t4Vector& start, const t4Vector& end);
     void setMotion(const t4Vector& motion, float duration);
     void setVelocity(const t4Vector& velocity, float spread);
-    void setVelocity(const t4Vector& velocity, const t4Vector& range0, const t4Vector& range1,
-                     const t4Vector& range2);
+    void setVelocity(const t4Vector& v0, const t4Vector& vr0, const t4Vector& vr1,
+                     const t4Vector& vr2);
     void setForce(const t4Vector& force) { Force = force / Damp / Damp; }
     // Advances a random seed with the VU0 R register.
     static float nextRand(float& seed); // returns the new seed (left in $f0)
@@ -99,16 +99,16 @@ struct tDynamicEmitterReplayData {
 class cStaticEmitter {
 public:
     cStaticEmitter();
-    void update(float elapsed);
+    void update(float dt);
     virtual ~cStaticEmitter();
-    void setupEmitter(const t4Matrix& transform, const tParticleData* data);
+    void setupEmitter(const t4Matrix& transform, const tParticleData* particleData);
     // 0 stops the emitter without changing its duration.
     void setTime(float duration);
     void writeToReplayFrame(cBxReplayFrame* frame);
     void readFromReplayFrame(cBxReplayFrame* frame);
     void render();
     // Draws with the bounding box and position replaced.
-    void render(const tBoundBox& box, const t4Vector& position);
+    void render(const tBoundBox& bbox, const t4Vector& pos);
     const tBoundBox& getBoundBox() const { return BoundBox; }
     const t4Vector& getPosition() const { return Emitter.Position; }
     void setPosition(const t4Vector& position) { Emitter.Position = position; }
@@ -131,7 +131,7 @@ public:
 class cBaseClass_DynamicEmitter {
 public:
     cBaseClass_DynamicEmitter();
-    void updateBASE(const t4Vector* position, const t4Vector* velocity, bool enabled, float time);
+    void updateBASE(const t4Vector* position, const t4Vector* velocity, bool enable, float dt);
     const tParticleEmitter& getBaseEmitter() const { return m_emitter; }
     void setSeed(float seed) { m_emitter.SeedX0 = seed; }
     // Sub-emitter i counted from the newest; updateBASE fills the ring backwards from m_subEmitterId.
@@ -143,9 +143,9 @@ public:
     {
         return m_velocities[(i + m_subEmitterId + 1) % m_numSubEmitters];
     }
-    void getSubEmitterPositionVelocity(int i, const t4Vector*& position, const t4Vector*& velocity) const
+    void getSubEmitterPositionVelocity(int id, const t4Vector*& position, const t4Vector*& velocity) const
     {
-        int index = (i + m_subEmitterId + 1) % m_numSubEmitters;
+        int index = (id + m_subEmitterId + 1) % m_numSubEmitters;
         position = &m_positions[index];
         velocity = &m_velocities[index];
     }
@@ -160,9 +160,9 @@ public:
     bool enabled() const { return m_enabled; }
     void setEnabled(bool enabled) { m_enabled = enabled; }
     int getEnabledCount() const { return m_enabledCount; }
-    virtual void purge(bool full);
+    virtual void purge(bool resetEmitter);
     virtual void reset();
-    virtual void setupEmitter(const tParticleData* data, float time);
+    virtual void setupEmitter(const tParticleData* particleData, float seed);
     virtual ~cBaseClass_DynamicEmitter();
     virtual void Allocate();
     virtual void writeToReplayFrame(cBxReplayFrame* frame);
@@ -196,11 +196,11 @@ public:
 // A dynamic emitter. Only what decompiled code uses is declared.
 class cDynamicEmitter : public cBaseClass_DynamicEmitter {
 public:
-    void update(const t4Vector* position, const t4Vector* velocity, bool enabled, float time)
+    void update(const t4Vector* position, const t4Vector* velocity, bool enable, float dt)
     {
-        updateBASE(position, velocity, enabled, time);
+        updateBASE(position, velocity, enable, dt);
     }
-    void render(eGMDrawLayer layer);
+    void render(eGMDrawLayer drawLayer);
 };
 
 // A dynamic emitter whose particles each have a colour.
@@ -223,14 +223,14 @@ class cDynamicColourEmitter : public cBaseClass_DynamicEmitter {
 public:
     cDynamicColourEmitter();
     virtual ~cDynamicColourEmitter();
-    virtual void purge(bool full);
+    virtual void purge(bool resetEmitter);
     virtual void reset();
     virtual void Allocate();
-    void render(eGMDrawLayer layer);
+    void render(eGMDrawLayer drawLayer);
 
     // colour defaults to m_currColour; a colour passed in replaces it.
-    void update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour, bool enabled,
-                float time);
+    void update(const t4Vector* position, const t4Vector* velocity, const t4Vector* colour, bool enable,
+                float dt);
     // PSP names (the PSP returns t4Vector colours): the colour-ring versions of the base class's sub-emitter
     // accessors. Retail's out-of-line copies are in inline/particle_3965C0, in this order.
     void getSubEmitterPositionVelocityColour(int i, const t4Vector*& position, const t4Vector*& velocity,

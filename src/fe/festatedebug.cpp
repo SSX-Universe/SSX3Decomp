@@ -8,7 +8,7 @@
 INCLUDE_ASM("fe/festatedebug", onGainFocus__8cFEStateP8cUIState);
 #ifdef SKIP_ASM
 // Restores the selected item of the state's menu.
-void cFEState::onGainFocus(cUIState* state)
+void cFEState::onGainFocus(cUIState* pPrevState)
 {
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     if (screen != 0) {
@@ -17,14 +17,14 @@ void cFEState::onGainFocus(cUIState* state)
             menu->setSelectedByIndex(gFlowState.getValue(getHashName()));
         }
     }
-    cUIState::onGainFocus(state);
+    cUIState::onGainFocus(pPrevState);
 }
 #endif
 
 INCLUDE_ASM("fe/festatedebug", onLoseFocus__8cFEStateP8cUIState);
 #ifdef SKIP_ASM
 // Remembers which item of the state's menu was selected.
-void cFEState::onLoseFocus(cUIState* state)
+void cFEState::onLoseFocus(cUIState* pNextState)
 {
     cUIScreen* screen = static_cast<cUIScreen*>(mScreens.first());
     if (screen != 0) {

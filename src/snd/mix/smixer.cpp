@@ -10,25 +10,25 @@ INCLUDE_ASM("snd/mix/smixer", MIXI_interpolateto0__FPfT0);
 #ifdef SKIP_ASM
 // Fades a leftover level out over the first 16 samples of a buffer (sample i gets level * (16 - i) / 17), then clears
 // it (devvy: MIXI_interpolateto0). The level is what voices stopped since the last slice left on that output.
-void MIXI_interpolateto0(float* amount, float* buckets)
+void MIXI_interpolateto0(float* acc, float* pdst)
 {
-    buckets[0] = (float)(buckets[0] + (*amount * 0.9411765f));
-    buckets[1] = (float)(buckets[1] + (*amount * 0.88235295f));
-    buckets[2] = (float)(buckets[2] + (*amount * 0.8235294f));
-    buckets[3] = (float)(buckets[3] + (*amount * 0.7647059f));
-    buckets[4] = (float)(buckets[4] + (*amount * 0.7058824f));
-    buckets[5] = (float)(buckets[5] + (*amount * 0.64705884f));
-    buckets[6] = (float)(buckets[6] + (*amount * 0.5882353f));
-    buckets[7] = (float)(buckets[7] + (*amount * 0.5294118f));
-    buckets[8] = (float)(buckets[8] + (*amount * 0.47058824f));
-    buckets[9] = (float)(buckets[9] + (*amount * 0.4117647f));
-    buckets[10] = (float)(buckets[10] + (*amount * 0.3529412f));
-    buckets[11] = (float)(buckets[11] + (*amount * 0.29411766f));
-    buckets[12] = (float)(buckets[12] + (*amount * 0.23529412f));
-    buckets[13] = (float)(buckets[13] + (*amount * 0.1764706f));
-    buckets[14] = (float)(buckets[14] + (*amount * 0.11764706f));
-    buckets[15] = (float)(buckets[15] + (*amount * 0.05882353f));
-    *amount = 0.0f;
+    pdst[0] = (float)(pdst[0] + (*acc * 0.9411765f));
+    pdst[1] = (float)(pdst[1] + (*acc * 0.88235295f));
+    pdst[2] = (float)(pdst[2] + (*acc * 0.8235294f));
+    pdst[3] = (float)(pdst[3] + (*acc * 0.7647059f));
+    pdst[4] = (float)(pdst[4] + (*acc * 0.7058824f));
+    pdst[5] = (float)(pdst[5] + (*acc * 0.64705884f));
+    pdst[6] = (float)(pdst[6] + (*acc * 0.5882353f));
+    pdst[7] = (float)(pdst[7] + (*acc * 0.5294118f));
+    pdst[8] = (float)(pdst[8] + (*acc * 0.47058824f));
+    pdst[9] = (float)(pdst[9] + (*acc * 0.4117647f));
+    pdst[10] = (float)(pdst[10] + (*acc * 0.3529412f));
+    pdst[11] = (float)(pdst[11] + (*acc * 0.29411766f));
+    pdst[12] = (float)(pdst[12] + (*acc * 0.23529412f));
+    pdst[13] = (float)(pdst[13] + (*acc * 0.1764706f));
+    pdst[14] = (float)(pdst[14] + (*acc * 0.11764706f));
+    pdst[15] = (float)(pdst[15] + (*acc * 0.05882353f));
+    *acc = 0.0f;
 }
 #endif
 

@@ -52,17 +52,17 @@
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXScriptHeader__FP17cScriptPlayerMain);
 #ifdef SKIP_ASM
-tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* player)
+tSSXScriptHeader* GetSSXScriptHeader(cScriptPlayerMain* pPlayer)
 {
-    return (tSSXScriptHeader*)player->mpDataHeader;
+    return (tSSXScriptHeader*)pPlayer->mpDataHeader;
 }
 #endif
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXScriptHeader__FPCc);
 #ifdef SKIP_ASM
-const tSSXScriptHeader* GetSSXScriptHeader(const char* pData)
+const tSSXScriptHeader* GetSSXScriptHeader(const char* pScriptData)
 {
-    return reinterpret_cast<const tSSXScriptHeader*>(cScriptPlayerMain::GetHeader(pData));
+    return reinterpret_cast<const tSSXScriptHeader*>(cScriptPlayerMain::GetHeader(pScriptData));
 }
 #endif
 
@@ -94,18 +94,18 @@ const char* GetSSXCameraManualHeader(const char* data, int entity, int variation
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManualFrame__FP19cScriptPlayerEntityP21tSSXFrameCameraManual);
 #ifdef SKIP_ASM
-void GetSSXCameraManualFrame(cScriptPlayerEntity* entity, tSSXFrameCameraManual* frame)
+void GetSSXCameraManualFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraManual* pFrame)
 {
-    frame->posX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
-    frame->posY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
-    frame->posZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
-    frame->targetX = *static_cast<float*>(entity->GetChannel(3)->GetValue());
-    frame->targetY = *static_cast<float*>(entity->GetChannel(4)->GetValue());
-    frame->targetZ = *static_cast<float*>(entity->GetChannel(5)->GetValue());
-    frame->roll = *static_cast<float*>(entity->GetChannel(6)->GetValue());
-    frame->fov = *static_cast<float*>(entity->GetChannel(7)->GetValue());
-    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(8)->GetValue());
-    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(9)->GetValue());
+    pFrame->posX = *static_cast<float*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->posY = *static_cast<float*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->posZ = *static_cast<float*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->targetX = *static_cast<float*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->targetY = *static_cast<float*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->targetZ = *static_cast<float*>(pPlayer->GetChannel(5)->GetValue());
+    pFrame->roll = *static_cast<float*>(pPlayer->GetChannel(6)->GetValue());
+    pFrame->fov = *static_cast<float*>(pPlayer->GetChannel(7)->GetValue());
+    pFrame->jitterFocus = *static_cast<float*>(pPlayer->GetChannel(8)->GetValue());
+    pFrame->jitterRoll = *static_cast<float*>(pPlayer->GetChannel(9)->GetValue());
 }
 #endif
 
@@ -136,18 +136,18 @@ const char* GetSSXCameraTargetHeader(const char* data, int entity, int variation
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraTargetFrame__FP19cScriptPlayerEntityP21tSSXFrameCameraTarget);
 #ifdef SKIP_ASM
-void GetSSXCameraTargetFrame(cScriptPlayerEntity* entity, tSSXFrameCameraTarget* frame)
+void GetSSXCameraTargetFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraTarget* pFrame)
 {
-    frame->targetX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
-    frame->targetY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
-    frame->targetZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
-    frame->targetDistance = *static_cast<float*>(entity->GetChannel(3)->GetValue());
-    frame->pitch = *static_cast<float*>(entity->GetChannel(4)->GetValue());
-    frame->heading = *static_cast<float*>(entity->GetChannel(5)->GetValue());
-    frame->roll = *static_cast<float*>(entity->GetChannel(6)->GetValue());
-    frame->fov = *static_cast<float*>(entity->GetChannel(7)->GetValue());
-    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(8)->GetValue());
-    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(9)->GetValue());
+    pFrame->targetX = *static_cast<float*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->targetY = *static_cast<float*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->targetZ = *static_cast<float*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->targetDistance = *static_cast<float*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->pitch = *static_cast<float*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->heading = *static_cast<float*>(pPlayer->GetChannel(5)->GetValue());
+    pFrame->roll = *static_cast<float*>(pPlayer->GetChannel(6)->GetValue());
+    pFrame->fov = *static_cast<float*>(pPlayer->GetChannel(7)->GetValue());
+    pFrame->jitterFocus = *static_cast<float*>(pPlayer->GetChannel(8)->GetValue());
+    pFrame->jitterRoll = *static_cast<float*>(pPlayer->GetChannel(9)->GetValue());
 }
 #endif
 
@@ -178,17 +178,17 @@ const char* GetSSXCameraSubjectHeader(const char* data, int entity, int variatio
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraSubjectFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraSubject);
 #ifdef SKIP_ASM
-void GetSSXCameraSubjectFrame(cScriptPlayerEntity* entity, tSSXFrameCameraSubject* frame)
+void GetSSXCameraSubjectFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraSubject* pFrame)
 {
-    frame->posX = *static_cast<float*>(entity->GetChannel(0)->GetValue());
-    frame->posY = *static_cast<float*>(entity->GetChannel(1)->GetValue());
-    frame->posZ = *static_cast<float*>(entity->GetChannel(2)->GetValue());
-    frame->targetLeadDistance = *static_cast<float*>(entity->GetChannel(3)->GetValue());
-    frame->targetLeadHeight = *static_cast<float*>(entity->GetChannel(4)->GetValue());
-    frame->roll = *static_cast<float*>(entity->GetChannel(5)->GetValue());
-    frame->fov = *static_cast<float*>(entity->GetChannel(6)->GetValue());
-    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(7)->GetValue());
-    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+    pFrame->posX = *static_cast<float*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->posY = *static_cast<float*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->posZ = *static_cast<float*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->targetLeadDistance = *static_cast<float*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->targetLeadHeight = *static_cast<float*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->roll = *static_cast<float*>(pPlayer->GetChannel(5)->GetValue());
+    pFrame->fov = *static_cast<float*>(pPlayer->GetChannel(6)->GetValue());
+    pFrame->jitterFocus = *static_cast<float*>(pPlayer->GetChannel(7)->GetValue());
+    pFrame->jitterRoll = *static_cast<float*>(pPlayer->GetChannel(8)->GetValue());
 }
 #endif
 
@@ -220,17 +220,17 @@ const char* GetSSXCameraAlgorithmicHeader(const char* data, int entity, int vari
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraAlgorithmicFrame__FP19cScriptPlayerEntityP26tSSXFrameCameraAlgorithmic);
 #ifdef SKIP_ASM
-void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* entity, tSSXFrameCameraAlgorithmic* frame)
+void GetSSXCameraAlgorithmicFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraAlgorithmic* pFrame)
 {
-    frame->targetLeadDistance = *static_cast<float*>(entity->GetChannel(0)->GetValue());
-    frame->targetLeadHeight = *static_cast<float*>(entity->GetChannel(1)->GetValue());
-    frame->optimalTargetDistance = *static_cast<float*>(entity->GetChannel(2)->GetValue());
-    frame->optimalPitch = *static_cast<float*>(entity->GetChannel(3)->GetValue());
-    frame->optimalHeading = *static_cast<float*>(entity->GetChannel(4)->GetValue());
-    frame->roll = *static_cast<float*>(entity->GetChannel(5)->GetValue());
-    frame->fov = *static_cast<float*>(entity->GetChannel(6)->GetValue());
-    frame->jitterFocus = *static_cast<float*>(entity->GetChannel(7)->GetValue());
-    frame->jitterRoll = *static_cast<float*>(entity->GetChannel(8)->GetValue());
+    pFrame->targetLeadDistance = *static_cast<float*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->targetLeadHeight = *static_cast<float*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->optimalTargetDistance = *static_cast<float*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->optimalPitch = *static_cast<float*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->optimalHeading = *static_cast<float*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->roll = *static_cast<float*>(pPlayer->GetChannel(5)->GetValue());
+    pFrame->fov = *static_cast<float*>(pPlayer->GetChannel(6)->GetValue());
+    pFrame->jitterFocus = *static_cast<float*>(pPlayer->GetChannel(7)->GetValue());
+    pFrame->jitterRoll = *static_cast<float*>(pPlayer->GetChannel(8)->GetValue());
 }
 #endif
 
@@ -262,18 +262,18 @@ const char* GetSSXCameraManagerHeader(const char* data, int entity, int variatio
 INCLUDE_ASM("scripter/ssxinseq", GetSSXCameraManagerFrame__FP19cScriptPlayerEntityP22tSSXFrameCameraManager);
 #ifdef SKIP_ASM
 // Reads this frame's active cameras from the entity's first channel.
-void GetSSXCameraManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameCameraManager* frame)
+void GetSSXCameraManagerFrame(cScriptPlayerEntity* pPlayer, tSSXFrameCameraManager* pFrame)
 {
-    frame->numActiveCamera = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
-    frame->pActiveCameraList = static_cast<tActiveCamera*>(pEntity->GetChannel(0)->GetCustom());
+    pFrame->numActiveCamera = *static_cast<int*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->pActiveCameraList = static_cast<tActiveCamera*>(pPlayer->GetChannel(0)->GetCustom());
 }
 #endif
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXActorHeader__FP19cScriptPlayerEntity);
 #ifdef SKIP_ASM
-const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pEntity)
+const tSSXHeaderActor* GetSSXActorHeader(cScriptPlayerEntity* pPlayer)
 {
-    return reinterpret_cast<const tSSXHeaderActor*>(pEntity->GetHeader());
+    return reinterpret_cast<const tSSXHeaderActor*>(pPlayer->GetHeader());
 }
 #endif
 
@@ -298,30 +298,30 @@ INCLUDE_ASM("scripter/ssxinseq", GetSSXActorFrame__FP19cScriptPlayerEntityP14tSS
 #ifdef SKIP_ASM
 // Reads this frame's actor data: the animation, sound and speech lists from channels 0-2, the position and
 // rotation from channels 3-8.
-void GetSSXActorFrame(cScriptPlayerEntity* pEntity, tSSXFrameActor* frame)
+void GetSSXActorFrame(cScriptPlayerEntity* pPlayer, tSSXFrameActor* pFrame)
 {
-    frame->numMainAnim = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
-    frame->pMainAnimList = static_cast<tMainAnim*>(pEntity->GetChannel(0)->GetCustom());
-    frame->numSound = *static_cast<int*>(pEntity->GetChannel(1)->GetValue());
-    frame->pSoundList = static_cast<tSound*>(pEntity->GetChannel(1)->GetCustom());
-    frame->numSpeechEvent = *static_cast<int*>(pEntity->GetChannel(2)->GetValue());
-    frame->pSpeechEventArray = static_cast<tSpeechEvent*>(pEntity->GetChannel(2)->GetCustom());
-    frame->posX = *static_cast<float*>(pEntity->GetChannel(3)->GetValue());
-    frame->posY = *static_cast<float*>(pEntity->GetChannel(4)->GetValue());
-    frame->posZ = *static_cast<float*>(pEntity->GetChannel(5)->GetValue());
-    frame->rotX = *static_cast<float*>(pEntity->GetChannel(6)->GetValue());
-    frame->rotY = *static_cast<float*>(pEntity->GetChannel(7)->GetValue());
-    frame->rotZ = *static_cast<float*>(pEntity->GetChannel(8)->GetValue());
+    pFrame->numMainAnim = *static_cast<int*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->pMainAnimList = static_cast<tMainAnim*>(pPlayer->GetChannel(0)->GetCustom());
+    pFrame->numSound = *static_cast<int*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->pSoundList = static_cast<tSound*>(pPlayer->GetChannel(1)->GetCustom());
+    pFrame->numSpeechEvent = *static_cast<int*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->pSpeechEventArray = static_cast<tSpeechEvent*>(pPlayer->GetChannel(2)->GetCustom());
+    pFrame->posX = *static_cast<float*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->posY = *static_cast<float*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->posZ = *static_cast<float*>(pPlayer->GetChannel(5)->GetValue());
+    pFrame->rotX = *static_cast<float*>(pPlayer->GetChannel(6)->GetValue());
+    pFrame->rotY = *static_cast<float*>(pPlayer->GetChannel(7)->GetValue());
+    pFrame->rotZ = *static_cast<float*>(pPlayer->GetChannel(8)->GetValue());
 }
 #endif
 
 INCLUDE_ASM("scripter/ssxinseq", GetSSXGameStateManagerFrame__FP19cScriptPlayerEntityP25tSSXFrameGameStateManager);
 #ifdef SKIP_ASM
 // Reads this frame's game states from the entity's first channel.
-void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameStateManager* frame)
+void GetSSXGameStateManagerFrame(cScriptPlayerEntity* pPlayer, tSSXFrameGameStateManager* pFrame)
 {
-    frame->numGameState = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
-    frame->pGameStateList = static_cast<tGameState*>(pEntity->GetChannel(0)->GetCustom());
+    pFrame->numGameState = *static_cast<int*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->pGameStateList = static_cast<tGameState*>(pPlayer->GetChannel(0)->GetCustom());
 }
 #endif
 
@@ -329,17 +329,17 @@ INCLUDE_ASM("scripter/ssxinseq", GetSSXGameEventFrame__FP19cScriptPlayerEntityP1
 #ifdef SKIP_ASM
 // Reads this frame's game events: world script, music and speech events, sounds and enviro states from channels
 // 0-4.
-void GetSSXGameEventFrame(cScriptPlayerEntity* pEntity, tSSXFrameGameEvent* frame)
+void GetSSXGameEventFrame(cScriptPlayerEntity* pPlayer, tSSXFrameGameEvent* pFrame)
 {
-    frame->numWorldScriptEvent = *static_cast<int*>(pEntity->GetChannel(0)->GetValue());
-    frame->pWorldScriptEventArray = static_cast<tWorldScriptEvent*>(pEntity->GetChannel(0)->GetCustom());
-    frame->numMusicEvent = *static_cast<int*>(pEntity->GetChannel(1)->GetValue());
-    frame->pMusicEventArray = static_cast<tMusicEvent*>(pEntity->GetChannel(1)->GetCustom());
-    frame->numSpeechEvent = *static_cast<int*>(pEntity->GetChannel(2)->GetValue());
-    frame->pSpeechEventArray = static_cast<tSpeechEvent*>(pEntity->GetChannel(2)->GetCustom());
-    frame->numSound = *static_cast<int*>(pEntity->GetChannel(3)->GetValue());
-    frame->pSoundList = static_cast<tSound*>(pEntity->GetChannel(3)->GetCustom());
-    frame->numEnviroState = *static_cast<int*>(pEntity->GetChannel(4)->GetValue());
-    frame->pEnviroStateList = static_cast<tEnviroState*>(pEntity->GetChannel(4)->GetCustom());
+    pFrame->numWorldScriptEvent = *static_cast<int*>(pPlayer->GetChannel(0)->GetValue());
+    pFrame->pWorldScriptEventArray = static_cast<tWorldScriptEvent*>(pPlayer->GetChannel(0)->GetCustom());
+    pFrame->numMusicEvent = *static_cast<int*>(pPlayer->GetChannel(1)->GetValue());
+    pFrame->pMusicEventArray = static_cast<tMusicEvent*>(pPlayer->GetChannel(1)->GetCustom());
+    pFrame->numSpeechEvent = *static_cast<int*>(pPlayer->GetChannel(2)->GetValue());
+    pFrame->pSpeechEventArray = static_cast<tSpeechEvent*>(pPlayer->GetChannel(2)->GetCustom());
+    pFrame->numSound = *static_cast<int*>(pPlayer->GetChannel(3)->GetValue());
+    pFrame->pSoundList = static_cast<tSound*>(pPlayer->GetChannel(3)->GetCustom());
+    pFrame->numEnviroState = *static_cast<int*>(pPlayer->GetChannel(4)->GetValue());
+    pFrame->pEnviroStateList = static_cast<tEnviroState*>(pPlayer->GetChannel(4)->GetCustom());
 }
 #endif

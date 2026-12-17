@@ -66,13 +66,13 @@ struct tRiderLoader {
     /* 0x100 */ int FileOp;
     /* 0x104 */ void* DataPtr;
 
-    void init(const char* name)
+    void init(const char* fn)
     {
-        strcpy(FileName, name);
+        strcpy(FileName, fn);
         FileOp = -1;
         DataPtr = 0;
     }
-    bool isSameFile(const char* name) const { return strcmp(name, FileName) == 0; }
+    bool isSameFile(const char* fn) const { return strcmp(fn, FileName) == 0; }
 };
 
 // The files a rider loads (PSP tRiderLoadList): MdlLoadNum models first, then TexLoadNum textures. Size 0x2948.
@@ -86,31 +86,31 @@ struct tRiderLoadList {
         MdlLoadNum = 0;
         TexLoadNum = 0;
     }
-    void addMdlFile(const char* name)
+    void addMdlFile(const char* fn)
     {
-        if (!name || !*name) {
+        if (!fn || !*fn) {
             return;
         }
         for (int i = 0; i < MdlLoadNum; i++) {
-            if (LoadList[i].isSameFile(name)) {
+            if (LoadList[i].isSameFile(fn)) {
                 return;
             }
         }
-        LoadList[MdlLoadNum].init(name);
+        LoadList[MdlLoadNum].init(fn);
         MdlLoadNum++;
     }
-    void addTexFile(const char* name)
+    void addTexFile(const char* fn)
     {
-        if (!name || !*name) {
+        if (!fn || !*fn) {
             return;
         }
         int end = TexLoadNum + MdlLoadNum;
         for (int i = MdlLoadNum; i < end; i++) {
-            if (LoadList[i].isSameFile(name)) {
+            if (LoadList[i].isSameFile(fn)) {
                 return;
             }
         }
-        LoadList[end].init(name);
+        LoadList[end].init(fn);
         TexLoadNum++;
     }
 };
@@ -137,9 +137,9 @@ struct cSlider {
         Rate = 0.0f;
     }
     // Slides towards terminus at rate (PSP cSlider::RateSlide(float, float); inline on the PS2).
-    void RateSlide(float terminus, float rate)
+    void RateSlide(float v, float rate)
     {
-        Terminus = terminus;
+        Terminus = v;
         Rate = rate;
     }
     // Moves Value one step toward Terminus (PSP cSlider::Update; inline on the PS2).
@@ -430,12 +430,12 @@ public:
     // versions of 16 to 19 are empty; cPlayer's drive the pad rumble (see docs/unnamed_symbols.md).
     bool isComputer() const; // slot 9 (cBeing); true when Human is false
     // Slot 3 (cBeing): true when the instance is in this rider's IntersectRIDList.
-    virtual bool isIntersecting(tInstanceRecord* instance) const;
+    virtual bool isIntersecting(tInstanceRecord* inst) const;
     virtual void transport(const t4Matrix& mat); // slot 10
     virtual void initForMission(const t4Matrix& mat); // slot 12
-    virtual void flagEventSpeedBoost(float seconds);          // slot 13
-    virtual void flagEventTrickBoost(float seconds);          // slot 14
-    virtual void flagEventTrickMultiplier(float multiplier); // slot 15
+    virtual void flagEventSpeedBoost(float sec);          // slot 13
+    virtual void flagEventTrickBoost(float sec);          // slot 14
+    virtual void flagEventTrickMultiplier(float mult); // slot 15
     // Slots 16-19 (July 17 names).
     virtual void vibrationReset(); // slot 16: empty on cRider; cPlayer stops the pad rumble
     virtual void vibrationBump(float speed);  // a landing or a wipeout hit the ground at this speed
@@ -452,8 +452,8 @@ public:
     void checkAIPathSwitch(bool mustSwitch); // PSP name
     void updateSplit10();
     bool updateFinishTest();
-    void initPath(bool unknown);
-    void updateBoundBox(t4Vector* box);
+    void initPath(bool resetPosition);
+    void updateBoundBox(t4Vector* pRiderPos);
     void setVelocity(const t4Vector& velocity) { Velocity = velocity; }
     const t4Vector& getVelocity() const { return Velocity; } // overrides cBeing's (the vtable holds it)
     t4Matrix getRoot() const { return RiderRoot; } // PSP name
@@ -461,19 +461,19 @@ public:
     bool isLocal() const { return Local; }
     bool isLocalHuman() const { return Human && Local; } // PSP inline
     float getAudioSpeed_0_to_1() { return AudioSpeed; } // PSP inline
-    void setAimTarget(bool unknown); // PSP name: AimTargetPos = IntersectPos
+    void setAimTarget(bool UseNormalDistance); // PSP name: AimTargetPos = IntersectPos
     // PSP inlines.
     bool DoForceBoardVisualFXForNIS() { return mPlayingNIS && !mHiddenNIS && mNISShowBoardVisualFX; }
     bool IsOnGroundInNIS() { return mOnGroundNIS; }
     bool isUberGrabAllowed() { return (UbersAllowed & 1) != 0; }
     bool isFinishedRace() const { return PostFinishSec >= 10.0f; }
-    void setDidNotFinish(bool didNotFinish) { DidNotFinish = didNotFinish; }
+    void setDidNotFinish(bool value) { DidNotFinish = value; }
     bool getDidNotFinish() const { return DidNotFinish; } // PSP name
     void doFinishEvent();
     bool isUberRailAllowed() { return (UbersAllowed & 2) != 0; }
     bool isSafeToDelete();
     bool isPipeJump(); // PSP name; always false in this build
-    void parsePartsFromBuf(void* buf);
+    void parsePartsFromBuf(void* pData);
     // Unnamed (no PSP counterpart): fills bolts with the rider's bolt-on records (all of a cheat character's,
     // else the equipped ones) and returns how many.
     int getEquippedBolts(struct tCharBolt** bolts); // descriptive name
@@ -499,24 +499,24 @@ public:
     void updateSplit8();
     void updateOrientationImplicit();
     void rotateOrientation(const t4Vector& axis, float angle);
-    void EulerToQuat(tQuaternion& q, float x, float y, float z);
-    void alignRiderAxis(const t4Vector& axis, const t4Vector& velocity, float blend, float maxAngle);
+    void EulerToQuat(tQuaternion& quat, float heading, float pitch, float roll);
+    void alignRiderAxis(const t4Vector& desUp, const t4Vector& desFront, float rateFactor, float maxRate);
     bool getRenderFlag() const { return RenderRider; }
-    void setRenderFlag(bool render)
+    void setRenderFlag(bool value)
     {
-        RenderRider = render;
+        RenderRider = value;
         SafeRenderTick = -1;
     }
-    void setSafeRenderTick(int tick) { SafeRenderTick = tick; }
+    void setSafeRenderTick(int value) { SafeRenderTick = value; }
     void doLeanPoseAdjust(tPose& root);
-    void doLegIK(tLegInfo& leg, const tPose& target, float blend);
-    void updateTimeWarp(float target);
+    void doLegIK(tLegInfo& leg, const tPose& targetFootPose, float frac);
+    void updateTimeWarp(float DesiredTimeWarp);
     void updateSplitMiscFX();
     void updateSplit6();
     void updateSplit7();
     void updateSplit9();
     void updateSplit11();
-    void updateAnimation(float timeWarp);
+    void updateAnimation(float timescale);
     void updateSkeleton();
     bool isGroundNormalValid() const;
     bool isVertZoneApplicable();
@@ -524,18 +524,18 @@ public:
     void quitEvent();
     void putAt(const t4Vector& pos, const t4Vector& desFront, float height, tAIAnimID initAnim);
     void putAtDropOffBC(); // PSP name (order: between putAt and putAtStartpoint)
-    void cleanupAfterPutAt(bool reset);
+    void cleanupAfterPutAt(bool resetCamera);
     void switchToResetPath();
-    void putAtStartpoint(int index, tPathStartType type);
+    void putAtStartpoint(int StartpointID, tPathStartType StartpointType);
     void updateLegIK();
     float getTotalPathDistance() const;
     int estimateFinishScore();
     int estimateFinishTick();
     float getMass() const;
-    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float time, int key);
-    void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int channel, float currFrame, float frameDelta, int flags);
-    void OnStartObjectUse(int playerId);
-    void OnEndObjectUse(int playerId);
+    void OnInSeqKeyEvent(cScriptPlayerEntity* pEntity, int type, float currFrame, int eventBits);
+    void OnInSeqUpdate(cScriptPlayerEntity* pEntity, int type, float currFrame, float frameDelta, int eventBits);
+    void OnStartObjectUse(int playerID);
+    void OnEndObjectUse(int playerID);
     t4Vector GetNISEndPosition();
     void DoInSeqAnimUpdate(tSSXFrameActor* frame, float currFrame, float frameDelta, int flags);
     void DoInSeqSoundUpdate(tSSXFrameActor* pFrameInfo, float currFrame, float frameDelta, int eventBits);
@@ -553,9 +553,9 @@ public:
         mBoostMode = mode;
         initBoost();
     }
-    void applyBoost(const t4Vector& boost);
+    void applyBoost(const t4Vector& f);
     void resetForMission();
-    void setUbersAllowed(int allowed);
+    void setUbersAllowed(int uberAllowedFlags);
     int getViewIndex() const { return ViewIndex; }
     void cancelRiderTransitions();
     t4Vector getUp() const { return Transform.getZAxis(); }
@@ -572,17 +572,17 @@ public:
     t4Vector getEventStartPos();
     unsigned int getAnimFilter() const { return mAnimFilter; }
     cAnimModel* getAnimModel() { return AnimModel; }
-    void setMotionState(eMotionState state);
+    void setMotionState(eMotionState mstate);
     eMotionState getMotionState() const;
     bool isChangeFakieGround();
-    bool checkForPrewind(bool pressed, bool force);
-    bool checkForBoardPress(float amount);
+    bool checkForPrewind(bool isJumpHeld, bool isJumpPressed);
+    bool checkForBoardPress(float boardPress);
     bool checkForPunch(bool left, bool right);
     eControlState getControlState() const;
-    int getMissionInt(eMissionQuery query) const;
+    int getMissionInt(eMissionQuery q) const;
     const char* getControlStateName() const;
-    void setControlState(eControlState state);
-    void applyJumpPop(float scale);
+    void setControlState(eControlState cstate);
+    void applyJumpPop(float jumpPower);
     void verifyRailslideModeDEBUG();
     t4Vector getHipPosition() const;
     t4Vector getHeadPosition() const;
@@ -594,14 +594,14 @@ public:
     void renderMiscFX(); // PS2 only: renders Unknown88C's emitters
     void updateLOD(); // descriptive name; PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
-    void initOnce(bool async);
+    void initOnce(bool LoadAsync);
     void loadRider();
     void updateOverlapList();
     void updateSplit5();
     void updateFocus();
     void addFocusBox();
-    void setAIIndex(int index) { AIIndex = index; }
-    void setViewIndex(int index) { ViewIndex = index; }
+    void setAIIndex(int aiindex) { AIIndex = aiindex; }
+    void setViewIndex(int vind) { ViewIndex = vind; }
     void addRiderMetrix();
     cRiderMetrix* getMetrix() { return RiderMetrix; }
     // Inlines whose out-of-line copies sit in the cRider cluster (PSP names unless marked descriptive).
@@ -619,10 +619,10 @@ public:
     t4Vector& getPathPos() { return PathPos; }
     t4Vector& getIntersectPos() { return IntersectPos; }
     cTrackPath* getTrackPath() { return TrackPath; }
-    void setTrackPath(cTrackPath* path) { TrackPath = path; }
-    void setAIPath(cAIPath* path) { AIPath = path; }
-    void setTotalPathDistance(float distance) { TotalPathDistance = distance; }
-    void setPreviousRanking(int ranking) { PrevRanking = ranking; }
+    void setTrackPath(cTrackPath* trackPath) { TrackPath = trackPath; }
+    void setAIPath(cAIPath* aiPath) { AIPath = aiPath; }
+    void setTotalPathDistance(float dist) { TotalPathDistance = dist; }
+    void setPreviousRanking(int rank) { PrevRanking = rank; }
     int getPreviousRanking() { return PrevRanking; } // descriptive
     void setRaceUnfinished() { PostFinishSec = -1.0f; } // PSP name
     void setFinishedRace() // PSP name
@@ -633,9 +633,9 @@ public:
     }
     void setStartTick(int tick) { StartTick = tick; } // descriptive
     int getStartTick() { return StartTick; } // descriptive
-    void setFinishTick(int tick) { FinishTick = tick; }
+    void setFinishTick(int CurrentTick) { FinishTick = CurrentTick; }
     int getFinishTick() { return FinishTick; }
-    void setPenaltyTicks(int ticks) { PenaltyTick = ticks; }
+    void setPenaltyTicks(int CurrentTick) { PenaltyTick = CurrentTick; }
     int getPenaltyTicks() { return PenaltyTick; } // descriptive
     virtual int getAIIndex() const { return AIIndex; } // cBeing slot
     void setHuman() { Human = true; }
@@ -646,9 +646,9 @@ public:
     bool isInTunnel() { return InTunnel; }
     void setInTunnel(bool inTunnel) { InTunnel = inTunnel; }
     int GetWipeoutSlideHandle() { return mWipeoutSlideHandle; }
-    void SetWipeoutSlideHandle(int handle) { mWipeoutSlideHandle = handle; }
+    void SetWipeoutSlideHandle(int value) { mWipeoutSlideHandle = value; }
     int GetWipeoutTumbleHandle() { return mWipeoutTumbleHandle; }
-    void SetWipeoutTumbleHandle(int handle) { mWipeoutTumbleHandle = handle; }
+    void SetWipeoutTumbleHandle(int value) { mWipeoutTumbleHandle = value; }
     int GetRiderLOD() { return mRiderLOD; } // descriptive
     cFocusBox* getFocusBox() { return FocusBox; }
     cPlayerShadow* getBoarderShadow() { return mBoarderShadow; } // descriptive
@@ -656,9 +656,9 @@ public:
     bool IsInNIS() { return mPlayingNIS; }
     bool IsRiderOnScreen() { return mIsRiderOnScreen; } // descriptive
     void setWipeoutRecoveryMode(int mode) { mWipeoutRecoveryMode = mode; }
-    void setInitialBoost(float power) { mInitialBoostPower = power; }
-    void setBoostPowerSource(int sources) { mAllowedBoostPowerSources = sources; }
-    void setLaunchDelaySecs(int secs) { mLaunchDelaySecs = secs; }
+    void setInitialBoost(float boostPower) { mInitialBoostPower = boostPower; }
+    void setBoostPowerSource(int powerSourceFlags) { mAllowedBoostPowerSources = powerSourceFlags; }
+    void setLaunchDelaySecs(int delaySecs) { mLaunchDelaySecs = delaySecs; }
     void setForcedAttribLevel(int level) { mForcedAttribLevel = level; }
     int getBoostMode() { return mBoostMode; }
     int getWipeoutRecoveryMode() { return mWipeoutRecoveryMode; }
@@ -667,53 +667,53 @@ public:
     void initAlways();
     void flagEventMissionStart();
     void flagEventMissionSuccess(int peak, int cash);
-    void flagEventReaction(eReactionType type, float delay);
+    void flagEventReaction(eReactionType react, float forceDelaySec);
     void checkForReaction();
     void checkForProximityAction();
     void doChangeFakie();
-    void snapAxisIncrement(float& y, float& x, float step, float eps);
-    void flagEventPathCheckpoint(const tPathCheckpoint* checkpoint);
-    void checkTrackPathEvents(float& dist, float& param, t4Vector& point);
-    void flagEventPathEvent(const struct tPathEventNode* event, bool unknown1, bool unknown2);
-    void flagEventBump(cRider* other);
-    void flagEventBumpKnockdown(cRider* other);
-    void flagEventPunch(cRider* puncher);
-    void flagEventPunchKnockdown(cRider* puncher);
-    void setupBoostWarp(bool unknown1, bool unknown2);
-    void setupCrouchBrake(float crouch, float brake);
+    void snapAxisIncrement(float& y, float& x, float rad, float deadZone);
+    void flagEventPathCheckpoint(const tPathCheckpoint* cp);
+    void checkTrackPathEvents(float& pathDistXY, float& pathParam, t4Vector& pathPos);
+    void flagEventPathEvent(const struct tPathEventNode* ev, bool isPrev, bool isCur);
+    void flagEventBump(cRider* attacker);
+    void flagEventBumpKnockdown(cRider* attacker);
+    void flagEventPunch(cRider* attacker);
+    void flagEventPunchKnockdown(cRider* attacker);
+    void setupBoostWarp(bool isHeld, bool isPressed);
+    void setupCrouchBrake(float desCrouch, float desBrake);
     void doRailslideModeOrientation();
     void undoRailslideModeOrientation();
     bool checkForFinishLine();
     bool checkRailBoardCollisions();
-    void setupLean(float lean);
-    void setupRailBalance(float balance);
+    void setupLean(float desLean);
+    void setupRailBalance(float desBal);
     bool isChangeFakieAir();
-    void flagEventWipeoutRecover(bool forced);
+    void flagEventWipeoutRecover(bool isUserRecover);
     // Collision handling (PSP names).
-    void moveFromCollision(const t4Vector& normal);
-    void turnFromCollision(const tIntersectInfo& info);
-    void reactToCollision(const tCollideInfo& collide, eSurfaceType surface);
-    void checkObjectCollisions(const t4Vector* oldPos);
+    void moveFromCollision(const t4Vector& off);
+    void turnFromCollision(const tIntersectInfo& ii);
+    void reactToCollision(const tCollideInfo& ci, eSurfaceType surf);
+    void checkObjectCollisions(const t4Vector* grndNorm);
     void checkOpponentCollisions();
     void updateCollideInfo();
-    float calculateAheadDist(bool unknown);
-    float objectIntersect(cWorldIntersectType& test, tIntersectInfo& info);
-    void doOpponentCollision(cRider* opponent, float unknown, t4Vector& normal, bool unknown2);
-    void doBump(const tCollideInfo& collide, bool unknown);
-    void doObjectCollision(tInstanceRecord* instance, const tCollideInfo& collide, const tIntersectInfo& info,
-                           float unknown);
+    float calculateAheadDist(bool UseNormalDistance);
+    float objectIntersect(cWorldIntersectType& w, tIntersectInfo& ti);
+    void doOpponentCollision(cRider* opp, float impulse, t4Vector& uDir, bool isPunch);
+    void doBump(const tCollideInfo& ci, bool isObject);
+    void doObjectCollision(tInstanceRecord* pMRef, const tCollideInfo& ci, const tIntersectInfo& ii,
+                           float overlap);
     bool checkRailBodyCollisions();
-    bool checkHandplantCollisions(bool unknown);
-    bool isRailLandSuccess(tIntersectInfo& info);
-    void flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pressMode, const tIntersectInfo& info,
+    bool checkHandplantCollisions(bool isTransThrough);
+    bool isRailLandSuccess(tIntersectInfo& ti);
+    void flagEventLand(bool isPipe, eRailslideMode rsm, ePressMode pressMode, const tIntersectInfo& ti,
                        float speed);
-    void flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, const tCollideInfo& collide);
+    void flagEventWipeout(tAIAnimID wipeoutAnim, bool isPunch, eSurfaceType surf, const tCollideInfo& ci);
     void flagEventAddPoints(int points); // PSP name
-    void flagEventWorld(int event, float unknown); // PSP name
-    bool isRailBoardIntersect(const t4Vector& start, const t4Vector& end); // PSP name
-    bool checkForReset(bool force, eAutoReset reason);
-    void flagEventBoostPowerUp(float amount, int source);
-    void flagEventAddCollectible(int peak, int cash);
+    void flagEventWorld(int eventId, float arg); // PSP name
+    bool isRailBoardIntersect(const t4Vector& railPos, const t4Vector& railDir); // PSP name
+    bool checkForReset(bool isResetInput, eAutoReset forceAutoReset);
+    void flagEventBoostPowerUp(float powerUp, int powerSourceFlags);
+    void flagEventAddCollectible(int peakID, int money);
     void updateActiveLights();
     float getDistanceLeft() const;
     bool isPastFinishLine() const { return PostFinishSec >= 0.0f; }

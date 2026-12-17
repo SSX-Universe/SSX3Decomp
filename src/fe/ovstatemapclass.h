@@ -17,7 +17,7 @@ class cUIInput;
 class cOVState_MAP : public cOVState {
 public:
     cOVState_MAP() : cOVState(0, kOVSTATE_NULL) {} // never called; only #pragma implementation emits it
-    cOVState_MAP(cUIEngine* engine, tOVStateEnum id) : cOVState(engine, id) {}
+    cOVState_MAP(cUIEngine* pEngine, tOVStateEnum id) : cOVState(pEngine, id) {}
     virtual ~cOVState_MAP();
     virtual void onUpdate();
     void onCreateScreen();
@@ -27,18 +27,18 @@ public:
     void setupLocalSessionList();
     void setupMapPic();
     void onGainFocus(cUIState* pPrevState);
-    bool onGainTransition(bool gained);
-    void onInputAlways(cUIInput* input);
+    bool onGainTransition(bool bFirstTime);
+    void onInputAlways(cUIInput* pInput);
     void showIndicators();
     void setupScreenExit();
     void cleanupIndicators();
     void hideIndicators();
-    void setWidgetHiliteColor(cUIText* text, bool hilite);
-    void setWidgetUnHiliteColor(cUIText* text, bool hilite);
+    void setWidgetHiliteColor(cUIText* pText, bool unlocked);
+    void setWidgetUnHiliteColor(cUIText* pText, bool unlocked);
     void onMenuGainFocus(cUIGroup *);
-    virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
+    virtual void onWidgetEvent(cUIThing* pWidget, unsigned int Event);
     void onWidgetCreate(cUIThing *);
-    int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int value);
+    int onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index);
 
     /* 0x9C */ bool mbSessionUnlocked[8];   // PSP 0x90
     /* 0xBC */ bool mSessionPopupActive;    // PSP 0x98

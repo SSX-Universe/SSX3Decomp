@@ -16,8 +16,8 @@ public:
     // (#pragma implementation in inline/being_140680).
     virtual ~cBeing() {}
     virtual const t4Vector& getVelocity() const { return t4Vector::Zero; } // const: cRider overrides it
-    virtual bool isIntersecting(tInstanceRecord* instance) const { return false; } // PSP signature
-    virtual void applyBoost(const t4Vector& boost) {}
+    virtual bool isIntersecting(tInstanceRecord* inst) const { return false; } // PSP signature
+    virtual void applyBoost(const t4Vector& v) {}
     virtual const t4Vector& getPosition() { return t4Vector::Zero; }
     virtual const t4Matrix& getTransform() { return t4Matrix::Identity; }
     virtual int getAIIndex() const { return 0; }
@@ -27,9 +27,9 @@ public:
     virtual void transport(const t4Matrix& mat) {}
     virtual void resetToPath() {}
     virtual void initForMission(const t4Matrix& mat) {}
-    virtual void flagEventSpeedBoost(float seconds) {}
-    virtual void flagEventTrickBoost(float seconds) {}
-    virtual void flagEventTrickMultiplier(float multiplier) {}
+    virtual void flagEventSpeedBoost(float sec) {}
+    virtual void flagEventTrickBoost(float sec) {}
+    virtual void flagEventTrickMultiplier(float mult) {}
 };
 
 #endif /* AI_BEING_H */

@@ -244,9 +244,9 @@ void cOVState_HEAT_STANDINGS::onUpdate()
 
 INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__23cOVState_HEAT_STANDINGSP8cUIState);
 #ifdef SKIP_ASM
-void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
+void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* pPrevState)
 {
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
     cGameModeMan* modes = SSXApp->GameModeMan;
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -267,11 +267,11 @@ void cOVState_HEAT_STANDINGS::onGainFocus(cUIState* previous)
 INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__23cOVState_HEAT_STANDINGSP8cUIInput);
 #ifdef SKIP_ASM
 // With the overlay menu on its third item, the pad that pressed becomes the replay's pad.
-bool cOVState_HEAT_STANDINGS::onInputBegin(cUIInput* input)
+bool cOVState_HEAT_STANDINGS::onInputBegin(cUIInput* pInput)
 {
     cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("overlayMenu")));
     if (menu && menu->mScrollItemCurrent == 2) {
-        SSXApp->getGame()->getReplay()->setReplayPadNum(input->mPadNum);
+        SSXApp->getGame()->getReplay()->setReplayPadNum(pInput->mPadNum);
     }
     return false;
 }
@@ -279,9 +279,9 @@ bool cOVState_HEAT_STANDINGS::onInputBegin(cUIInput* input)
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__23cOVState_HEAT_STANDINGSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (event == cUIMenu::kONNEXT) {
+    if (Event == cUIMenu::kONNEXT) {
         return cUIThing::kDODEFAULT;
     }
     return cUIThing::kDONOTHING;
@@ -291,11 +291,11 @@ int cOVState_HEAT_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, uns
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__23cOVState_HEAT_STANDINGSP8cUIThingUi);
 #ifdef SKIP_ASM
 // Choosing an item hands its misc data to the overlay manager and moves on.
-void cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_HEAT_STANDINGS::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (thing && event == cUIState::kONNEXT) {
+    if (pWidget && Event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
-        cOVStateManager::mMiscData = thing->getMiscData();
+        cOVStateManager::mMiscData = pWidget->getMiscData();
     }
 }
 #endif
@@ -724,11 +724,11 @@ bool cOVState_FINAL_STANDINGS::onGainTransition(bool)
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetCreate__24cOVState_FINAL_STANDINGSP8cUIThing);
 #ifdef SKIP_ASM
 // In a single event, the overlay menu starts on its second item.
-void cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing* thing)
+void cOVState_FINAL_STANDINGS::onWidgetCreate(cUIThing* pWidget)
 {
-    if (thing->getHashName() == GetHashValue32("overlayMenu")) {
+    if (pWidget->getHashName() == GetHashValue32("overlayMenu")) {
         if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath() == kGAMEPATH_SINGLEEVENT) {
-            static_cast<cUIMenu*>(thing)->setSelectedByIndex(1);
+            static_cast<cUIMenu*>(pWidget)->setSelectedByIndex(1);
         }
     }
 }
@@ -740,10 +740,10 @@ INCLUDE_ASM("fe/ovstateeventresults", onGainFocus__24cOVState_FINAL_STANDINGSP8c
 #ifdef SKIP_ASM
 // Fades in the rider and time rows (both riders in a split-screen race that is not one of the single-rider
 // modes), then sets up the online chat window.
-void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* previous)
+void cOVState_FINAL_STANDINGS::onGainFocus(cUIState* pPrevState)
 {
     bool secondRider = false;
-    cUIState::onGainFocus(previous);
+    cUIState::onGainFocus(pPrevState);
     cBENewPlayerInterface* players =
         static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBE::getBE()->getInterface(kInt_Newrace);
@@ -841,14 +841,14 @@ void cOVState_FINAL_STANDINGS::onUpdate()
 INCLUDE_ASM("fe/ovstateeventresults", onInputBegin__24cOVState_FINAL_STANDINGSP8cUIInput);
 #ifdef SKIP_ASM
 // As the heat standings, plus: in a connected network game the left shoulder button opens overlay 0x28.
-bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* input)
+bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* pInput)
 {
     cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("overlayMenu")));
     if (menu && menu->mScrollItemCurrent == 2) {
-        SSXApp->getGame()->getReplay()->setReplayPadNum(input->mPadNum);
+        SSXApp->getGame()->getReplay()->setReplayPadNum(pInput->mPadNum);
     }
     if (static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network))->getIsNetworkGame() &&
-        cGameComm::mGameComm && cGameComm::mGameComm->mConnected && input->isLShift1()) {
+        cGameComm::mGameComm && cGameComm::mGameComm->mConnected && pInput->isLShift1()) {
         cOVStateManager::triggerOverlay(kOVSTATE_Unknown473248);
     }
     return false;
@@ -857,9 +857,9 @@ bool cOVState_FINAL_STANDINGS::onInputBegin(cUIInput* input)
 
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetMenu__24cOVState_FINAL_STANDINGSP7cUIMenuUiUi);
 #ifdef SKIP_ASM
-int cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int index)
+int cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu* pMenu, unsigned int Event, unsigned int index)
 {
-    if (event == cUIMenu::kONNEXT) {
+    if (Event == cUIMenu::kONNEXT) {
         return cUIThing::kDODEFAULT;
     }
     return cUIThing::kDONOTHING;
@@ -869,11 +869,11 @@ int cOVState_FINAL_STANDINGS::onWidgetMenu(cUIMenu* menu, unsigned int event, un
 INCLUDE_ASM("fe/ovstateeventresults", onWidgetEvent__24cOVState_FINAL_STANDINGSP8cUIThingUi);
 #ifdef SKIP_ASM
 // Choosing an item hands its misc data to the overlay manager and moves on.
-void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* thing, unsigned int event)
+void cOVState_FINAL_STANDINGS::onWidgetEvent(cUIThing* pWidget, unsigned int Event)
 {
-    if (thing && event == cUIState::kONNEXT) {
+    if (pWidget && Event == cUIState::kONNEXT) {
         cOVStateManager::setStatus(kOVSTATUS_GOTONEXT);
-        cOVStateManager::mMiscData = thing->getMiscData();
+        cOVStateManager::mMiscData = pWidget->getMiscData();
     }
 }
 #endif

@@ -25,9 +25,9 @@ int log2(int value)
 
 INCLUDE_ASM("movie/ps2/ps2videodriver", SSX_VD_create__4RCMPPQ24RCMP7DECODERPQ24RCMP5FRAMEP12cGraphicsMan12eGMDrawLayer);
 #ifdef SKIP_ASM
-RCMP::VIDEO_DRIVER* RCMP::SSX_VD_create(DECODER* decoder, FRAME* frame, cGraphicsMan* graphics, eGMDrawLayer layer)
+RCMP::VIDEO_DRIVER* RCMP::SSX_VD_create(DECODER* FramesDecoder, FRAME* FirstFrame, cGraphicsMan* pGraphicsMan, eGMDrawLayer DrawLayer)
 {
-    return new SSX_VD_PS2_SINGLE_BUFFERD(decoder, frame, graphics, layer);
+    return new SSX_VD_PS2_SINGLE_BUFFERD(FramesDecoder, FirstFrame, pGraphicsMan, DrawLayer);
 }
 #endif
 

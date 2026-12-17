@@ -5,8 +5,8 @@
 
 INCLUDE_ASM("ui/uivector", __9cUIVectorP9cUIScreenP8cUIThing);
 #ifdef SKIP_ASM
-cUIVector::cUIVector(cUIScreen* screen, cUIThing* parent)
-    : cUIThing(screen, parent)
+cUIVector::cUIVector(cUIScreen* pScreen, cUIThing* pParent)
+    : cUIThing(pScreen, pParent)
 {
     mpTriangles = 0;
     mpVertexColour = 0;
@@ -52,10 +52,10 @@ INCLUDE_ASM("ui/uivector", setUIData__9cUIVectorP13tUIBaseObject);
 #ifdef SKIP_ASM
 // Sets up the shape from its record: the flags, the triangle list after it and the vertex arrays. An unfilled
 // shape also gets line vertices.
-void cUIVector::setUIData(tUIBaseObject* data)
+void cUIVector::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
-    tUIVector* vector = static_cast<tUIVector*>(data);
+    cUIThing::setUIData(pUIBase);
+    tUIVector* vector = static_cast<tUIVector*>(pUIBase);
     mAttrVector.mFill = vector->mFlags & 1;
     mAttrVector.mLoop = vector->mFlags & 2;
     mAttrVector.mNumTriangles = vector->mNumTriangles;
@@ -88,7 +88,7 @@ INCLUDE_RODATA("ui/uivector", D_004940F8);
 INCLUDE_ASM("ui/uivector", setChannelData__9cUIVectorUsf);
 #ifdef SKIP_ASM
 // Channels from 21 up animate the vertices, nine per vertex: position, texture coordinates, then colour.
-void cUIVector::setChannelData(unsigned short channel, float value)
+void cUIVector::setChannelData(unsigned short channel, float data)
 {
     if (mpVertexPosition == 0) {
         return;
@@ -100,36 +100,36 @@ void cUIVector::setChannelData(unsigned short channel, float value)
             unsigned short component = channel % 9u;
             switch (component) {
             case 0:
-                mpVertexPosition[vertex].x = value;
+                mpVertexPosition[vertex].x = data;
                 break;
             case 1:
-                mpVertexPosition[vertex].y = value;
+                mpVertexPosition[vertex].y = data;
                 break;
             case 2:
-                mpVertexPosition[vertex].z = value;
+                mpVertexPosition[vertex].z = data;
                 break;
             case 3:
-                mpUV[vertex].x = value;
+                mpUV[vertex].x = data;
                 break;
             case 4:
-                mpUV[vertex].y = value;
+                mpUV[vertex].y = data;
                 break;
             case 5:
-                mpVertexColour[vertex].A = value;
+                mpVertexColour[vertex].A = data;
                 break;
             case 6:
-                mpVertexColour[vertex].R = value;
+                mpVertexColour[vertex].R = data;
                 break;
             case 7:
-                mpVertexColour[vertex].G = value;
+                mpVertexColour[vertex].G = data;
                 break;
             case 8:
-                mpVertexColour[vertex].B = value;
+                mpVertexColour[vertex].B = data;
                 break;
             }
         }
     } else {
-        cUIThing::setChannelData(channel, value);
+        cUIThing::setChannelData(channel, data);
     }
 }
 #endif
@@ -137,14 +137,14 @@ void cUIVector::setChannelData(unsigned short channel, float value)
 INCLUDE_ASM("ui/uivector", setChannelDataKCP__9cUIVectorUiPs);
 #ifdef SKIP_ASM
 // setChannelData for a keyframe packet's (channel, value) pairs.
-void cUIVector::setChannelDataKCP(unsigned int numChannels, short* data)
+void cUIVector::setChannelDataKCP(unsigned int NumChannels, short* pPtr)
 {
     if (mpVertexPosition == 0) {
         return;
     }
-    for (unsigned int i = 0; i < numChannels; i++, data += 2) {
-        float value = data[1];
-        int channel = data[0];
+    for (unsigned int i = 0; i < NumChannels; i++, pPtr += 2) {
+        float value = pPtr[1];
+        int channel = pPtr[0];
         if (channel >= 21) {
             channel -= 21;
             unsigned short vertex = channel / 9;
@@ -261,10 +261,10 @@ void cUIVector::render2D(float x, float y)
 
 INCLUDE_ASM("ui/uivector", update__9cUIVectorUs);
 #ifdef SKIP_ASM
-void cUIVector::update(unsigned short ev)
+void cUIVector::update(unsigned short FrameNum)
 {
     if (mpAnim != 0) {
-        mpAnim->updateThing(this, mAnimPlaybackStatus, ev);
+        mpAnim->updateThing(this, mAnimPlaybackStatus, FrameNum);
         mpAnim->updateFrame(mAnimPlaybackStatus);
     }
 }
@@ -273,14 +273,14 @@ void cUIVector::update(unsigned short ev)
 INCLUDE_ASM("ui/uivector", getSize__9cUIVectorR8t3Vector);
 #ifdef SKIP_ASM
 // The width and height of the vertices' bounding box.
-void cUIVector::getSize(t3Vector& size)
+void cUIVector::getSize(t3Vector& Size)
 {
     if (mpVertexPosition != 0) {
         float minX = 1000.0f;
         float maxX = -1000.0f;
         float minY = 1000.0f;
         float maxY = -1000.0f;
-        size = t3Vector::Zero;
+        Size = t3Vector::Zero;
         for (unsigned int i = 0; i < mAttrVector.mNumVertices; i++) {
             if (mpVertexPosition[i].x < minX) {
                 minX = mpVertexPosition[i].x;
@@ -295,8 +295,8 @@ void cUIVector::getSize(t3Vector& size)
                 maxY = mpVertexPosition[i].y;
             }
         }
-        size.x = maxX - minX;
-        size.y = maxY - minY;
+        Size.x = maxX - minX;
+        Size.y = maxY - minY;
     }
 }
 #endif
@@ -304,18 +304,18 @@ void cUIVector::getSize(t3Vector& size)
 INCLUDE_ASM("ui/uivector", setSize__9cUIVectorRC8t3Vector);
 #ifdef SKIP_ASM
 // A four-vertex shape is rebuilt as a rectangle of the new size, keeping vertex 0.
-void cUIVector::setSize(const t3Vector& size)
+void cUIVector::setSize(const t3Vector& vec)
 {
     if (mAttrVector.mNumVertices == 4) {
         for (signed char i = 1; i < 4; i++) {
             mpVertexPosition[i] = mpVertexPosition[0];
         }
-        mpVertexPosition[1].x += size.x;
-        mpVertexPosition[3].y += size.y;
-        mpVertexPosition[2].x += size.x;
-        mpVertexPosition[2].y += size.y;
+        mpVertexPosition[1].x += vec.x;
+        mpVertexPosition[3].y += vec.y;
+        mpVertexPosition[2].x += vec.x;
+        mpVertexPosition[2].y += vec.y;
     }
-    mSize = size;
+    mSize = vec;
 }
 #endif
 

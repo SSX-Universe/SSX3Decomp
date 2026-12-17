@@ -30,7 +30,7 @@ INCLUDE_ASM("ui/uitext", __7cUITextP9cUIScreenP8cUIThing);
 // The colour new text widgets start with, static and disabled (PSP name).
 extern tARGB gStaticColour;
 
-cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
+cUIText::cUIText(cUIScreen* pState, cUIThing* pParent) : cUIThing(pState, pParent)
 {
     mNumLines = 0;
     mpLineOffset = 0;
@@ -45,10 +45,10 @@ cUIText::cUIText(cUIScreen* screen, cUIThing* parent) : cUIThing(screen, parent)
 
 INCLUDE_ASM("ui/uitext", setUIData__7cUITextP13tUIBaseObject);
 #ifdef SKIP_ASM
-void cUIText::setUIData(tUIBaseObject* data)
+void cUIText::setUIData(tUIBaseObject* pUIBase)
 {
-    cUIThing::setUIData(data);
-    tUIText* textData = static_cast<tUIText*>(data);
+    cUIThing::setUIData(pUIBase);
+    tUIText* textData = static_cast<tUIText*>(pUIBase);
     setFontIndex(textData->mFontID);
     setShadow(textData->mBools1 & 1);
     setUnicodeStringByID(textData->mStringID);
@@ -103,7 +103,7 @@ INCLUDE_ASM("ui/uitext", render2D__7cUITextff);
 #ifdef SKIP_ASM
 extern unsigned short gpUINumChars[];
 extern t2Vector kDefaultShadowOffset;
-void usprintf(unsigned short* dest, const char* format, ...);
+void usprintf(unsigned short* s, const char* fmt, ...);
 
 // Draws the text at its position plus the parent's offset, one line at a time. Lines that don't fit are cut
 // short with "..." when the ellipses flag is set.
@@ -216,24 +216,24 @@ char cUIText::getNumTextLines()
         return 0;
     }
     int lines = 1;
-    unsigned short* c = mpString;
-    while (*c)
+    unsigned short* pText = mpString;
+    while (*pText)
     {
-        unsigned short c0 = c[0];
-        unsigned short c1 = c[1];
+        unsigned short c0 = pText[0];
+        unsigned short c1 = pText[1];
         if (c0 == gUSTRBackSlash && c1 == gUSTRBackSlash)
         {
-            c += 2;
+            pText += 2;
             lines++;
         }
         else if (c0 == '\r')
         {
-            c++;
+            pText++;
             lines++;
         }
         else
         {
-            c++;
+            pText++;
         }
     }
     return lines;
@@ -266,24 +266,24 @@ const unsigned short* cUIText::getUnicodeString() const
 
 INCLUDE_ASM("ui/uitext", setAsciiString__7cUITextPCc);
 #ifdef SKIP_ASM
-void cUIText::setAsciiString(const char* string)
+void cUIText::setAsciiString(const char* pAscii)
 {
     mStringID = 0;
-    setAsciiStringPrivate(string);
+    setAsciiStringPrivate(pAscii);
 }
 #endif
 
 INCLUDE_ASM("ui/uitext", setAsciiStringPrivate__7cUITextPCc);
 #ifdef SKIP_ASM
-void cUIText::setAsciiStringPrivate(const char* string)
+void cUIText::setAsciiStringPrivate(const char* pAscii)
 {
     setCached(true);
     setUnicode(false);
-    int length = strlen(string) + 1;
+    int length = strlen(pAscii) + 1;
     if (length < 0x200)
     {
         unsigned short unicode[512];
-        UIAsciiToUnicode(unicode, string);
+        UIAsciiToUnicode(unicode, pAscii);
         setUnicodeStringPrivate(unicode);
     }
 }
@@ -292,17 +292,17 @@ void cUIText::setAsciiStringPrivate(const char* string)
 INCLUDE_ASM("ui/uitext", setUnicodeStringWrap__7cUITextPCUs);
 #ifdef SKIP_ASM
 // Breaks the string at spaces so each line fits the widget's width. Two backslashes already end a line.
-void cUIText::setUnicodeStringWrap(const unsigned short* string)
+void cUIText::setUnicodeStringWrap(const unsigned short* pString)
 {
     setCached(true);
     cFont* font = getFont();
     if (font) {
-        int length = USTR_length(string);
+        int length = USTR_length(pString);
         int lastSpace = -1;
         float width = 0.0f;
         int i = 0;
         unsigned short* text = new ("UITEXTTEMP", 0x100, 0) unsigned short[length + 1];
-        USTR_copy(text, string);
+        USTR_copy(text, pString);
         while (i < length) {
             if (text[i] == gUSTRBackSlash && text[i + 1] == gUSTRBackSlash) {
                 lastSpace = -1;
@@ -330,29 +330,29 @@ void cUIText::setUnicodeStringWrap(const unsigned short* string)
 
 INCLUDE_ASM("ui/uitext", setUnicodeString__7cUITextPCUs);
 #ifdef SKIP_ASM
-void cUIText::setUnicodeString(const unsigned short* string)
+void cUIText::setUnicodeString(const unsigned short* pString)
 {
     mStringID = 0;
-    setUnicodeStringPrivate(string);
+    setUnicodeStringPrivate(pString);
 }
 #endif
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringPrivate__7cUITextPCUs);
 #ifdef SKIP_ASM
 // Copies the string and splits it into lines at the line breaks.
-void cUIText::setUnicodeStringPrivate(const unsigned short* string)
+void cUIText::setUnicodeStringPrivate(const unsigned short* pString)
 {
     setCached(true);
     setUnicode(true);
     deleteText();
 
-    int length = USTR_length(string);
+    int length = USTR_length(pString);
     if (length > 800) {
         return;
     }
     mStringSize = length + 1;
     mpString = new ("UITextUStr", 0x100, 0) unsigned short[length + 1];
-    USTR_copy(mpString, string);
+    USTR_copy(mpString, pString);
 
     mNumLines = getNumTextLines();
     if (mNumLines > 1) {
@@ -383,9 +383,9 @@ void cUIText::setUnicodeStringPrivate(const unsigned short* string)
 
 INCLUDE_ASM("ui/uitext", setUnicodeStringByID__7cUITextUi);
 #ifdef SKIP_ASM
-void cUIText::setUnicodeStringByID(unsigned int stringID)
+void cUIText::setUnicodeStringByID(unsigned int hashname)
 {
-    mStringID = stringID;
+    mStringID = hashname;
     setCached(false);
 }
 #endif

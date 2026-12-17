@@ -6,16 +6,16 @@
 
 INCLUDE_ASM("intersect/worldsphtree", __13cWorldSphTreeP12bxSphereTreeb);
 #ifdef SKIP_ASM
-cWorldSphTree::cWorldSphTree(bxSphereTree* tree, bool isLow)
+cWorldSphTree::cWorldSphTree(bxSphereTree* ast, bool isLow)
 {
     if (isLow) {
         mPrecision = kIntPrecision_Low;
     } else {
         mPrecision = kIntPrecision_Med;
     }
-    st = origSt = tree;
-    t4Vector center = tree->transCenter;
-    float radius = tree->GetRadius();
+    st = origSt = ast;
+    t4Vector center = ast->transCenter;
+    float radius = ast->GetRadius();
     t4Vector corner;
     corner.x = center.x + radius;
     corner.y = center.y + radius;
@@ -52,18 +52,18 @@ INCLUDE_RODATA("intersect/worldsphtree", _vt$13cWorldSphTree);
 
 INCLUDE_ASM("intersect/worldsphtree", IsInBoxTransformed__C13cWorldSphTreeRC8t3VectorT1);
 #ifdef SKIP_ASM
-bool cWorldSphTree::IsInBoxTransformed(const t3Vector& lo, const t3Vector& hi) const
+bool cWorldSphTree::IsInBoxTransformed(const t3Vector& bMin, const t3Vector& bMax) const
 {
     t4Vector extent(st->GetRadius(), st->GetRadius(), st->GetRadius(), 0.0f);
     t4Vector max = st->transCenter + extent;
     t4Vector min = st->transCenter - extent;
-    if ((lo.x > max.x && min.x < lo.x) || (hi.x < max.x && hi.x < min.x)) {
+    if ((bMin.x > max.x && min.x < bMin.x) || (bMax.x < max.x && bMax.x < min.x)) {
         return false;
     }
-    if ((lo.y > max.y && min.y < lo.y) || (hi.y < max.y && hi.y < min.y)) {
+    if ((bMin.y > max.y && min.y < bMin.y) || (bMax.y < max.y && bMax.y < min.y)) {
         return false;
     }
-    if ((lo.z > max.z && min.z < lo.z) || (hi.z < max.z && hi.z < min.z)) {
+    if ((bMin.z > max.z && min.z < bMin.z) || (bMax.z < max.z && bMax.z < min.z)) {
         return false;
     }
     return true;
@@ -82,11 +82,11 @@ float cWorldSphTree::GetIdealParam() const
 INCLUDE_ASM("intersect/worldsphtree", Transform__13cWorldSphTreeRC8t4Matrixf);
 #ifdef SKIP_ASM
 // Transforms a local copy of the tree and uses that from now on.
-void cWorldSphTree::Transform(const t4Matrix& matrix, float scale)
+void cWorldSphTree::Transform(const t4Matrix& mat, float scale)
 {
     *localTree = *st;
     st = localTree;
-    localTree->TransformRel(matrix, scale);
+    localTree->TransformRel(mat, scale);
     isTransformed = true;
 }
 #endif
@@ -102,14 +102,14 @@ void cWorldSphTree::UnTransform()
 
 INCLUDE_ASM("intersect/worldsphtree", IsTriInt__C13cWorldSphTreeRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldSphTree::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
-                             t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldSphTree::IsTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                             t4Vector& ipos, t4Vector& inorm, float& param) const
 {
     t4Vector offset;
-    bool hit = st->IsTriCollision(p0, p1, p2, normal, offset, point);
+    bool hit = st->IsTriCollision(a, b, c, n, offset, ipos);
     if (hit) {
-        t = ~offset;
-        hitNormal = offset / t;
+        param = ~offset;
+        inorm = offset / param;
     }
     return hit;
 }
@@ -117,14 +117,14 @@ bool cWorldSphTree::IsTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vec
 
 INCLUDE_ASM("intersect/worldsphtree", Is2SidedTriInt__C13cWorldSphTreeRC8t4VectorN31R8t4VectorT5Rf);
 #ifdef SKIP_ASM
-bool cWorldSphTree::Is2SidedTriInt(const t4Vector& p0, const t4Vector& p1, const t4Vector& p2, const t4Vector& normal,
-                                   t4Vector& point, t4Vector& hitNormal, float& t) const
+bool cWorldSphTree::Is2SidedTriInt(const t4Vector& a, const t4Vector& b, const t4Vector& c, const t4Vector& n,
+                                   t4Vector& ipos, t4Vector& inorm, float& param) const
 {
     t4Vector offset;
-    bool hit = st->Is2SidedTriCollision(p0, p1, p2, normal, offset, point);
+    bool hit = st->Is2SidedTriCollision(a, b, c, n, offset, ipos);
     if (hit) {
-        t = ~offset;
-        hitNormal = offset / t;
+        param = ~offset;
+        inorm = offset / param;
     }
     return hit;
 }

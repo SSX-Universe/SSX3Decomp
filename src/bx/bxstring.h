@@ -20,21 +20,21 @@ struct tStringData {
 class cBXString {
 public:
     cBXString() { Str = const_cast<char*>(EmptyString); }
-    cBXString(const cBXString& other);
-    cBXString(const char* str);
+    cBXString(const cBXString& src);
+    cBXString(const char* src);
     cBXString(const char* str, unsigned int length);
     cBXString(char ch, int repeat);
     ~cBXString();
 
-    const cBXString& operator=(const cBXString& other);
+    const cBXString& operator=(const cBXString& src);
     const cBXString& operator=(const char* str);
     const cBXString& operator=(char ch);
-    void assignCopy(int length, const char* str);
+    void assignCopy(int len, const char* src);
     const cBXString& operator+=(const char* str);
     const cBXString& operator+=(char ch);
     const cBXString& operator+=(const cBXString& string);
     void concatInPlace(int length, const char* str);
-    void concatCopy(int length1, const char* str1, int length2, const char* str2);
+    void concatCopy(int len1, const char* src1, int len2, const char* src2);
     int find(char ch, int start) const;
     int find(const char* str, int start) const;
     int reverseFind(char ch) const;
@@ -64,12 +64,12 @@ public:
     void setAt(int index, char ch);
     void trimRight();
     void trimLeft();
-    void allocBeforeWrite(int length);
+    void allocBeforeWrite(int nLen);
     void release();
-    void allocBuffer(int length);
-    void allocCopy(cBXString& dest, int copyLength, int copyIndex, int extraLength) const;
-    char* getBuffer(int length);
-    void releaseBuffer(int length);
+    void allocBuffer(int len);
+    void allocCopy(cBXString& dest, int len, int start, int extra) const;
+    char* getBuffer(int minlen);
+    void releaseBuffer(int newlen);
     // These four have no PSP symbols (unused there); the names are MFC CString's, which this class follows.
     char* getBufferSetLength(int length);
     void freeExtra();
@@ -82,7 +82,7 @@ public:
 };
 
 cBXString operator+(const char* str, const cBXString& string);
-cBXString operator+(const cBXString& string, const char* str);
+cBXString operator+(const cBXString& str, const char* src);
 cBXString operator+(const cBXString& string1, const cBXString& string2);
 cBXString operator+(const cBXString& string, char ch);
 cBXString operator+(char ch, const cBXString& string);
