@@ -968,7 +968,7 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-/* 92.15% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
+/* 92.30% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
    iSPCH_CheckFrequency are inlined here from their real definitions, which are public inline functions: gcc defers
    those to the end of the file, so their out-of-line copies come last in retail and nothing calls them. */
 
@@ -1098,7 +1098,6 @@ int iSPCH_ChooseSentence(int* data) {
     int filterLength = 0;
     UnkEventRec* rec;
     int mode;
-    int ok;
     int i = 0;
 
     key = *(EventSpec*)data;
@@ -1126,16 +1125,15 @@ int iSPCH_ChooseSentence(int* data) {
         result = -1;
         goto end;
     }
-    ok = 1;
     hasContext = VoxEvent_GetNumContexts(rec);
     if (hasContext) {
         mask = iSPCH_MakeValidParmsMask(rec, (unsigned int*)data);
     }
-    if (ok) {
+    {
         unsigned short* offsets = rec->index;
 
         result = 0;
-        while (1) {
+        while (i < n) {
             int index = order[i];
             unsigned char* sentence;
             int pass = 1;
@@ -1165,7 +1163,7 @@ int iSPCH_ChooseSentence(int* data) {
                 }
             }
             i++;
-            if (result != 0 || i >= n) {
+            if (result != 0) {
                 break;
             }
         }
