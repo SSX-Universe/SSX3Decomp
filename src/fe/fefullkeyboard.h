@@ -108,6 +108,14 @@ enum eScreenFullKeyboard {
 };
 
 // The on-screen full keyboard. Only the members used by decompiled code are declared.
+// The way the keyboard cursor last moved (PSP names).
+enum eMovementDirection {
+    eMovementDirection_Up = 0,
+    eMovementDirection_Down = 1,
+    eMovementDirection_Left = 2,
+    eMovementDirection_Right = 3,
+};
+
 class cKeyboardPopup : public cUIState {
 public:
     cKeyboardPopup() : cUIState(0, 0) { miMaxCharacters = 63; } // never called; only #pragma implementation emits it

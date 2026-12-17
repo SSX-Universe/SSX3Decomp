@@ -160,7 +160,7 @@ void cFEOptionsCredits::onRender2D()
             tARGB headerColour(1.0f, 1.0f, 1.0f, 1.0f);
             tARGB colour = Unknown5C->mColour;
             bool iconShown = false;
-            cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
+            cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY6);
             char lineHeight = static_cast<int>(lineScale * charHeight) + 3;
             int firstLine = mScrollPos / lineHeight;
             int offset = mScrollPos % lineHeight;

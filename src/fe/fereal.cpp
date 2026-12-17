@@ -533,11 +533,11 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
             return new ("cFEStateOnlineMainMenu", 0, 0) cFEStateOnlineMainMenu(mpEngine);
         }
         switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
-        case 1:
+        case kGAMEPATH_SINGLEEVENT:
             return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
-        case 0:
+        case kGAMEPATH_WORLDCIRCUIT:
             return new ("cFEStateMainMenu", 0, 0) cFEStateMainMenu(mpEngine);
-        case 2:
+        case kGAMEPATH_MULTIPLAYER:
             if (state->mUserNum == 1) {
                 return new ("cFEStateCharSetup", 0, 0) cFEStateCharSetup(mpEngine, 0);
             }
@@ -563,10 +563,10 @@ cUIState* cFECustom::getPrevState(cUIState* state, int id)
         return new ("cFEStateAudioOptions", 0, 0) cFEStateAudioOptions(mpEngine, state->mUserNum, gInLodge);
     case 19:
         switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGamePath()) {
-        case 0:
-        case 1:
+        case kGAMEPATH_WORLDCIRCUIT:
+        case kGAMEPATH_SINGLEEVENT:
             return new ("cFEStateCharSetup", 0, 0) cFEStateCharSetup(mpEngine, 0);
-        case 2:
+        case kGAMEPATH_MULTIPLAYER:
             return new ("cFEStateCharSetup", 0, 0) cFEStateCharSetup(mpEngine, 1);
         }
         break;
@@ -825,7 +825,7 @@ bool cRealFE::render()
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, width, height, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_GAME);
         tBxVertex vertices[4];
         for (int i = 0; i < 4; i++) {
             vertices[i].a = 128;
@@ -868,7 +868,7 @@ bool cRealFE::render()
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetDepthMask(0);
     cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY6);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     mpUIEngine->render3D();
     mRiders.render();

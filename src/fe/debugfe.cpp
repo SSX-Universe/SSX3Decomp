@@ -453,12 +453,12 @@ void cBackgroundMan::renderImage()
         cGraphicsMan::TheGraphicsMan->PushViewport();
         cGraphicsMan::TheGraphicsMan->PushView();
         cGraphicsMan::TheGraphicsMan->PushDrawState();
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_GAME);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_GAME);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
         // PSP tBxVertex; tBxVertex has its layout.
@@ -482,7 +482,7 @@ void cBackgroundMan::renderImage()
         verts[3].p = t4Vector(640.0f, 480.0f, 0.0f, 1.0f);
         verts[3].u = 1.0f;
         verts[3].v = 1.0f;
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY9);
         cGraphicsMan::TheGraphicsMan->SetTexture(mpiImageTID[miActiveImage], 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         cGraphicsMan::TheGraphicsMan->PopDrawState();
@@ -2134,7 +2134,7 @@ bool cDebugFE::render()
         cGraphicsMan::TheGraphicsMan->SetBlendMode(5); // GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA
         cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
         HeartBeat.draw(ParticleTID);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_GAME);
         ActiveScreen->draw();
     }
     cGraphicsMan::TheGraphicsMan->DrawFrame();

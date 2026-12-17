@@ -84,7 +84,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
     hideObjSafe("tab_qualifier");
     hideObjSafe("tab_semifinal");
     hideObjSafe("tab_final");
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         switch (heat) {
         case 0:
         case 1:
@@ -100,7 +100,7 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
         hideObjSafe("title");
     } else {
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
-        if (race->getGamePath() == 2) { // an eBEGamePath value
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
             text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
         } else {
             text->setUnicodeStringByID(GetHashValue32("kT_CMNStateQuickPlay"));
@@ -123,10 +123,10 @@ void cOVState_HEAT_PREEVENT::onCreateScreen()
         sprintf(name, "rider%d", i + 1);
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
         if (i < numRiders) {
-            if (race->getGamePath() == 2 && i == human0) { // an eBEGamePath value
+            if (race->getGamePath() == kGAMEPATH_MULTIPLAYER && i == human0) { // an eBEGamePath value
                 sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->getUserName(i));
                 text->setAsciiString(buf);
-            } else if (race->getGamePath() == 2 && i == human1) {
+            } else if (race->getGamePath() == kGAMEPATH_MULTIPLAYER && i == human1) {
                 sprintf(buf, "%s (%s)", character->getShortNameByCharacter(chr, alt), player->getUserName(i));
                 text->setAsciiString(buf);
             } else {
@@ -157,7 +157,7 @@ void cOVState_HEAT_PREEVENT::onGainFocus(cUIState* previous)
     char name[0x20];
     sprintf(name, "rider%d", player->getHumanRider(false) + 1);
     triggerTextFade(name, "@TextPulseWhiteOrange");
-    if (race->getGamePath() == 2) { // an eBEGamePath value
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
         sprintf(name, "rider%d", player->getHumanRider(true) + 1);
         triggerTextFade(name, "@TextPulseWhiteOrange");
     }
@@ -224,13 +224,13 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
     strcpy(location, race->getLocationName());
     unsigned short* caps = 0;
     switch (race->getGameMode()) {
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
         break;
     }
@@ -239,7 +239,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
 
     cUIText* objective1 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("objText1")));
     cUIText* objective2 = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("objText2")));
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         if (heat == 1) {
             objective1->setUnicodeStringByID(GetHashValue32("kT_FSOBJ2HeatsQF"));
             objective2->setUnicodeStringByID(GetHashValue32("kT_FSOBJHeatsGrandTtl"));
@@ -263,9 +263,9 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
         }
     } else {
         objective1->setUnicodeStringByID(GetHashValue32("kT_OVRCMNPlaceTop3Medal"));
-        if (race->getGamePath() == 2) { // an eBEGamePath value
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
             objective2->setVisible(false);
-        } else if (race->getGameMode() == 1) {
+        } else if (race->getGameMode() == kGAMEMODE_SLOPESTYLE) {
             objective2->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointAndMulti"));
         } else {
             objective2->setUnicodeStringByID(GetHashValue32("kT_OVRCMNCollPointIcons"));
@@ -275,7 +275,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
     hideObjSafe("heat1_tab");
     hideObjSafe("heat2_tab");
     hideObjSafe("finalheat_tab");
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         switch (heat) {
         case 0:
         case 1:
@@ -291,7 +291,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
         hideObjSafe("title");
     } else {
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title")));
-        if (race->getGamePath() == 2) { // an eBEGamePath value
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
             text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
         } else {
             text->setUnicodeStringByID(GetHashValue32("kT_CMNStateQuickPlay"));
@@ -299,7 +299,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("heat1")));
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         if (heat >= 3) {
             text->setUnicodeStringByID(GetHashValue32("kT_OVRCMNScoreColon"));
         } else {
@@ -342,7 +342,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
 
         sprintf(name, "run_2.%d", i);
         cell = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-        if (race->getGamePath() == 0 && heat == 2) {
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT && heat == 2) {
             sprintf(number, "%d", gameModeMan->getHeatScore(rider, 1));
             cell->setAsciiString(number);
             sprintf(totalName, "total_%d", i);
@@ -361,7 +361,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
     text->setAsciiString(character->getShortNameByCharacter(charID, player->getRiderCheatCharID(human)));
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("p0run1")));
-    if (race->getGamePath() == 0 && heat == 2) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT && heat == 2) {
         int first = gameModeMan->getHeatScore(player->getHumanRider(false), 0);
         sprintf(name, "%d", first);
         text->setAsciiString(name);
@@ -370,7 +370,7 @@ void cOVState_FREESTYLE_PREEVENT::onCreateScreen()
     }
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("p1rider")));
-    if (race->getGamePath() == 2) { // an eBEGamePath value
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
         human = player->getHumanRider(true);
         charID = player->getRiderCharID(human);
         text->setAsciiString(character->getShortNameByCharacter(charID, player->getRiderCheatCharID(human)));
@@ -401,7 +401,7 @@ void cOVState_FREESTYLE_PREEVENT::onGainFocus(cUIState* previous)
     } else {
         triggerTextFade("p0run1", "@TextPulseWhiteOrange");
     }
-    if (race->getGamePath() == 2) { // an eBEGamePath value
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
         triggerTextFade("p1rider", "@TextPulseWhiteOrange");
         triggerTextFade("p1dashes", "@TextPulseWhiteOrange");
     }
@@ -451,16 +451,16 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
     strcpy(location, race->getLocationName());
     unsigned short* caps = 0;
     switch (race->getGameMode()) {
-    case 5:
+    case kGAMEMODE_TIMECHALLENGE:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
         break;
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         caps = SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
         break;
     }
@@ -473,7 +473,7 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
     text->setUnicodeString(line);
 
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("name")));
-    if (race->getGamePath() == 2) { // an eBEGamePath value
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
         text->setAsciiString(player->getUserName(0));
     } else {
         text->setAsciiString(character->getShortName(player->getHumanRider(false)));
@@ -497,7 +497,7 @@ void cOVState_MULTIFREESTYLE_PREEVENT::onCreateScreen()
     text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("title1")));
     text->setUnicodeStringByID(GetHashValue32("kT_CMNStateMultiPlay"));
 
-    if (race->getGamePath() == 2) { // an eBEGamePath value
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) { // an eBEGamePath value
         strcpy(riderName, player->getUserName(1));
     } else {
         strcpy(riderName, character->getShortName(player->getHumanRider(true)));
@@ -874,8 +874,8 @@ bool cOVState_RIVAL_PREEVENT::onGainTransition(bool gained)
             sprintf(text, title, label, number);
             thing->setUnicodeStringWrap(text);
             objective1->setUnicodeStringByID(GetHashValue32("kT_HELPRaceToBottom"));
-            if (event == kGAMEEVENT_TIME_PEAK3 || (event == kGAMEEVENT_TIME_PEAK2 && !reward->isPeakLocked(0, 2)) ||
-                (event == kGAMEEVENT_TIME_PEAK1 && !reward->isPeakLocked(0, 1))) {
+            if (event == kGAMEEVENT_TIME_PEAK3 || (event == kGAMEEVENT_TIME_PEAK2 && !reward->isPeakLocked(0, kPEAK_3)) ||
+                (event == kGAMEEVENT_TIME_PEAK1 && !reward->isPeakLocked(0, kPEAK_2))) {
                 objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedTime"));
             } else {
                 objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedTimePass"));
@@ -892,8 +892,8 @@ bool cOVState_RIVAL_PREEVENT::onGainTransition(bool gained)
             static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("timescoretobeat")))
                 ->setUnicodeStringWrap(number);
             objective1->setUnicodeStringByID(GetHashValue32("kT_HELPMakeWayDnSlope"));
-            if (event == kGAMEEVENT_POINTS_PEAK3 || (event == kGAMEEVENT_POINTS_PEAK2 && !reward->isPeakLocked(0, 2)) ||
-                (event == kGAMEEVENT_POINTS_PEAK1 && !reward->isPeakLocked(0, 1))) {
+            if (event == kGAMEEVENT_POINTS_PEAK3 || (event == kGAMEEVENT_POINTS_PEAK2 && !reward->isPeakLocked(0, kPEAK_3)) ||
+                (event == kGAMEEVENT_POINTS_PEAK1 && !reward->isPeakLocked(0, kPEAK_2))) {
                 objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedScore"));
             } else {
                 objective2->setUnicodeStringByID(GetHashValue32("kT_HELPBeatPostedScorePass"));

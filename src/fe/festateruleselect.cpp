@@ -245,27 +245,27 @@ void cFEStateRuleSelect::onCreateScreen()
     int numRules = 0;
     mpGameEventMapping = 0;
     switch (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getGameEvent()) {
-    case 0:
+    case kGAMEEVENT_RACE:
         numRules = 11;
         mpGameEventMapping = kRaceRuleRows;
         break;
-    case 1:
+    case kGAMEEVENT_SLOPESTYLE:
         numRules = 10;
         mpGameEventMapping = kSlopestyleRuleRows;
         break;
-    case 3:
+    case kGAMEEVENT_BIGAIR:
         numRules = 8;
         mpGameEventMapping = kBigAirRuleRows;
         break;
-    case 2:
+    case kGAMEEVENT_SUPERPIPE:
         numRules = 8;
         mpGameEventMapping = kSuperpipeRuleRows;
         break;
-    case 4:
+    case kGAMEEVENT_RIVALTIME:
         numRules = 11;
         mpGameEventMapping = kRivalTimeRuleRows;
         break;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         numRules = 8;
         mpGameEventMapping = kRivalPointsRuleRows;
         break;
@@ -1077,7 +1077,7 @@ void cFEStateBraggingRights::onWidgetEvent(cUIThing* widget, unsigned int event)
         bool online = gFEPath == 1;
         if (online) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNCancelChallenge"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));

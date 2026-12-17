@@ -677,7 +677,7 @@ void cFEStateCreateStep1::onAccountMemPopupEvent(cUIState* popup, unsigned int e
         if (Unknown6E8) {
             cFEStateNet::onPopupEvent(popup, event);
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204SaveAccount"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -722,7 +722,7 @@ int cFEStateCreateStep1::onNetEvent(int event, void* data)
 {
     if (event == 0xCE) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(2);
+        popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204SaveAccount"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -916,7 +916,7 @@ bool cFEStateCreateStep1::validateEmail()
     int length = strlen(mpAccount->Mail);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -925,7 +925,7 @@ bool cFEStateCreateStep1::validateEmail()
     }
     if (length < 7) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -933,7 +933,7 @@ bool cFEStateCreateStep1::validateEmail()
         valid = false;
     } else if (!isEmailValid(mpAccount->Mail)) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailInvalid"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -971,7 +971,7 @@ bool cFEStateCreateStep1::validateAccountName()
     int length = strlen(mpAccount->Name);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -979,7 +979,7 @@ bool cFEStateCreateStep1::validateAccountName()
         valid = false;
     } else if (length < 4 || length > 16) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -987,7 +987,7 @@ bool cFEStateCreateStep1::validateAccountName()
         valid = false;
     } else if (mpAccount->Name[0] >= '1' && mpAccount->Name[0] <= '8') {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -998,7 +998,7 @@ bool cFEStateCreateStep1::validateAccountName()
             char c = mpAccount->Name[i];
             if (c != ' ' && !isInRange(c, '0', '9') && !isInRange(c, 'a', 'z') && !isInRange(c, 'A', 'Z')) {
                 cScreenPopup* popup = createPopup();
-                popup->info.setPopupType(1);
+                popup->info.setPopupType(ePopupType_1Option);
                 popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameInvalid"));
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
                 popup->info.miMiscData = 0x80D;
@@ -1032,7 +1032,7 @@ bool cFEStateCreateStep1::validatePassword()
     int length = strlen(mpAccount->Password);
     if (length == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1040,7 +1040,7 @@ bool cFEStateCreateStep1::validatePassword()
         valid = false;
     } else if (length < 4 || length > 16) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1048,7 +1048,7 @@ bool cFEStateCreateStep1::validatePassword()
         valid = false;
     } else if (strcmp(mpAccount->Password, mpAccount->ConfirmPassword) != 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMatch"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1126,7 +1126,7 @@ void cFEStateCreateStep1::submitChanges()
         gotoState(new ("cFEStateSelectPersona", 0, 0) cFEStateSelectPersona(getEngine()));
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP210EditingAccount");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x81D;
@@ -1291,7 +1291,7 @@ INCLUDE_ASM("fe/festatenetcreate", submitAccount__19cFEStateCreateStep2i);
 void cFEStateCreateStep2::submitAccount(int unknown)
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
     popup->info.mtMessage.eType = 3;
     popup->info.setReceivePrevCommand(false);
@@ -1362,7 +1362,7 @@ int cFEStateCreateStep2::onNetEvent(int event, void* data)
         break;
     case 0xCB: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(2);
+        popup->info.setPopupType(ePopupType_2Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Congratulations2"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -1401,7 +1401,7 @@ void cFEStateCreateStep2::onSubmitError(void* data)
     case 0x706D616C: // 'pmal'
         if (mpAccount->ParentMail.length()) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP211InvalidParentalEmail"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.miMiscData = 0x822;
@@ -1470,7 +1470,7 @@ void cFEStateCreateStep2::onAccountMemPopupEvent(cUIState* popup, unsigned int e
         cFEStateNet::onPopupEvent(popup, event);
         if (Unknown6D8) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204SaveAccount"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -1479,7 +1479,7 @@ void cFEStateCreateStep2::onAccountMemPopupEvent(cUIState* popup, unsigned int e
             showPopup(popup);
         } else {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
@@ -1541,7 +1541,7 @@ void cFEStateCreateStep2::onSaveAccountPopupEvent(cUIState* popup, unsigned int 
     case 0x14: {
         cFEStateNet::onPopupEvent(popup, event);
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
@@ -1777,7 +1777,7 @@ int cFEStateCreateStep2::checkAge(int age)
     cPopupInfo info;
     if (age < 13) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211UnderAge"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1786,7 +1786,7 @@ int cFEStateCreateStep2::checkAge(int age)
     }
     if (age < 18) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(-1);
+        popup->info.setPopupType(ePopupType_EntryBox);
         popup->info.miMaxChars = 0x32;
         popup->info.setPopupTitle(GetHashValue32("kT_POPUPParentEmail"));
         popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_POPUPParentEmail"));
@@ -1808,7 +1808,7 @@ int cFEStateCreateStep2::checkLegalAccepted()
     cPopupInfo info;
     if (!mpAccount->Legal) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211AcceptLegal"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1953,7 +1953,7 @@ INCLUDE_ASM("fe/festatenetcreate", showSubmitting__23cFEStateCreateDuplicate);
 void cFEStateCreateDuplicate::showSubmitting()
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP211Submitting");
     popup->info.mtMessage.eType = 3;
     popup->info.miMiscData = 0x820;
@@ -1969,14 +1969,14 @@ void cFEStateCreateDuplicate::submitPersona(const char* persona)
 {
     if (static_cast<int>(strlen(persona)) < 3) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x814;
         showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x815;
@@ -2015,7 +2015,7 @@ int cFEStateCreateDuplicate::onNetEvent(int event, void* data)
     switch (event) {
     case 0xCB: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(2);
+        popup->info.setPopupType(ePopupType_2Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP211Congratulations2"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -2116,7 +2116,7 @@ void cFEStateCreateDuplicate::onSaveAccountPopupEvent(cUIState* popup, unsigned 
     case 0x14: {
         cFEStateNet::onPopupEvent(popup, event);
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
@@ -2210,7 +2210,7 @@ void cFEStateCreateDuplicate::onAccountMemPopupEvent(cUIState* popup, unsigned i
         cFEStateNet::onPopupEvent(popup, event);
         if (Unknown6D4) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204SaveAccount"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -2220,7 +2220,7 @@ void cFEStateCreateDuplicate::onAccountMemPopupEvent(cUIState* popup, unsigned i
             showPopup(popup);
         } else {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
             popup->info.miMiscData = 0x80E;
@@ -2552,7 +2552,7 @@ INCLUDE_ASM("fe/festatenetcreate", joinRoom__17cFEStateLobbyMenuiPCc);
 void cFEStateLobbyMenu::joinRoom(int room, const char* password)
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
     popup->info.mtMessage.eType = 3;
     popup->info.setReceivePrevCommand(false);
@@ -2574,7 +2574,7 @@ INCLUDE_ASM("fe/festatenetcreate", joinRoom__17cFEStateLobbyMenuPCcT1);
 void cFEStateLobbyMenu::joinRoom(const char* room, const char* password)
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231EnteringRoom");
     popup->info.mtMessage.eType = 3;
     popup->info.miMiscData = 0x829;
@@ -2597,14 +2597,14 @@ void cFEStateLobbyMenu::createRoom(const char* name, const char* unknown, const 
 {
     if (!strlen(name)) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231UniqueRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x824;
         showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231SubmittingCreateRoom");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x828;
@@ -2684,7 +2684,7 @@ void cFEStateLobbyMenu::onJoinRoomError(void* data)
     case 0x66756C6C: // 'full'
     case 0x75726F6D: { // 'urom'
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231InvalidRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x82B;
@@ -2697,7 +2697,7 @@ void cFEStateLobbyMenu::onJoinRoomError(void* data)
             sprintf(mPasswordPrompt, SSXApp->getFELocale()->getStringByHash(GetHashValue32("kT_POPUP231RoomPassword")),
                     room);
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(mPasswordPrompt);
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_POPUP231EnterPassword"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
@@ -2722,7 +2722,7 @@ void cFEStateLobbyMenu::onCreateRoomError(void* data)
     switch (reply->Unknown08) {
     case 0x66756C6C: { // 'full'
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231MaxRooms"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x825;
@@ -2731,7 +2731,7 @@ void cFEStateLobbyMenu::onCreateRoomError(void* data)
     }
     case 0x6475706C: { // 'dupl'
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231AlreadyExists"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x826;
@@ -2740,7 +2740,7 @@ void cFEStateLobbyMenu::onCreateRoomError(void* data)
     }
     case 0x66696C74: { // 'filt'
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNProfanityRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x827;
@@ -3190,7 +3190,7 @@ bool cFEStateNetCreateRoomPopup::validateRoomName()
 {
     if (!strlen(mRoomName)) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231UniqueRoom"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
@@ -3323,7 +3323,7 @@ int cFEStateLogin::onNetEvent(int event, void* data)
     switch (event) {
     case 0xC8: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
         popup->info.miMiscData = 0x80E;
@@ -3504,7 +3504,7 @@ void cFEStateLogin::onWidgetEvent(cUIThing* widget, unsigned int event)
         } else {
             info.setPopupMessage(GetHashValue32(disconnectID));
         }
-        info.setPopupType(2);
+        info.setPopupType(ePopupType_2Option);
         info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         info.setDefaultOption(1);

@@ -211,7 +211,7 @@ inline void cFELoadState::InitwidgetMultiP(char player)
 
     item = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32(timeName)));
     if (item) {
-        if (newRace->getGameMode() == 0 || newRace->getGameMode() == 5) {
+        if (newRace->getGameMode() == kGAMEMODE_RACE || newRace->getGameMode() == kGAMEMODE_TIMECHALLENGE) {
             unsigned int seconds = cGameModeMan::uiFinalScores[newPlayer->getHumanRider(player != 0)] * (1.0f / 60.0f);
             cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("Time"));
             if (label) {

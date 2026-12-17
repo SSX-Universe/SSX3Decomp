@@ -262,22 +262,22 @@ void cFEStateChallengePopup::onGainFocus(cUIState* state)
     cBENewRaceInterface* newRace =
         static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     switch (newRace->getGameEvent()) {
-    case 3:
+    case kGAMEEVENT_BIGAIR:
         mpEventOptions = &kChallengeEventOptions2;
         break;
-    case 1:
+    case kGAMEEVENT_SLOPESTYLE:
         mpEventOptions = &kChallengeEventOptions1;
         break;
-    case 2:
+    case kGAMEEVENT_SUPERPIPE:
         mpEventOptions = &kChallengeEventOptions3;
         break;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         mpEventOptions = &kChallengeEventOptions4;
         break;
-    case 4:
+    case kGAMEEVENT_RIVALTIME:
         mpEventOptions = &kChallengeEventOptions5;
         break;
-    case 0:
+    case kGAMEEVENT_RACE:
     default:
         mpEventOptions = &kChallengeEventOptions_Default;
         break;
@@ -826,13 +826,13 @@ void cFEStateChallengePopup::fillSettingsText(cBENewRaceInterface* newRace, cUIS
             text->setAsciiString(" ");
         } else {
             switch (newRace->getLocationPeak()) {
-            case 0:
+            case kPEAK_1:
                 text->setAsciiString("1");
                 break;
-            case 1:
+            case kPEAK_2:
                 text->setAsciiString("2");
                 break;
-            case 2:
+            case kPEAK_3:
                 text->setAsciiString("3");
                 break;
             }
@@ -1580,7 +1580,7 @@ void cFEStateOnlineCharacterSelect::onWidgetEvent(cUIThing* widget, unsigned int
         case cUIState::kONPREV:
             if (Unknown6DC == 0) {
                 cScreenPopup* popup = createPopup();
-                popup->info.setPopupType(2);
+                popup->info.setPopupType(ePopupType_2Option);
                 popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNCancelChallenge"));
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
                 popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -2393,7 +2393,7 @@ void cFEStateChatRoom::onWidgetEvent(cUIThing* widget, unsigned int event)
     case cUIState::kONPREV: {
         Unknown6F8 = 1;
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP231ExitingRoom");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x802;
@@ -2528,7 +2528,7 @@ void cFEStateChatRoom::onPlayerOptionsPopupEvent(cUIState* state, unsigned int e
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         lobby->reportAbuse(getSelectedPlayer());
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235SubmittingAbuse");
         popup->info.mtMessage.eType = 3;
         popup->info.setReceivePrevCommand(false);
@@ -2652,7 +2652,7 @@ int cFEStateChatRoom::onNetEvent(int event, void* data)
         break;
     case 0xE8: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP235Abuse"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x804;

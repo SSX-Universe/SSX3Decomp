@@ -3149,7 +3149,7 @@ void cBXLoadIndicator::Render()
     mpFont->ShadowOffset = *reinterpret_cast<t2Vector*>(&sShadowOffset);
     float width = mpFont->textExtent(mpFont->Scale.x, mpFont->Scale.y, mpLoadText, 0, false);
     t4Vector pos(620.0f - width, 445.0f - mpFont->getMaxCharHeight() * 0.35f, 0.0f, 1.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(31);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_OVERLAY16);
     mpFont->text(pos.x, pos.y, mpLoadText);
     mpFont->ShadowOffset = t2Vector(2.0f, 2.0f);
     // The spinner sits left of the text on the 445 line (retail resets y, not the text's raised y).

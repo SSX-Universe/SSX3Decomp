@@ -299,7 +299,7 @@ bool cUITemplate_MAP::isMapEventCompleted(tMapLocation location, eBEPeakID peak)
         return !players->isEventLocked(0, static_cast<eBECharacters>(cBELibrary::getCharacterID(0)),
                                        static_cast<eBEGameEvent>(gameEvent));
     }
-    return rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1;
+    return rewards->getTrackMedal(0, character, location.gameEvent, location.location) != kMEDAL_NONE;
 }
 #endif
 
@@ -1143,10 +1143,10 @@ void cUITemplate_MAP::setupLayout()
         break;
     }
     case kMAPSTATE_SELECTLOCATION:
-        if (mSelectedEvent == 0) {
+        if (mSelectedEvent == kMAPEVENT_RACE) {
             mpState->hideObjSafe("Locks");
             subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelRaceEvent"));
-        } else if (mSelectedEvent == 1) {
+        } else if (mSelectedEvent == kMAPEVENT_FREESTYLE) {
             mpState->hideObjSafe("Locks");
             subTitle->setUnicodeStringByID(GetHashValue32("kT_FESelFSEvent"));
         } else {
@@ -1306,27 +1306,27 @@ void cUITemplate_MAP::setupMenuFocus(eMapState state)
     case kMAPSTATE_SELECTLOCATION: {
         cUIThing* locations = 0;
         if (mPeak == 0) {
-            if (mSelectedEvent == 0) {
+            if (mSelectedEvent == kMAPEVENT_RACE) {
                 locations = peak1Race;
-            } else if (mSelectedEvent == 1) {
+            } else if (mSelectedEvent == kMAPEVENT_FREESTYLE) {
                 locations = peak1Freestyle;
-            } else if (mSelectedEvent == 2) {
+            } else if (mSelectedEvent == kMAPEVENT_FREERIDE) {
                 locations = peak1Freeride;
             }
         } else if (mPeak == 1) {
-            if (mSelectedEvent == 0) {
+            if (mSelectedEvent == kMAPEVENT_RACE) {
                 locations = peak2Race;
-            } else if (mSelectedEvent == 1) {
+            } else if (mSelectedEvent == kMAPEVENT_FREESTYLE) {
                 locations = peak2Freestyle;
-            } else if (mSelectedEvent == 2) {
+            } else if (mSelectedEvent == kMAPEVENT_FREERIDE) {
                 locations = peak2Freeride;
             }
         } else if (mPeak == 2) {
-            if (mSelectedEvent == 0) {
+            if (mSelectedEvent == kMAPEVENT_RACE) {
                 locations = peak3Race;
-            } else if (mSelectedEvent == 1) {
+            } else if (mSelectedEvent == kMAPEVENT_FREESTYLE) {
                 locations = peak3Freestyle;
-            } else if (mSelectedEvent == 2) {
+            } else if (mSelectedEvent == kMAPEVENT_FREERIDE) {
                 locations = peak3Freeride;
             }
         }
@@ -1555,7 +1555,7 @@ void cUITemplate_MAP::setupPeakInfo()
         }
         for (int i = 0; i < raceCount; i++) {
             tMapLocation location = kPeakRaceLocations[peak][i];
-            if (rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1) {
+            if (rewards->getTrackMedal(0, character, location.gameEvent, location.location) != kMEDAL_NONE) {
                 completed++;
             }
         }
@@ -1572,7 +1572,7 @@ void cUITemplate_MAP::setupPeakInfo()
         int completedFreestyle = 0;
         for (int i = 0; i < 5; i++) {
             tMapLocation location = kPeakFreestyleLocations[peak][i];
-            if (rewards->getTrackMedal(0, character, location.gameEvent, location.location) != -1) {
+            if (rewards->getTrackMedal(0, character, location.gameEvent, location.location) != kMEDAL_NONE) {
                 completedFreestyle++;
             }
         }
@@ -1659,40 +1659,40 @@ void cUITemplate_MAP::setupPeakInfo()
         // The peak events (game events 4-11) at each peak's three peak locations.
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_GameStat2")));
         int peakEvents = 0;
-        if (rewards->getTrackMedal(0, character, 4, 14) != -1) {
+        if (rewards->getTrackMedal(0, character, 4, 14) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 6, 14) != -1) {
+        if (rewards->getTrackMedal(0, character, 6, 14) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 5, 14) != -1) {
+        if (rewards->getTrackMedal(0, character, 5, 14) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 9, 14) != -1) {
+        if (rewards->getTrackMedal(0, character, 9, 14) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 4, 15) != -1) {
+        if (rewards->getTrackMedal(0, character, 4, 15) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 7, 15) != -1) {
+        if (rewards->getTrackMedal(0, character, 7, 15) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 5, 15) != -1) {
+        if (rewards->getTrackMedal(0, character, 5, 15) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 10, 15) != -1) {
+        if (rewards->getTrackMedal(0, character, 10, 15) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 4, 16) != -1) {
+        if (rewards->getTrackMedal(0, character, 4, 16) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 8, 16) != -1) {
+        if (rewards->getTrackMedal(0, character, 8, 16) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 5, 16) != -1) {
+        if (rewards->getTrackMedal(0, character, 5, 16) != kMEDAL_NONE) {
             peakEvents++;
         }
-        if (rewards->getTrackMedal(0, character, 11, 16) != -1) {
+        if (rewards->getTrackMedal(0, character, 11, 16) != kMEDAL_NONE) {
             peakEvents++;
         }
         sprintf(stat, "%d / 12", peakEvents);
@@ -3593,7 +3593,7 @@ void cOVState_MAP::setupPlayerIndicator()
     mpPlayerIcon->setSize(t3Vector(17.0f, 17.0f, 0.0f));
     mpPlayerIcon->setTextureByHashValue(GetHashValue32("location"));
     mpPlayerIcon->setVisible(false);
-    mpPlayerIcon->setDrawLayer(13);
+    mpPlayerIcon->setDrawLayer(GM_DRAWLAYER_SCREENFX);
     mpScreen->rootGroupPushBack(mpPlayerIcon);
 }
 #endif
@@ -3630,7 +3630,7 @@ void cOVState_MAP::setupLocalSessionList()
             mpSessionIcons[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionIcons[i]->setTextureByHashValue(GetHashValue32("dot_visited"));
             mpSessionIcons[i]->setVisible(false);
-            mpSessionIcons[i]->setDrawLayer(11);
+            mpSessionIcons[i]->setDrawLayer(GM_DRAWLAYER_POSTGAME);
             mpScreen->rootGroupPushBack(mpSessionIcons[i]);
 
             mpSessionHighlights[i] = new ("Map Indicator Highlight", 0x20000000, 0) cUIIcon(mpScreen, 0);
@@ -3640,7 +3640,7 @@ void cOVState_MAP::setupLocalSessionList()
             mpSessionHighlights[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionHighlights[i]->setTextureByHashValue(GetHashValue32("indicator"));
             mpSessionHighlights[i]->setVisible(false);
-            mpSessionHighlights[i]->setDrawLayer(12);
+            mpSessionHighlights[i]->setDrawLayer(GM_DRAWLAYER_FX);
             mpScreen->rootGroupPushBack(mpSessionHighlights[i]);
         }
     }

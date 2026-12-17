@@ -102,7 +102,7 @@ void cOVState_TOPTIMES::onCreateScreen()
     }
     static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_xxx")))->setUnicodeString(title);
 
-    if (newRace->getGameMode() == 0 || newRace->getGameMode() == 5) {
+    if (newRace->getGameMode() == kGAMEMODE_RACE || newRace->getGameMode() == kGAMEMODE_TIMECHALLENGE) {
         showObjSafe("time");
         hideObjSafe("points");
         showObjSafe("top5record");
