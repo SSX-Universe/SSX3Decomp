@@ -458,7 +458,7 @@ void cMenu::preRender()
     cGraphicsMan::TheGraphicsMan->PushDrawState();
     cGraphicsMan::TheGraphicsMan->PushViewport();
     cGraphicsMan::TheGraphicsMan->PushView();
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY2); // GM_DRAWLAYER_OVERLAY2 in the PSP's enum
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(0x11); // GM_DRAWLAYER_OVERLAY2 in the PSP's enum
     cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 3, 0x14);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5); // GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);

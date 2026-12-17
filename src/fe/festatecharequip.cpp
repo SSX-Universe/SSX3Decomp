@@ -262,7 +262,7 @@ void cFEStateCharEquip::onCreateScreen()
     if (screen)
         screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     cFERider* rider = SSXApp->m_pAptFE->mRiders.getHuman(mUserNum);
-    rider->mDrawLayer = GM_DRAWLAYER_OVERLAY2;
+    rider->mDrawLayer = 0x11;
     rider->mAnimateBoard = 0;
     bool loaded = false;
     if (static_cast<unsigned int>(rider->mCharID) < 10 && rider->mDoneLoadingTextures)

@@ -825,7 +825,7 @@ bool cRealFE::render()
         cGraphicsMan::TheGraphicsMan->PushDrawState();
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, width, height, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_GAME);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(9);
         tBxVertex vertices[4];
         for (int i = 0; i < 4; i++) {
             vertices[i].a = 128;
@@ -868,7 +868,7 @@ bool cRealFE::render()
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetDepthMask(0);
     cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 13);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY6);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(21);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     mpUIEngine->render3D();
     mRiders.render();

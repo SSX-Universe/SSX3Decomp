@@ -3593,7 +3593,7 @@ void cOVState_MAP::setupPlayerIndicator()
     mpPlayerIcon->setSize(t3Vector(17.0f, 17.0f, 0.0f));
     mpPlayerIcon->setTextureByHashValue(GetHashValue32("location"));
     mpPlayerIcon->setVisible(false);
-    mpPlayerIcon->setDrawLayer(GM_DRAWLAYER_SCREENFX);
+    mpPlayerIcon->setDrawLayer(13);
     mpScreen->rootGroupPushBack(mpPlayerIcon);
 }
 #endif
@@ -3630,7 +3630,7 @@ void cOVState_MAP::setupLocalSessionList()
             mpSessionIcons[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionIcons[i]->setTextureByHashValue(GetHashValue32("dot_visited"));
             mpSessionIcons[i]->setVisible(false);
-            mpSessionIcons[i]->setDrawLayer(GM_DRAWLAYER_POSTGAME);
+            mpSessionIcons[i]->setDrawLayer(11);
             mpScreen->rootGroupPushBack(mpSessionIcons[i]);
 
             mpSessionHighlights[i] = new ("Map Indicator Highlight", 0x20000000, 0) cUIIcon(mpScreen, 0);
@@ -3640,7 +3640,7 @@ void cOVState_MAP::setupLocalSessionList()
             mpSessionHighlights[i]->setSize(t3Vector(18.0f, 18.0f, 0.0f));
             mpSessionHighlights[i]->setTextureByHashValue(GetHashValue32("indicator"));
             mpSessionHighlights[i]->setVisible(false);
-            mpSessionHighlights[i]->setDrawLayer(GM_DRAWLAYER_FX);
+            mpSessionHighlights[i]->setDrawLayer(12);
             mpScreen->rootGroupPushBack(mpSessionHighlights[i]);
         }
     }

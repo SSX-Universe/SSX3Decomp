@@ -235,7 +235,7 @@ void cObjectInterface::renderSimpleLightHalo(const t4Vector& position, const t4V
         graphics->CurrentDrawState()->alphaSortMode(0);
         graphics->CurrentDrawState()->alphaSortRef(0);
         graphics->CurrentDrawState()->blendMode(7);
-        graphics->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRAIL);
+        graphics->CurrentDrawState()->setDrawLayer(8);
         graphics->CurrentDrawState()->depthTestMode(1);
         graphics->CurrentDrawState()->alphaTestMode(0);
         graphics->CurrentDrawState()->alphaTestRef(0x14);

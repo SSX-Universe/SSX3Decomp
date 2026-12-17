@@ -199,7 +199,7 @@ int cFadeScreen::drawFade()
         cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(-1.0f, -1.0f, 1.0f, 1.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY16);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0);
         float alpha = bracket(0.0f, FadeTimer * 5.0f, 1.0f);
         G2D->drawRect(t2Vector(-1.0f, -1.0f), t2Vector(1.0f, 1.0f), tARGB(alpha, 0.0f, 0.0f, 0.0f), 0.0f);
@@ -232,7 +232,7 @@ void cLoadIndicator::render()
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY16);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);

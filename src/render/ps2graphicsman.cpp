@@ -3192,7 +3192,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     }
     if (model->m_iFlags & 8) {
         PushDrawState();
-        m_pCurrentDrawState->setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+        m_pCurrentDrawState->setDrawLayer(7);
         m_pCurrentDrawState->depthMaskMode(1);
     }
     const tMeshHeirarchyRecord* hier = reinterpret_cast<const tMeshHeirarchyRecord*>(model->m_MeshHeirarchy);
@@ -3510,7 +3510,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
-    SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    SetDrawLayer(7);
     unsigned long* start = VifPtr;
     unsigned long* q = reinterpret_cast<unsigned long*>(SPRMan->GetBuffer(reinterpret_cast<char*>(start), -1, 0));
     q[0] = DMA_TAG_CNT | 23;
@@ -5668,7 +5668,7 @@ static inline void PacketBuilder_dmaEnd(tPacketBuilder* pkt, cPS2GraphicsMan* gm
 void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int count)
 {
     SetDefaultDrawState();
-    CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRACK_BASE_SETUP);
+    CurrentDrawState()->setDrawLayer(3);
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->clearUnknownC();
     if (NetMatrixValid == 0) {

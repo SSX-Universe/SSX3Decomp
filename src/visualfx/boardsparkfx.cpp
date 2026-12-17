@@ -118,7 +118,7 @@ void cBoardSparkFX::reset()
     mSparkDrawState.alphaTestMode(0);
     mSparkDrawState.alphaTestRef(0);
     mSparkDrawState.alphaSortMode(2);
-    mSparkDrawState.setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    mSparkDrawState.setDrawLayer(7);
     mSparkDrawState.blendMode(7);
     mSparkDrawState.m_textureState.m_texid[0] = cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x16);
     mSparkFlashDrawState = sDrawState::s_defaultDrawState;
@@ -127,7 +127,7 @@ void cBoardSparkFX::reset()
     mSparkFlashDrawState.alphaTestMode(0);
     mSparkFlashDrawState.alphaTestRef(9);
     mSparkFlashDrawState.alphaSortMode(2);
-    mSparkFlashDrawState.setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    mSparkFlashDrawState.setDrawLayer(7);
     mSparkFlashDrawState.blendMode(7);
     mSparkFlashDrawState.m_textureState.m_texid[0] = cGraphicsMan::TheGraphicsMan->getEffectTexMap(0x16);
     mSparkFlashDrawState.textureClampMode(3);

@@ -335,7 +335,7 @@ void cOVStateHUD1P::onCreateScreen()
         mRiderInfo[i].pointChallengeSuccessAnimFrame = -1.0f;
         mRiderInfo[i].renderFilterMask = 0;
         mRiderInfo[i].renderAddMask = 0;
-        mRiderInfo[i].renderCenterAreaDisplay = 0;
+        mRiderInfo[i].renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_None;
         mRiderInfo[i].pointOffset = 0;
     }
     mMailAlertActive = 0;
@@ -824,7 +824,7 @@ void cOVStateHUD1P::onUpdate()
         info.renderFilterMask = 0;
         info.renderAddMask = 0;
         info.pointOffset = 0;
-        info.renderCenterAreaDisplay = 0;
+        info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_None;
         if (info.rider < 0) {
             break;
         }
@@ -834,9 +834,9 @@ void cOVStateHUD1P::onUpdate()
         }
         if (mode != 4 && rider->isPastFinishLine()) {
             if (rider->getDidNotFinish()) {
-                info.renderCenterAreaDisplay = 2;
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_EventOutOfTime;
             } else {
-                info.renderCenterAreaDisplay = 1;
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_EventComplete;
             }
             info.renderFilterMask = ~0x100000;
             continue;
@@ -852,18 +852,19 @@ void cOVStateHUD1P::onUpdate()
                  metrix->hasActiveHUDfx(kHFX_SplitPoints))) {
                 info.renderFilterMask |= 0x100000;
             } else if (metrix->hasActiveHUDfx(kHFX_WrongWay)) {
-                info.renderCenterAreaDisplay = 4;
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_WrongWay;
             } else if ((mRenderFlags & 0x4000) && metrix->hasActiveHUDfx(kHFX_EarnMonsterTrick)) {
-                info.renderCenterAreaDisplay = 5;
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_MonsterTrick;
             } else if (metrix->hasActiveHUDfx(kHFX_Frag)) {
-                info.renderCenterAreaDisplay = 6;
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_Frag;
             }
         }
         if (metrix->hasActiveHUDfx(kHFX_EarnCollectible)) {
             info.renderAddMask |= 0x80;
             info.renderFilterMask |= 0x8400031;
-            if (info.renderCenterAreaDisplay == 0 || info.renderCenterAreaDisplay >= 4) {
-                info.renderCenterAreaDisplay = 3;
+            if (info.renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_None ||
+                info.renderCenterAreaDisplay >= tHUDRiderInfo::keRenderCenterAreaDisplay_WrongWay) {
+                info.renderCenterAreaDisplay = tHUDRiderInfo::keRenderCenterAreaDisplay_EarnCollectible;
             }
         }
         if (metrix->hasActiveHUDfx(kHFX_WipeoutRecover) || metrix->hasActiveHUDfx(kHFX_EarnWipeoutRecover)) {
@@ -1310,9 +1311,9 @@ void cOVStateHUD1P::onRender2D()
         }
         unsigned int flags = (mRenderFlags & ~info->renderFilterMask) | info->renderAddMask;
         if (flags & 0x100000) {
-            if (info->renderCenterAreaDisplay == 2) {
+            if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_EventOutOfTime) {
                 renderFinishMessage(defs, info, i, true);
-            } else if (info->renderCenterAreaDisplay == 1) {
+            } else if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_EventComplete) {
                 renderFinishMessage(defs, info, i, false);
             }
         }
@@ -1497,7 +1498,7 @@ void cOVStateHUD1P::onRender2D()
                             }
                             t2Vector scale = bkgdScale;
                             letter = k + 1;
-                            renderUberChar(defs, info, i, k, scale, bkgdScale, 2, layer);
+                            renderUberChar(defs, info, i, k, scale, bkgdScale, keUberCharState_UberLocked, layer);
                             lo = hi;
                             hi += 0.11111111f;
                         }
@@ -1617,7 +1618,7 @@ void cOVStateHUD1P::onRender2D()
                 break;
             case kHFX_Frag:
                 if (flags & 0x100000) {
-                    if (info->renderCenterAreaDisplay == 6) {
+                    if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_Frag) {
                         t2Vector pos;
                         t2Vector size;
                         t2Vector scale;
@@ -1635,7 +1636,7 @@ void cOVStateHUD1P::onRender2D()
                 break;
             case kHFX_WrongWay:
                 if (flags & 0x100000) {
-                    if (info->renderCenterAreaDisplay == 4) {
+                    if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_WrongWay) {
                         t2Vector pos;
                         t2Vector size;
                         t2Vector scale;
@@ -1653,7 +1654,7 @@ void cOVStateHUD1P::onRender2D()
                 break;
             case kHFX_EarnMonsterTrick:
                 if (flags & 0x100000) {
-                    if (info->renderCenterAreaDisplay == 5) {
+                    if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_MonsterTrick) {
                         t2Vector pos;
                         t2Vector size;
                         t2Vector scale;
@@ -1988,7 +1989,7 @@ void cOVStateHUD1P::onRender2D()
             case kHFX_EarnCollectible:
                 collectT = t;
                 if (flags & 0x100000) {
-                    if (info->renderCenterAreaDisplay == 3) {
+                    if (info->renderCenterAreaDisplay == tHUDRiderInfo::keRenderCenterAreaDisplay_EarnCollectible) {
                         char buf[32];
                         sprintf(buf, D_0046EBC0, getDollarString(fx->DisplayInt));
                         renderText(mpHUDFont, defs, kHUD_EarnCollectible, buf, i, 0, 0);
@@ -2007,7 +2008,7 @@ void cOVStateHUD1P::onRender2D()
                     bkgdScale.x *= (info->uberSpinFrame - 0.5f) + (info->uberSpinFrame - 0.5f);
                     for (; k < end; k++) {
                         t2Vector scale = one;
-                        renderUberChar(defs, info, i, k, scale, bkgdScale, 1, 0);
+                        renderUberChar(defs, info, i, k, scale, bkgdScale, keUberCharState_UberInProgress, 0);
                     }
                     mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
                     letter = end;
@@ -2147,7 +2148,7 @@ void cOVStateHUD1P::onRender2D()
                 mpHUDFont->setShadowOffset(t2Vector(0.0f, 0.0f));
                 for (signed char k = letter; k < 9; k++) {
                     t2Vector scale = one;
-                    renderUberChar(defs, info, i, k, scale, one, 0, 0);
+                    renderUberChar(defs, info, i, k, scale, one, keUberCharState_Unlit, 0);
                 }
                 mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
             }
@@ -3149,7 +3150,7 @@ void cBXLoadIndicator::Render()
     mpFont->ShadowOffset = *reinterpret_cast<t2Vector*>(&sShadowOffset);
     float width = mpFont->textExtent(mpFont->Scale.x, mpFont->Scale.y, mpLoadText, 0, false);
     t4Vector pos(620.0f - width, 445.0f - mpFont->getMaxCharHeight() * 0.35f, 0.0f, 1.0f);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_OVERLAY16);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(31);
     mpFont->text(pos.x, pos.y, mpLoadText);
     mpFont->ShadowOffset = t2Vector(2.0f, 2.0f);
     // The spinner sits left of the text on the 445 line (retail resets y, not the text's raised y).

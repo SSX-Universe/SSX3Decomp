@@ -457,7 +457,7 @@ void cStaticEmitter::render()
     }
     int blendMode = gBlendTable[BlendMode];
     graphics->PushDrawState();
-    graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    graphics->SetDrawLayer(7);
     graphics->SetDepthMask(1);
     graphics->SetPixelTest(0, 0, 0x14);
     graphics->SetBlendMode(blendMode);

@@ -96,7 +96,7 @@ void cPunchFX::render()
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaTestRef(0x14);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortMode(2);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->alphaSortRef(0);
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(7);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7);
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->depthMaskMode(1);
     for (int i = 0; i < 4; i++) {

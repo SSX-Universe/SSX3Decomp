@@ -220,7 +220,7 @@ void cBoardWakeFX::render()
     cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
     cGraphicsMan::TheGraphicsMan->SetPixelTest(0, 0, 0x14);
     cGraphicsMan::TheGraphicsMan->SetAlphaSort(2, 0);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(7);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     float taperStart = 1.25f;
     int drawLines = mNumWakeLines;

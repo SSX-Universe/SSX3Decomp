@@ -168,7 +168,7 @@ void cSunHalo::Render(tViewInfo& viewInfo, int view)
     graphics->SetPixelTest(2, 0, 0x14);
     graphics->SetAlphaSort(0, 0);
     graphics->SetBlendMode(7);
-    graphics->SetDrawLayer(GM_DRAWLAYER_TRAIL);
+    graphics->SetDrawLayer(8);
     graphics->SetTexture(graphics->getEffectTexMap(type + 51), 0);
     t4Vector position(mScreenPosition.x, mScreenPosition.y, 0.0f, 1.0f);
     graphics->DrawSprite(position, t2Vector(radius, radius), t2Vector(0.0f, 0.0f), t2Vector(1.0f, 1.0f), colour);

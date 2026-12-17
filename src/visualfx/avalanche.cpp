@@ -962,7 +962,7 @@ void cAvalanche::render()
         cCamera* camera = SSXApp->getGame()->ViewMan->getCurrentView();
         graphics->PushDrawState();
         graphics->SetDefaultDrawState();
-        graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_MODELS);
+        graphics->SetDrawLayer(7);
         // SetTexture written through a plain short pointer: retail keeps the view manager loads below the store.
         short* texid = &graphics->CurrentDrawState()->m_textureState.m_texid[0];
         *texid = -1;

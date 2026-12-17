@@ -38,7 +38,7 @@ void cSkyBox::render()
             transform.Rows.Offset = position;
             graphics->PushDrawState();
             int layer = graphics->CurrentDrawState()->getDrawLayer();
-            graphics->SetDrawLayer(GM_DRAWLAYER_BACKGROUND);
+            graphics->SetDrawLayer(0);
             graphics->SetTextureClamp(3);
             graphics->SetDepthMask(1);
             graphics->SetPixelTest(2, 0, 0x14);

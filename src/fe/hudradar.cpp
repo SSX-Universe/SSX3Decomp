@@ -210,7 +210,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     }
     gpHUDPartFont->ShadowColor = shadowColour;
     gpHUDPartFont->ShadowOffset = shadowOffset;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_VISIBILITY);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
     gpHUDPartFont->centertext(PercentPos.x, PercentPos.y, text);
     gpHUDPartFont->setScale(1.0f, 1.0f);
 
@@ -261,7 +261,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         corner.z = 0.0f;
         corner.w = 1.0f;
         verts[3].p = corner;
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_VISIBILITY);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
         cGraphicsMan::TheGraphicsMan->SetTexture(arrowTexture->mSourceShape, 0);
         cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     }
@@ -304,7 +304,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[3].p = corner;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_GAME);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(barTexture->mSourceShape, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
@@ -335,7 +335,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         verts[i].g = 0;
         verts[i].b = 0;
     }
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_VISIBILITY);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
     cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
     for (int i = 0; i < 4; i++) {
@@ -491,7 +491,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[3].p = corner;
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_POSTGAME);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }
@@ -604,7 +604,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[3].p = corner;
-    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_GAME);
+    cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(9);
     cGraphicsMan::TheGraphicsMan->SetTexture(lineTexture->mSourceShape, 0);
     cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
 
@@ -820,7 +820,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
                 corner.w = 1.0f;
                 verts[3].p = corner;
             }
-            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_POSTGAME);
+            cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(11);
             cGraphicsMan::TheGraphicsMan->SetTexture(texture->mSourceShape, 0);
             cGraphicsMan::TheGraphicsMan->DrawMenuStrip(4, verts, 0);
         }
