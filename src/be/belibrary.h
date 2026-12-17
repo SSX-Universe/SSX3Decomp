@@ -699,8 +699,17 @@ struct tBEProfileRow {
     cBEProfileLib charProfile[10];
 };
 
-struct tBEAttribcostDB;
-struct tBETrackRewardDB;
+// The price of each attribute level (PSP DWARF name, the type of cBELibrary::attribCost).
+struct tBEAttribcostDB {
+    /* 0x0 */ int Level;
+    /* 0x4 */ int Cost;
+};
+
+// What each medal is worth at a location, in hundreds (PSP DWARF name, the type of cBELibrary::trackReward). Size 0x14.
+struct tBETrackRewardDB {
+    /* 0x00 */ int Location;
+    /* 0x04 */ int Cash[4];
+};
 
 class cBELibrary {
 public:

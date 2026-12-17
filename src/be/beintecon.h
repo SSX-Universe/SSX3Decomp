@@ -8,19 +8,6 @@
 #include "be/beintplayer.h"
 #include "be/belibrary.h"
 
-// The price of each attribute level (no source name).
-struct tBEAttribcostDB {
-    /* 0x0 */ int Level;
-    /* 0x4 */ int Cost;
-};
-
-// What each medal is worth at a location, in hundreds (no source name). Size 0x14.
-struct tBETrackRewardDB {
-    /* 0x00 */ int Location;
-    /* 0x04 */ int Cash[4];
-};
-
-
 // Back-end interface to the riders' money. Only the members decompiled so far are declared.
 class cBEEconInterface : public cBEInterface {
 public:
