@@ -11,12 +11,12 @@ Snapshot as of 2026-12-17.
 
 | | Count | % of total |
 |---|---|---|
-| Matching | 13,996 | 99.55% |
-| Partial | 63 | 0.45% |
+| Matching | 13,997 | 99.56% |
+| Partial | 62 | 0.44% |
 | Not started | 0 | 0.00% |
 | **Total** | **14,059** | |
 
-Code matched: 2,971,468 of 3,135,756 bytes (94.76%).
+Code matched: 2,972,892 of 3,135,756 bytes (94.81%).
 
 Not counted above: 1,047 functions (197,736 bytes) in asm segments with no source file. They are the Sony SDK libraries, the toolchain's libc and libgcc, and hand-written assembly, which stay asm (see the roadmap in AGENTS.md).
 
@@ -375,7 +375,7 @@ Only files with at least one Matching or Partial function are listed here; files
 | `inline/wscriptprocess_30D390` | 11 | 0 | 0 | 11 |
 | `lib/ioprpc/ioprpc` | 11 | 0 | 0 | 11 |
 | `lib/path/pathevent` | 11 | 0 | 0 | 11 |
-| `main/inputsync` | 10 | 1 | 0 | 11 |
+| `main/inputsync` | 11 | 0 | 0 | 11 |
 | `netgame/netgameutil` | 11 | 0 | 0 | 11 |
 | `render/2drender` | 11 | 0 | 0 | 11 |
 | `replay/replaycache` | 11 | 0 | 0 | 11 |
@@ -12941,7 +12941,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 
 ### `main/inputsync`
 
-10 matching, 1 partial, 0 not started (11 total)
+11 matching, 0 partial, 0 not started (11 total)
 
 | Function | Status | Match % | Size |
 |---|---|---|---|
@@ -12949,11 +12949,11 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cInputSync::createlocalinput(cInput *)` | Matching | 100.00% | 320 |
 | `cInputSync::createremoteinput(cInputMap *)` | Matching | 100.00% | 312 |
 | `cInputSync::postupdate` | Matching | 100.00% | 8 |
+| `cInputSync::preupdate` | Matching | 99.71% | 1424 |
 | `cInputSync::aiupdate` | Matching | 98.06% | 208 |
 | `cInputSync::decompressinput(cInputSync::PadSample &, cInputSync::CompressedSample const &) const` | Matching | 97.98% | 200 |
 | `cInputSync::compressinput(cInputSync::PadSample const &, cInputSync::CompressedSample &) const` | Matching | 97.92% | 192 |
 | `cInputSync::sendClientInput(cInputSync::PadSample &)` | Matching | 97.17% | 144 |
-| `cInputSync::preupdate` | Partial | 96.83% | 1424 |
 | `cInputSync::aiinputready(void) const` | Matching | 96.63% | 120 |
 | `cInputSync::cInputSync(int, int)` | Matching | 93.75% | 64 |
 
