@@ -715,14 +715,5 @@ INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F9040__Fii);
 // config/static_inits.txt (scripts/rename_static_init.py).
 #endif
 
-// The $I stub of func_002F9040's unit: it runs the construction half of that unit's static initialiser.
-// Unnamed (func_002F9040): the unit's initialiser; the second argument is compared with 0xFFFF.
-void func_002F9040(int unknown1, int unknown2);
-
+// The $I stub of the unit's static initialiser: GCC emits it last, and config/static_inits.txt gives it this name.
 INCLUDE_ASM("visualfx/attachedemittertypes0", func_002F9818__Fv);
-#ifdef SKIP_ASM
-void func_002F9818()
-{
-    func_002F9040(1, 0xFFFF);
-}
-#endif

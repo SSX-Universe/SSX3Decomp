@@ -10,12 +10,38 @@ on a 16-byte boundary is assembled from a copy of its compiler output in which e
 `.align 3` plus the 8 bytes of padding the final address needs. The section's own alignment drops to 8 as well.
 obj/current (what objdiff compares) is untouched.
 
-    python3 scripts/abs_align.py <file.s> <rodata address>     rewrite in place (address: retail VMA, e.g. 0x45a858)
+A unit whose static initialiser stubs retail has in another unit (a `-` in config/static_inits.txt: the unity units'
+`_stubs` and `_tail` units) gets them out of .text the same way: `--sti I` (or `I,D`) puts `_GLOBAL_$I$...`
+(`_GLOBAL_$D$...`) in a section of its own, `.text.sti_I` (`.text.sti_D`), which config/linked_cxx_sections.txt
+places at the retail stub.
+
+    python3 scripts/abs_align.py <file.s> <rodata address> [--sti I,D]    rewrite in place (address: retail VMA,
+                                                                           e.g. 0x45a858; 0 for none)
 """
 import re
 import sys
 
 RODATA = {".rdata", ".rodata"}
+
+
+def move_stubs(text: str, kinds) -> str:
+    """Puts the _GLOBAL_$<kind>$ functions of `kinds` in their own .text.sti_<kind> sections."""
+    out = []
+    lines = text.split("\n")
+    stub = None
+    for i, line in enumerate(lines):
+        s = line.strip()
+        m = re.fullmatch(r"\.globl\s+_GLOBAL_\$([ID])\$\S+", s)
+        if m and m.group(1) in kinds:
+            stub = m.group(1)
+        elif stub and s == ".text":
+            out.append(f"\t.section\t.text.sti_{stub},\"ax\",@progbits")
+            continue
+        out.append(line)
+        if stub and re.fullmatch(r"\.end\s+_GLOBAL_\$[ID]\$\S+", s):
+            out.append("\t.text")
+            stub = None
+    return "\n".join(out)
 
 
 def rewrite(text: str, base: int) -> str:
@@ -51,9 +77,12 @@ def rewrite(text: str, base: int) -> str:
 
 def main():
     path, base = sys.argv[1], int(sys.argv[2], 0)
+    kinds = sys.argv[sys.argv.index("--sti") + 1].split(",") if "--sti" in sys.argv else []
     with open(path, encoding="latin-1") as fh:
         text = fh.read()
     new = rewrite(text, base)
+    if kinds:
+        new = move_stubs(new, kinds)
     if new != text:
         with open(path, "w", encoding="latin-1") as fh:
             fh.write(new)

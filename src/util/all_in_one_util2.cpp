@@ -26,14 +26,5 @@ INCLUDE_ASM("util/all_in_one_util2", func_002D40C0__Fii);
 // above. Its symbol gets this name through config/static_inits.txt (scripts/rename_static_init.py).
 #endif
 
-// The $I stub of func_002D40C0's unit: it runs the construction half of that unit's static initialiser.
-// Unnamed (src/util/all_in_one_util2): the unit's initialiser; the second argument is compared with 0xFFFF.
-void func_002D40C0(int unknown1, int unknown2);
-
+// The $I stub of the unit's static initialiser: GCC emits it last, and config/static_inits.txt gives it this name.
 INCLUDE_ASM("util/all_in_one_util2", func_002D48D0__Fv);
-#ifdef SKIP_ASM
-void func_002D48D0()
-{
-    func_002D40C0(1, 0xFFFF);
-}
-#endif

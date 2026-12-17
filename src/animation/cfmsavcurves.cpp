@@ -47,14 +47,5 @@ t2Vector cfm_sav::Surface_Physics_Wood_WoodSlipFriction[4] = { t2Vector(0.0f, 0.
 #include "confman/cfm_sav.h"
 #endif
 
-// The $I stub of func_00315A20's unit: it runs the construction half of that unit's static initialiser.
-// Unnamed (func_00315A20): the unit's initialiser; the second argument is compared with 0xFFFF.
-void func_00315A20(int unknown1, int unknown2);
-
+// The $I stub of the unit's static initialiser: GCC emits it last, and config/static_inits.txt gives it this name.
 INCLUDE_ASM("animation/cfmsavcurves", func_00316878__Fv);
-#ifdef SKIP_ASM
-void func_00316878()
-{
-    func_00315A20(1, 0xFFFF);
-}
-#endif
