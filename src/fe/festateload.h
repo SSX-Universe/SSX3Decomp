@@ -219,7 +219,8 @@ inline void cFELoadState::InitwidgetMultiP(char player)
             }
             strcpy(text, getTimeString(seconds));
         } else {
-            unsigned int points = cGameModeMan::uiFinalScores[newPlayer->getHumanRider(player != 0)];
+            int rider = newPlayer->getHumanRider(player != 0);
+            unsigned int points = cGameModeMan::uiFinalScores[rider];
             cUIThing* label = mpScreen->getObjectByHashName(GetHashValue32("Score"));
             if (label) {
                 label->setVisible(true);
