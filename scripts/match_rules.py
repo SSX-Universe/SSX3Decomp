@@ -352,6 +352,24 @@ def _same_linkonce_call(a, b):
     return group is not None and ya in group
 
 
+BRANCH_TARGET = re.compile(r",?\s*0x[0-9a-fA-F]+$")
+
+
+def _branch_offsets(sym):
+    """Per row: the branch target relative to the function start, or None."""
+    start = int(sym.get("address", 0) or 0)
+    out = []
+    for r in sym.get("instructions", []):
+        ins = r.get("instruction") or {}
+        dest = ins.get("branch_dest")
+        out.append(int(dest) - start if dest is not None else None)
+    return out
+
+
+def _strip_branch(text):
+    return BRANCH_TARGET.sub("", text.strip())
+
+
 def compare(left, right):
     """left = retail symbol, right = compiled symbol (objdiff JSON). Returns (matched, percent, notes)."""
     pct = left.get("match_percent") or 0.0
@@ -419,14 +437,40 @@ def compare(left, right):
         return all(lr[j][0].strip() in ("nop", "") and (j >= len(rr) or not rr[j][0].strip())
                    for j in range(i, len(lr)))
 
+    # objdiff reports 0% without marking any row when it doesn't pair the two symbols (the compiled copy is a weak
+    # symbol in its own .gnu.linkonce.t section: header inlines emitted with #pragma implementation, functions
+    # written `inline`). Then compare the rows themselves: the text, with branch targets taken relative to the
+    # function start, allowing the same data renames and the trailing alignment nop.
+    unpaired = not pct and not any(k for _, k in lr) and not any(k for _, k in rr)
+    if unpaired:
+        lb, rb = _branch_offsets(left), _branch_offsets(right)
+
+        def same_row(i):
+            if i >= len(lr) or i >= len(rr):
+                return False
+            if lr[i][0] == rr[i][0] and lb[i] == rb[i]:
+                return True
+            if lb[i] is not None and lb[i] == rb[i] and _strip_branch(lr[i][0]) == _strip_branch(rr[i][0]):
+                return True
+            return same_but_data_name(i)
+
+        first_diff = next((i for i in range(max(len(lr), len(rr))) if not same_row(i)), None)
+        if first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff):
+            first_diff = None
+            notes_padded = True
+        else:
+            notes_padded = False
+        if first_diff is not None:
+            pct = 100.0 * sum(1 for i in range(min(len(lr), len(rr))) if same_row(i)) / max(len(lr), 1)
+        matched = first_diff is None
+        notes = ["only the trailing alignment nop differs"] if matched and notes_padded else []
+        if matched and data_renames:
+            notes.append("static data not linked yet: " + ", ".join(f"{t} = {c}" for t, c in sorted(data_renames)))
+        return matched, pct, notes
     first_diff = next((i for i in range(max(len(lr), len(rr)))
                        if ((i < len(lr) and lr[i][1]) or (i < len(rr) and rr[i][1])) and not same_but_data_name(i)),
                       None)
     padded = pct < 100.0 and first_diff is not None and len(rr) <= len(lr) and is_padding(first_diff)
-    # objdiff sometimes reports 0% without marking any row (seen for inline copies emitted with #pragma
-    # implementation): then compare the rows themselves, allowing the trailing alignment nop.
-    if first_diff is None and len(rr) < len(lr) and is_padding(len(rr)):
-        padded = True
     matched = pct >= 100.0 or padded or (first_diff is None and len(lr) == len(rr))
     notes = []
     if padded:
