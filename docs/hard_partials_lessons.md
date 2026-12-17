@@ -696,3 +696,10 @@ An 8/24 bitfield constructor added a word load between the stores. Initializing
 four channels to 0xFF gave a higher whole-function score but emitted four byte
 stores. Check the relocation and the access widths in the object dump before
 accepting a change to a small constructor within a large initializer.
+
+## Fog texture fields (2026-12-17)
+
+In WriteFogDraw, forming the lower TEX0 fields in a named local before the
+format and CLUT fields gives retail's OR order (95.79% to 96.58%). Naming
+only the format pair leaves GCC free to compute it first. Check the order of
+the two independent calculations when their final OR already matches.

@@ -15844,7 +15844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::QueueGlowPass(int, unsigned long **, char **)` | Matching | 100.00% | 1128 |
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 95.79% | 1168 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 96.58% | 1168 |
 
 ### `render/ps2graphicsman`
 

@@ -245,8 +245,7 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
 
 INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
-// 95.79%: same logic; the rectangle reads and the address copies get other registers, and the TEX0 word's ORs are
-// scheduled in another order. See docs/problematic_functions.md.
+// 96.58%: rectangle loads, saved registers and loop scheduling differ. See docs/problematic_functions.md.
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
@@ -292,8 +291,9 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[17] = SCE_GS_TEX1_1;
     unsigned int textureWidth = GetScreenWidth() >> 6;
     // PSMT8H, 1024 x 1024, RGBA, decal, with the fog table at texBase as the clut (CBP).
+    unsigned long texture = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14);
     unsigned long format = static_cast<unsigned long>(texBase) << 37 | static_cast<unsigned long>(0xEA9B) << 20;
-    p[18] = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14) | format
+    p[18] = texture | format
             | (static_cast<unsigned long>(0x8000) << 46);
     p[19] = SCE_GS_TEX0_1;
     p[20] = 0x156;
