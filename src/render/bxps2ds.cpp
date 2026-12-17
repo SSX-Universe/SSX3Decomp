@@ -21,9 +21,9 @@ void cGSPacket::setScissor(int x, int w, int y, int h)
     unsigned long scissor = (unsigned long)x | ((unsigned long)x1 << 16) | ((unsigned long)y << 32) |
                             ((unsigned long)y1 << 48);
     Unknown4[0] = scissor;
-    Unknown4[1] = 0x40;
+    Unknown4[1] = SCE_GS_SCISSOR_1;
     Unknown4[2] = scissor;
-    Unknown4[3] = 0x41;
+    Unknown4[3] = SCE_GS_SCISSOR_2;
     Unknown4 += 4;
     Unknown0 += 2;
 }
@@ -34,7 +34,7 @@ INCLUDE_ASM("render/bxps2ds", texFlush__9cGSPacket);
 void cGSPacket::texFlush()
 {
     Unknown4[0] = 0;
-    Unknown4[1] = 0x3F;
+    Unknown4[1] = SCE_GS_TEXFLUSH;
     Unknown4 += 2;
     Unknown0++;
 }
@@ -46,13 +46,13 @@ void cGSPacket::setAlpha(int mode, int fix, int context)
 {
     switch (context) {
     case 0:
-        Unknown4[1] = 0x42;
+        Unknown4[1] = SCE_GS_ALPHA_1;
         break;
     case 1:
-        Unknown4[1] = 0x43;
+        Unknown4[1] = SCE_GS_ALPHA_2;
         break;
     default:
-        Unknown4[1] = 0x42;
+        Unknown4[1] = SCE_GS_ALPHA_1;
         break;
     }
     switch (mode) {
@@ -119,13 +119,13 @@ void cGSPacket::setClamp(int mode, int context)
     int reg;
     switch (context) {
     case 0:
-        reg = 8;
+        reg = SCE_GS_CLAMP_1;
         break;
     case 1:
-        reg = 9;
+        reg = SCE_GS_CLAMP_2;
         break;
     default:
-        reg = 8;
+        reg = SCE_GS_CLAMP_1;
         break;
     }
     switch (mode) {
@@ -155,13 +155,13 @@ void cGSPacket::setZBuffer(int zbp, int psm, int zmsk, int context)
     int reg;
     switch (context) {
     case 0:
-        reg = 0x4E;
+        reg = SCE_GS_ZBUF_1;
         break;
     case 1:
-        reg = 0x4F;
+        reg = SCE_GS_ZBUF_2;
         break;
     default:
-        reg = 0x4E;
+        reg = SCE_GS_ZBUF_1;
         break;
     }
     unsigned long zbuf = (unsigned long)(unsigned int)zbp | ((unsigned long)(unsigned int)(psm - 0x30) << 24);
@@ -180,13 +180,13 @@ void cGSPacket::setTest(int depthTest, int alphaTest, int aref, int context)
     int reg;
     switch (context) {
     case 0:
-        reg = 0x47;
+        reg = SCE_GS_TEST_1;
         break;
     case 1:
-        reg = 0x48;
+        reg = SCE_GS_TEST_2;
         break;
     default:
-        reg = 0x47;
+        reg = SCE_GS_TEST_1;
         break;
     }
     int atst;
@@ -237,7 +237,7 @@ void cGSPacket::closeList(unsigned long*& chain, int type)
     switch (type) {
     case 0:
         Unknown4 = gGSPacketCall;
-        Unknown4[0] = (Unknown0 + 2) | 0x60000000; // DMA ret
+        Unknown4[0] = (Unknown0 + 2) | DMA_TAG_RET;
         Unknown4[1] = 0;
         Unknown4[2] = 0;
         Unknown4[3] = static_cast<unsigned long>(static_cast<unsigned int>((Unknown0 + 1) | VIF_DIRECT)) << 32;
@@ -280,7 +280,7 @@ void tDMAChainer::append(unsigned int address, unsigned int tail)
 {
     if (Unknown0C) {
         unsigned long* tag = UNCACHED_ACCEL(unsigned long*, Unknown10);
-        tag[0] = ((unsigned long)address << 32) | 0x20000000;
+        tag[0] = ((unsigned long)address << 32) | DMA_TAG_NEXT;
         tag[1] = 0;
         Unknown10 = tail;
         return;

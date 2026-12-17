@@ -372,7 +372,7 @@ void cPS2BezierMan::DrawPatches()
             }
             p[0] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(queued->Vif)) << 32 | DMA_TAG_CALL;
             p[1] = 0;
-            p[2] = 0x10000001;
+            p[2] = DMA_TAG_CNT | 1;
             p[3] = 0;
             const int* programs = kBezierVUProgramsByLevel[queued->Level];
             int flag = queued->Entry->Flag;
@@ -501,7 +501,7 @@ void cPS2BezierMan::BuildVifCache(int level, int index)
     p[7] = static_cast<unsigned long>(count << 16 | 0x78008000) << 32;
     p[8] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(pos)) << 32;
     p[9] = 0;
-    p[10] = 0x10000001;
+    p[10] = DMA_TAG_CNT | 1;
     p[11] = 0;
     p[12] = 0x5050505020000000;
     p[13] = static_cast<unsigned long>(count << 16 | 0x74008040) << 32;
@@ -606,7 +606,7 @@ void cPS2BezierMan::QueuePatches(int level, int index, const tPatchEntry* entry,
         unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
         p[0] = call; // DMA call
         p[1] = 0;
-        p[2] = 0x10000001;
+        p[2] = DMA_TAG_CNT | 1;
         p[3] = 0;
         const int* programs = kBezierVUProgramsByLevel[level];
         int extra = entry->Flag;
@@ -679,14 +679,14 @@ void cPS2BezierMan::QueueMixedPatch(int index, const tPatchEntry* entry, const u
         p[3] = 0;
         p[4] = 0;
         p[5] = (unsigned long)0x6C1080C0 << 32;
-        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(&entry->Patch->m_fBm0)) << 32 | 0x30000010;
+        p[6] = static_cast<unsigned long>(reinterpret_cast<unsigned int>(&entry->Patch->m_fBm0)) << 32 | (DMA_TAG_REF | 16);
         p[7] = 0;
         p += 8;
     }
     unsigned long call = static_cast<unsigned long>(reinterpret_cast<unsigned int>(vif)) << 32 | DMA_TAG_CALL;
     p[0] = call; // DMA call
     p[1] = 0;
-    p[2] = 0x10000001;
+    p[2] = DMA_TAG_CNT | 1;
     p[3] = 0;
     int extra = entry->Flag;
     p[4] = 0;
@@ -754,9 +754,9 @@ void cPS2BezierMan::DrawSpecularPass(const tBezierCacheEntry* cacheEntry, const 
     p[3] = static_cast<unsigned long>(static_cast<unsigned int>(count << 16 | 0x78008040)) << 32;
     p[4] = ((count * 3) >> 2 | DMA_TAG_REF) | static_cast<unsigned long>(reinterpret_cast<unsigned int>(normals)) << 32;
     p[5] = 0;
-    p[6] = 0x10000006;
+    p[6] = DMA_TAG_CNT | 6;
     p[7] = 0;
-    p[8] = 0x20000000;
+    p[8] = DMA_TAG_NEXT;
     p[9] = (unsigned long)0x6C048080 << 32;
     *reinterpret_cast<t4Matrix*>(&p[10]) = mSpecularMatrix;
     int extra = entry->Flag;
@@ -791,7 +791,7 @@ void cPS2BezierMan::DrawProjTexPasses(int type, const int* programs, const tPatc
             drawState->Unknown0[0] = (drawState->Unknown0[0] & ~0x30) | 0x30;
             p[0] = DMA_TAG_CNT | 6;
             p[1] = 0;
-            p[2] = 0x20000000;
+            p[2] = DMA_TAG_NEXT;
             p[3] = (unsigned long)0x6C048080 << 32;
             *reinterpret_cast<t4Matrix*>(&p[4]) = info->mShdwProjMat;
             p[12] = 0;

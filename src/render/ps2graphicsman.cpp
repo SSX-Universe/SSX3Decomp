@@ -1938,7 +1938,7 @@ static inline void DrawCharShadowModel_colour(unsigned long*& p, const tARGB& sh
            static_cast<unsigned long>(static_cast<int>(shade.B * 128.0f)) << 16 |
            static_cast<unsigned long>(static_cast<int>(shade.A * 128.0f)) << 24 |
            static_cast<unsigned long>(reinterpret_cast<unsigned int&>(one)) << 32;
-    p[7] = 1;
+    p[7] = SCE_GS_RGBAQ;
     p += 8;
 }
 
@@ -2491,45 +2491,45 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     p[0] = SCE_GIF_SET_TAG(17, 1, 0, 0, SCE_GIF_PACKED, 1);
     p[1] = SCE_GIF_PACKED_AD;
     p[2] = page | 0x40000; // FRAME_1: the texture, 256 pixels wide
-    p[3] = 0x4C;
+    p[3] = SCE_GS_FRAME_1;
     p[4] = static_cast<unsigned long>(zBase | 0x1000000) | 0x100000000; // ZBUF_1: masked
-    p[5] = 0x4E;
+    p[5] = SCE_GS_ZBUF_1;
     p[6] = 0x00FF000000FF0000; // SCISSOR_1: 256x256
-    p[7] = 0x40;
+    p[7] = SCE_GS_SCISSOR_1;
     p[8] = 0x30000; // TEST_1: depth test always
-    p[9] = 0x47;
+    p[9] = SCE_GS_TEST_1;
     p[10] = 0; // XYOFFSET_1
-    p[11] = 0x18;
+    p[11] = SCE_GS_XYOFFSET_1;
     p[12] = 0x2A; // ALPHA_1
-    p[13] = 0x42;
+    p[13] = SCE_GS_ALPHA_1;
     p[14] = 0x8000000080; // TEXA
-    p[15] = 0x3B;
+    p[15] = SCE_GS_TEXA;
     p[16] = 0; // TEX1_1
-    p[17] = 0x14;
+    p[17] = SCE_GS_TEX1_1;
     // TEX0_1: the displayed buffer, 1024x1024
     p[18] = displayBase | (static_cast<unsigned long>(displayWidth) << 14) | 0x2A8000000;
-    p[19] = 6;
+    p[19] = SCE_GS_TEX0_1;
     p[20] = 0x116; // PRIM: textured sprite, UV coordinates
     p[21] = 0;
     {
         float q = 1.0f;
         p[22] = 0x80808080 | (static_cast<unsigned long>(*reinterpret_cast<unsigned int*>(&q)) << 32); // RGBAQ
     }
-    p[23] = 1;
+    p[23] = SCE_GS_RGBAQ;
     p += 24;
     int height = DisplayHeight;
     int width = DisplayWidth;
     p[0] = 0x80008; // UV: the first texel's centre
-    p[1] = 3;
+    p[1] = SCE_GS_UV;
     p[2] = 0xFFFF00000000; // XYZ2
-    p[3] = 5;
+    p[3] = SCE_GS_XYZ2;
     p[4] = (width * 16 - 8) | (static_cast<unsigned long>(height * 16 - 8) << 16); // UV
-    p[5] = 3;
+    p[5] = SCE_GS_UV;
     p[6] = 0xFFFF10001000; // XYZ2
-    p[7] = 5;
+    p[7] = SCE_GS_XYZ2;
     p += 8;
     p[0] = 0; // TEXFLUSH
-    p[1] = 0x3F;
+    p[1] = SCE_GS_TEXFLUSH;
     p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
     p[3] = SCE_GS_SCISSOR_1; // back to the scissor
@@ -2680,18 +2680,18 @@ bool cPS2GraphicsMan::RestoreFrameLock()
     // FRAME_1: FBP, FBW, PSM
     p[6] = static_cast<unsigned long>(FrameBufferPage) | (static_cast<unsigned long>(FrameBufferWidth) << 16) |
            (static_cast<unsigned long>(mFramePSM) << 24);
-    p[7] = 0x4C;
+    p[7] = SCE_GS_FRAME_1;
     // SCISSOR_1 and SCISSOR_2: the scissor
     p[8] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
            (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[9] = 0x40;
+    p[9] = SCE_GS_SCISSOR_1;
     p[10] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
             (static_cast<unsigned long>(Scissor.Y) << 32) | (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[11] = 0x41;
+    p[11] = SCE_GS_SCISSOR_2;
     // XYOFFSET_1: the frame centred on the GS's 2048 origin
     p[12] = static_cast<unsigned long>((0x800 - (FrameWidth >> 1)) << 4) |
             (static_cast<unsigned long>((0x800 - (FrameHeight >> 1)) << 4) << 32);
-    p[13] = 0x18;
+    p[13] = SCE_GS_XYOFFSET_1;
     p += 14;
     VifPtr = reinterpret_cast<unsigned long*>(reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF);
     AddDMAToWorld(start, VifPtr, true);
@@ -2725,7 +2725,7 @@ void cPS2GraphicsMan::WriteFramePacket(unsigned long*& packet, int fbMask, int w
         p[0] = 0;
         p[4] = FrameBufferPage | static_cast<unsigned long>(FrameBufferWidth) << 16 |
                static_cast<unsigned long>(mFramePSM) << 24 | static_cast<unsigned long>(fbMask) << 32;
-        p[5] = 0x4D;
+        p[5] = SCE_GS_FRAME_2;
         p += 6;
         break;
     }
@@ -3940,9 +3940,9 @@ void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, 
     p[6] = static_cast<unsigned long>((int)(colour.R * 128.0f)) | (static_cast<unsigned long>((int)(colour.G * 128.0f)) << 8) |
            (static_cast<unsigned long>((int)(colour.B * 128.0f)) << 16) |
            (static_cast<unsigned long>((int)(colour.A * 128.0f)) << 24) | (0xFE00UL << 46);
-    p[7] = 1;
+    p[7] = SCE_GS_RGBAQ;
     p[8] = SCE_GIF_SET_TAG(count, 1, 1, SCE_GS_PRIM_LINESTRIP, SCE_GIF_PACKED, 1);
-    p[9] = 4;
+    p[9] = SCE_GS_XYZF2;
     *reinterpret_cast<t4Matrix*>(p + 10) = matrix;
     p[18] = count;
     p[19] = 0;
@@ -4420,11 +4420,11 @@ void cPS2GraphicsMan::FlipDisplayBuffers(bool enable1, bool waitVsync)
     p[2] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
            (static_cast<unsigned long>(Scissor.Y) << 32) |
            (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[3] = 0x40;
+    p[3] = SCE_GS_SCISSOR_1;
     p[4] = static_cast<unsigned long>(Scissor.X) | (static_cast<unsigned long>(Scissor.X + (Scissor.W - 1)) << 16) |
            (static_cast<unsigned long>(Scissor.Y) << 32) |
            (static_cast<unsigned long>(Scissor.Y + (Scissor.H - 1)) << 48);
-    p[5] = 0x41;
+    p[5] = SCE_GS_SCISSOR_2;
     p += 6;
     unsigned int size = (reinterpret_cast<unsigned int>(p) & 0x0FFFFFFF) - reinterpret_cast<unsigned int>(gFlipPacket);
     asm volatile("sync.l");

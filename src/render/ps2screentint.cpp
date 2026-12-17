@@ -472,10 +472,10 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = SCE_GS_XYZ2;
         p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>(bottom16 + 8) << 16);
-        p[5] = 3;
+        p[5] = SCE_GS_UV;
         p[6] = ((left << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
-        p[7] = 5;
+        p[7] = SCE_GS_XYZ2;
         p += 8;
         u += 32;
         left += 32;
@@ -496,7 +496,7 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
             p[1] = SCE_GS_XYZ2;
             p[2] = ((u << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + bottom16) << 16)
                    | (static_cast<unsigned long>(0xFFFF) << 32);
-            p[3] = 5;
+            p[3] = SCE_GS_XYZ2;
             p += 4;
             u += 32;
         }

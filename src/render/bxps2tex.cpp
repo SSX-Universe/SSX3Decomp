@@ -144,7 +144,7 @@ void tTexMemMan::unlinkBlock(int block)
     int prev = entry->mPrev;
     tTexBlock* before;
     if (prev < 0) {
-        if ((prev & 0x70000000) == 0x10000000)
+        if ((prev & 0x70000000) == DMA_TAG_CNT)
             before = &mBucketHeads[prev & 0xFFFFFFF];
         else
             before = &mFreeHeads[prev & 0xFFFFFFF];
@@ -199,7 +199,7 @@ void tTexMemMan::addFreeBlock(int block)
             entry->mSPrev = prev;
             tTexBlock* before;
             if (prev < 0) {
-                if ((prev & 0x70000000) == 0x10000000)
+                if ((prev & 0x70000000) == DMA_TAG_CNT)
                     before = &mBucketHeads[prev & 0xFFFFFFF];
                 else
                     before = &mFreeHeads[prev & 0xFFFFFFF];
@@ -222,7 +222,7 @@ void tTexMemMan::unlinkFree(int block)
     int prev = entry->mSPrev;
     tTexBlock* before;
     if (prev < 0) {
-        if ((prev & 0x70000000) == 0x10000000)
+        if ((prev & 0x70000000) == DMA_TAG_CNT)
             before = &mBucketHeads[prev & 0xFFFFFFF];
         else
             before = &mFreeHeads[prev & 0xFFFFFFF];
@@ -1021,15 +1021,15 @@ void cPS2TexMan::AddFrameTargetPacket(int id, unsigned long*& packet)
     p[6] = static_cast<long>(info->mTexAddr >> 5) |
            (static_cast<unsigned long>((1 << info->mTex0.TW) >> 6) << 16) |
            (static_cast<unsigned long>(static_cast<int>(info->mTex0.PSM)) << 24);
-    p[7] = 0x4C;
+    p[7] = SCE_GS_FRAME_1;
     // SCISSOR_1: the whole texture
     p[8] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 1) << 16) |
            (static_cast<unsigned long>((1 << info->mTex0.TH) - 1) << 48);
-    p[9] = 0x40;
+    p[9] = SCE_GS_SCISSOR_1;
     // XYOFFSET_1: the texture centred on the GS's 2048 origin
     p[10] = (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TW) >> 1)) << 4)) |
             (static_cast<unsigned long>((0x800 - ((1 << info->mTex0.TH) >> 1)) << 4) << 32);
-    p[11] = 0x18;
+    p[11] = SCE_GS_XYOFFSET_1;
     p += 12;
     packet = p;
 }
@@ -1070,7 +1070,7 @@ void cPS2TexMan::AddClearPacket(int id, const tARGB& colour, unsigned long*& pac
         unsigned long high = (static_cast<unsigned long>((1 << info->mTex0.TH) - 2) << 48) | 0x100000001;
         p[12] = (static_cast<unsigned long>((1 << info->mTex0.TW) - 2) << 16) | high;
     }
-    p[13] = 0x40;
+    p[13] = SCE_GS_SCISSOR_1;
     p += 14;
     packet = p;
 }
@@ -1080,7 +1080,7 @@ INCLUDE_ASM("render/bxps2tex", appendUploadPacket__10cPS2TexManRPUl);
 #ifdef SKIP_ASM
 void cPS2TexMan::appendUploadPacket(unsigned long*& packet)
 {
-    packet[0] = (reinterpret_cast<unsigned long>(gTexUploadPacket) << 32) | 0x30000022;
+    packet[0] = (reinterpret_cast<unsigned long>(gTexUploadPacket) << 32) | (DMA_TAG_REF | 34);
     packet[1] = 0;
     packet += 2;
 }
@@ -1135,13 +1135,13 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         // BITBLTBUF: DBP, DBW, DPSM
         p[4] = (static_cast<unsigned long>(block) << 32) | (static_cast<unsigned long>((width + 63) >> 6) << 48) |
                (static_cast<unsigned long>(psm) << 56);
-        p[5] = 0x50;
+        p[5] = SCE_GS_BITBLTBUF;
         p[6] = 0; // TRXPOS
-        p[7] = 0x51;
+        p[7] = SCE_GS_TRXPOS;
         p[8] = width | (static_cast<unsigned long>(height) << 32); // TRXREG
-        p[9] = 0x52;
+        p[9] = SCE_GS_TRXREG;
         p[10] = 0; // TRXDIR: host to local
-        p[11] = 0x53;
+        p[11] = SCE_GS_TRXDIR;
         int loops = size >> 4;
         if (loops < 1) {
             loops = 1;
@@ -1161,7 +1161,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         p[18] = level == info->mLastLevel ? SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1) : SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
         p[19] = SCE_GIF_PACKED_AD;
         p[20] = 0; // TEXFLUSH
-        p[21] = 0x3F;
+        p[21] = SCE_GS_TEXFLUSH;
         data += size;
         block += pageSize >> shift;
         width >>= 1;
@@ -1198,13 +1198,13 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[2] = SCE_GIF_SET_TAG(4, 0, 0, 0, SCE_GIF_PACKED, 1);
     p[3] = SCE_GIF_PACKED_AD;
     p[4] = (static_cast<long>(info->mCLUTAddr) << 32) | 0x1000000000000; // BITBLTBUF: DBP, DBW 1
-    p[5] = 0x50;
+    p[5] = SCE_GS_BITBLTBUF;
     p[6] = 0; // TRXPOS
-    p[7] = 0x51;
+    p[7] = SCE_GS_TRXPOS;
     p[8] = width | (static_cast<long>(height) << 32); // TRXREG
-    p[9] = 0x52;
+    p[9] = SCE_GS_TRXREG;
     p[10] = 0; // TRXDIR: host to local
-    p[11] = 0x53;
+    p[11] = SCE_GS_TRXDIR;
     p[12] = SCE_GIF_SET_TAG(qwords, 0, 0, 0, SCE_GIF_IMAGE, 0);
     p[13] = 0;
     p[14] = DMA_TAG_REF | qwords | (reinterpret_cast<unsigned long>(info->mCLUTData) << 32); // DMA ref: the clut
@@ -1214,7 +1214,7 @@ void cPS2TexMan::AddClutUploadPacket(int id, unsigned long*& chain, unsigned lon
     p[18] = SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1);
     p[19] = SCE_GIF_PACKED_AD;
     p[20] = 0; // TEXFLUSH
-    p[21] = 0x3F;
+    p[21] = SCE_GS_TEXFLUSH;
     appendUploadPacket(c);
     chain = c;
     p += 22;

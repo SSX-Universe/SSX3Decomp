@@ -15,7 +15,7 @@ void cPS2DeferManager::WriteDrawState(unsigned long** chain)
     sDrawState state;
     cGSPacket packet;
     state = sDrawState::s_defaultDrawState;
-    (*chain)[0] = 0x10000001;
+    (*chain)[0] = DMA_TAG_CNT | 1;
     (*chain)[1] = 0;
     (*chain)[2] = 0;
     (*chain)[3] = 0x8000UL << 45;
@@ -169,11 +169,11 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
         case 0:
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_0042E590));
             packet[1] = 0;
-            packet[2] = (static_cast<unsigned long>(reinterpret_cast<int>(gDeferGSPacketA)) << 32) | 0x3000000C;
+            packet[2] = (static_cast<unsigned long>(reinterpret_cast<int>(gDeferGSPacketA)) << 32) | (DMA_TAG_REF | 12);
             packet[3] = 0;
             packet += 4;
         case 1:
-            packet[0] = 0x10000007;
+            packet[0] = DMA_TAG_CNT | 7;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C06000000000000;
@@ -196,7 +196,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             int* ki = reinterpret_cast<int*>(k);
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_00430A80));
             packet[1] = 0;
-            packet[2] = 0x1000000D;
+            packet[2] = DMA_TAG_CNT | 13;
             packet[3] = 0;
             packet[4] = 0;
             packet[5] = 0x6C0B000000000000;
@@ -219,14 +219,14 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[28] = 0;
             packet[29] = 0x6C2A020000000000;
             cPS2BezierMan* bezierMan = static_cast<cPS2BezierMan*>(cBezierMan::TheBezierMan);
-            packet[30] = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezST[0])) << 32) | 0x30000012;
+            packet[30] = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezST[0])) << 32) | (DMA_TAG_REF | 18);
             packet[31] = 0;
-            unsigned long normals = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezdST[0])) << 32) | 0x30000012;
+            unsigned long normals = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezdST[0])) << 32) | (DMA_TAG_REF | 18);
             packet += 32;
             packet[0] = normals;
             packet[1] = 0;
             packet += 2;
-            packet[0] = 0x10000006;
+            packet[0] = DMA_TAG_CNT | 6;
             packet[1] = 0;
             k[0] = 0.3333333432674408f;
             k[1] = 0.20000000298023224f;
@@ -248,7 +248,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             break;
         }
         case 1:
-            packet[0] = 0x10000007;
+            packet[0] = DMA_TAG_CNT | 7;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C06000000000000;
@@ -269,7 +269,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
         case 0:
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_00435BD0));
             packet[1] = 0;
-            packet[2] = 0x10000008;
+            packet[2] = DMA_TAG_CNT | 8;
             packet[3] = 0;
             packet[4] = 0;
             packet[5] = 0x6C07000000000000;
@@ -282,12 +282,12 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[18] = 0x000002C20000010C;
             packet[19] = 0;
             packet += 20;
-            packet[0] = (static_cast<unsigned long>(reinterpret_cast<int>(gDeferGSPacketB)) << 32) | 0x30000007;
+            packet[0] = (static_cast<unsigned long>(reinterpret_cast<int>(gDeferGSPacketB)) << 32) | (DMA_TAG_REF | 7);
             packet[1] = 0;
             packet += 2;
             break;
         case 1:
-            packet[0] = 0x10000007;
+            packet[0] = DMA_TAG_CNT | 7;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C06000000000000;
@@ -308,7 +308,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
         case 0: {
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_00439A40));
             packet[1] = 0;
-            packet[2] = 0x10000008;
+            packet[2] = DMA_TAG_CNT | 8;
             packet[3] = 0;
             packet[4] = 0;
             packet[5] = 0x6C07000000000000;
@@ -329,7 +329,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             break;
         }
         case 1: {
-            packet[0] = 0x10000008;
+            packet[0] = DMA_TAG_CNT | 8;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C07000000000000;
@@ -358,7 +358,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
         case 0: {
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_0043B3F0));
             packet[1] = 0;
-            packet[2] = 0x10000004;
+            packet[2] = DMA_TAG_CNT | 4;
             packet[3] = 0;
             packet[4] = 0;
             packet[5] = 0x6C03000000000000;
@@ -378,7 +378,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             break;
         }
         case 1: {
-            packet[0] = 0x10000004;
+            packet[0] = DMA_TAG_CNT | 4;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C03000000000000;
@@ -408,7 +408,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
         case 0: {
             packet[0] = DeferDmaCall(reinterpret_cast<unsigned int>(D_00434990));
             packet[1] = 0;
-            packet[2] = 0x10000007;
+            packet[2] = DMA_TAG_CNT | 7;
             packet[3] = 0;
             packet[4] = 0;
             packet[5] = 0x6C06000000000000;
@@ -418,7 +418,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             reinterpret_cast<tQuadWord*>(packet)[6] = quads[11];
             reinterpret_cast<tQuadWord*>(packet)[7] = quads[12];
             reinterpret_cast<tQuadWord*>(packet)[8] = quads[13];
-            packet[18] = 0x10000005;
+            packet[18] = DMA_TAG_CNT | 5;
             packet[19] = 0;
             packet[20] = 0;
             packet[21] = 0x6C04039200000000;
@@ -438,7 +438,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             break;
         }
         case 1: {
-            packet[0] = 0x10000007;
+            packet[0] = DMA_TAG_CNT | 7;
             packet[1] = 0;
             packet[2] = 0;
             packet[3] = 0x6C06000000000000;
@@ -448,7 +448,7 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             reinterpret_cast<tQuadWord*>(packet)[5] = quads[11];
             reinterpret_cast<tQuadWord*>(packet)[6] = quads[12];
             reinterpret_cast<tQuadWord*>(packet)[7] = quads[13];
-            packet[16] = 0x10000005;
+            packet[16] = DMA_TAG_CNT | 5;
             packet[17] = 0;
             packet[18] = 0;
             packet[19] = 0x6C04039200000000;
