@@ -16040,7 +16040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle8(int, int, char *, char *)` | Matching | 100.00% | 704 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 100.00% | 328 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 81.73% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 83.42% | 1592 |
 
 ### `render/renderToggles`
 
