@@ -84,7 +84,7 @@ unsigned int cdnumfiles = 0;   // the number of files in it
 int cdhashseed = 0x1505;       // the first hash seed
 extern char cdsectorbuffer[];  // the sector buffer
 extern char cdcurrentpath[];   // the path the directory walk is at
-extern int D_0051ED80[];       // set by fi_cmp when two hashes are equal
+extern int hashcollision;     // fi_cmp counts the equal hashes in it (name from the PSP dvd_umd.cpp)
 extern char D_00495DE0[];      // "Named Dir"
 extern char D_00495DF0[];      // "/"
 extern char D_0051A480[];      // the callback thread's stack
@@ -237,7 +237,7 @@ void CDVD_scandir(int sector, int sectors)
 
 INCLUDE_ASM("realcore/file/ps2/cdvd", fi_cmp);
 #ifdef SKIP_ASM
-// Compares two table entries by hash (an unsigned word), counting the equal pairs in D_0051ED80.
+// Compares two table entries by hash (an unsigned word), counting the equal pairs in hashcollision.
 int fi_cmp(const void* a, const void* b)
 {
     long difference = (long)*(const unsigned int*)a - (long)*(const unsigned int*)b;
@@ -247,7 +247,7 @@ int fi_cmp(const void* a, const void* b)
     if (difference > 0) {
         return 1;
     }
-    D_0051ED80[0]++;
+    hashcollision++;
     return 0;
 }
 #endif
@@ -281,9 +281,9 @@ int CDVD_buildfiletable(char* source, char* dest, int count, int seed)
                 destEntry += size + 0xC;
             } while (i != 0);
         }
-        D_0051ED80[0] = 0;
+        hashcollision = 0;
         qsort(dest, count, cdoptions.NameLength + 0xC, fi_cmp);
-        if (D_0051ED80[0] != 0) {
+        if (hashcollision != 0) {
             seed = seed * 101 + 7;
         } else {
             done = 1;
@@ -629,7 +629,7 @@ int CDVD_findfile(const char* path, unsigned int mode, int* index)
     }
     *bufferCursor = 0;
     key = CDVD_hashname(buffer, gDiscState.HashSeed);
-    found = func_004187E8(&key, gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC, fi_cmp);
+    found = bsearch(&key, gDiscState.Table, gDiscState.Count, cdoptions.NameLength + 0xC, fi_cmp);
     if (found == 0) {
         *index = 0;
         return 0;

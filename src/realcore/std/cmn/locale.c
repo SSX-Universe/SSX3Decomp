@@ -92,7 +92,7 @@ int getstringidbyindex(unsigned short key, unsigned char* index)
 {
     short k = key;
     unsigned char* count = index + 8;
-    unsigned char* found = func_004187E8(&k, index + 0x10, (count[3] << 24) | (count[2] << 16) | (count[1] << 8) | count[0],
+    unsigned char* found = bsearch(&k, index + 0x10, (count[3] << 24) | (count[2] << 16) | (count[1] << 8) | count[0],
                                          4, (int (*)(const void*, const void*))compare);
     if (found == 0) {
         return -1;

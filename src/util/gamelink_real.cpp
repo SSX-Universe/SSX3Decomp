@@ -217,7 +217,7 @@ void GameLinkSetFuncs(tGameLinkFuncs* funcs)
     funcs->GetTick = gameLinkGetTick;
     funcs->Atof = atof;
     funcs->Atoi = atoi;
-    funcs->Bsearch = func_004187E8;
+    funcs->Bsearch = bsearch;
     funcs->Qsort = qsort;
     funcs->Strcmp = strcmp;
     funcs->Strcpy = strcpy;

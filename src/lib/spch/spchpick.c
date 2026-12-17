@@ -966,7 +966,7 @@ int iSPCH_SentenceIsContextMatch(UnkTable* t, VoxSentence* r, unsigned int* mask
 
 INCLUDE_ASM("lib/spch/spchpick", iSPCH_ChooseSentence);
 #ifdef SKIP_ASM
-/* 87.54% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
+/* 92.15% (same behaviour): see docs/problematic_functions.md. iSPCH_RepeatEvent, iSPCH_InitSentencePickInfo and
    iSPCH_CheckFrequency are inlined here from their real definitions, which are public inline functions: gcc defers
    those to the end of the file, so their out-of-line copies come last in retail and nothing calls them. */
 
@@ -983,13 +983,24 @@ typedef struct {
     unsigned short index[1]; /* 0xC: count entries, word offsets of the sentences */
 } UnkEventRec;
 
-/* The context data after the sentence offsets and the two groups of 3-byte entries. */
-static __inline__ char* Unk_context(UnkEventRec* rec) {
-    char* p = (char*)rec + (((rec->count * 2 + 3) & 0x3FC) + 0xC);
+/* VoxEvent accessors and the context-mask helpers, named from the NASCAR (GameCube) build's symbol table, where the
+   speech library's spchpick.c keeps them out of line; nothing calls an out-of-line copy here, so they were static
+   inline. The bodies are the PS2 code's reads. */
+static __inline__ int VoxEvent_GetNumContexts(UnkEventRec* rec) {
+    return (rec->flags >> 3) & 1;
+}
 
-    p += ((rec->extra & 0xF) * 3 + 3) & ~3;
-    p += ((rec->extra >> 4) * 3 + 3) & ~3;
-    return p;
+static __inline__ char* iSPCH_GetRuleDataAddr(UnkEventRec* rec) {
+    return (char*)rec + (((rec->count * 2 + 3) & 0x3FC) + 0xC);
+}
+
+static __inline__ char* iSPCH_GetSentenceRulesAddr(UnkEventRec* rec) {
+    return iSPCH_GetRuleDataAddr(rec) + (((rec->extra & 0xF) * 3 + 3) & ~3);
+}
+
+/* The context data after the sentence offsets and the two groups of 3-byte entries. */
+static __inline__ char* iSPCH_GetContextDataAddr(UnkEventRec* rec) {
+    return iSPCH_GetSentenceRulesAddr(rec) + (((rec->extra >> 4) * 3 + 3) & ~3);
 }
 
 extern int gFilterSetting[];
@@ -1038,6 +1049,39 @@ __inline__ int iSPCH_CheckFrequency(UnkLevel* p) {
     return iSPCH_Rand(100, -1) < p->level;
 }
 
+static __inline__ int iSPCH_TestValidParm(unsigned int word, unsigned int v, int j) {
+    int match = 0;
+
+    switch ((word >> (j * 2)) & 3) {
+    case 1:
+        if (v != 0) {
+            match = 1;
+        }
+        break;
+    case 2:
+        if (~v != 0) {
+            match = 1;
+        }
+        break;
+    }
+    return match;
+}
+
+static __inline__ unsigned int iSPCH_MakeValidParmsMask(UnkEventRec* rec, unsigned int* data) {
+    unsigned int word = *(unsigned int*)iSPCH_GetContextDataAddr(rec);
+    unsigned short bits = 0;
+    unsigned short bit = 1;
+    int j;
+
+    for (j = 0; j < 20; j++) {
+        if (iSPCH_TestValidParm(word, data[j + 1], j)) {
+            bits |= bit;
+        }
+        bit <<= 1;
+    }
+    return bits;
+}
+
 int iSPCH_ChooseSentence(int* data) {
     unsigned char order[100];
     SentencePickInfo q;
@@ -1081,35 +1125,9 @@ int iSPCH_ChooseSentence(int* data) {
         goto end;
     }
     ok = 1;
-    hasContext = (rec->flags >> 3) & 1;
+    hasContext = VoxEvent_GetNumContexts(rec);
     if (hasContext) {
-        unsigned int word = *(unsigned int*)Unk_context(rec);
-        unsigned int bits = 0;
-        unsigned short bit = 1;
-        int j;
-
-        for (j = 0; j < 20; j++) {
-            int v = data[j + 1];
-            int match = 0;
-
-            switch ((word >> (j * 2)) & 3) {
-            case 1:
-                if (v != 0) {
-                    match = ok;
-                }
-                break;
-            case 2:
-                if (~v != 0) {
-                    match = ok;
-                }
-                break;
-            }
-            if (match) {
-                bits |= bit;
-            }
-            bit <<= 1;
-        }
-        mask = bits;
+        mask = iSPCH_MakeValidParmsMask(rec, (unsigned int*)data);
     }
     if (ok) {
         unsigned short* offsets = rec->index;
@@ -1131,7 +1149,7 @@ int iSPCH_ChooseSentence(int* data) {
                 use = 0;
             }
             if (use && iSPCH_SentenceIsContextMatch(rec, sentence, data)) {
-                if (hasContext && ((unsigned short*)(Unk_context(rec) + 4))[index] != mask) {
+                if (hasContext && ((unsigned short*)(iSPCH_GetContextDataAddr(rec) + 4))[index] != mask) {
                     pass = 0;
                 }
                 if (pass) {

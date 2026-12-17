@@ -18,9 +18,8 @@ int atoi(const char* str);
 double atof(const char* str);
 // Converts value to digits digits, setting the decimal point position and sign (ecvt-shaped; unnamed libc).
 char* func_00418D48(double value, int digits, int* point, int* sign);
-// Between atoi and _mbtowc_r; util/gamelink_real hands it to GAMELINK as its bsearch (unnamed libc).
-void* func_004187E8(const void* key, const void* base, size_t count, size_t size,
-                   int (*compare)(const void* a, const void* b));
+void* bsearch(const void* key, const void* base, size_t count, size_t size,
+              int (*compare)(const void* a, const void* b));
 
 #ifdef __cplusplus
 }

@@ -3,10 +3,10 @@
 
 INCLUDE_ASM("lib/spch/spchinit", SPCH_GetExtVecs);
 #ifdef SKIP_ASM
-extern int gSPCH_ExtVecs[];
+extern int gExtVecs[];
 
 void* SPCH_GetExtVecs(void) {
-    return gSPCH_ExtVecs;
+    return gExtVecs;
 }
 #endif
 
@@ -57,9 +57,9 @@ int SPCH_Init(int a, int b, int c) {
     gDataRate = c;
     gCallbacks[1] = 0;
     gCallbacks[2] = 0;
-    gSPCH_ExtVecs[0] = 0;
-    gSPCH_ExtVecs[1] = 0;
-    gSPCH_ExtVecs[2] = 0;
+    gExtVecs[0] = 0;
+    gExtVecs[1] = 0;
+    gExtVecs[2] = 0;
     gSPCH_AddEvent = SPCH_AddEventV;
     gGameNum = b;
     iSPCH_InitRandom(b);

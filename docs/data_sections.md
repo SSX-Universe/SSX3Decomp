@@ -287,7 +287,7 @@ Left in asm from that block, and why:
 - **lib/spch** (0x0044FF90-0x00450C08): Their order doesn't follow the text order (spchsamp's D_0044FFB0 comes before spchevnt's gEventDats),
   so they may all be one globals unit's. FIFA 2005's map (libspchz.a) shows that unit: `spchdata.o`, a
   data-only object with gCallbacks (0x14), gEventDats (0x40), gVoxEvents, gVoxInGame (0x40), gFilterSetting (0x20)
-  and gExtVecs (0xC, SSX's gSPCH_ExtVecs; D_0044FFB0 is gExtVecs + 8, D_0044FF9C/D_0044FFA0 are inside gCallbacks),
+  and gExtVecs (0xC, named so in SSX too; D_0044FFB0 is gExtVecs + 8, D_0044FF9C/D_0044FFA0 are inside gCallbacks),
   then spchpick's and spchrand's (seedX, gRandArray) data. Still blocked: gEventChoice (an array, 0x500 in NASCAR)
   starts at 0x0045006C, and the game's GCC 2.95 gives every array, struct and union 8-byte alignment on the EE
   (mips DATA_ALIGNMENT, BITS_PER_WORD = 64), so it can't be placed there. The library was built with a compiler that
