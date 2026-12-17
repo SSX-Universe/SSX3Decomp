@@ -334,6 +334,11 @@ cleared.
   folds `(set p C)` into the one store that uses it when p dies there. So a constant address kept in a register in
   retail (cPS2GraphicsMan::Init's `lui a1, 0x7000; sd zero, 0(a1)` next to an `$at` store of the +8 half) means the
   constant didn't reach that use at gcse time or the pseudo was spilled and rematerialised by reload (2026-12-17).
+- **With `-fforce-addr` every constant address starts as its own pseudo (2026-12-17).** `*(u_long*)0x70000008 = 0`
+  expands to `(set rN 0x70000008)` plus `(set (mem rN) 0)` (`-dj`), and combine folds the set into the store when rN
+  dies there, giving `sd $0,0x70000008` (gas expands it with `$at`). A constant address left in a named register
+  (`lui a1, 0x7000; sd zero, 0(a1)`) is that pseudo surviving combine: its set had a second use, or was in another
+  block and gcse cprop didn't replace it.
 - **PRE also hoists loop-carried increments.** A pointer bumped once per pass of an outer loop (`p += 4`) can get
   its `p + 4` computed at the top of the loop body into a new register (LCM's earliest point), which then lives
   across everything in between. LobbyMSort: retail does this for one pointer, ours for two.
