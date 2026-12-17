@@ -671,7 +671,7 @@ struct tChanMask {
 
 INCLUDE_ASM("animation/animmodel", blend__10cAnimModeliPC15tAnimBlendFrameb);
 #ifdef SKIP_ASM
-// 99.55%: same logic and calls; a few registers, a stack temporary and DecodeQuat's input copy order differ
+// 99.86%: same logic and calls; a few registers and DecodeQuat's input copy order differ
 // (see docs/problematic_functions.md).
 // Splits the bones into levels that the frames cover alike and gives each frame its share in each level (a lower
 // priority only gets what the higher ones left), then reads every frame's channels and blends them into the bone
@@ -855,7 +855,8 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                     }
                     if (bone->mChanMask & 2) {
                         tQuaternion* target = (w == 1.0f) ? &reinterpret_cast<tQuaternion*>(BoneQuaternion)[b] : &rotation;
-                        DecodeQuat(target, &channels[chan]);
+                        const float* rot = &channels[chan];
+                        DecodeQuat(target, rot);
                         if (frame.IsFlipped) {
                             *target = tQuaternion(FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[3]),
                                                   FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[0]),
