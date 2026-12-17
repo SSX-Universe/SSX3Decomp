@@ -9,6 +9,8 @@
 #include "world/world.h"
 #include "world/wscriptcache.h"
 
+INCLUDE_RODATA("wscript/wscriptprocess", D_00489850);
+
 INCLUDE_ASM("wscript/wscriptprocess", __15cWScriptProcessP11cWScriptManUiPC19tWScriptProcessData);
 #ifdef SKIP_ASM
 cWScriptProcess::cWScriptProcess(cWScriptMan* manager, unsigned int sectionId, const tWScriptProcessData* data)
@@ -111,6 +113,9 @@ void cWScriptProcess::dispatchProcessEvent(const tWScriptEvent& event)
     }
 }
 #endif
+
+// After the jump table that splat puts in dispatchProcessEvent's asm.
+INCLUDE_RODATA("wscript/wscriptprocess", D_00489888);
 
 INCLUDE_ASM("wscript/wscriptprocess", getRunningTaskId__C15cWScriptProcess);
 #ifdef SKIP_ASM

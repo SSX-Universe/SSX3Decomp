@@ -3,6 +3,12 @@
 #include "bx/memman.h"
 #include "animation/animdatabase.h"
 
+INCLUDE_RODATA("scripter/scanimmgr", D_00481A80);
+
+INCLUDE_RODATA("scripter/scanimmgr", D_00481A98);
+
+INCLUDE_RODATA("scripter/scanimmgr", D_00481AA8);
+
 INCLUDE_ASM("scripter/scanimmgr", __22cScriptAnimBankManageriii);
 #ifdef SKIP_ASM
 cScriptAnimBankManager::cScriptAnimBankManager(int memFlags, int maxBanks, int firstBankNum)

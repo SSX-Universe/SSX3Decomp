@@ -5,6 +5,8 @@
 #include <string.h>
 #include "bx/memman.h"
 
+INCLUDE_RODATA("util/comm/commendian", D_00486768);
+
 INCLUDE_ASM("util/comm/commendian", writeFloat__FPPUcf);
 #ifdef SKIP_ASM
 int writeFloat(unsigned char** pp, float value)

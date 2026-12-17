@@ -4,6 +4,8 @@
 
 cSSXStatsMan* gSSXStatsMan = 0; // PSP name: the instance the constructor registers
 
+INCLUDE_RODATA("util/ssxstatsman", D_00486758);
+
 INCLUDE_ASM("util/ssxstatsman", SSXStatsMan__Fv);
 #ifdef SKIP_ASM
 cSSXStatsMan* SSXStatsMan()

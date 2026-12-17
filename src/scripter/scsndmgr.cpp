@@ -5,6 +5,8 @@
 #include "sound/ssxaudio.h"
 #include "sound/bankmanager.h"
 
+INCLUDE_RODATA("scripter/scsndmgr", D_00481FB0);
+
 INCLUDE_ASM("scripter/scsndmgr", __23cScriptSoundBankManageriii);
 #ifdef SKIP_ASM
 cScriptSoundBankManager::cScriptSoundBankManager(int memFlags, int maxBanks, int firstBankNum)

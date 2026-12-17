@@ -16,6 +16,8 @@
 #include "animation/animmodel.h"
 #endif
 
+INCLUDE_RODATA("visualfx/angerfx", D_00487518);
+
 INCLUDE_ASM("visualfx/angerfx", __8cAngerFXi);
 #ifdef SKIP_ASM
 cAngerFX::cAngerFX()

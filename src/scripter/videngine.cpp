@@ -9,6 +9,8 @@
 #include "sound/ssxaudio.h"
 #include "visualfx/cutscenetransitionman.h"
 
+INCLUDE_RODATA("scripter/videngine", D_00481FC8);
+
 INCLUDE_ASM("scripter/videngine", __10cVidEngine);
 #ifdef SKIP_ASM
 cVidEngine::cVidEngine()

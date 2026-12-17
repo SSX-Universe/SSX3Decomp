@@ -3,6 +3,8 @@
 #include "scripter/datamanager.h"
 #include "filesys.h"
 
+INCLUDE_RODATA("scripter/datamanager", D_00481AB8);
+
 INCLUDE_ASM("scripter/datamanager", __12cDataManagerii);
 #ifdef SKIP_ASM
 cDataManager::cDataManager(int memFlags, int maxDataInstances)
