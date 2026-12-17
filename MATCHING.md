@@ -15844,7 +15844,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::CopyGlowSettings(int)` | Matching | 100.00% | 80 |
 | `cPS2GraphicsMan::QueueGlowPass(int, unsigned long **, char **)` | Matching | 100.00% | 1128 |
 | `cPS2GraphicsMan::BuildDepthFogTable(char *, int)` | Partial | 97.43% | 1592 |
-| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 95.79% | 1168 |
+| `cPS2GraphicsMan::WriteFogDraw(int, int, char **)` | Partial | 96.58% | 1168 |
 
 ### `render/ps2graphicsman`
 
@@ -15981,7 +15981,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2GraphicsMan::loadexecpurge` | Matching | 100.00% | 72 |
 | `tTenVectors::tTenVectors(float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 256 |
 | `cPS2GraphicsMan::Init` | Partial | 98.85% | 2088 |
-| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.77% | 8520 |
+| `cPS2GraphicsMan::RenderModel(tInstanceRecord const *, tMaterialBlockRecord const *, t4Matrix const &, float, t4Matrix const *, t4Matrix const *, int)` | Partial | 95.82% | 8520 |
 | `cPS2GraphicsMan::RenderIndexedTriList(int, int, unsigned char const *, t3Vector const *, t2Vector const *, tARGB const *, t3Vector const &)` | Partial | 95.25% | 1680 |
 | `cPS2GraphicsMan::GetTexel(unsigned int, float, float, eGMFilterMode)` | Partial | 94.53% | 1704 |
 | `cPS2GraphicsMan::EnumerateDisplayModes` | Partial | 88.54% | 304 |
@@ -16040,7 +16040,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cPS2TexMan::Swizzle8(int, int, char *, char *)` | Matching | 100.00% | 704 |
 | `cPS2GraphicsMan::SaveScreenTint(int)` | Matching | 100.00% | 72 |
 | `cPS2GraphicsMan::QueueScreenTintPass(int, unsigned long **, char **)` | Matching | 100.00% | 328 |
-| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 81.73% | 1592 |
+| `cPS2GraphicsMan::DrawScreenTintPass(int, char **)` | Partial | 83.42% | 1592 |
 
 ### `render/renderToggles`
 
