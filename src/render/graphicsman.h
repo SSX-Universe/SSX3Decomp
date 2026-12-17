@@ -92,6 +92,11 @@ struct tARGB;
 struct tSnowBoxData;
 struct tBoardWakeVertex;
 
+// The draw state field masks are per-context functions in the PSP build (DS_x_MASK(int context), e.g.
+// DS_ABLEND_MASK(c) = 0x1F << (c * 5 + 2), the shift blendMode uses here). The alpha test reference is the second
+// word's bits 12-19.
+inline int DS_ATESTREF_MASK(int context) { return 0xFF << (context * 8 + 12); }
+
 // One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
 // layer is decoded.
 struct sDrawState {
@@ -116,10 +121,12 @@ struct sDrawState {
         int mask = ~0x300000;
         Unknown0[1] = (Unknown0[1] & mask) | value;
     }
+    // As the PSP writes it: both masks from DS_ATESTREF_MASK(0). The out-of-line mask call leaves a register
+    // holding 0xFF000 that cse then shares with a later equal mask in the same block (RenderModel's alphaFix),
+    // which is what lets loop.c hoist that mask in retail.
     void alphaTestRef(int ref)
     {
-        int mask = ~0xFF000;
-        Unknown0[1] = (Unknown0[1] & mask) | ((ref << 12) & 0xFF000);
+        Unknown0[1] = (Unknown0[1] & ~DS_ATESTREF_MASK(0)) | ((ref << 12) & DS_ATESTREF_MASK(0));
     }
     void depthMaskMode(int mode)
     {
