@@ -193,7 +193,8 @@ int SNDSTRMI_parseheader(int handle, void* chunk)
 
 INCLUDE_ASM("snd/cmn/sst", SNDSTRMI_parsedata);
 #ifdef SKIP_ASM
-// 98.86%: first sample pointer and frame mask registers differ (see docs/problematic_functions.md).
+// One pointer local walks the sample offsets and then marks the chunk header (a second value of the same
+// variable; separate locals leave the frame mask and the header pointer in other registers).
 void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
 {
     SNDSTREAMREQUEST* request = stream->parsingrequest;
@@ -214,11 +215,11 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         packet.numframes = words[2];
     }
     int channels = stream->cursf.channels;
-    int* offsets = &words[3];
-    char* samples = reinterpret_cast<char*>(&offsets[channels]);
+    int* p = &words[3];
+    char* samples = reinterpret_cast<char*>(&p[channels]);
     for (int i = 0; i < channels; i++) {
         if (request->isgeneric) {
-            int value = offsets[i];
+            int value = p[i];
             char* out = reinterpret_cast<char*>(&result);
             char* in = reinterpret_cast<char*>(&value);
             out[0] = in[3];
@@ -227,7 +228,7 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
             out[3] = in[0];
             packet.psamples[i] = samples + result;
         } else {
-            packet.psamples[i] = samples + offsets[i];
+            packet.psamples[i] = samples + p[i];
         }
     }
     if (!packet.numframes) {
@@ -235,7 +236,8 @@ void SNDSTRMI_parsedata(SNDSTREAMCHANNEL* stream, void* chunk)
         return;
     }
     // The word before the samples points at their chunk, whose first word becomes the request's handle.
-    static_cast<void**>(packet.psamples[0])[-1] = chunk;
+    p = static_cast<int*>(packet.psamples[0]);
+    p[-1] = reinterpret_cast<int>(chunk);
     words[0] = request->sndrequesthandle;
     request->outstandingframes += packet.numframes;
     packet.continuation = request->continuation;
