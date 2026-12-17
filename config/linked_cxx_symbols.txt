@@ -66,7 +66,6 @@ _vt$16cGMMPRaceHandler = 0x0047CED0; // main/gamemode: retail getGM__12cGameMode
 _vt$19cGenericStreamPause = 0x0047D0E8; // main/streampause: retail construct__12cStreamPause uses D_0047D0E8
 _vt$15cInitLoadScreen = 0x0047D8F0; // main/loadscreens: retail update__15cPreStartScreen uses D_0047D8F0
 _vt$15cPreStartScreen = 0x0047D938; // main/loadscreens: retail __15cPreStartScreen uses D_0047D938
-gStlBlockTag = 0x004804A8; // online/setupman: retail update__9cSetupMan uses D_004804A8
 _vt$Q26online5Event = 0x004812B0; // online/setupman: retail update__9cSetupMan uses D_004812B0
 _vt$7cAIPath = 0x00481478; // path/pathsys: retail loadAIPaths__8cPathSysPc uses D_00481478
 _vt$16cSSXScriptEngine$10cInSeqComm = 0x00482100; // scripter/ssxscriptengine: retail __16cSSXScriptEngine uses D_00482100

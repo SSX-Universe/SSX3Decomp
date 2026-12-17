@@ -308,6 +308,10 @@ struct tTextureRef {
     /* 0x4 */ char Name[8];
 };
 
+class cGraphicsMan;
+// The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md). getGraphicsMan returns it.
+extern cGraphicsMan* GrMan;
+
 class cGraphicsMan {
 public:
     enum { kDrawStateStackSize = 4 }; // July 17 assert name (PushDrawState/PopDrawState bounds)
@@ -434,7 +438,9 @@ public:
     }
     int GetNumTexRefs() const { return mNumTexRefs; } // PSP name
     const tTextureRef* GetTexRef(int index) const { return &mTexRefs[index]; } // PSP name
-    static cGraphicsMan* getGraphicsMan() { return TheGraphicsMan; } // PSP name
+    // PSP name; the PSP returns TheGraphicsMan, but the PS2 copy (0x394690, July 17
+    // .gnu.linkonce.t.getGraphicsMan__12cGraphicsMan) returns GrMan.
+    static cGraphicsMan* getGraphicsMan() { return GrMan; }
     void SetSpecID(int id) { mSpecTexID = id; } // PSP name
     void SetPatchSpecID(int id) { mPatchSpecTexID = id; } // PSP name
     void SetCharSpecID(int index, int id) { mCharSpecTexID[index] = id; } // PSP name
@@ -761,8 +767,6 @@ public:
     // vtable pointer at 0x10D8
 };
 
-// The graphics manager pointer that its constructor sets (see docs/unnamed_symbols.md).
-extern cGraphicsMan* GrMan;
 
 // Inline bodies; their out-of-line copies are in inline/graphicsman_393FA8.cpp.
 

@@ -455,7 +455,7 @@ void renderBoardTrails(cBoardTrailFX** trails, int count)
 {
     BoardTrailInfoT strips[16];
     int numStrips = 0;
-    cGraphicsMan* graphics = cGraphicsMan::getGraphicsMan();
+    cGraphicsMan* graphics = cGraphicsMan::TheGraphicsMan;
 
     graphics->PushDrawState();
     if (count > 0) {
@@ -488,8 +488,8 @@ void renderBoardTrails(cBoardTrailFX** trails, int count)
             }
         } while (trails++, --count > 0);
     }
-    cGraphicsMan::getGraphicsMan()->RenderMultipleBoardTrails(strips, numStrips);
-    cGraphicsMan::getGraphicsMan()->PopDrawState();
+    cGraphicsMan::TheGraphicsMan->RenderMultipleBoardTrails(strips, numStrips);
+    cGraphicsMan::TheGraphicsMan->PopDrawState();
 }
 #endif
 

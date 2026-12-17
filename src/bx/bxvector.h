@@ -10,9 +10,10 @@
 // SGI STL's shape: an unused word (the empty allocator) in front of the start, finish and end-of-storage
 // pointers. _M_insert_aux is out of line in retail (one _Unknown unit each).
 
-// The allocation tag, "StlBlock". Retail has a copy of the string per unit; a literal in a shared-header
-// inline would add one to every object that includes it, so it is only declared (retail D_XXXXXXXX).
-extern const char gStlBlockTag[];
+// The allocation tag is the literal "StlBlock" in these template inlines (and in _List_base's, bx/bxlist.h), so an
+// object gets a copy only when it instantiates one. Retail has four, each right after online/event.h's "NetEvent"
+// and "ChatEvent": 0x45CDE8 (festatenetaccount's), 0x4804A8 (the one lobbyman and setupman share), and two
+// that nothing references (0x46EDB0, 0x479908).
 
 template <class T>
 class BXAllocator {
@@ -88,9 +89,9 @@ public:
     static T* _M_allocate(unsigned int count)
     {
         if (count == 1) {
-            return static_cast<T*>(operator new(sizeof(T), gStlBlockTag, 0x20000000, 0));
+            return static_cast<T*>(operator new(sizeof(T), "StlBlock", 0x20000000, 0));
         }
-        return static_cast<T*>(operator new[](count * sizeof(T), gStlBlockTag, 0x20000000, 0));
+        return static_cast<T*>(operator new[](count * sizeof(T), "StlBlock", 0x20000000, 0));
     }
 
 private:

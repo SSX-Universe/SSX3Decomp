@@ -26,11 +26,11 @@ cMidiSys::~cMidiSys()
 
 INCLUDE_RODATA("sound/midisys", D_00483148);
 
-INCLUDE_ASM("sound/midisys", MIDI_Open__9cCrowdSysiPc);
+INCLUDE_ASM("sound/midisys", MIDI_Open__8cMidiSysiPc);
 #ifdef SKIP_ASM
 // Opens a level of play options for a MIDI sound and records its bank and data in that level's 8-byte MIDIBANKS
 // entry (cMidiSys::Unknown10: the bank, then the data).
-void cCrowdSys::MIDI_Open(int bank, char* data)
+void cMidiSys::MIDI_Open(int bank, char* data)
 {
     OPTS_Open();
     *reinterpret_cast<int*>(Unknown10 + mInst * 8) = bank;
@@ -38,14 +38,14 @@ void cCrowdSys::MIDI_Open(int bank, char* data)
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", MIDI_Play__9cCrowdSys);
+INCLUDE_ASM("sound/midisys", MIDI_Play__8cMidiSys);
 #ifdef SKIP_ASM
 // The current level's 8-byte MIDIBANKS entry (cMidiSys::Unknown10, filled by MIDI_Open): the bank, then the data.
-static inline int& midiBank(cCrowdSys* sys, int inst)
+static inline int& midiBank(cMidiSys* sys, int inst)
 {
     return *reinterpret_cast<int*>(inst * 8 + reinterpret_cast<int>(sys->Unknown10));
 }
-static inline char*& midiData(cCrowdSys* sys, int inst)
+static inline char*& midiData(cMidiSys* sys, int inst)
 {
     return *reinterpret_cast<char**>(inst * 8 + reinterpret_cast<int>(sys->Unknown10) + 4);
 }
@@ -53,7 +53,7 @@ static inline char*& midiData(cCrowdSys* sys, int inst)
 // Plays the MIDI sequence of the current play-options level (cMidiSys_PlayMidi in the DevvyDont decomp; name kept
 // func_): scales its volume, starts it when its bank is loaded and it has no radius, gives it a MIDI monitor, posts
 // its echoes (EchoCallback) and closes the level. Returns the sound handle, or -1.
-int cCrowdSys::MIDI_Play()
+int cMidiSys::MIDI_Play()
 {
     int baseVol = OPTS_GetVol();
     if (OPTS_GetPos()) {
@@ -93,7 +93,7 @@ int cCrowdSys::MIDI_Play()
             }
             MONITOR_Create(delayTime,
                            reinterpret_cast<int (cController::*)(cController&, cMonitorInstance*)>(
-                               &cCrowdSys::EchoCallback),
+                               &cMidiSys::EchoCallback),
                            OPTS_GetVolControl(), midiBank(this, inst), reinterpret_cast<int>(midiData(this, inst)),
                            vol, 0);
         }
@@ -103,7 +103,7 @@ int cCrowdSys::MIDI_Play()
 }
 #endif
 
-INCLUDE_ASM("sound/midisys", EchoCallback__9cCrowdSysP12tEchoMonitor);
+INCLUDE_ASM("sound/midisys", EchoCallback__8cMidiSysP12tEchoMonitor);
 #ifdef SKIP_ASM
 // The monitor instance a crowd echo callback receives; only what this function uses is declared.
 struct tEchoMonitor {
@@ -115,15 +115,13 @@ struct tEchoMonitor {
 };
 
 // Monitor callback for a MIDI echo (cMidiSys_EchoCallback in the DevvyDont decomp; name kept func_): plays the
-// monitor sequence again at its volume through the crowd system.
-int cCrowdSys::EchoCallback(tEchoMonitor* obj)
+// monitor sequence again at its volume through the MIDI system.
+int cMidiSys::EchoCallback(tEchoMonitor* obj)
 {
-    // Retail goes through gpMidiSys; MIDI_Open and MIDI_Play are declared in cCrowdSys (their names are
-    // descriptive), whose base cMidiSys is at offset 0.
-    static_cast<cCrowdSys*>(gpMidiSys)->MIDI_Open(obj->Unknown1C, obj->Unknown20);
+    gpMidiSys->MIDI_Open(obj->Unknown1C, obj->Unknown20);
     gpMidiSys->OPTS_VolControl(obj->Unknown18);
     gpMidiSys->OPTS_Vol(obj->Unknown24);
-    static_cast<cCrowdSys*>(gpMidiSys)->MIDI_Play();
+    gpMidiSys->MIDI_Play();
     return 1;
 }
 #endif

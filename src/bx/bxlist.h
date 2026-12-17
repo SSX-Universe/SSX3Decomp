@@ -11,8 +11,6 @@
 // the SGI STL's shape, with only the operations decompiled code uses: an unused word (the empty allocator) in front
 // of the sentinel node. _List_base::clear is out of line in retail.
 
-// The node allocation tag is gStlBlockTag (bx/bxvector.h).
-
 template <class T>
 struct _List_node {
     /* 0x0 */ _List_node* _M_next;
@@ -48,7 +46,7 @@ public:
 protected:
     static _List_node<T>* _M_get_node()
     {
-        return static_cast<_List_node<T>*>(operator new(sizeof(_List_node<T>), gStlBlockTag, 0x20000000, 0));
+        return static_cast<_List_node<T>*>(operator new(sizeof(_List_node<T>), "StlBlock", 0x20000000, 0));
     }
     static void _M_put_node(_List_node<T>* node) { operator delete(static_cast<void*>(node)); }
 
