@@ -250,9 +250,9 @@ INCLUDE_ASM("ai/control/boardpresscontrol", handleExitState__18cBoardPressContro
 void cBoardPressControl::handleExitState(const tBoardPressCmd& cmd)
 {
     tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if ((anim == 0x21 || anim == 0x19) && BoardPressInto.Value > 0.0f) {
+    if ((anim == kAID_TailOutof || anim == kAID_NoseOutof) && BoardPressInto.Value > 0.0f) {
         float press = cmd.getBoardPress();
-        if ((press < -0.5f && anim == 0x21) || (press > 0.5f && anim == 0x19)) {
+        if ((press < -0.5f && anim == kAID_TailOutof) || (press > 0.5f && anim == kAID_NoseOutof)) {
             if (press < 0.0f) {
                 RiderAnim->play(kAID_TailInto, false, -1.0f);
                 PressMode = kPM_Tail;
@@ -290,10 +290,10 @@ bool cBoardPressControl::checkForFakie()
     // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
     // 0x24 are what plays after them.
     tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if (anim == 0x17 || anim == 0x1F) {
+    if (anim == kAID_NoseChangeFakie || anim == kAID_TailChangeFakie) {
         return true;
     }
-    if (anim == 0x25 || anim == 0x26 || anim == 0x1D || anim == 0x1E) {
+    if (anim == kAID_TailPivotL || anim == kAID_TailPivotR || anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
         return false;
     }
     if (getMotionState() == MS_Ground && SpinAngVel == 0.0f && isChangeFakieGround()) {
@@ -575,7 +575,7 @@ void cBoardPressControl::blendOutOfPivot()
     // The animation IDs have no PS2 names: 0x25 and 0x26, then 0x1D and 0x1E, are the two pivots; 0x1C and
     // 0x24 are what plays after them.
     tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
-    if (anim == 0x25 || anim == 0x26) {
+    if (anim == kAID_TailPivotL || anim == kAID_TailPivotR) {
         if (EA::Math::fAbs(BoardPressPivot.Value) <= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
             RiderAnim->play(kAID_NoseBalance, false, -1.0f);
@@ -584,7 +584,7 @@ void cBoardPressControl::blendOutOfPivot()
             changeFakieBoardPress();
             RiderAnim->play(kAID_TailBalance, false, -1.0f);
         }
-    } else if (anim == 0x1D || anim == 0x1E) {
+    } else if (anim == kAID_NosePivotL || anim == kAID_NosePivotR) {
         if (EA::Math::fAbs(BoardPressPivot.Value) >= 0.5f) {
             flagEventBoostPowerUp(RiderMetrix->evPressPivot(PressMode), 1);
             RiderAnim->play(kAID_TailBalance, false, -1.0f);

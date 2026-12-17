@@ -2996,7 +2996,7 @@ void cSSXScriptEngine::FillOrientationFromObjectOrientationInfo(int anchorIndex,
                                                                 float& pitch, float& yaw, eBESectionID section,
                                                                 t4Vector* offset)
 {
-    if (section == 50) {
+    if (section == kSECTION_SKY_G) {
         eBELocationID location =
             static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID;
         section = D_00482660[location];

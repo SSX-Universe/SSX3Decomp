@@ -1475,7 +1475,7 @@ void cUITemplate_MAP::setupPeakInfo()
     mpState->hideObjSafe("lock0");
 
     // A peak is checked once all four of its trophies are owned.
-    for (int peak = 0; peak < 3; peak++) {
+    for (int peak = kPEAK_1; peak < 3; peak++) {
         sprintf(name, "peaklist check%d", peak + 1);
         if (rewards->isTrophyOwned(0, character, peak, 0) && rewards->isTrophyOwned(0, character, peak, 1) &&
             rewards->isTrophyOwned(0, character, peak, 2) && rewards->isTrophyOwned(0, character, peak, 3)) {
@@ -1494,7 +1494,7 @@ void cUITemplate_MAP::setupPeakInfo()
     mpState->hideObjSafe("pdaPEAKno back");
     mpState->hideObjSafe("fePEAKno back");
 
-    for (int peak = 0; peak < 3; peak++) {
+    for (int peak = kPEAK_1; peak < 3; peak++) {
         sprintf(name, "lock%d", peak + 1);
         sprintf(name2, "peaklist emptybox%d", peak + 1);
         if (mMapState == kMAPSTATE_SELECTPEAK && !mbPeakUnlocked[peak]) {
@@ -1620,7 +1620,7 @@ void cUITemplate_MAP::setupPeakInfo()
         cUIText* text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_GameStat1Label")));
         text->setUnicodeStringByID(GetHashValue32("kT_MAPGoldColon"));
         // Gold or silver medals in the races and freestyle events, leaving out the peak events.
-        for (int peak = 0; peak < 3; peak++) {
+        for (int peak = kPEAK_1; peak < 3; peak++) {
             int raceCount = 4;
             if (peak == kPEAK_3) {
                 raceCount = 3;
@@ -1709,7 +1709,7 @@ void cUITemplate_MAP::setupPeakInfo()
         int missionsTotal = 0;
         text = static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("SP_GameStat2Label")));
         text->setUnicodeStringByID(GetHashValue32("kT_MAPRivalChalColon"));
-        for (int peak = 0; peak < 3; peak++) {
+        for (int peak = kPEAK_1; peak < 3; peak++) {
             missionsDone += missions->getNumberCompletedMissionsOnPeak(static_cast<eBEPeakID>(peak));
             missionsTotal += missions->getNumberMissionsOnPeak(static_cast<eBEPeakID>(peak));
         }
@@ -1724,7 +1724,7 @@ void cUITemplate_MAP::setupPeakInfo()
 
         int collected = 0;
         int collectTotal = 0;
-        for (int peak = 0; peak < 3; peak++) {
+        for (int peak = kPEAK_1; peak < 3; peak++) {
             collected += missions->getCurrentCollectForPeak(0, static_cast<eBEPeakID>(peak));
             collectTotal += missions->getTotalCollectForPeak(static_cast<eBEPeakID>(peak));
         }

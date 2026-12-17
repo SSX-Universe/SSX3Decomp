@@ -675,11 +675,11 @@ void cOVStateManager::triggerFinishOverlay()
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     eBEGameMode mode = race->getGameMode();
     eBEGamePath path = race->getGamePath();
-    if (mode == 0 || path == 2) {
+    if (mode == kGAMEMODE_RACE || path == kGAMEPATH_MULTIPLAYER) {
         triggerOverlay(kOVSTATE_Unknown473E00);
-    } else if ((mode >= 1 && mode <= 3) || mode == 6) {
+    } else if ((mode >= 1 && mode <= 3) || mode == kGAMEMODE_PNTSCHALLENGE) {
         triggerOverlay(kOVSTATE_Unknown473D28);
-    } else if (mode == 4) {
+    } else if (mode == kGAMEMODE_FREERIDE) {
         setStatus(kOVSTATUS_EXIT);
     } else {
         triggerOverlay(kOVSTATE_Unknown473E00);
