@@ -62,6 +62,9 @@ The bodies normally go in the header. Some callers only match when the inline bo
   events need the definitions before `setupman.h`. In `setupman_269008` the implicit ready and unready
   destructors call the copy of `online::Event::~Event` at 0x00267E18. Keeping the definition out of
   this unit reproduces that call. The original header boundary is unknown.
+- `setupman_269008`: `cSetupMan`'s message handlers (`selectAcknowledged` .. `unreadyAcknowledged`) and the ready
+  and unready events' clones. Tried in online/setupman.h under `#ifdef SKIP_ASM` (2026-12-17): online/setupman.cpp
+  then inlines the handlers into `cSetupMan::update`, which drops from matching to 12.6%.
 - `ps2graphicsman_3950C0`: the `sViewportStack` assignment, the `cPS2GraphicsMan` constructor and
   `updateNetMat`. Retail calls them (`PushViewport`, `cGraphicsMan::construct`, `GetNetMatrix`), and from
   render/ps2graphicsman.h GCC inlines them there. The unit includes eamath.h before the header so that the view
@@ -73,7 +76,9 @@ The bodies normally go in the header. Some callers only match when the inline bo
 - `ps2defermanager_394D50`: the `cPS2DeferManager` constructor (`cPS2GraphicsMan::Init` calls it) and `Find`.
 - `festatenetbase_1DE7B0`: the `cFEStateNet` constructor. In the header it is inlined into the derived net
   screens' constructors (fe/festatenetconfig, festatenetcreate, festatenetmessenger, ...), which changes their code.
-- `lobbyman_268890`: the `tUnknownNetAccount` constructor and `~BuddyMan` (callers need the call).
+- `lobbyman_268890`: the `tNetAccount` constructor and `~BuddyMan` (callers need the call), and `~cChallenger`
+  (tried inline in online/lobbyman.h together with the setupman_269008 move on 2026-12-17: `LobbyMan::createLobbyApi`
+  lost 0.1%; online/lobbyman.cpp is a `#pragma implementation` unit of lobbyman.h. Not tried on its own).
 - `movieplayer_42E278`: the `RCMP::DECODER` allocation operators, `GetCodecIData`, `HasCodec`, `~RCMP_SYSTEM` and
   `AV_MS_TIMER::Update`, so that rcmpbase and the player don't inline them.
 - `dangerman_1441A0`: `DeleteTrackedDangerElemRecord` and `CalcAppliedDangerLevel` (ai/dangerman's callers
@@ -104,7 +109,7 @@ Other bodies stay in their units because they aren't the unit header's inlines:
   `SetBlendMatrices` (ps2graphicsman_396B40, no pragma), menu's `compareItems` (menu_2D39F8).
 - **Template instantiations**: the `template class ...;` / `template ... ;` lines of memblockman_3200E8,
   ssxscriptengine_283C20, the debugfe units, bxvector and bxlist emit the copies; the template bodies are in the
-  headers. debugfe_1DAAC8 still defines `setpersonas` (it reads `LobbyMan` fields).
+  headers.
 
 ## Later
 
