@@ -112,13 +112,20 @@ or another agent, will review everything listed there.
   differences will be carried over.
 - **Final cleanup.** Once the decompilation is finished, create a branch named `splat` to keep the final
   state of the splat-based project for later reference. Then, on `main`, remove splat, the scripts, the
-  docs and the rest of the tooling until only the game code and the compile script are left.
+  docs and the rest of the tooling until only the game code, the compile script and the asm extractor
+  (below) are left.
   - **Prebuilt libraries stay asm.** The Sony SDK libraries (retail stamps SDK 2.7.0/2.7.1: `PsIIlibmpeg 2700`,
     `PsIIlibcdvd 2710`, ...), the toolchain's libc and libgcc (`memcpy`, the soft-double `dpmul`/`dpadd`,
     `__udivdi3`) and EA's hand-written assembly were never compiled from the game's source, so they aren't
-    decompiled. At cleanup, their `.s` files move into their own folder (for example `lib/sdk/`), separate from
-    the game code, and remain the default.
-  - **Two build paths.** (1) The matching build links those `.s` files and must produce the retail SHA-1.
+    decompiled. They are never committed: they are Sony's and EA's code, and the SDK files stay private.
+  - **Users supply their own retail executable.** A setup script checks the user's `SLUS_207.72` against its
+    SHA-1 and extracts the pieces the build still takes as asm (the libraries above, EA's hand-written
+    assembly, and any function still kept as `INCLUDE_ASM`) into a git-ignored folder. It works from a table of
+    names, addresses and sizes plus a disassembler, and writes labelled asm rather than raw `.incbin` byte
+    ranges, so the code still links when changes to the game code move addresses. The table has a column per
+    version so the PAL builds use the same extractor with their own executables.
+  - **Two build paths.** (1) The matching build links those extracted `.s` files and must produce the retail
+    SHA-1.
     (2) The SDK build links real Sony libraries instead: the release closest to retail's 2.7.0/2.7.1 that can
     be found. Of the copies tested so far, that is Tool-Libs 2.4.2 with the tlib_250–255 patches layered in
     order, which leaves 34 linked objects identical and 12 different. So this path is a straight build of the
