@@ -1089,9 +1089,9 @@ INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
 // e-mail and its two SPAM flags, copies the login texts into the edited account, decodes the CPAT field if there
 // is one and posts event 0xD4. A locked account posts an AcctLockedEvent with the reply's DATE and INTRO; any
 // other error is posted as it is.
-// Inline: its only use is the LobbyFunctor address in authenticate, so retail emits it as a deferred
-// inline (as onroomlistupdate), which gives its register allocation.
-inline void LobbyMan::onauthentication(LobbyApiMsgT* msg)
+// 96.10%: the loop-invariant addresses get other saved registers and spill slots (docs/problematic_functions.md).
+// Not inline: retail has it at its place in the file, not among the unit's linkonce copies.
+void LobbyMan::onauthentication(LobbyApiMsgT* msg)
 {
     state = 1;
     int error = msg->Error;
@@ -1293,11 +1293,12 @@ void LobbyMan::onroomselected(LobbyApiMsgT* msg)
 
 INCLUDE_ASM("online/lobbyman", onroomlistupdate__8LobbyManP12LobbyApiMsgT);
 #ifdef SKIP_ASM
-// Inline: retail emits it as a deferred inline (its only use is the LobbyFunctor address in the constructor), and
-// GCC's saved-inline copy schedules and allocates differently from onuserlistupdate's identical body.
-inline void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
+// The event type is a local (as in BuddyMan::onReceiveMessage): onuserlistupdate's otherwise identical body
+// passes the constant and allocates differently.
+void LobbyMan::onroomlistupdate(LobbyApiMsgT* msg)
 {
-    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(0xDF));
+    int event = 0xDF;
+    mEvents.push_back(new ("NetEvent", 0x20000000, 0) online::Event(event));
 }
 #endif
 
@@ -2718,9 +2719,9 @@ inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 // A message from another player. Unless the sender is blocked: joins the subject and body, formats the time,
 // stores the message, drops an older message from the same sender when getMessageCount says there are too many
 // (over 30), and posts event 0x109.
-// Inline: its only use is the BuddyFunctor address passed to BuddyApiRecv, so retail emits it as a deferred
-// inline (bulletin 374), which gives its register allocation.
-inline void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
+// 98.52%: the hoisted %hi of the two allocation tags land in swapped saved registers (docs/problematic_functions.md).
+// Not inline: retail has it at its place in the file, not among the unit's linkonce copies.
+void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
 {
     char body[0x800];
     char text[0x8D0];
