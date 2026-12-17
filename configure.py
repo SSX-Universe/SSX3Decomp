@@ -778,6 +778,9 @@ def place_linked_cxx_sections():
     - GCC puts vtables and out-of-line inline copies in .gnu.linkonce sections, which splat's script doesn't name, so
       its closing /DISCARD/ would drop them. Retail has them in the unit's own code and data: .gnu.linkonce.t.* goes
       right after the unit's .text, .gnu.linkonce.r.* / .d.* right after its .rodata.
+    - An out-of-line inline unit (src/inline/) places only the copies its INCLUDE_ASM lines name, in that order.
+    - Sections with a fixed retail address elsewhere (config/linked_cxx_sections.txt) get INFO output sections, and a
+      first statement fixes the order ld loads the linked objects in (which copy of a .gnu.linkonce section it keeps).
     - _gp gets retail's value (GP_VALUE)."""
     if not LINKED_CXX_UNITS:
         return
@@ -844,53 +847,52 @@ def place_linked_cxx_sections():
                                                      for s in extra), 1)
 
         # Sections at a fixed retail address, whose bytes the binary doesn't take from this object: .sbss/.bss (the
-        # binary holds no bss, only the code that addresses it) and vtables that retail has in another unit's data,
-        # whose bytes that unit's object supplies. Each gets a NOLOAD output section at the address, ahead of .main
-        # so that it takes the input section before the unit's .gnu.linkonce globs do. splat's .main_bss loses the
-        # object's .bss line.
+        # binary holds no bss, only the code that addresses it), vtables, switch tables, inline copies and float
+        # literals that retail has in another unit, whose bytes that unit's object supplies. Each gets an INFO
+        # (unloaded) output section at the address, ahead of .main so that it takes the input section before the
+        # unit's .gnu.linkonce globs do. splat's .main_bss loses the object's .bss line.
         for section, addr in placed.get(unit, {}).items():
             if any(start <= addr < end and owner != unit for start, end, owner in ranges):
                 continue    # in the range of another linked unit, which places its own copy (loaded first, below)
             text = text.replace(f"{indent}{obj}({section});\n", "", 1)
             fixed.append(f"    .lcxx.{len(fixed)} 0x{addr:08X} (INFO) : {{ {obj}({section}); }}\n")
-    if fixed:
-        anchor = "\n    main_ROM_START = __romPos;"
-        if anchor not in text:
-            sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
-        # ld loads the objects in the order the script first names them, and of two copies of a .gnu.linkonce
-        # section it keeps the one loaded first. The fixed sections come before .main, so a first statement names
-        # every linked object: the inline units first (their INCLUDE_ASM copies must win over the copies other
-        # units emit), then the others, each in .main's order, except that a unit whose range holds a fixed
-        # section of another object comes before it (that copy of the section is the one retail's bytes are in).
-        order = []
-        for m in re.finditer(r"^\s*(\S*obj/src/\S+\.(?:cpp|c)\.o)\(\.text\);$", text, re.M):
-            u = src_unit([m.group(1)[m.group(1).index("obj/src/") + 4:-2]])
-            if u in LINKED_CXX_UNITS:
-                order.append((u, m.group(1)))
-        order.sort(key=lambda uo: not uo[0].startswith("inline/"))
-        before = {}                                   # unit -> units that must be loaded before it
-        for u, sections in placed.items():
-            if u not in LINKED_CXX_UNITS:
-                continue
-            for addr in sections.values():
-                for start, end, owner in ranges:
-                    if start <= addr < end and owner != u:
-                        before.setdefault(u, set()).add(owner)
-        done, sorted_order = set(), []
-        path = dict(order)
+    anchor = "\n    main_ROM_START = __romPos;"
+    if anchor not in text:
+        sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
+    # ld loads the objects in the order the script first names them, and of two copies of a .gnu.linkonce
+    # section it keeps the one loaded first. The fixed sections come before .main, so a first statement names
+    # every linked object: the inline units first (their INCLUDE_ASM copies must win over the copies other
+    # units emit), then the others, each in .main's order, except that a unit whose range holds a fixed
+    # section of another object comes before it (that copy of the section is the one retail's bytes are in).
+    order = []
+    for m in re.finditer(r"^\s*(\S*obj/src/\S+\.(?:cpp|c)\.o)\(\.text\);$", text, re.M):
+        u = src_unit([m.group(1)[m.group(1).index("obj/src/") + 4:-2]])
+        if u in LINKED_CXX_UNITS:
+            order.append((u, m.group(1)))
+    order.sort(key=lambda uo: not uo[0].startswith("inline/"))
+    before = {}                                   # unit -> units that must be loaded before it
+    for u, sections in placed.items():
+        if u not in LINKED_CXX_UNITS:
+            continue
+        for addr in sections.values():
+            for start, end, owner in ranges:
+                if start <= addr < end and owner != u:
+                    before.setdefault(u, set()).add(owner)
+    done, sorted_order = set(), []
+    path = dict(order)
 
-        def visit(u, stack=()):
-            if u in done or u in stack:
-                return
-            for b in sorted(before.get(u, ()), key=[x for x, _o in order].index):
-                visit(b, stack + (u,))
-            done.add(u)
-            sorted_order.append(path[u])
-        for u, _o in order:
-            visit(u)
-        order = sorted_order
-        prelude = "    .lcxx.order 0 (INFO) : {\n" + "".join(f"        {o}(.lcxx.none);\n" for o in order) + "    }\n"
-        text = text.replace(anchor, "\n" + prelude + "".join(fixed) + anchor, 1)
+    def visit(u, stack=()):
+        if u in done or u in stack:
+            return
+        for b in sorted(before.get(u, ()), key=[x for x, _o in order].index):
+            visit(b, stack + (u,))
+        done.add(u)
+        sorted_order.append(path[u])
+    for u, _o in order:
+        visit(u)
+    order = sorted_order
+    prelude = "    .lcxx.order 0 (INFO) : {\n" + "".join(f"        {o}(.lcxx.none);\n" for o in order) + "    }\n"
+    text = text.replace(anchor, "\n" + prelude + "".join(fixed) + anchor, 1)
     provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
     if "_gp = " not in text:
         text = f"_gp = 0x{GP_VALUE:08X};\n{provides}" + text
