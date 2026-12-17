@@ -21,7 +21,6 @@
 #ifndef SKIP_ASM
 // This unit's .sdata string literals, for its functions linked from asm.
 char D_004A3B48[] = "LensFX";
-char D_004A3B50[] = " ";
 #endif
 
 INCLUDE_ASM("visualfx/ps2lensfx", construct__10cLensFxMan);

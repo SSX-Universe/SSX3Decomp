@@ -7,12 +7,6 @@
 #include "realmem.h"
 #include <stdio.h>
 
-#ifndef SKIP_ASM
-// This unit's .sdata string literals, for its functions linked from asm.
-char D_004A47D8[] = "|%s%s";
-char D_004A47E0[] = ".ssb";
-#endif
-
 INCLUDE_ASM("world/streamman", __10cStreamMan);
 #ifdef SKIP_ASM
 cStreamMan::cStreamMan()
@@ -43,7 +37,7 @@ cStreamMan::~cStreamMan()
 #endif
 
 #ifdef SKIP_ASM
-// .data/.sdata/.rodata at this point of the file in retail (the linked build takes it from the asm piece).
+// This unit's .sdata (the INCLUDE_ASM build takes it from splat's piece).
 int cStreamMan::_NULLCHUNK = -1;
 #endif
 

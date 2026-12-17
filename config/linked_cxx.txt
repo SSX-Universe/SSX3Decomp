@@ -37,6 +37,7 @@ bx/math3d
 bx/md5
 bx/meminfoman
 bx/vu0state
+camera/cameraalgolist
 camera/race/midslightsidechasealgo
 camera/race/racecontroller
 decoder/cmn/rcmpbase
@@ -56,6 +57,7 @@ fe/feboltfilemanager
 fe/feinput
 fe/feridermanager
 fe/fesound
+fe/festatecharselect
 fe/festatempcircuit
 fe/festateriderbio
 fe/ovstatetrophy
@@ -63,6 +65,7 @@ input/input
 input/inputmap
 input/inputpad
 input/inputparse
+input/padcache
 intersect/nash
 intersect/runpacki
 intersect/tree
@@ -114,6 +117,7 @@ object/modifierblock
 object/objnode
 object/particlenode
 object/physicsmodifier
+object/railmannode
 object/spline3d
 object/splinemodifier
 object/spring
@@ -136,6 +140,7 @@ realcore/std/cmn/locale
 realcore/std/cmn/strconv
 realcore/std/cmn/ustrcore
 realcore/std/cmn/ustrspf
+realcore/system/cmn/abortmsg
 realcore/system/cmn/crc
 realcore/system/cmn/memclear
 realcore/system/cmn/memfill
@@ -161,6 +166,9 @@ render/screentint
 render/texref
 render/vifpacket_tail
 render/vu0patch
+replay/frame
+replay/frameptr
+replay/playbackman
 replay/replay
 replay/replaycache
 scripter/scriptentitycam
@@ -317,10 +325,12 @@ snd/mix/supxalf
 snd/mix/supxapf
 snd/ps2/snddrv_tail
 sound/audiointerface
+sound/bankmanager
 sound/fileparser
 sound/sndplayopts
 system/cmn/assert
 ui/textureelement
+ui/uianimation
 ui/uidef
 ui/uiengine
 ui/uigroup
@@ -334,9 +344,11 @@ ui/uiscrollbar
 ui/uislider
 ui/uisound
 ui/uistate
+ui/uitext
 ui/uithing
 ui/uivector_tail
 util/all_in_one_util_stubs
+util/bxustr
 util/huffwrite
 util/localefile
 util/noisefunctions
@@ -346,9 +358,15 @@ visualfx/boltonfx
 visualfx/cheatfx_tail
 visualfx/cutscenetransitionman
 visualfx/fog
+visualfx/fxloader
 visualfx/playerindicatorfx
+visualfx/ps2lensfx
 visualfx/sunfx
+visualfx/transitions
 visualfx/trickboostfx
 world/ps2chunkresolve
+world/streamman
+world/world
 world/worldinterface_tail
+worldpainter/quadtree
 wscript/wscriptman_tail

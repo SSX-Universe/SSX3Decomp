@@ -52,7 +52,6 @@ char D_004A3460[] = "RailMan";
 char D_004A3468[] = "Restore";
 char D_004A3470[] = "Hide";
 char D_004A3478[] = "Object";
-char D_004A3480[] = " ";
 #endif
 
 INCLUDE_ASM("replay/frame", __12cReplayFrame);
