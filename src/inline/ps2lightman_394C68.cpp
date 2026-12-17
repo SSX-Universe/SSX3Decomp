@@ -11,15 +11,11 @@
 INCLUDE_ASM("inline/ps2lightman_394C68", _$_12cPS2LightMan);
 
 INCLUDE_ASM("inline/ps2lightman_394C68", GetLightObj__12cPS2LightMani);
-#ifdef SKIP_ASM
-cLightInst* cPS2LightMan::GetLightObj(int index)
-{
-    return &m_pLights[index];
-}
-#endif
 
 INCLUDE_ASM("inline/ps2lightman_394C68", Init__12cPS2LightMani);
 #ifdef SKIP_ASM
+// Kept in this unit: GCC 2.95 emits the "LightInst" string of an inline body into the .rodata of every unit
+// that includes the header (render/ps2lightman's grows by 12 bytes).
 void cPS2LightMan::Init(int numLights)
 {
     m_iStartDynLight = numLights;
@@ -30,29 +26,10 @@ void cPS2LightMan::Init(int numLights)
 #endif
 
 INCLUDE_ASM("inline/ps2lightman_394C68", Purge__12cPS2LightMan);
-#ifdef SKIP_ASM
-void cPS2LightMan::Purge()
-{
-    delete[] m_pLights;
-}
-#endif
 
 INCLUDE_ASM("inline/ps2lightman_394C68", ResetDynamicLights__12cPS2LightMan);
-#ifdef SKIP_ASM
-void cPS2LightMan::ResetDynamicLights()
-{
-    m_iDynLight = 0;
-}
-#endif
 
 INCLUDE_ASM("inline/ps2lightman_394C68", GetDynamicLight__12cPS2LightMan);
-#ifdef SKIP_ASM
-// Hands out the next dynamic light slot.
-int cPS2LightMan::GetDynamicLight()
-{
-    return m_iStartDynLight + m_iDynLight++;
-}
-#endif
 
 INCLUDE_ASM("inline/ps2lightman_394C68", SetAmbient__12cPS2LightManRC5tARGB);
 

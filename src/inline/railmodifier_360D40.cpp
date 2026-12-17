@@ -14,6 +14,3 @@ INCLUDE_ASM("inline/railmodifier_360D40", _$_9cRailLink);
 #include "object/railmodifier.h"
 
 INCLUDE_ASM("inline/railmodifier_360D40", writeToReplayFrame__9cRailLinkP14cBxReplayFrame);
-#ifdef SKIP_ASM
-void cRailLink::writeToReplayFrame(cBxReplayFrame* data) {}
-#endif

@@ -218,4 +218,40 @@ inline tAttrScreen::tAttrScreen()
     mBufferAlloc = false;
 }
 
+// Inline bodies; their out-of-line copies are in inline/uiscreen_3A5F60.cpp.
+
+inline cUIScrollBar::cUIScrollBar() : cUIThing(0, 0)
+{
+}
+
+inline char cUIScrollBar::getType()
+{
+    return 0x21;
+}
+
+inline void cUIScrollBar::setUpArrow(cUIThing* object)
+{
+    mpUpArrow = object;
+}
+
+inline void cUIScrollBar::setDownArrow(cUIThing* object)
+{
+    mpDownArrow = object;
+}
+
+inline void cUIScrollBar::setHideOnEmpty(cUIThing* object)
+{
+    mpHideOnEmpty = object;
+}
+
+inline void cUIScrollBar::setHideState(int state)
+{
+    mUnknown88 = state;
+}
+
+inline int cUIScrollBar::getValue()
+{
+    return mValue;
+}
+
 #endif /* UI_UISCREEN_H */

@@ -108,4 +108,30 @@ public:
     /* 0xA0 */ int Unknown0A0; // set by events 0/1; while set, the menu's back button moves on
 };
 
+// Inline bodies; their out-of-line copies are in inline/ovstatehud_21CBA0.cpp.
+
+inline cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS()
+{
+}
+
+inline cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS()
+{
+}
+
+inline cOVState_PEAKCHALLENGE_RESULTS::~cOVState_PEAKCHALLENGE_RESULTS()
+{
+}
+
+inline cOVState_RACE_FINISHOV::~cOVState_RACE_FINISHOV()
+{
+}
+
+inline cOVState_BASSSP_QUAL_FINISHOV::~cOVState_BASSSP_QUAL_FINISHOV()
+{
+}
+
+inline cOVState_MULTIPLAYER_STANDINGS::~cOVState_MULTIPLAYER_STANDINGS()
+{
+}
+
 #endif /* FE_OVSTATEEVENTRESULTS_H */

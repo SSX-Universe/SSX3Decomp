@@ -136,4 +136,12 @@ inline void cUITextScroll::setShadowColour(tARGB* colour)
     mShadowColour = *colour;
 }
 
+// Inline bodies; their out-of-line copies are in inline/uitextscroll_3A6250.cpp.
+
+// A cUITextScroll built with no screen or parent: the base class constructor with (0, 0), the attribute byte's
+// constructor and the line list's.
+inline cUITextScroll::cUITextScroll() : cUIThing(0, 0)
+{
+}
+
 #endif /* UI_UITEXTSCROLL_H */

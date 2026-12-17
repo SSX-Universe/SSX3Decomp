@@ -90,4 +90,20 @@ public:
     /* 0x40 */ tInstanceRecord* Instance;
 };
 
+// Inline bodies; their out-of-line copies are in inline/physicsmodifier_360C08.cpp.
+
+inline void cPhysicsModifier::update() {}
+
+inline void cPhysicsModifier::signal(int signal, float value) {}
+
+inline bool cPhysicsModifier::isActive() const
+{
+    return Active;
+}
+
+inline int cPhysicsModifier::getPhysicsType() const
+{
+    return 0;
+}
+
 #endif /* OBJECT_PHYSICSMODIFIER_H */

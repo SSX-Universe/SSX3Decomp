@@ -73,11 +73,6 @@ cUIIcon::tAttrIcon::tAttrIcon()
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_23cOVState_HEAT_STANDINGS);
-#ifdef SKIP_ASM
-cOVState_HEAT_STANDINGS::~cOVState_HEAT_STANDINGS()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __23cOVState_HEAT_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -85,11 +80,6 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", __23cOVState_HEAT_STANDINGSP9cUIEngine12
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_24cOVState_FINAL_STANDINGS);
-#ifdef SKIP_ASM
-cOVState_FINAL_STANDINGS::~cOVState_FINAL_STANDINGS()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __24cOVState_FINAL_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -97,11 +87,6 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", __24cOVState_FINAL_STANDINGSP9cUIEngine1
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_30cOVState_PEAKCHALLENGE_RESULTS);
-#ifdef SKIP_ASM
-cOVState_PEAKCHALLENGE_RESULTS::~cOVState_PEAKCHALLENGE_RESULTS()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __30cOVState_PEAKCHALLENGE_RESULTSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -109,11 +94,6 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", __30cOVState_PEAKCHALLENGE_RESULTSP9cUIE
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_22cOVState_RACE_FINISHOV);
-#ifdef SKIP_ASM
-cOVState_RACE_FINISHOV::~cOVState_RACE_FINISHOV()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __22cOVState_RACE_FINISHOVP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -121,11 +101,6 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", __22cOVState_RACE_FINISHOVP9cUIEngine12t
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_29cOVState_BASSSP_QUAL_FINISHOV);
-#ifdef SKIP_ASM
-cOVState_BASSSP_QUAL_FINISHOV::~cOVState_BASSSP_QUAL_FINISHOV()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __29cOVState_BASSSP_QUAL_FINISHOVP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM
@@ -133,11 +108,6 @@ INCLUDE_ASM("inline/ovstatehud_21CBA0", __29cOVState_BASSSP_QUAL_FINISHOVP9cUIEn
 #endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", _$_30cOVState_MULTIPLAYER_STANDINGS);
-#ifdef SKIP_ASM
-cOVState_MULTIPLAYER_STANDINGS::~cOVState_MULTIPLAYER_STANDINGS()
-{
-}
-#endif
 
 INCLUDE_ASM("inline/ovstatehud_21CBA0", __30cOVState_MULTIPLAYER_STANDINGSP9cUIEngine12tOVStateEnum);
 #ifdef SKIP_ASM

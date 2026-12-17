@@ -428,8 +428,108 @@ extern cDebugLobbyScreen* gpDebugLobbyScreen;
 extern const char D_00467E00[];
 // "Receiving Room List..." (inline/debugfe_1DAAC8's .rodata).
 extern const char D_00467DE8[];
+// The empty string (defined in fe/festatecharsetup).
+extern const char D_004A1408[];
+// The 14 canned chat messages ("Don't be so humble - you're not that great.", "Assassins!", ...), in the unsplit
+// .data.
+extern const char* const D_00467D70[14];
 
 // Template members; inline/debugfe_1DAAC8 instantiates the copies.
+
+template <class TCallback>
+CreatePersonaMenu<TCallback>::CreatePersonaMenu(const TCallback& callback)
+    : Callback(callback), TitleItem("Create Persona"), SpaceItem(14), NameItem("Persona Name:", ""),
+      CreateItem(0, "Create", 0)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&NameItem, -1);
+    addItem(&CreateItem, -1);
+}
+
+template <class TCallback>
+DeletePersonaMenu<TCallback>::DeletePersonaMenu(const TCallback& callback)
+    : Callback(callback), TitleItem("Delete Persona"), SpaceItem(14)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    for (int i = 0; i < 4; i++) {
+        addItem(&PersonaItems[i], -1);
+    }
+}
+
+template <class TSelect, class TCreate, class TDelete>
+PersonaMenu<TSelect, TCreate, TDelete>::PersonaMenu(const TSelect& select, const TCreate& create,
+                                                    const TDelete& remove)
+    : CreateMenu(create), DeleteMenu(remove), SelectCallback(select), TitleItem("Select Persona"), SpaceItem(14),
+      CreateItem(&CreateMenu, "Create Persona"), DeleteItem(&DeleteMenu, "Delete Persona")
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    for (int i = 0; i < 4; i++) {
+        addItem(&PersonaItems[i], -1);
+    }
+    addItem(&CreateItem, -1);
+    addItem(&DeleteItem, -1);
+}
+
+// The room items start empty; updaterooms fills them in.
+template <class TCallback>
+LobbyMenu<TCallback>::LobbyMenu(const TCallback& callback) : Callback(callback), TitleItem("Select Room"), SpaceItem(14)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    for (int i = 0; i < 12; i++) {
+        addItem(&RoomItems[i], -1);
+    }
+}
+
+// The user items start empty; updateusers fills them in. The chat item's ID is -2.
+template <class TSelect, class TChat>
+RoomMenu<TSelect, TChat>::RoomMenu(const TSelect& select, const TChat& chat)
+    : SelectCallback(select), ChatCallback(chat), TitleItem("Room Occupants"), SpaceItem(14), ChatItem(-2, "Chat", 0)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    for (int i = 0; i < 24; i++) {
+        addItem(&UserItems[i], -1);
+    }
+    addItem(&ChatItem, -1);
+}
+
+// Each message item's ID is its index and its caption the canned message; the text item is never added.
+template <class TCallback>
+ChatMenu<TCallback>::ChatMenu(const TCallback& callback)
+    : Callback(callback), TitleItem("Chat Menu"), SpaceItem(14), TextItem("Enter Chat:", D_004A1408)
+{
+    addItem(&TitleItem, -1);
+    addItem(&SpaceItem, -1);
+    for (int i = 0; i < 14; i++) {
+        MessageItems[i].ID = i;
+        MessageItems[i].setCaption(D_00467D70[i]);
+        addItem(&MessageItems[i], -1);
+    }
+}
+
+// The name item starts empty; the lobby sets it to the challenging player's name.
+template <class TAccept, class TDecline>
+ChallengeResponseMenu<TAccept, TDecline>::ChallengeResponseMenu(const TAccept& accept, const TDecline& decline)
+    : AcceptCallback(accept), DeclineCallback(decline), TitleItem("You've been Challenged!"), ByItem("by"),
+      NameItem(""), SpaceItem(14), AcceptItem(0, "Accept", 0), DeclineItem(1, "Decline", 0)
+{
+    addItem(&TitleItem, -1);
+    addItem(&ByItem, -1);
+    addItem(&NameItem, -1);
+    addItem(&SpaceItem, -1);
+    addItem(&AcceptItem, -1);
+    addItem(&DeclineItem, -1);
+}
+
+template <class TCallback>
+AbortMenu<TCallback>::AbortMenu(const TCallback& callback) : Callback(callback), AbortItem(0, "Abort", 0)
+{
+    addItem(&AbortItem, -1);
+}
 
 // One active item per room (the item ID is the room's index), or an inactive-ID "Receiving Room List..." line; the
 // rest are switched off.

@@ -137,4 +137,13 @@ inline float cWorldLine::GetIdealParam() const
     return idealParam;
 }
 
+// Inline bodies; their out-of-line copies are in inline/worldinttypes_340A08.cpp.
+
+// The base class default (PSP name and signature): the PSP's body is only an assert, compiled out in retail.
+// cWorldLine overrides it; cWorldSphere's vtable keeps this one.
+inline void cWorldIntersectType::IntersectSubPatch(const tPatchRecord* patch, float& u, float& v, t4Vector& point,
+                                            t4Vector& normal, float& t) const
+{
+}
+
 #endif /* INTERSECT_WORLDINTTYPES_H */

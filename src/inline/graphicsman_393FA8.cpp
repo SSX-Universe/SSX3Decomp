@@ -7,414 +7,107 @@
 #include "render/ps2graphicsman.h"
 #include "render/graphicsman.h"
 
-#include "render/graphicsman.h"
-
 INCLUDE_ASM("inline/graphicsman_393FA8", SetDTV__12cGraphicsManb);
-#ifdef SKIP_ASM
-void cGraphicsMan::SetDTV(bool dtv) {}
-#endif
-
-#include "render/graphicsman.h"
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetDTV__C12cGraphicsMan);
-#ifdef SKIP_ASM
-// The base graphics manager has no DTV mode (PSP name).
-bool cGraphicsMan::GetDTV() const
-{
-    return false;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetScreenOffset__12cGraphicsManii);
-#ifdef SKIP_ASM
-void cGraphicsMan::SetScreenOffset(int x, int y)
-{
-    m_screenOffset.x = x;
-    m_screenOffset.y = y;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetScreenXOffset__12cGraphicsMan);
-#ifdef SKIP_ASM
-int cGraphicsMan::GetScreenXOffset()
-{
-    return (int)m_screenOffset.x;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetScreenYOffset__12cGraphicsMan);
-#ifdef SKIP_ASM
-int cGraphicsMan::GetScreenYOffset()
-{
-    return (int)m_screenOffset.y;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetAIUpdatesPerRender__12cGraphicsMani);
-#ifdef SKIP_ASM
-void cGraphicsMan::SetAIUpdatesPerRender(int updates) {}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", IsRenderReady__12cGraphicsMan);
-#ifdef SKIP_ASM
-bool cGraphicsMan::IsRenderReady()
-{
-    return true;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", IsRenderIdle__12cGraphicsMan);
-#ifdef SKIP_ASM
-bool cGraphicsMan::IsRenderIdle()
-{
-    return true;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetNumViews__12cGraphicsMani);
-#ifdef SKIP_ASM
-void cGraphicsMan::SetNumViews(int numViews)
-{
-    mNumViews = numViews;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetNumViews__C12cGraphicsMan);
-#ifdef SKIP_ASM
-int cGraphicsMan::GetNumViews() const
-{
-    return mNumViews;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", SetViewIndex__12cGraphicsMani);
-#ifdef SKIP_ASM
-void cGraphicsMan::SetViewIndex(int viewIndex)
-{
-    mViewIndex = viewIndex;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetViewIndex__C12cGraphicsMan);
-#ifdef SKIP_ASM
-int cGraphicsMan::GetViewIndex() const
-{
-    return mViewIndex;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setSpecularTextureId__12cGraphicsMani19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setSpecularTextureId(int value, eRenderStateQueryId id)
-{
-    m_SpecularTextureId[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getSpecularTextureId__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-int cGraphicsMan::getSpecularTextureId(eRenderStateQueryId id) const
-{
-    return m_SpecularTextureId[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setPatchSpecularTextureId__12cGraphicsMani19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setPatchSpecularTextureId(int value, eRenderStateQueryId id)
-{
-    m_PatchSpecularTextureId[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getPatchSpecularTextureId__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-int cGraphicsMan::getPatchSpecularTextureId(eRenderStateQueryId id) const
-{
-    return m_PatchSpecularTextureId[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setSnowSparkleTextureId__12cGraphicsMani19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setSnowSparkleTextureId(int value, eRenderStateQueryId id)
-{
-    m_SnowSparkleTextureId[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getSnowSparkleTextureId__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-int cGraphicsMan::getSnowSparkleTextureId(eRenderStateQueryId id) const
-{
-    return m_SnowSparkleTextureId[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setRimTextureId__12cGraphicsMani19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setRimTextureId(int value, eRenderStateQueryId id)
-{
-    m_RimTextureId[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getRimTextureId__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-int cGraphicsMan::getRimTextureId(eRenderStateQueryId id) const
-{
-    return m_RimTextureId[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setisInNIS__12cGraphicsMani19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setisInNIS(int value, eRenderStateQueryId id)
-{
-    m_isInNIS[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getisInNIS__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-int cGraphicsMan::getisInNIS(eRenderStateQueryId id) const
-{
-    return m_isInNIS[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setSnowSparkleDensity__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setSnowSparkleDensity(float value, eRenderStateQueryId id)
-{
-    m_SnowSparkleDensity[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getSnowSparkleDensity__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getSnowSparkleDensity(eRenderStateQueryId id) const
-{
-    return m_SnowSparkleDensity[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setDrawDistance__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setDrawDistance(float value, eRenderStateQueryId id)
-{
-    m_DrawDistance[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getDrawDistance__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getDrawDistance(eRenderStateQueryId id) const
-{
-    return m_DrawDistance[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogDensity__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogDensity(float value, eRenderStateQueryId id)
-{
-    m_FogDensity[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogDensity__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogDensity(eRenderStateQueryId id) const
-{
-    return m_FogDensity[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogColourR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourR(float value, eRenderStateQueryId id)
-{
-    m_FogColourR[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogColourR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourR(eRenderStateQueryId id) const
-{
-    return m_FogColourR[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogColourG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourG(float value, eRenderStateQueryId id)
-{
-    m_FogColourG[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogColourG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourG(eRenderStateQueryId id) const
-{
-    return m_FogColourG[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogColourB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogColourB(float value, eRenderStateQueryId id)
-{
-    m_FogColourB[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogColourB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogColourB(eRenderStateQueryId id) const
-{
-    return m_FogColourB[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogNear__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogNear(float value, eRenderStateQueryId id)
-{
-    m_FogNear[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogNear__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogNear(eRenderStateQueryId id) const
-{
-    return m_FogNear[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setFogFar__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setFogFar(float value, eRenderStateQueryId id)
-{
-    m_FogFar[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getFogFar__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getFogFar(eRenderStateQueryId id) const
-{
-    return m_FogFar[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintScaleR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleR(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleR[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintScaleR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleR(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleR[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintScaleG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleG(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleG[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintScaleG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleG(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleG[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintScaleB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintScaleB(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintScaleB[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintScaleB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintScaleB(eRenderStateQueryId id) const
-{
-    return m_ScreenTintScaleB[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintOffsetR__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetR(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetR[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintOffsetR__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetR(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetR[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintOffsetG__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetG(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetG[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintOffsetG__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetG(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetG[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", setScreenTintOffsetB__12cGraphicsManf19eRenderStateQueryId);
-#ifdef SKIP_ASM
-void cGraphicsMan::setScreenTintOffsetB(float value, eRenderStateQueryId id)
-{
-    m_ScreenTintOffsetB[id] = value;
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", getScreenTintOffsetB__C12cGraphicsMan19eRenderStateQueryId);
-#ifdef SKIP_ASM
-float cGraphicsMan::getScreenTintOffsetB(eRenderStateQueryId id) const
-{
-    return m_ScreenTintOffsetB[id];
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", GetTexel__12cGraphicsManUiff13eGMFilterMode);
-#ifdef SKIP_ASM
-// Not implemented here: always returns opaque magenta.
-tARGB cGraphicsMan::GetTexel(unsigned int texture, float u, float v, eGMFilterMode filter)
-{
-    return tARGB(1.0f, 1.0f, 0.0f, 1.0f);
-}
-#endif
 
 INCLUDE_ASM("inline/graphicsman_393FA8", RemoveScreenGrabTexture__12cGraphicsManR17tScreenGrabHandle);
 
