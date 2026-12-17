@@ -17,6 +17,13 @@ enum eBankStatus {
 
 // One loaded sound bank. Size 0x60. Only the members used by decompiled code are declared.
 
+// Where a bank's data was allocated (PSP names).
+enum eSoundMemLocation {
+    keSoundMemLocation_Dynamic = 0,
+    keSoundMemLocation_Main = 1,
+    keSoundMemLocation_Sound = 2,
+};
+
 class cBankInstance {
 public:
     cBankInstance();

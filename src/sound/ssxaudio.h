@@ -154,6 +154,22 @@ struct tAttachSoundStruct {
 
 // The game's audio system. cController at 0x0; the virtual bases follow cSSXAudio's own members:
 // cSoundSys at 0x6C90, cBankManager at 0x6C98, cStreamSys at 0x7768.
+// The kind of a mission's audio (PSP names; getAudioType gives one, mCurBigChallengeType keeps it).
+enum eBEAudioType {
+    kAT_None = 0,
+    kAT_Stunt = 1,
+    kAT_Trick = 2,
+    kAT_Race = 3,
+    kAT_Bonus = 4,
+};
+
+// How long a rider's grunt is (PSP names; PlayGrunt's second argument).
+enum eCharGruntLength {
+    keCharGruntLength_Short = 0,
+    keCharGruntLength_Long = 1,
+    keCharGruntLength_Cycle = 2,
+};
+
 class cSSXAudio : public cController {
 public:
     cSSXAudio(int maxBanks, int numStreams, eSOUNDDEF_MODE mode);

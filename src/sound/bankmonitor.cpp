@@ -67,7 +67,7 @@ void cBankMonitorInstance::Reset()
     StopSound();
     mLastPitch = 0x8000;
     mLastVolume = -1;
-    mMonitorType = 0;
+    mMonitorType = MONITOR_NONE;
     mFading = 0;
     mCloseStateLocked = false;
     mLastAzimuth = 0xFFFF;
@@ -79,7 +79,7 @@ INCLUDE_ASM("sound/bankmonitor", IsFree__20cBankMonitorInstance);
 // A slot is free when it holds no sound, or when its sound closes itself on end and has finished.
 bool cBankMonitorInstance::IsFree()
 {
-    if (mMonitorType == 0) {
+    if (mMonitorType == MONITOR_NONE) {
         return true;
     }
     if (mCloseOnEnd && DonePlaying()) {
@@ -191,17 +191,17 @@ void cBankMonitorInstance::PosUpdate(int azimuth, int elevation)
     }
     mLastAzimuth = azimuth;
     switch (mMonitorType) {
-    case 1:
+    case MONITOR_BANK:
         SNDSYS_entercritical();
         SND3dpos(mHandle, azimuth, elevation);
         SNDSYS_leavecritical();
         break;
-    case 2:
+    case MONITOR_MIDI:
         SNDSYS_entercritical();
         SNDMIDI_azimuth(mHandle, azimuth);
         SNDSYS_leavecritical();
         break;
-    case 3:
+    case MONITOR_STREAM:
         mStream->Set3DPosition(azimuth, elevation);
         break;
     }
@@ -220,17 +220,17 @@ void cBankMonitorInstance::PitchUpdate(int Pitch)
     }
     mLastPitch = Pitch;
     switch (mMonitorType) {
-    case 1:
+    case MONITOR_BANK:
         SNDSYS_entercritical();
         SNDpitchmult(mHandle, Pitch);
         SNDSYS_leavecritical();
         break;
-    case 2:
+    case MONITOR_MIDI:
         SNDSYS_entercritical();
         SNDMIDI_pitchmult(mHandle, Pitch);
         SNDSYS_leavecritical();
         break;
-    case 3:
+    case MONITOR_STREAM:
         mStream->SetPitch(Pitch);
         break;
     }
@@ -245,7 +245,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
 {
     int requested = Vol;
     switch (mMonitorType) {
-    case 1: // bank
+    case MONITOR_BANK: // bank
         if (mVolMultiplier >= 0.0f) {
             Vol = static_cast<int>(mVolMultiplier * Vol);
         }
@@ -263,7 +263,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         }
         SNDSYS_leavecritical();
         break;
-    case 2: // MIDI sequence
+    case MONITOR_MIDI: // MIDI sequence
         if (mVolMultiplier >= 0.0f) {
             Vol = static_cast<int>(mVolMultiplier * Vol);
         }
@@ -281,7 +281,7 @@ void cBankMonitorInstance::VolUpdate(int Vol)
         }
         SNDSYS_leavecritical();
         break;
-    case 3: // stream
+    case MONITOR_STREAM: // stream
         if (mVolMultiplier >= 0.0f) {
             Vol = static_cast<int>(mVolMultiplier * Vol);
         }
@@ -312,12 +312,12 @@ void cBankMonitorInstance::StopSound()
     mActive = false;
     mFading = 1;
     switch (mMonitorType) {
-    case 1: // bank
+    case MONITOR_BANK: // bank
         SNDSYS_entercritical();
         SNDautovol(mHandle, 25, -1);
         SNDSYS_leavecritical();
         break;
-    case 2: // MIDI sequence
+    case MONITOR_MIDI: // MIDI sequence
         SNDSYS_entercritical();
         SNDseqautovol(mHandle, 25, -1);
         SNDSYS_leavecritical();
@@ -451,7 +451,7 @@ void cBankMonitorInstance::Pause()
     if (!IsFree() && !mFading) {
         PitchUpdate(0);
         VolUpdate(0);
-        if (mMonitorType == 2) {
+        if (mMonitorType == MONITOR_MIDI) {
             SNDseqpause(mHandle);
         }
     }

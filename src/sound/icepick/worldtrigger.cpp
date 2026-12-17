@@ -202,16 +202,16 @@ void cWorldSound::GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger
     for (int i = 0; i < numVolumes; i++) {
         volumes[i] = reinterpret_cast<tAudioVolume*>(cursor);
         switch (volumes[i]->m_eType) {
-        case 0:
+        case kAUDIO_VOLUME_SPHERE:
             cursor += 0x1C;
             break;
-        case 1:
+        case kAUDIO_VOLUME_ELLIPSE:
             cursor += 0x30;
             break;
-        case 2:
+        case kAUDIO_VOLUME_CONE:
             cursor += 0x30;
             break;
-        case 3:
+        case kAUDIO_VOLUME_AMBIENT:
             cursor += 0x18;
             break;
         }
@@ -226,16 +226,16 @@ void cWorldSound::GetAudioVolumeTriggers(tInstanceRecord* instance, int& trigger
         int trigger;
         // Retail tests the first volume's type here; every case reads the same word.
         switch (volumes[0]->m_eType) {
-        case 0:
+        case kAUDIO_VOLUME_SPHERE:
             trigger = volumes[j]->m_eTrigger;
             break;
-        case 1:
+        case kAUDIO_VOLUME_ELLIPSE:
             trigger = volumes[j]->m_eTrigger;
             break;
-        case 2:
+        case kAUDIO_VOLUME_CONE:
             trigger = volumes[j]->m_eTrigger;
             break;
-        case 3:
+        case kAUDIO_VOLUME_AMBIENT:
             trigger = volumes[j]->m_eTrigger;
             break;
         default:

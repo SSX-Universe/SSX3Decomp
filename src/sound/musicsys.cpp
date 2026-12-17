@@ -1091,7 +1091,7 @@ int cMusicSys::MUSIC_StartLoopBank()
     if (mSongInstance->Unknown38 == 1) {
         int bank = mSongInstance->Unknown34;
         cBankManager* banks = GetBankManager();
-        bool loaded = banks->mBank[bank].mBankStatus == 1;
+        bool loaded = banks->mBank[bank].mBankStatus == USED;
         if (loaded) {
             PATH_loadsubbank(0x11000002, 0, banks->mBank[bank].mBankHandle);
             mSongInstance->Unknown38 = 2;
@@ -1149,12 +1149,12 @@ int cMusicSys::MUSIC_BeatMonitorCallback(cController& controller, cMonitorInstan
 {
     cMusicStream* stream = mSongInstance;
     switch (GetStreamSys()->mBank[stream->Unknown34].mBankStatus) {
-        case 1:
+        case USED:
             MUSIC_QueueBeat(stream);
             break;
-        case 2:
+        case LOADING:
             return 0;
-        case 0:
+        case EMPTY:
             break;
     }
     return 1;

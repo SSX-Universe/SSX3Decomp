@@ -141,16 +141,16 @@ void cWorldSound::CalcInstAudioBoundingBox(tInstanceAudio* audio, t3Vector& min,
             max.z = volumeMax.z;
         }
         switch (volume->m_eType) {
-        case 0:
+        case kAUDIO_VOLUME_SPHERE:
             cursor += 0x1C;
             break;
-        case 1:
+        case kAUDIO_VOLUME_ELLIPSE:
             cursor += 0x30;
             break;
-        case 2:
+        case kAUDIO_VOLUME_CONE:
             cursor += 0x30;
             break;
-        case 3:
+        case kAUDIO_VOLUME_AMBIENT:
             cursor += 0x18;
             break;
         }

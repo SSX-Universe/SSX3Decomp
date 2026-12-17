@@ -9,9 +9,9 @@ INCLUDE_ASM("sound/bankmanager", __13cBankInstance);
 #ifdef SKIP_ASM
 cBankInstance::cBankInstance()
 {
-    mBankStatus = 0;
+    mBankStatus = EMPTY;
     mBankHandle = -1;
-    mAllocLocation = 0;
+    mAllocLocation = keSoundMemLocation_Dynamic;
     mSoundMemHandle = -1;
     mpMainMemData = 0;
     mMainMemDataSize = 0;
@@ -54,30 +54,30 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
     char* data = 0;
     int size = 0;
     switch (mAllocLocation) {
-    case 0:
+    case keSoundMemLocation_Dynamic:
         data = FILE_loadsizez(pFilename, &size, memflags);
         if (!data)
             return;
         break;
-    case 2:
+    case keSoundMemLocation_Sound:
         data = FILE_loadsizez(pFilename, &size, 0x100);
         if (!data)
             return;
         break;
-    case 1:
+    case keSoundMemLocation_Main:
         if (!FILE_loadatz(pFilename, mpMainMemData, mMainMemDataSize))
             return;
         size = mMainMemDataSize;
         data = mpMainMemData;
         break;
     }
-    if (mAllocLocation == 2) {
+    if (mAllocLocation == keSoundMemLocation_Sound) {
         gpBankManager->GetSoundManager()->SetSoundMemLoadLimits(mSoundMemHandle);
     }
     switch (SNDbankadd(&mBankHandle, data)) {
     case 7: {
         int newSize = SNDbankheadersize(mBankHandle);
-        if (mAllocLocation == 2) {
+        if (mAllocLocation == keSoundMemLocation_Sound) {
             SNDbankheadercopy(mpMainMemData, mBankHandle);
         } else {
             mpMainMemData = static_cast<char*>(MEM_alloc(pFilename, newSize, 0));
@@ -85,21 +85,21 @@ void cBankInstance::SyncLoad(char* pFilename, int memflags)
             MEM_free(data);
             mMainMemDataSize = newSize;
         }
-        mBankStatus = 1;
+        mBankStatus = USED;
         break;
     }
     case 8:
-        if (mAllocLocation == 0) {
+        if (mAllocLocation == keSoundMemLocation_Dynamic) {
             mpMainMemData = data;
             mMainMemDataSize = size;
         }
-        mBankStatus = 1;
+        mBankStatus = USED;
         break;
     default:
-        if (mAllocLocation != 1) {
+        if (mAllocLocation != keSoundMemLocation_Main) {
             MEM_free(data);
         }
-        mBankStatus = 0;
+        mBankStatus = EMPTY;
         break;
     }
     gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
@@ -112,11 +112,11 @@ INCLUDE_ASM("sound/bankmanager", Unload__13cBankInstance);
 // Removes a loaded bank and frees its main memory if the bank owns it there.
 void cBankInstance::Unload()
 {
-    if (mBankStatus == 1) {
-        mBankStatus = 0;
+    if (mBankStatus == USED) {
+        mBankStatus = EMPTY;
         SNDbankremove(mBankHandle);
         mBankHandle = -1;
-        if (mAllocLocation == 0) {
+        if (mAllocLocation == keSoundMemLocation_Dynamic) {
             MEM_free(mpMainMemData);
             mpMainMemData = 0;
             mMainMemDataSize = 0;
@@ -134,12 +134,12 @@ void cBankInstance::AllocMem(int mainMemSize, int soundMemSize, int memflags)
     if (mainMemSize == 0 && soundMemSize == 0) {
         return;
     }
-    mAllocLocation = 1;
+    mAllocLocation = keSoundMemLocation_Main;
     if (soundMemSize != 0) {
         int handle = gpBankManager->GetSoundManager()->AllocSoundMem(soundMemSize);
         if (handle >= 0) {
             mSoundMemHandle = handle;
-            mAllocLocation = 2;
+            mAllocLocation = keSoundMemLocation_Sound;
         } else if (handle == -3) {
             mainMemSize += soundMemSize;
         }
@@ -155,15 +155,15 @@ INCLUDE_ASM("sound/bankmanager", DeallocMem__13cBankInstance);
 void cBankInstance::DeallocMem()
 {
     Unload();
-    if (mAllocLocation != 0) {
-        if (mAllocLocation == 2) {
+    if (mAllocLocation != keSoundMemLocation_Dynamic) {
+        if (mAllocLocation == keSoundMemLocation_Sound) {
             gpBankManager->GetSoundManager()->DeallocSoundMem(mSoundMemHandle);
             mSoundMemHandle = -1;
         }
         MEM_free(mpMainMemData);
         mpMainMemData = 0;
         mMainMemDataSize = 0;
-        mAllocLocation = 0;
+        mAllocLocation = keSoundMemLocation_Dynamic;
     }
 }
 #endif
@@ -184,7 +184,7 @@ void cBankInstance::ShareBank(cBankInstance* other)
         mpNext = other;
         mpPrev = other;
     }
-    if (other->mAllocLocation != 0) {
+    if (other->mAllocLocation != keSoundMemLocation_Dynamic) {
         mAllocLocation = other->mAllocLocation;
         mpMainMemData = other->mpMainMemData;
         mMainMemDataSize = other->mMainMemDataSize;
@@ -204,7 +204,7 @@ void cBankInstance::UnshareBank()
     mpMainMemData = 0;
     mMainMemDataSize = 0;
     mSoundMemHandle = -1;
-    mAllocLocation = 0;
+    mAllocLocation = keSoundMemLocation_Dynamic;
     if (mpNext == mpPrev) {
         mpNext->mpNext = 0;
         mpNext->mpPrev = 0;
@@ -225,7 +225,7 @@ void cBankInstance::Attach(char* pMainMemData, int iMainMemSize)
     mpMainMemData = pMainMemData;
     mMainMemDataSize = iMainMemSize;
     SNDbankadd(&mBankHandle, pMainMemData);
-    mBankStatus = 1;
+    mBankStatus = USED;
 }
 #endif
 
@@ -233,7 +233,7 @@ INCLUDE_ASM("sound/bankmanager", UnAttach__13cBankInstance);
 #ifdef SKIP_ASM
 void cBankInstance::UnAttach()
 {
-    mBankStatus = 0;
+    mBankStatus = EMPTY;
     if (mBankHandle != -1) {
         SNDbankremove(mBankHandle);
         mBankHandle = -1;
@@ -264,8 +264,8 @@ void cBankInstance::OnBeginAsyncLoad()
 {
     Unload();
     SharedUnload();
-    mBankStatus = 2; // loading
-    if (mAllocLocation == 2) {
+    mBankStatus = LOADING; // loading
+    if (mAllocLocation == keSoundMemLocation_Sound) {
         gpBankManager->pManager->SetSoundMemLoadLimits(mSoundMemHandle);
     }
 }
@@ -276,7 +276,7 @@ INCLUDE_ASM("sound/bankmanager", OnAsyncMainMemAlloc__13cBankInstanceii);
 // Gives an asynchronous load its main memory: allocates it unless the bank already has some.
 void* cBankInstance::OnAsyncMainMemAlloc(int size, int memflags)
 {
-    if (mAllocLocation == 0) {
+    if (mAllocLocation == keSoundMemLocation_Dynamic) {
         mpMainMemData = static_cast<char*>(MEM_alloc("DynamicSoundMem", size, memflags));
         mMainMemDataSize = size;
     }
@@ -301,9 +301,9 @@ void cBankInstance::OnEndAsyncLoad(int bankHandle, eAsyncSysEndState endState, c
     gpBankManager->GetSoundManager()->RestoreSoundMemLoadLimits();
     mBankHandle = bankHandle;
     if (endState == keAsyncSysEndState_Complete) {
-        mBankStatus = 1;
+        mBankStatus = USED;
     } else {
-        mBankStatus = 0;
+        mBankStatus = EMPTY;
     }
     strcpy(mBankFilename, pFilename);
 }
