@@ -17,7 +17,7 @@
 #include "confman/cmfe.h"
 
 // The radar's state (.sdata, defined here in address order; the arrays are .bss/.data elsewhere).
-tRadarCourse* gpRadarCourse = 0;         // the loaded course header; set while the rider table below is in use
+tRadarCourse* mpRadarHeader = 0;         // the loaded course header (July 17 assert name); set while the rider table below is in use
 tRadarPathNode* gpRadarSegments = 0; // the course's path nodes
 tRadarMarker* gpRadarMarkers = 0;    // the course's markers
 int gHUDTrackerShown = 0;            // the tracker is shown
@@ -106,7 +106,7 @@ INCLUDE_ASM("fe/hudradar", updateRadarRiders__Fv);
 // Clears the table of entries for the riders in the AI and the flag that says it is in use (unnamed).
 void updateRadarRiders()
 {
-    if (gpRadarCourse) {
+    if (mpRadarHeader) {
         cAI* ai = SSXApp->Game->AI;
         for (int i = 0; i < ai->NumberOfRidersAllocated; i++) {
             updateRadarRider(i);
@@ -145,7 +145,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         return;
     }
     tRadarMarker* markers = gpRadarMarkers;
-    tRadarCourse* header = gpRadarCourse;
+    tRadarCourse* header = mpRadarHeader;
     if (header == 0) {
         return;
     }
@@ -521,7 +521,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         return;
     }
     tRadarMarker* markers = gpRadarMarkers;
-    tRadarCourse* header = gpRadarCourse;
+    tRadarCourse* header = mpRadarHeader;
     if (header == 0) {
         return;
     }
@@ -850,7 +850,7 @@ void loadRadarCourse(char* data)
 {
     char* second = data + ((int*)data)[1];
     char* third = data + ((int*)data)[3];
-    gpRadarCourse = (tRadarCourse*)data;
+    mpRadarHeader = (tRadarCourse*)data;
     gpRadarSegments = (tRadarPathNode*)second;
     gpRadarMarkers = (tRadarMarker*)third;
     resetRadarRiders();
@@ -861,9 +861,9 @@ INCLUDE_ASM("fe/hudradar", unloadRadarCourse__FPc);
 #ifdef SKIP_ASM
 
 // Clears three small-data words next to the one setHUDTrackerShown sets; the argument is unused.
-void unloadRadarCourse(char*)
+void unloadRadarCourse(char* pRadarData) // parameter name from the July 17 assert "pRadarData == (const char *) mpRadarHeader"
 {
-    gpRadarCourse = 0;
+    mpRadarHeader = 0;
     gpRadarSegments = 0;
     gpRadarMarkers = 0;
 }
@@ -877,7 +877,7 @@ INCLUDE_ASM("fe/hudradar", updateRadarRider__Fi);
 // data or past the race's rider count (devvy: updateRadarRider).
 void updateRadarRider(int index)
 {
-    tRadarCourse* course = gpRadarCourse;
+    tRadarCourse* course = mpRadarHeader;
     tRadarPathNode* segments = gpRadarSegments;
     if (course == 0) {
         return;
@@ -902,7 +902,7 @@ void updateRadarRider(int index)
         gRadarRiderInfo[index].Distance = 0.0f;
         gRadarRiderInfo[index].LateralPos = getRadarRiderLateralPos(index);
     } else {
-        int last = course->NumPathNodes - 1;
+        int last = course->numRadarPathNodes - 1;
         if (segments[last].Distance <= travelled) {
             gRadarRiderInfo[index].PathNode = last;
             gRadarRiderInfo[index].Distance = course->CourseLength;
