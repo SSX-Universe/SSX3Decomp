@@ -513,6 +513,8 @@ submission.
 | cInstanceNode::buildMeshMat | 99.48% → MATCH | PSP `animscalemult(child, scale, parent)` inline returning `child * scaled` with `scaledOffset` before `offset` + block-scoped first-mesh `scaledOffset` (`0x160` frame, 5.8) |
 | be/all_in_one_be `func_0015B028` | 50.02% → MATCH | `tBEProfileRow profileLib[3]` (`charProfile[10]`, direct member access in 13 `be/` users, 0 regressions) + `#include "worldpainter/worldpainterquery.h"` in retail position (5.11) |
 | util/all_in_one_util `func_002D2988` | 46.14% → 76.61% | `#include "worldpainter/worldpainterquery.h"` moved after curves & menu colours (5.11) |
+| CDVD_readstep | 98.78% → MATCH | clamp the `size` parameter in place instead of a separate `length` (the movz then frees one register less, so sched1 issues the earlier store first) |
+| cPS2GraphicsMan::WriteFogDraw | 96.58% → MATCH | `bottom = y + height` after the first call: an add in a call's delay slot that is spilled right after the call was computed after the call (reorg fills from the fall-through); a call kept inside the TEX0 expression instead of a width local; two loop walkers (texture `u`, screen `stripX`) because strength-reduced increments come out per biv, each biv's givs in reverse discovery order |
 
 ## Using the GameCube build (2026-12-14)
 
@@ -737,3 +739,19 @@ In WriteFogDraw, forming the lower TEX0 fields in a named local before the
 format and CLUT fields gives retail's OR order (95.79% to 96.58%). Naming
 only the format pair leaves GCC free to compute it first. Check the order of
 the two independent calculations when their final OR already matches.
+
+## Strength-reduced increments and delay-slot adds (2026-12-18)
+
+In a loop that writes several coordinates derived from one counter, loop.c reduces each giv to its own register
+and emits the increments per biv, each biv's givs in reverse discovery order (record_giv prepends to the list;
+`-dL` shows "giv at N reduced to (reg R)"). So when retail increments the reduced registers in an order that no
+statement order of one walker gives, the source walked two variables. In WriteFogDraw a texture `u` and a screen
+`stripX`, both from x and both advanced by 32, matched; naming the coordinates inside the loop only fixed the order
+at the cost of the registers. DrawScreenTintPass walks `u` and `left` the same way.
+
+An add sitting in a call's delay slot whose result is stored to the stack right after the call was computed after
+the call in the source: reorg fills a call's slot from the fall-through too. WriteFogDraw's `bottom = y + height`
+belongs after the first GetScreenWidth() call, with H read into its own local before it.
+
+A value clamped in place (`if (limit < size) size = limit;` on a parameter) is one pseudo less at the conditional
+move than `length = ... ? ... : size`, which can flip a sched1 register-weight tie (CDVD_readstep).
