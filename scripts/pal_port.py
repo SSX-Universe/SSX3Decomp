@@ -99,6 +99,10 @@ def ntsc_symbols():
                 for n, a in re.findall(r"INCLUDE_(?:ASM|RODATA)\([^,]+,\s*((?:D|jtbl|func)_([0-9A-F]{8}))\)", text):
                     if n not in have:
                         extra[n] = int(a, 16)
+    # A linked unit's static-init stub keeps GCC's `_GLOBAL_$I$<file>` name next to the retail name the link gives
+    # it (scripts/rename_static_init.py); the INCLUDE_ASM lines use the retail name, so drop GCC's.
+    named = {a for a, n in syms if not n.startswith("_GLOBAL_$")}
+    syms = [(a, n) for a, n in syms if not (n.startswith("_GLOBAL_$") and a in named)]
     taken = {a for a, _n in syms}            # an address the ELF already names keeps that name
     return sorted(syms + [(a, n) for n, a in extra.items() if a not in taken])
 

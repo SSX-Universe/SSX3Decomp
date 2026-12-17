@@ -865,17 +865,29 @@ INCLUDE_RODATA("main/loadscreens", D_0047B8D8);
 
 INCLUDE_RODATA("main/loadscreens", D_0047B8E8);
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B8F8);
+#endif
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B930);
+#endif
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B968);
+#endif
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B978);
+#endif
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B988);
+#endif
 
+#ifdef VERSION_US // progressive-scan screen data, which PAL removed
 INCLUDE_RODATA("main/loadscreens", D_0047B9C0);
+#endif
 
 INCLUDE_RODATA("main/loadscreens", D_0047B9E0);
 

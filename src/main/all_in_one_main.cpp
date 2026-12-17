@@ -112,7 +112,9 @@ INCLUDE_RODATA("main/all_in_one_main", _vt$22cGameLoadStateOutLodge);
 
 INCLUDE_RODATA("main/all_in_one_main", _vt$14cGameLoadState);
 
+#ifdef VERSION_US // vtable of the progressive-scan front-end state, which PAL removed
 INCLUDE_RODATA("main/all_in_one_main", _vt$19cFEStateProgressive);
+#endif
 
 INCLUDE_RODATA("main/all_in_one_main", _vt$16cSSXStatsObjNode);
 
