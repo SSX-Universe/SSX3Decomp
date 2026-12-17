@@ -45,11 +45,11 @@ struct tPS2TexInfo {
     /* 0x04 */ char mName[0x8];
     /* 0x0C */ int mType; // the texel format (eGMTexelFormat); 9 keeps the texture in the second memory manager
     /* 0x10 */ int mSize; // the bytes of mData
-    /* 0x14 */ int Unknown14; // the bytes of GS memory all levels take
+    /* 0x14 */ int mTexMemSize; // descriptive name: the bytes of GS memory all levels take
     /* 0x18 */ int mClutBits; // bits per texel (4 and 8 have a clut of 4 << mClutBits bytes)
     /* 0x1C */ void* mData;
     /* 0x20 */ void* mCLUTData;
-    /* 0x24 */ int Unknown24; // the last mip level
+    /* 0x24 */ int mLastLevel; // descriptive name: the last mip level
     /* 0x28 */ int mTexAddr; // the GS address; -1 while the matching block isn't held
     /* 0x2C */ int mCLUTAddr; // descriptive name, after mTexAddr
     /* 0x30 */ int mTexBlock;

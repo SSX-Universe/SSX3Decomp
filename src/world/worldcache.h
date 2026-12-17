@@ -12,7 +12,7 @@
 
 // A loaded surface patch. Only the members decompiled code uses are declared (PSP _tPSPPatch names).
 struct tPatchRecord {
-    /* 0x0 */ char Unknown0[0x8];
+    /* 0x0 */ char m_iIntersect[0x8]; // PSP name and place (int[2] there)
     /* 0x8 */ short m_sSurfaceType;
     /* 0xA */ short m_sSurfaceFlags;
     /* 0xC */ int m_iFlags; // PSP name; bits 3i..3i+2 give the kind of texture layer i (1 base, 5 light map)

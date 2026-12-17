@@ -12,8 +12,8 @@ class cWorldCache;
 struct tStreamChunk {
     tStreamChunk() : m_RID(0xFFFFFFFF) {}
 
-    /* 0x0 */ unsigned int Unknown00 : 8; // eBxStreamDataType
-    /* 0x0 */ unsigned int Unknown01 : 24; // the size of the data after the header
+    /* 0x0 */ unsigned int m_bfuiType : 8; // PSP names (m_bfuiBitFields); an eBxStreamDataType
+    /* 0x0 */ unsigned int m_bfuiSize : 24; // the size of the data after the header
     /* 0x4 */ tResourceID m_RID;
 };
 

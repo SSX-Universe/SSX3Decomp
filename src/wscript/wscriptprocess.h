@@ -24,7 +24,7 @@ struct tWScriptTaskData {
 struct tWScriptProcessData {
     /* 0x00 */ unsigned int ProcessId;
     /* 0x04 */ int NumTasks;
-    /* 0x08 */ tWScriptTaskData* Unknown08; // the NumTasks tasks (unnamed in the PSP DWARF)
+    /* 0x08 */ tWScriptTaskData* TaskData; // PSP name (in an anonymous union there): the NumTasks tasks
     /* 0x0C */ tResourceID ProcessScriptId[3];
     /* 0x18 */ tResourceID EventScriptId[10];
 };

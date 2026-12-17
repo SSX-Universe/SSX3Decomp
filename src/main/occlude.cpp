@@ -104,7 +104,7 @@ void cOcclusionMan::updateView(const tBoundBox& camerabox)
     while (rec != 0) {
         tVisCurtainRecord* pVis = rec;
         rec = rec->m_pNext;
-        const float* bounds = reinterpret_cast<const float*>(pVis->UnknownA0);
+        const float* bounds = reinterpret_cast<const float*>(&pVis->m_fvMin);
         tBoundBox bb;
         bb.MinPoint.x = bounds[0];
         bb.MinPoint.y = bounds[1];
@@ -120,7 +120,7 @@ void cOcclusionMan::updateView(const tBoundBox& camerabox)
         if (overlap) {
             bool visible = cGraphicsMan::TheGraphicsMan->ClipBoundBox(bb.MinPoint, bb.MaxPoint, net) ^ 1;
             if (visible) {
-                if (!(0.0f < eye * pVis->Unknown50[0])) {
+                if (!(0.0f < eye * pVis->m_fvPlaneCoeffs)) {
                     float dist = distanceSquared(eye, *reinterpret_cast<const t4Vector*>(pVis));
                     m_InView[m_iNumInView].pVis = pVis;
                     m_InView[m_iNumInView].fDist = dist;
@@ -141,8 +141,8 @@ void cOcclusionMan::updateView(const tBoundBox& camerabox)
     for (int i = 0; i < m_iNumActive; i++) {
         m_uiVisMask |= 1 << i;
         updateVisPlane(eye, m_InView[i].pVis);
-        loadOcclusionSlot(i, m_InView[i].pVis->Unknown50[0],
-                          *reinterpret_cast<const t4Matrix*>(&m_InView[i].pVis->Unknown50[1]));
+        loadOcclusionSlot(i, m_InView[i].pVis->m_fvPlaneCoeffs,
+                          *reinterpret_cast<const t4Matrix*>(m_InView[i].pVis->m_fvVisFrustum));
     }
 }
 #endif
@@ -182,13 +182,13 @@ static inline void func_unknownEdgePlane(t4Vector& plane, const t4Vector& eye, c
     plane.w = normal.w;
 }
 
-// The four planes through the eye and the curtain's edges (Unknown50[1] to [4]).
+// The four planes through the eye and the curtain's edges (m_fvVisFrustum).
 void cOcclusionMan::updateVisPlane(const t4Vector& campos, tVisCurtainRecord* pVis)
 {
-    func_unknownEdgePlane(pVis->Unknown50[1], campos, pVis->Unknown10[1], pVis->Unknown10[0]);
-    func_unknownEdgePlane(pVis->Unknown50[2], campos, pVis->Unknown10[2], pVis->Unknown10[1]);
-    func_unknownEdgePlane(pVis->Unknown50[3], campos, pVis->Unknown10[3], pVis->Unknown10[2]);
-    func_unknownEdgePlane(pVis->Unknown50[4], campos, pVis->Unknown10[0], pVis->Unknown10[3]);
+    func_unknownEdgePlane(pVis->m_fvVisFrustum[0], campos, pVis->m_fvCorners[1], pVis->m_fvCorners[0]);
+    func_unknownEdgePlane(pVis->m_fvVisFrustum[1], campos, pVis->m_fvCorners[2], pVis->m_fvCorners[1]);
+    func_unknownEdgePlane(pVis->m_fvVisFrustum[2], campos, pVis->m_fvCorners[3], pVis->m_fvCorners[2]);
+    func_unknownEdgePlane(pVis->m_fvVisFrustum[3], campos, pVis->m_fvCorners[0], pVis->m_fvCorners[3]);
 }
 #endif
 

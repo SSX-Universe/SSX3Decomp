@@ -22,7 +22,7 @@ public:
     inline cSplineSegment* getStartSegment() const;
     inline int getNumSegments() const;
 
-    /* 0x00 */ char Unknown00[0xC];
+    /* 0x00 */ int m_iIntersect[3]; // PSP name (tSplineSegmentRecord)
     /* 0x0C */ float mLength;
     // The cubic: its coefficient rows, and the cubic giving the curve parameter from the distance into the segment.
     /* 0x10 */ t4Matrix mBasisMat;
@@ -34,7 +34,7 @@ public:
     /* 0x6C */ t3Vector mBoxMin; // the segment's bounding box
     /* 0x78 */ t3Vector mBoxMax;
     /* 0x84 */ float mDistance; // distance along the spline where this segment starts
-    /* 0x88 */ char Unknown88[0x8];
+    /* 0x88 */ char m_PadBytes[0x8]; // PSP name
 };
 
 // A spline in the world data.
@@ -46,7 +46,7 @@ struct tSplineRecord {
     /* 0x20 */ int mNumSegments;
     /* 0x24 */ cSplineSegment* mpStartSegment;
     /* 0x28 */ int m_eSurfaceType; // PSP name
-    /* 0x2C */ char Unknown2C[0x4]; // size 0x30; the segments follow
+    /* 0x2C */ char m_PadBytes[0x4]; // PSP name (tSplineRecord_PSP); size 0x30, the segments follow
 };
 
 // A spline segment's world-data record (PSP names and layout). Size 0x90. In the PSP build cSplineSegment derives

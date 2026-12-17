@@ -30,7 +30,7 @@ cWScriptProcess::cWScriptProcess(cWScriptMan* manager, unsigned int sectionId, c
     // Retail keeps &Tasks in a register from before the event loop; assigning through a reference gives that.
     cWScriptTask*& tasks = Tasks;
     tasks = new ("WScriptTasks", 0x20000000, 0) cWScriptTask[NumTasks];
-    tWScriptTaskData* taskData = data->Unknown08;
+    tWScriptTaskData* taskData = data->TaskData;
     for (int k = 0; k < NumTasks; k++) {
         Tasks[k].initTask(this, taskData++);
     }

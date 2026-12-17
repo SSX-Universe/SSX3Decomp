@@ -565,7 +565,7 @@ void cPS2TexMan::UploadMipLevels(tPS2TexInfo* info)
     int height = 1 << info->mTex0.TH;
     int bits = info->mClutBits;
     char* data = static_cast<char*>(info->mData);
-    for (int level = 0; level <= info->Unknown24; level++) {
+    for (int level = 0; level <= info->mLastLevel; level++) {
         int Size = width * height * bits / 8;
         if (Size <= 0xFF)
             Size = 0x100;
@@ -808,7 +808,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     info->mTexAddr = -1;
     info->mTexBlock = -1;
     info->mCLUTAddr = -1;
-    info->Unknown24 = lastLevel;
+    info->mLastLevel = lastLevel;
     info->mCLUTBlock = -1;
     int psm;
     switch (texelFormat) {
@@ -848,7 +848,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
             dataSize += size;
             memSize += texLevelSize(levelWidth, levelHeight, depth);
         }
-        info->Unknown14 = memSize;
+        info->mTexMemSize = memSize;
         info->mSize = dataSize;
         if (info->mMemAlloc) {
             info->mData = new (name, Unknown1F58 | 0x5000000, 0) char[dataSize];
@@ -859,7 +859,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     } else {
         info->mData = 0;
         info->mSize = 0;
-        info->Unknown14 = texLevelSize(width, height, depth);
+        info->mTexMemSize = texLevelSize(width, height, depth);
     }
 
     int entrySize;
@@ -910,13 +910,13 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     }
 
     if (lock == GM_TEXTYPE_LOCKED) {
-        int block = mTexMem.allocBlock(info->Unknown14, id, -1, -1, true);
+        int block = mTexMem.allocBlock(info->mTexMemSize, id, -1, -1, true);
         tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mBlockAddr |= 2;
         info->mTexAddr = entry->mBlockAddr >> 8;
         info->mTexBlock = block;
     } else if (lock == GM_TEXTYPE_WINDOW) {
-        int block = mTexMem.allocBlock(info->Unknown14 + 0x2000, id, -1, -1, true);
+        int block = mTexMem.allocBlock(info->mTexMemSize + 0x2000, id, -1, -1, true);
         tTexBlock* entry = mTexMem.GetBlock(block);
         entry->mBlockAddr |= 0x22;
         int tbp = entry->mBlockAddr >> 8;
@@ -927,7 +927,7 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
 
     if (info->mMemAlloc) {
         if (info->mType == 9) {
-            if (mTexMem2.mSize < info->Unknown14 && lock == GM_TEXTYPE_DYNAMIC)
+            if (mTexMem2.mSize < info->mTexMemSize && lock == GM_TEXTYPE_DYNAMIC)
                 UploadMipLevels(info);
             else
                 info->mTex0.PSM = 0x1B; // PSMT8H
@@ -1124,7 +1124,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         }
     }
     // One upload per mip level.
-    for (int level = 0; level <= info->Unknown24; level++) {
+    for (int level = 0; level <= info->mLastLevel; level++) {
         int levelWidth = (1 << info->mTex0.TW) >> level;
         int levelHeight = (1 << info->mTex0.TH) >> level;
         int size = maxInt(levelWidth * levelHeight * info->mClutBits / 8, 0x100);
@@ -1158,7 +1158,7 @@ void cPS2TexMan::AddUploadPacket(int id, unsigned long*& chain, unsigned long*& 
         p[16] = DMA_TAG_CNT | 2;
         p[17] = 0;          // VIF NOP
         // GIF tag: 1 A+D register, end of packet after the last level
-        p[18] = level == info->Unknown24 ? SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1) : SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
+        p[18] = level == info->mLastLevel ? SCE_GIF_SET_TAG(1, 1, 0, 0, SCE_GIF_PACKED, 1) : SCE_GIF_SET_TAG(1, 0, 0, 0, SCE_GIF_PACKED, 1);
         p[19] = SCE_GIF_PACKED_AD;
         p[20] = 0; // TEXFLUSH
         p[21] = 0x3F;
@@ -1262,7 +1262,7 @@ void cPS2TexMan::EnsureResident(int id, int otherId, int level, unsigned long*& 
         }
         if (info->mTexAddr < 0) {
             Unknown1F4C[k] = -1;
-            int block = mem->allocBlock(info->Unknown14, slot, other, level, true);
+            int block = mem->allocBlock(info->mTexMemSize, slot, other, level, true);
             tTexBlock* node = &mem->mBlocks[block];
             int flags = node->mBlockAddr;
             info->mTexBlock = block;
@@ -1339,11 +1339,11 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         int shift = info->mType == 9 ? 6 : 8;
         // TEX1 and TEX0, plus MIPTBP1 for levels 1-3 and MIPTBP2 for levels 4-6.
         int count;
-        if (info->Unknown24 >= 4) {
+        if (info->mLastLevel >= 4) {
             count = 4;
         } else {
             count = 2;
-            if (info->Unknown24 >= 1) {
+            if (info->mLastLevel >= 1) {
                 count = 3;
             }
         }
@@ -1355,7 +1355,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
         p[4] = SCE_GIF_SET_TAG(count, 1, 0, 0, SCE_GIF_PACKED, 1);
         p[5] = SCE_GIF_PACKED_AD;
         p += 6;
-        if (info->Unknown24 > 0) {
+        if (info->mLastLevel > 0) {
             int tbp1 = info->mTexAddr +
                        (texLevelSize(info, 0) >> shift);
             int tbp2 = tbp1 + (texLevelSize(info, 1) >> shift);
@@ -1364,7 +1364,7 @@ void cPS2TexMan::AddBindPacket(int id, int context, unsigned long*& packet)
                                        (static_cast<unsigned long>(tbp3) << 40));
             p[1] = mipTbp1Reg;
             p += 2;
-            if (info->Unknown24 >= 4) {
+            if (info->mLastLevel >= 4) {
                 int tbp4 = tbp3 + (texLevelSize(info, 3) >> shift);
                 int tbp5 = tbp4 + (texLevelSize(info, 4) >> shift);
                 int tbp6 = tbp5 + (texLevelSize(info, 5) >> shift);

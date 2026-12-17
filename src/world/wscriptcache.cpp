@@ -201,16 +201,16 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int sectionId)
     resolveOffset(mpScriptHeader->ProcessScriptData, mpScriptHeader);
     resolveOffset(mpScriptHeader->TaskScriptData, mpScriptHeader);
     resolveOffset(mpScriptHeader->WScriptScriptHeaders, mpScriptHeader);
-    resolveOffset(mpScriptHeader->Unknown40, mpScriptHeader);
-    resolveOffset(mpScriptHeader->CollideHandleTable, mpScriptHeader);
     resolveOffset(mpScriptHeader->CollideRecords, mpScriptHeader);
+    resolveOffset(mpScriptHeader->CollideHandleTable, mpScriptHeader);
+    resolveOffset(mpScriptHeader->CollideRecordEntryTable, mpScriptHeader);
     resolveOffset(mpScriptHeader->SplineData, mpScriptHeader);
     const char** block = mpScriptHeader->WScriptScriptHeaders;
     for (int i = 0; i < static_cast<int>(mpScriptHeader->NumWScriptScriptHeaders); i++, block++) {
         resolveOffset(*block, mpScriptHeader);
     }
     for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
-        resolveOffset(mpScriptHeader->CollideRecords[i], mpScriptHeader->Unknown40);
+        resolveOffset(mpScriptHeader->CollideRecordEntryTable[i], mpScriptHeader->CollideRecords);
     }
     tResourceID RID;
     RID.m_uiRID = 0xFFFFFFFF;
@@ -219,13 +219,13 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int sectionId)
         RID.m_bfRID.m_uiUID = i;
         tInstanceRecord* inst = world->getInstanceResource(RID);
         const unsigned short* handle = &mpScriptHeader->CollideHandleTable[i]; // the PSP's tCollideRecordHandle* record
-        tCollideRecord* record = mpScriptHeader->CollideRecords[*handle];
+        tCollideRecord* record = mpScriptHeader->CollideRecordEntryTable[*handle];
         inst->m_pCollideRecord = record;
         int flags = record->InitFlags & 0xFFFF0000;
         inst->m_iFlags = flags | (flags >> 16) | 2;
     }
     for (int i = 0; i < mpScriptHeader->NumCollideRecords; i++) {
-        tCollideRecord* record = mpScriptHeader->CollideRecords[i];
+        tCollideRecord* record = mpScriptHeader->CollideRecordEntryTable[i];
         if (record->Method == 1 || record->Method == 3) {
             tResourceID id;
             id.m_uiRID = reinterpret_cast<unsigned int>(record->CollideModel);
@@ -246,7 +246,7 @@ void cWScriptCacheEntry::resolve(cWorld* world, unsigned int sectionId)
     int numProcessScripts = mpScriptHeader->NumProcessScriptData;
     tWScriptProcessData* process = const_cast<tWScriptProcessData*>(mpScriptHeader->ProcessScriptData);
     for (int i = 0; i < numProcessScripts; i++, process++) {
-        resolveOffset(process->Unknown08, mpScriptHeader);
+        resolveOffset(process->TaskData, mpScriptHeader);
     }
     int numMissionScripts = mpScriptHeader->NumMissionScriptData;
     tWScriptMissionData* mission = const_cast<tWScriptMissionData*>(mpScriptHeader->MissionScriptData);
