@@ -55,11 +55,11 @@ public:
     }
     // PSP and July 17 names.
     bool isTiled() const { return mAttrIcon.mIconTiled; }
-    void setTiled(bool tiled) { mAttrIcon.mIconTiled = tiled; }
+    void setTiled(bool tiled) { mAttrIcon.mIconTiled = tiled != 0; }
     bool isIconFlip() const { return mAttrIcon.mIconFlip; }
-    void setIconFlip(bool flip) { mAttrIcon.mIconFlip = flip; }
+    void setIconFlip(bool flip) { mAttrIcon.mIconFlip = flip != 0; }
     bool isIconRotate() const { return mAttrIcon.mIconRotate != 0; }
-    void setIconRotate(bool rotate) { mAttrIcon.mIconRotate = rotate; }
+    void setIconRotate(bool rotate) { mAttrIcon.mIconRotate = rotate != 0; }
     const cTextureElement* getElement() const { return mpTextureElem; }
     int getTexture() const { return mTextureID; }
     t2Vector getTileUV() { return mTileUV; }            // PSP and July 17 name
