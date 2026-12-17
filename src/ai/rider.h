@@ -591,7 +591,7 @@ public:
     void renderFX();
     float getVertDangerAngleMin();
     void updateRiderFX(bool unknown); // PS2 only: forwards to cRiderHandler::updateRiderFX
-    void renderMiscFX(); // PS2 only: renders Unknown88C's emitters
+    void renderMiscFX(); // PS2 only: renders AttachedEmitterFX's emitters
     void updateLOD(); // descriptive name; PS2 only: picks mRiderLOD from the rider's view depth
     bool isLoaded();
     void initOnce(bool LoadAsync);
@@ -756,7 +756,7 @@ public:
     /* 0x880 */ int LoadingState; // eLoadState in the PSP build (0x1424); 7 = loaded
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
-    /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by renderMiscFX
+    /* 0x88C */ cAttachedEmitterFX* AttachedEmitterFX; // updated by updateSplitMiscFX, rendered by renderMiscFX; descriptive name, after its allocation tag "AttachedEmitterFX" (cBoltOnFXInterface keeps it as mAttachedEmitterFX, a July 17 name)
     /* 0x890 */ cBoltOnFXInterface* BoltOnFX; // descriptive name; its vtable pointer is at 0xC4; passed to updateBoltOnFX in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)

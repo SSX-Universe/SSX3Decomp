@@ -72,8 +72,8 @@ INCLUDE_ASM("online/setupman", update__9cSetupMan);
 inline void cSetupMan::func_unknownCancel()
 {
     mState = 11;
-    if (BuddyMan::func_unknownInstance()->hasChallenged(static_cast<const char*>(LobbyMan::mLobbyMan->Unknown98))) {
-        BuddyMan::func_unknownInstance()->removeChallenger(LobbyMan::mLobbyMan->Unknown98);
+    if (BuddyMan::func_unknownInstance()->hasChallenged(static_cast<const char*>(LobbyMan::mLobbyMan->opponent))) {
+        BuddyMan::func_unknownInstance()->removeChallenger(LobbyMan::mLobbyMan->opponent);
     }
 }
 
@@ -110,7 +110,7 @@ void cSetupMan::update()
     } else if (msg.Type == 0x10) {
         tLobbyPlayerStats stats;
         stats.Rank = msg.Unknown04;
-        LobbyMan::mLobbyMan->UnknownCC = stats;
+        LobbyMan::mLobbyMan->opponentstats = stats;
         cBENewPlayerInterface* player =
             static_cast<cBENewPlayerInterface*>(SSXApp->getBE()->getInterface(kInt_Newplayer));
         selectCharacter(reinterpret_cast<void*>(player->getPlayerCharID(0)));
@@ -311,7 +311,7 @@ INCLUDE_ASM("online/setupman", sendRank__9cSetupManPCc);
 #ifdef SKIP_ASM
 void cSetupMan::sendRank(const char* text)
 {
-    tSetupMsg msg(0x10, LobbyMan::mLobbyMan->UnknownB8.Rank, 0);
+    tSetupMsg msg(0x10, LobbyMan::mLobbyMan->playerstats.Rank, 0);
     sendMessage(&msg, sizeof(msg));
 }
 #endif

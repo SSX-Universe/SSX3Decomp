@@ -20,12 +20,12 @@ struct BuddyApiRefT;
 class cPrivateMessage {
 public:
     cPrivateMessage(const char* sender, const char* text, const char* time)
-        : Unknown00(sender), Unknown04(text), Unknown08(time)
+        : Sender(sender), Text(text), Time(time)
     {
     }
-    /* 0x0 */ cBXString Unknown00; // the sender
-    /* 0x4 */ cBXString Unknown04;
-    /* 0x8 */ cBXString Unknown08;
+    /* 0x0 */ cBXString Sender; // the sender; descriptive name
+    /* 0x4 */ cBXString Text; // descriptive name
+    /* 0x8 */ cBXString Time; // descriptive name
     virtual ~cPrivateMessage(); // vtable pointer at 0xC
 };
 
@@ -69,7 +69,7 @@ public:
     // The constructor is inline in construct; the destructor is out of line at 0x2689B8.
     ~BuddyMan(); // defined in inline/lobbyman_268890 (BuddyMan::destroy calls it out of line)
     BuddyMan()
-        : Unknown40(-1), UnknownA4(86400), buddyapi(0), roster(0), UnknownD0(0), state(0), UnknownDC(0),
+        : Unknown40(-1), msgtimeout(86400), buddyapi(0), roster(0), UnknownD0(0), state(0), UnknownDC(0),
           UnknownE0(0), UnknownE4(0), UnknownE8(0)
     {
     }
@@ -154,7 +154,7 @@ public:
     /* 0x40 */ int Unknown40; // -1 until set
     /* 0x44 */ char Unknown44[0x20];
     /* 0x64 */ char Unknown64[0x40];
-    /* 0xA4 */ int UnknownA4; // the lobby's BUDDYMSGTIMEOUT value
+    /* 0xA4 */ int msgtimeout; // the lobby's BUDDYMSGTIMEOUT value; descriptive name
     // The received messages (getMessageCount counts them). Retail has two copies of this vector's _M_insert_aux:
     // the July 17 name (BXAllocator<cBXString*>) is on the messenger screen's copy, so the allocator type here
     // is a guess that keeps the two symbols apart.
@@ -215,7 +215,7 @@ void dispatchLobbyEvent(LobbyMan* lobby, online::Event* event);
 void closeRaceConnection(void* object, int mode);
 // Unnamed: reads a tag field's text into buffer (see docs/unnamed_symbols.md).
 void tagFieldGetEscaped(const char* field, char* buffer, int length, const char* defval);
-void startLobbyRace(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's UnknownA4 and 0
+void startLobbyRace(void* object, int unknown1, int unknown2); // unnamed; onplaymsg passes LobbyMan's racecontroller and 0
 
 // A player's lobby record (no source name). Size 0x14.
 struct tLobbyPlayerStats {
@@ -229,17 +229,17 @@ struct tLobbyPlayerStats {
 // A challenge received from another player (allocation tag "cChallenger", July 17 name). Size 0x40.
 class cChallenger {
 public:
-    cChallenger(const char* name, const char* text) : Unknown00(name), Unknown04(text) {}
-    /* 0x00 */ cBXString Unknown00; // the challenger
-    /* 0x04 */ cBXString Unknown04; // the text of the "challenge" message
+    cChallenger(const char* name, const char* text) : Name(name), Text(text) {}
+    /* 0x00 */ cBXString Name; // the challenger; descriptive name
+    /* 0x04 */ cBXString Text; // the text of the "challenge" message; descriptive name
     /* 0x08 */ int Location;
     /* 0x0C */ int GameMode;
     /* 0x10 */ int GameEvent;
     /* 0x14 */ bool Ranked;
-    /* 0x18 */ bool Unknown18; // rule bit 6
-    /* 0x1C */ bool Unknown1C; // rule bit 8
+    /* 0x18 */ bool Multipliers; // rule bit 6; descriptive name
+    /* 0x1C */ bool PowerUps; // rule bit 8; descriptive name
     /* 0x20 */ int NumberAI;
-    /* 0x24 */ bool Unknown24; // rule bit 7
+    /* 0x24 */ bool PointIcons; // rule bit 7; descriptive name
     /* 0x28 */ tLobbyPlayerStats Stats; // the challenger's record
     virtual ~cChallenger(); // vtable pointer at 0x3C
 };
@@ -250,7 +250,7 @@ struct tRoomPlayer {
     /* 0x04 */ int Wins;
     /* 0x08 */ int NumGames;
     /* 0x0C */ int Disconnects;
-    /* 0x10 */ int Unknown10; // the connection quality
+    /* 0x10 */ int Quality; // the connection quality; descriptive name
     /* 0x14 */ char Unknown14[0xC];
 };
 
@@ -267,9 +267,9 @@ struct tLobbyUser {
     /* 0x00 */ int Unknown00;
     /* 0x04 */ int Flags; // bit 21 is read by getUserName and isPlayerInGame
     /* 0x08 */ char Name[0x20];
-    /* 0x28 */ char Unknown28[0x8]; // a number as text (the connection quality)
-    /* 0x30 */ unsigned int Unknown30; // the address the lobby sent (pingPlayer pings it)
-    /* 0x34 */ int Unknown34; // the rank
+    /* 0x28 */ char Quality[0x8]; // a number as text (the connection quality); descriptive name
+    /* 0x30 */ unsigned int Address; // the address the lobby sent (pingPlayer pings it); descriptive name
+    /* 0x34 */ int Rank; // the rank; descriptive name
     /* 0x38 */ char Stat[1]; // the record's numbers as text (TagFieldGetStructure "l*")
 };
 
@@ -296,10 +296,10 @@ void postFEEvent(online::Event* event);
 // The challenge race's four strings in LobbyMan (no source name; DevvyDont's sMatchStrings). One sub-object: the
 // LobbyMan destructor destroys the four from one base address. Size 0x10.
 struct tMatchStrings {
-    /* 0x0 */ cBXString Unknown00; // its NAME (the debug lobby shows it)
-    /* 0x4 */ cBXString Unknown04; // the challenger's text (cFEStateChallengeReceivedPopup)
-    /* 0x8 */ cBXString Unknown08; // its HOST player
-    /* 0xC */ cBXString Unknown0C; // its OPPO player
+    /* 0x0 */ cBXString Name; // its NAME (the debug lobby shows it); descriptive name
+    /* 0x4 */ cBXString Text; // the challenger's text (cFEStateChallengeReceivedPopup); descriptive name
+    /* 0x8 */ cBXString Host; // its HOST player; descriptive name
+    /* 0xC */ cBXString Oppo; // its OPPO player; descriptive name
 };
 
 class LobbyMan {
@@ -410,7 +410,7 @@ public:
     void sendRequest(int newState, int tag, const char* request, LobbyApiCallbackT callback, float timeout); // descriptive name
     void requestLostAccount(const char* email); // descriptive name
     void requestLostPassword(const char* accountName); // descriptive name
-    const char* getCurrentRoomName(); // Unknown84 when the lobby API is up and it is not empty, else 0 (unnamed)
+    const char* getCurrentRoomName(); // roomname when the lobby API is up and it is not empty, else 0 (unnamed)
     void onincomingmsg(LobbyApiMsgT* msg);
     void onuserlistupdate(LobbyApiMsgT* msg);
     void onroomlistupdate(LobbyApiMsgT* msg);
@@ -460,8 +460,8 @@ public:
     /* 0x0C */ int loggedin;
     /* 0x10 */ int disconnected; // set when the lobby disconnects
     /* 0x14 */ int Unknown14;
-    /* 0x18 */ int Unknown18; // set when the login reply had a CPAT field
-    /* 0x1C */ char Unknown1C[0x24]; // the decoded CPAT field (up to 0x21 bytes)
+    /* 0x18 */ int hascdev; // set when the login reply had a CPAT field; descriptive name
+    /* 0x1C */ char cdev[0x24]; // the decoded CPAT field (up to 0x21 bytes); descriptive name
     /* 0x40 */ int mRequestId; // what the lobby library returned for the last request (sendRequest)
     /* 0x44 */ int Unknown44; // cleared when a find-player reply arrives
     // Descriptive names: the account the login sends (as NAME and PASS); the debug lobby and the account screens set them.
@@ -479,19 +479,19 @@ public:
     /* 0x6C */ int numpersonas; // the number of personas
     /* 0x70 */ cBXString personas[4]; // their names
     /* 0x80 */ cBXString currentpersona; // the persona selectPersona picked (sent as PERS)
-    /* 0x84 */ cBXString Unknown84; // the NAME of the last room reply (onPingReceived, onRoomCreated)
+    /* 0x84 */ cBXString roomname; // the NAME of the last room reply (onPingReceived, onRoomCreated); descriptive name
     // The challenge race, from the lobby's play message (onplaymsg):
-    /* 0x88 */ tMatchStrings Unknown88;
-    /* 0x98 */ cBXString Unknown98; // the other player (the one being challenged); also the buddy presence text
-    /* 0x9C */ cBXString Unknown9C; // its AUTH text
-    /* 0xA0 */ int UnknownA0; // its WHEN time
-    /* 0xA4 */ int UnknownA4;
-    /* 0xA8 */ unsigned int UnknownA8; // the challenge's two IP addresses (the host connects to 0xAC)
-    /* 0xAC */ unsigned int UnknownAC;
-    /* 0xB0 */ int UnknownB0; // the challenge race's seed (the debug lobby shows it)
-    /* 0xB4 */ bool UnknownB4; // this machine hosts the challenge race
-    /* 0xB8 */ tLobbyPlayerStats UnknownB8; // this player's record
-    /* 0xCC */ tLobbyPlayerStats UnknownCC; // the challenged player's record (fillPlayerInfo)
+    /* 0x88 */ tMatchStrings match; // descriptive name
+    /* 0x98 */ cBXString opponent; // the other player (the one being challenged); also the buddy presence text; descriptive name
+    /* 0x9C */ cBXString matchauth; // its AUTH text; descriptive name
+    /* 0xA0 */ int matchwhen; // its WHEN time; descriptive name
+    /* 0xA4 */ int racecontroller; // descriptive name
+    /* 0xA8 */ unsigned int hostaddr; // the challenge's two IP addresses (the host connects to 0xAC); descriptive name
+    /* 0xAC */ unsigned int oppoaddr; // descriptive name
+    /* 0xB0 */ int matchseed; // the challenge race's seed (the debug lobby shows it); descriptive name
+    /* 0xB4 */ bool ishost; // this machine hosts the challenge race; descriptive name
+    /* 0xB8 */ tLobbyPlayerStats playerstats; // this player's record; descriptive name
+    /* 0xCC */ tLobbyPlayerStats opponentstats; // the challenged player's record (fillPlayerInfo); descriptive name
     /* 0xE0 */ float mRequestTimeout; // seconds (sendRequest)
     /* 0xE4 */ float UnknownE4; // counts down by the frame time (update)
     /* 0xE8 */ cBXString servername;

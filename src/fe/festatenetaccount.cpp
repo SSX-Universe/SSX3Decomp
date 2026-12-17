@@ -678,7 +678,7 @@ void cFEStateNet::showConnectionLost()
         popup->info.mbDeferEventsFlag = true;
         popup->info.setReceivePrevCommand(false);
         popup->info.setLayerOffset(6);
-        if (getConnMan()->Unknown0 == 0) {
+        if (getConnMan()->mConnecting == 0) {
             popup->info.miMiscData = 0x83E;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
         } else {
@@ -1584,7 +1584,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
     {
         LobbyMan* lobby = LobbyMan::mLobbyMan;
         cBXString player(name);
-        lobby->Unknown98 = player;
+        lobby->opponent = player;
     }
     int option = 0;
     cPopupInfo* info = &popup->info;
@@ -1727,7 +1727,7 @@ void cFEStateNet::challengePlayer(const char* name, cUIState* popup, unsigned in
             LobbyMan* lobby = LobbyMan::mLobbyMan;
             gNetChallengePending.mNumAIRidersToPreselect = 4;
             cBXString player(name);
-            lobby->Unknown98 = player;
+            lobby->opponent = player;
         }
         cFEStateChallengePopup* challenge =
             new ("cFEStateChallengePopup", 0x100, 0) cFEStateChallengePopup(mpEngine, this);

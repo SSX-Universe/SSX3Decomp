@@ -422,7 +422,7 @@ void cFEMemCard::setSoundMode(unsigned int mode)
         float character = cAudioInterface::bxAudio()->GetCharacterVolume();
         bool useDJSpeech = cAudioInterface::bxAudio()->mUseDJSpeech;
         bool arcade = cAudioInterface::bxAudio()->mArcadeSFX;
-        int unknown = cAudioInterface::bxAudio()->GetMusicSys()->Unknown41C;
+        int unknown = cAudioInterface::bxAudio()->GetMusicSys()->mLastEvent;
         cAudioInterface::bxAudio()->FrontEndPurge();
         SSXAUDIO_DeInit();
         SSXAUDIO_Init(audioMode);

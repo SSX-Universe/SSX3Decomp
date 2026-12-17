@@ -100,27 +100,27 @@ cMusicStream* NewSongInstance(const char* path, const char* name, cSongConfigura
 INCLUDE_ASM("sound/musicsys", __12cMusicStreamPCcT1P18cSongConfigurationP8cMonitorScPfii);
 #ifdef SKIP_ASM
 // monitor is the music system bank manager (cMusicSys::MUSIC_Start passes GetBankManager()): its current play
-// options are scaled by the song volume and copied for the streams. Unknown60 is "data/audio/music.big" (or
+// options are scaled by the song volume and copied for the streams. mBigPath is "data/audio/music.big" (or
 // music2.big) followed by path.
 cMusicStream::cMusicStream(const char* path, const char* name, cSongConfiguration* song,
                                          cMonitor* monitor, signed char volume, float* volControl, int bank, int load)
-    : mHandle(-1), Unknown24(0), Unknown28(0), Unknown2C(0), Unknown30(-1), Unknown34(bank), Unknown38(0),
-      Unknown3C(volControl), Unknown40(volume), Unknown48(0), Unknown4C(0), Unknown50(0), Unknown54(1), Unknown58(-1),
-      Unknown5C(0)
+    : mHandle(-1), mpStreamBuffer(0), mpOverlayBuffer(0), mStreamsCreated(0), mPendingEvent(-1), mBank(bank), mLoopBankState(0),
+      mpVolControl(volControl), mVolume(volume), mFadingOut(0), mTransitioning(0), mLoopBankRequested(0), mLoopEnabled(1), mState(-1),
+      mHoldEvents(0)
 {
-    Unknown44 = monitor->OPTS_Current()->lowpasscutoff;
-    Unknown24 = new ("PathfinderStream", 0, 0) char[0x37000];
-    Unknown28 = new ("PathfinderOverlay", 0, 0) char[PATH_streammemsize(1, 0)];
+    mLowpass = monitor->OPTS_Current()->lowpasscutoff;
+    mpStreamBuffer = new ("PathfinderStream", 0, 0) char[0x37000];
+    mpOverlayBuffer = new ("PathfinderOverlay", 0, 0) char[PATH_streammemsize(1, 0)];
     monitor->OPTS_ScaleVol(song->mPathLevel * 0.01f);
     if (song->mSongBig == 1) {
-        sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music.big", path);
+        sprintf(mBigPath, D_004A3588, D_004A3590, "audio/music.big", path);
     } else {
-        sprintf(Unknown60, D_004A3588, D_004A3590, "audio/music2.big", path);
+        sprintf(mBigPath, D_004A3588, D_004A3590, "audio/music2.big", path);
     }
     Song = song;
-    Unknown04 = *monitor->OPTS_Current();
+    mPlayOpts = *monitor->OPTS_Current();
     char buf[0x100];
-    sprintf(buf, "%s%s", Unknown60, song->mPathData);
+    sprintf(buf, "%s%s", mBigPath, song->mPathData);
     gMusicSys->MUSIC_LoadFile(buf, load);
     if (load) {
         Start(1);
@@ -132,13 +132,13 @@ INCLUDE_ASM("sound/musicsys", _$_12cMusicStream);
 #ifdef SKIP_ASM
 cMusicStream::~cMusicStream()
 {
-    gMusicSys->GetStreamSys()->ASYNCSYS_Cancel(Unknown34);
+    gMusicSys->GetStreamSys()->ASYNCSYS_Cancel(mBank);
     PATH_destroy(0x11000001);
     if (static_cast<int>(Song->mNumBankData) > 0) {
         PATH_destroy(0x11000002);
     }
-    delete[] Unknown24;
-    delete[] Unknown28;
+    delete[] mpStreamBuffer;
+    delete[] mpOverlayBuffer;
 }
 #endif
 
@@ -174,11 +174,11 @@ INCLUDE_ASM("sound/musicsys", SendEvent__12cMusicStreamii);
 #ifdef SKIP_ASM
 void cMusicStream::SendEvent(int value, int force)
 {
-    if (Unknown5C == 0 || force) {
-        if (Unknown2C) {
+    if (mHoldEvents == 0 || force) {
+        if (mStreamsCreated) {
             PATH_event(-1, static_cast<short>(value));
-        } else if (Unknown30 == -1) {
-            Unknown30 = value;
+        } else if (mPendingEvent == -1) {
+            mPendingEvent = value;
         }
     }
 }
@@ -210,11 +210,11 @@ void cMusicStream::SetLowpass(int value)
     if (value < 0) {
         value = 0;
     }
-    if (value != Unknown44) {
+    if (value != mLowpass) {
         SNDSYS_entercritical();
         int handle = GetHandle();
         if (handle >= 0) {
-            Unknown44 = value;
+            mLowpass = value;
             SNDSTRM_lowpass(handle, value);
         }
         SNDSYS_leavecritical();
@@ -228,32 +228,32 @@ INCLUDE_ASM("sound/musicsys", Start__12cMusicStreami);
 // streams; later ones set the stream volume from the song, the path and the channel.
 void cMusicStream::Start(int value)
 {
-    if (Unknown2C == 0) {
+    if (mStreamsCreated == 0) {
         if (gMusicSys->MUSIC_IsFileLoaded(value)) {
-            Unknown2C = 1;
+            mStreamsCreated = 1;
             char path[0x100];
             PATH_addmapfile((char*)gMusicSys->GetMPFFile());
-            sprintf(path, "%s%s", Unknown60, Song->mMusData);
+            sprintf(path, "%s%s", mBigPath, Song->mMusData);
             mHandle =
-                PATH_createstream(0x11000001, path, 500, &Unknown04, 2, 0x96, Unknown24, 0x37000);
+                PATH_createstream(0x11000001, path, 500, &mPlayOpts, 2, 0x96, mpStreamBuffer, 0x37000);
             if (static_cast<int>(Song->mNumBankData) > 0) {
-                sprintf(path, "%s%s", Unknown60, Song->mLoopData[0]);
-                Unknown20 =
-                    PATH_createstream(0x11000002, path, 10, &Unknown04, 1, 0, Unknown28, 0x6A400);
+                sprintf(path, "%s%s", mBigPath, Song->mLoopData[0]);
+                mLoopHandle =
+                    PATH_createstream(0x11000002, path, 10, &mPlayOpts, 1, 0, mpOverlayBuffer, 0x6A400);
             }
-            if (Unknown30 != -1) {
-                SendEvent(Unknown30, 1);
-                Unknown30 = -1;
+            if (mPendingEvent != -1) {
+                SendEvent(mPendingEvent, 1);
+                mPendingEvent = -1;
             }
         }
     } else {
         SetLowpass(Song->mLowPass);
-        if (Unknown48 == 0 && Unknown54 != 0) {
+        if (mFadingOut == 0 && mLoopEnabled != 0) {
             float volume;
-            if (Unknown3C) {
-                volume = Unknown40 * 0.01f * Song->mPathLevel * *Unknown3C;
+            if (mpVolControl) {
+                volume = mVolume * 0.01f * Song->mPathLevel * *mpVolControl;
             } else {
-                volume = Unknown40 * 0.01f * Song->mPathLevel;
+                volume = mVolume * 0.01f * Song->mPathLevel;
             }
             volume *= gMusicScaling;
             SNDSYS_entercritical();
@@ -272,7 +272,7 @@ INCLUDE_ASM("sound/musicsys", SetLoopVolume__12cMusicStreamSc);
 #ifdef SKIP_ASM
 void cMusicStream::SetLoopVolume(signed char value)
 {
-    if (Unknown54) {
+    if (mLoopEnabled) {
         PATH_volume(0x11000002, value);
     }
 }
@@ -288,7 +288,7 @@ void cMusicStream::FadeOut(float seconds)
         SNDSTRM_autovol(handle, static_cast<int>(seconds * 1000.0f), 0);
     }
     SNDSYS_leavecritical();
-    Unknown48 = 1;
+    mFadingOut = 1;
 }
 #endif
 
@@ -423,8 +423,8 @@ INCLUDE_ASM("sound/musicsys", IsLoopBankBusy__12cMusicStreamP12cBankManager);
 #ifdef SKIP_ASM
 int cMusicStream::IsLoopBankBusy(cBankManager* banks)
 {
-    if (!Unknown4C) {
-        if (!banks->BANK_InUse(Unknown34)) {
+    if (!mTransitioning) {
+        if (!banks->BANK_InUse(mBank)) {
             return 0;
         }
     }
@@ -664,7 +664,7 @@ void cMusicSys::MUSIC_Start(const char* name, int bank, int load)
                                    bank, load);
     }
     MUSIC_LoadLoopBank();
-    Unknown41C = -1;
+    mLastEvent = -1;
     mSongPlaying = 1;
 }
 #endif
@@ -698,8 +698,8 @@ void cMusicSys::MUSIC_Stop()
     GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK1(MUSIC_BeatCallback));
     GetStreamSys()->MONITOR_DestroyAll(MUSIC_CALLBACK(MUSIC_LoopBankFreeCallback));
     if (mSongInstance) {
-        GetStreamSys()->ASYNCSYS_Cancel(mSongInstance->Unknown34);
-        GetStreamSys()->BANK_UnLoad(mSongInstance->Unknown34);
+        GetStreamSys()->ASYNCSYS_Cancel(mSongInstance->mBank);
+        GetStreamSys()->BANK_UnLoad(mSongInstance->mBank);
     }
     MUSIC_Resume(this);
     mSongPlaying = 0;
@@ -723,9 +723,9 @@ INCLUDE_ASM("sound/musicsys", MUSIC_EventIfChanged__9cMusicSysi);
 int cMusicSys::MUSIC_EventIfChanged(int value)
 {
     int changed = 0;
-    if (mSongPlaying && value != Unknown41C) {
+    if (mSongPlaying && value != mLastEvent) {
         MUSIC_Event(value);
-        Unknown41C = value;
+        mLastEvent = value;
         changed = 1;
     }
     return changed;
@@ -757,7 +757,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_SetVolume__9cMusicSysSc);
 void cMusicSys::MUSIC_SetVolume(signed char value)
 {
     if (mSongPlaying && mSongInstance) {
-        mSongInstance->Unknown40 = value;
+        mSongInstance->mVolume = value;
     }
 }
 #endif
@@ -767,7 +767,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_SetLoopEnabled__9cMusicSysi);
 void cMusicSys::MUSIC_SetLoopEnabled(int value)
 {
     if (mSongInstance) {
-        mSongInstance->Unknown54 = value;
+        mSongInstance->mLoopEnabled = value;
     }
 }
 #endif
@@ -806,12 +806,12 @@ INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolume__9cMusicSysScf);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_FadeVolume(signed char value, float seconds)
 {
-    if (mSongInstance && value != mSongInstance->Unknown40) {
-        int current = mSongInstance->Unknown40;
+    if (mSongInstance && value != mSongInstance->mVolume) {
+        int current = mSongInstance->mVolume;
         int delta = (value - current) / 25;
-        Unknown414 = value;
-        Unknown410 = current;
-        Unknown40C = delta / seconds;
+        mFadeTarget = value;
+        mFadeVolume = current;
+        mFadeStep = delta / seconds;
         GetStreamSys()->MONITOR_Create(40, MUSIC_CALLBACK(MUSIC_FadeVolumeCallback), 0, 0, 0, 0, 0);
     }
 }
@@ -821,13 +821,13 @@ INCLUDE_ASM("sound/musicsys", MUSIC_FadeVolumeCallback__9cMusicSysR11cController
 #ifdef SKIP_ASM
 int cMusicSys::MUSIC_FadeVolumeCallback(cController& controller, cMonitorInstance* instance)
 {
-    float step = Unknown40C;
-    Unknown410 += step;
-    if ((step > 0.0f && Unknown410 < Unknown414) || (step < 0.0f && Unknown410 > Unknown414)) {
-        mSongInstance->SetUnknown40(static_cast<int>(Unknown410));
+    float step = mFadeStep;
+    mFadeVolume += step;
+    if ((step > 0.0f && mFadeVolume < mFadeTarget) || (step < 0.0f && mFadeVolume > mFadeTarget)) {
+        mSongInstance->SetVolume(static_cast<int>(mFadeVolume));
         return 0;
     }
-    mSongInstance->SetUnknown40(Unknown414);
+    mSongInstance->SetVolume(mFadeTarget);
     return 1;
 }
 #endif
@@ -1011,7 +1011,7 @@ void cMusicSys::MUSIC_Update()
 {
     if (mSongInstance) {
         mSongInstance->Start(0);
-        if (mSongInstance->Unknown50) {
+        if (mSongInstance->mLoopBankRequested) {
             MUSIC_StartLoopBank();
         }
     }
@@ -1024,13 +1024,13 @@ void cMusicSys::MUSIC_LoadLoopBank()
 {
     cMusicStream* stream = mSongInstance;
     if (stream) {
-        int bank = stream->Unknown34;
+        int bank = stream->mBank;
         if (stream->Song->mNumBankData) {
             int index = stream->GetRandomBank();
             char path[256];
-            sprintf(path, "%s%s", mSongInstance->Unknown60, mSongInstance->Song->mLoopData[index]);
+            sprintf(path, "%s%s", mSongInstance->mBigPath, mSongInstance->Song->mLoopData[index]);
             GetStreamSys()->BANK_AsyncLoad(bank, path, 0x100);
-            mSongInstance->Unknown38 = 1;
+            mSongInstance->mLoopBankState = 1;
         }
     }
 }
@@ -1040,8 +1040,8 @@ INCLUDE_ASM("sound/musicsys", MUSIC_StartBeatMonitor__9cMusicSys);
 #ifdef SKIP_ASM
 void cMusicSys::MUSIC_StartBeatMonitor()
 {
-    if (mSongInstance && !mSongInstance->Unknown4C) {
-        mSongInstance->Unknown4C = 1;
+    if (mSongInstance && !mSongInstance->mTransitioning) {
+        mSongInstance->mTransitioning = 1;
         GetStreamSys()->MONITOR_Create(0, MUSIC_CALLBACK(MUSIC_BeatMonitorCallback), 0, 0, 0, 0, 0);
     }
 }
@@ -1089,18 +1089,18 @@ int cMusicSys::MUSIC_StartLoopBank()
     if (!mSongInstance) {
         return 0;
     }
-    mSongInstance->Unknown4C = 1;
+    mSongInstance->mTransitioning = 1;
     int result = 0;
-    if (mSongInstance->Unknown38 == 1) {
-        int bank = mSongInstance->Unknown34;
+    if (mSongInstance->mLoopBankState == 1) {
+        int bank = mSongInstance->mBank;
         cBankManager* banks = GetBankManager();
         bool loaded = banks->mBank[bank].mBankStatus == USED;
         if (loaded) {
             PATH_loadsubbank(0x11000002, 0, banks->mBank[bank].mBankHandle);
-            mSongInstance->Unknown38 = 2;
+            mSongInstance->mLoopBankState = 2;
             result = 1;
         }
-    } else if (mSongInstance->Unknown38 == 2) {
+    } else if (mSongInstance->mLoopBankState == 2) {
         result = 1;
     }
     return result;
@@ -1112,7 +1112,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_RequestLoopBank__9cMusicSys);
 void cMusicSys::MUSIC_RequestLoopBank()
 {
     if (mSongInstance) {
-        mSongInstance->Unknown50 = 1;
+        mSongInstance->mLoopBankRequested = 1;
     }
 }
 #endif
@@ -1124,7 +1124,7 @@ int cMusicSys::MUSIC_IsTransitioning()
     if (!mSongInstance) {
         return 0;
     }
-    return mSongInstance->Unknown4C;
+    return mSongInstance->mTransitioning;
 }
 #endif
 
@@ -1133,7 +1133,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_ClearBeatMonitor__9cMusicSys);
 void cMusicSys::MUSIC_ClearBeatMonitor()
 {
     if (mSongInstance) {
-        mSongInstance->Unknown4C = 0;
+        mSongInstance->mTransitioning = 0;
     }
 }
 #endif
@@ -1142,7 +1142,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_GetVolume__9cMusicSys);
 #ifdef SKIP_ASM
 int cMusicSys::MUSIC_GetVolume()
 {
-    return mSongInstance ? mSongInstance->Unknown40 : 0;
+    return mSongInstance ? mSongInstance->mVolume : 0;
 }
 #endif
 
@@ -1151,7 +1151,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_BeatMonitorCallback__9cMusicSysR11cControlle
 int cMusicSys::MUSIC_BeatMonitorCallback(cController& controller, cMonitorInstance* instance)
 {
     cMusicStream* stream = mSongInstance;
-    switch (GetStreamSys()->mBank[stream->Unknown34].mBankStatus) {
+    switch (GetStreamSys()->mBank[stream->mBank].mBankStatus) {
         case USED:
             MUSIC_QueueBeat(stream);
             break;
@@ -1168,11 +1168,11 @@ INCLUDE_ASM("sound/musicsys", MUSIC_LoopBankFreeCallback__9cMusicSysR11cControll
 #ifdef SKIP_ASM
 int cMusicSys::MUSIC_LoopBankFreeCallback(cController& controller, cMonitorInstance* instance)
 {
-    int bank = mSongInstance->Unknown34;
+    int bank = mSongInstance->mBank;
     if (GetBankManager()->BANK_InUse(bank)) {
         return 0;
     }
-    mSongInstance->Unknown4C = 0;
+    mSongInstance->mTransitioning = 0;
     return 1;
 }
 #endif
@@ -1253,7 +1253,7 @@ INCLUDE_ASM("sound/musicsys", SetStreamVolume__9cMusicSysi);
 void cMusicSys::SetStreamVolume(int value)
 {
     if (mSongPlaying && mSongInstance) {
-        mSongInstance->Unknown58 = value;
+        mSongInstance->mState = value;
     }
 }
 #endif
@@ -1263,7 +1263,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_GetState__9cMusicSys);
 int cMusicSys::MUSIC_GetState()
 {
     if (mSongPlaying && mSongInstance) {
-        return mSongInstance->Unknown58;
+        return mSongInstance->mState;
     }
     return -1;
 }
@@ -1274,7 +1274,7 @@ INCLUDE_ASM("sound/musicsys", MUSIC_SetState__9cMusicSysi);
 void cMusicSys::MUSIC_SetState(int value)
 {
     if (mSongInstance) {
-        mSongInstance->Unknown5C = value;
+        mSongInstance->mHoldEvents = value;
     }
 }
 #endif

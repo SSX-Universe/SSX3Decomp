@@ -15,7 +15,7 @@ extern int gMcInfoFormat;
 // A device's slot in cPS2MemCard. Size 0x14; no source name.
 struct tMemCardDevice {
     /* 0x00 */ int Unknown00;
-    /* 0x04 */ int Unknown04; // GetFreeSpace returns it; GetFreeSpace gives the current device's
+    /* 0x04 */ int FreeSpace; // GetFreeSpace returns it; GetFreeSpace gives the current device's; descriptive name
     /* 0x08 */ int Result;    // the last libmc result for the device
     /* 0x0C */ int Formatted;
     /* 0x10 */ int Changed;   // CardChanged tests it for CardChanged
@@ -28,7 +28,7 @@ struct tMemCardFile {
     /* 0x08 */ int Disabled;
     /* 0x0C */ char Name[0x40];
     /* 0x4C */ char Title[0x22]; // from icon.sys; GetTitleString shows it from its seventh character
-    /* 0x6E */ unsigned char Unknown6E; // the modification time, as libmc's sceMcStDateTime
+    /* 0x6E */ unsigned char Resv2; // libmc name: the modification time is a sceMcStDateTime from here (its reserved byte first)
     /* 0x6F */ unsigned char Second;
     /* 0x70 */ unsigned char Minute;
     /* 0x71 */ unsigned char Hour;

@@ -985,7 +985,7 @@ INCLUDE_ASM("visualfx/dynamicsprayfx", updateSnowTrail__15cDynamicSprayFX);
 void cDynamicSprayFX::updateSnowTrail()
 {
     cDynamicColourEmitter* emitter = Emitters;
-    int attached = Unknown88C->UnknownA0;
+    int attached = AttachedEmitterFX->UnknownA0;
     if (CanSpray && AbsSpeed > kph2cps(8.0f) && Surface->ParticleSnowTrailActive && !attached) {
         t4Vector position = BoardPos + BoardYAxis * 15.0f;
         jitterPosition(position);

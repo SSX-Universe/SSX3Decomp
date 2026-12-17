@@ -624,7 +624,7 @@ void cFERider::updateAnimModelParts()
             }
         }
     }
-    mpBoltOnFX->Unknown00 = 1; // cBoltOnFXInterface::BoltOnsHaveBeenUpdated, inlined
+    mpBoltOnFX->mBoltOnsUpdated = 1; // cBoltOnFXInterface::BoltOnsHaveBeenUpdated, inlined
 }
 #endif
 

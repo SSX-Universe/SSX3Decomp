@@ -891,7 +891,7 @@ void cOVState_RACE_FINISHOV::onCreateScreen()
         screen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
-    Unknown9C = 0;
+    mTimeOpen = 0;
 
     cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu0000")));
     if (menu) {
@@ -984,8 +984,8 @@ void cOVState_RACE_FINISHOV::onUpdate()
         delay = 1.0f;
     }
     cOVState::onUpdate();
-    Unknown9C += 1.0f / 60.0f;
-    if (Unknown0A0 && Unknown9C >= delay) {
+    mTimeOpen += 1.0f / 60.0f;
+    if (Unknown0A0 && mTimeOpen >= delay) {
         SSXApp->getGame()->UI->getStateStack()->purgeNormalStates();
         SSXApp->getGame()->doNextState();
     }
@@ -1051,7 +1051,7 @@ void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
         mpScreen->playFrame(0, cUIThread::kTHREAD_PRIMARY);
     }
     cOVState::onCreateScreen();
-    Unknown9C = 0;
+    mTimeOpen = 0;
 
     cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32("Menu0000")));
     if (menu) {
@@ -1164,8 +1164,8 @@ void cOVState_BASSSP_QUAL_FINISHOV::onUpdate()
         delay = 1.0f;
     }
     cOVState::onUpdate();
-    Unknown9C += 1.0f / 60.0f;
-    if (Unknown0A0 && Unknown9C >= delay) {
+    mTimeOpen += 1.0f / 60.0f;
+    if (Unknown0A0 && mTimeOpen >= delay) {
         SSXApp->getGame()->UI->getStateStack()->purgeNormalStates();
         SSXApp->getGame()->doNextState();
     }

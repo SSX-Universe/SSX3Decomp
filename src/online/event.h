@@ -133,7 +133,7 @@ public:
         strcpy(Unknown008, text1);
         strcpy(Unknown028, text2);
         strcpy(Unknown048, text3);
-        Unknown150 = stats;
+        Stats = stats;
     }
     virtual Event* clone() const;
 
@@ -142,7 +142,7 @@ public:
     /* 0x048 */ char Unknown048[0x100]; // the A field
     /* 0x148 */ int Unknown148; // the P field
     /* 0x14C */ int Unknown14C; // the F field
-    /* 0x150 */ tFindPlayerData Unknown150; // the record: rank, wins, games, disconnects, the F field
+    /* 0x150 */ tFindPlayerData Stats; // the record: rank, wins, games, disconnects, the F field; descriptive name
 };
 
 // A news event (type 0xE2). Size 0xC.
@@ -252,7 +252,7 @@ inline online::Event* online::tDownEvent::clone() const
 inline online::Event* online::tUserInfoEvent::clone() const
 {
     return new ("NetEvent", 0x20000000, 0)
-        tUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Unknown150);
+        tUserInfoEvent(Unknown008, Unknown028, Unknown048, Unknown148, Unknown14C, Stats);
 }
 #endif
 

@@ -120,7 +120,7 @@ void cAnimModel::addModelPartLOD(int lod, tMdfModelHeader* modelPart, int varian
     ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Header = modelPart;
     ModelRefs[NumModelParts].ModelLOD[lod].Variants[variant].Data = data;
     ModelRefs[NumModelParts].Bones = reinterpret_cast<tMdfBone*>(data + modelPart->mOffsetBones);
-    ModelRefs[NumModelParts].Unknown40 = data + modelPart->mOffsetVerts;
+    ModelRefs[NumModelParts].MorphTargInfo = reinterpret_cast<tMdfMorphTargetInfo*>(data + modelPart->mOffsetVerts);
     ModelRefs[NumModelParts].HotSpots = reinterpret_cast<tMdfHotSpot*>(data + modelPart->mOffsetHotSpots);
     ModelRefs[NumModelParts].NumBones = modelPart->mNumBones;
     ModelRefs[NumModelParts].NumHotSpots = modelPart->mNumHotSpots;
@@ -802,7 +802,7 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool animMi
                     if (frame.IsFlipped) {
                         db->getFramePartData(flipMorphs, &sf, p, 0, numMorphs);
                         for (int k = 0; k < numMorphs; k++) {
-                            morph[k] = flipMorphs[reinterpret_cast<const int*>(ref->Unknown40)[k]];
+                            morph[k] = flipMorphs[ref->MorphTargInfo[k].mFlipSourceChanID];
                         }
                     } else {
                         db->getFramePartData(morph, &sf, p, 0, numMorphs);

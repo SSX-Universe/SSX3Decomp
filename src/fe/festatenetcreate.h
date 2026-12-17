@@ -135,7 +135,7 @@ public:
     void onSaveAccountPopupEvent(cUIState* popup, unsigned int event);
 
     /* 0x6D0 */ tNetAccount* mpAccount;
-    /* 0x6D4 */ int Unknown6D4; // set once the screen is built
+    /* 0x6D4 */ int mScreenBuilt; // set once the screen is built; descriptive name
     /* 0x6D8 */ int Unknown6D8;
     /* 0x6DC */ int Unknown6DC;
 };
@@ -259,7 +259,7 @@ public:
     /* 0x764 */ int Unknown764;
     /* 0x768 */ int Unknown768;
     /* 0x76C */ cBXString Unknown76C;
-    /* 0x770 */ int Unknown770; // set when a room is joined with a password
+    /* 0x770 */ int mJoinedWithPassword; // set when a room is joined with a password; descriptive name
     /* 0x774 */ int Unknown774;
     /* 0x778 */ int mFirstPlayer; // the first player shown
     /* 0x77C */ int mNumPlayers; // the number of players

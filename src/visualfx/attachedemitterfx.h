@@ -46,9 +46,9 @@ public:
     cAttachedDynamicEmitter();
     virtual ~cAttachedDynamicEmitter();
 
-    /* 0x200 */ int Unknown200; // set from the second argument of addEmitter
-    /* 0x204 */ int Unknown204; // 1 while stopEmitter has set it
-    /* 0x208 */ float Unknown208; // the pulse phase (0 to 4), advanced by updateAttachedEmitters
+    /* 0x200 */ int mBone; // set from the second argument of addEmitter; descriptive name
+    /* 0x204 */ int mStopped; // 1 while stopEmitter has set it; descriptive name
+    /* 0x208 */ float mPulsePhase; // the pulse phase (0 to 4), advanced by updateAttachedEmitters; descriptive name
     /* 0x20C */ tAttachedEmitterType* mType;
 };
 

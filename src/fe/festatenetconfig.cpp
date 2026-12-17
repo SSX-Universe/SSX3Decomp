@@ -151,7 +151,7 @@ cFEStateNetConfig::cFEStateNetConfig(cUIEngine* engine)
     mpConfigRectangle = 0;
     mpNoConfiguration = 0;
     Unknown700 = 0;
-    Unknown704 = 0;
+    mpErrorMessage = 0;
     Unknown708 = 0;
     Unknown710 = 0;
     Unknown714 = 0;
@@ -180,9 +180,9 @@ cFEStateNetConfig::~cFEStateNetConfig()
         delete[] Unknown718;
         Unknown718 = 0;
     }
-    if (Unknown704) {
-        delete[] Unknown704;
-        Unknown704 = 0;
+    if (mpErrorMessage) {
+        delete[] mpErrorMessage;
+        mpErrorMessage = 0;
     }
     if (gpNetConfigMemCard) {
         cMemCard::DeleteInstance(gpNetConfigMemCard);
@@ -362,8 +362,8 @@ void cFEStateNetConfig::startConnecting()
         showConfigLists(-1);
         cScreenPopup* popup = createPopup();
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
-        sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), gNetConfigMemCardPort + 1, network);
-        popup->info.setPopupMessage(Unknown71C);
+        sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), gNetConfigMemCardPort + 1, network);
+        popup->info.setPopupMessage(mCheckingCardMessage);
         popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNContinue"));
         popup->info.setReceivePrevCommand(false);
@@ -388,10 +388,10 @@ void cFEStateNetConfig::showCheckingCard(int arg)
 {
     unsigned short number[16];
     usprintf(number, "%d", arg);
-    sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+    sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
     cScreenPopup* popup = createPopup();
     popup->info.setPopupType(ePopupType_NoButton);
-    popup->info.setPopupMessage(Unknown71C);
+    popup->info.setPopupMessage(mCheckingCardMessage);
     popup->info.setPassUpdate(true);
     popup->info.miMiscData = 0x83F;
     popup->info.setReceivePrevCommand(false);
@@ -412,28 +412,28 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
         if (arg == -1) {
             arg = 1; // the card number shown
             unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
-            sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg, network);
-            popup->info.setPopupMessage(Unknown71C);
+            sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg, network);
+            popup->info.setPopupMessage(mCheckingCardMessage);
         } else {
             unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
-            sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg + 1, network);
-            popup->info.setPopupMessage(Unknown71C);
+            sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), arg + 1, network);
+            popup->info.setPopupMessage(mCheckingCardMessage);
             cancel = true;
         }
         break;
     case 0x14: {
         unsigned short number[0x10];
         usprintf(number, D_004A12C0, arg + 1);
-        sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMOVNotFormattedPS2"), number);
-        popup->info.setPopupMessage(Unknown71C);
+        sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMOVNotFormattedPS2"), number);
+        popup->info.setPopupMessage(mCheckingCardMessage);
         break;
     }
     case 0x18: {
         unsigned short number[0x10];
         usprintf(number, D_004A12C0, arg + 1);
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
-        sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFECorruptPS2"), network, number);
-        popup->info.setPopupMessage(Unknown71C);
+        sprintf(mCheckingCardMessage, SSXApp->FELocale->getString("kT_MEMFECorruptPS2"), network, number);
+        popup->info.setPopupMessage(mCheckingCardMessage);
         break;
     }
     case 6:
@@ -1001,22 +1001,22 @@ int cFEStateNetConfig::onNetEvent(int event, void* data)
                 text = SSXApp->FELocale->getString("kT_POPUP200WarningProblemISP");
                 break;
             }
-            if (Unknown704) {
-                delete[] Unknown704;
-                Unknown704 = 0;
+            if (mpErrorMessage) {
+                delete[] mpErrorMessage;
+                mpErrorMessage = 0;
             }
             const unsigned short* error = getErrorMessage(static_cast<tNetErrorReply*>(data));
             if (error) {
-                Unknown704 = new ("disconnected_from_serverErrorString", 0x100, 0) unsigned short[USTR_length(error) + 1];
-                USTR_copy(Unknown704, error);
+                mpErrorMessage = new ("disconnected_from_serverErrorString", 0x100, 0) unsigned short[USTR_length(error) + 1];
+                USTR_copy(mpErrorMessage, error);
             } else {
-                Unknown704 = new ("disconnected_from_serverErrorString", 0x100, 0) unsigned short[USTR_length(text) + 1];
-                strcpy(Unknown704, text);
+                mpErrorMessage = new ("disconnected_from_serverErrorString", 0x100, 0) unsigned short[USTR_length(text) + 1];
+                strcpy(mpErrorMessage, text);
             }
             cScreenPopup* popup = createPopup();
             popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
-            popup->info.setPopupMessage(Unknown704);
+            popup->info.setPopupMessage(mpErrorMessage);
             popup->info.miMiscData = 0x81C;
             showPopup(popup);
             break;
@@ -1318,9 +1318,9 @@ cFEStateAuthDNASError::cFEStateAuthDNASError(cUIEngine* engine, cUIState* parent
                                              const unsigned short* footer, const unsigned short* title)
     : cFEStateNet(engine, parentState)
 {
-    Unknown6D0 = body;
-    Unknown6D4 = footer;
-    Unknown6D8 = title;
+    mpBodyString = body;
+    mpFooterString = footer;
+    mpTitleString = title;
     mHashName = 0x45;
 }
 #endif
@@ -1368,7 +1368,7 @@ INCLUDE_ASM("fe/festatenetconfig", onGainTransition__21cFEStateAuthDNASErrorb);
 bool cFEStateAuthDNASError::onGainTransition(bool gaining)
 {
     if (gaining) {
-        if (strlen(Unknown6D4) == 0) {
+        if (strlen(mpFooterString) == 0) {
             int frame = mpScreen->getFrameByLabel(GetHashValue32("short"));
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
@@ -1379,17 +1379,17 @@ bool cFEStateAuthDNASError::onGainTransition(bool gaining)
             if (frame != 0xFFFF) {
                 mpScreen->playFrame(frame, cUIThread::kTHREAD_NORMAL);
             }
-            static_cast<cUIText*>(mpFooter)->setUnicodeStringWrap(Unknown6D4);
+            static_cast<cUIText*>(mpFooter)->setUnicodeStringWrap(mpFooterString);
         }
-        if (strlen(Unknown6D0) == 0) {
+        if (strlen(mpBodyString) == 0) {
             mpBody->setVisible(false);
         } else {
-            static_cast<cUIText*>(mpBody)->setUnicodeStringWrap(Unknown6D0);
+            static_cast<cUIText*>(mpBody)->setUnicodeStringWrap(mpBodyString);
         }
-        if (strlen(Unknown6D8) == 0) {
+        if (strlen(mpTitleString) == 0) {
             mpTitle->setVisible(false);
         } else {
-            static_cast<cUIText*>(mpTitle)->setUnicodeStringWrap(Unknown6D8);
+            static_cast<cUIText*>(mpTitle)->setUnicodeStringWrap(mpTitleString);
         }
         int frame = mpScreen->getFrameByLabel(GetHashValue32("Animation Start"));
         if (frame != 0xFFFF) {
@@ -1561,10 +1561,10 @@ INCLUDE_RODATA("fe/festatenetconfig", D_00464398);
 
 INCLUDE_ASM("fe/festatenetconfig", setStep__21cFEStateNetAccountMemi);
 #ifdef SKIP_ASM
-// Starts a step of the memory card sequence (Unknown6DC).
+// Starts a step of the memory card sequence (mCardStep).
 void cFEStateNetAccountMem::setStep(int arg)
 {
-    Unknown6DC = arg;
+    mCardStep = arg;
     const unsigned short* login = SSXApp->FELocale->getString("kT_POPUPCMNEABigLogin");
     unsigned short number[0x10];
     usprintf(number, D_004A12C0, 1);
@@ -1572,21 +1572,21 @@ void cFEStateNetAccountMem::setStep(int arg)
     case 1:
         sharedLoginClearCardChanged(SharedLoginMan);
         SharedLoginMan->requestLoad();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 6:
         sharedLoginClearCardChanged(SharedLoginMan);
         SharedLoginMan->requestLoad();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 7:
         Unknown6D8 = 0;
         UnknownB04 = 0;
         sharedLoginClearCardChanged(SharedLoginMan);
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVOverWriteFile"), login);
-        showCardPopup(8, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVOverWriteFile"), login);
+        showCardPopup(8, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, mPopupMessage);
         break;
     case 8:
         storeLoginDetails();
@@ -1595,28 +1595,28 @@ void cFEStateNetAccountMem::setStep(int arg)
             setStep(9);
         } else {
             SharedLoginMan->requestSave();
-            sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
-            showCardPopup(0, 0, 0, 0, 0, Unknown702);
+            sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
+            showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         }
         break;
     case 0xC:
         sharedLoginClearCardChanged(SharedLoginMan);
         SharedLoginMan->requestLoad();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 0xD:
         UnknownB04 = 0;
         Unknown6D8 = 0;
         sharedLoginClearCardChanged(SharedLoginMan);
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFormatCardPS2"), number);
-        showCardPopup(0xE, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFormatCardPS2"), number);
+        showCardPopup(0xE, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, mPopupMessage);
         break;
     case 0xE:
         UnknownB04 = 1;
         SharedLoginMan->requestFormat();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFormattingPS2"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFormattingPS2"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 0x10:
         UnknownB04 = 0;
@@ -1627,8 +1627,8 @@ void cFEStateNetAccountMem::setStep(int arg)
             UnknownB04 = 1;
             storeLoginDetails();
             SharedLoginMan->requestCreate();
-            sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
-            showCardPopup(0, 0, 0, 0, 0, Unknown702);
+            sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
+            showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         }
         break;
     case 0:
@@ -1642,15 +1642,15 @@ void cFEStateNetAccountMem::setStep(int arg)
     case 0x14:
         sharedLoginClearCardChanged(SharedLoginMan);
         SharedLoginMan->requestLoad();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 0x15:
         UnknownB04 = 0;
         Unknown6D8 = 0;
         sharedLoginClearCardChanged(SharedLoginMan);
-        strcpy(Unknown702, SSXApp->FELocale->getString("kT_POPUPTITLEDeleteAccount"));
-        showCardPopup(0x16, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
+        strcpy(mPopupMessage, SSXApp->FELocale->getString("kT_POPUPTITLEDeleteAccount"));
+        showCardPopup(0x16, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, mPopupMessage);
         break;
     case 0x16:
         UnknownB04 = 1;
@@ -1658,8 +1658,8 @@ void cFEStateNetAccountMem::setStep(int arg)
             setStep(0x17);
         } else {
             SharedLoginMan->requestDelete();
-            strcpy(Unknown702, SSXApp->FELocale->getString("kT_MEMDeletingPS2"));
-            showCardPopup(0, 0, 0, 0, 0, Unknown702);
+            strcpy(mPopupMessage, SSXApp->FELocale->getString("kT_MEMDeletingPS2"));
+            showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         }
         break;
     case 0x17:
@@ -1674,8 +1674,8 @@ void cFEStateNetAccountMem::setStep(int arg)
         UnknownB04 = 0;
         Unknown6D8 = 0;
         sharedLoginClearCardChanged(SharedLoginMan);
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVDamagedDataPS2"), number);
-        showCardPopup(0x1A, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVDamagedDataPS2"), number);
+        showCardPopup(0x1A, 1, GetHashValue32("kT_CMNYes"), GetHashValue32("kT_CMNNo"), 0, mPopupMessage);
         break;
     case 0x1A:
         UnknownB04 = 1;
@@ -1683,16 +1683,16 @@ void cFEStateNetAccountMem::setStep(int arg)
             setStep(0x1C);
         } else {
             SharedLoginMan->requestDelete();
-            sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
-            showCardPopup(0, 0, 0, 0, 0, Unknown702);
+            sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
+            showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         }
         break;
     case 0x1B:
         UnknownB04 = 1;
         storeLoginDetails();
         SharedLoginMan->requestCreate();
-        sprintf(Unknown702, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
-        showCardPopup(0, 0, 0, 0, 0, Unknown702);
+        sprintf(mPopupMessage, SSXApp->FELocale->getString("kT_MEMOVSaveSavingPS2NGC"), number);
+        showCardPopup(0, 0, 0, 0, 0, mPopupMessage);
         break;
     case 4:
     case 0xA:
@@ -1994,7 +1994,7 @@ void cFEStateNetAccountMem::onUpdate()
             Unknown6D4 = 2;
         }
     }
-    switch (Unknown6DC) {
+    switch (mCardStep) {
     case 0:
         setStep(1);
         break;

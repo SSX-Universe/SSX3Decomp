@@ -1781,7 +1781,7 @@ void cSSXAudio::WorldSound(tInstanceRecord* pInst, int Patch)
             return;
         }
     }
-    if (Unknown62A8 >= 0) {
+    if (mLoadScreenLoopHandle >= 0) {
         return;
     }
     if (PlayHistoryExists(reinterpret_cast<int>(pInst), 0)) {
@@ -1832,7 +1832,7 @@ void cSSXAudio::AttachSound(tInstanceRecord* pInst, int Patch, int Mesh)
             return;
         }
     }
-    if (Unknown62A8 >= 0) {
+    if (mLoadScreenLoopHandle >= 0) {
         return;
     }
     if (pInst->m_pActiveNode == 0) {
@@ -2600,7 +2600,7 @@ void cSSXAudio::CountdownGateDrop()
 {
     MUSIC_Resume(GetMusicSys());
     ResetMusicState();
-    Unknown582C = cAudioInterface::getGame()->getAI()->getAITick();
+    mEventStartTick = cAudioInterface::getGame()->getAI()->getAITick();
     SFX_Play2D(0, 98);
     if (!ReplayMode()) {
         static_cast<cBankSys*>(this)->SFX_Begin(0, 94);
@@ -2619,16 +2619,16 @@ void cSSXAudio::CountdownGateDrop()
             PlayPAMedalRunIntro();
             GetSpeechSys()->SPEECH_Choose(0);
             if (IsRaceEvent() || IsSlopestyleEvent()) {
-                Unknown5774 = 1;
-                Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+                mPlayDJArtistIntro = 1;
+                mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
         } else if (SSXApp->GameModeMan->iHeatNum == 1) {
-            Unknown5774 = 1;
-            Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+            mPlayDJArtistIntro = 1;
+            mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
         } else if (SSXApp->GameModeMan->iHeatNum == 2) {
             if (IsRaceEvent() || IsSlopestyleEvent()) {
-                Unknown5774 = 1;
-                Unknown5778 = GetMusicSys()->MUSIC_GetSongSEDValue();
+                mPlayDJArtistIntro = 1;
+                mArtistIntroSEDValue = GetMusicSys()->MUSIC_GetSongSEDValue();
             }
         }
     }
@@ -2636,12 +2636,12 @@ void cSSXAudio::CountdownGateDrop()
         if (!ReplayMode()) {
             Unknown627C = 1;
             GetMusicSys()->MUSIC_EventIfChanged(37);
-        } else if (Unknown6298) {
+        } else if (mReplayMusicWasPlaying) {
             GetMusicSys()->MUSIC_EventIfChanged(37);
         }
     }
     PlayHistoryUpdateTime(0, GetStreamSys()->mCounter + 50, 0);
-    Unknown5824 = SSXApp->GameModeMan->iHeatNum;
+    mGateDropHeat = SSXApp->GameModeMan->iHeatNum;
 }
 #endif
 
@@ -3103,13 +3103,13 @@ static inline void loadSpeechBig(const char* name, int* handle)
 void cSSXAudio::OpenSpeechLanguage(int restart)
 {
     int mode = GetSpeechLanguageMask();
-    if (mode == Unknown572C) {
+    if (mode == mSpeechLanguage) {
         return;
     }
     if (restart) {
         static_cast<cSpeechSys*>(this)->SPEECH_Deinit();
     }
-    int* streamHandle = &Unknown5728;
+    int* streamHandle = &mSpeechBigHandle;
     if (*streamHandle) {
         FILESYS_delbigsync(*streamHandle, 100);
     }
@@ -3122,7 +3122,7 @@ void cSSXAudio::OpenSpeechLanguage(int restart)
     } else {
         loadSpeechBig(D_00482E40, streamHandle);
     }
-    Unknown572C = mode;
+    mSpeechLanguage = mode;
     if (restart) {
         static_cast<cSpeechSys*>(this)->SPEECH_Init();
         static_cast<cSpeechSys*>(this)->SPEECH_CreateChannel(0, 0, (int)D_004A3568, (int)GetCurrAppliedVolumePtr(keVolumeControl_Character, 0), 1, -1);
@@ -3140,19 +3140,19 @@ int cSSXAudio::GetSpeechVolumeIdentifier(int channel, char* name)
     if (channel == 0) {
         if (name[0] == 'D' && name[1] == 'J' && name[2] == '_') {
             if (cAudioInterface::isInGame()) {
-                Unknown5738 = 2;
+                mSpeechVolumeID = 2;
             } else {
-                Unknown5738 = 11;
+                mSpeechVolumeID = 11;
             }
         } else if (name[0] == 'P' && name[1] == 'A' && name[2] == '_') {
-            Unknown5738 = 3;
+            mSpeechVolumeID = 3;
         } else if (name[0] == 'A' && name[1] == 'r' && name[2] == 'c' && name[3] == 'a' && name[4] == 'd' &&
                    name[5] == 'e') {
-            Unknown5738 = 10;
+            mSpeechVolumeID = 10;
         } else {
-            Unknown5738 = 4;
+            mSpeechVolumeID = 4;
         }
-        return Unknown5738;
+        return mSpeechVolumeID;
     }
     return -1;
 }
@@ -3169,7 +3169,7 @@ float* cSSXAudio::UpdateSpeechVolume(int channel, int identifier, int unknown2)
             DuckToStream(0, cfm_sav::Audio_Speech_kDJDuckMusicTime, cfm_sav::Audio_Speech_kDJDuckMusicLevel);
         }
         if (identifier == 11) {
-            return &Unknown5730;
+            return &mFEDJVolume;
         }
         return GetCurrAppliedVolumePtr(static_cast<eVolumeControl>(identifier), unknown2);
     }
@@ -3182,7 +3182,7 @@ INCLUDE_ASM("sound/ssxSFX", GetSpeechInstanceBank__9cSSXAudioi);
 int cSSXAudio::GetSpeechInstanceBank(int unknown)
 {
     if (unknown == 0) {
-        return Unknown5738;
+        return mSpeechVolumeID;
     }
     return -1;
 }

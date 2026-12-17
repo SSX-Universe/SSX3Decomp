@@ -193,9 +193,9 @@ public:
     virtual int onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned int data);
     virtual int handleEvent(int event, void* data);
 
-    /* 0x6D0 */ const unsigned short* Unknown6D0; // shown in mpBody
-    /* 0x6D4 */ const unsigned short* Unknown6D4; // shown in mpFooter
-    /* 0x6D8 */ const unsigned short* Unknown6D8; // shown in mpTitle
+    /* 0x6D0 */ const unsigned short* mpBodyString; // shown in mpBody; descriptive name
+    /* 0x6D4 */ const unsigned short* mpFooterString; // shown in mpFooter; descriptive name
+    /* 0x6D8 */ const unsigned short* mpTitleString; // shown in mpTitle; descriptive name
     /* 0x6DC */ cUIThing* mpFooter;
     /* 0x6E0 */ cUIThing* mpBody;
     /* 0x6E4 */ cUIThing* mpTitle;
@@ -287,13 +287,13 @@ public:
     /* 0x6F8 */ cUIThing* mpConfigRectangle;
     /* 0x6FC */ cUIThing* mpNoConfiguration;
     /* 0x700 */ int Unknown700;
-    /* 0x704 */ unsigned short* Unknown704; // the error popup's message
+    /* 0x704 */ unsigned short* mpErrorMessage; // the error popup's message; descriptive name
     /* 0x708 */ int Unknown708;
     /* 0x70C */ int Unknown70C;
     /* 0x710 */ unsigned short* Unknown710;
     /* 0x714 */ unsigned short* Unknown714;
     /* 0x718 */ unsigned short* Unknown718;
-    /* 0x71C */ unsigned short Unknown71C[0x100]; // the "checking the memory card" message
+    /* 0x71C */ unsigned short mCheckingCardMessage[0x100]; // the "checking the memory card" message; descriptive name
 };
 
 // The account screen ("cFEStateNetAccountMem": the allocation tag at every new of it; July 17 has its vtable). Retail
@@ -311,7 +311,7 @@ public:
     virtual void onUpdate();
     // Maps a popup option code to the step that follows it (unnamed).
     int getStepForOption(int code);
-    // Builds the memory card message for the current step into Unknown702 (both unnamed).
+    // Builds the memory card message for the current step into mPopupMessage (both unnamed).
     void buildNoCardMessage();
     void buildCardFailedMessage();
     // Shows the popup for a memory card result (unnamed).
@@ -336,13 +336,13 @@ public:
     void updateDeleteForReplace();
     void updateReplaceCreate();
 
-    /* 0x6D0 */ int Unknown6D0; // the event passed to the opening screen when its popup closes
+    /* 0x6D0 */ int mPopupCloseEvent; // the event passed to the opening screen when its popup closes; descriptive name
     /* 0x6D4 */ int Unknown6D4;
     /* 0x6D8 */ int Unknown6D8;
-    /* 0x6DC */ int Unknown6DC; // the step the memory card messages depend on
+    /* 0x6DC */ int mCardStep; // the step the memory card messages depend on; descriptive name
     /* 0x6E0 */ char Unknown6E0[0x11];
     /* 0x6F1 */ char Unknown6F1[0x11];
-    /* 0x702 */ unsigned short Unknown702[0x201]; // the popup's message
+    /* 0x702 */ unsigned short mPopupMessage[0x201]; // the popup's message; descriptive name
     /* 0xB04 */ int UnknownB04;
     /* 0xB08 */ int UnknownB08;
     /* 0xB0C */ int UnknownB0C; // size 0xB10 (the allocation)
@@ -423,7 +423,7 @@ inline cFEStateNetConfig::cFEStateNetConfig() : cFEStateNet(0, 0)
     mpConfigRectangle = 0;
     mpNoConfiguration = 0;
     Unknown700 = 0;
-    Unknown704 = 0;
+    mpErrorMessage = 0;
     Unknown710 = 0;
     Unknown714 = 0;
     Unknown718 = 0;
@@ -467,9 +467,9 @@ inline bool cFEStateAuthDNAS::needsBuddyConnection()
 
 inline cFEStateAuthDNASError::cFEStateAuthDNASError() : cFEStateNet(0, 0)
 {
-    Unknown6D0 = 0;
-    Unknown6D4 = 0;
-    Unknown6D8 = 0;
+    mpBodyString = 0;
+    mpFooterString = 0;
+    mpTitleString = 0;
 }
 
 inline bool cFEStateAuthDNASError::onLoseTransition() {
