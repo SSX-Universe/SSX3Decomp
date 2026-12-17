@@ -74,9 +74,10 @@ void cFELocale::deleteFile(char file)
 }
 #endif
 
-INCLUDE_ASM("fe/felocale", func_00195A98__Fv);
+INCLUDE_ASM("fe/felocale", loadAllLanguages__9cFELocaleb);
 #ifdef SKIP_ASM
-void func_00195A98() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cFELocale::loadAllLanguages(bool load) {}
 #endif
 
 INCLUDE_ASM("fe/felocale", setLanguage__9cFELocalec);

@@ -410,17 +410,17 @@ void SFILTER_modifyHPFFIR8(void* effect, int* values);
 int SFILTER_connect(void* source, void* target, int output, int input);
 // The software effect's mixer calls (plain in the PSP map, like MIX_createFxglobals in sfxrevc.c.obj).
 struct CLIPSTATE;
-void SFILTER_clipsetlevel(struct CLIPSTATE* state, int value); // PS2-only (no FIFA/MOH/PSP entry); func_003C8B80.c calls it
+void SFILTER_clipsetlevel(struct CLIPSTATE* state, int value); // PS2-only (no FIFA/MOH/PSP entry); MIX_setclip calls it
 void SFILTER_clipinit(struct CLIPSTATE* obj);
-void MIX_setfxdest(int value);   // PS2-only; func_003C1638.c and func_003C2268.c call it
+void MIX_setfxdest(int value);   // PS2-only; SNDDRV_initpacketbuffer and SNDPLATFORM_restore call it
 void* MIX_getwetbuffer(void);
 void MIX_initreverb(int outputRate, unsigned char* data);
 void MIX_restorereverb(void);
 void SNDMIXI_modlapifxadd(int frames);
-void SNDMIXI_sendfxtoiop(int n); // PS2-only; func_003C3450.c installs it
+void SNDMIXI_sendfxtoiop(int n); // PS2-only; SNDDRV_setupiopfx installs it
 void MIX_setclip(int voice, int level); // PS2-only (snd/mix/smixclip)
 void MIX_filteradd(int voice, int channel, struct SNDFILTERDEF* desc); // MOH: plain
-void MIX_filterremove(int voice, int order); // func_003C5128.c calls it
+void MIX_filterremove(int voice, int order); // SNDPLATFORM_filterremove calls it
 int SFILTER_release(SFILTERNODE* node); // snd/mix/sfilter.c
 void SFILTER_releasegraph(SFILTERNODE* node);
 int SFILTER_disconnect(SFILTERNODE* source, SFILTERNODE* target, int output, int input);

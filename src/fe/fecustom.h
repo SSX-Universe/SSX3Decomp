@@ -15,6 +15,7 @@ public:
     cFECustom(cUIEngine* engine);
     unsigned char getPlayerCtrlMask(char userNum) const;
     void setPlayerCtrlMask(char userNum, unsigned char mask); // PSP name
+    void setProfileLaunchScreen(unsigned int s); // PSP name
     // Virtual order from _vt$9cFECustom.
     virtual ~cFECustom();
     virtual void onUpdate();
@@ -41,6 +42,11 @@ inline cFECustom::~cFECustom()
 
 inline void cFECustom::onUpdate()
 {
+}
+
+inline void cFECustom::setProfileLaunchScreen(unsigned int s)
+{
+    mProfileLaunchScreen = s;
 }
 
 #endif /* FE_FECUSTOM_H */

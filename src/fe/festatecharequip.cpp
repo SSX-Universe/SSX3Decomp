@@ -1403,9 +1403,10 @@ bool cFEStateCharEquip::equipSelectedItem()
 }
 #endif
 
-INCLUDE_ASM("fe/festatecharequip", func_0019BFE0__Fv);
+INCLUDE_ASM("fe/festatecharequip", printProfile__17cFEStateCharEquipPCc);
 #ifdef SKIP_ASM
-void func_0019BFE0() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cFEStateCharEquip::printProfile(const char* title) {}
 #endif
 
 INCLUDE_ASM("fe/festatecharequip", update3DPositions__17cFEStateCharEquip);

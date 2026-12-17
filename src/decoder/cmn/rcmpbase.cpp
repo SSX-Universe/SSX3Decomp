@@ -20,7 +20,7 @@ RCMP::DECODER::DECODER(const CODEC_IDATA* idata)
 }
 #endif
 
-// The deleting destructor inlines the operator (its own copy is out of line in func_0042E350).
+// The deleting destructor inlines the operator (its own copy is out of line in RCMP::DECODER::operator delete).
 inline void RCMP::DECODER::operator delete(void* ptr)
 {
     RCMP::rcmp_sys.Free(ptr);

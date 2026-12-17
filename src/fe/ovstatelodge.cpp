@@ -838,9 +838,10 @@ void cFEStateBuyAttrib::buyExperience()
 }
 #endif
 
-INCLUDE_ASM("fe/ovstatelodge", func_001F54A8__Fv);
+INCLUDE_ASM("fe/ovstatelodge", promptBuyExperience__17cFEStateBuyAttrib);
 #ifdef SKIP_ASM
-void func_001F54A8() {}
+// Empty in retail (PSP name; it sits at the same place in the PSP build's DWARF order).
+void cFEStateBuyAttrib::promptBuyExperience() {}
 #endif
 
 INCLUDE_ASM("fe/ovstatelodge", __19cFEStateCareerStatsP9cUIEngine);

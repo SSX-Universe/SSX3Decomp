@@ -5,7 +5,7 @@
 
 // A VIF packet builder (descriptive name; no PSP or July 17 name is known). Its functions sit between
 // render/playerlights and render/graphicsman and nothing in retail calls them. An unpack block is opened
-// by openUnpack, which reserves one quadword for the STCYCL and UNPACK codes that func_00392E98 writes
+// by openUnpack, which reserves one quadword for the STCYCL and UNPACK codes that closeUnpack writes
 // when the block is closed.
 struct tVifPacket {
     void openUnpack(int writeLength, int cycleLength, int format, int vuAddr); // descriptive

@@ -78,6 +78,7 @@ public:
     void updateBankWidget(); // shows the price
     void updatePolyBar(); // places the scroll thumb
     void updatePolyEquipPreviewBar(int unknown);
+    void printProfile(const char* title); // PSP name; empty (debug print)
     void updatePrice(); // looks the selected item's price up
     void update3DPositions(); // PSP name
     void openBuyPopup(tEquipItem* item); // opens the buy popup

@@ -93,7 +93,7 @@ struct tCrowdInstance {
     /* 0x18C */ int Unknown18C;
 };
 
-// The crowd sound system: a cMidiSys (constructor func_002A69A0, which builds cMidiSys at 0 and, when
+// The crowd sound system: a cMidiSys (constructor cCrowdSys::cCrowdSys, which builds cMidiSys at 0 and, when
 // in charge, the virtual cSoundSys and cBankManager after its own members). Only what decompiled code uses is
 // declared.
 class cCrowdSys : public cMidiSys {

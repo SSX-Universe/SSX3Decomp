@@ -26,6 +26,7 @@ public:
     virtual void onWidgetEvent(cUIThing* widget, unsigned int event);
     virtual void onPopupEvent(cUIState* popup, unsigned int event);
     void buyExperience(); // buys the chosen levels (unnamed)
+    void promptBuyExperience(); // PSP name; empty
     void updateExperienceDisplay(); // descriptive name
     void updateTotalCost();
     void updateBank();
