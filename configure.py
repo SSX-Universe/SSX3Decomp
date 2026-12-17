@@ -721,25 +721,37 @@ def pad_owned_data():
         return
     # Some library objects weren't padded (snd/ps2/dtsencoder's .data ends at 0x0044DD3C, where snd/ps2/snddrv's
     # starts), so a unit whose next yaml entry starts off an 8-byte boundary gets no padding.
-    owned = set()      # (unit, section) for every `[0x..., .data|.sdata, <unit>]` entry of the yaml
+    owned = set()      # (unit, section) for every `[0x..., .data|.sdata|.rodata, <unit>]` entry of the yaml
     entries = []
     for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
         m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),", line)
         if m:
             entries.append((int(m.group(1), 16), line))
     for i, (start, line) in enumerate(entries):
-        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.?)(s?data|rodata), ([^\]]+)\]", line)
-        # a linked_cxx.txt unit's own object replaces splat's file for its undotted entries too
-        if m and (m.group(1) or m.group(3).strip() in LINKED_CXX_UNITS) and \
-                (i + 1 >= len(entries) or entries[i + 1][0] % 8 == 0):
-            owned.add((m.group(3).strip(), "." + m.group(2)))
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.?)(s?data|rodata|cpp|c), ([^\]]+)\]", line)
+        if not m or (i + 1 < len(entries) and entries[i + 1][0] % 8):
+            continue
+        unit = m.group(3).strip()
+        if m.group(1) and m.group(2) in ("sdata", "data", "rodata"):
+            owned.add((unit, "." + m.group(2)))
+        elif unit in LINKED_CXX_UNITS:
+            # A linked_cxx.txt unit's compiled object replaces splat's file for its undotted entries too, and its
+            # code is padded to 8 as well (the INCLUDE_ASM object holds that padding as a nop). Float literals
+            # (.lit4) aren't padded: retail packs each unit's .lit4 right after the previous one's.
+            owned.add((unit, ".text" if m.group(2) in ("cpp", "c") else "." + m.group(2)))
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
+    pending = None     # the ALIGN line waiting for the end of its object's .gnu.linkonce lines
     for line in lines:
+        if pending and not re.match(r"\s*" + re.escape(pending[1]) + r"\(\.gnu\.linkonce\.", line):
+            out.append(pending[0])
+            pending = None
         out.append(line)
-        m = re.match(r"(\s*)\S*?src/(\S+)\.(?:c|cpp)\.o\((\.s?data|\.rodata)\);", line)
-        if m and (m.group(2), m.group(3)) in owned:
-            out.append(m.group(1) + ". = ALIGN(., 8);")
+        m = re.match(r"(\s*)(\S*?src/(\S+)\.(?:c|cpp)\.o)\((\.text|\.s?data|\.rodata)\);", line)
+        if m and (m.group(3), m.group(4)) in owned:
+            pending = (m.group(1) + ". = ALIGN(., 8);", m.group(2))
+    if pending:
+        out.append(pending[0])
     if out != lines:
         path.write_text("\n".join(out), encoding="utf-8")
 
@@ -778,9 +790,48 @@ def place_linked_cxx_sections():
             if line not in text:
                 sys.exit(f"config/linked_cxx.txt: {unit} has no {section} line in {LD_PATH}")
             text = text.replace(line, line + "".join(f"{indent}{obj}({s});\n" for s in extra), 1)
+    provides = "".join(f"PROVIDE(\"{name}\" = 0x{addr:08X});\n" for name, addr in sorted(linked_cxx_asm_symbols().items()))
     if "_gp = " not in text:
-        text = f"_gp = 0x{GP_VALUE:08X};\n" + text
+        text = f"_gp = 0x{GP_VALUE:08X};\n{provides}" + text
     ld.write_text(text)
+
+
+def linked_cxx_asm_symbols() -> Dict[str, int]:
+    """Symbols with known retail addresses that the linker script PROVIDEs when config/linked_cxx.txt has units.
+
+    The INCLUDE_ASM build of a unit defines things its compiled object doesn't: string literals, jump tables and
+    static functions stay local in compiled code, and data under `#ifndef SKIP_ASM` is gone. Asm still linked
+    elsewhere uses them by name, so they come from: the labels of the unit's asm files (functions, jump tables,
+    INCLUDE_RODATA data, splat's extracted data) with their addresses, the D_/jtbl_ names in its source (the address
+    is in the name), and config/symbol_addrs.txt. PROVIDE only defines a symbol that no object defines."""
+    asm_root = ROOT / BUILD_DIR / "asm"
+    label = re.compile(r"\s*(?:glabel|dlabel|jlabel|alabel)\s+(\S+)")
+    where = re.compile(r"\s*/\*\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s")
+    symbols = {}
+    for line in (ROOT / "config" / "symbol_addrs.txt").read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"([A-Za-z_][\w$.]*) = 0x([0-9A-Fa-f]+);", line)
+        if m:
+            symbols[m.group(1)] = int(m.group(2), 16)
+    for unit in LINKED_CXX_UNITS:
+        folder, stem = os.path.split(unit)
+        files = sorted((asm_root / "nonmatchings" / unit).glob("*.s")) + sorted((asm_root / "data" / folder).glob(stem + ".*.s"))
+        for path in files:
+            lines = path.read_text(encoding="utf-8", errors="replace").split("\n")
+            for i, line in enumerate(lines):
+                m = label.match(line)
+                if not m or m.group(1).startswith("."):
+                    continue
+                for nxt in lines[i + 1:i + 6]:
+                    w = where.match(nxt)
+                    if w:
+                        symbols[m.group(1)] = int(w.group(1), 16)
+                        break
+        for ext in (".cpp", ".c"):
+            src = ROOT / "src" / (unit + ext)
+            if src.exists():
+                for name, addr in re.findall(r"\b((?:D|jtbl)_([0-9A-F]{8}))\b", src.read_text(encoding="utf-8", errors="replace")):
+                    symbols.setdefault(name, int(addr, 16))
+    return symbols
 
 
 def _teach_splat_include_asm_file():
