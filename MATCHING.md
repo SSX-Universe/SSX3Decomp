@@ -8997,7 +8997,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGraphicsMan::SetBlendMode(int, unsigned int)` | Matching | 100.00% | 56 |
 | `cGraphicsMan::SetAlphaSort(int, unsigned int)` | Matching | 100.00% | 80 |
 | `cGraphicsMan::SetTextureClamp(int, unsigned int)` | Matching | 100.00% | 56 |
-| `cGraphicsMan::SetAlphaSortKey(unsigned int)` | Matching | 100.00% | 40 |
+| `cGraphicsMan::SetDmaDataPtr(unsigned int)` | Matching | 100.00% | 40 |
 | `cGraphicsMan::GetDrawLayer(void) const` | Matching | 100.00% | 24 |
 | `cGraphicsMan::GetBlendMode(void) const` | Matching | 100.00% | 24 |
 | `cGraphicsMan::GetAlphaSort(void) const` | Matching | 100.00% | 16 |
