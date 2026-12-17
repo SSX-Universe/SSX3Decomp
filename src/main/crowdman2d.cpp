@@ -250,7 +250,7 @@ void cCrowdMan2d::renderFlashes()
                 graphics->SetDepthMask(1);
                 graphics->SetPixelTest(0, 0, 0x14);
                 graphics->SetAlphaSort(1, 0);
-                graphics->SetDrawLayer(4);
+                graphics->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
                 graphics->SetBlendMode(7);
             }
             graphics->DrawSprite(mFlashes[i].Position, size, uv0, uv1, colour);

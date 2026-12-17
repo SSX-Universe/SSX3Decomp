@@ -132,7 +132,7 @@ void cSectionMan::init()
     mModeReset = false;
     setStreamReady(true);
     initEventPool();
-    mStreamRate = 0;
+    mStreamRate = kStreamRate_Default1Player;
     m_bTriggerSkySwap = false;
     m_bSkySwapPending = false;
     m_iNextSkySectionID = -1;
@@ -427,7 +427,7 @@ INCLUDE_ASM("main/sectionman", eventbegin__11cSectionMan15eSectionManMode);
 void cSectionMan::eventbegin(eSectionManMode mode)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    bool skip = race->getGamePath() != 0 || !func_unknownIsSame(race->getGameMode(), kGAMEMODE_FREERIDE) || isBackCountry()
+    bool skip = race->getGamePath() != kGAMEPATH_WORLDCIRCUIT || !func_unknownIsSame(race->getGameMode(), kGAMEMODE_FREERIDE) || isBackCountry()
         || mode == kSMMode_Freeride;
     if (skip) {
         return;
@@ -546,13 +546,13 @@ void cSectionMan::update()
             activating = true;
             break;
         case 1:
-            if (race->getSectionType(id) == 4) {
+            if (race->getSectionType(id) == kSECTIONTYPE_SKY) {
                 skyLoadComplete(static_cast<eBESectionID>(id));
             }
             remove = true;
             break;
         case 2:
-            if (race->getSectionType(id) == 4) {
+            if (race->getSectionType(id) == kSECTIONTYPE_SKY) {
                 skyLoadComplete(static_cast<eBESectionID>(id));
             }
             if (m_bSkySwapPending) {
@@ -598,17 +598,17 @@ void cSectionMan::update()
         }
     }
     if (busy) {
-        mStreamRate = 2;
+        mStreamRate = kStreamRate_NormalLoad1;
     } else if (!mbLocationIsActivated) {
-        mStreamRate = 3;
+        mStreamRate = kStreamRate_NormalLoad2;
     } else {
         cWorldView& view = mpGame->getWorld()->m_pWorldCache->m_WorldView;
         if (!view.m_StreamFocus[0].m_bActive) {
-            mStreamRate = 0;
+            mStreamRate = kStreamRate_Default1Player;
         } else if (view.m_StreamFocus[1].m_bActive) {
-            mStreamRate = 1;
+            mStreamRate = kStreamRate_Default2Player;
         } else {
-            mStreamRate = 0;
+            mStreamRate = kStreamRate_Default1Player;
         }
     }
     bool waiting = false;
@@ -640,7 +640,7 @@ void cSectionMan::update()
     }
     if (activating || waiting) {
         m_bStreamReady = false;
-        mStreamRate = 4;
+        mStreamRate = kStreamRate_WaitLoad;
     } else {
         m_bStreamReady = true;
     }
@@ -767,7 +767,7 @@ INCLUDE_ASM("main/sectionman", gotoLocation__11cSectionMan13eBELocationID);
 void cSectionMan::gotoLocation(eBELocationID location)
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         activate(location, kSMMode_Freeride);
         mModeReset = true;
     }
@@ -826,10 +826,10 @@ void cSectionMan::initEventPool()
 {
     m_pFreeEventList = &m_EventPool[0];
     for (int i = 0; i < 50; i++) {
-        m_EventPool[i].SectionID = 49;
+        m_EventPool[i].SectionID = kSECTION_SKY_F;
         m_EventPool[i].pNext = &m_EventPool[i + 1];
     }
-    m_EventPool[50].SectionID = 49;
+    m_EventPool[50].SectionID = kSECTION_SKY_F;
     m_EventPool[50].pNext = 0;
     m_pActiveEventList = 0;
     m_iNumActiveEvent = 0;

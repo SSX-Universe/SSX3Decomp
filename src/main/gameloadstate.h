@@ -108,13 +108,13 @@ inline void cGameLoadState::widgetCreateMultiP(cUIThing* widget)
         memset(text, 0, sizeof(text));
         const char* format = "%s-%S";
         switch (newRace->getLocationPeak()) {
-        case 0:
+        case kPEAK_1:
             sprintf(text, format, SSXApp->getFELocale()->getString("kT_Peak1name"), newRace->getLocationName());
             break;
-        case 1:
+        case kPEAK_2:
             sprintf(text, format, SSXApp->getFELocale()->getString("kT_Peak2name"), newRace->getLocationName());
             break;
-        case 2:
+        case kPEAK_3:
             sprintf(text, format, SSXApp->getFELocale()->getString("kT_Peak3name"), newRace->getLocationName());
             break;
         }
@@ -123,37 +123,37 @@ inline void cGameLoadState::widgetCreateMultiP(cUIThing* widget)
     }
 
     switch (newRace->getGameMode()) {
-    case 0:
+    case kGAMEMODE_RACE:
         if (widget->getHashName() == GetHashValue32("Title Multi Race")) {
             widget->setVisible(true);
         }
         break;
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         if (widget->getHashName() == GetHashValue32("Title Multi SS")) {
             widget->setVisible(true);
         }
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         if (widget->getHashName() == GetHashValue32("Title Multi BA")) {
             widget->setVisible(true);
         }
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         if (widget->getHashName() == GetHashValue32("Title Multi SP")) {
             widget->setVisible(true);
         }
         break;
-    case 4:
+    case kGAMEMODE_FREERIDE:
         if (widget->getHashName() == GetHashValue32("Title Multi Race")) {
             widget->setVisible(true);
         }
         break;
-    case 5:
+    case kGAMEMODE_TIMECHALLENGE:
         if (widget->getHashName() == GetHashValue32("Title Multi BC")) {
             widget->setVisible(true);
         }
         break;
-    case 6:
+    case kGAMEMODE_PNTSCHALLENGE:
         if (widget->getHashName() == GetHashValue32("Title Multi BC")) {
             widget->setVisible(true);
         }
@@ -179,13 +179,13 @@ inline void cGameLoadState::widgetCreateQP(cUIThing* widget)
         memset(text, 0, sizeof(text));
         const char* fmt = "%s-%S";
         switch (newRace->getLocationPeak()) {
-        case 0:
+        case kPEAK_1:
             sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak1name"), newRace->getLocationName());
             break;
-        case 1:
+        case kPEAK_2:
             sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak2name"), newRace->getLocationName());
             break;
-        case 2:
+        case kPEAK_3:
             sprintf(text, fmt, SSXApp->getFELocale()->getString("kT_Peak3name"), newRace->getLocationName());
             break;
         }
@@ -194,43 +194,43 @@ inline void cGameLoadState::widgetCreateQP(cUIThing* widget)
     }
 
     switch (newRace->getGameMode()) {
-    case 0:
+    case kGAMEMODE_RACE:
         if (widget->getHashName() == GetHashValue32("Title Quick Race")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         if (widget->getHashName() == GetHashValue32("Title Quick SS")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         if (widget->getHashName() == GetHashValue32("Title Quick BA")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         if (widget->getHashName() == GetHashValue32("Title Quick SP")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 4:
+    case kGAMEMODE_FREERIDE:
         if (widget->getHashName() == GetHashValue32("Title Quick Race")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 5:
+    case kGAMEMODE_TIMECHALLENGE:
         if (widget->getHashName() == GetHashValue32("Title Quick BC")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 6:
+    case kGAMEMODE_PNTSCHALLENGE:
         if (widget->getHashName() == GetHashValue32("Title Quick BC")) {
             widget->setVisible(true);
             return;
@@ -239,43 +239,43 @@ inline void cGameLoadState::widgetCreateQP(cUIThing* widget)
     }
 
     switch (newRace->getGameMode()) {
-    case 0:
+    case kGAMEMODE_RACE:
         if (widget->getHashName() == GetHashValue32("et_race")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 1:
+    case kGAMEMODE_SLOPESTYLE:
         if (widget->getHashName() == GetHashValue32("et_SS")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 2:
+    case kGAMEMODE_BIGAIR:
         if (widget->getHashName() == GetHashValue32("et_BA")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 3:
+    case kGAMEMODE_HALFPIPE:
         if (widget->getHashName() == GetHashValue32("et_SP")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 5:
+    case kGAMEMODE_TIMECHALLENGE:
         if (widget->getHashName() == GetHashValue32("et_TChal")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 6:
+    case kGAMEMODE_PNTSCHALLENGE:
         if (widget->getHashName() == GetHashValue32("et_PChal")) {
             widget->setVisible(true);
             return;
         }
         break;
-    case 7:
+    case kGAMEMODE_NUM:
         break;
     }
 

@@ -38,7 +38,7 @@ class cGameState {
 public:
     cGameState()
     {
-        mNextState = 0;
+        mNextState = kGFSM_Null;
         mpGame = 0;
         mStartupFlag = 0;
     }
@@ -107,7 +107,7 @@ public:
 // The state before an event (no members of its own).
 class cGFPreEventState : public cGameState {
 public:
-    cGFPreEventState() { mNextState = 3; }
+    cGFPreEventState() { mNextState = kGFSM_Gate; }
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
@@ -119,7 +119,7 @@ public:
 // The state at the start gate (no members of its own).
 class cGFGateState : public cGameState {
 public:
-    cGFGateState() { mNextState = 4; }
+    cGFGateState() { mNextState = kGFSM_Riding; }
     virtual ~cGFGateState() {}
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
@@ -133,7 +133,7 @@ public:
 // The state while riding.
 class cGFRidingState : public cGameState {
 public:
-    cGFRidingState() { mNextState = 5; }
+    cGFRidingState() { mNextState = kGFSM_Finishline; }
     virtual ~cGFRidingState() {}
     virtual void gainFocus(int startupFlag);
     void writeToReplayFrame(cReplayFramePtr* frame);
@@ -158,7 +158,7 @@ public:
 // The state at the end of an event.
 class cGFEndState : public cGameState {
 public:
-    cGFEndState() { mNextState = 8; }
+    cGFEndState() { mNextState = kGFSM_EndWait; }
     virtual ~cGFEndState() {}
     virtual void gainFocus(int startupFlag);
     virtual void loseFocus();
@@ -169,7 +169,7 @@ public:
 // The state after an event (no members of its own).
 class cGFPostEventState : public cGameState {
 public:
-    cGFPostEventState() { mNextState = 8; }
+    cGFPostEventState() { mNextState = kGFSM_EndWait; }
     virtual void gainFocus(int startupFlag);
     void update();
     void loseFocus();
@@ -234,7 +234,7 @@ public:
 // The state on the podium (no members of its own).
 class cGFPodiumState : public cGameState {
 public:
-    cGFPodiumState() { mNextState = 7; }
+    cGFPodiumState() { mNextState = kGFSM_PostEvent; }
     virtual void gainFocus(int startupFlag);
     virtual void update();
     virtual void loseFocus();
@@ -257,6 +257,13 @@ public:
     virtual void loseFocus();
     void writeToReplayFrame(cReplayFramePtr* frame);
     void readFromReplayFrame(cReplayFramePtr* frame);
+
+    // The steps of update (PSP names). The PS2 adds a fourth step, 3, that moves on to the next state.
+    enum eNextHeatStatus {
+        NH_PURGING = 0,
+        NH_LOADINGAI = 1,
+        NH_READY = 2,
+    };
 
     /* 0x10 */ int CurrentNextHeatState; // eNextHeatStatus in the PSP build
     /* 0x14 */ int WaitTicks;
@@ -308,7 +315,7 @@ public:
 // The state starting a replay (no members of its own).
 class cGFReplayStartState : public cGameState {
 public:
-    cGFReplayStartState() { mNextState = 4; }
+    cGFReplayStartState() { mNextState = kGFSM_Riding; }
     void gainFocus(int startupFlag);
     void loseFocus();
     void update();

@@ -199,7 +199,7 @@ int cFadeScreen::drawFade()
         cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(-1.0f, -1.0f, 1.0f, 1.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY16);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0);
         float alpha = bracket(0.0f, FadeTimer * 5.0f, 1.0f);
         G2D->drawRect(t2Vector(-1.0f, -1.0f), t2Vector(1.0f, 1.0f), tARGB(alpha, 0.0f, 0.0f, 0.0f), 0.0f);
@@ -232,7 +232,7 @@ void cLoadIndicator::render()
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
     cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(31);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY16);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
@@ -646,7 +646,7 @@ void cGameLoadScreen::loadTexture(int)
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     char path[0x70];
 
-    if (race->getGamePath() == 2) {
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         cBigFile bigFile("data/ui/charpic.big", 0x100);
         for (int i = 0; i < 2; i++) {
             sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i != 0)], kpLoadScreenTexSuffix);
@@ -792,7 +792,7 @@ void cFELoadScreen::loadTexture(int kind)
                                                              "CharaPics", GM_TEXTYPE_DYNAMIC, true, -1);
         delete[] file;
     } else if (kind == 2) {
-        if (race->getGamePath() == 2) {
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             for (int i = 0; i < 2; i++) {
                 sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], kpLoadScreenTexSuffix);
                 char* file = FILE_loadpackz(path, 0x3000100);

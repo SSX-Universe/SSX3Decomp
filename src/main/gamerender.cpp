@@ -569,13 +569,13 @@ bool cGame::render()
         SkyBox->render();
         cGraphicsMan::TheGraphicsMan->SetViewportPerspective(camera->View, camera->Near, camera->Far);
         cGraphicsMan::TheGraphicsMan->RenderFullScreenEffects(view);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
         cGraphicsMan::TheGraphicsMan->SetTexture(
             cGraphicsMan::TheGraphicsMan->getEffectTexMap(cGraphicsMan::TheGraphicsMan->m_SpecularTextureId[eRSCamera0]), 1);
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7, 1);
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
         tBoundBox box;
         calcboundboxfromfrustum(box, cGraphicsMan::TheGraphicsMan->GetNetMatrix(), camera->Near, camera->Far);
         FrustumIntersector frustum(BXNash, *OcclusionMan, box, World);
@@ -583,19 +583,19 @@ bool cGame::render()
         Unknown38->renderFlashes();
         Unknown3C->render();
         MultiParticleMan->render();
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
         AI->render();
         renderModels(frustum);
         renderFogVolumes(frustum);
         renderLightHalos(frustum, view);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(2);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK);
         renderPatches(frustum);
     }
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, (float)cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     (float)cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY9);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     DebugFont->setScale(0.8f, 0.8f);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
@@ -606,7 +606,7 @@ bool cGame::render()
         DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
     }
     cGraphicsMan::TheGraphicsMan->SetDefaultDrawState();
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY9);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     DebugFont->setColor(tARGB(1.0f, 0.8f, 0.8f, 0.0f));
@@ -825,14 +825,14 @@ void cGame::renderVideo()
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(7, 1);
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->clampMode(3, 1);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(1, 3, 0xD);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(4);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_TRACK_BASE_PATCHES);
         TheBucketMan.renderBucket(3);
     }
     cGraphicsMan::TheGraphicsMan->SetViewportWindow(0.0f, 0.0f, (float)cGraphicsMan::TheGraphicsMan->GetScreenWidth(),
                                                     (float)cGraphicsMan::TheGraphicsMan->GetScreenHeight(), true);
     cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
     cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-    cGraphicsMan::TheGraphicsMan->SetDrawLayer(24);
+    cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_OVERLAY9);
     cGraphicsMan::TheGraphicsMan->SetBlendMode(5);
     DebugFont->setScale(0.8f, 0.8f);
     DebugFont->setShadowOffset(t2Vector(2.0f, 2.0f));
