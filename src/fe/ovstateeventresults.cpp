@@ -924,24 +924,24 @@ void cOVState_RACE_FINISHOV::onCreateScreen()
         }
     }
 
-    if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
         gPlatinumMedalShown = 1;
         showObjSafe("platinum");
     } else {
         gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
-    if (rewards->mLastEventMedal == 1 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
         showObjSafe("gold");
     } else {
         hideObjSafe("gold");
     }
-    if (rewards->mLastEventMedal == 2 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
         showObjSafe("silver");
     } else {
         hideObjSafe("silver");
     }
-    if (rewards->mLastEventMedal == 3 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
+    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4)) {
         showObjSafe("bronze");
     } else {
         hideObjSafe("bronze");
@@ -1086,7 +1086,7 @@ void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
 
     int human = players->getHumanRider(false);
     int medal = cGameModeMan::iRanking[human];
-    if (rewards->mLastEventMedal == 0 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
+    if (rewards->mLastEventMedal == kMEDAL_PLATINUM && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 4
                                           || cBENewRaceInterface::newRace.cGameEvent == 5)) {
         gPlatinumMedalShown = 1;
         showObjSafe("platinum");
@@ -1094,17 +1094,17 @@ void cOVState_BASSSP_QUAL_FINISHOV::onCreateScreen()
         gPlatinumMedalShown = 0;
         hideObjSafe("platinum");
     }
-    if (rewards->mLastEventMedal == 1 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_GOLD && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
         showObjSafe("gold");
     } else {
         hideObjSafe("gold");
     }
-    if (rewards->mLastEventMedal == 2 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_SILVER && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
         showObjSafe("silver");
     } else {
         hideObjSafe("silver");
     }
-    if (rewards->mLastEventMedal == 3 && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
+    if (rewards->mLastEventMedal == kMEDAL_BRONZE && (heat == 3 || cBENewRaceInterface::newRace.cGameEvent == 5)) {
         showObjSafe("bronze");
     } else {
         hideObjSafe("bronze");

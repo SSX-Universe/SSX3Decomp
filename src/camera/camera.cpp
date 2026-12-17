@@ -188,7 +188,7 @@ cCamera::cCamera(int viewIndex)
     ManualController = new ("Manual Cam Controller", 0, 0) cManualCameraController(this);
     ChaseController = new ("Chase Cam Controller", 0, 0) cChaseCameraController(viewIndex, this);
     ScriptController = new ("Script Cam Controller", 0, 0) cScriptCameraController(viewIndex, this);
-    StreamFocusID = -1;
+    StreamFocusID = kStreamFocus_Unknown;
     bStreamIsReady = false;
     MaxShakeVariance = 0.0f;
     DoingCamShake = false;
@@ -239,10 +239,10 @@ void cCamera::init(float view, float nearPlane, float farPlane, int viewIndex)
     DoingCamShakeLastFrame = false;
     switch (viewIndex) {
     case 0:
-        StreamFocusID = 0;
+        StreamFocusID = kStreamFocus_0;
         break;
     case 1:
-        StreamFocusID = 1;
+        StreamFocusID = kStreamFocus_1;
         break;
     }
     bStreamIsReady = false;

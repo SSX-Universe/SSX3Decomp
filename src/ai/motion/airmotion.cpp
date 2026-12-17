@@ -66,7 +66,7 @@ void cAirMotion::step()
             static_cast<eSurfaceType>(AirPredictor->GuessLandSurface));
         short flags = AirPredictor->SurfaceFlags;
         bool alignSurface = flags != -1 && tIntersectInfo::isPatchOrientableSurface(flags);
-        if (AirPredictor->GuessLandSurface != 0x12 && !surface->IsResetSurface && alignSurface) {
+        if (AirPredictor->GuessLandSurface != eST_Rock_WipeOut && !surface->IsResetSurface && alignSurface) {
             float timeLeft = AirPredictor->getAirTimeLeft();
             float timeWarp = TimeWarp;
             float blend;
@@ -204,7 +204,7 @@ void cAirMotion::resolve()
                     } else {
                         anim = kAID_WH_LandOnLeft2RollLeft;
                     }
-                } else if (PressMode == 0) {
+                } else if (PressMode == kPM_None) {
                     float slip = getUp() * SlipDir;
                     float attrib = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat))->getLandingAttrib(AIIndex, mForcedAttribLevel);
                     float scale = attrib * (cfm_sav::AI_Attribute_Landing_kLND_StabilityHi - 1.0f) + 1.0f;
@@ -231,9 +231,9 @@ void cAirMotion::resolve()
                         if (closing < -1388.888916f) {
                             chooseLandAnim(closing);
                         }
-                    } else if (PressMode != 0) {
+                    } else if (PressMode != kPM_None) {
                         if (getControlState() != CS_BoardPress) {
-                            if (PressMode == 1) {
+                            if (PressMode == kPM_Nose) {
                                 RiderAnim->play(kAID_NoseLand, false, -1.0f);
                             } else {
                                 RiderAnim->play(kAID_TailLand, false, -1.0f);

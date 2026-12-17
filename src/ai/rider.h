@@ -169,6 +169,46 @@ enum eReactionType {
     kREACT_UberOff = 6,
 };
 
+// How the boost bar drains (PSP names; cRider::update's switch matches: 0 keeps it full, 2 uses the leaky
+// decay rate). mBoostMode holds one.
+enum eBoostMode {
+    kBOOST_Unlimited = 0,
+    kBOOST_Normal = 1,
+    kBOOST_ExtraLeaky = 2,
+    kBOOST_Off = 3,
+};
+
+// How fast a rider gets up after a wipeout (PSP names; the PS2 picks the slower/faster recover rates the
+// same way). mWipeoutRecoveryMode holds one.
+enum eWipeoutRecoveryMode {
+    kWRM_Slower = 0,
+    kWRM_Normal = 1,
+    kWRM_Faster = 2,
+};
+
+// How a computer rider's rubber band works (PSP names; cComputer::setupWarp slows it when ahead for
+// SLOWDOWN/ALL and speeds it up when behind for SPEEDUP/ALL). mGlueStrengthLevel holds one.
+enum eGlueStrengthLevel {
+    AI_GLUE_NONE = 0,
+    AI_GLUE_SLOWDOWN = 1,
+    AI_GLUE_SPEEDUP = 2,
+    AI_GLUE_ALL = 3,
+    AI_GLUE_MaxNum = 4,
+};
+
+// The steps of cRider::loadRider (PSP names; the PS2 runs the same steps in the same order, compiling at 5
+// before cleaning up at 4). LoadingState holds one.
+enum eLoadState {
+    RIDER_LOAD_INIT = 0,
+    RIDER_PREPARE_FILELIST = 1,
+    RIDER_LOAD_FILES = 2,
+    RIDER_ADD_TEXTURES = 3,
+    RIDER_CLEANUP = 4,
+    RIDER_COMPILE = 5,
+    RIDER_INIT_AFTER_LOAD = 6,
+    RIDER_LOADED = 7,
+};
+
 // From the PSP debug build.
 enum eAutoReset {
     eAR_None = 0,

@@ -456,7 +456,7 @@ void tAvalancheNode::calculate(tAvalanche* avalanche)
 
             cWorldSphere groundSphere(position, radius, false);
             hit = nash->terrainIntersect(groundSphere, info, 0);
-            if (hit >= 0.0f && info.Stype != -1) {
+            if (hit >= 0.0f && info.Stype != eST_Undefined) {
                 if (EA::Math::fAbs(info.Inorm * velocity) > cAvalanche::m_MinImpactVelocity) {
                     avalanche->addGroundCollision(i, this);
                 }

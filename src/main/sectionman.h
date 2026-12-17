@@ -58,6 +58,17 @@ struct tLocationModeMap {
     /* 0x4 */ eSectionManMode Mode;
 };
 
+// The streaming bandwidth cSectionMan picks (PSP names; the PS2 picks them the same way: 2 and 3 while
+// loading, 1 with both stream focuses active). Indexes mStreamBandWidthRates.
+enum eStreamRate {
+    kStreamRate_Default1Player = 0,
+    kStreamRate_Default2Player = 1,
+    kStreamRate_NormalLoad1 = 2,
+    kStreamRate_NormalLoad2 = 3,
+    kStreamRate_WaitLoad = 4,
+    kStreamRate_Num = 5,
+};
+
 class cSectionMan {
 public:
     bool isBackCountry() const

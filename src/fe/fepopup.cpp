@@ -317,7 +317,7 @@ bool cScreenPopup::onGainTransition(bool bFirstTime)
         mbFirstGainTran = true;
         initScreenPopup(&info);
         scaleBackground(start);
-        if (meBackgroundType == 1) {
+        if (meBackgroundType == ePopupBackground_Blue) {
             SetTextObjectsAlpha(0.0f);
         }
         unsigned short frame = mpScreen->getFrameByLabel(GetHashValue32(D_004A1C48));
@@ -333,7 +333,7 @@ bool cScreenPopup::onGainTransition(bool bFirstTime)
         mvAnimateIncrement.x = (mvCurrentScale.x - 0.2f) / (float)(miStartFrame - 1);
         mvAnimateIncrement.y = (mvCurrentScale.y - 0.2f) / (float)(miStartFrame - 1);
     }
-    if (meBackgroundType == 1) {
+    if (meBackgroundType == ePopupBackground_Blue) {
         float step = (float)miGainTransistionCount;
         t3Vector pos;
         mpBackGroundSmall->getPosition(pos);

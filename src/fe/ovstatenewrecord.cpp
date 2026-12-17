@@ -66,32 +66,32 @@ void cOVState_TOPTIMES::onCreateScreen()
     int event = newRace->getGameEvent();
     int mode = newRace->getGameMode();
     switch (event) {
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
+    case kGAMEEVENT_TIME_PEAK1:
+    case kGAMEEVENT_TIME_PEAK2:
+    case kGAMEEVENT_TIME_PEAK3:
+    case kGAMEEVENT_POINTS_PEAK1:
+    case kGAMEEVENT_POINTS_PEAK2:
+    case kGAMEEVENT_POINTS_PEAK3:
         strcpy(title, getPeakEventName(event));
         break;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         strcpy(format, "%S - Jam");
         sprintf(title, format, newRace->getLocationName());
         break;
     default: {
         unsigned short* eventName = 0;
         switch (mode) {
-        case 0:
-        case 5:
+        case kGAMEMODE_RACE:
+        case kGAMEMODE_TIMECHALLENGE:
             eventName = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnRaceCaps"));
             break;
-        case 1:
+        case kGAMEMODE_SLOPESTYLE:
             eventName = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnSlopeCaps"));
             break;
-        case 2:
+        case kGAMEMODE_BIGAIR:
             eventName = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnBigAirCaps"));
             break;
-        case 3:
+        case kGAMEMODE_HALFPIPE:
             eventName = SSXApp->FELocale->getStringByHash(GetHashValue32("kT_cmnPipeCaps"));
             break;
         }
@@ -102,7 +102,7 @@ void cOVState_TOPTIMES::onCreateScreen()
     }
     static_cast<cUIText*>(mpScreen->getObjectByHashName(GetHashValue32("track_xxx")))->setUnicodeString(title);
 
-    if (newRace->getGameMode() == 0 || newRace->getGameMode() == 5) {
+    if (newRace->getGameMode() == kGAMEMODE_RACE || newRace->getGameMode() == kGAMEMODE_TIMECHALLENGE) {
         showObjSafe("time");
         hideObjSafe("points");
         showObjSafe("top5record");

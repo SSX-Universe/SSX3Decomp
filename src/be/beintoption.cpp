@@ -80,13 +80,13 @@ INCLUDE_ASM("be/beintoption", defaultGame__18cBEOptionInterface);
 void cBEOptionInterface::defaultGame()
 {
     switch (SSXApp->getConsoleConfig()->mTVAspect) {
-    case 0:
+    case kCTV_Aspect43:
         mOption.iUseWidescreen = 0;
         break;
-    case 1:
+    case kCTV_AspectAnimorphic:
         mOption.iUseWidescreen = 2;
         break;
-    case 2:
+    case kCTV_Aspect169:
         mOption.iUseWidescreen = 1;
         break;
     default:

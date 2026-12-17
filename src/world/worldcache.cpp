@@ -679,18 +679,18 @@ char* cWorldCache::addBxStreamDataTest(unsigned int page, eBxStreamDataType type
     }
     char* data;
     switch (type) {
-    case 9:
-    case 10:
+    case kBxStreamData_Image:
+    case kBxStreamData_LightPage:
         data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x45000000));
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 11:
-    case 12:
+    case kBxStreamData_Patch:
+    case kBxStreamData_Model:
+    case kBxStreamData_Instance:
+    case kBxStreamData_VisCurtain:
+    case kBxStreamData_CollideModel:
         data = static_cast<char*>(m_pWorldMemMan->allocate(section, size, 0x22000000));
         break;
-    case 14:
+    case kBxStreamData_AIPath:
         data = new ("BxStream AIPATH", 0, 0) char[size];
         break;
     default:

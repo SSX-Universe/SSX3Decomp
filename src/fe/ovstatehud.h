@@ -142,8 +142,26 @@ enum eHUDDef {
 // The single player heads-up display (PSP and July 17 name). Only what decompiled code uses is declared.
 class cOVStateHUD1P : public cUIState {
 public:
+    // How renderUberChar draws a letter of UBER (PSP names).
+    enum eUberCharState {
+        keUberCharState_Unlit = 0,
+        keUberCharState_UberInProgress = 1,
+        keUberCharState_UberLocked = 2,
+    };
+
     // One rider on the HUD (PSP name; the PS2 layout differs from the PSP one). Size 0x8C.
     struct tHUDRiderInfo {
+        // What the centre of the screen shows (PSP names; updateRiderInfo picks them the same way).
+        enum eRenderCenterAreaDisplay {
+            keRenderCenterAreaDisplay_None = 0,
+            keRenderCenterAreaDisplay_EventComplete = 1,
+            keRenderCenterAreaDisplay_EventOutOfTime = 2,
+            keRenderCenterAreaDisplay_EarnCollectible = 3,
+            keRenderCenterAreaDisplay_WrongWay = 4,
+            keRenderCenterAreaDisplay_MonsterTrick = 5,
+            keRenderCenterAreaDisplay_Frag = 6,
+        };
+
         // PSP names, in the PSP order, apart from the part at 0x08 (no PSP equivalent).
         /* 0x00 */ int rider;    // the rider's AI index (onCreateScreen stores the local player's getAIIndex())
         /* 0x04 */ int playerID; // the player's index in cAI::Players

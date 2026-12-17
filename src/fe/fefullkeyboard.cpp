@@ -141,7 +141,7 @@ cKeyboardPopup::cKeyboardPopup(cUIEngine* engine, cUIState* parentState, bool pa
     mpustrStatic = 0;
     muiStatic = 0;
     meSkipState = eKeyStateType_Both;
-    meLastDirection = 0;
+    meLastDirection = eMovementDirection_Up;
     miLastKey = eKeyboard_A;
     meType = 1;
     mbReferEventsToParent = false;
@@ -289,7 +289,7 @@ void cKeyboardPopup::kbMoveLeft(bool user)
     int lastDirection = meLastDirection;
     if (user) {
         miLastKey = miCurrentKey;
-        meLastDirection = 2;
+        meLastDirection = eMovementDirection_Left;
         if (lastDirection == 3) {
             miCurrentKey = lastKey;
             return;
@@ -333,7 +333,7 @@ void cKeyboardPopup::kbMoveRight(bool user)
     int lastDirection = meLastDirection;
     if (user) {
         miLastKey = miCurrentKey;
-        meLastDirection = 3;
+        meLastDirection = eMovementDirection_Right;
         // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
         if (lastDirection == 2
             && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
@@ -387,7 +387,7 @@ void cKeyboardPopup::kbMoveUp(bool user)
     int lastDirection = meLastDirection;
     if (user) {
         miLastKey = miCurrentKey;
-        meLastDirection = 0;
+        meLastDirection = eMovementDirection_Up;
         // Both sides of the upper test check for eKeyStateType_Reg, as retail does.
         if (lastDirection == 1
             && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
@@ -447,7 +447,7 @@ void cKeyboardPopup::kbMoveDown(bool user)
     int lastDirection = meLastDirection;
     if (user) {
         miLastKey = miCurrentKey;
-        meLastDirection = 1;
+        meLastDirection = eMovementDirection_Down;
         if (lastDirection == 0
             && (meSkipState == eKeyStateType_Both || (upper && meSkipState == eKeyStateType_Reg)
                 || (!upper && meSkipState == eKeyStateType_Reg))

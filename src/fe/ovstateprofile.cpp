@@ -43,7 +43,7 @@ cOVState_PROFILE::cOVState_PROFILE(cUIEngine* engine, unsigned char ctrlBits, tO
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int numPlayers = 1;
-    if (race->getGamePath() == 2) {
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         numPlayers = 2;
     }
     for (int i = 0; i < numPlayers; i++) {

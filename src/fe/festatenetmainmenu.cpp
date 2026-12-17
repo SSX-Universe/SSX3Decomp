@@ -92,7 +92,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
             return;
         case 5: {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP230WarningLeaving"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
@@ -106,7 +106,7 @@ void cFEStateOnlineMainMenu::onWidgetEvent(cUIThing* widget, unsigned int event)
     }
     case 6: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(2);
+        popup->info.setPopupType(ePopupType_2Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNDisconnectServer"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -813,7 +813,7 @@ int cFEStateNetQuickPlayPopup::onNetEvent(int event, void* data)
     case 0xE7:
         if (Unknown6F0 != 0) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             unsigned int ok = GetHashValue32("kT_BTNOK");
             popup->info.setPopupOptionNames(0, ok);
             unsigned int message = GetHashValue32("kT_POPUP233QuickMatchTimeout");
@@ -1205,7 +1205,7 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
     case cUIState::kONPREV:
         if (Unknown6D0 != 0) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP206SaveQuickMessage"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -1226,7 +1226,7 @@ void cFEStateNetQuickMessages::onWidgetEvent(cUIThing* widget, unsigned int even
         break;
     case cUIState::kONSELECT: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(2);
+        popup->info.setPopupType(ePopupType_2Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP206CheckResetMessages"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
@@ -1254,7 +1254,7 @@ void cFEStateNetQuickMessages::onKeyboardDone()
         cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
         if (strlen(text) == 0) {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP206EmptyMessages"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.miMiscData = 0x83C;

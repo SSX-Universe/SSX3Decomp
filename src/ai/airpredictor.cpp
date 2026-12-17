@@ -37,7 +37,7 @@ void cAirPredictor::reset()
     PrevTickTime = 0.0f;
     GuessLandNormal = t4Vector::ZAxis;
     GuessLandVelocity = t4Vector::Zero;
-    GuessLandSurface = -1;
+    GuessLandSurface = eST_Undefined;
     GuessLandPatchRID = tResourceID::Invalid(); // invalid; tResourceID::Invalid() shares the -1 above and differs
     GuessLandPatchUV = t2Vector::Zero;
 }
@@ -90,7 +90,7 @@ void cAirPredictor::simStep()
             if (SimState == 2) {
                 SimState = 3;
                 GuessLandNormal = t4Vector::ZAxis;
-                GuessLandSurface = 0xD;
+                GuessLandSurface = eST_Impassable;
             } else {
                 SimState = 1;
                 GuessLandNormal = info.Inorm;
@@ -145,7 +145,7 @@ void cAirPredictor::updateFlightPath(float timeStep, t4Vector& position, t4Vecto
             GuessLandPosition = t4Vector::Origin;
             GuessLandVelocity = t4Vector::XAxis;
             GuessLandNormal = t4Vector::ZAxis;
-            GuessLandSurface = 0xD;
+            GuessLandSurface = eST_Impassable;
         } else {
             initLaunch(position, velocity);
             SimState = 2;

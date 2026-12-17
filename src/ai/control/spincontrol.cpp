@@ -21,7 +21,7 @@ INCLUDE_ASM("ai/control/spincontrol", gainFocus__12cSpinControl13eControlState);
 void cSpinControl::gainFocus(eControlState prev)
 {
     CurrentGrab = -1;
-    GrabState = 0;
+    GrabState = kGS_Start;
     CurFlip = 0.0f;
     CurSpin = 0.0f;
     DesFlip = 0.0f;
@@ -944,7 +944,7 @@ INCLUDE_ASM("ai/control/spincontrol", isGrabHeld__C12cSpinControl);
 #ifdef SKIP_ASM
 bool cSpinControl::isGrabHeld() const
 {
-    return GrabState == 2 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab;
+    return GrabState == kGS_Hold && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Grab;
 }
 #endif
 
@@ -952,7 +952,7 @@ INCLUDE_ASM("ai/control/spincontrol", isTweakHeld__C12cSpinControl);
 #ifdef SKIP_ASM
 bool cSpinControl::isTweakHeld() const
 {
-    return GrabState == 4 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak;
+    return GrabState == kGS_TweakHold && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Tweak;
 }
 #endif
 
@@ -960,7 +960,7 @@ INCLUDE_ASM("ai/control/spincontrol", isUberHeld__C12cSpinControl);
 #ifdef SKIP_ASM
 bool cSpinControl::isUberHeld() const
 {
-    return GrabState == 4 && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber;
+    return GrabState == kGS_TweakHold && RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_Uber;
 }
 #endif
 

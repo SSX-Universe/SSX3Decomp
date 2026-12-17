@@ -121,7 +121,7 @@ int intersect::instanceIntersect(cWorldIntersectType& test, tInstanceRecord* ins
             hits[j].Inorm = *meshMat * hits[j].Inorm;
             info[num] = hits[j];
             info[num].Ipos = *meshMat * info[num].Ipos.scale(scale);
-            info[num].HitType = 1;
+            info[num].HitType = kHITTYPE_MODEL;
             info[num].Inst = inst;
             info[num].Mesh = i;
             info[num].Stype = -1;

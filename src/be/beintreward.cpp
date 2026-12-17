@@ -1201,38 +1201,38 @@ int cBERewardInterface::getAwardTrophyCategory(int profile, int character, eBEPe
     int category = -1;
     switch (trophy) {
     case 0:
-        if (peak == 0) {
+        if (peak == kPEAK_1) {
             category = 5;
-        } else if (peak == 1) {
+        } else if (peak == kPEAK_2) {
             category = 6;
-        } else if (peak == 2) {
+        } else if (peak == kPEAK_3) {
             category = 7;
         }
         break;
     case 1:
-        if (peak == 0) {
+        if (peak == kPEAK_1) {
             category = 8;
-        } else if (peak == 1) {
+        } else if (peak == kPEAK_2) {
             category = 9;
-        } else if (peak == 2) {
+        } else if (peak == kPEAK_3) {
             category = 10;
         }
         break;
     case 2:
-        if (peak == 0) {
+        if (peak == kPEAK_1) {
             category = 11;
-        } else if (peak == 1) {
+        } else if (peak == kPEAK_2) {
             category = 12;
-        } else if (peak == 2) {
+        } else if (peak == kPEAK_3) {
             category = 13;
         }
         break;
     case 3:
-        if (peak == 0) {
+        if (peak == kPEAK_1) {
             category = 14;
-        } else if (peak == 1) {
+        } else if (peak == kPEAK_2) {
             category = 15;
-        } else if (peak == 2) {
+        } else if (peak == kPEAK_3) {
             category = 16;
         }
         break;
@@ -1267,40 +1267,40 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
     unsigned int cash;
     eBEMedalID best = static_cast<eBEMedalID>(score->BestMedal);
 
-    if (gameEvent == 6 || gameEvent == 9) {
-        peak = 0;
-    } else if (gameEvent == 7 || gameEvent == 10) {
-        peak = 1;
-    } else if (gameEvent == 8 || gameEvent == 11) {
-        peak = 2;
+    if (gameEvent == kGAMEEVENT_TIME_PEAK1 || gameEvent == kGAMEEVENT_POINTS_PEAK1) {
+        peak = kPEAK_1;
+    } else if (gameEvent == kGAMEEVENT_TIME_PEAK2 || gameEvent == kGAMEEVENT_POINTS_PEAK2) {
+        peak = kPEAK_2;
+    } else if (gameEvent == kGAMEEVENT_TIME_PEAK3 || gameEvent == kGAMEEVENT_POINTS_PEAK3) {
+        peak = kPEAK_3;
     }
     cash = econ->getCashReward(medal, location, gameEvent);
 
     switch (gameEvent) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
+    case kGAMEEVENT_RACE:
+    case kGAMEEVENT_SLOPESTYLE:
+    case kGAMEEVENT_SUPERPIPE:
+    case kGAMEEVENT_BIGAIR:
         award = peak + 17;
         break;
-    case 4:
+    case kGAMEEVENT_RIVALTIME:
         award = peak + 20;
         break;
-    case 5:
+    case kGAMEEVENT_RIVALPOINTS:
         award = peak + 23;
         break;
-    case 6:
-    case 7:
-    case 8:
+    case kGAMEEVENT_TIME_PEAK1:
+    case kGAMEEVENT_TIME_PEAK2:
+    case kGAMEEVENT_TIME_PEAK3:
         award = peak + 26;
         break;
-    case 9:
-    case 10:
-    case 11:
+    case kGAMEEVENT_POINTS_PEAK1:
+    case kGAMEEVENT_POINTS_PEAK2:
+    case kGAMEEVENT_POINTS_PEAK3:
         award = peak + 29;
         break;
-    case 12:
-    case 13:
+    case kGAMEEVENT_FREERIDE:
+    case kGAMEEVENT_MISSION:
         break;
     }
 
@@ -1374,19 +1374,19 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         cBEProfileLib* career = reinterpret_cast<cBEProfileLib*>(record);
         if (unlockPlayed) {
             if (trophy == kTROPHY_RACE) {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1TimeRCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2TimeRCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3TimeRCLocked = 0;
                 }
             } else {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1FreeRCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2FreeRCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3FreeRCLocked = 0;
                 }
             }
@@ -1396,19 +1396,19 @@ void cBERewardInterface::calculateUserTrackMedalRewards(int profile, int charact
         }
         if (unlockCompleted) {
             if (trophy == kTROPHY_RACE) {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1TCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2TCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3TCLocked = 0;
                 }
             } else {
-                if (peak == 0) {
+                if (peak == kPEAK_1) {
                     career->bPeak1FCLocked = 0;
-                } else if (peak == 1) {
+                } else if (peak == kPEAK_2) {
                     career->bPeak2FCLocked = 0;
-                } else if (peak == 2) {
+                } else if (peak == kPEAK_3) {
                     career->bPeak3FCLocked = 0;
                 }
             }
@@ -1696,8 +1696,8 @@ eBETrophyID cBERewardInterface::getTrackTrophyID(eBEGameEvent gameEvent, eBELoca
         for (int trophy = 0; trophy < 4; trophy++) {
             for (int i = 0; i < 5; i++) {
                 if (gMedalsInfo[peak][trophy][i].mGameEvent == gameEvent
-                    && (gMedalsInfo[peak][trophy][i].mLocationID == location || gameEvent == 6 || gameEvent == 7
-                        || gameEvent == 8 || gameEvent == 9 || gameEvent == 10 || gameEvent == 11)) {
+                    && (gMedalsInfo[peak][trophy][i].mLocationID == location || gameEvent == kGAMEEVENT_TIME_PEAK1 || gameEvent == kGAMEEVENT_TIME_PEAK2
+                        || gameEvent == kGAMEEVENT_TIME_PEAK3 || gameEvent == kGAMEEVENT_POINTS_PEAK1 || gameEvent == kGAMEEVENT_POINTS_PEAK2 || gameEvent == kGAMEEVENT_POINTS_PEAK3)) {
                     return static_cast<eBETrophyID>(trophy);
                 }
             }

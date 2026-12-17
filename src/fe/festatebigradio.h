@@ -16,6 +16,16 @@ class cUIIcon;
 class cTextureElement;
 
 // The audio options screen. Only what decompiled code uses is declared.
+// Where the in-game music comes from (PSP names; the four mode boxes of cFEStateAudioOptions, and the world
+// painter ambience is only needed for the mountain mode).
+enum eRadioModeID {
+    kRADIOMODE_RADIO = 0,
+    kRADIOMODE_REQUESTLINE = 1,
+    kRADIOMODE_MOUNTAIN = 2,
+    kRADIOMODE_PLAYLIST = 3,
+    kRADIOMODE_NUM = 4,
+};
+
 class cFEStateAudioOptions : public cFEState {
 public:
     cFEStateAudioOptions() {} // never called; only #pragma implementation emits it

@@ -20,6 +20,15 @@ struct tInSeqScriptHeader {
 
 // Plays one in-game sequence script. Names and offsets from the PSP build up to mNumSteps (the PS2
 // bools after it are 4 bytes, so later members aren't placed yet).
+// A script player's state (PSP names).
+enum eScriptPlayState {
+    keScriptPlayState_Stopped = 0,
+    keScriptPlayState_PlayPending = 1,
+    keScriptPlayState_PlayExecuting = 2,
+    keScriptPlayState_Playing = 3,
+    keScriptPlayState_PlayEnding = 4,
+};
+
 class cScriptPlayerMain {
 public:
     cScriptPlayerMain();
@@ -44,10 +53,10 @@ public:
     void Resume();
     int GetID() { return mID; }
     bool IsLoopingScript() { return mLoopScript; }
-    bool IsPlaying() { return mPlayState != 0; }
+    bool IsPlaying() { return mPlayState != keScriptPlayState_Stopped; }
     bool IsPaused() { return mNumPaused > 0; }
-    bool IsFrameDataAvailable() { return mPlayState == 3 || mPlayState == 4; }
-    bool IsStopping() { return mPlayState == 4; } // eScriptPlayState
+    bool IsFrameDataAvailable() { return mPlayState == keScriptPlayState_Playing || mPlayState == keScriptPlayState_PlayEnding; }
+    bool IsStopping() { return mPlayState == keScriptPlayState_PlayEnding; } // eScriptPlayState
     int GetNumUpdatesToEndLeft();
     int GetScriptLength();
     void UpdateFrame();

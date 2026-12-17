@@ -60,10 +60,10 @@ void cWipeoutControl::update(const tWipeoutCmd& cmd)
         if (cmd.Recover) {
             float rate = cfm_sav::Physics_Collision_kWipeoutRecoverRate;
             switch (mWipeoutRecoveryMode) {
-            case 0:
+            case kWRM_Slower:
                 rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateSlower;
                 break;
-            case 2:
+            case kWRM_Faster:
                 rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateFaster;
                 break;
             }
@@ -213,7 +213,7 @@ void cWipeoutControl::updateGround()
                 flagEventWipeoutRecover(done);
                 if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WTumble) {
                     // PSP: PlayGrunt(this, 1, true)
-                    cAudioInterface::bxAudio()->PlayGrunt(this, 1, 0);
+                    cAudioInterface::bxAudio()->PlayGrunt(this, keCharGruntLength_Long, 0);
                 }
                 playWipeoutGroundRecoverAnim();
                 RiderState = kRS_Recover;
@@ -339,106 +339,106 @@ void cWipeoutControl::playWipeoutHitTransitionAnim()
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
     switch (current) {
-    case 0x148:
+    case kAID_WH_GrndFromLeft2RollRight:
         anim = inAir ? kAID_WA_RollRight : kAID_WG_RollRight;
         break;
-    case 0x149:
+    case kAID_WH_GrndFromRight2RollLeft:
         anim = inAir ? kAID_WA_RollLeft : kAID_WG_RollLeft;
         break;
-    case 0x14A:
+    case kAID_WH_GrndFromBack2RollFwd:
         anim = inAir ? kAID_WA_RollFwd : kAID_WG_RollFwd;
         break;
-    case 0x14B:
+    case kAID_WH_GrndFromBack2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x14C:
+    case kAID_WH_GrndFromFrontLow2CartFwd:
         anim = inAir ? kAID_WA_CartFwd : kAID_WG_CartFwd;
         break;
-    case 0x14D:
+    case kAID_WH_GrndFromFront2CartBwd:
         anim = inAir ? kAID_WA_CartBwd : kAID_WG_CartBwd;
         break;
-    case 0x14E:
+    case kAID_WH_GrndFromFront2FwdFaceUp:
         anim = inAir ? kAID_WA_FwdFaceUp : kAID_WG_FwdFaceUp;
         break;
-    case 0x14F:
+    case kAID_WH_GrndFromFront2BwdFaceUp:
         anim = inAir ? kAID_WA_BwdFaceUp : kAID_WG_BwdFaceUp;
         break;
-    case 0x150:
+    case kAID_WH_GrndFromFront2RollBwd:
         anim = inAir ? kAID_WA_RollBwd : kAID_WG_RollBwd;
         break;
-    case 0x151:
+    case kAID_WH_GrndFromFront2BwdFaceDown:
         anim = inAir ? kAID_WA_BwdFaceDown : kAID_WG_BwdFaceDown;
         break;
-    case 0x152:
+    case kAID_WH_AirFromLeft2RollRight:
         anim = inAir ? kAID_WA_RollRight : kAID_WG_RollRight;
         break;
-    case 0x153:
+    case kAID_WH_AirFromRight2RollLeft:
         anim = inAir ? kAID_WA_RollLeft : kAID_WG_RollLeft;
         break;
-    case 0x154:
+    case kAID_WH_AirFromBack2RollFwd:
         anim = inAir ? kAID_WA_RollFwd : kAID_WG_RollFwd;
         break;
-    case 0x155:
+    case kAID_WH_AirFromBack2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x156:
+    case kAID_WH_AirFromFrontLow2CartFwd:
         anim = inAir ? kAID_WA_CartFwd : kAID_WG_CartFwd;
         break;
-    case 0x157:
+    case kAID_WH_AirFromFront2BwdFaceUp:
         anim = inAir ? kAID_WA_BwdFaceUp : kAID_WG_BwdFaceUp;
         break;
-    case 0x158:
+    case kAID_WH_AirFromFront2BwdFaceDown:
         anim = inAir ? kAID_WA_BwdFaceDown : kAID_WG_BwdFaceDown;
         break;
-    case 0x159:
+    case kAID_WH_AirFromFront2RollBwd:
         anim = inAir ? kAID_WA_RollBwd : kAID_WG_RollBwd;
         break;
-    case 0x15A:
+    case kAID_WH_AirFromFront2CartBwd:
         anim = inAir ? kAID_WA_CartBwd : kAID_WG_CartBwd;
         break;
-    case 0x15B:
+    case kAID_WH_AirFromFront2FwdFaceUp:
         anim = inAir ? kAID_WA_FwdFaceUp : kAID_WG_FwdFaceUp;
         break;
-    case 0x15C:
+    case kAID_WH_LandTiltFwd2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x15D:
+    case kAID_WH_LandTiltBwd2BwdFaceDown:
         anim = inAir ? kAID_WA_BwdFaceDown : kAID_WG_BwdFaceDown;
         break;
-    case 0x15E:
+    case kAID_WH_LandOnHead2RollFwd:
         anim = inAir ? kAID_WA_RollFwd : kAID_WG_RollFwd;
         break;
-    case 0x15F:
+    case kAID_WH_LandOnFeet2CartFwd:
         anim = inAir ? kAID_WA_CartFwd : kAID_WG_CartFwd;
         break;
-    case 0x160:
+    case kAID_WH_LandOnFeet2BwdFaceUp:
         anim = inAir ? kAID_WA_BwdFaceUp : kAID_WG_BwdFaceUp;
         break;
-    case 0x161:
+    case kAID_WH_LandOnFeet2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x162:
+    case kAID_WH_LandOnFace2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x163:
+    case kAID_WH_LandOnBack2FwdFaceUp:
         anim = inAir ? kAID_WA_FwdFaceUp : kAID_WG_FwdFaceUp;
         break;
-    case 0x164:
+    case kAID_WH_LandOnLeft2RollLeft:
         anim = inAir ? kAID_WA_RollLeft : kAID_WG_RollLeft;
         break;
-    case 0x165:
+    case kAID_WH_LandOnRight2RollRight:
         anim = inAir ? kAID_WA_RollRight : kAID_WG_RollRight;
         break;
-    case 0x166:
+    case kAID_WH_NoseFwd2FwdFaceDown:
         anim = inAir ? kAID_WA_FwdFaceDown : kAID_WG_FwdFaceDown;
         break;
-    case 0x167:
+    case kAID_WH_TailBwd2FwdFaceUp:
         anim = inAir ? kAID_WA_FwdFaceUp : kAID_WG_FwdFaceUp;
         break;
-    case 0x168:
+    case kAID_WH_LB_FromFront2FwdFaceDown:
         anim = inAir ? kAID_WA_NB_FwdFaceDown : kAID_WG_NB_FwdFaceDown;
         break;
-    case 0x169:
+    case kAID_WH_NB_LandOnFace2FwdFaceDown:
         anim = inAir ? kAID_WA_NB_FwdFaceDown : kAID_WG_NB_FwdFaceDown;
         break;
     }
@@ -458,46 +458,46 @@ void cWipeoutControl::playWipeoutAirAnim()
     bool riderOriented = !UseBoardOrientation;
     if (riderOriented) {
         switch (current) {
-        case 0x16A:
+        case kAID_WG_RollRight:
             anim = kAID_WA_RollRight;
             break;
-        case 0x16B:
+        case kAID_WG_RollLeft:
             anim = kAID_WA_RollLeft;
             break;
-        case 0x16C:
+        case kAID_WG_RollFwd:
             anim = kAID_WA_RollFwd;
             break;
-        case 0x16D:
+        case kAID_WG_RollBwd:
             anim = kAID_WA_RollBwd;
             break;
-        case 0x16E:
+        case kAID_WG_CartFwd:
             anim = kAID_WA_CartFwd;
             break;
-        case 0x16F:
+        case kAID_WG_CartBwd:
             anim = kAID_WA_CartBwd;
             break;
-        case 0x170:
+        case kAID_WG_FwdFaceDown:
             anim = kAID_WA_FwdFaceDown;
             break;
-        case 0x171:
+        case kAID_WG_BwdFaceDown:
             anim = kAID_WA_BwdFaceDown;
             break;
-        case 0x172:
+        case kAID_WG_FwdFaceUp:
             anim = kAID_WA_FwdFaceUp;
             break;
-        case 0x173:
+        case kAID_WG_BwdFaceUp:
             anim = kAID_WA_BwdFaceUp;
             break;
-        case 0x180:
+        case kAID_WGI_FwdFaceDown:
             anim = kAID_WA_FwdFaceDown;
             break;
-        case 0x181:
+        case kAID_WGI_BwdFaceDown:
             anim = kAID_WA_BwdFaceDown;
             break;
-        case 0x182:
+        case kAID_WGI_FwdFaceUp:
             anim = kAID_WA_FwdFaceUp;
             break;
-        case 0x183:
+        case kAID_WGI_BwdFaceUp:
             anim = kAID_WA_BwdFaceUp;
             break;
         }
@@ -520,46 +520,46 @@ void cWipeoutControl::playWipeoutGroundAnim()
     bool riderOriented = !UseBoardOrientation;
     if (riderOriented) {
         switch (current) {
-        case 0x175:
+        case kAID_WA_RollRight:
             anim = kAID_WG_RollRight;
             break;
-        case 0x176:
+        case kAID_WA_RollLeft:
             anim = kAID_WG_RollLeft;
             break;
-        case 0x177:
+        case kAID_WA_RollFwd:
             anim = kAID_WG_RollFwd;
             break;
-        case 0x178:
+        case kAID_WA_RollBwd:
             anim = kAID_WG_RollBwd;
             break;
-        case 0x179:
+        case kAID_WA_CartFwd:
             anim = kAID_WG_CartFwd;
             break;
-        case 0x17A:
+        case kAID_WA_CartBwd:
             anim = kAID_WG_CartBwd;
             break;
-        case 0x17B:
+        case kAID_WA_FwdFaceDown:
             anim = kAID_WG_FwdFaceDown;
             break;
-        case 0x17C:
+        case kAID_WA_BwdFaceDown:
             anim = kAID_WG_BwdFaceDown;
             break;
-        case 0x17D:
+        case kAID_WA_FwdFaceUp:
             anim = kAID_WG_FwdFaceUp;
             break;
-        case 0x17E:
+        case kAID_WA_BwdFaceUp:
             anim = kAID_WG_BwdFaceUp;
             break;
-        case 0x180:
+        case kAID_WGI_FwdFaceDown:
             anim = kAID_WG_FwdFaceDown;
             break;
-        case 0x181:
+        case kAID_WGI_BwdFaceDown:
             anim = kAID_WG_BwdFaceDown;
             break;
-        case 0x182:
+        case kAID_WGI_FwdFaceUp:
             anim = kAID_WG_FwdFaceUp;
             break;
-        case 0x183:
+        case kAID_WGI_BwdFaceUp:
             anim = kAID_WG_BwdFaceUp;
             break;
         }
@@ -580,34 +580,34 @@ void cWipeoutControl::playWipeoutAirRecoverAnim()
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
     switch (current) {
-    case 0x175:
+    case kAID_WA_RollRight:
         anim = kAID_WAR_FromRollRight;
         break;
-    case 0x176:
+    case kAID_WA_RollLeft:
         anim = kAID_WAR_FromRollLeft;
         break;
-    case 0x177:
+    case kAID_WA_RollFwd:
         anim = kAID_WAR_FromRollFwd;
         break;
-    case 0x178:
+    case kAID_WA_RollBwd:
         anim = kAID_WAR_FromRollBwd;
         break;
-    case 0x179:
+    case kAID_WA_CartFwd:
         anim = kAID_WAR_FromCartFwd;
         break;
-    case 0x17A:
+    case kAID_WA_CartBwd:
         anim = kAID_WAR_FromCartBwd;
         break;
-    case 0x17B:
+    case kAID_WA_FwdFaceDown:
         anim = kAID_WAR_FromFwdFaceDown;
         break;
-    case 0x17C:
+    case kAID_WA_BwdFaceDown:
         anim = kAID_WAR_FromBwdFaceDown;
         break;
-    case 0x17D:
+    case kAID_WA_FwdFaceUp:
         anim = kAID_WAR_FromFwdFaceUp;
         break;
-    case 0x17E:
+    case kAID_WA_BwdFaceUp:
         anim = kAID_WAR_FromBwdFaceUp;
         break;
     }
@@ -624,46 +624,46 @@ void cWipeoutControl::playWipeoutGroundRecoverAnim()
     tAIAnimID current = RiderAnim->getCurrentAnimID(kSEQR_Body);
     tAIAnimID anim = current;
     switch (current) {
-    case 0x16A:
+    case kAID_WG_RollRight:
         anim = kAID_WGR_FromRollRight;
         break;
-    case 0x16B:
+    case kAID_WG_RollLeft:
         anim = kAID_WGR_FromRollLeft;
         break;
-    case 0x16C:
+    case kAID_WG_RollFwd:
         anim = kAID_WGR_FromRollFwd;
         break;
-    case 0x16D:
+    case kAID_WG_RollBwd:
         anim = kAID_WGR_FromRollBwd;
         break;
-    case 0x16E:
+    case kAID_WG_CartFwd:
         anim = kAID_WGR_FromCartFwd;
         break;
-    case 0x16F:
+    case kAID_WG_CartBwd:
         anim = kAID_WGR_FromCartBwd;
         break;
-    case 0x170:
+    case kAID_WG_FwdFaceDown:
         anim = kAID_WGR_FromFwdFaceDown;
         break;
-    case 0x171:
+    case kAID_WG_BwdFaceDown:
         anim = kAID_WGR_FromBwdFaceDown;
         break;
-    case 0x172:
+    case kAID_WG_FwdFaceUp:
         anim = kAID_WGR_FromFwdFaceUp;
         break;
-    case 0x173:
+    case kAID_WG_BwdFaceUp:
         anim = kAID_WGR_FromBwdFaceUp;
         break;
-    case 0x180:
+    case kAID_WGI_FwdFaceDown:
         anim = kAID_WGR_FromFwdFaceDown;
         break;
-    case 0x181:
+    case kAID_WGI_BwdFaceDown:
         anim = kAID_WGR_FromBwdFaceDown;
         break;
-    case 0x182:
+    case kAID_WGI_FwdFaceUp:
         anim = kAID_WGR_FromFwdFaceUp;
         break;
-    case 0x183:
+    case kAID_WGI_BwdFaceUp:
         anim = kAID_WGR_FromBwdFaceUp;
         break;
     }
@@ -701,19 +701,19 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundImpactAnim__15cWipeout
 void cWipeoutControl::playWipeoutGroundImpactAnim()
 {
     switch (RiderAnim->getCurrentAnimID(kSEQR_Body)) {
-    case 0x17B:
+    case kAID_WA_FwdFaceDown:
         RiderAnim->play(kAID_WGI_FwdFaceDown, false, -1.0f);
         break;
-    case 0x17C:
+    case kAID_WA_BwdFaceDown:
         RiderAnim->play(kAID_WGI_BwdFaceDown, false, -1.0f);
         break;
-    case 0x17D:
+    case kAID_WA_FwdFaceUp:
         RiderAnim->play(kAID_WGI_FwdFaceUp, false, -1.0f);
         break;
-    case 0x17E:
+    case kAID_WA_BwdFaceUp:
         RiderAnim->play(kAID_WGI_BwdFaceUp, false, -1.0f);
         break;
-    case 0x17F:
+    case kAID_WA_NB_FwdFaceDown:
         RiderAnim->play(kAID_WGI_NB_FwdFaceDown, false, -1.0f);
         break;
     }

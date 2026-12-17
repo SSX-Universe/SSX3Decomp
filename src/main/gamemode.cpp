@@ -241,7 +241,7 @@ void cGameModeMan::raceFinish(int aiIndex, const tRiderStats* stats)
 {
     aHandler[iCurrModeHandler]->raceFinish(aiIndex);
     if (static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace))->getLocation()->locationID
-        >= 17) {
+        >= kLOCATION_HUB_A) {
         return;
     }
     tReplayState state = SSXApp->getGame()->getReplay()->State;

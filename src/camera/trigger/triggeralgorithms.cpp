@@ -187,7 +187,7 @@ void cBoundedAlgorithm::update()
     PitchOffset = BoundAction->PitchOffset;
     View = BoundAction->FieldOfView;
     LeadDistance = BoundAction->LeadDistance;
-    t4Vector target = BoundAction->TargetType == 1
+    t4Vector target = BoundAction->TargetType == eCTTargetPoint
                           ? t4Vector(BoundAction->TargetPoint, 1.0f)
                           : Target->getPosition() + LeadDistance * Target->getFront() + t4Vector::ZAxis * HeightOffset;
     CamTargetPos = target;
@@ -203,7 +203,7 @@ INCLUDE_ASM("camera/trigger/triggeralgorithms", snap__17cBoundedAlgorithmi);
 void cBoundedAlgorithm::snap(int viewIndex)
 {
     if (Target->getRider()->getAIIndex() == viewIndex) {
-        t4Vector target = BoundAction->TargetType == 1
+        t4Vector target = BoundAction->TargetType == eCTTargetPoint
                               ? t4Vector(BoundAction->TargetPoint, 1.0f)
                               : Target->getPosition() + LeadDistance * Target->getFront() +
                                     t4Vector::ZAxis * HeightOffset;

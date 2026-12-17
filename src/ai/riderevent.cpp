@@ -58,7 +58,7 @@ INCLUDE_ASM("ai/riderevent", flagEventBoostPowerUp__6cRiderfi);
 // Fills (or drains) the boost bar from an allowed source. Filling it with ubers allowed starts the uber state.
 void cRider::flagEventBoostPowerUp(float amount, int source)
 {
-    if (mBoostMode == 3) {
+    if (mBoostMode == kBOOST_Off) {
         return;
     }
     if (amount == 0.0f) {
@@ -232,11 +232,11 @@ void cRider::flagEventLand(bool isPipe, eRailslideMode railMode, ePressMode pres
     int comboLinks = RiderMetrix->getTotals().NumComboChainLinks;
     int points = RiderMetrix->getTotals().TotalPoints;
     SSXApp->getGame()->getReplay()->eventLand(AIIndex, RiderMetrix->getTotals());
-    if (prevUberTricks < uberTricks && UberState < 10) {
+    if (prevUberTricks < uberTricks && UberState < eUS_SuperUberMax) {
         int gained = uberTricks - prevUberTricks;
         int room = 10 - UberState;
         UberState = static_cast<eUberState>(UberState + (gained < room ? gained : room));
-        if (UberState == 10) {
+        if (UberState == eUS_SuperUberMax) {
             UberStateSec = 60.0f;
         }
     }
@@ -273,7 +273,7 @@ void cRider::flagEventWipeout(tAIAnimID anim, bool death, eSurfaceType surface, 
     float boost = RiderMetrix->evWipeout(death);
     flagEventBoostPowerUp(boost, 1);
     cAudioInterface::bxAudio()->WipeoutHit(this);
-    cAudioInterface::bxAudio()->PlayGrunt(this, 0, 0);
+    cAudioInterface::bxAudio()->PlayGrunt(this, keCharGruntLength_Short, 0);
     cAudioInterface::bxAudio()->Wipeout(this, boost);
     RiderHandler->addLandingSpray(collide.Pos, collide.Reflect, surface, collide.Vel);
     setControlState(CS_Void);

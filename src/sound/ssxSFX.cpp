@@ -1573,7 +1573,7 @@ void cSSXAudio::WorldSound(tInstanceRecord* inst, int sound)
     }
     if (sound == 102) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getLocation()->locationID == 0) {
+        if (race->getLocation()->locationID == kLOCATION_ARA1) {
             return;
         }
     }
@@ -1624,7 +1624,7 @@ void cSSXAudio::AttachSound(tInstanceRecord* inst, int sound, int mesh)
     }
     if (sound == 102) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getLocation()->locationID == 0) {
+        if (race->getLocation()->locationID == kLOCATION_ARA1) {
             return;
         }
     }
@@ -1681,7 +1681,7 @@ void cSSXAudio::AttachSound(tInstanceRecord* inst, int sound, int mesh)
     if (sound == 201) {
         cBENewRaceInterface* race =
             static_cast<cBENewRaceInterface*>(cAudioInterface::getBE()->getInterface(kInt_Newrace));
-        if (race->getLocation()->locationID == 8) {
+        if (race->getLocation()->locationID == kLOCATION_ABA1) {
             radius = 400.0f;
             maxVol = 50;
         }
@@ -1938,9 +1938,9 @@ void cSSXAudio::MaxPowerEvent(cRider* rider)
     }
     GetStreamSys()->MONITOR_Create(400, D_004A3678[0], GetCurrAppliedVolumePtr(keVolumeControl_ArcadeSFX, 0), 0,
                                   0x6B, 0x7F, 0);
-    if (rider->UberState == 10) {
+    if (rider->UberState == eUS_SuperUberMax) {
         PlayFinishSpeech(rider, 16);
-    } else if (rider->UberState >= 5) {
+    } else if (rider->UberState >= eUS_SuperUberCapable) {
         PlayFinishSpeech(rider, 8);
     } else {
         PlayFinishSpeech(rider, 4);
@@ -2274,21 +2274,21 @@ int cSSXAudio::LoadTriggerBank(char* name, int& bank)
     bank = 3;
     if (strcmp(name, mUsedBank)) {
         switch (GetStreamSys()->mBank[bank].mBankStatus) {
-        case 0:
-        case 1:
+        case EMPTY:
+        case USED:
             mUsedBank[0] = D_004A35A8[0];
             GetStreamSys()->BANK_UnLoad(bank);
             break;
-        case 2:
+        case LOADING:
             return -1;
         }
     }
     switch (GetStreamSys()->mBank[bank].mBankStatus) {
-    case 1:
+    case USED:
         return 1;
-    case 2:
+    case LOADING:
         return -1;
-    case 0: {
+    case EMPTY: {
         char path[200];
         strcpy(mUsedBank, name);
         sprintf(path, D_00482DC8, D_004A3590, mSwapBasePath, name, D_004A36C8);
@@ -2409,7 +2409,7 @@ void cSSXAudio::CountdownGateDrop()
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (!PlayHistoryExists(0, 0)) {
-        if (race->getGamePath() == 1 || race->getGamePath() == 2) {
+        if (race->getGamePath() == kGAMEPATH_SINGLEEVENT || race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             StartGateDropSpeech();
         } else if (SSXApp->GameModeMan->bIsLastHeat) {
             PlayPAMedalRunIntro();
@@ -2663,19 +2663,19 @@ void cSSXAudio::BigChallengeBegin(unsigned int missionId)
     mCurBigChallengeType =
         static_cast<cBEMissionInterface*>(cBE::getBE()->getInterface(kInt_Mission))->getAudioType(missionId);
     switch (mCurBigChallengeType) {
-    case 0:
+    case kAT_None:
         event = -1;
         break;
-    case 1:
+    case kAT_Stunt:
         event = 0x21;
         break;
-    case 2:
+    case kAT_Trick:
         event = 0x22;
         break;
-    case 3:
+    case kAT_Race:
         event = 0x26;
         break;
-    case 4:
+    case kAT_Bonus:
         event = -1;
         break;
     }
@@ -2694,7 +2694,7 @@ void cSSXAudio::BigChallengeComplete()
 {
     if (mInBigChallenge) {
         GetMusicSys()->MUSIC_EventIfChanged(0x27);
-        mCurBigChallengeType = 0;
+        mCurBigChallengeType = kAT_None;
         mInBigChallenge = 0;
     }
     static_cast<cBankSys*>(this)->SFX_Begin(0, 109);
@@ -2719,7 +2719,7 @@ void cSSXAudio::BigChallengeFailed(bool cancelled)
     WipeoutTumbleEnd(cAudioInterface::getAI()->getRider(0));
     EndUberSpin(0);
     GetMusicSys()->MUSIC_EventIfChanged(0x27);
-    mCurBigChallengeType = 0;
+    mCurBigChallengeType = kAT_None;
     mInBigChallenge = 0;
 }
 #endif

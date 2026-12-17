@@ -358,7 +358,7 @@ void cSSXAudio::Update(float elapsed, bool unused)
     UpdateMix();
     if (cAudioInterface::getApp()->getGame()) {
         UpdateMusic();
-        if (mAudioUpdateState == 6) {
+        if (mAudioUpdateState == INGAME_UPDATE) {
             if (!mAudioPaused) {
                 UpdateMusicFadeIn();
             }
@@ -610,7 +610,7 @@ void cSSXAudio::InGameInit()
     if (!mSongPlaying || GetMusicSys()->MUSIC_GetState() != 401) {
         PickRandomSong();
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getGamePath() == 0) {
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
             StartEventMusic(0, 0, -1, 0);
         } else {
             StartEventMusic(0x24, 0, -1, 0);
@@ -634,7 +634,7 @@ void cSSXAudio::InGameInit()
     DuckToStream(3, 0.5f, 1.0f);
     Unknown6288 = 0;
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         for (int location = 0; location < 23; location++) {
             cBENewPlayerInterface* player =
                 static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
@@ -783,7 +783,7 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
         if (!rider->DidNotFinish) {
             if (IsRaceEvent()) {
                 PlayPAFinishLine(rider);
-            } else if (race->getGamePath() == 2) {
+            } else if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
                 if (cAudioInterface::getAI()->isRaceFinished()) {
                     PlayPAFinishLine(rider);
                 } else {
@@ -795,7 +795,7 @@ void cSSXAudio::OnFinishEvent(cRider* rider)
                 PlayPAFinishLine(rider);
             }
         }
-        if (race->getGamePath() == 0) {
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
             OnFinishResultsSpeech();
         }
     }

@@ -646,7 +646,7 @@ void cGameLoadScreen::loadTexture(int)
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     char path[0x70];
 
-    if (race->getGamePath() == 2) {
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         cBigFile bigFile("data/ui/charpic.big", 0x100);
         for (int i = 0; i < 2; i++) {
             sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i != 0)], kpLoadScreenTexSuffix);
@@ -660,7 +660,7 @@ void cGameLoadScreen::loadTexture(int)
         cBigFile bigFile("data/ui/courspic.big", 0x100);
         signed char location = race->getLocationID();
         if (location >= 17) {
-            location = 0;
+            location = kLOCATION_ARA1;
         }
         sprintf(path, "|%s.ssh", kLoadScreenLocationPictureNames[location]);
         char* file = FILE_loadpackz(path, 0x3000100);
@@ -792,7 +792,7 @@ void cFELoadScreen::loadTexture(int kind)
                                                              "CharaPics", GM_TEXTYPE_DYNAMIC, true, -1);
         delete[] file;
     } else if (kind == 2) {
-        if (race->getGamePath() == 2) {
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             for (int i = 0; i < 2; i++) {
                 sprintf(path, "|%s%s.ssh", kLoadScreenCharacterPictureNames[players->getPlayerCharID(i)], kpLoadScreenTexSuffix);
                 char* file = FILE_loadpackz(path, 0x3000100);

@@ -1664,7 +1664,7 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
     pInfo->setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
     pInfo->setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
     pInfo->setDefaultOption(0);
-    pInfo->setPopupType(2);
+    pInfo->setPopupType(ePopupType_2Option);
     pInfo->setPassUpdate(false);
     pInfo->setLayerOffset(layerOffset);
     pInfo->setReceivePrevCommand(false);
@@ -1677,10 +1677,10 @@ void cFEPopupConfirm::initPopup(unsigned short* message, bool singleButton, bool
     if (noButtons) {
         mNumButtons = 0;
         pInfo->setPassUpdate(true);
-        pInfo->setPopupType(0);
+        pInfo->setPopupType(ePopupType_NoButton);
     } else if (singleButton) {
         mNumButtons = 1;
-        pInfo->setPopupType(1);
+        pInfo->setPopupType(ePopupType_1Option);
         pInfo->setPassUpdate(passUpdate);
     } else {
         mNumButtons = 2;

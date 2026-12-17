@@ -196,7 +196,7 @@ void cSpeedBoostFX::UpdateSpeedBoostTrail()
             t4Vector tailNeg = boardPos - boardFwd * 75.0f - boardSide * 17.5f;
             t4Vector tailPos = boardPos - boardFwd * 75.0f + boardSide * 17.5f;
             float lean = 0.0f;
-            if (PressMode != 0) {
+            if (PressMode != kPM_None) {
                 tAIAnimID anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
                 if ((anim >= kAID_NoseChangeFakie && anim <= kAID_NoseBalance) || anim == kAID_TailPivotL ||
                     anim == kAID_TailPivotR) {

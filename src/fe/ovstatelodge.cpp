@@ -166,12 +166,12 @@ void cFEStateLodge::onWidgetCreate(cUIThing* widget)
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         cUIText* text = static_cast<cUIText*>(widget);
         switch (players->getLastHub(0)) {
-        case 0x11:
-        case 0x12:
+        case kLOCATION_HUB_A:
+        case kLOCATION_HUB_B:
             text->setUnicodeStringByID(GetHashValue32("kT_TITLELodgePeak1"));
             break;
-        case 0x13:
-        case 0x14:
+        case kLOCATION_HUB_C:
+        case kLOCATION_HUB_D:
             text->setUnicodeStringByID(GetHashValue32("kT_TITLELodgePeak2"));
             break;
         default:
@@ -1512,15 +1512,15 @@ void cFEStateCareerStats::initTotalEventMedal()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     char character = players->getRiderCharID(players->getHumanRider(false));
-    if (!reward->isPeakLocked(players->getHumanRider(false), 0)) {
+    if (!reward->isPeakLocked(players->getHumanRider(false), kPEAK_1)) {
         mTotalRaceEvent += 3;
         mTotalFreestyleEvent += 4;
     }
-    if (!reward->isPeakLocked(players->getHumanRider(false), 1)) {
+    if (!reward->isPeakLocked(players->getHumanRider(false), kPEAK_2)) {
         mTotalRaceEvent += 3;
         mTotalFreestyleEvent += 4;
     }
-    if (!reward->isPeakLocked(players->getHumanRider(false), 2)) {
+    if (!reward->isPeakLocked(players->getHumanRider(false), kPEAK_3)) {
         mTotalRaceEvent += 2;
         mTotalFreestyleEvent += 4;
     }

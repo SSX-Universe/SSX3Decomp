@@ -812,21 +812,21 @@ int cPS2TexMan::AddTexture(const char* data, const char* name, unsigned int widt
     info->mBlock[1] = -1;
     int psm;
     switch (texelFormat) {
-    case 8:
+    case GM_TEXEL_RGB888:
         psm = 1; // PSMCT24
         break;
-    case 2:
+    case GM_TEXEL_ARGB1555:
         psm = 2; // PSMCT16
         break;
-    case 9:
-    case 10:
+    case GM_TEXEL_INDEX8:
+    case GM_TEXEL_INDEX8S:
         psm = 0x13; // PSMT8
         break;
-    case 11:
-    case 12:
+    case GM_TEXEL_INDEX4:
+    case GM_TEXEL_INDEX4S:
         psm = 0x14; // PSMT4
         break;
-    case 0:
+    case GM_TEXEL_ARGB8888:
     default:
         psm = 0; // PSMCT32
         break;
@@ -983,7 +983,7 @@ INCLUDE_ASM("render/bxps2tex", AddLockedFrameTexture__10cPS2TexManii14eGMTexelFo
 #ifdef SKIP_ASM
 int cPS2TexMan::AddLockedFrameTexture(int width, int height, eGMTexelFormat texelFormat)
 {
-    return AddTexture(0, "LockTex", width, height, 0, texelFormat, static_cast<eGMClutFormat>(0), 0,
+    return AddTexture(0, "LockTex", width, height, 0, texelFormat, GM_CLUT_NONE, 0,
                       GM_TEXTYPE_WINDOW, false, -1);
 }
 #endif

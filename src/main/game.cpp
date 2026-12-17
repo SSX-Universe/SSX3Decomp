@@ -138,7 +138,7 @@ cGameViewMan::cGameViewMan(unsigned int numPlayers)
             PlayerCamera[i] = 0;
         }
     }
-    m_GFState = 0;
+    m_GFState = kGFSM_Null;
     m_uiNumView = 1;
     m_uiCurrentView = 0;
     float width = cGraphicsMan::TheGraphicsMan->GetScreenWidth();
@@ -166,9 +166,9 @@ void cGameViewMan::updateViewState()
     float width = cGraphicsMan::TheGraphicsMan->GetScreenWidth();
     float height = cGraphicsMan::TheGraphicsMan->GetScreenHeight();
     switch (m_GFState) {
-    case 3:
-    case 4:
-    case 5: {
+    case kGFSM_Gate:
+    case kGFSM_Riding:
+    case kGFSM_Finishline: {
         float halfWidth = width * 0.5f;
         m_uiNumView = 2;
         m_uiCurrentView = 0;
@@ -347,9 +347,9 @@ void cGame::load()
         AI->setPodiumActorList(reinterpret_cast<tReplayManSaveHeader*>(save->getGameReplayBuffer())->PodiumActorList);
         int mode = race->getGameMode();
         int event = race->getGameEvent();
-        if (mode != 4 && (mode != 5 || event == 4) && (mode != 6 || event == 5)) {
+        if (mode != kGAMEMODE_FREERIDE && (mode != kGAMEMODE_TIMECHALLENGE || event == kGAMEEVENT_RIVALTIME) && (mode != kGAMEMODE_PNTSCHALLENGE || event == kGAMEEVENT_RIVALPOINTS)) {
             if (AI->NumberOfComputersAllocated == 0) {
-                if (mode == 0) {
+                if (mode == kGAMEMODE_RACE) {
                     AI->initAIActors(0);
                 } else {
                     AI->initAIActors(2);
@@ -434,7 +434,7 @@ void cGame::load()
         if (cGameComm::mGameComm) {
             cGameComm::mGameComm->syncWait();
         }
-        if (race->getGamePath() == 0) {
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
             setState(10, 0, false);
         } else {
             setState(10, 0, false);

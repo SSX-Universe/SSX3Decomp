@@ -65,7 +65,7 @@ void cCheatFX::update()
         UberStateSec = 60.0f;
         TrickBoostSec = 60.0f;
         SpeedBoostSec = 60.0f;
-        mBoostMode = 0;
+        mBoostMode = kBOOST_Unlimited;
     } else {
         mAllowNaturalAir = 1;
         if (UberState == eUS_UltraUber) {
@@ -74,7 +74,7 @@ void cCheatFX::update()
             UberStateSec = 0.0f;
             TrickBoostSec = 0.0f;
             SpeedBoostSec = 0.0f;
-            mBoostMode = 1;
+            mBoostMode = kBOOST_Normal;
         }
     }
     if (UberState == eUS_UltraUber && BoostWarp > 0.0f) {

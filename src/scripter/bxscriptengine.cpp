@@ -195,7 +195,7 @@ void cBXScriptEngine::StopScript(int requestHandle)
 {
     tScriptRequestInfo* request = GetRequest(requestHandle);
     cScriptPlayerMain* player = request->pPlayer;
-    if (player != 0 && player->IsPlaying() && request->requestType == 1) {
+    if (player != 0 && player->IsPlaying() && request->requestType == keScriptRequestType_Animation) {
         mpInSeq->Stop(player->GetID());
     }
 }
@@ -611,7 +611,7 @@ void cBXScriptEngine::ResetRequest(tScriptRequestInfo* request)
 {
     request->pPlayer = 0;
     request->state = keScriptRequestState_Invalid;
-    request->requestType = 0;
+    request->requestType = keScriptRequestType_Unused;
     request->purgeAfterPlay = 0;
     request->loadPending = 0;
     request->playSpeedRequest = 0.0f;
@@ -626,7 +626,7 @@ INCLUDE_ASM("scripter/bxscriptengine", GetRequest__15cBXScriptEnginei);
 tScriptRequestInfo* cBXScriptEngine::GetRequest(int requestHandle)
 {
     tScriptRequestInfo* request = &mScriptRequests[requestHandle];
-    if (request->requestType == 0) {
+    if (request->requestType == keScriptRequestType_Unused) {
         return 0;
     }
     return request;

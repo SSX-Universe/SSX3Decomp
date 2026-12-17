@@ -588,7 +588,7 @@ void cSSXAudio::PlayBumpSpeech(cRider* attacker, cRider* victim, int arg3, int k
         if (riderAway && otherAway && attacker != focus && victim != focus) {
             return;
         }
-        PlayGrunt(victim, 0, 1);
+        PlayGrunt(victim, keCharGruntLength_Short, 1);
         cSpeechSys* speech = GetSpeechSys();
         if (speech->SPEECH_IsReady(0)) {
             bool otherSeen = CameraInRange(victim->getPosition(), gSpeechRepeatDelay) >= 0;
@@ -652,7 +652,7 @@ void cSSXAudio::PlayBumpGrunt(cRider* rider, int local)
         }
         if (GetSpeechSys()->SPEECH_IsReady(0)) {
             if (CameraInRange(rider->getPosition(), gSpeechRepeatDelay) >= 0) {
-                PlayGrunt(rider, 2, 0);
+                PlayGrunt(rider, keCharGruntLength_Cycle, 0);
                 if (local && rider->isLocalHuman()) {
                     int speaker = GetRiderSpeakerBit(rider);
                     if (GetSpeechSys()->SPEECH_AddEntry(0, 0x2077, reinterpret_cast<int>(rider), rider->getIdentity(),
@@ -1560,8 +1560,8 @@ void cSSXAudio::PlayDJBanter(int shortList)
                     location = track == 2 ? 0xF : 0x10;
                 }
                 cBERewardInterface* reward = static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-                bool first = reward->getTrackMedal(0, character, 4, location) != -1;
-                bool second = reward->getTrackMedal(0, character, 5, location) != -1;
+                bool first = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALTIME, location) != kMEDAL_NONE;
+                bool second = reward->getTrackMedal(0, character, kGAMEEVENT_RIVALPOINTS, location) != kMEDAL_NONE;
                 if (first && second) {
                     Unknown573C |= 8;
                 }
@@ -1796,7 +1796,7 @@ void cSSXAudio::PlayPAMedals()
             cBERewardInterface* rewards =
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
             int place;
-            if (cBENewRaceInterface::newRace.cGamePath != 2 && rewards->mLastEventMedal == 0) {
+            if (cBENewRaceInterface::newRace.cGamePath != 2 && rewards->mLastEventMedal == kMEDAL_PLATINUM) {
                 place = 8;
             } else {
                 place = resultBit(cGameModeMan::iRanking[index]);

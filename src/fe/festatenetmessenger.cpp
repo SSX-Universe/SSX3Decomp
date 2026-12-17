@@ -331,7 +331,7 @@ void cFEStateNetMessenger::findUser(const char* name)
 {
     if (static_cast<int>(strlen(name)) < 3) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);
@@ -339,7 +339,7 @@ void cFEStateNetMessenger::findUser(const char* name)
         showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP231SubmittingFind"));
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x807;
@@ -476,7 +476,7 @@ void cFEStateNetMessenger::onUserFound(tUserReply* reply)
     FoundUser = reply->Persona;
     FoundOnline = reply->Online;
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(1);
+    popup->info.setPopupType(ePopupType_1Option);
     popup->info.setPopupTitle(GetHashValue32("kT_POPUP279UserFound"));
     popup->info.setPopupOptionNames(0, static_cast<const char*>(FoundUser));
     popup->info.setLayerOffset(3);
@@ -490,7 +490,7 @@ INCLUDE_ASM("fe/festatenetmessenger", showLookingForSelf__20cFEStateNetMessenger
 void cFEStateNetMessenger::showLookingForSelf()
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(1);
+    popup->info.setPopupType(ePopupType_1Option);
     popup->info.setPopupTitle(GetHashValue32("kT_279LookingForSelf"));
     popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     popup->info.setLayerOffset(3);
@@ -510,7 +510,7 @@ void cFEStateNetMessenger::onUserNotFound(tUserReply* reply)
         sprintf(message, SSXApp->getFELocale()->getString("kT_POPUP279InvalidName"),
                 static_cast<const char*>(SearchName));
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         unsigned int title = GetHashValue32("kT_POPUP279UserNotFound");
         popup->info.setPopupMessage(message);
         popup->info.setPopupTitle(title);
@@ -522,7 +522,7 @@ void cFEStateNetMessenger::onUserNotFound(tUserReply* reply)
     }
     case 'inam': {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.setLayerOffset(3);

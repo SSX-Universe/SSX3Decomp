@@ -364,14 +364,14 @@ void cFEStateNetConfig::startConnecting()
         unsigned short* network = SSXApp->FELocale->getString("kT_POPUPCMNYourNetwork");
         sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFENotDetectedFile"), gNetConfigMemCardPort + 1, network);
         popup->info.setPopupMessage(Unknown71C);
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNContinue"));
         popup->info.setReceivePrevCommand(false);
         popup->info.miMiscData = 0x843;
         showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP200ConnectingISP"));
         popup->info.miMiscData = 0x80E;
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
@@ -390,7 +390,7 @@ void cFEStateNetConfig::showCheckingCard(int arg)
     usprintf(number, "%d", arg);
     sprintf(Unknown71C, SSXApp->FELocale->getString("kT_MEMFECheckingCardPS2"), number);
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.setPopupMessage(Unknown71C);
     popup->info.setPassUpdate(true);
     popup->info.miMiscData = 0x83F;
@@ -440,7 +440,7 @@ void cFEStateNetConfig::showCardPopup(int id, int kind, int arg)
         info->setPopupMessage(GetHashValue32("kT_POPUP200DifferentPS2"));
         break;
     }
-    info->setPopupType(2);
+    info->setPopupType(ePopupType_2Option);
     info->setPopupOptionNames(0, GetHashValue32("kT_MEMOVRetry"));
     if (!cancel) {
         info->setPopupOptionNames(1, GetHashValue32("kT_CMNContinue"));
@@ -1014,7 +1014,7 @@ int cFEStateNetConfig::onNetEvent(int event, void* data)
                 strcpy(Unknown704, text);
             }
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
             popup->info.setPopupMessage(Unknown704);
             popup->info.miMiscData = 0x81C;
@@ -1062,7 +1062,7 @@ void cFEStateNetConfig::onWidgetEvent(cUIThing* widget, unsigned int event)
                 break;
             case 1: {
                 cScreenPopup* popup = createPopup();
-                popup->info.setPopupType(2);
+                popup->info.setPopupType(ePopupType_2Option);
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
                 popup->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
                 popup->info.mtMessage.Data = GetHashValue32("kT_POPUP200CreateEdit");
@@ -1718,17 +1718,17 @@ void cFEStateNetAccountMem::showCardPopup(int id, int defaultOption, unsigned in
     cPopupInfo* info = &popup->info;
     if (option0) {
         if (option1) {
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             info->setPopupOptionNames(0, option0);
             info->setPopupOptionNames(1, option1);
             popup->info.setDefaultOption(defaultOption);
         } else {
-            popup->info.setPopupType(1);
+            popup->info.setPopupType(ePopupType_1Option);
             info->setPopupOptionNames(0, option0);
             popup->info.setDefaultOption(0);
         }
     } else {
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.setReceivePrevCommand(false);
         popup->info.setDefaultOption(0);
     }

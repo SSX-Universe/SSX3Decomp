@@ -70,7 +70,7 @@ void cFinishLineControl::update(const tFinishLineCmd& cmd)
         RiderAnim->FrameRateFactor = 0.75f;
         checkForReaction();
         RiderAnim->FrameRateFactor = 1.0f;
-        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == 0) {
+        if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_None) {
             PostFinishSec = PostFinishSec >? 10.0f;
             FinishState = kFINISH_Done;
         }

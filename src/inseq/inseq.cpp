@@ -1406,7 +1406,7 @@ cScriptPlayerMain::cScriptPlayerMain()
     mpDataHeader = 0;
     mpEntityPlayers = 0;
     mLoopScript = false;
-    mPlayState = 0;
+    mPlayState = keScriptPlayState_Stopped;
     mPlaySpeed = 1.0f;
     mCurrFrame = 0.0f;
     mNumPaused = 0;
@@ -1470,7 +1470,7 @@ void cScriptPlayerMain::DeInit()
         mpDataHeader = 0;
         mpEntityPlayers = 0;
         mLoopScript = false;
-        mPlayState = 0;
+        mPlayState = keScriptPlayState_Stopped;
         mPlaySpeed = 1.0f;
         mCurrFrame = 0.0f;
         mNumPaused = 0;
@@ -1507,7 +1507,7 @@ void cScriptPlayerMain::Play(bool loopScript)
         }
         return;
     }
-    mPlayState = 1;
+    mPlayState = keScriptPlayState_PlayPending;
     mLoopScript = loopScript;
 }
 #endif
@@ -1529,7 +1529,7 @@ void cScriptPlayerMain::Preview(cInSeqComm* comm)
     mPlaySpeed = 1.0f;
     bool loopScript = mLoopScript;
     Play(false);
-    while (mPlayState != 0) {
+    while (mPlayState != keScriptPlayState_Stopped) {
         mPlaySpeed = 1.0f;
         UpdateFrame();
     }
@@ -1571,7 +1571,7 @@ void cScriptPlayerMain::Stop()
     for (int i = 0; i < mpSystemHeader->numEntities; i++) {
         mpEntityPlayers[i].Stop();
     }
-    mPlayState = 0;
+    mPlayState = keScriptPlayState_Stopped;
     mCurrFrame = 0.0f;
     mNumPaused = 0;
     mScriptLength = -1;
@@ -1589,7 +1589,7 @@ INCLUDE_ASM("inseq/inseq", Pause__17cScriptPlayerMain);
 // Pauses are counted, so each Pause needs a matching Resume.
 void cScriptPlayerMain::Pause()
 {
-    if (mPlayState != 0) {
+    if (mPlayState != keScriptPlayState_Stopped) {
         mNumPaused++;
     }
 }
@@ -1599,7 +1599,7 @@ INCLUDE_ASM("inseq/inseq", Resume__17cScriptPlayerMain);
 #ifdef SKIP_ASM
 void cScriptPlayerMain::Resume()
 {
-    if (mPlayState != 0) {
+    if (mPlayState != keScriptPlayState_Stopped) {
         mNumPaused--;
         if (mNumPaused < 0) {
             mNumPaused = 0;
@@ -1624,7 +1624,7 @@ void cScriptPlayerMain::UpdateFrame()
             target = target % length;
         }
         float targetFrame = target;
-        if (mPlayState == 1) {
+        if (mPlayState == keScriptPlayState_PlayPending) {
             DoUpdateFrame();
         }
         if (targetFrame != mCurrFrame) {
@@ -1799,8 +1799,8 @@ void cScriptPlayerMain::DoUpdateFrame()
         return;
     }
     cInSeqComm* comm = GetInSeqCommInterface();
-    if (mPlayState == 1) {
-        mPlayState = 2;
+    if (mPlayState == keScriptPlayState_PlayPending) {
+        mPlayState = keScriptPlayState_PlayExecuting;
         if (comm != 0) {
             comm->OnInSeqPlay(this);
         }
@@ -1812,7 +1812,7 @@ void cScriptPlayerMain::DoUpdateFrame()
     float length = GetScriptLength();
     bool reachedEnd = false;
     float leftover = 0.0f;
-    if (mPlayState == 4 && mCurrFrame >= length) {
+    if (mPlayState == keScriptPlayState_PlayEnding && mCurrFrame >= length) {
         Stop();
         return;
     }
@@ -1821,7 +1821,7 @@ void cScriptPlayerMain::DoUpdateFrame()
         float delta = speed;
         float prevFrame = mCurrFrame;
         float nextFrame = prevFrame + delta;
-        if (mPlayState == 4) {
+        if (mPlayState == keScriptPlayState_PlayEnding) {
             nextFrame = length;
         }
         if (nextFrame >= length) {
@@ -1849,12 +1849,12 @@ void cScriptPlayerMain::DoUpdateFrame()
             changed = anyChanged;
         }
         mEntityUpdateInProgress = false;
-        mPlayState = 3;
+        mPlayState = keScriptPlayState_Playing;
         if (comm != 0) {
             comm->OnInSeqUpdate(this, 0.0f, 0.0f);
         }
     }
-    if (mDoStopInEntityUpdate || mPlayState == 4) {
+    if (mDoStopInEntityUpdate || mPlayState == keScriptPlayState_PlayEnding) {
         Stop();
         return;
     }
@@ -1891,7 +1891,7 @@ void cScriptPlayerMain::DoUpdateFrame()
                 return;
             }
         }
-        mPlayState = 4;
+        mPlayState = keScriptPlayState_PlayEnding;
         if (comm != 0) {
             comm->OnInSeqPlayStopping(this);
         }

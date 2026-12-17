@@ -197,60 +197,60 @@ cPS2ConsoleConfig::cPS2ConsoleConfig()
         m_bDigitalOut = false;
         break;
     }
-    m_SoundMode = 1;
+    m_SoundMode = kSndMode_Stereo;
     switch (sceScfGetLanguage()) {
     case 0:
-        mLanguage = 0;
+        mLanguage = kCLang_Japanese;
         break;
     case 1:
-        mLanguage = 1;
+        mLanguage = kCLang_English;
         break;
     case 2:
-        mLanguage = 2;
+        mLanguage = kCLang_French;
         break;
     case 3:
-        mLanguage = 3;
+        mLanguage = kCLang_Spanish;
         break;
     case 4:
-        mLanguage = 4;
+        mLanguage = kCLang_German;
         break;
     case 5:
-        mLanguage = 5;
+        mLanguage = kCLang_Italian;
         break;
     case 6:
-        mLanguage = 6;
+        mLanguage = kCLang_Dutch;
         break;
     case 7:
-        mLanguage = 7;
+        mLanguage = kCLang_Portuguese;
         break;
     default:
-        mLanguage = 1;
+        mLanguage = kCLang_English;
         break;
     }
     int date = sceScfGetDateNotation();
     switch (date) {
     case 0:
-        mDateFormat = 0;
+        mDateFormat = kCDate_YYYYMMDD;
         break;
     case 1:
-        mDateFormat = 1;
+        mDateFormat = kCDate_MMDDYYYY;
         break;
     case 2:
-        mDateFormat = 2;
+        mDateFormat = kCDate_DDMMYYYY;
         break;
     default:
-        mDateFormat = 0;
+        mDateFormat = kCDate_YYYYMMDD;
         break;
     }
     switch (sceScfGetTimeNotation()) {
     case 0:
-        mTimeFormat = 0;
+        mTimeFormat = kCTime_24HR;
         break;
     case 1:
-        mTimeFormat = 1;
+        mTimeFormat = kCTime_12HR;
         break;
     default:
-        mTimeFormat = 0;
+        mTimeFormat = kCTime_24HR;
         break;
     }
     sceCdCLOCK clock;

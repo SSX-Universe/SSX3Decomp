@@ -344,7 +344,7 @@ INCLUDE_ASM("fe/festatenetaccount", showNetInterrupted__11cFEStateNet);
 void cFEStateNet::showNetInterrupted()
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(1);
+    popup->info.setPopupType(ePopupType_1Option);
     popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNNetInterrupted"));
     popup->info.miMiscData = 0x83E;
@@ -673,7 +673,7 @@ void cFEStateNet::showConnectionLost()
         ConnectionLostShown = 1;
         mpEngine->getStateStack()->popToState();
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.mbDeferEventsFlag = true;
         popup->info.setReceivePrevCommand(false);
@@ -772,7 +772,7 @@ void cFEStateNet::fillLobbyErrorPopup(cScreenPopup*& popup, cUIState* state, voi
     cScreenPopup* newPopup = createPopup();
     popup = newPopup;
     cPopupInfo* info = &newPopup->info;
-    newPopup->info.setPopupType(1);
+    newPopup->info.setPopupType(ePopupType_1Option);
     info->setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     newPopup->info.setMiscData(0x102);
     switch (error->Error) {
@@ -1253,7 +1253,7 @@ INCLUDE_ASM("fe/festatenetaccount", showWaitPlayerPopup__11cFEStateNet);
 void cFEStateNet::showWaitPlayerPopup()
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(0);
+    popup->info.setPopupType(ePopupType_NoButton);
     popup->info.mbDeferEventsFlag = false;
     popup->info.miMiscData = 0x836;
     popup->info.setLayerOffset(6);
@@ -1486,7 +1486,7 @@ void cFEStateNet::showChallengeErrorPopup(int event)
 {
     cScreenPopup* popup = createPopup();
     cPopupInfo& info = popup->info;
-    info.setPopupType(1);
+    info.setPopupType(ePopupType_1Option);
     info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     info.miMiscData = 0x835;
     info.setLayerOffset(6);
@@ -1523,7 +1523,7 @@ void cFEStateNet::showChallengeEndedPopup(int event)
 {
     cScreenPopup* popup = createPopup();
     cPopupInfo& info = popup->info;
-    info.setPopupType(1);
+    info.setPopupType(ePopupType_1Option);
     info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     info.miMiscData = 0x837;
     info.setLayerOffset(6);
@@ -1591,7 +1591,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
     info->setPopupTitle(name);
     info->setLayerOffset(3);
     if (unknown) {
-        info->setPopupType(5);
+        info->setPopupType(ePopupType_5Option);
         info->miMiscData = 0x80B;
         info->clearPopupConfirmation(0);
         if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
@@ -1601,7 +1601,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
         }
         option = 1;
     } else if (state && (flag || BuddyMan::func_unknownInstance()->hasChallenged(name))) {
-        info->setPopupType(4);
+        info->setPopupType(ePopupType_4Option);
         info->clearPopupConfirmation(0);
         if (BuddyMan::func_unknownInstance()->hasChallenged(name)) {
             info->setPopupOptionNames(0, GetHashValue32("kT_TITLEChallengeReceived"));
@@ -1611,7 +1611,7 @@ void cFEStateNet::fillPlayerOptions(cScreenPopup* popup, const char* name, int u
         info->miMiscData = 0x80B;
         option = 1;
     } else {
-        info->setPopupType(3);
+        info->setPopupType(ePopupType_3Option);
         info->miMiscData = 0x80C;
     }
     if (BuddyMan::func_unknownInstance()->hasMessageFrom(name)) {
@@ -1764,7 +1764,7 @@ INCLUDE_ASM("fe/festatenetaccount", showMaxBuddiesPopup__11cFEStateNet);
 void cFEStateNet::showMaxBuddiesPopup()
 {
     cScreenPopup* popup = createPopup();
-    popup->info.setPopupType(1);
+    popup->info.setPopupType(ePopupType_1Option);
     popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
     popup->info.mtMessage.Data = GetHashValue32("kT_POPUP235MaxBuddiesExceeded");
     popup->info.mtMessage.eType = 3;
@@ -1865,7 +1865,7 @@ bool cFEUseExistingAccount::validatePassword()
 {
     if (strlen(LobbyMan::mLobbyMan->password) == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210PasswordMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1882,7 +1882,7 @@ bool cFEUseExistingAccount::validateAccountName()
 {
     if (strlen(LobbyMan::mLobbyMan->accountname) == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210AccountNameMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -1916,7 +1916,7 @@ bool cFEUseExistingAccount::validateEmail()
 {
     if (Email.length() == 0) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP210EmailMissing"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x80D;
@@ -2038,7 +2038,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 4:
             if (validateFields()) {
                 cScreenPopup* popup = createPopup();
-                popup->info.setPopupType(1);
+                popup->info.setPopupType(ePopupType_1Option);
                 popup->info.setPopupMessage(GetHashValue32("kT_POPUP201Verify"));
                 popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNCancel"));
                 popup->info.miMiscData = 0x80E;
@@ -2050,7 +2050,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
         case 2:
             if (validateAccountName()) {
                 cScreenPopup* popup = createPopup();
-                popup->info.setPopupType(0);
+                popup->info.setPopupType(ePopupType_NoButton);
                 popup->info.mtMessage.Data = GetHashValue32("kT_POPUP204RequestPassword");
                 popup->info.mtMessage.eType = 3;
                 popup->info.setReceivePrevCommand(false);
@@ -2062,7 +2062,7 @@ void cFEUseExistingAccount::onWidgetEvent(cUIThing* widget, unsigned int event)
             break;
         case 3: {
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(-1);
+            popup->info.setPopupType(ePopupType_EntryBox);
             popup->info.miMaxChars = 0x32;
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP204CheckAccount"));
             popup->info.setPopupEntryBoxTitle(GetHashValue32("kT_210EmailAddress"));
@@ -2147,7 +2147,7 @@ void cFEUseExistingAccount::onEmailPopupEvent(cUIState* popup, unsigned int even
         cFEStateNet::onPopupEvent(popup, 0xF);
         Email = static_cast<const char*>(static_cast<cScreenPopup*>(popup)->mszInputText);
         cScreenPopup* wait = createPopup();
-        wait->info.setPopupType(0);
+        wait->info.setPopupType(ePopupType_NoButton);
         wait->info.setPopupMessage(GetHashValue32("kT_POPUP204RequestAccount"));
         wait->info.miMiscData = 0x810;
         wait->info.setReceivePrevCommand(false);
@@ -2205,7 +2205,7 @@ void cFEUseExistingAccount::onAccountMemPopupEvent(cUIState* popup, unsigned int
     case 0x16:
         if (AskSaveAccount) {
             cScreenPopup* save = createPopup();
-            save->info.setPopupType(2);
+            save->info.setPopupType(ePopupType_2Option);
             save->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
             save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
             save->info.miMiscData = 0x81E;
@@ -2304,7 +2304,7 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
         break;
     case 0xCF: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailAccount"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x811;
@@ -2313,7 +2313,7 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
     }
     case 0xD2: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP204MailPassword"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x813;
@@ -2322,7 +2322,7 @@ int cFEUseExistingAccount::onNetEvent(int event, void* data)
     }
     case 0xD4: {
         cScreenPopup* save = createPopup();
-        save->info.setPopupType(2);
+        save->info.setPopupType(ePopupType_2Option);
         save->info.setPopupOptionNames(0, GetHashValue32("kT_CMNYes"));
         save->info.setPopupOptionNames(1, GetHashValue32("kT_CMNNo"));
         save->info.miMiscData = 0x81E;
@@ -2377,14 +2377,14 @@ void cFEStateSelectPersona::submitPersona(const char* name)
 {
     if (static_cast<int>(strlen(name)) < 3) {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x814;
         showPopup(popup);
     } else {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SubmittingPersona");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x815;
@@ -2526,7 +2526,7 @@ void cFEStateSelectPersona::onWidgetEvent(cUIThing* widget, unsigned int event)
         if (persona >= 0 && persona < LobbyMan::mLobbyMan->numpersonas) {
             DeleteIndex = persona;
             cScreenPopup* popup = createPopup();
-            popup->info.setPopupType(2);
+            popup->info.setPopupType(ePopupType_2Option);
             popup->info.setPopupMessage(GetHashValue32("kT_POPUP220DeleteInitial"));
             popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNDelete"));
             popup->info.setPopupOptionNames(1, GetHashValue32("kT_BTNCancel"));
@@ -2609,7 +2609,7 @@ int cFEStateSelectPersona::onNetEvent(int event, void* data)
     switch (event) {
     case 0xD9: {
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(0);
+        popup->info.setPopupType(ePopupType_NoButton);
         popup->info.mtMessage.Data = GetHashValue32("kT_POPUP220SelectingPersona");
         popup->info.mtMessage.eType = 3;
         popup->info.miMiscData = 0x817;
@@ -2630,7 +2630,7 @@ int cFEStateSelectPersona::onNetEvent(int event, void* data)
         BuddyMan::mBuddyMan->disconnect();
         LobbyMan::mLobbyMan->disconnect();
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUPCMNErrorEAMessenger"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x819;
@@ -2670,7 +2670,7 @@ void cFEStateSelectPersona::onPersonaError(void* data)
         break;
     case 0x696E616D: { // 'inam'
         cScreenPopup* popup = createPopup();
-        popup->info.setPopupType(1);
+        popup->info.setPopupType(ePopupType_1Option);
         popup->info.setPopupMessage(GetHashValue32("kT_POPUP220PersonaNameLength"));
         popup->info.setPopupOptionNames(0, GetHashValue32("kT_BTNOK"));
         popup->info.miMiscData = 0x818;
@@ -2680,7 +2680,7 @@ void cFEStateSelectPersona::onPersonaError(void* data)
     case 0x66696C74: { // 'filt'
         cScreenPopup* popup = createPopup();
         cPopupInfo& info = popup->info;
-        info.setPopupType(1);
+        info.setPopupType(ePopupType_1Option);
         if (CheckingName == 0) {
             info.mtMessage.Data = GetHashValue32("kT_POPUPCMNProfanityPersona");
             info.mtMessage.eType = 3;

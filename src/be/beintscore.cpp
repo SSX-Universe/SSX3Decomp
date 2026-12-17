@@ -66,7 +66,7 @@ INCLUDE_ASM("be/beintscore", processRiderStats__17cBEScoreInterfaceiPC11tRiderSt
 void cBEScoreInterface::processRiderStats(int iRider, const tRiderStats* riderStat)
 {
     int profile = cBELibrary::getProfileIndex(iRider);
-    if (cBELibrary::raceDB.cGamePath == 0 && profile < 2)
+    if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT && profile < 2)
     {
         processRiderBest(iRider, riderStat, -1, -1);
     }
@@ -98,7 +98,7 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
         if (location == kLOCATION_DEBUG) {
             location = 0;
         }
-        if (cBELibrary::raceDB.cGameMode == 0 || cBELibrary::raceDB.cGameMode == 5) {
+        if (cBELibrary::raceDB.cGameMode == kGAMEMODE_RACE || cBELibrary::raceDB.cGameMode == kGAMEMODE_TIMECHALLENGE) {
             bTimed = true;
             uiScore = static_cast<int>(uiScore * (1.0f / 60.0f));
         }
@@ -136,7 +136,7 @@ void cBEScoreInterface::processEventRiderStats(int iRider, const tRiderStats* ri
         } else {
             processRiderBest(iRider, riderStat, uiScore, -1);
         }
-        if (cBELibrary::raceDB.cGamePath == 0) {
+        if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
             bNewHighScore[profile] = career->updateScoreStats(static_cast<eBELocationID>(location),
                                                            static_cast<eBEGameEvent>(gameEvent), uiScore);
         }
@@ -161,32 +161,32 @@ void cBEScoreInterface::processRiderRanking(int iRider, int iRank, unsigned int 
             location = 0;
         }
         int medal = convertRankToMedal(iRank);
-        if (gameEvent == 4 || gameEvent == 5) {
+        if (gameEvent == kGAMEEVENT_RIVALTIME || gameEvent == kGAMEEVENT_RIVALPOINTS) {
             medal = iRank == 0 ? 1 : -1;
         }
-        if (cBELibrary::raceDB.cGamePath == 0) {
+        if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
             postRankMessage(gameEvent, location, iRank);
         }
-        if (medal != -1) {
-            if (cBELibrary::raceDB.cGamePath == 0) {
+        if (medal != kMEDAL_NONE) {
+            if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
                 postFlaggedPeakMessages();
             }
-            if (cBELibrary::raceDB.cGamePath == 0 && gameEvent != 4 && gameEvent != 5) {
+            if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT && gameEvent != kGAMEEVENT_RIVALTIME && gameEvent != kGAMEEVENT_RIVALPOINTS) {
                 postRivalMessages();
             }
             cBERewardInterface* reward =
                 static_cast<cBERewardInterface*>(cBE::getBE()->getInterface(kInt_Reward));
-            if (cBELibrary::raceDB.cGamePath == 0 && cBELibrary::raceDB.cGameMode != 4) {
+            if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT && cBELibrary::raceDB.cGameMode != kGAMEMODE_FREERIDE) {
                 int platinum = newRace->getPlatinumGoal(static_cast<eBELocationID>(location),
                                                         static_cast<eBEEventGoal>(gameEvent));
                 if (platinum != -1) {
                     // Timed events have their goal in seconds and the score in ticks.
-                    if (gameEvent == 0 || gameEvent == 4) {
+                    if (gameEvent == kGAMEEVENT_RACE || gameEvent == kGAMEEVENT_RIVALTIME) {
                         if (platinum * 60 >= static_cast<int>(uiScore)) {
-                            medal = 0;
+                            medal = kMEDAL_PLATINUM;
                         }
                     } else if (static_cast<int>(uiScore) >= platinum) {
-                        medal = 0;
+                        medal = kMEDAL_PLATINUM;
                     }
                 }
                 reward->calculateUserTrackMedalRewards(profile, character, static_cast<eBEGameEvent>(gameEvent),
@@ -347,7 +347,7 @@ INCLUDE_ASM("be/beintscore", processRiderBest__17cBEScoreInterfaceiPC11tRiderSta
 // eight come from the rider's stats; the last two are the race time and the score.
 void cBEScoreInterface::processRiderBest(int iRider, const tRiderStats* riderStat, int iScore, int iTime)
 {
-    if (cBELibrary::raceDB.cGamePath == 0) {
+    if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
         int profileIndex = cBELibrary::getProfileIndex(iRider);
         if (static_cast<unsigned int>(profileIndex) < 3) {
             int character = cBELibrary::getCharacterID(iRider);
@@ -481,7 +481,7 @@ INCLUDE_ASM("be/beintscore", getNumberOfWinsOnTrack__17cBEScoreInterfacei13eBELo
 #ifdef SKIP_ASM
 int cBEScoreInterface::getNumberOfWinsOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent)
 {
-    if (cBELibrary::raceDB.cGamePath == 0) {
+    if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
         int profileIndex = cBELibrary::getProfileIndex(player);
         if (static_cast<unsigned int>(profileIndex) < 3) {
             cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(
@@ -500,7 +500,7 @@ INCLUDE_ASM("be/beintscore", getBestMedalOnTrack__17cBEScoreInterfacei13eBELocat
 #ifdef SKIP_ASM
 int cBEScoreInterface::getBestMedalOnTrack(int player, eBELocationID location, eBEGameEvent gameEvent)
 {
-    if (cBELibrary::raceDB.cGamePath == 0) {
+    if (cBELibrary::raceDB.cGamePath == kGAMEPATH_WORLDCIRCUIT) {
         int profileIndex = cBELibrary::getProfileIndex(player);
         if (static_cast<unsigned int>(profileIndex) < 3) {
             cBECharProfileDB* profile = reinterpret_cast<cBECharProfileDB*>(
@@ -521,7 +521,7 @@ INCLUDE_ASM("be/beintscore", setBestMedalOnTrack__17cBEScoreInterfacei13eBELocat
 // path or the rider's profile is 3 or more (devvy: setBestMedalOnTrack).
 void cBEScoreInterface::setBestMedalOnTrack(int rider, eBELocationID location, eBEGameEvent gameEvent, int medal)
 {
-    if (cBELibrary::raceDB.cGamePath != 0) {
+    if (cBELibrary::raceDB.cGamePath != kGAMEPATH_WORLDCIRCUIT) {
         return;
     }
     int profile = cBELibrary::getProfileIndex(rider);

@@ -520,7 +520,7 @@ void cGMRaceHandler::init()
     cBENewPlayerInterface* players = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     int singleEvent = race->getGamePath();
-    if (singleEvent != 0 && cGameModeHandler::pManager->iHeatNum != 3) {
+    if (singleEvent != kGAMEPATH_WORLDCIRCUIT && cGameModeHandler::pManager->iHeatNum != 3) {
         cGameModeHandler::pManager->iHeatNum = 3;
         bHeat3Ready = 0;
     }
@@ -581,7 +581,7 @@ void cGMRaceHandler::init()
         cGameModeHandler::pManager->iSimAI = 0;
         cGameModeHandler::pManager->bIsLastHeat = true;
         if (bHeat3Ready == 0) {
-            if (singleEvent != 0) {
+            if (singleEvent != kGAMEPATH_WORLDCIRCUIT) {
                 buildHeatRosters();
                 cGameModeHandler::pManager->iHeatNum = 1;
                 setHeatRoster();
@@ -718,7 +718,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
                 cGameModeHandler::pManager->Unknown84 = 1;
                 cGameModeHandler::pManager->iNextHeat = 3;
             }
-            if (race->getGamePath() == 0) {
+            if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
                 if (cGameModeMan::iRanking[human] == 0) {
                     if ((cGameModeHandler::pManager->iHeatNum < 2 &&
                          cGameModeMan::uiFinalScores[1] - cGameModeMan::uiFinalScores[0] > 600) ||
@@ -737,7 +737,7 @@ void cGMRaceHandler::raceFinish(int aiIndex)
             cGameModeHandler::pManager->iNextHeat = cGameModeHandler::pManager->iHeatNum;
             bHeat3Ready = bHeat2Ready = 1;
             SSXApp->Game->getAI()->getRider(aiIndex)->ShouldCelebrateAtFinish = 0;
-            if (race->getGamePath() == 0) {
+            if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
                 if (cGameModeHandler::pManager->iHeatNum < 2 ||
                     (cGameModeHandler::pManager->iHeatNum == 2 && cGameModeMan::iRanking[human] >= 4) ||
                     (cGameModeHandler::pManager->iHeatNum == 3 && cGameModeMan::iRanking[human] == 5)) {
@@ -1066,7 +1066,7 @@ void cGMRivalTimeHandler::init()
     cGameModeHandler::pManager->bIsLastHeat = true;
     cGameModeHandler::pManager->bAreResultsLocked = false;
     cleanRiderRanksTime(); // the slot after cleanRiderRanksPoints (the point handler calls that one)
-    if (race->getGamePath() == 2) {
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         cGameModeHandler::pManager->iNumberAI = 0;
         int first = players->getHumanRider(false);
         int second = players->getHumanRider(true);
@@ -1103,7 +1103,7 @@ void cGMRivalTimeHandler::raceFinish(int aiIndex)
     }
     if (SSXApp->getGame()->getAI()->isRaceFinished() && SSXApp->getGame()->getAI()->getRider(aiIndex)->isHuman()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getGamePath() == 2) {
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             cGameModeHandler::pManager->sortTimes(10);
             cGameModeHandler::pManager->bAreResultsLocked = true;
             int winner = 1;
@@ -1160,7 +1160,7 @@ void cGMRivalPointHandler::init()
     cGameModeHandler::pManager->bIsLastHeat = true;
     cGameModeHandler::pManager->bAreResultsLocked = false;
     cleanRiderRanksPoints();
-    if (race->getGamePath() == 2) {
+    if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
         cGameModeHandler::pManager->iNumberAI = 0;
         int first = players->getHumanRider(false);
         int second = players->getHumanRider(true);
@@ -1194,7 +1194,7 @@ void cGMRivalPointHandler::raceFinish(int aiIndex)
     }
     if (SSXApp->getGame()->getAI()->isRaceFinished()) {
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getGamePath() == 2) {
+        if (race->getGamePath() == kGAMEPATH_MULTIPLAYER) {
             cGameModeHandler::pManager->sortScores(2);
             cGameModeHandler::pManager->bAreResultsLocked = true;
             int winner = 1;

@@ -208,21 +208,21 @@ void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
     unsigned int hash = widget->getHashName();
     if (hash == GetHashValue32("0box")) {
         mpChecks[0] = widget;
-        if (mRadioMode == 0) {
+        if (mRadioMode == kRADIOMODE_RADIO) {
             static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
         } else {
             static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
         }
     } else if (hash == GetHashValue32("1box")) {
         mpChecks[2] = widget;
-        if (mRadioMode == 2) {
+        if (mRadioMode == kRADIOMODE_MOUNTAIN) {
             static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
         } else {
             static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
         }
     } else if (hash == GetHashValue32("2box")) {
         mpChecks[1] = widget;
-        if (mRadioMode == 1) {
+        if (mRadioMode == kRADIOMODE_REQUESTLINE) {
             static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
         } else {
             static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
@@ -230,14 +230,14 @@ void cFEStateAudioOptions::onWidgetCreate(cUIThing* widget)
     } else if (hash == GetHashValue32("2box")) {
         // retail tests "2box" twice; this branch never runs
         mpChecks[1] = widget;
-        if (mRadioMode == 1) {
+        if (mRadioMode == kRADIOMODE_REQUESTLINE) {
             static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
         } else {
             static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
         }
     } else if (hash == GetHashValue32("3box")) {
         mpChecks[3] = widget;
-        if (mRadioMode == 3) {
+        if (mRadioMode == kRADIOMODE_PLAYLIST) {
             static_cast<cUIIcon*>(widget)->setElement(mpCheckBox);
         } else {
             static_cast<cUIIcon*>(widget)->setElement(mpEmptyBox);
@@ -977,7 +977,7 @@ void cFEStateRequestLine::updateHelpText(int song)
         } else {
             cBENewRaceInterface* race =
                 static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-            if (race->getGamePath() == 0) {
+            if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_FAQRADIOBA"));
             } else {
                 mpHelpText->setUnicodeStringByID(GetHashValue32("kT_CMNHELPBuySongCTM"));

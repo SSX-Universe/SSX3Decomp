@@ -42,7 +42,7 @@ INCLUDE_ASM("main/gamestate", gotoNextState__10cGameState);
 
 void cGameState::gotoNextState()
 {
-    if (mNextState != 0) {
+    if (mNextState != kGFSM_Null) {
         mpGame->setState(mNextState, mStartupFlag, false);
     }
 }
@@ -121,7 +121,7 @@ INCLUDE_ASM("main/gamestate", __18cGFFinishlineState);
 #ifdef SKIP_ASM
 cGFFinishlineState::cGFFinishlineState()
 {
-    mNextState = 7;
+    mNextState = kGFSM_PostEvent;
     mSubState = 2;
     mShowEventResultsDelay = 0;
 }
@@ -225,7 +225,7 @@ void cGFFinishlineState::loseFocus()
     mSubState = 2;
     ScriptEngine->PlayNISList(keNISList_Main, true, false);
     ScriptEngine->DisallowNISListSkip(1);
-    mNextState = 7;
+    mNextState = kGFSM_PostEvent;
 }
 #endif
 
@@ -253,7 +253,7 @@ INCLUDE_ASM("main/gamestate", __18cGFEventStartState);
 #ifdef SKIP_ASM
 cGFEventStartState::cGFEventStartState()
 {
-    mNextState = 2;
+    mNextState = kGFSM_PreEvent;
     mSubState = keEventStartSubState_Complete;
     mPurgeCPURiders = false;
     mHasTransitionNIS = false;
@@ -457,7 +457,7 @@ void cGFEventStartState::loseFocus()
     cGameViewMan* views = SSXApp->getGame()->getViewMan();
     if (views->getNumView() == 1) {
         SSXApp->getGame()->getWorld()->enableStreamFocus(
-            static_cast<eStreamFocusID>(static_cast<int>(views->getView(0)->StreamFocusID == 0)), false);
+            static_cast<eStreamFocusID>(static_cast<int>(views->getView(0)->StreamFocusID == kStreamFocus_0)), false);
     }
 }
 #endif
@@ -558,7 +558,7 @@ void cGFGateState::update()
         return;
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGameMode() != 4) {
+    if (race->getGameMode() != kGAMEMODE_FREERIDE) {
         if (mpGame->getAI()->getCountdownTicksLeft() <= 0) {
             runScript(GetHashValue32("StartgateOpen"));
             cUIState* hud = mpGame->getUI()->getStateStack()->findState(GetHashValue32("hud"));
@@ -632,7 +632,7 @@ INCLUDE_ASM("main/gamestate", __18cGFTrackStartState);
 #ifdef SKIP_ASM
 cGFTrackStartState::cGFTrackStartState()
 {
-    mNextState = 4;
+    mNextState = kGFSM_Riding;
     mPreLoadState = 5;
     mPlayFirstTimeBCVideo = false;
     mPreLoadTicks = 0;
@@ -916,12 +916,12 @@ void cGFTrackStartState::loseFocus()
     mpGame->getReplay()->reset();
     mpGame->getReplay()->startRace();
     mPlayFirstTimeBCVideo = false;
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         cBENewPlayerInterface* player =
             static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
         player->setFirstTimeOnTrack(false, 0, race->getLocation()->locationID);
     }
-    if (race->getGameMode() == 5 || race->getGameMode() == 6) {
+    if (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameMode() == kGAMEMODE_PNTSCHALLENGE) {
         SSXApp->getGameManager()->riderCheckpointHit(0, 0);
     }
     // With one view, the stream focus that view's camera doesn't use is turned off.
@@ -929,7 +929,7 @@ void cGFTrackStartState::loseFocus()
     cGameViewMan* viewMan = game->getViewMan();
     if (viewMan->getNumView() == 1) {
         cCamera* camera = viewMan->getView(0);
-        game->getWorld()->enableStreamFocus(static_cast<eStreamFocusID>(static_cast<int>(camera->StreamFocusID == 0)), false);
+        game->getWorld()->enableStreamFocus(static_cast<eStreamFocusID>(static_cast<int>(camera->StreamFocusID == kStreamFocus_0)), false);
     }
 }
 #endif
@@ -988,7 +988,7 @@ void cGFNextHeatState::gainFocus(int startupFlag)
         SSXApp->getGame()->getAI()->prepareToPurgeComputerActors();
     }
     PlayTransport = false;
-    if (race->getGameMode() == 0) {
+    if (race->getGameMode() == kGAMEMODE_RACE) {
         PlayTransport = true;
         ScriptEngine->PlayTransportSequence(true, false);
     }
@@ -997,7 +997,7 @@ void cGFNextHeatState::gainFocus(int startupFlag)
     ScriptEngine->ReadyNISList(keNISList_Main);
     SSXApp->getGame()->getLoadIndicator()->Show(cBXLoadIndicator::keLoadIndicator_NextHeat);
     WaitTicks = 0;
-    CurrentNextHeatState = 0;
+    CurrentNextHeatState = NH_PURGING;
 }
 #endif
 
@@ -1013,31 +1013,31 @@ void cGFNextHeatState::update()
     cGame* game = SSXApp->getGame();
     cWorld* world = game->getWorld();
     eStreamFocusID focus =
-        static_cast<eStreamFocusID>(static_cast<int>(game->getViewMan()->getView(0)->StreamFocusID == 0));
+        static_cast<eStreamFocusID>(static_cast<int>(game->getViewMan()->getView(0)->StreamFocusID == kStreamFocus_0));
     switch (CurrentNextHeatState) {
-    case 0:
+    case NH_PURGING:
         if (game->getAI()->isReadyToPurgeComputerRiders()) {
             SSXApp->getGame()->getAI()->cleanupAfterRace();
             if (race->getAIRiders_Num() >= 2) {
                 SSXApp->getGame()->getAI()->cleanupActors();
             }
             SSXApp->getGame()->getAI()->initAIRiders();
-            CurrentNextHeatState = 1;
+            CurrentNextHeatState = NH_LOADINGAI;
         }
         break;
-    case 1:
+    case NH_LOADINGAI:
         if (game->getAI()->isAILoadedAndReady()) {
             SSXApp->getGame()->getAI()->resolveRace();
             mpGame->getAI()->ComputerRidersActive = true;
             world->enableStreamFocus(focus, true);
             t4Vector pos = SSXApp->getGame()->getAI()->getPlayer(0)->getEventStartPos();
             world->setStreamFocus(focus, pos, 45000.0f);
-            CurrentNextHeatState = 2;
+            CurrentNextHeatState = NH_READY;
         } else {
             SSXApp->getGame()->getAI()->loadRiders();
         }
         break;
-    case 2:
+    case NH_READY:
         if (PlayTransport) {
             t4Vector pos;
             float radius;
@@ -1145,7 +1145,7 @@ INCLUDE_ASM("main/gamestate", __18cGFUserSelectState);
 #ifdef SKIP_ASM
 cGFUserSelectState::cGFUserSelectState()
 {
-    mNextState = 4;
+    mNextState = kGFSM_Riding;
     mNextLocation = 23;
     mOverlayDone = false;
     mMode = keUserSelectMode_Lodge;
@@ -1225,7 +1225,7 @@ void cGFUserSelectState::update()
         } else if (mMode == keUserSelectMode_Transport) {
             bool isFreeride = false;
             cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-            bool isPeakLocation = race->getLocation()->locationID > 16;
+            bool isPeakLocation = race->getLocation()->locationID > kLOCATION_EBC3;
             if (isPeakLocation && race->getGameMode() == kGAMEMODE_FREERIDE) {
                 isFreeride = true;
             }
@@ -1365,7 +1365,7 @@ void cGFSectionLoadState::update()
     cGame* game = SSXApp->getGame();
     cWorld* world = game->getWorld();
     eStreamFocusID focus =
-        static_cast<eStreamFocusID>(static_cast<int>(game->getViewMan()->getView(0)->StreamFocusID == 0));
+        static_cast<eStreamFocusID>(static_cast<int>(game->getViewMan()->getView(0)->StreamFocusID == kStreamFocus_0));
     switch (mSubState) {
     case 0:
         if (sections->isLoaded(sections->mBELocationID)) {

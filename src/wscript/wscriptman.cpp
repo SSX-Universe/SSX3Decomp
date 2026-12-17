@@ -162,7 +162,7 @@ void cWScriptMan::setupMissions()
 {
     SSXApp->getGame()->getPlaybackMan()->purgeLocation();
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGameMode() == 4 && SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
+    if (race->getGameMode() == kGAMEMODE_FREERIDE && SSXApp->getGame()->getAI()->getNumPlayers() == 1) {
         int numSections = World->getNumSections();
         for (int section = 0; section < numSections; section++) {
             int numMissions = World->getNumMissionScripts(section);
@@ -939,7 +939,7 @@ int cWScriptMan::doMissionCmd(unsigned int missionId, int cmd, int being)
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (!always) {
-        if (race->getGameMode() != 4 || SSXApp->getGame()->getAI()->getNumPlayers() != 1) {
+        if (race->getGameMode() != kGAMEMODE_FREERIDE || SSXApp->getGame()->getAI()->getNumPlayers() != 1) {
             return 0;
         }
     }
@@ -1862,7 +1862,7 @@ void cCollectPool::collectInst(tResourceID* instIds, int count)
         }
         InstIds[NumInstIds] = *instIds;
         cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-        if (race->getGamePath() == 0) {
+        if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
             if (mission->isBitSet(0, NumInstIds, PoolId)) {
                 tInstanceRecord* instance = cWorld::getTheWorld()->getInstanceResource(*instIds);
                 if (instance->m_pActiveNode) {

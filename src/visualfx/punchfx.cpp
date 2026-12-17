@@ -51,9 +51,9 @@ void cPunchFX::update()
         }
     }
     // Unnamed punch animations: 0x146 and 0x147 whole-body, 0x143 and 0x144 on the punch sequencer.
-    if (bodyAnim == 0x146 || (punchAnim == 0x143 && hit)) {
+    if (bodyAnim == kAID_PunchTSCycle || (punchAnim == kAID_PunchTS && hit)) {
         bone = IsRidingFakie ? LHandSkelIndex : RHandSkelIndex;
-    } else if (bodyAnim == 0x147 || (punchAnim == 0x144 && hit)) {
+    } else if (bodyAnim == kAID_PunchHSCycle || (punchAnim == kAID_PunchHS && hit)) {
         bone = IsRidingFakie ? RHandSkelIndex : LHandSkelIndex;
     } else {
         mActive = 0;

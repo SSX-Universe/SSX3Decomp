@@ -99,7 +99,7 @@ void cSSXAudio::SetMusicMode(int mode)
             if (!(song >= 101 && song <= 103)) {
                 StartEventMusic(0, 0, -1, 0);
                 mInBigChallenge = 0;
-                mCurBigChallengeType = 0;
+                mCurBigChallengeType = kAT_None;
             }
         }
         break;

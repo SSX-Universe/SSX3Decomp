@@ -259,13 +259,13 @@ void cOVStateManager::gotoOverlay(eGFState state)
         mShowPeakPassOverlay = false;
         if (cBESaveInterface::bDoReplay) {
             overlay = 0x11;
-        } else if (gameMode == 4) {
+        } else if (gameMode == kGAMEMODE_FREERIDE) {
             setStatus(kOVSTATUS_EXIT);
         } else {
             setStatus(kOVSTATUS_IDLE);
-            if (gameEvent == 0) {
+            if (gameEvent == kGAMEEVENT_RACE) {
                 overlay = 8;
-            } else if (gamePath == 2) {
+            } else if (gamePath == kGAMEPATH_MULTIPLAYER) {
                 overlay = 0x15;
             } else if (static_cast<unsigned int>(gameEvent - 4) <= 7) {
                 overlay = 0x14;
@@ -276,7 +276,7 @@ void cOVStateManager::gotoOverlay(eGFState state)
         break;
     case kGFSM_PostEvent: {
         SSXApp->getBE()->getInterface(kInt_Network);
-        if (gameMode == 4) {
+        if (gameMode == kGAMEMODE_FREERIDE) {
             setStatus(kOVSTATUS_GOTOMAP);
             return;
         }
@@ -300,17 +300,17 @@ void cOVStateManager::gotoOverlay(eGFState state)
         }
         // Built up as values: retail tests each event with xori/beqz rather than a range check.
         bool autoReplay = false;
-        bool peakEvent = gameEvent == 6;
+        bool peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK1;
         if (!peakEvent) {
-            peakEvent = gameEvent == 7;
+            peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK2;
             if (!peakEvent) {
-                peakEvent = gameEvent == 8;
+                peakEvent = gameEvent == kGAMEEVENT_TIME_PEAK3;
                 if (!peakEvent) {
-                    peakEvent = gameEvent == 9;
+                    peakEvent = gameEvent == kGAMEEVENT_POINTS_PEAK1;
                     if (!peakEvent) {
-                        peakEvent = gameEvent == 10;
+                        peakEvent = gameEvent == kGAMEEVENT_POINTS_PEAK2;
                         if (!peakEvent) {
-                            autoReplay = gameEvent != 11;
+                            autoReplay = gameEvent != kGAMEEVENT_POINTS_PEAK3;
                         }
                     }
                 }
@@ -622,7 +622,7 @@ void cOVStateManager::openPauseMenu()
         triggerOverlay(kOVSTATE_PAUSE_COMPETE);
     } else if (SSXApp->Game->mCurrentStateID == 0xB) {
         triggerOverlay(kOVSTATE_PAUSE_SPOKE);
-    } else if (race->getGameMode() == 4) {
+    } else if (race->getGameMode() == kGAMEMODE_FREERIDE) {
         triggerOverlay(kOVSTATE_PAUSE_FREERIDE);
     } else {
         triggerOverlay(kOVSTATE_PAUSE_QUICKPLAY);
@@ -673,11 +673,11 @@ void cOVStateManager::triggerFinishOverlay()
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     eBEGameMode mode = race->getGameMode();
     eBEGamePath path = race->getGamePath();
-    if (mode == 0 || path == 2) {
+    if (mode == kGAMEMODE_RACE || path == kGAMEPATH_MULTIPLAYER) {
         triggerOverlay(kOVSTATE_Unknown473E00);
-    } else if ((mode >= 1 && mode <= 3) || mode == 6) {
+    } else if ((mode >= 1 && mode <= 3) || mode == kGAMEMODE_PNTSCHALLENGE) {
         triggerOverlay(kOVSTATE_Unknown473D28);
-    } else if (mode == 4) {
+    } else if (mode == kGAMEMODE_FREERIDE) {
         setStatus(kOVSTATUS_EXIT);
     } else {
         triggerOverlay(kOVSTATE_Unknown473E00);
@@ -707,8 +707,8 @@ void cOVStateManager::gotoNextOverlay()
     int gameEvent = race->getGameEvent();
     int heat = SSXApp->getGameManager()->iHeatNum;
     switch (state->mOVID) {
-    case 10:
-    case 11:
+    case kOVSTATE_HEAT_STANDINGS:
+    case kOVSTATE_FINAL_STANDINGS:
         switch (mMiscData) {
         case 3:
             SSXApp->Game->getReplay()->stopAutoReplay();
@@ -754,7 +754,7 @@ void cOVStateManager::gotoNextOverlay()
             break;
         }
         break;
-    case 15:
+    case kOVSTATE_TOPTIMES:
         if (mMiscData == 0x13) {
             triggerOverlay(kOVSTATE_SAVEOPTIONS);
         } else {
@@ -767,18 +767,18 @@ void cOVStateManager::gotoNextOverlay()
             }
         }
         break;
-    case 16:
+    case kOVSTATE_REWARDS:
         triggerOverlay(static_cast<tOVStateEnum>(getResultsOverlay(gameEvent, heat)));
         break;
-    case 8:
-    case 9:
-    case 20:
-    case 21:
+    case kOVSTATE_HEAT_PREEVENT:
+    case kOVSTATE_Unknown472778:
+    case kOVSTATE_Unknown4725C8:
+    case kOVSTATE_Unknown4726A0:
         mStatus = kOVSTATUS_EXIT;
         break;
-    case 35: // listed so the jump table reaches it, as retail's does
+    case kOVSTATE_Unknown473C50: // listed so the jump table reaches it, as retail's does
         break;
-    case 22:
+    case kOVSTATE_Unknown473ED8:
         switch (mMiscData) {
         case 2:
             SSXApp->Game->getReplay()->stopAutoReplay();
@@ -816,7 +816,7 @@ void cOVStateManager::update()
         mStatus = kOVSTATUS_IDLE;
         SSXApp->Game->getReplay()->stopAutoReplay();
         SSXApp->Game->mCurrentState->overlayDone();
-        if (state && SSXApp->Game->mCurrentStateID == 2 && static_cast<cOVState*>(state)->mOVID == 8) {
+        if (state && SSXApp->Game->mCurrentStateID == 2 && static_cast<cOVState*>(state)->mOVID == kOVSTATE_HEAT_PREEVENT) {
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->BE->getInterface(kInt_Network));
             if (network->getIsNetworkGame()) {
@@ -1066,7 +1066,7 @@ void cOVTemplate_Dialog::onWidgetEvent(cUIThing* widget, unsigned int event)
                     autoLoad = false;
                 }
                 cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-                if (race->getGamePath() != 0) {
+                if (race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
                     SSXApp->getGame()->exit(false);
                 } else if (autoLoad) {
                     cUIEngine* ui = SSXApp->getGame()->getUI();

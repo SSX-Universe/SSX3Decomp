@@ -253,7 +253,7 @@ INCLUDE_ASM("fe/ovstatepause", onUpdate__21cOVTemplate_PauseMenu);
 #ifdef SKIP_ASM
 void cOVTemplate_PauseMenu::onUpdate()
 {
-    if (mPauseMenuType == 1 || mPauseMenuType == 2 || mPauseMenuType == 4) {
+    if (mPauseMenuType == kOVSTATE_PAUSE_COMPETE || mPauseMenuType == kOVSTATE_PAUSE_BIGCHAL || mPauseMenuType == kOVSTATE_PAUSE_SPOKE) {
         if (getNumUnreadMessages() > 0) {
             mNewMailAlpha += mNewMailAlphaDiff;
             if (mNewMailAlpha >= 1.0f) {
@@ -483,7 +483,7 @@ void cOVState_PAUSE_COMPETE::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = gPauseCompeteMenu[i];
     }
-    mPauseMenuType = 1;
+    mPauseMenuType = kOVSTATE_PAUSE_COMPETE;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif
@@ -497,7 +497,7 @@ void cOVState_PAUSE_BIGCHAL::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = gPauseBigChallengeMenu[i];
     }
-    mPauseMenuType = 2;
+    mPauseMenuType = kOVSTATE_PAUSE_BIGCHAL;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif
@@ -511,7 +511,7 @@ void cOVState_PAUSE_FREERIDE::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = gPauseFreerideMenu[i];
     }
-    mPauseMenuType = 3;
+    mPauseMenuType = kOVSTATE_PAUSE_FREERIDE;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif
@@ -525,7 +525,7 @@ void cOVState_PAUSE_SPOKE::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = gPauseSpokeMenu[i];
     }
-    mPauseMenuType = 4;
+    mPauseMenuType = kOVSTATE_PAUSE_SPOKE;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif
@@ -539,7 +539,7 @@ void cOVState_PAUSE_QUICKPLAY::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = gQuickPlayMenu[i];
     }
-    mPauseMenuType = 5;
+    mPauseMenuType = kOVSTATE_PAUSE_QUICKPLAY;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif
@@ -560,7 +560,7 @@ void cOVState_PAUSE_ONLINE::onCreateScreen()
     for (int i = 0; i < mPauseMenuNumOptions; i++) {
         mPauseMenuOptions[i] = list[i];
     }
-    mPauseMenuType = 6;
+    mPauseMenuType = kOVSTATE_PAUSE_ONLINE;
     cOVTemplate_PauseMenu::onCreateScreen();
 }
 #endif

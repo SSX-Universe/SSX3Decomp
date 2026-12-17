@@ -122,7 +122,7 @@ bool cBoardTrailFX::shouldPlow()
             return false;
         }
     }
-    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == 0x16) {
+    if (RiderAnim->getCurrentAnimID(kSEQR_Body) == kAID_GetGoing) {
         if (RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(0)
             && !RiderAnim->getCurrentAnimSequence(kSEQR_Body)->isEventSet(1)) {
             return false;
@@ -214,7 +214,7 @@ void cBoardTrailFX::update()
         t4Vector back = boardPos - halfLength;
         float pressSide = 0.0f;
         t4Vector front = boardPos + halfLength;
-        if (PressMode != 0) {
+        if (PressMode != kPM_None) {
             int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);
             if (anim >= 23 && anim <= 30) {
                 pressSide = -1.0f;
