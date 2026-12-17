@@ -7,11 +7,11 @@
 // The leap days from year 0 through the end of year y.
 #define LEAPS_THRU_END_OF(y) ((y) / 4 - (y) / 100 + (y) / 400)
 
-extern const int D_004969E0[2][12]; // the days in each month, of a leap year and of a common year
-extern const unsigned char D_004963C0[256]; // the upper-case form of every character
+extern const int _TagField_aMonthDays[2][12]; // the days in each month, of a leap year and of a common year (descriptive name)
+extern const unsigned char _TagField_aUpper[256]; // the upper-case form of every character (descriptive name)
 // The high and low hex digit of every byte value (unnamed; see docs/unnamed_symbols.md).
-extern const unsigned char D_00495FC0[256];
-extern const unsigned char D_004960C0[256];
+extern const unsigned char _TagField_aHexEncodeHi[256]; // descriptive name
+extern const unsigned char _TagField_aHexEncodeLo[256]; // descriptive name
 
 INCLUDE_ASM("dirtysock/tags", _ParseNumber);
 #ifdef SKIP_ASM
@@ -54,7 +54,7 @@ struct tm* _SecsToTime(struct tm* time, unsigned long secs)
     time->tm_year = year - 1900;
     time->tm_yday = days;
     time->tm_mon = 0;
-    for (month = D_004969E0[yeardays & 1]; days >= *month; month++) {
+    for (month = _TagField_aMonthDays[yeardays & 1]; days >= *month; month++) {
         days -= *month;
         time->tm_mon++;
     }
@@ -127,7 +127,7 @@ char* _TagFieldNametag(char* message, char* buffer, char* key)
 INCLUDE_ASM("dirtysock/tags", _TagFieldInsert);
 #ifdef SKIP_ASM
 extern char _TagField_cDivider; // the field divider
-extern const unsigned char D_004964C0[256]; // the class of each name character: 0 none, 1 '=' and ':', else itself
+extern const unsigned char _TagField_aCharClass[256]; // the class of each name character: 0 none, 1 '=' and ':', else itself (descriptive name)
 
 // DirtySDK's _TagFieldInsert: puts the "name=value" term field into the record, over a term of the same name or at
 // the end; a name starting with '~' is only appended. Returns its length, 0 if it was there already, -1 on failure.
@@ -176,18 +176,18 @@ int _TagFieldInsert(char* record, int reclen, const char* field)
                 cursor++;
                 continue;
             }
-            if (D_004964C0[*cursor] == 1) {
+            if (_TagField_aCharClass[*cursor] == 1) {
                 end = cursor;
                 start = cursor;
                 break;
             }
-            recordClass = D_004964C0[*cursor];
-            fieldClass = D_004964C0[*field];
+            recordClass = _TagField_aCharClass[*cursor];
+            fieldClass = _TagField_aCharClass[*field];
             n = 0;
             while (recordClass == fieldClass && recordClass >= 2) {
                 n++;
-                recordClass = D_004964C0[cursor[n]];
-                fieldClass = D_004964C0[field[n]];
+                recordClass = _TagField_aCharClass[cursor[n]];
+                fieldClass = _TagField_aCharClass[field[n]];
             }
             if (recordClass + fieldClass == 2) {
                 end = cursor;
@@ -326,7 +326,7 @@ const char* TagFieldFind(const char* record, const char* name)
                 }
                 src = cursor - 1;
                 match = last;
-                while (src >= data && D_004963C0[*src] == D_004963C0[*match]) {
+                while (src >= data && _TagField_aUpper[*src] == _TagField_aUpper[*match]) {
                     if (match == key) {
                         if (src == data || src[-1] <= 0x20) {
                             return (const char*)(cursor + (((unsigned char)next == ' ') ? 2 : 1));
@@ -718,8 +718,8 @@ int TagFieldSetString(char* record, int reclen, const char* name, const char* va
     for (; *src != 0; src++) {
         if ((*src < 0x20) || (*src > 0x7E) || (*src == '=') || (*src == '"') || (*src == ':') || (*src == '%')) {
             *end++ = escape;
-            *end++ = D_00495FC0[*src];
-            *end++ = D_004960C0[*src];
+            *end++ = _TagField_aHexEncodeHi[*src];
+            *end++ = _TagField_aHexEncodeLo[*src];
         } else {
             *end++ = *src;
         }
@@ -743,8 +743,8 @@ int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, i
     char* end = _TagFieldNametag(record, data, name);
     *end++ = '$';
     while (length > 0) {
-        *end++ = D_00495FC0[*bytes];
-        *end++ = D_004960C0[*bytes];
+        *end++ = _TagField_aHexEncodeHi[*bytes];
+        *end++ = _TagField_aHexEncodeLo[*bytes];
         bytes++;
         length--;
     }
@@ -755,7 +755,7 @@ int TagFieldSetBinary(char* record, int reclen, char* name, const void* value, i
 
 INCLUDE_ASM("dirtysock/tags", TagFieldSetStructure);
 #ifdef SKIP_ASM
-extern const unsigned char D_004964C0[256]; // nonzero for the characters a string value keeps unescaped
+extern const unsigned char _TagField_aCharClass[256]; // nonzero for the characters a string value keeps unescaped (descriptive name)
 
 // DirtySock's TagFieldSetStructure: writes the structure that pattern describes as comma separated values (see
 // TagFieldGetStructure).
@@ -831,7 +831,7 @@ int TagFieldSetStructure(char* record, int reclen, const char* name, const void*
             digit = end;
             *end = 0;
             for (; val != 0; val >>= 4) {
-                *--digit = D_004960C0[val & 15];
+                *--digit = _TagField_aHexEncodeLo[val & 15];
             }
             if (out == digit) {
                 out = end;
@@ -845,12 +845,12 @@ int TagFieldSetStructure(char* record, int reclen, const char* name, const void*
         if (str != 0) {
             while (*str != 0) {
                 val = *str++;
-                if (D_004964C0[val] != 0) {
+                if (_TagField_aCharClass[val] != 0) {
                     *out++ = val;
                 } else {
                     *out++ = '%';
-                    *out++ = D_00495FC0[val];
-                    *out++ = D_004960C0[val];
+                    *out++ = _TagField_aHexEncodeHi[val];
+                    *out++ = _TagField_aHexEncodeLo[val];
                 }
             }
             *out++ = ',';
@@ -903,8 +903,8 @@ int TagFieldSetCrypt(char* record, int reclen, const char* name, const char* key
             k = keyBase;
         }
         cipher = (kc ^ ((mix << 3) | (mix >> 5))) & 0xFF;
-        *end++ = D_00495FC0[cipher];
-        *end++ = D_004960C0[cipher];
+        *end++ = _TagField_aHexEncodeHi[cipher];
+        *end++ = _TagField_aHexEncodeLo[cipher];
         plain = *cursor;
     }
     *end = 0;
@@ -1154,14 +1154,14 @@ int TagFieldGetNumber(const char* data, int defval)
 INCLUDE_ASM("dirtysock/tags", TagFieldGetFlags);
 #ifdef SKIP_ASM
 // Maps a flag letter to its bit (the inverse of the letters TagFieldSetFlags writes).
-extern int D_004965E0[];
+extern int _TagField_aFlagBits[]; // descriptive name
 
 int TagFieldGetFlags(const char* data, int defval)
 {
     if (data) {
         int flags = 0;
         int bit;
-        while ((bit = D_004965E0[*data]) != 0) {
+        while ((bit = _TagField_aFlagBits[*data]) != 0) {
             flags |= bit;
             data++;
         }
@@ -1213,8 +1213,8 @@ int TagFieldGetToken(const char* data, int defval)
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetDelim);
 #ifdef SKIP_ASM
-extern const unsigned char D_004961C0[256]; // the high and low half of a byte for each hex digit character
-extern const unsigned char D_004962C0[256];
+extern const unsigned char _TagField_aHexDecodeHi[256]; // the high and low half of a byte for each hex digit character (descriptive name)
+extern const unsigned char _TagField_aHexDecodeLo[256]; // descriptive name
 
 // DirtySock's TagFieldGetDelim: TagFieldGetString for the index'th item of a value split by delim.
 int TagFieldGetDelim(const char* data, char* buffer, int buflen, const char* defval, int index, int delim)
@@ -1277,7 +1277,7 @@ int TagFieldGetDelim(const char* data, char* buffer, int buflen, const char* def
             ++size;
         } else if (cursor[0] == '%' && cursor[1] >= ' ' && cursor[2] >= ' ') {
             ++size;
-            *buffer++ = D_004961C0[cursor[1]] | D_004962C0[cursor[2]];
+            *buffer++ = _TagField_aHexDecodeHi[cursor[1]] | _TagField_aHexDecodeLo[cursor[2]];
             cursor += 3;
         } else {
             ++size;
@@ -1291,8 +1291,8 @@ int TagFieldGetDelim(const char* data, char* buffer, int buflen, const char* def
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetString);
 #ifdef SKIP_ASM
-extern const unsigned char D_004961C0[256]; // the high and low half of a byte for each hex digit character
-extern const unsigned char D_004962C0[256];
+extern const unsigned char _TagField_aHexDecodeHi[256]; // the high and low half of a byte for each hex digit character (descriptive name)
+extern const unsigned char _TagField_aHexDecodeLo[256]; // descriptive name
 
 // DirtySock's TagFieldGetString: copies a field value (quoted or not, with %xx escapes) into buffer, or defval when
 // there is no field. With no buffer, returns the length.
@@ -1341,7 +1341,7 @@ int TagFieldGetString(const char* data, char* buffer, int buflen, const char* de
             ++size;
         } else if (cursor[0] == '%' && cursor[1] >= ' ' && cursor[2] >= ' ') {
             ++size;
-            *buffer++ = D_004961C0[cursor[1]] | D_004962C0[cursor[2]];
+            *buffer++ = _TagField_aHexDecodeHi[cursor[1]] | _TagField_aHexDecodeLo[cursor[2]];
             cursor += 3;
         } else {
             ++size;
@@ -1355,8 +1355,8 @@ int TagFieldGetString(const char* data, char* buffer, int buflen, const char* de
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetBinary);
 #ifdef SKIP_ASM
-extern const unsigned char D_004961C0[256]; // the high nibble each hex digit character stands for
-extern const unsigned char D_004962C0[256]; // the low nibble
+extern const unsigned char _TagField_aHexDecodeHi[256]; // the high nibble each hex digit character stands for (descriptive name)
+extern const unsigned char _TagField_aHexDecodeLo[256]; // the low nibble (descriptive name)
 
 // Reads a "$" hex field into buffer (at most buflen bytes); with no buffer, returns how many bytes it holds.
 // Returns -1 when the field is missing or not hex.
@@ -1381,7 +1381,7 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
     }
     src = (const unsigned char*)data + 1;
     for (count = 0; (count < buflen) && (src[0] >= '0') && (src[1] >= '0'); count++) {
-        *dst++ = D_004961C0[src[0]] | D_004962C0[src[1]];
+        *dst++ = _TagField_aHexDecodeHi[src[0]] | _TagField_aHexDecodeLo[src[1]];
         src += 2;
     }
     return count;
@@ -1391,8 +1391,8 @@ int TagFieldGetBinary(const char* data, void* buffer, int buflen)
 INCLUDE_ASM("dirtysock/tags", TagFieldGetStructure);
 #ifdef SKIP_ASM
 extern char D_004A4A90[]; // the empty string
-extern const unsigned char D_004961C0[256]; // the high and low half of a byte for each hex digit character
-extern const unsigned char D_004962C0[256];
+extern const unsigned char _TagField_aHexDecodeHi[256]; // the high and low half of a byte for each hex digit character (descriptive name)
+extern const unsigned char _TagField_aHexDecodeLo[256]; // descriptive name
 
 // DirtySock's TagFieldGetStructure: reads comma separated values into the structure that pattern describes ('a' skips,
 // 'b', 'w', 'l' are hex numbers, 's' a string; a count before a letter, '*' repeats). Returns the bytes covered.
@@ -1448,7 +1448,7 @@ int TagFieldGetStructure(const char* data, void* buf, int length, const char* pa
                 ++data;
             }
             for (value = 0; size > 0 && *data >= '0'; --size) {
-                value = (value << 4) | D_004962C0[*data++];
+                value = (value << 4) | _TagField_aHexDecodeLo[*data++];
             }
             if (size > 0 && *data == ',') {
                 ++data;
@@ -1471,7 +1471,7 @@ int TagFieldGetStructure(const char* data, void* buf, int length, const char* pa
         if (*pattern == 's' && count > 0) {
             for (size = 0; (*data >= '0' || *data == '%') && size + 1 < count; ++size) {
                 if (*data == '%') {
-                    out[size] = D_004961C0[data[1]] | D_004962C0[data[2]];
+                    out[size] = _TagField_aHexDecodeHi[data[1]] | _TagField_aHexDecodeLo[data[2]];
                     data += 3;
                 } else {
                     out[size] = *data++;
@@ -1536,15 +1536,15 @@ int TagFieldGetCrypt(const char* data, char* buffer, int buflen, const unsigned 
     k = base;
     prev = 0;
     for (; count < buflen && cursor[0] >= '0' && cursor[1] >= '0'; count++) {
-        unsigned int decoded = *k ^ (D_004961C0[cursor[0]] | D_004962C0[cursor[1]]);
+        unsigned int decoded = *k ^ (_TagField_aHexDecodeHi[cursor[0]] | _TagField_aHexDecodeLo[cursor[1]]);
         int hi;
         int lo;
         if (*++k == 0) {
             k = base;
         }
         *buffer++ = ((decoded << 5) | (decoded >> 3)) ^ prev;
-        hi = D_004961C0[cursor[0]];
-        lo = D_004962C0[cursor[1]];
+        hi = _TagField_aHexDecodeHi[cursor[0]];
+        lo = _TagField_aHexDecodeLo[cursor[1]];
         prev = lo | hi;
         cursor += 2;
     }
@@ -1555,7 +1555,7 @@ int TagFieldGetCrypt(const char* data, char* buffer, int buflen, const unsigned 
 
 INCLUDE_ASM("dirtysock/tags", TagFieldGetEpoch);
 #ifdef SKIP_ASM
-extern const unsigned char D_004962C0[256]; // the low half of a byte for each hex digit character
+extern const unsigned char _TagField_aHexDecodeLo[256]; // the low half of a byte for each hex digit character (descriptive name)
 
 // DirtySock's TagFieldGetEpoch: a time in seconds since 1970, from "$" hex, a number or "year.month.day h:m:s".
 // With nothing to parse it gives defval, or the current time.
@@ -1568,7 +1568,7 @@ int TagFieldGetEpoch(const char* data, int defval)
     if (data != 0) {
         if (*data == '$') {
             for (++data; *data >= '0'; ++data) {
-                result = (result << 4) | D_004962C0[*data];
+                result = (result << 4) | _TagField_aHexDecodeLo[*data];
             }
         } else if (*data >= '0' && *data <= '9') {
             const char* end = (const char*)_ParseNumber((const unsigned char*)data, &value);
@@ -1686,41 +1686,41 @@ int TagFieldGetPackedDate(const char* data, int* date, int* clock, int offset)
 }
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_00495FC0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aHexEncodeHi);
 #ifdef SKIP_ASM
-const unsigned char D_00495FC0[256] = {48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102};
+const unsigned char _TagField_aHexEncodeHi[256] = {48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 48, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 51, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 54, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 55, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 57, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 99, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 101, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102, 102}; // descriptive name
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_004960C0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aHexEncodeLo);
 #ifdef SKIP_ASM
-const unsigned char D_004960C0[256] = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102};
+const unsigned char _TagField_aHexEncodeLo[256] = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 97, 98, 99, 100, 101, 102}; // descriptive name
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_004961C0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aHexDecodeHi);
 #ifdef SKIP_ASM
-const unsigned char D_004961C0[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 0, 0, 0, 0, 0, 0, 0, 160, 176, 192, 208, 224, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 176, 192, 208, 224, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const unsigned char _TagField_aHexDecodeHi[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 0, 0, 0, 0, 0, 0, 0, 160, 176, 192, 208, 224, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 160, 176, 192, 208, 224, 240, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // descriptive name
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_004962C0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aHexDecodeLo);
 #ifdef SKIP_ASM
-const unsigned char D_004962C0[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const unsigned char _TagField_aHexDecodeLo[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // descriptive name
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_004963C0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aUpper);
 #ifdef SKIP_ASM
-const unsigned char D_004963C0[256] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255};
+const unsigned char _TagField_aUpper[256] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255}; // descriptive name
 #endif
 
-INCLUDE_RODATA("dirtysock/tags", D_004964C0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aCharClass);
 #ifdef SKIP_ASM
-const unsigned char D_004964C0[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 1, 0, 0, 1, 0, 0, 0, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 0, 0, 0, 0, 95, 0, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+const unsigned char _TagField_aCharClass[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 1, 0, 0, 1, 0, 0, 0, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 0, 0, 0, 0, 95, 0, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // descriptive name
 #endif
 
 INCLUDE_RODATA("dirtysock/tags", D_004965C0);
 
-INCLUDE_RODATA("dirtysock/tags", D_004965E0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aFlagBits);
 
-INCLUDE_RODATA("dirtysock/tags", D_004969E0);
+INCLUDE_RODATA("dirtysock/tags", _TagField_aMonthDays);
 
 INCLUDE_RODATA("dirtysock/tags", D_00496A40);
 
@@ -1741,11 +1741,11 @@ int TagFieldCmpString(const char* data, const char* string)
     quote1 = (*data == '"' || *data == '\'') ? *(const unsigned char*)data++ : 0;
     quote2 = (*string == '"' || *string == '\'') ? *(const unsigned char*)string++ : 0;
     do {
-        c1 = D_004963C0[*data++];
+        c1 = _TagField_aUpper[*data++];
         if (c1 == quote1 || (c1 < ' ' && quote1 == 0)) {
             c1 = 0;
         }
-        c2 = D_004963C0[*string++];
+        c2 = _TagField_aUpper[*string++];
         if (c2 == quote2 || (c2 < ' ' && quote2 == 0)) {
             c2 = 0;
         }

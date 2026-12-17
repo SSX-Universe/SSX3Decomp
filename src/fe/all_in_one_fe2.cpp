@@ -1266,7 +1266,7 @@ INCLUDE_RODATA("fe/all_in_one_fe2", D_00477048);
 
 INCLUDE_RODATA("fe/all_in_one_fe2", D_00477120);
 
-INCLUDE_RODATA("fe/all_in_one_fe2", D_004773F0);
+INCLUDE_RODATA("fe/all_in_one_fe2", gHUDSplitScreen);
 
 INCLUDE_RODATA("fe/all_in_one_fe2", D_00477480);
 

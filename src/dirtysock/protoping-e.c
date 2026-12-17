@@ -21,7 +21,7 @@ void InvalidDCache(void* start, void* end);
 int RpcElapsed(void);
 int ProtoPingResponseCB(int iArg0, int iArg1, int iArg2, int iArg3, int iArg4, int iArg5, int iArg6, int iResult,
                         volatile int* pOut);
-extern RpcCallT D_0051EEE8; // ProtoPingResponse's binding
+extern RpcCallT _ProtoPing_ResponseCall; // ProtoPingResponse's binding (descriptive name)
 
 INCLUDE_ASM("dirtysock/protoping-e", ProtoPingCreate);
 #ifdef SKIP_ASM
@@ -109,8 +109,8 @@ int ProtoPingResponse(ProtoPingRefT* ref, char* pData, int* pLength, ProtoPingRe
                 InvalidDCache(ref->pBuffer, ref->pBuffer + 0x7FF);
                 ref->iLength = -1;
             }
-            RpcBind(&D_0051EEE8, 'ping', 'resp');
-            RpcCall(&D_0051EEE8, 1, ref->iRef, 0, 0, 0, (int)ref->pBuffer, 0x800, (int)ProtoPingResponseCB,
+            RpcBind(&_ProtoPing_ResponseCall, 'ping', 'resp');
+            RpcCall(&_ProtoPing_ResponseCall, 1, ref->iRef, 0, 0, 0, (int)ref->pBuffer, 0x800, (int)ProtoPingResponseCB,
                     (int*)ref);
         }
     }

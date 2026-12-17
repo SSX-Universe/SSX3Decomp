@@ -18,9 +18,9 @@ typedef struct SocketLookupT {
     int iRef; // 0x58: the IOP side's lookup
 } SocketLookupT;
 
-extern RpcCallT D_0051F010; // _SocketLookupFree's binding
-extern RpcCallT D_0051F000; // _SocketLookupDone's binding
-extern RpcCallT D_0051F020; // _SocketLookup's binding
+extern RpcCallT _ProtoName_FreeCall; // _SocketLookupFree's binding (descriptive name)
+extern RpcCallT _ProtoName_DoneCall; // _SocketLookupDone's binding (descriptive name)
+extern RpcCallT _ProtoName_LookupCall; // _SocketLookup's binding (descriptive name)
 int _SocketLookupDone(HostentT* pHost);
 void _SocketLookupFree(HostentT* pHost);
 void* RpcAlloc(int size);
@@ -37,11 +37,11 @@ int _SocketLookupDone(HostentT* pHost)
     SocketLookupT* pLookup = (SocketLookupT*)pHost;
     int iRef = pLookup->iRef;
 
-    RpcBind(&D_0051F000, 'name', 'done');
-    RpcCall(&D_0051F000, 1, iRef, 0, 0, 0, 0, 0, 1, &pLookup->Host.done);
+    RpcBind(&_ProtoName_DoneCall, 'name', 'done');
+    RpcCall(&_ProtoName_DoneCall, 1, iRef, 0, 0, 0, 0, 0, 1, &pLookup->Host.done);
     if (pLookup->Host.done > 0) {
-        RpcBind(&D_0051F000, 'name', 'addr');
-        RpcCall(&D_0051F000, 1, iRef, 0, 0, 0, 0, 0, 1, (int*)&pLookup->Host.addr);
+        RpcBind(&_ProtoName_DoneCall, 'name', 'addr');
+        RpcCall(&_ProtoName_DoneCall, 1, iRef, 0, 0, 0, 0, 0, 1, (int*)&pLookup->Host.addr);
     }
     return pLookup->Host.done;
 }
@@ -54,8 +54,8 @@ void _SocketLookupFree(HostentT* pHost)
     SocketLookupT* pLookup = (SocketLookupT*)pHost;
     int iRef = pLookup->iRef;
 
-    RpcBind(&D_0051F010, 'name', 'free');
-    RpcCall(&D_0051F010, 1, iRef, 0, 0, 0, 0, 0, 0, 0);
+    RpcBind(&_ProtoName_FreeCall, 'name', 'free');
+    RpcCall(&_ProtoName_FreeCall, 1, iRef, 0, 0, 0, 0, 0, 0, 0);
     NetFree(pLookup);
 }
 #endif
@@ -71,8 +71,8 @@ HostentT* _SocketLookup(const char* pName, int iTimeout)
         memset(pLookup, 0, sizeof(SocketLookupT));
         pLookup->Host.Done = _SocketLookupDone;
         pLookup->Host.Free = _SocketLookupFree;
-        RpcBind(&D_0051F020, 'name', 'look');
-        RpcCall(&D_0051F020, 1, 0, iTimeout, (int)pName, -1, 0, 0, 1, &pLookup->iRef);
+        RpcBind(&_ProtoName_LookupCall, 'name', 'look');
+        RpcCall(&_ProtoName_LookupCall, 1, 0, iTimeout, (int)pName, -1, 0, 0, 1, &pLookup->iRef);
     }
     return &pLookup->Host;
 }

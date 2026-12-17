@@ -7,9 +7,9 @@
 #include "thread.h"
 
 // This unit's .data: the disc path prefix FILESYS_setcurrentpath recognises, and the next operation number (1 to
-// 0xFFFFF, unnamed).
+// 0xFFFFF; opcount, reserveop's static in the PSP build and filesys.cpp's in the MOH GC symbols).
 const char* hostroot[1] = { "cd:" };
-int D_00450C0C = 1;
+int opcount = 1;
 
 // The per-name size FILESYS_overhead adds 12 bytes to (unnamed global; 0x00450C5C).
 
@@ -933,9 +933,9 @@ FILEOPERATION_def* reserveop()
         if ((FILEOPTYPE)gFileDevice.oplist[i].op.sep.type == FOPTYPE_unused) {
             gFileDevice.oplist[i].op.sep.type = FOPTYPE_used;
             gFileDevice.oplist[i].op.sep.index = i;
-            gFileDevice.oplist[i].op.sep.count = D_00450C0C++;
-            if (D_00450C0C > 0xFFFFF) {
-                D_00450C0C = 1;
+            gFileDevice.oplist[i].op.sep.count = opcount++;
+            if (opcount > 0xFFFFF) {
+                opcount = 1;
             }
             break;
         }

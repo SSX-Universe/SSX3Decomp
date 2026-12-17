@@ -1196,7 +1196,7 @@ extern const tARGB kOppPointDiffBehindColour; // red, amber and green for the po
 extern const tARGB kOppPointDiffJustBehindColour;
 extern const tARGB kOppPointDiffAheadColour;
 extern const cOVStateHUD1P::tHUDDef gHUD1P[kHUD_Num]; // the one player HUD layout
-extern const cOVStateHUD1P::tHUDDef D_004773F0[kHUD_Num]; // the split screen HUD layout
+extern const cOVStateHUD1P::tHUDDef gHUDSplitScreen[kHUD_Num]; // the split screen HUD layout (descriptive name)
 
 // The race's AI (PSP name; a file-local helper there too).
 static inline cAI* AI()
@@ -1259,7 +1259,7 @@ void cOVStateHUD1P::onRender2D()
         wipeoutBar = &mWipeoutMeterConfig1P;
     } else {
         uberBar = &mBoostMeterConfig[1];
-        defs = D_004773F0;
+        defs = gHUDSplitScreen;
         wipeoutBar = &mWipeoutMeterConfig2P;
     }
     if (mRenderFlags & 0x20000) {

@@ -54,7 +54,6 @@ A `$gp` offset is relative to `gp = 0x004A30F0`. Negative offsets near `-0x4000`
 n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and their language numbers (`char[]`), indexed by file number in `cFELocale::addFile`.
 
 - `D_004A4A70` (char, dirtysock/tags): the tag field separator that TagFieldDivider swaps.
-- `D_00495FC0`, `D_004960C0` (unsigned char[256] each, dirtysock/tags): the high and low hex digit of every byte value; TagFieldSetBinary uses them.
 
 - `D_00459D70` (const char*[6], ai/riderhandler): the eMotionState names read by cRiderHandler::_getMotionStateName; a file-static array in the PSP build (0x18 bytes before ControlStateNames, no symbol).
 
@@ -91,7 +90,6 @@ n- `0x00441138`, `0x00441188`: the string table paths (`const char*[]`) and thei
 | 83 | `jtbl_00492240` | 0x00492240 | `cPS2TexMan::AddTexture` | Palette storage mode switch. |
 | 66 | `D_00479880` | 0x00479880 | `cLunoTable::set` | Hash chain allocation tag "cLunoTableEntry". |
 
-- `D_0045A2F8` (be/belibrary rodata): two {event, score table slot} pairs for each location 0-16, read by `cBELibrary::getScoreType`.
 
 ## `$gp`-relative globals and constants
 
@@ -902,8 +900,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - dirtysock/rpc-e: `D_004A5B04` (gp+0x2A14), volatile, set while _RpcThread sleeps.
 - dirtysock/cryptssc2: `D_004A4B9C` (gp+0x1AAC), set once the shared SSC2 state `D_0051EEF8` has been keyed from `D_00497008`; `D_00497018` is the second key CryptSSC2StringEncrypt mixes in.
 - dirtysock/cryptmd5: `D_004A4B98` (gp+0x1AA8), pointer to the hex digit string CryptMD5Final writes with.
-- dirtysock/protoname-e: `D_0051F000`, `D_0051F010`, `D_0051F020`, the RpcCallT bindings of _SocketLookupDone, _SocketLookupFree and _SocketLookup (probably function statics).
-- dirtysock/protoping-e: `D_0051EEE8`, ProtoPingResponse's RpcCallT binding.
 - dirtysock/rpc-e: `D_004A5B00` (gp+0x2A10), volatile, set while RpcDone waits on the queue semaphore.
 - dirtysock/tags: `LobbyTime`, returns 0; TagFieldSetEpoch calls it for the current time when given 0 (a stubbed-out clock, DirtySock's time call).
 - online/lobbyman (uncalled members, argument types from the registers): `LobbyMan::cancelAuthentication()` cancels the pending request in state 8; `LobbyMan::requestOnlineStatus(const char*)` sends an 'onln' request for a persona with onchallengeresponse as the callback; `LobbyMan::challengePlayer(int, int)` challenges the player at an index; `BuddyMan::hasMessageFrom(const cBXString&)` is true when there is any message (it compares the first sender but ignores the result).
@@ -950,7 +946,6 @@ No symbol table has names for these (config/symbol_addrs.txt, the PSP map and Ju
 - `D_00442998` (main/loadscreens .data, after kLoadScreenLocationPictureNames) and `D_00445E60` (wscript/wscriptfunc .data, after GetScriptSectionMode's sModes `D_00445E40`): int tables that no code references (32 entries of 0..6 and -1; {0x3C, 0x3D, 0x3E, 0}). Defined in their units as data; no PSP or July 17 name found.
 - `D_004A0FD8` (ai/ridermetrix .sdata): the string "Air", gStrTrickNameLand[1]. It is a named char array, not a literal, because ai/ai's `D_00459D70` (.rodata, next to ControlStateNames, unreferenced by code) points at it too: both units were one ai unity unit in retail, sharing the literal. Name it with D_00459D70 once that table is known.
 - `D_00450D78` (realcore/system/cmn/realexit .data, `int[10]`): ten zero words after exitfunctions; nothing in the game reads them.
-- `D_00450C40` (realcore/file/ps2/filedev .data, -1): the host file descriptor FILEDEV_readexec last read (with hostreadpos); FILEDEV_close resets it.
 - `D_00450C54` (realcore/file/ps2/filedev .data): the word after hostdevice; nothing reads it.
 - `D_00450DF0`, `D_00450DF4` (realcore/system/cmn/timer .data): two zero words after timerlastelapsed; nothing reads them.
 - `D_00497550` (tagfile/tagfile): 12-byte empty tag header. TagFileAlloc and _TagFileDestroyTag copy it to the reserved area before the payload. _TagFileGetReservedArea checks it before a write.
