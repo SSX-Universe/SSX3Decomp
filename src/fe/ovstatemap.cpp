@@ -602,8 +602,9 @@ static inline bool isFreerideMode(int mode)
     return mode == kGAMEMODE_FREERIDE;
 }
 
-// 99.50%: the order of two sprintf argument moves and one nop in a struct-copy loop differ. See
-// docs/problematic_functions.md. The peak and goal cases end in `return 0` as in the PSP build.
+// 99.71%: only one nop before the backward branch of an unaligned struct-copy loop differs (the EE assembler's
+// short-loop padding, see docs/problematic_functions.md). The peak and goal cases end in `return 0`, and case 7's
+// goal menu sets its index with an `if` as in the PSP build.
 // Widget events: 5 selects, 6 goes back, 7 toggles the info panel, 1 and 2 highlight and unhighlight. Game state
 // 0xE is the cGFUserSelectState; game mode 4 and event 12 are the free ride the map returns to (raw PS2 values).
 // cBENewRaceInterface::setNextLocationID and cBERules::reset are written out: retail inlines them here although
@@ -840,7 +841,10 @@ int cUITemplate_MAP::onWidgetEvent(cUIThing* widget, unsigned int event)
             char name[32];
             sprintf(name, "SPG_Peak%dGoals", mPeak + 1);
             cUIMenu* menu = static_cast<cUIMenu*>(mpScreen->getObjectByHashName(GetHashValue32(name)));
-            unsigned char index = menu ? menu->getSelectedIndex() : 0;
+            unsigned char index = 0;
+            if (menu) {
+                index = menu->getSelectedIndex();
+            }
             if (index != 3) {
                 setShowInfo(!mShowInfo);
                 sound->playSound(6);
