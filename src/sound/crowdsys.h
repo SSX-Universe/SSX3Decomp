@@ -41,7 +41,7 @@ class cSndPlayOpts;
 // One of an instance's three sounds at 0xE0 (no source name), shared by the slots that play it. Size 0x30.
 struct tCrowdEntry {
     tCrowdEntry() {}
-    /* 0x00 */ int Unknown00; // the sound id it plays (AddSound's last argument), -1 when free
+    /* 0x00 */ int mSound; // descriptive name: the sound id it plays (AddSound's last argument), -1 when free
     /* 0x04 */ int mHandle;   // the bank monitor handle, -1 when stopped
     /* 0x08 */ int mRefCount; // how many slots use it
     /* 0x0C */ char Unknown0C[0x4];
@@ -53,7 +53,7 @@ struct tCrowdEntry {
 // One of an instance's fifteen sound slots (no source name). Size 0xC.
 struct tCrowdSlot {
     /* 0x0 */ const t4Vector* mPosition; // the play options' position; non-null while the slot is in use
-    /* 0x4 */ int Unknown4;              // the play options' volume
+    /* 0x4 */ int mVolume;              // descriptive name: the play options' volume
     /* 0x8 */ tCrowdEntry* mSound;
 };
 
@@ -67,7 +67,7 @@ struct tCrowdInstance {
     void Update(); // descriptive name
     // Starts a sound with the current play options; returns its slot, or -1.
     int AddSound(cSndPlayOpts& opts, int sound); // descriptive name
-    void SetSlotVolume(int slot, int value); // sets an active slot's Unknown4
+    void SetSlotVolume(int slot, int value); // sets an active slot's mVolume
     void StopSlot(int slot, float fadeTime); // stops one slot
     void StopAll(float fadeTime);           // stops every active slot
     void PlayTrick(int intensity); // descriptive name
@@ -76,7 +76,7 @@ struct tCrowdInstance {
     void StopAnticipate(); // descriptive name
     void StopSwell(); // stops the sound in mHandle
 
-    /* 0x000 */ int Unknown000;
+    /* 0x000 */ int mViewport; // descriptive name: the play options' viewport (-1 until a sound plays)
     /* 0x010 */ t4Vector mPosition;
     /* 0x020 */ tCrowdSlot mSlots[15];
     /* 0x0D4 */ int mNumActive;
@@ -89,8 +89,8 @@ struct tCrowdInstance {
     /* 0x17C */ float* mVolControl;
     /* 0x180 */ int mState;
     /* 0x184 */ int mIntensity;
-    /* 0x188 */ float Unknown188; // the swell's time left; capped at 0.25 when the sound is stopped
-    /* 0x18C */ int Unknown18C;
+    /* 0x188 */ float mSwellTime; // descriptive name: the swell's time left; capped at 0.25 when the sound is stopped
+    /* 0x18C */ int mLevel; // descriptive name: the crowd level (GetCrowdTrickLevel's; PlayTrick and PlayFall set it from their intensity)
 };
 
 // The crowd sound system: a cMidiSys (constructor func_002A69A0, which builds cMidiSys at 0 and, when
@@ -134,7 +134,7 @@ public:
     void CROWD_PlayFall(int intensity, int instance); // descriptive name
     void CROWD_StartAnticipate(int instance); // descriptive name
     void CROWD_StopAnticipate(int instance); // descriptive name
-    // An instance's crowd intensity (its Unknown18C), or 0 past the last one; the 2D crowd manager uses it as its
+    // An instance's crowd intensity (its mLevel), or 0 past the last one; the 2D crowd manager uses it as its
     // level (unnamed).
     int GetInstanceIntensity(int instance);
     void MIDI_Open(int bank, char* data); // in sound/midisys

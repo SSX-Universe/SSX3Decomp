@@ -544,8 +544,8 @@ cDebugMenuScreen::cDebugMenuScreen()
     cBENetworkInterface::networkOpt.iPort = 3658;
     cBENetworkInterface::networkOpt.bIsHost = false;
     network->submit();
-    Unknown8C44 = 0;
-    Unknown8C34 = 0;
+    CurrentNetMode = 0;
+    CurrentPlayList = 0;
     CurrentBack = -1;
     cBENewPlayerInterface* newPlayer = static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer));
     newPlayer->setPlayerCtrlID(0, 0);
@@ -553,7 +553,7 @@ cDebugMenuScreen::cDebugMenuScreen()
     CurrentChar = 2;
     newPlayer->setPlayerCharID(0, CurrentChar);
     CurrentMap = newPlayer->getControllerMapping(0);
-    cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
+    cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
     newPlayer->submit();
     newRace->submit();
 }
@@ -890,20 +890,20 @@ void cDebugMenuScreen::update()
             break;
         case 11:
             if (key == 3) {
-                Unknown8C34 = (Unknown8C34 + 1) % cAudioInterface::bxAudio()->mNumPlayLists;
-                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
+                CurrentPlayList = (CurrentPlayList + 1) % cAudioInterface::bxAudio()->mNumPlayLists;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
             } else if (key == 2) {
                 int count = cAudioInterface::bxAudio()->mNumPlayLists;
-                Unknown8C34 = (Unknown8C34 + count - 1) % cAudioInterface::bxAudio()->mNumPlayLists;
-                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
+                CurrentPlayList = (CurrentPlayList + count - 1) % cAudioInterface::bxAudio()->mNumPlayLists;
+                cAudioInterface::bxAudio()->SetActivePlayList(cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
             }
             break;
         case 12: {
             if (key == 6) {
-                if (Unknown8C44 == 3) {
+                if (CurrentNetMode == 3) {
                     launchNetGui();
                 }
-                if (Unknown8C44 == 4) {
+                if (CurrentNetMode == 4) {
                     runDnasAuth();
                 }
             }
@@ -911,29 +911,29 @@ void cDebugMenuScreen::update()
                 return;
             }
             if (key == 3) {
-                Unknown8C44++;
-                if (cCommSystem::mNumNetConn <= 0 && (Unknown8C44 == 1 || Unknown8C44 == 2)) {
-                    Unknown8C44 = 3;
+                CurrentNetMode++;
+                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
+                    CurrentNetMode = 3;
                 }
             } else if (key == 2) {
-                Unknown8C44--;
-                if (cCommSystem::mNumNetConn <= 0 && (Unknown8C44 == 1 || Unknown8C44 == 2)) {
-                    Unknown8C44 = 0;
+                CurrentNetMode--;
+                if (cCommSystem::mNumNetConn <= 0 && (CurrentNetMode == 1 || CurrentNetMode == 2)) {
+                    CurrentNetMode = 0;
                 }
             }
-            if (Unknown8C44 > 4) {
-                Unknown8C44 = 0;
+            if (CurrentNetMode > 4) {
+                CurrentNetMode = 0;
             }
-            if (Unknown8C44 < 0) {
-                Unknown8C44 = 4;
+            if (CurrentNetMode < 0) {
+                CurrentNetMode = 4;
             }
             cBENetworkInterface* network =
                 static_cast<cBENetworkInterface*>(SSXApp->getBE()->getInterface(kInt_Network));
-            cBENetworkInterface::networkOpt.bIsNetworkGame = debugNetOn(Unknown8C44);
-            cBENetworkInterface::networkOpt.bIsHost = Unknown8C44 == 1;
+            cBENetworkInterface::networkOpt.bIsNetworkGame = debugNetOn(CurrentNetMode);
+            cBENetworkInterface::networkOpt.bIsHost = CurrentNetMode == 1;
             network->submit();
-            if (Unknown8C44 != 0) {
-                if (Unknown8C44 != 3) {
+            if (CurrentNetMode != 0) {
+                if (CurrentNetMode != 3) {
                     if (debugCommIdle(cCommSystem::mCommSystem)) {
                         cCommSystem::mCommSystem->netConnConnect(0);
                         while (debugCommBusy(cCommSystem::mCommSystem)) {
@@ -1056,7 +1056,7 @@ void cDebugMenuScreen::draw()
 
         font->setColor(SelectedItem == 11 ? selected : normal);
         font->text(60.0f, y, "Playlist: ");
-        font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->mPlayListNames[Unknown8C34]);
+        font->righttextf(580.0f, y, "%s", cAudioInterface::bxAudio()->mPlayListNames[CurrentPlayList]);
         y += lineHeight;
 
         unsigned int address = 0;
@@ -1072,7 +1072,7 @@ void cDebugMenuScreen::draw()
             font->setColor(SelectedItem == 12 ? selected : disabled);
         }
         font->textf(60.0f, y, "Network: %s", ip);
-        font->righttextf(580.0f, y, "%s", netModes[Unknown8C44]);
+        font->righttextf(580.0f, y, "%s", netModes[CurrentNetMode]);
         y += lineHeight;
         y += 5.0f;
 
@@ -1226,7 +1226,7 @@ void dispatchLobbyEvent(LobbyMan* lobby, online::Event* event)
 INCLUDE_ASM("fe/debugfe", __17cDebugLobbyScreen);
 #ifdef SKIP_ASM
 cDebugLobbyScreen::cDebugLobbyScreen()
-    : Unknown0004(0),
+    : LobbyState(0),
       mAccountMenu(OnCreate(this), OnLogin(this)),
       mPersonaMenu(OnSelectPersona(this), OnCreatePersona(this), OnDeletePersona(this)),
       mLobbyMenu(OnSelectRoom(this)),
@@ -1281,10 +1281,10 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
     case 0x115:
         closeMenus(&MenuSys);
         if (SSXApp->AutoLobby) {
-            Unknown0004 = 0;
+            LobbyState = 0;
             break;
         }
-        Unknown0004 = 0x13;
+        LobbyState = 0x13;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 0x102:
@@ -1295,26 +1295,26 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
             LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(SSXApp->UserName);
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
-            Unknown0004 = 5;
+            LobbyState = 5;
         } else {
-            Unknown0004 = 3;
+            LobbyState = 3;
             MenuSys.pushMenu(&mAccountMenu);
         }
         break;
     case 0xCB:
-        Unknown0004 = 5;
-        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
-        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
+        LobbyState = 5;
+        LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(UserName);
+        LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Password);
         LobbyMan::mLobbyMan->authenticate();
         break;
     case 0xD4:
         if (SSXApp->AutoLobby) {
-            Unknown0004 = 7;
+            LobbyState = 7;
             LobbyMan::mLobbyMan->selectPersona(0);
         } else {
             mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
             MenuSys.pushMenu(&mPersonaMenu);
-            Unknown0004 = 6;
+            LobbyState = 6;
         }
         break;
     case 0xDA:
@@ -1322,46 +1322,46 @@ void cDebugLobbyScreen::onLobbyEvent(online::Event* event)
             for (int i = 0; i < LobbyMan::mLobbyMan->getRoomCount(); i++) {
                 if (strcmp(LobbyMan::mLobbyMan->getRoomName(i), "A.West") == 0) {
                     LobbyMan::mLobbyMan->joinRoom(i, 0);
-                    Unknown0004 = 0xB;
+                    LobbyState = 0xB;
                 }
             }
         } else {
             MenuSys.pushMenu(&mLobbyMenu);
-            Unknown0004 = 0xA;
+            LobbyState = 0xA;
         }
         break;
     case 0xD6:
     case 0xD8:
         mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
         MenuSys.pushMenu(&mPersonaMenu);
-        Unknown0004 = 6;
+        LobbyState = 6;
         break;
     case 0xDC:
         if (LobbyMan::mLobbyMan->isInRoom()) {
             MenuSys.pushMenu(&mRoomMenu);
-            Unknown0004 = 0xC;
+            LobbyState = 0xC;
         } else {
             MenuSys.pushMenu(&mLobbyMenu);
-            Unknown0004 = 0xA;
+            LobbyState = 0xA;
         }
         break;
     case 0xED:
     case 0xF0:
     case 0xF1:
-        Unknown0004 = 0x11;
+        LobbyState = 0x11;
         closeMenus(&MenuSys);
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 0xEF:
         startNetworkRace();
-        Unknown0004 = 0x10;
+        LobbyState = 0x10;
         break;
     case 0xEC:
-        if (Unknown0004 == 0xC) {
+        if (LobbyState == 0xC) {
             closeMenus(&MenuSys);
-            Unknown0004 = 0xF;
-            Unknown1C0C = static_cast<tChallengeEvent*>(event)->Player;
-            mChallengeMenu.NameItem.Caption = Unknown1C0C;
+            LobbyState = 0xF;
+            Challenger = static_cast<tChallengeEvent*>(event)->Player;
+            mChallengeMenu.NameItem.Caption = Challenger;
             MenuSys.pushMenu(&mChallengeMenu);
         } else {
             LobbyMan::mLobbyMan->declineChallenge(static_cast<tChallengeEvent*>(event)->Player);
@@ -1375,14 +1375,14 @@ INCLUDE_ASM("fe/debugfe", onLobbyResult__17cDebugLobbyScreeni);
 #ifdef SKIP_ASM
 void cDebugLobbyScreen::onLobbyResult(int result)
 {
-    Unknown1C14 = result;
-    switch (Unknown0004) {
+    LastResult = result;
+    switch (LobbyState) {
     case 2:
-        Unknown0004 = 0x12;
+        LobbyState = 0x12;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 4:
-        Unknown0004 = 0x14;
+        LobbyState = 0x14;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 5:
@@ -1391,28 +1391,28 @@ void cDebugLobbyScreen::onLobbyResult(int result)
             LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(SSXApp->Password);
             LobbyMan::mLobbyMan->authenticate();
         } else {
-            Unknown0004 = 0x15;
+            LobbyState = 0x15;
             MenuSys.pushMenu(&mContinueMenu);
         }
         break;
     case 7:
-        Unknown0004 = 0x16;
+        LobbyState = 0x16;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 8:
-        Unknown0004 = 0x16;
+        LobbyState = 0x16;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 9:
-        Unknown0004 = 0x16;
+        LobbyState = 0x16;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 11:
-        Unknown0004 = 0x17;
+        LobbyState = 0x17;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     case 13:
-        Unknown0004 = 0x18;
+        LobbyState = 0x18;
         MenuSys.pushMenu(&mContinueMenu);
         break;
     }
@@ -1431,18 +1431,18 @@ void cDebugLobbyScreen::updateConnect()
 {
     int page;
     do {
-        page = Unknown0004;
+        page = LobbyState;
         switch (page) {
         case 0:
             if (netConnIdle(cCommSystem::mCommSystem)) {
                 cCommSystem::mCommSystem->netConnConnect(0);
             }
-            Unknown0004 = 1;
+            LobbyState = 1;
             break;
         case 1:
             if (cCommSystem::mCommSystem->mNetConnState != 3 && cCommSystem::mCommSystem->mNetConnState != 4) {
                 LobbyMan::mLobbyMan->connect(0);
-                Unknown0004 = 2;
+                LobbyState = 2;
             }
             break;
         case 13:
@@ -1452,45 +1452,45 @@ void cDebugLobbyScreen::updateConnect()
             break;
         case 17:
             if (!MenuSys.isActive()) {
-                Unknown0004 = 0xC;
+                LobbyState = 0xC;
                 MenuSys.pushMenu(&mRoomMenu);
             }
             break;
         case 24:
             if (!MenuSys.isActive()) {
                 MenuSys.pushMenu(&mRoomMenu);
-                Unknown0004 = 0xC;
+                LobbyState = 0xC;
             }
             break;
         case 21:
             if (!MenuSys.isActive()) {
-                Unknown0004 = 3;
+                LobbyState = 3;
                 MenuSys.pushMenu(&mAccountMenu);
             }
             break;
         case 20:
             if (!MenuSys.isActive()) {
-                Unknown0004 = 3;
+                LobbyState = 3;
                 MenuSys.pushMenu(&mAccountMenu);
             }
             break;
         case 18:
         case 19:
             if (!MenuSys.isActive()) {
-                Unknown0004 = 0;
+                LobbyState = 0;
             }
             break;
         case 22:
             if (!MenuSys.isActive()) {
                 mPersonaMenu.setpersonas(LobbyMan::mLobbyMan);
                 MenuSys.pushMenu(&mPersonaMenu);
-                Unknown0004 = 6;
+                LobbyState = 6;
             }
             break;
         case 23:
             if (!MenuSys.isActive()) {
                 MenuSys.pushMenu(&mLobbyMenu);
-                Unknown0004 = 0xA;
+                LobbyState = 0xA;
             }
             break;
         case 15:
@@ -1513,7 +1513,7 @@ void cDebugLobbyScreen::updateConnect()
             if (!MenuSys.MenuDepth) {
                 int room = -1; // the argument is a room index (-1: the default room); see lobbyman.h
                 LobbyMan::mLobbyMan->joinRoom(room, 0);
-                Unknown0004 = 0xB;
+                LobbyState = 0xB;
             } else {
                 mRoomMenu.updateusers(LobbyMan::mLobbyMan);
             }
@@ -1525,13 +1525,13 @@ void cDebugLobbyScreen::updateConnect()
             break;
         case 14:
             if (!MenuSys.MenuDepth) {
-                Unknown0004 = 0xC;
+                LobbyState = 0xC;
                 MenuSys.pushMenu(&mRoomMenu);
             }
             break;
         case 16:
-            if (cCommSystem::mCommSystem->isChannelConnected(Unknown1C10)) {
-                cGameComm::construct(Unknown1C10, LobbyMan::mLobbyMan->UnknownB4);
+            if (cCommSystem::mCommSystem->isChannelConnected(RaceChannel)) {
+                cGameComm::construct(RaceChannel, LobbyMan::mLobbyMan->UnknownB4);
                 SSXApp->setNextModule(new ("cPreGameLoadScreen", 0x100, 0) cPreGameLoadScreen);
                 unsigned int address;
                 cCommSystem::mCommSystem->netConnLocalAddr(&address);
@@ -1540,7 +1540,7 @@ void cDebugLobbyScreen::updateConnect()
             }
             break;
         }
-    } while (Unknown0004 != page);
+    } while (LobbyState != page);
 }
 #endif
 
@@ -1577,9 +1577,9 @@ void cDebugLobbyScreen::startNetworkRace()
     }
     char host[256];
     sprintf(host, "%d.%d.%d.%d", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
-    Unknown1C10 = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort,
+    RaceChannel = cCommSystem::mCommSystem->openDSockChannel(host, cBENetworkInterface::networkOpt.iPort,
                                                               cBENetworkInterface::networkOpt.bIsHost);
-    Unknown0004 = 0x10;
+    LobbyState = 0x10;
 }
 #endif
 
@@ -1591,9 +1591,9 @@ void cDebugLobbyScreen::createAccount(const char* first, const char* second)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown1C04 = first;
-    Unknown1C08 = second;
-    Unknown0004 = 4;
+    UserName = first;
+    Password = second;
+    LobbyState = 4;
     tNetAccount* account = &LobbyMan::mLobbyMan->Unknown260;
     account->Name = first;
     account->Password = second;
@@ -1617,11 +1617,11 @@ void cDebugLobbyScreen::login(const char* first, const char* second)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown1C04 = first;
-    Unknown1C08 = second;
-    Unknown0004 = 5;
-    LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(Unknown1C04);
-    LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Unknown1C08);
+    UserName = first;
+    Password = second;
+    LobbyState = 5;
+    LobbyMan::mLobbyMan->Unknown48 = static_cast<const char*>(UserName);
+    LobbyMan::mLobbyMan->Unknown4C = static_cast<const char*>(Password);
     LobbyMan::mLobbyMan->authenticate();
 }
 #endif
@@ -1634,7 +1634,7 @@ void cDebugLobbyScreen::createPersona(const char* name)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 8;
+    LobbyState = 8;
     LobbyMan::mLobbyMan->createPersona(name);
 }
 #endif
@@ -1647,7 +1647,7 @@ void cDebugLobbyScreen::deletePersona(int id)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 9;
+    LobbyState = 9;
     LobbyMan::mLobbyMan->deletePersona(id);
 }
 #endif
@@ -1660,7 +1660,7 @@ void cDebugLobbyScreen::selectPersona(int id)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 7;
+    LobbyState = 7;
     LobbyMan::mLobbyMan->selectPersona(id);
 }
 #endif
@@ -1673,7 +1673,7 @@ void cDebugLobbyScreen::joinRoom(const char* room)
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 11;
+    LobbyState = 11;
     LobbyMan::mLobbyMan->joinRoom(reinterpret_cast<int>(room), 0);
 }
 #endif
@@ -1686,7 +1686,7 @@ void cDebugLobbyScreen::closeLobbyMenus()
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 13;
+    LobbyState = 13;
 }
 #endif
 
@@ -1698,7 +1698,7 @@ void cDebugLobbyScreen::openChatMenu()
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 14;
+    LobbyState = 14;
     MenuSys.pushMenu(&mChatMenu);
 }
 #endif
@@ -1712,7 +1712,7 @@ void cDebugLobbyScreen::sendChat(const char* message)
         menus->popMenu();
     }
     MenuSys.pushMenu(&mRoomMenu);
-    Unknown0004 = 12;
+    LobbyState = 12;
     LobbyMan::mLobbyMan->sendChat(message);
 }
 #endif
@@ -1725,8 +1725,8 @@ void cDebugLobbyScreen::acceptChallenge()
     while (menus->MenuDepth) {
         menus->popMenu();
     }
-    Unknown0004 = 13;
-    LobbyMan::mLobbyMan->acceptChallenge(Unknown1C0C, 0);
+    LobbyState = 13;
+    LobbyMan::mLobbyMan->acceptChallenge(Challenger, 0);
 }
 #endif
 
@@ -1739,8 +1739,8 @@ void cDebugLobbyScreen::declineChallenge()
         menus->popMenu();
     }
     MenuSys.pushMenu(&mRoomMenu);
-    Unknown0004 = 12;
-    LobbyMan::mLobbyMan->declineChallenge(Unknown1C0C);
+    LobbyState = 12;
+    LobbyMan::mLobbyMan->declineChallenge(Challenger);
 }
 #endif
 
@@ -1753,7 +1753,7 @@ void cDebugLobbyScreen::cancelChallenge()
         menus->popMenu();
     }
     MenuSys.pushMenu(&mRoomMenu);
-    Unknown0004 = 12;
+    LobbyState = 12;
     LobbyMan::mLobbyMan->cancelChallenge(1, 0);
 }
 #endif
@@ -1811,7 +1811,7 @@ INCLUDE_ASM("fe/debugfe", draw__17cDebugLobbyScreen);
 void cDebugLobbyScreen::draw()
 {
     cFont* font = SSXApp->DebugFE->Font;
-    switch (Unknown0004) {
+    switch (LobbyState) {
     case 0:
     case 1:
         font->setScale(1.5f, 1.5f);
@@ -1869,7 +1869,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Connecting!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 19: {
@@ -1878,7 +1878,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Disconnected from server!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 20: {
@@ -1887,7 +1887,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Creating Account!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 22: {
@@ -1896,7 +1896,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Persona Error!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 21: {
@@ -1905,7 +1905,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Authenticating Account!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 23: {
@@ -1914,7 +1914,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Entering room!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 24: {
@@ -1923,7 +1923,7 @@ void cDebugLobbyScreen::draw()
         font->centertext(320.0f, 100.0f, "Error Issueing Challenge!");
         font->setScale(0.8f, 0.8f);
         font->setColor(tARGB(1.0f, 0.9f, 0.9f, 0.9f));
-        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(Unknown1C14));
+        font->centertext(320.0f, 150.0f, LobbyMan::mLobbyMan->getErrorString(LastResult));
         break;
     }
     case 16: {

@@ -338,9 +338,9 @@ void cOVStateHUD1P::onCreateScreen()
         mRiderInfo[i].renderCenterAreaDisplay = 0;
         mRiderInfo[i].pointOffset = 0;
     }
-    Unknown160 = 0;
-    Unknown164 = 0;
-    Unknown168 = 0;
+    mMailAlertActive = 0;
+    mMailAlertFlashFrame = 0;
+    mMailAlertFrame = 0;
     for (int i = 0; i < 3; i++) {
         mSlopeStylePlaceInfo[i].aiIndex = -1;
     }
@@ -369,8 +369,8 @@ void cOVStateHUD1P::onCreateScreen()
         scale = out;
         calcElemPos(out, pos, size, scale, D_00477000.pivotX, D_00477000.pivotY, 0);
         tRect rect(out.x, out.y, size.x, size.y);
-        mRiderInfo[0].Unknown08.layout(screen, rect);
-        mRiderInfo[1].Unknown08.layout(screen, rect);
+        mRiderInfo[0].riderPart.layout(screen, rect);
+        mRiderInfo[1].riderPart.layout(screen, rect);
     } else {
         t2Vector pos;
         t2Vector size;
@@ -386,19 +386,19 @@ void cOVStateHUD1P::onCreateScreen()
         scale = out;
         calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 0);
         tRect rect0(out.x, out.y, size.x, size.y);
-        mRiderInfo[0].Unknown08.layout(screen, rect0);
+        mRiderInfo[0].riderPart.layout(screen, rect0);
         calcElemPos(out, pos, size, scale, D_00477B40.pivotX, D_00477B40.pivotY, 1);
         tRect rect1(out.x, out.y, size.x, size.y);
-        mRiderInfo[1].Unknown08.layout(screen, rect1);
+        mRiderInfo[1].riderPart.layout(screen, rect1);
     }
     cBEOptionInterface* option = static_cast<cBEOptionInterface*>(cBE::getBE()->getInterface(kInt_Option));
-    Unknown428 = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F0));
+    mpHelpFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F0));
     mpHUDFont = mpEngine->getFontInterface()->getFontByHashName(GetHashValue32(D_004A21F8));
     mpCountdownElements[3] = findElement(mpEngine, D_004A2200);
     mpCountdownElements[2] = findElement(mpEngine, D_004A2208);
     mpCountdownElements[1] = findElement(mpEngine, D_004A2210);
     mpCountdownElements[0] = findElement(mpEngine, D_004A2218);
-    Unknown470 = findElement(mpEngine, D_004A2220);
+    mpSwitchElem = findElement(mpEngine, D_004A2220);
     for (int i = 0; i < 26; i++) {
         mpGenTexElem[i] = mpEngine->mTextureBank.getElementByHashname(kHUDTextureNames[i]);
     }
@@ -419,16 +419,16 @@ void cOVStateHUD1P::onCreateScreen()
     mpNumSlash = findElement(mpEngine, D_004A2260);
     for (int i = 0; i < 5; i++) {
         for (int j = 0; j < 3; j++) {
-            Unknown4FC[i][j] = mpEngine->mTextureBank.getElementByHashname(kBoostGaugePieceNames[i][j]);
+            mpBoostGaugeElems[i][j] = mpEngine->mTextureBank.getElementByHashname(kBoostGaugePieceNames[i][j]);
         }
     }
-    Unknown538 = findElement(mpEngine, D_004A2268);
+    mpSphereElem = findElement(mpEngine, D_004A2268);
     {
     t2Vector size;
     D_00476940.getSize(size, 0);
-    setupVertBar(Unknown53C[0], size.y);
+    setupVertBar(mBoostMeterConfig[0], size.y);
     D_00477480.getSize(size, 0);
-    setupVertBar(Unknown53C[1], size.y);
+    setupVertBar(mBoostMeterConfig[1], size.y);
     D_00477048.getSize(size, 0);
     mWipeoutMeterConfig1P.numMidSegments = 1;
     mWipeoutMeterConfig1P.partScale = 1.0f;
@@ -466,9 +466,9 @@ void cOVStateHUD1P::onCreateScreen()
     mTimeSecFrac = 0;
     mLastMissionID = 0xFFFFFFFF;
     mTextUberIndexLast = BXrand() & 1;
-    makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], Unknown428, gHelpLineFontScale);
-    makeTextPictLine(&mTextRecoverHelp, kpRecoverHelpLine, Unknown428, gHelpLineFontScale);
-    makeTextPictLine(&mTextRecoverHelpAlt, kpRecoverHelpLine, Unknown428, gHelpLineFontScale);
+    makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], mpHelpFont, gHelpLineFontScale);
+    makeTextPictLine(&mTextRecoverHelp, kpRecoverHelpLine, mpHelpFont, gHelpLineFontScale);
+    makeTextPictLine(&mTextRecoverHelpAlt, kpRecoverHelpLine, mpHelpFont, gHelpLineFontScale);
     {
     unsigned short format[32];
     USTR_strcpyA(format, D_0046EAB8);
@@ -476,7 +476,7 @@ void cOVStateHUD1P::onCreateScreen()
     unsigned short* toSkip = SSXApp->getFELocale()->getString(D_0046EAD8);
     unsigned short message[32];
     USTR_sprintf(message, format, press, toSkip);
-    makeTextPictLine(&mSkipMessage, message, Unknown428, gSkipMessageFontScale);
+    makeTextPictLine(&mSkipMessage, message, mpHelpFont, gSkipMessageFontScale);
     }
 }
 #endif
@@ -593,10 +593,10 @@ void cOVStateHUD1P::onUpdate()
             mpHUDFont->setScale(scale);
             small.x = scale.x * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             small.y = scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
-            Unknown428->setScale(small);
+            mpHelpFont->setScale(small);
             mpHUDFont->setShadowOffset(zero);
-            Unknown428->setShadowOffset(zero);
-            lineHeight = Unknown428->getMaxCharHeight() * scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
+            mpHelpFont->setShadowOffset(zero);
+            lineHeight = mpHelpFont->getMaxCharHeight() * scale.y * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult;
             cSSXAudio* audio = cAudioInterface::bxAudio();
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, kpBigRadioFirstLine);
             mBigRadioText[mBigRadioTextLinesNum].width =
@@ -608,9 +608,9 @@ void cOVStateHUD1P::onUpdate()
             mBigRadioTextLinesNum++;
             const char* title = audio->GetMusicSys()->GetSongName(-1);
             do {
-                title = Unknown428->textSmartLimit(title, 300.0f, mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
+                title = mpHelpFont->textSmartLimit(title, 300.0f, mBigRadioText[mBigRadioTextLinesNum].text, 0x60);
                 mBigRadioText[mBigRadioTextLinesNum].width =
-                    Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+                    mpHelpFont->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
                 if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
                     width = mBigRadioText[mBigRadioTextLinesNum].width;
                 }
@@ -623,7 +623,7 @@ void cOVStateHUD1P::onUpdate()
             mBigRadioText[mBigRadioTextLineSongIndexMax].height += cfm_sav::FE_HUD_BigRadio_kBigRadioTextBreakLineHeight;
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongArtist(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
-                Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+                mpHelpFont->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
                 width = mBigRadioText[mBigRadioTextLinesNum].width;
             }
@@ -632,7 +632,7 @@ void cOVStateHUD1P::onUpdate()
             mBigRadioTextLinesNum++;
             strcpy(mBigRadioText[mBigRadioTextLinesNum].text, audio->GetMusicSys()->GetSongAlbum(-1));
             mBigRadioText[mBigRadioTextLinesNum].width =
-                Unknown428->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
+                mpHelpFont->textExtent(mBigRadioText[mBigRadioTextLinesNum].text, 0, false);
             if (width < mBigRadioText[mBigRadioTextLinesNum].width) {
                 width = mBigRadioText[mBigRadioTextLinesNum].width;
             }
@@ -643,9 +643,9 @@ void cOVStateHUD1P::onUpdate()
             mBigRadioBkgdSize.x = width + 40.0f;
             mBigRadioBkgdSize.y = height + 28.00471306f;
             mpHUDFont->setScale(t2Vector(1.0f, 1.0f));
-            Unknown428->setScale(t2Vector(1.0f, 1.0f));
+            mpHelpFont->setScale(t2Vector(1.0f, 1.0f));
             mpHUDFont->setShadowOffset(small);
-            Unknown428->setShadowOffset(small);
+            mpHelpFont->setShadowOffset(small);
         } else {
             frame = mBigRadioAnimFrame += 0.01666666754f;
             if (frame < 0.400000006f) {
@@ -791,14 +791,14 @@ void cOVStateHUD1P::onUpdate()
             mTimeAlertAnimFrame = -1.0f;
         }
     }
-    if (Unknown160 && !mbHideHUD && !mHideHUDOV) {
+    if (mMailAlertActive && !mbHideHUD && !mHideHUDOV) {
         mRenderFlags |= 0x80000;
-        updateAnimPlayCycle(Unknown164, 0.01666666754f, 1.0f);
-        if (!updateAnimPlayOnce(Unknown168, 0.01666666754f, 5.0f)) {
-            Unknown160 = 0;
-            Unknown164 = 0.0f;
+        updateAnimPlayCycle(mMailAlertFlashFrame, 0.01666666754f, 1.0f);
+        if (!updateAnimPlayOnce(mMailAlertFrame, 0.01666666754f, 5.0f)) {
+            mMailAlertActive = 0;
+            mMailAlertFlashFrame = 0.0f;
             mRenderFlags &= ~0x80000;
-            Unknown168 = 0.0f;
+            mMailAlertFrame = 0.0f;
         }
     }
     if (SSXApp->getGame()->getViewMan()->m_uiNumView >= 2) {
@@ -910,7 +910,7 @@ void cOVStateHUD1P::onUpdate()
             if (percent == 1.0f) {
                 info.uberGlowFrame = -1.0f;
                 mTextUberIndexLast = (mTextUberIndexLast + 1) % 2;
-                makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], Unknown428, gHelpLineFontScale);
+                makeTextPictLine(&mTextUberHelp, kpUberHelpLines[mTextUberIndexLast], mpHelpFont, gHelpLineFontScale);
             } else {
                 if (info.uberGlowFrame < 0.0f) {
                     info.uberGlowFrame = 1.0f;
@@ -1083,13 +1083,13 @@ int cOVStateHUD1P::handleEvent(int event, void* data)
         mLastMissionID = 0xFFFFFFFF;
         break;
     case 8:
-        Unknown168 = 0.0f;
-        Unknown160 = 1;
+        mMailAlertFrame = 0.0f;
+        mMailAlertActive = 1;
         break;
     case 9:
-        Unknown160 = 0;
-        Unknown168 = 0.0f;
-        Unknown164 = 0.0f;
+        mMailAlertActive = 0;
+        mMailAlertFrame = 0.0f;
+        mMailAlertFlashFrame = 0.0f;
         break;
     }
     return 0;
@@ -1188,7 +1188,7 @@ extern const tARGB kPtChallengeSuccessColour; // the point challenge goal
 extern const tARGB kComboIncreaseAnimColour; // the combo bonus potential while it pops
 extern const tARGB kBonusIncreaseAnimColour; // the bonus potential while it pops
 extern const tARGB kEarnBonusConfirmAnimColour; // the earned combo while it pops
-extern const tARGB kMailColourNormal; // the element 61 icon, and while Unknown164 is over 0.5
+extern const tARGB kMailColourNormal; // the element 61 icon, and while mMailAlertFlashFrame is over 0.5
 extern const tARGB kMailColourHilite;
 extern const tARGB kMessageBkgdColour; // the box behind the message
 extern const tARGB kRiderStatusValueMsgColour; // the time bonus
@@ -1254,17 +1254,17 @@ void cOVStateHUD1P::onRender2D()
     const tBarConfig* uberBar;
     const tBarConfig* wipeoutBar;
     if (numViews == 1) {
-        uberBar = &Unknown53C[0];
+        uberBar = &mBoostMeterConfig[0];
         defs = D_004768B0;
         wipeoutBar = &mWipeoutMeterConfig1P;
     } else {
-        uberBar = &Unknown53C[1];
+        uberBar = &mBoostMeterConfig[1];
         defs = D_004773F0;
         wipeoutBar = &mWipeoutMeterConfig2P;
     }
     if (mRenderFlags & 0x20000) {
         tRect box;
-        renderMultiText(Unknown428, defs, kHUD_Message, mMessage, 0, &box);
+        renderMultiText(mpHelpFont, defs, kHUD_Message, mMessage, 0, &box);
         box.X -= 5.0f;
         box.W += 10.0f;
         box.Y -= 5.0f;
@@ -1276,7 +1276,7 @@ void cOVStateHUD1P::onRender2D()
         renderQuad(pos, size, one, colour);
     }
     if (mRenderFlags & 0x40000) {
-        renderMultiText(Unknown428, defs, kHUD_NetStatus, mNetStatusMessage, 0, 0);
+        renderMultiText(mpHelpFont, defs, kHUD_NetStatus, mNetStatusMessage, 0, 0);
     }
     if (!mHideHUDOV && (mRenderFlags & 0x10000) && mBigRadioAnimFrame > 0.0f) {
         renderBigRadio(defs, numViews == 1);
@@ -1292,8 +1292,8 @@ void cOVStateHUD1P::onRender2D()
         return;
     }
 
-    Unknown428->ShadowColor = shadow;
-    Unknown428->setShadowOffset(t2Vector(2.0f, 2.0f));
+    mpHelpFont->ShadowColor = shadow;
+    mpHelpFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     mpHUDFont->ShadowColor = shadow;
     mpHUDFont->setShadowOffset(t2Vector(2.0f, 2.0f));
     mpHUDFont->setScale(one);
@@ -1507,12 +1507,12 @@ void cOVStateHUD1P::onRender2D()
                 break;
             case kHFX_TrickName:
                 if (flags & 0x4000) {
-                    renderMultiText(Unknown428, defs, 29, str, i, 0);
+                    renderMultiText(mpHelpFont, defs, 29, str, i, 0);
                 }
                 break;
             case kHFX_StyleLabel:
                 if (numViews == 1 && (flags & 0x4000000)) {
-                    renderText(Unknown428, defs, kHUD_TrickStyle, str, i, 0, 0);
+                    renderText(mpHelpFont, defs, kHUD_TrickStyle, str, i, 0, 0);
                 }
                 break;
             case kHFX_CheckpointTime:
@@ -2014,7 +2014,7 @@ void cOVStateHUD1P::onRender2D()
                 }
                 break;
             case kHFX_EarnWipeoutRecover:
-                renderText(Unknown428, defs, kHUD_WipeOutRecoverMsg, D_0046EBD0, i, 0, 0);
+                renderText(mpHelpFont, defs, kHUD_WipeOutRecoverMsg, D_0046EBD0, i, 0, 0);
                 recovered = 1;
                 wipeFrame = t;
                 wipeFill = 1.0f;
@@ -2060,7 +2060,7 @@ void cOVStateHUD1P::onRender2D()
         }
 
         if (bonusLabel && numViews == 1 && (flags & 0x4000000)) {
-            renderText(Unknown428, defs, kHUD_Bonus, bonusLabel, i, 0, 0);
+            renderText(mpHelpFont, defs, kHUD_Bonus, bonusLabel, i, 0, 0);
         }
         if (wipeFrame >= 0.0f) {
             float grow = 1.0f;
@@ -2088,7 +2088,7 @@ void cOVStateHUD1P::onRender2D()
                 t2Vector size;
                 tARGB colour;
                 defs[3].getPos(pos);
-                defs[3].getSize(size, Unknown538);
+                defs[3].getSize(size, mpSphereElem);
                 if (glowing) {
                     colour = info->uberGlowColour;
                     float frame = info->uberGlowFrame;
@@ -2102,7 +2102,7 @@ void cOVStateHUD1P::onRender2D()
                 }
                 calcElemPos(at, pos, size, one, defs[3].pivotX, defs[3].pivotY, i);
                 cGraphicsMan::TheGraphicsMan->SetDrawLayer(defs[3].layer);
-                renderBitmap(Unknown538, at, size, one, colour);
+                renderBitmap(mpSphereElem, at, size, one, colour);
                 at.x -= cfm_sav::FE_HUD_Boost_kUberBoostGlobeGlowSizeOffset;
                 at.y -= cfm_sav::FE_HUD_Boost_kUberBoostGlobeGlowSizeOffset;
                 size.x += 34.001957f;
@@ -2174,7 +2174,7 @@ void cOVStateHUD1P::onRender2D()
             t2Vector at;
             tARGB colour;
             defs[kHUD_Switch].getPos(pos);
-            defs[kHUD_Switch].getSize(size, Unknown470);
+            defs[kHUD_Switch].getSize(size, mpSwitchElem);
             defs[kHUD_Switch].getScale(scale);
             calcElemPos(at, pos, size, scale, defs[kHUD_Switch].pivotX, defs[kHUD_Switch].pivotY, i);
             defs[kHUD_Switch].getColour(colour);
@@ -2182,7 +2182,7 @@ void cOVStateHUD1P::onRender2D()
                 colour.A *= 0.2f;
             }
             cGraphicsMan::TheGraphicsMan->SetDrawLayer(defs[kHUD_Switch].layer);
-            renderBitmap(Unknown470, at, size, scale, colour);
+            renderBitmap(mpSwitchElem, at, size, scale, colour);
         }
         cBENetworkInterface* network = static_cast<cBENetworkInterface*>(cBE::getBE()->getInterface(kInt_Network));
         int showTracker = 1;
@@ -2191,9 +2191,9 @@ void cOVStateHUD1P::onRender2D()
         }
         if (showTracker) {
             if (numViews < 2) {
-                info->Unknown08.renderProgress(rider);
+                info->riderPart.renderProgress(rider);
             } else {
-                info->Unknown08.renderTracker(rider, i != 0);
+                info->riderPart.renderTracker(rider, i != 0);
             }
         }
         if (flags & 0x80) {
@@ -2348,9 +2348,9 @@ void cOVStateHUD1P::onRender2D()
             t2Vector scale(grow, grow);
             char buf[16];
             sprintf(buf, D_004A2138, seconds);
-            renderText(Unknown428, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString(D_0046EC28), 0, 0,
+            renderText(mpHelpFont, defs, kHUD_NetCountdownStart, SSXApp->getFELocale()->getString(D_0046EC28), 0, 0,
                        0);
-            renderText(Unknown428, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);
+            renderText(mpHelpFont, defs, kHUD_NetCountdown, buf, 0, &scale, 0, &colour);
         }
         int endTimer = AI()->getEndOfRaceTimer();
         if (endTimer > 0) {
@@ -2365,7 +2365,7 @@ void cOVStateHUD1P::onRender2D()
                     break;
                 }
             }
-            renderText(Unknown428, defs, kHUD_EndOfRaceTitle, title, 0, 0, 0);
+            renderText(mpHelpFont, defs, kHUD_EndOfRaceTitle, title, 0, 0, 0);
             renderTime(0, mins, rem, 0, 0, defs, kHUD_EndOfRaceTimer, 0, 0, 0, 0);
         }
     }
@@ -2377,7 +2377,7 @@ void cOVStateHUD1P::onRender2D()
         }
         if (mRenderFlags & 0x80000) {
             tARGB colour = kMailColourNormal;
-            if (Unknown164 > 0.5f) {
+            if (mMailAlertFlashFrame > 0.5f) {
                 colour = kMailColourHilite;
             }
             t2Vector pos;
@@ -2927,10 +2927,10 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     def->getSize(size, 0);
     def->getPos(pos);
     def->getScale(scale);
-    Unknown428->setScale(scale);
+    mpHelpFont->setScale(scale);
     const char* rest = str;
     while (rest != 0) {
-        rest = Unknown428->textSmartLimit(Unknown428->Scale.x, rest, size.x, lines[count], 50);
+        rest = mpHelpFont->textSmartLimit(mpHelpFont->Scale.x, rest, size.x, lines[count], 50);
         count++;
     }
     defs[idx].getColour(colour);
@@ -3003,10 +3003,10 @@ void cOVStateHUD1P::renderMultiText(cFont* font, const tHUDDef* defs, int idx, c
     const tHUDDef* def = &defs[idx];
     def->getPos(pos);
     def->getScale(scale);
-    Unknown428->setScale(scale);
+    mpHelpFont->setScale(scale);
     const unsigned short* rest = str;
     while (rest != 0) {
-        rest = Unknown428->textSmartLimit(Unknown428->Scale.x, rest, size.x, lines[count], 50);
+        rest = mpHelpFont->textSmartLimit(mpHelpFont->Scale.x, rest, size.x, lines[count], 50);
         count++;
     }
     defs[idx].getColour(colour);

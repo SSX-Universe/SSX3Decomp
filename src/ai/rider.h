@@ -717,7 +717,7 @@ public:
     /* 0x884 */ bool RenderRider;   // PSP 0x1428
     /* 0x888 */ int SafeRenderTick; // PSP 0x142C
     /* 0x88C */ cAttachedEmitterFX* Unknown88C; // updated by updateSplitMiscFX, rendered by renderMiscFX
-    /* 0x890 */ cBoltOnFXInterface* Unknown890; // its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
+    /* 0x890 */ cBoltOnFXInterface* BoltOnFX; // descriptive name; its vtable pointer is at 0xC4; passed to func_002ECF78 in updateSplitMiscFX
     /* 0x894 */ tRiderLoadList* MdlTexLoader; // PSP 0x1430
     /* 0x898 */ int mRiderLOD; // PSP 0x1434 (const int)
     /* 0x89C */ int HipSkelIndex; // PSP 0x1438
@@ -742,7 +742,7 @@ public:
     /* 0x9E0 */ tIntersectInfo CollideIntersectInfo; // PSP 0x1500
     /* 0xA60 */ tCollideInfo CollideInfo;              // PSP 0x1580
     /* 0xAA0 */ cRiderSphereTree* SphereTree; // PSP 0x15C0
-    /* 0xAA4 */ int UnknownAA4; // PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
+    /* 0xAA4 */ int ShadowDrawn; // descriptive name; PS2 only: cleared at the start of updateSplit1; RenderShadow draws only while 0, then sets it
     /* 0xAA8 */ cPlayerShadow* mBoarderShadow; // PSP 0x15C4
     /* 0xAAC */ t2Vector PatchUV; // PSP 0x15C8: the ground patch's u and v at the hit (from tIntersectInfo u and v)
     /* 0xAB4 */ cTrackPath* TrackPath; // PSP 0x15D0

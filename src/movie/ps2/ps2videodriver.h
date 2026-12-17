@@ -9,8 +9,8 @@
 // "VD::VD_TEXTURE_POINTER"; the record itself is unnamed). Size 0xC.
 struct tVDTexture {
     /* 0x0 */ int m_iTexID; // from cGraphicsMan::AddTexture; -1 once removed
-    /* 0x4 */ int Unknown4;   // 16, the texture's width
-    /* 0x8 */ int Unknown8;   // the tile's width (an Unknown24 entry), the texture's height
+    /* 0x4 */ int Unknown4;   // 16, the texture's width (the column width)
+    /* 0x8 */ int Unknown8;   // the texture's height (an mRowHeights entry)
 
     static void* operator new(unsigned int size); // from the video heap (inline in ps2videodriver.cpp)
     tVDTexture(const char* pixels, int height);
@@ -55,10 +55,10 @@ public:
     /* 0x10 */ SHAPE* m_pShp; // the current frame's image
     /* 0x14 */ tVDTexture** m_ppTex;
     /* 0x18 */ int mNumTextures;
-    /* 0x1C */ int Unknown1C; // rows of tiles
-    /* 0x20 */ int Unknown20; // tiles per row
-    /* 0x24 */ int Unknown24[6]; // the tile widths, powers of two
-    /* 0x3C */ int Unknown3C; // the draw layer
+    /* 0x1C */ int mNumColumns; // descriptive name: 16-pixel wide columns of tiles (the frame width / 16)
+    /* 0x20 */ int mNumRows; // descriptive name: tiles per column
+    /* 0x24 */ int mRowHeights[6]; // descriptive name: the tile heights, powers of two
+    /* 0x3C */ int mDrawLayer; // descriptive name
     // PSP names (the PSP driver keeps these in its SSX_PSP_SINGLEDRAW_RENDERER): SetPosition sets the position,
     // SetScale the scale.
     /* 0x40 */ float m_x;

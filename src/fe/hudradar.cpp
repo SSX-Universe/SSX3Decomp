@@ -88,15 +88,15 @@ void cHUDRiderPart::setRect(const tRect& rect, const tRect& area)
         textHeight = 30.0f;
     }
     float arrowHeight = D_004C8CA0[0];
-    Unknown00 = t2Vector(area.X + area.W * 0.5f, (area.Y + area.H) - textHeight);
-    Unknown08 = area.Y;
-    Unknown0C = area.Y + area.H - textHeight - arrowHeight;
-    Unknown10 = area.X + area.W * 0.5f;
-    Unknown14 = area.Y + arrowHeight;
-    Unknown18 = Unknown0C;
-    Unknown1C = (Unknown0C - Unknown08 - arrowHeight) * 0.0001f;
-    Unknown20 = area;
-    Unknown30 = Unknown20.H * 0.0001f;
+    PercentPos = t2Vector(area.X + area.W * 0.5f, (area.Y + area.H) - textHeight);
+    AheadArrowY = area.Y;
+    BehindArrowY = area.Y + area.H - textHeight - arrowHeight;
+    BarX = area.X + area.W * 0.5f;
+    BarTop = area.Y + arrowHeight;
+    BarBottom = BehindArrowY;
+    ProgressScale = (BehindArrowY - AheadArrowY - arrowHeight) * 0.0001f;
+    TrackerRect = area;
+    TrackerScale = TrackerRect.H * 0.0001f;
 }
 #endif
 
@@ -155,7 +155,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     float myPos = gRadarRiderInfo[me].LateralPos;
     int numRiders = ai->NumberOfRidersAllocated;
     for (int i = 0; i < 6; i++) {
-        if (Unknown34 != me) {
+        if (LastAIIndex != me) {
             gRadarRiderInfo[i].RelLateralValid = 0;
         }
         if (i < numRiders) {
@@ -211,7 +211,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     gpHUDPartFont->ShadowColor = shadowColour;
     gpHUDPartFont->ShadowOffset = shadowOffset;
     cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(10);
-    gpHUDPartFont->centertext(Unknown00.x, Unknown00.y, text);
+    gpHUDPartFont->centertext(PercentPos.x, PercentPos.y, text);
     gpHUDPartFont->setScale(1.0f, 1.0f);
 
     // Arrows for the riders outside the window: at the top for those ahead, at the bottom (flipped) for those
@@ -225,11 +225,11 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         }
         float v0 = arrowTexture->mBottom;
         float v1 = arrowTexture->mTop;
-        float y = Unknown0C;
-        float x = Unknown10 + -gRadarRiderInfo[i].RelLateral * 0.0050000004f;
+        float y = BehindArrowY;
+        float x = BarX + -gRadarRiderInfo[i].RelLateral * 0.0050000004f;
         float halfWidth = arrow->Width * 0.5f;
         if (distance > windowEnd) {
-            y = Unknown08;
+            y = AheadArrowY;
             v0 = arrowTexture->mTop;
             v1 = arrowTexture->mBottom;
         }
@@ -268,13 +268,13 @@ void cHUDRiderPart::renderProgress(cRider* rider)
 
     // The bar, cut short where the window runs past the start or the finish.
     cTextureElement* barTexture = gRadarIcons[0].Element;
-    float nearY = Unknown18;
-    float farY = Unknown14;
+    float nearY = BarBottom;
+    float farY = BarTop;
     if (header->CourseLength < windowEnd) {
-        farY += (windowEnd - header->CourseLength) * Unknown1C;
+        farY += (windowEnd - header->CourseLength) * ProgressScale;
     }
     if (windowStart < 0.0f) {
-        nearY += windowStart * Unknown1C;
+        nearY += windowStart * ProgressScale;
     }
     verts[0].u = barTexture->mLeft;
     verts[0].v = barTexture->mTop;
@@ -284,22 +284,22 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     verts[2].v = barTexture->mBottom;
     verts[3].u = barTexture->mRight;
     verts[3].v = barTexture->mBottom;
-    corner.x = Unknown10 - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
+    corner.x = BarX - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[0].p = corner;
-    corner.x = Unknown10 + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
+    corner.x = BarX + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[1].p = corner;
-    corner.x = Unknown10 - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
+    corner.x = BarX - cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = farY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[2].p = corner;
-    corner.x = Unknown10 + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
+    corner.x = BarX + cfm_sav::FE_HUD_Radar_kRadarLineHalfThicknessPixel;
     corner.y = farY;
     corner.z = 0.0f;
     corner.w = 1.0f;
@@ -310,22 +310,22 @@ void cHUDRiderPart::renderProgress(cRider* rider)
 
     // The part done, as an untextured red strip.
     float doneY = nearY + (farY - nearY) * done;
-    corner.x = Unknown10 - 2.7497661f;
+    corner.x = BarX - 2.7497661f;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[0].p = corner;
-    corner.x = Unknown10 + 2.7497661f;
+    corner.x = BarX + 2.7497661f;
     corner.y = nearY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[1].p = corner;
-    corner.x = Unknown10 - 2.7497661f;
+    corner.x = BarX - 2.7497661f;
     corner.y = doneY;
     corner.z = 0.0f;
     corner.w = 1.0f;
     verts[2].p = corner;
-    corner.x = Unknown10 + 2.7497661f;
+    corner.x = BarX + 2.7497661f;
     corner.y = doneY;
     corner.z = 0.0f;
     corner.w = 1.0f;
@@ -345,7 +345,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     }
 
     // The riders in the window (with a 20 pixel margin), clipped to the bar: the viewer, humans and AI riders.
-    float margin = 20.0f / Unknown1C;
+    float margin = 20.0f / ProgressScale;
     float shownStart = windowStart - margin;
     float shownEnd = windowEnd + margin;
     for (int i = 0; i < numRiders; i++) {
@@ -356,8 +356,8 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         if (distance > shownEnd) {
             continue;
         }
-        float x = Unknown10;
-        float y = Unknown18 - (distance - windowStart) * Unknown1C;
+        float x = BarX;
+        float y = BarBottom - (distance - windowStart) * ProgressScale;
         int layer = 12;
         int icon = 1;
         if (me != i) {
@@ -375,20 +375,20 @@ void cHUDRiderPart::renderProgress(cRider* rider)
         float halfHeight = entry->Height * 0.5f;
         float y0 = y - halfHeight;
         float y1 = y + halfHeight;
-        if (Unknown18 <= y0) {
+        if (BarBottom <= y0) {
             continue;
         }
-        if (y1 <= Unknown14) {
+        if (y1 <= BarTop) {
             continue;
         }
         float v0 = texture->mTop;
         float v1 = texture->mBottom;
-        if (y0 < Unknown14) {
-            v0 = v1 + (v0 - v1) * (y1 - Unknown14) / (halfHeight * 2.0f);
-            y0 = Unknown14;
-        } else if (Unknown18 < y1) {
-            v1 = v0 + (v1 - v0) * (Unknown18 - y0) / (halfHeight * 2.0f);
-            y1 = Unknown18;
+        if (y0 < BarTop) {
+            v0 = v1 + (v0 - v1) * (y1 - BarTop) / (halfHeight * 2.0f);
+            y0 = BarTop;
+        } else if (BarBottom < y1) {
+            v1 = v0 + (v1 - v0) * (BarBottom - y0) / (halfHeight * 2.0f);
+            y1 = BarBottom;
         }
         verts[0].u = texture->mLeft;
         verts[0].v = v0;
@@ -443,25 +443,25 @@ void cHUDRiderPart::renderProgress(cRider* rider)
             }
             tHUDIcon* entry = &gRadarIcons[markers[i].Kind + 5];
             cTextureElement* texture = entry->Element;
-            float y = Unknown18 - (distance - windowStart) * Unknown1C;
+            float y = BarBottom - (distance - windowStart) * ProgressScale;
             float halfWidth = entry->Width * 0.5f;
             float halfHeight = entry->Height * 0.5f;
             float y0 = y - halfHeight;
             float y1 = y + halfHeight;
-            if (Unknown18 <= y0) {
+            if (BarBottom <= y0) {
                 continue;
             }
-            if (y1 <= Unknown14) {
+            if (y1 <= BarTop) {
                 continue;
             }
             float v0 = texture->mTop;
             float v1 = texture->mBottom;
-            if (y0 < Unknown14) {
-                v0 = v1 + (v0 - v1) * (y1 - Unknown14) / entry->Height;
-                y0 = Unknown14;
-            } else if (Unknown18 < y1) {
-                v1 = v0 + (v1 - v0) * (Unknown18 - y0) / entry->Height;
-                y1 = Unknown18;
+            if (y0 < BarTop) {
+                v0 = v1 + (v0 - v1) * (y1 - BarTop) / entry->Height;
+                y0 = BarTop;
+            } else if (BarBottom < y1) {
+                v1 = v0 + (v1 - v0) * (BarBottom - y0) / entry->Height;
+                y1 = BarBottom;
             }
             verts[0].u = texture->mLeft;
             verts[0].v = v0;
@@ -471,22 +471,22 @@ void cHUDRiderPart::renderProgress(cRider* rider)
             verts[2].v = v1;
             verts[3].u = texture->mRight;
             verts[3].v = v1;
-            corner.x = Unknown10 - halfWidth;
+            corner.x = BarX - halfWidth;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[0].p = corner;
-            corner.x = Unknown10 + halfWidth;
+            corner.x = BarX + halfWidth;
             corner.y = y0;
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[1].p = corner;
-            corner.x = Unknown10 - halfWidth;
+            corner.x = BarX - halfWidth;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
             verts[2].p = corner;
-            corner.x = Unknown10 + halfWidth;
+            corner.x = BarX + halfWidth;
             corner.y = y1;
             corner.z = 0.0f;
             corner.w = 1.0f;
@@ -498,7 +498,7 @@ void cHUDRiderPart::renderProgress(cRider* rider)
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
     cGraphicsMan::TheGraphicsMan->PopView();
-    Unknown34 = me;
+    LastAIIndex = me;
 }
 #endif
 
@@ -531,7 +531,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     float myPos = gRadarRiderInfo[me].LateralPos;
     int numRiders = ai->NumberOfRidersAllocated;
     for (int i = 0; i < 6; i++) {
-        if (Unknown34 != me) {
+        if (LastAIIndex != me) {
             gRadarRiderInfo[i].RelLateralValid = 0;
         }
         if (i < numRiders) {
@@ -556,9 +556,9 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         verts[i].a = 0x80;
         verts[i].one = 1.0f;
     }
-    float x = Unknown20.X;
+    float x = TrackerRect.X;
     if (right == 0) {
-        x += Unknown20.W;
+        x += TrackerRect.W;
     }
     cGraphicsMan::TheGraphicsMan->PushView();
     cGraphicsMan::TheGraphicsMan->PushDrawState();
@@ -571,8 +571,8 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
 
     // The line.
     cTextureElement* lineTexture = gRadarIcons[0].Element;
-    float top = Unknown20.Y;
-    float bottom = top + Unknown20.H;
+    float top = TrackerRect.Y;
+    float bottom = top + TrackerRect.H;
     float windowStart = myDistance - 5000.0f;
     float windowEnd = windowStart + 10000.0f;
     t4Vector corner;
@@ -621,7 +621,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
         }
         int layer = 12;
         int icon = 8;
-        float y = bottom - (distance - windowStart) * Unknown30;
+        float y = bottom - (distance - windowStart) * TrackerScale;
         if (me != i) {
             if (ai->Riders[i]->isHuman()) {
                 layer = 13;
@@ -740,7 +740,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
             cTextureElement* texture = entry->Element;
             float halfWidth = entry->Width * 0.5f;
             float halfHeight = entry->Height * 0.5f;
-            float y = bottom - (distance - windowStart) * Unknown30;
+            float y = bottom - (distance - windowStart) * TrackerScale;
             float y0 = y - halfHeight;
             float y1 = y + halfHeight;
             if (y0 <= top) {
@@ -827,7 +827,7 @@ void cHUDRiderPart::renderTracker(cRider* rider, int right)
     }
     cGraphicsMan::TheGraphicsMan->PopDrawState();
     cGraphicsMan::TheGraphicsMan->PopView();
-    Unknown34 = me;
+    LastAIIndex = me;
 }
 #endif
 

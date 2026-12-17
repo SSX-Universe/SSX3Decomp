@@ -228,13 +228,13 @@ void cFEBoltFileManager::init()
             slot->mName[0] = 0;
             slot->mData = 0;
             slot->mSize = 0;
-            slot->Unknown108 = 0;
-            slot->Unknown114 = 0;
+            slot->mRequest = 0;
+            slot->mRefCount = 0;
             slot->Unknown110 = -1;
         }
-        UnknownB4008[group] = 1;
+        mUseCounter[group] = 1;
     }
-    UnknownB4004 = 0;
+    mNumAsyncLoads = 0;
     mTotalSize = 0;
     if (!gpBoltFileIndexManager)
         gpBoltFileIndexManager = new ("BoltFileIndexManager", 0, 0) cBoltFileIndexManager;
@@ -251,7 +251,7 @@ void cFEBoltFileManager::purge()
     for (int group = 0; group < 10; group++) {
         for (int i = 0; i < 256; i++)
             freeSlot(group, i);
-        UnknownB4008[group] = 1;
+        mUseCounter[group] = 1;
     }
     if (gpBoltFileIndexManager)
         operator delete(gpBoltFileIndexManager);
@@ -336,21 +336,21 @@ void cFEBoltFileManager::update()
     for (int group = 0; group < 10; group++) {
         for (int i = 0; i < 256; i++) {
             tBoltFileSlot* slot = &mSlots[group][i];
-            if (slot->Unknown10C && slot->mState == 2) {
-                int status = ASYNCFILE_getstatus(slot->Unknown108);
+            if (slot->mAsync && slot->mState == 2) {
+                int status = ASYNCFILE_getstatus(slot->mRequest);
                 if (status == 1) {
                     int size;
-                    ASYNCFILE_release(slot->Unknown108, 0, &size);
+                    ASYNCFILE_release(slot->mRequest, 0, &size);
                     unpackSlot(group, slot);
-                    if (!slot->Unknown114)
+                    if (!slot->mRefCount)
                         slot->mState = 0;
                     else
                         slot->mState = status;
-                    slot->Unknown10C = 0;
-                    if (--UnknownB4004 <= 0)
+                    slot->mAsync = 0;
+                    if (--mNumAsyncLoads <= 0)
                         loadNextSlot(group);
                 }
-            } else if (UnknownB4004 <= 0 && slot->mState == 3) {
+            } else if (mNumAsyncLoads <= 0 && slot->mState == 3) {
                 loadSlot(group, i);
             }
         }
@@ -399,9 +399,9 @@ INCLUDE_ASM("fe/feboltfilemanager", freeSlot__18cFEBoltFileManagerii);
 void cFEBoltFileManager::freeSlot(int group, int slot)
 {
     tBoltFileSlot* file = &mSlots[group][slot];
-    if (file->mState == 2 && file->Unknown10C) {
+    if (file->mState == 2 && file->mAsync) {
         int size;
-        ASYNCFILE_release(file->Unknown108, 0, &size);
+        ASYNCFILE_release(file->mRequest, 0, &size);
     }
     mTotalSize -= file->mSize;
     if (file->mData)
@@ -410,9 +410,9 @@ void cFEBoltFileManager::freeSlot(int group, int slot)
     file->mSize = 0;
     file->mState = 0;
     file->mName[0] = 0;
-    file->Unknown108 = 0;
-    file->Unknown10C = 0;
-    file->Unknown114 = 0;
+    file->mRequest = 0;
+    file->mAsync = 0;
+    file->mRefCount = 0;
     file->mData = 0;
 }
 #endif
@@ -427,7 +427,7 @@ void cFEBoltFileManager::makeRoom(int group, int size)
             if (other != group) {
                 for (int i = 0; i < 256; i++) {
                     tBoltFileSlot* file = &mSlots[other][i];
-                    if (file->mData && file->Unknown114 == 0 && file->mState == 0) {
+                    if (file->mData && file->mRefCount == 0 && file->mState == 0) {
                         freeSlot(other, i);
                         if (mTotalSize + size <= 9999999)
                             return;
@@ -440,7 +440,7 @@ void cFEBoltFileManager::makeRoom(int group, int size)
             unsigned int bestUsed = 0;
             for (int i = 0; i < 256; i++) {
                 tBoltFileSlot* file = &mSlots[group][i];
-                if (file->mData && file->mState == 0 && file->Unknown114 == 0) {
+                if (file->mData && file->mState == 0 && file->mRefCount == 0) {
                     if (best < 0 || file->mLastUsed < bestUsed) {
                         bestUsed = file->mLastUsed;
                         best = i;
@@ -464,7 +464,7 @@ void cFEBoltFileManager::freeBytes(int group, int size)
         if (other != group) {
             for (int i = 0; i < 256; i++) {
                 tBoltFileSlot* file = &mSlots[other][i];
-                if (file->mData && file->Unknown114 == 0 && file->mState == 0) {
+                if (file->mData && file->mRefCount == 0 && file->mState == 0) {
                     size -= file->mSize;
                     freeSlot(other, i);
                     if (size <= 0)
@@ -478,7 +478,7 @@ void cFEBoltFileManager::freeBytes(int group, int size)
         unsigned int bestUsed = 0;
         for (int i = 0; i < 256; i++) {
             tBoltFileSlot* file = &mSlots[group][i];
-            if (file->mData && file->mState == 0 && file->Unknown114 == 0) {
+            if (file->mData && file->mState == 0 && file->mRefCount == 0) {
                 if (best < 0 || file->mLastUsed < bestUsed) {
                     bestUsed = file->mLastUsed;
                     best = i;
@@ -509,11 +509,11 @@ void cFEBoltFileManager::loadSlot(int group, int slot)
         file->mData = new ("Bolt FileData", 0x60000000, 0) char[size];
     }
     mTotalSize += size;
-    if (file->Unknown10C) {
+    if (file->mAsync) {
         file->mSize = size;
         file->mState = 2;
-        file->Unknown108 = ASYNCFILE_loadat(file->mName, file->mData, size);
-        UnknownB4004++;
+        file->mRequest = ASYNCFILE_loadat(file->mName, file->mData, size);
+        mNumAsyncLoads++;
     } else {
         file->mSize = size;
         FILE_loadatz(file->mName, file->mData, size);
@@ -533,22 +533,22 @@ int cFEBoltFileManager::requestFile(int group, const char* fileName, int arg3, i
         if (arg5)
             file->mLastUsed = 0;
         else
-            file->mLastUsed = UnknownB4008[group]++;
+            file->mLastUsed = mUseCounter[group]++;
         if (arg4) {
             if (file->mState == 0)
                 file->mState = 1;
         } else {
-            file->Unknown10C = 0;
+            file->mAsync = 0;
             if (file->mState == 2) {
                 int size;
-                ASYNCFILE_release(file->Unknown108, 0, &size);
+                ASYNCFILE_release(file->mRequest, 0, &size);
             } else if (file->mState == 3) {
                 loadSlot(group, index);
             }
             file->mState = 1;
-            file->Unknown108 = -1;
+            file->mRequest = -1;
         }
-        file->Unknown114++;
+        file->mRefCount++;
     } else {
         index = findFreeSlot(group);
         tBoltFileSlot* file = &mSlots[group][index];
@@ -556,12 +556,12 @@ int cFEBoltFileManager::requestFile(int group, const char* fileName, int arg3, i
         if (arg5)
             file->mLastUsed = 0;
         else
-            file->mLastUsed = UnknownB4008[group]++;
+            file->mLastUsed = mUseCounter[group]++;
         strcpy(file->mName, fileName);
         file->Unknown110 = arg3;
-        file->Unknown114++;
-        file->Unknown10C = arg4;
-        if (!arg5 && (!arg4 || UnknownB4004 <= 0))
+        file->mRefCount++;
+        file->mAsync = arg4;
+        if (!arg5 && (!arg4 || mNumAsyncLoads <= 0))
             loadSlot(group, index);
         else
             file->mState = 3;
@@ -576,16 +576,16 @@ INCLUDE_ASM("fe/feboltfilemanager", releaseFile__18cFEBoltFileManagerii);
 void cFEBoltFileManager::releaseFile(int group, int slot)
 {
     tBoltFileSlot* file = &mSlots[group][slot];
-    if (--file->Unknown114 <= 0) {
+    if (--file->mRefCount <= 0) {
         if (file->mState == 2) {
-            if (ASYNCFILE_getstatus(file->Unknown108) != 1)
+            if (ASYNCFILE_getstatus(file->mRequest) != 1)
                 return;
             int size;
-            ASYNCFILE_release(file->Unknown108, 0, &size);
+            ASYNCFILE_release(file->mRequest, 0, &size);
             unpackSlot(group, file);
-            file->Unknown10C = 0;
+            file->mAsync = 0;
             file->mState = 0;
-            UnknownB4004--;
+            mNumAsyncLoads--;
         }
         if (!file->mData)
             freeSlot(group, slot);
@@ -655,8 +655,8 @@ void cFEBoltFileManager::queueModelFiles(int group)
         tBoltFileSlot* slot = &mSlots[group][index];
         if (slot->mLastUsed != 0 || slot->Unknown110 != 8)
             break;
-        slot->mLastUsed = UnknownB4008[group]++;
-        if (UnknownB4004 <= 0 && slot->mState == 3)
+        slot->mLastUsed = mUseCounter[group]++;
+        if (mNumAsyncLoads <= 0 && slot->mState == 3)
             loadSlot(group, index);
     }
 }
@@ -676,8 +676,8 @@ void cFEBoltFileManager::queueTextureFiles(int group)
         tBoltFileSlot* slot = &mSlots[group][index];
         if (slot->mLastUsed != 0 || slot->Unknown110 != 0xB)
             break;
-        slot->mLastUsed = UnknownB4008[group]++;
-        if (UnknownB4004 <= 0 && slot->mState == 3)
+        slot->mLastUsed = mUseCounter[group]++;
+        if (mNumAsyncLoads <= 0 && slot->mState == 3)
             loadSlot(group, index);
     }
 }
@@ -771,7 +771,7 @@ INCLUDE_ASM("fe/feboltfilemanager", func_0019E3A8__18cFEBoltFileManagerii);
 #ifdef SKIP_ASM
 int cFEBoltFileManager::func_0019E3A8(int group, int slot)
 {
-    return mSlots[group][slot].Unknown114;
+    return mSlots[group][slot].mRefCount;
 }
 #endif
 

@@ -116,9 +116,9 @@ public:
     /* 0x8C28 */ int CurrentChar;
     /* 0x8C2C */ int CurrentMap;
     /* 0x8C30 */ int CurrentBack;
-    /* 0x8C34 */ int Unknown8C34; // PS2 only: index of the cSSXAudio name the menu plays (mPlayListNames)
+    /* 0x8C34 */ int CurrentPlayList; // descriptive name; PS2 only: index of the cSSXAudio name the menu plays (mPlayListNames)
     /* 0x8C38 */ int LastGamePathGameMode[3]; // PSP 0x8844
-    /* 0x8C44 */ int Unknown8C44; // PS2 only; cleared by the constructor
+    /* 0x8C44 */ int CurrentNetMode; // descriptive name; PS2 only: the network menu item (Disabled, Host, Join, NetGui, DNAS)
 };
 
 // A menu with one "Continue" item (class name from the July 17 prototype's _vt$12ContinueMenu and
@@ -377,7 +377,7 @@ public:
         /* 0x0 */ cDebugLobbyScreen* Screen;
     };
 
-    /* 0x0004 */ int Unknown0004; // which page the lobby shows (each handler sets its own value)
+    /* 0x0004 */ int LobbyState; // descriptive name: which page the lobby shows (each handler sets its own value)
     /* 0x0008 */ cMenuSys MenuSys;
     /* 0x0070 */ AccountMenu<OnCreate, OnLogin> mAccountMenu;
     /* 0x0604 */ ContinueMenu mContinueMenu;
@@ -387,11 +387,11 @@ public:
     /* 0x1534 */ ChatMenu<OnMessage> mChatMenu; // the menu openChatMenu opens
     /* 0x18C0 */ ChallengeResponseMenu<OnAcceptChallenge, OnDeclineChallenge> mChallengeMenu;
     /* 0x1AAC */ AbortMenu<OnAbortChallenge> mAbortMenu;
-    /* 0x1C04 */ cBXString Unknown1C04; // the two texts login keeps
-    /* 0x1C08 */ cBXString Unknown1C08;
-    /* 0x1C0C */ cBXString Unknown1C0C; // the other player of a challenge
-    /* 0x1C10 */ int Unknown1C10; // the race's DirtySock channel (startNetworkRace)
-    /* 0x1C14 */ int Unknown1C14; // the last result onLobbyResult was given
+    /* 0x1C04 */ cBXString UserName; // descriptive names: the user name and password login keeps
+    /* 0x1C08 */ cBXString Password;
+    /* 0x1C0C */ cBXString Challenger; // descriptive name: the other player of a challenge
+    /* 0x1C10 */ int RaceChannel; // descriptive name: the race's DirtySock channel (startNetworkRace)
+    /* 0x1C14 */ int LastResult; // descriptive name: the last result onLobbyResult was given
 };
 
 // The debug front end. Only the members used by decompiled code are declared.

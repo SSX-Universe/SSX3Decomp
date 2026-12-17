@@ -175,7 +175,7 @@ void cOVStateHUD1P::renderBar(float fill, float sx, float sy, const tHUDDef* def
     t2Vector size;
     t2Vector scale;
     t2Vector one;
-    cTextureElement** textures = Unknown4FC[set];
+    cTextureElement** textures = mpBoostGaugeElems[set];
     const tHUDDef* def = &defs[element];
     def->getPos(hudPos);
     def->getSize(size, 0);
@@ -1131,13 +1131,13 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
 
     t2Vector noShadow(0.0f, 0.0f);
     mpHUDFont->setScale(scale);
-    Unknown428->setScale(scale * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult);
+    mpHelpFont->setScale(scale * cfm_sav::FE_HUD_BigRadio_kBigRadioInfoTextScaleMult);
     mpHUDFont->setShadowOffset(noShadow);
-    Unknown428->setShadowOffset(noShadow);
+    mpHelpFont->setShadowOffset(noShadow);
     cGraphicsMan::TheGraphicsMan->SetDrawLayer(layer + 2);
     box.y += cfm_sav::FE_HUD_BigRadio_kBigRadioBkgdMarginHeight;
     for (int i = 0; i < mBigRadioTextLinesNum; i++) {
-        cFont* font = Unknown428;
+        cFont* font = mpHelpFont;
         if (i > mBigRadioTextLineSongIndexMax) {
             colour = kBigRadioTextGeneralColour;
         } else if (i == 0) {
@@ -1159,7 +1159,7 @@ void cOVStateHUD1P::renderBigRadio(const tHUDDef* defs, bool sideways)
     }
     t2Vector shadow(2.0f, 2.0f);
     mpHUDFont->setShadowOffset(shadow);
-    Unknown428->setShadowOffset(shadow);
+    mpHelpFont->setShadowOffset(shadow);
 }
 #endif
 

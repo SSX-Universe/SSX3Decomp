@@ -37,17 +37,18 @@ struct cHUDRiderPart {
     // 0x20 with the riders and course markers beside it. right: the line at the rect's left edge, icons to its right.
     void renderTracker(cRider* rider, int right);
 
-    // Laid out by setRect. The bar runs from Unknown18 (the viewer's end of the window) up to Unknown14.
-    /* 0x00 */ t2Vector Unknown00; // the percentage text's centre (setRect stores it as one t2Vector)
-    /* 0x08 */ float Unknown08; // the y of the arrows for riders ahead of the window
-    /* 0x0C */ float Unknown0C; // the y of the arrows for riders behind it
-    /* 0x10 */ float Unknown10; // the bar's centre x
-    /* 0x14 */ float Unknown14; // the bar's far end (the top)
-    /* 0x18 */ float Unknown18; // the bar's near end (the bottom)
-    /* 0x1C */ float Unknown1C; // pixels per unit of course distance (renderProgress)
-    /* 0x20 */ tRect Unknown20; // the split-screen panel's rect (setRect copies the area into it)
-    /* 0x30 */ float Unknown30; // pixels per unit of course distance (renderTracker)
-    /* 0x34 */ int Unknown34; // the AI index the trackers last drew for
+    // Laid out by setRect (descriptive names). The bar runs from BarBottom (the viewer's end of the window) up to
+    // BarTop.
+    /* 0x00 */ t2Vector PercentPos; // the percentage text's centre (setRect stores it as one t2Vector)
+    /* 0x08 */ float AheadArrowY; // the y of the arrows for riders ahead of the window
+    /* 0x0C */ float BehindArrowY; // the y of the arrows for riders behind it
+    /* 0x10 */ float BarX; // the bar's centre x
+    /* 0x14 */ float BarTop; // the bar's far end (the top)
+    /* 0x18 */ float BarBottom; // the bar's near end (the bottom)
+    /* 0x1C */ float ProgressScale; // pixels per unit of course distance (renderProgress)
+    /* 0x20 */ tRect TrackerRect; // the split-screen panel's rect (setRect copies the area into it)
+    /* 0x30 */ float TrackerScale; // pixels per unit of course distance (renderTracker)
+    /* 0x34 */ int LastAIIndex; // the AI index the trackers last drew for
     // 0x38: vtable pointer
 };
 extern int gHUDRiderPartLoaded; // set while the parts' icons and font are loaded; cleared with the last instance
@@ -146,7 +147,7 @@ public:
         // PSP names, in the PSP order, apart from the part at 0x08 (no PSP equivalent).
         /* 0x00 */ int rider;    // the rider's AI index (onCreateScreen stores the local player's getAIIndex())
         /* 0x04 */ int playerID; // the player's index in cAI::Players
-        /* 0x08 */ cHUDRiderPart Unknown08;
+        /* 0x08 */ cHUDRiderPart riderPart; // descriptive name
         /* 0x44 */ int currRank;
         /* 0x48 */ float rankAnimFrame; // renderRank animates the place while it is >= 0
         /* 0x4C */ float rankGlowFrame; // renderRank draws the glow while it is >= 0
@@ -300,9 +301,9 @@ public:
     void renderNISSkipMessage(const tHUDDef* defs, float frame);
 
     /* 0x048 */ tHUDRiderInfo mRiderInfo[2]; // PSP name (0x50 on the PSP)
-    /* 0x160 */ int Unknown160; // set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)
-    /* 0x164 */ float Unknown164; // a looping animation frame
-    /* 0x168 */ float Unknown168; // a one-shot animation frame (5 seconds)
+    /* 0x160 */ int mMailAlertActive; // descriptive name; set to 1 by event 8; 0x160-0x168 are cleared by event 9 (no PSP equivalent)
+    /* 0x164 */ float mMailAlertFlashFrame; // descriptive name: a looping animation frame (the mail icon is highlighted above 0.5)
+    /* 0x168 */ float mMailAlertFrame; // descriptive name: a one-shot animation frame (5 seconds)
     // PSP names from here to 0x3B4 (PSP offsets 0x5C lower).
     /* 0x16C */ float mTimeSeparatorWidth;
     /* 0x170 */ float mTimeValueWidth;
@@ -334,14 +335,14 @@ public:
     /* 0x3D8 */ int mHideHUDOV;
     /* 0x3DC */ tSSPlaceInfo mSlopeStylePlaceInfo[3]; // PSP name
     /* 0x424 */ float mMaxScoreTextWidth;              // PSP name
-    /* 0x428 */ cFont* Unknown428; // the "fefont" font (the help lines' font); no PSP equivalent
+    /* 0x428 */ cFont* mpHelpFont; // descriptive name: the "fefont" font (the help lines' font); no PSP equivalent
     /* 0x42C */ cFont* mpHUDFont; // PSP name (PSP offset 0x3DC)
     /* 0x430 */ const char* mpTimeDivider; // drawn between the time's digit pairs (the PSP build has char dividers)
     /* 0x434 */ cTextureElement* mpCountdownElements[4]; // PSP name: "go", "nm1w", "nm2w", "nm3w"
     /* 0x444 */ cTextureElement* mpNumWhite[6];   // PSP name: the place digits "nm1w".."nm6w"
     /* 0x45C */ cTextureElement* mpNumOrdinal[4]; // PSP name: "st", "nd", "rd", "th"
     /* 0x46C */ cTextureElement* mpNumSlash;      // PSP name
-    /* 0x470 */ cTextureElement* Unknown470; // the "switch" element; no PSP equivalent
+    /* 0x470 */ cTextureElement* mpSwitchElem; // descriptive name: the "switch" element; no PSP equivalent
     /* 0x474 */ cTextureElement mGlow; // PSP name (PSP 0x424); the glow quad texture and UVs
     // PSP name (PSP 0x444, 13 entries there; the PS2 has 26). Used so far: [0] the "ubercharbkgd" letter background,
     // [2] the "timeup" banner, [3], [8] the "fini" banner, [16] the wipeout bar cap, [17] the wipeout bar middle and
@@ -349,11 +350,11 @@ public:
     /* 0x494 */ cTextureElement* mpGenTexElem[26];
     // The boost gauge textures: five sets (onCreateScreen looks them up as "<set> Top", "<set> Mid Stacker" and
     // "<set> Bottom"), each top, middle and bottom.
-    /* 0x4FC */ cTextureElement* Unknown4FC[5][3];
-    /* 0x538 */ cTextureElement* Unknown538; // the "Sphere" element; no PSP equivalent
+    /* 0x4FC */ cTextureElement* mpBoostGaugeElems[5][3]; // descriptive name
+    /* 0x538 */ cTextureElement* mpSphereElem; // descriptive name: the "Sphere" element; no PSP equivalent
     // The two boost gauges' segment counts and scales (sized from HUD element 0 of the 1P and 2P tables); no PSP
     // equivalent.
-    /* 0x53C */ tBarConfig Unknown53C[2];
+    /* 0x53C */ tBarConfig mBoostMeterConfig[2]; // descriptive name (after mWipeoutMeterConfig1P)
     /* 0x54C */ tBarConfig mWipeoutMeterConfig1P; // PSP name
     /* 0x554 */ tBarConfig mWipeoutMeterConfig2P; // PSP name
     /* 0x55C */ int mTextUberIndexLast;           // PSP name: which uber help line is showing (0 or 1)
