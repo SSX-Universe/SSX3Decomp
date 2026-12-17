@@ -106,8 +106,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
         unsigned int section = sections->getWorldSectionIDFromBELocationID(sections->mBELocationID);
         if (SSXApp->getGame()->getWorld()->m_pWorldCache->m_WorldView.isSectionIDActive(section) &&
             section != m_sectionId) {
-            cWorldPainterMan::m_iCurrSection = section;
             m_sectionId = section;
+            cWorldPainterMan::m_iCurrSection = section;
         }
     }
     cRider* rider = SSXApp->getGame()->getAI()->getRider(id);
@@ -118,8 +118,8 @@ void cRenderStateMan::update(eRenderStateQueryId id, float x, float y, float z)
     if (rid != tResourceID::Invalid()) {
         patch = cWorld::getTheWorld()->getPatchResource(rid);
         if (id == eRSPlayer0) {
-            cWorldPainterMan::m_iCurrSection = rid.m_Section;
             m_sectionId = rid.m_Section;
+            cWorldPainterMan::m_iCurrSection = rid.m_Section;
         }
     } else {
         patch = 0;

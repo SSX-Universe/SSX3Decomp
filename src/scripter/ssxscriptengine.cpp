@@ -1232,7 +1232,7 @@ cSSXScriptEngine::cSSXScriptEngine()
     mpCategoryFilterTable = 0;
     mpSetupInfoHeap = 0;
     mpSetupInfoUnused = 0;
-    ScriptEngine = this;
+    mpScriptEngine = this;
     mCurrAttachingBankNum = 10;
     mPlayingNISList = keNISList_Num;
     mpNISLists = 0;
@@ -1259,7 +1259,7 @@ cSSXScriptEngine::~cSSXScriptEngine()
     if (mpMasterTableHeader != 0) {
         DeInitOnce();
     }
-    ScriptEngine = 0;
+    mpScriptEngine = 0;
 }
 #endif
 

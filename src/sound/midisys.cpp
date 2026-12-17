@@ -118,10 +118,12 @@ struct tEchoMonitor {
 // monitor sequence again at its volume through the crowd system.
 int cCrowdSys::EchoCallback(tEchoMonitor* obj)
 {
-    gpCrowdSys->MIDI_Open(obj->Unknown1C, obj->Unknown20);
-    gpCrowdSys->OPTS_VolControl(obj->Unknown18);
-    gpCrowdSys->OPTS_Vol(obj->Unknown24);
-    gpCrowdSys->MIDI_Play();
+    // Retail goes through gpMidiSys; MIDI_Open and MIDI_Play are declared in cCrowdSys (their names are
+    // descriptive), whose base cMidiSys is at offset 0.
+    static_cast<cCrowdSys*>(gpMidiSys)->MIDI_Open(obj->Unknown1C, obj->Unknown20);
+    gpMidiSys->OPTS_VolControl(obj->Unknown18);
+    gpMidiSys->OPTS_Vol(obj->Unknown24);
+    static_cast<cCrowdSys*>(gpMidiSys)->MIDI_Play();
     return 1;
 }
 #endif
