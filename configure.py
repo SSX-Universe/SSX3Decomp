@@ -492,7 +492,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             post = f" && python3 scripts/rename_static_init.py {src} $out.raw.o" \
                 if cpp_current_rule(entry.src_paths) == "cpp_ee_as_sti" else ""
             ninja.build(outputs=[str(obj)], rule="link_obj_abs", inputs=[src],
-                        implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py"],
+                        implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py",
+                                  SPLAT_DATA_LABELS],
                         variables={"compile": compile_cmd.replace("$in", src),
                                    "cflags": "-DSKIP_ASM" + unit_cflags(entry.src_paths),
                                    "base": hex(ABS_ALIGN_BASES[unit]), "driver": driver, "post": post})
@@ -500,7 +501,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
             built_objects.add(obj)
             return
         ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
-                    implicit=["scripts/fix_linkonce_rel.py"] if compiled else [])
+                    implicit=["scripts/fix_linkonce_rel.py", SPLAT_DATA_LABELS] if compiled else [])
         link_objects.add(obj)
         built_objects.add(obj)
 
@@ -583,7 +584,7 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "link_obj",
         description="link_obj $out",
-        command="python3 scripts/fix_linkonce_rel.py $in $out",
+        command=f"python3 scripts/fix_linkonce_rel.py $in $out && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
     )
 
     ninja.rule(
@@ -591,7 +592,8 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         description="link_obj_abs $out",
         command=f"$compile $cflags -S -o $out.s && python3 scripts/abs_align.py $out.s $base"
         f" && $driver $cflags $out.s -o $out.raw.o && {cross}strip $out.raw.o -N dummy-symbol-name$post"
-        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out",
+        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out"
+        f" && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
     )
 
     ninja.rule(
@@ -758,6 +760,35 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         )
     else:
         print("Not adding sha1 rule")
+
+SPLAT_DATA_LABELS = "obj/splat_data_labels.txt"
+
+
+def write_splat_data_labels():
+    """Writes SPLAT_DATA_LABELS: the labels of splat's extracted data files (asm/data) that the full link still
+    assembles, i.e. every file except the undotted entries of config/linked_cxx.txt units. A linked unit's compiled
+    object can define a global that retail has inside such a file (dirtysock's _NetConn_* in an unnamed .sdata
+    entry): its link copy makes those symbols local (objcopy --localize-symbols), so splat's label defines the
+    global and the compiled section, placed at the same retail address (config/linked_cxx_sections.txt), keeps its
+    own references (docs/notes/unit_link.md)."""
+    labels = set()
+    root = ROOT / "asm" / "data"
+    if root.exists():
+        for path in root.rglob("*.s"):
+            rel = path.relative_to(root).as_posix()
+            m = re.match(r"(.+)\.(?:s?data|rodata|lit4|bss|sbss)\.s$", rel)
+            if m and m.group(1) in LINKED_CXX_UNITS:
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+                m = re.match(r"\s*(?:glabel|dlabel)\s+(\S+)", line)
+                if m:
+                    labels.add(m.group(1))
+    out = ROOT / SPLAT_DATA_LABELS
+    text = "".join(f"{name}\n" for name in sorted(labels))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text() != text:
+        out.write_text(text)
+
 
 def fix_vu_acc_registers():
     # splat writes the VU0 special registers (ACC, Q, I, R) without a '$' in C/C++ segments, for
@@ -1049,6 +1080,7 @@ def run_splat():
     _teach_splat_include_asm_file()
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    write_splat_data_labels()
     place_linked_cxx_sections()
     pad_owned_data()
     kept = 0
