@@ -61,9 +61,9 @@ struct HostentT {
 };
 HostentT* ProtoNameAsync(const char* name, int timeout);
 
-// Decodes len characters of text into out (at most max bytes); LobbyMan::onauthentication uses it on the
-// login reply's CPAT field (0x3EFD30; the real name isn't known).
-int CheatCalcResponse(const char* text, int len, char* out, int max);
+// Hashes the range list text and the memory ranges it names into digest (dirtysock/lobbycheat.c);
+// LobbyMan::onauthentication uses it on the login reply's CPAT field. Returns nothing.
+void CheatCalcResponse(char* rangeText, int textLength, void* digest, int digestLength);
 
 }
 

@@ -1089,7 +1089,6 @@ INCLUDE_ASM("online/lobbyman", onauthentication__8LobbyManP12LobbyApiMsgT);
 // e-mail and its two SPAM flags, copies the login texts into the edited account, decodes the CPAT field if there
 // is one and posts event 0xD4. A locked account posts an AcctLockedEvent with the reply's DATE and INTRO; any
 // other error is posted as it is.
-// 96.10%: the loop-invariant addresses get other saved registers and spill slots (docs/problematic_functions.md).
 // Not inline: retail has it at its place in the file, not among the unit's linkonce copies.
 void LobbyMan::onauthentication(LobbyApiMsgT* msg)
 {
@@ -1125,8 +1124,7 @@ void LobbyMan::onauthentication(LobbyApiMsgT* msg)
         if (field != 0) {
             char text[256];
             TagFieldGetString(field, text, 256, "");
-            int length = strlen(text);
-            CheatCalcResponse(text, length, Unknown1C, 0x21);
+            CheatCalcResponse(text, strlen(text), Unknown1C, 0x21);
             Unknown18 = 1;
         } else {
             Unknown18 = 0;
@@ -2719,7 +2717,8 @@ inline void BuddyMan::func_unknownDropMessageFrom(const char* name)
 // A message from another player. Unless the sender is blocked: joins the subject and body, formats the time,
 // stores the message, drops an older message from the same sender when getMessageCount says there are too many
 // (over 30), and posts event 0x109.
-// 98.52%: the hoisted %hi of the two allocation tags land in swapped saved registers (docs/problematic_functions.md).
+// 98.52%: the hoisted %hi of the two allocation tags land in swapped saved registers: the string labels are
+// numbered differently from retail's unity unit (docs/problematic_functions.md).
 // Not inline: retail has it at its place in the file, not among the unit's linkonce copies.
 void BuddyMan::onReceiveMessage(BuddyApiMsgT* msg)
 {
