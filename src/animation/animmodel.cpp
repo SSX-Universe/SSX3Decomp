@@ -863,7 +863,9 @@ void cAnimModel::blend(int numFrames, const tAnimBlendFrame* frames, bool minima
                                                   FLIP_QUAT_COMPONENT(*target, bone->mFlipQuat[2]));
                         }
                         if (bone->mParentPartId == -1) {
-                            *target = static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
+                            // Assigned as a tquat, as the PSP does: no tQuaternion(const tquat&) copy.
+                            static_cast<tquat&>(*target) =
+                                static_cast<const tquat&>(frame.OrientationOffset.Q) * *target;
                         }
                         if (w == 1.0f) {
                             rotationSet[b] = 1;
