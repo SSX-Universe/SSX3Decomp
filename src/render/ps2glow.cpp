@@ -245,7 +245,6 @@ void cPS2GraphicsMan::WriteZToFrameCopy(int index, int zPage, int framePage, int
 
 INCLUDE_ASM("render/ps2glow", WriteFogDraw__15cPS2GraphicsManiiPPc);
 #ifdef SKIP_ASM
-// 96.58%: rectangle loads, saved registers and loop scheduling differ. See docs/problematic_functions.md.
 // The depth fog pass's draw: a GIF packet that redraws the saved scissor rectangle of view index in 32-pixel
 // strips, textured from the frame buffer with the fog table at texBase as its clut, then restores FRAME,
 // XYOFFSET and the current scissor. The DMA tag goes in front; advances *packet.
@@ -254,14 +253,16 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     int offsetX;
     int stripX;
     unsigned int full = 0x1000;
-    int width = SavedScissor[index].W;
-    int y = SavedScissor[index].Y;
     int x = SavedScissor[index].X;
-    int bottom = y + SavedScissor[index].H;
+    int y = SavedScissor[index].Y;
+    int width = SavedScissor[index].W;
+    int height = SavedScissor[index].H;
     offsetX = (((full - GetScreenWidth()) >> 1) + x) << 4;
+    int bottom = y + height;
     full = (((full - GetScreenHeight()) >> 1) + y) << 4;
     int offsetY = full;
     stripX = x;
+    int u = x;
     int columns = width / 32;
     unsigned long* p = reinterpret_cast<unsigned long*>(*packet);
     int framePage = FrameBufferPage;
@@ -289,9 +290,8 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[15] = SCE_GS_SCISSOR_1;
     p[16] = 0;
     p[17] = SCE_GS_TEX1_1;
-    unsigned int textureWidth = GetScreenWidth() >> 6;
     // PSMT8H, 1024 x 1024, RGBA, decal, with the fog table at texBase as the clut (CBP).
-    unsigned long texture = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(textureWidth) << 14);
+    unsigned long texture = static_cast<unsigned int>(framePage << 5) | (static_cast<unsigned long>(GetScreenWidth() >> 6) << 14);
     unsigned long format = static_cast<unsigned long>(texBase) << 37 | static_cast<unsigned long>(0xEA9B) << 20;
     p[18] = texture | format
             | (static_cast<unsigned long>(0x8000) << 46);
@@ -302,18 +302,18 @@ void cPS2GraphicsMan::WriteFogDraw(int index, int texBase, char** packet)
     p[23] = SCE_GS_RGBAQ;
     p += 24;
     for (int i = 0; i < columns; i++) {
-        int u = stripX << 4;
-        p[0] = (u + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
+        p[0] = ((u << 4) + 8) | (static_cast<unsigned long>((y << 4) + 8) << 16);
         p[1] = SCE_GS_UV;
-        p[2] = (u + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
+        p[2] = ((stripX << 4) + offsetX) | (static_cast<unsigned long>(offsetY + (y << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[3] = SCE_GS_XYZ2;
-        p[4] = (u + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
+        p[4] = ((u << 4) + 0x208) | (static_cast<unsigned long>((bottom << 4) + 8) << 16);
         p[5] = SCE_GS_UV;
-        p[6] = (u + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
+        p[6] = ((stripX << 4) + 0x200 + offsetX) | (static_cast<unsigned long>(offsetY + (bottom << 4)) << 16)
                | (static_cast<unsigned long>(0xFFFF) << 32);
         p[7] = SCE_GS_XYZ2;
         p += 8;
+        u += 32;
         stripX += 32;
     }
     p[0] = DMA_TAG_CNT | 4;

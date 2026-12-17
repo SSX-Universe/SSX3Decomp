@@ -60,7 +60,7 @@ def section_bases(unit, tobj, cobj, linked):
                     bases[cobj.secname(shndx)][next(iter(addrs)) - off] += 1
                 continue
             if not isinstance(shndx, int) or typ == D.R_MIPS_HI16 or not (
-                    cobj.secname(shndx) in BSS + (".lit4",)
+                    cobj.secname(shndx) in BSS + (".lit4", ".sdata")
                     or cobj.secname(shndx).startswith((".gnu.linkonce.d.", ".gnu.linkonce.r."))):
                 continue
             if typ not in (D.R_MIPS_LO16, D.R_MIPS_GPREL16, D.R_MIPS_LITERAL, D.R_MIPS_32):
@@ -194,6 +194,24 @@ def main():
                     problems.append((unit, ".lit4: retail's literals at the referenced address differ"))
             elif args:
                 problems.append((unit, f".lit4 with no lit4 entry: {len(b or ())} bases from the references"))
+        # small data of a unit with no sdata entry (header-inline string literals such as " ", or globals that retail
+        # has in an unnamed sdata entry: the link copy makes splat's labels local): where retail's code finds it, if
+        # retail has the same bytes there (relocated words aside)
+        sdata = [s for s in cobj.secs if s.name == ".sdata" and s["sh_size"]]
+        if sdata and not ranges.get(unit, {}).get(".sdata"):
+            idx = cobj.secs.index(sdata[0])
+            b = bases.get(".sdata")
+            data = cobj.data[idx]
+            reloc = {r["r_offset"] + i for r in cobj.relocs.get(idx, []) for i in range(4)}
+            if b and len(b) == 1:
+                base = next(iter(b))
+                at = retail[base - FILE_DELTA:base - FILE_DELTA + len(data)]
+                if all(data[i] == at[i] for i in range(len(data)) if i not in reloc):
+                    found.append((unit, ".sdata", base, sdata[0]["sh_size"]))
+                elif args:
+                    problems.append((unit, ".sdata: retail's bytes at the referenced address differ"))
+            elif args:
+                problems.append((unit, f".sdata with no sdata entry: {len(b or ())} bases from the references"))
         if not sizes and not has_common:
             cobj.fh.close()
             tobj.fh.close()

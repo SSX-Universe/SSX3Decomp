@@ -2777,8 +2777,7 @@ int cFEStateLobbyMenu::onWidgetMenu(cUIMenu* menu, unsigned int event, unsigned 
 
 INCLUDE_ASM("fe/festatenetcreate", onWidgetPair__17cFEStateLobbyMenuP7cUIPairUi);
 #ifdef SKIP_ASM
-// 86.36%: retail reads the entry count but omits the branch on an empty list
-// and its delay slot. See docs/problematic_functions.md.
+// A channel pair with an empty channel list gets the base class's default result.
 int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
 {
     if (event == 1) {
@@ -2792,7 +2791,7 @@ int cFEStateLobbyMenu::onWidgetPair(cUIPair* pair, unsigned int event)
             ++index;
             if (pair == *channel) {
                 if (!(*list)->getNumEntries()) {
-                    break;
+                    return cFEStateNet::onWidgetPair(pair, event);
                 }
                 return cUIThing::kDEFAULTFRAMEJUMP | cUIThing::kDEFAULTSOUND;
             }

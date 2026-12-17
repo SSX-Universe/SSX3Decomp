@@ -409,7 +409,7 @@ INCLUDE_ASM("render/ps2screentint", DrawScreenTintPass__15cPS2GraphicsManiPPc);
 // rectangle by its tint colour (the frame buffer redrawn through itself in 32-pixel strips, modulated by the colour)
 // and, when any fill channel is above zero, adds the fill colour over it in a second set of strips. Then it restores
 // FRAME, XYOFFSET and the current scissor; the DMA tag goes in front. Advances *packet.
-// 83.42%: the loops share the scaled bottom coordinate and registers differ (docs/problematic_functions.md).
+// 83.47%: the loops share the scaled bottom coordinate and registers differ (docs/problematic_functions.md).
 void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
 {
     tScreenTintState* tint = &ScreenTintStates[index];
@@ -421,11 +421,11 @@ void cPS2GraphicsMan::DrawScreenTintPass(int index, char** packet)
     int u = x;
     int framePage = FrameBufferPage;
     int zPage = ZBufferPage;
+    int offsetY = (((0x1000 - bottom) / 2) + y) << 4;
+    int offsetX = (((0x1000 - width) / 2) + x) << 4;
     int fillR = static_cast<int>(tint->FillR * 127.5f);
     int fillG = static_cast<int>(tint->FillG * 127.5f);
     int fillB = static_cast<int>(tint->FillB * 127.5f);
-    int offsetY = (((0x1000 - bottom) / 2) + y) << 4;
-    int offsetX = (((0x1000 - width) / 2) + x) << 4;
     int columns = width / 32;
     int fill = 0;
     if (fillR > 0 || fillG > 0 || fillB > 0) {

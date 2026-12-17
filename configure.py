@@ -189,6 +189,45 @@ def linked_cxx_units() -> List[str]:
 
 LINKED_CXX_UNITS = linked_cxx_units()
 
+
+def abs_align_bases() -> Dict[str, int]:
+    """{unit: address} for the linked units whose .rodata starts off a 16-byte boundary. Retail's 16-byte alignment
+    (jump tables) is absolute, each object's .rodata starting on 8; GNU ld aligns within the object. Their link copy
+    is assembled from compiler output with that alignment made absolute (scripts/abs_align.py,
+    docs/notes/unit_link.md)."""
+    if not LINKED_CXX_UNITS:
+        return {}
+    main_rom, main_vram = 0x1000, 0x100000
+    out = {}
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+), \.?rodata, ([^\]]+)\]", line)
+        if m and m.group(2).strip() in LINKED_CXX_UNITS and m.group(2).strip() not in out:
+            out[m.group(2).strip()] = int(m.group(1), 16) - main_rom + main_vram
+    return {u: a for u, a in out.items() if a % 16}
+
+
+ABS_ALIGN_BASES = abs_align_bases()
+
+
+def sti_elsewhere() -> Dict[str, str]:
+    """{unit: "I", "D" or "I,D"} for the linked units whose static initialiser stubs retail has in another unit (a
+    `-` in config/static_inits.txt). Their link copy puts those stubs in sections of their own (scripts/abs_align.py
+    --sti), placed at the retail stubs by config/linked_cxx_sections.txt."""
+    table = ROOT / "config" / "static_inits.txt"
+    out = {}
+    if not LINKED_CXX_UNITS or not table.exists():
+        return out
+    for line in table.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if len(fields) == 4 and fields[0] in LINKED_CXX_UNITS:
+            kinds = [k for k, f in (("I", fields[2]), ("D", fields[3])) if f == "-"]
+            if kinds:
+                out[fields[0]] = ",".join(kinds)
+    return out
+
+
+STI_ELSEWHERE = sti_elsewhere()
+
 # $gp of the retail executable. Compiled code reaches small data through %gp_rel relocations (INCLUDE_ASM code has
 # the offsets built in), so a link with LINKED_CXX_UNITS defines _gp in the linker script. Not splat's gp_value.
 GP_VALUE = 0x004A30F0
@@ -457,8 +496,32 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         # A config/linked_cxx.txt unit's compiled object gets its .gnu.linkonce label addends corrected on the way
         # (scripts/fix_linkonce_rel.py).
         obj = Path(entry.object_path)
+        unit = src_unit(entry.src_paths)
+        if compiled and (unit in ABS_ALIGN_BASES or unit in STI_ELSEWHERE):
+            # Assembled again from the compiler's output, with .rodata's 16-byte alignment made absolute and the
+            # static initialiser stubs retail has elsewhere in sections of their own (scripts/abs_align.py). Depends
+            # on the obj/current object, so it follows its header dependencies.
+            src = str(entry.src_paths[0])
+            if src.endswith(".cpp"):
+                compile_cmd, driver = COMPILE_CXX_RULE, f"{CC_DIR}/bin/ee-gcc2953.exe -c {DRIVER_PATH_FLAG}"
+            elif uses_old_cc(entry.segment):
+                compile_cmd, driver = COMPILE_C114_RULE, f"{CC114_DIR}/bin/ee-gcc.exe -c -B{CC114_DIR}/lib/gcc-lib/ee/2.95.3/"
+            else:
+                compile_cmd, driver = COMPILE_C_RULE, f"{CC_DIR}/bin/ee-gcc2953.exe -c {DRIVER_PATH_FLAG}"
+            if sys.platform in ("linux", "linux2"):
+                driver = f"{WINE} {driver}"
+            ninja.build(outputs=[str(obj)], rule="link_obj_abs", inputs=[src],
+                        implicit=[str(target_objects[0]), "scripts/abs_align.py", "scripts/fix_linkonce_rel.py",
+                                  SPLAT_DATA_LABELS],
+                        variables={"compile": compile_cmd.replace("$in", src),
+                                   "cflags": "-DSKIP_ASM" + unit_cflags(entry.src_paths),
+                                   "base": hex(ABS_ALIGN_BASES.get(unit, 0)), "driver": driver,
+                                   "sti": f"--sti {STI_ELSEWHERE[unit]}" if unit in STI_ELSEWHERE else ""})
+            link_objects.add(obj)
+            built_objects.add(obj)
+            return
         ninja.build(outputs=[str(obj)], rule="link_obj" if compiled else "copy", inputs=[str(target_objects[0])],
-                    implicit=["scripts/fix_linkonce_rel.py"] if compiled else [])
+                    implicit=["scripts/fix_linkonce_rel.py", SPLAT_DATA_LABELS] if compiled else [])
         link_objects.add(obj)
         built_objects.add(obj)
 
@@ -541,7 +604,17 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
     ninja.rule(
         "link_obj",
         description="link_obj $out",
-        command="python3 scripts/fix_linkonce_rel.py $in $out",
+        command=f"python3 scripts/fix_linkonce_rel.py $in $out && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
+    )
+
+    ninja.rule(
+        "link_obj_abs",
+        description="link_obj_abs $out",
+        command=f"$compile $cflags -S -o $out.s && python3 scripts/abs_align.py $out.s $base $sti"
+        f" && $driver $cflags $out.s -o $out.raw.o && {cross}strip $out.raw.o -N dummy-symbol-name"
+        " && python3 scripts/rename_static_init.py $in $out.raw.o"
+        " && python3 scripts/fix_linkonce_rel.py $out.raw.o $out"
+        f" && {cross}objcopy --localize-symbols={SPLAT_DATA_LABELS} $out",
     )
 
     ninja.rule(
@@ -708,6 +781,35 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
         )
     else:
         print("Not adding sha1 rule")
+
+SPLAT_DATA_LABELS = "obj/splat_data_labels.txt"
+
+
+def write_splat_data_labels():
+    """Writes SPLAT_DATA_LABELS: the labels of splat's extracted data files (asm/data) that the full link still
+    assembles, i.e. every file except the undotted entries of config/linked_cxx.txt units. A linked unit's compiled
+    object can define a global that retail has inside such a file (dirtysock's _NetConn_* in an unnamed .sdata
+    entry): its link copy makes those symbols local (objcopy --localize-symbols), so splat's label defines the
+    global and the compiled section, placed at the same retail address (config/linked_cxx_sections.txt), keeps its
+    own references (docs/notes/unit_link.md)."""
+    labels = set()
+    root = ROOT / "asm" / "data"
+    if root.exists():
+        for path in root.rglob("*.s"):
+            rel = path.relative_to(root).as_posix()
+            m = re.match(r"(.+)\.(?:s?data|rodata|lit4|bss|sbss)\.s$", rel)
+            if m and m.group(1) in LINKED_CXX_UNITS:
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+                m = re.match(r"\s*(?:glabel|dlabel)\s+(\S+)", line)
+                if m:
+                    labels.add(m.group(1))
+    out = ROOT / SPLAT_DATA_LABELS
+    text = "".join(f"{name}\n" for name in sorted(labels))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if not out.exists() or out.read_text() != text:
+        out.write_text(text)
+
 
 def fix_vu_acc_registers():
     # splat writes the VU0 special registers (ACC, Q, I, R) without a '$' in C/C++ segments, for
@@ -999,6 +1101,7 @@ def run_splat():
     _teach_splat_include_asm_file()
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    write_splat_data_labels()
     place_linked_cxx_sections()
     pad_owned_data()
     kept = 0

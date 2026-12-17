@@ -284,9 +284,13 @@ def main():
         tp, cp = unit.get("target_path"), unit.get("base_path")
         if not tp or not cp or not os.path.exists(tp) or not os.path.exists(cp):
             continue
-        tobj, cobj = Obj(tp), Obj(cp)
         splat_obj = os.path.normpath(os.path.join("obj", "src", unit["name"] + ".cpp.o"))
         is_linked = unit["name"] in linked_units
+        # A linked unit's link copy can differ from obj/current: link_obj_abs pads its jump tables to retail's
+        # 16-byte boundaries, so the section offsets of the copy the link placed are the ones to resolve.
+        if is_linked and os.path.exists(splat_obj):
+            cp = splat_obj
+        tobj, cobj = Obj(tp), Obj(cp)
         tres = Resolver(linked, tobj, None if is_linked else splat_obj)
         cres = Resolver(linked, cobj, splat_obj if is_linked else None)
         local_refs = []         # (func, off, cur (sec, offset), retail address, desc)

@@ -3,13 +3,13 @@ main/aivisualeffectsmenu func_00250CB0 func_00251690 func_002516B0
 sound/all_in_one_sound func_002B8818 - -
 replay/replaysaveload func_002718E8 func_002722C0 -
 worldpainter/worldpainterquery func_002C0B70 func_002C1688 -
-util/all_in_one_util2 func_002D40C0__Fii - -
+util/all_in_one_util2 func_002D40C0__Fii func_002D48D0__Fv -
 visualfx/cheatfx_init func_002F6B88__Fii - -
 worldpainter/worldpainterman func_002BBC38 func_002BC4E0 -
 camera/race/directionchasealgo func_00177650 func_00177E30 -
 camera/race/allspinchasealgo func_00178F58 func_00179738 -
-visualfx/attachedemittertypes0 func_002F9040__Fii - -
-visualfx/attachedemittertypes10 func_002FA640__Fii - -
+visualfx/attachedemittertypes0 func_002F9040__Fii func_002F9818__Fv -
+visualfx/attachedemittertypes10 func_002FA640__Fii func_002FAE18__Fv -
 wscript/wscriptman_init func_0030C8D8__Fii - -
 movie/movieplayer func_00253B58 func_00254330 -
 movie/ps2/ps2videodriver func_00254E60 func_002557C0 -
@@ -26,7 +26,7 @@ fe/all_in_one_fe func_001DBC98 - -
 fe/all_in_one_fe2 func_002127E8__Fii - -
 world/worldinterface func_003AD290__Fii - -
 be/all_in_one_be func_0015B028 - -
-animation/cfmsavcurves func_00315A20__Fii - -
+animation/cfmsavcurves func_00315A20__Fii func_00316878__Fv -
 ui/uivector func_003A3F48__Fii - -
 object/uvscrollmodifier func_0035FE10__Fii - -
 ai/all_in_one_ai func_0013FB20 - -

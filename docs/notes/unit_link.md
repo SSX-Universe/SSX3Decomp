@@ -65,6 +65,28 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
   goes after the object's `.gnu.linkonce` lines. `.rodata` is padded to 16 when the next entry starts on a 16-byte
   boundary: retail's jump tables are 16-aligned in absolute address, so a unit ending with one is followed by up
   to 12 bytes of padding (beintnetwork ends at 0x0045A658, beintcharacter starts at 0x0045A660).
+- **Absolute alignment** (round 5): retail's 16-byte alignment in `.rodata` (`.align 4`, jump tables) is absolute,
+  while each object's `.rodata` starts on 8: be/beintscore's starts at 0x0045A858 with "BEScoreInt" and its table
+  is 0x18 bytes in, at 0x0045A870; the compiled object has it 0x10 in. For a linked unit whose `.rodata` entry starts
+  off a 16-byte boundary (`ABS_ALIGN_BASES`), the link copy is assembled again from the compiler's output (ninja
+  rule `link_obj_abs`: `-S`, `scripts/abs_align.py`, the gcc driver on the `.s`, strip, rename_static_init,
+  fix_linkonce_rel), with every `.align 4` of `.rdata` turned into `.align 3` plus the 8 bytes of padding the
+  final address needs. `-S` then `-c` on the `.s` gives the same object as `-c` (checked), and obj/current is not
+  touched.
+- **Static initialiser stubs in another unit** (round 5): for a linked unit with a `-` in config/static_inits.txt
+  (retail has its `$I`/`$D` stub in a `_stubs`/`_tail` unit; `STI_ELSEWHERE`), the same rule passes
+  `abs_align.py --sti I,D`, which puts `_GLOBAL_$I$...`/`_GLOBAL_$D$...` in sections of their own, `.text.sti_I` /
+  `.text.sti_D`; config/linked_cxx_sections.txt places them (INFO) at the retail stub, which the stub unit's asm
+  still provides. A unit whose stub retail has in its own range names it in static_inits.txt instead; four units
+  had a hand-written C++ stub besides GCC's (an extra 0x20 bytes of `.text`), now GCC's carries the name.
+- **Splat data labels made local** (round 5): configure writes `obj/splat_data_labels.txt`, the labels of every
+  `asm/data` file the link still assembles (all but the undotted entries of linked units), and each link copy goes
+  through `objcopy --localize-symbols` with it. A compiled global that retail has inside such a file (dirtysock's
+  `_NetConn_*`, `_CryptXOR_*`, `_Rpc_bStarted` in unnamed `.sdata` entries) is then defined once, by splat's label,
+  and the compiled section, placed at the same address, keeps its own references. Undefined symbols stay global.
+- **`.sdata` with no entry** (round 5): `unit_link_place.py` places a unit's `.sdata` at the address retail's code
+  uses when the unit has no sdata entry, all references agree on one base and retail has the same bytes there (the
+  `" "` header literal of the fe inline units, be/bestaterace's "BERace", dirtysock/lobbyapi's 0x1FE bytes).
 
 With an empty list nothing changes: the default build is the same as before.
 
@@ -179,6 +201,19 @@ INCLUDE_RODATA line, and data after it must come after that INCLUDE_ASM (wscript
   and rollermodifier now cover all their literals (the unnamed entries after them were theirs); those units are
   blocked by other sections.
 
+2026-12-18 (round 5), 622 -> 659 (mechanisms in "Mechanism" above):
+- absolute jump-table alignment: be/beintbolt, be/beintscore, be/bestate, scripter/bxscriptengine;
+- static initialiser stubs: util/all_in_one_util2, visualfx/attachedemittertypes0 and 10, animation/cfmsavcurves
+  (GCC's `$I` stub named instead of a hand-written one); util/all_in_one_util, bx/dynamicmem_tail,
+  network/all_in_one_network, object/uvscrollmodifier, world/worldinterface (stubs placed at the `_stubs`/`_tail`
+  unit's address);
+- splat labels made local: crypt/cryptxor, dirtysock/lobbyapi, dirtysock/netconn, dirtysock/rpc-e;
+- `.sdata` with no entry placed: 13 fe inline units (ovstates_21C640, ovstatepause_2215F0, ...: their `" "`),
+  be/bestaterace, fe/festateselectmultiplayermode;
+- movie/movieplayer (its `D_004A2E98 ""` is defined in the compiled build too, no longer `#ifndef SKIP_ASM`);
+- fe/ovstatehiscorelist, main/gamemode, lib/spch/spchrand, render/ps2scratchpad, sound/icepick/worldtriggermanager
+  (placement lines only).
+
 Byte-neutral yaml fixes made on the way, for units still blocked: online/voipman (`.rodata` cut after "cVoipMan",
 the vtables after it are network's; `sdata` starts at 0x3a43f4, where VoipMan is, so usbkeyboard's is 4 bytes),
 camera/race/directionchasealgo and allspinchasealgo (`.rodata` cut after their vtables: what follows is the
@@ -193,20 +228,55 @@ says why.
 
 Units that are fully Matching but don't link identically yet. The reason is the useful part.
 
-### Leads from the round 4 sweep (every fully Matching unit trial-linked alone, 2026-12-18)
+### Round 5 sweep (2026-12-18): what the remaining 276 stop at
 
-None of the ~310 left links alone. Most stop at `.rodata` (jump-table alignment, header-inline literals, shared
-strings), then `.text`, then `.sdata`. Leads not followed up:
-- util/consoleconfig: its compiled `_$_17cPS2ConsoleConfig` calls `_$_14cConsoleConfig`, which retail doesn't have.
-  Retail's cPS2ConsoleConfig vtable (0x00486798) points at func_002D3FD8 (inline/menu_2D39F8), which stores
-  `_vt$14cOpaqueVirtual` at 0x34 and deletes: cOpaqueVirtual (visualfx/opaquevirtual.h: 0x34 bytes of members, then
-  the vptr, only an inline virtual destructor) has cConsoleConfig's layout, so it is probably cConsoleConfig with an
-  inline `virtual ~cConsoleConfig() {}`, and func_002D3FD8 the implicit `_$_17cPS2ConsoleConfig`. Needs the class
-  merge (names) before consoleconfig, opaquevirtual and menu_2D39F8's copy can link;
-- main/ssxapp: retail has PadCache, ScriptEngine, SSXApp and G2D at 0x004A28A0-0x004A28AC, the start of the unit's
-  small data (in an unnamed entry before its `.sdata` one), so they are defined before the code that uses the
-  strings; the compiled unit defines them after. Also .rodata 0x1242 against 0x1a08;
-- movie/movieplayer: the `""` its asm uses (D_004A2E98) is its only small datum; the compiled unit has no `.sdata`.
+Every fully Matching unit that wasn't linked was trial-linked alone again with the round 5 mechanisms (absolute
+alignment, localized splat labels, `.sdata` with no entry, the stub sections) and the placement lines
+`unit_link_place.py` finds. First failing section or link error, with examples:
+- **147 `.rodata`** (the big one). Of those compared byte for byte (scratch tool, compiled `.rodata` against the
+  retail range): ~20 are the compiled bytes followed by more retail bytes, mostly the **header-inline literal block**
+  `bad_alloc` / `{1, 2, 3, 0}` / "BxStream SHAREDMEM" / "CircFIFOBuff" / "LightInst" that retail has in 50 unit
+  ranges (none of them linked) and compiled code doesn't emit (ai/control/ubergrindcontrol, mem/memprintf,
+  main/crowdman2d, visualfx/opaquevirtual); ~40 differ in content, mostly **header literals compiled code emits and
+  retail doesn't**: online/event.h's "NetEvent"/"ChatEvent" (its inline `clone()` bodies) lead the `.rodata` of every
+  fe/net unit that includes it, retail has them in only 4 units (fe/ovstatehud, luno/lunovar, network/gamecomm, one
+  unnamed), after the unit's own strings; also "TransitionOut", "OV_darkblue", "118loadoutlodge" (fe templates) and
+  shared strings (object/instancenode "DeadNode", object/animnode "AnimMats", ui/uitextscroll); ~57 have no
+  `.rodata` range of their own (inline units, dirtysock C units, vtables in `.gnu.linkonce`). EE GCC 2.95 emits the
+  string literals of every inline function it parses, used or not (checked: in-class, out-of-class, `#pragma
+  interface`; only uninstantiated templates don't), at the point of the header, so which header a unit includes
+  decides these blocks. Getting them right means reconstructing retail's header set (which units include `<new>`-like
+  `bad_alloc::what`, event.h), a source-level pass;
+- **35 `.text`**: the unity units (ai/be/fe/main/scripter/sound `all_in_one_*`) still differ after their stubs moved
+  (inline copies retail has elsewhere, `.sbss` of the `_stubs` units), intersect/intersect (0x7880 against 0x40E0) and
+  intersect_init, luno/lunovar, fe/debugfe, fe/festatenetaccount, movie/ps2/ps2videodriver, object/skybox, the inline
+  units whose copies retail has in a neighbour (inline/rider_140738, uiscreen_3A5B98, uisound_3A4DA8, menu_2D39F8);
+- **25 undefined references**: a vtable slot or call to a function with no address in the link
+  (`IsInSeqReadyForRemoval`, `IsOk__9cGridMesh`, `GetCustom__20cScriptPlayerChannel`, `limitPoint__11cCTBoundObj...`,
+  `getIconID__25cFEStateRewardGalleryBasei`, `_$_14cConsoleConfig`), and jump-table case labels of the ai/control
+  units (`.L00134A0C`: their tables are in ai/player's range);
+- **25 `.sdata`**: compiled small data that retail has in several places (`unit_link_place.py`: 2-5 bases from the
+  references: bx/bxstring, dirtysock/buddyapi, fe/ovstateprofile, sound/speechsys, visualfx/snowfall...), or in a
+  different order (fe/ferider, fe/festatememcard, mem/memclass, mem/memlink, sound/crowdsys, visualfx/lensfx). A
+  per-literal placement (each `.sdata` item in a section of its own, through the `.s` rewrite) would take the first
+  group;
+- 9 linkonce vtables (the camera trigger/script units, bx/dynamicmem), 8 same placement but different bytes (be/be's
+  "BERace", camera/cameracontroller's string order, sound/asyncsys's word at 0x004A3618, online/voipman), 6 `.lit4`
+  of the `_stubs` units, 6 inline copies with no retail name (`_$_13cGMCommonBase`...), the rest one or two each.
+
+Leads checked this round:
+- util/consoleconfig: cOpaqueVirtual *is* cConsoleConfig. The PSP map has `cConsoleConfig::~cConsoleConfig` and
+  `cPSPConsoleConfig::~cPSPConsoleConfig` among all_in_one_util.obj's inline copies (0x0044C43C, 0x0044C4B0), so the
+  destructor is inline; nothing in retail constructs a cOpaqueVirtual (no store of 0x00487480 but the two destructor
+  copies; `__17cPS2ConsoleConfig` stores only its own vtable, the base store is dead); and the cPS2ConsoleConfig
+  vtable's destructor slot (0x00486798 + 0xC) points at func_002D3FD8, which stores 0x00487480. So
+  `_vt$14cOpaqueVirtual` = `_vt$14cConsoleConfig`, `_$_14cOpaqueVirtual` = `_$_14cConsoleConfig` and func_002D3FD8 =
+  `_$_17cPS2ConsoleConfig`, emitted in retail by the util unity object (the copy sits among menu.h's). Not merged
+  yet: it needs the symbol renames, `virtual ~cConsoleConfig() {}` in consoleconfig.h and the copies' units
+  (visualfx/opaquevirtual is really an inline unit of consoleconfig.h; its `.rodata` range also holds the
+  header-literal block above, so it still won't link);
+- main/ssxapp: as round 4 found (small data order, `.rodata` 0x1242 against 0x1a08), not followed;
+- movie/movieplayer: done (its `""` is a plain definition now, linked).
 
 ### Unity build members
 
@@ -289,10 +359,9 @@ camera/trigger/cameratriggerman, network/dsockchannel (their tables are in a nei
 ### .rodata that doesn't fit the unit's range (~50 units left)
 
 The 48 units above are fixed. What is left, by cause:
-- **Jump tables not 16-aligned in retail after strings**: compiled code aligns a jump table to 16 inside the
-  object, retail's sits at 8 mod 16 (the original linker placed objects differently): be/beintscore, be/beintbolt,
-  be/beintbagt, be/beintecon, be/bestate, scripter/bxscriptengine (table at 0x00481F68), and others with strings
-  before a table. GNU ld can't reproduce that without moving the object.
+- **Jump tables not 16-aligned in retail after strings** (solved in round 5, "Absolute alignment" above: retail's
+  tables are 16-aligned in absolute address, the objects start on 8): be/beintscore, be/beintbolt, be/bestate and
+  scripter/bxscriptengine linked; be/beintbagt and be/beintecon are blocked by other bytes.
 - **Jump table order**: util/menu's `input` table is first in retail's range (0x00486630), last in the compiled
   `.rodata`.
 - **Header-inline literals inside the range** (not at its end, so no cut helps): mem/memprintf, object/debouncenode,
@@ -318,7 +387,7 @@ The 48 units above are fixed. What is left, by cause:
 ### .sdata that doesn't fit
 
 Same as .rodata for small data, ~10 units: fe/ferider, fe/festateeventselect, fe/festatememcard,
-main/loadscreens, mem/memclass, mem/memlink, movie/movieplayer, sound/banksys, sound/crowdsys, visualfx/lensfx. Also
+main/loadscreens, mem/memclass, mem/memlink, sound/banksys, sound/crowdsys, visualfx/lensfx. Also
 static members defined in a different unit than retail's (`_10cLightGlow$m_Texture` is defined in
 visualfx/visualeffectsman.cpp, retail has it among render's `.sdata`), and C++ definitions under `#ifdef SKIP_ASM`
 whose retail bytes sit in an unnamed entry far from the unit's other data ("multiple definition" or "defined in
