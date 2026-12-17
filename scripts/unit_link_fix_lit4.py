@@ -30,6 +30,40 @@ def lit4_bytes(unit):
     return out.stdout if out.returncode == 0 else None
 
 
+def add_entry(lines, unit, data, exe):
+    """Give a unit with no lit4 entry one, when its compiled literals occur exactly once inside an unnamed lit4 entry
+    between the lit4 entries of the units before and after it in code order."""
+    code = [m.group(2) for m in (re.match(r"\s*- \[0x[0-9A-Fa-f]+, (cpp|c|asm), ([^\]]+)\]", l) for l in lines) if m]
+    if unit not in code:
+        return False
+    lit4 = {}
+    for i, l in enumerate(lines):
+        m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+), lit4(?:, ([^\]]+))?\]", l)
+        if m:
+            lit4.setdefault((m.group(2) or "").strip(), (i, int(m.group(1), 16)))
+    pos = code.index(unit)
+    before = next((lit4[u] for u in reversed(code[:pos]) if u in lit4), None)
+    after = next((lit4[u] for u in code[pos + 1:] if u in lit4), None)
+    if not before or not after:
+        return False
+    entries = [(i, int(ENTRY.match(lines[i]).group(2), 16)) for i in range(before[0], after[0] + 1) if ENTRY.match(lines[i])]
+    hits = []
+    for (i, start), (_, end) in zip(entries, entries[1:]):
+        if not re.match(r"\s*- \[0x[0-9A-Fa-f]+, lit4\]\s*$", lines[i]):
+            continue
+        hits += [(i, s, end) for s in range(start, end - len(data) + 1, 4) if exe[s:s + len(data)] == data]
+    if len(hits) != 1:
+        return False
+    i, s, end = hits[0]
+    start = int(ENTRY.match(lines[i]).group(2), 16)
+    prefix = ENTRY.match(lines[i]).group(1)
+    new = ([lines[i]] if s > start else []) + [f"{prefix}0x{s:x}, lit4, {unit}]"] + \
+          ([f"{prefix}0x{s + len(data):x}, lit4]"] if s + len(data) < end else [])
+    print(f"{unit}: new lit4 entry {s:#x}-{s + len(data):#x}")
+    lines[i:i + 1] = new
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("units", nargs="+")
@@ -42,8 +76,8 @@ def main():
         idx = [i for i, l in enumerate(lines) if re.match(rf"\s*- \[0x[0-9A-Fa-f]+, lit4, {re.escape(unit)}\]\s*$", l)]
         data = lit4_bytes(unit)
         if not idx:
-            if data:
-                print(f"{unit}: compiled .lit4 ({len(data):#x} bytes) but no lit4 entry")
+            if data and not add_entry(lines, unit, data, exe):
+                print(f"{unit}: compiled .lit4 ({len(data):#x} bytes) but no lit4 entry, and no single place for one")
                 status = 1
             continue
         if len(idx) > 1 or not data:

@@ -771,6 +771,11 @@ def place_linked_cxx_sections():
         return
     ld = ROOT / LD_PATH
     text = ld.read_text()
+    dotted = {}        # unit -> sections it has dotted yaml entries of
+    for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.\w+), ([^\]]+)\]", line)
+        if m:
+            dotted.setdefault(m.group(2).strip(), set()).add(m.group(1))
     for unit in LINKED_CXX_UNITS:
         u = re.escape(unit)
         m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
@@ -778,12 +783,17 @@ def place_linked_cxx_sections():
             sys.exit(f"config/linked_cxx.txt: {unit} has no .text line in {LD_PATH}")
         indent, obj = m.group(1), m.group(2)
 
-        def own_section(mm):
-            line = f"{indent}{obj}({mm.group(1)});"
+        # A dotted yaml entry is the object's own data in both builds; an undotted one is splat's file, whose place
+        # the compiled section takes. Splat also lists every object's .data/.rodata/.bss (auto_link_sections), which
+        # holds nothing for a section the unit has no dotted entry of: that line goes, the undotted entry's stays.
+        undotted = re.compile(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", re.M)
+        for section in sorted(set(undotted.findall(text))):
+            line = f"{indent}{obj}({section});\n"
             if line in text:
-                sys.exit(f"config/linked_cxx.txt: {unit} has both its own {mm.group(1)} and splat's {mm.group(0).strip()}")
-            return line
-        text = re.sub(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", own_section, text, flags=re.M)
+                if section in dotted.get(unit, ()):
+                    sys.exit(f"config/linked_cxx.txt: {unit} has both a {section} entry and an undotted {section[1:]} one")
+                text = text.replace(line, "", 1)
+        text = undotted.sub(lambda mm: f"{indent}{obj}({mm.group(1)});", text)
         for section, extra in ((".text", (".gnu.linkonce.t.*",)),
                                (".rodata", (".gnu.linkonce.r.*", ".gnu.linkonce.d.*"))):
             line = f"{indent}{obj}({section});\n"
@@ -803,7 +813,9 @@ def linked_cxx_asm_symbols() -> Dict[str, int]:
     static functions stay local in compiled code, and data under `#ifndef SKIP_ASM` is gone. Asm still linked
     elsewhere uses them by name, so they come from: the labels of the unit's asm files (functions, jump tables,
     INCLUDE_RODATA data, splat's extracted data) with their addresses, the D_/jtbl_ names in its source (the address
-    is in the name), and config/symbol_addrs.txt. PROVIDE only defines a symbol that no object defines."""
+    is in the name), config/symbol_addrs.txt, and config/linked_cxx_symbols.txt (C++ names of retail labels that
+    only compiled code uses, such as vtables that are D_ labels in the asm). PROVIDE only defines a symbol that no
+    object defines."""
     asm_root = ROOT / BUILD_DIR / "asm"
     label = re.compile(r"\s*(?:glabel|dlabel|jlabel|alabel)\s+(\S+)")
     where = re.compile(r"\s*/\*\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s")
@@ -812,6 +824,13 @@ def linked_cxx_asm_symbols() -> Dict[str, int]:
         m = re.match(r"([A-Za-z_][\w$.]*) = 0x([0-9A-Fa-f]+);", line)
         if m:
             symbols[m.group(1)] = int(m.group(2), 16)
+    # names of retail labels that only the compiled code uses (scripts/unit_link_names.py finds them)
+    extra = ROOT / "config" / "linked_cxx_symbols.txt"
+    if extra.exists():
+        for line in extra.read_text(encoding="utf-8").split("\n"):
+            m = re.match(r"([A-Za-z_][\w$.]*) = 0x([0-9A-Fa-f]+);", line)
+            if m:
+                symbols.setdefault(m.group(1), int(m.group(2), 16))
     for unit in LINKED_CXX_UNITS:
         folder, stem = os.path.split(unit)
         files = sorted((asm_root / "nonmatchings" / unit).glob("*.s")) + sorted((asm_root / "data" / folder).glob(stem + ".*.s"))
