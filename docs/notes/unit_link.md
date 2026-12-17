@@ -28,6 +28,37 @@ left as asm, splat can go (final cleanup, see AGENTS.md).
     (C++ names of retail `D_` labels, see below). Compiled code keeps string
     literals, jump tables and static functions local and drops `#ifndef SKIP_ASM` data, but asm still linked
     elsewhere uses those names. PROVIDE only defines a symbol no object defines, and the SHA-1 proves the address.
+- `config/linked_cxx_sections.txt` (unit, input section, address) lists sections of linked units that have a fixed
+  retail address outside the unit's own ranges. Each gets an `(INFO)` output section at that address, ahead of
+  `.main` so that it takes the input section before the unit's `.gnu.linkonce` globs do. INFO sections aren't
+  loaded: the binary takes those bytes from wherever they already are, and the symbols get the right addresses.
+  - `.sbss`/`.bss`: the binary holds no bss, only the code that addresses it (splat's `.main_bss` loses the
+    object's `.bss` line);
+  - `.gnu.linkonce.d/r` vtables that retail has in another unit's data, and the switch tables of inline copies;
+  - an inline unit's copies of inlines that retail has in another unit (`.gnu.linkonce.t.<name>`);
+  - `.lit4` of a unit with no lit4 entry, when retail's literals at the address its code uses are the same bytes.
+  A line whose address lies in another *linked* unit's yaml range is skipped: that unit places its own copy. ld
+  keeps the first loaded of two copies of a `.gnu.linkonce` section and loads the objects in the order the script
+  first names them, so a first statement (`.lcxx.order`) names every linked object: the inline units first (their
+  INCLUDE_ASM copies must win over the copies other units emit: render/tube emits inline/tube_396820's), then the
+  others, each in `.main`'s order, except that a unit whose range holds a fixed section of another linked unit
+  comes before it.
+  `scripts/unit_link_place.py <unit>...` (`--write` merges into the table) finds the addresses: for bss and switch
+  tables from retail's code references (each relocation of a Matching function into the section, paired with the
+  retail instruction), for vtables from the symbol files, else the code references, else the one place retail holds
+  their resolved contents, for inline copies from the function's address in the link or retail's calls to it.
+- Out-of-line inline units (`src/inline/`): `#pragma implementation` emits every inline of the header, retail has
+  only the copies the unit's INCLUDE_ASM lines name at its address. For those units the `.text` line is followed by
+  one `*(.gnu.linkonce.t.<name>)` per INCLUDE_ASM line, in source order, each after `. = ALIGN(., 8)` (the copies are
+  8-aligned, the output section's SUBALIGN(4) would drop that). `*` because two inline units of the same header
+  both hold each other's copies, and ld keeps whichever it loaded first. The other copies are placed by the table or
+  not linked (no glob).
+- The link copy of a linked unit's object goes through `scripts/fix_linkonce_rel.py` (ninja rule `link_obj`): EE
+  GCC's assembler keeps a local label (`$L12`) as the symbol of a relocation when the label is in a `.gnu.linkonce`
+  section, yet stores the label's offset as the addend too, as it does for a section-symbol relocation. ld adds the
+  symbol's value to that, so the switch table of an inline copy (`.word $L660` in `.gnu.linkonce.r.<function>`,
+  and the `%hi`/`%lo` of its address) pointed twice as far into the function (calcLightPowf, cGameLoadState's
+  widget switches). The script subtracts the label's value from those addends; obj/current stays as compiled.
 - `pad_owned_data()` pads a linked unit's `.text`, `.sdata`, `.data` and `.rodata` to 8 when the next yaml entry
   starts on an 8-byte boundary, like retail's objects (the INCLUDE_ASM object holds the `.text` padding as a nop).
   `.lit4` is not padded: retail packs each unit's float literals right after the previous unit's. The padding
@@ -50,12 +81,17 @@ With an empty list nothing changes: the default build is the same as before.
    <section> <unit>` splits the unit's piece off (relocated words are skipped in the compare). For a vtable or
    global the compiled code names but retail only has as a `D_` label, `scripts/unit_link_names.py <unit>` reads
    the address from the retail asm of the same function; the line goes into `config/linked_cxx_symbols.txt`.
+   For .sbss/.bss, vtables or inline copies that retail has elsewhere, and .lit4 with no entry,
+   `python3 scripts/unit_link_place.py --write <unit>` adds the unit's lines to `config/linked_cxx_sections.txt`
+   (keep only lines of linked units there).
 4. Add the unit to `config/linked_cxx.txt`, `python3 configure.py -a && ninja`, compare the SHA-1
    (`scripts/verify_build.sh`). If it differs, take the unit out again and note why below.
 
 For many units at once, link a trial script by hand (copy `SLUS_207.72.ld`, run `place_linked_cxx_sections` and
 `pad_owned_data` with the candidate list, point the candidates at `obj/current/<stem>.o`, run `ld` + `objcopy`):
-about 5 seconds a try, against minutes for a reconfigure. Drop the unit whose compiled object holds the first
+about 5 seconds a try, against minutes for a reconfigure. Remove the copied script's `.lcxx.order` block and
+`.lcxx.N` lines first (placing again adds them for every unit; a second `.lcxx.order` would change the load order),
+and give the candidates' objects the `scripts/fix_linkonce_rel.py` correction the build's link copies get. Drop the unit whose compiled object holds the first
 differing byte, or that a link error names, and repeat.
 
 ## Switched units
@@ -65,9 +101,20 @@ sections fit their yaml ranges, then 36 after the lit4/sdata entry fixes and the
 intersect/bxtree (its wrong global fixed with data_reloc_check.py). Each batch was linked as a whole and gave the
 retail SHA-1.
 
-Of the 953 units that were fully Matching in MATCHING.md, the rest are blocked for the reasons below. Inline units
-(src/inline, about 280) and unity members weren't tried. The other ~320 were each linked alone (trial links), and
-the first misplaced section or the link error says why.
+2026-12-17 (second pass), with the fixed-address sections, the inline-unit placement and the linkonce addend fix:
++214 units linked together with the retail SHA-1 (552):
+- 196 `src/inline` units (of 291 fully Matching; 4 of them with their `.lit4` placed at retail's literals, they
+  have no lit4 entry: commchannel_267D88, animnode_361060, monitor_2B9D88, dangerman_1441A0);
+- bss / vtables in another unit's data: sound/midisys, sound/ps2soundman, intersect/worldrider, intersect/worldsphere,
+  path/aipath, path/trackpath, visualfx/cheatfx;
+- visualfx/visualeffectsman (`cLightGlow::m_Texture` moved to render/ps2glow.cpp, after `m_IntensityScale`, where
+  retail has it);
+- realcore/file/cmn/stream, render/font, visualfx/splashfx, render/bxps2deferman, intersect/worldline,
+  snd/cmn/satospkr, snd/cmn/slib, snd/mix/smixlowp, worldpainter/worldpainterlayer, render/tube.
+
+Of the units that are fully Matching in MATCHING.md, the rest are blocked for the reasons below. Unity members
+weren't tried. The others were each linked alone (trial links), and the first misplaced section or the link error
+says why.
 
 ## Blockers, by category
 
@@ -83,10 +130,18 @@ a unity-aware placement (one object for several yaml entries) first.
 
 ### Out-of-line inline units (`src/inline/`)
 
-`#pragma implementation` makes such a unit emit every inline of its header and its vtables, far more than the run
-of copies retail has at that address (e.g. inline/gamestate_243A70: 0x5FC bytes of code for a 0x10-byte range).
-Linking them would need the script to place only the unit's own `.gnu.linkonce.t.<name>` sections, in order.
-
+Placement solved (see Mechanism): 190 linked. The other ~100 fail for the reasons of the other categories, mostly:
+- a vtable the unit emits references a virtual function that has no address in the link (no retail copy under that
+  name, e.g. `OnInSeqLoop__10cInSeqCommP17cScriptPlayerMain`, `GetCustom__20cScriptPlayerChannel`,
+  `Render__9cGridMesh...`, `__rtti_user`): the vtable is placed (INFO) but its relocations must still resolve. Needs
+  the C++ name of the function retail's vtable slot points to (config/linked_cxx_symbols.txt) or the real name;
+- an inline copy that a kept section calls but that retail has no copy of under any known name
+  (`_$_13cGMCommonBase` from `_vt$13cGMCommonBase` in inline/game_244240 and loadscreens_245228,
+  `__tfQ24RCMP12VIDEO_DRIVER`, `_$_15tChallengeEvent`, `__Q28cUIState10tAttrState`);
+- header statics under `#pragma implementation` (`.sdata`): two inline units of one header both define them
+  (`kMCReplayFileVersion` in inline/replay_2F7BE0 and replay_3A5F58: only replay_2F7BE0 is linked), or retail has
+  them in an unnamed sdata entry ("defined in discarded section .sdata");
+- `.rodata` that doesn't fit (inline/graphicsman_393FA8: its range holds data of other units).
 ### Data the INCLUDE_ASM build defines differently
 
 - `#ifndef SKIP_ASM` data whose compiled replacement lands in a different order: be/be (`D_004A1230 "BERace"` is
@@ -171,13 +226,28 @@ in a neighbouring unit (split points), or inline copies emitted into the unit: i
 against 0x40E0) with intersect_init / intersect_tail / overlaplist, luno/lunovar (0xF4C against 0xCA0),
 fe/festatenetaccount, fe/debugfe, ai/motion/wipeoutmotion, movie/ps2/ps2videodriver, object/skybox.
 
-### Small data (.sbss/.bss) defined by compiled code
+### Small data (.sbss/.bss) defined by compiled code (solved)
 
-Splat's script has no `.sbss` lines and lists `.bss` only per object in the NOLOAD bss section, so a compiled
-unit's own uninitialised globals or statics are dropped ("defined in discarded section .sbss") or land at the
-wrong address: animation/gameanimmap, camera/trigger/triggeralgorithms, path/pathsys, scripter/ssxscriptengine,
-camera/trigger/cameratriggeractions, luno/lunovar (0x38C of .bss). Needs NOLOAD output sections at the retail
-addresses (the binary doesn't contain bss, only the code that addresses it).
+Placed at their retail address (config/linked_cxx_sections.txt). The units first listed here are blocked by other
+sections: animation/gameanimmap (.text, .sdata), camera/trigger/triggeralgorithms (an undefined
+`limitPoint__11cCTBoundObjR8t4Vector`), path/pathsys (.rodata), scripter/ssxscriptengine (.text 0x64F0 against
+0x62C0, .rodata), camera/trigger/cameratriggeractions (.lit4), luno/lunovar (.text). Bss that retail's sdata asm
+files label (the region is in the loaded image): the compiled global and splat's label are two definitions
+(object/uvscrollmodifier `gBucketMan`, ui/uivector `gUISoundNull`, bx/dynamicmem_tail `t2Vector::XAxis`): needs
+the splat file carved there.
+
+### Vtables in another unit's data
+
+Solved where the unit emits a vtable retail has elsewhere (linkonce, or a `#pragma interface` header implemented in
+another unit): INFO placement at the retail address. Still blocked:
+- the reverse: retail has the vtable *in this unit's range* but the compiled unit doesn't emit it, because the class
+  is declared in a `#pragma interface` header implemented elsewhere (camera/cameraalgorithms .rodata 0 against
+  0x298, camera/race/lazychasealgo and lookbackchasealgo 0x78 each, wscript/wscriptmission 0xB0, scripter/scriptobj
+  0x48, visualfx/opaquevirtual). cameraalgorithms.h has `#pragma interface` and two `#pragma implementation`
+  units (triggeralgorithms, racealgorithms); retail's layout says each chase algorithm class had its own header,
+  implemented in its own unit. Needs the header split;
+- other sections of the unit: sound/scsndmgr (.text 0x348 with no range: its code is in a neighbour's range),
+  scripter/scanimmgr (.rodata strings 0x55 with no range), sound/controller (same size, its code differs: order).
 
 ### Same placement, different bytes
 

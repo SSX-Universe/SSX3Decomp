@@ -57,6 +57,7 @@ inline/aivisualeffectsman_2F8340
 inline/angerfx_2F7B28
 inline/animcombo_361D88
 inline/animdelta_361DE0
+inline/animnode_361060
 inline/animobject_361150
 inline/animsequencer_144670
 inline/animteeter_361400
@@ -97,11 +98,13 @@ inline/boostnode_360AF0
 inline/bumpcontrol_1419E8
 inline/bxps2memcard_2D37D8
 inline/chunkresolve_3ADC18
+inline/commchannel_267D88
 inline/conveyornode_361500
 inline/counternode_361530
 inline/crowdsys_2BAD18
 inline/cruisecontrol_1415C8
 inline/cutscenetransitionman_2F81B8
+inline/dangerman_1441A0
 inline/datamanager_2847A8
 inline/debouncenode_3614D0
 inline/depthfog_2F8220
@@ -110,6 +113,7 @@ inline/dsockchannel_267E00
 inline/effectmodifier_360C98
 inline/fadescreen_243A40
 inline/fecustom_1DCC60
+inline/feinput_1DD508
 inline/fepopup_1DD920
 inline/fepopup_1DDE78
 inline/fereal_1DCCB8
@@ -164,6 +168,7 @@ inline/magnetmodifier_3619E0
 inline/memblockman_3200E8
 inline/memcard_2D3788
 inline/messagecenter_21CAE0
+inline/monitor_2B9D88
 inline/movenode_360DA0
 inline/naturalaircontrol_141B48
 inline/objnode_360700
@@ -225,6 +230,7 @@ inline/uipair_3A5420
 inline/uiprogress_3A60E0
 inline/uislider_3A6190
 inline/uisound_1E1048
+inline/uistate_3A57B8
 inline/uitext_3A5D60
 inline/uitextscroll_3A6250
 inline/uithing_3A47A8
@@ -346,6 +352,7 @@ render/playerlights
 render/renderToggles
 render/screentint
 render/texref
+render/tube
 render/vifpacket_tail
 render/vu0patch
 replay/replay

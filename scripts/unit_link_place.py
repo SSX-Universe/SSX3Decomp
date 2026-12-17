@@ -33,11 +33,13 @@ ROOT = D.ROOT
 TABLE = os.path.join(ROOT, "config", "linked_cxx_sections.txt")
 FILE_DELTA = 0x00100000 - 0x1000
 BSS = (".sbss", ".bss")
+offsets = collections.defaultdict(set)     # section -> offsets the code references (from section_bases)
 
 
 def section_bases(unit, tobj, cobj, linked):
     """{section: Counter(base address)} for the unit's .sbss/.bss, and COMMON symbol names."""
     bases = collections.defaultdict(collections.Counter)
+    offsets.clear()
     common = [s.name for s in cobj.syms if s["st_shndx"] in ("SHN_COMMON", "SHN_MIPS_SCOMMON")]
     for name, (tsec, toff, tsize) in tobj.funcs.items():
         if name not in cobj.funcs or not tobj.secname(tsec).startswith(".text"):
@@ -58,9 +60,10 @@ def section_bases(unit, tobj, cobj, linked):
                     bases[cobj.secname(shndx)][next(iter(addrs)) - off] += 1
                 continue
             if not isinstance(shndx, int) or typ == D.R_MIPS_HI16 or not (
-                    cobj.secname(shndx) in BSS or cobj.secname(shndx).startswith((".gnu.linkonce.d.", ".gnu.linkonce.r."))):
+                    cobj.secname(shndx) in BSS + (".lit4",)
+                    or cobj.secname(shndx).startswith((".gnu.linkonce.d.", ".gnu.linkonce.r."))):
                 continue
-            if typ not in (D.R_MIPS_LO16, D.R_MIPS_GPREL16, D.R_MIPS_32):
+            if typ not in (D.R_MIPS_LO16, D.R_MIPS_GPREL16, D.R_MIPS_LITERAL, D.R_MIPS_32):
                 continue
             off = add + (sym["st_value"] if sym["st_info"]["type"] != "STT_SECTION" else 0)
             ins = tobj.word(tsec, toff + o)
@@ -77,6 +80,7 @@ def section_bases(unit, tobj, cobj, linked):
                     continue
             # ldl/sdl, lwl/swl address the high byte of the unaligned unit in both objects
             bases[cobj.secname(shndx)][ta - off] += 1
+            offsets[cobj.secname(shndx)].add(off)
     return bases, common
 
 
@@ -177,6 +181,19 @@ def main():
                     continue
             if not any(a <= addr < a + n for a, n in own):
                 found.append((unit, s.name, addr, s["sh_size"]))
+        # float literals of a unit with no lit4 entry: where retail's code finds them, if the bytes are the same
+        lit4 = [s for s in cobj.secs if s.name == ".lit4" and s["sh_size"]]
+        if lit4 and not ranges.get(unit, {}).get(".lit4"):
+            b = bases.get(".lit4")
+            data = cobj.data[cobj.secs.index(lit4[0])]
+            if b and len(b) == 1:
+                base = next(iter(b))
+                if all(data[o:o + 4] == retail[base + o - FILE_DELTA:base + o - FILE_DELTA + 4] for o in offsets[".lit4"]):
+                    found.append((unit, ".lit4", base, lit4[0]["sh_size"]))
+                elif args:
+                    problems.append((unit, ".lit4: retail's literals at the referenced address differ"))
+            elif args:
+                problems.append((unit, f".lit4 with no lit4 entry: {len(b or ())} bases from the references"))
         if not sizes and not has_common:
             cobj.fh.close()
             tobj.fh.close()

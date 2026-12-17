@@ -859,13 +859,15 @@ def place_linked_cxx_sections():
             sys.exit(f"{LD_PATH}: no main_ROM_START line to put the fixed sections of linked units before")
         # ld loads the objects in the order the script first names them, and of two copies of a .gnu.linkonce
         # section it keeps the one loaded first. The fixed sections come before .main, so a first statement names
-        # every linked object: in .main's order, except that a unit whose range holds a fixed section of another
-        # object comes before it (that copy of the section is the one retail's bytes are in).
+        # every linked object: the inline units first (their INCLUDE_ASM copies must win over the copies other
+        # units emit), then the others, each in .main's order, except that a unit whose range holds a fixed
+        # section of another object comes before it (that copy of the section is the one retail's bytes are in).
         order = []
         for m in re.finditer(r"^\s*(\S*obj/src/\S+\.(?:cpp|c)\.o)\(\.text\);$", text, re.M):
             u = src_unit([m.group(1)[m.group(1).index("obj/src/") + 4:-2]])
             if u in LINKED_CXX_UNITS:
                 order.append((u, m.group(1)))
+        order.sort(key=lambda uo: not uo[0].startswith("inline/"))
         before = {}                                   # unit -> units that must be loaded before it
         for u, sections in placed.items():
             if u not in LINKED_CXX_UNITS:
