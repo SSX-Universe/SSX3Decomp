@@ -172,6 +172,37 @@ def static_init_units() -> Set[str]:
 STATIC_INIT_UNITS = static_init_units()
 
 
+def linked_cxx_units() -> List[str]:
+    """The units (src paths without extension) listed in config/linked_cxx.txt: the full link takes their compiled
+    code (the -DSKIP_ASM object of obj/current) instead of the INCLUDE_ASM object. NTSC only. See
+    docs/notes/unit_link.md."""
+    table = ROOT / "config" / "linked_cxx.txt"
+    if VERSION != "us" or not table.exists():
+        return []
+    units = []
+    for line in table.read_text().splitlines():
+        fields = line.split("#", 1)[0].split()
+        if fields:
+            units.append(fields[0])
+    return units
+
+
+LINKED_CXX_UNITS = linked_cxx_units()
+
+# $gp of the retail executable. Compiled code reaches small data through %gp_rel relocations (INCLUDE_ASM code has
+# the offsets built in), so a link with LINKED_CXX_UNITS defines _gp in the linker script. Not splat's gp_value.
+GP_VALUE = 0x004A30F0
+
+
+def src_unit(src_paths):
+    """The unit name (src path without src/ and the extension) of a segment's source, or None."""
+    for s in src_paths or ():
+        s = str(s).replace("\\", "/")
+        if s.startswith("src/") and s.endswith((".cpp", ".c")):
+            return s[4:].rsplit(".", 1)[0]
+    return None
+
+
 # Units compiled with other flags than the game's (obj/current only: the linked build uses their asm).
 # shape/cmn is EA's C shape library, built without $gp-relative small data: retail addresses its globals and
 # strings absolutely (lui/addiu), where the game's -G8 default would use $gp.
@@ -541,22 +572,31 @@ def build_stuff(linker_entries: List[LinkerEntry], skip_checksum=False, objects_
                         build(current, [source], cpp_current_rule([source]), extra_flags="-DSKIP_ASM")
                     # Keep the per-file ninja targets used by scripts/agent_client.py.
                     ninja.build(str(t[0]).replace("obj/target/", "obj/current/"), "phony", str(current))
+                    if src_unit(entry.src_paths) in LINKED_CXX_UNITS:
+                        sys.exit(f"config/linked_cxx.txt: {src_unit(entry.src_paths)} is built in {source} (a unity file)")
+                    c = t
                 else:
-                    build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
-                          out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                    c = build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                              out_dir=f"{BUILD_DIR}obj/current", extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, t)
+                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+            elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
+                build(entry.object_path, entry.src_paths, cpp_current_rule(entry.src_paths),
+                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
             else:
                 build(entry.object_path, entry.src_paths, "cpp", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.c.CommonSegC):
             if dual_objects:
                 t = build(entry.object_path, entry.src_paths, "cc", out_dir=f"{BUILD_DIR}obj/target", collect_objdiff=True, orig_entry=entry,
                           extra_flags=linked_cflags(entry.src_paths))
-                build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
-                      out_dir=f"{BUILD_DIR}obj/current",
-                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
+                c = build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
+                          out_dir=f"{BUILD_DIR}obj/current",
+                          extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
                 if link_too:
-                    link_copy(entry, t)
+                    link_copy(entry, c if src_unit(entry.src_paths) in LINKED_CXX_UNITS else t)
+            elif src_unit(entry.src_paths) in LINKED_CXX_UNITS:
+                build(entry.object_path, entry.src_paths, "cc_ee_as_114" if uses_old_cc(seg) else "cc_ee_as",
+                      extra_flags="-DSKIP_ASM" + unit_cflags(entry.src_paths))
             else:
                 build(entry.object_path, entry.src_paths, "cc", extra_flags=linked_cflags(entry.src_paths))
         elif isinstance(seg, splat.segtypes.common.databin.CommonSegDatabin):
@@ -688,9 +728,11 @@ def pad_owned_data():
         if m:
             entries.append((int(m.group(1), 16), line))
     for i, (start, line) in enumerate(entries):
-        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.s?data|\.rodata), ([^\]]+)\]", line)
-        if m and (i + 1 >= len(entries) or entries[i + 1][0] % 8 == 0):
-            owned.add((m.group(2).strip(), m.group(1)))
+        m = re.match(r"\s*- \[0x[0-9A-Fa-f]+, (\.?)(s?data|rodata), ([^\]]+)\]", line)
+        # a linked_cxx.txt unit's own object replaces splat's file for its undotted entries too
+        if m and (m.group(1) or m.group(3).strip() in LINKED_CXX_UNITS) and \
+                (i + 1 >= len(entries) or entries[i + 1][0] % 8 == 0):
+            owned.add((m.group(3).strip(), "." + m.group(2)))
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
     for line in lines:
@@ -700,6 +742,45 @@ def pad_owned_data():
             out.append(m.group(1) + ". = ALIGN(., 8);")
     if out != lines:
         path.write_text("\n".join(out), encoding="utf-8")
+
+
+def place_linked_cxx_sections():
+    """Edits splat's linker script for the units of config/linked_cxx.txt, whose linked object is their compiled code
+    (docs/notes/unit_link.md).
+
+    - Compiled code makes its own float literals (.lit4) and small strings (.sdata), which splat extracts from retail
+      into asm/data/<unit>.<section>.s for the INCLUDE_ASM build: the object's own section takes that file's place, so
+      nothing is linked twice.
+    - GCC puts vtables and out-of-line inline copies in .gnu.linkonce sections, which splat's script doesn't name, so
+      its closing /DISCARD/ would drop them. Retail has them in the unit's own code and data: .gnu.linkonce.t.* goes
+      right after the unit's .text, .gnu.linkonce.r.* / .d.* right after its .rodata.
+    - _gp gets retail's value (GP_VALUE)."""
+    if not LINKED_CXX_UNITS:
+        return
+    ld = ROOT / LD_PATH
+    text = ld.read_text()
+    for unit in LINKED_CXX_UNITS:
+        u = re.escape(unit)
+        m = re.search(rf"^(\s*)(\S*obj/src/{u}\.(?:cpp|c)\.o)\(\.text\);$", text, re.M)
+        if not m:
+            sys.exit(f"config/linked_cxx.txt: {unit} has no .text line in {LD_PATH}")
+        indent, obj = m.group(1), m.group(2)
+
+        def own_section(mm):
+            line = f"{indent}{obj}({mm.group(1)});"
+            if line in text:
+                sys.exit(f"config/linked_cxx.txt: {unit} has both its own {mm.group(1)} and splat's {mm.group(0).strip()}")
+            return line
+        text = re.sub(rf"^\s*\S*obj/asm/data/{u}\.\w+\.s\.o\((\.\w+)\);$", own_section, text, flags=re.M)
+        for section, extra in ((".text", (".gnu.linkonce.t.*",)),
+                               (".rodata", (".gnu.linkonce.r.*", ".gnu.linkonce.d.*"))):
+            line = f"{indent}{obj}({section});\n"
+            if line not in text:
+                sys.exit(f"config/linked_cxx.txt: {unit} has no {section} line in {LD_PATH}")
+            text = text.replace(line, line + "".join(f"{indent}{obj}({s});\n" for s in extra), 1)
+    if "_gp = " not in text:
+        text = f"_gp = 0x{GP_VALUE:08X};\n" + text
+    ld.write_text(text)
 
 
 def _teach_splat_include_asm_file():
@@ -739,6 +820,7 @@ def run_splat():
     _teach_splat_include_asm_file()
     split.main([YAML_FILE], modes="all", verbose=False)
     fix_vu_acc_registers()
+    place_linked_cxx_sections()
     pad_owned_data()
     kept = 0
     for path, (digest, atime, mtime) in before.items():

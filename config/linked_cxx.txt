@@ -1,0 +1,4 @@
+# Units the full link takes from their compiled C++ (the -DSKIP_ASM object of obj/current) instead of the
+# INCLUDE_ASM object: one unit (src path without src/ and the extension) per line. Each one is proven by the
+# SHA-1 of out/SLUS_207.72. How it works and how to add a unit: docs/notes/unit_link.md.
+input/inputpad
