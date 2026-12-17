@@ -20,13 +20,21 @@
 #include "main/gamemodeman.h"
 #include "main/streampause.h"
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", _$_19cFEStateProgressive);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onCreateScreen__19cFEStateProgressive);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onWidgetEvent__19cFEStateProgressiveP8cUIThingUi);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onWidgetMenu__19cFEStateProgressiveP7cUIMenuUiUi);
+#endif
 
 // ~cStreamPause between them, as one run of #pragma implementation copies. July 17 has the same functions as one
 // group of .gnu.linkonce.t sections, in the same order.
@@ -87,15 +95,25 @@ INCLUDE_ASM("inline/loadscreens_245228", cmpRanks__12cGameModeManPCvT1);
 
 INCLUDE_ASM("inline/loadscreens_245228", _$_12cStreamPause);
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", _$_28cFEStateProgressiveVerifyPS2);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onCreateScreen__28cFEStateProgressiveVerifyPS2);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onUpdate__28cFEStateProgressiveVerifyPS2);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onWidgetEvent__28cFEStateProgressiveVerifyPS2P8cUIThingUi);
+#endif
 
+#ifdef VERSION_US // PAL removed the progressive-scan front-end states
 INCLUDE_ASM("inline/loadscreens_245228", onWidgetMenu__28cFEStateProgressiveVerifyPS2P7cUIMenuUiUi);
+#endif
 
 INCLUDE_ASM("inline/loadscreens_245228", widgetCreateMultiP__14cGameLoadStateP8cUIThing);
 

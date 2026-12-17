@@ -25,7 +25,9 @@ INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$7cSSXApp);
 
 INCLUDE_RODATA("main/all_in_one_main_stubs", _vt$28cFEStateProgressiveVerifyPS2);
 
+#ifdef VERSION_US // not in PAL v1.00
 INCLUDE_RODATA("main/all_in_one_main_stubs", D_0047DB28);
+#endif
 
 INCLUDE_RODATA("main/all_in_one_main_stubs", jtbl_0047DB50);
 

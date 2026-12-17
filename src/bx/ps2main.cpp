@@ -31,6 +31,7 @@ int gDiscTrayClearRequest = 1;
 char D_004A3ED8[] = "cd:";
 #endif
 
+#ifdef VERSION_US // not in PAL v1.00
 INCLUDE_ASM("bx/ps2main", callWithFpuSaved__FiPvT1);
 #ifdef SKIP_ASM
 
@@ -74,6 +75,7 @@ int callWithFpuSaved(int cause, void* arg, void* addr)
 
 #undef FPR_SAVE8
 #undef FPR_LOAD8
+#endif
 #endif
 
 INCLUDE_ASM("bx/ps2main", raiseMainThreadPriority__Fv);

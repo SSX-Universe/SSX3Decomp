@@ -1,13 +1,13 @@
 // Changed code scripts/pal_port.py can't place by itself (see its docstring). name = PAL address, or removed.
 // NTSC's two string getters at 0x259198/0x2591A8 became two larger functions (0x138 bytes each) that pick
 // one of five strings by language.
-func_00259198 = 0x00258C70
-func_002591A8 = 0x00258DA8
+getLanguageCode__Fv = 0x00258C70
+getCountryCode__Fv = 0x00258DA8
 // bx/ps2main block: PAL dropped func_0031A490 and changed the next three.
-func_0031A490 = removed
-func_0031A6D8 = 0x0031A1D8
-func_0031A920 = 0x0031A3F8
-func_0031AA18 = 0x0031A4A0
+callWithFpuSaved__FiPvT1 = removed
+init__16cPS2ExecutionMani = 0x0031A1D8
+purge__16cPS2ExecutionMan = 0x0031A3F8
+postpause__16cPS2ExecutionMan = 0x0031A4A0
 // PAL-only functions (named by their PAL v1.00 address).
 func_EU_003E4640 = 0x003E4640
 func_EU_003E46A0 = 0x003E46A0
