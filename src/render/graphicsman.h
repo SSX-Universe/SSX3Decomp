@@ -196,6 +196,9 @@ struct tBoardWakeVertex;
 // DS_ABLEND_MASK(c) = 0x1F << (c * 5 + 2), the shift blendMode uses here). The alpha test reference is the second
 // word's bits 12-19.
 inline int DS_ATESTREF_MASK(int elementid) { return 0xFF << (elementid * 8 + 12); }
+// The depth and alpha test modes (PSP names; two bits each, at 23 and 20 on the PS2).
+inline int DS_ZTEST_MASK(int elementid) { return 3 << (elementid * 2 + 23); }
+inline int DS_ATEST_MASK(int elementid) { return 3 << (elementid * 2 + 20); }
 
 // One entry of the graphics manager's draw state stack. Size 0x14; of the packed GS settings only the draw
 // layer is decoded.
@@ -212,14 +215,11 @@ struct sDrawState {
     int depthTestMode() const { return static_cast<unsigned int>(Unknown0[1] & 0x1800000) >> 23; }
     void depthTestMode(int mode)
     {
-        int mask = ~0x1800000;
-        Unknown0[1] = (Unknown0[1] & mask) | ((mode << 23) & 0x1800000);
+        Unknown0[1] = (Unknown0[1] & ~DS_ZTEST_MASK(0)) | ((mode << 23) & DS_ZTEST_MASK(0));
     }
     void alphaTestMode(int elementid)
     {
-        int value = (elementid << 20) & 0x300000;
-        int mask = ~0x300000;
-        Unknown0[1] = (Unknown0[1] & mask) | value;
+        Unknown0[1] = (Unknown0[1] & ~DS_ATEST_MASK(0)) | ((elementid << 20) & DS_ATEST_MASK(0));
     }
     // As the PSP writes it: both masks from DS_ATESTREF_MASK(0). The out-of-line mask call leaves a register
     // holding 0xFF000 that cse then shares with a later equal mask in the same block (RenderModel's alphaFix),

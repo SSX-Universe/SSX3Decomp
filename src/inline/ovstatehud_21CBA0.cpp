@@ -624,10 +624,10 @@ inline void cOVStateHUD1P::renderGlow(tARGB colour, t2Vector pos, t2Vector size,
     colour.A = colour.A * (alphaMin + (phase > 1.0f ? range * (2.0f - phase) : range * phase));
     float dw = size.Vector.X * (sx - 1.0f);
     float dh = size.Vector.Y * (sy - 1.0f);
-    pos.Vector.X -= dw * 0.5f;
-    pos.Vector.Y -= dh * 0.5f;
-    size.Vector.X += dw;
-    size.Vector.Y += dh;
+    pos.x() -= dw * 0.5f;
+    pos.y() -= dh * 0.5f;
+    size.x() += dw;
+    size.y() += dh;
     int id = mGlow.mSourceShape;
     sDrawState* ds = cGraphicsMan::TheGraphicsMan->m_pCurrentDrawState;
     ds->m_textureState.m_texid[0] = id;

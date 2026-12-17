@@ -96,6 +96,10 @@ global-alloc for the rest. Most register swaps come from one of the rules below.
   before its use after sched1, while an in-place literal is scheduled early by sched1. The final order is the same;
   local-alloc sees different lifetimes. Try `float k = literal;` a block, or an if/else, before its single use.
   Exactly one set and one use. **Matched cGroundMotion::step** (two constants).
+- **A qualified call to an inline base-class handler** (`cFEStateNet::onWidgetPair(pair, event)`, which is only
+  `return 0x101;`) instead of the literal keeps an arm's argument copies alive until flow, so jump1 doesn't
+  if-convert it and the arm stays separate; jump2 cross-jumps it later. **Matched cFEStateLobbyMenu::onWidgetPair
+  (86.36%).** When retail has a return arm that looks redundant, check whether the arm calls the base class.
 - **Early return versus break.** A `return K` inside an if puts `v0 = K` before the branch, and sched1 hoists it, so
   v0 is live through the block and temps are pushed off it. If retail uses v0 for temps before a conditional return,
   the source used `break` to a shared final `return K`. **Matched cFEStateCharEquip::onWidgetMenu.**
@@ -158,6 +162,16 @@ and DevvyDont's FocusCallback::operator().
   matched at n = 154 once it used the PSP's inline accessors (`tResourceID::Invalid()` +4, `getPatchFlags()` +3). To
   find the n that is needed, compute the hashes for each S and look for retail's order; then look in the PSP debug
   call list for inline accessors the source doesn't use yet. Accessors that return a plain member of `this` add nothing.
+- **Library templates count too (LobbyMan::onauthentication, 2026-12-18).** Its spill slots needed S = 155 against our
+  153 (n 305). list's `_M_create_node` (src/bx/bxlist.h) built the element with a bare placement new; SGI STL calls
+  `construct(&node->_M_data, value)`. That one inline level with a `const T&` parameter adds about two insns per
+  push_back before GCSE (n 311, S 155) and the function matched, with no other unit changed. So when n is a few insns
+  short, compare the STL/EA helper templates the function inlines with SGI's (construct, destroy,
+  uninitialized_copy, copy) before touching the function body.
+- **A string literal's label number is part of the hash too.** `*$LCn` SYMBOL_REFs hash by their name, so a function
+  in a unity unit (online/all_in_one_network) can tie differently when our separate unit numbers its literals
+  differently (BuddyMan::onReceiveMessage: one extra literal earlier in the file gives MATCH). That waits for the unit
+  to be rebuilt as retail's unity file; don't spend attempts on it.
 - Short-loop nops: the EE assembler (inside ee-gcc; it builds obj/current) sometimes adds two or four nops before the
   backward branch of a long copy loop (cBELibrary::readFromData 20 insns, cRiderHandler's constructor and ~cPlayer 11
   insns). The compiler output is identical to retail's; whether the nops appear depends on how much the file has
@@ -215,6 +229,22 @@ that local-alloc already used.
   live lengths enough to flip a saved-register swap. **Matched cSplashManager::update (97.15% → MATCH).**
 - In C: sched1 hoists a fixed-address global load over struct-member stores, but not over a store through
   `*(int*)&p->field`. **Used in _TagFileAddTagToMap** (judge case by case whether the cast is plausible source).
+
+### 4.2b A fixed global loaded too early: the store was not a struct-member store
+- GCC 2.95's alias.c (`fixed_scalar_and_varying_struct_p`) lets a load of a fixed-address scalar (a global pointer
+  such as `cGraphicsMan::TheGraphicsMan`, `_TagFileData`) pass a store to a struct member at a varying address
+  (`p->Vector.X = ...`, MEM `/s` in the sched dump). A store through an inlined function's reference result is a
+  scalar MEM and blocks the load. So when retail reads a global after a run of stores and ours hoists it above them,
+  retail's stores went through a reference accessor.
+- **Matched cOVStateHUD1P::renderGlow (83.82%):** the PSP has `float& t2vect::x()` / `y()` (0x14 bytes, returning
+  `this`) next to the const `float x() const` loads; `pos.x() -= dw * 0.5f` etc. put the TheGraphicsMan load back
+  after the stores. Look for the PSP's non-const accessors (`x()`, `y()`, ...) when this happens elsewhere.
+
+### 4.2c Write header setters exactly as the PSP debug build does
+- The PSP's out-of-line copies of small inlines show their expression shape. sDrawState's setters call the
+  per-context mask functions twice (`(w & ~DS_ZTEST_MASK(0)) | ((mode << 23) & DS_ZTEST_MASK(0))`); our version with
+  a `mask` local scheduled the constants differently. **Matched cGraphicsMan::SetPixelTest (59.38%)** with no change
+  to any other user. Check `psp_disasm.py "<class>::<setter>"` before trying operand orders.
 
 ### 4.3 Inline accessors load early
 In `a + f(b)`, an inline by-value accessor is expanded before operand 0, so b loads first while the add keeps its
