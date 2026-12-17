@@ -432,6 +432,3 @@ void PackChainCntBlocks(char* buf, int addrA, int addrB, int addrC)
     }
 }
 #endif
-
-INCLUDE_RODATA("render/dmautil", D_00492710);
-

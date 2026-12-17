@@ -157,8 +157,10 @@ realcore/system/ps2/timermode
 render/2drender
 render/beziercache
 render/bezierman
+render/bxps2ds
 render/bxps2intc
 render/detailSystem
+render/dmautil
 render/lightman
 render/playerlights
 render/renderToggles
@@ -176,6 +178,7 @@ scripter/scriptobjcam
 scripter/scriptobjevent
 scripter/scriptobjgs
 scripter/ssxinseq
+shape/cmn/cluttype
 shape/cmn/creates
 shape/cmn/locatshp
 shape/cmn/shpclone
@@ -273,6 +276,7 @@ snd/cmn/sstsetgl
 snd/cmn/sststat
 snd/cmn/ssttmul
 snd/cmn/sstvol
+snd/cmn/ssys
 snd/cmn/ssysinit
 snd/cmn/ssysreal
 snd/cmn/ssysserv
@@ -302,6 +306,7 @@ snd/mix/sfreson
 snd/mix/sfrsf
 snd/mix/sfsplit
 snd/mix/sfsrc
+snd/mix/sfxrevc
 snd/mix/sinit16
 snd/mix/sinitut
 snd/mix/sinitxa
@@ -344,6 +349,7 @@ ui/uiscrollbar
 ui/uislider
 ui/uisound
 ui/uistate
+ui/uistatestack
 ui/uitext
 ui/uithing
 ui/uivector_tail
@@ -354,6 +360,7 @@ util/localefile
 util/noisefunctions
 util/objectinterface
 util/surfprop
+visualfx/boardwakefx
 visualfx/boltonfx
 visualfx/cheatfx_tail
 visualfx/cutscenetransitionman
@@ -368,5 +375,6 @@ world/ps2chunkresolve
 world/streamman
 world/world
 world/worldinterface_tail
+world/worldview
 worldpainter/quadtree
 wscript/wscriptman_tail
