@@ -1657,12 +1657,13 @@ bool cKeyboardPopup::onInputBegin(cUIInput* pInput)
                 help->muiScreenName = GetHashValue32("kT_HELPKeyboard");
                 help->setDescription(0, GetHashValue32("kT_HELPKeyboardMessage"));
                 const char* navigate = "kT_HELPKeyboardNavigateKeyboard";
-                help->setOption(0, GetHashValue32(navigate), 4);
-                help->setOption(1, GetHashValue32(navigate), 3);
-                help->setOption(2, GetHashValue32("kT_HELPKeyboardCapsLock"), 5);
-                help->setOption(3, GetHashValue32("kT_HELPKeyboardShift"), 6);
-                help->setOption(4, GetHashValue32("kT_HELPKeyboardSelectCharacter"), 0);
-                help->setOption(5, GetHashValue32("kT_HELPKeyboardCancel"), 1);
+                help->setOption(0, GetHashValue32(navigate), cFEStateNetHelpPopup::eHelpObjectType_HArrows);
+                help->setOption(1, GetHashValue32(navigate), cFEStateNetHelpPopup::eHelpObjectType_VArrows);
+                help->setOption(2, GetHashValue32("kT_HELPKeyboardCapsLock"), cFEStateNetHelpPopup::eHelpObjectType_R1);
+                help->setOption(3, GetHashValue32("kT_HELPKeyboardShift"), cFEStateNetHelpPopup::eHelpObjectType_L1);
+                help->setOption(4, GetHashValue32("kT_HELPKeyboardSelectCharacter"),
+                                cFEStateNetHelpPopup::eHelpObjectType_X);
+                help->setOption(5, GetHashValue32("kT_HELPKeyboardCancel"), cFEStateNetHelpPopup::eHelpObjectType_Tri);
                 mpEngine->mStateStack.pushPopup(help);
             }
             sound = 5;

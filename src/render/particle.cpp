@@ -11,7 +11,8 @@
 #include "bx/bxutil.h"
 
 // The draw-state blend mode for each emitter BlendMode (July 17 assert and PSP DWARF name; PSP has int[3]).
-int gBlendTable[4] = { GM_SRCxSRC_ALPHA__DSTxONE, GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA, GM_SRCxMINUS_SRC_ALPHA__DSTxONE, GM_SRCxZERO__DSTxZERO };
+int gBlendTable[4] = { GM_SRCxSRC_ALPHA__DSTxONE, GM_SRCxSRC_ALPHA__DSTxONE_MINUS_SRC_ALPHA, GM_SRCxMINUS_SRC_ALPHA__DSTxONE,
+                       GM_SRCxZERO__DSTxZERO };
 
 INCLUDE_ASM("render/particle", init__16tParticleEmitteriiffRC8t4Vectorf);
 #ifdef SKIP_ASM
