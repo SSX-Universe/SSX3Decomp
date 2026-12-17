@@ -6504,7 +6504,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBXLoadIndicator::Render` | Matching | 100.00% | 1248 |
 | `cBXLoadIndicator::Show(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 24 |
 | `cBXLoadIndicator::Hide(cBXLoadIndicator::eLoadIndicator)` | Matching | 100.00% | 40 |
-| `cOVStateHUD1P::onRender2D` | Partial | 94.64% | 19712 |
+| `cOVStateHUD1P::onRender2D` | Partial | 94.73% | 19712 |
 
 ### `fe/ovstatelodge`
 
@@ -6627,7 +6627,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cOVState_MAP::showIndicators` | Matching | 100.00% | 344 |
 | `cOVState_MAP::hideIndicators` | Matching | 100.00% | 184 |
 | `cOVState_MAP::cleanupIndicators` | Matching | 100.00% | 288 |
-| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.50% | 3728 |
+| `cUITemplate_MAP::onWidgetEvent(cUIThing *, unsigned int)` | Partial | 99.71% | 3728 |
 
 ### `fe/ovstatemission`
 
