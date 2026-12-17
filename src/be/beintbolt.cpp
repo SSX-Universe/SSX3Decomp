@@ -553,6 +553,3 @@ void cBEBoltInterface::setItemLimitWeight(int charID, int boltID, int value)
     gBoltDB.setItemLimitWeight(charID, boltID, value);
 }
 #endif
-
-INCLUDE_RODATA("be/beintbolt", D_0045A5E8);
-

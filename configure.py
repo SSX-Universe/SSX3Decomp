@@ -721,7 +721,11 @@ def pad_owned_data():
         return
     # Some library objects weren't padded (snd/ps2/dtsencoder's .data ends at 0x0044DD3C, where snd/ps2/snddrv's
     # starts), so a unit whose next yaml entry starts off an 8-byte boundary gets no padding.
-    owned = set()      # (unit, section) for every `[0x..., .data|.sdata|.rodata, <unit>]` entry of the yaml
+    # A .rodata piece is padded to 16 when the next entry starts on a 16-byte boundary: retail's jump tables are
+    # 16-aligned, so the object after a unit can start 8 bytes past the unit's padded end (be/beintnetwork's
+    # .rodata ends at 0x0045A658, be/beintcharacter's starts at 0x0045A660). The INCLUDE_ASM objects don't carry
+    # that alignment, so the linked unit puts the gap back.
+    owned = {}         # (unit, section) -> alignment, for every `[0x..., .data|.sdata|.rodata, <unit>]` entry
     entries = []
     for line in (ROOT / YAML_FILE).read_text(encoding="utf-8").split("\n"):
         m = re.match(r"\s*- \[(0x[0-9A-Fa-f]+),", line)
@@ -732,13 +736,14 @@ def pad_owned_data():
         if not m or (i + 1 < len(entries) and entries[i + 1][0] % 8):
             continue
         unit = m.group(3).strip()
+        align = 16 if m.group(2) == "rodata" and i + 1 < len(entries) and entries[i + 1][0] % 16 == 0 else 8
         if m.group(1) and m.group(2) in ("sdata", "data", "rodata"):
-            owned.add((unit, "." + m.group(2)))
+            owned[(unit, "." + m.group(2))] = align
         elif unit in LINKED_CXX_UNITS:
             # A linked_cxx.txt unit's compiled object replaces splat's file for its undotted entries too, and its
             # code is padded to 8 as well (the INCLUDE_ASM object holds that padding as a nop). Float literals
             # (.lit4) aren't padded: retail packs each unit's .lit4 right after the previous one's.
-            owned.add((unit, ".text" if m.group(2) in ("cpp", "c") else "." + m.group(2)))
+            owned[(unit, ".text" if m.group(2) in ("cpp", "c") else "." + m.group(2))] = align
     lines = path.read_text(encoding="utf-8").split("\n")
     out = []
     pending = None     # the ALIGN line waiting for the end of its object's .gnu.linkonce lines
@@ -749,7 +754,7 @@ def pad_owned_data():
         out.append(line)
         m = re.match(r"(\s*)(\S*?src/(\S+)\.(?:c|cpp)\.o)\((\.text|\.s?data|\.rodata)\);", line)
         if m and (m.group(3), m.group(4)) in owned:
-            pending = (m.group(1) + ". = ALIGN(., 8);", m.group(2))
+            pending = (m.group(1) + f". = ALIGN(., {owned[(m.group(3), m.group(4))]});", m.group(2))
     if pending:
         out.append(pending[0])
     if out != lines:

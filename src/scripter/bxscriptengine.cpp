@@ -632,12 +632,3 @@ tScriptRequestInfo* cBXScriptEngine::GetRequest(int requestHandle)
     return pRequest;
 }
 #endif
-
-INCLUDE_RODATA("scripter/bxscriptengine", D_00481FB0);
-
-INCLUDE_RODATA("scripter/bxscriptengine", D_00481FC8);
-
-INCLUDE_RODATA("scripter/bxscriptengine", _vt$15cScriptObjRider);
-
-INCLUDE_RODATA("scripter/bxscriptengine", _vt$15cScriptObjRider$13cScriptObject);
-

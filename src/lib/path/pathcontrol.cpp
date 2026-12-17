@@ -12,7 +12,6 @@
 
 // EA PathFinder: controlling the tracks a game request selects by project and track mask.
 
-extern char D_00495B10[]; // "( %.8s ) PATH_status - currentrequest %d not found"
 
 static inline unsigned int has(unsigned int a, unsigned int b)
 {
@@ -211,7 +210,7 @@ int PATH_status(int trackhandle, PATHSTATUS* psps)
                 }
             }
             if (debugchannels & 0x100) {
-                PATHI_printf(D_00495B10, track->Name, ret);
+                PATHI_printf("( %.8s )  PATH_status - currentrequest %d not found\n", track->Name, ret);
             }
         }
     }

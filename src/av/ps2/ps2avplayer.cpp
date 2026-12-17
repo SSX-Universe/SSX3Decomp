@@ -55,8 +55,6 @@ RCMP::Ps2AvPlayer::Ps2AvPlayer(const char* videoFile, int unknown1, int videoBuf
 #include "snd.h"
 #include "stream.h"
 
-extern char D_00495218[]; // "AV_VideoStreamBuffer"
-extern char D_00495230[]; // "AV_AudioStreamBuffer"
 void DEBUG_break();     // debug break
 
 static inline bool MemoryCallbacksSet(tRealMemFuncs* sys)
@@ -96,8 +94,8 @@ void RCMP::Ps2AvPlayer::Init(const char* videoFile, int videoDataSize, int video
     }
     if (audioFile != 0) {
         mSndFromDifferentFile = 1;
-        mVideoBuffer = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
-        mAudioBuffer = rcmp_sys.Alloc(D_00495230, audioBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mVideoBuffer = rcmp_sys.Alloc("AV::VideoStreamBuffer", videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mAudioBuffer = rcmp_sys.Alloc("AV::AudioStreamBuffer", audioBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
         mVideoStream = STREAM_create(2, 2, 1, mVideoBuffer, videoBufferSize);
         mAudioStream = STREAM_create(2, 2, 1, mAudioBuffer, audioBufferSize);
         STREAM_setpriority(mAudioStream, 152, 52);
@@ -123,7 +121,7 @@ void RCMP::Ps2AvPlayer::Init(const char* videoFile, int videoDataSize, int video
         }
     } else {
         mSndFromDifferentFile = 0;
-        mVideoBuffer = rcmp_sys.Alloc(D_00495218, videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
+        mVideoBuffer = rcmp_sys.Alloc("AV::VideoStreamBuffer", videoBufferSize, 0, 0, rcmp_sys.m_DefaultMemDir);
         mAudioBuffer = 0;
         mVideoStream = STREAM_create(2, 3, 2, mVideoBuffer, videoBufferSize);
         mAudioStream = STREAM_taphandle(mVideoStream, 2);

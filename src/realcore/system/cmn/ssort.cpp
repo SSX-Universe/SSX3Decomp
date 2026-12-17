@@ -12,16 +12,12 @@ int inctable[14] = {
 
 int PRINT_debuggerfunc(PRINTCHANNEL channel, const char* string);
 
-// The device names (strings in realcore/system/cmn/abortmsg's piece of .rodata).
-extern char D_00495F18[];
-extern char D_00495F20[];
-
 // The print device table (PSP name), 8 entries: two unnamed slots and the console, which prints with
 // PRINT_debuggerfunc above.
 PRINTDEVICEINFO PRINTdevicelist[8] = {
-    { D_00495F18, 0, 0 },
-    { D_00495F18, 0, 0 },
-    { D_00495F20, (void (*)(PRINTCHANNEL, const char*))PRINT_debuggerfunc, 0 },
+    { "", 0, 0 },
+    { "", 0, 0 },
+    { "debugger", (void (*)(PRINTCHANNEL, const char*))PRINT_debuggerfunc, 0 },
 };
 
 INCLUDE_ASM("realcore/system/cmn/ssort", SORT_shell);

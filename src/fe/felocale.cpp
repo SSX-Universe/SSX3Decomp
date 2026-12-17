@@ -6,7 +6,7 @@
 #include <string.h>
 
 // This unit's .data: the string table paths and their language numbers, by file number (the real names aren't
-// known). The paths are in the unplaced .rodata piece before this unit's.
+// known). The paths are at the start of this unit's .rodata.
 extern char D_00460210[], D_00460228[], D_00460240[], D_00460258[], D_00460270[];
 extern char D_00460288[], D_004602A0[], D_004602B8[], D_004602D0[], D_004602E8[];
 extern char D_00460300[], D_00460318[], D_00460330[], D_00460348[], D_00460360[];
@@ -140,6 +140,46 @@ void cFELocale::loadCommon()
     addFile(file);
 }
 #endif
+
+INCLUDE_RODATA("fe/felocale", D_00460210);
+
+INCLUDE_RODATA("fe/felocale", D_00460228);
+
+INCLUDE_RODATA("fe/felocale", D_00460240);
+
+INCLUDE_RODATA("fe/felocale", D_00460258);
+
+INCLUDE_RODATA("fe/felocale", D_00460270);
+
+INCLUDE_RODATA("fe/felocale", D_00460288);
+
+INCLUDE_RODATA("fe/felocale", D_004602A0);
+
+INCLUDE_RODATA("fe/felocale", D_004602B8);
+
+INCLUDE_RODATA("fe/felocale", D_004602D0);
+
+INCLUDE_RODATA("fe/felocale", D_004602E8);
+
+INCLUDE_RODATA("fe/felocale", D_00460300);
+
+INCLUDE_RODATA("fe/felocale", D_00460318);
+
+INCLUDE_RODATA("fe/felocale", D_00460330);
+
+INCLUDE_RODATA("fe/felocale", D_00460348);
+
+INCLUDE_RODATA("fe/felocale", D_00460360);
+
+INCLUDE_RODATA("fe/felocale", D_00460378);
+
+INCLUDE_RODATA("fe/felocale", D_00460390);
+
+INCLUDE_RODATA("fe/felocale", D_004603A8);
+
+INCLUDE_RODATA("fe/felocale", D_004603C0);
+
+INCLUDE_RODATA("fe/felocale", D_004603D8);
 
 INCLUDE_RODATA("fe/felocale", D_004603F0);
 

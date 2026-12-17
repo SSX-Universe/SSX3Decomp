@@ -142,12 +142,6 @@ public:
 
 // The tables' file name, "data/char/boltps2.dat" (small data; unnamed).
 extern const char* kpBoltDBFilename;
-// The memory tracker name of the file buffer, "BoltsFile".
-extern const char D_0045A600[];
-// The memory tracker name of the lookup tables.
-extern const char D_0045A610[];
-// The memory tracker name of the compacted tables.
-extern const char D_0045A628[];
 
 // The one bolt table (see docs/unnamed_symbols.md).
 extern cBEBoltDB gBoltDB;

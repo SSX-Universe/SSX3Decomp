@@ -182,6 +182,20 @@ void LobbyApiDisconnect(LobbyApiRefT* ref);
 int LobbyApiPing(LobbyApiRefT* ref, const char* name, unsigned int address, int timeout, void (*callback)(),
                  void* userData);
 
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F30);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F48);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F68);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F78);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F88);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495F98);
+
+INCLUDE_RODATA("dirtysock/lobbyapi", D_00495FB0);
+
 INCLUDE_ASM("dirtysock/lobbyapi", _LobbyApiPrintfCode);
 #ifdef SKIP_ASM
 void _LobbyApiPrintfCode(LobbyApiRefT* ref, const char* format, ...)

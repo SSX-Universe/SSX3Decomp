@@ -173,7 +173,6 @@ INCLUDE_ASM("replay/playbackman", load__12cPlaybackManUi);
 #ifdef SKIP_ASM
 // The path format and extension of a playback file (unnamed; see docs/unnamed_symbols.md).
 extern const char* kpPlaybackFileFormat;
-extern char D_004A3430[];
 
 // Starts loading the mission's playback file in the background, if it isn't already in memory.
 bool cPlaybackMan::load(unsigned int id)
@@ -185,7 +184,7 @@ bool cPlaybackMan::load(unsigned int id)
         AsyncFileNum = index;
         AsyncHandle = -1;
         char path[256];
-        sprintf(path, kpPlaybackFileFormat, D_004A3430, kPlaybackPath, Location, PlaybackFiles[index].Id);
+        sprintf(path, kpPlaybackFileFormat, "|", kPlaybackPath, Location, PlaybackFiles[index].Id);
         AsyncHandle = ASYNCFILE_load(path, 0x100);
         if (AsyncHandle >= 0)
             return true;

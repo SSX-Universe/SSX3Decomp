@@ -10,10 +10,9 @@
 #include "bx/memman.h"
 #include "filesys.h"
 
-// This unit's .sdata. The bolt-on file's name is in the unplaced .rodata piece before this unit's.
-extern char D_0045A5E8[]; // "data/char/boltps2.dat"
+// This unit's .sdata. The bolt-on file's name is the first string of its .rodata.
 cBEInterface* cBEBoltInterface::instance = 0;
-const char* kpBoltDBFilename = D_0045A5E8;
+const char* kpBoltDBFilename = "data/char/boltps2.dat";
 
 INCLUDE_ASM("be/bedbbolt", readTables__9cBEBoltDB);
 #ifdef SKIP_ASM
@@ -22,7 +21,7 @@ INCLUDE_ASM("be/bedbbolt", readTables__9cBEBoltDB);
 void cBEBoltDB::readTables()
 {
     int size = BXFILE_sizez(kpBoltDBFilename);
-    mpFileData = new (D_0045A600, 0, 0) char[size];
+    mpFileData = new ("BoltsFile", 0, 0) char[size];
     FILE_loadatz(kpBoltDBFilename, mpFileData, size);
     gTotalNumBolts = *reinterpret_cast<int*>(mpFileData);
     mTotalNumCharBolts = *reinterpret_cast<int*>(mpFileData + 4);
@@ -75,7 +74,7 @@ INCLUDE_ASM("be/bedbbolt", buildLookupTables__9cBEBoltDB);
 void cBEBoltDB::buildLookupTables()
 {
     int last = gTotalNumBolts; // no bolt ID reaches it
-    mpLookupTables = reinterpret_cast<char*>(new (D_0045A610, 0, 0) short[gTotalNumBolts * 90]);
+    mpLookupTables = reinterpret_cast<char*>(new ("child bolts data", 0, 0) short[gTotalNumBolts * 90]);
     short* table = reinterpret_cast<short*>(mpLookupTables);
     for (int i = 0; i < 30; i++) {
         mpNumChildBolts[i] = table;
@@ -400,7 +399,7 @@ void cBEBoltDB::compactTables()
         }
     }
     tCharBolt* out =
-        reinterpret_cast<tCharBolt*>(new (D_0045A628, 0, 0) char[keep * 0x38 + bytes + numRecords * 8]);
+        reinterpret_cast<tCharBolt*>(new ("Game Bolts", 0, 0) char[keep * 0x38 + bytes + numRecords * 8]);
     tBEBoltRecordC* records = reinterpret_cast<tBEBoltRecordC*>(out + keep);
     char* strings = reinterpret_cast<char*>(records + numRecords);
     char* str = strings;

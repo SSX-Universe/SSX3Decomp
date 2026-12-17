@@ -9,8 +9,11 @@
 #include "util/menu.h"
 #include "render/graphicsman.h"
 
-// The new-line character (small data); its real name isn't known.
+#ifdef SKIP_ASM
+// The new-line character (small data); its real name isn't known. The INCLUDE_ASM build takes it from splat's
+// piece of this unit's .sdata, which also holds the "%s..." literal of the compiled code.
 unsigned short gUSTRBackSlash = '\\';
+#endif
 
 #ifdef SKIP_ASM
 // Retail inlines the attribute byte's constructor into the constructor below (and calls its out-of-line copy from

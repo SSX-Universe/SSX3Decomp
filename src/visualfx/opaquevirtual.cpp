@@ -8,5 +8,3 @@ INCLUDE_ASM("visualfx/opaquevirtual", _$_14cOpaqueVirtual);
 
 INCLUDE_RODATA("visualfx/opaquevirtual", _vt$14cOpaqueVirtual);
 
-INCLUDE_RODATA("visualfx/opaquevirtual", D_00487518);
-

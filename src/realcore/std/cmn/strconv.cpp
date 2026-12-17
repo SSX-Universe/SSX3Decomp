@@ -2,7 +2,6 @@
 #include "ustr.h"
 #include <stdio.h>
 
-extern char D_00495D18[];
 
 INCLUDE_ASM("realcore/std/cmn/strconv", USTR_strcpyA);
 #ifdef SKIP_ASM
@@ -41,12 +40,12 @@ void USTR_strcpyA(unsigned short* dest, const char* src)
 INCLUDE_ASM("realcore/std/cmn/strconv", USTR_strcpyW);
 #ifdef SKIP_ASM
 // Narrows a wide string. A character above 0xFF, and a backslash followed by 'x', is written as a "\\x%04x"
-// escape (the six-character format string D_00495D18, in unsplit .rodata).
+// escape.
 void USTR_strcpyW(char* dest, const unsigned short* src)
 {
     while (*src != 0) {
         if (*src >= 0x100 || (*src == '\\' && src[1] == 'x')) {
-            sprintf(dest, D_00495D18, *src);
+            sprintf(dest, "\\x%04x", *src);
             dest += 6;
         } else {
             *dest = *src;

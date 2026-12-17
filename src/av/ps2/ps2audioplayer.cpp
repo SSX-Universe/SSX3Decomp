@@ -5,7 +5,6 @@
 #include "movie/movieplayer.h"
 #include "snd.h"
 
-extern char D_00495250[]; // the "AV_audiobuff" allocation name
 void DEBUG_break();     // debug break
 
 INCLUDE_ASM("av/ps2/ps2audioplayer", CreateAudio__FPQ24RCMP14Ps2AudioPlayerii);
@@ -21,7 +20,7 @@ RCMP::Ps2AudioPlayer* CreateAudio(RCMP::Ps2AudioPlayer* self, int tap, int reque
         self->Stream = -1;
         SNDplaysetdef(&options);
         int size = SNDSTRM_overheadtap(1, 0x1E);
-        void* mem = RCMP::rcmp_sys.Alloc(D_00495250, size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
+        void* mem = RCMP::rcmp_sys.Alloc("AV::audiobuff", size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
         self->mSoundBuffer = mem;
         self->Stream = SNDSTRM_createtap(tap, &options, 1, 0x1E, mem, size);
         self->Request = SNDSTRM_queuerequestid(self->Stream, -1, requestId);

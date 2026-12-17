@@ -25,6 +25,12 @@ char D_004A1A10[] = "|";
 char D_004A1A18[] = "map";
 #endif
 
+INCLUDE_RODATA("fe/feasyncfile", D_004613D8);
+
+INCLUDE_RODATA("fe/feasyncfile", D_004613E8);
+
+INCLUDE_RODATA("fe/feasyncfile", D_004613F8);
+
 INCLUDE_ASM("fe/feasyncfile", __15cFEAsyncManager);
 #ifdef SKIP_ASM
 // Opens the map graphics big file when it exists.

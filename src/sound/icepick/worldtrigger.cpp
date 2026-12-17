@@ -300,30 +300,3 @@ float cWorldSound::CalculateVolume(float DecayRateType, float dist)
     return dist;
 }
 #endif
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$16cPS2SoundManager);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio$12cBankMonitor);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio$9cMusicSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio$10cSpeechSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio$9cSoundSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cSSXAudio$12cBankManager);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$11cController$12cBankMonitor);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$11cController$12cBankManager);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$11cController$9cSoundSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cCrowdSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cCrowdSys$9cSoundSys);
-
-INCLUDE_RODATA("sound/icepick/worldtrigger", _vt$9cCrowdSys$12cBankManager);
-
