@@ -332,23 +332,47 @@ static inline luno::cLunoVar modulo(const luno::cLunoVar& a, const luno::cLunoVa
 // The table of C functions a script calls (in the wscript units).
 extern tLunoCFunc gLunoCFuncHooks[114];
 
-// One instruction or literal in a compiled chunk. Jumps use the upper half as a single target.
-union tLunoWord {
-    unsigned int Word;
-    int Int;
-    float Float;
-    struct {
-        unsigned char Opcode, A, B, C;
-    };
-    struct {
-        unsigned short Low, Target;
-    };
+// One instruction or literal in a compiled chunk (PSP names and layouts). Each instruction keeps its op code in
+// the low byte (Cmd) and up to three operands after it; a branch's target is the upper half.
+struct tOP_Base { unsigned char Cmd, Pad1, Pad2, Pad3; };
+struct tOP_Load { unsigned char Cmd, Dest, Pad1, Pad2; };
+struct tOP_Branch { unsigned char Cmd, Operand; unsigned short Address; };
+struct tOP_Unary { unsigned char Cmd, Dest, Operand, Pad; };
+struct tOP_Binary { unsigned char Cmd, Dest, Operand0, Operand1; };
+struct tOP_Assign { unsigned char Cmd, Table, Index, Value; };
+struct tOP_Get { unsigned char Cmd, Dest, Table, Index; };
+struct tOP_Call { unsigned char Cmd, Dest, Function, Arguement; };
+struct tOP_Return { unsigned char Cmd, Result, Pad1, Pad2; };
+struct tOP_CPushCArg { unsigned char Cmd, CArg, Value, Pad; };
+struct tOP_CPushCArgConst { unsigned char Cmd, CArg, Pad1, Pad2; };
+struct tOP_CPushCArgSConst { unsigned char Cmd, CArg, SValue, Pad2; };
+struct tOP_CCall { unsigned char Cmd, Dest, CFunc, NumArgs; };
+struct tOP_For { unsigned char Cmd, Operand0, Operand1, Operand2; };
+
+union tOpCode {
+    tOP_Base Base;
+    tOP_Load Load;
+    tOP_Branch Branch;
+    tOP_Unary Unary;
+    tOP_Binary Binary;
+    tOP_Assign Assign;
+    tOP_Get Get;
+    tOP_Call Call;
+    tOP_Return Return;
+    tOP_CPushCArg CPushCArg;
+    tOP_CPushCArgConst CPushCArgConst;
+    tOP_CPushCArgSConst CPushCArgSConst;
+    tOP_CCall CCall;
+    tOP_For For;
+    unsigned int Ident;
+    int IntVal;
+    float FloatVal;
 };
 
 // Runs func from its first instruction until a return or the end of the code. Each instruction word holds the op
 // code in its low byte and operands A, B and C in the next three (a jump's target is the high half). The C-call
 // arguments are pushed on a stack of the function's NumArgs entries. Frees that stack and the registers at the end.
-void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& result)
+void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& retVar)
 {
     const char* chunk = reinterpret_cast<const char*>(func.getChunk());
     const tFunctionRecord* entry = reinterpret_cast<const tFunctionRecord*>(
@@ -364,196 +388,197 @@ void luno::cLunoVM::execute(const cLunoFunc& func, cLunoVar& result)
     }
     int pc = entry->Start;
     while (pc < numOps) {
-        tLunoWord op;
-        op.Word = code[pc++];
-        switch (op.Opcode) {
+        tOpCode op;
+        op.Ident = code[pc++];
+        switch (op.Base.Cmd) {
         case 32:
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = Registers[op.B];
+            args[numArgs].Index = op.CPushCArg.CArg;
+            args[numArgs].Arg = Registers[op.CPushCArg.Value];
             numArgs++;
             break;
         case 23: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            Registers[op.A] = value.Float;
+            tOpCode value;
+            value.Ident = code[pc++];
+            Registers[op.Load.Dest] = value.FloatVal;
             break;
         }
         case 22: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            Registers[op.A] = value.Int;
+            tOpCode value;
+            value.Ident = code[pc++];
+            Registers[op.Load.Dest] = value.IntVal;
             break;
         }
         case 1:
-            if (Registers[op.A].isTrue()) {
-                pc = op.Target;
+            if (Registers[op.Branch.Operand].isTrue()) {
+                pc = op.Branch.Address;
             }
             break;
         case 2:
-            if (Registers[op.A].isFalse()) {
-                pc = op.Target;
+            if (Registers[op.Branch.Operand].isFalse()) {
+                pc = op.Branch.Address;
             }
             break;
         case 0:
-            pc = op.Target;
+            pc = op.Branch.Address;
             break;
         case 34:
-            Registers[op.A] = !Registers[op.B];
+            Registers[op.Unary.Dest] = !Registers[op.Unary.Operand];
             break;
         case 35:
-            Registers[op.A] = -Registers[op.B];
+            Registers[op.Unary.Dest] = -Registers[op.Unary.Operand];
             break;
         case 3:
-            Registers[op.A] = Registers[op.B] == Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] == Registers[op.Binary.Operand1];
             break;
         case 4:
-            Registers[op.A] = Registers[op.B] != Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] != Registers[op.Binary.Operand1];
             break;
         case 5:
-            Registers[op.A] = Registers[op.B] >= Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] >= Registers[op.Binary.Operand1];
             break;
         case 6:
-            Registers[op.A] = Registers[op.B] > Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] > Registers[op.Binary.Operand1];
             break;
         case 7:
-            Registers[op.A] = Registers[op.B] <= Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] <= Registers[op.Binary.Operand1];
             break;
         case 8:
-            Registers[op.A] = Registers[op.B] < Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] < Registers[op.Binary.Operand1];
             break;
         case 9:
-            Registers[op.A] = Registers[op.B] || Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] || Registers[op.Binary.Operand1];
             break;
         case 10:
-            Registers[op.A] = Registers[op.B] && Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] && Registers[op.Binary.Operand1];
             break;
         case 11:
-            Registers[op.A] = Registers[op.B];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0];
             break;
         case 12:
-            Registers[op.A] = addInline(Registers[op.B], Registers[op.C]);
+            Registers[op.Binary.Dest] = addInline(Registers[op.Binary.Operand0], Registers[op.Binary.Operand1]);
             break;
         case 13:
-            Registers[op.A] = Registers[op.B] - Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] - Registers[op.Binary.Operand1];
             break;
         case 14:
-            Registers[op.A] = Registers[op.B] * Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] * Registers[op.Binary.Operand1];
             break;
         case 15:
-            Registers[op.A] = Registers[op.B] / Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] / Registers[op.Binary.Operand1];
             break;
         case 17:
-            Registers[op.A] = modulo(Registers[op.B], Registers[op.C]);
+            Registers[op.Binary.Dest] = modulo(Registers[op.Binary.Operand0], Registers[op.Binary.Operand1]);
             break;
         case 16:
-            Registers[op.A] = Registers[op.B] ^ Registers[op.C];
+            Registers[op.Binary.Dest] = Registers[op.Binary.Operand0] ^ Registers[op.Binary.Operand1];
             break;
         case 27:
-            if (!Registers[op.B].isNil()) {
-                const cLunoVar& arg = Registers[op.C];
+            if (!Registers[op.Call.Function].isNil()) {
+                const cLunoVar& arg = Registers[op.Call.Arguement];
                 cLunoVM vm;
-                vm.run(Registers[op.B].asFunc(), *Registers[0].castTable(), arg,
-                       Registers[op.A]);
+                vm.run(Registers[op.Call.Function].asFunc(), *Registers[0].castTable(), arg,
+                       Registers[op.Call.Dest]);
             } else {
                 func_002224A0();
             }
             break;
         case 33: {
-            Registers[op.A] = gLunoCFuncHooks[op.B](op.C, &args[numArgs - op.C]);
-            numArgs -= op.C;
+            Registers[op.CCall.Dest] =
+                gLunoCFuncHooks[op.CCall.CFunc](op.CCall.NumArgs, &args[numArgs - op.CCall.NumArgs]);
+            numArgs -= op.CCall.NumArgs;
             break;
         }
         case 18:
-            Registers[op.A].castTable()->set(Registers[op.B], Registers[op.C]);
+            Registers[op.Assign.Table].castTable()->set(Registers[op.Assign.Index], Registers[op.Assign.Value]);
             break;
         case 28:
-            Registers[op.A].castTable()->set(Registers[op.B], Registers[op.C]);
-            Registers[op.B].Index++;
+            Registers[op.Assign.Table].castTable()->set(Registers[op.Assign.Index], Registers[op.Assign.Value]);
+            Registers[op.Assign.Index].Index++;
             break;
         case 19:
-            Registers[op.A] = Registers[op.B];
+            Registers[op.Unary.Dest] = Registers[op.Unary.Operand];
             break;
         case 20: {
             unsigned int value = code[pc++];
-            Registers[op.A] = value;
+            Registers[op.Load.Dest] = value;
             break;
         }
         case 21: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            Registers[op.A] = value.Int;
+            tOpCode value;
+            value.Ident = code[pc++];
+            Registers[op.Load.Dest] = value.IntVal;
             break;
         }
         case 29: {
             int funcNum = code[pc++];
             cLunoFunc newFunc(chunk, funcNum);
-            Registers[op.A] = newFunc;
+            Registers[op.Load.Dest] = newFunc;
             break;
         }
         case 36: {
             int target = code[pc++];
-            if (Registers[op.C] < cLunoVar(0.0f)) {
-                if (Registers[op.A] >= Registers[op.B]) {
-                    Registers[op.A] += Registers[op.C];
+            if (Registers[op.For.Operand2] < cLunoVar(0.0f)) {
+                if (Registers[op.For.Operand0] >= Registers[op.For.Operand1]) {
+                    Registers[op.For.Operand0] += Registers[op.For.Operand2];
                     pc = target;
                 }
             } else {
-                if (Registers[op.A] <= Registers[op.B]) {
-                    Registers[op.A] += Registers[op.C];
+                if (Registers[op.For.Operand0] <= Registers[op.For.Operand1]) {
+                    Registers[op.For.Operand0] += Registers[op.For.Operand2];
                     pc = target;
                 }
             }
             break;
         }
         case 24:
-            Registers[op.A] = Registers[op.B].castTable()->get(Registers[op.C]);
+            Registers[op.Get.Dest] = Registers[op.Get.Table].castTable()->get(Registers[op.Get.Index]);
             break;
         case 25:
-            Registers[op.A] = *new ("cLunoTable", 0x20000000, 0) cLunoTable(0x20);
+            Registers[op.Load.Dest] = *new ("cLunoTable", 0x20000000, 0) cLunoTable(0x20);
             break;
         case 30:
-            Registers[op.A] = gLunoNil;
+            Registers[op.Load.Dest] = gLunoNil;
             break;
         case 31:
-            result = Registers[op.A];
+            retVar = Registers[op.Return.Result];
             pc = numOps;
             break;
         case 37: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = value.Int;
+            tOpCode value;
+            value.Ident = code[pc++];
+            args[numArgs].Index = op.CPushCArgConst.CArg;
+            args[numArgs].Arg = value.IntVal;
             numArgs++;
             break;
         }
         case 38: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = value.Float;
+            tOpCode value;
+            value.Ident = code[pc++];
+            args[numArgs].Index = op.CPushCArgConst.CArg;
+            args[numArgs].Arg = value.FloatVal;
             numArgs++;
             break;
         }
         case 39: {
-            tLunoWord value;
-            value.Word = code[pc++];
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = value.Int;
+            tOpCode value;
+            value.Ident = code[pc++];
+            args[numArgs].Index = op.CPushCArgConst.CArg;
+            args[numArgs].Arg = value.IntVal;
             numArgs++;
             break;
         }
         case 40:
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = op.B;
+            args[numArgs].Index = op.CPushCArgSConst.CArg;
+            args[numArgs].Arg = op.CPushCArgSConst.SValue;
             numArgs++;
             break;
         case 41:
-            args[numArgs].Index = op.A;
-            args[numArgs].Arg = static_cast<float>(op.B);
+            args[numArgs].Index = op.CPushCArgSConst.CArg;
+            args[numArgs].Arg = static_cast<float>(op.CPushCArgSConst.SValue);
             numArgs++;
             break;
         case 42:
-            result = gLunoNil;
+            retVar = gLunoNil;
             pc = numOps;
             break;
         }
