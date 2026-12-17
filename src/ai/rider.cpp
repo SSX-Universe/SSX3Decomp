@@ -185,8 +185,8 @@ cRider::cRider()
     AIIndex = -1;
     ViewIndex = -1;
     SafeRenderTick = -1;
-    SectionID = 0x31;
-    LoadingState = 0;
+    SectionID = kSECTION_SKY_F;
+    LoadingState = RIDER_LOAD_INIT;
     RenderRider = true;
     Human = false;
     Actor = false;
@@ -230,8 +230,8 @@ cRider::cRider()
     mWipeoutTumbleHandle = -1;
     cAudioInterface::bxAudio()->RiderCreated(this);
     mInitialBoostPower = 0.0f;
-    mBoostMode = 1;
-    mWipeoutRecoveryMode = 1;
+    mBoostMode = kBOOST_Normal;
+    mWipeoutRecoveryMode = kWRM_Normal;
     mAllowedBoostPowerSources = 0x1F;
     UbersAllowed = 3;
     mAllowNaturalAir = 1;
@@ -408,7 +408,7 @@ void cRider::initOnce(bool async)
     if (async) {
         loadRider();
     } else {
-        while (LoadingState != 7) {
+        while (LoadingState != RIDER_LOADED) {
             loadRider();
             THREAD_yieldticks(1);
         }
@@ -556,21 +556,21 @@ static inline tPose invertPose(const tPose& pose)
 void cRider::loadRider()
 {
     switch (LoadingState) {
-    case 0:
+    case RIDER_LOAD_INIT:
         AirPredictor = new (D_00457980, 0, 0) cAirPredictor;
         AnimModel = new (D_00457990, 0, 0) cAnimModel;
         Unknown88C->setAnimModel(AnimModel);
-        LoadingState = 1;
-    case 1: {
+        LoadingState = RIDER_PREPARE_FILELIST;
+    case RIDER_PREPARE_FILELIST: {
         tCharBolt* bolts[80];
         int count = getEquippedBolts(bolts);
         AnimModel->init(count + 1, 1);
         MdlTexLoader = new (D_004579A0, 0x100, 0) tRiderLoadList;
         populateMdlLoadList(bolts, count);
         populateTexLoadList(bolts, count);
-        LoadingState = 2;
+        LoadingState = RIDER_LOAD_FILES;
     }
-    case 2: {
+    case RIDER_LOAD_FILES: {
         tRiderLoadList* list = MdlTexLoader;
         int pending = 0;
         int total = list->MdlLoadNum + list->TexLoadNum;
@@ -613,24 +613,24 @@ void cRider::loadRider()
             pending++;
         }
         if (!pending) {
-            LoadingState = 3;
+            LoadingState = RIDER_ADD_TEXTURES;
         }
         break;
     }
-    case 3: {
+    case RIDER_ADD_TEXTURES: {
         tRiderLoadList* list = MdlTexLoader;
         cAnimModel* model = AnimModel;
         int end = list->TexLoadNum + list->MdlLoadNum;
         for (int i = list->MdlLoadNum; i < end; i++) {
             model->addTextureFile(list->LoadList[i].DataPtr);
         }
-        LoadingState = 5;
+        LoadingState = RIDER_COMPILE;
     }
-    case 5:
+    case RIDER_COMPILE:
         mBoarderShadow->LockShadowTexture();
         AnimModel->compile(false);
-        LoadingState = 4;
-    case 4: {
+        LoadingState = RIDER_CLEANUP;
+    case RIDER_CLEANUP: {
         tRiderLoadList* list = MdlTexLoader;
         if (list) {
             int end = list->TexLoadNum + list->MdlLoadNum;
@@ -640,10 +640,10 @@ void cRider::loadRider()
             delete list;
         }
         MdlTexLoader = 0;
-        LoadingState = 6;
+        LoadingState = RIDER_INIT_AFTER_LOAD;
         break;
     }
-    case 6: {
+    case RIDER_INIT_AFTER_LOAD: {
         AnimModel->disablePart(5, -1);
         AnimModel->disablePart(6, -1);
         AnimModel->disablePart(8, -1);
@@ -786,11 +786,11 @@ void cRider::loadRider()
         radii[9] = 20.0f;
         SphereTree = new (D_00457C20, 0, 0) cRiderSphereTree;
         SphereTree->Init(AnimModel->getSkelPose(), 10, bones, radii, bones[0], scale * 92.0f);
-        LoadingState = 7;
+        LoadingState = RIDER_LOADED;
         initAlways();
         break;
     }
-    case 7:
+    case RIDER_LOADED:
         break;
     }
 }
@@ -803,7 +803,7 @@ INCLUDE_ASM("ai/rider", initAlways__6cRider);
 // else in the start gate.
 void cRider::initAlways()
 {
-    if (LoadingState != 7) {
+    if (LoadingState != RIDER_LOADED) {
         return;
     }
     RiderHandler->MotionState = MS_Static;
@@ -818,24 +818,24 @@ void cRider::initAlways()
     initPath(true);
     cBENewRaceInterface* newRace = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     if (static_cast<cBENewPlayerInterface*>(cBE::getBE()->getInterface(kInt_Newplayer))->isFirstTimeWC(AIIndex) &&
-        newRace->getGamePath() == 0 && newRace->getLocation()->locationID == 0xE && newRace->getGameMode() == 4) {
+        newRace->getGamePath() == kGAMEPATH_WORLDCIRCUIT && newRace->getLocation()->locationID == kLOCATION_ABC1 && newRace->getGameMode() == kGAMEMODE_FREERIDE) {
         putAtDropOffBC();
         setMotionState(MS_Air);
         setControlState(CS_NaturalAir);
         RiderMetrix->evTakeoff(false, false);
-    } else if (newRace->getGameMode() == 4 || newRace->getGameMode() == 5 || newRace->getGameMode() == 6) {
+    } else if (newRace->getGameMode() == kGAMEMODE_FREERIDE || newRace->getGameMode() == kGAMEMODE_TIMECHALLENGE || newRace->getGameMode() == kGAMEMODE_PNTSCHALLENGE) {
         switch (newRace->getLocation()->locationID) {
-        case 17:
-        case 18:
-        case 19:
-        case 20:
-        case 21:
+        case kLOCATION_HUB_A:
+        case kLOCATION_HUB_B:
+        case kLOCATION_HUB_C:
+        case kLOCATION_HUB_D:
+        case kLOCATION_HUB_E:
             putAtStartpoint(0, kPATH_START_Session);
             cleanupAfterPutAt(false);
             break;
-        case 14:
-        case 15:
-        case 16:
+        case kLOCATION_ABC1:
+        case kLOCATION_DBC2:
+        case kLOCATION_EBC3:
             putAtStartpoint(AIIndex, kPATH_START_Default);
             cleanupAfterPutAt(false);
             break;
@@ -848,7 +848,7 @@ void cRider::initAlways()
         setMotionState(MS_Static);
         setControlState(CS_Gate);
     }
-    if (newRace->getGamePath() != 0) {
+    if (newRace->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
         initBoost();
     }
     PostFinishSec = -1.0f;
@@ -882,10 +882,10 @@ INCLUDE_ASM("ai/rider", isLoaded__6cRider);
 bool cRider::isLoaded()
 {
     // The PSP build tests the same state twice, so this is how the source read.
-    if (LoadingState == 7) {
+    if (LoadingState == RIDER_LOADED) {
         return true;
     }
-    return LoadingState == 7;
+    return LoadingState == RIDER_LOADED;
 }
 #endif
 
@@ -986,8 +986,8 @@ void cRider::putAt(const t4Vector& pos, const t4Vector& desFront, float height, 
     TimeWarp = 1.0f;
     LegIK = 1.0f;
     ChatterMag = 0.0f;
-    RailslideMode = 0;
-    HandplantMode = 0;
+    RailslideMode = kRSM_None;
+    HandplantMode = kHM_None;
     PressMode = kPM_None;
     PunchVect = t4Vector::Zero;
     PunchStrength = 0.0f;
@@ -1428,15 +1428,15 @@ void cRider::updateBoost()
         }
     } else {
         switch (mBoostMode) {
-        case 0: // kBOOST_Unlimited
+        case kBOOST_Unlimited: // kBOOST_Unlimited
             BoostPowerBar = 1.0f;
             break;
-        case 1:
+        case kBOOST_Normal:
             if (getControlState() != CS_Gate) {
                 BoostPowerBar = rateslide(BoostPowerBar, step * 0.005f);
             }
             break;
-        case 2:
+        case kBOOST_ExtraLeaky:
             if (getControlState() != CS_Gate) {
                 BoostPowerBar = rateslide(BoostPowerBar, step * cfm_sav::AI_BoostPowerBar_kBoostPowerBarDecayLeaky);
             }
@@ -1576,9 +1576,9 @@ INCLUDE_ASM("ai/rider", initBoost__6cRider);
 void cRider::initBoost()
 {
     BoostPowerBar = mInitialBoostPower;
-    if (mBoostMode == 3) { // kBOOST_Off
+    if (mBoostMode == kBOOST_Off) { // kBOOST_Off
         BoostPowerBar = 0.0f;
-    } else if (mBoostMode == 0) { // kBOOST_Unlimited
+    } else if (mBoostMode == kBOOST_Unlimited) { // kBOOST_Unlimited
         BoostPowerBar = 1.0f;
     }
 }
@@ -1971,7 +1971,7 @@ INCLUDE_ASM("ai/rider", renderClip__6cRider);
 // the view, then the bound sphere against the vis curtains (PSP name; the PSP also tests the yard sale items).
 bool cRider::renderClip()
 {
-    if (!RenderRider || LoadingState != 7 || mHiddenNIS) {
+    if (!RenderRider || LoadingState != RIDER_LOADED || mHiddenNIS) {
         mIsRiderOnScreen = false;
         return false;
     }
@@ -2086,7 +2086,7 @@ extern "C" void func_00122680()
         cGraphicsMan::TheGraphicsMan->SetTexture(-1, 0);
         cGraphicsMan::TheGraphicsMan->SetViewportOrthographic(0.0f, 0.0f, 640.0f, 480.0f, 0.0f, 1.0f, false, false);
         cGraphicsMan::TheGraphicsMan->SetView(t4Matrix::Identity);
-        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(24);
+        cGraphicsMan::TheGraphicsMan->CurrentDrawState()->setDrawLayer(GM_DRAWLAYER_OVERLAY9);
         cGraphicsMan::TheGraphicsMan->CurrentDrawState()->blendMode(5);
         font->setShadowOffset(t2Vector(2.0f, 2.0f));
         t2Vector none;
@@ -2125,7 +2125,7 @@ void cRider::RenderShadow()
         t3Vector up(getUp());
         float shade = 0.3f;
         mBoarderShadow->CalculateShadowProjection(pos, up, sLightDir, AnimModel->SkelMatrices, 0);
-        cGraphicsMan::TheGraphicsMan->SetDrawLayer(1);
+        cGraphicsMan::TheGraphicsMan->SetDrawLayer(GM_DRAWLAYER_SHADOW);
         cGraphicsMan::TheGraphicsMan->SetPixelTest(2, 0, 0x14);
         cGraphicsMan::TheGraphicsMan->SetDepthMask(1);
         cGraphicsMan::TheGraphicsMan->SetBlendMode(1);

@@ -172,7 +172,7 @@ INCLUDE_ASM("ai/control/handplantcontrol", loseFocus__17cHandplantControl13eCont
 #ifdef SKIP_ASM
 void cHandplantControl::loseFocus(eControlState next)
 {
-    HandplantMode = 0;
+    HandplantMode = kHM_None;
     cRider* rider = this;
     rider->HandplantBalance.Rate = 3.0f * (1.0f / 60.0f);
     rider->HandplantBalance.Terminus = 0.0f;

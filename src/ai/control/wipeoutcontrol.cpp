@@ -60,10 +60,10 @@ void cWipeoutControl::update(const tWipeoutCmd& cmd)
         if (cmd.Recover) {
             float rate = cfm_sav::Physics_Collision_kWipeoutRecoverRate;
             switch (mWipeoutRecoveryMode) {
-            case 0:
+            case kWRM_Slower:
                 rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateSlower;
                 break;
-            case 2:
+            case kWRM_Faster:
                 rate = cfm_sav::Physics_Collision_kWipeoutRecoverRateFaster;
                 break;
             }
@@ -213,7 +213,7 @@ void cWipeoutControl::updateGround()
                 flagEventWipeoutRecover(done);
                 if (RiderAnim->getCurrentAnimCategory(kSEQR_Body) == kANCAT_WTumble) {
                     // PSP: PlayGrunt(this, 1, true)
-                    cAudioInterface::bxAudio()->PlayGrunt(this, 1, 0);
+                    cAudioInterface::bxAudio()->PlayGrunt(this, keCharGruntLength_Long, 0);
                 }
                 playWipeoutGroundRecoverAnim();
                 RiderState = kRS_Recover;
@@ -701,19 +701,19 @@ INCLUDE_ASM("ai/control/wipeoutcontrol", playWipeoutGroundImpactAnim__15cWipeout
 void cWipeoutControl::playWipeoutGroundImpactAnim()
 {
     switch (RiderAnim->getCurrentAnimID(kSEQR_Body)) {
-    case 0x17B:
+    case kAID_WA_FwdFaceDown:
         RiderAnim->play(kAID_WGI_FwdFaceDown, false, -1.0f);
         break;
-    case 0x17C:
+    case kAID_WA_BwdFaceDown:
         RiderAnim->play(kAID_WGI_BwdFaceDown, false, -1.0f);
         break;
-    case 0x17D:
+    case kAID_WA_FwdFaceUp:
         RiderAnim->play(kAID_WGI_FwdFaceUp, false, -1.0f);
         break;
-    case 0x17E:
+    case kAID_WA_BwdFaceUp:
         RiderAnim->play(kAID_WGI_BwdFaceUp, false, -1.0f);
         break;
-    case 0x17F:
+    case kAID_WA_NB_FwdFaceDown:
         RiderAnim->play(kAID_WGI_NB_FwdFaceDown, false, -1.0f);
         break;
     }

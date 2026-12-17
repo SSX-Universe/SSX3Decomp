@@ -705,11 +705,11 @@ bool cAI::swaploadInjectedPathFile(unsigned int worldSectionID, unsigned int fil
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     // Sections 17 to 21 have one file for free rides and event 11, another for game mode 6.
     if (section >= 17 && section <= 21) {
-        if (race->getGameMode() == 5 || race->getGameEvent() == 11) {
+        if (race->getGameMode() == kGAMEMODE_TIMECHALLENGE || race->getGameEvent() == kGAMEEVENT_POINTS_PEAK3) {
             if (fileType != 1) {
                 return false;
             }
-        } else if (race->getGameMode() == 6) {
+        } else if (race->getGameMode() == kGAMEMODE_PNTSCHALLENGE) {
             if (fileType != 2) {
                 return false;
             }
@@ -1053,7 +1053,7 @@ void cAI::shutdown()
     NumberOfPlayersAllocated = 0;
     NumberOfRidersAllocated = 0;
     purgeAnims();
-    RaceRankType = 0;
+    RaceRankType = AI_RR_None;
 }
 #endif
 
@@ -1161,7 +1161,7 @@ void cAI::applyPlayerRulesCustom(cPlayer* player, int playerIndex)
         player->setUbersAllowed(1);
     }
     if (cBERules::getFastRecovery(playerIndex)) {
-        player->mWipeoutRecoveryMode = 2;
+        player->mWipeoutRecoveryMode = kWRM_Faster;
     }
     player->mLaunchDelaySecs = cBERules::getPlayerStartDelaySecs(playerIndex);
     cBENetworkInterface* network =
@@ -1302,7 +1302,7 @@ void cAI::onlineAICheck()
         }
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getGameEvent() == 0 || race->getGameEvent() == 4) {
+    if (race->getGameEvent() == kGAMEEVENT_RACE || race->getGameEvent() == kGAMEEVENT_RIVALTIME) {
         if (EndOfRaceTimer >= 0) {
             if (EndOfRaceTimer > 0 && --EndOfRaceTimer <= 0) {
                 for (int i = 0; i < NumberOfPlayersAllocated; i++) {

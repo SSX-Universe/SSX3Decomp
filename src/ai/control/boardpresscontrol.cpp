@@ -90,10 +90,10 @@ void cBoardPressControl::changeFakieBoardPress()
     IsRidingFakie = !IsRidingFakie;
     RiderAnim->setHeadingOffset(IsRidingFakie ? EA::Math::kPi : 0.0f);
     RiderAnim->setIsFlipped(IsRidingFakie);
-    if (RailslideMode == 1) {
-        RailslideMode = 2;
-    } else if (RailslideMode == 2) {
-        RailslideMode = 1;
+    if (RailslideMode == kRSM_Riding) {
+        RailslideMode = kRSM_Fakie;
+    } else if (RailslideMode == kRSM_Fakie) {
+        RailslideMode = kRSM_Riding;
     }
     BoardPressPivot.Value = -BoardPressPivot.Value;
     BoardPressPivot.Terminus = -BoardPressPivot.Terminus;
@@ -111,8 +111,8 @@ bool cBoardPressControl::checkAirMotion()
     if (motionState != 1) {
         return false;
     }
-    if (RailslideMode != 0) {
-        RailslideMode = 0;
+    if (RailslideMode != kRSM_None) {
+        RailslideMode = kRSM_None;
         verifyRailslideModeDEBUG();
     }
     int anim = RiderAnim->getCurrentAnimID(kSEQR_Body);

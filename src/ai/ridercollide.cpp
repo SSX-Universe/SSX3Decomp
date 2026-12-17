@@ -215,7 +215,7 @@ void cRider::doObjectCollision(tInstanceRecord* instance, const tCollideInfo& co
         impulse = EA::Math::fSqrt(EA::Math::fMax(scaledClosing * scaledClosing - scaledLoss, 0.0f)) - scaledClosing;
     }
     float upDot = RiderRoot.getZAxis() * info.Inorm;
-    if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == 1)) {
+    if (getMotionState() == MS_Air || (getMotionState() == MS_Wipeout && RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air)) {
         if (~Velocity < kph2cps(30.0f)) {
             AirBounceyFactor += (2.5f - upDot) * (info.Inorm.z >= 0.2f ? info.Inorm.z : 0.2f);
         }
@@ -270,7 +270,7 @@ void cRider::reactToCollision(const tCollideInfo& collide, eSurfaceType surface)
     }
     vibrationBump(collide.Vel);
     if (getMotionState() == MS_Wipeout) {
-        if (RiderHandler->getWipeoutMotionState() == 1) {
+        if (RiderHandler->getWipeoutMotionState() == cWipeoutMotionState::kWMS_Air) {
             AirPredictor->startLaunchIntoAir(getPosition(), getVelocity(), TerminalVelocity);
         }
         cRiderHandler* handler = RiderHandler;
@@ -685,7 +685,7 @@ void cRider::checkOpponentCollisions()
 {
     bool busy = false;
     float mass = getMass();
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != 13
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != kANCAT_Punch
         || RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)
         || !RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0)) {
         busy = true;
@@ -733,7 +733,7 @@ void cRider::checkOpponentCollisions()
         if (mine.PunchTick >= AITick() - 3) {
             continue;
         }
-        if (other->RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == 3
+        if (other->RiderAnim->getCurrentAnimCategory(kSEQR_Graft) == kANCAT_Block
             && other->RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(0)
             && !other->RiderAnim->getCurrentAnimSequence(kSEQR_Graft)->isEventSet(1)) {
             continue;

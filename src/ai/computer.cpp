@@ -278,7 +278,7 @@ void cComputer::getRailslideCmd(tRailslideCmd& cmd)
         cmd.RailBalance = static_cast<int>(balance * 31.0f);
     }
     if (static_cast<unsigned int>(RailslideMode - kRSM_FS) >= 2
-        && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != 14) {
+        && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != kANCAT_RailSpin) {
         float spin = -1.0f;
         if (mSpinAxis < 0.0f) {
             spin = 1.0f;
@@ -361,7 +361,7 @@ void cComputer::getSpinCmd(tSpinCmd& cmd)
             mGrabEndTime = airTime;
             mIsNaturalAir = false;
         } else if (mGrabID == -1 && airTime > 0.5f && airTime < mGrabEndTime
-                   && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != 20) {
+                   && RiderAnim->getCurrentAnimCategory(kSEQR_Body) != kANCAT_Uber) {
             mGrabID = chooseGrabMain(airTime);
         } else if (isAboutToRail(airTime)) {
             mIsTweak = false;
@@ -672,7 +672,7 @@ bool cComputer::shouldRiderUber()
         return false;
     }
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getLocationID() == 14) {
+    if (race->getLocationID() == kLOCATION_ABC1) {
         return false;
     }
     unsigned int roll = _AIrand();
@@ -762,35 +762,35 @@ void cComputer::setIndividualRiderDifficulty(int level, eBEDifficultyLevel diffi
         mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider1TrickLevel;
         LoCheckOffset = -49670.1406f;
         HiCheckOffset = 47500.0f;
-        mGlueStrengthLevel = 0;
+        mGlueStrengthLevel = AI_GLUE_NONE;
         break;
     case 2:
         mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider2RidingLevel;
         mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider2TrickLevel;
         LoCheckOffset = -70000.0f;
         HiCheckOffset = 45000.0f;
-        mGlueStrengthLevel = 1;
+        mGlueStrengthLevel = AI_GLUE_SLOWDOWN;
         break;
     case 3:
         mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider3RidingLevel;
         mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider3TrickLevel;
         LoCheckOffset = -81571.1797f;
         HiCheckOffset = 40000.0f;
-        mGlueStrengthLevel = 1;
+        mGlueStrengthLevel = AI_GLUE_SLOWDOWN;
         break;
     case 4:
         mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider4RidingLevel;
         mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider4TrickLevel;
         LoCheckOffset = -80321.1797f;
         HiCheckOffset = 37500.0f;
-        mGlueStrengthLevel = 1;
+        mGlueStrengthLevel = AI_GLUE_SLOWDOWN;
         break;
     case 5:
         mRiderDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider5RidingLevel;
         mTrickDifficulty = cfm_sav::AI_DifficultyTuner_EditRiderSkill_kRider5TrickLevel;
         LoCheckOffset = -92500.0f;
         HiCheckOffset = 32500.0f;
-        mGlueStrengthLevel = 1;
+        mGlueStrengthLevel = AI_GLUE_SLOWDOWN;
         break;
     }
     if (difficulty == 0) {
@@ -894,7 +894,7 @@ void cComputer::updateRiderDifficulty()
         mShouldTakeShortcuts = true;
         LoCheckOffset = -100.0f;
         HiCheckOffset = 100.0f;
-        mGlueStrengthLevel = 2;
+        mGlueStrengthLevel = AI_GLUE_SPEEDUP;
         if (level == 1 || level == 2) {
             mPathDifficulty = 2;
         } else {
@@ -902,9 +902,9 @@ void cComputer::updateRiderDifficulty()
         }
         return;
     }
-    if (race->getLocationID() == 4) {
+    if (race->getLocationID() == kLOCATION_ERA5) {
         mTrickDifficulty += mTrickDifficulty * 0.25f;
-    } else if (race->getLocationID() == 2 || race->getLocationID() == 3) {
+    } else if (race->getLocationID() == kLOCATION_CRA3 || race->getLocationID() == kLOCATION_DRA4) {
         mTrickDifficulty += mTrickDifficulty * 0.1f;
     }
     if (mTrickDifficulty > 1.0f) {
@@ -919,9 +919,9 @@ void cComputer::setAttributeLevels()
 {
     cBEStatInterface* stat = static_cast<cBEStatInterface*>(cBE::getBE()->getInterface(kInt_Stat));
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
-    if (race->getLocationPeak() == 2) {
+    if (race->getLocationPeak() == kPEAK_3) {
         stat->setStatLevel(getAIIndex(), 7);
-    } else if (race->getLocationPeak() == 1) {
+    } else if (race->getLocationPeak() == kPEAK_2) {
         stat->setStatLevel(getAIIndex(), 4);
     } else {
         stat->setStatLevel(getAIIndex(), 1);
@@ -1373,15 +1373,15 @@ float cComputer::setupWarp()
 {
     cBENewRaceInterface* race = static_cast<cBENewRaceInterface*>(cBE::getBE()->getInterface(kInt_Newrace));
     cRider* rival = getRival();
-    if (rival == 0 || mGlueStrengthLevel == 0 || race->getGamePath() == kGAMEPATH_MULTIPLAYER
+    if (rival == 0 || mGlueStrengthLevel == AI_GLUE_NONE || race->getGamePath() == kGAMEPATH_MULTIPLAYER
         || DistanceLeft < 50000.0f) {
         return 1.0f;
     }
     float lead = rival->getDistanceLeft() - DistanceLeft;
     float warp;
-    if (lead < LoCheckOffset && (mGlueStrengthLevel == 2 || mGlueStrengthLevel == 3)) {
+    if (lead < LoCheckOffset && (mGlueStrengthLevel == AI_GLUE_SPEEDUP || mGlueStrengthLevel == AI_GLUE_ALL)) {
         warp = ((lead - LoCheckOffset) / LoCheckOffset + 1.0f) * 1.1f;
-    } else if (lead > HiCheckOffset && (mGlueStrengthLevel == 1 || mGlueStrengthLevel == 3)) {
+    } else if (lead > HiCheckOffset && (mGlueStrengthLevel == AI_GLUE_SLOWDOWN || mGlueStrengthLevel == AI_GLUE_ALL)) {
         warp = 1.0f / ((lead - HiCheckOffset) / HiCheckOffset + 1.0f);
         warp *= 1.0f / 1.1f;
     } else {

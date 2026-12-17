@@ -103,7 +103,7 @@ void cRider::setupBoostWarp(bool unknown1, bool unknown2)
             }
             cAudioInterface::bxAudio()->TurboOn(this, unknown2);
         }
-        if (SpeedBoostSec == 0.0f && mBoostMode != 0 && UberState < 10) {
+        if (SpeedBoostSec == 0.0f && mBoostMode != kBOOST_Unlimited && UberState < eUS_SuperUberMax) {
             BoostPowerBar -= 0.0015067994f;
         }
     } else {
@@ -539,7 +539,7 @@ INCLUDE_ASM("ai/ridercontrol", checkForProximityAction__6cRider);
 // (at most once every 600 ticks per opponent), otherwise turns the head towards any nearby opponent.
 void cRider::checkForProximityAction()
 {
-    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != 0) {
+    if (RiderAnim->getCurrentAnimCategory(kSEQR_Graft) != kANCAT_None) {
         ProximityActionDelay = 0.0f;
         return;
     }

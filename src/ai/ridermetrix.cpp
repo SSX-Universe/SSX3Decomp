@@ -1128,7 +1128,7 @@ void cRiderMetrix::updateStaticHUD()
     {
         float boost = Rider->BoostPowerBar;
         float target;
-        if (Rider->mBoostMode != 3)
+        if (Rider->mBoostMode != kBOOST_Off)
         {
             target = boost + CurTrickPower;
         }
