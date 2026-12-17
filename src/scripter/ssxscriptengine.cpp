@@ -121,7 +121,7 @@ tNISList::tNISList()
     mNumPause = 0;
     mpNISEngine = 0;
     mIsCutSceneHandler = true;
-    mPlayOnReady = 0;
+    mPlayOnReady = kePlayOnReady_No;
     mViewIndex = 0;
 }
 #endif
@@ -489,7 +489,7 @@ void tNISList::Reset(bool resetList)
     mIsStartTransition = false;
     mNumScriptsToSkipInProgress = 0;
     mNumPause = 0;
-    mPlayOnReady = 0;
+    mPlayOnReady = kePlayOnReady_No;
 }
 #endif
 
@@ -2608,7 +2608,7 @@ INCLUDE_ASM("scripter/ssxscriptengine", AppendStartSequence__16cSSXScriptEngine1
 void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
 {
     switch (situation) {
-    case 0: {
+    case keNISStartSituation_InitEvent: {
         cBE::getBE()->getInterface(kInt_Newrace);
         // Pairs of script category and view, ending with a negative category.
         const tNISSequenceStep* sequence = kNISStartSequences[cBENewRaceInterface::newRace.cGamePath];
@@ -2625,12 +2625,12 @@ void cSSXScriptEngine::AppendStartSequence(eNISStartSituation situation)
         }
         break;
     }
-    case 1:
-    case 2:
+    case keNISStartSituation_RestartEvent:
+    case keNISStartSituation_NextHeat:
         ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
                                                    keSSXScriptCategory_wcracestartframe, 0, false, -1, -1, -1);
         break;
-    case 3:
+    case keNISStartSituation_LastHeat:
         ScriptEngine->AddToNISListByScriptCategory(keNISList_Main, keSSXScriptCategory_wcracestartgate,
                                                    3, false, -1, -1, -1);
         ScriptEngine->AddToNISListByScriptCategory(keNISList_Main,
@@ -2660,7 +2660,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
     }
     bool podium = false;
     cAI* ai = SSXApp->getGame()->getAI();
-    if (race->getGamePath() == 0) {
+    if (race->getGamePath() == kGAMEPATH_WORLDCIRCUIT) {
         for (int i = 0; i < ai->NumberOfPlayersAllocated; i++) {
             if (cGameModeMan::iRanking[ai->Players[i]->getAIIndex()] < 3) {
                 podium = true;
@@ -2697,7 +2697,7 @@ void cSSXScriptEngine::AppendEndEventSequence()
         ScriptEngine->AddToNISListByScriptCategory(keNISList_Main, category, 1, false, riders[0], riders[1],
                                                    riders[2]);
     }
-    if (race->getGamePath() != 0) {
+    if (race->getGamePath() != kGAMEPATH_WORLDCIRCUIT) {
         return;
     }
     if (static_cast<unsigned int>(gameMode) >= kGAMEMODE_FREERIDE) { // retail tests the range unsigned
