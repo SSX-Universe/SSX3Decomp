@@ -3,10 +3,11 @@
 
 INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_hpfFIR8);
 #ifdef SKIP_ASM
+/* The high-pass filter's state (PSP HPFSTATE: sfn, then the FIR state, 16-byte aligned on the PS2). */
 typedef struct {
     SFILTERNODE sfn;
     char Unknown1C[4];
-    char Unknown20[4];
+    char fir[4];
 } tUnknown003CA900;
 
 void SNDI_fir8(void* object, int count, void* arg1, void* arg2);
@@ -23,7 +24,7 @@ int SFILTER_hpfFIR8(tUnknown003CA900* object, int count, void* arg1, void* arg2)
     } else {
         result = count;
     }
-    SNDI_fir8(object->Unknown20, result, arg1, arg2);
+    SNDI_fir8(object->fir, result, arg1, arg2);
     return result;
 }
 #endif
@@ -31,16 +32,17 @@ int SFILTER_hpfFIR8(tUnknown003CA900* object, int count, void* arg1, void* arg2)
 INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_createHPFFIR8);
 #ifdef SKIP_ASM
 typedef struct {
-    int (*Unknown00)();
-    int Unknown04;
-    int Unknown08;
-    int Unknown0C;
-    int Unknown10;
-    int Unknown14;
+    /* The same state, as an SFILTERNODE's fields (sndfilter.h) and the FIR state. */
+    int (*filterfn)();
+    int restorefn;
+    int pfnnext;
+    int pfnnext2;
+    int pfnprev1;
+    int pfnprev2;
     char Unknown18[3];
-    char Unknown1B;
+    char clean;
     int Unknown1C;
-    int Unknown20;
+    int fir;
 } tUnknown003CA990;
 
 int SFILTER_hpfFIR8();
@@ -48,14 +50,14 @@ void SNDI_fir8init(void* data);
 
 int SFILTER_createHPFFIR8(tUnknown003CA990* object)
 {
-    object->Unknown00 = SFILTER_hpfFIR8;
-    object->Unknown08 = 0;
-    object->Unknown0C = 0;
-    object->Unknown10 = 0;
-    object->Unknown14 = 0;
-    object->Unknown1B = 0;
-    object->Unknown04 = 0;
-    SNDI_fir8init(&object->Unknown20);
+    object->filterfn = SFILTER_hpfFIR8;
+    object->pfnnext = 0;
+    object->pfnnext2 = 0;
+    object->pfnprev1 = 0;
+    object->pfnprev2 = 0;
+    object->clean = 0;
+    object->restorefn = 0;
+    SNDI_fir8init(&object->fir);
     return 0;
 }
 #endif
@@ -64,15 +66,15 @@ INCLUDE_ASM("snd/mix/sfhpffir8", SFILTER_modifyHPFFIR8);
 #ifdef SKIP_ASM
 typedef struct {
     char Unknown000[0x20];
-    char Unknown020[0xF4];
-    float Unknown114;
+    char fir[0xF4];
+    float cutLow; /* fir's cutLow (PSP SNDFIRSTATE name) */
 } tUnknown003CA9D8;
 
 void calcFIRCoeffs(void* data, int count);
 
 void SFILTER_modifyHPFFIR8(tUnknown003CA9D8* object, const int* values)
 {
-    object->Unknown114 = (float)(values[0] >> 7) / (float)(values[1] >> 8);
-    calcFIRCoeffs(object->Unknown020, 3);
+    object->cutLow = (float)(values[0] >> 7) / (float)(values[1] >> 8);
+    calcFIRCoeffs(object->fir, 3);
 }
 #endif

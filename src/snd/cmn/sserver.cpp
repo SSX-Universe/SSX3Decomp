@@ -1,7 +1,7 @@
 #include "common.h"
 #include "snd.h"
 
-// The Unknown1C0 value SNDSYSI_variabletimerservice last saw (lastTick: a static of sserver.c in the MOH, NASCAR and
+// The variabletimertick value SNDSYSI_variabletimerservice last saw (lastTick: a static of sserver.c in the MOH, NASCAR and
 // GoldenEye GameCube symbol maps).
 int lastTick = 0;
 
@@ -16,9 +16,9 @@ INCLUDE_ASM("snd/cmn/sserver", SNDSYSI_variabletimerservice__Fv);
 #ifdef SKIP_ASM
 void SNDSYSI_variabletimerservice()
 {
-    if (sndgs.Unknown1C0 != lastTick) {
-        lastTick = sndgs.Unknown1C0;
-        for (SNDTIMERCLIENT* client = sndgs.Unknown1B4; client; client = client->pnext) {
+    if (sndgs.variabletimertick != lastTick) {
+        lastTick = sndgs.variabletimertick;
+        for (SNDTIMERCLIENT* client = sndgs.variabletimerclients; client; client = client->pnext) {
             client->func(client->data);
         }
     }

@@ -64,7 +64,7 @@ int SNDSYSI_init(void* heap, int size, int flags)
     sndgs.banklist = (BANKLIST*)SNDMEMI_allocz(sndgs.sso.set.maxbanks * sizeof(BANKLIST));
     SNDSYS_leavecritical();
     sndgs.servertick = 0;
-    sndgs.Unknown175 = 127;
+    sndgs.mastervol = 127;
     sndgs.audiotick = 0;
     sndgs.numuserdataclients = 0;
     sndgs.numserverclients100hz = 0;
