@@ -1124,7 +1124,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cAirPredictor::updateFlightPath(float, t4Vector &, t4Vector &)` | Matching | 100.00% | 848 |
 | `cAirPredictor::land(t4Vector const &, t4Vector const &)` | Matching | 100.00% | 8 |
 | `cAirPredictor::simOneTick(t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 248 |
-| `func_00113A98()` | Matching | 100.00% | 8 |
+| `cAirPredictor::debugRender` | Matching | 100.00% | 8 |
 | `cAirPredictor::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
 | `cAirPredictor::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 56 |
 
@@ -3048,7 +3048,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBlockMan::isBlock(void *)` | Matching | 100.00% | 32 |
 | `cBlockMan::alloc(int)` | Matching | 100.00% | 96 |
 | `cBlockMan::free(void *)` | Matching | 100.00% | 104 |
-| `func_00316CC8()` | Matching | 100.00% | 8 |
+| `cBlockMan::print` | Matching | 100.00% | 8 |
 | `cBlockMan::init(int, tBlockPoolDesc const *, int)` | Partial | 96.47% | 408 |
 
 ### `bx/bx`
@@ -3193,7 +3193,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::dlmalloc_trim(unsigned int)` | Matching | 100.00% | 80 |
 | `cDynamicMemMan::dlmalloc_usable_size(void *)` | Matching | 100.00% | 104 |
 | `cDynamicMemMan::dlmallinfo` | Matching | 100.00% | 520 |
-| `func_0031FE28()` | Matching | 100.00% | 8 |
+| `cDynamicMemMan::dlmalloc_stats` | Matching | 100.00% | 8 |
 | `cDynamicMemMan::dlmallopt(int, int)` | Matching | 100.00% | 240 |
 | `cDynamicMemMan::cDynamicMemMan(void)` | Matching | 100.00% | 24 |
 | `cDynamicMemMan::~cDynamicMemMan(void)` | Matching | 100.00% | 40 |
@@ -3204,7 +3204,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cDynamicMemMan::allocAlignHdr(unsigned int, unsigned int, unsigned int)` | Matching | 100.00% | 32 |
 | `cDynamicMemMan::isBlock(void *)` | Matching | 100.00% | 40 |
 | `cDynamicMemMan::free(void *)` | Matching | 100.00% | 32 |
-| `func_003200E0()` | Matching | 100.00% | 8 |
+| `cDynamicMemMan::validate` | Matching | 100.00% | 8 |
 
 ### `bx/dynamicmem_tail`
 
@@ -3668,16 +3668,16 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cLookAtChaseAlgorithm::updateHandplant(cChaseSetup const &, float, float, float, float, float, float, float, float)` | Matching | 100.00% | 368 |
 | `func_001635C0()` | Matching | 100.00% | 8 |
 | `func_001635C8()` | Matching | 100.00% | 16 |
-| `func_001635D8()` | Matching | 100.00% | 8 |
-| `func_001635E0()` | Matching | 100.00% | 8 |
-| `getLastPositionCSI()` | Matching | 100.00% | 8 |
-| `getLastTargetCSI()` | Matching | 100.00% | 8 |
+| `doRenderAirPositionGraph()` | Matching | 100.00% | 8 |
+| `doRenderAirTargetGraph()` | Matching | 100.00% | 8 |
+| `getAirPositionCamCSI()` | Matching | 100.00% | 8 |
+| `getAirTargetCamCSI()` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::updateAirCam(cChaseSetup const &, float, float, float, float)` | Matching | 100.00% | 3016 |
 | `cLookAtChaseAlgorithm::updateViewCam(cChaseSetup const &, float, float, float, float)` | Matching | 100.00% | 488 |
 | `cLookAtChaseAlgorithm::updateSlowSpeedCam(cChaseSetup const &, float, float, float)` | Matching | 100.00% | 760 |
 | `cLookAtChaseAlgorithm::updateRailCam(cChaseSetup const &, float, float)` | Matching | 100.00% | 456 |
-| `func_00164868()` | Matching | 100.00% | 8 |
-| `getLastHalfpipeAngleCSI()` | Matching | 100.00% | 8 |
+| `doRenderHalfPipeAngleGraph()` | Matching | 100.00% | 8 |
+| `getHalfPipeAngleCSI()` | Matching | 100.00% | 8 |
 | `cLookAtChaseAlgorithm::updateRotation(float)` | Matching | 100.00% | 368 |
 | `cLookAtChaseAlgorithm::setupCameraShake(float, float, float)` | Matching | 100.00% | 648 |
 | `cLookAtChaseAlgorithm::updateCameraShake(bool, bool, float, float, float)` | Matching | 100.00% | 2288 |
@@ -3728,10 +3728,10 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraController::getAlgorithmList` | Matching | 100.00% | 8 |
 | `cChaseCameraController::getLatestAlgoType` | Matching | 100.00% | 8 |
 | `cChaseCameraController::getTarget` | Matching | 100.00% | 8 |
-| `func_00167FF8()` | Matching | 100.00% | 8 |
-| `func_00168000()` | Matching | 100.00% | 8 |
-| `func_00168008()` | Matching | 100.00% | 8 |
-| `func_00168010()` | Matching | 100.00% | 8 |
+| `cChaseCameraController::switchCamera_EndInstantReplay` | Matching | 100.00% | 8 |
+| `cChaseCameraController::switchCamera_InstantReplay(eCamAlgoType)` | Matching | 100.00% | 8 |
+| `cChaseCameraController::switchCamera_EndScript` | Matching | 100.00% | 8 |
+| `cChaseCameraController::switchCamera_Script(eCamAlgoType, float)` | Matching | 100.00% | 8 |
 | `cChaseCameraController::getPreferredChaseAlgorithm` | Matching | 100.00% | 8 |
 | `cManualCameraController::getManualAlgo` | Matching | 100.00% | 8 |
 | `cManualCameraController::getEditorAlgo` | Matching | 100.00% | 8 |
@@ -3909,7 +3909,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cCameraTriggerMan::init` | Matching | 100.00% | 80 |
 | `cCameraTriggerMan::initOnRestart` | Matching | 100.00% | 72 |
 | `cCameraTriggerMan::cleanupOnExit` | Matching | 100.00% | 88 |
-| `func_0016CA08()` | Matching | 100.00% | 8 |
+| `cCameraTriggerMan::mergeCamFiles` | Matching | 100.00% | 8 |
 | `cCameraTriggerMan::loadTriggersIfNotStreaming(char const *)` | Matching | 100.00% | 8 |
 | `cCameraTriggerMan::reset` | Matching | 100.00% | 456 |
 | `cCameraTriggerMan::purge` | Matching | 100.00% | 488 |
@@ -8846,7 +8846,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSSXStatsObjNode::~cSSXStatsObjNode(void)` | Matching | 100.00% | 80 |
 | `cSSXStatsObjNode::update` | Matching | 100.00% | 32 |
 | `cSSXStatsObjNode::render` | Matching | 100.00% | 32 |
-| `func_00244A38()` | Matching | 100.00% | 8 |
+| `cGame::updateDebug` | Matching | 100.00% | 8 |
 | `cGame::updateStreamLoading` | Matching | 100.00% | 264 |
 | `cGame::updateUI` | Matching | 100.00% | 792 |
 | `cGame::updateAI` | Matching | 100.00% | 696 |
@@ -8905,8 +8905,8 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cGFPodiumState::cGFPodiumState(void)` | Matching | 100.00% | 56 |
 | `cGFReplayStartState::~cGFReplayStartState(void)` | Matching | 100.00% | 48 |
 | `cGFReplayStartState::cGFReplayStartState(void)` | Matching | 100.00% | 56 |
-| `func_00244230()` | Matching | 100.00% | 8 |
-| `func_00244238()` | Matching | 100.00% | 8 |
+| `cGFReplayStartState::writeToReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
+| `cGFReplayStartState::readFromReplayFrame(cReplayFramePtr *)` | Matching | 100.00% | 8 |
 
 ### `inline/garbageman_394B38`
 
@@ -12095,7 +12095,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cRiderSphereTree::IsTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 2152 |
 | `cRiderSphereTree::Is2SidedTriCollision(t4Vector const &, t4Vector const &, t4Vector const &, t4Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 2192 |
 | `cRiderSphereTree::IsBoxCollision(t3Vector const &, t3Vector const &, t4Vector &, t4Vector &)` | Matching | 100.00% | 424 |
-| `func_0032B460()` | Matching | 100.00% | 8 |
+| `cRiderSphereTree::Draw(void) const` | Matching | 100.00% | 8 |
 | `sphTreeRLE(unsigned char *, unsigned char *, int, int)` | Partial | 97.65% | 440 |
 
 ### `intersect/runpacki`
@@ -19047,7 +19047,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `cSoundSys::cSoundSys(eSOUNDDEF_MODE)` | Matching | 100.00% | 96 |
 | `cSoundSys::~cSoundSys(void)` | Matching | 100.00% | 112 |
-| `func_002ADF58()` | Matching | 100.00% | 8 |
+| `cSoundSys::SndAssert(int, char *, char *, int)` | Matching | 100.00% | 8 |
 | `cSoundSys::SndRand` | Matching | 100.00% | 32 |
 | `cSoundSys::SetMode(eSOUNDDEF_MODE)` | Matching | 100.00% | 48 |
 | `getMusicStreamSlot(int)` | Matching | 100.00% | 24 |
@@ -20601,7 +20601,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 |---|---|---|---|
 | `aivisualEffectsMan()` | Matching | 100.00% | 8 |
 | `cAIVisualEffectsMan::cAIVisualEffectsMan(void)` | Matching | 100.00% | 32 |
-| `func_002F0388()` | Matching | 100.00% | 8 |
+| `cAIVisualEffectsMan::commonUpdate(eRenderStateQueryId)` | Matching | 100.00% | 8 |
 | `cAIVisualEffectsMan::construct` | Matching | 100.00% | 56 |
 | `cPS2AIVisualEffectsMan::cPS2AIVisualEffectsMan(void)` | Matching | 100.00% | 112 |
 | `cPS2AIVisualEffectsMan::~cPS2AIVisualEffectsMan(void)` | Matching | 100.00% | 120 |
@@ -20774,7 +20774,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cBoltOnFXInterface::findSlot(int, int)` | Matching | 100.00% | 104 |
 | `cBoltOnFXInterface::addSlot(int, int)` | Matching | 100.00% | 144 |
 | `cBoltOnFXInterface::assignCharBolts` | Matching | 100.00% | 704 |
-| `func_002ECF78(void*)` | Matching | 100.00% | 40 |
+| `updateBoltOnFX(void*)` | Matching | 100.00% | 40 |
 
 ### `visualfx/cheatfx`
 
