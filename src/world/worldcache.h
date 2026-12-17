@@ -35,10 +35,9 @@ struct tPatchRecord {
     /* 0x164 */ t3Vector m_fvMax;
     /* 0x170 */ char Unknown170[0x30];
     /* 0x1A0 */ short m_sTextures[3]; // PSP name
-    // One value per patch list of cPS2BezierMan, copied into the list entry by AddPatch.
-    /* 0x1A6 */ unsigned short Unknown1A6;
-    /* 0x1A8 */ unsigned short Unknown1A8;
-    /* 0x1AA */ unsigned short Unknown1AA;
+    // The patch's entry in the bezier cache at each level, or -1 (July 17 assert "Patch->m_sCacheRecord[Size] < 0"
+    // in render/beziercache.cpp); AddPatch copies it into the list entry.
+    /* 0x1A6 */ short m_sCacheRecord[3];
 };
 
 // Streams the world's chunks. Only the members used by decompiled code are declared.

@@ -23,7 +23,7 @@ INCLUDE_ASM("realcore/file/cmn/streamplus", GetChunk__FPvPQ24RCMP7DECODERPPQ24RC
 void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
 {
     int kind = 0;
-    int videoStream = static_cast<RCMP::Ps2AvPlayer*>(source)->Unknown30;
+    int videoStream = static_cast<RCMP::Ps2AvPlayer*>(source)->mVideoStream;
     *out = 0;
     for (;;) {
         unsigned char* block = STREAM_get(videoStream);
@@ -35,7 +35,7 @@ void GetChunk(void* source, RCMP::DECODER* decoder, RCMP::CHUNK** out)
             }
             if (kind != 0) {
                 RCMP::CHUNK* chunk = new (RCMP::rcmp_sys.Alloc(D_00495210, sizeof(RCMP::CHUNK), 0, 0,
-                                                               RCMP::rcmp_sys.Unknown8)) RCMP::CHUNK();
+                                                               RCMP::rcmp_sys.m_DefaultMemDir)) RCMP::CHUNK();
                 *out = chunk;
                 chunk->m_UserChunkData = reinterpret_cast<int>(block);
                 if (kind == 2) {

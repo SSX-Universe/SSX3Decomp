@@ -63,27 +63,27 @@ static inline bool isSameVector(const t4Vector& a, const t4Vector& b)
 void cPS2DeferManager::SelectViewState(const t4Matrix* matrices)
 {
     const tDeferViewState* in = reinterpret_cast<const tDeferViewState*>(matrices);
-    Unknown69CC0 = -1;
-    for (int i = 0; i < Unknown69CC8; i++) {
+    mCurViewState = -1;
+    for (int i = 0; i < mNumViewStates; i++) {
         if (isSameMatrix(ViewStates[i].ViewProj, in->ViewProj) && isSameMatrix(ViewStates[i].WorldClip, in->WorldClip) &&
             isSameVector(ViewStates[i].ScreenScale, in->ScreenScale) &&
             isSameVector(ViewStates[i].ScreenOffset, in->ScreenOffset)) {
-            Unknown69CC0 = i;
+            mCurViewState = i;
             break;
         }
     }
-    if (Unknown69CC0 < 0) {
-        ViewStates[Unknown69CC8].World = in->World;
-        ViewStates[Unknown69CC8].View = in->View;
-        ViewStates[Unknown69CC8].WorldView = in->WorldView;
-        ViewStates[Unknown69CC8].GuardScale = in->GuardScale;
-        ViewStates[Unknown69CC8].GuardOffset = in->GuardOffset;
-        ViewStates[Unknown69CC8].ViewProj = in->ViewProj;
-        ViewStates[Unknown69CC8].WorldClip = in->WorldClip;
-        ViewStates[Unknown69CC8].ScreenScale = in->ScreenScale;
-        ViewStates[Unknown69CC8].ScreenOffset = in->ScreenOffset;
-        Unknown69CC0 = Unknown69CC8;
-        Unknown69CC8++;
+    if (mCurViewState < 0) {
+        ViewStates[mNumViewStates].World = in->World;
+        ViewStates[mNumViewStates].View = in->View;
+        ViewStates[mNumViewStates].WorldView = in->WorldView;
+        ViewStates[mNumViewStates].GuardScale = in->GuardScale;
+        ViewStates[mNumViewStates].GuardOffset = in->GuardOffset;
+        ViewStates[mNumViewStates].ViewProj = in->ViewProj;
+        ViewStates[mNumViewStates].WorldClip = in->WorldClip;
+        ViewStates[mNumViewStates].ScreenScale = in->ScreenScale;
+        ViewStates[mNumViewStates].ScreenOffset = in->ScreenOffset;
+        mCurViewState = mNumViewStates;
+        mNumViewStates++;
     }
 }
 #endif
@@ -95,20 +95,20 @@ void cPS2DeferManager::SetScissor(const tScissorRect& scissor)
 {
     int i;
     mActivePortIndex = -1;
-    for (i = 0; i < Unknown6AED0; i++) {
-        if (Unknown6AED4[i].X == scissor.X && Unknown6AED4[i].Y == scissor.Y && Unknown6AED4[i].W == scissor.W &&
-            Unknown6AED4[i].H == scissor.H) {
+    for (i = 0; i < mNumPorts; i++) {
+        if (mPorts[i].X == scissor.X && mPorts[i].Y == scissor.Y && mPorts[i].W == scissor.W &&
+            mPorts[i].H == scissor.H) {
             mActivePortIndex = i;
             break;
         }
     }
     if (mActivePortIndex < 0) {
-        Unknown6AED4[Unknown6AED0].X = scissor.X;
-        Unknown6AED4[Unknown6AED0].Y = scissor.Y;
-        Unknown6AED4[Unknown6AED0].W = scissor.W;
-        Unknown6AED4[Unknown6AED0].H = scissor.H;
-        mActivePortIndex = Unknown6AED0;
-        Unknown6AED0++;
+        mPorts[mNumPorts].X = scissor.X;
+        mPorts[mNumPorts].Y = scissor.Y;
+        mPorts[mNumPorts].W = scissor.W;
+        mPorts[mNumPorts].H = scissor.H;
+        mActivePortIndex = mNumPorts;
+        mNumPorts++;
     }
 }
 #endif
@@ -117,7 +117,7 @@ INCLUDE_ASM("render/bxps2deferman", SetDrawState__16cPS2DeferManagerRC10sDrawSta
 #ifdef SKIP_ASM
 void cPS2DeferManager::SetDrawState(const sDrawState& state)
 {
-    Unknown69CA8 = state;
+    mCurDrawState = state;
 }
 #endif
 
@@ -159,7 +159,7 @@ static inline void DeferPutQuads(unsigned long*& packet, const void* source, int
 void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int call, unsigned long** chain)
 {
     unsigned long* packet = *chain;
-    tDeferViewState* view = &ViewStates[Unknown69CC0];
+    tDeferViewState* view = &ViewStates[mCurViewState];
     const tQuadWord* quads = reinterpret_cast<const tQuadWord*>(view);
     switch (type) {
     case 0:
@@ -219,9 +219,9 @@ void cPS2DeferManager::WriteVu1ProgramSetup(int type, int mode, unsigned int cal
             packet[28] = 0;
             packet[29] = 0x6C2A020000000000;
             cPS2BezierMan* bezierMan = static_cast<cPS2BezierMan*>(cBezierMan::TheBezierMan);
-            packet[30] = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.Unknown190[0])) << 32) | 0x30000012;
+            packet[30] = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezST[0])) << 32) | 0x30000012;
             packet[31] = 0;
-            unsigned long normals = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.Unknown310[0])) << 32) | 0x30000012;
+            unsigned long normals = (static_cast<unsigned long>(reinterpret_cast<int>(bezierMan->mCache.mBezdST[0])) << 32) | 0x30000012;
             packet += 32;
             packet[0] = normals;
             packet[1] = 0;

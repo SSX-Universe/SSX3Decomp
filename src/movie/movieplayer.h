@@ -119,14 +119,14 @@ struct DECODER {
     /* 0x18 */ // vtable pointer
 };
 
-// A millisecond timer the player allocates (PSP DWARF: PspMsTimer, 0x18 bytes; the PS2 name is from the symbol of
-// Update). Fields by offset.
+// A millisecond timer the player allocates (PSP DWARF: PspMsTimer, 0x18 bytes, same layout and member names; the
+// PS2 name is from the symbol of Update).
 struct AV_MS_TIMER {
     void Update();
-    /* 0x00 */ unsigned int Unknown0; // TIMER_gettick at start-up
+    /* 0x00 */ unsigned int m_OldTime; // the tick of the last update (TIMER_gettick)
     /* 0x04 */ char Unknown4[0x4];
-    /* 0x08 */ unsigned long Unknown8; // elapsed ticks (64-bit: long on the EE)
-    /* 0x10 */ unsigned int Unknown10; // the speed (0x1000 is normal)
+    /* 0x08 */ unsigned long m_AccTime; // elapsed ticks (64-bit: long on the EE)
+    /* 0x10 */ unsigned int m_Speed; // 0x1000 is normal
     /* 0x14 */ char Unknown14[0x4];
 };
 
@@ -187,35 +187,37 @@ public:
     void Init(const char* videoFile, int unknown1, int videoBufferSize, const char* audioFile, int unknown2,
                        int audioBufferSize, int preload, int noSound);
 
-    /* 0x00 */ Ps2AudioPlayer* Unknown00; // the movie audio player (IsAudioFinished asks it whether it has finished)
-    /* 0x04 */ void* Unknown04; // freed through rcmp_sys by the destructor
-    /* 0x08 */ void* Unknown08; // likewise
-    /* 0x0C */ const char* Unknown0C; // the video file (or data)
-    /* 0x10 */ const char* Unknown10; // the audio file (or data)
-    /* 0x14 */ int Unknown14; // non-zero when Unknown34 is a stream too
-    /* 0x18 */ int Unknown18; // how the sources are read: 0 streamed, 1 loaded first, 2 from memory
-    /* 0x1C */ int Unknown1C; // when zero, GetFirstFrame makes the audio stream
-    /* 0x20 */ void* Unknown20; // a buffer the destructor frees through the memory callbacks FILESYS_getopts fills in
-    /* 0x24 */ int Unknown24; // an async file handle; Unknown20 receives its data
-    /* 0x28 */ void* Unknown28; // likewise
-    /* 0x2C */ int Unknown2C; // likewise for Unknown28
-    /* 0x30 */ int Unknown30; // a stream handle (STREAM_destroy)
-    /* 0x34 */ int Unknown34; // likewise
-    /* 0x38 */ int Unknown38; // what STREAM_queuemem returned for Unknown20
-    /* 0x3C */ int Unknown3C; // likewise for Unknown28 (the first one's when Unknown14 is 0)
-    /* 0x40 */ unsigned int Unknown40; // GetFirstFrame's timeout argument
-    /* 0x44 */ unsigned int mCurrentFrame; // the decoder's current frame number after GetFrame (no source name)
+    // Names marked PSP are PspAvPlayer members used the same way; the others are descriptive (the PS2 player streams
+    // its video and audio through two STREAM handles, the PSP's through an MPEG streamer).
+    /* 0x00 */ Ps2AudioPlayer* mAudioPlayer; // PSP; IsAudioFinished asks it whether it has finished
+    /* 0x04 */ void* mVideoBuffer; // the video stream's buffer, freed through rcmp_sys by the destructor
+    /* 0x08 */ void* mAudioBuffer; // the audio stream's, likewise
+    /* 0x0C */ const char* mVideoFileName; // PSP; the video file (or data)
+    /* 0x10 */ const char* mAudioFileName; // the audio file (or data)
+    /* 0x14 */ int mSndFromDifferentFile; // PSP; non-zero when mAudioStream is a stream of its own
+    /* 0x18 */ int mLoadMode; // PSP (a LOAD_ENUM there): 0 streamed, 1 loaded first, 2 from memory
+    /* 0x1C */ int mSndMode; // PSP (a SOUND_ENUM there): when zero, GetFirstFrame makes the audio stream
+    /* 0x20 */ void* mVideoData; // a buffer the destructor frees through the memory callbacks FILESYS_getopts fills in
+    /* 0x24 */ int mVideoLoad; // an async file handle; mVideoData receives its data
+    /* 0x28 */ void* mAudioData; // likewise
+    /* 0x2C */ int mAudioLoad; // likewise for mAudioData
+    /* 0x30 */ int mVideoStream; // a stream handle (STREAM_destroy)
+    /* 0x34 */ int mAudioStream; // likewise
+    /* 0x38 */ int mVideoRequest; // what STREAM_queuemem returned for mVideoData
+    /* 0x3C */ int mAudioRequest; // likewise for mAudioData (mVideoRequest when mSndFromDifferentFile is 0)
+    /* 0x40 */ unsigned int mVideoLatencyInMs; // PSP (IsTimeForDecode adds it); GetFirstFrame's timeout argument
+    /* 0x44 */ unsigned int mCurFrame; // PSP; the decoder's current frame number after GetFrame
     /* 0x48 */ float mGoalFrame;
-    /* 0x4C */ unsigned int Unknown4C; // the timer's elapsed time, in milliseconds, at start-up
-    /* 0x50 */ int Unknown50;
-    /* 0x54 */ int Unknown54; // whether the audio stream was set up
-    /* 0x58 */ int Unknown58;
-    /* 0x5C */ AV_MS_TIMER* Unknown5C; // freed through rcmp_sys by the destructor
-    /* 0x60 */ int Unknown60; // cleared by the constructors before the init call
+    /* 0x4C */ unsigned int mRefMS; // PSP; the timer's elapsed time, in milliseconds, at start-up (SyncedAudioTime)
+    /* 0x50 */ int mOldAudioTime; // PSP (SyncedAudioTime)
+    /* 0x54 */ int mTrackingAudio; // PSP; whether the audio stream was set up
+    /* 0x58 */ int mFilteredError; // PSP (SyncedAudioTime)
+    /* 0x5C */ AV_MS_TIMER* mMSTimer; // PSP; freed through rcmp_sys by the destructor
+    /* 0x60 */ int mStreamer; // the STREAMER GetFirstFrame hands the codec (it holds this); cleared by the constructors
     /* 0x64 */ DECODER* mDecoder;
     /* 0x68 */ char Unknown68[0x8];
     /* 0x70 */ AV_SUBTITLE_ARRAY* mSubtitleArray;
-    /* 0x74 */ FRAME* mFrame; // the frame GetFrame decoded (no source name)
+    /* 0x74 */ FRAME* mCurRCMPFrame; // PSP; the frame GetFrame decoded
 };
 
 // Makes the Sony MPEG codec (named like the other platforms' MAD_CODEC_create and VP6_CODEC_create).
@@ -248,7 +250,7 @@ struct tMoviePlayOptions {
 struct tRealMemFuncs {
     /* 0x0 */ void* (*Alloc)(const char* name, int size, int align, int offset, int flags);
     /* 0x4 */ bool (*Free)(void* ptr); // bool in On Tour's DWARF (RCMP_SYSTEM::FreeMemFunc)
-    /* 0x8 */ int Unknown8; // set to 0x400
+    /* 0x8 */ int m_DefaultMemDir; // RCMP_SYSTEM's name; set to 0x400
 };
 
 // RCMP::rcmp_sys (NASCAR 2005 symbols): the library system object; its first 0xC bytes are the memory callbacks,
@@ -275,7 +277,7 @@ inline void RCMP::Ps2AvPlayer::operator delete(void* ptr)
 
 inline void* RCMP::Ps2AvPlayer::operator new(unsigned int size)
 {
-    return RCMP::rcmp_sys.Alloc(D_004A2E98, size, 0, 0, RCMP::rcmp_sys.Unknown8);
+    return RCMP::rcmp_sys.Alloc(D_004A2E98, size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
 }
 
 // Plays an FMV. Only the members used by decompiled code are declared.

@@ -247,7 +247,7 @@ void cMoviePlayer::SetSSXREALDefaults()
     RCMP::rcmp_sys.Alloc = SSXAllocMemFunc;
     // The hook returns bool (On Tour's DWARF); this build's callback returns what MEM_free leaves in v0.
     RCMP::rcmp_sys.Free = reinterpret_cast<bool (*)(void*)>(SSXFreeMemFunc);
-    RCMP::rcmp_sys.Unknown8 = 0x400;
+    RCMP::rcmp_sys.m_DefaultMemDir = 0x400;
 }
 #endif
 

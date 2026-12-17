@@ -84,7 +84,7 @@ public:
     // Allocates through the movie library's memory hooks (inline in the PSP build too).
     static void* operator new(unsigned int size)
     {
-        return rcmp_sys.Alloc(D_004953E8, size, 0, 0, rcmp_sys.Unknown8);
+        return rcmp_sys.Alloc(D_004953E8, size, 0, 0, rcmp_sys.m_DefaultMemDir);
     }
     static Ps2SonyFrame* FromNode(RCON::DLNode* node)
     {
@@ -121,11 +121,11 @@ public:
     }
     static void* operator new[](unsigned int size)
     {
-        return RCMP::rcmp_sys.Alloc(D_004953E8, size, 0, 0, RCMP::rcmp_sys.Unknown8);
+        return RCMP::rcmp_sys.Alloc(D_004953E8, size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
     }
     static void* operator new(unsigned int size)
     {
-        return RCMP::rcmp_sys.Alloc(D_004953E8, size, 0, 0, RCMP::rcmp_sys.Unknown8);
+        return RCMP::rcmp_sys.Alloc(D_004953E8, size, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir);
     }
 
     PS2_SONY_CODEC_INTERNAL();

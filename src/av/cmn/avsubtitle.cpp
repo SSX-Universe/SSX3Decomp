@@ -56,7 +56,7 @@ INCLUDE_ASM("av/cmn/avsubtitle", Init__Q24RCMP17AV_SUBTITLE_ARRAYUiiiUiUi);
 void RCMP::AV_SUBTITLE_ARRAY::Init(unsigned int count, int posX, int posY, unsigned int width, unsigned int height)
 {
     int i = count - 1;
-    unsigned int* raw = static_cast<unsigned int*>(RCMP::rcmp_sys.Alloc("", count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.Unknown8));
+    unsigned int* raw = static_cast<unsigned int*>(RCMP::rcmp_sys.Alloc("", count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
     RCMP::AV_SUBTITLE* subtitles = reinterpret_cast<RCMP::AV_SUBTITLE*>(reinterpret_cast<char*>(raw) + 0x10);
     raw[0] = count;
     RCMP::AV_SUBTITLE* subtitle = subtitles;
@@ -392,7 +392,7 @@ void RCMP::AV_SUBTITLE_ARRAY::Init(void* Data, unsigned int length)
     {
         int count = rows - headerRow - 1;
         unsigned int* raw = static_cast<unsigned int*>(
-            RCMP::rcmp_sys.Alloc(D_00495260, count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.Unknown8));
+            RCMP::rcmp_sys.Alloc(D_00495260, count * sizeof(RCMP::AV_SUBTITLE) + 0x10, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir));
         int n = count - 1;
         RCMP::AV_SUBTITLE* subtitles = reinterpret_cast<RCMP::AV_SUBTITLE*>(reinterpret_cast<char*>(raw) + 0x10);
         RCMP::AV_SUBTITLE* subtitle = subtitles;

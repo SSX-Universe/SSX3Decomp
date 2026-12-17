@@ -94,7 +94,7 @@ static inline int fogOutCode(const cPS2GraphicsMan* graphicsMan, const t4Vector&
 void cPS2FogParticleMan::addFogInstance(const tParticleInstanceRecord** volumes, int count, GMClipCodes clipCodes)
 {
     cPS2GraphicsMan* graphicsMan = static_cast<cPS2GraphicsMan*>(GrMan);
-    if (graphicsMan->Unknown6B90 == 0) {
+    if (graphicsMan->NetMatrixValid == 0) {
         graphicsMan->ComputeNetMatrix();
     }
     for (int i = 0; i < count; i++) {

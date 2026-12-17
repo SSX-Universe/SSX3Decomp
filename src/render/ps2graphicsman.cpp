@@ -89,7 +89,7 @@ void cPS2GraphicsMan::Init()
     sceDevVu1Reset();
     sceGsResetPath();
     sceDmaReset(1);
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 
     char* vif = new ("VifBuff", 0, 0) char[0x199940];
     CurrentVifBuf = 0;
@@ -427,7 +427,7 @@ void cPS2GraphicsMan::PopViewport()
     ScreenOffset = top.ScreenOffset;
     SortZRange = top.SortZRange;
     SortZScale = top.SortZScale;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
 }
 #endif
 
@@ -604,7 +604,7 @@ void cPS2GraphicsMan::SetViewportPerspective(float fov, float nearZ, float farZ)
     ScreenMax.z = zz * farZ + zOffset;
     ScreenMin.w = 1.0f / nearZ;
     ScreenMax.w = 1.0f / farZ;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
     float aspect2 = aspect * (w / h);
     float px = 1.0f / tanf(fov);
     float py = 1.0f / tanf(fov) * aspect2;
@@ -686,7 +686,7 @@ INCLUDE_ASM("render/ps2graphicsman", SetViewportZBias__15cPS2GraphicsManfRC8t4Ve
 void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
 {
     sViewportStack* viewport = &ViewportStack[mViewportStackIdx];
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     float zBias;
@@ -712,7 +712,7 @@ void cPS2GraphicsMan::SetViewportZBias(float bias, const t4Vector& pos)
         }
         ScreenOffset.z = zCentre + zBias;
         GuardBandOffset.z = zCentre + viewport->ZBias;
-        Unknown6B90 = 0;
+        NetMatrixValid = 0;
     }
 }
 #endif
@@ -776,7 +776,7 @@ void cPS2GraphicsMan::SetViewportOrthographic(float left, float top, float right
     ScreenMax.y = (y + h) * 16.0f + offY;
     ScreenMax.z = zz * farZ + zOffset;
     ScreenMax.w = 1.0f;
-    Unknown6B90 = 0;
+    NetMatrixValid = 0;
     float zScale;
     float zCentre;
     if (mZPSM == 0x31) {
@@ -967,7 +967,7 @@ static inline int DrawSprite_outCode(const cPS2GraphicsMan& gm, const t4Vector& 
 void cPS2GraphicsMan::DrawSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                  const t2Vector& uv1, const tARGB& colour)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Vector centre = ScreenNetMatrix * position;
@@ -1041,7 +1041,7 @@ static inline void DrawRotatedSprite_rotate(t4Vector& out, const t4Matrix& m, co
 void cPS2GraphicsMan::DrawRotatedSprite(const t4Vector& position, const t2Vector& size, const t2Vector& uv0,
                                         const t2Vector& uv1, const tARGB& colour, float rotation, int count)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     float q = 1.0f;
@@ -1145,7 +1145,7 @@ INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCc
 void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* text, float scaleX, float scaleY,
                                    float scaleU, float scaleV, const tARGB& colour, float z)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;
@@ -1242,13 +1242,13 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const char* te
     VifPtr = end + 2;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
+        int unknown = deferMan->mCurViewState;
         tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
         entry->End = end;
-        entry->Unknown1C = unknown;
+        entry->ViewState = unknown;
         entry->Flag = false;
     }
 }
@@ -1263,7 +1263,7 @@ INCLUDE_ASM("render/ps2graphicsman", DrawString3D__15cPS2GraphicsManR5cFontffPCU
 void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned short* text, float scaleX, float scaleY,
                                    float scaleU, float scaleV, const tARGB& colour, float z)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;
@@ -1360,13 +1360,13 @@ void cPS2GraphicsMan::DrawString3D(cFont& font, float x, float y, const unsigned
     VifPtr = end + 2;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
+        int unknown = deferMan->mCurViewState;
         tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         entry->DrawState = *drawState;
         entry->Start = start;
         entry->End = end;
-        entry->Unknown1C = unknown;
+        entry->ViewState = unknown;
         entry->Flag = false;
     }
 }
@@ -1393,7 +1393,7 @@ void cPS2GraphicsMan::DrawMenuStrip(int numVertices, const tBxVertex* vertices, 
     gMenuMicroProgram = 0;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     int gsReg0;
@@ -1460,7 +1460,7 @@ void cPS2GraphicsMan::RenderIndexedTriList(int numTriangles, int numVertices, co
 {
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->clearUnknownC();
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Matrix* matrix = static_cast<t4Matrix*>(gpScratchpadWork);
@@ -1552,7 +1552,7 @@ tBxVertex* cPS2GraphicsMan::BeginMenuVertices(int numVertices)
     gMenuMicroProgram = 0;
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     int gsReg0;
@@ -1655,7 +1655,7 @@ static inline void DrawCharShadowModel_matrices(unsigned long*& p, const t4Matri
 static inline int DrawCharModel_sortKey(cPS2GraphicsMan* gm, t4Vector v)
 {
     long sortZ;
-    if (gm->Unknown6B90 == 0) {
+    if (gm->NetMatrixValid == 0) {
         gm->ComputeNetMatrix();
     }
     __asm__ __volatile__("lqc2      $vf5, %1\n"
@@ -1729,7 +1729,7 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
     if (cRenderToggles::m_DisablePlayerStrips == 0) {
         PushDrawState();
         InitCharMatrices(1.0f);
-        if (Unknown6B90 == 0) {
+        if (NetMatrixValid == 0) {
             ComputeNetMatrix();
         }
         const tMdfMaterial* material = reinterpret_cast<const tMdfMaterial*>(header->Unknown20 + data);
@@ -1794,13 +1794,13 @@ void cPS2GraphicsMan::DrawCharModel(const tMdfModelHeader* header, const char* d
                 sDrawState* drawState = m_pCurrentDrawState;
                 if (deferMan->mNumSubmitDMA < 0xA28) {
                     drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-                    int unknown1C = deferMan->Unknown69CC0;
+                    int unknown1C = deferMan->mCurViewState;
                     tDeferPacket* entry = reinterpret_cast<tDeferPacket*>(
                         (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
                     entry->DrawState = *drawState;
                     entry->Start = start;
                     entry->End = end;
-                    entry->Unknown1C = unknown1C;
+                    entry->ViewState = unknown1C;
                     entry->Flag = false;
                 }
                 VifPtr += 2;
@@ -2540,13 +2540,13 @@ void cPS2GraphicsMan::TakeScreenGrab(const tScreenGrabHandle& handle)
     sDrawState* drawState = m_pCurrentDrawState;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         drawState->Unknown8 = (drawState->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
+        int unknown = deferMan->mCurViewState;
         tDeferPacket* packet = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         packet->DrawState = *drawState;
         packet->Start = start;
         packet->End = end;
-        packet->Unknown1C = unknown;
+        packet->ViewState = unknown;
         packet->Flag = false;
     }
     SkipNextPageFlip();
@@ -2745,12 +2745,12 @@ INCLUDE_ASM("render/ps2graphicsman", AddProjectiveTexture__15cPS2GraphicsManRC8t
 void cPS2GraphicsMan::AddProjectiveTexture(const t4Vector& position, const t4Matrix& matrix1,
                                            const t4Matrix& matrix2, float value, int textureId)
 {
-    ProjTextures[NumProjTextures].mShdwProjPos = position;
-    ProjTextures[NumProjTextures].mShdwClipMat = matrix1;
-    ProjTextures[NumProjTextures].Matrix2 = matrix2;
-    ProjTextures[NumProjTextures].Value = value;
-    ProjTextures[NumProjTextures].TextureId = textureId;
-    NumProjTextures++;
+    mShdwRend[mNumShdw].mShdwProjPos = position;
+    mShdwRend[mNumShdw].mShdwClipMat = matrix1;
+    mShdwRend[mNumShdw].mShdwProjMat = matrix2;
+    mShdwRend[mNumShdw].Value = value;
+    mShdwRend[mNumShdw].mShdwTexID = textureId;
+    mNumShdw++;
 }
 #endif
 
@@ -2830,7 +2830,7 @@ static inline t4Matrix t4MatrixProduct(const t4Matrix& a, const t4Matrix& b)
 // view, then hands the matrices to the defer manager.
 void cPS2GraphicsMan::ComputeNetMatrix()
 {
-    Unknown6B90 = 1;
+    NetMatrixValid = 1;
     ScreenNetMatrix = t4MatrixProduct(ScreenMatrix, *CurrentView);
     ViewMatrix = *CurrentView;
     GuardBandMatrix = ViewMatrix * GuardBandProjMatrix;
@@ -2846,7 +2846,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetOutCode__15cPS2GraphicsManRC8t4Vector);
 // x and y bits flipped, plus 0x20, and no z test.
 int cPS2GraphicsMan::GetOutCode(const t4Vector& pos)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Vector p = ScreenNetMatrix * pos;
@@ -2887,7 +2887,7 @@ INCLUDE_ASM("render/ps2graphicsman", GetScreenCoord__15cPS2GraphicsManRC8t4Vecto
 // depth clamped to 24 bits.
 t4Vector cPS2GraphicsMan::GetScreenCoord(const t4Vector& pos)
 {
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Vector p = ProjectToScreen(pos);
@@ -2990,8 +2990,8 @@ INCLUDE_ASM("render/ps2graphicsman", CheckProjectiveTexturesHits__15cPS2Graphics
 unsigned int cPS2GraphicsMan::CheckProjectiveTexturesHits(const t4Vector& min, const t4Vector& max)
 {
     unsigned int mask = 0;
-    for (unsigned int i = 0; i < NumProjTextures; i++) {
-        if (ClipBoundBox(min, max, ProjTextures[i].mShdwClipMat) != 1) {
+    for (unsigned int i = 0; i < mNumShdw; i++) {
+        if (ClipBoundBox(min, max, mShdwRend[i].mShdwClipMat) != 1) {
             mask |= 1 << i;
         }
     }
@@ -3106,7 +3106,7 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
     if (cRenderToggles::m_DisableMeshes != 0 || alpha == 0.0f) {
         return;
     }
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     if (!(flags & 0x400)) {
@@ -3398,21 +3398,21 @@ void cPS2GraphicsMan::RenderModel(const tInstanceRecord* instance, const tMateri
                     key.Value = pair.Value;
                     const cDrawStateList* list = reinterpret_cast<const cDrawStateList*>(slot);
                     cPS2DeferManager* deferMan = mpDeferMan;
-                    int unknown = deferMan->Unknown69CC0;
+                    int unknown = deferMan->mCurViewState;
                     unsigned char hash = RenderModel_texHash(list, key);
                     tDeferEntry* entry = deferMan->Find(list, key, hash, unknown);
                     if (entry == 0) {
-                        entry = &deferMan->Unknown57498[deferMan->Unknown57494++];
+                        entry = &deferMan->mStates[deferMan->mUsedStates++];
                         entry->DrawStateList = list;
                         entry->TexKey = key;
-                        entry->Unknown08 = unknown;
-                        entry->Unknown0C = 0;
+                        entry->ViewState = unknown;
+                        entry->ChainHead = 0;
                         entry->Unknown14 = 0;
-                        entry->SortNext = 0;
+                        entry->mImmState = 0;
                         int sortKey = getSortKey(list, key);
                         entry->Next = deferMan->Buckets[hash];
                         deferMan->Buckets[hash] = entry;
-                        deferMan->SortSlots[deferMan->NumSortSlots].Unknown0 = sortKey;
+                        deferMan->SortSlots[deferMan->NumSortSlots].Key = sortKey;
                         deferMan->SortSlots[deferMan->NumSortSlots++].Head = entry;
                     }
                     reinterpret_cast<tDMAChainer*>(entry)->append(reinterpret_cast<unsigned int>(start),
@@ -3523,7 +3523,7 @@ void cPS2GraphicsMan::RenderParticleEmitter(const tParticleEmitter& emitter)
     q[1] = 0x1100000000000000;
     q += 2;
     VifPtr = reinterpret_cast<unsigned long*>(SPRMan->FlushTo(reinterpret_cast<char*>(q), 4));
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     AddDMAToWorld(start, VifPtr, false);
@@ -3562,7 +3562,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicEmitter* emitte
     }
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     int numSubEmitters = emitter->m_numSubEmitters;
@@ -3651,7 +3651,7 @@ void cPS2GraphicsMan::RenderDynamicParticleEmitter(const cDynamicColourEmitter* 
     }
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x100;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     int numSubEmitters = emitter->m_numSubEmitters;
@@ -3749,7 +3749,7 @@ void cPS2GraphicsMan::RenderSnowBoxFlakes(const tSnowBoxData& data)
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Matrix matrix = t4MatrixProduct(ProjMatrix, data.mSnowBoxToWorldMatrix);
@@ -3790,7 +3790,7 @@ void cPS2GraphicsMan::RenderSnowBoxFluffs(const tSnowBoxData& data)
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0x140;
     CurrentDrawState()->UnknownC &= 0xC0000000;
     SetAlphaSort(2, 0);
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     t4Matrix matrix = t4MatrixProduct(ProjMatrix, data.mSnowBoxToWorldMatrix);
@@ -3831,7 +3831,7 @@ void cPS2GraphicsMan::RenderLineStrip(int numVertices, const tBxVertex* vertex, 
     int i;
     int prevCode;
 
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     prevCode = -1;
@@ -3925,7 +3925,7 @@ void cPS2GraphicsMan::RenderSpline(const t4Matrix& matrix, const tARGB& colour, 
 {
     m_pCurrentDrawState->Unknown0[0] = (m_pCurrentDrawState->Unknown0[0] & ~0x3C0) | 0xC0;
     m_pCurrentDrawState->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;
@@ -5115,7 +5115,7 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
         m_bUpdate = 0;
         Unknown1A0 = (Unknown1A0 + 1) & 1;
     }
-    if (m_pGfxMan->Unknown6B90 == 0) {
+    if (m_pGfxMan->NetMatrixValid == 0) {
         m_pGfxMan->ComputeNetMatrix();
     }
     m_pGfxMan->CurrentDrawState()->Unknown0[0] = (m_pGfxMan->CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
@@ -5138,13 +5138,13 @@ void cPS2GridMesh::Render(const t4Matrix* instanceMatrix, int texture, t4Matrix*
     unsigned long* current = m_pGfxMan->VifPtr;
     if (deferMan->mNumSubmitDMA < 0xA28) {
         state->Unknown8 = (state->Unknown8 & ~0x1F) | (deferMan->mActivePortIndex & 0x1F);
-        int unknown = deferMan->Unknown69CC0;
+        int unknown = deferMan->mCurViewState;
         tDeferPacket* deferPacket = reinterpret_cast<tDeferPacket*>(
             (deferMan->mNumSubmitDMA++ << 7) + (reinterpret_cast<unsigned int>(deferMan->Packets) | 0x30000000));
         deferPacket->DrawState = *state;
         deferPacket->Start = current;
         deferPacket->End = cursor;
-        deferPacket->Unknown1C = unknown;
+        deferPacket->ViewState = unknown;
         deferPacket->Flag = false;
     }
     m_pGfxMan->VifPtr = cursor + 2;
@@ -5671,7 +5671,7 @@ void cPS2GraphicsMan::RenderMultipleBoardTrails(BoardTrailInfoT* trails, int cou
     CurrentDrawState()->setDrawLayer(3);
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->clearUnknownC();
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     CurrentDrawState()->depthMaskMode(1);
@@ -5963,7 +5963,7 @@ void cPS2GraphicsMan::RenderBoardWake(tBoardWakeVertex** verts, int numSegs, int
 {
     CurrentDrawState()->Unknown0[0] = (CurrentDrawState()->Unknown0[0] & ~0x3C0) | 0xC0;
     CurrentDrawState()->UnknownC &= 0xC0000000;
-    if (Unknown6B90 == 0) {
+    if (NetMatrixValid == 0) {
         ComputeNetMatrix();
     }
     unsigned long* start = VifPtr;

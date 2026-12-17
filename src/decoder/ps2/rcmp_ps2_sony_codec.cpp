@@ -14,7 +14,7 @@ RCMP::Ps2SonyFrame::Ps2SonyFrame(unsigned int width, unsigned int height)
 {
     m_FrameType = 2;
     mReferenceCount = 0;
-    m_Shp = static_cast<SHAPE*>(SHAPE_create(width, height, 0x20, 0, 0, RCMP::rcmp_sys.Unknown8, 0, 0xF0));
+    m_Shp = static_cast<SHAPE*>(SHAPE_create(width, height, 0x20, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir, 0, 0xF0));
     char* tag = static_cast<char*>(SHAPE_findblock69(m_Shp));
     tag[4] = 0x32;
     tag[5] = 0x34;
@@ -193,8 +193,8 @@ int PS2_SONY_CODEC_INTERNAL::Init(RCMP::DECODER* decoder, RCMP::CHUNK* chunk)
     for (int i = 0; i < n; i++) {
         CreateFrame(mWidth, mHeight);
     }
-    mMpegBuffer = RCMP::rcmp_sys.Alloc(D_004953F0, mWidth * mHeight * 9 / 2 + 5996, 0, 0, RCMP::rcmp_sys.Unknown8 | 0x400);
-    mChunkBuffer = (char*)RCMP::rcmp_sys.Alloc(D_00495400, 0x32000, 0, 0, RCMP::rcmp_sys.Unknown8 | 0x400);
+    mMpegBuffer = RCMP::rcmp_sys.Alloc(D_004953F0, mWidth * mHeight * 9 / 2 + 5996, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
+    mChunkBuffer = (char*)RCMP::rcmp_sys.Alloc(D_00495400, 0x32000, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir | 0x400);
     mChunkBufferUncached = (char*)(((unsigned int)mChunkBuffer & 0x0FFFFFFF) | 0x30000000);
     sceMpegInit();
     sceMpegCreate(mMpeg, mMpegBuffer, mWidth * mHeight * 9 / 2 + 5996);
@@ -304,7 +304,7 @@ INCLUDE_ASM("decoder/ps2/rcmp_ps2_sony_codec", PS2_SONY_CODEC_create__4RCMPv);
 // Allocates 0x80 bytes through the movie library's memory hooks and constructs the codec in them.
 RCMP::CODEC* RCMP::PS2_SONY_CODEC_create()
 {
-    return (CODEC*)new (RCMP::rcmp_sys.Alloc(D_004953E8, 0x80, 0, 0, RCMP::rcmp_sys.Unknown8)) PS2_SONY_CODEC_INTERNAL;
+    return (CODEC*)new (RCMP::rcmp_sys.Alloc(D_004953E8, 0x80, 0, 0, RCMP::rcmp_sys.m_DefaultMemDir)) PS2_SONY_CODEC_INTERNAL;
 }
 #endif
 
