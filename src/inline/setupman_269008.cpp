@@ -83,7 +83,7 @@ INCLUDE_ASM("inline/setupman_269008", clientRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::clientRowSelected(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(1, row));
 }
 #endif
 
@@ -91,7 +91,7 @@ INCLUDE_ASM("inline/setupman_269008", clientSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::clientSettingChanged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(1, row, value));
 }
 #endif
 
@@ -129,7 +129,7 @@ INCLUDE_ASM("inline/setupman_269008", hostRowSelected__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::hostRowSelected(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(1, row));
 }
 #endif
 
@@ -137,7 +137,7 @@ INCLUDE_ASM("inline/setupman_269008", rowAcknowledged__9cSetupMani);
 #ifdef SKIP_ASM
 void cSetupMan::rowAcknowledged(int row)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(row));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupRowEvent(0, row));
 }
 #endif
 
@@ -145,7 +145,7 @@ INCLUDE_ASM("inline/setupman_269008", hostSettingChanged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::hostSettingChanged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value, 1));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(1, row, value));
 }
 #endif
 
@@ -153,7 +153,7 @@ INCLUDE_ASM("inline/setupman_269008", settingAcknowledged__9cSetupManii);
 #ifdef SKIP_ASM
 void cSetupMan::settingAcknowledged(int row, int value)
 {
-    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(row, value));
+    LobbyMan::mLobbyMan->mEvents.push_back(new ("cSetupMan_Update", 0x20000000, 0) tSetupSettingEvent(0, row, value));
 }
 #endif
 

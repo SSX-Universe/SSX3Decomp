@@ -21,7 +21,8 @@ struct tSetupMsg {
 // The events cSetupMan posts that carry data (no source names; vtables 0x00481150, 0x00481130, 0x004813E0 and
 // 0x004813C0, allocation tag "cSetupMan_Update").
 struct tSetupRowEvent : public online::Event { // type 0xFB, size 0x10
-    tSetupRowEvent(int row, int value08 = 0) : online::Event(0xFB), Unknown08(value08), Row(row) {}
+    // Unknown08 first: clone() reads it before Row, as retail's argument order gives.
+    tSetupRowEvent(int value08, int row) : online::Event(0xFB), Unknown08(value08), Row(row) {}
     virtual ~tSetupRowEvent() {}
     virtual online::Event* clone() const;
 
@@ -30,7 +31,7 @@ struct tSetupRowEvent : public online::Event { // type 0xFB, size 0x10
 };
 
 struct tSetupSettingEvent : public online::Event { // type 0xFC, size 0x14
-    tSetupSettingEvent(int row, int value, int value08 = 0)
+    tSetupSettingEvent(int value08, int row, int value)
         : online::Event(0xFC), Unknown08(value08), Row(row), Value(value) {}
     virtual ~tSetupSettingEvent() {}
     virtual online::Event* clone() const;
@@ -125,16 +126,14 @@ public:
 // These use string literals, static data or other headers, so the real build (which links every function
 // from asm) only gets the declarations (docs/data_sections.md).
 #ifdef SKIP_ASM
-// 95%: the field loads land in other registers (see docs/problematic_functions.md).
 inline online::Event* tSetupRowEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tSetupRowEvent(Row, Unknown08);
+    return new ("NetEvent", 0x20000000, 0) tSetupRowEvent(Unknown08, Row);
 }
 
-// 95%: the field loads land in other registers (see docs/problematic_functions.md).
 inline online::Event* tSetupSettingEvent::clone() const
 {
-    return new ("NetEvent", 0x20000000, 0) tSetupSettingEvent(Row, Value, Unknown08);
+    return new ("NetEvent", 0x20000000, 0) tSetupSettingEvent(Unknown08, Row, Value);
 }
 #endif
 
