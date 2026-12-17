@@ -234,6 +234,9 @@ def write_markdown(final, snapshot_date, kept=()):
         if attempted:
             lines.append("| Function | Status | Match % | Size |")
             lines.append("|---|---|---|---|")
+            # A Matching function scores 100%: check_func.py compared its instructions. objdiff gives 0.00% to
+            # header inlines, whose copies are weak (linkonce) symbols it can't pair with the retail function.
+            attempted = [(n, d, sz, st, 100.0 if st == "Matching" else mp) for n, d, sz, st, mp in attempted]
             for name, dem, size, status, mp in sorted(attempted, key=lambda x: -x[4]):
                 pct_str = f"{mp:.2f}%" if mp is not None else ""
                 display_name = (dem or name).replace("|", "\\|")
