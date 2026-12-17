@@ -19116,7 +19116,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechInstance::FindBank(int)` | Matching | 100.00% | 744 |
 | `cSpeechInstance::IsPlaying` | Matching | 100.00% | 40 |
 | `cSpeechInstance::SetUnknown8C4(int)` | Matching | 100.00% | 8 |
-| `cSpeechInstance::SetUnknown8C8(int)` | Matching | 100.00% | 8 |
+| `cSpeechInstance::SetPriority(int)` | Matching | 100.00% | 8 |
 | `cSpeechSys::cSpeechSys(int, int, int, eSOUNDDEF_MODE)` | Matching | 100.00% | 752 |
 | `cSpeechSys::~cSpeechSys(void)` | Matching | 100.00% | 400 |
 | `cSpeechSys::SPEECH_Update` | Matching | 100.00% | 104 |
@@ -19127,7 +19127,7 @@ Every unit, including ones with no progress yet. Matching and Partial functions 
 | `cSpeechSys::SPEECH_LoadConfig(int, int)` | Matching | 100.00% | 56 |
 | `cSpeechSys::SPEECH_FindBank(int)` | Matching | 100.00% | 160 |
 | `cSpeechSys::SPEECH_SetUnknown8C4(int, int)` | Matching | 100.00% | 56 |
-| `cSpeechSys::SPEECH_SetUnknown8C8(int, int)` | Matching | 100.00% | 56 |
+| `cSpeechSys::SPEECH_SetPriority(int, int)` | Matching | 100.00% | 56 |
 | `cSpeechSys::SPEECH_SetRequest(int, int, void (*)(int), int, float)` | Matching | 100.00% | 208 |
 | `cSpeechSys::SPEECH_ClearRequests(int)` | Matching | 100.00% | 136 |
 | `SPEECH_Purge(void*, int)` | Matching | 100.00% | 56 |
